@@ -42,6 +42,7 @@ What is used from `encoding/` so far:
 | `api-basics.any.js` | ported: the decode cases |
 | `api-invalid-label.any.js` | loop ported, data from `resources/encodings.js` |
 | `api-replacement-encodings.any.js` | loop ported, data from `resources/encodings.js` |
+| `replacement-encodings.any.js` | loop ported, calling the "decode" hook where upstream uses `XMLHttpRequest` |
 | `textdecoder-byte-order-marks.any.js` | ported |
 | `textdecoder-eof.any.js` | ported |
 | `textdecoder-fatal-streaming.any.js` | ported |
@@ -49,6 +50,7 @@ What is used from `encoding/` so far:
 | `textdecoder-ignorebom.any.js` | ported |
 | `textdecoder-labels.any.js` | loop ported, data from `resources/encodings.js` |
 | `textdecoder-streaming.any.js` | ported: the `ArrayBuffer` half |
+| `textdecoder-utf16-surrogates.any.js` | ported |
 
 Not ported, because they test the JavaScript binding rather than decoding: attribute existence and types, `SharedArrayBuffer` variants, `idlharness`, `textdecoder-arguments`, `textdecoder-copy`, the `TextEncoder` and `encodeInto` tests, and `streams/` (`TextDecoderStream`). The attribute defaults are covered in `TextDecoderTests.swift`.
 
@@ -60,6 +62,8 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A decoder that finishes before its input ends stays finished until the stream is flushed.** The replacement decoder returns finished on its second byte. `StreamingDecoder` then ignores the rest of that chunk and every later chunk, so a whole stream yields one U+FFFD, as "process a queue" does for the whole input. Rejected: starting a new decoder instance on the next chunk, which would emit one U+FFFD per chunk.
+- **Tests written for this package are JSON fixtures too** (`Tests/Fixtures/Decoding/` for `TextDecoder` scripts, `Tests/Fixtures/Hooks/` for the hooks), in the same format as the ported web-platform-tests cases, with bytes and scalar values in hexadecimal. Inline byte arrays remain only in tests of the API's shape.
 - **Encodings without a decoder yet decode every byte to an error.** While the legacy decoders land one family per PR, an encoding whose decoder is not written yet uses `PendingDecoder`, which reports an error for each byte (U+FFFD, or a throw in fatal mode). Rejected: trapping (a crash on web content), and a failable or throwing decoder constructor (an API that would have to be removed again). The pending encodings are the `PendingDecoder` rows in `Encoding+Decoder.swift`; there must be none when the package is done.
 - **Two streaming types: `StreamingDecoder` and `TextDecoder`.** The standard has two different byte order mark behaviours: the `decode` hook (a mark overrides the encoding) and the `TextDecoder` API (a mark matching the decoder's own encoding is stripped unless `ignoreBOM`). `StreamingDecoder` does neither and is the building block; `TextDecoder` adds the API behaviour; a loader that needs a streaming `decode` hook calls `Encoding.sniffBOM` on the first bytes and then uses a `StreamingDecoder`. Rejected: one type with flags for every combination.
 - **Decoders follow the standard's handler algorithms step by step**, one byte in, `finished`/scalars/`error`/`continue` out, with a restore queue for the bytes the standard pushes back. Rejected: hand-optimized bulk decoders; correct before fast, and the step-by-step shape is reviewable against the standard.

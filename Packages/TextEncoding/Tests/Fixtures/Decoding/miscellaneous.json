@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "utf-16le: BMP and supplementary scalar values",
+      "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "41 00 AC 20 3D D8 A9 DC", "expected": "41 20AC 1F4A9" }] }]
+    },
+    {
+      "name": "utf-16be: BMP and supplementary scalar values",
+      "decoders": [{ "label": "utf-16be", "calls": [{ "bytes": "00 41 20 AC D8 3D DC A9", "expected": "41 20AC 1F4A9" }] }]
+    },
+    {
+      "name": "utf-16le: a lead surrogate followed by a non-surrogate keeps the non-surrogate",
+      "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "3D D8 41 00", "expected": "FFFD 41" }] }]
+    },
+    {
+      "name": "utf-16be: a lead surrogate followed by a non-surrogate keeps the non-surrogate",
+      "decoders": [{ "label": "utf-16be", "calls": [{ "bytes": "D8 3D 00 41", "expected": "FFFD 41" }] }]
+    },
+    {
+      "name": "utf-16le: a lead surrogate followed by a lead surrogate and a trail surrogate",
+      "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "3D D8 3D D8 A9 DC", "expected": "FFFD 1F4A9" }] }]
+    },
+    {
+      "name": "utf-16be: a lead surrogate followed by a lead surrogate and a trail surrogate",
+      "decoders": [{ "label": "utf-16be", "calls": [{ "bytes": "D8 3D D8 3D DC A9", "expected": "FFFD 1F4A9" }] }]
+    },
+    {
+      "name": "utf-16le: a surrogate pair split at every byte",
+      "decoders": [
+        {
+          "label": "utf-16le",
+          "calls": [
+            { "bytes": "3D", "stream": true, "expected": "" },
+            { "bytes": "D8", "stream": true, "expected": "" },
+            { "bytes": "A9", "stream": true, "expected": "" },
+            { "bytes": "DC", "stream": true, "expected": "1F4A9" },
+            { "expected": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "utf-16le: input ending after a lead surrogate and one more byte is one error",
+      "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "3D D8 A9", "expected": "FFFD" }] }]
+    },
+    {
+      "name": "utf-16le: odd trailing byte",
+      "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "41 00 42", "expected": "41 FFFD" }] }]
+    },
+    {
+      "name": "utf-16le: a UTF-16BE byte order mark is U+FFFE, not removed",
+      "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "FE FF 41 00", "expected": "FFFE 41" }] }]
+    },
+    {
+      "name": "x-user-defined: ASCII is itself",
+      "decoders": [{ "label": "x-user-defined", "calls": [{ "bytes": "00 41 7F", "expected": "0 41 7F" }] }]
+    },
+    {
+      "name": "x-user-defined: 0x80 to 0xFF are U+F780 to U+F7FF",
+      "decoders": [{ "label": "x-user-defined", "fatal": true, "calls": [{ "bytes": "80 81 A0 FE FF", "expected": "F780 F781 F7A0 F7FE F7FF" }] }]
+    },
+    {
+      "name": "x-user-defined: no byte order mark removal",
+      "decoders": [{ "label": "x-user-defined", "calls": [{ "bytes": "EF BB BF", "expected": "F7EF F7BB F7BF" }] }]
+    }
+  ]
+}

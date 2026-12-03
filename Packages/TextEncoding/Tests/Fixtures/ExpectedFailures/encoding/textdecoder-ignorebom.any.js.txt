@@ -1,2 +1,0 @@
-BOM is ignored if ignoreBOM option is specified: utf-16be
-BOM is ignored if ignoreBOM option is specified: utf-16le

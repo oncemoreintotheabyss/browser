@@ -3,7 +3,7 @@ import Testing
 import TextEncoding
 
 /// The standard's hooks (`decode`, `UTF-8 decode`, and so on) against
-/// `Tests/Fixtures/Decoding/hooks.json`.
+/// `Tests/Fixtures/Hooks/decode.json`.
 @Suite struct DecodeHookTests {
   struct HookFixture: Decodable {
     let cases: [Case]
@@ -21,7 +21,7 @@ import TextEncoding
   }
 
   static let cases: [Case] = {
-    let url = Fixtures.root.appending(path: "Decoding/hooks.json")
+    let url = Fixtures.root.appending(path: "Hooks/decode.json")
     let data = try? Data(contentsOf: url)
     let fixture = data.flatMap { try? JSONDecoder().decode(HookFixture.self, from: $0) }
     return fixture?.cases ?? []

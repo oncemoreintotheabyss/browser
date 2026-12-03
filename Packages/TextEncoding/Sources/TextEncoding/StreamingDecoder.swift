@@ -36,6 +36,8 @@ public struct StreamingDecoder: Sendable {
 
   private var decoder: any ByteDecoder
   private var restored = RestoredBytes()
+  /// Whether the decoder returned finished before end-of-queue.
+  private var hasFinishedEarly = false
 
   /// Creates a decoder at the start of its input.
   public init(encoding: Encoding, errorMode: DecoderErrorMode = .replacement) {
@@ -73,6 +75,11 @@ public struct StreamingDecoder: Sendable {
     flush: Bool,
     into output: inout String.UnicodeScalarView
   ) -> Bool {
+    guard !hasFinishedEarly else {
+      if flush { startOver() }
+      return true
+    }
+
     var input = bytes.makeIterator()
     while true {
       let byte = restored.next() ?? input.next()
@@ -88,7 +95,7 @@ public struct StreamingDecoder: Sendable {
         }
         output.append("\u{FFFD}")
       case .finished:
-        startOver()
+        finish(atEndOfInput: byte == nil || flush)
         return true
       case .scalar(let scalar):
         output.append(scalar)
@@ -99,8 +106,19 @@ public struct StreamingDecoder: Sendable {
     }
   }
 
+  /// The replacement decoder finishes before the input does; what is left of
+  /// the input, in this chunk and in later ones, is then not decoded.
+  private mutating func finish(atEndOfInput: Bool) {
+    guard atEndOfInput else {
+      hasFinishedEarly = true
+      return
+    }
+    startOver()
+  }
+
   private mutating func startOver() {
     decoder = encoding.makeDecoder()
     restored.removeAll()
+    hasFinishedEarly = false
   }
 }

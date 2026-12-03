@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the UTF-16BE/LE, replacement, and x-user-defined decoders.
 - Added the conformance ratchet and the first web-platform-tests ports (labels, fatal flag, byte order marks, end-of-queue, streaming).
 - Added `TextDecoder`, the semantics of the JavaScript object: `fatal`, `ignoreBOM`, and `stream`.
 - Added the hooks `Encoding.decode(_:)`, `utf8Decode(_:)`, `utf8DecodeWithoutBOM(_:)`, `utf8DecodeWithoutBOMOrFail(_:)`, and `utf8Encode(_:)`.

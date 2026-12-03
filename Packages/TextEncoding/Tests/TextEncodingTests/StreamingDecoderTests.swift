@@ -37,6 +37,14 @@ import TextEncoding
     #expect(try decoder.decode([0xEF, 0xBB, 0xBF, 0x41], flush: true) == "\u{FEFF}A")
   }
 
+  @Test func theReplacementDecoderEmitsOneErrorForTheWholeStream() throws {
+    var decoder = StreamingDecoder(encoding: .replacement)
+    #expect(try decoder.decode([0x41, 0x42]) == "\u{FFFD}")
+    #expect(try decoder.decode([0x43]).isEmpty)
+    #expect(try decoder.decode([0x44], flush: true).isEmpty)
+    #expect(try decoder.decode([0x45], flush: true) == "\u{FFFD}")
+  }
+
   @Test func fatalModeThrowsOnMalformedInput() {
     var decoder = StreamingDecoder(encoding: .utf8, errorMode: .fatal)
     let failure = #expect(throws: DecodingFailure.self) {

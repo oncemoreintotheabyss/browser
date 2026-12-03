@@ -1,3 +1,0 @@
-Decode sample: utf-16
-Decode sample: utf-16be
-Decode sample: utf-16le

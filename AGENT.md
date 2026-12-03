@@ -26,7 +26,7 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - Refactors and behavior changes go in separate commits.
 - One logical change per commit. One-line commit messages.
 - `script/cibuild` must pass in your package before every commit.
-- Update your package's `CHANGELOG.md` with each meaningful change.
+- Update your package's `CHANGELOG.md` with each meaningful change. Changelogs are newest first: add your entry at the top of its section, never at the bottom or in the middle.
 - Small PRs, merged fast. Rebase on `main` often. A long-lived branch is a bug.
 - PRs merge automatically when CI is green. CI is the only reviewer, so do not weaken a check to get a PR through.
 - Open the PR ready, not draft, then queue it: `gh pr merge --auto --squash`. It merges through the merge queue once the `CI` check passes.

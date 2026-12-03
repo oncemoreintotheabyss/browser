@@ -14,8 +14,17 @@ Exposed to other packages:
 
 - `DOMTree`: a value that owns every node of a group of documents that can exchange nodes. All reading and mutation goes through it.
 - `NodeID`: a small `Sendable`, `Hashable` handle naming one node of a `DOMTree`. It says nothing about how nodes are stored.
+- `NodeKind`, `DocumentLanguage`, `Attribute`, `Namespace`, `DOMError`: plain values.
 
 Consumed from other packages: nothing.
+
+How the API is shaped, so additions stay consistent:
+
+- Everything is a method on `DOMTree` that takes the `NodeID` it is about: `tree.kind(of: node)`, `tree.setAttribute("id", "main", on: element)`.
+- Operations that the standard exposes to scripts keep the standard's checks and throw `DOMError`, whose cases are the standard's `DOMException` names.
+- Where a parser needs to do what scripts may not (an element or attribute name the checks would refuse), there is a second, non-throwing method that takes the names as given: `createElement(localName:namespace:prefix:in:)`, `setAttribute(_: Attribute, on:)`, `createDocumentType(name:...)`.
+- A read that only makes sense for one kind of node returns nil (or an empty list) for the others instead of trapping.
+- Each method's documentation links the section of the standard it implements.
 
 The storage behind `DOMTree` (see Decisions) is private. Do not expose row numbers, arrays, or anything else that would let a consumer depend on it.
 
@@ -36,6 +45,26 @@ It compares storage designs on a page-shaped tree: building it by appending in d
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Processing instructions have no attribute map yet
+
+The standard recently gave `ProcessingInstruction` an attribute map parsed from its data (pseudo-attributes such as `href` in `<?xml-stylesheet?>`). Not implemented: nothing in the engine reads it yet, and it can be computed from the data when something does. Processing instruction targets live in a dictionary keyed by node rather than a storage column, because the nodes are rare.
+
+### Names are stored as strings, not interned
+
+Chosen: element and attribute names, prefixes, and namespaces are `String`s in the element's side record.
+
+Rejected for now: interning them as small integers ("atoms") so that comparing names is comparing integers. Swift stores strings of up to 15 bytes of UTF-8 inline, which covers every HTML, SVG, and MathML element name and nearly every attribute name, so comparing them touches no heap and no reference counts. Interning is a storage-private change that can be made later without touching the API, if selector matching shows it matters; add it to the benchmark first.
+
+### Kind-specific reads return nil for other kinds
+
+Chosen: `tree.localName(of:)`, `tree.data(of:)`, `tree.target(of:)` and the like return nil when the node is not of the kind that has that property, and kind-specific writes (`setAttribute`, `setData`) do nothing.
+
+Rejected: trapping with a precondition. A browser must not crash on a confused caller, and the Bindings package dispatches on the wrapper's class, so it never asks the wrong kind in practice. Rejected: a typed handle per kind (`ElementID`, `TextID`). It multiplies the API and every traversal would have to convert back and forth.
+
+### An HTML or XML document is a `DocumentLanguage`
+
+The standard calls this the document's "type" ("xml" or "html"). `DocumentType` already means the doctype node, so the enum is named `DocumentLanguage`.
 
 ### Attributes are values on their element, not nodes in the tree
 

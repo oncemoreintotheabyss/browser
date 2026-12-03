@@ -1,4 +1,0 @@
-22 [RCDATA state] Non BMP-charref in RCDATA
-23 [RCDATA state] Bad charref in RCDATA
-29 [Data state] Non BMP-charref in attribute
-34 [CDATA section state] CDATA followed by HTML content

@@ -124,7 +124,7 @@ extension HTMLTokenizer {
       input.skip(7)
       openCDATASection()
     } else {
-      report("incorrectly-opened-comment")
+      reportAtNextInputCharacter("incorrectly-opened-comment")
       comment = ""
       state = .tag(.bogusComment)
     }

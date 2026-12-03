@@ -33,6 +33,10 @@ import Testing
   static let isUpdatingExpectedFailures =
     ProcessInfo.processInfo.environment["HTMLPARSER_UPDATE_EXPECTED_FAILURES"] != nil
 
+  /// Set `HTMLPARSER_SHOW_FAILURES` to print what each failing test produced instead.
+  static let isShowingFailures =
+    ProcessInfo.processInfo.environment["HTMLPARSER_SHOW_FAILURES"] != nil
+
   @Test func suiteIsPresent() {
     #expect(!Self.fileNames.isEmpty, "Suites/html5lib-tests is missing: run script/bootstrap")
   }
@@ -41,17 +45,23 @@ import Testing
   func conformance(fileName: String) throws {
     let cases = try HTML5LibTokenizerCase.load(from: Self.suiteFolder.appending(path: fileName))
     var failures: [String] = []
+    var mismatches: [String] = []
     var total = 0
     for (index, testCase) in cases.enumerated() {
       for initialState in testCase.initialStates {
         total += 1
-        if !testCase.passes(from: initialState.state) {
+        if let mismatch = testCase.mismatch(from: initialState.state) {
           let description = testCase.description.replacing("\n", with: " ")
-          failures.append("\(index) [\(initialState.name)] \(description)")
+          let failure = "\(index) [\(initialState.name)] \(description)"
+          failures.append(failure)
+          mismatches.append("\(failure): \(mismatch)")
         }
       }
     }
     print("html5lib-tests tokenizer/\(fileName): \(total - failures.count)/\(total) passing")
+    if Self.isShowingFailures {
+      print(mismatches.joined(separator: "\n"))
+    }
 
     let listURL = Self.expectedFailuresFolder.appending(path: "\(fileName).txt")
     if Self.isUpdatingExpectedFailures {
@@ -59,7 +69,7 @@ import Testing
       return
     }
     let expected = Self.readExpectedFailures(from: listURL)
-    let unexpectedFailures = failures.filter { !expected.contains($0) }
+    let unexpectedFailures = zip(failures, mismatches).filter { !expected.contains($0.0) }.map(\.1)
     let unexpectedPasses = expected.subtracting(failures).sorted()
     #expect(unexpectedFailures.isEmpty, "\(fileName): failing but not expected to")
     #expect(unexpectedPasses.isEmpty, "\(fileName): passing, so remove from \(listURL.path())")

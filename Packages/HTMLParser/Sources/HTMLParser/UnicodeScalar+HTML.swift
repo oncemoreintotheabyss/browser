@@ -13,6 +13,8 @@ extension Unicode.Scalar {
 
   var isASCIIAlphanumeric: Bool { isASCIIAlpha || isASCIIDigit }
 
+  var isASCIIHexDigit: Bool { isASCIIDigit || "A"..."F" ~= self || "a"..."f" ~= self }
+
   /// Tab, line feed, form feed, or space. Carriage return never reaches the tokenizer.
   var isHTMLWhitespace: Bool { self == " " || self == "\n" || self == "\t" || self == "\u{C}" }
 

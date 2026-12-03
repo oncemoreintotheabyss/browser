@@ -1,57 +1,3 @@
-18 [Data state] &
-18 [RCDATA state] &
-67 [CDATA section state] ;\uDBC0\uDC00
-75 [Data state] <!
-76 [Data state] <!\u0000
-77 [Data state] <!\u0009
-78 [Data state] <!\u000A
-79 [Data state] <!\u000B
-80 [Data state] <!\u000C
-81 [Data state] <! 
-82 [Data state] <! \u0000
-83 [Data state] <!!
-84 [Data state] <!"
-85 [Data state] <!&
-86 [Data state] <!'
-87 [Data state] <!-
-139 [Data state] <!-- -\uDBC0\uDC00
-160 [Data state] <!-- \uDBC0\uDC00
-228 [Data state] <!----\uDBC0\uDC00
-248 [Data state] <!---\uDBC0\uDC00
-268 [Data state] <!--\uDBC0\uDC00
-269 [Data state] <!/
-270 [Data state] <!0
-271 [Data state] <!1
-272 [Data state] <!9
-273 [Data state] <!<
-274 [Data state] <!=
-275 [Data state] <!>
-276 [Data state] <!?
-277 [Data state] <!@
-278 [Data state] <!A
-279 [Data state] <!B
-399 [Data state] <!DOCTYPE a PUBLIC"\uDBC0\uDC00
-474 [Data state] <!DOCTYPE a PUBLIC'\uDBC0\uDC00
-542 [Data state] <!DOCTYPE a SYSTEM"\uDBC0\uDC00
-613 [Data state] <!DOCTYPE a SYSTEM'\uDBC0\uDC00
-701 [Data state] <!DOCTYPE a\uDBC0\uDC00
-706 [Data state] <!DOCTYPE \uDBC0\uDC00
-804 [Data state] <!DOCTYPEa PUBLIC"\uDBC0\uDC00
-875 [Data state] <!DOCTYPEa PUBLIC'\uDBC0\uDC00
-941 [Data state] <!DOCTYPEa SYSTEM"\uDBC0\uDC00
-1010 [Data state] <!DOCTYPEa SYSTEM'\uDBC0\uDC00
-1098 [Data state] <!DOCTYPEa\uDBC0\uDC00
-1103 [Data state] <!DOCTYPE\uDBC0\uDC00
-1104 [Data state] <!Y
-1105 [Data state] <!Z
-1106 [Data state] <!`
-1107 [Data state] <!a
-1108 [Data state] <!b
-1109 [Data state] <!y
-1110 [Data state] <!z
-1111 [Data state] <!{
-1112 [Data state] <!\uDBC0\uDC00
-1114 [Data state] <&
 1167 [Data state] <?a a
 1168 [Data state] <?b b
 1169 [Data state] <?y y
@@ -68,8 +14,3 @@
 1180 [Data state] <?B B?
 1181 [Data state] <?Y Y?
 1182 [Data state] <?Z Z?
-1339 [Data state] <a a="&">
-1364 [Data state] <a a=&>
-1375 [Data state] <a a='&'>
-1464 [Data state] <a a=a&>
-1605 [CDATA section state] \uDBC0\uDC00

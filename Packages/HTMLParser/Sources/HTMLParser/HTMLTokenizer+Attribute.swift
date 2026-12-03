@@ -105,7 +105,7 @@ extension HTMLTokenizer {
   private mutating func stepAttributeValueQuoted(quote: Unicode.Scalar) {
     switch consume() {
     case quote: state = .attribute(.afterAttributeValueQuoted)
-    case "&": state = .unimplemented
+    case "&": startCharacterReference()
     case "\0":
       report("unexpected-null-character")
       tag.attributeValue.unicodeScalars.append(.replacementCharacter)
@@ -120,7 +120,7 @@ extension HTMLTokenizer {
   private mutating func stepAttributeValueUnquoted() {
     switch consume() {
     case "\t", "\n", "\u{C}", " ": state = .attribute(.beforeAttributeName)
-    case "&": state = .unimplemented
+    case "&": startCharacterReference()
     case ">":
       state = .text(.data)
       emitCurrentTag()

@@ -32,6 +32,8 @@ public struct HTMLTokenizer: Sendable {
   var processingInstructionTarget = ""
   var processingInstructionData = ""
   var temporaryBuffer: [Unicode.Scalar] = []
+  var returnState = State.text(.data)
+  var characterReferenceCode: UInt32 = 0
 
   // One step of the state machine can emit several tokens; they wait here to be handed out.
   private var pendingTokens: [HTMLToken] = []
@@ -90,7 +92,7 @@ extension HTMLTokenizer {
     if input.position > validatedPosition {
       validatedPosition = input.position
       if let scalar, scalar.value >= 0x7F || scalar.value < 0x20 {
-        validateInputStream(scalar)
+        validateInputStream(scalar, at: input.currentOffset)
       }
     }
     return scalar
@@ -120,18 +122,30 @@ extension HTMLTokenizer {
     report(code, at: input.currentOffset)
   }
 
-  mutating func report(_ code: HTMLParseErrorCode, at offset: Int) {
+  /// Reports a parse error at the next input character, for the states that find an error
+  /// without consuming anything.
+  mutating func reportAtNextInputCharacter(_ code: HTMLParseErrorCode) {
+    // The input stream is checked before it is tokenized, so what is wrong with the next
+    // input character itself is reported first.
+    if input.position >= validatedPosition, let next = input.peek() {
+      validatedPosition = input.position + 1
+      validateInputStream(next, at: input.position)
+    }
+    report(code, at: input.position)
+  }
+
+  private mutating func report(_ code: HTMLParseErrorCode, at offset: Int) {
     let location = input.location(of: offset)
     parseErrors.append(HTMLParseError(code: code, line: location.line, column: location.column))
   }
 
   // https://html.spec.whatwg.org/multipage/parsing.html#preprocessing-the-input-stream
   // Surrogates cannot occur: a Swift string holds Unicode scalar values only.
-  private mutating func validateInputStream(_ scalar: Unicode.Scalar) {
+  private mutating func validateInputStream(_ scalar: Unicode.Scalar, at offset: Int) {
     if scalar.isNoncharacter {
-      report("noncharacter-in-input-stream")
+      report("noncharacter-in-input-stream", at: offset)
     } else if scalar.isControl && !scalar.isHTMLWhitespace && scalar != "\0" {
-      report("control-character-in-input-stream")
+      report("control-character-in-input-stream", at: offset)
     }
   }
 }

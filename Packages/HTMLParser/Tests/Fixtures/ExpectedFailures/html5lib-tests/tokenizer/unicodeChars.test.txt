@@ -1,1 +1,0 @@
-102 [Data state] Valid Unicode character U+0026

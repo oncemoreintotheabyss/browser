@@ -1,18 +1,5 @@
 4 [Data state] Truncated doctype start
 23 [Data state] Start of a comment
-33 [Script data state] < in script data
-34 [Script data state] <! in script data
-35 [Script data state] <!- in script data
-36 [Script data state] Escaped script data
-37 [Script data state] < in script HTML comment
-38 [Script data state] </ in script HTML comment
-39 [Script data state] Start tag in script HTML comment
-40 [Script data state] End tag in script HTML comment
-41 [Script data state] - in script HTML comment double escaped
-42 [Script data state] -- in script HTML comment double escaped
-43 [Script data state] --- in script HTML comment double escaped
-44 [Script data state] - spaced in script HTML comment double escaped
-45 [Script data state] -- spaced in script HTML comment double escaped
 46 [Data state] Ampersand EOF
 47 [Data state] Ampersand ampersand EOF
 48 [Data state] Ampersand space EOF

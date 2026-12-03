@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the RCDATA, RAWTEXT, and script data end tag states, and the script data escape states.
 - Added the comment, DOCTYPE, and processing instruction states.
 - Added the tag and attribute states: start tags, end tags, attributes, and their parse errors.
 - Added the html5lib-tests tokenizer conformance ratchet, with one expected-failures list per upstream test file.

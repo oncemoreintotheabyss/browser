@@ -2,5 +2,3 @@
 # Rules disabled here are ones that contradict what `swift format` produces.
 disabled_rules:
   - trailing_comma
-excluded:
-  - .build

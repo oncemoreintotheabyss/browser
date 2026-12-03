@@ -32,6 +32,17 @@ class StringLiteral
     units
   end
 
+  # The value as a String that JSON can hold, or nil when the source is not
+  # one string literal or its value has a lone surrogate.
+  def value
+    units = code_units
+    return if units.nil?
+
+    units.pack('n*').force_encoding(Encoding::UTF_16BE).encode(Encoding::UTF_8)
+  rescue EncodingError
+    nil
+  end
+
   private
 
   def literal?

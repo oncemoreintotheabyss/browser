@@ -57,8 +57,8 @@ private func nonDecimalIntegerLiteralValue(_ literal: some Collection<UInt16>) -
   }
 
   let digitCodeUnits = afterZero.dropFirst()
-  let radix = UInt8(1 << bitsPerDigit)
-  var digits: [UInt8] = []
+  let radix = UInt32(1 << bitsPerDigit)
+  var digits: [UInt32] = []
   digits.reserveCapacity(digitCodeUnits.count)
   for codeUnit in digitCodeUnits {
     guard let digit = CodeUnit.digitValue(codeUnit), digit < radix else { return .nan }

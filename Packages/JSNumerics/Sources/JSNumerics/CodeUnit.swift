@@ -23,11 +23,11 @@ enum CodeUnit {
   /// The value of a code unit as a digit in radixes up to 36: 0 to 9 for
   /// "0" to "9", and 10 to 35 for "a" to "z" in either case. `nil` for
   /// anything else.
-  static func digitValue(_ codeUnit: UInt16) -> UInt8? {
+  static func digitValue(_ codeUnit: UInt16) -> UInt32? {
     switch codeUnit {
-    case digitZero...digitNine: UInt8(codeUnit - digitZero)
-    case lowercaseA...lowercaseZ: UInt8(codeUnit - lowercaseA) + 10
-    case uppercaseA...uppercaseZ: UInt8(codeUnit - uppercaseA) + 10
+    case digitZero...digitNine: UInt32(codeUnit - digitZero)
+    case lowercaseA...lowercaseZ: UInt32(codeUnit - lowercaseA) + 10
+    case uppercaseA...uppercaseZ: UInt32(codeUnit - uppercaseA) + 10
     default: nil
     }
   }

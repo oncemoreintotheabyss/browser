@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `parseInt`, exact in every radix from 2 to 36 for any number of digits.
+- Added `parseFloat`.
+
 - Added `stringToNumber`: StringToNumber and the StringNumericLiteral grammar, correctly rounded for decimal, binary, octal and hexadecimal input of any length.
 
 - Added `numberToString`: Number::toString with radix 10, built on the shortest digits of `Double.description`.

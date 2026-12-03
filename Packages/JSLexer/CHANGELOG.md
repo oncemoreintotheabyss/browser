@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added string literals with every escape sequence, line continuations, and legacy octal escapes.
 - Added numeric literals: decimal, hexadecimal, octal, binary, numeric separators, BigInt, legacy octal, and non-octal decimal.
 - Added identifier names, keywords, `\u` escapes in names, and private identifiers.
 - Added fixture tests: source files in `Tests/Fixtures/` with expected token listings.

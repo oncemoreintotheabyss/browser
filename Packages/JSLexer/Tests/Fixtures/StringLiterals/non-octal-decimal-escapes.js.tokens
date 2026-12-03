@@ -1,0 +1,5 @@
+1:0 stringLiteral "8" escaped legacyOctal
+2:0 newline stringLiteral "9" escaped legacyOctal
+3:0 newline stringLiteral "89" escaped legacyOctal
+4:0 newline stringLiteral "a8b" escaped legacyOctal
+5:0 newline endOfFile

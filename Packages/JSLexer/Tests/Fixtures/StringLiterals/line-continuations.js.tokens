@@ -1,0 +1,8 @@
+1:0 stringLiteral "ab" escaped
+3:0 newline stringLiteral "ab" escaped
+5:0 newline stringLiteral "ab" escaped
+7:0 newline stringLiteral "ab" escaped
+9:0 newline stringLiteral "ab" escaped
+11:0 newline stringLiteral "" escaped
+12:2 punctuator ;
+13:0 newline endOfFile

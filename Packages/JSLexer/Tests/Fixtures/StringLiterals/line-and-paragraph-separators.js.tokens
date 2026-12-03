@@ -1,0 +1,5 @@
+1:0 stringLiteral "a\u2028b"
+2:3 punctuator ;
+2:5 stringLiteral "a\u2029b"
+3:3 punctuator ;
+4:0 newline endOfFile

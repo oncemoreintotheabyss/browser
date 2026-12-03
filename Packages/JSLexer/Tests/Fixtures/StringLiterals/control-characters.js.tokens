@@ -1,0 +1,2 @@
+1:0 stringLiteral "a\u0009b\u000Bc\u000Cd\u0000e\u007Ff\u00A0g\uFEFFh"
+2:0 newline endOfFile

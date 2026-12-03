@@ -1,0 +1,9 @@
+1:0 stringLiteral "A\u00E9\uFFFF\u0000" escaped
+2:0 newline stringLiteral "A\u0000A\uD83D\uDE00\uDBFF\uDFFF" escaped
+3:0 newline stringLiteral "A1" escaped
+4:0 newline stringLiteral "\uD83D\uDE00" escaped
+5:0 newline stringLiteral "\uD800" escaped
+6:0 newline stringLiteral "\uDC00\uD800" escaped
+7:0 newline stringLiteral "\uD800" escaped
+8:0 newline stringLiteral "\uDFFF" escaped
+9:0 newline endOfFile

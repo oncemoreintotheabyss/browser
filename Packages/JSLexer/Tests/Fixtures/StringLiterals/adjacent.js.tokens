@@ -1,0 +1,11 @@
+1:0 stringLiteral "a"
+1:3 stringLiteral "b"
+2:0 newline stringLiteral "a"
+2:3 stringLiteral "b"
+3:0 newline stringLiteral "a"
+3:3 punctuator +
+3:4 stringLiteral "b"
+4:0 newline identifierName a
+4:1 stringLiteral "b"
+4:4 identifierName c
+5:0 newline endOfFile

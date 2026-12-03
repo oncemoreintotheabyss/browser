@@ -60,6 +60,7 @@ public struct JSLexer: Sendable {
       throw error
     }
   }
+
   /// Scans the token that starts at `offset`, which is not white space or a comment.
   private mutating func scanTokenKind(goal: JSLexicalGoal) throws(JSLexicalError) -> JSTokenKind {
     guard let byte = peek() else { return .endOfFile }
@@ -73,14 +74,30 @@ public struct JSLexer: Sendable {
         return .punctuator(try scanPunctuator())
       }
       return .numericLiteral(try scanNumericLiteral())
+    case ASCII.singleQuote, ASCII.doubleQuote:
+      return .stringLiteral(try scanStringLiteral())
     case ASCII.numberSign:
       return .privateIdentifier(try scanPrivateIdentifier())
-    case ASCII.slash where goal.allowsRegularExpression:
+    default:
+      return try scanGoalDependentTokenKind(startingWith: byte, goal: goal)
+    }
+  }
+
+  /// Scans a token whose kind may depend on the goal symbol: one that starts with `/`, `}`, or `` ` ``,
+  /// or any other punctuator.
+  private mutating func scanGoalDependentTokenKind(
+    startingWith byte: UInt8,
+    goal: JSLexicalGoal
+  ) throws(JSLexicalError) -> JSTokenKind {
+    switch byte {
+    case ASCII.backtick:
       throw error(.unexpectedCharacter)
     case ASCII.rightBrace where goal.allowsTemplateTail:
       throw error(.unexpectedCharacter)
+    case ASCII.slash where goal.allowsRegularExpression:
+      throw error(.unexpectedCharacter)
     default:
-      return .punctuator(try scanPunctuator())
+      .punctuator(try scanPunctuator())
     }
   }
 

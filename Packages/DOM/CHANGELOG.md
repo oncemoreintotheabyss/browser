@@ -4,6 +4,11 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `DOMTree` itself to `script/benchmark`, driven through its public API.
+- Added `DocumentMode` with `mode(of:)` and `setMode(_:of:)`.
+- Added lookup: `id(of:)`, `classNames(of:)`, `element(withID:in:)`, `elements(withTagName:in:)`, `elements(withLocalName:namespace:in:)`, `elements(withClassNames:in:)`.
+- Added `compareDocumentPosition(of:with:)` and `DocumentPosition`.
+- Added tree order traversal: `following(_:within:)`, `followingSkippingDescendants(_:within:)`, `descendants(of:)`, `ancestors(of:)`, `root(of:)`, `isConnected(_:)`, `contains(_:within:)`.
 - Added `clone(_:subtree:)` and `importNode(_:into:subtree:)`.
 - Added `normalize(_:)`.
 - Added `textContent(of:)` and `setTextContent(_:of:)`.

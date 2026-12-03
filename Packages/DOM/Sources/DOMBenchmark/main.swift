@@ -17,6 +17,7 @@ let measurements = [
   Measurement.measure(LinkedClassGraph.self, workload: workload, rounds: rounds),
   Measurement.measure(RowArena.self, workload: workload, rounds: rounds),
   Measurement.measure(ColumnArena.self, workload: workload, rounds: rounds),
+  Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds),
 ]
 
 for measurement in measurements where measurement.answers != measurements[0].answers {

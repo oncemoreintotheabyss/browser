@@ -1,0 +1,5 @@
+1:0 identifierName if keyword escaped
+1:8 identifierName var keyword escaped
+1:17 identifierName this keyword escaped
+1:27 identifierName new keyword escaped
+2:0 newline endOfFile

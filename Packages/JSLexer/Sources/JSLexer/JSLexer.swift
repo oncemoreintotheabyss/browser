@@ -65,6 +65,10 @@ public struct JSLexer: Sendable {
   private mutating func scanTokenKind(goal: JSLexicalGoal) throws(JSLexicalError) -> JSTokenKind {
     guard let byte = peek() else { return .endOfFile }
     switch byte {
+    case _ where ASCII.isIdentifierStart(byte), ASCII.backslash, 0x80...:
+      return .identifierName(try scanIdentifierName())
+    case ASCII.numberSign:
+      return .privateIdentifier(try scanPrivateIdentifier())
     case ASCII.slash where goal.allowsRegularExpression:
       throw error(.unexpectedCharacter)
     case ASCII.rightBrace where goal.allowsTemplateTail:

@@ -1,0 +1,10 @@
+If
+var_
+$var
+undefined
+arguments
+eval
+NaN
+accessor
+using
+constructor

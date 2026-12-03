@@ -1,0 +1,12 @@
+1:0 privateIdentifier a
+1:3 privateIdentifier $
+1:6 privateIdentifier _
+1:9 privateIdentifier a1
+1:13 privateIdentifier \u00E9
+1:17 privateIdentifier ab escaped
+1:26 privateIdentifier if keyword
+1:30 privateIdentifier constructor
+1:43 identifierName a
+1:44 punctuator .
+1:45 privateIdentifier b
+2:0 newline endOfFile

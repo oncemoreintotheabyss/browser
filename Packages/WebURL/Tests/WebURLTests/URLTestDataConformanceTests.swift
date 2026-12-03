@@ -13,14 +13,26 @@ import WebURL
   @Test func urlTestDataJSON() throws {
     let cases = try ConformanceSuite.urlTestCases()
     #expect(cases.count > 800)
+    try ConformanceRatchet(upstreamFile: "urltestdata.json").verify(results(of: cases))
+  }
 
-    let results = cases.map { testCase in
+  /// The cases upstream keeps apart because they hold lone surrogates, which
+  /// only a language with non-scalar-value strings can pass in. Here each
+  /// lone surrogate arrives as U+FFFD, as it does from JavaScript.
+  @Test func urlTestDataJavaScriptOnlyJSON() throws {
+    let name = "urltestdata-javascript-only.json"
+    let cases = try ConformanceSuite.urlTestCases(named: name)
+    #expect(!cases.isEmpty)
+    try ConformanceRatchet(upstreamFile: name).verify(results(of: cases))
+  }
+
+  private func results(of cases: [URLTestCase]) -> [ConformanceRatchet.Result] {
+    cases.map { testCase in
       ConformanceRatchet.Result(
         name: ConformanceRatchet.caseName(testCase.input, testCase.base ?? "(no base)"),
         passed: passes(testCase)
       )
     }
-    try ConformanceRatchet(upstreamFile: "urltestdata.json").verify(results)
   }
 
   private func passes(_ testCase: URLTestCase) -> Bool {
@@ -30,7 +42,10 @@ import WebURL
     }
     guard let url else { return false }
     let actual = attributes(of: url)
-    return attributeNames.allSatisfy { actual[$0] == testCase.expected[$0] }
+    guard attributeNames.allSatisfy({ actual[$0] == testCase.expected[$0] }) else { return false }
+    // Upstream's `url-origin.any.js`: the origin is only given for some cases.
+    guard let expectedOrigin = testCase.expected["origin"] else { return true }
+    return url.attributes.origin == expectedOrigin
   }
 
   private func parse(_ testCase: URLTestCase) -> WebURL? {

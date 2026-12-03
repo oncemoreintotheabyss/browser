@@ -18,9 +18,10 @@ Everything public is a `Sendable`, `Hashable` value type:
 - `WebURL.Host`: `.domain`, `.empty`, `.ipv4`, `.ipv6`, `.opaque`, with `serialized`.
 - `WebURL.IPv4Address` and `WebURL.IPv6Address`, with `serialized`.
 - `WebURL.Path`: `.opaque` or `.segments`, with `serialized`.
-- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`).
+- `WebURL.Origin`, from `url.origin`: `.opaque` or `.tuple(scheme:host:port:)`, with `serialized`. It is `Sendable` but not `Equatable`; see Decisions.
+- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `origin`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`). All but `href` and `origin` are settable and run the interface's setters: `url.attributes.search = "q=1"` changes `url`.
 
-A `WebURL` can only be made by the parser, so it is always valid and normalized, and equal URLs have equal serializations.
+A `WebURL` can only be made by the parser and changed by the standard's setters, so it is always valid and normalized, and equal URLs have equal serializations.
 
 This package consumes no other package in the repo. It links the system ICU for IDNA.
 
@@ -29,6 +30,24 @@ This package consumes no other package in the repo. It links the system ICU for 
 "Done" is defined by [web-platform-tests](https://github.com/web-platform-tests/wpt), folder `url`, chiefly `url/resources/urltestdata.json`, then `setters_tests.json`, `toascii.json`, and `percent-encoding.json`.
 
 `script/bootstrap` fetches the `url` folder at a pinned commit into `Suites/wpt` (gitignored). `script/test` runs the tests, which find the suite by a path relative to `#filePath`.
+
+### Results
+
+At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The test run prints the current line for each file.
+
+| Upstream file | Passing | Total |
+| --- | ---: | ---: |
+| `urltestdata.json` (including `origin`) | 915 | 915 |
+| `urltestdata-javascript-only.json` | 3 | 3 |
+| `setters_tests.json` | 284 | 284 |
+| `toascii.json` (URL, `host` setter, `hostname` setter) | 261 | 261 |
+| `IdnaTestV2.json` | 2668 | 2675 |
+| `IdnaTestV2-removed.json` | 20 | 20 |
+| `percent-encoding.json` (`utf-8` outputs) | 7 | 7 |
+
+The expected failures are listed per upstream file in `Tests/WebURLTests/ExpectedFailures/`. The IDNA results depend on the ICU of the machine running the tests.
+
+Not run: the `URLSearchParams` tests (out of scope), `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM.
 
 ### Foundation measurement
 
@@ -67,6 +86,15 @@ What is behind the categories:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- The seven expected failures in `IdnaTestV2.json` are left to the system ICU. Each input holds an unassigned code point (U+3F8CD or U+3E8AC) that the test expects to pass through; ICU 78.1 (Unicode 17.0) reports `UIDNA_ERROR_DISALLOWED` for it. Fixing this means replacing ICU's mapping table with our own, which is the work the ICU decision avoided. They will pass by themselves if a later ICU changes, and the ratchet will then ask for the list to shrink.
+- Test inputs with lone surrogates are converted to U+FFFD before parsing, in the JSON text, because a Swift `String` cannot hold a lone surrogate and Foundation's JSON parser rejects the file. This is the same conversion JavaScript's USVString applies before `new URL()` sees the string. The public API takes `String`, so a caller with UTF-16 input (the JavaScript bindings) must do that conversion too.
+- The `<a>` and `<area>` variants of the upstream tests (`a-element.html`, `url-setters-a-area.window.js`, the element half of `toascii.window.js`) are not run here. They need a DOM and belong to whichever package implements `HTMLHyperlinkElementUtils`.
+- There is no `href` setter. It is the one setter of the interface that can fail (it throws a `TypeError`), and a Swift property setter cannot report that. Callers parse a new `WebURL` and replace the old one, which is all the standard's `href` setter does.
+- The setters are the `set` side of the `WebURL.Attributes` properties (`url.attributes.host = "example.org"`), not methods on `WebURL`. They take the interface's strings and follow its rule that an unacceptable value is ignored without an error, so they belong with the interface's getters. Rejected: `mutating func setHost(_:)` and friends on `WebURL`, which would put two meanings of `host` and `port` on one type.
+- A setter keeps whatever the parser changed before it failed, because the standard's parser modifies the URL in place. Setting `host` to `example.org:99999` changes the host and leaves the port.
+- `WebURL.Origin` is not `Equatable`. Two opaque origins are never the same origin, even when computed from the same URL, and a value type has no identity to express that; a synthesized `==` would call them equal. The Security component (P5) has to mint identities for opaque origins before comparing.
+- A `file:` URL has an opaque origin. The standard leaves this to the implementation and says to return an opaque origin when in doubt.
+- A `blob:` URL takes its origin from the URL in its path. There is no blob URL store in this package, so the blob URL entry step of the standard is skipped; whoever owns the store (File API) will need to pass the entry in.
 - Lint limits shape the parser's layout: the state machine is one `URLParser` struct with its states in extensions, one file per group of states, and the state dispatch is split across three functions because SwiftLint counts every `case` toward a function's complexity limit of 10. Rejected: disabling the rule inline, which would weaken a shared check.
 - The JavaScript-facing strings live in a separate view, `WebURL.Attributes`, not on `WebURL` itself. The interface's `host` (host plus port) and `port` (a string) would otherwise collide with the record's `host` and `port`. Bindings read `url.attributes`; engine code reads the record.
 - `WebURL`'s components are read-only outside the package. Public setters on the record would let a caller build a URL the parser could never produce; changes go through the standard's setter algorithms instead.

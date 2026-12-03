@@ -25,6 +25,7 @@ No upstream suite. View models and models are tested with Swift Testing against 
 
 Newest first.
 
+- Back and forward are two plain buttons in a `ToolbarItemGroup(placement: .navigation)`, and the address bar has a maximum width. Checked in the running macOS app: a `ControlGroup` in a single `.navigation` item was placed after the address bar, and an address bar with no maximum width pushed every toolbar item into the overflow menu.
 - `BrowserWindow` makes its tab's view model in `onAppear`, not in `init` or as a `@State` default. SwiftUI may build the view's value many times, and each view model makes an engine page. Rejected: `@State private var tab = BrowserTabViewModel(...)`.
 - `BrowserWindow` wraps its tab in a `NavigationStack` so the toolbar and title also work on iOS, where a toolbar needs one. On macOS it changes nothing visible.
 - Controls live in the window toolbar (`.navigation`, `.principal`, `.primaryAction` placements) rather than a hand-built bar above the page, so each platform lays them out its own way.

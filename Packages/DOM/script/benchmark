@@ -1,0 +1,7 @@
+#!/bin/sh
+# Compare the candidate storage designs for the node tree. Not part of the test
+# run. Pass a node count to change the tree size: script/benchmark 100000
+set -e
+cd "$(dirname "$0")/.."
+
+swift run --configuration release DOMBenchmark "$@"

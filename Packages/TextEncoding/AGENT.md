@@ -44,6 +44,7 @@ What is used from `encoding/` so far:
 | `api-replacement-encodings.any.js` | loop ported, data from `resources/encodings.js` |
 | `legacy-mb-schinese/gb18030/gb18030-decoder.any.js` | explicit cases ported to `Tests/Fixtures/WPTData/`; the ranges loop ported, data from `resources/ranges.js` |
 | `legacy-mb-schinese/gbk/gbk-decoder.any.js` | loop ported, its two tables ported to `Tests/Fixtures/WPTData/` |
+| `legacy-mb-tchinese/big5/big5-decode*.html` (7 files) | the `big5_chars*.html` and `big5_errors.html` resources decoded from `Suites/wpt`; expectations of the errors test ported to `Tests/Fixtures/WPTData/` |
 | `replacement-encodings.any.js` | loop ported, calling the "decode" hook where upstream uses `XMLHttpRequest` |
 | `single-byte-decoder.any.js` | loop ported, labels and indexes from `resources/encodings.js` and `resources/single-byte-decoder.js`; the `XMLHttpRequest` half calls the "decode" hook |
 | `textdecoder-byte-order-marks.any.js` | ported |
@@ -66,6 +67,8 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **The legacy multi-byte character tests expect each span to decode to its `data-cp`.** Upstream compares a span's text with the output of a JavaScript reference decoder run on `data-bytes`. Porting those decoders would test this package's decoders against a second copy of the same algorithm; `data-cp` is the code point the bytes were encoded from, so it is an independent oracle. Where the standard's encoder maps a code point to bytes that decode to a different one (U+00A5 to 0x5C in the Japanese encodings, for example), the folder's manifest lists it under `encoderMappings`. Test names are `U+<data-cp> <data-bytes>`, shorter than upstream's.
+- **Legacy multi-byte resources are decoded as whole files** with the "decode" hook, using the label in the file's `<meta charset>`, and the spans are cut out of the decoded text. That is what the browser does upstream, and it exercises sequences next to ASCII markup. Rejected: decoding each span's `data-bytes` alone, which never puts a `<` after a lead byte.
 - **Multi-byte index tables are generated in parts of 3850 code points, one array per file**, joined when the index is first used. A single array literal for index gb18030 is about 2400 lines, far over SwiftLint's file length limit, and the lint config is shared. Rejected: disabling `file_length` in generated files or excluding `Generated/` from the package's `script/lint` (both weaken a check), and packing the table into a string literal (compact, but unreadable in review and a trick).
 - **Multi-byte indexes are `[UInt32]`, all of them.** Only index Big5 has code points above U+FFFF, but one `CodePointIndex` type for five indexes is simpler than two, and the cost is about 175 KB of static data.
 - **Ported tests that also need upstream data live in `Tests/Fixtures/WPTData/`**, not `Tests/Fixtures/WPT/`. Every JSON file under `WPT/` is run as-is by `WPTPortedTests`; a file under `WPTData/` is read by the one Swift test that combines it with data from `Suites/wpt`, so each upstream file still has exactly one ratchet check.

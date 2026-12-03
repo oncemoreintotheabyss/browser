@@ -50,7 +50,9 @@ jobs:
       - run: brew bundle --file=Brewfile
       - env:
           PACKAGE: ${{ matrix.package }}
-        run: script/cibuild "$PACKAGE"
+        run: |
+          script/each-package bootstrap "$PACKAGE"
+          script/cibuild "$PACKAGE"
 
   # What belongs to the repo rather than to one package: its Ruby (Brewfile,
   # Gemfile, scripts) and every Markdown file.

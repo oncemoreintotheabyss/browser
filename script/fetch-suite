@@ -1,0 +1,64 @@
+#!/bin/sh
+# Fetch an upstream conformance suite at a pinned commit and link it into the
+# current package as Suites/<name>. Call it from a package's script/bootstrap:
+#
+#   ../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests <commit>
+#
+# For a very large suite, name the folders you need and only those are fetched:
+#
+#   ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt <commit> url encoding
+#
+# Suites live in a cache shared by every clone and worktree on the machine, so
+# each one is downloaded once. Suites/ is gitignored; never commit a suite.
+set -e
+
+if [ "$#" -lt 3 ]; then
+  echo "usage: script/fetch-suite <name> <git-url> <commit> [folder...]" >&2
+  exit 1
+fi
+
+name="$1"
+url="$2"
+commit="$3"
+shift 3
+
+package="$(pwd)"
+cache="${BROWSER_SUITE_CACHE:-$HOME/Library/Caches/oncemoreintotheabyss/browser/suites}"
+suite="$cache/$name/$commit"
+lock="$cache/$name/$commit.lock"
+
+mkdir -p "$cache/$name"
+
+# One fetch at a time per suite: many worktrees may bootstrap at once.
+until mkdir "$lock" 2>/dev/null; do
+  sleep 1
+done
+trap 'rmdir "$lock"' EXIT
+
+mkdir -p "$suite"
+cd "$suite"
+
+if [ ! -d .git ]; then
+  git init --quiet
+  git remote add origin "$url"
+fi
+
+if [ "$#" -gt 0 ]; then
+  if [ "$(git config --get core.sparseCheckout)" = "true" ]; then
+    git sparse-checkout add "$@"
+  else
+    git sparse-checkout set "$@"
+  fi
+fi
+
+# Blobs are fetched on demand at checkout, so a sparse suite only downloads
+# the folders that were asked for.
+if ! git cat-file -e "$commit^{commit}" 2>/dev/null; then
+  git fetch --quiet --depth 1 --filter=blob:none origin "$commit"
+fi
+
+git checkout --quiet "$commit"
+
+mkdir -p "$package/Suites"
+ln -sfn "$suite" "$package/Suites/$name"
+echo "Suites/$name -> $suite"

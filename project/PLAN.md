@@ -277,7 +277,26 @@ Others in the same spirit, to keep or strike:
 
 - Separate macOS and iOS/iPadOS builds are fine where needed; shared code is the default.
 - A system library present on macOS but not iOS gets bundled for iOS behind the same Swift wrapper, so callers do not care.
-- To verify per component before leaning on it: what each OS ships and exposes publicly (ICU, SQLite, compression codecs, font formats, image formats).
+- To verify per component before leaning on it: what each OS ships and exposes publicly (compression codecs, font formats, image formats).
+
+### System C libraries
+
+Checked against the macOS 27.2 and iOS 27.2 SDKs in Xcode 27.2. "Importable" means the SDK ships a Swift-importable module, so it is public API on that platform. A library that is present but not importable has no public headers there: treat it as unavailable.
+
+| Library | Swift module | macOS | iOS/iPadOS |
+| --- | --- | --- | --- |
+| libxml2 | `libxml2` | importable | importable |
+| SQLite | `SQLite3` | importable | importable |
+| zlib | `zlib` | importable | importable |
+| ICU | `ICU` | importable | importable |
+| Compression (zlib, LZ4, LZMA, LZFSE, Brotli) | `Compression` | importable | importable |
+| Apple Archive | `AppleArchive` | importable | importable |
+| libxslt | `libxslt` | importable | present, not importable |
+| libcurl | none | present, headers only | absent |
+| libffi | none | present | absent |
+| expat, bzip2, liblzma, libarchive, iconv | none | present, not importable | present, not importable |
+
+Use these only where they are not the thing being built. An XML parser for feeds may sit on libxml2; the HTML parser may not.
 
 ## Risks and open questions
 

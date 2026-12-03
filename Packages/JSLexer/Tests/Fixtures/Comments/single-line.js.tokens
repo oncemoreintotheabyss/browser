@@ -1,0 +1,7 @@
+1:0 punctuator ;
+2:0 newline punctuator ;
+3:0 newline punctuator ;
+4:0 newline punctuator ;
+5:0 newline punctuator ;
+6:0 newline punctuator ;
+7:0 newline endOfFile

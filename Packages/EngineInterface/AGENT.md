@@ -4,12 +4,37 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-TODO: one paragraph on what this package does and what it does not do.
+The seam between the app and any browser engine: the protocols an engine conforms to and the app talks to.
+It holds no engine, no UI, and no engine-specific type; it never imports WebKit.
+It grows only when the app needs something from an engine that it cannot get today.
 
 ## Contract
 
-TODO: the types this package exposes to other packages, and the ones it consumes.
+Exposed:
+
+- `Engine`: a `Sendable` value with a `name` and `makePage()`. The app holds several and picks one per tab.
+- `Page`: a `@MainActor`, observable object made by an engine. State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`. Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`. Content: `contentView`.
+
+Consumed: nothing from this repo. Foundation (`URL`), Observation, and SwiftUI (`AnyView`) only.
+
+Who builds against it: engine adapters (`WebKitEngine`, later `SwiftEngine`) conform; the UI package and the app consume.
+A change here that breaks a dependent updates that dependent in the same PR.
+
+Deliberately left out until the app needs them: navigation failure reporting, favicon, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, engine configuration (user agent, private browsing), and a stable engine identifier for persistence.
 
 ## Conformance
 
-TODO: which upstream test suite defines "done" here, and how to run it.
+No upstream suite. The tests conform a minimal engine to the protocols and use it only through `any Engine` and `any Page`, which is how the app uses every engine.
+
+## Decisions
+
+Newest first.
+
+- `Page` state is read-only properties on an `Observable` class-bound protocol, not an `AsyncSequence` of events or a separate state struct. Rejected: event streams (every consumer would rebuild the same state from them) and a value snapshot (loses fine-grained SwiftUI invalidation). Observation gives SwiftUI per-property tracking for free and works through `any Page`.
+- `contentView` is `AnyView`, not an associated type. The app holds pages from different engines in one collection, so it works with `any Page`; an associated view type would have to be erased at every use site anyway. Rejected: `associatedtype Content: View`.
+- `Engine` and `Page` are two protocols: the engine is a cheap `Sendable` descriptor and factory, the page is the stateful object. Rejected: one protocol where the engine is the page (no natural thing to list in an engine picker, and choosing an engine would mean making a page).
+- `Page` is `@MainActor` as a whole; `Engine` is not, only `makePage()` is. Page state drives UI. An engine descriptor is plain data that can be listed or stored from anywhere.
+- Navigation commands are synchronous and return nothing; outcomes show up as state changes. Rejected: `async throws` commands, because nothing in the app needs the result yet. Failure reporting is left out, not designed away.
+- `goBack()` and `goForward()` do nothing when there is nowhere to go, rather than trapping or throwing, so a stale button press is harmless.
+- `load(_:)` takes a `URL`. Turning typed text into a URL is the UI's job, not the engine's, so every engine gets the same address bar behavior.
+- Named `Page`, not `Tab` or `EnginePage`: a tab is an app concept that may later swap its page for one from another engine.

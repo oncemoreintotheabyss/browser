@@ -31,7 +31,5 @@
 128..<133 string("bad")
 133..<134 whitespace
 134..<142 string("end ")
-142..<143 delimiter("e")
-143..<144 delimiter("o")
-144..<145 delimiter("f")
+142..<145 identifier("eof")
 145..<146 whitespace

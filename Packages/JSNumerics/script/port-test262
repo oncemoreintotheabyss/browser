@@ -1,0 +1,33 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Regenerate the fixtures under Tests/Fixtures/test262 that are ported
+# mechanically from test262. Run script/bootstrap first: it fetches
+# Suites/test262 at the pinned commit. The fixtures are committed, so run this
+# only after changing the pinned commit or the porting code in
+# script/port_test262/.
+#
+# test262 files are read as text and never executed. Numbers are written as
+# JavaScript source text ("-0", "NaN", "1e+21") so that reading a fixture does
+# not depend on the code under test.
+
+require_relative 'port_test262/byte_conversion_values'
+require_relative 'port_test262/fixture'
+
+package_root = File.expand_path('..', __dir__)
+suite_root = File.realpath(File.join(package_root, 'Suites', 'test262'))
+fixture_root = File.join(package_root, 'Tests', 'Fixtures', 'test262')
+
+sources = [
+  ByteConversionValues.new(suite_root:)
+]
+
+sources.each do |source|
+  fixture = Fixture.new(
+    cases: source.cases,
+    commit: File.basename(suite_root),
+    description: source.description,
+    name: source.fixture_name
+  )
+  fixture.write(folder: fixture_root)
+end

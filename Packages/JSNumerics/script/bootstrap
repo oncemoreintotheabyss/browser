@@ -1,0 +1,22 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+#
+# The tests run from Tests/Fixtures alone. test262 is fetched so that
+# script/port-test262 can regenerate the fixtures ported from it, and so the
+# upstream files are there to read when porting more by hand.
+set -e
+cd "$(dirname "$0")/.."
+
+../../script/fetch-suite test262 https://github.com/tc39/test262 44cb9212bee64bec2775f53af2c988662818eb66 \
+  harness \
+  test/built-ins/Number \
+  test/built-ins/String/fromCharCode \
+  test/built-ins/parseFloat \
+  test/built-ins/parseInt \
+  test/language/expressions/bitwise-not \
+  test/language/expressions/left-shift \
+  test/language/expressions/unary-plus \
+  test/language/expressions/unsigned-right-shift \
+  test/language/literals/numeric \
+  test/language/types/number

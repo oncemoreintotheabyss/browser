@@ -10,7 +10,7 @@ struct AddressBar: View {
       .textFieldStyle(.roundedBorder)
       .autocorrectionDisabled()
       .focused($isFocused)
-      .frame(minWidth: 200, idealWidth: 600)
+      .frame(minWidth: 200, idealWidth: 480, maxWidth: 720)
       .onSubmit(submit)
       .onChange(of: isFocused) {
         if !isFocused {

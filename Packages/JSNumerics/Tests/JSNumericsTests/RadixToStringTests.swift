@@ -100,6 +100,23 @@ import Testing
     }
   }
 
+  /// Integers below 2^53 take a shortcut in `numberToString`. The digit
+  /// generation it bypasses must agree with it.
+  @Test func generatedDigitsOfIntegersAgreeWithSwiftInEveryRadix() {
+    var generator = SplitMix64(seed: 75)
+    for _ in 0..<300 {
+      let shift = UInt64.random(in: 11..<64, using: &generator)
+      let integer = generator.next() >> shift
+      guard integer != 0 else { continue }
+      for radix: UInt32 in 2...36 {
+        let shortest = shortestDigits(of: Double(integer), radix: radix)
+        let characters = shortest.digits.map { digitCharacter($0) }
+        let text = positionalNotation(digits: characters, pointPosition: shortest.pointPosition)
+        #expect(text == String(integer, radix: Int(radix)), "\(integer) in radix \(radix)")
+      }
+    }
+  }
+
   /// Integers beyond 2^53 are written with their shortest digits and padded
   /// with zeros, so they are not always the exact integer, but `parseInt`,
   /// which is exact, must read them back as the same Number.

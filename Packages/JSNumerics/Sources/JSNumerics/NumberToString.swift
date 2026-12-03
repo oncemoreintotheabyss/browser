@@ -21,6 +21,12 @@ public func numberToString(_ number: Double, radix: Int = 10) -> String {
   if number < 0 { return "-" + numberToString(-number, radix: radix) }
   if number.isInfinite { return "Infinity" }
 
+  // An integer below 2^53 is its own shortest digits in every radix: anything
+  // shorter denotes a different integer, which is a different Number.
+  if radix != 10, number < 9_007_199_254_740_992, let integer = UInt64(exactly: number) {
+    return String(integer, radix: radix)
+  }
+
   let shortest =
     radix == 10
     ? shortestDecimalDigits(of: number) : shortestDigits(of: number, radix: UInt32(radix))

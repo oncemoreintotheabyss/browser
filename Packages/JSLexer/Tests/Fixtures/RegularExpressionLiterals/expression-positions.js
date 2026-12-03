@@ -12,3 +12,5 @@ a => /b/;
 ; /a/
 if (a) /b/;
 while (a) /b/.test(c);
+function a(b = {}) {} /c/;
+class A { b() {} } /c/;

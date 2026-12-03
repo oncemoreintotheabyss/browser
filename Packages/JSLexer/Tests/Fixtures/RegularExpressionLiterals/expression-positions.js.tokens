@@ -68,4 +68,27 @@
 14:19 identifierName c
 14:20 punctuator )
 14:21 punctuator ;
-15:0 newline endOfFile
+15:0 newline identifierName function keyword
+15:9 identifierName a
+15:10 punctuator (
+15:11 identifierName b
+15:13 punctuator =
+15:15 punctuator {
+15:16 punctuator }
+15:17 punctuator )
+15:19 punctuator {
+15:20 punctuator }
+15:22 regularExpressionLiteral /c/
+15:25 punctuator ;
+16:0 newline identifierName class keyword
+16:6 identifierName A
+16:8 punctuator {
+16:10 identifierName b
+16:11 punctuator (
+16:12 punctuator )
+16:14 punctuator {
+16:15 punctuator }
+16:17 punctuator }
+16:19 regularExpressionLiteral /c/
+16:22 punctuator ;
+17:0 newline endOfFile

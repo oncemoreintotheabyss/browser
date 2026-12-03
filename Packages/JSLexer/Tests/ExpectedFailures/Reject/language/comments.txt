@@ -1,0 +1,2 @@
+multi-line-html-close-extra.js
+single-line-html-close-without-lt.js

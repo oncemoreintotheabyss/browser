@@ -13,5 +13,7 @@ a?.new / 2 / 3;
 /a/ / /b/;
 x = {} / 2 / 3;
 f() / 2 / 3;
+x = function () { return {} } / 2 / 3;
+(class { a() {} } / 2 / 3);
 x = y
 /z/g

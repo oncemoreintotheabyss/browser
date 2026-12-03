@@ -105,9 +105,39 @@
 15:11 punctuator ;
 16:0 newline identifierName x
 16:2 punctuator =
-16:4 identifierName y
-17:0 newline punctuator /
-17:1 identifierName z
-17:2 punctuator /
-17:3 identifierName g
-18:0 newline endOfFile
+16:4 identifierName function keyword
+16:13 punctuator (
+16:14 punctuator )
+16:16 punctuator {
+16:18 identifierName return keyword
+16:25 punctuator {
+16:26 punctuator }
+16:28 punctuator }
+16:30 punctuator /
+16:32 numericLiteral decimal number 2.0
+16:34 punctuator /
+16:36 numericLiteral decimal number 3.0
+16:37 punctuator ;
+17:0 newline punctuator (
+17:1 identifierName class keyword
+17:7 punctuator {
+17:9 identifierName a
+17:10 punctuator (
+17:11 punctuator )
+17:13 punctuator {
+17:14 punctuator }
+17:16 punctuator }
+17:18 punctuator /
+17:20 numericLiteral decimal number 2.0
+17:22 punctuator /
+17:24 numericLiteral decimal number 3.0
+17:25 punctuator )
+17:26 punctuator ;
+18:0 newline identifierName x
+18:2 punctuator =
+18:4 identifierName y
+19:0 newline punctuator /
+19:1 identifierName z
+19:2 punctuator /
+19:3 identifierName g
+20:0 newline endOfFile

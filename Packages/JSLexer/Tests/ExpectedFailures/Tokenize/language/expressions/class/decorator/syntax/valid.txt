@@ -1,0 +1,7 @@
+decorator-call-expr-identifier-reference-yield.js
+decorator-call-expr-identifier-reference.js
+decorator-member-expr-decorator-member-expr.js
+decorator-member-expr-identifier-reference-yield.js
+decorator-member-expr-identifier-reference.js
+decorator-parenthesized-expr-identifier-reference-yield.js
+decorator-parenthesized-expr-identifier-reference.js

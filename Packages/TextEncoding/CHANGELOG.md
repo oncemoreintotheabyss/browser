@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the EUC-JP, ISO-2022-JP, and Shift_JIS decoders, with index jis0208 and index jis0212 generated from the standard's index files. Every encoding in the standard now has its decoder.
 - Added the EUC-KR decoder, with index EUC-KR generated from the standard's index file.
 - Added the Big5 decoder, with index Big5 generated from the standard's index file.
 - Added the gb18030 decoder, which GBK shares, with index gb18030 and index gb18030 ranges generated from the standard's index files.

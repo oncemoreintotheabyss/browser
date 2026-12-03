@@ -19,12 +19,12 @@ extension Encoding {
   private func makeLegacyMultiByteDecoder() -> (any ByteDecoder)? {
     switch self {
     case .big5: Big5Decoder()
-    case .eucJP: PendingDecoder()
+    case .eucJP: EUCJPDecoder()
     case .eucKR: EUCKRDecoder()
     case .gb18030: GB18030Decoder()
     case .gbk: GB18030Decoder()
-    case .iso2022JP: PendingDecoder()
-    case .shiftJIS: PendingDecoder()
+    case .iso2022JP: ISO2022JPDecoder()
+    case .shiftJIS: ShiftJISDecoder()
     default: nil
     }
   }

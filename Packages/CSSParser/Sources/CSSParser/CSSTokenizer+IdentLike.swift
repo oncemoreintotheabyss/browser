@@ -59,4 +59,15 @@ extension String {
         byte == lowercaseByte || (byte >= 0x41 && byte <= 0x5A && byte + 0x20 == lowercaseByte)
       }
   }
+
+  /// This string with its ASCII uppercase letters made lowercase. Unlike
+  /// `lowercased()`, it leaves every non-ASCII code point as it is.
+  func asciiLowercased() -> String {
+    var result = String.UnicodeScalarView()
+    for scalar in unicodeScalars {
+      let isUppercase = scalar >= "A" && scalar <= "Z"
+      result.append(isUppercase ? Unicode.Scalar(UInt8(scalar.value) + 0x20) : scalar)
+    }
+    return String(result)
+  }
 }

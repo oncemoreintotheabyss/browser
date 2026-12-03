@@ -20,6 +20,7 @@ Exposed, all `Sendable` plain data:
 
 - `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
 - `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
+- `CSSAnPlusB`: the step and offset of an An+B, matched from component values with `CSSAnPlusB(_:)`.
 
 Consumed: nothing. This package depends on no other package.
 
@@ -41,7 +42,7 @@ The test prints the pass count of each folder as `css-tokenizer-tests/<folder>: 
 
 The parser suite is [css-parsing-tests](https://github.com/CourtBouillon/css-parsing-tests), also pinned in `script/bootstrap`.
 It is one JSON file per parser entry point, alternating inputs and expected results.
-Only `component_value_list.json` and `one_component_value.json` are run: the other files describe rules and declarations as an older draft of the specification shaped them (a rule's block as unparsed component values, declarations with their surrounding whitespace), which the current draft no longer produces.
+`component_value_list.json`, `one_component_value.json`, and `An+B.json` are run: the other files describe rules and declarations as an older draft of the specification shaped them (a rule's block as unparsed component values, declarations with their surrounding whitespace), which the current draft no longer produces.
 The ratchet is `ParsingTestsRatchetTests`; expected failures are case positions, one per line, in `Tests/ExpectedFailures/css-parsing-tests/<file>.txt`, and it tightens the same way.
 The twelve expected failures in `component_value_list` are all places where the suite follows the older draft: unicode-range tokens produced everywhere, the `~=`-style match tokens, and every non-ASCII code point allowed in a name.
 
@@ -57,6 +58,8 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **An+B lives here, with `step` and `offset` for the specification's A and B.** The notation is defined by CSS Syntax, section 6, in terms of tokens, and css-parsing-tests has a file for it, so it belongs next to the tokenizer rather than in Selectors. `CSSAnPlusB(_:)` matches a whole list of component values; a caller with `2n+1 of .item` passes the part before the `of`. Rejected: single-letter property names, which the lint rules and the style guide both refuse.
 
 - **Parser fixtures show component values by their source text.** A `.parsed` file has one line per rule or declaration, and each prelude or value item is written as what it is and the text it covers. That shows where the parser drew every line; the tokens inside are the tokenizer fixtures' business. Rejected: dumping every token of every value, which buries the structure.
 - **The value of a `unicode-range` declaration is tokenized again from the value's own text.** The specification re-tokenizes the text of everything "consume a list of component values" returned, which still includes the `!important`, so read literally the `!important` would end up back in the value. We re-tokenize only the value, after the important flag is taken out.

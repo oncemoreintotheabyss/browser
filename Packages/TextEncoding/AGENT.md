@@ -42,6 +42,8 @@ What is used from `encoding/` so far:
 | `api-basics.any.js` | ported: the decode cases |
 | `api-invalid-label.any.js` | loop ported, data from `resources/encodings.js` |
 | `api-replacement-encodings.any.js` | loop ported, data from `resources/encodings.js` |
+| `legacy-mb-schinese/gb18030/gb18030-decoder.any.js` | explicit cases ported to `Tests/Fixtures/WPTData/`; the ranges loop ported, data from `resources/ranges.js` |
+| `legacy-mb-schinese/gbk/gbk-decoder.any.js` | loop ported, its two tables ported to `Tests/Fixtures/WPTData/` |
 | `replacement-encodings.any.js` | loop ported, calling the "decode" hook where upstream uses `XMLHttpRequest` |
 | `single-byte-decoder.any.js` | loop ported, labels and indexes from `resources/encodings.js` and `resources/single-byte-decoder.js`; the `XMLHttpRequest` half calls the "decode" hook |
 | `textdecoder-byte-order-marks.any.js` | ported |
@@ -64,6 +66,9 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Multi-byte index tables are generated in parts of 3850 code points, one array per file**, joined when the index is first used. A single array literal for index gb18030 is about 2400 lines, far over SwiftLint's file length limit, and the lint config is shared. Rejected: disabling `file_length` in generated files or excluding `Generated/` from the package's `script/lint` (both weaken a check), and packing the table into a string literal (compact, but unreadable in review and a trick).
+- **Multi-byte indexes are `[UInt32]`, all of them.** Only index Big5 has code points above U+FFFF, but one `CodePointIndex` type for five indexes is simpler than two, and the cost is about 175 KB of static data.
+- **Ported tests that also need upstream data live in `Tests/Fixtures/WPTData/`**, not `Tests/Fixtures/WPT/`. Every JSON file under `WPT/` is run as-is by `WPTPortedTests`; a file under `WPTData/` is read by the one Swift test that combines it with data from `Suites/wpt`, so each upstream file still has exactly one ratchet check.
 - **The decoder factory is split by the standard's families, with a table for the single-byte indexes.** One `switch` over all 40 encodings is the obvious code but exceeds SwiftLint's cyclomatic complexity limit, and the lint config is shared. `SingleByteIndex.indexes` is a one-entry-per-line table, and `Encoding.makeDecoder()` asks it first, then the legacy multi-byte family, then the rest. Rejected: disabling the rule inline, and turning the function into a computed property (the rule only looks at functions), both of which dodge the check instead of meeting it.
 - **Index tables are `[UInt16]` literals with 0xFFFF for "no code point".** U+FFFF is a noncharacter no index maps to. Rejected: `[UInt16?]` (twice the memory, and the big multi-byte tables will want the same representation), and U+FFFD as the marker (fatal mode has to tell an unmapped pointer from a mapped U+FFFD, which gb18030 has).
 - **Index files are committed in `Tests/Fixtures/Spec/`**, unmodified, as both generator input and test oracle; web-platform-tests does not ship them. The single-byte tests compare every byte of every encoding against them.

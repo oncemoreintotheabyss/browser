@@ -1,0 +1,3 @@
+# Lints the repo's Ruby: Brewfile, Gemfile, and the Ruby scripts in script/.
+AllCops:
+  NewCops: enable

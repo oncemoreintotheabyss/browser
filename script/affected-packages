@@ -11,46 +11,46 @@
 # lint config) affects every package. Markdown outside packages affects none.
 # With no base commit, every package is affected.
 
-require "json"
-require "open3"
+require 'json'
+require 'open3'
 
 NO_COMMIT = /\A0+\z/
 
 def run(*command, directory:)
   output, status = Open3.capture2(*command, chdir: directory)
-  abort "failed: #{command.join(" ")}" unless status.success?
+  abort "failed: #{command.join(' ')}" unless status.success?
 
   output
 end
 
 def local_dependencies(package_directory)
-  manifest = JSON.parse(run("swift", "package", "dump-package", directory: package_directory), symbolize_names: true)
+  manifest = JSON.parse(run('swift', 'package', 'dump-package', directory: package_directory), symbolize_names: true)
   local = manifest.fetch(:dependencies).flat_map { it.fetch(:fileSystem, []) }
 
   local.map { File.basename(it.fetch(:path)) }
 end
 
-root = File.expand_path("..", __dir__)
+root = File.expand_path('..', __dir__)
 base = ARGV.first
-packages = Dir.glob("Packages/*/Package.swift", base: root).map { it.split("/")[1] }.sort
+packages = Dir.glob('Packages/*/Package.swift', base: root).map { it.split('/')[1] }.sort
 
 if base.nil? || base.empty? || base.match?(NO_COMMIT)
   puts JSON.generate(packages)
   exit
 end
 
-changed = run("git", "diff", "--name-only", "#{base}...HEAD", directory: root).lines(chomp: true)
-shared = changed.reject { it.start_with?("Packages/") || it.end_with?(".md") }
+changed = run('git', 'diff', '--name-only', "#{base}...HEAD", directory: root).lines(chomp: true)
+shared = changed.reject { it.start_with?('Packages/') || it.end_with?('.md') }
 
 if shared.any?
   puts JSON.generate(packages)
   exit
 end
 
-affected = changed.filter_map { it.split("/")[1] if it.start_with?("Packages/") }.uniq & packages
+affected = changed.filter_map { it.split('/')[1] if it.start_with?('Packages/') }.uniq & packages
 
 if affected.any?
-  dependencies = packages.to_h { [it, local_dependencies(File.join(root, "Packages", it))] }
+  dependencies = packages.to_h { [it, local_dependencies(File.join(root, 'Packages', it))] }
 
   loop do
     dependents = packages.select { !affected.include?(it) && dependencies.fetch(it).intersect?(affected) }

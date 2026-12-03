@@ -1,1 +1,3 @@
-brew "swiftlint"
+# frozen_string_literal: true
+
+brew 'swiftlint'

@@ -4,3 +4,4 @@ set -e
 cd "$(dirname "$0")/.."
 
 brew bundle --file=Brewfile
+bundle install

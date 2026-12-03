@@ -23,6 +23,7 @@ The app talks to engines through one interface, so engines can be swapped per ta
 - macOS 27+
 - iOS/iPadOS 27+
 - Xcode 27.2+ (Swift 6.4)
+- Ruby (version in `.ruby-version`) and Homebrew, for the repo's tooling only
 - No Linux, no Windows, no Android
 
 ## Layout

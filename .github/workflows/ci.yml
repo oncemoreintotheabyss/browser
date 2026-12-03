@@ -47,23 +47,36 @@ jobs:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
     steps:
       - uses: actions/checkout@v7
-      - run: script/bootstrap
+      - run: brew bundle --file=Brewfile
       - env:
           PACKAGE: ${{ matrix.package }}
         run: script/cibuild "$PACKAGE"
+
+  # The repo's own Ruby: Brewfile, Gemfile, and the Ruby scripts in script/.
+  ruby:
+    name: Ruby lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1.347.0
+        with:
+          bundler-cache: true
+      - run: bundle exec rubocop
 
   # The one check that branch rules require. Package job names vary per change;
   # this one is always present.
   ci:
     name: CI
-    needs: [changes, package]
+    needs: [changes, package, ruby]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - env:
           CHANGES: ${{ needs.changes.result }}
           PACKAGE: ${{ needs.package.result }}
+          RUBY: ${{ needs.ruby.result }}
         run: |
-          echo "changes: $CHANGES, package: $PACKAGE"
+          echo "changes: $CHANGES, package: $PACKAGE, ruby: $RUBY"
           [ "$CHANGES" = "success" ]
+          [ "$RUBY" = "success" ]
           [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

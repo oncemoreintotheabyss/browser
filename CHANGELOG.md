@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The project plan now lives in the repo at `project/PLAN.md`.
 - Markdown linting with `mdl`, in `script/lint-repo` (run by `script/lint`) and CI.
 - Changelog entries are ordered newest first.
 - Renamed `script/new-package` to `script/generate`.

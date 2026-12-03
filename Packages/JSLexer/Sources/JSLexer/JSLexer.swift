@@ -1,0 +1,81 @@
+/// Turns ECMAScript source text into tokens, one at a time, under the goal symbol the caller names.
+///
+/// The parser drives it:
+///
+///     var lexer = JSLexer(source: "a = b / c", sourceType: .script)
+///     let token = try lexer.nextToken(goal: .inputElementRegExp)
+///
+/// A lexer is a value. To look ahead, or to scan the same text again under another goal, copy it and
+/// throw the copy away; copying does not copy the source text.
+public struct JSLexer: Sendable {
+  /// The source text as UTF-8. Always well formed, because it comes from a `String`.
+  let source: [UInt8]
+
+  /// Whether the source is a Script or a Module.
+  public let sourceType: JSSourceType
+
+  /// UTF-8 offset of the next code point to scan.
+  var offset = 0
+
+  /// Line number of `offset`, starting at 1.
+  var line = 1
+
+  /// UTF-8 offset of the first code point of the current line.
+  var lineStartOffset = 0
+
+  /// Whether any token has been returned yet. An HTML close comment may start the source.
+  var hasScannedToken = false
+
+  public init(source: String, sourceType: JSSourceType) {
+    self.source = Array(source.utf8)
+    self.sourceType = sourceType
+  }
+
+  /// The position of the next code point the lexer will look at.
+  public var position: JSSourcePosition {
+    JSSourcePosition(utf8Offset: offset, line: line, utf8Column: offset - lineStartOffset)
+  }
+
+  /// Skips white space, line terminators, and comments, then scans one token under `goal`.
+  ///
+  /// At the end of the source it returns an `endOfFile` token, and keeps returning it.
+  /// When it throws, the lexer is left where it was before the call.
+  public mutating func nextToken(goal: JSLexicalGoal) throws(JSLexicalError) -> JSToken {
+    let saved = (offset: offset, line: line, lineStartOffset: lineStartOffset)
+    do {
+      let isPrecededByLineTerminator = try skipTrivia()
+      let start = position
+      let kind = try scanTokenKind(goal: goal)
+      hasScannedToken = true
+      return JSToken(
+        kind: kind,
+        start: start,
+        endOffset: offset,
+        isPrecededByLineTerminator: isPrecededByLineTerminator
+      )
+    } catch {
+      offset = saved.offset
+      line = saved.line
+      lineStartOffset = saved.lineStartOffset
+      throw error
+    }
+  }
+
+  /// Scans the token that starts at `offset`, which is not white space or a comment.
+  private mutating func scanTokenKind(goal: JSLexicalGoal) throws(JSLexicalError) -> JSTokenKind {
+    guard let byte = peek() else { return .endOfFile }
+    switch byte {
+    case ASCII.slash where goal.allowsRegularExpression:
+      throw error(.unexpectedCharacter)
+    case ASCII.rightBrace where goal.allowsTemplateTail:
+      throw error(.unexpectedCharacter)
+    default:
+      return .punctuator(try scanPunctuator())
+    }
+  }
+
+  /// A lexical error at the current position.
+  func error(_ kind: JSLexicalError.Kind) -> JSLexicalError {
+    JSLexicalError(kind: kind, position: position)
+  }
+}

@@ -1,0 +1,3 @@
+#! hashbang
+--> comment ;
+;

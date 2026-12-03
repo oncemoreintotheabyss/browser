@@ -1,0 +1,37 @@
+1:0 punctuator >>>=
+1:4 punctuator >>>
+1:7 punctuator >>=
+1:10 punctuator >>>=
+1:14 punctuator >
+2:0 newline punctuator <<=
+2:3 punctuator <<
+2:5 punctuator <=
+2:7 punctuator <
+3:0 newline punctuator **=
+3:3 punctuator **
+3:5 punctuator *
+4:0 newline punctuator ===
+4:3 punctuator ==
+4:6 punctuator !==
+4:9 punctuator =
+4:10 punctuator !=
+4:12 punctuator !
+5:0 newline punctuator &&=
+5:3 punctuator &&
+5:5 punctuator &=
+5:7 punctuator &
+6:0 newline punctuator ||=
+6:3 punctuator ||
+6:5 punctuator |=
+6:7 punctuator |
+7:0 newline punctuator ??=
+7:3 punctuator ??
+7:5 punctuator ?.
+7:7 punctuator ?
+8:0 newline punctuator ...
+8:3 punctuator .
+9:0 newline punctuator ++
+9:2 punctuator +
+9:4 punctuator --
+9:6 punctuator -
+10:0 newline endOfFile

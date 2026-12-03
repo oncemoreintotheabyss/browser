@@ -1,0 +1,6 @@
+#!/bin/sh
+# Set up a fresh clone or worktree.
+set -e
+cd "$(dirname "$0")/.."
+
+script/bootstrap

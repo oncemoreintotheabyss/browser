@@ -1,0 +1,58 @@
+# Browser
+
+(Real name: TBD)
+
+A web browser, a rendering engine, and a JavaScript engine, written in Swift and SwiftUI.
+Not just a wrapper around WebKit.
+
+## Why
+
+The web needs more browser and rendering engine diversity.
+
+## Goals
+
+1. A Swift/SwiftUI macOS and iOS/iPadOS app, bootstrapped by wrapping WebKit as its engine.
+2. A rendering engine written in Swift.
+3. A JavaScript engine written in Swift.
+
+The app talks to engines through one interface, so engines can be swapped per tab.
+
+## Requirements
+
+- Apple Silicon
+- macOS 27+
+- iOS/iPadOS 27+
+- Xcode 27.2+ (Swift 6.4)
+- Ruby (version in `.ruby-version`) and Homebrew, for the repo's tooling only
+- No Linux, no Windows, no Android
+
+## Layout
+
+```
+Packages/<Name>/   one Swift package per component, each self-contained
+Templates/         what script/new-package generates from
+script/            repo-wide scripts; each runs the matching script in every package
+```
+
+## Development
+
+```sh
+script/bootstrap          # install tools
+script/test               # test every package
+script/test HTMLParser    # test one package
+script/lint
+script/format
+script/new-package Name   # generate a new package
+```
+
+Each package has the same scripts in its own `script/` folder.
+
+Contributors, human or otherwise: read [AGENT.md](AGENT.md) first.
+
+## Disclaimer
+
+This is an absurdly big project and probably a bad idea. It is being tried anyhow.
+
+## License
+
+Public Domain, [CC0](LICENSE.md).

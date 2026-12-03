@@ -1,0 +1,27 @@
+#!/bin/sh
+# Run a package script in every package, or only in the named packages.
+#
+#   script/each-package test
+#   script/each-package test HTMLParser CSSParser
+set -e
+cd "$(dirname "$0")/.."
+
+name="$1"
+shift
+
+if [ "$#" -eq 0 ]; then
+  for directory in Packages/*/; do
+    [ -d "$directory" ] || continue
+    set -- "$@" "$(basename "$directory")"
+  done
+fi
+
+if [ "$#" -eq 0 ]; then
+  echo "No packages."
+  exit 0
+fi
+
+for package in "$@"; do
+  echo "==> $package: script/$name"
+  (cd "Packages/$package" && "script/$name")
+done

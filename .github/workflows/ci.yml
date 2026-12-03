@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  merge_group:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+
+jobs:
+  # Work out which packages this change affects, so only those are tested.
+  changes:
+    name: Affected packages
+    runs-on: xcode-27
+    outputs:
+      packages: ${{ steps.affected.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: affected
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          packages=$(script/affected-packages "$BASE")
+          echo "$packages"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  package:
+    name: ${{ matrix.package }}
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew bundle --file=Brewfile
+      - env:
+          PACKAGE: ${{ matrix.package }}
+        run: script/cibuild "$PACKAGE"
+
+  # The repo's own Ruby: Brewfile, Gemfile, and the Ruby scripts in script/.
+  ruby:
+    name: Ruby lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1.347.0
+        with:
+          bundler-cache: true
+      - run: bundle exec rubocop
+
+  # The one check that branch rules require. Package job names vary per change;
+  # this one is always present.
+  ci:
+    name: CI
+    needs: [changes, package, ruby]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CHANGES: ${{ needs.changes.result }}
+          PACKAGE: ${{ needs.package.result }}
+          RUBY: ${{ needs.ruby.result }}
+        run: |
+          echo "changes: $CHANGES, package: $PACKAGE, ruby: $RUBY"
+          [ "$CHANGES" = "success" ]
+          [ "$RUBY" = "success" ]
+          [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

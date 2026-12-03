@@ -1,0 +1,50 @@
+# Agent instructions
+
+Rules for anyone working in this repo. Many agents work here at the same time; these rules exist so they do not collide.
+
+Packages may add their own `AGENT.md`. Read it before working in that package. Where it conflicts with this file, the package's file wins inside that package.
+
+## Staying out of each other's way
+
+- One task, one package, one worktree, one branch, one PR.
+- Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
+- Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
+- Shared files (root `script/`, `.github/`, `Templates/`, lint and format config, this file) change in their own PRs, never bundled with package work.
+- Do not add files that every feature must edit. No central registries, no root manifest listing packages.
+- Inside a package, put each spec unit in its own file (one CSS property, one JS builtin, one layout mode). Keep registration tables one entry per line, alphabetized.
+- Never commit a `CLAUDE.md`. Agent instructions are always named `AGENT.md`.
+
+## Contracts
+
+- The types that cross a package boundary are a contract. Other agents are building against them right now.
+- A contract change is its own PR and updates both sides and the fixtures in the same change.
+- Contracts come with hand-written fixtures so downstream packages can be built before upstream ones exist. Build against the fixtures; do not wait.
+
+## How to work
+
+- Small moves. Test first: a small failing test, make it pass, commit.
+- Refactors and behavior changes go in separate commits.
+- One logical change per commit. One-line commit messages.
+- `script/cibuild` must pass in your package before every commit.
+- Update your package's `CHANGELOG.md` with each meaningful change.
+- Small PRs, merged fast. Rebase on `main` often. A long-lived branch is a bug.
+- PRs merge automatically when CI is green. CI is the only reviewer, so do not weaken a check to get a PR through.
+- Conformance pass counts may only go up.
+
+## Code
+
+- Swift only. SwiftUI only: no AppKit, no UIKit. Swift Testing only: no XCTest.
+- Swift 6 language mode, strict concurrency.
+- Targets: macOS 27+ and iOS/iPadOS 27+, Apple Silicon.
+- Use Apple system frameworks for everything that is not the engine itself.
+- A package depends on other packages in this repo by relative path, and only when it truly needs to. Prefer a small protocol over a dependency.
+- No third-party dependencies without an issue discussing it first.
+- Simple is better than clever. Intention-revealing names, no abbreviations.
+- Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content.
+- Conformance suites (html5lib-tests, test262, web-platform-tests) are fetched by `script/bootstrap` at a pinned commit. Never commit them.
+- Plain-text administrative files are Markdown with a `.md` extension.
+- Every file ends with a trailing newline.
+
+## Creating a package
+
+Run `script/new-package Name`. Do not create one by hand.

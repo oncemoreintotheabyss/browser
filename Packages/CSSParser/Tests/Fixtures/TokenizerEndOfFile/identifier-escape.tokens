@@ -1,0 +1,2 @@
+0..<5 identifier("name�")
+error at 5: endOfFileInEscape

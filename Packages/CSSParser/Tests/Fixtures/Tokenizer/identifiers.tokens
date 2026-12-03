@@ -83,3 +83,6 @@
 263..<264 whitespace
 264..<265 delimiter("-")
 265..<266 whitespace
+error at 152: unexpectedCodePointInURL
+error at 173: invalidEscape
+error at 255: invalidEscape

@@ -7,9 +7,14 @@ extension CSSTokenizer {
     let endingCodePoint = input.consume()
     var value = String.UnicodeScalarView()
 
-    while let scalar = input.peek() {
+    while true {
+      guard let scalar = input.peek() else {
+        recordParseError(.endOfFileInString)
+        break
+      }
       if scalar.isNewline {
         // The newline is left for the next token.
+        recordParseError(.newlineInString)
         return .badString
       }
       input.consume()

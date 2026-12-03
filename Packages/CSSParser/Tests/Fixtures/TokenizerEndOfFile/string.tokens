@@ -1,0 +1,2 @@
+0..<13 string("never closed")
+error at 13: endOfFileInString

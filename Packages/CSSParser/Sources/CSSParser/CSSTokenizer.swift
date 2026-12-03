@@ -7,9 +7,17 @@
 public struct CSSTokenizer: Sendable {
   var input: CSSInputStream
 
+  /// The parse errors met so far, in the order they were met.
+  public private(set) var parseErrors: [CSSParseError] = []
+
   /// Creates a tokenizer at the start of `text`.
   public init(_ text: String) {
     input = CSSInputStream(text)
+  }
+
+  /// Records a parse error at the next input code point.
+  mutating func recordParseError(_ kind: CSSParseError.Kind) {
+    parseErrors.append(CSSParseError(kind: kind, offset: input.offset))
   }
 
   /// "Consume a token" (section 4.3.1).

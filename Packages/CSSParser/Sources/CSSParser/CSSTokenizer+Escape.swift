@@ -9,7 +9,10 @@ extension CSSTokenizer {
   /// The `\` has been consumed already, and the next input code point has
   /// been checked to make a valid escape with it.
   mutating func consumeEscapedCodePoint() -> Unicode.Scalar {
-    guard let scalar = input.consume() else { return "\u{FFFD}" }
+    guard let scalar = input.consume() else {
+      recordParseError(.endOfFileInEscape)
+      return "\u{FFFD}"
+    }
     guard var number = scalar.hexDigitValue else { return scalar }
 
     var digitCount = 1

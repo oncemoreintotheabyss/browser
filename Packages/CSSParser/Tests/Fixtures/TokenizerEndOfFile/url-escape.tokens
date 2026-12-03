@@ -1,0 +1,3 @@
+0..<17 url("never-closed�")
+error at 17: endOfFileInEscape
+error at 17: endOfFileInURL

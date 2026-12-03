@@ -46,6 +46,16 @@ It compares storage designs on a page-shaped tree: building it by appending in d
 
 Newest first. What was chosen, what was rejected, and why.
 
+### Mutation algorithms do the tree surgery and nothing else, for now
+
+The standard's insert, remove, and adopt algorithms also update live ranges and node iterators, queue mutation records, assign slots, enqueue custom element reactions, and run hooks other standards define (insertion steps, removing steps, adopting steps, children changed steps, post-connection steps). None of those exist yet, so the algorithms here are the validity checks plus the changes to the tree. "Host-including inclusive ancestor" is plain inclusive ancestor, because there are no shadow roots or template contents yet.
+
+Expected next: when the Document package needs to react to tree changes (a `<script>` being connected, a `<style>` changing), `DOMTree` should record what changed (a small log of inserted and removed nodes that the owner drains), not call back into other packages. A callback would make `DOMTree` hold a closure, which would cost it `Sendable` and value semantics.
+
+### Removed nodes are not freed
+
+`removeChild` and `remove` unlink a node and leave it, with its subtree, in storage, where it can be inserted again. Nothing reclaims a node that is never inserted again until the whole `DOMTree` is dropped. See "How the JavaScript engine is expected to hold nodes" for the sweep that will.
+
 ### Processing instructions have no attribute map yet
 
 The standard recently gave `ProcessingInstruction` an attribute map parsed from its data (pseudo-attributes such as `href` in `<?xml-stylesheet?>`). Not implemented: nothing in the engine reads it yet, and it can be computed from the data when something does. Processing instruction targets live in a dictionary keyed by node rather than a storage column, because the nodes are rare.

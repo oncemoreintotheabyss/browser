@@ -4,6 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `adopt(_:into:)`, which moves a node and its descendants to another document.
+- Added `removeChild(_:from:)` and `remove(_:)`.
+- Added `insert(_:into:before:)` and `append(_:to:)` with the standard's pre-insert validity checks, including document fragments and adoption across documents.
+- Added reading the tree: `parent(of:)`, `firstChild(of:)`, `lastChild(of:)`, `previousSibling(of:)`, `nextSibling(of:)`, `children(of:)`, `hasChildren(_:)`.
 - Added element attributes: `Attribute`, and getting, setting, and removing by qualified name or by namespace and local name.
 - Added `DOMTree`, `NodeID`, and `NodeKind`, with creation of documents, doctypes, document fragments, elements, text, comments, CDATA sections, and processing instructions, including the standard's name validation and namespace checks.
 - Chose the storage design for the node tree, an arena of rows with 32-bit links, and recorded it with benchmark numbers in `AGENT.md`.

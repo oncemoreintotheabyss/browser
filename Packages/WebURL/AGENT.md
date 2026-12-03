@@ -59,6 +59,9 @@ What is behind the categories:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- Expected failures are plain text, one case name per line, in `Tests/WebURLTests/ExpectedFailures/<upstream file>.txt`. A case is named by its input (and base), with everything outside printable ASCII escaped, so a name survives upstream reordering. Rejected: case indexes, which shift when the pinned commit moves. `WEBURL_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists.
+- UTF-8 is the only output encoding. The standard lets HTML pass a legacy encoding for the query of a special URL; that needs the Encoding package and can be added as a parameter later. `percent-encoding.json` is therefore checked for its `utf-8` outputs only.
+- A percent-encode set answers per UTF-8 byte, not per code point. Every set in the standard contains all non-ASCII code points, so the two are equivalent and the byte form avoids a second pass.
 - Implement the standard's parser in Swift rather than wrap Foundation. Foundation matches 44% of `urltestdata.json`, and the mismatches are not a thin layer: they are in every component and in what counts as a failure. A wrapper would have to pre-parse the input to fix the scheme, host, path, and failure rules, which is the standard's state machine anyway, with Foundation's RFC 3986 behavior left underneath to work around. Rejected: wrapping `URL`; wrapping `URLComponents` (same numbers, and it has no base URL support of its own).
 - The measurement stays in the test target as a test that prints its report and asserts nothing about the counts. The counts depend on the operating system's Foundation, not on this package, so pinning them would fail CI for reasons unrelated to a change here.
 - Conformance suite pinned to WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78`, fetching only the `url` folder.

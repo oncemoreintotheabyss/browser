@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added a conformance ratchet: one expected-failures file per upstream test file, checked in both directions.
+- Added the percent-encode sets, UTF-8 percent-encoding, and percent-decoding, checked against WPT `percent-encoding.json`.
 - Measured Foundation's `URL` and `URLComponents` against WPT `urltestdata.json` and recorded the result in `AGENT.md`.
 - Pinned the web-platform-tests `url` folder as the conformance suite.
 - Generated the WebURL package.

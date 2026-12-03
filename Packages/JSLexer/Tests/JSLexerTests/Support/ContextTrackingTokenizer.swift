@@ -21,6 +21,9 @@ struct ContextTrackingTokenizer {
   /// For each open `(`, whether a statement or expression can start after its `)`, as in `if (a) /b/`.
   private var parentheses: [Bool] = []
   private var previous: JSTokenKind?
+  /// Set after a `function` or `class` keyword that starts an expression: the number of open `(` at
+  /// that point. The next `{` at that depth is the body, and its `}` ends the expression.
+  private var expressionBodyDepth: Int?
   private var isRegularExpressionAllowed = true
 
   init(source: String, sourceType: JSSourceType) {
@@ -47,7 +50,7 @@ struct ContextTrackingTokenizer {
     case .endOfFile:
       break
     case .identifierName(let identifier):
-      isRegularExpressionAllowed = Self.isOperator(identifier.keyword) && !isPreviousMemberAccess
+      update(after: identifier)
     case .numericLiteral, .privateIdentifier, .regularExpressionLiteral, .stringLiteral:
       isRegularExpressionAllowed = false
     case .punctuator(let punctuator):
@@ -55,6 +58,21 @@ struct ContextTrackingTokenizer {
     case .template(let element):
       update(after: element.position)
     }
+  }
+
+  private mutating func update(after identifier: JSIdentifierName) {
+    let isDefinition = identifier.keyword == .function || identifier.keyword == .class
+    if isDefinition && isRegularExpressionAllowed && isPreviousExpressionContext {
+      expressionBodyDepth = parentheses.count
+    }
+    isRegularExpressionAllowed = Self.isOperator(identifier.keyword) && !isPreviousMemberAccess
+  }
+
+  /// Whether the `{` just scanned starts an object literal or the body of a function or class
+  /// expression, rather than a block or a declaration body.
+  private var isLeftBraceInExpression: Bool {
+    if expressionBodyDepth == parentheses.count { return true }
+    return isRegularExpressionAllowed && isPreviousExpressionContext
   }
 
   private mutating func update(after position: JSTemplateElement.Position) {
@@ -72,8 +90,8 @@ struct ContextTrackingTokenizer {
     case .decrement, .increment:
       break
     case .leftBrace:
-      braces.append(
-        isRegularExpressionAllowed && isPreviousExpressionContext ? .expression : .block)
+      braces.append(isLeftBraceInExpression ? .expression : .block)
+      expressionBodyDepth = nil
       isRegularExpressionAllowed = true
     case .leftParenthesis:
       parentheses.append(isPreviousStatementHeadKeyword)

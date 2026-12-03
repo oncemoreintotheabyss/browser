@@ -38,19 +38,39 @@ The package consumes nothing from other packages.
 ## Conformance
 
 The suite is [test262](https://github.com/tc39/test262), fetched by `script/bootstrap` at a pinned commit into `Suites/test262`.
-Only `test/language` and `test/annexB/language` are fetched.
-`script/test` runs everything.
+Only `test/language` and `test/annexB/language` are fetched: the folders that exercise syntax.
+`test/built-ins`, `test/intl402`, and `test/staging` are not; they test the library, with ordinary syntax.
+`script/test` runs everything, the whole of both folders with no sampling, in about ten seconds.
+
+A lexer cannot run test262 the way an engine does, so the suite is used in two ways, both in `Tests/JSLexerTests/Test262Tests.swift`:
+
+- **Tokenize**: every test that is not a negative syntax test (`negative: phase: parse`) must tokenize to the end without a lexical error. Sources flagged `module` are tokenized as Modules. Files with `_FIXTURE` in the name are skipped.
+- **Reject**: in the directories that are about the lexical grammar (`language/comments`, `identifiers`, `line-terminators`, `literals`, `punctuators`, `white-space`, and the Annex B `comments` and `literals`), every negative syntax test must throw a lexical error.
+
+Each has a ratchet in `Tests/ExpectedFailures/<Tokenize or Reject>/`, one list per upstream directory, one file name per line.
+A failure that is not listed fails the run, and so does a listed test that no longer fails, so the lists only shrink.
+After a fix, `JSLEXER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists; read the diff before committing it.
+
+What is on the lists today:
+
+- Tokenize: the decorator tests. `@` is not a token in ECMA-262.
+- Reject: tests whose error only a parser or the regular expression compiler can find: strict mode (legacy octal), reserved words used as identifiers, keywords written with escapes, regular expression pattern and flag errors, and statements that are lexically fine but do not parse.
+
+Tests have no parser to choose goal symbols, so `Tests/JSLexerTests/Support/ContextTrackingTokenizer.swift` guesses them from the previous tokens.
+It tracks template nesting exactly and guesses regular expression versus division from what the previous token, parenthesis, or brace looks like.
+A wrong guess shows up as a lexical error, which is how it is kept honest; a wrong guess that still tokenizes is not detected, which is why JSParser running test262 is the real conformance test for this package.
 
 Tests for each token kind are fixture files in `Tests/Fixtures/<Topic>/`: a source (`.js` for a Script, `.mjs` for a Module) and the expected token listing next to it (`.tokens` appended to the name).
 To add one, add the source, run `JSLEXER_RECORD_FIXTURES=1 script/test` to write the listing, then read the listing and check it against the specification before committing.
 Recording never overwrites an existing listing.
 
-Tests have no parser to choose goal symbols, so `Tests/JSLexerTests/Support/ContextTrackingTokenizer.swift` guesses them from the previous tokens.
-
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **`@` is not a punctuator.** Decorators are a proposal, not part of ECMA-262, so the twenty test262 decorator tests are expected failures. Add `@` in the same change that JSParser starts on decorators.
+- **test262 is used as two ratchets, Tokenize and Reject**, described under Conformance. Rejected: hand-picking "purely lexical" negative tests one by one (a list to maintain by judgment); instead whole lexical directories are run and the tests that need a parser are the expected failures. Rejected: retrying a failed `/` under the other goal in the test driver (it would hide lexer bugs).
+- **Only `test/language` and `test/annexB/language` are fetched.** They are where syntax is tested. Rejected: the whole suite (`built-ins` alone is larger than everything else and adds no lexical variety).
 - **SwiftLint `identifier_name` is switched off for the `JSKeyword` cases only.** The case names are the keywords, and `as`, `do`, `if`, `in`, `of` are two letters. Rejected: names such as `ifKeyword`, which would make five cases unlike the other fifty.
 - **Fixture tests are recorded listings, reviewed by hand.** The root rule is fixture files rather than inline content, and a lexer needs hundreds of small cases. Each is a source file plus a text listing of its tokens. Rejected: expectations written as Swift literals (long, and against the fixture rule); one big file of cases in an invented format (needs its own parser).
 - **The goal-guessing tokenizer lives in the tests, not in the library.** It is a heuristic and would be wrong as a public API; the parser is the real driver. Rejected: shipping it as a convenience.

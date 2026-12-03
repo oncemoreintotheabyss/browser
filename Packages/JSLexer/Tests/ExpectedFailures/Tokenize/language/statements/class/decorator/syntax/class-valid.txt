@@ -1,0 +1,1 @@
+decorator-member-expr-private-identifier.js

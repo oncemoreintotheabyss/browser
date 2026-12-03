@@ -1,0 +1,89 @@
+0..<1 number(CSSParser.CSSNumericValue(value: 0.0, isInteger: true, sign: nil))
+1..<2 whitespace
+2..<4 number(CSSParser.CSSNumericValue(value: 12.0, isInteger: true, sign: nil))
+4..<5 whitespace
+5..<7 number(CSSParser.CSSNumericValue(value: 3.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+7..<8 whitespace
+8..<10 number(CSSParser.CSSNumericValue(value: -4.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+10..<11 whitespace
+11..<14 number(CSSParser.CSSNumericValue(value: 1.5, isInteger: false, sign: nil))
+14..<15 whitespace
+15..<17 number(CSSParser.CSSNumericValue(value: 0.5, isInteger: false, sign: nil))
+17..<18 whitespace
+18..<21 number(CSSParser.CSSNumericValue(value: -0.5, isInteger: false, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+21..<22 whitespace
+22..<26 number(CSSParser.CSSNumericValue(value: 0.25, isInteger: false, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+26..<27 whitespace
+27..<30 number(CSSParser.CSSNumericValue(value: 1000.0, isInteger: false, sign: nil))
+30..<31 whitespace
+31..<35 number(CSSParser.CSSNumericValue(value: 0.01, isInteger: false, sign: nil))
+35..<36 whitespace
+36..<42 number(CSSParser.CSSNumericValue(value: 25.0, isInteger: false, sign: nil))
+42..<43 whitespace
+43..<45 number(CSSParser.CSSNumericValue(value: -0.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+45..<46 whitespace
+46..<49 number(CSSParser.CSSNumericValue(value: 7.0, isInteger: true, sign: nil))
+49..<50 whitespace
+50..<51 number(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil))
+51..<52 delimiter(".")
+52..<53 whitespace
+53..<54 number(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil))
+54..<55 delimiter(".")
+55..<57 identifier("e2")
+57..<58 whitespace
+58..<60 dimension(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil), unit: "e")
+60..<61 whitespace
+61..<63 dimension(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil), unit: "e")
+63..<64 delimiter("+")
+64..<65 whitespace
+65..<66 delimiter("+")
+66..<67 identifier("a")
+67..<68 whitespace
+68..<69 delimiter(".")
+69..<70 identifier("a")
+70..<71 whitespace
+71..<72 delimiter("+")
+72..<73 whitespace
+73..<74 delimiter(".")
+74..<75 whitespace
+75..<76 delimiter("-")
+76..<77 whitespace
+77..<80 percentage(CSSParser.CSSNumericValue(value: 50.0, isInteger: true, sign: nil))
+80..<81 whitespace
+81..<87 percentage(CSSParser.CSSNumericValue(value: -12.5, isInteger: false, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+87..<88 whitespace
+88..<92 dimension(CSSParser.CSSNumericValue(value: 10.0, isInteger: true, sign: nil), unit: "px")
+92..<93 whitespace
+93..<98 dimension(CSSParser.CSSNumericValue(value: 1.5, isInteger: false, sign: nil), unit: "em")
+98..<99 whitespace
+99..<105 dimension(CSSParser.CSSNumericValue(value: -2000.0, isInteger: false, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)), unit: "ms")
+105..<106 whitespace
+106..<110 dimension(CSSParser.CSSNumericValue(value: 1000.0, isInteger: false, sign: nil), unit: "x")
+110..<111 whitespace
+111..<113 dimension(CSSParser.CSSNumericValue(value: 3.0, isInteger: true, sign: nil), unit: "n")
+113..<115 number(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+115..<116 whitespace
+116..<119 dimension(CSSParser.CSSNumericValue(value: 2.0, isInteger: true, sign: nil), unit: "-n")
+119..<120 whitespace
+120..<124 dimension(CSSParser.CSSNumericValue(value: 5.0, isInteger: true, sign: nil), unit: "--x")
+124..<125 whitespace
+125..<130 dimension(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil), unit: "px")
+130..<131 whitespace
+131..<134 dimension(CSSParser.CSSNumericValue(value: 9.0, isInteger: true, sign: nil), unit: "é")
+134..<135 whitespace
+135..<138 dimension(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil), unit: "_0")
+138..<139 whitespace
+139..<142 dimension(CSSParser.CSSNumericValue(value: 12.0, isInteger: true, sign: nil), unit: "e")
+142..<143 whitespace
+143..<147 dimension(CSSParser.CSSNumericValue(value: 400000.0, isInteger: false, sign: nil), unit: "e")
+147..<148 whitespace
+148..<153 number(CSSParser.CSSNumericValue(value: inf, isInteger: false, sign: nil))
+153..<154 whitespace
+154..<162 number(CSSParser.CSSNumericValue(value: 0.0, isInteger: false, sign: nil))
+162..<163 whitespace
+163..<193 number(CSSParser.CSSNumericValue(value: 1.2345678901234568e+29, isInteger: true, sign: nil))
+193..<194 whitespace
+194..<213 number(CSSParser.CSSNumericValue(value: 0.30000000000000004, isInteger: false, sign: nil))
+213..<214 whitespace
+214..<230 number(CSSParser.CSSNumericValue(value: 9007199254740992.0, isInteger: true, sign: nil))
+230..<231 whitespace

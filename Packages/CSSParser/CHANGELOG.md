@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Changed the `url(` function token to leave all following whitespace to the whitespace token.
+- Added number, percentage, and dimension tokens.
+- Added ident, function, at-keyword, hash, url, and bad-url tokens.
 - Added string and bad-string tokens, and escapes.
 - Added `CSSTokenizer` with input preprocessing, comments, whitespace, punctuation, CDO, CDC, and delimiter tokens.
 - Added the public token types `CSSToken`, `CSSToken.Kind`, and `CSSNumericValue`.

@@ -1,9 +1,1 @@
-0 [RCDATA state] Commented close tag in RCDATA or RAWTEXT
-0 [RAWTEXT state] Commented close tag in RCDATA or RAWTEXT
-1 [RCDATA state] Bogus comment in RCDATA or RAWTEXT
-1 [RAWTEXT state] Bogus comment in RCDATA or RAWTEXT
-2 [RCDATA state] End tag surrounded by bogus comment in RCDATA or RAWTEXT
-2 [RAWTEXT state] End tag surrounded by bogus comment in RCDATA or RAWTEXT
 3 [RCDATA state] Commented entities in RCDATA
-4 [RCDATA state] Incorrect comment ending sequences in RCDATA or RAWTEXT
-4 [RAWTEXT state] Incorrect comment ending sequences in RCDATA or RAWTEXT

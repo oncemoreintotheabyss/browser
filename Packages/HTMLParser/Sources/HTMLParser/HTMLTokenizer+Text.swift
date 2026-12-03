@@ -42,7 +42,7 @@ extension HTMLTokenizer {
   private mutating func stepRCDATA() {
     switch consume() {
     case "&": state = .unimplemented
-    case "<": state = .unimplemented
+    case "<": state = .rawText(.rcdataLessThanSign)
     case "\0": emitReplacementForNull()
     case nil: emitEndOfFile()
     case let scalar?: emitCharacter(scalar)
@@ -52,7 +52,7 @@ extension HTMLTokenizer {
   // https://html.spec.whatwg.org/multipage/parsing.html#rawtext-state
   private mutating func stepRawtext() {
     switch consume() {
-    case "<": state = .unimplemented
+    case "<": state = .rawText(.rawtextLessThanSign)
     case "\0": emitReplacementForNull()
     case nil: emitEndOfFile()
     case let scalar?: emitCharacter(scalar)
@@ -62,7 +62,7 @@ extension HTMLTokenizer {
   // https://html.spec.whatwg.org/multipage/parsing.html#script-data-state
   private mutating func stepScriptData() {
     switch consume() {
-    case "<": state = .unimplemented
+    case "<": state = .script(.scriptDataLessThanSign)
     case "\0": emitReplacementForNull()
     case nil: emitEndOfFile()
     case let scalar?: emitCharacter(scalar)

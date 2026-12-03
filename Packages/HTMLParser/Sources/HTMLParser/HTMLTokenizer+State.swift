@@ -7,6 +7,8 @@ extension HTMLTokenizer {
     case doctype(DoctypeState)
     case doctypeIdentifier(DoctypeIdentifierState)
     case processingInstruction(ProcessingInstructionState)
+    case rawText(RawTextState)
+    case script(ScriptDataState)
     case tag(TagState)
     case text(TextState)
 
@@ -22,6 +24,8 @@ extension HTMLTokenizer {
     case .doctype(let state): step(state)
     case .doctypeIdentifier(let state): step(state)
     case .processingInstruction(let state): step(state)
+    case .rawText(let state): step(state)
+    case .script(let state): step(state)
     case .tag(let state): step(state)
     case .text(let state): step(state)
     case .unimplemented: stepUnimplemented()

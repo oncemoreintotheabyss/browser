@@ -4,8 +4,10 @@ import Testing
 /// A fixture file under `Tests/Fixtures/`: where its cases came from, and the
 /// cases themselves.
 struct Fixture<Case: Decodable>: Decodable {
-  let suite: String
-  let commit: String
+  /// The upstream suite the cases were ported from, and the commit they were
+  /// read at. Absent for fixtures written for this package.
+  let suite: String?
+  let commit: String?
   let description: String
   let cases: [Case]
 

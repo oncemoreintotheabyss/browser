@@ -1,0 +1,347 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "ToString applied to the Number type: Number::toString with radix 10.",
+  "cases": [
+    {
+      "file": "test/built-ins/String/S9.8.1_A1.js",
+      "number": "NaN",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A1.js",
+      "number": "NaN",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": "1.2345",
+      "expected": "1.2345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": "1.234567890",
+      "expected": "1.23456789"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": "0.12345",
+      "expected": "0.12345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": ".012345",
+      "expected": "0.012345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": ".0012345",
+      "expected": "0.0012345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": ".00012345",
+      "expected": "0.00012345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": ".000012345",
+      "expected": "0.000012345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": ".0000012345",
+      "expected": "0.0000012345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A10.js",
+      "number": ".00000012345",
+      "expected": "1.2345e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A2.js",
+      "number": "+0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A2.js",
+      "number": "-0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A3.js",
+      "number": "-1234567890",
+      "expected": "-1234567890"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A4.js",
+      "number": "Infinity",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A4.js",
+      "number": "Infinity",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A4.js",
+      "number": "-Infinity",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A4.js",
+      "number": "-Infinity",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "10",
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "100",
+      "expected": "100"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "100000000000000000000",
+      "expected": "100000000000000000000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "1e20",
+      "expected": "100000000000000000000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "12345",
+      "expected": "12345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "12345000",
+      "expected": "12345000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-1",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-10",
+      "expected": "-10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-100",
+      "expected": "-100"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-100000000000000000000",
+      "expected": "-100000000000000000000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-1e20",
+      "expected": "-100000000000000000000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-12345",
+      "expected": "-12345"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-12345000",
+      "expected": "-12345000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "1E20",
+      "expected": "100000000000000000000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A6.js",
+      "number": "-1E20",
+      "expected": "-100000000000000000000"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A7.js",
+      "number": "1.0000001",
+      "expected": "1.0000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A7.js",
+      "number": "-1.0000001",
+      "expected": "-1.0000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "0.1",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "0.000001",
+      "expected": "0.000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "1e-6",
+      "expected": "0.000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "1E-6",
+      "expected": "0.000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "-0.1",
+      "expected": "-0.1"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "-0.000001",
+      "expected": "-0.000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "-1e-6",
+      "expected": "-0.000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A8.js",
+      "number": "-1E-6",
+      "expected": "-0.000001"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "1000000000000000000000",
+      "expected": "1e+21"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "10000000000000000000000",
+      "expected": "1e+22"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "1e21",
+      "expected": "1e+21"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "1.0e22",
+      "expected": "1e+22"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "1E21",
+      "expected": "1e+21"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "1.0E22",
+      "expected": "1e+22"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "-1000000000000000000000",
+      "expected": "-1e+21"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "-10000000000000000000000",
+      "expected": "-1e+22"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "-1e21",
+      "expected": "-1e+21"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "-1.0e22",
+      "expected": "-1e+22"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "-1E21",
+      "expected": "-1e+21"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T1.js",
+      "number": "-1.0E22",
+      "expected": "-1e+22"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "0.0000001",
+      "expected": "1e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "0.000000000100000000000",
+      "expected": "1e-10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "1e-7",
+      "expected": "1e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "1.0e-10",
+      "expected": "1e-10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "1E-7",
+      "expected": "1e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "1.0E-10",
+      "expected": "1e-10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "-0.0000001",
+      "expected": "-1e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "-0.000000000100000000000",
+      "expected": "-1e-10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "-1e-7",
+      "expected": "-1e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "-1.0e-10",
+      "expected": "-1e-10"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "-1E-7",
+      "expected": "-1e-7"
+    },
+    {
+      "file": "test/built-ins/String/S9.8.1_A9_T2.js",
+      "number": "-1.0E-10",
+      "expected": "-1e-10"
+    }
+  ]
+}

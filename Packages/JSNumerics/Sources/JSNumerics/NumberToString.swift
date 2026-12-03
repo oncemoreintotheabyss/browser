@@ -1,0 +1,63 @@
+/// Number::toString ( x, radix ) with radix 10: the String that `String(x)`,
+/// template literals and string concatenation produce for a Number.
+///
+/// The digits are the shortest that convert back to `number`. Values from
+/// 1e-6 up to but not including 1e21 are written positionally ("0.000001",
+/// "123456789012345680000"), the rest in exponential notation ("1e-7",
+/// "1.5e+21"). Both zeros give "0".
+///
+/// ECMA-262 section 6.1.6.1.20: <https://tc39.es/ecma262/#sec-numeric-types-number-tostring>
+public func numberToString(_ number: Double) -> String {
+  if number.isNaN { return "NaN" }
+  if number == 0 { return "0" }
+  if number < 0 { return "-" + numberToString(-number) }
+  if number.isInfinite { return "Infinity" }
+
+  let shortest = shortestDecimalDigits(of: number)
+  let digits = shortest.digits.map { digitCharacter($0) }
+  let pointPosition = shortest.pointPosition
+
+  if (-5...21).contains(pointPosition) {
+    return positionalNotation(digits: digits, pointPosition: pointPosition)
+  }
+  return exponentialNotation(digits: digits, exponent: pointPosition - 1)
+}
+
+/// Step 6 of Number::toString: digit characters written out with the radix
+/// point in place, padded with zeros on whichever side the point falls
+/// outside them.
+func positionalNotation(digits: [UInt8], pointPosition: Int) -> String {
+  let zero = UInt8(ascii: "0")
+  let point = UInt8(ascii: ".")
+  var result: [UInt8] = []
+
+  if pointPosition >= digits.count {
+    result.append(contentsOf: digits)
+    result.append(contentsOf: repeatElement(zero, count: pointPosition - digits.count))
+  } else if pointPosition > 0 {
+    result.append(contentsOf: digits.prefix(pointPosition))
+    result.append(point)
+    result.append(contentsOf: digits.dropFirst(pointPosition))
+  } else {
+    result.append(zero)
+    result.append(point)
+    result.append(contentsOf: repeatElement(zero, count: -pointPosition))
+    result.append(contentsOf: digits)
+  }
+  return asciiString(result)
+}
+
+/// Steps 9 to 12 of Number::toString: the first digit character, the rest
+/// after a point if there are any, then "e", a sign that is always written,
+/// and the decimal exponent.
+func exponentialNotation(digits: [UInt8], exponent: Int) -> String {
+  var result = [digits[0]]
+  if digits.count > 1 {
+    result.append(UInt8(ascii: "."))
+    result.append(contentsOf: digits.dropFirst())
+  }
+  result.append(UInt8(ascii: "e"))
+  result.append(UInt8(ascii: exponent < 0 ? "-" : "+"))
+  result.append(contentsOf: String(abs(exponent)).utf8)
+  return asciiString(result)
+}

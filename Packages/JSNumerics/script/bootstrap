@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 ../../script/fetch-suite test262 https://github.com/tc39/test262 44cb9212bee64bec2775f53af2c988662818eb66 \
   harness \
   test/built-ins/Number \
-  test/built-ins/String/fromCharCode \
+  test/built-ins/String \
   test/built-ins/parseFloat \
   test/built-ins/parseInt \
   test/language/expressions/bitwise-not \

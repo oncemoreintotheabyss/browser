@@ -68,6 +68,7 @@ Recording never overwrites an existing listing.
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **`JSKeyword` has `using`, as a contextual keyword.** The specification's grammar uses it (`UsingDeclaration`) although its prose list of contextual keywords does not mention it yet. Words from proposals that are not in ECMA-262 (`accessor`, `defer`, `source`) are left out.
 - **`@` is not a punctuator.** Decorators are a proposal, not part of ECMA-262, so the twenty test262 decorator tests are expected failures. Add `@` in the same change that JSParser starts on decorators.
 - **test262 is used as two ratchets, Tokenize and Reject**, described under Conformance. Rejected: hand-picking "purely lexical" negative tests one by one (a list to maintain by judgment); instead whole lexical directories are run and the tests that need a parser are the expected failures. Rejected: retrying a failed `/` under the other goal in the test driver (it would hide lexer bugs).
 - **Only `test/language` and `test/annexB/language` are fetched.** They are where syntax is tested. Rejected: the whole suite (`built-ins` alone is larger than everything else and adds no lexical variety).

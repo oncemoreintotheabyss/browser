@@ -6,6 +6,6 @@
 6:0 newline identifierName eval
 7:0 newline identifierName NaN
 8:0 newline identifierName accessor
-9:0 newline identifierName using
+9:0 newline identifierName defer
 10:0 newline identifierName constructor
 11:0 newline endOfFile

@@ -54,6 +54,7 @@ public enum JSKeyword: String, Sendable, CaseIterable {
   case `true`
   case `try`
   case typeof
+  case using
   case `var`
   case void
   case `while`
@@ -84,7 +85,7 @@ public enum JSKeyword: String, Sendable, CaseIterable {
 
   public var reservation: Reservation {
     switch self {
-    case .as, .async, .await, .from, .get, .meta, .of, .set, .target, .yield:
+    case .as, .async, .await, .from, .get, .meta, .of, .set, .target, .using, .yield:
       .contextual
     case .implements, .interface, .let, .package, .private, .protected, .public, .static:
       .strictMode

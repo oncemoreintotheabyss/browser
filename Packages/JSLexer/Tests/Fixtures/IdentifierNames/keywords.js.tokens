@@ -47,9 +47,10 @@
 47:0 newline identifierName true keyword
 48:0 newline identifierName try keyword
 49:0 newline identifierName typeof keyword
-50:0 newline identifierName var keyword
-51:0 newline identifierName void keyword
-52:0 newline identifierName while keyword
-53:0 newline identifierName with keyword
-54:0 newline identifierName yield keyword
-55:0 newline endOfFile
+50:0 newline identifierName using keyword
+51:0 newline identifierName var keyword
+52:0 newline identifierName void keyword
+53:0 newline identifierName while keyword
+54:0 newline identifierName with keyword
+55:0 newline identifierName yield keyword
+56:0 newline endOfFile

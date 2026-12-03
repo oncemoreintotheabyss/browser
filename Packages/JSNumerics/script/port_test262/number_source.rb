@@ -32,9 +32,16 @@ class NumberSource
   private
 
   def decimal_literal?
-    return false if @source.empty? || @source.start_with?('--', '++', 'e', 'E')
+    return false if @source.empty? || @source.start_with?('--', '++', 'e', 'E') || legacy_literal?
 
     @source.delete(DECIMAL_LITERAL_CHARACTERS).empty? && @source.count('0123456789').positive?
+  end
+
+  # `010` is 8 and `08` is a legacy form: neither is a plain decimal literal.
+  def legacy_literal?
+    unsigned = @source.delete_prefix('-').delete_prefix('+')
+
+    unsigned.start_with?('0') && ('0'..'9').cover?(unsigned[1])
   end
 
   # `(1.5)` and `new Number(1.5)` are the number 1.5 as far as these tests go.

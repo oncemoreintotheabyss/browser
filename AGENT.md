@@ -51,4 +51,4 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 
 ## Creating a package
 
-Run `script/new-package Name`. Do not create one by hand.
+Run `script/generate Name`. Do not create one by hand.

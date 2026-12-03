@@ -3,13 +3,13 @@
 
 # Generate a new Swift package in Packages/.
 #
-#   script/new-package HTMLParser
+#   script/generate HTMLParser
 
 require 'erb'
 require 'fileutils'
 
 name = ARGV.first
-abort 'usage: script/new-package Name' unless ARGV.size == 1
+abort 'usage: script/generate Name' unless ARGV.size == 1
 abort "Name must be UpperCamelCase letters and digits: #{name}" unless name.match?(/\A[A-Z][A-Za-z0-9]*\z/)
 
 root = File.expand_path('..', __dir__)

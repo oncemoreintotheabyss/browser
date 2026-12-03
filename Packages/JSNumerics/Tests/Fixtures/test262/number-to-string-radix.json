@@ -1,0 +1,2203 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "Number.prototype.toString applied to a Number, with an argument that is a Number or absent.",
+  "cases": [
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T01.js",
+      "number": "0",
+      "argument": null,
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T01.js",
+      "number": "-1",
+      "argument": null,
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T01.js",
+      "number": "1",
+      "argument": null,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T01.js",
+      "number": "NaN",
+      "argument": null,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T01.js",
+      "number": "Infinity",
+      "argument": null,
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T01.js",
+      "number": "-Infinity",
+      "argument": null,
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T02.js",
+      "number": "0",
+      "argument": "10",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T02.js",
+      "number": "-1",
+      "argument": "10",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T02.js",
+      "number": "1",
+      "argument": "10",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T02.js",
+      "number": "NaN",
+      "argument": "10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T02.js",
+      "number": "Infinity",
+      "argument": "10",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T02.js",
+      "number": "-Infinity",
+      "argument": "10",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T03.js",
+      "number": "0",
+      "argument": null,
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T03.js",
+      "number": "-1",
+      "argument": null,
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T03.js",
+      "number": "1",
+      "argument": null,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T03.js",
+      "number": "NaN",
+      "argument": null,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T03.js",
+      "number": "Infinity",
+      "argument": null,
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A1_T03.js",
+      "number": "-Infinity",
+      "argument": null,
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T01.js",
+      "number": "0",
+      "argument": "2",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T01.js",
+      "number": "-1",
+      "argument": "2",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T01.js",
+      "number": "1",
+      "argument": "2",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T01.js",
+      "number": "NaN",
+      "argument": "2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T01.js",
+      "number": "Infinity",
+      "argument": "2",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T01.js",
+      "number": "-Infinity",
+      "argument": "2",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T02.js",
+      "number": "0",
+      "argument": "3",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T02.js",
+      "number": "-1",
+      "argument": "3",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T02.js",
+      "number": "1",
+      "argument": "3",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T02.js",
+      "number": "NaN",
+      "argument": "3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T02.js",
+      "number": "Infinity",
+      "argument": "3",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T02.js",
+      "number": "-Infinity",
+      "argument": "3",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T03.js",
+      "number": "0",
+      "argument": "4",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T03.js",
+      "number": "-1",
+      "argument": "4",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T03.js",
+      "number": "1",
+      "argument": "4",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T03.js",
+      "number": "NaN",
+      "argument": "4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T03.js",
+      "number": "Infinity",
+      "argument": "4",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T03.js",
+      "number": "-Infinity",
+      "argument": "4",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T04.js",
+      "number": "0",
+      "argument": "5",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T04.js",
+      "number": "-1",
+      "argument": "5",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T04.js",
+      "number": "1",
+      "argument": "5",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T04.js",
+      "number": "NaN",
+      "argument": "5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T04.js",
+      "number": "Infinity",
+      "argument": "5",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T04.js",
+      "number": "-Infinity",
+      "argument": "5",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T05.js",
+      "number": "0",
+      "argument": "6",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T05.js",
+      "number": "-1",
+      "argument": "6",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T05.js",
+      "number": "1",
+      "argument": "6",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T05.js",
+      "number": "NaN",
+      "argument": "6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T05.js",
+      "number": "Infinity",
+      "argument": "6",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T05.js",
+      "number": "-Infinity",
+      "argument": "6",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T06.js",
+      "number": "0",
+      "argument": "7",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T06.js",
+      "number": "-1",
+      "argument": "7",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T06.js",
+      "number": "1",
+      "argument": "7",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T06.js",
+      "number": "NaN",
+      "argument": "7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T06.js",
+      "number": "Infinity",
+      "argument": "7",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T06.js",
+      "number": "-Infinity",
+      "argument": "7",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T07.js",
+      "number": "0",
+      "argument": "8",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T07.js",
+      "number": "-1",
+      "argument": "8",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T07.js",
+      "number": "1",
+      "argument": "8",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T07.js",
+      "number": "NaN",
+      "argument": "8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T07.js",
+      "number": "Infinity",
+      "argument": "8",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T07.js",
+      "number": "-Infinity",
+      "argument": "8",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T08.js",
+      "number": "0",
+      "argument": "9",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T08.js",
+      "number": "-1",
+      "argument": "9",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T08.js",
+      "number": "1",
+      "argument": "9",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T08.js",
+      "number": "NaN",
+      "argument": "9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T08.js",
+      "number": "Infinity",
+      "argument": "9",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T08.js",
+      "number": "-Infinity",
+      "argument": "9",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T09.js",
+      "number": "0",
+      "argument": "11",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T09.js",
+      "number": "-1",
+      "argument": "11",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T09.js",
+      "number": "1",
+      "argument": "11",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T09.js",
+      "number": "NaN",
+      "argument": "11",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T09.js",
+      "number": "Infinity",
+      "argument": "11",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T09.js",
+      "number": "-Infinity",
+      "argument": "11",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T10.js",
+      "number": "0",
+      "argument": "12",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T10.js",
+      "number": "-1",
+      "argument": "12",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T10.js",
+      "number": "1",
+      "argument": "12",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T10.js",
+      "number": "NaN",
+      "argument": "12",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T10.js",
+      "number": "Infinity",
+      "argument": "12",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T10.js",
+      "number": "-Infinity",
+      "argument": "12",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T11.js",
+      "number": "0",
+      "argument": "13",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T11.js",
+      "number": "-1",
+      "argument": "13",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T11.js",
+      "number": "1",
+      "argument": "13",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T11.js",
+      "number": "NaN",
+      "argument": "13",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T11.js",
+      "number": "Infinity",
+      "argument": "13",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T11.js",
+      "number": "-Infinity",
+      "argument": "13",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T12.js",
+      "number": "0",
+      "argument": "14",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T12.js",
+      "number": "-1",
+      "argument": "14",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T12.js",
+      "number": "1",
+      "argument": "14",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T12.js",
+      "number": "NaN",
+      "argument": "14",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T12.js",
+      "number": "Infinity",
+      "argument": "14",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T12.js",
+      "number": "-Infinity",
+      "argument": "14",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T13.js",
+      "number": "0",
+      "argument": "15",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T13.js",
+      "number": "-1",
+      "argument": "15",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T13.js",
+      "number": "1",
+      "argument": "15",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T13.js",
+      "number": "NaN",
+      "argument": "15",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T13.js",
+      "number": "Infinity",
+      "argument": "15",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T13.js",
+      "number": "-Infinity",
+      "argument": "15",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T14.js",
+      "number": "0",
+      "argument": "16",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T14.js",
+      "number": "-1",
+      "argument": "16",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T14.js",
+      "number": "1",
+      "argument": "16",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T14.js",
+      "number": "NaN",
+      "argument": "16",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T14.js",
+      "number": "Infinity",
+      "argument": "16",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T14.js",
+      "number": "-Infinity",
+      "argument": "16",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T15.js",
+      "number": "0",
+      "argument": "17",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T15.js",
+      "number": "-1",
+      "argument": "17",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T15.js",
+      "number": "1",
+      "argument": "17",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T15.js",
+      "number": "NaN",
+      "argument": "17",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T15.js",
+      "number": "Infinity",
+      "argument": "17",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T15.js",
+      "number": "-Infinity",
+      "argument": "17",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T16.js",
+      "number": "0",
+      "argument": "18",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T16.js",
+      "number": "-1",
+      "argument": "18",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T16.js",
+      "number": "1",
+      "argument": "18",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T16.js",
+      "number": "NaN",
+      "argument": "18",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T16.js",
+      "number": "Infinity",
+      "argument": "18",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T16.js",
+      "number": "-Infinity",
+      "argument": "18",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T17.js",
+      "number": "0",
+      "argument": "19",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T17.js",
+      "number": "-1",
+      "argument": "19",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T17.js",
+      "number": "1",
+      "argument": "19",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T17.js",
+      "number": "NaN",
+      "argument": "19",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T17.js",
+      "number": "Infinity",
+      "argument": "19",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T17.js",
+      "number": "-Infinity",
+      "argument": "19",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T18.js",
+      "number": "0",
+      "argument": "20",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T18.js",
+      "number": "-1",
+      "argument": "20",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T18.js",
+      "number": "1",
+      "argument": "20",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T18.js",
+      "number": "NaN",
+      "argument": "20",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T18.js",
+      "number": "Infinity",
+      "argument": "20",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T18.js",
+      "number": "-Infinity",
+      "argument": "20",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T19.js",
+      "number": "0",
+      "argument": "21",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T19.js",
+      "number": "-1",
+      "argument": "21",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T19.js",
+      "number": "1",
+      "argument": "21",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T19.js",
+      "number": "NaN",
+      "argument": "21",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T19.js",
+      "number": "Infinity",
+      "argument": "21",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T19.js",
+      "number": "-Infinity",
+      "argument": "21",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T20.js",
+      "number": "0",
+      "argument": "22",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T20.js",
+      "number": "-1",
+      "argument": "22",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T20.js",
+      "number": "1",
+      "argument": "22",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T20.js",
+      "number": "NaN",
+      "argument": "22",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T20.js",
+      "number": "Infinity",
+      "argument": "22",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T20.js",
+      "number": "-Infinity",
+      "argument": "22",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T21.js",
+      "number": "0",
+      "argument": "23",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T21.js",
+      "number": "-1",
+      "argument": "23",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T21.js",
+      "number": "1",
+      "argument": "23",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T21.js",
+      "number": "NaN",
+      "argument": "23",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T21.js",
+      "number": "Infinity",
+      "argument": "23",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T21.js",
+      "number": "-Infinity",
+      "argument": "23",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T22.js",
+      "number": "0",
+      "argument": "24",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T22.js",
+      "number": "-1",
+      "argument": "24",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T22.js",
+      "number": "1",
+      "argument": "24",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T22.js",
+      "number": "NaN",
+      "argument": "24",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T22.js",
+      "number": "Infinity",
+      "argument": "24",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T22.js",
+      "number": "-Infinity",
+      "argument": "24",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T23.js",
+      "number": "0",
+      "argument": "25",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T23.js",
+      "number": "-1",
+      "argument": "25",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T23.js",
+      "number": "1",
+      "argument": "25",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T23.js",
+      "number": "NaN",
+      "argument": "25",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T23.js",
+      "number": "Infinity",
+      "argument": "25",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T23.js",
+      "number": "-Infinity",
+      "argument": "25",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T24.js",
+      "number": "0",
+      "argument": "26",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T24.js",
+      "number": "-1",
+      "argument": "26",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T24.js",
+      "number": "1",
+      "argument": "26",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T24.js",
+      "number": "NaN",
+      "argument": "26",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T24.js",
+      "number": "Infinity",
+      "argument": "26",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T24.js",
+      "number": "-Infinity",
+      "argument": "26",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T25.js",
+      "number": "0",
+      "argument": "27",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T25.js",
+      "number": "-1",
+      "argument": "27",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T25.js",
+      "number": "1",
+      "argument": "27",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T25.js",
+      "number": "NaN",
+      "argument": "27",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T25.js",
+      "number": "Infinity",
+      "argument": "27",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T25.js",
+      "number": "-Infinity",
+      "argument": "27",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T26.js",
+      "number": "0",
+      "argument": "28",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T26.js",
+      "number": "-1",
+      "argument": "28",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T26.js",
+      "number": "1",
+      "argument": "28",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T26.js",
+      "number": "NaN",
+      "argument": "28",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T26.js",
+      "number": "Infinity",
+      "argument": "28",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T26.js",
+      "number": "-Infinity",
+      "argument": "28",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T27.js",
+      "number": "0",
+      "argument": "29",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T27.js",
+      "number": "-1",
+      "argument": "29",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T27.js",
+      "number": "1",
+      "argument": "29",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T27.js",
+      "number": "NaN",
+      "argument": "29",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T27.js",
+      "number": "Infinity",
+      "argument": "29",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T27.js",
+      "number": "-Infinity",
+      "argument": "29",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T28.js",
+      "number": "0",
+      "argument": "30",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T28.js",
+      "number": "-1",
+      "argument": "30",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T28.js",
+      "number": "1",
+      "argument": "30",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T28.js",
+      "number": "NaN",
+      "argument": "30",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T28.js",
+      "number": "Infinity",
+      "argument": "30",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T28.js",
+      "number": "-Infinity",
+      "argument": "30",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T29.js",
+      "number": "0",
+      "argument": "31",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T29.js",
+      "number": "-1",
+      "argument": "31",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T29.js",
+      "number": "1",
+      "argument": "31",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T29.js",
+      "number": "NaN",
+      "argument": "31",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T29.js",
+      "number": "Infinity",
+      "argument": "31",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T29.js",
+      "number": "-Infinity",
+      "argument": "31",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T30.js",
+      "number": "0",
+      "argument": "32",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T30.js",
+      "number": "-1",
+      "argument": "32",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T30.js",
+      "number": "1",
+      "argument": "32",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T30.js",
+      "number": "NaN",
+      "argument": "32",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T30.js",
+      "number": "Infinity",
+      "argument": "32",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T30.js",
+      "number": "-Infinity",
+      "argument": "32",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T31.js",
+      "number": "0",
+      "argument": "33",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T31.js",
+      "number": "-1",
+      "argument": "33",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T31.js",
+      "number": "1",
+      "argument": "33",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T31.js",
+      "number": "NaN",
+      "argument": "33",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T31.js",
+      "number": "Infinity",
+      "argument": "33",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T31.js",
+      "number": "-Infinity",
+      "argument": "33",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T32.js",
+      "number": "0",
+      "argument": "34",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T32.js",
+      "number": "-1",
+      "argument": "34",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T32.js",
+      "number": "1",
+      "argument": "34",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T32.js",
+      "number": "NaN",
+      "argument": "34",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T32.js",
+      "number": "Infinity",
+      "argument": "34",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T32.js",
+      "number": "-Infinity",
+      "argument": "34",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T33.js",
+      "number": "0",
+      "argument": "35",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T33.js",
+      "number": "-1",
+      "argument": "35",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T33.js",
+      "number": "1",
+      "argument": "35",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T33.js",
+      "number": "NaN",
+      "argument": "35",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T33.js",
+      "number": "Infinity",
+      "argument": "35",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T33.js",
+      "number": "-Infinity",
+      "argument": "35",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T34.js",
+      "number": "0",
+      "argument": "36",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T34.js",
+      "number": "-1",
+      "argument": "36",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T34.js",
+      "number": "1",
+      "argument": "36",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T34.js",
+      "number": "NaN",
+      "argument": "36",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T34.js",
+      "number": "Infinity",
+      "argument": "36",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/S15.7.4.2_A2_T34.js",
+      "number": "-Infinity",
+      "argument": "36",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-default-radix.js",
+      "number": "0",
+      "argument": null,
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-default-radix.js",
+      "number": "1",
+      "argument": null,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-default-radix.js",
+      "number": "NaN",
+      "argument": null,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-default-radix.js",
+      "number": "Infinity",
+      "argument": null,
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-10.js",
+      "number": "0",
+      "argument": "10",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-10.js",
+      "number": "1",
+      "argument": "10",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-10.js",
+      "number": "NaN",
+      "argument": "10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-10.js",
+      "number": "Infinity",
+      "argument": "10",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-11.js",
+      "number": "0",
+      "argument": "11",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-11.js",
+      "number": "1",
+      "argument": "11",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-11.js",
+      "number": "NaN",
+      "argument": "11",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-11.js",
+      "number": "Infinity",
+      "argument": "11",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-12.js",
+      "number": "0",
+      "argument": "12",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-12.js",
+      "number": "1",
+      "argument": "12",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-12.js",
+      "number": "NaN",
+      "argument": "12",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-12.js",
+      "number": "Infinity",
+      "argument": "12",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-13.js",
+      "number": "0",
+      "argument": "13",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-13.js",
+      "number": "1",
+      "argument": "13",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-13.js",
+      "number": "NaN",
+      "argument": "13",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-13.js",
+      "number": "Infinity",
+      "argument": "13",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-14.js",
+      "number": "0",
+      "argument": "14",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-14.js",
+      "number": "1",
+      "argument": "14",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-14.js",
+      "number": "NaN",
+      "argument": "14",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-14.js",
+      "number": "Infinity",
+      "argument": "14",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-15.js",
+      "number": "0",
+      "argument": "15",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-15.js",
+      "number": "1",
+      "argument": "15",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-15.js",
+      "number": "NaN",
+      "argument": "15",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-15.js",
+      "number": "Infinity",
+      "argument": "15",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-16.js",
+      "number": "0",
+      "argument": "16",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-16.js",
+      "number": "1",
+      "argument": "16",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-16.js",
+      "number": "NaN",
+      "argument": "16",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-16.js",
+      "number": "Infinity",
+      "argument": "16",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-17.js",
+      "number": "0",
+      "argument": "17",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-17.js",
+      "number": "1",
+      "argument": "17",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-17.js",
+      "number": "NaN",
+      "argument": "17",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-17.js",
+      "number": "Infinity",
+      "argument": "17",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-18.js",
+      "number": "0",
+      "argument": "18",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-18.js",
+      "number": "1",
+      "argument": "18",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-18.js",
+      "number": "NaN",
+      "argument": "18",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-18.js",
+      "number": "Infinity",
+      "argument": "18",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-19.js",
+      "number": "0",
+      "argument": "19",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-19.js",
+      "number": "1",
+      "argument": "19",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-19.js",
+      "number": "NaN",
+      "argument": "19",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-19.js",
+      "number": "Infinity",
+      "argument": "19",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-2.js",
+      "number": "0",
+      "argument": "2",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-2.js",
+      "number": "1",
+      "argument": "2",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-2.js",
+      "number": "NaN",
+      "argument": "2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-2.js",
+      "number": "Infinity",
+      "argument": "2",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-20.js",
+      "number": "0",
+      "argument": "20",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-20.js",
+      "number": "1",
+      "argument": "20",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-20.js",
+      "number": "NaN",
+      "argument": "20",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-20.js",
+      "number": "Infinity",
+      "argument": "20",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-21.js",
+      "number": "0",
+      "argument": "21",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-21.js",
+      "number": "1",
+      "argument": "21",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-21.js",
+      "number": "NaN",
+      "argument": "21",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-21.js",
+      "number": "Infinity",
+      "argument": "21",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-22.js",
+      "number": "0",
+      "argument": "22",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-22.js",
+      "number": "1",
+      "argument": "22",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-22.js",
+      "number": "NaN",
+      "argument": "22",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-22.js",
+      "number": "Infinity",
+      "argument": "22",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-23.js",
+      "number": "0",
+      "argument": "23",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-23.js",
+      "number": "1",
+      "argument": "23",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-23.js",
+      "number": "NaN",
+      "argument": "23",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-23.js",
+      "number": "Infinity",
+      "argument": "23",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-24.js",
+      "number": "0",
+      "argument": "24",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-24.js",
+      "number": "1",
+      "argument": "24",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-24.js",
+      "number": "NaN",
+      "argument": "24",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-24.js",
+      "number": "Infinity",
+      "argument": "24",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-25.js",
+      "number": "0",
+      "argument": "25",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-25.js",
+      "number": "1",
+      "argument": "25",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-25.js",
+      "number": "NaN",
+      "argument": "25",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-25.js",
+      "number": "Infinity",
+      "argument": "25",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-26.js",
+      "number": "0",
+      "argument": "26",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-26.js",
+      "number": "1",
+      "argument": "26",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-26.js",
+      "number": "NaN",
+      "argument": "26",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-26.js",
+      "number": "Infinity",
+      "argument": "26",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-27.js",
+      "number": "0",
+      "argument": "27",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-27.js",
+      "number": "1",
+      "argument": "27",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-27.js",
+      "number": "NaN",
+      "argument": "27",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-27.js",
+      "number": "Infinity",
+      "argument": "27",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-28.js",
+      "number": "0",
+      "argument": "28",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-28.js",
+      "number": "1",
+      "argument": "28",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-28.js",
+      "number": "NaN",
+      "argument": "28",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-28.js",
+      "number": "Infinity",
+      "argument": "28",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-29.js",
+      "number": "0",
+      "argument": "29",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-29.js",
+      "number": "1",
+      "argument": "29",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-29.js",
+      "number": "NaN",
+      "argument": "29",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-29.js",
+      "number": "Infinity",
+      "argument": "29",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-3.js",
+      "number": "0",
+      "argument": "3",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-3.js",
+      "number": "1",
+      "argument": "3",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-3.js",
+      "number": "NaN",
+      "argument": "3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-3.js",
+      "number": "Infinity",
+      "argument": "3",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-30.js",
+      "number": "0",
+      "argument": "30",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-30.js",
+      "number": "1",
+      "argument": "30",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-30.js",
+      "number": "NaN",
+      "argument": "30",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-30.js",
+      "number": "Infinity",
+      "argument": "30",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-31.js",
+      "number": "0",
+      "argument": "31",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-31.js",
+      "number": "1",
+      "argument": "31",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-31.js",
+      "number": "NaN",
+      "argument": "31",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-31.js",
+      "number": "Infinity",
+      "argument": "31",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-32.js",
+      "number": "0",
+      "argument": "32",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-32.js",
+      "number": "1",
+      "argument": "32",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-32.js",
+      "number": "NaN",
+      "argument": "32",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-32.js",
+      "number": "Infinity",
+      "argument": "32",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-33.js",
+      "number": "0",
+      "argument": "33",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-33.js",
+      "number": "1",
+      "argument": "33",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-33.js",
+      "number": "NaN",
+      "argument": "33",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-33.js",
+      "number": "Infinity",
+      "argument": "33",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-34.js",
+      "number": "0",
+      "argument": "34",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-34.js",
+      "number": "1",
+      "argument": "34",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-34.js",
+      "number": "NaN",
+      "argument": "34",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-34.js",
+      "number": "Infinity",
+      "argument": "34",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-35.js",
+      "number": "0",
+      "argument": "35",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-35.js",
+      "number": "1",
+      "argument": "35",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-35.js",
+      "number": "NaN",
+      "argument": "35",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-35.js",
+      "number": "Infinity",
+      "argument": "35",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-36.js",
+      "number": "0",
+      "argument": "36",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-36.js",
+      "number": "1",
+      "argument": "36",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-36.js",
+      "number": "NaN",
+      "argument": "36",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-36.js",
+      "number": "Infinity",
+      "argument": "36",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-4.js",
+      "number": "0",
+      "argument": "4",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-4.js",
+      "number": "1",
+      "argument": "4",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-4.js",
+      "number": "NaN",
+      "argument": "4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-4.js",
+      "number": "Infinity",
+      "argument": "4",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-5.js",
+      "number": "0",
+      "argument": "5",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-5.js",
+      "number": "1",
+      "argument": "5",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-5.js",
+      "number": "NaN",
+      "argument": "5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-5.js",
+      "number": "Infinity",
+      "argument": "5",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-6.js",
+      "number": "0",
+      "argument": "6",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-6.js",
+      "number": "1",
+      "argument": "6",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-6.js",
+      "number": "NaN",
+      "argument": "6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-6.js",
+      "number": "Infinity",
+      "argument": "6",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-7.js",
+      "number": "0",
+      "argument": "7",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-7.js",
+      "number": "1",
+      "argument": "7",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-7.js",
+      "number": "NaN",
+      "argument": "7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-7.js",
+      "number": "Infinity",
+      "argument": "7",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-8.js",
+      "number": "0",
+      "argument": "8",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-8.js",
+      "number": "1",
+      "argument": "8",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-8.js",
+      "number": "NaN",
+      "argument": "8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-8.js",
+      "number": "Infinity",
+      "argument": "8",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-9.js",
+      "number": "0",
+      "argument": "9",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-9.js",
+      "number": "1",
+      "argument": "9",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-9.js",
+      "number": "NaN",
+      "argument": "9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toString/numeric-literal-tostring-radix-9.js",
+      "number": "Infinity",
+      "argument": "9",
+      "expected": "Infinity"
+    }
+  ]
+}

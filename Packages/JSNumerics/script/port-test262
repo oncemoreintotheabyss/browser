@@ -32,6 +32,7 @@ sources = [
   NumberMethod.new(suite_root:, method: 'toExponential', fixture_name: 'number-to-exponential.json'),
   NumberMethod.new(suite_root:, method: 'toFixed', fixture_name: 'number-to-fixed.json'),
   NumberMethod.new(suite_root:, method: 'toPrecision', fixture_name: 'number-to-precision.json'),
+  NumberMethod.new(suite_root:, method: 'toString', fixture_name: 'number-to-string-radix.json'),
   NumericLiterals.new(suite_root:),
   ParseFloat.new(suite_root:),
   ParseInt.new(suite_root:),

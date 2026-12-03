@@ -36,6 +36,33 @@ struct BigNatural: Equatable, Sendable {
     removeLeadingZeroLimbs()
   }
 
+  /// Replaces the value with `self + other`.
+  mutating func add(_ other: BigNatural) {
+    var carry: UInt64 = 0
+    for index in 0..<max(limbs.count, other.limbs.count) {
+      if index == limbs.count { limbs.append(0) }
+      let otherLimb = index < other.limbs.count ? other.limbs[index] : 0
+      let sum = UInt64(limbs[index]) + UInt64(otherLimb) + carry
+      limbs[index] = UInt32(truncatingIfNeeded: sum)
+      carry = sum >> 32
+    }
+    if carry != 0 { limbs.append(UInt32(carry)) }
+  }
+
+  /// Replaces the value with `self - other`, which must not be negative.
+  mutating func subtract(_ other: BigNatural) {
+    precondition(other <= self, "A natural number cannot go below zero")
+    var borrow: Int64 = 0
+    for index in limbs.indices {
+      let otherLimb = index < other.limbs.count ? other.limbs[index] : 0
+      var difference = Int64(limbs[index]) - Int64(otherLimb) - borrow
+      borrow = difference < 0 ? 1 : 0
+      if difference < 0 { difference += 1 << 32 }
+      limbs[index] = UInt32(difference)
+    }
+    removeLeadingZeroLimbs()
+  }
+
   /// Replaces the value with `self × base^exponent`.
   mutating func multiply(by base: UInt32, toThePower exponent: Int) {
     let chunk = Self.largestPower(of: base)
@@ -100,5 +127,15 @@ struct BigNatural: Equatable, Sendable {
 
   private mutating func removeLeadingZeroLimbs() {
     while limbs.last == 0 { limbs.removeLast() }
+  }
+}
+
+extension BigNatural: Comparable {
+  static func < (left: BigNatural, right: BigNatural) -> Bool {
+    if left.limbs.count != right.limbs.count { return left.limbs.count < right.limbs.count }
+    for index in left.limbs.indices.reversed() where left.limbs[index] != right.limbs[index] {
+      return left.limbs[index] < right.limbs[index]
+    }
+    return false
   }
 }

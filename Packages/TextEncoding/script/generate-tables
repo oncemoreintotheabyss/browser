@@ -101,6 +101,74 @@ module TableGenerator
       encodings.flat_map { |encoding| encoding[:labels].map { [it, encoding[:name]] } }
     end
   end
+
+  # One of the standard's index files: pointers and their code points.
+  class Index
+    attr_reader :file_name
+
+    def initialize(file_name:)
+      @file_name = file_name
+    end
+
+    # Pointer => code point, for the pointers the index has.
+    def code_points
+      lines = File.readlines(File.join(SPEC, file_name), chomp: true)
+      entries = lines.reject { it.empty? || it.start_with?('#') }
+      entries.to_h do |entry|
+        pointer, code_point = entry.split("\t")
+        [Integer(pointer.strip, 10), Integer(code_point, 16)]
+      end
+    end
+  end
+
+  # Formats numbers as the rows of a Swift array literal.
+  class ArrayRows
+    def initialize(values:, per_row:, digits:)
+      @values = values
+      @per_row = per_row
+      @digits = digits
+    end
+
+    def to_s
+      rows = @values.each_slice(@per_row).map do |slice|
+        "    #{slice.map { format("0x%0#{@digits}X", it) }.join(', ')},"
+      end
+      rows.join("\n")
+    end
+  end
+
+  # The index of one single-byte encoding: 128 code points for bytes 0x80 to 0xFF.
+  class SingleByteIndex
+    UNMAPPED = 0xFFFF
+
+    # Every single-byte encoding except ISO-8859-8-I, which uses the index of ISO-8859-8.
+    ENCODINGS = %w[
+      IBM866 ISO-8859-2 ISO-8859-3 ISO-8859-4 ISO-8859-5 ISO-8859-6 ISO-8859-7 ISO-8859-8 ISO-8859-10
+      ISO-8859-13 ISO-8859-14 ISO-8859-15 ISO-8859-16 KOI8-R KOI8-U macintosh windows-874 windows-1250
+      windows-1251 windows-1252 windows-1253 windows-1254 windows-1255 windows-1256 windows-1257
+      windows-1258 x-mac-cyrillic
+    ].freeze
+
+    def initialize(encoding:)
+      @encoding = encoding
+      @index = Index.new(file_name: "index-#{encoding.downcase}.txt")
+    end
+
+    def generate
+      code_points = @index.code_points
+      values = (0...128).map { code_points.fetch(it, UNMAPPED) }
+      body = <<~SWIFT
+        extension SingleByteIndex {
+          /// Index #{@encoding}. 0xFFFF marks a pointer the index does not have.
+          static let #{SWIFT_CASES.fetch(@encoding)} = SingleByteIndex(codePoints: [
+        #{ArrayRows.new(values: values, per_row: 8, digits: 4)}
+          ])
+        }
+      SWIFT
+      SwiftFile.new(name: "SingleByteIndex+#{@encoding}.swift", source: @index.file_name).write(body)
+    end
+  end
 end
 
 TableGenerator::LabelTable.new.generate
+TableGenerator::SingleByteIndex::ENCODINGS.each { TableGenerator::SingleByteIndex.new(encoding: it).generate }

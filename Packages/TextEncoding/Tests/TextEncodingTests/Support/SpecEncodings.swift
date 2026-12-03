@@ -12,11 +12,20 @@ struct SpecEncodings {
     let name: String
   }
 
-  let entries: [Entry]
+  let sections: [Section]
+
+  var entries: [Entry] { sections.flatMap(\.encodings) }
+
+  /// The names under "Legacy single-byte encodings".
+  var singleByteNames: [String] {
+    sections
+      .filter { $0.heading == "Legacy single-byte encodings" }
+      .flatMap(\.encodings)
+      .map(\.name)
+  }
 
   init() throws {
     let url = Fixtures.root.appending(path: "Spec/encodings.json")
-    let sections = try JSONDecoder().decode([Section].self, from: Data(contentsOf: url))
-    entries = sections.flatMap(\.encodings)
+    sections = try JSONDecoder().decode([Section].self, from: Data(contentsOf: url))
   }
 }

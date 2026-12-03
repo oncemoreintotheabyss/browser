@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the 28 legacy single-byte encodings (IBM866, ISO-8859-2 to -16, KOI8-R, KOI8-U, macintosh, windows-874, windows-1250 to -1258, x-mac-cyrillic), with indexes generated from the standard's index files.
 - Added the UTF-16BE/LE, replacement, and x-user-defined decoders.
 - Added the conformance ratchet and the first web-platform-tests ports (labels, fatal flag, byte order marks, end-of-queue, streaming).
 - Added `TextDecoder`, the semantics of the JavaScript object: `fatal`, `ignoreBOM`, and `stream`.

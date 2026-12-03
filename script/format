@@ -1,0 +1,6 @@
+#!/bin/sh
+# Format every package, or only the named packages.
+set -e
+cd "$(dirname "$0")/.."
+
+exec script/each-package format "$@"

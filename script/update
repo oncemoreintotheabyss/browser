@@ -1,0 +1,6 @@
+#!/bin/sh
+# Bring an existing clone or worktree up to date after pulling.
+set -e
+cd "$(dirname "$0")/.."
+
+script/bootstrap

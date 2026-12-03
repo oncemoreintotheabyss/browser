@@ -1,0 +1,37 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Generate a new Swift package in Packages/.
+#
+#   script/new-package HTMLParser
+
+require "erb"
+require "fileutils"
+
+name = ARGV.first
+abort "usage: script/new-package Name" unless ARGV.size == 1
+abort "Name must be UpperCamelCase letters and digits: #{name}" unless name.match?(/\A[A-Z][A-Za-z0-9]*\z/)
+
+root = File.expand_path("..", __dir__)
+template = File.join(root, "Templates", "Package")
+package = File.join(root, "Packages", name)
+abort "Packages/#{name} already exists" if File.exist?(package)
+
+FileUtils.mkdir_p(package)
+Dir.chdir(package) do
+  system("swift", "package", "init", "--type", "library", "--name", name, exception: true)
+
+  # The repo's root .gitignore covers every package.
+  FileUtils.rm(".gitignore")
+  FileUtils.rm_rf(".build")
+
+  ["AGENT.md", "CHANGELOG.md", "Package.swift"].each do |file|
+    source = File.read(File.join(template, "#{file}.erb"))
+    File.write(file, ERB.new(source, trim_mode: "-").result_with_hash(name: name))
+  end
+
+  FileUtils.cp_r(File.join(template, "script"), "script")
+  system("script/format", exception: true)
+end
+
+puts "Created Packages/#{name}. Next: fill in Packages/#{name}/AGENT.md."

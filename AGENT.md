@@ -29,6 +29,8 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - Update your package's `CHANGELOG.md` with each meaningful change.
 - Small PRs, merged fast. Rebase on `main` often. A long-lived branch is a bug.
 - PRs merge automatically when CI is green. CI is the only reviewer, so do not weaken a check to get a PR through.
+- Open the PR ready, not draft, then queue it: `gh pr merge --auto --squash`. It merges through the merge queue once the `CI` check passes.
+- `main` only accepts squash merges through the merge queue. Do not push to it.
 - Conformance pass counts may only go up.
 
 ## Code

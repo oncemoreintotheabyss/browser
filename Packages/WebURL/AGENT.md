@@ -19,9 +19,9 @@ Everything public is a `Sendable`, `Hashable` value type:
 - `WebURL.IPv4Address` and `WebURL.IPv6Address`, with `serialized`.
 - `WebURL.Path`: `.opaque` or `.segments`, with `serialized`.
 - `WebURL.Origin`, from `url.origin`: `.opaque` or `.tuple(scheme:host:port:)`, with `serialized`. It is `Sendable` but not `Equatable`; see Decisions.
-- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`, `origin`).
+- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `origin`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`). All but `href` and `origin` are settable and run the interface's setters: `url.attributes.search = "q=1"` changes `url`.
 
-A `WebURL` can only be made by the parser, so it is always valid and normalized, and equal URLs have equal serializations.
+A `WebURL` can only be made by the parser and changed by the standard's setters, so it is always valid and normalized, and equal URLs have equal serializations.
 
 This package consumes no other package in the repo. It links the system ICU for IDNA.
 
@@ -68,6 +68,9 @@ What is behind the categories:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- There is no `href` setter. It is the one setter of the interface that can fail (it throws a `TypeError`), and a Swift property setter cannot report that. Callers parse a new `WebURL` and replace the old one, which is all the standard's `href` setter does.
+- The setters are the `set` side of the `WebURL.Attributes` properties (`url.attributes.host = "example.org"`), not methods on `WebURL`. They take the interface's strings and follow its rule that an unacceptable value is ignored without an error, so they belong with the interface's getters. Rejected: `mutating func setHost(_:)` and friends on `WebURL`, which would put two meanings of `host` and `port` on one type.
+- A setter keeps whatever the parser changed before it failed, because the standard's parser modifies the URL in place. Setting `host` to `example.org:99999` changes the host and leaves the port.
 - `WebURL.Origin` is not `Equatable`. Two opaque origins are never the same origin, even when computed from the same URL, and a value type has no identity to express that; a synthesized `==` would call them equal. The Security component (P5) has to mint identities for opaque origins before comparing.
 - A `file:` URL has an opaque origin. The standard leaves this to the implementation and says to return an opaque origin when in doubt.
 - A `blob:` URL takes its origin from the URL in its path. There is no blob URL store in this package, so the blob URL entry step of the standard is skipped; whoever owns the store (File API) will need to pass the entry in.

@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the setters of the `URL` interface as settable properties of `WebURL.Attributes`, checked against WPT `setters_tests.json`.
 - Added `WebURL.Origin` and `WebURL.origin`, checked against the `origin` values of WPT `urltestdata.json`.
 - Added `WebURL`: the standard's basic URL parser with base URLs, the URL serializer, and the string attributes of the `URL` interface, checked against WPT `urltestdata.json`.
 - Added host parsing and serialization: domains with IDNA through the system ICU, IPv4, IPv6, opaque hosts, and the empty host, as `WebURL.Host`.

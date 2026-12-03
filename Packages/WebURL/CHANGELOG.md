@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added host parsing and serialization: domains with IDNA through the system ICU, IPv4, IPv6, opaque hosts, and the empty host, as `WebURL.Host`.
 - Added a conformance ratchet: one expected-failures file per upstream test file, checked in both directions.
 - Added the percent-encode sets, UTF-8 percent-encoding, and percent-decoding, checked against WPT `percent-encoding.json`.
 - Measured Foundation's `URL` and `URLComponents` against WPT `urltestdata.json` and recorded the result in `AGENT.md`.

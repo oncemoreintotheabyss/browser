@@ -1,25 +1,5 @@
-0 [Data state] Correct Doctype lowercase
-1 [Data state] Correct Doctype uppercase
-2 [Data state] Correct Doctype mixed case
-3 [Data state] Correct Doctype case with EOF
 4 [Data state] Truncated doctype start
-5 [Data state] Doctype in error
-17 [Data state] Simple comment
-18 [Data state] Comment, Central dash no space
-19 [Data state] Comment, two central dashes
-20 [Data state] Comment, central less-than bang
-21 [Data state] Unfinished comment
-22 [Data state] Unfinished comment after start of nested comment
 23 [Data state] Start of a comment
-24 [Data state] Short comment
-25 [Data state] Short comment two
-26 [Data state] Short comment three
-27 [Data state] < in comment
-28 [Data state] << in comment
-29 [Data state] <! in comment
-30 [Data state] <!- in comment
-31 [Data state] Nested comment
-32 [Data state] Nested comment with extra <
 33 [Script data state] < in script data
 34 [Script data state] <! in script data
 35 [Script data state] <!- in script data

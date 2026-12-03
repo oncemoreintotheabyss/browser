@@ -13,13 +13,15 @@
 
 require_relative 'port_test262/byte_conversion_values'
 require_relative 'port_test262/fixture'
+require_relative 'port_test262/string_of_number'
 
 package_root = File.expand_path('..', __dir__)
 suite_root = File.realpath(File.join(package_root, 'Suites', 'test262'))
 fixture_root = File.join(package_root, 'Tests', 'Fixtures', 'test262')
 
 sources = [
-  ByteConversionValues.new(suite_root:)
+  ByteConversionValues.new(suite_root:),
+  StringOfNumber.new(suite_root:)
 ]
 
 sources.each do |source|

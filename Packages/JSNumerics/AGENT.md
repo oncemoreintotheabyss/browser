@@ -29,9 +29,34 @@ There is no standalone suite. test262 covers these algorithms through JavaScript
 
 Run everything with `script/test`. Once the engine can run test262 directly, these fixtures become redundant and the ratchet moves there.
 
+## What Swift already provides
+
+Measured on Swift 6.4.2 before writing any algorithm. The property tests keep measuring it on every run.
+
+### `Double.description`
+
+Its digits are the shortest that round-trip, and the closest to the true value among those: exactly the `s` of Number::toString step 5 with the tie-breaking of Note 2. Only the notation differs.
+
+| Value | `description` | ECMAScript |
+|---|---|---|
+| 1 | `1.0` | `1` |
+| -0 | `-0.0` | `0` |
+| 1e-6 | `1e-06` | `0.000001` |
+| 1e-7 | `1e-07` | `1e-7` |
+| 2^53 | `9007199254740992.0` | `9007199254740992` |
+| 2^53 + 2 | `9.007199254740994e+15` | `9007199254740994` |
+| 1e20 | `1e+20` | `100000000000000000000` |
+| 1e21 | `1e+21` | `1e+21` |
+| NaN | `nan` | `NaN` |
+| Infinity | `inf` | `Infinity` |
+
+So `shortestDecimalDigits(of:)` reads the digits and the position of the point back out of `description`, and this package does the notation.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Shortest decimal digits come from `Double.description`.** It was measured to give the digits the specification asks for (see above), it is fast, and it is maintained by the Swift project. Rejected: porting Ryu, Grisu or Schubfach, which would be several hundred lines and a table of constants to get the same digits. The tests check on random doubles that the digits round-trip and that no shorter digits do.
 
 - **Fixtures are ported by a Ruby script that reads test262 as text.** Rejected: running the test262 files in Node with the functions under test instrumented, which would port more cases with less code, because it executes downloaded files and makes the fixtures depend on V8's behavior rather than on what the tests assert. Rejected: a JavaScript parser dependency for the port script; the patterns ported are single-line assertions and a string scan is enough.
 - **test262 is fetched in `script/bootstrap` although the tests do not read it.** It costs CI a sparse fetch of a few folders, and it keeps the pinned commit in one executable place next to the fixtures that cite it.

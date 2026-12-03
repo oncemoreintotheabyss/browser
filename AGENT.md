@@ -2,6 +2,8 @@
 
 Rules for anyone working in this repo. Many agents work here at the same time; these rules exist so they do not collide.
 
+The plan is [project/PLAN.md](project/PLAN.md): components, how they depend on each other, and milestones. Read it to see where your task fits.
+
 Packages may add their own `AGENT.md`. Read it before working in that package. Where it conflicts with this file, the package's file wins inside that package.
 
 ## Staying out of each other's way

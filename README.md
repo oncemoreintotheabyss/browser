@@ -48,6 +48,7 @@ script/generate Name      # generate a new package
 Each package has the same scripts in its own `script/` folder.
 
 Contributors, human or otherwise: read [AGENT.md](AGENT.md) first.
+The plan is in [project/PLAN.md](project/PLAN.md).
 
 ## Disclaimer
 

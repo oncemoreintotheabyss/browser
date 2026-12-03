@@ -1,0 +1,303 @@
+# Plan
+
+Status: draft, 2026-12-03.
+Component names below are descriptive placeholders, not final names.
+
+## Principles
+
+- Small moves. Every step ends in something runnable or testable.
+- Vertical slices over horizontal layers: an ugly page on screen beats a perfect tokenizer nobody calls.
+- Built to be worked on by many agents at once. Parallelism is a design constraint, not a nice-to-have (see Repo layout and parallel work).
+- Each component is its own Swift package in its own folder of one shared repo, with its own `Package.swift`, `script/` folder, tests, and CHANGELOG.
+- Components talk through small, plain-data interfaces so they can be built and tested alone.
+- Contract first: the interface types and fixtures between two components land before either side is built, so both sides can start at once.
+- Conformance suites are the spec for "done": html5lib-tests, web-platform-tests (WPT), test262.
+- WebKit is the bootstrap engine and the reference oracle (render the same page in both, diff the output).
+- Lean on Apple frameworks for everything that is not the engine itself: CoreText, CoreGraphics, Metal, ImageIO, Network, Security, Compression, AVFoundation, SQLite.
+- Swift 6 strict concurrency from day one. Swift Testing. SwiftUI only.
+- Interpreter before JIT. Correct before fast. Single process before multi-process.
+
+## Repo layout and parallel work
+
+One git repo, one folder per component. Git conflicts come from two branches editing the same file, not from sharing a repo, so the layout is designed to leave almost no shared files.
+
+```txt
+browser/                  github.com/oncemoreintotheabyss/browser (public)
+  project/PLAN.md         this file
+  Apps/Browser/           Xcode project; thin shell, logic lives in packages
+  Packages/
+    HTMLParser/           Package.swift, Sources/, Tests/, script/, CHANGELOG.md
+    CSSParser/
+    JSLexer/
+    ...
+  script/                 repo-wide: runs each package's scripts
+```
+
+### Rules that keep agents out of each other's way
+
+- **One task, one package, one worktree, one PR.** Each agent works in its own git worktree on its own branch and touches one package folder.
+- **No shared hot files.** No root `Package.swift` listing every package, no root CHANGELOG, no central registry file that every new feature has to edit. Each package has its own.
+- **Shared files change in their own PRs.** CI config, the package template, lint config: rare, small, and never bundled with feature work.
+- **Interface changes go first and alone.** A change to a contract between packages is its own PR, merged before the work that depends on it fans out. Being in one repo makes this a single atomic change across both sides.
+- **Small PRs, merged fast.** Short-lived branches are the main defense against conflicts. A merge queue keeps `main` green.
+- **Agents merge on their own (for now).** A PR merges automatically once CI is green: tests, lint, format, and no drop in that package's conformance pass count. No human review per PR. The human role is product owner and system architect: sets direction, owns contracts and the plan, reviews demos at milestones.
+- **CI is path-filtered.** A PR touching `Packages/HTMLParser` tests that package and its dependents only, so tracks do not wait on each other.
+- **Tasks are claimed before they are started** (GitHub issues, one per task) so two agents never pick up the same work.
+- **Conformance suites are fetched, not committed.** html5lib-tests, test262, and WPT are pinned to a commit and downloaded by `script/bootstrap` into a cache shared across worktrees.
+- **The app's Xcode project uses folder-synchronized groups**, so adding a file does not edit the project file.
+
+### Parallelism inside a package
+
+Folders stop conflicts between components. Inside a big component, work is split so that tasks map to separate files:
+
+- One file per spec unit: per tokenizer state group, per CSS property, per layout mode, per JS builtin, per bytecode instruction family.
+- Expected-failure lists for conformance suites are one file per upstream test file, not one giant list.
+- Registration points (a table of all CSS properties, all builtins) are the remaining hot spots. Keep them one line per entry, alphabetized, so concurrent additions merge cleanly.
+
+### Where the real blocking is
+
+Not git. Dependency chains: Layout wants Style's output, Style wants Selectors, and so on. The fix is contract first:
+
+- Land the output types of each stage (parsed stylesheet, computed style, layout tree, display list) early, with hand-written fixtures.
+- Downstream components build against the fixtures while upstream is still being written.
+- Example: Layout starts on day one from fixture computed styles and a fake text measurer, long before Style exists.
+
+With that in place, every component in the tables below can have agents on it at the same time, not just the leaves.
+
+### When to split a package into its own repo
+
+When it is stable and useful outside this project (URL, Encoding, HTMLParser, the JS engine as a whole). Not before.
+
+## The seam: engine interface
+
+The app never imports WebKit or the Swift engine directly. It imports one package that defines the engine protocol; each engine is an adapter package conforming to it.
+
+```txt
+BrowserApp ──> EngineInterface <── WebKitEngine   (wraps WebKit's SwiftUI WebView/WebPage)
+                                <── SwiftEngine    (wraps our engine)
+```
+
+What the interface covers, grown only as the app needs it:
+
+- A SwiftUI view for the page content
+- Navigation commands: load, reload, stop, back, forward
+- Observable state: URL, title, loading, progress, back/forward availability, favicon
+- Later: find in page, zoom, downloads, new-window and permission requests, JS dialogs, session restore, snapshots
+
+Engine choice is per tab, switchable at runtime. That makes side-by-side comparison a feature of the app, not just of the test rig.
+
+## Components
+
+Tracks: **A** app, **E** rendering engine, **J** JavaScript engine, **P** platform services, **T** tooling.
+
+"Leaf" means no dependency on our other components, so it can start today, in parallel with everything else.
+
+### A: App
+
+| #   | Component       | Does                                                                   | Depends on  | Leaf |
+| --- | --------------- | ---------------------------------------------------------------------- | ----------- | ---- |
+| A1  | EngineInterface | The engine protocol and shared value types                             | none        | yes  |
+| A2  | WebKitEngine    | Adapter: WebKit behind A1                                              | A1          |      |
+| A3  | BrowserApp      | macOS + iOS/iPadOS SwiftUI app: windows, tabs, address bar, navigation | A1          |      |
+| A4  | BrowserData     | History, bookmarks, session restore, settings (SwiftData/SQLite)       | none        | yes  |
+| A5  | SwiftEngine     | Adapter: our engine behind A1                                          | A1, E-track |      |
+
+### E: Rendering engine
+
+| #   | Component     | Does                                                                                                   | Depends on                             | Leaf |
+| --- | ------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------- | ---- |
+| E1  | URL           | WHATWG URL parsing and serialization (evaluate Foundation `URL` against WPT URL tests first)           | none                                   | yes  |
+| E2  | Encoding      | WHATWG Encoding: sniffing and decoding bytes to text                                                   | none                                   | yes  |
+| E3  | HTMLParser    | Tokenizer and tree builder; emits tree-construction events, not DOM nodes                              | none                                   | yes  |
+| E4  | DOM           | Node tree, mutation, events, ranges                                                                    | none                                   | yes  |
+| E5  | CSSParser     | CSS Syntax: tokenizer, rules, declarations, values                                                     | none                                   | yes  |
+| E6  | Selectors     | Selector parsing, matching, specificity                                                                | E5; node access via protocol           |      |
+| E7  | Style         | Cascade, inheritance, computed values, custom properties, media queries                                | E5, E6                                 |      |
+| E8  | Layout        | Box tree, then block, inline, flex, grid, table, positioned, floats                                    | E7 output; text measuring via protocol |      |
+| E9  | Text          | Font matching, shaping, line breaking, bidi on CoreText                                                | none                                   | yes  |
+| E10 | Paint         | Display list from layout tree; stacking contexts                                                       | E8 output                              |      |
+| E11 | Raster        | Display list to pixels: CoreGraphics first, Metal later                                                | none (consumes display list type)      | yes  |
+| E12 | Compositor    | Layers, scrolling, animations, hit testing                                                             | E10, E11                               |      |
+| E13 | Images        | Decoding via ImageIO; animated images                                                                  | none                                   | yes  |
+| E14 | SVG           | SVG parsing and rendering                                                                              | E4, E7, E11                            |      |
+| E15 | EventLoop     | HTML event loop, task queues, timers, rendering opportunities                                          | none                                   | yes  |
+| E16 | Document      | Glue: navigation, document lifecycle, loading pipeline, input events, forms, focus, selection, editing | most of E                              |      |
+| E17 | Accessibility | Accessibility tree exposed through SwiftUI accessibility                                               | E4, E8                                 |      |
+| E18 | Media         | `<audio>`/`<video>` on AVFoundation                                                                    | E16                                    |      |
+| E19 | Canvas        | 2D canvas on CoreGraphics; WebGL/WebGPU much later                                                     | E11, J-track                           |      |
+| E20 | MathML        | MathML Core layout and rendering: fractions, radicals, scripts, stretchy operators, math fonts         | E4, E7, E8, E9                         |      |
+
+E3/E4, E6/E4, and E8/E9 are decoupled by protocols so each side can be developed and tested without the other.
+
+### J: JavaScript engine
+
+| #   | Component     | Does                                                  | Depends on  | Leaf |
+| --- | ------------- | ----------------------------------------------------- | ----------- | ---- |
+| J1  | JSLexer       | Tokens, including regex and template literal contexts | none        | yes  |
+| J2  | JSParser      | AST, early errors, scope analysis                     | J1          |      |
+| J3  | JSBytecode    | Compiler from AST to bytecode                         | J2          |      |
+| J4  | JSInterpreter | Bytecode VM, execution contexts, realms               | J3          |      |
+| J5  | JSHeap        | Object model, shapes, garbage collector               | none        | yes  |
+| J6  | JSBuiltins    | Object, Function, Array, String, Promise, Proxy, etc. | J4, J5      |      |
+| J7  | JSRegExp      | Regex compiler and matcher                            | none        | yes  |
+| J8  | JSNumerics    | Number-to-string, string-to-number, BigInt            | none        | yes  |
+| J9  | JSIntl        | Intl and Temporal over Foundation/ICU                 | J6          |      |
+| J10 | JSModules     | Module loading and linking                            | J4          |      |
+| J11 | WebIDL        | IDL parser and Swift binding code generator           | none        | yes  |
+| J12 | Bindings      | Generated glue between J-track and E4/E16             | J6, J11, E4 |      |
+| J13 | WebAssembly   | Much later                                            | J4          |      |
+| J14 | JIT           | Much later; platform restrictions on iOS (see Risks)  | J4          |      |
+
+Until J-track is usable, SwiftEngine can run scripts on system JavaScriptCore behind a small script-engine protocol, the same bootstrap trick as WebKit for the app.
+
+### P: Platform services
+
+| #   | Component | Does                                                                         | Depends on       | Leaf |
+| --- | --------- | ---------------------------------------------------------------------------- | ---------------- | ---- |
+| P1  | Fetch     | Fetch spec on URLSession/Network: requests, redirects, CORS, referrer policy | E1               |      |
+| P2  | HTTPCache | HTTP caching semantics                                                       | none             | yes  |
+| P3  | Cookies   | Cookie parsing, storage, partitioning                                        | E1               |      |
+| P4  | Storage   | localStorage, sessionStorage, IndexedDB, Cache API on SQLite                 | none             | yes  |
+| P5  | Security  | Origins, CSP, mixed content, HSTS, permissions, sandbox flags                | E1               |      |
+| P6  | Processes | Multi-process split and sandboxing (XPC on macOS; iOS options TBD)           | everything       |      |
+| P7  | Workers   | Web workers, service workers                                                 | J-track, E15, P1 |      |
+
+### T: Tooling
+
+| #   | Component         | Does                                                                    | Depends on   | Leaf |
+| --- | ----------------- | ----------------------------------------------------------------------- | ------------ | ---- |
+| T1  | ConformanceRunner | Runs html5lib-tests, test262, WPT subsets; tracks pass counts over time | none         | yes  |
+| T2  | HeadlessShell     | CLI: URL or file in; DOM dump, layout tree dump, or PNG out             | E-track      |      |
+| T3  | VisualDiff        | Renders a page in WebKitEngine and SwiftEngine, diffs the images        | A2, A5       |      |
+| T4  | DevTools          | Inspector, console, network panel                                       | E16, J-track |      |
+| T5  | PackageTemplate   | Package template: `script/*`, lint and format config, path-filtered CI  | none         | yes  |
+
+## Dependency shape
+
+```txt
+Leaves (start any time, in parallel):
+  A1 A4 E1 E2 E3 E4 E5 E9 E11 E13 E15 J1 J5 J7 J8 J11 P2 P4 T1 T5
+
+First joins:
+  A1 ─> A2 ─> A3                         (browser that works, on WebKit)
+  E3 + E4 ─> parsed document
+  E5 ─> E6 ─> E7 ─> E8 ─> E10 ─> E11   (pixels)
+  J1 ─> J2 ─> J3 ─> J4 ─> J6            (running scripts)
+
+Late joins:
+  E16 (Document)    ties E-track together
+  J12 (Bindings)    ties J-track to E-track
+  A5  (SwiftEngine) ties E-track to the app
+```
+
+## Milestones
+
+Each milestone is a demo, not a layer. Tracks A, E, and J advance independently.
+
+### Track A: app
+
+|   # | Milestone                               | Demo                                                     |
+| --: | --------------------------------------- | -------------------------------------------------------- |
+| A-0 | Repo, package template, scripts         | `script/test` is green on an empty package               |
+| A-1 | EngineInterface + WebKitEngine          | One window, one hardcoded URL, rendered via the protocol |
+| A-2 | Address bar, back/forward/reload        | Usable single-tab browser on macOS                       |
+| A-3 | iOS/iPadOS target                       | Same app on a phone and tablet                           |
+| A-4 | Tabs and windows                        | Daily-driver shape                                       |
+| A-5 | History, bookmarks, session restore     | Survives a relaunch                                      |
+| A-6 | Second engine slot                      | A stub engine that renders "hello" proves the swap works |
+| A-7 | Downloads, find in page, zoom, settings | Fills in as needed                                       |
+
+### Track E: rendering engine
+
+|    # | Milestone                                                | Demo                                           |
+| ---: | -------------------------------------------------------- | ---------------------------------------------- |
+|  E-0 | HTML tokenizer                                           | html5lib tokenizer tests passing               |
+|  E-1 | Tree builder + minimal DOM                               | CLI prints a DOM tree for an HTML file         |
+|  E-2 | CSS parser                                               | CLI prints parsed stylesheets                  |
+|  E-3 | Selectors + cascade                                      | CLI prints computed styles per element         |
+|  E-4 | Block layout with text                                   | CLI writes a PNG of a text-only page           |
+|  E-5 | SwiftEngine adapter                                      | That page shows up in a browser tab            |
+|  E-6 | Fetch + links                                            | Click from page to page on simple static sites |
+|  E-7 | Inline layout, images, colors, borders, backgrounds      | Simple real-world pages are recognizable       |
+|  E-8 | Scrolling, hit testing, text selection                   | Feels like a page, not a picture               |
+|  E-9 | Forms and input                                          | Submit a search form                           |
+| E-10 | Flexbox                                                  |                                                |
+| E-11 | Positioned layout, floats, tables                        |                                                |
+| E-12 | Grid                                                     |                                                |
+| E-13 | Scripts via JavaScriptCore bootstrap + first bindings    | DOM-manipulating pages work                    |
+| E-14 | Metal raster, compositor, animations                     | Smooth scrolling                               |
+| E-15 | MathML                                                   | Fractions, roots, and scripts render in a page |
+| E-16 | Onward: SVG, canvas, media, accessibility, multi-process |                                                |
+
+### Track J: JavaScript engine
+
+|   # | Milestone                                             | Demo                                                    |
+| --: | ----------------------------------------------------- | ------------------------------------------------------- |
+| J-0 | Lexer                                                 | Tokenizes test262 sources                               |
+| J-1 | Parser                                                | test262 parse tests passing                             |
+| J-2 | Bytecode + interpreter core                           | CLI REPL: arithmetic, variables, functions, closures    |
+| J-3 | Object model + GC                                     | Objects, prototypes, arrays; survives allocation stress |
+| J-4 | Core builtins                                         | test262 pass count climbing; tracked per commit         |
+| J-5 | Exceptions, iterators, generators, async              |                                                         |
+| J-6 | RegExp                                                |                                                         |
+| J-7 | Modules                                               |                                                         |
+| J-8 | Embedding API + WebIDL bindings                       | Replaces JavaScriptCore in SwiftEngine                  |
+| J-9 | Onward: Intl, Temporal, performance, WebAssembly, JIT |                                                         |
+
+## Maybe: things in and around a browser
+
+An unordered collection of web and internet related things that may or may not make sense in or around a browser. Nothing here is committed to, scheduled, or blocking. Each would be its own package, so any of them can be picked up independently, and most are useful outside the browser too.
+
+| Idea                | What it could be                                                     | Leans on                                      |
+| ------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| RSS/Atom            | Feed parsing, discovery from a page, a built-in feed reader          | XML parsing, P1 Fetch                         |
+| Podcasts            | Podcast feeds on top of RSS/Atom: subscriptions, playback, downloads | RSS/Atom, E18 Media                           |
+| PDF viewer          | Viewing PDFs in a tab                                                | PDFKit to start; our own later, on E11 Raster |
+| LaTeX to HTML/PDF   | Rendering LaTeX documents or fragments                               | E20 MathML, HTML to PDF                       |
+| Markdown to HTML    | Rendering `.md` files and URLs as pages                              | E3 HTMLParser output types                    |
+| HTML to PDF         | Print and save-as-PDF; paged layout                                  | E8 Layout (pagination), E10 Paint             |
+| Reader mode         | Extracting the article from a page and restyling it                  | E4 DOM, E7 Style                              |
+| Built-in ad blocker | Blocking requests and hiding elements from filter lists              | P1 Fetch, E6 Selectors                        |
+
+Others in the same spirit, to keep or strike:
+
+| Idea                               | What it could be                                                                                                                                                  | Leans on                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Tracker and cookie-banner blocking | Same machinery as the ad blocker, different lists                                                                                                                 | Ad blocker, P3 Cookies                        |
+| Page archiving                     | Saving a page as a single self-contained file                                                                                                                     | P1 Fetch, E16 Document                        |
+| Translation                        | Translating a page in place                                                                                                                                       | Apple's Translation framework                 |
+| Text to speech                     | Reading a page or reader-mode article aloud                                                                                                                       | Reader mode, AVFoundation                     |
+| Gemini and Gopher                  | Other small-internet protocols behind the same tab UI                                                                                                             | A1 EngineInterface                            |
+| JSON, XML, and plain-text viewers  | Readable rendering of non-HTML responses                                                                                                                          | E16 Document                                  |
+| User styles and user scripts       | Per-site CSS and JavaScript supplied by the user                                                                                                                  | E7 Style, J-track                             |
+| Agent/LLM chat panel               | A side panel that can read the current page and answer, summarize, or act on it; model is the user's choice, local or remote                                      | A3 BrowserApp, E4 DOM, reader mode            |
+| Features built as extensions       | An extension system the browser's own optional features are built on (ad blocker, reader mode, feed reader), so they prove the API and can be removed or replaced | WebExtensions-style API, J-track, P5 Security |
+
+## Platform notes
+
+- Separate macOS and iOS/iPadOS builds are fine where needed; shared code is the default.
+- A system library present on macOS but not iOS gets bundled for iOS behind the same Swift wrapper, so callers do not care.
+- To verify per component before leaning on it: what each OS ships and exposes publicly (ICU, SQLite, compression codecs, font formats, image formats).
+
+## Risks and open questions
+
+- **iOS engine policy.** Shipping a non-WebKit engine on iOS is restricted by Apple by region and entitlement (BrowserEngineKit). Fine for development and sideloading; a real blocker for App Store distribution. Needs a current read of Apple's rules before A-3 gets serious.
+- **JIT on iOS.** Writable-executable memory needs entitlements a third party may not get. Plan for an interpreter-only engine being the permanent state on iOS.
+- **Sandboxing on iOS.** Multi-process isolation outside BrowserEngineKit is limited. P6 may be macOS-first.
+- **Scope.** The web platform is enormous. Milestones are ordered so that every stop along the way is still a working thing.
+- **Swift performance traps.** ARC traffic and existential overhead in hot paths (DOM, GC heap, interpreter loop) need deliberate data-structure choices early: indices into arenas rather than class graphs, noncopyable types where they help.
+- **GC design in Swift.** A tracing collector alongside ARC is the hardest single design problem in J-track. Prototype J5 early and alone.
+- **Merge throughput.** With many agents, the bottleneck becomes merging, not writing. Needs fast per-package CI and a merge queue.
+- **CI is the only reviewer.** With auto-merge, anything CI does not check is unchecked. Conformance ratchets (pass counts may only go up) and contract changes limited to their own PRs carry the weight a human reviewer would.
+- **Agent drift.** Many agents means many small design decisions made in isolation. Contracts, fixtures, and conformance suites are the guard rails; a short per-package `AGENT.md` states that package's scope and rules.
+- **Naming.** Browser, engine, and JS engine names are all TBD.
+
+## First moves
+
+1. Create the repo with the layout above, plus T5: a package template (`script/bootstrap`, `setup`, `test`, `build`, `run`, `format`, `lint`, `cibuild`) and path-filtered CI.
+2. Contracts: land the pipeline's interface types with fixtures (tree-construction events, parsed stylesheet, computed style, layout tree, display list, JS AST, bytecode).
+3. Fan out. Initial wave, all in parallel:
+   - A1 + A2 + A3 through milestone A-2: a working browser on WebKit.
+   - E3 through milestone E-0: HTML tokenizer against html5lib-tests.
+   - J1 through milestone J-0: JS lexer.
+   - Every other leaf, and every non-leaf whose input contract has landed.

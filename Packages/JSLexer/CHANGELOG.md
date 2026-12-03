@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added template literals: head, middle, tail, and no-substitution pieces with cooked and raw values.
 - Added string literals with every escape sequence, line continuations, and legacy octal escapes.
 - Added numeric literals: decimal, hexadecimal, octal, binary, numeric separators, BigInt, legacy octal, and non-octal decimal.
 - Added identifier names, keywords, `\u` escapes in names, and private identifiers.

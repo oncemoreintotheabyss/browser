@@ -91,9 +91,9 @@ public struct JSLexer: Sendable {
   ) throws(JSLexicalError) -> JSTokenKind {
     switch byte {
     case ASCII.backtick:
-      throw error(.unexpectedCharacter)
+      .template(try scanTemplate())
     case ASCII.rightBrace where goal.allowsTemplateTail:
-      throw error(.unexpectedCharacter)
+      .template(try scanTemplate())
     case ASCII.slash where goal.allowsRegularExpression:
       throw error(.unexpectedCharacter)
     default:

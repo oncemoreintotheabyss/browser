@@ -1,0 +1,43 @@
+1:0 template head cooked "a" raw "a"
+1:4 template head cooked "b" raw "b"
+1:8 identifierName c
+1:9 template tail cooked "d" raw "d"
+1:12 template tail cooked "e" raw "e"
+2:0 newline template head cooked "" raw ""
+2:3 punctuator {
+2:4 identifierName a
+2:5 punctuator :
+2:7 numericLiteral decimal number 1.0
+2:8 punctuator }
+2:9 template tail cooked "" raw ""
+3:0 newline template head cooked "" raw ""
+3:3 punctuator {
+3:4 identifierName a
+3:5 punctuator :
+3:7 punctuator {
+3:8 identifierName b
+3:9 punctuator :
+3:11 template head cooked "" raw ""
+3:14 identifierName c
+3:15 template tail cooked "" raw ""
+3:17 punctuator }
+3:18 punctuator }
+3:19 template tail cooked "" raw ""
+4:0 newline template head cooked "" raw ""
+4:3 identifierName function keyword
+4:12 punctuator (
+4:13 punctuator )
+4:15 punctuator {
+4:17 identifierName return keyword
+4:24 punctuator {
+4:25 punctuator }
+4:27 punctuator }
+4:28 template tail cooked "" raw ""
+5:0 newline template head cooked "" raw ""
+5:3 identifierName a
+5:4 template middle cooked "" raw ""
+5:7 template head cooked "" raw ""
+5:10 identifierName b
+5:11 template tail cooked "" raw ""
+5:13 template tail cooked "" raw ""
+6:0 newline endOfFile

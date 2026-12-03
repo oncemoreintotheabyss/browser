@@ -39,7 +39,10 @@ enum TokenListing {
     case .punctuator(let punctuator):
       ["punctuator", punctuator.rawValue]
     case .regularExpressionLiteral(let literal):
-      ["regularExpressionLiteral", "/\(escaped(Array(literal.body.utf16)))/\(literal.flags)"]
+      [
+        "regularExpressionLiteral",
+        "/\(escaped(Array(literal.body.utf16)))/\(escaped(Array(literal.flags.utf16)))",
+      ]
     case .stringLiteral(let literal):
       ["stringLiteral", quoted(literal.value)] + flags(for: literal)
     case .template(let element):

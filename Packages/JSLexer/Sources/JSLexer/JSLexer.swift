@@ -95,7 +95,7 @@ public struct JSLexer: Sendable {
     case ASCII.rightBrace where goal.allowsTemplateTail:
       .template(try scanTemplate())
     case ASCII.slash where goal.allowsRegularExpression:
-      throw error(.unexpectedCharacter)
+      .regularExpressionLiteral(try scanRegularExpression())
     default:
       .punctuator(try scanPunctuator())
     }

@@ -1,0 +1,113 @@
+1:0 identifierName a
+1:2 punctuator /
+1:4 identifierName b
+1:6 punctuator /
+1:8 identifierName c
+1:9 punctuator ;
+2:0 newline identifierName a
+2:2 punctuator /=
+2:5 identifierName b
+2:7 punctuator /
+2:9 identifierName c
+2:10 punctuator ;
+3:0 newline punctuator (
+3:1 identifierName a
+3:2 punctuator )
+3:4 punctuator /
+3:6 identifierName b
+3:8 punctuator /
+3:10 identifierName c
+3:11 punctuator ;
+4:0 newline identifierName a
+4:1 punctuator [
+4:2 numericLiteral decimal number 0.0
+4:3 punctuator ]
+4:5 punctuator /
+4:7 identifierName b
+4:9 punctuator /
+4:11 identifierName c
+4:12 punctuator ;
+5:0 newline numericLiteral decimal number 1.0
+5:2 punctuator /
+5:4 numericLiteral decimal number 2.0
+5:6 punctuator /
+5:8 numericLiteral decimal number 3.0
+5:9 punctuator ;
+6:0 newline stringLiteral "a"
+6:4 punctuator /
+6:6 numericLiteral decimal number 2.0
+6:8 punctuator /
+6:10 numericLiteral decimal number 3.0
+6:11 punctuator ;
+7:0 newline identifierName this keyword
+7:5 punctuator /
+7:7 numericLiteral decimal number 2.0
+7:9 punctuator /
+7:11 numericLiteral decimal number 3.0
+7:12 punctuator ;
+8:0 newline identifierName a
+8:1 punctuator .
+8:2 identifierName b
+8:4 punctuator /
+8:6 identifierName c
+8:8 punctuator /
+8:10 identifierName d
+8:11 punctuator ;
+9:0 newline identifierName a
+9:1 punctuator ++
+9:4 punctuator /
+9:6 numericLiteral decimal number 2.0
+9:8 punctuator /
+9:10 numericLiteral decimal number 3.0
+9:11 punctuator ;
+10:0 newline identifierName a
+10:1 punctuator .
+10:2 identifierName if keyword
+10:5 punctuator /
+10:7 numericLiteral decimal number 2.0
+10:9 punctuator /
+10:11 numericLiteral decimal number 3.0
+10:12 punctuator ;
+11:0 newline identifierName a
+11:1 punctuator ?.
+11:3 identifierName new keyword
+11:7 punctuator /
+11:9 numericLiteral decimal number 2.0
+11:11 punctuator /
+11:13 numericLiteral decimal number 3.0
+11:14 punctuator ;
+12:0 newline privateIdentifier a
+12:3 punctuator /
+12:5 identifierName b
+12:7 punctuator /
+12:9 identifierName c
+12:10 punctuator ;
+13:0 newline regularExpressionLiteral /a/
+13:4 punctuator /
+13:6 regularExpressionLiteral /b/
+13:9 punctuator ;
+14:0 newline identifierName x
+14:2 punctuator =
+14:4 punctuator {
+14:5 punctuator }
+14:7 punctuator /
+14:9 numericLiteral decimal number 2.0
+14:11 punctuator /
+14:13 numericLiteral decimal number 3.0
+14:14 punctuator ;
+15:0 newline identifierName f
+15:1 punctuator (
+15:2 punctuator )
+15:4 punctuator /
+15:6 numericLiteral decimal number 2.0
+15:8 punctuator /
+15:10 numericLiteral decimal number 3.0
+15:11 punctuator ;
+16:0 newline identifierName x
+16:2 punctuator =
+16:4 identifierName y
+17:0 newline punctuator /
+17:1 identifierName z
+17:2 punctuator /
+17:3 identifierName g
+18:0 newline endOfFile

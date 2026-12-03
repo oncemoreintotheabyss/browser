@@ -1,0 +1,5 @@
+1:0 regularExpressionLiteral /a/
+1:3 punctuator ;
+2:0 newline regularExpressionLiteral /c/
+2:3 punctuator ;
+3:0 newline endOfFile

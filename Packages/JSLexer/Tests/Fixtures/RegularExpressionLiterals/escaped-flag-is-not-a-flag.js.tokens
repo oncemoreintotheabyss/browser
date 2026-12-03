@@ -1,0 +1,4 @@
+1:0 regularExpressionLiteral /a/
+1:3 identifierName g escaped
+1:9 punctuator ;
+2:0 newline endOfFile

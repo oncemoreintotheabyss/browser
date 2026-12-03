@@ -1,0 +1,8 @@
+1:0 punctuator }
+1:2 identifierName a
+1:4 identifierName $
+1:5 punctuator {
+1:7 identifierName b
+1:9 punctuator }
+1:11 identifierName c
+1:13 unterminatedTemplate

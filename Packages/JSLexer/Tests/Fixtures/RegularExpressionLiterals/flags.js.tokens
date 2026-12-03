@@ -1,0 +1,28 @@
+1:0 regularExpressionLiteral /a/g
+1:4 punctuator ;
+2:0 newline regularExpressionLiteral /a/gimsuyd
+2:10 punctuator ;
+3:0 newline regularExpressionLiteral /a/v
+3:4 punctuator ;
+4:0 newline regularExpressionLiteral /a/xyz
+4:6 punctuator ;
+5:0 newline regularExpressionLiteral /a/gg
+5:5 punctuator ;
+6:0 newline regularExpressionLiteral /a/G1$_
+6:7 punctuator ;
+7:0 newline regularExpressionLiteral /a/\u00E9
+7:5 punctuator ;
+8:0 newline regularExpressionLiteral /a/g\u200C\u200D
+8:10 punctuator ;
+9:0 newline regularExpressionLiteral /a/g
+9:4 punctuator .
+9:5 identifierName source
+9:11 punctuator ;
+10:0 newline regularExpressionLiteral /a/g
+10:4 punctuator /
+10:5 numericLiteral decimal number 2.0
+10:6 punctuator ;
+11:0 newline regularExpressionLiteral /a/
+11:4 identifierName g
+11:5 punctuator ;
+12:0 newline endOfFile

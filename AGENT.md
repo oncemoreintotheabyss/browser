@@ -11,6 +11,7 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - One task, one package, one worktree, one branch, one PR.
 - Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
 - Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
+- A task issue has the `task` label and its track's label, sits under its component's tracking issue as a sub-issue, and carries the milestone it serves. When the task is done, close it with a comment summarizing what landed, what was decided, and what is still owed.
 - Shared files (root `script/`, `.github/`, `Templates/`, lint and format config, this file) change in their own PRs, never bundled with package work.
 - Do not add files that every feature must edit. No central registries, no root manifest listing packages.
 - Inside a package, put each spec unit in its own file (one CSS property, one JS builtin, one layout mode). Keep registration tables one entry per line, alphabetized.
@@ -46,7 +47,7 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 - A package depends on other packages in this repo by relative path, and only when it truly needs to. Prefer a small protocol over a dependency.
 - No third-party dependencies without an issue discussing it first.
 - Simple is better than clever. Intention-revealing names, no abbreviations.
-- Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content.
+- Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content. One sanctioned exception: a package that depends only on a protocol from another package may keep a small fake conformer in its own tests (as `BrowserUI` does with a fake engine).
 - Conformance suites (html5lib-tests, test262, web-platform-tests) are never committed. Your package's `script/bootstrap` pins one to a commit and fetches it with `../../script/fetch-suite`; it then appears at `Suites/<name>` in your package.
 - Keep the conformance ratchet inside your package: a list of expected failures per upstream test file, and a test that fails on an unexpected failure and on an unexpected pass. A pass count can then only go up, and the list shrinks as you go.
 - Record design decisions in a "Decisions" section of your package's `AGENT.md`: what you chose, what you rejected, and why. Decide and move on; do not block on a question.

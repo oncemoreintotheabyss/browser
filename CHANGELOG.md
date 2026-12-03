@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- CI lints and builds an app (macOS and iOS simulator) when it or a package it references changes; a change under `Apps/` no longer tests every package.
 - Plan: a "Measuring progress" section listing the test suites and how each is used.
 - `script/fetch-suite` fetches a conformance suite at a pinned commit into a cache shared across worktrees; each package's `script/bootstrap` calls it, and CI runs that before the tests.
 - The project plan now lives in the repo at `project/PLAN.md`.

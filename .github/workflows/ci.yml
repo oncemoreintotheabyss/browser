@@ -23,6 +23,7 @@ jobs:
     name: Affected packages
     runs-on: xcode-27
     outputs:
+      apps: ${{ steps.affected.outputs.apps }}
       packages: ${{ steps.affected.outputs.packages }}
     steps:
       - uses: actions/checkout@v7
@@ -35,6 +36,9 @@ jobs:
           packages=$(script/affected-packages "$BASE")
           echo "$packages"
           echo "packages=$packages" >> "$GITHUB_OUTPUT"
+          apps=$(script/affected-packages --apps "$BASE")
+          echo "$apps"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
 
   package:
     name: ${{ matrix.package }}
@@ -54,6 +58,24 @@ jobs:
           script/each-package bootstrap "$PACKAGE"
           script/cibuild "$PACKAGE"
 
+  # Lint an app and build it for macOS and the iOS simulator, when the app or
+  # a package its Xcode project references changed.
+  app:
+    name: ${{ matrix.app }} app
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew bundle --file=Brewfile
+      - env:
+          APP: ${{ matrix.app }}
+        run: Apps/"$APP"/script/cibuild
+
   # What belongs to the repo rather than to one package: its Ruby (Brewfile,
   # Gemfile, scripts) and every Markdown file.
   repo:
@@ -70,16 +92,18 @@ jobs:
   # this one is always present.
   ci:
     name: CI
-    needs: [changes, package, repo]
+    needs: [app, changes, package, repo]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - env:
+          APP: ${{ needs.app.result }}
           CHANGES: ${{ needs.changes.result }}
           PACKAGE: ${{ needs.package.result }}
           REPO: ${{ needs.repo.result }}
         run: |
-          echo "changes: $CHANGES, package: $PACKAGE, repo: $REPO"
+          echo "changes: $CHANGES, package: $PACKAGE, app: $APP, repo: $REPO"
           [ "$CHANGES" = "success" ]
           [ "$REPO" = "success" ]
+          [ "$APP" = "success" ] || [ "$APP" = "skipped" ]
           [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

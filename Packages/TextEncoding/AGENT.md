@@ -59,6 +59,7 @@ What is used from `encoding/` so far:
 | `textdecoder-fatal.any.js` | ported |
 | `textdecoder-ignorebom.any.js` | ported |
 | `textdecoder-labels.any.js` | loop ported, data from `resources/encodings.js` |
+| `textdecoder-mistakes.any.js` | ported, except the two tests that compare one decoder with another (ISO-8859-8-I with ISO-8859-8, GBK with gb18030) and the two label tests; the index and label tests here cover those |
 | `textdecoder-streaming.any.js` | ported: the `ArrayBuffer` half |
 | `textdecoder-utf16-surrogates.any.js` | ported |
 

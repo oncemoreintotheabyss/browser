@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `numberToFixed`, `numberToExponential` and `numberToPrecision`, which round the exact decimal expansion of the Number.
+
 - Added `numericLiteralValue` for the lexer: decimal, binary, octal, hexadecimal and legacy literals, with numeric separators.
 
 - Added `parseInt`, exact in every radix from 2 to 36 for any number of digits.

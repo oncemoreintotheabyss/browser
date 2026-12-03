@@ -74,6 +74,32 @@ import Testing
     }
   }
 
+  /// The hardest decimal inputs are those at or next to the point halfway
+  /// between two adjacent Numbers, which takes hundreds of digits to write
+  /// exactly. Exactly halfway rounds to the even significand; one digit more
+  /// or less must tip it.
+  @Test func roundsCorrectlyAroundHalfwayPoints() {
+    var generator = SplitMix64(seed: 33)
+    for _ in 0..<3_000 {
+      let lower = abs(generator.nextDoubleWithRandomBits())
+      guard lower.isFinite, lower != 0, lower < .greatestFiniteMagnitude else { continue }
+      let upper = lower.nextUp
+      // Halfway between `significand × 2^exponent` and the next one up.
+      let (significand, exponent) = lower.integerSignificandAndExponent
+      let halfway = ExactDecimal(significand: significand * 2 + 1, exponent: exponent - 1)
+      let even = significand.isMultiple(of: 2) ? lower : upper
+
+      let digits = halfway.digits.map(String.init).joined()
+      // The last digit is never zero, so lowering it by one and appending a
+      // nine gives a value a tenth of a last place below halfway.
+      let lastDigit = halfway.digits[halfway.digits.count - 1]
+      let justBelow = halfway.digits.dropLast().map(String.init).joined() + "\(lastDigit - 1)9"
+      #expect(stringToNumber("0.\(digits)e\(halfway.pointPosition)".utf16) == even, "\(lower)")
+      #expect(stringToNumber("0.\(digits)1e\(halfway.pointPosition)".utf16) == upper, "\(lower)")
+      #expect(stringToNumber("0.\(justBelow)e\(halfway.pointPosition)".utf16) == lower, "\(lower)")
+    }
+  }
+
   @Test func octalIntegersAgreeWithHexadecimalFloats() throws {
     var generator = SplitMix64(seed: 32)
     for _ in 0..<50_000 {

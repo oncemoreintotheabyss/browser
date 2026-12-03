@@ -1,0 +1,571 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "Number.prototype.toPrecision applied to a Number, with an argument that is a Number or absent.",
+  "cases": [
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "10",
+      "argument": "1",
+      "expected": "1e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "11",
+      "argument": "1",
+      "expected": "1e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "17",
+      "argument": "1",
+      "expected": "2e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "19",
+      "argument": "1",
+      "expected": "2e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "20",
+      "argument": "1",
+      "expected": "2e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "100",
+      "argument": "1",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1000",
+      "argument": "1",
+      "expected": "1e+3"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "10000",
+      "argument": "1",
+      "expected": "1e+4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "100000",
+      "argument": "1",
+      "expected": "1e+5"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "100",
+      "argument": "2",
+      "expected": "1.0e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1000",
+      "argument": "2",
+      "expected": "1.0e+3"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "10000",
+      "argument": "2",
+      "expected": "1.0e+4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "100000",
+      "argument": "2",
+      "expected": "1.0e+5"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1000",
+      "argument": "3",
+      "expected": "1.00e+3"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "10000",
+      "argument": "3",
+      "expected": "1.00e+4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "100000",
+      "argument": "3",
+      "expected": "1.00e+5"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "42",
+      "argument": "1",
+      "expected": "4e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-42",
+      "argument": "1",
+      "expected": "-4e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "1",
+      "expected": "1e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "2",
+      "expected": "1.2e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "3",
+      "expected": "1.23e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "4",
+      "expected": "1.234e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "5",
+      "expected": "1.2345e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "6",
+      "expected": "1.23450e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "7",
+      "expected": "1.234500e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "16",
+      "expected": "1.234500000000000e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "17",
+      "expected": "1.2345000000000000e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "18",
+      "expected": "1.23449999999999996e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "19",
+      "expected": "1.234499999999999962e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "20",
+      "expected": "1.2344999999999999618e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "1.2345e+27",
+      "argument": "21",
+      "expected": "1.23449999999999996184e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "1",
+      "expected": "-1e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "2",
+      "expected": "-1.2e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "3",
+      "expected": "-1.23e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "4",
+      "expected": "-1.234e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "5",
+      "expected": "-1.2345e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "6",
+      "expected": "-1.23450e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "7",
+      "expected": "-1.234500e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "16",
+      "expected": "-1.234500000000000e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "17",
+      "expected": "-1.2345000000000000e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "18",
+      "expected": "-1.23449999999999996e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "19",
+      "expected": "-1.234499999999999962e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "20",
+      "expected": "-1.2344999999999999618e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-1.2345e+27",
+      "argument": "21",
+      "expected": "-1.23449999999999996184e+27"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "0.00000001",
+      "argument": "1",
+      "expected": "1e-8"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/exponential.js",
+      "number": "-0.00000001",
+      "argument": "1",
+      "expected": "-1e-8"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/infinity.js",
+      "number": "Infinity",
+      "argument": "1000",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/infinity.js",
+      "number": "-Infinity",
+      "argument": "1000",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/nan.js",
+      "number": "NaN",
+      "argument": null,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/range.js",
+      "number": "3",
+      "argument": "1",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/range.js",
+      "number": "3",
+      "argument": "100",
+      "expected": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "7",
+      "argument": "1",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "7",
+      "argument": "2",
+      "expected": "7.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "7",
+      "argument": "3",
+      "expected": "7.00"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "7",
+      "argument": "19",
+      "expected": "7.000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "7",
+      "argument": "20",
+      "expected": "7.0000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "7",
+      "argument": "21",
+      "expected": "7.00000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-7",
+      "argument": "1",
+      "expected": "-7"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-7",
+      "argument": "2",
+      "expected": "-7.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-7",
+      "argument": "3",
+      "expected": "-7.00"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-7",
+      "argument": "19",
+      "expected": "-7.000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-7",
+      "argument": "20",
+      "expected": "-7.0000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-7",
+      "argument": "21",
+      "expected": "-7.00000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "10",
+      "argument": "2",
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "11",
+      "argument": "2",
+      "expected": "11"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "17",
+      "argument": "2",
+      "expected": "17"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "19",
+      "argument": "2",
+      "expected": "19"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "20",
+      "argument": "2",
+      "expected": "20"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-10",
+      "argument": "2",
+      "expected": "-10"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-11",
+      "argument": "2",
+      "expected": "-11"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-17",
+      "argument": "2",
+      "expected": "-17"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-19",
+      "argument": "2",
+      "expected": "-19"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-20",
+      "argument": "2",
+      "expected": "-20"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "42",
+      "argument": "2",
+      "expected": "42"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "-42",
+      "argument": "2",
+      "expected": "-42"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "100",
+      "argument": "3",
+      "expected": "100"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "100",
+      "argument": "7",
+      "expected": "100.0000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "1000",
+      "argument": "7",
+      "expected": "1000.000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "10000",
+      "argument": "7",
+      "expected": "10000.00"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "100000",
+      "argument": "7",
+      "expected": "100000.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "0.000001",
+      "argument": "1",
+      "expected": "0.000001"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "0.000001",
+      "argument": "2",
+      "expected": "0.0000010"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/return-values.js",
+      "number": "0.000001",
+      "argument": "3",
+      "expected": "0.00000100"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-1.js",
+      "number": "-0",
+      "argument": "1",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-gter-than-1.js",
+      "number": "0",
+      "argument": "2",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-gter-than-1.js",
+      "number": "0",
+      "argument": "7",
+      "expected": "0.000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-gter-than-1.js",
+      "number": "0",
+      "argument": "21",
+      "expected": "0.00000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-gter-than-1.js",
+      "number": "-0",
+      "argument": "2",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-gter-than-1.js",
+      "number": "-0",
+      "argument": "7",
+      "expected": "0.000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/this-is-0-precision-is-gter-than-1.js",
+      "number": "-0",
+      "argument": "21",
+      "expected": "0.00000000000000000000"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/tointeger-precision.js",
+      "number": "123.456",
+      "argument": "1.1",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/tointeger-precision.js",
+      "number": "123.456",
+      "argument": "1.9",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/undefined-precision-arg.js",
+      "number": "39",
+      "argument": null,
+      "expected": "39"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toPrecision/undefined-precision-arg.js",
+      "number": "42",
+      "argument": null,
+      "expected": "42"
+    }
+  ]
+}

@@ -16,6 +16,29 @@ Every public function is a free function named after the specification operation
 - Where the specification throws (a RangeError for a bad radix or digit count), the function either has a documented precondition the caller must check first, or returns `nil`. This package never throws.
 - Integer conversions return the Swift integer type of that width (`toInt32` returns `Int32`); the engine converts back to a Number.
 
+The public API, one file per function in `Sources/JSNumerics/`:
+
+| Function | Specification |
+|---|---|
+| `canonicalNumericIndexString(_:)` | CanonicalNumericIndexString |
+| `numberToExponential(_:fractionDigits:)` | Number.prototype.toExponential |
+| `numberToFixed(_:fractionDigits:)` | Number.prototype.toFixed |
+| `numberToPrecision(_:precision:)` | Number.prototype.toPrecision |
+| `numberToString(_:radix:)` | Number::toString |
+| `numericLiteralValue(_:)` | NumericValue of a NumericLiteral |
+| `parseFloat(_:)` | parseFloat |
+| `parseInt(_:radix:)` | parseInt |
+| `snapToInteger(_:_:minimum:maximum:)` | SnapToInteger |
+| `stringToNumber(_:)` | StringToNumber |
+| `toAbsoluteIndex(_:length:)` | ToAbsoluteIndex |
+| `toClampedIndex(_:length:)` | ToClampedIndex |
+| `toIndex(_:)` | ToIndex |
+| `toInt8(_:)`, `toInt16(_:)`, `toInt32(_:)` | ToInt8, ToInt16, ToInt32 |
+| `toIntegerOrInfinity(_:)` | ToIntegerOrInfinity |
+| `toLength(_:)` | ToLength |
+| `toUInt8(_:)`, `toUInt16(_:)`, `toUInt32(_:)` | ToUint8, ToUint16, ToUint32 |
+| `toUInt8Clamp(_:)` | ToUint8Clamp |
+
 This package consumes nothing from other packages.
 
 ## Conformance

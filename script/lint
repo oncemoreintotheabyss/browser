@@ -1,12 +1,12 @@
 #!/bin/sh
 # Lint every package, or only the named packages.
-# With no arguments, also lint the repo's own Ruby (Brewfile, Gemfile, scripts).
+# With no arguments, also lint the repo itself: its Ruby (Brewfile, Gemfile,
+# scripts) and every Markdown file.
 set -e
 cd "$(dirname "$0")/.."
 
 if [ "$#" -eq 0 ]; then
-  echo "==> rubocop"
-  bundle exec rubocop
+  script/lint-repo
 fi
 
 exec script/each-package lint "$@"

@@ -52,31 +52,32 @@ jobs:
           PACKAGE: ${{ matrix.package }}
         run: script/cibuild "$PACKAGE"
 
-  # The repo's own Ruby: Brewfile, Gemfile, and the Ruby scripts in script/.
-  ruby:
-    name: Ruby lint
+  # What belongs to the repo rather than to one package: its Ruby (Brewfile,
+  # Gemfile, scripts) and every Markdown file.
+  repo:
+    name: Repo lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1.347.0
         with:
           bundler-cache: true
-      - run: bundle exec rubocop
+      - run: script/lint-repo
 
   # The one check that branch rules require. Package job names vary per change;
   # this one is always present.
   ci:
     name: CI
-    needs: [changes, package, ruby]
+    needs: [changes, package, repo]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - env:
           CHANGES: ${{ needs.changes.result }}
           PACKAGE: ${{ needs.package.result }}
-          RUBY: ${{ needs.ruby.result }}
+          REPO: ${{ needs.repo.result }}
         run: |
-          echo "changes: $CHANGES, package: $PACKAGE, ruby: $RUBY"
+          echo "changes: $CHANGES, package: $PACKAGE, repo: $REPO"
           [ "$CHANGES" = "success" ]
-          [ "$RUBY" = "success" ]
+          [ "$REPO" = "success" ]
           [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

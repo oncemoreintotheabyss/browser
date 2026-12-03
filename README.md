@@ -28,7 +28,7 @@ The app talks to engines through one interface, so engines can be swapped per ta
 
 ## Layout
 
-```
+```text
 Packages/<Name>/   one Swift package per component, each self-contained
 Templates/         what script/generate generates from
 script/            repo-wide scripts; each runs the matching script in every package

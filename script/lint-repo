@@ -1,0 +1,11 @@
+#!/bin/sh
+# Lint what belongs to the repo rather than to one package: its Ruby
+# (Brewfile, Gemfile, scripts) and every Markdown file, packages included.
+set -e
+cd "$(dirname "$0")/.."
+
+echo "==> rubocop"
+bundle exec rubocop
+
+echo "==> mdl"
+bundle exec mdl .

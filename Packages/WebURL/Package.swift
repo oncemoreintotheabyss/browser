@@ -24,6 +24,7 @@ let package = Package(
     .testTarget(
       name: "WebURLTests",
       dependencies: ["WebURL"],
+      exclude: ["ExpectedFailures"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

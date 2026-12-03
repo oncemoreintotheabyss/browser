@@ -2,17 +2,26 @@ import CSSParser
 import Foundation
 
 /// The css-tokenizer-tests corpus that `script/bootstrap` fetches into
-/// `Suites/`. Upstream it is one folder per category, holding one folder per
-/// test case with a `source.css` and the `tokens.json` it should produce.
+/// `Suites/`. Upstream it has two folders of tests: `tests`, small cases
+/// written for one tokenizer behavior each, and `tests-community`, whole
+/// stylesheets of well-known projects. Each is one folder per category,
+/// holding one folder per test case with a `source.css` and the
+/// `tokens.json` it should produce.
 struct TokenizerCorpus {
   static let packageFolder = URL(filePath: #filePath)
     .deletingLastPathComponent()
     .deletingLastPathComponent()
     .deletingLastPathComponent()
 
-  let testsFolder = Self.packageFolder.appending(path: "Suites/css-tokenizer-tests/tests")
+  let testsFolder: URL
   let expectedFailuresFolder = Self.packageFolder.appending(
     path: "Tests/ExpectedFailures/css-tokenizer-tests")
+
+  /// - Parameter folder: The upstream folder of tests, `tests` or
+  ///   `tests-community`.
+  init(folder: String) {
+    testsFolder = Self.packageFolder.appending(path: "Suites/css-tokenizer-tests/\(folder)")
+  }
 
   struct MissingSuite: Error, CustomStringConvertible {
     var description: String { "Suites/css-tokenizer-tests is missing. Run script/bootstrap." }
@@ -46,10 +55,13 @@ struct TokenizerCorpus {
       $0.type != "comment"
     }
 
+    let utf8 = Array(source.utf8)
     let utf16Offsets = Self.utf16Offsets(of: source)
     var tokenizer = CSSTokenizer(source)
-    let actual = tokenizer.remainingTokens().map { CorpusToken($0, utf16Offsets: utf16Offsets) }
-    return actual == expected
+    let actual = tokenizer.remainingTokens().map {
+      CorpusToken($0, source: utf8, utf16Offsets: utf16Offsets)
+    }
+    return actual.count == expected.count && zip(actual, expected).allSatisfy { $0.matches($1) }
   }
 
   /// For each UTF-8 offset in `text`, and the offset just past its end, the

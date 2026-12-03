@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the corpus's `tests-community` folder, whole stylesheets of well-known projects, to the conformance ratchet.
 - Added `CSSParseError` and `CSSTokenizer.parseErrors`, recording every parse error the tokenizer meets.
 - Added unicode-range tokens, produced when `nextToken(unicodeRangesAllowed:)` is asked to allow them.
 - Changed the `url(` function token to leave all following whitespace to the whitespace token.

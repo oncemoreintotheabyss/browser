@@ -8,8 +8,9 @@ import Testing
 /// After making more cases pass, run
 /// `CSS_PARSER_TIGHTEN_RATCHET=1 script/test` to drop them from the lists.
 /// Tightening never adds a case to a list.
-@Test func tokenizerCorpusMatchesExpectedFailures() throws {
-  let corpus = TokenizerCorpus()
+@Test(arguments: ["tests", "tests-community"])
+func tokenizerCorpusMatchesExpectedFailures(folder: String) throws {
+  let corpus = TokenizerCorpus(folder: folder)
   let isTightening = ProcessInfo.processInfo.environment["CSS_PARSER_TIGHTEN_RATCHET"] != nil
   var passingCount = 0
   var totalCount = 0
@@ -33,5 +34,5 @@ import Testing
     }
   }
 
-  print("css-tokenizer-tests: \(passingCount) / \(totalCount) passing")
+  print("css-tokenizer-tests/\(folder): \(passingCount) / \(totalCount) passing")
 }

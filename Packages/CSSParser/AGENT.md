@@ -23,7 +23,10 @@ Consumed: nothing. This package depends on no other package.
 ## Conformance
 
 The suite is [romainmenke/css-tokenizer-tests](https://github.com/romainmenke/css-tokenizer-tests), pinned to a commit in `script/bootstrap`, which fetches it into `Suites/css-tokenizer-tests`.
-Each test case is a folder with a `source.css` and a `tokens.json` listing the expected tokens with their types, values, and source offsets.
+It has two folders of tests, and both are run:
+
+- `tests`: small cases, each a folder with a `source.css` and a `tokens.json` listing the expected tokens with their types, source text, values, and source offsets.
+- `tests-community`: the stylesheets of Bootstrap, Open Props, and Tailwind CSS, where `tokens.json` gives only each token's type and source text.
 
 `script/test` runs every case.
 The ratchet is `tokenizerCorpusMatchesExpectedFailures` in `Tests/CSSParserTests/TokenizerCorpusTests.swift`.
@@ -31,7 +34,7 @@ The cases known to fail are listed by name, one per line, in `Tests/ExpectedFail
 A case that fails without being listed fails the test, and so does a listed case that passes.
 After making more cases pass, run `CSS_PARSER_TIGHTEN_RATCHET=1 script/test` to drop them from the lists. Never add a case to a list by hand.
 
-The test prints the pass count as `css-tokenizer-tests: <passing> / <total> passing`.
+The test prints the pass count of each folder as `css-tokenizer-tests/<folder>: <passing> / <total> passing`.
 
 Hand-written fixtures live in `Tests/Fixtures/Tokenizer/` as pairs of `<name>.css` and `<name>.tokens`.
 They cover what the corpus does not: UTF-8 source ranges, input preprocessing, unicode ranges, and parse errors.
@@ -43,6 +46,8 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **The corpus's `tests-community` folder is part of the ratchet.** It is four whole stylesheets, about 4 MB of CSS, and checks only token types and source text, which is what real-world input is good for. It adds a few seconds to the test run, most of it decoding 50 MB of JSON.
 
 - **Fixtures that must end mid-token live in their own folder and are tokenized without their final newline.** Every file in the repo ends with a newline, but a string, URL, or escape cut off by the end of the input cannot be followed by one. Rejected: fixture files without a final newline, and inline strings in the tests.
 - **Parse errors are recorded, not thrown.** The specification never stops at a parse error, so the tokenizer appends a `CSSParseError` (kind and offset) to `parseErrors` and carries on. Only the places where the specification says "this is a parse error" record one; a bad-url token caused by whitespace inside the URL is not called an error by the tokenizer section, so it records none. Rejected: a callback or delegate, which would make the tokenizer no longer plain `Sendable` data.

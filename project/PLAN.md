@@ -222,7 +222,7 @@ Each milestone is a demo, not a layer. Tracks A, E, and J advance independently.
 |  E-8 | Scrolling, hit testing, text selection                   | Feels like a page, not a picture               |
 |  E-9 | Forms and input                                          | Submit a search form                           |
 | E-10 | Flexbox                                                  |                                                |
-| E-11 | Positioned layout, floats, tables                        |                                                |
+| E-11 | Positioned layout, floats, tables                        | Acid1 renders correctly                        |
 | E-12 | Grid                                                     |                                                |
 | E-13 | Scripts via JavaScriptCore bootstrap + first bindings    | DOM-manipulating pages work                    |
 | E-14 | Metal raster, compositor, animations                     | Smooth scrolling                               |
@@ -243,6 +243,56 @@ Each milestone is a demo, not a layer. Tracks A, E, and J advance independently.
 | J-7 | Modules                                               |                                                         |
 | J-8 | Embedding API + WebIDL bindings                       | Replaces JavaScriptCore in SwiftEngine                  |
 | J-9 | Onward: Intl, Temporal, performance, WebAssembly, JIT |                                                         |
+
+## Measuring progress: test suites
+
+Three suites are the real yardsticks. The Acid tests are demo milestones. The rest are narrower suites for single components.
+
+### The main three
+
+| Suite | Covers | Notes |
+| --- | --- | --- |
+| web-platform-tests (WPT) | Nearly everything: HTML, CSS, DOM, URL, Encoding, Fetch, SVG, MathML, accessibility | The shared suite all engines use. wpt.fyi shows pass rates per browser, and the yearly Interop effort picks focus areas from it. |
+| test262 | JavaScript language and built-ins | The official ECMAScript suite. test262.fyi compares engines. |
+| html5lib-tests | HTML tokenizer and tree construction | Plain data files, usable without a JavaScript engine. |
+
+Most of WPT needs a working JavaScript engine and DOM bindings to run. Until then only its data files (URL, Encoding, IDNA) and its reference-image tests are usable.
+
+### Acid tests
+
+Pass/fail pictures: good milestone demos, poor progress meters.
+
+| Test | Year | Exercises |
+| --- | ---: | --- |
+| Acid1 | 1998 | CSS1 box model, floats |
+| Acid2 | 2005 | CSS 2.1 positioning, tables, generated content, error handling; the smiley face |
+| Acid3 | 2008 | 100 subtests across DOM, JavaScript, SVG, and CSS; standards have moved since, so even current browsers do not all score 100 |
+
+### Narrower conformance suites
+
+| Area | Suite | Whose job here |
+| --- | --- | --- |
+| Unicode text | Unicode's own test files: bidi, line breaking, grapheme breaking, normalization, IDNA | E9 Text, E1 URL |
+| Text shaping | unicode-org text-rendering-tests | Mostly CoreText's |
+| WebAssembly | The WebAssembly spec test suite | J13 WebAssembly |
+| WebGL and WebGPU | Khronos WebGL conformance suite; WebGPU CTS | E19 Canvas |
+| PNG | PngSuite | Mostly ImageIO's |
+| SVG | W3C SVG 1.1 test suite; resvg's test collection | E14 SVG |
+| MathML | WPT `mathml/`; Mozilla's MathML torture test as a visual check | E20 MathML |
+| HTTP caching | cache-tests.fyi | P2 HTTPCache |
+| HTTP/2 | h2spec | URLSession's |
+| JSON | JSONTestSuite | J6 JSBuiltins |
+
+### Performance, not correctness
+
+Speedometer, JetStream, and MotionMark are the current browser benchmarks. They matter only once things work.
+
+### How they are used here
+
+- Now: a ratchet inside each package on html5lib-tests, test262, and WPT data files. Pass counts may only go up.
+- Layout milestones: Acid1 at E-11, then Acid2 once generated content and the rest of CSS 2.1 are in.
+- Once scripts run: one WPT pass count as the project's headline number, tracked over time.
+- Later still: Acid3, then the performance benchmarks.
 
 ## Maybe: things in and around a browser
 

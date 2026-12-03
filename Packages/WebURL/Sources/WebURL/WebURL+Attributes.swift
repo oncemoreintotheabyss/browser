@@ -17,6 +17,11 @@ extension WebURL {
       url.serialized
     }
 
+    /// The origin, serialized; `null` for an opaque origin.
+    public var origin: String {
+      url.origin.serialized
+    }
+
     /// The scheme followed by `:`.
     public var `protocol`: String {
       url.scheme + ":"

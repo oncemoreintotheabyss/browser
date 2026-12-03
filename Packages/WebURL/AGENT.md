@@ -18,7 +18,8 @@ Everything public is a `Sendable`, `Hashable` value type:
 - `WebURL.Host`: `.domain`, `.empty`, `.ipv4`, `.ipv6`, `.opaque`, with `serialized`.
 - `WebURL.IPv4Address` and `WebURL.IPv6Address`, with `serialized`.
 - `WebURL.Path`: `.opaque` or `.segments`, with `serialized`.
-- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`).
+- `WebURL.Origin`, from `url.origin`: `.opaque` or `.tuple(scheme:host:port:)`, with `serialized`. It is `Sendable` but not `Equatable`; see Decisions.
+- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`, `origin`).
 
 A `WebURL` can only be made by the parser, so it is always valid and normalized, and equal URLs have equal serializations.
 
@@ -67,6 +68,9 @@ What is behind the categories:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- `WebURL.Origin` is not `Equatable`. Two opaque origins are never the same origin, even when computed from the same URL, and a value type has no identity to express that; a synthesized `==` would call them equal. The Security component (P5) has to mint identities for opaque origins before comparing.
+- A `file:` URL has an opaque origin. The standard leaves this to the implementation and says to return an opaque origin when in doubt.
+- A `blob:` URL takes its origin from the URL in its path. There is no blob URL store in this package, so the blob URL entry step of the standard is skipped; whoever owns the store (File API) will need to pass the entry in.
 - Lint limits shape the parser's layout: the state machine is one `URLParser` struct with its states in extensions, one file per group of states, and the state dispatch is split across three functions because SwiftLint counts every `case` toward a function's complexity limit of 10. Rejected: disabling the rule inline, which would weaken a shared check.
 - The JavaScript-facing strings live in a separate view, `WebURL.Attributes`, not on `WebURL` itself. The interface's `host` (host plus port) and `port` (a string) would otherwise collide with the record's `host` and `port`. Bindings read `url.attributes`; engine code reads the record.
 - `WebURL`'s components are read-only outside the package. Public setters on the record would let a caller build a URL the parser could never produce; changes go through the standard's setter algorithms instead.

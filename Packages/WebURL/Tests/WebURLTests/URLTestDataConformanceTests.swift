@@ -30,7 +30,10 @@ import WebURL
     }
     guard let url else { return false }
     let actual = attributes(of: url)
-    return attributeNames.allSatisfy { actual[$0] == testCase.expected[$0] }
+    guard attributeNames.allSatisfy({ actual[$0] == testCase.expected[$0] }) else { return false }
+    // Upstream's `url-origin.any.js`: the origin is only given for some cases.
+    guard let expectedOrigin = testCase.expected["origin"] else { return true }
+    return url.attributes.origin == expectedOrigin
   }
 
   private func parse(_ testCase: URLTestCase) -> WebURL? {

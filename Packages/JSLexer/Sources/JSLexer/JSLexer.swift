@@ -60,13 +60,19 @@ public struct JSLexer: Sendable {
       throw error
     }
   }
-
   /// Scans the token that starts at `offset`, which is not white space or a comment.
   private mutating func scanTokenKind(goal: JSLexicalGoal) throws(JSLexicalError) -> JSTokenKind {
     guard let byte = peek() else { return .endOfFile }
     switch byte {
     case _ where ASCII.isIdentifierStart(byte), ASCII.backslash, 0x80...:
       return .identifierName(try scanIdentifierName())
+    case ASCII.zero...ASCII.nine:
+      return .numericLiteral(try scanNumericLiteral())
+    case ASCII.dot:
+      guard let next = peek(1), ASCII.isDecimalDigit(next) else {
+        return .punctuator(try scanPunctuator())
+      }
+      return .numericLiteral(try scanNumericLiteral())
     case ASCII.numberSign:
       return .privateIdentifier(try scanPrivateIdentifier())
     case ASCII.slash where goal.allowsRegularExpression:

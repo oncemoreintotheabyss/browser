@@ -1,0 +1,19 @@
+1:0 numericLiteral decimal number 1.0
+1:2 punctuator .
+1:3 identifierName toString
+2:0 newline numericLiteral decimal number 1.5
+2:3 punctuator .
+2:4 identifierName toFixed
+3:0 newline numericLiteral decimal number 1.0
+3:2 punctuator .
+3:3 identifierName a
+4:0 newline numericLiteral hexadecimal number 1.0
+4:3 punctuator .
+4:4 identifierName a
+5:0 newline numericLiteral decimal number 1.0
+5:3 punctuator .
+5:4 identifierName e1
+6:0 newline numericLiteral decimal number 1.0
+6:3 punctuator .
+6:4 identifierName e
+7:0 newline endOfFile

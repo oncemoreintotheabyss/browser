@@ -1,0 +1,23 @@
+1:0 numericLiteral hexadecimal number 0.0
+2:0 newline numericLiteral hexadecimal number 0.0
+3:0 newline numericLiteral hexadecimal number 1.0
+4:0 newline numericLiteral hexadecimal number 15.0
+5:0 newline numericLiteral hexadecimal number 15.0
+6:0 newline numericLiteral hexadecimal number 11259375.0
+7:0 newline numericLiteral hexadecimal number 11259375.0
+8:0 newline numericLiteral hexadecimal number 4886718345.0
+9:0 newline numericLiteral hexadecimal number 255.0
+10:0 newline numericLiteral hexadecimal number 255.0
+11:0 newline numericLiteral hexadecimal number 9007199254740991.0
+12:0 newline numericLiteral hexadecimal number 9007199254740992.0
+13:0 newline numericLiteral hexadecimal number 9.007199254740996e+15
+14:0 newline numericLiteral hexadecimal number 9.223372036854776e+18
+15:0 newline numericLiteral hexadecimal number 1.8446744073709552e+19
+16:0 newline numericLiteral hexadecimal number 1.8446744073709552e+19
+17:0 newline numericLiteral hexadecimal number 1.1235582092889474e+307
+18:0 newline numericLiteral hexadecimal number inf
+19:0 newline numericLiteral hexadecimal number 9.223372036854776e+18
+20:0 newline numericLiteral hexadecimal number 9.223372036854778e+18
+21:0 newline numericLiteral hexadecimal number 9.22337203685478e+18
+22:0 newline numericLiteral hexadecimal number 6.968982874540821e+41
+23:0 newline endOfFile

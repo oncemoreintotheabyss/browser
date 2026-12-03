@@ -1,0 +1,76 @@
+import EngineInterface
+import Foundation
+import Observation
+import SwiftUI
+
+/// A page that keeps a history of URLs and never touches the network.
+///
+/// A load stays in progress until the test calls ``finishLoading(title:)``,
+/// so tests can look at the page mid-load.
+@MainActor
+@Observable
+final class FakePage: Page {
+  private(set) var history: [URL] = []
+  private(set) var historyIndex = 0
+  private(set) var title = ""
+  private(set) var isLoading = false
+  private(set) var estimatedProgress = 0.0
+  private(set) var reloadCount = 0
+
+  var currentURL: URL? {
+    history.isEmpty ? nil : history[historyIndex]
+  }
+
+  var canGoBack: Bool {
+    historyIndex > 0
+  }
+
+  var canGoForward: Bool {
+    historyIndex < history.count - 1
+  }
+
+  var contentView: AnyView {
+    AnyView(Text(title))
+  }
+
+  func load(_ url: URL) {
+    history = Array(history.prefix(historyIndex + 1)) + [url]
+    historyIndex = history.count - 1
+    startLoading()
+  }
+
+  func reload() {
+    reloadCount += 1
+    startLoading()
+  }
+
+  func stopLoading() {
+    isLoading = false
+  }
+
+  func goBack() {
+    guard canGoBack else { return }
+
+    historyIndex -= 1
+    startLoading()
+  }
+
+  func goForward() {
+    guard canGoForward else { return }
+
+    historyIndex += 1
+    startLoading()
+  }
+
+  func finishLoading(title: String) {
+    self.title = title
+    estimatedProgress = 1.0
+    isLoading = false
+  }
+
+  private func startLoading() {
+    title = ""
+    estimatedProgress = 0.1
+    isLoading = true
+  }
+}

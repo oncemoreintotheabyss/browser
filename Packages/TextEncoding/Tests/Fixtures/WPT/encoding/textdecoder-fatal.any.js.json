@@ -1,0 +1,52 @@
+{
+  "upstream": "encoding/textdecoder-fatal.any.js",
+  "cases": [
+    { "name": "Fatal flag: utf-8 - invalid code", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - ends early", "decoders": [{ "fatal": true, "calls": [{ "bytes": "C0", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - ends early 2", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - invalid trail", "decoders": [{ "fatal": true, "calls": [{ "bytes": "C0 00", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - invalid trail 2", "decoders": [{ "fatal": true, "calls": [{ "bytes": "C0 C0", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - invalid trail 3", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 00", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - invalid trail 4", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 C0", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - invalid trail 5", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 80 00", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - invalid trail 6", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 80 C0", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - > 0x10FFFF", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FC 80 80 80 80 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - obsolete lead byte", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FE 80 80 80 80 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+0000 - 2 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "C0 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+0000 - 3 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 80 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+0000 - 4 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F0 80 80 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+0000 - 5 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F8 80 80 80 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+0000 - 6 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FC 80 80 80 80 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+007F - 2 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "C1 BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+007F - 3 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 81 BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+007F - 4 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F0 80 81 BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+007F - 5 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F8 80 80 81 BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+007F - 6 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FC 80 80 80 81 BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+07FF - 3 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "E0 9F BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+07FF - 4 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F0 80 9F BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+07FF - 5 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F8 80 80 9F BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+07FF - 6 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FC 80 80 80 9F BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+FFFF - 4 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F0 8F BF BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+FFFF - 5 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F8 80 8F BF BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+FFFF - 6 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FC 80 80 8F BF BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+10FFFF - 5 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "F8 84 8F BF BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - overlong U+10FFFF - 6 bytes", "decoders": [{ "fatal": true, "calls": [{ "bytes": "FC 80 84 8F BF BF", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - lead surrogate", "decoders": [{ "fatal": true, "calls": [{ "bytes": "ED A0 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - trail surrogate", "decoders": [{ "fatal": true, "calls": [{ "bytes": "ED B0 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-8 - surrogate pair", "decoders": [{ "fatal": true, "calls": [{ "bytes": "ED A0 80 ED B0 80", "throws": true }] }] },
+    { "name": "Fatal flag: utf-16le - truncated code unit", "decoders": [{ "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00", "throws": true }] }] },
+    {
+      "name": "Error seen with fatal does not prevent future decodes",
+      "decoders": [
+        {
+          "fatal": true,
+          "calls": [
+            { "bytes": "E2 99 A5", "expected": "2665" },
+            { "bytes": "E2 99", "throws": true },
+            { "bytes": "E2 99 A5", "expected": "2665" }
+          ]
+        }
+      ]
+    }
+  ]
+}

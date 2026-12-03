@@ -1,0 +1,14 @@
+# Changelog
+
+Newest first: add new entries at the top of their section.
+
+## Unreleased
+
+- Added the conformance ratchet and the first web-platform-tests ports (labels, fatal flag, byte order marks, end-of-queue, streaming).
+- Added `TextDecoder`, the semantics of the JavaScript object: `fatal`, `ignoreBOM`, and `stream`.
+- Added the hooks `Encoding.decode(_:)`, `utf8Decode(_:)`, `utf8DecodeWithoutBOM(_:)`, `utf8DecodeWithoutBOMOrFail(_:)`, and `utf8Encode(_:)`.
+- Added `StreamingDecoder` with replacement and fatal error modes, and the UTF-8 decoder. Every other encoding decodes to U+FFFD until its decoder lands.
+- Added `Encoding.sniffBOM(_:)`, the standard's BOM sniff.
+- Added `Encoding.init?(label:)` with every label in the standard, generated from `encodings.json` by `script/generate-tables`.
+- Added `Encoding`, one case per encoding in the WHATWG Encoding Standard, with `name` and `outputEncoding`.
+- Generated the TextEncoding package.

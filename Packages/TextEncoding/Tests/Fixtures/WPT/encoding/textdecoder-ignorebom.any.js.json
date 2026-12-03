@@ -1,0 +1,89 @@
+{
+  "upstream": "encoding/textdecoder-ignorebom.any.js",
+  "cases": [
+    {
+      "name": "BOM is ignored if ignoreBOM option is specified: utf-8",
+      "decoders": [
+        {
+          "label": "utf-8",
+          "ignoreBOM": true,
+          "calls": [
+            { "bytes": "EF BB BF 61 62 63", "expected": "FEFF 61 62 63" },
+            { "bytes": "EF BB BF 61 62 63", "expected": "FEFF 61 62 63" }
+          ]
+        },
+        {
+          "label": "utf-8",
+          "ignoreBOM": false,
+          "calls": [
+            { "bytes": "EF BB BF 61 62 63", "expected": "61 62 63" },
+            { "bytes": "EF BB BF 61 62 63", "expected": "61 62 63" }
+          ]
+        },
+        {
+          "label": "utf-8",
+          "calls": [
+            { "bytes": "EF BB BF 61 62 63", "expected": "61 62 63" },
+            { "bytes": "EF BB BF 61 62 63", "expected": "61 62 63" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BOM is ignored if ignoreBOM option is specified: utf-16le",
+      "decoders": [
+        {
+          "label": "utf-16le",
+          "ignoreBOM": true,
+          "calls": [
+            { "bytes": "FF FE 61 00 62 00 63 00", "expected": "FEFF 61 62 63" },
+            { "bytes": "FF FE 61 00 62 00 63 00", "expected": "FEFF 61 62 63" }
+          ]
+        },
+        {
+          "label": "utf-16le",
+          "ignoreBOM": false,
+          "calls": [
+            { "bytes": "FF FE 61 00 62 00 63 00", "expected": "61 62 63" },
+            { "bytes": "FF FE 61 00 62 00 63 00", "expected": "61 62 63" }
+          ]
+        },
+        {
+          "label": "utf-16le",
+          "calls": [
+            { "bytes": "FF FE 61 00 62 00 63 00", "expected": "61 62 63" },
+            { "bytes": "FF FE 61 00 62 00 63 00", "expected": "61 62 63" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BOM is ignored if ignoreBOM option is specified: utf-16be",
+      "decoders": [
+        {
+          "label": "utf-16be",
+          "ignoreBOM": true,
+          "calls": [
+            { "bytes": "FE FF 00 61 00 62 00 63", "expected": "FEFF 61 62 63" },
+            { "bytes": "FE FF 00 61 00 62 00 63", "expected": "FEFF 61 62 63" }
+          ]
+        },
+        {
+          "label": "utf-16be",
+          "ignoreBOM": false,
+          "calls": [
+            { "bytes": "FE FF 00 61 00 62 00 63", "expected": "61 62 63" },
+            { "bytes": "FE FF 00 61 00 62 00 63", "expected": "61 62 63" }
+          ]
+        },
+        {
+          "label": "utf-16be",
+          "calls": [
+            { "bytes": "FE FF 00 61 00 62 00 63", "expected": "61 62 63" },
+            { "bytes": "FE FF 00 61 00 62 00 63", "expected": "61 62 63" }
+          ]
+        }
+      ]
+    }
+  ]
+}

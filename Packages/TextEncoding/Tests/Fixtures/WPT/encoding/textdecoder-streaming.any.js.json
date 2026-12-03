@@ -1,0 +1,61 @@
+{
+  "upstream": "encoding/textdecoder-streaming.any.js",
+  "cases": [
+    { "name": "Streaming decode: utf-8, 1 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-8", "windowLength": 1, "calls": [{ "bytes": "00 31 32 33 41 42 43 61 62 63 C2 80 C3 BF C4 80 E1 80 80 EF BF BD F0 90 80 80 F4 8F BF BF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-8, 2 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-8", "windowLength": 2, "calls": [{ "bytes": "00 31 32 33 41 42 43 61 62 63 C2 80 C3 BF C4 80 E1 80 80 EF BF BD F0 90 80 80 F4 8F BF BF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-8, 3 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-8", "windowLength": 3, "calls": [{ "bytes": "00 31 32 33 41 42 43 61 62 63 C2 80 C3 BF C4 80 E1 80 80 EF BF BD F0 90 80 80 F4 8F BF BF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-8, 4 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-8", "windowLength": 4, "calls": [{ "bytes": "00 31 32 33 41 42 43 61 62 63 C2 80 C3 BF C4 80 E1 80 80 EF BF BD F0 90 80 80 F4 8F BF BF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-8, 5 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-8", "windowLength": 5, "calls": [{ "bytes": "00 31 32 33 41 42 43 61 62 63 C2 80 C3 BF C4 80 E1 80 80 EF BF BD F0 90 80 80 F4 8F BF BF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16le, 1 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16le", "windowLength": 1, "calls": [{ "bytes": "00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 00 00 01 00 10 FD FF 00 D8 00 DC FF DB FF DF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16le, 2 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16le", "windowLength": 2, "calls": [{ "bytes": "00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 00 00 01 00 10 FD FF 00 D8 00 DC FF DB FF DF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16le, 3 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16le", "windowLength": 3, "calls": [{ "bytes": "00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 00 00 01 00 10 FD FF 00 D8 00 DC FF DB FF DF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16le, 4 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16le", "windowLength": 4, "calls": [{ "bytes": "00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 00 00 01 00 10 FD FF 00 D8 00 DC FF DB FF DF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16le, 5 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16le", "windowLength": 5, "calls": [{ "bytes": "00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 00 00 01 00 10 FD FF 00 D8 00 DC FF DB FF DF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16be, 1 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16be", "windowLength": 1, "calls": [{ "bytes": "00 00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 01 00 10 00 FF FD D8 00 DC 00 DB FF DF FF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16be, 2 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16be", "windowLength": 2, "calls": [{ "bytes": "00 00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 01 00 10 00 FF FD D8 00 DC 00 DB FF DF FF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16be, 3 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16be", "windowLength": 3, "calls": [{ "bytes": "00 00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 01 00 10 00 FF FD D8 00 DC 00 DB FF DF FF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16be, 4 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16be", "windowLength": 4, "calls": [{ "bytes": "00 00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 01 00 10 00 FF FD D8 00 DC 00 DB FF DF FF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    { "name": "Streaming decode: utf-16be, 5 byte window (ArrayBuffer)", "decoders": [{ "label": "utf-16be", "windowLength": 5, "calls": [{ "bytes": "00 00 00 31 00 32 00 33 00 41 00 42 00 43 00 61 00 62 00 63 00 80 00 FF 01 00 10 00 FF FD D8 00 DC 00 DB FF DF FF", "expected": "0 31 32 33 41 42 43 61 62 63 80 FF 100 1000 FFFD 10000 10FFFF" }] }] },
+    {
+      "name": "Streaming decode: UTF-8 chunk tests (ArrayBuffer)",
+      "decoders": [
+        {
+          "calls": [
+            { "bytes": "C1", "stream": true, "expected": "FFFD" },
+            { "expected": "" },
+
+            { "bytes": "F5", "stream": true, "expected": "FFFD" },
+            { "expected": "" },
+
+            { "bytes": "E0 41", "stream": true, "expected": "FFFD 41" },
+            { "bytes": "42", "expected": "42" },
+
+            { "bytes": "E0 80", "stream": true, "expected": "FFFD FFFD" },
+            { "bytes": "80", "expected": "FFFD" },
+
+            { "bytes": "ED A0", "stream": true, "expected": "FFFD FFFD" },
+            { "bytes": "80", "expected": "FFFD" },
+
+            { "bytes": "F0 41", "stream": true, "expected": "FFFD 41" },
+            { "bytes": "42", "stream": true, "expected": "42" },
+            { "bytes": "43", "expected": "43" },
+
+            { "bytes": "F0 80", "stream": true, "expected": "FFFD FFFD" },
+            { "bytes": "80", "stream": true, "expected": "FFFD" },
+            { "bytes": "80", "expected": "FFFD" },
+
+            { "bytes": "F4 A0", "stream": true, "expected": "FFFD FFFD" },
+            { "bytes": "80", "stream": true, "expected": "FFFD" },
+            { "bytes": "80", "expected": "FFFD" },
+
+            { "bytes": "F0 90 41", "stream": true, "expected": "FFFD 41" },
+            { "bytes": "42", "expected": "42" },
+
+            { "bytes": "F0 9F 92", "stream": true, "expected": "" },
+            { "bytes": "A9", "expected": "1F4A9" }
+          ]
+        }
+      ]
+    }
+  ]
+}

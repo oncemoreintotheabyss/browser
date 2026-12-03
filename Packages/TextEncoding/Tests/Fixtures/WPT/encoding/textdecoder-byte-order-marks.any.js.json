@@ -1,0 +1,47 @@
+{
+  "upstream": "encoding/textdecoder-byte-order-marks.any.js",
+  "cases": [
+    {
+      "name": "Byte-order marks: utf-8",
+      "decoders": [
+        {
+          "label": "utf-8",
+          "calls": [
+            { "bytes": "7A C2 A2 E6 B0 B4 F0 9D 84 9E F4 8F BF BD", "expected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "EF BB BF 7A C2 A2 E6 B0 B4 F0 9D 84 9E F4 8F BF BD", "expected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "FF FE 7A C2 A2 E6 B0 B4 F0 9D 84 9E F4 8F BF BD", "unexpected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "FE FF 7A C2 A2 E6 B0 B4 F0 9D 84 9E F4 8F BF BD", "unexpected": "7A A2 6C34 1D11E 10FFFD" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Byte-order marks: utf-16le",
+      "decoders": [
+        {
+          "label": "utf-16le",
+          "calls": [
+            { "bytes": "7A 00 A2 00 34 6C 34 D8 1E DD FF DB FD DF", "expected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "FF FE 7A 00 A2 00 34 6C 34 D8 1E DD FF DB FD DF", "expected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "EF BB BF 7A 00 A2 00 34 6C 34 D8 1E DD FF DB FD DF", "unexpected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "FE FF 7A 00 A2 00 34 6C 34 D8 1E DD FF DB FD DF", "unexpected": "7A A2 6C34 1D11E 10FFFD" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Byte-order marks: utf-16be",
+      "decoders": [
+        {
+          "label": "utf-16be",
+          "calls": [
+            { "bytes": "00 7A 00 A2 6C 34 D8 34 DD 1E DB FF DF FD", "expected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "FE FF 00 7A 00 A2 6C 34 D8 34 DD 1E DB FF DF FD", "expected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "EF BB BF 00 7A 00 A2 6C 34 D8 34 DD 1E DB FF DF FD", "unexpected": "7A A2 6C34 1D11E 10FFFD" },
+            { "bytes": "FF FE 00 7A 00 A2 6C 34 D8 34 DD 1E DB FF DF FD", "unexpected": "7A A2 6C34 1D11E 10FFFD" }
+          ]
+        }
+      ]
+    }
+  ]
+}

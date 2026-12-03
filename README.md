@@ -30,7 +30,7 @@ The app talks to engines through one interface, so engines can be swapped per ta
 
 ```
 Packages/<Name>/   one Swift package per component, each self-contained
-Templates/         what script/new-package generates from
+Templates/         what script/generate generates from
 script/            repo-wide scripts; each runs the matching script in every package
 ```
 
@@ -42,7 +42,7 @@ script/test               # test every package
 script/test HTMLParser    # test one package
 script/lint
 script/format
-script/new-package Name   # generate a new package
+script/generate Name      # generate a new package
 ```
 
 Each package has the same scripts in its own `script/` folder.

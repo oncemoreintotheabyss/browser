@@ -10,10 +10,14 @@
 # test262 files are read as text and never executed. Numbers are written as
 # JavaScript source text ("-0", "NaN", "1e+21") so that reading a fixture does
 # not depend on the code under test.
+#
+# Pass --skipped to list the assertions that were found but not understood,
+# which are the candidates for porting by hand.
 
 require_relative 'port_test262/byte_conversion_values'
 require_relative 'port_test262/fixture'
 require_relative 'port_test262/string_of_number'
+require_relative 'port_test262/string_to_number'
 
 package_root = File.expand_path('..', __dir__)
 suite_root = File.realpath(File.join(package_root, 'Suites', 'test262'))
@@ -21,7 +25,8 @@ fixture_root = File.join(package_root, 'Tests', 'Fixtures', 'test262')
 
 sources = [
   ByteConversionValues.new(suite_root:),
-  StringOfNumber.new(suite_root:)
+  StringOfNumber.new(suite_root:),
+  StringToNumber.new(suite_root:)
 ]
 
 sources.each do |source|
@@ -32,4 +37,5 @@ sources.each do |source|
     name: source.fixture_name
   )
   fixture.write(folder: fixture_root)
+  puts(source.skipped.map { "  skipped #{it}" }) if ARGV.include?('--skipped')
 end

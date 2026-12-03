@@ -22,6 +22,7 @@ class ByteConversionValues
 
   def description = 'Integer conversions used by the TypedArray and DataView tests.'
   def fixture_name = 'byte-conversion-values.json'
+  def skipped = []
 
   def cases
     values = array('values')

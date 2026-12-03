@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `stringToNumber`: StringToNumber and the StringNumericLiteral grammar, correctly rounded for decimal, binary, octal and hexadecimal input of any length.
+
 - Added `numberToString`: Number::toString with radix 10, built on the shortest digits of `Double.description`.
 
 - Added `script/port-test262`, which ports test262 cases into fixtures under `Tests/Fixtures/test262/`.

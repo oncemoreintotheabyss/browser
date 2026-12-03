@@ -16,6 +16,7 @@ class StringOfNumber
 
   def description = 'ToString applied to the Number type: Number::toString with radix 10.'
   def fixture_name = 'number-to-string.json'
+  def skipped = []
 
   def cases
     files = Dir.glob('S9.8.1_A*.js', base: File.join(@suite_root, FOLDER)).sort

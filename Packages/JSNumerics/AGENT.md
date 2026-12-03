@@ -52,9 +52,30 @@ Its digits are the shortest that round-trip, and the closest to the true value a
 
 So `shortestDecimalDigits(of:)` reads the digits and the position of the point back out of `description`, and this package does the notation.
 
+### `Double(String)`
+
+Correctly rounded for any number of digits: the classic hard cases (`2.2250738585072011e-308`, `9007199254740993` and the same with a `1` in the 38th decimal place, the 309-digit halfway point below `2^1024`, 5000-digit inputs) all round the right way, and out-of-range exponents saturate to infinity or zero. Its grammar is not ECMAScript's:
+
+| Input | `Double(String)` | StringToNumber |
+|---|---|---|
+| `" 1"`, `"1 "` | `nil` | 1 |
+| `""` | `nil` | 0 |
+| `"0X10"`, `"0b11"`, `"0o7"` | `nil` | 16, 3, 7 |
+| `"0x1p3"` | 8 | NaN |
+| `"inf"`, `"infinity"`, `"INF"` | infinity | NaN |
+| `"nan"`, `"nan(0x1)"` | NaN with payload | NaN |
+| `"1\u{0}"` | 1 (stops at the NUL) | NaN |
+| `"1."`, `".5"`, `"+1"`, `"1e5"`, `"Infinity"` | same | same |
+
+So this package recognizes the grammar itself and hands `Double(String)` only text rebuilt from the digits it recognized, never the caller's input.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Non-decimal integers are rounded by keeping 64 leading bits and a sticky bit.** One pass, no big integers, and correct for any number of digits, where accumulating into a `Double` digit by digit rounds more than once. It is checked against Swift's hexadecimal float parser on random digit strings.
+- **Decimal values are rounded by `Double(String)`, applied to text rebuilt from the recognized digits.** It was measured to be correctly rounded (see above), which is the best RoundMVResult permits. Rejected: passing the input through after validating it, because the two grammars differ in ways that are easy to miss (a NUL ends Swift's parse). Rejected: writing Eisel-Lemire or a big-decimal fallback, since the standard library already has one. The cost is one small allocation per conversion; a fast path for short integers can come later if a profile asks for it.
+- **`stringToNumber` takes a `BidirectionalCollection`.** It has to trim white space from the end. `parseFloat` and `parseInt` only read forward and take any `Collection`.
 
 - **Shortest decimal digits come from `Double.description`.** It was measured to give the digits the specification asks for (see above), it is fast, and it is maintained by the Swift project. Rejected: porting Ryu, Grisu or Schubfach, which would be several hundred lines and a table of constants to get the same digits. The tests check on random doubles that the digits round-trip and that no shorter digits do.
 

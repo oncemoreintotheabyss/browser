@@ -47,7 +47,9 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 - No third-party dependencies without an issue discussing it first.
 - Simple is better than clever. Intention-revealing names, no abbreviations.
 - Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content.
-- Conformance suites (html5lib-tests, test262, web-platform-tests) are fetched by `script/bootstrap` at a pinned commit. Never commit them.
+- Conformance suites (html5lib-tests, test262, web-platform-tests) are never committed. Your package's `script/bootstrap` pins one to a commit and fetches it with `../../script/fetch-suite`; it then appears at `Suites/<name>` in your package.
+- Keep the conformance ratchet inside your package: a list of expected failures per upstream test file, and a test that fails on an unexpected failure and on an unexpected pass. A pass count can then only go up, and the list shrinks as you go.
+- Record design decisions in a "Decisions" section of your package's `AGENT.md`: what you chose, what you rejected, and why. Decide and move on; do not block on a question.
 - Plain-text administrative files are Markdown with a `.md` extension.
 - Every file ends with a trailing newline.
 

@@ -1,7 +1,9 @@
 #!/bin/sh
-# Install the tools this repo needs.
+# Install the tools this repo needs, then let each package fetch what its
+# tests need.
 set -e
 cd "$(dirname "$0")/.."
 
 brew bundle --file=Brewfile
 bundle install
+script/each-package bootstrap

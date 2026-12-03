@@ -15,7 +15,7 @@ Exposed, all `Sendable` plain data:
 - `CSSToken`: a token's `kind` and its `sourceRange`, the UTF-8 offsets into the original text.
 - `CSSToken.Kind`: one case per token type of the specification, with the values the specification gives that type.
 - `CSSNumericValue`: the value, integer flag, and sign character of a number, percentage, or dimension.
-- `CSSTokenizer`: created with a `String`; `nextToken()` is the specification's "consume a token", and `remainingTokens()` is every token up to the end of the input.
+- `CSSTokenizer`: created with a `String`; `nextToken(unicodeRangesAllowed:)` is the specification's "consume a token" with its "unicode ranges allowed" flag, and `remainingTokens()` is every token up to the end of the input.
 
 Consumed: nothing. This package depends on no other package.
 
@@ -33,12 +33,15 @@ After making more cases pass, run `CSS_PARSER_TIGHTEN_RATCHET=1 script/test` to 
 The test prints the pass count as `css-tokenizer-tests: <passing> / <total> passing`.
 
 Hand-written fixtures live in `Tests/Fixtures/Tokenizer/` as pairs of `<name>.css` and `<name>.tokens`.
-They cover what the corpus does not: UTF-8 source ranges and input preprocessing.
+They cover what the corpus does not: UTF-8 source ranges, input preprocessing, and unicode ranges.
+The fixtures in `Tests/Fixtures/TokenizerUnicodeRanges/` are tokenized with unicode ranges allowed.
 `CSS_PARSER_RECORD_FIXTURES=1 script/test` writes the `.tokens` file of a new fixture; read it before committing it.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Unicode ranges follow the current draft: a flag on "consume a token", off by default.** `nextToken(unicodeRangesAllowed: true)` produces a unicode-range token where the text allows one; otherwise `U+26` is an identifier and a number. The parser will set the flag only while consuming the value of a `unicode-range` descriptor. Rejected: always producing the token as older drafts did (it breaks selectors such as `u+a`), and re-parsing the range out of ordinary tokens as the 2019 draft did (the current draft dropped it). The corpus has no unicode-range cases, so hand-written fixtures cover it.
 
 - **A `url(` function token never includes the whitespace after it.** For `url(  "x")` the specification's "consume an ident-like token" consumes all but one of the whitespace code points into the function token. We leave them all for the whitespace token that follows. The sequence of token kinds is identical; only the source ranges differ, and a function token whose range is exactly `url(` is what a consumer slicing the source expects. The corpus expects this too. Rejected: following the wording to the letter and keeping two corpus cases as permanent expected failures.
 

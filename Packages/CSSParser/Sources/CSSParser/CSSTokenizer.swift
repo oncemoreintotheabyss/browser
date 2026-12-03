@@ -1,9 +1,9 @@
 /// The tokenizer of CSS Syntax Level 3, section 4 "Tokenization".
 ///
 /// Create one with the text of a stylesheet, already decoded, and call
-/// ``nextToken()`` until it returns an end-of-file token. The tokenizer is a
-/// value: copy it to remember a place in the input, and assign the copy back
-/// to return there.
+/// ``nextToken(unicodeRangesAllowed:)`` until it returns an end-of-file token.
+/// The tokenizer is a value: copy it to remember a place in the input, and
+/// assign the copy back to return there.
 public struct CSSTokenizer: Sendable {
   var input: CSSInputStream
 
@@ -16,10 +16,20 @@ public struct CSSTokenizer: Sendable {
   ///
   /// Comments before the token are skipped and are not part of its source
   /// range. At the end of the input every call returns an end-of-file token.
-  public mutating func nextToken() -> CSSToken {
+  ///
+  /// - Parameter unicodeRangesAllowed: The specification's "unicode ranges
+  ///   allowed" flag. When `true`, text such as `U+26` or `u+4??` is a
+  ///   unicode-range token instead of an identifier followed by a number.
+  ///   Only the value of the `unicode-range` descriptor is tokenized this way.
+  public mutating func nextToken(unicodeRangesAllowed: Bool = false) -> CSSToken {
     consumeComments()
     let start = input.offset
-    let kind = consumeTokenKind()
+    let kind =
+      if unicodeRangesAllowed && nextWouldStartUnicodeRange {
+        consumeUnicodeRangeToken()
+      } else {
+        consumeTokenKind()
+      }
     return CSSToken(kind: kind, sourceRange: start..<input.offset)
   }
 

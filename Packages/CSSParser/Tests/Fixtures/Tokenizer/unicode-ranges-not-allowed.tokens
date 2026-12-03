@@ -1,0 +1,67 @@
+0..<1 identifier("U")
+1..<4 number(CSSParser.CSSNumericValue(value: 26.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+4..<5 whitespace
+5..<6 identifier("u")
+6..<8 number(CSSParser.CSSNumericValue(value: 0.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+8..<11 dimension(CSSParser.CSSNumericValue(value: -7.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)), unit: "F")
+11..<12 whitespace
+12..<13 identifier("U")
+13..<15 number(CSSParser.CSSNumericValue(value: 4.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+15..<16 delimiter("?")
+16..<17 delimiter("?")
+17..<18 whitespace
+18..<19 identifier("u")
+19..<20 delimiter("+")
+20..<21 delimiter("?")
+21..<22 delimiter("?")
+22..<23 delimiter("?")
+23..<24 delimiter("?")
+24..<25 delimiter("?")
+25..<26 delimiter("?")
+26..<27 whitespace
+27..<28 identifier("U")
+28..<35 dimension(CSSParser.CSSNumericValue(value: 10.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)), unit: "FFFF")
+35..<36 whitespace
+36..<37 identifier("U")
+37..<45 number(CSSParser.CSSNumericValue(value: 1234567.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+45..<46 whitespace
+46..<47 identifier("U")
+47..<53 number(CSSParser.CSSNumericValue(value: 12345.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+53..<54 delimiter("?")
+54..<55 whitespace
+55..<56 identifier("U")
+56..<63 number(CSSParser.CSSNumericValue(value: 123456.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+63..<64 delimiter("?")
+64..<65 whitespace
+65..<66 identifier("u")
+66..<67 delimiter("+")
+67..<70 identifier("a-B")
+70..<71 whitespace
+71..<72 identifier("U")
+72..<76 dimension(CSSParser.CSSNumericValue(value: 0.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)), unit: "-g")
+76..<77 whitespace
+77..<78 identifier("U")
+78..<80 number(CSSParser.CSSNumericValue(value: 0.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+80..<81 delimiter("-")
+81..<82 whitespace
+82..<83 identifier("U")
+83..<84 delimiter("+")
+84..<85 delimiter("?")
+85..<86 delimiter("?")
+86..<88 number(CSSParser.CSSNumericValue(value: -5.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+88..<89 whitespace
+89..<90 identifier("U")
+90..<91 delimiter("+")
+91..<92 whitespace
+92..<93 identifier("u")
+93..<94 delimiter("+")
+94..<95 identifier("g")
+95..<96 whitespace
+96..<99 identifier("url")
+99..<100 whitespace
+100..<101 identifier("U")
+101..<108 number(CSSParser.CSSNumericValue(value: 110000.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.plus)))
+108..<110 number(CSSParser.CSSNumericValue(value: -0.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+110..<111 whitespace
+111..<118 identifier("unicode")
+118..<119 whitespace

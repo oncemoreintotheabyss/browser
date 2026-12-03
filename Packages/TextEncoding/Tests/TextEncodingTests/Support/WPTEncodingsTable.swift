@@ -3,7 +3,16 @@ import Foundation
 /// The encodings table web-platform-tests ships as `encoding/resources/encodings.js`:
 /// a JavaScript file holding one JSON array.
 struct WPTEncodingsTable {
-  let entries: [SpecEncodings.Entry]
+  let sections: [SpecEncodings.Section]
+
+  var entries: [SpecEncodings.Entry] { sections.flatMap(\.encodings) }
+
+  /// The encodings under "Legacy single-byte encodings".
+  var singleByteEntries: [SpecEncodings.Entry] {
+    sections
+      .filter { $0.heading == "Legacy single-byte encodings" }
+      .flatMap(\.encodings)
+  }
 
   init() throws {
     let url = Fixtures.wptEncoding.appending(path: "resources/encodings.js")
@@ -12,7 +21,6 @@ struct WPTEncodingsTable {
       throw CocoaError(.fileReadCorruptFile)
     }
     let json = Data(script[start...end].utf8)
-    let sections = try JSONDecoder().decode([SpecEncodings.Section].self, from: json)
-    entries = sections.flatMap(\.encodings)
+    sections = try JSONDecoder().decode([SpecEncodings.Section].self, from: json)
   }
 }

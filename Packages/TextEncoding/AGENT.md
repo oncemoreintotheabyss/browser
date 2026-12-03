@@ -43,8 +43,10 @@ What is used from `encoding/` so far:
 | `api-invalid-label.any.js` | loop ported, data from `resources/encodings.js` |
 | `api-replacement-encodings.any.js` | loop ported, data from `resources/encodings.js` |
 | `replacement-encodings.any.js` | loop ported, calling the "decode" hook where upstream uses `XMLHttpRequest` |
+| `single-byte-decoder.any.js` | loop ported, labels and indexes from `resources/encodings.js` and `resources/single-byte-decoder.js`; the `XMLHttpRequest` half calls the "decode" hook |
 | `textdecoder-byte-order-marks.any.js` | ported |
 | `textdecoder-eof.any.js` | ported |
+| `textdecoder-fatal-single-byte.any.js` | loop ported, its table of unmapped bytes ported to `Tests/Fixtures/WPTData/` |
 | `textdecoder-fatal-streaming.any.js` | ported |
 | `textdecoder-fatal.any.js` | ported |
 | `textdecoder-ignorebom.any.js` | ported |
@@ -62,6 +64,9 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **The decoder factory is split by the standard's families, with a table for the single-byte indexes.** One `switch` over all 40 encodings is the obvious code but exceeds SwiftLint's cyclomatic complexity limit, and the lint config is shared. `SingleByteIndex.indexes` is a one-entry-per-line table, and `Encoding.makeDecoder()` asks it first, then the legacy multi-byte family, then the rest. Rejected: disabling the rule inline, and turning the function into a computed property (the rule only looks at functions), both of which dodge the check instead of meeting it.
+- **Index tables are `[UInt16]` literals with 0xFFFF for "no code point".** U+FFFF is a noncharacter no index maps to. Rejected: `[UInt16?]` (twice the memory, and the big multi-byte tables will want the same representation), and U+FFFD as the marker (fatal mode has to tell an unmapped pointer from a mapped U+FFFD, which gb18030 has).
+- **Index files are committed in `Tests/Fixtures/Spec/`**, unmodified, as both generator input and test oracle; web-platform-tests does not ship them. The single-byte tests compare every byte of every encoding against them.
 - **A decoder that finishes before its input ends stays finished until the stream is flushed.** The replacement decoder returns finished on its second byte. `StreamingDecoder` then ignores the rest of that chunk and every later chunk, so a whole stream yields one U+FFFD, as "process a queue" does for the whole input. Rejected: starting a new decoder instance on the next chunk, which would emit one U+FFFD per chunk.
 - **Tests written for this package are JSON fixtures too** (`Tests/Fixtures/Decoding/` for `TextDecoder` scripts, `Tests/Fixtures/Hooks/` for the hooks), in the same format as the ported web-platform-tests cases, with bytes and scalar values in hexadecimal. Inline byte arrays remain only in tests of the API's shape.
 - **Encodings without a decoder yet decode every byte to an error.** While the legacy decoders land one family per PR, an encoding whose decoder is not written yet uses `PendingDecoder`, which reports an error for each byte (U+FFFD, or a throw in fatal mode). Rejected: trapping (a crash on web content), and a failable or throwing decoder constructor (an API that would have to be removed again). The pending encodings are the `PendingDecoder` rows in `Encoding+Decoder.swift`; there must be none when the package is done.

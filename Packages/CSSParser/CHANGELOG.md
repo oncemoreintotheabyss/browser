@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added string and bad-string tokens, and escapes.
 - Added `CSSTokenizer` with input preprocessing, comments, whitespace, punctuation, CDO, CDC, and delimiter tokens.
 - Added the public token types `CSSToken`, `CSSToken.Kind`, and `CSSNumericValue`.
 - Added the css-tokenizer-tests conformance corpus and its ratchet.

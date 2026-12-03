@@ -2,3 +2,4 @@
 30..<31 whitespace
 31..<32 semicolon
 32..<33 whitespace
+error at 49: endOfFileInComment

@@ -1,0 +1,42 @@
+0..<4 unicodeRange(start: 38, end: 38)
+4..<5 whitespace
+5..<11 unicodeRange(start: 0, end: 127)
+11..<12 whitespace
+12..<17 unicodeRange(start: 1024, end: 1279)
+17..<18 whitespace
+18..<26 unicodeRange(start: 0, end: 16777215)
+26..<27 whitespace
+27..<35 unicodeRange(start: 1114111, end: 1114111)
+35..<36 whitespace
+36..<44 unicodeRange(start: 1193046, end: 1193046)
+44..<45 number(CSSParser.CSSNumericValue(value: 7.0, isInteger: true, sign: nil))
+45..<46 whitespace
+46..<54 unicodeRange(start: 1193040, end: 1193055)
+54..<55 whitespace
+55..<63 unicodeRange(start: 1193046, end: 1193046)
+63..<64 delimiter("?")
+64..<65 whitespace
+65..<70 unicodeRange(start: 10, end: 11)
+70..<71 whitespace
+71..<74 unicodeRange(start: 0, end: 0)
+74..<76 identifier("-g")
+76..<77 whitespace
+77..<80 unicodeRange(start: 0, end: 0)
+80..<81 delimiter("-")
+81..<82 whitespace
+82..<86 unicodeRange(start: 0, end: 255)
+86..<88 number(CSSParser.CSSNumericValue(value: -5.0, isInteger: true, sign: Optional(CSSParser.CSSNumericValue.Sign.minus)))
+88..<89 whitespace
+89..<90 identifier("U")
+90..<91 delimiter("+")
+91..<92 whitespace
+92..<93 identifier("u")
+93..<94 delimiter("+")
+94..<95 identifier("g")
+95..<96 whitespace
+96..<99 identifier("url")
+99..<100 whitespace
+100..<110 unicodeRange(start: 1114112, end: 0)
+110..<111 whitespace
+111..<118 identifier("unicode")
+118..<119 whitespace

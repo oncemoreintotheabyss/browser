@@ -33,3 +33,4 @@
 134..<142 string("end ")
 142..<145 identifier("eof")
 145..<146 whitespace
+error at 127: newlineInString

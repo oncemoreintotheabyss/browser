@@ -44,6 +44,7 @@ extension CSSTokenizer {
     if Self.isValidEscape("\\", input.peekSecond()) {
       return consumeIdentLikeToken()
     }
+    recordParseError(.invalidEscape)
     input.consume()
     return .delimiter("\\")
   }

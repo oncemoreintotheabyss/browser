@@ -1,0 +1,20 @@
+0..<10 badString
+10..<11 whitespace
+11..<19 badURL
+19..<20 whitespace
+20..<28 badURL
+28..<29 whitespace
+29..<38 badURL
+38..<39 whitespace
+39..<46 url("ok")
+46..<47 whitespace
+47..<48 delimiter("\\")
+48..<49 whitespace
+49..<57 badURL
+57..<58 whitespace
+error at 10: newlineInString
+error at 16: unexpectedCodePointInURL
+error at 25: unexpectedCodePointInURL
+error at 34: invalidEscape
+error at 47: invalidEscape
+error at 74: endOfFileInComment

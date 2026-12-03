@@ -18,7 +18,8 @@ class Fixture
       description: @description,
       cases: @cases
     }
-    json = JSON.pretty_generate(content)
+    # Escaped, because many of the strings are invisible white space.
+    json = JSON.pretty_generate(content, ascii_only: true)
     File.write(File.join(folder, @name), "#{json}\n")
     puts "wrote #{@name} (#{@cases.length} cases)"
   end

@@ -1,0 +1,1687 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "ToNumber applied to the String type: StringToNumber.",
+  "cases": [
+    {
+      "file": "test/built-ins/Number/S9.3.1_A1.js",
+      "string": "",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A11.js",
+      "string": ".12345e-3",
+      "expected": "0.00012345"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A12.js",
+      "string": "12345e6",
+      "expected": "12345000000"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A12.js",
+      "string": "12345e-6",
+      "expected": "0.012345"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A13.js",
+      "string": "12",
+      "expected": "12"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A13.js",
+      "string": "123",
+      "expected": "123"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A13.js",
+      "string": "1234",
+      "expected": "1234"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A14.js",
+      "string": "+1234567890",
+      "expected": "1234567890"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A15.js",
+      "string": "-1234567890",
+      "expected": "-1234567890"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A16.js",
+      "string": "0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A16.js",
+      "string": "0x0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A16.js",
+      "string": "0X0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A17.js",
+      "string": "1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A17.js",
+      "string": "0x1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A17.js",
+      "string": "0X1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A18.js",
+      "string": "2",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A18.js",
+      "string": "0x2",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A18.js",
+      "string": "0X2",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A19.js",
+      "string": "3",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A19.js",
+      "string": "0x3",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A19.js",
+      "string": "0X3",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": " ",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\t",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\r",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\n",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\f",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\t",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\n",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u000b",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\f",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\r",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u00a0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": " ",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2028",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2029",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u1680",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2000",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2001",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2002",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2003",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2004",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2005",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2006",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2007",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2008",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u2009",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u200a",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u202f",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u205f",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2.js",
+      "string": "\u3000",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A20.js",
+      "string": "4",
+      "expected": "4"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A20.js",
+      "string": "0x4",
+      "expected": "4"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A20.js",
+      "string": "0X4",
+      "expected": "4"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A21.js",
+      "string": "5",
+      "expected": "5"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A21.js",
+      "string": "0x5",
+      "expected": "5"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A21.js",
+      "string": "0X5",
+      "expected": "5"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A22.js",
+      "string": "6",
+      "expected": "6"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A22.js",
+      "string": "0x6",
+      "expected": "6"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A22.js",
+      "string": "0X6",
+      "expected": "6"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A23.js",
+      "string": "7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A23.js",
+      "string": "0x7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A23.js",
+      "string": "0X7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A24.js",
+      "string": "8",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A24.js",
+      "string": "0x8",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A24.js",
+      "string": "0X8",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A25.js",
+      "string": "9",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A25.js",
+      "string": "0x9",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A25.js",
+      "string": "0X9",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A26.js",
+      "string": "0xa",
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A26.js",
+      "string": "0xA",
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A26.js",
+      "string": "0Xa",
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A26.js",
+      "string": "0XA",
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A27.js",
+      "string": "0xb",
+      "expected": "11"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A27.js",
+      "string": "0xB",
+      "expected": "11"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A27.js",
+      "string": "0Xb",
+      "expected": "11"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A27.js",
+      "string": "0XB",
+      "expected": "11"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A28.js",
+      "string": "0xc",
+      "expected": "12"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A28.js",
+      "string": "0xC",
+      "expected": "12"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A28.js",
+      "string": "0Xc",
+      "expected": "12"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A28.js",
+      "string": "0XC",
+      "expected": "12"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A29.js",
+      "string": "0xd",
+      "expected": "13"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A29.js",
+      "string": "0xD",
+      "expected": "13"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A29.js",
+      "string": "0Xd",
+      "expected": "13"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A29.js",
+      "string": "0XD",
+      "expected": "13"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A2_U180E.js",
+      "string": "\u180e",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A30.js",
+      "string": "0xe",
+      "expected": "14"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A30.js",
+      "string": "0xE",
+      "expected": "14"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A30.js",
+      "string": "0Xe",
+      "expected": "14"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A30.js",
+      "string": "0XE",
+      "expected": "14"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A31.js",
+      "string": "0xf",
+      "expected": "15"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A31.js",
+      "string": "0xF",
+      "expected": "15"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A31.js",
+      "string": "0Xf",
+      "expected": "15"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A31.js",
+      "string": "0XF",
+      "expected": "15"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A32.js",
+      "string": "1234567890.1234567890",
+      "expected": "1234567890.1234567890"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A32.js",
+      "string": "1234567890.1234567890",
+      "expected": "1234567890.1234567000"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A32.js",
+      "string": "0.12345678901234567890",
+      "expected": "0.123456789012345678"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A32.js",
+      "string": "00.12345678901234567890",
+      "expected": "0.123456789012345678"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1.js",
+      "string": "\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1.js",
+      "string": "\t\f \u00a0\n\r\u2028\u2029\u000b\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u30001234567890\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000",
+      "expected": "1234567890"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1.js",
+      "string": "\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000Infinity\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1.js",
+      "string": "\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000-Infinity\t\f \u00a0\u000b\n\r\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1_U180E.js",
+      "string": "\u180e",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1_U180E.js",
+      "string": "\u180e1234567890\u180e",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1_U180E.js",
+      "string": "\u180eInfinity\u180e",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A3_T1_U180E.js",
+      "string": "\u180e-Infinity\u180e",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A4_T1.js",
+      "string": "+Infinity",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A4_T1.js",
+      "string": "+1234.5678",
+      "expected": "1234.5678"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A4_T1.js",
+      "string": "+1234.5678e90",
+      "expected": "1234.5678e90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A4_T1.js",
+      "string": "+1234.5678E90",
+      "expected": "1234.5678E90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A4_T1.js",
+      "string": "+1234.5678e-90",
+      "expected": "1234.5678e-90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A4_T1.js",
+      "string": "+1234.5678E-90",
+      "expected": "1234.5678E-90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-0",
+      "expected": "-0"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-Infinity",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-1234567890",
+      "expected": "-1234567890"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-1234.5678",
+      "expected": "-1234.5678"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-1234.5678e90",
+      "expected": "-1234.5678e90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-1234.5678E90",
+      "expected": "-1234.5678E90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-1234.5678e-90",
+      "expected": "-1234.5678e-90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-1234.5678E-90",
+      "expected": "-1234.5678E-90"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T1.js",
+      "string": "-Infinity",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-1",
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "2",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+2",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-2",
+      "expected": "-2"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "3",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+3",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-3",
+      "expected": "-3"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "4",
+      "expected": "4"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+4",
+      "expected": "4"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-4",
+      "expected": "-4"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "5",
+      "expected": "5"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+5",
+      "expected": "5"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-5",
+      "expected": "-5"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "6",
+      "expected": "6"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+6",
+      "expected": "6"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-6",
+      "expected": "-6"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-7",
+      "expected": "-7"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "8",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+8",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-8",
+      "expected": "-8"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "9",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "+9",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A5_T2.js",
+      "string": "-9",
+      "expected": "-9"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A6_T1.js",
+      "string": "Infinity",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A6_T1.js",
+      "string": "Infinity",
+      "expected": "10e10000"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A6_T1.js",
+      "string": "Infinity",
+      "expected": "10E10000"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A6_T1.js",
+      "string": "Infinity",
+      "expected": "10e10000"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A7.js",
+      "string": "1234.5678",
+      "expected": "1234.5678"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A8.js",
+      "string": "1234e5",
+      "expected": "123400000"
+    },
+    {
+      "file": "test/built-ins/Number/S9.3.1_A8.js",
+      "string": "1234.e5",
+      "expected": "123400000"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "0b2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "00b0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "0b",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "+0b1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "-0b1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "0b1.01",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "0b1e10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "0b1e-10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal-invalid.js",
+      "string": "0b1e+10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b00",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B00",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b01",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B01",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b10",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B10",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b010",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B010",
+      "expected": "2"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b11",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B11",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0b011",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/string-binary-literal.js",
+      "string": "0B011",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "0xG",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "00x0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "0x",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "+0x10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "-0x10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "0x10.01",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "0x1e-10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-hex-literal-invalid.js",
+      "string": "0x1e+10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bd-nsl-bd.js",
+      "string": "0b0_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bd-nsl-bd.js",
+      "string": "0B0_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bd-nsl-bds.js",
+      "string": "0b0_10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bd-nsl-bds.js",
+      "string": "0B0_10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bds-nsl-bd.js",
+      "string": "0b01_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bds-nsl-bd.js",
+      "string": "0B01_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bds-nsl-bds.js",
+      "string": "0b01_00",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-bil-bds-nsl-bds.js",
+      "string": "0B01_00",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-dot-dd-ep-sign-minus-dd-nsl-dd.js",
+      "string": "1.0e-1_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-dot-dd-ep-sign-minus-dds-nsl-dd.js",
+      "string": "1.0e-10_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-dot-dd-ep-sign-plus-dd-nsl-dd.js",
+      "string": "1.0e+1_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-dot-dd-ep-sign-plus-dds-nsl-dd.js",
+      "string": "1.0e+10_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "string": "1_9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-dot-dd-nsl-dd-ep-dd.js",
+      "string": "10.00_01e2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dds-nsl-dd.js",
+      "string": "123456789_9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dot-dd-nsl-dd-ep.js",
+      "string": ".0_1e2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dot-dd-nsl-dds-ep.js",
+      "string": ".1_01e2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dot-dds-nsl-dd-ep.js",
+      "string": ".10_1e2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-dot-dds-nsl-dds-ep.js",
+      "string": ".00_01e2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hd-nsl-hd.js",
+      "string": "0x0_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hd-nsl-hd.js",
+      "string": "0X0_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hd-nsl-hds.js",
+      "string": "0x0_10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hd-nsl-hds.js",
+      "string": "0X0_10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hds-nsl-hd.js",
+      "string": "0x01_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hds-nsl-hd.js",
+      "string": "0X01_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hds-nsl-hds.js",
+      "string": "0x01_00",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-hds-nsl-hds.js",
+      "string": "0X01_00",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x0_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x1_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x2_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x3_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x4_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x5_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x6_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x7_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x8_8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0x9_9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xa_a",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xb_b",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xc_c",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xd_d",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xe_e",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xf_f",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xA_A",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xB_B",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xC_C",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xD_D",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xE_E",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "string": "0xF_F",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "1_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "1_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "2_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "3_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "4_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "5_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "6_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "7_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "8_8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "string": "9_9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dd.js",
+      "string": "1_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-nzd-nsl-dds.js",
+      "string": "1_0123456789",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o0_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o1_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o2_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o3_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o4_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o5_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o6_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "string": "0o7_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od.js",
+      "string": "0o0_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-od.js",
+      "string": "0O0_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-ods.js",
+      "string": "0o0_10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-od-nsl-ods.js",
+      "string": "0O0_10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-ods-nsl-od.js",
+      "string": "0o01_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-ods-nsl-od.js",
+      "string": "0O01_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-ods-nsl-ods.js",
+      "string": "0o01_00",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-oil-ods-nsl-ods.js",
+      "string": "0O01_00",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-minus-dds-nsl-dd.js",
+      "string": "-123456789_9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_2",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_3",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_4",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_5",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_6",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_7",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-numeric-separator-literal-sign-plus-dds-nsl-dd.js",
+      "string": "+123456789_9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "0o8",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "00o0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "0o",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "+0o10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "-0o10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "0o10.01",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "0o1e10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "0o1e-10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal-invald.js",
+      "string": "0o1e+10",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O0",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o00",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O00",
+      "expected": "0"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o01",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O01",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O7",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o07",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O07",
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o10",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O10",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o010",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O010",
+      "expected": "8"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o11",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O11",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o011",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O011",
+      "expected": "9"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o77",
+      "expected": "63"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O77",
+      "expected": "63"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0o077",
+      "expected": "63"
+    },
+    {
+      "file": "test/built-ins/Number/string-octal-literal.js",
+      "string": "0O077",
+      "expected": "63"
+    }
+  ]
+}

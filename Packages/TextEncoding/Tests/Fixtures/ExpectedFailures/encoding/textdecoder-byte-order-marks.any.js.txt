@@ -1,2 +1,0 @@
-Byte-order marks: utf-16be
-Byte-order marks: utf-16le

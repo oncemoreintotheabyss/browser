@@ -1,0 +1,15 @@
+{
+  "upstream": "encoding/textdecoder-utf16-surrogates.any.js",
+  "cases": [
+    { "name": "utf-16le - lone surrogate lead", "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "00 D8", "expected": "FFFD" }] }] },
+    { "name": "utf-16le - lone surrogate lead (fatal flag set)", "decoders": [{ "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00 D8", "throws": true }] }] },
+    { "name": "utf-16le - lone surrogate trail", "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "00 DC", "expected": "FFFD" }] }] },
+    { "name": "utf-16le - lone surrogate trail (fatal flag set)", "decoders": [{ "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00 DC", "throws": true }] }] },
+    { "name": "utf-16le - unmatched surrogate lead", "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "00 D8 00 00", "expected": "FFFD 0" }] }] },
+    { "name": "utf-16le - unmatched surrogate lead (fatal flag set)", "decoders": [{ "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00 D8 00 00", "throws": true }] }] },
+    { "name": "utf-16le - unmatched surrogate trail", "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "00 DC 00 00", "expected": "FFFD 0" }] }] },
+    { "name": "utf-16le - unmatched surrogate trail (fatal flag set)", "decoders": [{ "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00 DC 00 00", "throws": true }] }] },
+    { "name": "utf-16le - swapped surrogate pair", "decoders": [{ "label": "utf-16le", "calls": [{ "bytes": "00 DC 00 D8", "expected": "FFFD FFFD" }] }] },
+    { "name": "utf-16le - swapped surrogate pair (fatal flag set)", "decoders": [{ "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00 DC 00 D8", "throws": true }] }] }
+  ]
+}

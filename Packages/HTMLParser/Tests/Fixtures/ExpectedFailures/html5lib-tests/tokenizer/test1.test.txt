@@ -4,17 +4,6 @@
 3 [Data state] Correct Doctype case with EOF
 4 [Data state] Truncated doctype start
 5 [Data state] Doctype in error
-6 [Data state] Single Start Tag
-7 [Data state] Empty end tag
-8 [Data state] Empty start tag
-9 [Data state] Start Tag w/attribute
-10 [Data state] Start Tag w/attribute no quotes
-11 [Data state] Start/End Tag
-12 [Data state] Two unclosed start tags
-13 [Data state] End Tag w/attribute
-14 [Data state] Multiple atts
-15 [Data state] Multiple atts no space
-16 [Data state] Repeated attr
 17 [Data state] Simple comment
 18 [Data state] Comment, Central dash no space
 19 [Data state] Comment, two central dashes
@@ -65,5 +54,3 @@
 64 [Data state] Entity in attribute without semicolon
 65 [Data state] Unquoted attribute ending in ampersand
 66 [Data state] Unquoted attribute at end of tag with final character of &, with tag followed by characters
-67 [Data state] plaintext element
-68 [Data state] Open angled bracket in unquoted attribute value state

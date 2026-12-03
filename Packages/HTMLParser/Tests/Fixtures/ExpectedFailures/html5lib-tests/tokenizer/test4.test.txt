@@ -1,29 +1,10 @@
-0 [Data state] < in attribute name
-1 [Data state] < in unquoted attribute value
-2 [Data state] = in unquoted attribute value
-3 [Data state] = attribute
-4 [Data state] == attribute
-5 [Data state] === attribute
-6 [Data state] ==== attribute
 7 [Data state] " after ampersand in double-quoted attribute value
 8 [Data state] ' after ampersand in double-quoted attribute value
 9 [Data state] ' after ampersand in single-quoted attribute value
 10 [Data state] " after ampersand in single-quoted attribute value
 11 [Data state] Text after bogus character reference
 12 [Data state] Text after hex character reference
-13 [Data state] Attribute name starting with "
-14 [Data state] Attribute name starting with '
-15 [Data state] Attribute name containing "
-16 [Data state] Attribute name containing '
-17 [Data state] Unquoted attribute value containing '
-18 [Data state] Unquoted attribute value containing "
-19 [Data state] Double-quoted attribute value not followed by whitespace
-20 [Data state] Single-quoted attribute value not followed by whitespace
-21 [Data state] Quoted attribute followed by permitted /
-22 [Data state] Quoted attribute followed by non-permitted /
 23 [Data state] CR EOF after doctype name
-24 [Data state] CR EOF in tag name
-25 [Data state] Slash EOF in tag name
 26 [Data state] Zero hex numeric entity
 27 [Data state] Zero decimal numeric entity
 28 [Data state] Zero-prefixed hex numeric entity
@@ -41,16 +22,6 @@
 40 [Data state] 65-bit hex numeric entity
 41 [Data state] 65-bit decimal numeric entity
 42 [Data state] Surrogate code point edge cases
-43 [Data state] Uppercase start tag name
-44 [Data state] Uppercase end tag name
-45 [Data state] Uppercase attribute name
-46 [Data state] Tag/attribute name case edge values
-47 [Data state] Duplicate different-case attributes
-48 [Data state] Uppercase close tag attributes
-49 [Data state] Duplicate close tag attributes
-50 [Data state] Permitted slash
-51 [Data state] Non-permitted slash
-52 [Data state] Permitted slash but in close tag
 53 [Data state] Doctype public case-sensitivity (1)
 54 [Data state] Doctype public case-sensitivity (2)
 55 [Data state] Doctype system case-sensitivity (1)
@@ -65,13 +36,3 @@
 72 [Data state] Doctype sistem
 73 [Data state] Doctype sys
 74 [Data state] Doctype html x>text
-75 [Data state] Grave accent in unquoted attribute
-76 [Data state] EOF in tag name state 
-77 [Data state] EOF in before attribute name state
-78 [Data state] EOF in attribute name state
-79 [Data state] EOF in after attribute name state
-80 [Data state] EOF in before attribute value state
-81 [Data state] EOF in attribute value (double quoted) state
-82 [Data state] EOF in attribute value (single quoted) state
-83 [Data state] EOF in attribute value (unquoted) state
-84 [Data state] EOF in after attribute value state

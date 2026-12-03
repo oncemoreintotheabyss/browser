@@ -21,25 +21,10 @@
 20 [Data state] Hexadecimal entity with mixed uppercase and lowercase
 21 [Data state] Entity without a name
 22 [Data state] Unescaped ampersand in attribute value
-23 [Data state] StartTag containing <
-24 [Data state] Non-void element containing trailing /
-25 [Data state] Void element with permitted slash
-26 [Data state] Void element with permitted slash (with attribute)
-27 [Data state] StartTag containing /
-28 [Data state] Double-quoted attribute value
-29 [Data state] Unescaped </
 30 [Data state] Illegal end tag name
 31 [Data state] Processing instruction
 32 [Data state] A processing instruction delimited by ?> doesn't contain the delimiting ?
 33 [Data state] A processing instruction's data delimited by ?> contains the correct amount of ?
-34 [Data state] Unescaped <
 36 [Data state] Comment with dash
 37 [Data state] Entity + newline
-38 [Data state] Start tag with no attributes but space before the greater-than sign
-39 [Data state] Empty attribute followed by uppercase attribute
-40 [Data state] Double-quote after attribute name
-41 [Data state] Single-quote after attribute name
-42 [Data state] Empty end tag with following characters
-43 [Data state] Empty end tag with following tag
 44 [Data state] Empty end tag with following comment
-45 [Data state] Empty end tag with following end tag

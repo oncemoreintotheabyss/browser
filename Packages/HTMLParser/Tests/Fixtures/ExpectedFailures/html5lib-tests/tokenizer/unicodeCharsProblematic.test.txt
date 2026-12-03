@@ -1,0 +1,4 @@
+0 [Data state] Invalid Unicode character U+DFFF
+1 [Data state] Invalid Unicode character U+D800
+2 [Data state] Invalid Unicode character U+DFFF with valid preceding character
+3 [Data state] Invalid Unicode character U+D800 with valid following character

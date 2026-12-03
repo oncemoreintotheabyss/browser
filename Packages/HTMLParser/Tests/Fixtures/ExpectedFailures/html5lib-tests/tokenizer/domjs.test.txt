@@ -1,0 +1,42 @@
+2 [Script data state] NUL in script HTML comment
+3 [Script data state] NUL in script HTML comment - double escaped
+4 [Script data state] EOF in script HTML comment
+5 [Script data state] EOF in script HTML comment after dash
+6 [Script data state] EOF in script HTML comment after dash dash
+7 [Script data state] EOF in script HTML comment double escaped after dash
+8 [Script data state] EOF in script HTML comment double escaped after dash dash
+9 [Script data state] EOF in script HTML comment - double escaped
+10 [Script data state] Dash in script HTML comment
+11 [Script data state] Dash less-than in script HTML comment
+12 [Script data state] Dash at end of script HTML comment
+13 [Script data state] </script> in script HTML comment
+14 [Script data state] </script> in script HTML comment - double escaped
+15 [Script data state] </script> in script HTML comment - double escaped with nested <script>
+16 [Script data state] </script> in script HTML comment - double escaped with abrupt end
+17 [Script data state] Incomplete start tag in script HTML comment double escaped
+18 [Script data state] Unclosed start tag in script HTML comment double escaped
+19 [Script data state] Incomplete end tag in script HTML comment double escaped
+20 [Script data state] Unclosed end tag in script HTML comment double escaped
+22 [RCDATA state] Non BMP-charref in RCDATA
+23 [RCDATA state] Bad charref in RCDATA
+24 [RCDATA state] lowercase endtags
+24 [RAWTEXT state] lowercase endtags
+24 [Script data state] lowercase endtags
+25 [RCDATA state] bad endtag (space before name)
+25 [RAWTEXT state] bad endtag (space before name)
+25 [Script data state] bad endtag (space before name)
+26 [RCDATA state] bad endtag (not matching last start tag)
+26 [RAWTEXT state] bad endtag (not matching last start tag)
+26 [Script data state] bad endtag (not matching last start tag)
+27 [RCDATA state] bad endtag (without close bracket)
+27 [RAWTEXT state] bad endtag (without close bracket)
+27 [Script data state] bad endtag (without close bracket)
+28 [RCDATA state] bad endtag (trailing solidus)
+28 [RAWTEXT state] bad endtag (trailing solidus)
+28 [Script data state] bad endtag (trailing solidus)
+29 [Data state] Non BMP-charref in attribute
+30 [Data state] --!NUL in comment 
+31 [Data state] space EOF after doctype 
+32 [Data state] CDATA in HTML content
+34 [CDATA section state] CDATA followed by HTML content
+39 [Script data state] HTML tag in script data

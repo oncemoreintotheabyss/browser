@@ -1,0 +1,80 @@
+0 [Data state] Undefined named entity in a double-quoted attribute value ending in semicolon and whose name starts with a known entity name.
+1 [Data state] Entity name requiring semicolon instead followed by the equals sign in a double-quoted attribute value.
+2 [Data state] Valid entity name followed by the equals sign in a double-quoted attribute value.
+3 [Data state] Undefined named entity in a single-quoted attribute value ending in semicolon and whose name starts with a known entity name.
+4 [Data state] Entity name requiring semicolon instead followed by the equals sign in a single-quoted attribute value.
+5 [Data state] Valid entity name followed by the equals sign in a single-quoted attribute value.
+6 [Data state] Undefined named entity in an unquoted attribute value ending in semicolon and whose name starts with a known entity name.
+7 [Data state] Entity name requiring semicolon instead followed by the equals sign in an unquoted attribute value.
+8 [Data state] Valid entity name followed by the equals sign in an unquoted attribute value.
+9 [Data state] Ambiguous ampersand.
+10 [Data state] Semicolonless named entity 'not' followed by 'i;' in body
+11 [Data state] Very long undefined named entity in body
+12 [Data state] CR as numeric entity
+13 [Data state] CR as hexadecimal numeric entity
+14 [Data state] Windows-1252 EURO SIGN numeric entity.
+15 [Data state] Windows-1252 REPLACEMENT CHAR numeric entity.
+16 [Data state] Windows-1252 SINGLE LOW-9 QUOTATION MARK numeric entity.
+17 [Data state] Windows-1252 LATIN SMALL LETTER F WITH HOOK numeric entity.
+18 [Data state] Windows-1252 DOUBLE LOW-9 QUOTATION MARK numeric entity.
+19 [Data state] Windows-1252 HORIZONTAL ELLIPSIS numeric entity.
+20 [Data state] Windows-1252 DAGGER numeric entity.
+21 [Data state] Windows-1252 DOUBLE DAGGER numeric entity.
+22 [Data state] Windows-1252 MODIFIER LETTER CIRCUMFLEX ACCENT numeric entity.
+23 [Data state] Windows-1252 PER MILLE SIGN numeric entity.
+24 [Data state] Windows-1252 LATIN CAPITAL LETTER S WITH CARON numeric entity.
+25 [Data state] Windows-1252 SINGLE LEFT-POINTING ANGLE QUOTATION MARK numeric entity.
+26 [Data state] Windows-1252 LATIN CAPITAL LIGATURE OE numeric entity.
+27 [Data state] Windows-1252 REPLACEMENT CHAR numeric entity.
+28 [Data state] Windows-1252 LATIN CAPITAL LETTER Z WITH CARON numeric entity.
+29 [Data state] Windows-1252 REPLACEMENT CHAR numeric entity.
+30 [Data state] Windows-1252 REPLACEMENT CHAR numeric entity.
+31 [Data state] Windows-1252 LEFT SINGLE QUOTATION MARK numeric entity.
+32 [Data state] Windows-1252 RIGHT SINGLE QUOTATION MARK numeric entity.
+33 [Data state] Windows-1252 LEFT DOUBLE QUOTATION MARK numeric entity.
+34 [Data state] Windows-1252 RIGHT DOUBLE QUOTATION MARK numeric entity.
+35 [Data state] Windows-1252 BULLET numeric entity.
+36 [Data state] Windows-1252 EN DASH numeric entity.
+37 [Data state] Windows-1252 EM DASH numeric entity.
+38 [Data state] Windows-1252 SMALL TILDE numeric entity.
+39 [Data state] Windows-1252 TRADE MARK SIGN numeric entity.
+40 [Data state] Windows-1252 LATIN SMALL LETTER S WITH CARON numeric entity.
+41 [Data state] Windows-1252 SINGLE RIGHT-POINTING ANGLE QUOTATION MARK numeric entity.
+42 [Data state] Windows-1252 LATIN SMALL LIGATURE OE numeric entity.
+43 [Data state] Windows-1252 REPLACEMENT CHAR numeric entity.
+44 [Data state] Windows-1252 EURO SIGN hexadecimal numeric entity.
+45 [Data state] Windows-1252 REPLACEMENT CHAR hexadecimal numeric entity.
+46 [Data state] Windows-1252 SINGLE LOW-9 QUOTATION MARK hexadecimal numeric entity.
+47 [Data state] Windows-1252 LATIN SMALL LETTER F WITH HOOK hexadecimal numeric entity.
+48 [Data state] Windows-1252 DOUBLE LOW-9 QUOTATION MARK hexadecimal numeric entity.
+49 [Data state] Windows-1252 HORIZONTAL ELLIPSIS hexadecimal numeric entity.
+50 [Data state] Windows-1252 DAGGER hexadecimal numeric entity.
+51 [Data state] Windows-1252 DOUBLE DAGGER hexadecimal numeric entity.
+52 [Data state] Windows-1252 MODIFIER LETTER CIRCUMFLEX ACCENT hexadecimal numeric entity.
+53 [Data state] Windows-1252 PER MILLE SIGN hexadecimal numeric entity.
+54 [Data state] Windows-1252 LATIN CAPITAL LETTER S WITH CARON hexadecimal numeric entity.
+55 [Data state] Windows-1252 SINGLE LEFT-POINTING ANGLE QUOTATION MARK hexadecimal numeric entity.
+56 [Data state] Windows-1252 LATIN CAPITAL LIGATURE OE hexadecimal numeric entity.
+57 [Data state] Windows-1252 REPLACEMENT CHAR hexadecimal numeric entity.
+58 [Data state] Windows-1252 LATIN CAPITAL LETTER Z WITH CARON hexadecimal numeric entity.
+59 [Data state] Windows-1252 REPLACEMENT CHAR hexadecimal numeric entity.
+60 [Data state] Windows-1252 REPLACEMENT CHAR hexadecimal numeric entity.
+61 [Data state] Windows-1252 LEFT SINGLE QUOTATION MARK hexadecimal numeric entity.
+62 [Data state] Windows-1252 RIGHT SINGLE QUOTATION MARK hexadecimal numeric entity.
+63 [Data state] Windows-1252 LEFT DOUBLE QUOTATION MARK hexadecimal numeric entity.
+64 [Data state] Windows-1252 RIGHT DOUBLE QUOTATION MARK hexadecimal numeric entity.
+65 [Data state] Windows-1252 BULLET hexadecimal numeric entity.
+66 [Data state] Windows-1252 EN DASH hexadecimal numeric entity.
+67 [Data state] Windows-1252 EM DASH hexadecimal numeric entity.
+68 [Data state] Windows-1252 SMALL TILDE hexadecimal numeric entity.
+69 [Data state] Windows-1252 TRADE MARK SIGN hexadecimal numeric entity.
+70 [Data state] Windows-1252 LATIN SMALL LETTER S WITH CARON hexadecimal numeric entity.
+71 [Data state] Windows-1252 SINGLE RIGHT-POINTING ANGLE QUOTATION MARK hexadecimal numeric entity.
+72 [Data state] Windows-1252 LATIN SMALL LIGATURE OE hexadecimal numeric entity.
+73 [Data state] Windows-1252 REPLACEMENT CHAR hexadecimal numeric entity.
+74 [Data state] Windows-1252 LATIN SMALL LETTER Z WITH CARON hexadecimal numeric entity.
+75 [Data state] Windows-1252 LATIN CAPITAL LETTER Y WITH DIAERESIS hexadecimal numeric entity.
+76 [Data state] Decimal numeric entity followed by hex character a.
+77 [Data state] Decimal numeric entity followed by hex character A.
+78 [Data state] Decimal numeric entity followed by hex character f.
+79 [Data state] Decimal numeric entity followed by hex character A.

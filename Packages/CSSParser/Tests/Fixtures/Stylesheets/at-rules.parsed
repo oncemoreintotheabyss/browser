@@ -1,0 +1,24 @@
+at-rule 0..<17 charset no block prelude: whitespace token‹"utf-8"›
+at-rule 18..<49 import no block prelude: whitespace function‹url("print.css")› whitespace token‹print›
+at-rule 50..<184 media prelude: whitespace block‹(min-width: 600px)› whitespace token‹and› whitespace block‹(orientation: landscape)› whitespace
+  qualified-rule 109..<127 prelude: token‹body› whitespace
+    declaration 116..<125 margin value: token‹0›
+  at-rule 130..<182 supports prelude: whitespace block‹(display: grid)› whitespace
+    qualified-rule 158..<180 prelude: token‹main› whitespace
+      declaration 165..<178 display value: token‹grid›
+at-rule 185..<293 font-face prelude: whitespace
+  nested-declarations
+    declaration 198..<220 font-family value: token‹"Example"›
+    declaration 222..<245 src value: token‹url(example.woff2)›
+    declaration 247..<291 unicode-range important value: unicode-range‹37-255› token‹,› whitespace unicode-range‹1024-1279›
+at-rule 294..<359 page prelude: whitespace token‹:› token‹first› whitespace
+  nested-declarations
+    declaration 309..<320 margin value: token‹1in›
+  at-rule 322..<348 top-left prelude: whitespace
+    nested-declarations
+      declaration 334..<346 content value: token‹"x"›
+  nested-declarations
+    declaration 349..<357 size value: token‹A4›
+at-rule 360..<377 unknown no block prelude: whitespace token‹one› whitespace token‹two›
+at-rule 378..<386 empty prelude: none
+at-rule 387..<403 no-end no block prelude: whitespace block‹(a)› whitespace block‹[b]› whitespace

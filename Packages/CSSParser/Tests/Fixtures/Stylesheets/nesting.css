@@ -1,0 +1,11 @@
+.card {
+  color: black;
+  &:hover { color: blue }
+  padding: 1px;
+  a:hover { text-decoration: underline; span { x: y } }
+  .child + & { margin: 0 }
+  @media (width > 100px) { color: green; .deep { color: red } gap: 0 }
+  border: none;
+  input:focus;
+  top: 0
+}

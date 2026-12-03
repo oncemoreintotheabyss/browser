@@ -19,7 +19,7 @@ Exposed, all `Sendable` plain data:
 - `CSSTokenizer`: created with a `String`; `nextToken(unicodeRangesAllowed:)` is the specification's "consume a token" with its "unicode ranges allowed" flag, and `remainingTokens()` is every token up to the end of the input.
 
 - `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
-- `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`.
+- `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
 
 Consumed: nothing. This package depends on no other package.
 
@@ -45,7 +45,9 @@ Only `component_value_list.json` and `one_component_value.json` are run: the oth
 The ratchet is `ParsingTestsRatchetTests`; expected failures are case positions, one per line, in `Tests/ExpectedFailures/css-parsing-tests/<file>.txt`, and it tightens the same way.
 The twelve expected failures in `component_value_list` are all places where the suite follows the older draft: unicode-range tokens produced everywhere, the `~=`-style match tokens, and every non-ASCII code point allowed in a name.
 
-Hand-written fixtures live in `Tests/Fixtures/Tokenizer/` as pairs of `<name>.css` and `<name>.tokens`.
+Rules and declarations are covered by hand-written fixtures, one folder of `Tests/Fixtures/` per parser entry point (`Stylesheets`, `DeclarationLists`, `Rules`, `Declarations`), as pairs of `<name>.css` and `<name>.parsed`. `CSS_PARSER_RECORD_FIXTURES=1 script/test` records them too.
+
+Hand-written tokenizer fixtures live in `Tests/Fixtures/Tokenizer/` as pairs of `<name>.css` and `<name>.tokens`.
 They cover what the corpus does not: UTF-8 source ranges, input preprocessing, unicode ranges, and parse errors.
 A `.tokens` file lists the tokens and then the parse errors.
 The fixtures in `Tests/Fixtures/TokenizerUnicodeRanges/` are tokenized with unicode ranges allowed.
@@ -55,6 +57,13 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Parser fixtures show component values by their source text.** A `.parsed` file has one line per rule or declaration, and each prelude or value item is written as what it is and the text it covers. That shows where the parser drew every line; the tokens inside are the tokenizer fixtures' business. Rejected: dumping every token of every value, which buries the structure.
+- **The value of a `unicode-range` declaration is tokenized again from the value's own text.** The specification re-tokenizes the text of everything "consume a list of component values" returned, which still includes the `!important`, so read literally the `!important` would end up back in the value. We re-tokenize only the value, after the important flag is taken out.
+- **"Consume a block's contents" appends the waiting declarations before it returns.** The current draft says "return rules" at the `}` or the end of the input without appending the declarations collected since the last rule, which read literally loses the declarations of every style rule. This is taken to be an omission in the draft.
+- **A list of declarations inside a block is `CSSRule.nestedDeclarations`.** The specification's "consume a block's contents" returns rules mixed with lists of declarations. A qualified rule takes the first list as its `declarations` and keeps later ones among its `childRules`, as the specification says. An at-rule keeps them all in `childRules`, because the specification leaves their meaning to each at-rule. Rejected: a separate block-item enum, which would be a second type for the same two cases.
+- **A stylesheet is `[CSSRule]`.** The specification's stylesheet has a list of rules and a location; the location belongs to whoever fetched it. Rejected: a `CSSStyleSheet` type here, a name the CSSOM will want.
+- **Only something that starts with an identifier is tried as a declaration inside a block.** The specification tries everything as a declaration first and falls back to a rule. Anything else fails the first step of "consume a declaration", so going straight to the rule gives the same result without parsing it twice.
 
 - **css-parsing-tests is the parser's suite, for component values only.** It is the suite tinycss2 and Servo's cssparser use, and it is plain JSON. Its rule and declaration files follow the 2021 draft, so they are not run; hand-written fixtures cover rules and declarations. Rejected: converting our results back into the 2021 shapes to run those files, which would test the conversion more than the parser.
 - **Blocks and functions nest at most 128 deep.** The parser is recursive, and CSS from the network must not be able to overflow the stack. Past the limit the contents of the block or function are skipped without recursion, it comes out empty, and a `nestingTooDeep` parse error is recorded. Rejected: an explicit stack throughout, which makes every algorithm harder to compare with the specification for input nobody writes.

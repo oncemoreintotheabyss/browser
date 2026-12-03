@@ -90,7 +90,7 @@ extension CSSSyntaxParser {
   /// block or function, however deep the blocks and functions inside it go.
   ///
   /// - Returns: The offset just past the last token discarded.
-  private mutating func discardTokens(through endingToken: CSSToken.Kind) -> Int {
+  mutating func discardTokens(through endingToken: CSSToken.Kind) -> Int {
     // The ending tokens of the blocks and functions that are open, innermost
     // last. A closing bracket that is not the innermost one's ending token
     // is an ordinary token, as it is to "consume a simple block".

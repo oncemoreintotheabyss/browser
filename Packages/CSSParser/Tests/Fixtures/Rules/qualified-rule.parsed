@@ -1,0 +1,2 @@
+qualified-rule 2..<30 prelude: token‹ul› whitespace token‹>› whitespace token‹li› whitespace
+  declaration 12..<28 list-style value: token‹none›

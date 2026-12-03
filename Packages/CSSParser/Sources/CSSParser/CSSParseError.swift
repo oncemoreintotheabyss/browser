@@ -24,6 +24,9 @@ public struct CSSParseError: Sendable, Hashable {
     case endOfFileInURL
     /// A `\` followed by a newline, outside of a string.
     case invalidEscape
+    /// A qualified rule that ended, at the end of the input or at a `;`,
+    /// before its `{}`-block.
+    case incompleteQualifiedRule
     /// Blocks and functions nested deeper than the parser follows. The
     /// contents of the one that went too deep are dropped.
     case nestingTooDeep

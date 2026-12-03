@@ -16,6 +16,9 @@ struct CSSTokenStream: Sendable {
   /// end-of-file token.
   private(set) var next: CSSToken
 
+  /// The offset just past the last token consumed.
+  private(set) var consumedEnd: Int
+
   /// Creates a stream of the tokens `tokenizer` has left.
   ///
   /// - Parameters:
@@ -28,7 +31,9 @@ struct CSSTokenStream: Sendable {
     self.unicodeRangesAllowed = unicodeRangesAllowed
     self.endOffset = endOffset
     next = CSSToken(kind: .endOfFile, sourceRange: 0..<0)
+    consumedEnd = 0
     advance()
+    consumedEnd = next.sourceRange.lowerBound
   }
 
   /// The parse errors of the tokenizer and of the parser, in the order they
@@ -44,6 +49,7 @@ struct CSSTokenStream: Sendable {
   mutating func consume() -> CSSToken {
     let token = next
     if token.kind != .endOfFile {
+      consumedEnd = token.sourceRange.upperBound
       advance()
     }
     return token

@@ -1,0 +1,25 @@
+qualified-rule 0..<23 prelude: token‹}› whitespace token‹.› token‹stray-brace› whitespace
+  declaration 17..<21 a value: token‹b›
+qualified-rule 24..<117 prelude: token‹.› token‹bad-declarations› whitespace
+  declaration 66..<71 ok value: token‹1›
+  qualified-rule 73..<82 prelude: token‹color› token‹:› whitespace
+  nested-declarations
+    declaration 86..<97 also-ok value: block‹{}›
+    declaration 100..<115 background value: token‹red›
+qualified-rule 158..<265 prelude: token‹.› token‹custom› whitespace
+  declaration 168..<176 --empty value: none original text: ‹›
+  declaration 178..<212 --json important value: block‹{ "a": [1, 2] }› original text: ‹{ "a": [1, 2] }›
+  declaration 214..<243 --bad value: token‹hover› whitespace block‹{ a: b }› whitespace token‹after› token‹:› whitespace token‹1› original text: ‹hover { a: b } after: 1›
+  declaration 245..<260 --spaced value: token‹a› whitespace token‹b› original text: ‹a  b›
+qualified-rule 266..<319 prelude: token‹.› token‹bad-values› whitespace
+  declaration 280..<292 a value: token‹"unclosed›
+  declaration 295..<310 b value: token‹url(bad url)›
+  declaration 312..<317 c value: token‹ok›
+qualified-rule 320..<342 prelude: token‹.› token‹unclosed-rule› whitespace
+  declaration 337..<341 a value: token‹b›
+error at 0: unexpectedRightCurlyBracket
+error at 49: incompleteQualifiedRule
+error at 56: incompleteQualifiedRule
+error at 64: incompleteQualifiedRule
+error at 84: incompleteQualifiedRule
+error at 292: newlineInString

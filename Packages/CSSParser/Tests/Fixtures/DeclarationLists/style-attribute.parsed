@@ -1,0 +1,5 @@
+declaration 0..<10 color value: token‹red›
+declaration 14..<37 margin important value: token‹0› whitespace token‹auto›
+declaration 87..<102 --Custom value: token‹Value› original text: ‹Value›
+declaration 126..<145 UNICODE-RANGE value: unicode-range‹38-38›
+declaration 159..<168 last value: token‹one›

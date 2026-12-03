@@ -1,0 +1,7 @@
+} .stray-brace { a: b }
+.bad-declarations { color; : red; 1px: x; ok: 1; color: {} x; also-ok: {} ; background: red }
+--looks-like-a-property: hover { a: b }
+.custom { --empty:; --json: { "a": [1, 2] } !important; --bad:hover { a: b } after: 1; --spaced:  a  b  ; }
+.bad-values { a: "unclosed
+; b: url(bad url); c: ok }
+.unclosed-rule { a: b

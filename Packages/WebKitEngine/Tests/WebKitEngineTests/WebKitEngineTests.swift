@@ -83,6 +83,55 @@ struct WebKitEngineTests {
   }
 
   @Test
+  func `a navigation that fails is reported, with the URL that failed`() async throws {
+    #expect(page.lastNavigationFailure == nil)
+
+    page.load(Fixture.missingURL)
+    try await wait { page.lastNavigationFailure != nil }
+
+    #expect(page.lastNavigationFailure?.reason == .other)
+    #expect(page.lastNavigationFailure?.url == Fixture.missingURL)
+    #expect(page.lastNavigationFailure?.description.isEmpty == false)
+    #expect(!page.isLoading)
+  }
+
+  @Test
+  func `a failure is forgotten when the next navigation starts`() async throws {
+    page.load(Fixture.missingURL)
+    try await wait { page.lastNavigationFailure != nil }
+
+    page.load(Fixture.first.url)
+    #expect(page.lastNavigationFailure == nil)
+    try await wait { page.title == Fixture.first.title && !page.isLoading }
+
+    #expect(page.lastNavigationFailure == nil)
+  }
+
+  @Test
+  func `a failure after a page has loaded leaves that page in place`() async throws {
+    page.load(Fixture.first.url)
+    try await wait { page.title == Fixture.first.title && !page.isLoading }
+
+    page.load(Fixture.missingURL)
+    try await wait { page.lastNavigationFailure != nil }
+
+    #expect(page.currentURL == Fixture.first.url)
+    #expect(page.lastNavigationFailure?.url == Fixture.missingURL)
+  }
+
+  @Test
+  func `watching its navigations does not keep a page alive`() async throws {
+    var discardedPage: (any Page)? = WebKitEngine().makePage()
+    weak let weakPage = discardedPage
+    discardedPage?.load(Fixture.first.url)
+    try await wait { discardedPage?.isLoading == false }
+
+    discardedPage = nil
+
+    try await wait { weakPage == nil }
+  }
+
+  @Test
   func `reloading loads the same page again`() async throws {
     page.load(Fixture.first.url)
     try await wait { page.title == Fixture.first.title && !page.isLoading }

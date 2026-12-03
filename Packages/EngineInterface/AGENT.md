@@ -13,14 +13,15 @@ It grows only when the app needs something from an engine that it cannot get tod
 Exposed:
 
 - `Engine`: a `Sendable` value with a `name` and `makePage()`. The app holds several and picks one per tab.
-- `Page`: a `@MainActor`, observable object made by an engine. State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`. Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`. Content: `contentView`.
+- `Page`: a `@MainActor`, observable object made by an engine. State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`, `lastNavigationFailure`. Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`. Content: `contentView`.
+- `NavigationFailure`: a `Sendable`, `Equatable` value an engine translates its own errors into: a `reason` (`cancelled`, `cannotConnectToHost`, `cannotFindHost`, `noNetwork`, `other`, `timedOut`, `tlsFailure`), the `url` that failed, and the engine's `description`.
 
 Consumed: nothing from this repo. Foundation (`URL`), Observation, and SwiftUI (`AnyView`) only.
 
 Who builds against it: engine adapters (`WebKitEngine`, later `SwiftEngine`) conform; the UI package and the app consume.
 A change here that breaks a dependent updates that dependent in the same PR.
 
-Deliberately left out until the app needs them: navigation failure reporting, favicon, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, engine configuration (user agent, private browsing), and a stable engine identifier for persistence.
+Deliberately left out until the app needs them: HTTP status of the loaded content, favicon, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, engine configuration (user agent, private browsing), and a stable engine identifier for persistence.
 
 ## Conformance
 
@@ -30,6 +31,11 @@ No upstream suite. The tests conform a minimal engine to the protocols and use i
 
 Newest first.
 
+- `NavigationFailure.Reason` has `cannotConnectToHost` beyond the cases the task asked for (cannot find host, no network, timed out, TLS failure, cancelled, other). A server that is down is one of the commonest failures and reads differently from a name that does not resolve. Everything rarer is `other`, told apart only by `description`; add a case when the app needs to act on it differently, not before.
+- A stopped navigation is reported, as `Reason.cancelled`, rather than hidden by the engine. The engine cannot know whether the app wants to react to a stop; the app decides not to show it as an error. Rejected: leaving `lastNavigationFailure` `nil` on cancel.
+- `NavigationFailure` carries the URL that failed. After a failed navigation an engine's `currentURL` is still the previous content's (or `nil`), so `reload()` would not retry the failure; the app retries by loading `failure.url`. Rejected: a `retry()` command on `Page`, which every engine would implement the same way.
+- `NavigationFailure` is a struct with a `reason` enum, a `url`, and a `description`, not an enum with an `other(description:)` case. Every failure has a URL and an engine description worth showing, not only the unclassified ones. It does not conform to `Error`: nothing throws it.
+- Navigation failure is state, `Page.lastNavigationFailure`, set when a navigation fails and reset to `nil` when the next one starts. Rejected: `async throws` navigation commands (would miss failures of navigations the page starts itself, such as a followed link, and the commands are synchronous by an earlier decision) and an event stream (see the decision on `Page` state below).
 - `Page` state is read-only properties on an `Observable` class-bound protocol, not an `AsyncSequence` of events or a separate state struct. Rejected: event streams (every consumer would rebuild the same state from them) and a value snapshot (loses fine-grained SwiftUI invalidation). Observation gives SwiftUI per-property tracking for free and works through `any Page`.
 - `contentView` is `AnyView`, not an associated type. The app holds pages from different engines in one collection, so it works with `any Page`; an associated view type would have to be erased at every use site anyway. Rejected: `associatedtype Content: View`.
 - `Engine` and `Page` are two protocols: the engine is a cheap `Sendable` descriptor and factory, the page is the stateful object. Rejected: one protocol where the engine is the page (no natural thing to list in an engine picker, and choosing an engine would mean making a page).

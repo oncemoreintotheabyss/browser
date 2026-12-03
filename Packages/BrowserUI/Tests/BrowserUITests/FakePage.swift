@@ -16,6 +16,7 @@ final class FakePage: Page {
   private(set) var isLoading = false
   private(set) var estimatedProgress = 0.0
   private(set) var reloadCount = 0
+  private(set) var lastNavigationFailure: NavigationFailure?
 
   var currentURL: URL? {
     history.isEmpty ? nil : history[historyIndex]
@@ -68,7 +69,15 @@ final class FakePage: Page {
     isLoading = false
   }
 
+  /// Ends the load in progress the way an engine does when it fails.
+  func failLoading(with failure: NavigationFailure) {
+    lastNavigationFailure = failure
+    estimatedProgress = 0.0
+    isLoading = false
+  }
+
   private func startLoading() {
+    lastNavigationFailure = nil
     title = ""
     estimatedProgress = 0.1
     isLoading = true

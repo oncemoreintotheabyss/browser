@@ -13,14 +13,21 @@ final class RecordingPage: Page {
   private(set) var estimatedProgress = 0.0
   private(set) var canGoBack = false
   private(set) var canGoForward = false
+  private(set) var lastNavigationFailure: NavigationFailure?
 
   var contentView: AnyView {
     AnyView(Text(title))
   }
 
   func load(_ url: URL) {
+    lastNavigationFailure = nil
     currentURL = url
     title = url.host() ?? ""
+  }
+
+  /// Ends the navigation in progress the way an engine would when it fails.
+  func fail(with failure: NavigationFailure) {
+    lastNavigationFailure = failure
   }
 
   func reload() {}

@@ -1,0 +1,67 @@
+/// Every node of a group of documents that can exchange nodes.
+///
+/// A `DOMTree` owns its nodes; a ``NodeID`` names one of them. Everything about
+/// a node is asked of the tree: `tree.kind(of: node)`, `tree.parent(of: node)`.
+/// The tree holds any number of documents, and nodes that are in no document at
+/// all, so that moving a node from one document to another never changes its
+/// `NodeID`.
+///
+/// `DOMTree` is a value. Changing it needs exclusive access, and a copy is a
+/// snapshot that later changes to the original do not disturb, so a copy can be
+/// read on another thread while the original keeps changing.
+///
+/// Passing a `NodeID` to a tree that did not make it is a programming error.
+public struct DOMTree: Sendable {
+  var rows: ContiguousArray<NodeRow> = []
+  var documents: ContiguousArray<DocumentRecord> = []
+  var documentTypes: ContiguousArray<DocumentTypeRecord> = []
+  var elements: ContiguousArray<ElementRecord> = []
+  var characterData: ContiguousArray<String> = []
+  /// Keyed by the processing instruction's row. Processing instructions are
+  /// rare, so their targets do not earn a column of their own.
+  var processingInstructionTargets: [UInt32: String] = [:]
+
+  /// Creates a tree with no nodes.
+  public init() {}
+
+  /// What kind of node `node` is.
+  public func kind(of node: NodeID) -> NodeKind {
+    rows[Int(node.row)].kind
+  }
+
+  /// The node document of `node`: the document it was created for or was last
+  /// adopted into. A document's node document is itself.
+  ///
+  /// https://dom.spec.whatwg.org/#concept-node-document
+  public func nodeDocument(of node: NodeID) -> NodeID {
+    NodeID(row: rows[Int(node.row)].document)
+  }
+
+  /// The `nodeName` of `node`: an element's qualified name (in uppercase for an
+  /// HTML element in an HTML document), a doctype's name, a processing
+  /// instruction's target, or a fixed string such as `#text`.
+  ///
+  /// https://dom.spec.whatwg.org/#dom-node-nodename
+  public func nodeName(of node: NodeID) -> String {
+    switch kind(of: node) {
+    case .cdataSection: "#cdata-section"
+    case .comment: "#comment"
+    case .document: "#document"
+    case .documentFragment: "#document-fragment"
+    case .documentType: name(of: node) ?? ""
+    case .element: tagName(of: node) ?? ""
+    case .processingInstruction: target(of: node) ?? ""
+    case .text: "#text"
+    }
+  }
+
+  /// Adds a row for a new node that is not in any tree yet.
+  mutating func addNode(kind: NodeKind, document: NodeID?, payload: Int = 0) -> NodeID {
+    precondition(rows.count < Int(NodeID.noRow), "a DOMTree holds at most 2^32 - 1 nodes")
+    let row = UInt32(rows.count)
+    rows.append(
+      NodeRow(document: document?.row ?? row, payload: UInt32(payload), kind: kind)
+    )
+    return NodeID(row: row)
+  }
+}

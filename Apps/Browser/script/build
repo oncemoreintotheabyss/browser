@@ -1,0 +1,12 @@
+#!/bin/sh
+# Build the macOS app into Apps/Browser/DerivedData.
+set -e
+cd "$(dirname "$0")/.."
+
+xcodebuild \
+  -project Browser.xcodeproj \
+  -scheme Browser \
+  -destination 'platform=macOS' \
+  -derivedDataPath DerivedData \
+  -quiet \
+  build

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Build the macOS app, then launch it.
+set -e
+cd "$(dirname "$0")/.."
+
+script/build
+open DerivedData/Build/Products/Debug/Browser.app

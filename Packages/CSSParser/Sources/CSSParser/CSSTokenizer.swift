@@ -1,0 +1,103 @@
+/// The tokenizer of CSS Syntax Level 3, section 4 "Tokenization".
+///
+/// Create one with the text of a stylesheet, already decoded, and call
+/// ``nextToken()`` until it returns an end-of-file token. The tokenizer is a
+/// value: copy it to remember a place in the input, and assign the copy back
+/// to return there.
+public struct CSSTokenizer: Sendable {
+  var input: CSSInputStream
+
+  /// Creates a tokenizer at the start of `text`.
+  public init(_ text: String) {
+    input = CSSInputStream(text)
+  }
+
+  /// "Consume a token" (section 4.3.1).
+  ///
+  /// Comments before the token are skipped and are not part of its source
+  /// range. At the end of the input every call returns an end-of-file token.
+  public mutating func nextToken() -> CSSToken {
+    consumeComments()
+    let start = input.offset
+    let kind = consumeTokenKind()
+    return CSSToken(kind: kind, sourceRange: start..<input.offset)
+  }
+
+  /// Every token from here to the end of the input, without the end-of-file
+  /// token.
+  public mutating func remainingTokens() -> [CSSToken] {
+    var tokens: [CSSToken] = []
+    while true {
+      let token = nextToken()
+      if token.kind == .endOfFile { return tokens }
+      tokens.append(token)
+    }
+  }
+
+  private mutating func consumeTokenKind() -> CSSToken.Kind {
+    guard let scalar = input.peek() else { return .endOfFile }
+    if scalar.isWhitespace {
+      consumeWhitespace()
+      return .whitespace
+    }
+    if let kind = Self.punctuation(scalar) {
+      input.consume()
+      return kind
+    }
+    return consumeOtherKind(startingWith: scalar)
+  }
+
+  /// The tokens that are always exactly one code point.
+  private static func punctuation(_ scalar: Unicode.Scalar) -> CSSToken.Kind? {
+    switch scalar {
+    case "(": .leftParenthesis
+    case ")": .rightParenthesis
+    case ",": .comma
+    case ":": .colon
+    case ";": .semicolon
+    case "[": .leftSquareBracket
+    case "]": .rightSquareBracket
+    case "{": .leftCurlyBracket
+    case "}": .rightCurlyBracket
+    default: nil
+    }
+  }
+
+  private mutating func consumeOtherKind(startingWith scalar: Unicode.Scalar) -> CSSToken.Kind {
+    switch scalar {
+    case "-": return consumeTokenKindStartingWithHyphenMinus()
+    case "<": return consumeTokenKindStartingWithLessThanSign()
+    default:
+      input.consume()
+      return .delimiter(scalar)
+    }
+  }
+
+  private mutating func consumeTokenKindStartingWithHyphenMinus() -> CSSToken.Kind {
+    input.consume()
+    if input.peek() == "-", input.peekSecond() == ">" {
+      input.consume()
+      input.consume()
+      return .cdc
+    }
+    return .delimiter("-")
+  }
+
+  private mutating func consumeTokenKindStartingWithLessThanSign() -> CSSToken.Kind {
+    input.consume()
+    if input.peek() == "!", input.peekSecond() == "-", input.peekThird() == "-" {
+      input.consume()
+      input.consume()
+      input.consume()
+      return .cdo
+    }
+    return .delimiter("<")
+  }
+
+  /// "Consume as much whitespace as possible."
+  mutating func consumeWhitespace() {
+    while input.peek().isWhitespace {
+      input.consume()
+    }
+  }
+}

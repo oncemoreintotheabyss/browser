@@ -34,6 +34,29 @@ import Testing
     #expect(Self.text(from: &tokenizer) == "a\u{FFFD}<b>&amp;")
   }
 
+  @Test func keepsAttributesInSourceOrder() {
+    var tokenizer = HTMLTokenizer("<A HREF=x Id='y' hidden>")
+
+    let attributes = [
+      HTMLAttribute(name: "href", value: "x"),
+      HTMLAttribute(name: "id", value: "y"),
+      HTMLAttribute(name: "hidden", value: ""),
+    ]
+    let expected = HTMLToken.startTag(name: "a", attributes: attributes, isSelfClosing: false)
+    #expect(tokenizer.nextToken() == expected)
+    #expect(tokenizer.nextToken() == .endOfFile)
+  }
+
+  @Test func remembersLastStartTagName() {
+    var tokenizer = HTMLTokenizer("<title></b>")
+
+    #expect(tokenizer.lastStartTagName == nil)
+    _ = tokenizer.nextToken()
+    #expect(tokenizer.lastStartTagName == "title")
+    #expect(tokenizer.nextToken() == .endTag(name: "b"))
+    #expect(tokenizer.lastStartTagName == "title")
+  }
+
   /// The text of every character token up to the end of the file.
   private static func text(from tokenizer: inout HTMLTokenizer) -> String {
     var text = ""

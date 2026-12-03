@@ -29,7 +29,7 @@ extension HTMLTokenizer {
   private mutating func stepData() {
     switch consume() {
     case "&": state = .unimplemented
-    case "<": state = .unimplemented
+    case "<": state = .tag(.tagOpen)
     case "\0":
       report("unexpected-null-character")
       emitCharacter("\0")

@@ -26,6 +26,7 @@ public struct HTMLTokenizer: Sendable {
   var input: InputStream
   var state = State.text(.data)
   var parseErrors: [HTMLParseError] = []
+  var tag = TagBuilder()
 
   // One step of the state machine can emit several tokens; they wait here to be handed out.
   private var pendingTokens: [HTMLToken] = []

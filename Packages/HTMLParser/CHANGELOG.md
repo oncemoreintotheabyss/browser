@@ -1,0 +1,10 @@
+# Changelog
+
+Newest first: add new entries at the top of their section.
+
+## Unreleased
+
+- Added the html5lib-tests tokenizer conformance ratchet, with one expected-failures list per upstream test file.
+- Added `HTMLTokenizer` with the text states: data, RCDATA, RAWTEXT, script data, PLAINTEXT, and CDATA section. Markup and character references are not tokenized yet.
+- Added the token types: `HTMLToken`, `HTMLAttribute`, `HTMLDoctype`, `HTMLParseError`, `HTMLParseErrorCode`, and `HTMLTokenizerState`.
+- Generated the HTMLParser package.

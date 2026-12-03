@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+.claude/
+CLAUDE.md
+CLAUDE.local.md

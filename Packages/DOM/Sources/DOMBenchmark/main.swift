@@ -1,0 +1,34 @@
+// Compares candidate storage designs for the node tree. Run it with
+// `script/benchmark`; it is not part of the test run. The results and the
+// decision they drove are recorded in this package's AGENT.md.
+
+/// The link value that means "no node" in the arena candidates.
+let none = UInt32.max
+
+/// The name stored on nodes that are not elements.
+let textName = UInt32.max
+
+let nodeCount = CommandLine.arguments.dropFirst().first.flatMap { Int($0) } ?? 1_000_000
+let rounds = 7
+let workload = Workload(nodeCount: nodeCount)
+
+let measurements = [
+  Measurement.measure(ChildArrayClassGraph.self, workload: workload, rounds: rounds),
+  Measurement.measure(LinkedClassGraph.self, workload: workload, rounds: rounds),
+  Measurement.measure(RowArena.self, workload: workload, rounds: rounds),
+  Measurement.measure(ColumnArena.self, workload: workload, rounds: rounds),
+]
+
+for measurement in measurements where measurement.answers != measurements[0].answers {
+  fatalError("\(measurement.title) disagrees with \(measurements[0].title)")
+}
+
+print("\(nodeCount) nodes, best of \(rounds) rounds, nanoseconds per node")
+print()
+print(
+  "| Candidate | Bytes per node | Build | Match name | Match class | Walk to root | Rotate | Teardown |"
+)
+print("|---|---:|---:|---:|---:|---:|---:|---:|")
+for measurement in measurements {
+  print(measurement.row(nodeCount: nodeCount))
+}

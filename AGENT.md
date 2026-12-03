@@ -35,6 +35,8 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 
 ## Code
 
+Follow [STYLE.md](STYLE.md) for how code is written.
+
 - Swift only. SwiftUI only: no AppKit, no UIKit. Swift Testing only: no XCTest.
 - Swift 6 language mode, strict concurrency.
 - Targets: macOS 27+ and iOS/iPadOS 27+, Apple Silicon.

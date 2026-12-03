@@ -22,8 +22,8 @@
 72..<80 string("quoted")
 80..<81 rightParenthesis
 81..<82 whitespace
-82..<87 function("url")
-87..<88 whitespace
+82..<86 function("url")
+86..<88 whitespace
 88..<96 string("single")
 96..<97 whitespace
 97..<98 rightParenthesis

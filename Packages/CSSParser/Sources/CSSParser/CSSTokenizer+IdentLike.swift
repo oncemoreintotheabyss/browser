@@ -7,14 +7,14 @@ extension CSSTokenizer {
     guard name.isASCIICaseInsensitiveMatch(for: "url") else { return .function(name) }
 
     // `url(` followed by a quote is a function whose argument is a string.
-    // One whitespace code point before the quote is left in the input, to
-    // become a whitespace token after the function token.
-    while input.peek().isWhitespace, input.peekSecond().isWhitespace {
-      input.consume()
-    }
-    let next = input.peek()
-    let firstAfterWhitespace = next.isWhitespace ? input.peekSecond() : next
-    if firstAfterWhitespace == "\"" || firstAfterWhitespace == "'" {
+    // The specification consumes all but one of the whitespace code points
+    // before the quote as part of the function token. We leave them all, so
+    // the function token's source range is exactly `url(`; the tokens that
+    // result are the same.
+    let afterParenthesis = input.offset
+    consumeWhitespace()
+    if input.peek() == "\"" || input.peek() == "'" {
+      input.offset = afterParenthesis
       return .function(name)
     }
     return consumeURLToken()

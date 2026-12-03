@@ -40,6 +40,8 @@ They cover what the corpus does not: UTF-8 source ranges and input preprocessing
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A `url(` function token never includes the whitespace after it.** For `url(  "x")` the specification's "consume an ident-like token" consumes all but one of the whitespace code points into the function token. We leave them all for the whitespace token that follows. The sequence of token kinds is identical; only the source ranges differ, and a function token whose range is exactly `url(` is what a consumer slicing the source expects. The corpus expects this too. Rejected: following the wording to the letter and keeping two corpus cases as permanent expected failures.
+
 - **A number's value is parsed from its whole representation by `Double.init(_: String)`.** The specification multiplies the number part by ten to the power of the exponent part, which is exact only in real arithmetic. Parsing the text in one step gives the correctly rounded `Double`, the same value JavaScript engines give. A number too large for a `Double` is infinite and one too small is zero; clamping is left to whoever uses the value. Rejected: doing the multiplication in floating point, which is off by a unit in the last place for some inputs.
 
 - **Fixtures are golden files, recorded then reviewed.** A `.tokens` file is one line per token: the source range and Swift's own description of the kind. Rejected: a hand-written token formatter, because a `switch` over every token kind is more code to keep right than the output is worth.

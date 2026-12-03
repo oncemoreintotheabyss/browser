@@ -5,7 +5,19 @@ extension CSSTokenizer {
   /// ending code point.
   mutating func consumeStringToken() -> CSSToken.Kind {
     let endingCodePoint = input.consume()
-    var value = String.UnicodeScalarView()
+
+    // Most strings have no escapes and nothing for preprocessing to change.
+    // Such a string is its own source text. Bytes of non-ASCII code points
+    // are part of the run: every one of them is copied to the value as is.
+    let start = input.offset
+    let endingByte = UInt8(ascii: endingCodePoint ?? "\"")
+    input.consumeBytes { byte in
+      switch byte {
+      case endingByte, 0x5C, 0x0A, 0x0C, 0x0D, 0x00: false
+      default: true
+      }
+    }
+    var value = input.text(in: start..<input.offset).unicodeScalars
 
     while true {
       guard let scalar = input.peek() else {

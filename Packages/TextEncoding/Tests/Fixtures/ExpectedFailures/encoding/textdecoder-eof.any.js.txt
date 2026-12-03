@@ -1,0 +1,2 @@
+TextDecoder end-of-queue handling
+TextDecoder end-of-queue handling using stream: true

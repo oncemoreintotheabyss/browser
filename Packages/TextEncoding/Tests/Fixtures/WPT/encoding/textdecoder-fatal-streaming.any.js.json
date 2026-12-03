@@ -1,0 +1,116 @@
+{
+  "upstream": "encoding/textdecoder-fatal-streaming.any.js",
+  "cases": [
+    {
+      "name": "Fatal flag, non-streaming cases",
+      "decoders": [
+        { "label": "utf-8", "fatal": true, "calls": [{ "bytes": "C0", "throws": true }] },
+        { "label": "utf-8", "calls": [{ "bytes": "C0", "expected": "FFFD" }] },
+        { "label": "utf-16le", "fatal": true, "calls": [{ "bytes": "00", "throws": true }] },
+        { "label": "utf-16le", "calls": [{ "bytes": "00", "expected": "FFFD" }] },
+        { "label": "utf-16be", "fatal": true, "calls": [{ "bytes": "00", "throws": true }] },
+        { "label": "utf-16be", "calls": [{ "bytes": "00", "expected": "FFFD" }] }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming cases",
+      "decoders": [
+        {
+          "label": "utf-16le",
+          "fatal": true,
+          "calls": [
+            { "bytes": "00", "stream": true, "expected": "" },
+            { "bytes": "00", "expected": "0" },
+            { "bytes": "00 00", "stream": true },
+            { "bytes": "00", "throws": true },
+            { "bytes": "00", "stream": true },
+            { "bytes": "00 00", "throws": true },
+            { "bytes": "00 00", "stream": true, "expected": "0" },
+            { "bytes": "00 00", "expected": "0" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming error discards the remaining input: utf-8",
+      "decoders": [
+        {
+          "label": "utf-8",
+          "fatal": true,
+          "calls": [
+            { "bytes": "FF 41", "stream": true, "throws": true },
+            { "bytes": "41", "expected": "41" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming error resets BOM handling: utf-8",
+      "decoders": [
+        {
+          "label": "utf-8",
+          "fatal": true,
+          "calls": [
+            { "bytes": "EF BB BF", "stream": true, "expected": "" },
+            { "bytes": "FF", "stream": true, "throws": true },
+            { "bytes": "EF BB BF 41", "expected": "41" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming error discards the remaining input: utf-16le",
+      "decoders": [
+        {
+          "label": "utf-16le",
+          "fatal": true,
+          "calls": [
+            { "bytes": "00 DC 41 00", "stream": true, "throws": true },
+            { "bytes": "41 00", "expected": "41" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming error resets BOM handling: utf-16le",
+      "decoders": [
+        {
+          "label": "utf-16le",
+          "fatal": true,
+          "calls": [
+            { "bytes": "FF FE", "stream": true, "expected": "" },
+            { "bytes": "00 DC", "stream": true, "throws": true },
+            { "bytes": "FF FE 41 00", "expected": "41" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming error discards the remaining input: utf-16be",
+      "decoders": [
+        {
+          "label": "utf-16be",
+          "fatal": true,
+          "calls": [
+            { "bytes": "DC 00 00 41", "stream": true, "throws": true },
+            { "bytes": "00 41", "expected": "41" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fatal flag, streaming error resets BOM handling: utf-16be",
+      "decoders": [
+        {
+          "label": "utf-16be",
+          "fatal": true,
+          "calls": [
+            { "bytes": "FE FF", "stream": true, "expected": "" },
+            { "bytes": "DC 00", "stream": true, "throws": true },
+            { "bytes": "FE FF 00 41", "expected": "41" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "upstream": "encoding/textdecoder-eof.any.js",
+  "cases": [
+    {
+      "name": "TextDecoder end-of-queue handling",
+      "decoders": [
+        { "calls": [{ "bytes": "F0", "expected": "FFFD" }] },
+        { "calls": [{ "bytes": "F0 9F", "expected": "FFFD" }] },
+        { "calls": [{ "bytes": "F0 9F 92", "expected": "FFFD" }] },
+        { "calls": [{ "bytes": "F0 9F 41", "expected": "FFFD 41" }] },
+        { "calls": [{ "bytes": "F0 41 42", "expected": "FFFD 41 42" }] },
+        { "calls": [{ "bytes": "F0 41 F0", "expected": "FFFD 41 FFFD" }] },
+        { "calls": [{ "bytes": "F0 8F 92", "expected": "FFFD FFFD FFFD" }] },
+        { "label": "Big5", "calls": [{ "bytes": "81 40", "expected": "FFFD 40" }] },
+        { "label": "Big5", "calls": [{ "bytes": "81 81", "expected": "FFFD" }] },
+        { "label": "Big5", "calls": [{ "bytes": "87 87 40", "expected": "FFFD 40" }] }
+      ]
+    },
+    {
+      "name": "TextDecoder end-of-queue handling using stream: true",
+      "decoders": [
+        {
+          "calls": [
+            { "bytes": "F0", "stream": true, "expected": "" },
+            { "expected": "FFFD" },
+
+            { "bytes": "F0", "stream": true, "expected": "" },
+            { "bytes": "9F", "stream": true, "expected": "" },
+            { "expected": "FFFD" },
+
+            { "bytes": "F0 9F", "stream": true, "expected": "" },
+            { "bytes": "92", "expected": "FFFD" },
+
+            { "bytes": "F0 9F", "stream": true, "expected": "" },
+            { "bytes": "41", "stream": true, "expected": "FFFD 41" },
+            { "expected": "" },
+
+            { "bytes": "F0 41 42", "stream": true, "expected": "FFFD 41 42" },
+            { "expected": "" },
+
+            { "bytes": "F0 41 F0", "stream": true, "expected": "FFFD 41" },
+            { "expected": "FFFD" },
+
+            { "bytes": "F0", "stream": true, "expected": "" },
+            { "bytes": "8F", "stream": true, "expected": "FFFD FFFD" },
+            { "bytes": "92", "stream": true, "expected": "FFFD" },
+            { "expected": "" },
+
+            { "bytes": "F0 C2 80 2A", "stream": true, "expected": "FFFD 80 2A" },
+            { "expected": "" },
+
+            { "bytes": "F0", "stream": true, "expected": "" },
+            { "bytes": "C2", "stream": true, "expected": "FFFD" },
+            { "bytes": "80", "stream": true, "expected": "80" },
+            { "bytes": "2A", "stream": true, "expected": "2A" },
+            { "expected": "" },
+
+            { "bytes": "F0", "stream": true, "expected": "" },
+            { "bytes": "C2", "stream": true, "expected": "FFFD" },
+            { "bytes": "80 2A", "stream": true, "expected": "80 2A" },
+            { "expected": "" },
+
+            { "bytes": "F0", "stream": true, "expected": "" },
+            { "bytes": "C2 80 2A", "stream": true, "expected": "FFFD 80 2A" },
+            { "expected": "" }
+          ]
+        },
+        {
+          "label": "Big5",
+          "calls": [
+            { "bytes": "81 40", "stream": true, "expected": "FFFD 40" },
+            { "expected": "" },
+
+            { "bytes": "81", "stream": true, "expected": "" },
+            { "bytes": "40", "stream": true, "expected": "FFFD 40" },
+            { "expected": "" }
+          ]
+        }
+      ]
+    }
+  ]
+}

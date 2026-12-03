@@ -1,0 +1,25 @@
+{
+  "cases": [
+    { "name": "decode: UTF-8 input", "hook": "decode", "label": "utf-8", "bytes": "E2 82 AC 41", "expected": "20AC 41" },
+    { "name": "decode: empty input", "hook": "decode", "label": "utf-8", "bytes": "", "expected": "" },
+    { "name": "decode: UTF-8 BOM is removed", "hook": "decode", "label": "utf-8", "bytes": "EF BB BF 41", "expected": "41" },
+    { "name": "decode: only the first BOM is removed", "hook": "decode", "label": "utf-8", "bytes": "EF BB BF EF BB BF 41", "expected": "FEFF 41" },
+    { "name": "decode: input that is only a BOM", "hook": "decode", "label": "utf-8", "bytes": "EF BB BF", "expected": "" },
+    { "name": "decode: incomplete BOM is decoded", "hook": "decode", "label": "utf-8", "bytes": "EF BB", "expected": "FFFD" },
+    { "name": "decode: one byte", "hook": "decode", "label": "utf-8", "bytes": "41", "expected": "41" },
+    { "name": "decode: two bytes", "hook": "decode", "label": "utf-8", "bytes": "41 42", "expected": "41 42" },
+    { "name": "decode: malformed input becomes U+FFFD", "hook": "decode", "label": "utf-8", "bytes": "41 FF 42", "expected": "41 FFFD 42" },
+    { "name": "decode: UTF-8 BOM overrides another encoding", "hook": "decode", "label": "replacement", "bytes": "EF BB BF E2 82 AC", "expected": "20AC" },
+    { "name": "utf8Decode: BOM is removed", "hook": "utf8Decode", "bytes": "EF BB BF 41", "expected": "41" },
+    { "name": "utf8Decode: no BOM", "hook": "utf8Decode", "bytes": "41 E2 82 AC", "expected": "41 20AC" },
+    { "name": "utf8Decode: UTF-16 BOMs are not special", "hook": "utf8Decode", "bytes": "FF FE 41 00", "expected": "FFFD FFFD 41 0" },
+    { "name": "utf8Decode: malformed input becomes U+FFFD", "hook": "utf8Decode", "bytes": "F0 9F 41", "expected": "FFFD 41" },
+    { "name": "utf8Decode: short input", "hook": "utf8Decode", "bytes": "EF BB", "expected": "FFFD" },
+    { "name": "utf8DecodeWithoutBOM: BOM is kept", "hook": "utf8DecodeWithoutBOM", "bytes": "EF BB BF 41", "expected": "FEFF 41" },
+    { "name": "utf8DecodeWithoutBOM: malformed input becomes U+FFFD", "hook": "utf8DecodeWithoutBOM", "bytes": "C0 80", "expected": "FFFD FFFD" },
+    { "name": "utf8DecodeWithoutBOMOrFail: BOM is kept", "hook": "utf8DecodeWithoutBOMOrFail", "bytes": "EF BB BF 41", "expected": "FEFF 41" },
+    { "name": "utf8DecodeWithoutBOMOrFail: valid input", "hook": "utf8DecodeWithoutBOMOrFail", "bytes": "F0 9F 92 A9", "expected": "1F4A9" },
+    { "name": "utf8DecodeWithoutBOMOrFail: malformed input fails", "hook": "utf8DecodeWithoutBOMOrFail", "bytes": "41 FF", "throws": true },
+    { "name": "utf8DecodeWithoutBOMOrFail: truncated input fails", "hook": "utf8DecodeWithoutBOMOrFail", "bytes": "E2 82", "throws": true }
+  ]
+}

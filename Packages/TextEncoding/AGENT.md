@@ -35,6 +35,25 @@ Most of that folder is JavaScript, which this package cannot run. What is used, 
 
 The ratchet: `Tests/Fixtures/ExpectedFailures/` mirrors upstream paths, one text file per upstream test file, one failing case name per line. A missing file means no expected failures. The run fails on a failure that is not listed and on a listed case that passes, so the lists only shrink.
 
+What is used from `encoding/` so far:
+
+| Upstream file | How |
+| --- | --- |
+| `api-basics.any.js` | ported: the decode cases |
+| `api-invalid-label.any.js` | loop ported, data from `resources/encodings.js` |
+| `api-replacement-encodings.any.js` | loop ported, data from `resources/encodings.js` |
+| `textdecoder-byte-order-marks.any.js` | ported |
+| `textdecoder-eof.any.js` | ported |
+| `textdecoder-fatal-streaming.any.js` | ported |
+| `textdecoder-fatal.any.js` | ported |
+| `textdecoder-ignorebom.any.js` | ported |
+| `textdecoder-labels.any.js` | loop ported, data from `resources/encodings.js` |
+| `textdecoder-streaming.any.js` | ported: the `ArrayBuffer` half |
+
+Not ported, because they test the JavaScript binding rather than decoding: attribute existence and types, `SharedArrayBuffer` variants, `idlharness`, `textdecoder-arguments`, `textdecoder-copy`, the `TextEncoder` and `encodeInto` tests, and `streams/` (`TextDecoderStream`). The attribute defaults are covered in `TextDecoderTests.swift`.
+
+Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`.
+
 Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate-tables` (Ruby; run it as `rv run script/generate-tables`). Never edit those files by hand.
 
 ## Decisions

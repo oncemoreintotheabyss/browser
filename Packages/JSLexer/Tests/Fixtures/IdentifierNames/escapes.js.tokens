@@ -1,0 +1,14 @@
+1:0 identifierName a escaped
+1:7 identifierName a escaped
+1:14 identifierName ab escaped
+1:26 identifierName ab escaped
+1:34 identifierName abc escaped
+1:43 identifierName \u00E9 escaped
+1:50 identifierName \uD835\uDC9C escaped
+1:60 identifierName \uD842\uDFB7 escaped
+1:70 identifierName a\u200C escaped
+1:78 identifierName a\u200D escaped
+1:86 identifierName a0 escaped
+1:94 identifierName $ escaped
+1:101 identifierName _ escaped
+2:0 newline endOfFile

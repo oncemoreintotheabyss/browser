@@ -1,3 +1,5 @@
 1:0 punctuator ?
-1:1 punctuator .
-1:2 unexpectedCharacter
+1:1 numericLiteral decimal number 0.5
+2:0 newline punctuator ?.
+2:2 punctuator ;
+3:0 newline endOfFile

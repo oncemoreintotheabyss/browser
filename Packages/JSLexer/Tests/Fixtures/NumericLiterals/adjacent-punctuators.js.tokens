@@ -1,0 +1,27 @@
+1:0 numericLiteral decimal number 1.0
+1:1 punctuator +
+1:2 numericLiteral decimal number 2.0
+2:0 newline numericLiteral decimal number 1.0
+2:1 punctuator -
+2:2 numericLiteral decimal number 0.5
+3:0 newline numericLiteral decimal number 1.0
+3:2 punctuator .
+3:3 punctuator .
+3:4 identifierName a
+4:0 newline numericLiteral decimal number 0.5
+4:2 numericLiteral decimal number 0.5
+5:0 newline numericLiteral decimal number 1.5
+5:3 numericLiteral decimal number 0.5
+6:0 newline punctuator (
+6:1 numericLiteral decimal number 1.0
+6:2 punctuator )
+7:0 newline numericLiteral decimal number 1.0
+7:1 punctuator ,
+7:2 numericLiteral decimal number 2.0
+8:0 newline numericLiteral decimal number 100000.0
+8:3 punctuator -
+8:4 numericLiteral decimal number 1.0
+9:0 newline numericLiteral hexadecimal number 14.0
+9:3 punctuator +
+9:4 numericLiteral decimal number 1.0
+10:0 newline endOfFile

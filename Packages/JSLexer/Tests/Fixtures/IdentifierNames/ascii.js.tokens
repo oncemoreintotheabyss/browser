@@ -1,0 +1,15 @@
+1:0 identifierName a
+1:2 identifierName A
+1:4 identifierName z
+1:6 identifierName Z
+1:8 identifierName $
+1:10 identifierName _
+1:12 identifierName $$
+1:15 identifierName __
+1:18 identifierName a1
+1:21 identifierName _1
+1:24 identifierName $1
+1:27 identifierName a$b_c9
+1:34 identifierName camelCase
+1:44 identifierName x0123456789
+2:0 newline endOfFile

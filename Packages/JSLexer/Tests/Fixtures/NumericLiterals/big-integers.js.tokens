@@ -1,0 +1,12 @@
+1:0 numericLiteral decimal bigInt 0
+2:0 newline numericLiteral decimal bigInt 1
+3:0 newline numericLiteral decimal bigInt 10
+4:0 newline numericLiteral decimal bigInt 123456789012345678901234567890
+5:0 newline numericLiteral hexadecimal bigInt 0
+6:0 newline numericLiteral hexadecimal bigInt FF
+7:0 newline numericLiteral hexadecimal bigInt abc
+8:0 newline numericLiteral octal bigInt 17
+9:0 newline numericLiteral octal bigInt 0
+10:0 newline numericLiteral binary bigInt 101
+11:0 newline numericLiteral binary bigInt 0
+12:0 newline endOfFile

@@ -1,0 +1,11 @@
+1:0 identifierName If
+2:0 newline identifierName var_
+3:0 newline identifierName $var
+4:0 newline identifierName undefined
+5:0 newline identifierName arguments
+6:0 newline identifierName eval
+7:0 newline identifierName NaN
+8:0 newline identifierName accessor
+9:0 newline identifierName using
+10:0 newline identifierName constructor
+11:0 newline endOfFile

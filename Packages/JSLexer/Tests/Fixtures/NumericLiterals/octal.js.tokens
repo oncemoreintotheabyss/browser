@@ -1,0 +1,8 @@
+1:0 numericLiteral octal number 0.0
+2:0 newline numericLiteral octal number 0.0
+3:0 newline numericLiteral octal number 7.0
+4:0 newline numericLiteral octal number 8.0
+5:0 newline numericLiteral octal number 511.0
+6:0 newline numericLiteral octal number 1.8446744073709552e+19
+7:0 newline numericLiteral octal number 0.0
+8:0 newline endOfFile

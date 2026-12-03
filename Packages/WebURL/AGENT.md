@@ -31,6 +31,24 @@ This package consumes no other package in the repo. It links the system ICU for 
 
 `script/bootstrap` fetches the `url` folder at a pinned commit into `Suites/wpt` (gitignored). `script/test` runs the tests, which find the suite by a path relative to `#filePath`.
 
+### Results
+
+At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The test run prints the current line for each file.
+
+| Upstream file | Passing | Total |
+| --- | ---: | ---: |
+| `urltestdata.json` (including `origin`) | 915 | 915 |
+| `urltestdata-javascript-only.json` | 3 | 3 |
+| `setters_tests.json` | 284 | 284 |
+| `toascii.json` (URL, `host` setter, `hostname` setter) | 261 | 261 |
+| `IdnaTestV2.json` | 2668 | 2675 |
+| `IdnaTestV2-removed.json` | 20 | 20 |
+| `percent-encoding.json` (`utf-8` outputs) | 7 | 7 |
+
+The expected failures are listed per upstream file in `Tests/WebURLTests/ExpectedFailures/`. The IDNA results depend on the ICU of the machine running the tests.
+
+Not run: the `URLSearchParams` tests (out of scope), `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM.
+
 ### Foundation measurement
 
 Before choosing an approach, Foundation's `URL` and `URLComponents` were run over `urltestdata.json` (915 cases, 275 of which the standard rejects). Measured on macOS 27.2 with the Xcode 27.2 SDK, at WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78`. `Tests/WebURLTests/FoundationMeasurementTests.swift` reproduces it and prints the report.

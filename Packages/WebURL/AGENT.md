@@ -12,9 +12,17 @@ Not in scope: `URLSearchParams` and `application/x-www-form-urlencoded`, `URLPat
 
 The package is named `WebURL` because a module named `URL` would collide with Foundation's `URL` type.
 
-Nothing is exposed yet. The planned contract is one `Sendable` value type for a parsed URL carrying the standard's components (scheme, username, password, host, port, path, query, fragment), its serialization, and its origin. This section is updated in the same PR that adds the type.
+Everything public is a `Sendable`, `Hashable` value type:
 
-This package consumes no other package in the repo.
+- `WebURL`: a parsed URL record. `WebURL(_:base:)` runs the standard's URL parser and returns nil on failure. The components are read-only and named as in the standard: `scheme`, `username`, `password`, `host`, `port`, `path`, `query`, `fragment`. Also `serialized`, `serialized(excludingFragment:)`, `isSpecial`, `includesCredentials`, `hasOpaquePath`.
+- `WebURL.Host`: `.domain`, `.empty`, `.ipv4`, `.ipv6`, `.opaque`, with `serialized`.
+- `WebURL.IPv4Address` and `WebURL.IPv6Address`, with `serialized`.
+- `WebURL.Path`: `.opaque` or `.segments`, with `serialized`.
+- `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`).
+
+A `WebURL` can only be made by the parser, so it is always valid and normalized, and equal URLs have equal serializations.
+
+This package consumes no other package in the repo. It links the system ICU for IDNA.
 
 ## Conformance
 
@@ -59,6 +67,16 @@ What is behind the categories:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- Lint limits shape the parser's layout: the state machine is one `URLParser` struct with its states in extensions, one file per group of states, and the state dispatch is split across three functions because SwiftLint counts every `case` toward a function's complexity limit of 10. Rejected: disabling the rule inline, which would weaken a shared check.
+- The JavaScript-facing strings live in a separate view, `WebURL.Attributes`, not on `WebURL` itself. The interface's `host` (host plus port) and `port` (a string) would otherwise collide with the record's `host` and `port`. Bindings read `url.attributes`; engine code reads the record.
+- `WebURL`'s components are read-only outside the package. Public setters on the record would let a caller build a URL the parser could never produce; changes go through the standard's setter algorithms instead.
+- The parser works on an array of Unicode scalars with an integer pointer, and keeps the standard's "decrease pointer by 1" arithmetic as written. Rejected: restructuring into a hand-optimized scanner, which would be faster but could no longer be checked against the standard line by line. Correct before fast.
+- Strings are walked by Unicode scalar or UTF-8 byte, never by `Character`. A `Character` is a grapheme cluster, so `[` followed by a combining mark, or CR LF, would compare wrongly.
+- Validation errors are not reported. The standard's validation errors never change the result; a parser that returns them can be added when a consumer (DevTools, a linter) needs them.
+- A new ICU IDNA handle is opened for each non-ASCII domain and closed after. Rejected: a shared static handle, which needs `@unchecked Sendable` for a saving that does not show up in the test run. ASCII domains never reach ICU, because the standard lowercases them and skips Unicode ToASCII.
+- IDNA uses the system ICU: `uidna_openUTS46` and `uidna_nameToASCII` from the `ICU` module, present in `usr/include/unicode/uidna.h` of both the macOS 27.2 and iOS 27.2 SDKs. Options: `UIDNA_CHECK_BIDI`, `UIDNA_CHECK_CONTEXTJ`, `UIDNA_NONTRANSITIONAL_TO_ASCII`, `UIDNA_NONTRANSITIONAL_TO_UNICODE`, and no `UIDNA_USE_STD3_RULES`. ICU has no switches for CheckHyphens or VerifyDnsLength, so the errors those produce (empty label, label or name too long, leading or trailing hyphen, hyphens in positions 3 and 4) are masked out afterwards, as the standard sets both to false. Rejected: writing UTS #46 mapping tables and Punycode by hand.
+- The host types are nested in `WebURL` (`WebURL.Host`, `WebURL.IPv4Address`, `WebURL.IPv6Address`). The module and its main type share a name, so `WebURL.Host` written in another package always resolves to the nested type; top-level types could not be qualified by module name. Nesting also keeps `IPv4Address` and `IPv6Address` from colliding with the Network framework's types.
+- The empty host is its own case, `WebURL.Host.empty`, and `.opaque` is never the empty string, so there is one representation for it.
 - Expected failures are plain text, one case name per line, in `Tests/WebURLTests/ExpectedFailures/<upstream file>.txt`. A case is named by its input (and base), with everything outside printable ASCII escaped, so a name survives upstream reordering. Rejected: case indexes, which shift when the pinned commit moves. `WEBURL_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists.
 - UTF-8 is the only output encoding. The standard lets HTML pass a legacy encoding for the query of a special URL; that needs the Encoding package and can be added as a parameter later. `percent-encoding.json` is therefore checked for its `utf-8` outputs only.
 - A percent-encode set answers per UTF-8 byte, not per code point. Every set in the standard contains all non-ASCII code points, so the two are equivalent and the byte form avoids a second pass.

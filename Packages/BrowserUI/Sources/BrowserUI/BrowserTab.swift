@@ -11,7 +11,7 @@ struct BrowserTab: View {
       }
       .navigationTitle(viewModel.title)
       .toolbar {
-        ToolbarItem(placement: .navigation) {
+        ToolbarItemGroup(placement: .navigation) {
           HistoryButtons(viewModel: viewModel)
         }
         ToolbarItem(placement: .principal) {

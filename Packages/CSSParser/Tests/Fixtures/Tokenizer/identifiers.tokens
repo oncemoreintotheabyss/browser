@@ -70,7 +70,7 @@
 247..<248 delimiter("@")
 248..<249 whitespace
 249..<250 delimiter("@")
-250..<251 delimiter("1")
+250..<251 number(CSSParser.CSSNumericValue(value: 1.0, isInteger: true, sign: nil))
 251..<252 whitespace
 252..<253 delimiter("@")
 253..<254 delimiter("-")

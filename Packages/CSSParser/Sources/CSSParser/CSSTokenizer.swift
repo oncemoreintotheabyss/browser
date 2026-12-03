@@ -43,6 +43,9 @@ public struct CSSTokenizer: Sendable {
     if scalar.isIdentStart {
       return consumeIdentLikeToken()
     }
+    if scalar.isDigit {
+      return consumeNumericToken()
+    }
     if let kind = Self.punctuation(scalar) {
       input.consume()
       return kind
@@ -70,6 +73,7 @@ public struct CSSTokenizer: Sendable {
     switch scalar {
     case "\"", "'": return consumeStringToken()
     case "#": return consumeTokenKindStartingWithNumberSign()
+    case "+", ".": return consumeNumericTokenOrDelimiter(scalar)
     case "-": return consumeTokenKindStartingWithHyphenMinus()
     case "<": return consumeTokenKindStartingWithLessThanSign()
     case "@": return consumeTokenKindStartingWithCommercialAt()
@@ -83,6 +87,9 @@ public struct CSSTokenizer: Sendable {
   private mutating func consumeTokenKindStartingWithHyphenMinus() -> CSSToken.Kind {
     let second = input.peekSecond()
     let third = input.peekThird()
+    if Self.wouldStartNumber("-", second, third) {
+      return consumeNumericToken()
+    }
     if second == "-", third == ">" {
       input.consume()
       input.consume()

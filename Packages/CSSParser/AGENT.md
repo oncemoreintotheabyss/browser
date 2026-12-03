@@ -40,6 +40,8 @@ They cover what the corpus does not: UTF-8 source ranges and input preprocessing
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A number's value is parsed from its whole representation by `Double.init(_: String)`.** The specification multiplies the number part by ten to the power of the exponent part, which is exact only in real arithmetic. Parsing the text in one step gives the correctly rounded `Double`, the same value JavaScript engines give. A number too large for a `Double` is infinite and one too small is zero; clamping is left to whoever uses the value. Rejected: doing the multiplication in floating point, which is off by a unit in the last place for some inputs.
+
 - **Fixtures are golden files, recorded then reviewed.** A `.tokens` file is one line per token: the source range and Swift's own description of the kind. Rejected: a hand-written token formatter, because a `switch` over every token kind is more code to keep right than the output is worth.
 - **Expected failures are one file per upstream category folder, not per test case.** Upstream a test case is a folder of two files, and a file that could only ever hold one name would be noise. A category file listing case names keeps concurrent edits apart just as well.
 - **The corpus's `comment` entries are ignored.** The specification's tokenizer consumes comments without producing a token, so `CSSTokenizer` has no comment token. Rejected: adding a comment token to match the corpus, because every consumer would have to skip it. A comment still shows as a gap between source ranges.

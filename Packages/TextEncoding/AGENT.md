@@ -1,0 +1,53 @@
+# TextEncoding
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+
+## Scope
+
+The [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/) (plan component E2): the label-to-encoding table, BOM sniffing, the `decode`, `UTF-8 decode`, and `UTF-8 decode without BOM` hooks, and streaming decoders with the standard's exact error handling.
+Encoders are out of scope except UTF-8.
+It does not sniff encodings from content (`<meta charset>` prescan, HTTP `Content-Type`); that belongs to the HTML parser and the loader, which hand this package a label or an `Encoding`.
+It imports nothing, not even Foundation.
+
+## Contract
+
+Exposed, all `Sendable` value types:
+
+- `Encoding`: an enum with one case per encoding in the standard. `init?(label:)` is "get an encoding", `name` is the standard's name, `outputEncoding` is "get an output encoding".
+- `Encoding.sniffBOM(_:)`: "BOM sniff". Returns the encoding a byte order mark announces, or `nil`.
+- `Encoding.decode(_:)`: the "decode" hook. A byte order mark overrides the receiver. Never fails; errors become U+FFFD.
+- `Encoding.utf8Decode(_:)`, `Encoding.utf8DecodeWithoutBOM(_:)`, `Encoding.utf8DecodeWithoutBOMOrFail(_:)`, `Encoding.utf8Encode(_:)`: the hooks for standards.
+- `StreamingDecoder`: one decoder instance fed bytes in chunks. No byte order mark handling. `DecoderErrorMode` chooses between U+FFFD and throwing `DecodingFailure`.
+- `TextDecoder`: the semantics of the JavaScript `TextDecoder` object (byte order mark stripping, `ignoreBOM`, `fatal`, `stream`), for the binding layer to wrap.
+
+Consumed: nothing.
+
+## Conformance
+
+"Done" is defined by [web-platform-tests](https://github.com/web-platform-tests/wpt), folder `encoding`, pinned in `script/bootstrap` and fetched to `Suites/wpt`.
+Run `script/bootstrap` once, then `script/test`.
+
+Most of that folder is JavaScript, which this package cannot run. What is used, and how:
+
+- Data files consumed directly from `Suites/wpt` have one Swift test file per upstream file or family in `Tests/TextEncodingTests/WPT/`.
+- JavaScript tests ported by hand live in `Tests/Fixtures/WPT/`, one JSON file per upstream test file, at the same relative path plus `.json`. Each case names the upstream test it came from.
+- The standard's own data files are in `Tests/Fixtures/Spec/` and are the oracle for the generated tables.
+
+The ratchet: `Tests/Fixtures/ExpectedFailures/` mirrors upstream paths, one text file per upstream test file, one failing case name per line. A missing file means no expected failures. The run fails on a failure that is not listed and on a listed case that passes, so the lists only shrink.
+
+Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate-tables` (Ruby; run it as `rv run script/generate-tables`). Never edit those files by hand.
+
+## Decisions
+
+Newest first. What was chosen, what was rejected, and why.
+
+- **Encodings without a decoder yet decode every byte to an error.** While the legacy decoders land one family per PR, an encoding whose decoder is not written yet uses `PendingDecoder`, which reports an error for each byte (U+FFFD, or a throw in fatal mode). Rejected: trapping (a crash on web content), and a failable or throwing decoder constructor (an API that would have to be removed again). The pending encodings are the `PendingDecoder` rows in `Encoding+Decoder.swift`; there must be none when the package is done.
+- **Two streaming types: `StreamingDecoder` and `TextDecoder`.** The standard has two different byte order mark behaviours: the `decode` hook (a mark overrides the encoding) and the `TextDecoder` API (a mark matching the decoder's own encoding is stripped unless `ignoreBOM`). `StreamingDecoder` does neither and is the building block; `TextDecoder` adds the API behaviour; a loader that needs a streaming `decode` hook calls `Encoding.sniffBOM` on the first bytes and then uses a `StreamingDecoder`. Rejected: one type with flags for every combination.
+- **Decoders follow the standard's handler algorithms step by step**, one byte in, `finished`/scalars/`error`/`continue` out, with a restore queue for the bytes the standard pushes back. Rejected: hand-optimized bulk decoders; correct before fast, and the step-by-step shape is reviewable against the standard.
+- **Decoders are written here, not taken from the system.** Evaluated on macOS 27.2 (Xcode 27.2 SDK):
+  - ICU: the SDK's `ICU` module ships no converter API at all (no `unicode/ucnv.h`; only `uchar`, `uidna`, `uregex`, `ustring`, `utext`, `utf*`), so it cannot decode.
+  - Foundation `String(data:encoding:)` and CoreFoundation `CFStringCreateWithBytes`: all-or-nothing. Any malformed input returns `nil` instead of U+FFFD, there is no streaming, and unmapped bytes fail the whole string (windows-1252 0x81 returns `nil`; the standard maps it to U+0081). Tables differ too: KOI8-U differs in 2 code points, `kCFStringEncodingShiftJIS` maps 0x5C 0x7E to U+00A5 U+203E, Big5-HKSCS 0x87 0x40 and EUC-JP 0x8F 0xA2 0xAF fail, ISO-2022-JP passes 0x0E through, UTF-16 drops a trailing odd byte silently.
+  - Swift standard library `String(decoding:as: UTF8.self)`: its U+FFFD placement matched the standard on every case tried, but it has no streaming and no fatal mode, so it is used only as an oracle in tests.
+- **Label lookup is ASCII-only and hand-rolled**: strip TAB, LF, FF, CR, SPACE; lowercase A to Z only. Unicode-aware `lowercased()` would wrongly match labels such as "utf-8" written with U+212A KELVIN SIGN.
+- **Enum case names**: `iso8859Part2` (ISO/IEC 8859 calls them parts) because SwiftLint forbids underscores and `iso88592` is unreadable; initialisms keep their case (`eucJP`, `utf16BE`, `shiftJIS`).
+- **Package and module name `TextEncoding`, not `Encoding`.** The main type has to be called `Encoding`, and a module that contains a type of its own name cannot be used for qualification (`Encoding.Encoding` resolves `Encoding` to the type), which Swift has no fix for. `String.Encoding` in Foundation is nested, so it only shadows inside `extension String`; clients there write `TextEncoding.Encoding`. Rejected: module `Encoding` with a differently named main type (`TextEncodingKind`, `WHATWGEncoding`), which makes every call site worse to avoid a problem a module name solves.

@@ -18,6 +18,9 @@ Exposed, all `Sendable` plain data:
 - `CSSParseError`: the kind and UTF-8 offset of a parse error. `CSSTokenizer.parseErrors` lists the ones met so far.
 - `CSSTokenizer`: created with a `String`; `nextToken(unicodeRangesAllowed:)` is the specification's "consume a token" with its "unicode ranges allowed" flag, and `remainingTokens()` is every token up to the end of the input.
 
+- `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
+- `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`.
+
 Consumed: nothing. This package depends on no other package.
 
 ## Conformance
@@ -36,6 +39,12 @@ After making more cases pass, run `CSS_PARSER_TIGHTEN_RATCHET=1 script/test` to 
 
 The test prints the pass count of each folder as `css-tokenizer-tests/<folder>: <passing> / <total> passing`.
 
+The parser suite is [css-parsing-tests](https://github.com/CourtBouillon/css-parsing-tests), also pinned in `script/bootstrap`.
+It is one JSON file per parser entry point, alternating inputs and expected results.
+Only `component_value_list.json` and `one_component_value.json` are run: the other files describe rules and declarations as an older draft of the specification shaped them (a rule's block as unparsed component values, declarations with their surrounding whitespace), which the current draft no longer produces.
+The ratchet is `ParsingTestsRatchetTests`; expected failures are case positions, one per line, in `Tests/ExpectedFailures/css-parsing-tests/<file>.txt`, and it tightens the same way.
+The twelve expected failures in `component_value_list` are all places where the suite follows the older draft: unicode-range tokens produced everywhere, the `~=`-style match tokens, and every non-ASCII code point allowed in a name.
+
 Hand-written fixtures live in `Tests/Fixtures/Tokenizer/` as pairs of `<name>.css` and `<name>.tokens`.
 They cover what the corpus does not: UTF-8 source ranges, input preprocessing, unicode ranges, and parse errors.
 A `.tokens` file lists the tokens and then the parse errors.
@@ -46,6 +55,13 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **css-parsing-tests is the parser's suite, for component values only.** It is the suite tinycss2 and Servo's cssparser use, and it is plain JSON. Its rule and declaration files follow the 2021 draft, so they are not run; hand-written fixtures cover rules and declarations. Rejected: converting our results back into the 2021 shapes to run those files, which would test the conversion more than the parser.
+- **Blocks and functions nest at most 128 deep.** The parser is recursive, and CSS from the network must not be able to overflow the stack. Past the limit the contents of the block or function are skipped without recursion, it comes out empty, and a `nestingTooDeep` parse error is recorded. Rejected: an explicit stack throughout, which makes every algorithm harder to compare with the specification for input nobody writes.
+- **The parser treats every well-formed construct as valid in the current context.** The specification leaves validity to whoever knows the properties, selectors, and at-rules. So the parser keeps unknown declarations and rules, and the Style and Selectors packages drop what they do not recognize. The grouping of declarations and rules comes out the same either way.
+- **The parser takes text, not a list of tokens.** The specification's entry points also accept token lists. Nothing needs that yet: a consumer that already has component values matches them against its own grammar. Add it when a caller needs it.
+- **The token stream tokenizes in lockstep with parsing and is a value.** It holds the tokenizer and one token of lookahead, so there is no token array for a whole stylesheet. The specification's mark and restore are a copy and an assignment.
+- **The parser type is `CSSSyntaxParser`.** A type named `CSSParser` would have the module's name, which makes qualified names ambiguous. Its entry points are mutating methods rather than free functions so that the parse errors stay available on the value afterwards.
 
 - **Names, strings, whitespace, comments, and digits are read as runs of bytes where that is safe.** `CSSInputStream.consumeBytes(while:)` skips a run that needs no decoding and no preprocessing, and the value is the source text of the run; anything else (an escape, a non-ASCII code point in a name, CR, FF, U+0000) falls back to the code point loop that follows the specification step by step. On an Apple Silicon laptop, a release build went from about 55 MB/s to about 95 MB/s on the 3.6 MB Tailwind stylesheet of the corpus. Rejected for now: interning names and avoiding a `String` per token, which would change the token type; revisit if profiles of the whole engine show the tokenizer.
 

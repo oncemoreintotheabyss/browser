@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `CSSSyntaxParser` with the entry points that parse component values, and the result types `CSSComponentValue`, `CSSFunction`, and `CSSSimpleBlock`.
+- Added the css-parsing-tests suite and a ratchet over its component value files.
 - Made the tokenizer about twice as fast by reading names, strings, whitespace, and comments as runs of bytes.
 - Added the corpus's `tests-community` folder, whole stylesheets of well-known projects, to the conformance ratchet.
 - Added `CSSParseError` and `CSSTokenizer.parseErrors`, recording every parse error the tokenizer meets.

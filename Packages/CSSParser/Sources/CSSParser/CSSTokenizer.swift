@@ -17,7 +17,22 @@ public struct CSSTokenizer: Sendable {
 
   /// Records a parse error at the next input code point.
   mutating func recordParseError(_ kind: CSSParseError.Kind) {
-    parseErrors.append(CSSParseError(kind: kind, offset: input.offset))
+    recordParseError(kind, at: input.offset)
+  }
+
+  /// Records a parse error at `offset`.
+  mutating func recordParseError(_ kind: CSSParseError.Kind, at offset: Int) {
+    parseErrors.append(CSSParseError(kind: kind, offset: offset))
+  }
+
+  /// Moves to `offset`, which must be where a token starts.
+  mutating func seek(to offset: Int) {
+    input.offset = offset
+  }
+
+  /// The original text between two offsets.
+  func sourceText(in range: Range<Int>) -> String {
+    input.text(in: range)
   }
 
   /// "Consume a token" (section 4.3.1).

@@ -12,3 +12,6 @@ cd "$(dirname "$0")/.."
 
 # The tokenizer conformance corpus. See AGENT.md, "Conformance".
 ../../script/fetch-suite css-tokenizer-tests https://github.com/romainmenke/css-tokenizer-tests 0db1d128d02f0e3e38c9271f377eb8d70f280813 tests tests-community
+
+# The parser conformance suite. See AGENT.md, "Conformance".
+../../script/fetch-suite css-parsing-tests https://github.com/CourtBouillon/css-parsing-tests 203ce36bffd617db7f118c551e32794561fb273d

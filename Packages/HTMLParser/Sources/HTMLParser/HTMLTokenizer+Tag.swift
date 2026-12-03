@@ -1,7 +1,9 @@
 // The states that recognize a tag and read its name.
 extension HTMLTokenizer {
   enum TagState: Equatable, Sendable {
+    case bogusComment
     case endTagOpen
+    case markupDeclarationOpen
     case selfClosingStartTag
     case tagName
     case tagOpen
@@ -9,7 +11,9 @@ extension HTMLTokenizer {
 
   mutating func step(_ state: TagState) {
     switch state {
+    case .bogusComment: stepBogusComment()
     case .endTagOpen: stepEndTagOpen()
+    case .markupDeclarationOpen: stepMarkupDeclarationOpen()
     case .selfClosingStartTag: stepSelfClosingStartTag()
     case .tagName: stepTagName()
     case .tagOpen: stepTagOpen()
@@ -19,9 +23,11 @@ extension HTMLTokenizer {
   // https://html.spec.whatwg.org/multipage/parsing.html#tag-open-state
   private mutating func stepTagOpen() {
     switch consume() {
-    case "!": state = .unimplemented
+    case "!": state = .tag(.markupDeclarationOpen)
     case "/": state = .tag(.endTagOpen)
-    case "?": state = .unimplemented
+    case "?":
+      temporaryBuffer.removeAll(keepingCapacity: true)
+      state = .processingInstruction(.processingInstructionOpen)
     case let scalar? where scalar.isASCIIAlpha:
       tag = TagBuilder()
       reconsume(in: .tag(.tagName))
@@ -52,7 +58,8 @@ extension HTMLTokenizer {
       emitEndOfFile()
     default:
       report("invalid-first-character-of-tag-name")
-      state = .unimplemented
+      comment = ""
+      reconsume(in: .tag(.bogusComment))
     }
   }
 
@@ -87,6 +94,49 @@ extension HTMLTokenizer {
     default:
       report("unexpected-solidus-in-tag")
       reconsume(in: .attribute(.beforeAttributeName))
+    }
+  }
+
+  // https://html.spec.whatwg.org/multipage/parsing.html#bogus-comment-state
+  private mutating func stepBogusComment() {
+    switch consume() {
+    case ">": emitCurrentComment()
+    case nil:
+      emit(.comment(comment))
+      emitEndOfFile()
+    case "\0":
+      report("unexpected-null-character")
+      comment.unicodeScalars.append(.replacementCharacter)
+    case let scalar?: comment.unicodeScalars.append(scalar)
+    }
+  }
+
+  // https://html.spec.whatwg.org/multipage/parsing.html#markup-declaration-open-state
+  private mutating func stepMarkupDeclarationOpen() {
+    if input.isNext("--") {
+      input.skip(2)
+      comment = ""
+      state = .comment(.commentStart)
+    } else if input.isNext("doctype", ignoringASCIICase: true) {
+      input.skip(7)
+      state = .doctype(.doctype)
+    } else if input.isNext("[CDATA[") {
+      input.skip(7)
+      openCDATASection()
+    } else {
+      report("incorrectly-opened-comment")
+      comment = ""
+      state = .tag(.bogusComment)
+    }
+  }
+
+  private mutating func openCDATASection() {
+    if isCDATASectionAllowed {
+      state = .text(.cdataSection)
+    } else {
+      report("cdata-in-html-content")
+      comment = "[CDATA["
+      state = .tag(.bogusComment)
     }
   }
 

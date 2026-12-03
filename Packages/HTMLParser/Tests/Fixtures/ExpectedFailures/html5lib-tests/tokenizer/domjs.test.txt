@@ -35,8 +35,5 @@
 28 [RAWTEXT state] bad endtag (trailing solidus)
 28 [Script data state] bad endtag (trailing solidus)
 29 [Data state] Non BMP-charref in attribute
-30 [Data state] --!NUL in comment 
-31 [Data state] space EOF after doctype 
-32 [Data state] CDATA in HTML content
 34 [CDATA section state] CDATA followed by HTML content
 39 [Script data state] HTML tag in script data

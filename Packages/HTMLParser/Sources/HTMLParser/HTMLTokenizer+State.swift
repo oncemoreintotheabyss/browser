@@ -3,6 +3,10 @@ extension HTMLTokenizer {
   /// one group of related states per file.
   enum State: Equatable, Sendable {
     case attribute(AttributeState)
+    case comment(CommentState)
+    case doctype(DoctypeState)
+    case doctypeIdentifier(DoctypeIdentifierState)
+    case processingInstruction(ProcessingInstructionState)
     case tag(TagState)
     case text(TextState)
 
@@ -14,6 +18,10 @@ extension HTMLTokenizer {
   mutating func step() {
     switch state {
     case .attribute(let state): step(state)
+    case .comment(let state): step(state)
+    case .doctype(let state): step(state)
+    case .doctypeIdentifier(let state): step(state)
+    case .processingInstruction(let state): step(state)
     case .tag(let state): step(state)
     case .text(let state): step(state)
     case .unimplemented: stepUnimplemented()

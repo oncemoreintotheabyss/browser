@@ -1,18 +1,3 @@
-0 [Data state] DOCTYPE without name
-1 [Data state] DOCTYPE without space before name
-2 [Data state] Incorrect DOCTYPE without a space before name
-3 [Data state] DOCTYPE with publicId
-4 [Data state] DOCTYPE with EOF after PUBLIC
-5 [Data state] DOCTYPE with EOF after PUBLIC '
-6 [Data state] DOCTYPE with EOF after PUBLIC 'x
-7 [Data state] DOCTYPE with systemId
-8 [Data state] DOCTYPE with single-quoted systemId
-9 [Data state] DOCTYPE with publicId and systemId
-10 [Data state] DOCTYPE with > in double-quoted publicId
-11 [Data state] DOCTYPE with > in single-quoted publicId
-12 [Data state] DOCTYPE with > in double-quoted systemId
-13 [Data state] DOCTYPE with > in single-quoted systemId
-14 [Data state] Incomplete doctype
 15 [Data state] Numeric entity representing the NUL character
 16 [Data state] Hexadecimal entity representing the NUL character
 17 [Data state] Numeric entity representing a codepoint after 1114111 (U+10FFFF)
@@ -21,10 +6,4 @@
 20 [Data state] Hexadecimal entity with mixed uppercase and lowercase
 21 [Data state] Entity without a name
 22 [Data state] Unescaped ampersand in attribute value
-30 [Data state] Illegal end tag name
-31 [Data state] Processing instruction
-32 [Data state] A processing instruction delimited by ?> doesn't contain the delimiting ?
-33 [Data state] A processing instruction's data delimited by ?> contains the correct amount of ?
-36 [Data state] Comment with dash
 37 [Data state] Entity + newline
-44 [Data state] Empty end tag with following comment

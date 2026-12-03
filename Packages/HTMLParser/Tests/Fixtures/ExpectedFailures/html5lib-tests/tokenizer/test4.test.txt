@@ -4,7 +4,6 @@
 10 [Data state] " after ampersand in single-quoted attribute value
 11 [Data state] Text after bogus character reference
 12 [Data state] Text after hex character reference
-23 [Data state] CR EOF after doctype name
 26 [Data state] Zero hex numeric entity
 27 [Data state] Zero decimal numeric entity
 28 [Data state] Zero-prefixed hex numeric entity
@@ -22,17 +21,8 @@
 40 [Data state] 65-bit hex numeric entity
 41 [Data state] 65-bit decimal numeric entity
 42 [Data state] Surrogate code point edge cases
-53 [Data state] Doctype public case-sensitivity (1)
-54 [Data state] Doctype public case-sensitivity (2)
-55 [Data state] Doctype system case-sensitivity (1)
-56 [Data state] Doctype system case-sensitivity (2)
 57 [Data state] U+0000 in lookahead region after non-matching character
 58 [Data state] U+0000 in lookahead region
 59 [Data state] U+0080 in lookahead region
 60 [Data state] U+FDD1 in lookahead region
 61 [Data state] U+1FFFF in lookahead region
-70 [Data state] Doctype publik
-71 [Data state] Doctype publi
-72 [Data state] Doctype sistem
-73 [Data state] Doctype sys
-74 [Data state] Doctype html x>text

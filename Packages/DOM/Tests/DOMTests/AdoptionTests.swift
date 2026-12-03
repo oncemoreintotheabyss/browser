@@ -5,15 +5,12 @@ import Testing
 // Ported from web-platform-tests at 81d7e265a21b36ca4e752e6359d2024d8fffba78,
 // dom/nodes/Document-adoptNode.html. Each test carries the upstream test's name.
 @Suite struct AdoptionTests {
-  var fixture: HTMLDocumentFixture
-  var tree: DOMTree {
-    get { fixture.tree }
-    set { fixture.tree = newValue }
-  }
+  var tree = DOMTree()
+  let fixture: HTMLDocumentFixture
   var document: NodeID { fixture.document }
 
   init() throws {
-    fixture = try HTMLDocumentFixture()
+    fixture = try HTMLDocumentFixture(in: &tree)
   }
 
   // "Adopting an Element called 'x<' should work."

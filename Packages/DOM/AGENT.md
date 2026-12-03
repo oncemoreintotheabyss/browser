@@ -26,6 +26,11 @@ How the API is shaped, so additions stay consistent:
 - A read that only makes sense for one kind of node returns nil (or an empty list) for the others instead of trapping.
 - Each method's documentation links the section of the standard it implements.
 
+Two things every consumer must know, because `DOMTree` is a value:
+
+- Keep the tree in one stored property and mutate it there. A computed property that gets the tree, changes it, and sets it back copies every node on every change. Pass it to functions as `inout`.
+- Do not create or change nodes inside the arguments of a read. In `tree.textContent(of: tree.createTextNode("x", in: document))` Swift takes its copy of `tree` for the read before the argument adds the node, so the read does not know the node and traps. Create first, on its own line, then read.
+
 The storage behind `DOMTree` (see Decisions) is private. Do not expose row numbers, arrays, or anything else that would let a consumer depend on it.
 
 ## Conformance
@@ -45,6 +50,14 @@ It compares storage designs on a page-shaped tree: building it by appending in d
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Cloning walks with a loop, not recursion
+
+`clone(_:subtree:)` copies a subtree iteratively. The standard describes it recursively, but scripts can nest elements far deeper than the stack is (the test clones a chain 200,000 deep). The same goes for every other walk in this package: none recurses per level of the tree.
+
+### `replaceChildren` takes one node, not a list
+
+The standard's `replaceChildren(...nodes)` first converts its arguments (nodes and strings) into a single node, wrapping several in a document fragment. That conversion is a binding concern, so `replaceChildren(of:with:)` takes the already-converted node or nil. Its validity check excludes all of the parent's current children, as the standard now says, so replacing a document's doctype and element in one call works.
 
 ### Mutation algorithms do the tree surgery and nothing else, for now
 

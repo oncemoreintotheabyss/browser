@@ -1,0 +1,9 @@
+1:0 template noSubstitution cooked "'\u0022\u005C\u0008\u000C\u000A\u000D\u0009\u000B" raw "\u005C'\u005C\u0022\u005C\u005C\u005Cb\u005Cf\u005Cn\u005Cr\u005Ct\u005Cv"
+2:0 newline template noSubstitution cooked "\u0000" raw "\u005C0"
+3:0 newline template noSubstitution cooked "AAA\uD83D\uDE00" raw "\u005Cx41\u005Cu0041\u005Cu{41}\u005Cu{1F600}"
+4:0 newline template noSubstitution cooked "`${" raw "\u005C`\u005C$\u005C{"
+5:0 newline template noSubstitution cooked "${a}" raw "\u005C${a}"
+6:0 newline template noSubstitution cooked "${a}" raw "$\u005C{a}"
+7:0 newline template noSubstitution cooked "a-\u00E9" raw "\u005Ca\u005C-\u005C\u00E9"
+8:0 newline template noSubstitution cooked "\uD800" raw "\u005CuD800"
+9:0 newline endOfFile

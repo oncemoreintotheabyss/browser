@@ -1,0 +1,33 @@
+1:0 regularExpressionLiteral /a/
+1:3 punctuator ;
+2:0 newline regularExpressionLiteral /abc/
+2:5 punctuator ;
+3:0 newline regularExpressionLiteral /a b/
+3:5 punctuator ;
+4:0 newline regularExpressionLiteral /=/
+4:3 punctuator ;
+5:0 newline regularExpressionLiteral /=a/
+5:4 punctuator ;
+6:0 newline regularExpressionLiteral / /
+6:3 punctuator ;
+7:0 newline regularExpressionLiteral /?/
+7:3 punctuator ;
+8:0 newline regularExpressionLiteral /(?:)/
+8:6 punctuator ;
+9:0 newline regularExpressionLiteral /a|b*c+?d{1,2}/
+9:15 punctuator ;
+10:0 newline regularExpressionLiteral /^$/
+10:4 punctuator ;
+11:0 newline regularExpressionLiteral /\u00E9\uD83D\uDE00/
+11:8 punctuator ;
+12:0 newline regularExpressionLiteral /\u0022/
+12:3 punctuator ;
+13:0 newline regularExpressionLiteral /'/
+13:3 punctuator ;
+14:0 newline regularExpressionLiteral /`/
+14:3 punctuator ;
+15:0 newline regularExpressionLiteral /}/
+15:3 punctuator ;
+16:0 newline regularExpressionLiteral /${/
+16:4 punctuator ;
+17:0 newline endOfFile

@@ -1,0 +1,16 @@
+1:0 template head cooked none raw "\u005Cu"
+1:5 identifierName a
+1:6 template tail cooked "" raw ""
+2:0 newline template head cooked none raw "\u005Cx"
+2:5 identifierName a
+2:6 template tail cooked "\u000A" raw "\u005Cn"
+3:0 newline template head cooked none raw "\u005C1"
+3:5 identifierName a
+3:6 template middle cooked "ok" raw "ok"
+3:11 identifierName b
+3:12 template tail cooked none raw "\u005Cu{"
+4:0 newline template head cooked none raw "\u005Cu{"
+4:6 identifierName a
+4:7 template tail cooked "}" raw "}"
+5:0 newline template noSubstitution cooked none raw "\u005Cu\u005C`"
+6:0 newline endOfFile

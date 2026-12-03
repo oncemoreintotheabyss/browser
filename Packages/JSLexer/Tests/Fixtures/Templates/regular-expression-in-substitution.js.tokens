@@ -1,0 +1,16 @@
+1:0 template head cooked "" raw ""
+1:3 regularExpressionLiteral /}/
+1:6 template tail cooked "" raw ""
+2:0 newline template head cooked "" raw ""
+2:3 identifierName a
+2:5 punctuator /
+2:7 identifierName b
+2:8 template tail cooked "" raw ""
+3:0 newline template head cooked "" raw ""
+3:3 identifierName a
+3:4 template middle cooked "" raw ""
+3:7 regularExpressionLiteral /`/
+3:10 punctuator .
+3:11 identifierName source
+3:17 template tail cooked "" raw ""
+4:0 newline endOfFile

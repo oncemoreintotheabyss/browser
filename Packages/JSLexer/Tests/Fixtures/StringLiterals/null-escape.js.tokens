@@ -1,0 +1,5 @@
+1:0 stringLiteral "\u0000" escaped
+2:0 newline stringLiteral "\u0000a" escaped
+3:0 newline stringLiteral "a\u0000\u0000" escaped
+4:0 newline stringLiteral "\u0000x" escaped
+5:0 newline endOfFile

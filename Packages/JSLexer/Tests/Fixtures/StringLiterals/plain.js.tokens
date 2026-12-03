@@ -1,0 +1,13 @@
+1:0 stringLiteral ""
+2:0 newline stringLiteral ""
+3:0 newline stringLiteral "a"
+4:0 newline stringLiteral "a"
+5:0 newline stringLiteral "double ' quote"
+6:0 newline stringLiteral "single \u0022 quote"
+7:0 newline stringLiteral "a b\u0009c" escaped
+8:0 newline stringLiteral "// not a comment"
+9:0 newline stringLiteral "/* not a comment */"
+10:0 newline stringLiteral "\u00E9 \u4E2D \uD83D\uDE00"
+11:0 newline stringLiteral "use strict"
+12:0 newline stringLiteral "use strict"
+13:0 newline endOfFile

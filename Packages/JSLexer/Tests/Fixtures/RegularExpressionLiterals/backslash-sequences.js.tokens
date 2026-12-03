@@ -1,0 +1,19 @@
+1:0 regularExpressionLiteral /\u005C//
+1:4 punctuator ;
+2:0 newline regularExpressionLiteral /\u005C\u005C/
+2:4 punctuator ;
+3:0 newline regularExpressionLiteral /a\u005C/b/
+3:6 punctuator ;
+4:0 newline regularExpressionLiteral /\u005C[/
+4:4 punctuator ;
+5:0 newline regularExpressionLiteral /\u005C]/
+5:4 punctuator ;
+6:0 newline regularExpressionLiteral /\u005Cd\u005Cw\u005Cs\u005Cb/
+6:10 punctuator ;
+7:0 newline regularExpressionLiteral /\u005Cu0041\u005Cx41\u005Cu{41}/u
+7:19 punctuator ;
+8:0 newline regularExpressionLiteral /\u005C\u00E9/
+8:5 punctuator ;
+9:0 newline regularExpressionLiteral /\u005C\u005C\u005C//
+9:6 punctuator ;
+10:0 newline endOfFile

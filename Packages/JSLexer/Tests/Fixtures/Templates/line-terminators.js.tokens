@@ -1,0 +1,15 @@
+1:0 template noSubstitution cooked "a\u000Ab" raw "a\u000Ab"
+2:2 punctuator ;
+3:0 newline template noSubstitution cooked "a\u000Ab" raw "a\u000Ab"
+4:2 punctuator ;
+5:0 newline template noSubstitution cooked "a\u000Ab" raw "a\u000Ab"
+6:2 punctuator ;
+7:0 newline template noSubstitution cooked "a\u2028b" raw "a\u2028b"
+8:2 punctuator ;
+9:0 newline template noSubstitution cooked "a\u2029b" raw "a\u2029b"
+10:2 punctuator ;
+11:0 newline template noSubstitution cooked "\u000A\u000A" raw "\u000A\u000A"
+13:1 punctuator ;
+14:0 newline template noSubstitution cooked "\u000A\u000A\u000A" raw "\u000A\u000A\u000A"
+17:1 punctuator ;
+18:0 newline endOfFile

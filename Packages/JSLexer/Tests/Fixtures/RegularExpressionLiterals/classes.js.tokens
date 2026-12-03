@@ -1,0 +1,29 @@
+1:0 regularExpressionLiteral /[/]/
+1:5 punctuator ;
+2:0 newline regularExpressionLiteral /[//]/
+2:6 punctuator ;
+3:0 newline regularExpressionLiteral /[a/b]/g
+3:8 punctuator ;
+4:0 newline regularExpressionLiteral /[]/
+4:4 punctuator ;
+5:0 newline regularExpressionLiteral /[^]/
+5:5 punctuator ;
+6:0 newline regularExpressionLiteral /[]]/
+6:5 punctuator ;
+7:0 newline regularExpressionLiteral /[\u005C]/]/
+7:7 punctuator ;
+8:0 newline regularExpressionLiteral /[[]/
+8:5 punctuator ;
+9:0 newline regularExpressionLiteral /[a]/
+9:5 punctuator [
+9:6 identifierName b
+9:7 punctuator ]
+9:8 punctuator /
+9:9 punctuator ;
+10:0 newline regularExpressionLiteral /[\u005C\u005C]/
+10:6 punctuator ;
+11:0 newline regularExpressionLiteral /[/]]/
+11:6 punctuator ;
+12:0 newline regularExpressionLiteral /a[b/c]d[e/f]g/
+12:15 punctuator ;
+13:0 newline endOfFile

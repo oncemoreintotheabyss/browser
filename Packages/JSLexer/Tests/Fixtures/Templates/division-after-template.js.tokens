@@ -1,0 +1,9 @@
+1:0 template noSubstitution cooked "a" raw "a"
+1:4 punctuator /
+1:6 numericLiteral decimal number 2.0
+2:0 newline template head cooked "" raw ""
+2:3 identifierName a
+2:4 template tail cooked "" raw ""
+2:7 punctuator /=
+2:10 numericLiteral decimal number 2.0
+3:0 newline endOfFile

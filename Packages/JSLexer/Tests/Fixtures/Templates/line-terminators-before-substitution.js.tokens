@@ -1,0 +1,7 @@
+1:0 template head cooked "a\u000A" raw "a\u000A"
+2:2 identifierName b
+2:3 template middle cooked "\u000Ac\u000A" raw "\u000Ac\u000A"
+4:2 identifierName d
+4:3 template tail cooked "" raw ""
+5:0 newline punctuator ;
+6:0 newline endOfFile

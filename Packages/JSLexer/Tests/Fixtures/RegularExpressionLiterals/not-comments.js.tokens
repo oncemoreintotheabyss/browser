@@ -1,0 +1,23 @@
+1:0 identifierName a
+1:2 punctuator =
+1:4 regularExpressionLiteral /b*/
+1:8 punctuator ;
+2:0 newline identifierName a
+2:2 punctuator =
+2:4 regularExpressionLiteral /b/
+2:7 punctuator /
+2:8 identifierName c
+3:0 newline punctuator ;
+4:0 newline identifierName a
+4:2 punctuator =
+4:4 regularExpressionLiteral /b/
+4:16 punctuator ;
+5:0 newline identifierName a
+5:2 punctuator =
+5:4 regularExpressionLiteral /[/*]/
+5:10 punctuator ;
+6:0 newline identifierName a
+6:2 punctuator =
+6:4 regularExpressionLiteral /\u005C/*/
+6:9 punctuator ;
+7:0 newline endOfFile

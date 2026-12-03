@@ -1,0 +1,19 @@
+1:0 stringLiteral "\u0001" escaped legacyOctal
+2:0 newline stringLiteral "\u0007" escaped legacyOctal
+3:0 newline stringLiteral "\u000A" escaped legacyOctal
+4:0 newline stringLiteral "?" escaped legacyOctal
+5:0 newline stringLiteral "S" escaped legacyOctal
+6:0 newline stringLiteral "\u00FF" escaped legacyOctal
+7:0 newline stringLiteral " 0" escaped legacyOctal
+8:0 newline stringLiteral "'7" escaped legacyOctal
+9:0 newline stringLiteral "S4" escaped legacyOctal
+10:0 newline stringLiteral "\u0000" escaped legacyOctal
+11:0 newline stringLiteral "\u0001" escaped legacyOctal
+12:0 newline stringLiteral "\u0000" escaped legacyOctal
+13:0 newline stringLiteral "\u00000" escaped legacyOctal
+14:0 newline stringLiteral "\u00018" escaped legacyOctal
+15:0 newline stringLiteral "\u00008" escaped legacyOctal
+16:0 newline stringLiteral "\u00009" escaped legacyOctal
+17:0 newline stringLiteral "\u000A8" escaped legacyOctal
+18:0 newline stringLiteral "a\u0001b" escaped legacyOctal
+19:0 newline endOfFile

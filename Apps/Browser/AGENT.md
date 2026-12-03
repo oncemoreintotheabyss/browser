@@ -1,0 +1,40 @@
+# Browser app
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this app.
+
+## Scope
+
+The app is a thin shell: it picks an engine and shows `BrowserWindow` from the `BrowserUI` package.
+All views, view models, and logic live in packages under `Packages/`; if a change here is more than wiring, it belongs in a package.
+This is the only place that imports an engine package (`WebKitEngine`) next to `BrowserUI`.
+
+## Layout
+
+- `Browser.xcodeproj`: one multiplatform SwiftUI app target, `Browser`, for macOS 27 and iOS/iPadOS 27.
+- `Browser/`: the target's sources, a folder-synchronized group. Add a file to the folder and it is in the target; do not edit `project.pbxproj` to add files.
+- `script/build`: builds the macOS app into `DerivedData/` (ignored by git).
+- `script/run`: builds, then launches the macOS app.
+
+The project depends on `../../Packages/BrowserUI` and `../../Packages/WebKitEngine` as local packages.
+To add another local package, add an `XCLocalSwiftPackageReference`, an `XCSwiftPackageProductDependency`, and a `PBXBuildFile` in the Frameworks phase, or use Xcode's Add Package Dependencies.
+
+## Checks
+
+CI does not build this project yet. Before committing a change here, run:
+
+```sh
+script/build
+xcodebuild -project Browser.xcodeproj -scheme Browser -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData -quiet build
+```
+
+## Decisions
+
+Newest first.
+
+- The home page is a hardcoded `https://example.com/`. A setting for it is later work (plan milestone A-7).
+- The app is sandboxed with only the outgoing network entitlement, and uses the hardened runtime, set through build settings (`ENABLE_APP_SANDBOX`, `ENABLE_OUTGOING_NETWORK_CONNECTIONS`, `ENABLE_HARDENED_RUNTIME`) so there is no entitlements file. A browser should start from the least privilege that works.
+- The bundle identifier is `io.github.oncemoreintotheabyss.Browser`, derived from the repo's GitHub organization. It is a placeholder for the owner to replace; no signing team is set, so macOS builds are signed to run locally.
+- No asset catalog and no app icon yet; the Info.plist is generated from build settings. Fewer files to keep valid by hand.
+- A shared scheme, `Browser`, is checked in so `xcodebuild -scheme Browser` works on a fresh clone without opening Xcode.
+- The project file was written by hand (there is no command-line generator for Xcode projects) in the Xcode 16+ format, object version 77, which folder-synchronized groups need. Object identifiers are hand-assigned, starting with `B0`. Rejected: a SwiftPM executable package, which cannot produce an iOS app or a proper app bundle.
+- `script/build` writes to `DerivedData/` inside this folder, so `script/run` knows where the app is and nothing depends on Xcode's global derived data.

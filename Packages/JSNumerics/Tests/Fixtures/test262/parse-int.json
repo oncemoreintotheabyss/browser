@@ -1,0 +1,1600 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "parseInt applied to a String and a radix that is already an Int32 (0 when absent).",
+  "cases": [
+    {
+      "file": "test/built-ins/parseInt/15.1.2.2-2-1.js",
+      "string": "",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T1.js",
+      "string": "\t1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T1.js",
+      "string": "\t\t-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T1.js",
+      "string": "\t1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T1.js",
+      "string": "\t\t\t1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T1.js",
+      "string": "\t\t\t\t\t\t\t\t-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T1.js",
+      "string": "\t",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T2.js",
+      "string": " 1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T2.js",
+      "string": "  -1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T2.js",
+      "string": " 1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T2.js",
+      "string": "       1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T2.js",
+      "string": "                -1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T2.js",
+      "string": " ",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T3.js",
+      "string": "\u00a01",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T3.js",
+      "string": "\u00a0\u00a0-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T3.js",
+      "string": "\u00a0",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T4.js",
+      "string": "\f1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T4.js",
+      "string": "\f\f-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T4.js",
+      "string": "\f",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T5.js",
+      "string": "\u000b1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T5.js",
+      "string": "\u000b\u000b-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T5.js",
+      "string": "\u000b",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T6.js",
+      "string": "\r1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T6.js",
+      "string": "\r\r-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T6.js",
+      "string": "\r",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T7.js",
+      "string": "\n1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T7.js",
+      "string": "\n\n-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T7.js",
+      "string": "\n",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T8.js",
+      "string": "\u20281",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T8.js",
+      "string": "\u2028\u2028-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T8.js",
+      "string": "\u2028",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T9.js",
+      "string": "\u20291",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T9.js",
+      "string": "\u2029\u2029-1",
+      "radix": 0,
+      "sameAs": {
+        "string": "-1",
+        "radix": 0
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A2_T9.js",
+      "string": "\u2029",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A3.2_T1.js",
+      "string": "11",
+      "radix": 0,
+      "sameAs": {
+        "string": "11",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A3.2_T1.js",
+      "string": "11",
+      "radix": 0,
+      "sameAs": {
+        "string": "11",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+      "string": "11",
+      "radix": 2,
+      "sameAs": {
+        "string": "11",
+        "radix": 2
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+      "string": "11",
+      "radix": 0,
+      "sameAs": {
+        "string": "11",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+      "string": "11",
+      "radix": 2147483646,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A3.2_T3.js",
+      "string": "11",
+      "radix": 2,
+      "sameAs": {
+        "string": "11",
+        "radix": 2
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "0",
+      "radix": 0,
+      "sameAs": {
+        "string": "0",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "2",
+      "radix": 0,
+      "sameAs": {
+        "string": "2",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "3",
+      "radix": 0,
+      "sameAs": {
+        "string": "3",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "4",
+      "radix": 0,
+      "sameAs": {
+        "string": "4",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "5",
+      "radix": 0,
+      "sameAs": {
+        "string": "5",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "6",
+      "radix": 0,
+      "sameAs": {
+        "string": "6",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "7",
+      "radix": 0,
+      "sameAs": {
+        "string": "7",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "8",
+      "radix": 0,
+      "sameAs": {
+        "string": "8",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "9",
+      "radix": 0,
+      "sameAs": {
+        "string": "9",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "10",
+      "radix": 0,
+      "sameAs": {
+        "string": "10",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "11",
+      "radix": 0,
+      "sameAs": {
+        "string": "11",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T1.js",
+      "string": "9999",
+      "radix": 0,
+      "sameAs": {
+        "string": "9999",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "0",
+      "radix": 0,
+      "sameAs": {
+        "string": "0",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "2",
+      "radix": 0,
+      "sameAs": {
+        "string": "2",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "3",
+      "radix": 0,
+      "sameAs": {
+        "string": "3",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "4",
+      "radix": 0,
+      "sameAs": {
+        "string": "4",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "5",
+      "radix": 0,
+      "sameAs": {
+        "string": "5",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "6",
+      "radix": 0,
+      "sameAs": {
+        "string": "6",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "7",
+      "radix": 0,
+      "sameAs": {
+        "string": "7",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "8",
+      "radix": 0,
+      "sameAs": {
+        "string": "8",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "9",
+      "radix": 0,
+      "sameAs": {
+        "string": "9",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "10",
+      "radix": 0,
+      "sameAs": {
+        "string": "10",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "11",
+      "radix": 0,
+      "sameAs": {
+        "string": "11",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.1_T2.js",
+      "string": "9999",
+      "radix": 0,
+      "sameAs": {
+        "string": "9999",
+        "radix": 10
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "0",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "1",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "2",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "3",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "4",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "5",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "6",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "7",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "8",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "9",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "10",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T1.js",
+      "string": "11",
+      "radix": 1,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "0",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "1",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "2",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "3",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "4",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "5",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "6",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "7",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "8",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "9",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "10",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A4.2_T2.js",
+      "string": "11",
+      "radix": 37,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.1_T1.js",
+      "string": "010",
+      "radix": 0,
+      "expected": "10"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x0",
+      "radix": 0,
+      "sameAs": {
+        "string": "0",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x2",
+      "radix": 0,
+      "sameAs": {
+        "string": "2",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x3",
+      "radix": 0,
+      "sameAs": {
+        "string": "3",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x4",
+      "radix": 0,
+      "sameAs": {
+        "string": "4",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x5",
+      "radix": 0,
+      "sameAs": {
+        "string": "5",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x6",
+      "radix": 0,
+      "sameAs": {
+        "string": "6",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x7",
+      "radix": 0,
+      "sameAs": {
+        "string": "7",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x8",
+      "radix": 0,
+      "sameAs": {
+        "string": "8",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0x9",
+      "radix": 0,
+      "sameAs": {
+        "string": "9",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xA",
+      "radix": 0,
+      "sameAs": {
+        "string": "A",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xB",
+      "radix": 0,
+      "sameAs": {
+        "string": "B",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xC",
+      "radix": 0,
+      "sameAs": {
+        "string": "C",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xD",
+      "radix": 0,
+      "sameAs": {
+        "string": "D",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xE",
+      "radix": 0,
+      "sameAs": {
+        "string": "E",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xF",
+      "radix": 0,
+      "sameAs": {
+        "string": "F",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xE",
+      "radix": 0,
+      "sameAs": {
+        "string": "E",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T1.js",
+      "string": "0xABCDEF",
+      "radix": 0,
+      "sameAs": {
+        "string": "ABCDEF",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X0",
+      "radix": 0,
+      "sameAs": {
+        "string": "0",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X1",
+      "radix": 0,
+      "sameAs": {
+        "string": "1",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X2",
+      "radix": 0,
+      "sameAs": {
+        "string": "2",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X3",
+      "radix": 0,
+      "sameAs": {
+        "string": "3",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X4",
+      "radix": 0,
+      "sameAs": {
+        "string": "4",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X5",
+      "radix": 0,
+      "sameAs": {
+        "string": "5",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X6",
+      "radix": 0,
+      "sameAs": {
+        "string": "6",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X7",
+      "radix": 0,
+      "sameAs": {
+        "string": "7",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X8",
+      "radix": 0,
+      "sameAs": {
+        "string": "8",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0X9",
+      "radix": 0,
+      "sameAs": {
+        "string": "9",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XA",
+      "radix": 0,
+      "sameAs": {
+        "string": "A",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XB",
+      "radix": 0,
+      "sameAs": {
+        "string": "B",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XC",
+      "radix": 0,
+      "sameAs": {
+        "string": "C",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XD",
+      "radix": 0,
+      "sameAs": {
+        "string": "D",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XE",
+      "radix": 0,
+      "sameAs": {
+        "string": "E",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XF",
+      "radix": 0,
+      "sameAs": {
+        "string": "F",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XE",
+      "radix": 0,
+      "sameAs": {
+        "string": "E",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A5.2_T2.js",
+      "string": "0XABCDEF",
+      "radix": 0,
+      "sameAs": {
+        "string": "ABCDEF",
+        "radix": 16
+      }
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "0123456789",
+      "radix": 2,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 3,
+      "expected": "5"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 4,
+      "expected": "27"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 5,
+      "expected": "194"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 6,
+      "expected": "1865"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 7,
+      "expected": "22875"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 8,
+      "expected": "342391"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A6.1_T6.js",
+      "string": "01234567890",
+      "radix": 9,
+      "expected": "6053444"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+      "string": "$0x",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+      "string": "$0X",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+      "string": "$$$",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+      "string": "",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.1_T2.js",
+      "string": " ",
+      "radix": 0,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1",
+      "radix": 2,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11",
+      "radix": 2,
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "111",
+      "radix": 2,
+      "expected": "7"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1111",
+      "radix": 2,
+      "expected": "15"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11111",
+      "radix": 2,
+      "expected": "31"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "111111",
+      "radix": 2,
+      "expected": "63"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1111111",
+      "radix": 2,
+      "expected": "127"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11111111",
+      "radix": 2,
+      "expected": "255"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "111111111",
+      "radix": 2,
+      "expected": "511"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1111111111",
+      "radix": 2,
+      "expected": "1023"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11111111111",
+      "radix": 2,
+      "expected": "2047"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "111111111111",
+      "radix": 2,
+      "expected": "4095"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1111111111111",
+      "radix": 2,
+      "expected": "8191"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11111111111111",
+      "radix": 2,
+      "expected": "16383"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "111111111111111",
+      "radix": 2,
+      "expected": "32767"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1111111111111111",
+      "radix": 2,
+      "expected": "65535"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11111111111111111",
+      "radix": 2,
+      "expected": "131071"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "111111111111111111",
+      "radix": 2,
+      "expected": "262143"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "1111111111111111111",
+      "radix": 2,
+      "expected": "524287"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T2.js",
+      "string": "11111111111111111111",
+      "radix": 2,
+      "expected": "1048575"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x1",
+      "radix": 16,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0X10",
+      "radix": 16,
+      "expected": "16"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x100",
+      "radix": 16,
+      "expected": "256"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0X1000",
+      "radix": 16,
+      "expected": "4096"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x10000",
+      "radix": 16,
+      "expected": "65536"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0X100000",
+      "radix": 16,
+      "expected": "1048576"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x1000000",
+      "radix": 16,
+      "expected": "16777216"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x10000000",
+      "radix": 16,
+      "expected": "268435456"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x100000000",
+      "radix": 16,
+      "expected": "4294967296"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x1000000000",
+      "radix": 16,
+      "expected": "68719476736"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x10000000000",
+      "radix": 16,
+      "expected": "1099511627776"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x100000000000",
+      "radix": 16,
+      "expected": "17592186044416"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x1000000000000",
+      "radix": 16,
+      "expected": "281474976710656"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x10000000000000",
+      "radix": 16,
+      "expected": "4503599627370496"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x100000000000000",
+      "radix": 16,
+      "expected": "72057594037927936"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x1000000000000000",
+      "radix": 16,
+      "expected": "1152921504606846976"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x10000000000000000",
+      "radix": 16,
+      "expected": "18446744073709551616"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x100000000000000000",
+      "radix": 16,
+      "expected": "295147905179352825856"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x1000000000000000000",
+      "radix": 16,
+      "expected": "4722366482869645213696"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.2_T3.js",
+      "string": "0x10000000000000000000",
+      "radix": 16,
+      "expected": "75557863725914323419136"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1",
+      "radix": 2,
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11",
+      "radix": 2,
+      "expected": "-3"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-111",
+      "radix": 2,
+      "expected": "-7"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1111",
+      "radix": 2,
+      "expected": "-15"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11111",
+      "radix": 2,
+      "expected": "-31"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-111111",
+      "radix": 2,
+      "expected": "-63"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1111111",
+      "radix": 2,
+      "expected": "-127"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11111111",
+      "radix": 2,
+      "expected": "-255"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-111111111",
+      "radix": 2,
+      "expected": "-511"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1111111111",
+      "radix": 2,
+      "expected": "-1023"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11111111111",
+      "radix": 2,
+      "expected": "-2047"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-111111111111",
+      "radix": 2,
+      "expected": "-4095"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1111111111111",
+      "radix": 2,
+      "expected": "-8191"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11111111111111",
+      "radix": 2,
+      "expected": "-16383"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-111111111111111",
+      "radix": 2,
+      "expected": "-32767"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1111111111111111",
+      "radix": 2,
+      "expected": "-65535"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11111111111111111",
+      "radix": 2,
+      "expected": "-131071"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-111111111111111111",
+      "radix": 2,
+      "expected": "-262143"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-1111111111111111111",
+      "radix": 2,
+      "expected": "-524287"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T2.js",
+      "string": "-11111111111111111111",
+      "radix": 2,
+      "expected": "-1048575"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1",
+      "radix": 10,
+      "expected": "-1"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10",
+      "radix": 10,
+      "expected": "-10"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-100",
+      "radix": 10,
+      "expected": "-100"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1000",
+      "radix": 10,
+      "expected": "-1000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10000",
+      "radix": 10,
+      "expected": "-10000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-100000",
+      "radix": 10,
+      "expected": "-100000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1000000",
+      "radix": 10,
+      "expected": "-1000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10000000",
+      "radix": 10,
+      "expected": "-10000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-100000000",
+      "radix": 10,
+      "expected": "-100000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1000000000",
+      "radix": 10,
+      "expected": "-1000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10000000000",
+      "radix": 10,
+      "expected": "-10000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-100000000000",
+      "radix": 10,
+      "expected": "-100000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1000000000000",
+      "radix": 10,
+      "expected": "-1000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10000000000000",
+      "radix": 10,
+      "expected": "-10000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-100000000000000",
+      "radix": 10,
+      "expected": "-100000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1000000000000000",
+      "radix": 10,
+      "expected": "-1000000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10000000000000000",
+      "radix": 10,
+      "expected": "-10000000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-100000000000000000",
+      "radix": 10,
+      "expected": "-100000000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-1000000000000000000",
+      "radix": 10,
+      "expected": "-1000000000000000000"
+    },
+    {
+      "file": "test/built-ins/parseInt/S15.1.2.2_A7.3_T3.js",
+      "string": "-10000000000000000000",
+      "radix": 10,
+      "expected": "-10000000000000000000"
+    }
+  ]
+}

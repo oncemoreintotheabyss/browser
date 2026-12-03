@@ -53,11 +53,6 @@ class StringToNumber
     return if wrapper.nil?
 
     literal = source.delete_prefix(wrapper).delete_suffix(')')
-    code_units = StringLiteral.new(literal).code_units
-    return if code_units.nil?
-
-    code_units.pack('n*').force_encoding(Encoding::UTF_16BE).encode(Encoding::UTF_8)
-  rescue EncodingError
-    nil
+    StringLiteral.new(literal).value
   end
 end

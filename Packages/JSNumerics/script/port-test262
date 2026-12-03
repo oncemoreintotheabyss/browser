@@ -16,6 +16,8 @@
 
 require_relative 'port_test262/byte_conversion_values'
 require_relative 'port_test262/fixture'
+require_relative 'port_test262/parse_float'
+require_relative 'port_test262/parse_int'
 require_relative 'port_test262/string_of_number'
 require_relative 'port_test262/string_to_number'
 
@@ -25,6 +27,8 @@ fixture_root = File.join(package_root, 'Tests', 'Fixtures', 'test262')
 
 sources = [
   ByteConversionValues.new(suite_root:),
+  ParseFloat.new(suite_root:),
+  ParseInt.new(suite_root:),
   StringOfNumber.new(suite_root:),
   StringToNumber.new(suite_root:)
 ]

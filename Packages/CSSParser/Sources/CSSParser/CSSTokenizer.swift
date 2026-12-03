@@ -65,6 +65,7 @@ public struct CSSTokenizer: Sendable {
 
   private mutating func consumeOtherKind(startingWith scalar: Unicode.Scalar) -> CSSToken.Kind {
     switch scalar {
+    case "\"", "'": return consumeStringToken()
     case "-": return consumeTokenKindStartingWithHyphenMinus()
     case "<": return consumeTokenKindStartingWithLessThanSign()
     default:

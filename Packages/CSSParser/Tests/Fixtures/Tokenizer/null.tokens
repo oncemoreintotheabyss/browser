@@ -1,0 +1,7 @@
+0..<5 string("a�b")
+5..<6 whitespace
+6..<7 delimiter("\u{FFFD}")
+7..<8 whitespace
+8..<9 delimiter("\\")
+9..<10 delimiter("\u{FFFD}")
+10..<11 whitespace

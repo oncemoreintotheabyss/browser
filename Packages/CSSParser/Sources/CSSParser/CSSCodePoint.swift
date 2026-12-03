@@ -8,7 +8,17 @@ extension Unicode.Scalar {
   var isDigit: Bool { "0"..."9" ~= self }
 
   /// "hex digit": a digit, or A to F in either case.
-  var isHexDigit: Bool { isDigit || "a"..."f" ~= self || "A"..."F" ~= self }
+  var isHexDigit: Bool { hexDigitValue != nil }
+
+  /// The number a hex digit stands for, or `nil` for any other code point.
+  var hexDigitValue: UInt32? {
+    switch self {
+    case "0"..."9": value - 0x30
+    case "A"..."F": value - 0x41 + 10
+    case "a"..."f": value - 0x61 + 10
+    default: nil
+    }
+  }
 
   /// "letter": A to Z in either case.
   var isLetter: Bool { "a"..."z" ~= self || "A"..."Z" ~= self }

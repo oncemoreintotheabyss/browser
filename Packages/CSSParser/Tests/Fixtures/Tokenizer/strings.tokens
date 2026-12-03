@@ -1,0 +1,37 @@
+0..<8 string("double")
+8..<9 whitespace
+9..<17 string("single")
+17..<18 whitespace
+18..<24 string("it\'s")
+24..<25 whitespace
+25..<35 string("say \"hi\"")
+35..<36 whitespace
+36..<38 string("")
+38..<39 whitespace
+39..<51 string("caféA")
+51..<52 whitespace
+52..<62 string("😀x")
+62..<63 whitespace
+63..<67 string("�")
+67..<68 whitespace
+68..<75 string("�")
+75..<76 whitespace
+76..<85 string("�")
+85..<86 whitespace
+86..<96 string("A1")
+96..<97 whitespace
+97..<101 string("\"")
+101..<102 whitespace
+102..<113 string("newline")
+113..<114 whitespace
+114..<122 string("é😀")
+122..<123 whitespace
+123..<127 badString
+127..<128 whitespace
+128..<133 string("bad")
+133..<134 whitespace
+134..<142 string("end ")
+142..<143 delimiter("e")
+143..<144 delimiter("o")
+144..<145 delimiter("f")
+145..<146 whitespace

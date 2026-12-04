@@ -1,4 +1,2 @@
 cptn-value.js sloppy
 cptn-value.js strict
-fn-name-gen.js sloppy
-fn-name-gen.js strict

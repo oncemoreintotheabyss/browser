@@ -18,6 +18,13 @@ struct CommonKeys {
   let iteratorIndex: PropertyKey
   /// A class constructor's [[Fields]].
   let classFields: PropertyKey
+  /// A generator's [[GeneratorState]], its saved registers, the code and
+  /// position it resumes at, and where a resumption's value goes.
+  let generatorState: PropertyKey
+  let generatorRegisters: PropertyKey
+  let generatorCode: PropertyKey
+  let generatorPosition: PropertyKey
+  let generatorResume: PropertyKey
   let returnKey: PropertyKey
 
   init(_ heap: inout JSHeap) {
@@ -48,6 +55,16 @@ struct CommonKeys {
     let fields = heap.makeSymbol(description: heap.makeString("[[Fields]]"))
     _ = heap.makePersistentRoot(.symbol(fields))
     classFields = .symbol(fields)
+    func hidden(_ name: String) -> PropertyKey {
+      let symbol = heap.makeSymbol(description: heap.makeString(name))
+      _ = heap.makePersistentRoot(.symbol(symbol))
+      return .symbol(symbol)
+    }
+    generatorState = hidden("[[GeneratorState]]")
+    generatorRegisters = hidden("[[GeneratorRegisters]]")
+    generatorCode = hidden("[[GeneratorCode]]")
+    generatorPosition = hidden("[[GeneratorPosition]]")
+    generatorResume = hidden("[[GeneratorResume]]")
   }
 }
 

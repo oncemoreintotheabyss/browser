@@ -1,3 +1,0 @@
-gen-func-expr-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
-gen-func-expr-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
-gen-func-expr-forbidden-ext-indirect-access-prop-caller.js sloppy

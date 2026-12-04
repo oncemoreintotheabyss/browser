@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added generators: generator objects that hold a suspended frame, %GeneratorPrototype% with `next`, `return`, and `throw`, and %IteratorPrototype%.
+
 - Added the few Math functions the harness and the language tests use, and `isNaN` and `isFinite`.
 
 - Added classes: `createClass`, class methods, fields and [[Fields]], derived constructors with `super()`, and `super` property access.

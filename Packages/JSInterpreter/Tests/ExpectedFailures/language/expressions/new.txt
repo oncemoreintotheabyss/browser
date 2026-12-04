@@ -4,9 +4,5 @@ S11.2.2_A1.2.js sloppy
 S11.2.2_A1.2.js strict
 non-ctor-err-realm.js sloppy
 non-ctor-err-realm.js strict
-spread-err-mult-err-expr-throws.js sloppy
-spread-err-mult-err-expr-throws.js strict
-spread-err-sngl-err-expr-throws.js sloppy
-spread-err-sngl-err-expr-throws.js strict
 spread-obj-with-overrides.js sloppy
 spread-obj-with-overrides.js strict

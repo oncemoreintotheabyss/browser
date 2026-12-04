@@ -2,10 +2,6 @@ call-construct-invocation.js sloppy
 call-construct-invocation.js strict
 call-proto-not-ctor.js sloppy
 call-proto-not-ctor.js strict
-call-spread-err-mult-err-expr-throws.js sloppy
-call-spread-err-mult-err-expr-throws.js strict
-call-spread-err-sngl-err-expr-throws.js sloppy
-call-spread-err-sngl-err-expr-throws.js strict
 call-spread-obj-with-overrides.js sloppy
 call-spread-obj-with-overrides.js strict
 prop-dot-cls-val-from-eval.js sloppy

@@ -35,6 +35,8 @@ struct FunctionCompiler {
   /// Whether `this` starts uninitialized: a derived class's constructor,
   /// or an arrow function inside one.
   var isDerivedConstructor = false
+  /// The register holding a generator function's generator object.
+  var generatorRegister: Register?
 
   init(
     unit: CompilationUnit,

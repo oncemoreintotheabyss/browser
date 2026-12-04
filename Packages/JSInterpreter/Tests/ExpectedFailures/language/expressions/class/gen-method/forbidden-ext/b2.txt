@@ -1,3 +1,0 @@
-cls-expr-gen-meth-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
-cls-expr-gen-meth-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
-cls-expr-gen-meth-forbidden-ext-indirect-access-prop-caller.js sloppy

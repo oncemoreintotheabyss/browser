@@ -1,6 +1,2 @@
-generator-constructor.js sloppy
-generator-constructor.js strict
-generator-prototype.js sloppy
-generator-prototype.js strict
 method-symbol-order.js sloppy
 method-symbol-order.js strict

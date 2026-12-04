@@ -29,20 +29,20 @@ test262's `test/language`, pinned to JSParser's commit, is fetched by `script/bo
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 20,995 | 44,709 |
-| expressions | 10,304 | 21,394 |
-| statements | 7,580 | 18,119 |
+| all | 25,130 | 44,709 |
+| expressions | 12,444 | 21,394 |
+| statements | 9,495 | 18,119 |
 | literals | 868 | 1,041 |
 | identifiers | 415 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 235 | 281 |
 | asi | 204 | 204 |
 | types | 187 | 211 |
-| arguments-object | 164 | 460 |
+| arguments-object | 234 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
-Most failures are built-ins that do not exist yet (J-4), then generators, async functions, and private names (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then async functions, private names, and `yield*` (not compiled yet), then modules and `eval`.
 
 ## Benchmark
 
@@ -62,6 +62,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A suspended generator keeps its registers in an environment cell.** `generatorStart` and `yield` copy the frame's registers into a cell held by the generator (under a symbol no script can reach, with the code, the position, and [[GeneratorState]] as numbers beside it) and leave the frame the way `return` does; `next`, `throw`, and `return` copy them back into a new frame on top of the register file and run it in a nested run loop. The cell is traced like any environment, so a suspended generator keeps what its frame held alive. A generator is resumed from Swift, so it counts toward `maximumNestedRuns`. Rejected: keeping suspended frames on a side stack (a generator can outlive the call that made it and be resumed from anywhere), and a heap cell kind for generators (the cell and four properties are enough until profiles say otherwise).
 - **A class constructor's [[Fields]] is a hidden array property.** `setClassFields` stores the keys and initializer functions in an array under a symbol no script can reach, and `initializeFields` reads it from the running constructor (the callee register). A derived constructor's frame starts with `this` empty; `super()` constructs the constructor's [[Prototype]] with the frame's `new.target`, binds `this`, and runs the fields. An arrow function copies its enclosing function's [[HomeObject]] when it is made, so `super.x` works inside it. Rejected: a new heap slot for fields, since the heap would gain a class-specific field for what an array already holds. Known gap: an arrow function inside a derived constructor captures `this` when it is made, so one made before `super()` sees it unbound.
 - **Global bindings have inline caches too.** A `getGlobal` or `setGlobal` caches the slot of the realm's hidden declarative-record object or of the global object, checking the hidden one first so a lexical binding wins. A cached global-object slot stays right because the hidden object only gains names in `declareGlobals`, which empties every cache. A binding in its temporal dead zone holds `JSValue.empty` in the hidden object (never a language-visible property) and a constant is read-only there, so neither needs a side table. Measured: a loop at a Script's top level went from 146.5 to 89.3 ns per iteration, and `fib(25)` from 256.7 to 195.1 ns per call.
 - **Loaded code is a class.** `LoadedCode` holds the code block, its constants as heap values, its names as property keys, and the numbers of its nested functions; the run loop's state copies out the arrays it reads on every instruction. As a struct, every access to it copied every array of the code block (retains and releases): `fib` took 334 ns per call before, 257 after.

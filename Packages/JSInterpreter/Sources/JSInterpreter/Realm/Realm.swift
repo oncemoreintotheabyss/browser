@@ -15,6 +15,9 @@ struct Realm {
   var booleanPrototype: JSObject
   var symbolPrototype: JSObject
   var arrayIteratorPrototype: JSObject
+  /// %IteratorPrototype% and %GeneratorPrototype%.
+  var iteratorPrototype: JSObject
+  var generatorPrototype: JSObject
   var errorPrototypes: [ErrorKind: JSObject] = [:]
   /// %Array.prototype.values%, which is also every arguments object's
   /// @@iterator.
@@ -41,6 +44,7 @@ extension JSRuntime {
     let arrayPrototype =
       (try? heap.makeArray(prototype: objectPrototype))
       ?? heap.makeObject(prototype: objectPrototype)
+    let iteratorPrototype = heap.makeObject(prototype: objectPrototype)
     let realm = Realm(
       globalObject: heap.makeObject(prototype: objectPrototype), objectPrototype: objectPrototype,
       functionPrototype: functionPrototype, arrayPrototype: arrayPrototype,
@@ -48,14 +52,16 @@ extension JSRuntime {
       numberPrototype: heap.makeObject(prototype: objectPrototype),
       booleanPrototype: heap.makeObject(prototype: objectPrototype),
       symbolPrototype: heap.makeObject(prototype: objectPrototype),
-      arrayIteratorPrototype: heap.makeObject(prototype: objectPrototype),
+      arrayIteratorPrototype: heap.makeObject(prototype: iteratorPrototype),
+      iteratorPrototype: iteratorPrototype,
+      generatorPrototype: heap.makeObject(prototype: iteratorPrototype),
       arrayValues: objectPrototype, throwTypeError: objectPrototype,
       lexicals: heap.makeObject(prototype: nil))
     // Everything else is reachable from these.
     for object in [
       realm.globalObject, objectPrototype, functionPrototype, arrayPrototype, realm.stringPrototype,
       realm.numberPrototype, realm.booleanPrototype, realm.symbolPrototype,
-      realm.arrayIteratorPrototype, realm.lexicals,
+      realm.arrayIteratorPrototype, realm.lexicals, iteratorPrototype, realm.generatorPrototype,
     ] {
       _ = heap.makePersistentRoot(.object(object))
     }
@@ -67,6 +73,7 @@ extension JSRuntime {
     installArrayBuiltins(&context)
     installGlobalBuiltins(&context)
     installMathBuiltins(&context)
+    installGeneratorBuiltins(&context)
     return context.realm
   }
 

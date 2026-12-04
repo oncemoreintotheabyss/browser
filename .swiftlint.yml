@@ -1,4 +1,10 @@
 # Shared by every package. `swift format` owns layout; SwiftLint owns style.
 # Rules disabled here are ones that contradict what `swift format` produces.
 disabled_rules:
+  - opening_brace
   - trailing_comma
+
+# State machines and exhaustive switches are most of this project (tokenizers,
+# parsers, interpreters). A `case` is not a branch worth counting.
+cyclomatic_complexity:
+  ignores_case_statements: true

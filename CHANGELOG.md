@@ -7,6 +7,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- SwiftLint: `opening_brace` is off (it contradicts `swift format`) and `case` statements no longer count toward cyclomatic complexity.
+- CI builds and tests packages and apps once, in the merge queue, instead of on the pull request, in the queue, and again on `main`. Working out what a change affects moved to a Linux runner.
 - CI lints and builds an app (macOS and iOS simulator) when it or a package it references changes; a change under `Apps/` no longer tests every package.
 - Plan: a "Measuring progress" section listing the test suites and how each is used.
 - `script/fetch-suite` fetches a conformance suite at a pinned commit into a cache shared across worktrees; each package's `script/bootstrap` calls it, and CI runs that before the tests.

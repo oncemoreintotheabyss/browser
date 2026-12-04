@@ -4,8 +4,11 @@
 # Print, as a JSON array, the packages that need testing for the changes
 # between a base commit and HEAD. CI uses this to test only what changed.
 #
-#   script/affected-packages origin/main
-#   script/affected-packages --apps origin/main
+#   bundle exec script/affected-packages origin/main
+#   bundle exec script/affected-packages --apps origin/main
+#
+# Runs on Linux as well as macOS, so CI can work this out without using a
+# macOS runner.
 #
 # A package is affected when a file inside it changed, or when a package it
 # depends on is affected. With --apps the apps in Apps/ are printed instead:
@@ -36,13 +39,13 @@ end
 
 # The packages an app's Xcode project references by relative path.
 def referenced_packages(app_directory)
-  project_files = Dir.glob('*.xcodeproj/project.pbxproj', base: app_directory)
+  require 'xcodeproj'
 
-  project_files.flat_map do |project_file|
-    project = JSON.parse(run('plutil', '-convert', 'json', '-o', '-', project_file, directory: app_directory))
-    references = project.fetch('objects').values.select { it['isa'] == 'XCLocalSwiftPackageReference' }
+  Dir.glob(File.join(app_directory, '*.xcodeproj')).flat_map do |project_path|
+    references = Xcodeproj::Project.open(project_path).root_object.package_references
+    local = references.grep(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
 
-    references.map { File.basename(it.fetch('relativePath')) }
+    local.map { File.basename(it.relative_path) }
   end
 end
 

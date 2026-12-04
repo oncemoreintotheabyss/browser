@@ -1,0 +1,5 @@
+viewport 800x600
+block node=0 (0,0) 200x200 margin=[0 600 0 0]
+  line (0,0) 200x200 baseline=130
+    inline node=2 (0,50) 100x100
+      text node=3 (0,50) 100x100 baseline=80 "X"

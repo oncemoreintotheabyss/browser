@@ -1,0 +1,12 @@
+{
+  "description": "white-space: pre-wrap with text-align: right in a block 75 wide. The preserved space at the end of each line hangs (CSS Text 3, section 4.1.2): it is not counted when deciding what fits or when aligning, so the visible text is flush with the right edge and the space overflows it.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "text-align": "right", "white-space-collapse": "preserve", "width": 75 },
+      "children": [{ "node": 2, "text": "00 00 00 " }]
+    }
+  }
+}

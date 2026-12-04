@@ -1,0 +1,74 @@
+import StyleOutput
+
+/// Flattens the inline-level children of a block container into the items
+/// of its inline formatting context, collapsing white space on the way.
+struct InlineContentBuilder {
+  let measurer: any TextMeasuring
+
+  /// The width of the block container's content box, which percentages on
+  /// inline boxes' padding and margins refer to.
+  let containingBlockWidth: Double
+
+  /// Lays out an atomic inline.
+  let layoutAtomic: (Box) -> LaidOutBlock
+
+  private var content = InlineContent()
+  private var collapsing = WhiteSpaceCollapsing()
+
+  init(
+    measurer: any TextMeasuring,
+    containingBlockWidth: Double,
+    layoutAtomic: @escaping (Box) -> LaidOutBlock
+  ) {
+    self.measurer = measurer
+    self.containingBlockWidth = containingBlockWidth
+    self.layoutAtomic = layoutAtomic
+  }
+
+  /// The content of a block container whose children are inline-level.
+  mutating func build(_ children: [Box]) -> InlineContent {
+    for child in children {
+      append(child)
+    }
+    return content
+  }
+
+  private mutating func append(_ box: Box) {
+    switch box.kind {
+    case .text(let text):
+      guard let node = box.node else { return }
+      let processed = collapsing.process(text, collapse: box.style.whiteSpaceCollapse)
+      let segmenter = TextSegmenter(measurer: measurer, node: node, style: box.style)
+      content.items.append(contentsOf: segmenter.items(of: processed))
+    case .inline:
+      let index = content.boxes.count
+      content.boxes.append(info(for: box))
+      content.items.append(.start(index))
+      for child in box.children {
+        append(child)
+      }
+      content.items.append(.end(index))
+    case .atomicInline, .block:
+      // A block-level box cannot be here once the box tree is built; laying
+      // it out as an atomic inline keeps its content visible if it is.
+      collapsing.passContent()
+      content.items.append(.atomic(content.atomics.count))
+      content.atomics.append(AtomicInline(block: layoutAtomic(box), style: box.style))
+    }
+  }
+
+  private func info(for box: Box) -> InlineBoxInfo {
+    let margin = { (value: LengthPercentageOrAuto) in
+      value.lengthPercentage?.resolved(against: containingBlockWidth) ?? 0
+    }
+    return InlineBoxInfo(
+      node: box.node,
+      style: box.style,
+      edges: BoxEdges(style: box.style, containingBlockWidth: containingBlockWidth),
+      marginLeft: margin(box.style.marginLeft),
+      marginRight: margin(box.style.marginRight),
+      hasStartEdge: box.hasStartEdge,
+      hasEndEdge: box.hasEndEdge
+    )
+  }
+}

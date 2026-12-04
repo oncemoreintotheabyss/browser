@@ -54,22 +54,8 @@ struct Box: Hashable, Sendable {
   /// [CSS Text 3, section 4.1.1](https://drafts.csswg.org/css-text-3/#white-space-phase-1)
   var isCollapsibleWhiteSpace: Bool {
     guard case .text(let text) = kind else { return false }
-    switch style.whiteSpaceCollapse {
-    case .breakSpaces, .preserve, .preserveSpaces:
-      return text.isEmpty
-    case .collapse:
-      return text.unicodeScalars.allSatisfy { Self.spaces.contains($0) || Self.breaks.contains($0) }
-    case .preserveBreaks:
-      return text.unicodeScalars.allSatisfy { Self.spaces.contains($0) }
-    }
+    return WhiteSpace.collapsesAway(text, under: style.whiteSpaceCollapse)
   }
-
-  /// The characters CSS Text calls spaces and tabs.
-  private static let spaces: Set<Unicode.Scalar> = [" ", "\t"]
-
-  /// The characters CSS Text calls segment breaks, once HTML has normalized
-  /// line endings, plus the two other characters HTML counts as white space.
-  private static let breaks: Set<Unicode.Scalar> = ["\n", "\r", "\u{0C}"]
 
   /// Whether the box starts a new block formatting context for its contents.
   ///

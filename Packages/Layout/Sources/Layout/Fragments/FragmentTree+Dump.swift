@@ -44,6 +44,8 @@ enum Dump {
     switch fragment {
     case .box(let box):
       box.kind.rawValue + (box.node.map { " node=\($0.index)" } ?? " anonymous")
+    case .line: "line"
+    case .text(let text): "text node=\(text.node.index)"
     }
   }
 
@@ -52,6 +54,10 @@ enum Dump {
     switch fragment {
     case .box(let box):
       edges("margin", box.margin) + edges("border", box.border) + edges("padding", box.padding)
+    case .line(let line):
+      " baseline=\(number(line.baseline))"
+    case .text(let text):
+      " baseline=\(number(text.baseline)) \(text.text.debugDescription)"
     }
   }
 

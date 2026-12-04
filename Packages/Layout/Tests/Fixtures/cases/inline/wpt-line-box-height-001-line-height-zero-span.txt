@@ -1,0 +1,9 @@
+viewport 800x600
+block node=0 (0,0) 800x200
+  block node=2 (0,0) 800x100
+    line (0,0) 800x100 baseline=80
+      text node=3 (0,0) 100x100 baseline=80 "X"
+  block anonymous (0,100) 800x100
+    line (0,100) 800x100 baseline=80
+      inline node=5 (0,100) 100x100
+        text node=6 (0,100) 100x100 baseline=80 "X"

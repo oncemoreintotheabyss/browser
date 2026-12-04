@@ -1,0 +1,27 @@
+{
+  "description": "A span with a border of 1, side padding of 4, and side margins of 5 wraps across two lines of a block 100 wide. Its left margin, border, and padding are on the first piece only and its right ones on the last; top and bottom borders are on both, outside the content area and the line height. The space after the span, where the line wraps again, is removed.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 100 },
+      "children": [
+        { "node": 2, "text": "aa " },
+        {
+          "node": 3,
+          "style": {
+            "border-bottom-style": "solid", "border-bottom-width": 1,
+            "border-left-style": "solid", "border-left-width": 1,
+            "border-right-style": "solid", "border-right-width": 1,
+            "border-top-style": "solid", "border-top-width": 1,
+            "font-family": [{ "name": "Ahem" }], "font-size": 10,
+            "margin-left": 5, "margin-right": 5, "padding-left": 4, "padding-right": 4
+          },
+          "children": [{ "node": 4, "text": "bbb ccc ddd" }]
+        },
+        { "node": 5, "text": " ee" }
+      ]
+    }
+  }
+}

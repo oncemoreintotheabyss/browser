@@ -1,0 +1,22 @@
+viewport 800x600
+block node=0 (0,0) 800x80
+  block node=1 (0,0) 100x20 margin=[0 700 0 0]
+    line (0,0) 100x10 baseline=8
+      text node=2 (0,0) 70x10 baseline=8 "aaa bbb"
+    line (0,10) 100x10 baseline=8
+      text node=2 (0,10) 70x10 baseline=8 "ccc ddd"
+  block node=3 (0,20) 100x20 margin=[0 700 0 0]
+    line (0,20) 100x10 baseline=8
+      text node=4 (15,20) 70x10 baseline=8 "aaa bbb"
+    line (0,30) 100x10 baseline=8
+      text node=4 (15,30) 70x10 baseline=8 "ccc ddd"
+  block node=5 (0,40) 100x20 margin=[0 700 0 0]
+    line (0,40) 100x10 baseline=8
+      text node=6 (30,40) 70x10 baseline=8 "aaa bbb"
+    line (0,50) 100x10 baseline=8
+      text node=6 (30,50) 70x10 baseline=8 "ccc ddd"
+  block node=7 (0,60) 100x20 margin=[0 700 0 0]
+    line (0,60) 100x10 baseline=8
+      text node=8 (30,60) 70x10 baseline=8 "aaa bbb"
+    line (0,70) 100x10 baseline=8
+      text node=8 (30,70) 70x10 baseline=8 "ccc ddd"

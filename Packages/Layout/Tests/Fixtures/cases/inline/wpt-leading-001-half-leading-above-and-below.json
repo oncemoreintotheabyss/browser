@@ -1,0 +1,20 @@
+{
+  "description": "A span with a line-height of 200 in a block whose line-height is its font size, 100: the span's half-leading of 50 above and below its 100-tall content area makes the line 200 tall, and the content area sits in its middle. The test's paragraph of instructions is left out.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/linebox/leading-001.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 100, "line-height": { "pixels": 100 }, "width": 200 },
+      "children": [
+        { "node": 2, "text": "\n            " },
+        {
+          "node": 3,
+          "style": { "font-family": [{ "name": "Ahem" }], "font-size": 100, "line-height": { "pixels": 200 } },
+          "children": [{ "node": 4, "text": "X" }]
+        },
+        { "node": 5, "text": "\n        " }
+      ]
+    }
+  }
+}

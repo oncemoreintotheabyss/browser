@@ -14,7 +14,8 @@ import Testing
   private static let viewport = Size(width: 800, height: 600)
 
   private func layout(_ name: String) throws -> FragmentTree {
-    DocumentLayout(viewport: Self.viewport).fragmentTree(for: try Fixtures.styledTree(named: name))
+    DocumentLayout(viewport: Self.viewport, textMeasurer: AhemTextMeasurer())
+      .fragmentTree(for: try Fixtures.styledTree(named: name))
   }
 
   private func jsonURL(_ name: String) -> URL {

@@ -1,0 +1,17 @@
+{
+  "description": "The same text in four blocks 100 wide, in Ahem at 10 pixels: it wraps at the space that keeps each line within 100, and the space where it wraps is removed. text-align left, center, and right; then start in a right-to-left block, which is right.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        { "node": 2, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 100 }, "children": [{ "node": 3, "text": "aaa bbb ccc ddd" }] },
+        { "node": 4, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "text-align": "center", "width": 100 }, "children": [{ "node": 5, "text": "aaa bbb ccc ddd" }] },
+        { "node": 6, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "text-align": "right", "width": 100 }, "children": [{ "node": 7, "text": "aaa bbb ccc ddd" }] },
+        { "node": 8, "style": { "direction": "rtl", "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 100 }, "children": [{ "node": 9, "text": "aaa bbb ccc ddd" }] }
+      ]
+    }
+  }
+}

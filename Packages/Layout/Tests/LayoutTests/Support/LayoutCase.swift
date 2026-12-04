@@ -20,7 +20,9 @@ struct LayoutCase: Decodable {
 
   /// The layout of the case's tree, as ``FragmentTree/dump()`` writes it.
   func dump() -> String {
-    DocumentLayout(viewport: viewport).fragmentTree(for: tree).dump()
+    DocumentLayout(viewport: viewport, textMeasurer: AhemTextMeasurer())
+      .fragmentTree(for: tree)
+      .dump()
   }
 }
 

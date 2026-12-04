@@ -1,0 +1,44 @@
+viewport 800x600
+block node=0 (0,0) 800x152.333
+  block node=1 (0,0) 800x14.333
+    line (0,0) 800x14.333 baseline=12.333
+      text node=2 (0,4.333) 10x10 baseline=8 "x"
+      inline node=3 (10,0) 10x10
+        text node=4 (10,0) 10x10 baseline=8 "y"
+  block node=5 (0,14.333) 800x13
+    line (0,14.333) 800x13 baseline=8
+      text node=6 (0,14.333) 10x10 baseline=8 "x"
+      inline node=7 (10,17.333) 10x10
+        text node=8 (10,17.333) 10x10 baseline=8 "y"
+  block node=9 (0,27.333) 800x15
+    line (0,27.333) 800x15 baseline=13
+      text node=10 (0,32.333) 10x10 baseline=8 "x"
+      inline node=11 (10,27.333) 10x10
+        text node=12 (10,27.333) 10x10 baseline=8 "y"
+  block node=13 (0,42.333) 800x20
+    line (0,42.333) 800x20 baseline=8
+      text node=14 (0,42.333) 10x10 baseline=8 "x"
+      inline node=15 (10,42.333) 20x20
+        text node=16 (10,42.333) 20x20 baseline=16 "y"
+  block node=17 (0,62.333) 800x20
+    line (0,62.333) 800x20 baseline=14
+      text node=18 (0,68.333) 10x10 baseline=8 "x"
+      inline node=19 (10,62.333) 20x20
+        text node=20 (10,62.333) 20x20 baseline=16 "y"
+  block node=21 (0,82.333) 800x20
+    line (0,82.333) 800x20 baseline=18
+      text node=22 (0,92.333) 10x10 baseline=8 "x"
+      inline node=23 (10,82.333) 20x20
+        text node=24 (10,82.333) 20x20 baseline=16 "y"
+  block node=25 (0,102.333) 800x20
+    line (0,102.333) 800x20 baseline=18
+      text node=26 (0,112.333) 10x10 baseline=8 "x"
+      inline node=27 (10,102.333) 20x20
+        text node=28 (10,102.333) 20x20 baseline=16 "y"
+  block node=29 (0,122.333) 800x30
+    line (0,122.333) 800x30 baseline=8
+      text node=30 (0,122.333) 10x10 baseline=8 "x"
+      inline node=31 (10,122.333) 20x20
+        text node=32 (10,122.333) 20x20 baseline=16 "y"
+      inline node=33 (30,142.333) 10x10
+        text node=34 (30,142.333) 10x10 baseline=8 "z"

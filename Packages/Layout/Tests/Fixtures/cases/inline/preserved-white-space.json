@@ -1,0 +1,23 @@
+{
+  "description": "white-space: pre keeps spaces, turns a tab into a shift to the next tab stop (8 spaces, so 80 pixels in Ahem at 10), and breaks lines at line feeds; the final line feed makes no empty line. white-space: pre-line collapses spaces but breaks at the line feed, and the spaces around it are removed at the end and start of the lines.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" },
+          "children": [{ "node": 3, "text": "a\tb\n  c\n" }]
+        },
+        {
+          "node": 4,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "white-space-collapse": "preserve-breaks" },
+          "children": [{ "node": 5, "text": "  one  two \n  three" }]
+        }
+      ]
+    }
+  }
+}

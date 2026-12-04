@@ -1,0 +1,15 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# The prescan tests (encoding/tests1.dat, tests2.dat, test-yahoo-jp.dat), at the
+# commit HTMLParser pins, so the cache is shared.
+../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests c5495c539ca8a79c3c5107f5f14010bcff9a35d5 encoding
+
+# web-platform-tests at the commit DocumentParser pins. The sniffing tests are
+# HTML pages that report through JavaScript or by reference rendering: the pages
+# are loaded from here, and their expectations are ported by hand to
+# Tests/Fixtures/WPT/. The MIME type tests are data files used as they are.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 encoding fetch/content-type/resources html/syntax/charset html/syntax/parsing-html-fragments html/syntax/xmldecl mimesniff/mime-types/resources

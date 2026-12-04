@@ -1,0 +1,98 @@
+import Testing
+import WebURL
+
+@testable import Fetch
+
+@Suite struct FetcherTests {
+  static func web(_ name: String) -> WebURL { WebURL("https://fixture.test/\(name)")! }
+
+  static func fetch(_ request: Request, network: FixtureNetwork = FixtureNetwork()) async
+    -> Response
+  {
+    await Fetcher(network: network).fetch(request)
+  }
+
+  @Test func aboutBlankIsAnEmptyHTMLDocument() async throws {
+    let response = await Self.fetch(.navigation(to: WebURL("about:blank")!))
+    #expect(response.status == 200)
+    #expect(response.contentType == "text/html;charset=utf-8")
+    #expect(try await response.body?.allBytes() == [])
+    let other = await Self.fetch(.navigation(to: WebURL("about:unicorn")!))
+    #expect(other.isNetworkError)
+  }
+
+  @Test func fileURLsAreReadWithTheirExtensionsType() async throws {
+    let url = try #require(WebURL(Fixtures.root.appending(path: "Files/page.html").absoluteString))
+    let response = await Self.fetch(.navigation(to: url))
+    #expect(response.contentType == "text/html")
+    #expect(
+      try await response.body?.allBytes() == Array("<!DOCTYPE html>\n<title>Page</title>\n".utf8))
+    let missing = await Self.fetch(
+      .navigation(to: try #require(WebURL(url.serialized + ".missing"))))
+    #expect(missing.networkError?.kind == .fileNotFound)
+  }
+
+  @Test func readsChunkedBodiesAndSkipsInterimResponses() async throws {
+    let chunked = await Self.fetch(.navigation(to: Self.web("chunked")))
+    #expect(try await chunked.body?.allBytes() == Array("Hello, world".utf8))
+    let script = await Self.fetch(.navigation(to: Self.web("script")))
+    #expect(script.status == 200)
+    #expect(script.headerList.get("X-Folded") == "a b")
+  }
+
+  @Test func basicFilteredResponsesHideSetCookie() async throws {
+    let response = await Self.fetch(.navigation(to: Self.web("script")))
+    #expect(response.type == .basic)
+    #expect(!response.headerList.contains("Set-Cookie"))
+    #expect(response.internalResponse?.headerList.contains("Set-Cookie") == true)
+  }
+
+  @Test func noSniffBlocksAStyleSheetOfTheWrongType() async throws {
+    var request = Request.navigation(to: Self.web("nosniff-text"))
+    request.destination = .style
+    let response = await Self.fetch(request)
+    #expect(response.networkError?.kind == .blocked)
+    request.destination = .script
+    #expect(await Self.fetch(request).isNetworkError)
+    request.destination = .image
+    #expect(await !Self.fetch(request).isNetworkError)
+  }
+
+  @Test func sendsAcceptRefererAndUserAgent() async throws {
+    let network = FixtureNetwork()
+    var request = Request.navigation(to: Self.web("moved"), referrer: .url(Self.web("from?q#f")))
+    request.referrerPolicy = .unsafeURL
+    let response = await Self.fetch(request, network: network)
+    let first = try #require(network.requests.first)
+    #expect(first.headerList.get("Accept")?.hasPrefix("text/html,") == true)
+    #expect(first.headerList.get("Referer") == "https://fixture.test/from?q")
+    #expect(first.headerList.get("User-Agent")?.hasPrefix("Mozilla/5.0 (") == true)
+    // The redirect's `Referrer-Policy: no-referrer` applies to the next request.
+    #expect(network.requests.last?.headerList.contains("Referer") == false)
+    #expect(response.urlList == [Self.web("moved"), Self.web("chunked")])
+  }
+
+  @Test func blocksBadPortsAndLocalOnlyRequests() async throws {
+    let blocked = await Self.fetch(.navigation(to: WebURL("http://fixture.test:6667/")!))
+    #expect(blocked.networkError?.kind == .blocked)
+    var request = Request.navigation(to: Self.web("chunked"))
+    request.isLocalURLsOnly = true
+    #expect(await Self.fetch(request).isNetworkError)
+  }
+
+  @Test func aNetworkFailureKeepsItsKind() async throws {
+    let response = await Self.fetch(.navigation(to: Self.web("no-such-fixture")))
+    #expect(response.networkError?.kind == .other)
+  }
+
+  @Test func writesHTTP1Requests() {
+    var request = Request(url: WebURL("http://example.test:8080/a/b?c=d#e")!)
+    request.headerList.append(name: "Accept", value: "*/*")
+    let text = String(decoding: HTTP1Request.bytes(for: request), as: UTF8.self)
+    let expected = [
+      "GET /a/b?c=d HTTP/1.1", "Host: example.test:8080", "Accept: */*", "Connection: close",
+      "Accept-Encoding: identity", "", "",
+    ]
+    #expect(text == expected.joined(separator: "\r\n"))
+  }
+}

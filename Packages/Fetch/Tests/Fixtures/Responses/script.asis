@@ -1,0 +1,10 @@
+HTTP/1.1 100 Continue
+
+HTTP/1.1 200 OK
+Content-Type: text/javascript
+X-Content-Type-Options: nosniff
+X-Folded: a
+  b
+Set-Cookie: c=1
+
+alert(1)

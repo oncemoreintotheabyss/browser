@@ -91,10 +91,9 @@ struct HTTP1ResponseParser: Sendable {
   /// The status line and the header fields. Obsolete line folding joins a line to the one
   /// before it with a space (RFC 9112 section 5.2).
   static func parseHead(_ bytes: [UInt8]) throws -> Response {
-    var lines = HTTPByte.isomorphicDecode(bytes).split(
-      separator: "\n", omittingEmptySubsequences: false
-    )
-    .map { $0.hasSuffix("\r") ? String($0.dropLast()) : String($0) }
+    // Lines are split on bytes: as a `Character`, CR LF is one, not a CR and an LF.
+    var lines = bytes.split(separator: 0x0A, omittingEmptySubsequences: false)
+      .map { line in HTTPByte.isomorphicDecode(line.last == 0x0D ? line.dropLast() : line) }
     let statusLine = lines.removeFirst()
     let parts = statusLine.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false)
     guard parts.count >= 2, parts[0].hasPrefix("HTTP/"), parts[1].count == 3,

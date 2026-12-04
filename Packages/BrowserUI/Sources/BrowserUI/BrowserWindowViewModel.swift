@@ -87,6 +87,7 @@ final class BrowserWindowViewModel {
       engine: engine,
       searchProvider: searchProvider,
       history: recordsHistory ? store : nil,
+      suggestionStore: store,
       restoredURL: restoredURL
     )
   }

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The text field that shows the page's URL and accepts a new one, or text
-/// to search for.
+/// to search for. While suggestions show, the up and down arrows move
+/// through them and Escape hides them.
 struct AddressBar: View {
   @Bindable var viewModel: BrowserTabViewModel
   @FocusState private var isFocused: Bool
@@ -14,6 +15,15 @@ struct AddressBar: View {
       .focused($isFocused)
       .frame(minWidth: 120, maxWidth: .infinity)
       .onSubmit(submit)
+      .onKeyPress(.downArrow) {
+        viewModel.highlightNextSuggestion() ? .handled : .ignored
+      }
+      .onKeyPress(.upArrow) {
+        viewModel.highlightPreviousSuggestion() ? .handled : .ignored
+      }
+      .onKeyPress(.escape) {
+        viewModel.dismissSuggestions() ? .handled : .ignored
+      }
       .onChange(of: isFocused) {
         if !isFocused {
           viewModel.discardTypedAddress()

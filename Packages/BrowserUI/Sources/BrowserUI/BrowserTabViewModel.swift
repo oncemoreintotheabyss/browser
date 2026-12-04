@@ -20,8 +20,17 @@ final class BrowserTabViewModel: Identifiable {
   private var page: any Page
 
   /// What has been typed into the address bar and not yet submitted.
-  /// `nil` when the address bar is showing the page's own URL.
-  private var typedAddress: String?
+  /// `nil` when the address bar is showing the page's own URL. Suggestions
+  /// follow it.
+  private(set) var typedAddress: String? {
+    didSet { suggestForTypedAddress() }
+  }
+
+  /// The pages suggested for what is typed, or `nil` when the tab has
+  /// nowhere to find them.
+  let suggestions: AddressSuggestions?
+
+  @ObservationIgnored var suggestionUpdate: Task<Void, Never>?
 
   /// Whether the address bar has been asked to take the focus and has not
   /// done so yet. The request waits here until an address bar is on screen
@@ -39,6 +48,7 @@ final class BrowserTabViewModel: Identifiable {
     engine: any Engine,
     searchProvider: SearchProvider,
     history: (any HistoryStore)? = nil,
+    suggestionStore: (any BrowserDataStore)? = nil,
     restoredURL: URL? = nil
   ) {
     self.init(
@@ -46,6 +56,7 @@ final class BrowserTabViewModel: Identifiable {
       page: engine.makePage(),
       searchProvider: searchProvider,
       history: history,
+      suggestionStore: suggestionStore,
       restoredURL: restoredURL
     )
   }
@@ -55,6 +66,8 @@ final class BrowserTabViewModel: Identifiable {
   ///     the page its tab is showing.
   ///   - history: Where the tab records the pages it shows, or `nil` to
   ///     record nothing, as a private window will.
+  ///   - suggestionStore: Where the address bar finds pages to suggest, or
+  ///     `nil` to suggest nothing.
   ///   - restoredURL: The address a restored tab is about to load again,
   ///     which is not recorded as a new visit when it does.
   init(
@@ -62,11 +75,13 @@ final class BrowserTabViewModel: Identifiable {
     page: any Page,
     searchProvider: SearchProvider,
     history: (any HistoryStore)? = nil,
+    suggestionStore: (any BrowserDataStore)? = nil,
     restoredURL: URL? = nil
   ) {
     self.engine = engine
     self.page = page
     self.searchProvider = searchProvider
+    suggestions = suggestionStore.map(AddressSuggestions.init(store:))
     if let history {
       watchVisits(recordingIn: history, restoredURL: restoredURL)
     }
@@ -74,6 +89,7 @@ final class BrowserTabViewModel: Identifiable {
 
   isolated deinit {
     historyWatcher?.cancel()
+    suggestionUpdate?.cancel()
   }
 
   /// Follows the page's state, whichever engine's page it is, and tells
@@ -198,9 +214,14 @@ final class BrowserTabViewModel: Identifiable {
     page.load(url)
   }
 
-  /// Loads what is in the address bar: the address, or a web search for text
-  /// that is not one. Does nothing when there is no text.
+  /// Loads what is in the address bar: the highlighted suggestion, else the
+  /// address, or a web search for text that is not one. Does nothing when
+  /// there is no text.
   func submitAddress() {
+    if let suggestion = highlightedSuggestion {
+      return load(suggestion.url)
+    }
+
     let typed = TypedAddress(text: addressText)
     let searchURL = typed.searchTerms.flatMap(searchProvider.searchURL(for:))
     guard let url = typed.url ?? searchURL else { return }

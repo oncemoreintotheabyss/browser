@@ -13,6 +13,11 @@ struct BrowserTab: View {
       .overlay(alignment: .top) {
         LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
       }
+      .overlay(alignment: .top) {
+        if !viewModel.visibleSuggestions.isEmpty {
+          AddressSuggestionList(viewModel: viewModel)
+        }
+      }
       .safeAreaBar(edge: .top) {
         NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
       }

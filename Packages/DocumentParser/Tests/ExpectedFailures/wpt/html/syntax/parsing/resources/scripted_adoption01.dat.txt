@@ -1,0 +1,1 @@
+0 [script-on] <p><b id="A"><script>document.getElementById("A").id = "B"</

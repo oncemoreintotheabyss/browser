@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# The html5lib tree-construction tests, at the commit HTMLParser pins, so the two
+# packages' results can be compared test for test.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 html/syntax/parsing/resources

@@ -89,15 +89,15 @@ struct FragmentPlacement {
     let edges = info.edges
     let border = EdgeSizes(
       top: edges.border.top,
-      right: piece.hasEndEdge ? edges.border.right : 0,
+      right: piece.hasRightEdge ? edges.border.right : 0,
       bottom: edges.border.bottom,
-      left: piece.hasStartEdge ? edges.border.left : 0
+      left: piece.hasLeftEdge ? edges.border.left : 0
     )
     let padding = EdgeSizes(
       top: edges.padding.top,
-      right: piece.hasEndEdge ? edges.padding.right : 0,
+      right: piece.hasRightEdge ? edges.padding.right : 0,
       bottom: edges.padding.bottom,
-      left: piece.hasStartEdge ? edges.padding.left : 0
+      left: piece.hasLeftEdge ? edges.padding.left : 0
     )
     let origin = Point(
       x: piece.left + offset,
@@ -115,9 +115,9 @@ struct FragmentPlacement {
       ),
       margin: EdgeSizes(
         top: 0,
-        right: piece.hasEndEdge ? info.marginRight : 0,
+        right: piece.hasRightEdge ? info.marginRight : 0,
         bottom: 0,
-        left: piece.hasStartEdge ? info.marginLeft : 0
+        left: piece.hasLeftEdge ? info.marginLeft : 0
       ),
       border: border,
       padding: padding,

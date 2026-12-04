@@ -1,5 +1,6 @@
 import DisplayList
 import StyleOutput
+import Typesetting
 
 /// A box's min-content and max-content widths.
 ///
@@ -109,42 +110,57 @@ struct IntrinsicWidths {
         LaidOutFloat(measuring: float, width: contribution(of: float)[keyPath: size])
       }
     )
-    let content = builder.build(box.children)
-    let widths = InlineWidths(content: content, measurer: measurer)
-    var breaker = LineBreaker(widths: widths, items: content.items)
-    var placement = HorizontalPlacement(widths: widths)
-    let trimming = LineTrimming(measurer: measurer)
-    var floats = FloatWidths(floats: content.floats)
+    let content = builder.build(box.children, container: box.style)
+    let stacked = available == 0
+    let lines =
+      content.paragraph.spans.isEmpty
+      ? []
+      : measurer.measurer.lines(of: Self.measured(content.paragraph), availableWidth: available)
+    var floats = FloatWidths(content: content)
     var widest = 0.0
-    while let line = breaker.nextLine(available: available, floats: &floats) {
-      let (items, hangingWidth) = trimming.trimmed(line)
-      let lineWidth = placement.place(items).width - hangingWidth
-      widest = max(widest, floats.width(besideLineOf: lineWidth, stacked: available == 0))
+    for line in lines {
+      widest = max(widest, floats.width(besideLineOf: line.width, on: line, stacked: stacked))
     }
-    return max(widest, floats.width(besideLineOf: 0, stacked: available == 0))
+    return max(widest, floats.width(besideLineOf: 0, on: nil, stacked: stacked))
+  }
+
+  /// The paragraph as it is measured: `overflow-wrap: break-word` adds no
+  /// break opportunities to the min-content width (CSS Text 3, section
+  /// 5.5), so it counts as `normal`.
+  private static func measured(_ paragraph: Paragraph) -> Paragraph {
+    var paragraph = paragraph
+    if paragraph.style.overflowWrap == .breakWord {
+      paragraph.style.overflowWrap = .normal
+    }
+    for index in paragraph.inlineBoxes.indices
+    where paragraph.inlineBoxes[index].overflowWrap == .breakWord {
+      paragraph.inlineBoxes[index].overflowWrap = .normal
+    }
+    return paragraph
   }
 }
 
-/// The widths of the floats met on a line, for intrinsic widths: beside the
+/// The widths of the floats on each line, for intrinsic widths: beside the
 /// line's content for max-content, each alone for min-content.
-private struct FloatWidths: LineFloatHandling {
-  let floats: [LaidOutFloat]
-  private var met: [Double] = []
+private struct FloatWidths {
+  let content: InlineContent
+  private var met: Set<Int> = []
 
-  init(floats: [LaidOutFloat]) {
-    self.floats = floats
+  init(content: InlineContent) {
+    self.content = content
   }
 
-  mutating func floatMet(_ index: Int, usedWidth: Double) -> Double? {
-    met.append(floats[index].placement.size.width)
-    return nil
-  }
-
-  /// The width a line of `lineWidth` takes with the floats met since the
-  /// last call: their widths and the line's side by side, or, when
-  /// `stacked`, the widest of them.
-  mutating func width(besideLineOf lineWidth: Double, stacked: Bool) -> Double {
-    defer { met = [] }
-    return stacked ? max(lineWidth, met.max() ?? 0) : met.reduce(lineWidth, +)
+  /// The width a line of `lineWidth` takes with the floats on `line` not
+  /// counted yet (every one left, for nil): their widths and the line's
+  /// side by side, or, when `stacked`, the widest of them.
+  mutating func width(besideLineOf lineWidth: Double, on line: TextLine?, stacked: Bool) -> Double {
+    var widths: [Double] = []
+    for marker in content.markers {
+      guard case .float(let index) = marker.kind, !met.contains(index) else { continue }
+      if let line, marker.offset > line.range.upperBound { continue }
+      met.insert(index)
+      widths.append(content.floats[index].placement.size.width)
+    }
+    return stacked ? max(lineWidth, widths.max() ?? 0) : widths.reduce(lineWidth, +)
   }
 }

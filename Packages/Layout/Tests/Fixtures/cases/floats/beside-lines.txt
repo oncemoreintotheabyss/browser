@@ -9,6 +9,6 @@ block node=0 (0,0) 800x45
       text node=4 (30,10) 20x10 baseline=8 "cc"
     line (0,25) 100x10 baseline=8
       text node=4 (0,25) 120x10 baseline=8 "dddddddddddd"
-    block node=5 (80,35) 20x10
     line (0,35) 80x10 baseline=8
       text node=4 (0,35) 10x10 baseline=8 "e"
+    block node=5 (80,35) 20x10

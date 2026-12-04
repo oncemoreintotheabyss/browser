@@ -1,5 +1,5 @@
 {
-  "description": "Floats among text (CSS 2, section 9.5): a left float that fits beside the first line's content goes at the top of that line and shortens it and the next; a line whose one word does not fit beside the float moves down below it and gets its full width back; a right float that does not fit on its line goes below it and shortens the line after.",
+  "description": "Floats among text (CSS 2, section 9.5): a left float that fits beside the first line's content goes at the top of that line and shortens it and the next; a line whose one word does not fit beside the float moves down below it and gets its full width back; a right float after the last word goes at the top of the last line, beside it.",
   "source": "CSS 2, section 9.5",
   "viewport": { "width": 800, "height": 600 },
   "tree": {

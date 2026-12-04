@@ -1,0 +1,22 @@
+{
+  "description": "A right float met on a line whose content, 80 wide, leaves too little of the 95 for it goes below that line, and shortens the line after (CSS 2, section 9.5).",
+  "source": "CSS 2, section 9.5",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 95 },
+          "children": [
+            { "node": 3, "text": "aaaaaaaa " },
+            { "node": 4, "style": { "display": "block", "float": "right", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "width": 30 } },
+            { "node": 5, "text": "b" }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import StyleOutput
+import Typesetting
 
 /// The characters white space processing acts on, and what each value of
 /// `white-space-collapse` does with them.
@@ -47,6 +48,42 @@ enum WhiteSpace {
     switch collapse {
     case .breakSpaces, .preserve, .preserveBreaks: true
     case .collapse, .preserveSpaces: false
+    }
+  }
+
+  /// What Typesetting needs of a style's `white-space-collapse` and
+  /// `text-wrap-mode` to break lines: whether they wrap, and whether spaces
+  /// at the end of a line hang. Collapsing is done here (phase I) before
+  /// Typesetting sees the text, so `preserve-breaks` (`pre-line`) and
+  /// `collapse` differ to it only in the line feeds left in the text.
+  ///
+  /// [CSS Text 4, section 3](https://drafts.csswg.org/css-text-4/#white-space-property)
+  /// gives the shorthand values these longhands come to.
+  static func typesetting(_ style: ComputedStyle) -> Typesetting.WhiteSpace {
+    let wraps = style.textWrapMode == .wrap
+    switch style.whiteSpaceCollapse {
+    case .breakSpaces: return wraps ? .breakSpaces : .pre
+    case .collapse: return wraps ? .normal : .nowrap
+    case .preserve, .preserveSpaces: return wraps ? .preWrap : .pre
+    case .preserveBreaks: return wraps ? .preLine : .nowrap
+    }
+  }
+
+  /// A style's `word-break`, for Typesetting.
+  static func wordBreak(_ style: ComputedStyle) -> Typesetting.WordBreak {
+    switch style.wordBreak {
+    case .breakAll: .breakAll
+    case .keepAll: .keepAll
+    case .normal: .normal
+    }
+  }
+
+  /// A style's `overflow-wrap`, for Typesetting.
+  static func overflowWrap(_ style: ComputedStyle) -> Typesetting.OverflowWrap {
+    switch style.overflowWrap {
+    case .anywhere: .anywhere
+    case .breakWord: .breakWord
+    case .normal: .normal
     }
   }
 

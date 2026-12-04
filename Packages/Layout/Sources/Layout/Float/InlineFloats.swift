@@ -13,7 +13,7 @@
 /// what is on the line already, and the rest of the line is shortened by
 /// it. If it does not fit, it goes below the line, and so does every float
 /// after it on that line, which rule 5 would not let go higher anyway.
-struct InlineFloats: LineFloatHandling {
+struct InlineFloats {
   let floats: [LaidOutFloat]
   var context: FloatContext
 
@@ -54,6 +54,9 @@ struct InlineFloats: LineFloatHandling {
     band = context.band(top: top, height: lineHeight, left: left, right: right)
   }
 
+  /// A float met while filling a line, whose content up to the float takes
+  /// `usedWidth`. Answers the width the line has from now on, or nil when
+  /// it has not changed because the float goes below the line.
   mutating func floatMet(_ index: Int, usedWidth: Double) -> Double? {
     let float = floats[index].placement
     let fits = usedWidth == 0 || usedWidth + float.size.width <= band.width

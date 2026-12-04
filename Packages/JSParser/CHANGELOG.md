@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the early errors for regular expression patterns, through JSRegExp, which now also checks the flags. Every negative syntax test under test262's `test/language` and `test/annexB/language` is rejected.
 - Added scope analysis: `JSScopeAnalysis` gives every scope, the bindings each declares, what each reference resolves to, which bindings are captured, Annex B function hoisting, and what each function uses (`this`, `arguments`, `super`, `new.target`, direct `eval`).
 - Added the early errors for regular expression flags: an unknown flag, a repeated flag, or `u` with `v`.
 - Fixed early errors test262 found: a call is an assignment target in sloppy mode (it fails when run), `arguments` may be a label in a class field or static block, `await` may be bound in a function inside a static block, a `var` in `for-of` may redeclare a `catch` parameter, `using` is rejected directly in a `switch` case, and `for (using of = ...;;)` is a declaration.

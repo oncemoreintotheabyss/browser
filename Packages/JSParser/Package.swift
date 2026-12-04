@@ -15,12 +15,13 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../JSLexer")
+    .package(path: "../JSLexer"),
+    .package(path: "../JSRegExp"),
   ],
   targets: [
     .target(
       name: "JSParser",
-      dependencies: ["JSLexer"],
+      dependencies: ["JSLexer", "JSRegExp"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

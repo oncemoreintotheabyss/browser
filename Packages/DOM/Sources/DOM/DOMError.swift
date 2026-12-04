@@ -16,6 +16,8 @@ public enum DOMError: Error, Hashable, Sendable {
   case notFound
   /// The operation is not supported on this kind of node or document.
   case notSupported
+  /// A string does not parse: a position name, or a selector.
+  case syntax
 
   /// The name of the `DOMException` scripts see for this error.
   public var exceptionName: String {
@@ -27,6 +29,7 @@ public enum DOMError: Error, Hashable, Sendable {
     case .namespace: "NamespaceError"
     case .notFound: "NotFoundError"
     case .notSupported: "NotSupportedError"
+    case .syntax: "SyntaxError"
     }
   }
 }

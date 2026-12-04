@@ -1,0 +1,1 @@
+- Added `insertAdjacentElement(_:position:relativeTo:)`, `insertAdjacentText(_:position:relativeTo:)`, and `matches(_:selector:)` and `closest(_:matching:)`, which take an `ElementSelector` the caller supplies, so DOM does not depend on Selectors; and `DOMError.syntax`.

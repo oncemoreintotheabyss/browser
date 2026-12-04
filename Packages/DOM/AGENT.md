@@ -69,6 +69,14 @@ In rough order of who is waiting for it:
 
 Newest first. What was chosen, what was rejected, and why.
 
+### Selectors reach the tree through a protocol
+
+Chosen: `matches(_:selector:)` and `closest(_:matching:)` take any `ElementSelector`, a one-method protocol this package defines: given an element, the scoping root, and the tree, say whether it matches. The tree decides which elements are tried (the element, then each ancestor that is an element) and keeps the original element as the scoping root throughout; the selector does the rest. Both are generic, not existential, so the selector's matching is specialized.
+
+How the bindings will connect it: the Bindings package depends on DOM and Selectors. For `el.matches(text)` it parses `text` with `SelectorParser.parseSelectorList(_:)`, throws `DOMError.syntax` when that returns nil, and passes a small struct holding the `SelectorList` that conforms to `ElementSelector` by wrapping the tree in a `SelectorTree` conformance (the one in Selectors' tests, `DOMSelectorTree`, to copy) and asking a `SelectorMatcher` with `scope` set to the scoping root. `querySelector` will go the same way.
+
+Rejected: DOM depending on Selectors (Selectors' tests already depend on DOM, and the plan keeps DOM a leaf), and taking a closure (a protocol names the scoping root and documents the contract). Added `DOMError.syntax` for the bindings and for `insertAdjacentElement`'s position.
+
 ### Character data offsets count UTF-16 code units
 
 Chosen: `substringData`, `insertData`, `deleteData`, `replaceData`, `splitText`, and `dataLength(of:)` count in UTF-16 code units, as scripts do, and take `Int`s: an offset that is negative or past the end throws `indexSize`, and a count that is negative or runs past the end stops at the end. Converting a JavaScript number to `unsigned long` (wrapping modulo 2^32) is the bindings' job. Each operation builds the new data as UTF-16 and stores it as a `String` through `setData`, so it is recorded like any other change to character data.

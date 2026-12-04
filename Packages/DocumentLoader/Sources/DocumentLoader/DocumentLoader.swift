@@ -76,6 +76,18 @@ public struct DocumentLoader: Sendable {
     )
   }
 
+  /// The text of an HTML response, decoded with the sniffing algorithm's result, without
+  /// parsing it: for markup that is parsed some other way, as a fragment, say. With no parser,
+  /// nothing changes the encoding later, and a tentative encoding stays tentative.
+  public func decode(
+    _ response: TransportResponse,
+    isLocal: Bool = false
+  ) throws(LoadingError) -> (text: String, encoding: SniffedEncoding) {
+    let mimeType = try Self.htmlMIMEType(of: response)
+    let sniffed = sniffer(for: mimeType, isLocal: isLocal).sniff(response.body)
+    return (text: sniffed.encoding.decode(response.body), encoding: sniffed)
+  }
+
   /// The response's MIME type, which must be HTML. Without a `Content-Type` that parses, it is
   /// taken to be HTML: the MIME Sniffing Standard's rules for unknown types are not implemented
   /// yet.

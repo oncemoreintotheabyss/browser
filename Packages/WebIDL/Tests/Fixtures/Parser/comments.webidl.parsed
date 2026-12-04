@@ -1,0 +1,5 @@
+interface Commented {  // 4:24
+  attribute long value;  // 9:18
+  undefined method(long a);  // 10:27
+};
+

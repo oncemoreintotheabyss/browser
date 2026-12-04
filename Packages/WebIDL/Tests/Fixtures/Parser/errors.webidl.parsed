@@ -1,0 +1,14 @@
+interface Good {  // 1:11
+  attribute long one;  // 2:18
+};
+
+interface AlsoGood {  // 9:11
+};
+
+interface Last {  // 18:11
+  attribute long last;  // 19:18
+};
+
+errors.webidl:6:17: error: Expected an identifier, found ';' [syntax]
+errors.webidl:12:14: error: Expected a string, found '}' [syntax]
+errors.webidl:16:1: error: Expected ';', found '}' [syntax]

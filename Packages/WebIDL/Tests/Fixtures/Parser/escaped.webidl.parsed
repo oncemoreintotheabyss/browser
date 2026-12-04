@@ -1,0 +1,9 @@
+interface _interface {  // 1:11
+  attribute long _attribute;  // 2:18
+  undefined method(long _long);  // 3:13
+};
+
+dictionary Dictionary : Base {  // 6:12
+  long _required;  // 7:8
+};
+

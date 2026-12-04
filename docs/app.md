@@ -7,11 +7,12 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 - **Engines are swappable per tab.** The app talks only to `EngineInterface`: an `Engine` makes `Page`s, and a `Page` has a URL, a title, loading state, back and forward, a failure if navigation failed, and a SwiftUI content view. Two engines are registered: WebKit (the default) and "Swift", the project's own.
 - **The browser.** Windows and tabs (the engine is chosen per tab), an address bar that searches when the text is not an address (DuckDuckGo, Bing, or Brave Search), menu commands with the usual shortcuts, an error page with retry, history with suggestions as you type, bookmarks, session restore, and a Settings window.
 - **The Swift engine.** Loads pages through the project's own pipeline, scrolls (with keyboard scrolling), follows links, keeps back and forward history with scroll positions, and jumps to `#fragment` targets without refetching.
+- **Text selection in the Swift engine.** Click and drag, double-click for a word, triple-click for a paragraph, Shift-click to extend, Select All, and Copy as plain text with line breaks between blocks (macOS). The selection is a DOM selection; the highlight is the accent color, painted behind the text.
 - **iOS and iPadOS.** The app builds and launches in the simulators.
 
 ## What does not work yet
 
-- In the Swift engine: JavaScript, images, linked stylesheets, forms, text selection, link underlines, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Long pages take seconds to render in a debug build.
+- In the Swift engine: JavaScript, images, linked stylesheets, forms, link underlines, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Long pages take seconds to render in a debug build.
 - Interaction on iOS has not been tested: the simulator tools cannot tap or type.
 - Downloads, private windows, find in page, and sync.
 - A change made less than a second before quitting is not saved; SwiftUI has no reliable hook at quit.

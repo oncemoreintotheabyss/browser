@@ -25,6 +25,15 @@ struct ParsingTestsRatchetTests {
     }
   }
 
+  /// `An+B.json` expects `[A, B]`, or `null` for text that is not an An+B.
+  @Test func anPlusBMatchesExpectedFailures() throws {
+    try expectRatchetHolds(for: "An+B") { input in
+      var parser = CSSSyntaxParser(input)
+      guard let anPlusB = CSSAnPlusB(parser.parseComponentValueList()) else { return .null }
+      return [.number(Double(anPlusB.step)), .number(Double(anPlusB.offset))]
+    }
+  }
+
   /// The results the suite uses for the specification's syntax error.
   private static let syntaxErrors: [JSONValue] = [
     ["error", "empty"],

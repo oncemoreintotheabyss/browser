@@ -42,6 +42,9 @@ struct DecodingFixture: Decodable {
     /// with `stream` true, then the stream is ended, and `expected` is the
     /// concatenation of everything returned.
     let windowLength: Int?
+    /// When set, what all the calls return, joined, has to be this. For
+    /// upstream tests that split an input and only check the joined output.
+    let expectedConcatenation: String?
     let calls: [Call]
   }
 
@@ -86,6 +89,7 @@ extension DecodingFixture.DecoderScript {
       var decoder = TextDecoder(label: label, fatal: fatal ?? false, ignoreBOM: ignoreBOM ?? false)
     else { return "no decoder for label \(label)" }
 
+    var concatenation = ""
     for (index, call) in calls.enumerated() {
       let bytes = Hexadecimal.bytes(call.bytes ?? "")
       let result: String?
@@ -95,8 +99,13 @@ extension DecodingFixture.DecoderScript {
         result = try? decoder.decode(bytes, stream: call.stream ?? false)
       }
       if let failure = call.failure(result: result) { return "call \(index): \(failure)" }
+      concatenation += result ?? ""
     }
-    return nil
+
+    guard let expectedConcatenation else { return nil }
+    let scalars = Hexadecimal.scalars(concatenation)
+    guard Hexadecimal.normalized(expectedConcatenation) != scalars else { return nil }
+    return "expected the calls to return \(expectedConcatenation) in total, got \(scalars)"
   }
 
   /// Feeds `bytes` to the decoder `windowLength` bytes at a time as a stream,

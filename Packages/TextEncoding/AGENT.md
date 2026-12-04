@@ -59,12 +59,26 @@ What is used from `encoding/` so far:
 | `textdecoder-fatal.any.js` | ported |
 | `textdecoder-ignorebom.any.js` | ported |
 | `textdecoder-labels.any.js` | loop ported, data from `resources/encodings.js` |
+| `textdecoder-mistakes.any.js` | ported, except the two tests that compare one decoder with another (ISO-8859-8-I with ISO-8859-8, GBK with gb18030) and the two label tests; the index and label tests here cover those |
 | `textdecoder-streaming.any.js` | ported: the `ArrayBuffer` half |
 | `textdecoder-utf16-surrogates.any.js` | ported |
 
 Not ported, because they test the JavaScript binding rather than decoding: attribute existence and types, `SharedArrayBuffer` variants, `idlharness`, `textdecoder-arguments`, `textdecoder-copy`, the `TextEncoder` and `encodeInto` tests, and `streams/` (`TextDecoderStream`). The attribute defaults are covered in `TextDecoderTests.swift`.
 
+Not used, because they need a document loader, a network stack, or an encoder, none of which this package has: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, `unsupported-labels.window.js`, and every `*-encode-*` and `*-encoder.*` test.
+
 Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`.
+
+## Status and next steps
+
+Every encoding in the standard has its decoder, and there are no expected failures.
+
+Next, in rough order of value:
+
+1. Encoders for the legacy encodings ("encode", "get an encoder", "encode or fail", with the "html" error mode). URL parsing and HTML form submission need them. The `*-encode-*` and `*-encoder.*` web-platform-tests then become usable, and the index tables already here are the encoders' input.
+2. A fast path for runs of ASCII in `StreamingDecoder`, and for UTF-8 in general. The decoders go one byte at a time through an existential, which is correct and slow.
+3. `TextDecoderStream` and `TextEncoderStream` semantics, once the Streams package exists.
+4. When a loader exists: run the document-level tests listed above against it.
 
 Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate-tables` (Ruby; run it as `rv run script/generate-tables`). Never edit those files by hand.
 
@@ -72,6 +86,8 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Long ported fixtures were transcribed with throwaway scripts, which are not checked in.** `gb18030-decoder.any.js`, `iso-2022-jp-decoder.any.js`, and `textdecoder-mistakes.any.js` are lists of dozens of vectors. Their JSON fixtures were written by one-off Ruby scripts (the vectors copied into the script as data, or read from the upstream `decode(...)` lines) and the case counts checked against upstream by hand. The fixture is the source of truth from then on; when upstream changes a test, edit the JSON. Rejected: checking the scripts in (they parse JavaScript with regular expressions and would rot), and running them in the build (the suite is pinned, and a silent re-port could move expectations).
+- **`textdecoder-mistakes.any.js` confirms the `encoderMappings` choice.** Its "WPT mislabels" tests say the `data-cp` of U+00A5, U+203E, and U+2212 in the Japanese character files does not match what the bytes decode to, which is exactly what the manifests' `encoderMappings` encode.
 - **The legacy multi-byte character tests expect each span to decode to its `data-cp`.** Upstream compares a span's text with the output of a JavaScript reference decoder run on `data-bytes`. Porting those decoders would test this package's decoders against a second copy of the same algorithm; `data-cp` is the code point the bytes were encoded from, so it is an independent oracle. Where the standard's encoder maps a code point to bytes that decode to a different one (U+00A5 to 0x5C in the Japanese encodings, for example), the folder's manifest lists it under `encoderMappings`. Test names are `U+<data-cp> <data-bytes>`, shorter than upstream's.
 - **Legacy multi-byte resources are decoded as whole files** with the "decode" hook, using the label in the file's `<meta charset>`, and the spans are cut out of the decoded text. That is what the browser does upstream, and it exercises sequences next to ASCII markup. Rejected: decoding each span's `data-bytes` alone, which never puts a `<` after a lead byte.
 - **Multi-byte index tables are generated in parts of 3850 code points, one array per file**, joined when the index is first used. A single array literal for index gb18030 is about 2400 lines, far over SwiftLint's file length limit, and the lint config is shared. Rejected: disabling `file_length` in generated files or excluding `Generated/` from the package's `script/lint` (both weaken a check), and packing the table into a string literal (compact, but unreadable in review and a trick).

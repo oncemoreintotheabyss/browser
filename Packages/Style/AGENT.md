@@ -20,14 +20,76 @@ Exposed:
 - `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`) for a future loader. `Stylesheet.declarations(ofStyleAttribute:)`.
 - `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
 - `CascadeOrigin`: user agent, user, author.
+- `StyleResolver(stylesheets:environment:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:)` does it all with the user-agent stylesheet and the document's `style` elements.
+- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form.
+- `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
+- `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
+- `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
+- `FontMetrics`: the font metrics font-relative units use (fallbacks for now).
+
+### What Layout and Paint get
+
+Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::before` and `::after` are element nodes with their text as a child text node; markers are not generated yet (`StyleOutput` has no `list-style` properties).
 
 ## Conformance
 
-Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtures/Declarations/` holds pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to; `Tests/Fixtures/Stylesheets/` holds stylesheets and what they read to. `STYLE_RECORD_FIXTURES=1 script/test` records the `.parsed` file of a new fixture; read it before committing it.
+Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtures/Declarations/` holds pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to; `Tests/Fixtures/Stylesheets/` holds stylesheets and what they read to. `Tests/Fixtures/Documents/` holds HTML documents, parsed by `DocumentParser`, and `<name>.styled`, their dump; each element's `title` says what the specification expects, and `cascade.html` ports the examples of CSS Cascading and Inheritance 5, sections 6 and 7 (with `cascade.user.css` as a user stylesheet). `STYLE_RECORD_FIXTURES=1 script/test` records the `.parsed` or `.styled` file of a new fixture; check it against the specifications before committing it.
+
+**web-platform-tests' CSS3 Selectors suite is run under a ratchet.** `script/bootstrap` fetches `css/selectors` and `css/css-cascade` at the commit the other packages use. `CSS3SelectorsTests` reads every `css/selectors/old-tests/css3-modsel-*.xml` with Foundation's `XMLParser` into an XML `DOMTree`, styles it with the user-agent stylesheet and its `style` elements, and then:
+
+- for a page with a script, runs it with `TestScriptEvaluator`, a reader of the few JavaScript forms these scripts use (`test(function() {...})`, counted `for` loops, `const`, `getElementById`, `getComputedStyle(...).backgroundColor` and other color properties, `assert_equals`, and `common.js`'s `assert_background_color`, `assert_not_background_color`, `assert_color`);
+- for a reftest whose reference is a row of lime and unstyled paragraphs (`reference/lime-bg-paras-*.xht`, `reference/three-p-lime-background-except-middle.xht`), checks that the page's text-holding elements have those backgrounds in that order (`ReferenceBackgrounds`);
+- leaves the other reftests, which need rendering, out.
+
+The expected failures are listed per upstream file in `Tests/ExpectedFailures/wpt/css/selectors/old-tests/<file>.txt`, by case name. A case that fails without being listed fails the test, and so does a listed case that passes; `STYLE_TIGHTEN_RATCHET=1 script/test` drops cases that now pass. `STYLE_WPT_VERBOSE=1` prints why each case fails. The remaining failures are `::first-line` and `::first-letter`, interaction (`:hover`, `:focus`, `:target` through `test_driver`), DOM mutation, and the CSSOM.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The CSS3 Selectors suite runs from the pinned checkout, scripts and all
+
+The suite's files observe matching through computed colors, so they are the best end-to-end check of matching and cascade together. Their scripts use a handful of JavaScript forms, so a small reader of exactly those forms runs them as they are (the same trade `Selectors` made for its attribute-case files): the suite tracks upstream and gets a real ratchet. Rejected: porting each file's expectations by hand into fixtures, which goes stale, and waiting for a JavaScript engine. Reftests whose reference is a lime/unstyled row of paragraphs are checked from computed backgrounds, a style-level reading of "renders like the reference"; the other reftests wait for rendering.
+
+### `:checked` comes from the content attributes too
+
+`DOMSelectorTree` matches `:checked` for an HTML checkbox or radio `input` with `checked`, and an `option` with `selected`: their checkedness and selectedness before any user interaction. The suite's `:checked` file needs it; the embedder overrides with `states` once there is form state.
+
+### The cascade sorts each element's declarations once and rolls back with exclusions
+
+For an element, every matched declaration gets a `CascadePriority` (origin and importance, then element-attached styles and layer in one number, then specificity, then order) and they are sorted once, highest first. The first declaration of each property wins, unless it is `revert`, `revert-layer`, or `revert-rule`, which instead exclude what they roll back from the rest of the list for that property: the whole origin; the origin's declarations from the layer's normal level up ("as if no rules were specified in the current cascade layer— or between its normal and important levels"); the `style` attribute alone; or the rule. `revert` in the user-agent origin is `unset`. Rejected: a pass per origin and layer, which repeats the sort for the rare keyword.
+
+### Flow-relative properties cascade after a first pass for `writing-mode` and `direction`
+
+Only when an element has a flow-relative declaration: the cascade runs once for `writing-mode`, `direction`, and custom properties, computes them, then maps each flow-relative declaration to its physical property and runs again, so `margin-inline-start` and `margin-left` cascade together by priority.
+
+### `var()` is substituted at computed-value time, then the declaration is parsed again
+
+A declaration containing `var()` keeps its component values (`DeclaredValue.unparsed`, with the shorthand it came from and which longhand it is). Custom properties inherit as component values, are resolved with cycle detection (a cycle makes its members invalid, which is the guaranteed-invalid initial value), and a `var()` without a value falls back or makes the declaration invalid at computed-value time, which is `unset`. Substitution works on component values, not on re-tokenized text: `var(--a)px` stays two values where a browser would re-tokenize into one dimension.
+
+### Computed styles share storage by writing only changes, and siblings share whole styles
+
+`ComputedStyle(inheritingFrom:)` shares the parent's inherited groups and the initial non-inherited ones; every write goes through `update(_:to:)`, which writes only a different value, so a group is copied only when it really changes. On top, a cache keyed by the parent's computed values, the matched rules with their specificities, and the container's display gives elements without a `style` attribute the very same `ComputedElement` as an earlier element with the same inputs, so siblings that match the same rules share all their groups. Rejected: interning finished styles by hash, which costs a full hash per element and saves no computation.
+
+### Origins are user agent, user, and author; there is no presentational hint origin
+
+The HTML rules the standard gives "as presentational hints" (`pre[wrap]`, `center`, `div[align]`, `br[clear]`) are in the user-agent stylesheet. Their precedence differs slightly from a separate author-level hint origin (an author rule of any specificity beats them either way). Attribute mappings that need parsing rules (`bgcolor`, `width`, `<font size>`) are not implemented.
+
+### The user-agent stylesheet is HTML's, with `h1` to `h6` for `:heading`
+
+Written from section 15 of the HTML Standard, only with properties Style parses. The standard now writes the heading rules with `:heading(n)`, which `Selectors` does not support; `h1` to `h6` match the same elements when no `headingoffset` is used.
+
+### Host state comes from `DOMSelectorTree.states`, plus links
+
+`:link` and `:any-link` match HTML `a` and `area` with `href` (nothing is visited), `:defined` matches everything but autonomous custom elements, and every other state (hover, focus, checked, enabled) is whatever the embedder passes. `dir=auto` is treated as no `dir`.
+
+### Font metrics are fallbacks
+
+There is no font in the style stage, so `ex`, `ch`, `ic`, `cap`, and `line-height: normal` (for `lh`) use the fallbacks in `FontMetrics`, mostly the ones CSS Values 4, section 6.1.1, gives. `cap` uses 0.7em, since its fallback is the font's ascent, itself unknown. When the text system can answer for the first available font, pass real metrics.
+
+### `larger` and `smaller` are a ratio of 1.2
+
+CSS Fonts 4, section 2.5, allows "a simple ratio ... around 1.2–1.5" instead of stepping through the keyword table.
 
 ### Stylesheets are flattened when read; `@media` and layer order wait for the document
 

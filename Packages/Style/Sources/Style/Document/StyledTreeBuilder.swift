@@ -1,0 +1,137 @@
+import DOM
+import Selectors
+import StyleOutput
+
+/// Walks a document in tree order and builds its styled tree: every
+/// element with its computed style, every text node, and `::before` and
+/// `::after` where their `content` makes them (CSS Pseudo-Elements 4,
+/// section 4).
+///
+/// The walk is a loop with an explicit stack, not recursion, because
+/// documents can nest deeper than the call stack (the DOM package's
+/// "Cloning walks with a loop" decision).
+struct StyledTreeBuilder {
+  let resolver: StyleResolver
+  let matcher: SelectorMatcher<DOMSelectorTree>
+  var tree = StyledTree()
+  var nodes: [NodeID] = []
+  /// Each DOM node's number in `nodes`.
+  var numbers: [NodeID: UInt64] = [:]
+  var styledNodes: [NodeID: StyledNodeID] = [:]
+  /// The depth of nested quotes, for `open-quote` and `close-quote`.
+  var quoteDepth = 0
+  /// Computed styles by everything that decides them, for elements without
+  /// a `style` attribute: siblings matching the same rules under the same
+  /// parent share one computation, and so one set of groups.
+  var cache: [CacheKey: ComputedElement] = [:]
+  private(set) var root: (fontSize: Double, lineHeight: Double)?
+
+  struct CacheKey: Hashable {
+    var parent: ComputedElement
+    var containerDisplay: Display?
+    var matches: RuleSet.Matches
+    var pseudoElement: StyleOutput.PseudoElement?
+  }
+
+  init(resolver: StyleResolver, matcher: SelectorMatcher<DOMSelectorTree>) {
+    self.resolver = resolver
+    self.matcher = matcher
+  }
+
+  private var dom: DOMTree { matcher.tree.tree }
+
+  /// What is left to do, innermost last.
+  private enum Step {
+    /// Style a node and push its children.
+    case visit(
+      node: NodeID, parent: StyledNodeID, parentStyle: ComputedElement, container: Display?)
+    /// After an element's children: add its `::after`.
+    case finish(
+      element: NodeID, styledNode: StyledNodeID, style: ComputedElement, container: Display?)
+  }
+
+  mutating func build(document: NodeID) -> StyledDocument {
+    guard
+      let rootElement = dom.children(of: document).first(where: { dom.kind(of: $0) == .element })
+    else {
+      return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
+    }
+    let rootStyle = computeElement(rootElement, parent: .initial, container: nil, isRoot: true)
+    root = (rootStyle.style.fontSize, StyleComputer.lineHeightPixels(rootStyle.style))
+    let rootNode = tree.setRoot(style: rootStyle.style, origin: origin(of: rootElement))
+    styledNodes[rootElement] = rootNode
+    var steps: [Step] = []
+    enter(rootElement, styledNode: rootNode, style: rootStyle, container: nil, steps: &steps)
+    while let step = steps.popLast() {
+      switch step {
+      case .visit(let node, let parent, let parentStyle, let container):
+        visit(node, parent: parent, parentStyle: parentStyle, container: container, steps: &steps)
+      case .finish(let element, let styledNode, let style, let container):
+        appendPseudoElement(
+          .after, of: element, to: styledNode, style: style, container: container)
+      }
+    }
+    return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
+  }
+
+  private mutating func visit(
+    _ node: NodeID,
+    parent: StyledNodeID,
+    parentStyle: ComputedElement,
+    container: Display?,
+    steps: inout [Step]
+  ) {
+    switch dom.kind(of: node) {
+    case .element:
+      let style = computeElement(node, parent: parentStyle, container: container, isRoot: false)
+      let styledNode = tree.appendElement(style: style.style, origin: origin(of: node), to: parent)
+      styledNodes[node] = styledNode
+      enter(node, styledNode: styledNode, style: style, container: container, steps: &steps)
+    case .cdataSection, .text:
+      let styledNode = tree.appendText(
+        dom.data(of: node) ?? "", origin: origin(of: node), to: parent)
+      styledNodes[node] = styledNode
+    default:
+      break
+    }
+  }
+
+  /// Adds an element's `::before`, then schedules its children and its
+  /// `::after`.
+  ///
+  /// The container its children (and pseudo-elements) see is the element,
+  /// unless it is `display: contents`, which makes no box: then it is the
+  /// element's own container.
+  private mutating func enter(
+    _ element: NodeID,
+    styledNode: StyledNodeID,
+    style: ComputedElement,
+    container: Display?,
+    steps: inout [Step]
+  ) {
+    let childContainer = style.style.display == .contents ? container : style.style.display
+    appendPseudoElement(
+      .before, of: element, to: styledNode, style: style, container: childContainer)
+    steps.append(
+      .finish(element: element, styledNode: styledNode, style: style, container: childContainer))
+    for child in dom.children(of: element).reversed() {
+      steps.append(
+        .visit(node: child, parent: styledNode, parentStyle: style, container: childContainer))
+    }
+  }
+
+  /// A new number for a DOM node, recorded so the styled tree can be mapped
+  /// back to the DOM.
+  mutating func origin(
+    of node: NodeID,
+    pseudoElement: StyleOutput.PseudoElement? = nil
+  ) -> StyledNodeOrigin {
+    if let number = numbers[node] {
+      return StyledNodeOrigin(node: number, pseudoElement: pseudoElement)
+    }
+    let number = UInt64(nodes.count)
+    nodes.append(node)
+    numbers[node] = number
+    return StyledNodeOrigin(node: number, pseudoElement: pseudoElement)
+  }
+}

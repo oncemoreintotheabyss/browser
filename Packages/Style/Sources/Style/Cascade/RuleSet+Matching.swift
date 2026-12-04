@@ -1,0 +1,107 @@
+import DOM
+import Selectors
+
+extension RuleSet {
+  /// The selectors that match an element, or one of its pseudo-elements.
+  struct Matches: Hashable {
+    /// For each matching selector, its rule and specificity: everything
+    /// about the match the cascade reads.
+    var entries: [MatchedRule]
+  }
+
+  struct MatchedRule: Hashable {
+    var rule: Int
+    var specificity: SelectorSpecificity
+  }
+
+  /// The rules whose selectors match `element`, or its `pseudoElement`,
+  /// looking only in the buckets the element can be in.
+  func matches(
+    _ element: NodeID,
+    pseudoElement: PseudoElement?,
+    matcher: SelectorMatcher<DOMSelectorTree>
+  ) -> Matches {
+    let tree = matcher.tree.tree
+    var entries: [MatchedRule] = []
+    func consider(_ bucket: [Entry]?) {
+      for entry in bucket ?? [] where entry.pseudoElement == pseudoElement {
+        let isMatch =
+          pseudoElement == nil
+          ? matcher.matches(entry.selector, element)
+          : matcher.matchesOriginatingElement(entry.selector, element)
+        if isMatch {
+          entries.append(MatchedRule(rule: entry.rule, specificity: entry.specificity))
+        }
+      }
+    }
+    if let id = tree.id(of: element) {
+      consider(byID[id.lowercased()])
+    }
+    if let classes = tree.attribute(localName: "class", namespace: nil, of: element) {
+      var seen = Set<String>()
+      for name in Self.classNames(classes) where seen.insert(name).inserted {
+        consider(byClass[name])
+      }
+    }
+    if let name = tree.localName(of: element) {
+      consider(byLocalName[name.lowercased()])
+    }
+    consider(universal)
+    return Matches(entries: entries)
+  }
+
+  /// The class names of a `class` attribute in ASCII lowercase: the
+  /// attribute split on ASCII white space (DOM, section 4.9, "classes").
+  static func classNames(_ value: String) -> [String] {
+    value.split { $0 == " " || $0 == "\t" || $0 == "\n" || $0 == "\r" || $0 == "\u{0C}" }
+      .map { $0.lowercased() }
+  }
+
+  /// Every declaration of the matched rules, with its cascade priority.
+  func declarations(of matches: Matches) -> [MatchedDeclaration] {
+    var result: [MatchedDeclaration] = []
+    for match in matches.entries {
+      let rule = rules[match.rule]
+      for (position, declaration) in rule.declarations.enumerated() {
+        let priority = CascadePriority(
+          level: CascadePriority.level(origin: rule.origin, isImportant: declaration.isImportant),
+          layer: CascadePriority.layer(
+            rank: rule.layer, count: rule.layerCount, isImportant: declaration.isImportant),
+          specificity: match.specificity,
+          order: rule.order
+        )
+        result.append(
+          MatchedDeclaration(
+            priority: priority,
+            position: position,
+            declaration: declaration.declaration,
+            origin: rule.origin,
+            layerRank: rule.layer,
+            rule: match.rule
+          ))
+      }
+    }
+    return result
+  }
+
+  /// The declarations of a `style` attribute, which are author-origin,
+  /// element-attached, and after every stylesheet (section 6.1).
+  func styleAttributeDeclarations(_ declarations: [CascadeDeclaration]) -> [MatchedDeclaration] {
+    let count = authorLayerCount
+    return declarations.enumerated().map { position, declaration in
+      MatchedDeclaration(
+        priority: CascadePriority(
+          level: CascadePriority.level(origin: .author, isImportant: declaration.isImportant),
+          layer: CascadePriority.styleAttributeLayer(count: count),
+          specificity: .zero,
+          order: rules.count
+        ),
+        position: position,
+        declaration: declaration.declaration,
+        origin: .author,
+        layerRank: count + 1,
+        rule: -1
+      )
+    }
+  }
+}

@@ -1,0 +1,92 @@
+import StyleOutput
+
+/// Copies one property's computed value from one style to another, for
+/// `inherit` (from the parent) and `initial` (from the initial style).
+///
+/// A value is only written when it differs, so a style that ends up equal
+/// to its parent in a group keeps sharing the parent's storage for it.
+enum PropertyCopier {
+  static func copy(
+    _ property: StyleProperty, from source: ComputedStyle, to target: inout ComputedStyle
+  ) {
+    table[property]?(source, &target)
+  }
+
+  private typealias Copy = @Sendable (ComputedStyle, inout ComputedStyle) -> Void
+
+  private static func copier<Value: Equatable>(
+    _ keyPath: WritableKeyPath<ComputedStyle, Value> & Sendable
+  ) -> Copy {
+    { source, target in target.update(keyPath, to: source[keyPath: keyPath]) }
+  }
+
+  /// One entry per property, in alphabetical order.
+  private static let table: [StyleProperty: Copy] = [
+    .backgroundColor: copier(\.backgroundColor),
+    .borderBottomColor: copier(\.borderBottomColor),
+    .borderBottomStyle: copier(\.borderBottomStyle),
+    .borderBottomWidth: copier(\.borderBottomWidth),
+    .borderLeftColor: copier(\.borderLeftColor),
+    .borderLeftStyle: copier(\.borderLeftStyle),
+    .borderLeftWidth: copier(\.borderLeftWidth),
+    .borderRightColor: copier(\.borderRightColor),
+    .borderRightStyle: copier(\.borderRightStyle),
+    .borderRightWidth: copier(\.borderRightWidth),
+    .borderTopColor: copier(\.borderTopColor),
+    .borderTopStyle: copier(\.borderTopStyle),
+    .borderTopWidth: copier(\.borderTopWidth),
+    .bottom: copier(\.bottom),
+    .boxSizing: copier(\.boxSizing),
+    .clear: copier(\.clear),
+    .color: copier(\.color),
+    .direction: copier(\.direction),
+    .display: copier(\.display),
+    .float: copier(\.float),
+    .fontFamily: copier(\.fontFamily),
+    .fontSize: copier(\.fontSize),
+    .fontStretch: copier(\.fontStretch),
+    .fontStyle: copier(\.fontStyle),
+    .fontWeight: copier(\.fontWeight),
+    .height: copier(\.height),
+    .left: copier(\.left),
+    .lineHeight: copier(\.lineHeight),
+    .marginBottom: copier(\.marginBottom),
+    .marginLeft: copier(\.marginLeft),
+    .marginRight: copier(\.marginRight),
+    .marginTop: copier(\.marginTop),
+    .maxHeight: copier(\.maxHeight),
+    .maxWidth: copier(\.maxWidth),
+    .minHeight: copier(\.minHeight),
+    .minWidth: copier(\.minWidth),
+    .opacity: copier(\.opacity),
+    .overflowWrap: copier(\.overflowWrap),
+    .overflowX: copier(\.overflowX),
+    .overflowY: copier(\.overflowY),
+    .paddingBottom: copier(\.paddingBottom),
+    .paddingLeft: copier(\.paddingLeft),
+    .paddingRight: copier(\.paddingRight),
+    .paddingTop: copier(\.paddingTop),
+    .position: copier(\.position),
+    .right: copier(\.right),
+    .textAlign: copier(\.textAlign),
+    .textWrapMode: copier(\.textWrapMode),
+    .top: copier(\.top),
+    .verticalAlign: copier(\.verticalAlign),
+    .visibility: copier(\.visibility),
+    .whiteSpaceCollapse: copier(\.whiteSpaceCollapse),
+    .width: copier(\.width),
+    .wordBreak: copier(\.wordBreak),
+    .writingMode: copier(\.writingMode),
+    .zIndex: copier(\.zIndex),
+  ]
+}
+
+extension ComputedStyle {
+  /// Sets a property only when the value differs, so that groups stay
+  /// shared with other styles when nothing changes.
+  mutating func update<Value: Equatable>(_ keyPath: WritableKeyPath<Self, Value>, to value: Value) {
+    if self[keyPath: keyPath] != value {
+      self[keyPath: keyPath] = value
+    }
+  }
+}

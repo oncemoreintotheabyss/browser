@@ -1,0 +1,4 @@
+/* CSS Cascading and Inheritance 5, section 6.3, the user's half. */
+#user-example { text-indent: 1em !important; }
+#user-example { font-style: italic !important; }
+#user-example { font-size: 18pt; }

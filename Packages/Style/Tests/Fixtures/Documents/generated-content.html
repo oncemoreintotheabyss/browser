@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- ::before and ::after: what each makes is in its element's title. -->
+<style>
+.note::before { content: "Note: "; font-weight: bold; }
+.note::after { content: " (" attr(data-source) ")"; color: gray; }
+.none::before { content: none; }
+.normal::before { content: normal; }
+.hidden::before { content: "x"; display: none; }
+.empty::after { content: ""; display: block; height: 1px; }
+.inherits { color: green; font-size: 20px; }
+.inherits::before { content: "*"; font-size: 50%; }
+.only-color::before { color: red; }
+</style>
+</head>
+<body>
+<p class="note" data-source="spec" title="before 'Note: ' bold, after ' (spec)' gray">text</p>
+<p class="none" title="no before">none</p>
+<p class="normal" title="no before">normal</p>
+<p class="hidden" title="no before (display none)">hidden</p>
+<p class="empty" title="an empty block after, with no text">empty</p>
+<p class="inherits" title="before '*' green, 10px">inherits</p>
+<p class="only-color" title="no before (content is normal)">only color</p>
+<p><q>outer <q>inner</q> outer</q> <q>again</q></p>
+</body>
+</html>

@@ -1,0 +1,84 @@
+import DOM
+import Selectors
+import StyleOutput
+
+/// Styles documents: the rules of a set of stylesheets, matched and
+/// cascaded for each element of a `DOMTree`, and computed into a
+/// `StyledTree`.
+///
+/// Create one per set of stylesheets and viewport; style any number of
+/// documents with it.
+public struct StyleResolver: Sendable {
+  public let ruleSet: RuleSet
+  public let environment: MediaEnvironment
+
+  public init(stylesheets: [Stylesheet], environment: MediaEnvironment) {
+    ruleSet = RuleSet(stylesheets: stylesheets, environment: environment)
+    self.environment = environment
+  }
+
+  /// The styled tree of a document.
+  ///
+  /// - Parameters:
+  ///   - states: What the embedder knows of each element's state (hover,
+  ///     focus, form controls) for the pseudo-classes that depend on it.
+  public func style(
+    _ tree: DOMTree,
+    document: NodeID,
+    states: [NodeID: Set<ElementState>] = [:]
+  ) -> StyledDocument {
+    var builder = StyledTreeBuilder(
+      resolver: self,
+      matcher: SelectorMatcher(tree: DOMSelectorTree(tree: tree, states: states))
+    )
+    return builder.build(document: document)
+  }
+
+  /// Styles an HTML or XML document with the user-agent stylesheet for
+  /// HTML, the given stylesheets (user stylesheets, and linked or imported
+  /// ones a loader fetched), and the document's own `style` elements, in
+  /// that order.
+  public static func styleDocument(
+    _ tree: DOMTree,
+    document: NodeID,
+    environment: MediaEnvironment,
+    stylesheets: [Stylesheet] = []
+  ) -> StyledDocument {
+    let sheets =
+      [Stylesheet.userAgentHTML] + stylesheets
+      + DocumentStylesheets.authorStylesheets(in: tree, document: document)
+    return StyleResolver(stylesheets: sheets, environment: environment)
+      .style(tree, document: document)
+  }
+
+  /// The cascaded and computed values of one element or pseudo-element.
+  func compute(
+    _ matched: [MatchedDeclaration],
+    computer: StyleComputer
+  ) -> ComputedElement {
+    let hasLogical = matched.contains {
+      if case .logical = $0.declaration.property { true } else { false }
+    }
+    var writingMode = computer.parent.style.writingMode
+    var direction = computer.parent.style.direction
+    if hasLogical {
+      // CSS Logical Properties 1, section 4: flow-relative properties map
+      // onto physical ones by the element's own computed writing mode and
+      // direction, so those two are cascaded first.
+      let first = Cascade.cascadedValues(matched) { id in
+        switch id {
+        case .custom, .physical(.direction), .physical(.writingMode): id
+        default: nil
+        }
+      }
+      let computed = computer.compute(first).style
+      writingMode = computed.writingMode
+      direction = computed.direction
+    }
+    let cascaded = Cascade.cascadedValues(matched) { id in
+      guard case .logical(let logical) = id else { return id }
+      return .physical(logical.physical(writingMode: writingMode, direction: direction))
+    }
+    return computer.compute(cascaded)
+  }
+}

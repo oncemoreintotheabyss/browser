@@ -9,3 +9,9 @@
 # It appears at Suites/html5lib-tests in this package.
 set -e
 cd "$(dirname "$0")/.."
+
+# web-platform-tests: the CSS3 Selectors suite in css/selectors/old-tests is
+# run through the cascade (see AGENT.md, "Conformance"); css/css-cascade is
+# read to port cases from by hand. The same commit as the other packages, so
+# the shared cache holds one copy.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/selectors css/css-cascade

@@ -1,0 +1,1 @@
+::first-letter on ::before content should be lime

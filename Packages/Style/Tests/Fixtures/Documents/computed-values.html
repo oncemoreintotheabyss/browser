@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html style="font-size: 20px">
+<head>
+<!-- Computed values: each element's expected result is in its title. -->
+<style>
+#fonts { font-size: 10px; line-height: 2; }
+#fonts > .em { font-size: 2em; padding-left: 1em; line-height: 150%; }
+#fonts > .rem { font-size: 1.5rem; margin-left: 1rem; }
+#fonts > .percent { font-size: 50%; line-height: 1lh; }
+#fonts > .keyword { font-size: x-large; }
+#fonts > .larger { font-size: larger; }
+#fonts > .units { width: 1in; height: 2ex; min-width: 3ch; margin-left: 10vw; margin-right: 10vh; padding-top: 1cm; padding-right: 12pt; }
+#fonts > .lighter { font-weight: lighter; }
+
+#borders { border-style: solid none; border-width: 0.5px 2px 7.8px 3px; border-color: currentcolor; color: red; }
+#colors { color: hsl(120 100% 25%); border: 1px solid currentcolor; background-color: rgb(0 0 255 / 50%); }
+#colors > .current { color: currentcolor; }
+
+#floated { float: left; display: inline; }
+#absolute { position: absolute; float: right; display: inline-table; }
+#flex { display: flex; }
+#flex > span { display: inline; }
+#flex > .contents { display: contents; }
+#flex > .contents > span { display: inline-block; }
+
+#logical { direction: rtl; margin-inline-start: 1px; margin-inline-end: 2px; padding-block: 3px 4px; inline-size: 100px; }
+#vertical { writing-mode: vertical-rl; margin-inline-start: 5px; block-size: 50px; }
+#physical-after-logical { margin-inline-start: 1px; margin-left: 9px; }
+#logical-after-physical { margin-left: 9px; margin-inline-start: 1px; }
+
+#overflow { overflow-x: visible; overflow-y: hidden; }
+#opacity { opacity: 1.5; z-index: -1; vertical-align: 50%; line-height: 20px; }
+#text-align { text-align: end; direction: rtl; }
+#text-align > p { text-align: match-parent; }
+#calc { width: calc(100% - 2em); margin-left: calc(10px + 5px); padding-left: calc(10px - 20px); }
+</style>
+</head>
+<body>
+<div id="fonts" title="font-size 10px, line-height 2">
+  <p class="em" title="font-size 20px, padding-left 20px, line-height 30px">em</p>
+  <p class="rem" title="font-size 30px, margin-left 20px">rem</p>
+  <p class="percent" title="font-size 5px, line-height 20px (parent's line height)">percent</p>
+  <p class="keyword" title="font-size 24px">keyword</p>
+  <p class="larger" title="font-size 12px">larger</p>
+  <p class="units" title="width 96px, height 10px, min-width 15px, margin-left 80px, margin-right 60px, padding-top 37.7953px, padding-right 16px">units</p>
+  <p class="lighter" title="font-weight 100">lighter</p>
+</div>
+<div id="borders" title="top 1px, right 0 (none), bottom 7px, left 0 (none), colors currentcolor">borders</div>
+<div id="colors" title="color rgb(0, 128, 0), border color currentcolor, background rgba(0, 0, 255, 0.5)">
+  <span class="current" title="color rgb(0, 128, 0)">current</span>
+</div>
+<span id="floated" title="display block">floated</span>
+<span id="absolute" title="display table, float none">absolute</span>
+<div id="flex" title="display flex">
+  <span title="display block">flex item</span>
+  <div class="contents" title="display contents">
+    <span title="display block (its box is a flex item)">flex item through contents</span>
+  </div>
+</div>
+<div id="logical" title="rtl: margin-right 1px, margin-left 2px, padding-top 3px, padding-bottom 4px, width 100px">logical</div>
+<div id="vertical" title="vertical-rl: margin-top 5px, width 50px">vertical</div>
+<div id="physical-after-logical" title="margin-left 9px">physical after logical</div>
+<div id="logical-after-physical" title="margin-left 1px">logical after physical</div>
+<div id="overflow" title="overflow-x auto, overflow-y hidden">overflow</div>
+<div id="opacity" title="opacity 1, z-index -1, vertical-align 10px">opacity</div>
+<div id="text-align" title="text-align end">
+  <p title="text-align left (end against rtl)">match-parent</p>
+</div>
+<div id="calc" title="width calc(100% - 32px), margin-left 15px, padding-left 0">calc</div>
+</body>
+</html>

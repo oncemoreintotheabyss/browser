@@ -47,10 +47,13 @@ public struct UnparsedValue: Sendable, Hashable {
   /// The property as declared: a longhand, or the shorthand this longhand
   /// came from.
   public var declaredName: String
+  /// Which of the declared property's longhands this is.
+  public var longhand: PropertyID
   public var values: [CSSComponentValue]
 
-  public init(declaredName: String, values: [CSSComponentValue]) {
+  public init(declaredName: String, longhand: PropertyID, values: [CSSComponentValue]) {
     self.declaredName = declaredName
+    self.longhand = longhand
     self.values = values
   }
 }

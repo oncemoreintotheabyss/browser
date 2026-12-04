@@ -59,7 +59,7 @@ extension JSParser {
       try reinterpretAsAssignmentTarget(left)
     } else {
       try failIfCoverPending()
-      try checkSimpleAssignmentTarget(left)
+      try checkSimpleAssignmentTarget(left, allowsCalls: !assignmentOperator.isLogical)
     }
     cover = outerCover
     try advance()

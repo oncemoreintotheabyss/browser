@@ -1,2 +1,0 @@
-arrow-body-arguments-label.js sloppy
-arrow-body-arguments-label.js strict

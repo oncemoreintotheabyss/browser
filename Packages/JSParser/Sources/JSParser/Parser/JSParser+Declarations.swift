@@ -57,8 +57,10 @@ extension JSParser {
 
   /// The same in the head of a `for` statement, where `using of` is not a declaration.
   var usingDeclarationKindInForHead: JSVariableKind? {
-    if isKeyword(.using), isKeywordNext(.of) { return nil }
-    return usingDeclarationKind
+    guard isKeyword(.using), let (next, afterNext) = peekTwoTokens(),
+      case .identifierName(let name) = next.kind, name.keyword == .of, !name.containsEscape
+    else { return usingDeclarationKind }
+    return afterNext.kind == .punctuator(.assign) ? usingDeclarationKind : nil
   }
 
   private static func continuesUsingDeclaration(_ token: JSToken) -> Bool {
@@ -72,6 +74,9 @@ extension JSParser {
   mutating func parseUsingDeclaration(kind: JSVariableKind) throws(JSSyntaxError) -> JSNodeID {
     if !isModule, scopes.count == 1 {
       throw syntaxError("A using declaration is not allowed at the top of a script")
+    }
+    if scopes.count == switchCaseScopeDepth {
+      throw syntaxError("A using declaration is not allowed directly in a switch case")
     }
     return try parseVariableStatement(kind: kind)
   }

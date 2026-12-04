@@ -13,7 +13,7 @@ extension JSParser {
       }
       try reinterpretAsPattern(nodeID, isBinding: false)
     default:
-      try checkSimpleAssignmentTarget(nodeID)
+      try checkSimpleAssignmentTarget(nodeID, allowsCalls: true)
     }
   }
 
@@ -32,15 +32,22 @@ extension JSParser {
     }
   }
 
+  /// - Parameter allowsCalls: whether a call is accepted in sloppy mode, to fail when it runs. The
+  ///   specification lets web browsers do so ("web-compat" AssignmentTargetType) for `=`, the
+  ///   arithmetic assignment operators, `++`, `--`, and the head of `for-in` and `for-of`.
   /// - Throws: unless `nodeID` is a simple assignment target: a name or a property access.
-  func checkSimpleAssignmentTarget(_ nodeID: JSNodeID) throws(JSSyntaxError) {
+  func checkSimpleAssignmentTarget(
+    _ nodeID: JSNodeID, allowsCalls: Bool = false
+  ) throws(JSSyntaxError) {
     switch kind(of: nodeID) {
     case .identifier(let name):
       try checkBindingName(name, at: start(of: nodeID))
     case .memberExpression:
       break
+    case .callExpression where allowsCalls && !isStrict:
+      break
     case .parenthesizedExpression(let expression):
-      try checkSimpleAssignmentTarget(expression)
+      try checkSimpleAssignmentTarget(expression, allowsCalls: allowsCalls)
     default:
       throw syntaxError("Invalid assignment target", at: start(of: nodeID))
     }

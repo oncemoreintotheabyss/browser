@@ -1,4 +1,0 @@
-static-init-arguments-label.js sloppy
-static-init-arguments-label.js strict
-static-init-await-binding-valid.js sloppy
-static-init-await-binding-valid.js strict

@@ -54,7 +54,7 @@ extension JSParser {
     if let updateOperator {
       try advance()
       let argument = try parseUnary()
-      try checkSimpleAssignmentTarget(argument)
+      try checkSimpleAssignmentTarget(argument, allowsCalls: true)
       let kind = JSNodeKind.updateExpression(
         operator: updateOperator, argument: argument, isPrefix: true)
       return makeNode(kind, from: start)
@@ -63,7 +63,7 @@ extension JSParser {
     guard let updateOperator, !token.isPrecededByLineTerminator, !isArrowFunction(expression)
     else { return expression }
     try consumeCoverOperand()
-    try checkSimpleAssignmentTarget(expression)
+    try checkSimpleAssignmentTarget(expression, allowsCalls: true)
     try advance()
     let kind = JSNodeKind.updateExpression(
       operator: updateOperator, argument: expression, isPrefix: false)

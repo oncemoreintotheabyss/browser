@@ -50,6 +50,7 @@ A lexer cannot run test262 the way an engine does, so the suite is used in two w
 Each has a ratchet in `Tests/ExpectedFailures/<Tokenize or Reject>/`, one list per upstream directory, one file name per line.
 A failure that is not listed fails the run, and so does a listed test that no longer fails, so the lists only shrink.
 After a fix, `JSLEXER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists; read the diff before committing it.
+Both write their counts to `.build/conformance/` as `test262 tokenize` and `test262 reject`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
 What is on the lists today:
 

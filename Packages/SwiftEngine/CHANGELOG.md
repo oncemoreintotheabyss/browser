@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Kept the scroll view across documents and made it fill its space: a new document no longer opened at the last document's scroll offset, and the viewport no longer took the width of the last rendering.
+- Fetched `http` and `https` through `FetchTransport` (Fetch over Network.framework), so plain `http` pages load, and sorted Fetch's network errors into the navigation failure reasons.
+
 - Added keyboard scrolling: the arrows, page up and down, space and shift-space, home and end, and command-up and command-down, while the page has the focus.
 - Restored the scroll position on back, forward, and reload, and navigated to fragments of the shown document by scrolling to their target without fetching; a new document with a fragment scrolls to it once laid out.
 - Logged how long fetching, parsing, and rendering take, and ignored empty viewports.

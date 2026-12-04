@@ -35,9 +35,16 @@ struct PageContentView: View {
             }
           }
           .linkPointer(isOverLink: page.hoveredLink != nil)
+          // A new document gets a new canvas, so the lazy stack keeps no
+          // heights from the last one. The scroll view itself is kept:
+          // tearing it down wrote its old offset back into `position`
+          // after the new document's scroll request.
+          .id(page.renderer.documentCount)
       }
     }
-    .id(page.renderer.documentCount)
+    // The viewport is the space the page is given, never the size of what
+    // it shows.
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
     .focusable()
     .focusEffectDisabled()
     .focused($isFocused)

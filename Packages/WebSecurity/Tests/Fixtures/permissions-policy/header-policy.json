@@ -1,0 +1,91 @@
+{
+  "about": "Cases ported by hand from web-platform-tests at 81d7e265a21b36ca4e752e6359d2024d8fffba78, permissions-policy/permissions-policy-header-policy-*.https.sub.html. A top-level document at https://web-platform.test:8443 is delivered with the file's Permissions-Policy header and embeds an <iframe> at the case's origin (same: https://web-platform.test:8443, cross: https://www.web-platform.test:8443, cross1: https://www1.web-platform.test:8443), with the case's allow attribute or none; the case says whether fullscreen is enabled in the frame's document for its own origin.",
+  "groups": [
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-allowed-for-all.https.sub.html",
+      "header": "fullscreen=*",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": true },
+        { "frame": "cross", "allow": null, "enabled": false },
+        { "frame": "same", "allow": "fullscreen 'self';", "enabled": true },
+        { "frame": "cross", "allow": "fullscreen 'self';", "enabled": false },
+        { "frame": "same", "allow": "fullscreen 'src';", "enabled": true },
+        { "frame": "cross", "allow": "fullscreen 'src';", "enabled": true }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-allowed-for-malformed-wildcard.https.sub.html",
+      "header": "fullscreen=(\"*://web-platform.test:8443\" \"https://*.*.web-platform.test:8443\" \"https://example.*.web-platform.test:8443\" \"https://*.example.com\" self)",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": true },
+        { "frame": "same", "allow": "fullscreen https://web-platform.test:8443", "enabled": true },
+        { "frame": "cross", "allow": null, "enabled": false },
+        { "frame": "cross", "allow": "fullscreen https://www.web-platform.test:8443", "enabled": false },
+        { "frame": "cross1", "allow": null, "enabled": false },
+        { "frame": "cross1", "allow": "fullscreen https://www1.web-platform.test:8443", "enabled": false }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-allowed-for-self.https.sub.html",
+      "header": "fullscreen=self",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": true },
+        { "frame": "cross", "allow": null, "enabled": false },
+        { "frame": "same", "allow": "fullscreen 'src';", "enabled": true },
+        { "frame": "cross", "allow": "fullscreen 'src';", "enabled": false }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-allowed-for-some.https.sub.html",
+      "header": "fullscreen=(self \"https://www.web-platform.test:8443\" \"https://www.example.com\")",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": true },
+        { "frame": "cross", "allow": null, "enabled": false },
+        { "frame": "cross1", "allow": null, "enabled": false },
+        { "frame": "same", "allow": "fullscreen 'none';", "enabled": false },
+        { "frame": "cross", "allow": "fullscreen 'none';", "enabled": false },
+        { "frame": "cross1", "allow": "fullscreen 'none';", "enabled": false },
+        { "frame": "same", "allow": "fullscreen 'src';", "enabled": true },
+        { "frame": "cross", "allow": "fullscreen 'src';", "enabled": true },
+        { "frame": "cross1", "allow": "fullscreen 'src';", "enabled": false }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-allowed-for-wildcard.https.sub.html",
+      "header": "fullscreen=(self \"https://*.web-platform.test:8443\")",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": true },
+        { "frame": "same", "allow": "fullscreen https://web-platform.test:8443", "enabled": true },
+        { "frame": "cross", "allow": null, "enabled": false },
+        { "frame": "cross", "allow": "fullscreen https://www.web-platform.test:8443", "enabled": true },
+        { "frame": "cross1", "allow": null, "enabled": false },
+        { "frame": "cross1", "allow": "fullscreen https://www1.web-platform.test:8443", "enabled": true },
+        { "frame": "cross", "allow": "fullscreen https://*.web-platform.test:8443", "enabled": false },
+        { "frame": "cross1", "allow": "fullscreen https://*.web-platform.test:8443", "enabled": false }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-declined.https.sub.html",
+      "header": "fullscreen=(\"https://www.web-platform.test:8443\" \"https://www.example.com\")",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": false },
+        { "frame": "cross", "allow": null, "enabled": false },
+        { "frame": "cross1", "allow": null, "enabled": false },
+        { "frame": "same", "allow": "fullscreen 'none';", "enabled": false },
+        { "frame": "cross", "allow": "fullscreen 'none';", "enabled": false },
+        { "frame": "cross1", "allow": "fullscreen 'none';", "enabled": false },
+        { "frame": "same", "allow": "fullscreen https://www.web-platform.test:8443", "enabled": false },
+        { "frame": "cross", "allow": "fullscreen https://www.web-platform.test:8443", "enabled": false },
+        { "frame": "cross1", "allow": "fullscreen https://www.web-platform.test:8443", "enabled": false }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-header-policy-disallowed-for-all.https.sub.html",
+      "header": "fullscreen=()",
+      "cases": [
+        { "frame": "same", "allow": null, "enabled": false },
+        { "frame": "cross", "allow": null, "enabled": false }
+      ]
+    }
+  ]
+}

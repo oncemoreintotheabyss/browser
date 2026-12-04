@@ -1,0 +1,8 @@
+#!/bin/sh
+# Time matching a few hundred selectors against every element of a large
+# DOMTree, in a release build. Not part of the test run. Pass an element
+# count to change the tree size: script/benchmark 100000
+set -e
+cd "$(dirname "$0")/.."
+
+SELECTORS_BENCHMARK="${1:-20000}" swift test --configuration release --filter MatchingBenchmark

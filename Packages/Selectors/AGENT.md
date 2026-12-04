@@ -61,9 +61,26 @@ The fixtures, all under `Tests/Fixtures/`:
 - `Specificity/`: JSON files of selectors with their specificity. `wpt.json` holds the selectors of wpt's specificity tests, which observe specificity through the cascade; the expected values there were worked out by hand from section 15.
 - `Structure/`: pairs of `<name>.css` and `<name>.parsed`, a selector list and what Swift's `dump` prints for the parsed result. `SELECTORS_RECORD_FIXTURES=1 script/test` records the `.parsed` file of a new fixture; read it before committing it.
 
+## Benchmark
+
+`script/benchmark` runs `MatchingBenchmark` in a release build. It is not part of `script/test`: the suite is enabled only when the environment variable `SELECTORS_BENCHMARK` is set, which the script does. Pass an element count to change the tree size: `script/benchmark 100000`.
+
+It builds a page-shaped `DOMTree` (`BenchmarkPage`: sections, articles, paragraphs, lists, and links, with classes, IDs, and attributes from a fixed pseudo-random sequence) and matches the selectors of `Tests/Fixtures/Benchmark/selectors.json` against every element through `DOMSelectorTree`, twice: trying every selector, and trying only the selectors whose `bucketKey` the element can satisfy. Both must find the same matches. Re-run it before changing anything on the matching path.
+
+Apple M1, Swift 6.4.2, release build, 20,010 elements, 350 selectors, best of 5 runs:
+
+| Way                 | Time (ms) | Pairs tried | ns per pair |
+|---------------------|----------:|------------:|------------:|
+| every selector      |     345.9 |   7,003,500 |        49.4 |
+| bucketed by the key |      70.0 |     488,153 |       143.4 |
+
+Bucketing tries 7% of the pairs and takes a fifth of the time. A pair that survives the bucket costs more because it is more likely to need the walk up the tree that a fast reject would have skipped.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **The benchmark is a test suite enabled by an environment variable, not an executable.** It needs `DOMSelectorTree` and the fixture reader, which live in the test target; an executable target, as `DOM` has, would need its own copy of the conformer or a library product exposing it. The suite is skipped unless `SELECTORS_BENCHMARK` is set, so `script/test` and the merge queue never pay for it.
 
 - **The fast-reject data is the subject's own ID, classes, and local name, and no more.** `ComplexSelector.bucketKey` reads the rightmost compound selector and does not look inside `:is()` or `:where()`. That is what a rule hash needs, and it is always a necessary condition. Rejected for now: ancestor hashes for a bloom filter, which only pay once Style has a filter to test them against and a way to keep it current; they can be computed from the same data when it does.
 

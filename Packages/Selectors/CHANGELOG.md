@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `script/benchmark`, timing matching against a large `DOMTree` with and without bucket keys.
 - Added `SelectorBucketKey` and `ComplexSelector.bucketKey`, the fast-reject data for bucketing rules.
 - Added `parseNestedSelectorList`, `replacingNestingSelector(with:)`, and `containsNestingSelector`, for CSS Nesting.
 - Added a conformance ratchet over web-platform-tests `css/selectors/attribute-selectors/attribute-case/`, run from the pinned checkout.

@@ -17,13 +17,29 @@ Exposed:
 - `DeclarationParser.parse(_:)`: a `CSSDeclaration` to the longhands it sets (`PropertyDeclaration`: a `PropertyID` and a `DeclaredValue`), empty when the declaration is invalid.
 - `PropertyID`, `LogicalProperty`, `LogicalSide`, `SpecifiedValue`, `SpecifiedLength`, `LengthUnit`, `GeneratedContent`, `CSSWideKeyword`, `UnparsedValue`: the specified values, as plain data.
 
+- `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`) for a future loader. `Stylesheet.declarations(ofStyleAttribute:)`.
+- `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
+- `CascadeOrigin`: user agent, user, author.
+
 ## Conformance
 
-Declarations are covered by hand-written fixtures in `Tests/Fixtures/Declarations/`: pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to. `STYLE_RECORD_FIXTURES=1 script/test` records the `.parsed` file of a new fixture; read it before committing it.
+Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtures/Declarations/` holds pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to; `Tests/Fixtures/Stylesheets/` holds stylesheets and what they read to. `STYLE_RECORD_FIXTURES=1 script/test` records the `.parsed` file of a new fixture; read it before committing it.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Stylesheets are flattened when read; `@media` and layer order wait for the document
+
+Nesting, `@supports`, and `@namespace` do not depend on the document, so reading a stylesheet resolves them: a `Stylesheet` is a flat list of style rules with `&` already replaced (`parseNestedSelectorList` then `replacingNestingSelector`, as `Selectors` asks), and a nested declarations rule takes its parent's selectors (CSS Nesting 1, section 5: it "matches the exact same elements and pseudo-elements as its parent style rule, with the same specificity behavior"). `@media` conditions and `@layer` statements are kept in order, because the layer order can depend on which media queries match (CSS Cascading and Inheritance 5, section 6.4.3). Rejected: keeping the rule tree, which every consumer would walk the same way.
+
+### At-rules without a cascade effect here are dropped
+
+`@font-face`, `@keyframes`, `@page`, `@property`, `@counter-style`, `@container`, `@scope`, `@starting-style`, and unknown at-rules are dropped with their contents. `@container` and `@scope` hold style rules, but applying them needs layout and scoping roots; dropping them is what a browser that does not support them does. `@import` is a seam: its URL, layer, and media are kept in `Stylesheet.imports`, and a loader passes each fetched stylesheet in before the importing one. `<link rel=stylesheet>` is the same seam on the document side.
+
+### Media features have fixed answers but the viewport
+
+`MediaEnvironment` carries the viewport size and resolution; every other feature answers for a color screen with a fine pointer that can hover, a light color scheme, no user preferences, and `scripting: none` (there is no script engine in the pipeline yet, so `<noscript>` content is shown, as HTML's UA stylesheet implies).
 
 ### The package is `Style`, and no type in it is named `Style`
 

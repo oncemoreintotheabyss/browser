@@ -1,0 +1,8 @@
+rule svg|circle
+  color: rgba(255, 0, 0, 1)
+rule p
+  color: rgba(0, 0, 255, 1)
+@import base.css media true
+@import theme.css layer(theme) media true
+@import print.css media false
+@import anonymous.css layer(<anonymous 1>) media true

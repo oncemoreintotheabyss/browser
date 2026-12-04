@@ -1,0 +1,31 @@
+{
+  "commands": [
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "drawImage": {
+        "image": 1,
+        "source": { "origin": { "x": 0, "y": 0 }, "size": { "width": 4, "height": 2 } },
+        "destination": { "origin": { "x": 20, "y": 20 }, "size": { "width": 160, "height": 80 } }
+      }
+    },
+    {
+      "drawImage": {
+        "image": 1,
+        "source": { "origin": { "x": 2, "y": 0 }, "size": { "width": 2, "height": 2 } },
+        "destination": { "origin": { "x": 220, "y": 20 }, "size": { "width": 160, "height": 160 } }
+      }
+    },
+    {
+      "drawImage": {
+        "image": 2,
+        "source": { "origin": { "x": 0, "y": 0 }, "size": { "width": 1, "height": 1 } },
+        "destination": { "origin": { "x": 20, "y": 120 }, "size": { "width": 60, "height": 60 } }
+      }
+    }
+  ]
+}

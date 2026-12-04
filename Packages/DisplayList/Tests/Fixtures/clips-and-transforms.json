@@ -1,0 +1,115 @@
+{
+  "commands": [
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    { "pushClip": { "rectangle": { "origin": { "x": 20, "y": 20 }, "size": { "width": 160, "height": 160 } } } },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 100, "height": 100 } },
+        "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "pushRoundedClip": {
+        "roundedRectangle": {
+          "rectangle": { "origin": { "x": 60, "y": 60 }, "size": { "width": 160, "height": 160 } },
+          "topLeft": { "width": 40, "height": 40 },
+          "topRight": { "width": 40, "height": 40 },
+          "bottomRight": { "width": 40, "height": 40 },
+          "bottomLeft": { "width": 40, "height": 40 }
+        }
+      }
+    },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "color": { "red": 0, "green": 0, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "pushTransform": {
+        "transform": {
+          "scaleX": 1, "shearY": 0, "shearX": 0, "scaleY": 1, "translationX": 140, "translationY": 120
+        }
+      }
+    },
+    {
+      "pushTransform": {
+        "transform": {
+          "scaleX": 0, "shearY": 2, "shearX": -2, "scaleY": 0, "translationX": 0, "translationY": 0
+        }
+      }
+    },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 20, "height": 10 } },
+        "color": { "red": 1, "green": 1, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    { "popTransform": {} },
+    { "popTransform": {} },
+    { "popClip": {} },
+    { "popClip": {} },
+    {
+      "pushTransform": {
+        "transform": {
+          "scaleX": 1, "shearY": 0, "shearX": 0, "scaleY": 1, "translationX": 200, "translationY": 20
+        }
+      }
+    },
+    { "pushOpacity": { "opacity": 0.5 } },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 60, "height": 60 } },
+        "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 30, "y": 30 }, "size": { "width": 60, "height": 60 } },
+        "color": { "red": 0, "green": 0.6, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    { "popOpacity": {} },
+    { "popTransform": {} },
+    {
+      "pushTransform": {
+        "transform": {
+          "scaleX": 2, "shearY": 0, "shearX": 0, "scaleY": 2, "translationX": 320, "translationY": 20
+        }
+      }
+    },
+    { "pushClip": { "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 20, "height": 20 } } } },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": -10, "y": -10 }, "size": { "width": 100, "height": 100 } },
+        "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    { "popClip": {} },
+    { "popTransform": {} },
+    {
+      "pushTransform": {
+        "transform": {
+          "scaleX": 0.8660254037844387,
+          "shearY": 0.5,
+          "shearX": -0.5,
+          "scaleY": 0.8660254037844387,
+          "translationX": 320,
+          "translationY": 140
+        }
+      }
+    },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": -30, "y": -30 }, "size": { "width": 60, "height": 60 } },
+        "color": { "red": 0.5, "green": 0, "blue": 0.5, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    { "popTransform": {} }
+  ]
+}

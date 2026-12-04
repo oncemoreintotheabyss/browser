@@ -13,14 +13,16 @@
 # A package is affected when a file inside it changed, or when a package it
 # depends on is affected. With --apps the apps in Apps/ are printed instead:
 # an app is affected when a file inside it changed, or when a package its
-# Xcode project references is affected. A change to a shared file (scripts,
-# CI, templates, lint config) affects every package and every app. Markdown
-# outside packages and apps affects nothing, and neither does project/ (the
-# plan and the generated conformance report). With no base commit, everything
-# is affected.
+# Xcode project references is affected. A change to one of the repo-level
+# files that package and app jobs read (listed in script/lib/build_inputs.rb)
+# affects every package and every app. Any other file outside Packages/ and
+# Apps/ (Ruby tooling and its specs, the Gemfile, templates, docs, the plan)
+# affects nothing here; the repo lint job checks it. With no base commit,
+# everything is affected.
 
 require 'json'
 require 'open3'
+require_relative 'lib/build_inputs'
 
 NO_COMMIT = /\A0+\z/
 
@@ -91,9 +93,7 @@ if base.nil? || base.empty? || base.match?(NO_COMMIT)
 end
 
 changed = run('git', 'diff', '--name-only', "#{base}...HEAD", directory: root).lines(chomp: true)
-shared = changed.reject { it.start_with?('Packages/', 'Apps/', 'project/') || it.end_with?('.md') }
-
-if shared.any?
+if changed.any? { BuildInputs.every_build?(it) }
   puts JSON.generate(everything)
   exit
 end

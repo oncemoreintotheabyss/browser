@@ -11,8 +11,11 @@ extension HTMLTreeBuilder {
     case .processingInstruction(let target, let data):
       insertProcessingInstruction(target: target, data: data, at: Self.documentInsertionPoint)
     default:
-      parseError()
-      setDocumentMode(.quirks)
+      // An iframe srcdoc document needs no DOCTYPE and is never in quirks mode.
+      if !isIframeSrcdoc {
+        parseError()
+        setDocumentMode(.quirks)
+      }
       reprocess(token, in: .beforeHTML)
     }
   }
@@ -29,7 +32,9 @@ extension HTMLTreeBuilder {
       systemIdentifier: doctype.systemIdentifier ?? ""
     )
     emit(event)
-    setDocumentMode(DoctypeQuirks.documentMode(for: doctype))
+    if !isIframeSrcdoc {
+      setDocumentMode(DoctypeQuirks.documentMode(for: doctype))
+    }
     mode = .beforeHTML
   }
 

@@ -25,7 +25,7 @@ Consumed from other packages: nothing.
 
 ### Driving it
 
-- `HTMLTreeBuilder(_ text:, isScriptingEnabled:)` parses a whole document. The scripting flag decides how `<noscript>` is parsed.
+- `HTMLTreeBuilder(_ text:, isScriptingEnabled:, isIframeSrcdoc:)` parses a whole document. The scripting flag decides how `<noscript>` is parsed. An iframe srcdoc document is never put in quirks or limited-quirks mode, and a missing DOCTYPE is not a parse error in one.
 - `HTMLTreeBuilder(fragment:context:isScriptingEnabled:)` runs the fragment parsing algorithm (`innerHTML`). `HTMLFragmentContext` describes the context element as plain data: namespace, local name, attributes, whether it is or is inside a `form`, and its document's mode.
 - `nextEvent()` returns one event per call and `nil` after `.finish`. The builder reads a token only when it has no event left to hand out.
 - `takeParseErrors()` drains the tokenizer's errors and tree construction's own, in the order found.
@@ -60,7 +60,7 @@ The reference consumer is `TreeRecorder` in the tests: about a hundred lines tha
 - Script execution and `document.write()`: the builder stops at `.runScript`, but nothing can feed it more input yet. That needs incremental input in the tokenizer ("append more text", "no more input").
 - A way for the consumer to tell the builder that a script moved a node. The builder answers "does the table have a parent" from its own bookkeeping.
 - The sanitizer, declarative shadow roots (`<template shadowrootmode>`), `<template for>` patching, and speculative parsing.
-- `iframe srcdoc` documents, which skip the quirks decision.
+- The document's "parser cannot change the mode" flag. The specification defines it, initially false, and nothing in the HTML standard sets it; when something does, it is one more initializer argument next to `isIframeSrcdoc`.
 - A nesting depth limit. Searching the stack of open elements is linear in its depth, so markup nested tens of thousands deep is slow.
 
 ## Layout
@@ -106,6 +106,7 @@ Tree construction:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Whether a document is an iframe srcdoc document is an initializer argument.** It is a fact about the consumer's document (its URL is `about:srcdoc`), and the "initial" insertion mode reads it to skip the quirks decision. The DOCTYPE's own parse error is still reported, as the specification says. The "parser cannot change the mode" flag is left out: nothing in the HTML standard sets it. Rejected: an options struct for one boolean, and taking the document URL (URL matching is not this package's job).
 - **There is no nesting depth limit yet.** The specification allows one and browsers have one (512 in Blink). Without it, twenty thousand nested `<div>` (100 KB) take about 1.2 s in a release build, because every block start tag searches the whole stack for a `p` in button scope. Rejected for now: picking a limit before there is a consumer to agree it with.
 - **An open element's category is worked out once.** Whether it is in the special category and whether it bounds a scope are stored when the element is created, and "parsing template contents" is read off the stack of template insertion modes, which is not empty exactly when a template is open or is the context element. Scope searches then cost one comparison per element. For reference, a release build parsed 8.7 MB of ordinary markup into 1.6 million events in 1.1 s (about 8 MB/s) on an Apple Silicon Mac, measured once with a throwaway test; it was 2.0 s before this change. Rejected for now: interning element names as integers, the likely next step for speed.
 - **The `scripted_*.dat` tests stay on the expected-failure lists.** Their six tests expect a script to change the document while it is being parsed (`document.write`, moving a table, changing an attribute). Nothing in this package runs scripts. They are run and listed, not excluded, so that they start passing visibly when a consumer can run them.

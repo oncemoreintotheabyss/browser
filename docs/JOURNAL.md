@@ -68,14 +68,10 @@ Issue 192 resumed and finished in three pull requests. Absolutely and fixed posi
 
 Issue 262 resumed from the two commits the overheated agent left and finished in five pull requests. Fetch's HTTP/1.1 client now reads responses incrementally under RFC 9112's framing rules, decodes `gzip`, `deflate`, and `br` with Apple's Compression framework (it has no Zstandard decoder, so `zstd` is not offered), streams bodies only as fast as they are read, and reuses connections, retrying an idempotent request once when a reused connection turns out to be closed. It runs over a small transport protocol, so everything above the socket is tested against recorded byte streams instead of the network. The HTTP cache is a new package, `HTTPCache`, behind a protocol in Fetch: the Fetch standard's cache modes stay in Fetch, RFC 9111 goes in the cache. The HTTP caching test suite is JavaScript, so its own JSON export is committed as data; 327 of the 387 tests a browser runs pass. The first full run hung: a huge `Age` made a conversion trap, and the test process sat there; ages are now clamped as the RFC says. The app does not give Fetch a cache yet.
 
-## Where things stand
-
-See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: the JavaScript standard library (272), DOM operations (267), and web security (269).
-
 ### The JavaScript standard library (J-4)
 
 Issue 272 resumed from uncommitted work and finished in seven pull requests. test262's `test/built-ins` joined the interpreter's ratchet first, at 6,550 passing runs, with a way to run one folder at a time on four threads so the laptop stays cool. Then JSHeap gained internal slots for built-in objects, including ephemerons and finalization cells the collector treats weakly, and the families landed one per pull request: wrappers with real internal slots, Boolean, Number, Symbol, String, and the errors; Object, Reflect, and the Function constructor; Array, Math, and JSON; the keyed collections and weak references; and RegExp on the engine's own matcher. Built-ins passing went from 6,550 to 22,314 and the language tests from 25,130 to 25,876, since the language tests lean on the library too. Promise, Proxy, Date, BigInt, and typed arrays are next.
 
 ## Where things stand
 
-See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).
+See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267) and web security (269).

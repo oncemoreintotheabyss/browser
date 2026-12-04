@@ -24,11 +24,44 @@ public struct TextFragment: Sendable, Hashable, Codable {
   /// tab stop.
   public var text: String
 
-  /// Creates a text fragment.
-  public init(node: StyledNodeID, rectangle: Rectangle, baseline: Double, text: String) {
+  /// The embedding level the bidirectional algorithm gave the text: odd
+  /// for right to left, even for left to right
+  /// ([UAX #9](https://www.unicode.org/reports/tr9/)).
+  public var bidiLevel: UInt8
+
+  /// For each UTF-16 offset into `text`, its end included, the UTF-16
+  /// offset into the text node's text (`styledTree.text(of: node)`) it
+  /// stands for. They differ where white space collapsed: a space that
+  /// stands for several comes from the first, and the offset after it is
+  /// the next kept character's.
+  public var sourceOffsets: [Int]
+
+  /// For each UTF-16 offset into `text`, its end included, how far right of
+  /// `rectangle`'s left edge the caret before that code unit goes. In
+  /// right-to-left text they go down: the start is at the right.
+  public var caretPositions: [Double]
+
+  /// Creates a text fragment. With no source offsets or caret positions
+  /// given, `text` stands for the text node's text from its start, and its
+  /// code units are equally wide, left to right.
+  public init(
+    node: StyledNodeID,
+    rectangle: Rectangle,
+    baseline: Double,
+    text: String,
+    bidiLevel: UInt8 = 0,
+    sourceOffsets: [Int]? = nil,
+    caretPositions: [Double]? = nil
+  ) {
+    let length = text.utf16.count
     self.node = node
     self.rectangle = rectangle
     self.baseline = baseline
     self.text = text
+    self.bidiLevel = bidiLevel
+    self.sourceOffsets = sourceOffsets ?? Array(0...length)
+    self.caretPositions =
+      caretPositions
+      ?? (0...length).map { length == 0 ? 0 : rectangle.size.width * Double($0) / Double(length) }
   }
 }

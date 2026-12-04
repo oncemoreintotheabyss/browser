@@ -94,13 +94,14 @@ struct InlineContentBuilder {
   private mutating func appendText(_ text: String, node: StyledNodeID, style: ComputedStyle) {
     var processed = collapsing.process(text, collapse: style.whiteSpaceCollapse)
     if atStart, WhiteSpace.collapsesSpaces(style.whiteSpaceCollapse) {
-      processed = String(processed.unicodeScalars.drop { $0 == WhiteSpace.space })
+      processed.dropLeadingSpaces()
     }
     guard !processed.isEmpty else { return }
     atStart = false
     appendSpan(
-      TextSpan(text: processed, font: StyledTextMeasurer.fontRequest(for: style)),
-      source: .text(node: node, style: style)
+      TextSpan(text: processed.text, font: StyledTextMeasurer.fontRequest(for: style)),
+      source: .text(node: node, style: style),
+      sourceOffsets: processed.boundaries
     )
   }
 
@@ -140,9 +141,12 @@ struct InlineContentBuilder {
     content.paragraph.inlineBoxes[index].spans = firstSpan..<content.paragraph.spans.count
   }
 
-  private mutating func appendSpan(_ span: TextSpan, source: SpanSource) {
+  private mutating func appendSpan(
+    _ span: TextSpan, source: SpanSource, sourceOffsets: [Int] = []
+  ) {
     content.paragraph.spans.append(span)
     content.sources.append(source)
+    content.sourceOffsets.append(sourceOffsets)
     content.spanStarts.append(content.length)
     content.length += span.atomicInline == nil ? span.text.utf16.count : 1
   }

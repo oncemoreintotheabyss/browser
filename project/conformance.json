@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "commit": "2d10a14",
+      "date": "2026-12-04",
+      "passing": 566079,
+      "total": 566901
+    },
+    {
       "commit": "caca7ae",
       "date": "2026-12-04",
       "passing": 565630,
@@ -62,6 +68,94 @@
       "revision": "0db1d128d02f0e3e38c9271f377eb8d70f280813",
       "suite": "css-tokenizer-tests",
       "total": 4
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 10,
+      "path": "fetch/api/redirect/redirect-count.any.js",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 10
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 14,
+      "path": "fetch/api/redirect/redirect-method.any.js",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 14
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 10,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 50,
+      "path": "fetch/api/redirect/redirect-mode.any.js",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 60
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 6,
+      "path": "fetch/api/redirect/redirect-schemes.any.js",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 6
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 5,
+      "path": "fetch/api/redirect/redirect-to-dataurl.any.js",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 5
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 80,
+      "path": "fetch/data-urls/resources/base64.json",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 80
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt fetch",
+      "package": "Fetch",
+      "passing": 72,
+      "path": "fetch/data-urls/resources/data-urls.json",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 72
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 0,
+      "name": "wpt referrer-policy",
+      "package": "Fetch",
+      "passing": 212,
+      "path": "referrer-policy/spec.src.json",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 212
     },
     {
       "area": "HTML",

@@ -1,0 +1,52 @@
+import Cookies
+import WebURL
+
+extension Fetcher {
+  /// HTTP-network-or-cache fetch step 13's includeCredentials: the credentials mode is
+  /// "include", or "same-origin" with response tainting "basic".
+  static func includesCredentials(_ request: Request) -> Bool {
+    switch request.credentialsMode {
+    case .include: true
+    case .sameOrigin: request.responseTainting == .basic
+    case .omit: false
+    }
+  }
+
+  /// What the cookie store needs to know about the request at its current URL. There is no
+  /// client, so no site for cookies: the request is same-site (RFC 6265bis 5.2). A top-level
+  /// traversable's navigation is a navigation request for a document.
+  static func cookieRequest(for request: Request) -> CookieRequest {
+    let url = request.currentURL
+    return CookieRequest(
+      url: url,
+      sameSiteStatus: SameSiteStatus(url: url, siteForCookies: nil),
+      api: .http,
+      method: request.method.rawValue,
+      isTopLevelNavigation: request.mode == .navigate && request.destination == .document
+    )
+  }
+
+  /// "Append a request `Cookie` header". Without a store, or when the store fails, no
+  /// cookies are sent.
+  ///
+  /// https://fetch.spec.whatwg.org/#append-a-request-cookie-header
+  func appendCookie(_ request: inout Request) async {
+    guard let cookieStore else { return }
+    let value = (try? await cookieStore.cookieString(for: Self.cookieRequest(for: request))) ?? ""
+    guard !value.isEmpty else { return }
+    request.headerList.append(name: "Cookie", value: value)
+  }
+
+  /// "Parse and store response `Set-Cookie` headers": each value on its own, never combined.
+  /// A value the store refuses or fails on is skipped.
+  ///
+  /// https://fetch.spec.whatwg.org/#parse-and-store-response-set-cookie-headers
+  func storeSetCookies(of response: Response, for request: Request) async {
+    guard let cookieStore else { return }
+    let cookieRequest = Self.cookieRequest(for: request)
+    for header in response.headerList
+    where HTTPByte.caseInsensitiveEquals(header.name, "Set-Cookie") {
+      _ = try? await cookieStore.receive(setCookie: header.value, for: cookieRequest)
+    }
+  }
+}

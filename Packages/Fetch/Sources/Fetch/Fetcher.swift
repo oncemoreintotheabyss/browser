@@ -1,3 +1,4 @@
+import Cookies
 import WebURL
 
 /// Runs the Fetch standard's "fetch" for a request and returns the response once its headers
@@ -17,16 +18,22 @@ public struct Fetcher: Sendable {
   /// https://fetch.spec.whatwg.org/#default-user-agent-value
   public var userAgent: String
 
+  /// Where cookies are kept: read for the `Cookie` request header and written from
+  /// `Set-Cookie` response headers. `nil` is a user agent configured to disable cookies.
+  public var cookieStore: (any CookieStore)?
+
   /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
   public static let defaultUserAgent =
     "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Abyss/0.1"
 
   public init(
     network: any HTTPNetwork = NetworkFrameworkHTTP(),
-    userAgent: String = defaultUserAgent
+    userAgent: String = defaultUserAgent,
+    cookieStore: (any CookieStore)? = nil
   ) {
     self.network = network
     self.userAgent = userAgent
+    self.cookieStore = cookieStore
   }
 
   /// "Fetch": steps 4 and 12 (populating the request from its client, and `Accept`), then main

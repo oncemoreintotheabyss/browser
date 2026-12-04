@@ -6,13 +6,15 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The [Fetch standard](https://fetch.spec.whatwg.org/) as far as a document loader needs it, with seams for the rest: requests and responses, header lists and the standard's header classes, methods, "fetch", "main fetch", "scheme fetch" (`about:blank`, `data:`, `file:`, HTTP(S)), "HTTP fetch", "HTTP-redirect fetch" (Fetch follows redirects, not the HTTP library), the request headers of "HTTP-network-or-cache fetch", filtered responses, `nosniff` blocking, port blocking, the `data:` URL processor, and the Referrer Policy standard's policy parsing and "determine request's referrer". The HTTP layer is HTTP/1.1 over Network.framework.
 
-Not here (see Seams): CORS, the HTTP cache, cookies, service workers, authentication, Content Security Policy, mixed content, HSTS, integrity, the `fetch()` JavaScript API, and content sniffing (that is `MIMESniffing`, used by the loader after fetching).
+Cookies are read and stored through a `CookieStore` from the `Cookies` package; the cookie algorithms live there.
+
+Not here (see Seams): CORS, the HTTP cache, service workers, authentication, Content Security Policy, mixed content, HSTS, integrity, the `fetch()` JavaScript API, and content sniffing (that is `MIMESniffing`, used by the loader after fetching).
 
 ## Contract
 
 Exposed, all `Sendable`:
 
-- `Fetcher`: `init(network:userAgent:)`, `fetch(_ request: Request) async -> Response`. Never throws; failures are network errors.
+- `Fetcher`: `init(network:userAgent:cookieStore:)` (a `Cookies.CookieStore`, `nil` for no cookies), `fetch(_ request: Request) async -> Response`. Never throws; failures are network errors.
 - `Request`: `method`, `urlList`, `url`, `currentURL`, `headerList`, `body` (bytes), `mode`, `credentialsMode`, `redirectMode`, `cacheMode`, `serviceWorkersMode`, `origin` (`RequestOrigin`), `referrer` (`Referrer`), `referrerPolicy`, `policyContainerReferrerPolicy`, `destination`, `initiator`, `isLocalURLsOnly`, `isUnsafeRequest`, `usesCORSPreflight`, `redirectCount`, `responseTainting`, `isNavigationRequest`; `Request.navigation(to:referrer:)` for a document.
 - `Response`: `type` (`ResponseType`, `.error` for a network error), `status`, `statusMessage`, `headerList`, `body` (`ResponseBody`: `.bytes` or `.stream`, `allBytes()`), `urlList`, `url`, `internalResponse`, `networkError` (`NetworkError`: `kind` and `message`), `isNetworkError`, `contentType`, `mimeType`, `isNoSniff`, `locationURL(requestFragment:)`.
 - `NetworkError.Kind`: `blocked`, `badServerResponse`, `cannotConnect`, `cannotFindHost`, `cancelled`, `connectionLost`, `fileNotFound`, `notConnectedToInternet`, `secureConnectionFailed`, `timedOut`, `other`. It is the reason a browser shows; it is not in the standard and never reaches a page.
@@ -22,7 +24,7 @@ Exposed, all `Sendable`:
 - `DataURL`: the `data:` URL processor, `mimeType` and `body`.
 - `HTTPNetwork`: the protocol under "HTTP-network fetch", `send(_ request: Request) async throws -> Response`, which must not follow redirects. `NetworkFrameworkHTTP` is the real one (`timeout`); a thrown `NetworkError` keeps its kind.
 
-Consumed: `WebURL` (URLs, origins, the URL setters) and `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`). Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), and Network.framework from the system.
+Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), and `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`). Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), and Network.framework from the system.
 
 ## Conformance
 
@@ -41,7 +43,7 @@ Tests never touch the network: `FixtureNetwork` serves `Tests/Fixtures/Responses
 
 - **CORS**: a cross-origin request in mode "cors" is a network error ("CORS requests are not supported yet") in main fetch step 12. The CORS check (4.10), the CORS-preflight fetch and cache (4.8, 4.9), the CORS-exposed header-name list (filtered responses keep only safelisted names), and `Access-Control-Expose-Headers` go there. `corsUnsafeRequestHeaderNames`, `Header.isCORSSafelistedRequestHeader`, and the `Origin` header are already here.
 - **HTTP cache**: `httpNetworkOrCacheFetch` has no cache partition, which the standard turns into cache mode "no-store"; `CacheMode` and the conditional-header rules (steps 16 to 18) are here. Storing, validating, and invalidating go in that function between building `httpRequest` and calling the network.
-- **Cookies**: `credentialsMode` and response tainting are computed, but "append a request `Cookie` header" and storing `Set-Cookie` (Cookies section 3.1) are not done; the network sends none and keeps none. They belong in `httpNetworkOrCacheFetch` (step 21) and after the network returns.
+- **Cookies**: done in `httpNetworkOrCacheFetch` through `Fetcher.cookieStore`. Without a client there is no site for cookies, so every request is same-site; a client's site for cookies goes into `Fetcher.cookieRequest(for:)`. The user's cookie policy (blocking third-party cookies) is not here.
 - **Service workers**: `serviceWorkersMode` is kept; HTTP fetch step 3 (handle fetch) is not run.
 - **Clients and policy containers**: there is no environment settings object. A request's origin "client" becomes an opaque origin, its referrer "client" becomes no referrer, and its policy container's referrer policy is `policyContainerReferrerPolicy`.
 - **Authentication**: 401 and 407 handling, authentication entries, and URL credentials (steps 15 to 17 and 21 of HTTP-network-or-cache fetch).
@@ -52,6 +54,8 @@ Tests never touch the network: `FixtureNetwork` serves `Tests/Fixtures/Responses
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Cookies come from a `CookieStore` the caller gives `Fetcher`, optional.** `nil` is the standard's "user agent configured to disable cookies", so tests and callers that want none pass nothing; the store is a protocol, so a private window and a profile can use different stores. A store that throws is treated as having no cookies and storing none: a broken store should not fail a page load. `Set-Cookie` values are passed one at a time from the unfiltered header list, never combined, and stored in HTTP-network-or-cache fetch right after the network returns, so each redirect hop stores its cookies against its own URL before the next hop asks for them. "Top-level navigation" is mode "navigate" with destination "document" (an iframe's is "iframe").
 
 - **Conformance is reported as "wpt fetch" and "wpt referrer-policy" under the area "Networking"**. They were under "URL and encoding", the nearest area, until the template gained "Networking".
 

@@ -1,0 +1,5 @@
+HTTP/1.1 302 Found
+Location: cookies
+Set-Cookie: hop=1; Path=/
+Content-Length: 0
+

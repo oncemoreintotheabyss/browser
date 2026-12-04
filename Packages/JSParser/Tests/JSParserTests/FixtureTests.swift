@@ -8,11 +8,13 @@ import Testing
 /// `JSPARSER_RECORD_FIXTURES=1` to write `name.js.ast`, then read the listing and check it against
 /// the specification before committing it.
 @Suite struct FixtureTests {
+  static let fixtures = Fixture.all(in: "", listing: .syntaxTree)
+
   @Test func fixturesExist() {
-    #expect(!Fixture.all(in: "").isEmpty)
+    #expect(!Self.fixtures.isEmpty)
   }
 
-  @Test(arguments: Fixture.all(in: ""))
+  @Test(arguments: Self.fixtures)
   func syntaxTreeMatches(fixture: Fixture) throws {
     if ProcessInfo.processInfo.environment["JSPARSER_RECORD_FIXTURES"] != nil {
       try fixture.recordIfMissing()
@@ -22,7 +24,7 @@ import Testing
 
   /// Source text cut off anywhere gives a tree or a syntax error: the parser never traps and never
   /// loops.
-  @Test(arguments: Fixture.all(in: ""))
+  @Test(arguments: Self.fixtures)
   func everyPrefixParsesOrIsRejected(fixture: Fixture) throws {
     let scalars = Array(try fixture.source().unicodeScalars)
     for length in 0...scalars.count {

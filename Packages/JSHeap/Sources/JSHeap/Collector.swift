@@ -35,6 +35,12 @@ extension JSHeap {
     worklist.append(contentsOf: shapes.shapes.compactMap { $0.keys.last.map(Self.value(ofKey:)) })
     if let lengthKey { worklist.append(Self.value(ofKey: lengthKey)) }
     markReachable(from: &worklist, hostTracer: &hostTracer)
+    while !internalSlots.isEmpty {
+      worklist = valuesOfLiveEphemerons()
+      if worklist.isEmpty { break }
+      markReachable(from: &worklist, hostTracer: &hostTracer)
+    }
+    clearDeadWeakSlots()
     clearDeadWeakReferences()
     sweep()
     collectionCount += 1

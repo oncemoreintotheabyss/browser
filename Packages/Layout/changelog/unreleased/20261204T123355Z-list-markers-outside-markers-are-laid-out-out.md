@@ -1,0 +1,1 @@
+- List markers: outside markers are laid out out of flow before the start edge of the list item's first line box, on its baseline; inside markers stay the item's first inline box.

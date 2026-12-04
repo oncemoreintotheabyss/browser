@@ -146,6 +146,12 @@ import WebURL
     try await wait { page.rendered?.contentSize.width == 300 }
   }
 
+  @Test func anEmptyViewIsNotLaidOutFor() async throws {
+    page.viewportDidChange(to: Size(width: 0, height: 0), scale: 2)
+    try await load("first.html")
+    #expect(page.rendered?.contentSize == Size(width: 800, height: 600))
+  }
+
   @Test func aPageLoadedBeforeItsViewIsSizedIsLaidOutAgain() async throws {
     page.load(url("first.html"))
     page.viewportDidChange(to: Size(width: 320, height: 200), scale: 1)

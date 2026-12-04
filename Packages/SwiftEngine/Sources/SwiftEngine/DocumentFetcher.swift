@@ -14,6 +14,8 @@ struct DocumentFetcher: Sendable {
   @concurrent
   func document(at url: WebURL) async throws(LoadFailure) -> LoadedDocument {
     let loader = DocumentLoader(transport: transport)
+    let start = ContinuousClock.now
+    defer { TimingLog.log("Fetch and parse of \(url.serialized)", since: start) }
     let response: TransportResponse
     switch url.scheme {
     case "http", "https":
@@ -30,7 +32,10 @@ struct DocumentFetcher: Sendable {
       }
     }
     do {
-      return try loader.document(from: response, isLocal: url.scheme == "file")
+      return try TimingLog.measure("Parse of \(url.serialized)") {
+        () throws(LoadingError) -> LoadedDocument in
+        try loader.document(from: response, isLocal: url.scheme == "file")
+      }
     } catch {
       throw LoadFailure(loadingError: error)
     }

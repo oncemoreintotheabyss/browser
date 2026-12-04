@@ -16,6 +16,12 @@ module Conformance
       fields = JSON.parse(File.read(file))
       new(**ResultFields.new(fields:, file:).to_h)
     end
+
+    # The fields as a results file has them, keys sorted.
+    def to_data
+      keys = ResultFields::COUNTS.merge(ResultFields::TEXTS).sort
+      keys.to_h { |key, name| [key, public_send(name)] }
+    end
   end
 
   # Checks the JSON of one results file and turns it into Result's fields.

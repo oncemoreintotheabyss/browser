@@ -1,8 +1,2 @@
 non-generic-realm.js sloppy
 non-generic-realm.js strict
-non-generic.js sloppy
-non-generic.js strict
-string-object.js sloppy
-string-object.js strict
-string-primitive.js sloppy
-string-primitive.js strict

@@ -2,14 +2,6 @@
 15.2.3.4-4-1.js strict
 15.2.3.4-4-2.js sloppy
 15.2.3.4-4-2.js strict
-15.2.3.4-4-42.js sloppy
-15.2.3.4-4-42.js strict
-15.2.3.4-4-43.js sloppy
-15.2.3.4-4-43.js strict
-15.2.3.4-4-44.js sloppy
-15.2.3.4-4-44.js strict
-non-object-argument-valid.js sloppy
-non-object-argument-valid.js strict
 proxy-invariant-absent-not-configurable-symbol-key.js sloppy
 proxy-invariant-absent-not-configurable-symbol-key.js strict
 proxy-invariant-duplicate-symbol-entry.js sloppy

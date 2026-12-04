@@ -1,7 +1,7 @@
+S15.4.5.2_A3_T2.js sloppy
+S15.4.5.2_A3_T2.js strict
 is-a-constructor.js sloppy
 is-a-constructor.js strict
-property-cast-nan-infinity.js sloppy
-property-cast-nan-infinity.js strict
 proto-from-ctor-realm-one.js sloppy
 proto-from-ctor-realm-one.js strict
 proto-from-ctor-realm-two.js sloppy

@@ -69,11 +69,22 @@ struct CommonKeys {
 }
 
 /// The well-known symbols (ECMA-262 table 1), shared by every realm.
+///
+/// ECMA-262 section 6.1.5.1: <https://tc39.es/ecma262/#sec-well-known-symbols>
 struct WellKnownSymbols {
+  let asyncIterator: JSSymbol
   let hasInstance: JSSymbol
+  let isConcatSpreadable: JSSymbol
   let iterator: JSSymbol
+  let match: JSSymbol
+  let matchAll: JSSymbol
+  let replace: JSSymbol
+  let search: JSSymbol
+  let species: JSSymbol
+  let split: JSSymbol
   let toPrimitive: JSSymbol
   let toStringTag: JSSymbol
+  let unscopables: JSSymbol
 
   init(_ heap: inout JSHeap) {
     func symbol(_ description: String) -> JSSymbol {
@@ -81,9 +92,29 @@ struct WellKnownSymbols {
       _ = heap.makePersistentRoot(.symbol(symbol))
       return symbol
     }
+    asyncIterator = symbol("Symbol.asyncIterator")
     hasInstance = symbol("Symbol.hasInstance")
+    isConcatSpreadable = symbol("Symbol.isConcatSpreadable")
     iterator = symbol("Symbol.iterator")
+    match = symbol("Symbol.match")
+    matchAll = symbol("Symbol.matchAll")
+    replace = symbol("Symbol.replace")
+    search = symbol("Symbol.search")
+    species = symbol("Symbol.species")
+    split = symbol("Symbol.split")
     toPrimitive = symbol("Symbol.toPrimitive")
     toStringTag = symbol("Symbol.toStringTag")
+    unscopables = symbol("Symbol.unscopables")
+  }
+
+  /// Every well-known symbol with the name of its `Symbol` property.
+  var all: [(String, JSSymbol)] {
+    [
+      ("asyncIterator", asyncIterator), ("hasInstance", hasInstance),
+      ("isConcatSpreadable", isConcatSpreadable), ("iterator", iterator), ("match", match),
+      ("matchAll", matchAll), ("replace", replace), ("search", search), ("species", species),
+      ("split", split), ("toPrimitive", toPrimitive), ("toStringTag", toStringTag),
+      ("unscopables", unscopables),
+    ]
   }
 }

@@ -85,8 +85,6 @@ create-revoked-proxy.js sloppy
 create-revoked-proxy.js strict
 create-species-abrupt.js sloppy
 create-species-abrupt.js strict
-create-species-non-ctor.js sloppy
-create-species-non-ctor.js strict
 create-species-null.js sloppy
 create-species-null.js strict
 create-species-poisoned.js sloppy

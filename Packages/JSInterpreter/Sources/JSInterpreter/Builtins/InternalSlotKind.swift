@@ -1,0 +1,80 @@
+import JSHeap
+
+/// Which built-in's internal slots an object has, as JSHeap's
+/// `InternalSlots.kind` numbers them. Alphabetized; the raw values are not
+/// stored anywhere but the heap of a running agent, so they may change.
+enum InternalSlotKind: UInt8 {
+  /// [[BooleanData]] in `values[0]`.
+  case booleanData
+  /// [[ErrorData]]: no values.
+  case errorData
+  /// [[FinalizationRegistry]]: [[CleanupCallback]] in `values[0]`, the
+  /// cells in `weakCells`.
+  case finalizationRegistry
+  /// [[MapData]]: keys and values alternating in `values`, `.empty` for a
+  /// deleted entry, and each live key's position in `positions`.
+  case map
+  /// [[NumberData]] in `values[0]`.
+  case numberData
+  /// [[SetData]]: keys in `values`, `.empty` for a deleted one, and each
+  /// live key's position in `positions`.
+  case set
+  /// [[StringData]] in `values[0]`.
+  case stringData
+  /// A String Iterator: the string in `values[0]` (`undefined` once done)
+  /// and the next code unit's position in `values[1]`.
+  case stringIterator
+  /// [[SymbolData]] in `values[0]`.
+  case symbolData
+  /// [[WeakMapData]]: the entries are `ephemerons`.
+  case weakMap
+  /// [[WeakRefTarget]]: the one key of `ephemerons`.
+  case weakRef
+  /// [[WeakSetData]]: the keys of `ephemerons`.
+  case weakSet
+}
+
+extension JSRuntime {
+  /// A new ordinary object with internal slots of `kind`.
+  mutating func makeObject(
+    prototype: JSObject,
+    slots kind: InternalSlotKind,
+    values: [JSValue] = []
+  ) -> JSObject {
+    let object = heap.makeObject(prototype: prototype)
+    heap.setInternalSlots(InternalSlots(kind: kind.rawValue, values: values), of: object)
+    return object
+  }
+
+  /// Whether `value` is an object with internal slots of `kind`.
+  func hasSlots(_ value: JSValue, _ kind: InternalSlotKind) -> Bool {
+    guard let object = value.object else { return false }
+    return heap.internalSlots(of: object)?.kind == kind.rawValue
+  }
+
+  /// The first value in the internal slots of `kind` of `value`, or nil if
+  /// it is not an object with them: a wrapper's primitive.
+  func slotValue(of value: JSValue, _ kind: InternalSlotKind) -> JSValue? {
+    guard let object = value.object, let slots = heap.internalSlots(of: object),
+      slots.kind == kind.rawValue
+    else { return nil }
+    return slots.values.first
+  }
+
+  /// GetPrototypeFromConstructor ( constructor, intrinsicDefaultProto ):
+  /// `newTarget.prototype` if it is an object, else the intrinsic from the
+  /// running realm.
+  ///
+  /// ECMA-262 section 10.1.14: <https://tc39.es/ecma262/#sec-getprototypefromconstructor>
+  mutating func prototype(
+    from newTarget: JSValue,
+    default intrinsic: (Realm) -> JSObject
+  ) throws(JSThrow) -> JSObject {
+    if let constructor = newTarget.object,
+      let found = try get(constructor, keys.prototype, receiver: newTarget).object
+    {
+      return found
+    }
+    return intrinsic(currentRealm)
+  }
+}

@@ -1,0 +1,1 @@
+- An object assigned to an array's length is converted to a Number, as ArraySetLength does, instead of throwing.

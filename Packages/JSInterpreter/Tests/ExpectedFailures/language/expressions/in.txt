@@ -1,10 +1,5 @@
 S11.8.7_A1.js sloppy
 S11.8.7_A1.js strict
-S11.8.7_A2.1_T1.js sloppy
-S11.8.7_A2.1_T1.js strict
-S11.8.7_A2.4_T1.js sloppy
-S11.8.7_A2.4_T1.js strict
-S11.8.7_A2.4_T4.js sloppy
 private-field-presence-accessor-shadowed.js sloppy
 private-field-presence-accessor-shadowed.js strict
 private-field-presence-accessor.js sloppy

@@ -1,13 +1,3 @@
-12.6.3_2-3-a-ii-2.js sloppy
-12.6.3_2-3-a-ii-2.js strict
-12.6.3_2-3-a-ii-3.js sloppy
-12.6.3_2-3-a-ii-3.js strict
-12.6.3_2-3-a-ii-4.js sloppy
-12.6.3_2-3-a-ii-4.js strict
-12.6.3_2-3-a-ii-5.js sloppy
-12.6.3_2-3-a-ii-5.js strict
-12.6.3_2-3-a-ii-7.js sloppy
-12.6.3_2-3-a-ii-7.js strict
 S12.6.3_A5.js sloppy
 S12.6.3_A5.js strict
 cptn-decl-expr-iter.js sloppy

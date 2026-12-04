@@ -6,7 +6,3 @@ consistent-value-regexp-dollar1.js sloppy
 consistent-value-regexp-dollar1.js strict
 consistent-writable-regexp-dollar1.js sloppy
 consistent-writable-regexp-dollar1.js strict
-nan-equivalence-define-own-property-reassign.js sloppy
-nan-equivalence-define-own-property-reassign.js strict
-nan-equivalence-define-own-property-reconfigure.js sloppy
-nan-equivalence-define-own-property-reconfigure.js strict

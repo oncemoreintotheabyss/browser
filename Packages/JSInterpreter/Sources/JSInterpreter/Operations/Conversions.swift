@@ -99,8 +99,8 @@ extension JSRuntime {
     heap.value(of: key)
   }
 
-  /// ToObject ( argument ): primitives get a wrapper whose prototype is
-  /// their type's (the wrapper's internal slots wait for the built-ins).
+  /// ToObject ( argument ): primitives get a wrapper object of their type,
+  /// with the primitive in its internal slot.
   ///
   /// ECMA-262 section 7.1.18: <https://tc39.es/ecma262/#sec-toobject>
   mutating func toObject(_ value: JSValue) throws(JSThrow) -> JSObject {
@@ -109,7 +109,12 @@ extension JSRuntime {
       throw makeError(.typeError, "Cannot convert \(value.isNull ? "null" : "undefined") to object")
     }
     let realm = currentRealm
-    return heap.makeObject(prototype: primitivePrototype(of: value, realm))
+    if let string = value.string {
+      return makeStringObject(string, prototype: realm.stringPrototype)
+    }
+    let kind: InternalSlotKind =
+      value.isNumber ? .numberData : value.isBoolean ? .booleanData : .symbolData
+    return makeObject(prototype: primitivePrototype(of: value, realm), slots: kind, values: [value])
   }
 
   /// The prototype a primitive's properties are looked up on.

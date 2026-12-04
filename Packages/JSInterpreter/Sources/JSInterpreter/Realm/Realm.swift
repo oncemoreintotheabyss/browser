@@ -18,7 +18,9 @@ struct Realm {
   /// %IteratorPrototype% and %GeneratorPrototype%.
   var iteratorPrototype: JSObject
   var generatorPrototype: JSObject
+  var stringIteratorPrototype: JSObject
   var errorPrototypes: [ErrorKind: JSObject] = [:]
+  var aggregateErrorPrototype: JSObject
   /// %Array.prototype.values%, which is also every arguments object's
   /// @@iterator.
   var arrayValues: JSObject
@@ -55,6 +57,8 @@ extension JSRuntime {
       arrayIteratorPrototype: heap.makeObject(prototype: iteratorPrototype),
       iteratorPrototype: iteratorPrototype,
       generatorPrototype: heap.makeObject(prototype: iteratorPrototype),
+      stringIteratorPrototype: objectPrototype,
+      aggregateErrorPrototype: objectPrototype,
       arrayValues: objectPrototype, throwTypeError: objectPrototype,
       lexicals: heap.makeObject(prototype: nil))
     // Everything else is reachable from these.
@@ -72,6 +76,10 @@ extension JSRuntime {
     installErrorBuiltins(&context)
     installArrayBuiltins(&context)
     installGlobalBuiltins(&context)
+    installBooleanBuiltins(&context)
+    installNumberBuiltins(&context)
+    installStringBuiltins(&context)
+    installSymbolBuiltins(&context)
     installMathBuiltins(&context)
     installGeneratorBuiltins(&context)
     return context.realm

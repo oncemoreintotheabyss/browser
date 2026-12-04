@@ -1,4 +1,2 @@
-call-with-boolean.js sloppy
-call-with-boolean.js strict
 non-callable-join-string-tag.js sloppy
 non-callable-join-string-tag.js strict

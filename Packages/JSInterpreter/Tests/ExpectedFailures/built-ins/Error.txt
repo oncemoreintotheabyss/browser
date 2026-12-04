@@ -4,7 +4,3 @@ is-a-constructor.js sloppy
 is-a-constructor.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict
-tostring-1.js sloppy
-tostring-1.js strict
-tostring-2.js sloppy
-tostring-2.js strict

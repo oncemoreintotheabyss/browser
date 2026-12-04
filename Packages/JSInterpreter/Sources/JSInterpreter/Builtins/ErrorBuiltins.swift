@@ -9,12 +9,14 @@ extension JSRuntime {
     let error = defineErrorConstructor(
       .error, errorPrototype, context.realm.functionPrototype, context)
     defineMethod(errorPrototype, "toString", 0, context, Self.errorToString)
+    defineMethod(error, "isError", 1, context, Self.errorIsError)
     for kind in ErrorKind.allCases where kind != .error {
       let prototype = heap.makeObject(prototype: errorPrototype)
       _ = heap.makePersistentRoot(.object(prototype))
       context.realm.errorPrototypes[kind] = prototype
       defineErrorConstructor(kind, prototype, error, context)
     }
+    installAggregateError(error, &context)
   }
 
   /// The constructor keeps its kind's position in `ErrorKind.allCases` as
@@ -45,29 +47,40 @@ extension JSRuntime {
   {
     let kind = ErrorKind.allCases[Int(call.data.number ?? 0)]
     let newTarget = call.newTarget.isUndefined ? call.callee : call.newTarget
-    let realm = runtime.currentRealm
-    var prototype = realm.errorPrototypes[kind] ?? realm.objectPrototype
-    if let target = newTarget.object,
-      let found = try runtime.get(target, runtime.keys.prototype, receiver: newTarget).object
-    {
-      prototype = found
+    let prototype = try runtime.prototype(from: newTarget) {
+      $0.errorPrototypes[kind] ?? $0.objectPrototype
     }
-    let error = runtime.heap.makeObject(prototype: prototype)
+    let error = runtime.makeObject(prototype: prototype, slots: .errorData)
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
     _ = runtime.heap.root(.object(error))
-    let message = runtime.argument(call, 0)
-    if !message.isUndefined {
-      let text = try runtime.toString(message)
-      runtime.defineBuiltinProperty(error, runtime.keys.message, .string(text))
-    }
-    let options = runtime.argument(call, 1)
-    let cause = runtime.heap.propertyKey("cause")
-    if let optionsObject = options.object, runtime.heap.hasProperty(optionsObject, cause) {
-      let value = try runtime.get(optionsObject, cause, receiver: options)
-      runtime.defineBuiltinProperty(error, cause, value)
-    }
+    try runtime.installErrorMessageAndCause(
+      error, message: runtime.argument(call, 0), options: runtime.argument(call, 1))
     return .object(error)
+  }
+
+  /// The message and InstallErrorCause steps every error constructor
+  /// shares.
+  ///
+  /// ECMA-262 section 20.5.8.1: <https://tc39.es/ecma262/#sec-installerrorcause>
+  mutating func installErrorMessageAndCause(_ error: JSObject, message: JSValue, options: JSValue)
+    throws(JSThrow)
+  {
+    if !message.isUndefined {
+      let text = try toString(message)
+      defineBuiltinProperty(error, keys.message, .string(text))
+    }
+    let cause = heap.propertyKey("cause")
+    if let optionsObject = options.object, heap.hasProperty(optionsObject, cause) {
+      let value = try get(optionsObject, cause, receiver: options)
+      defineBuiltinProperty(error, cause, value)
+    }
+  }
+
+  /// Error.isError ( arg ).
+  static func errorIsError(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    .boolean(runtime.hasSlots(runtime.argument(call, 0), .errorData))
   }
 
   /// Error.prototype.toString ( ).

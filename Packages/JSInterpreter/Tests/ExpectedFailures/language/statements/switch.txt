@@ -1,7 +1,3 @@
-S12.11_A1_T2.js sloppy
-S12.11_A1_T2.js strict
-S12.11_A1_T4.js sloppy
-S12.11_A1_T4.js strict
 cptn-a-abrupt-empty.js sloppy
 cptn-a-abrupt-empty.js strict
 cptn-a-fall-thru-abrupt-empty.js sloppy

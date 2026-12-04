@@ -10,7 +10,7 @@ Not here: tokenizing and parsing CSS syntax (`CSSParser`), selectors (`Selectors
 
 ## Contract
 
-Consumed: `CSSParser` (rules, declarations, component values), `Selectors` (selector lists, matching, specificity, bucket keys), `DOM` (`DOMTree`, `NodeID`), and `StyleOutput` (`ComputedStyle`, `StyledTree`).
+Consumed: `CSSParser` (rules, declarations, component values), `Selectors` (selector lists, matching, specificity, bucket keys), `DOM` (`DOMTree`, `NodeID`), `StyleOutput` (`ComputedStyle`, `StyledTree`), and `Typesetting` (`TextMeasuring`, `FontRequest`, `FontMetrics`, `Paragraph`, for font metrics).
 
 Exposed:
 
@@ -21,12 +21,12 @@ Exposed:
 - `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`) for a future loader. `Stylesheet.declarations(ofStyleAttribute:)`.
 - `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
 - `CascadeOrigin`: user agent, user, author.
-- `StyleResolver(stylesheets:environment:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:)` does it all with the user-agent stylesheet and the document's `style` elements.
+- `StyleResolver(stylesheets:environment:textMeasurer:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:)` does it all with the user-agent stylesheet and the document's `style` elements. `textMeasurer` (any `Typesetting.TextMeasuring`, default nil) gives the font-relative units real metrics: pass `TextMeasurer()` in the browser, `FixedWidthTextMeasurer()` in tests.
 - `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form.
 - `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
-- `FontMetrics`: the font metrics font-relative units use (fallbacks for now).
+- `FontMetrics`: the font metrics font-relative units use, as multiples of the font size, and `FontMetrics.fallback`.
 
 ### `print-styles`
 
@@ -71,6 +71,10 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Font metrics come from `Typesetting`, so `Style` depends on it
+
+`ex`, `cap`, `ch`, `ic`, their root forms, and `lh` under `line-height: normal` use the first available font's metrics (CSS Values 4, section 6.1.1) as `Typesetting` measures them: x-height and cap height from `TextMeasuring.metrics(of:)`, `ch` and `ic` as the max-content widths of "0" and "水", and `normal` as ascent plus descent plus line gap (what `Typesetting` and Layout use for it). `FontMetricsTable` measures each font once at 100 pixels and keeps its metrics as multiples of the size, behind a `Mutex`; an element's font is looked up once, after its font properties are computed. The dependency runs `Style` → `Typesetting` → `DisplayList`; nothing in `Typesetting` knows `Style`, and `Layout` depends on both without a cycle. `StyleResolver` takes any `TextMeasuring`, so tests pass `FixedWidthTextMeasurer` (the Ahem numbers: x-height and cap height 0.8em, every character 1em, `normal` 1em) and stay the same on every machine; without one, `FontMetrics.fallback` is used as before, so existing callers are unchanged. `print-styles` passes `TextMeasurer()`. Rejected: a protocol of `Style`'s own that the engine adapts to `Typesetting`, which is a second protocol for what `TextMeasuring` already says, and an adapter every caller would write. Known limits: `ic` measures "水" with font fallback, where the spec wants 1em when the first available font lacks the glyph; media queries' font-relative units still use the fallbacks (`MediaEnvironment` has no measurer).
 
 ### Every color is gamut mapped to sRGB while parsing
 
@@ -134,10 +138,6 @@ Written from section 15 of the HTML Standard, only with properties Style parses.
 ### Host state comes from `DOMSelectorTree.states`, plus links
 
 `:link` and `:any-link` match HTML `a` and `area` with `href` (nothing is visited), `:defined` matches everything but autonomous custom elements, and every other state (hover, focus, checked, enabled) is whatever the embedder passes. `dir=auto` is treated as no `dir`.
-
-### Font metrics are fallbacks
-
-There is no font in the style stage, so `ex`, `ch`, `ic`, `cap`, and `line-height: normal` (for `lh`) use the fallbacks in `FontMetrics`, mostly the ones CSS Values 4, section 6.1.1, gives. `cap` uses 0.7em, since its fallback is the font's ascent, itself unknown. When the text system can answer for the first available font, pass real metrics.
 
 ### `larger` and `smaller` are a ratio of 1.2
 

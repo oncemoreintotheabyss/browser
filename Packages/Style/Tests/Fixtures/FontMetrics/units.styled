@@ -1,0 +1,50 @@
+html
+  display: block;
+  font-size: 20px;
+  head
+    display: none;
+    font-size: 20px;
+    "\n"
+    "\n"
+    style
+      display: none;
+      font-size: 20px;
+      "\n#units { font-size: 10px; width: 2ex; height: 3ch; min-width: 4cap; min-height: 5ic; }\n#line-height { font-size: 10px; margin-left: 2lh; }\n#root-units { font-size: 10px; width: 1rex; height: 1rch; min-width: 1rcap; min-height: 1ric; margin-left: 1rlh; }\n#calc { font-size: 10px; width: min(1ex, 1cap); height: calc(1ch + 1ic); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    font-size: 20px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#units
+      display: block;
+      font-size: 10px;
+      height: 30px;
+      min-height: 50px;
+      min-width: 32px;
+      width: 16px;
+    "\n"
+    div#line-height
+      display: block;
+      font-size: 10px;
+      margin-left: 20px;
+    "\n"
+    div#root-units
+      display: block;
+      font-size: 10px;
+      height: 20px;
+      margin-left: 20px;
+      min-height: 20px;
+      min-width: 16px;
+      width: 16px;
+    "\n"
+    div#calc
+      display: block;
+      font-size: 10px;
+      height: 20px;
+      width: 8px;
+    "\n\n\n"

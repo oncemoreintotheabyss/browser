@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- `ex`, `ch`, `cap`, `ic`, their root forms, and `lh` under `line-height: normal` use the first available font's metrics from `Typesetting` when `StyleResolver` is given a `TextMeasuring`; `print-styles` measures with the system's fonts.
 - CSS Color 4 and 5: `lab()`, `lch()`, `oklab()`, `oklch()`, `color()` with every predefined space, relative colors, `color-mix()`, and `light-dark()`, converted to sRGB with the spec's gamut mapping. `currentcolor` inside a color function and math functions that need the element's font are resolved when computed. web-platform-tests' color parsing files run under the ratchet: 11038 of 11055 cases pass. Keywords compare in ASCII case only, so a Kelvin sign is not a `k`.
 - CSS Values 4's math functions: `min()`, `max()`, `clamp()`, `round()`, `mod()`, `rem()`, `abs()`, `sign()`, the trigonometric and exponential functions, and the numeric constants, type-checked as the spec says, evaluated while parsing where they can be and with the element's font and viewport otherwise. web-platform-tests' math function files run under the ratchet: 1178 of 1303 cases pass.
 - web-platform-tests' `css/css-cascade` layer files (`layer-basic`, `layer-important`, `layer-vs-inline-style`) run from the pinned checkout: 47 of 47 cases pass.

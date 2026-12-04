@@ -26,18 +26,20 @@ let package = Package(
     .package(path: "../DocumentParser"),
     .package(path: "../Selectors"),
     .package(path: "../StyleOutput"),
+    // Font metrics for the font-relative units, through `TextMeasuring`.
+    .package(path: "../Typesetting"),
   ],
   targets: [
     .target(
       name: "Style",
-      dependencies: ["CSSParser", "DOM", "Selectors", "StyleOutput"],
+      dependencies: ["CSSParser", "DOM", "Selectors", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .target(
       name: "StyleTool",
-      dependencies: ["DOM", "DocumentParser", "Style", "StyleOutput"],
+      dependencies: ["DOM", "DocumentParser", "Style", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -53,6 +55,7 @@ let package = Package(
       name: "StyleTests",
       dependencies: [
         "CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput", "StyleTool",
+        "Typesetting",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

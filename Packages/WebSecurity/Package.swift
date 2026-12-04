@@ -14,16 +14,20 @@ let package = Package(
       targets: ["WebSecurity"]
     )
   ],
+  dependencies: [
+    .package(path: "../WebURL")
+  ],
   targets: [
     .target(
       name: "WebSecurity",
+      dependencies: ["WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "WebSecurityTests",
-      dependencies: ["WebSecurity"],
+      dependencies: ["WebSecurity", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

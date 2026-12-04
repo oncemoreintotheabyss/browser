@@ -1,0 +1,184 @@
+{
+  "about": "Cases ported by hand from web-platform-tests at 81d7e265a21b36ca4e752e6359d2024d8fffba78, one group per upstream file. wptserve's substitutions are written out: {{host}} is web-platform.test, {{domains[www]}} is www.web-platform.test, {{hosts[alt][]}} is not-web-platform.test, the HTTP ports are 8000 and 8001, the HTTPS ports 8443 and 8444. Each case asks whether its policy, delivered each way the upstream file delivers it, blocks one request from the document.",
+  "groups": [
+    {
+      "file": "content-security-policy/generic/only-valid-whitespaces-are-allowed.html",
+      "document": "http://web-platform.test:8000/content-security-policy/generic/support/load_img_and_post_result_meta.sub.html",
+      "url": "http://web-platform.test:8000/content-security-policy/support/pass.png",
+      "destination": "image",
+      "deliveries": ["meta", "header"],
+      "cases": [
+        { "name": "Should load image without any CSP", "policy": "", "blocked": false },
+        { "name": "Should not load image with 'none' CSP", "policy": "img-src 'none';", "blocked": true },
+        { "name": "U+0009 TAB should be properly parsed between directive name and value", "policy": "img-src\u0009'none';", "blocked": true },
+        { "name": "U+000C FF should be properly parsed between directive name and value", "policy": "img-src\u000C'none';", "blocked": true },
+        { "name": "U+000A LF should be properly parsed between directive name and value", "policy": "img-src\u000A'none';", "blocked": true },
+        { "name": "U+000D CR should be properly parsed between directive name and value", "policy": "img-src\u000D'none';", "blocked": true },
+        { "name": "U+0020 SPACE should be properly parsed between directive name and value", "policy": "img-src 'none';", "blocked": true },
+        { "name": "U+0009 TAB should be properly parsed inside directive value", "policy": "img-src http://example.com\u0009http://example2.com;", "blocked": true },
+        { "name": "U+000C FF should be properly parsed inside directive value", "policy": "img-src http://example.com\u000Chttp://example2.com;", "blocked": true },
+        { "name": "U+000A LF should be properly parsed inside directive value", "policy": "img-src http://example.com\u000Ahttp://example2.com;", "blocked": true },
+        { "name": "U+000D CR should be properly parsed inside directive value", "policy": "img-src http://example.com\u000Dhttp://example2.com;", "blocked": true },
+        { "name": "U+0020 SPACE should be properly parsed inside directive value", "policy": "img-src http://example.com http://example2.com;", "blocked": true },
+        { "name": "U+00A0 NBSP should not be parsed between directive name and value", "policy": "img-src 'none';", "blocked": false },
+        { "name": "U+00A0 NBSP should not be parsed inside directive value", "policy": "img-src http://example.com http://example2.com;", "blocked": false },
+        { "name": "U+000B VT should not be parsed between directive name and value", "policy": "img-src\u000B'none';", "blocked": false },
+        { "name": "U+000B VT should not be parsed inside directive value", "policy": "img-src http://example.com\u000Bhttp://example2.com;", "blocked": false }
+      ]
+    },
+    {
+      "file": "content-security-policy/generic/invalid-characters-in-policy.html",
+      "document": "http://web-platform.test:8000/content-security-policy/generic/support/load_img_and_post_result_meta.sub.html",
+      "url": "http://web-platform.test:8000/content-security-policy/support/pass.png",
+      "destination": "image",
+      "deliveries": ["meta", "header"],
+      "cases": [
+        { "name": "Should load image without any CSP", "policy": "", "blocked": false },
+        { "name": "Should not load image with 'none' CSP", "policy": "img-src 'none';", "blocked": true },
+        { "name": "Non-ASCII character in directive value should drop the whole directive.", "policy": "img-src 'none' ¡invalid-source; style-src 'none'", "blocked": false },
+        { "name": "Non-ASCII quote character in directive value should drop the whole directive.", "policy": "img-src ‘none’;", "blocked": false },
+        { "name": "Non-ASCII character in directive value should not affect other directives.", "policy": "img-src 'none'; style-src ¡invalid-source 'none'", "blocked": true },
+        { "name": "Non-ASCII character in directive name should not affect other directives.", "policy": "img-src 'none'; style¡-src 'none'", "blocked": true }
+      ]
+    },
+    {
+      "file": "content-security-policy/generic/case-insensitive-scheme.sub.html",
+      "document": "http://web-platform.test:8000/content-security-policy/generic/support/load_img_and_post_result_meta.sub.html",
+      "url": "http://web-platform.test:8000/content-security-policy/support/pass.png",
+      "destination": "image",
+      "deliveries": ["meta", "header"],
+      "cases": [
+        { "name": "Lowercase `http` should allow the image to load.", "policy": "img-src http://web-platform.test:8000/", "blocked": false },
+        { "name": "Mixed-case `http` should allow the image to load.", "policy": "img-src HtTp://web-platform.test:8000/", "blocked": false },
+        { "name": "Uppercase `http` should allow the image to load.", "policy": "img-src HTTP://web-platform.test:8000/", "blocked": false }
+      ]
+    },
+    {
+      "file": "content-security-policy/parsing/invalid-bytes.html",
+      "document": "http://web-platform.test:8000/content-security-policy/parsing/support/csp.py",
+      "url": "http://web-platform.test:8000/content-security-policy/support/pass.png",
+      "destination": "image",
+      "deliveries": ["header"],
+      "cases": [
+        { "name": "img-src 'none'\\x01 should allow rendering (Invalid directive ignored).", "policy": "img-src 'none'\u0001", "blocked": false },
+        { "name": "img-src 'none' http:\\x01 should allow rendering (Invalid directive ignored).", "policy": "img-src 'none' http\u0001", "blocked": false },
+        { "name": "img-src 'self'\\x01 should allow rendering (Invalid directive ignored).", "policy": "img-src 'self'\u0001", "blocked": false },
+        { "name": "img-src 'none'; media-src 'self'\\x01 should block rendering.", "policy": "img-src 'none'; media-src 'self'\u0001", "blocked": true },
+        { "name": "img-src 'self'; media-src 'self'\\x01 should allow rendering.", "policy": "img-src 'self'; media-src 'self'\u0001", "blocked": false },
+        { "name": "img-src 'self', img-src 'self'\\x01 should allow rendering.", "policy": "img-src 'self', img-src 'self'\u0001", "blocked": false },
+        { "name": "img-src 'none', img-src 'self'\\x01 should block rendering.", "policy": "img-src 'none', img-src 'self'\u0001", "blocked": true },
+        { "name": "img-src 'self', img-src\\x01 should allow rendering.", "policy": "img-src 'self', img-src\u0001", "blocked": false },
+        { "name": "img-src 'none', img-src\\x01 should block rendering.", "policy": "img-src 'none', img-src\u0001", "blocked": true },
+        { "name": "img-src 'none'\\x7f should allow rendering (Invalid directive ignored).", "policy": "img-src 'none'\u007F", "blocked": false },
+        { "name": "img-src 'none' http:\\x7f should allow rendering (Invalid directive ignored).", "policy": "img-src 'none' http\u007F", "blocked": false },
+        { "name": "img-src 'self'\\x7f should allow rendering (Invalid directive ignored).", "policy": "img-src 'self'\u007F", "blocked": false },
+        { "name": "img-src 'none'; media-src 'self'\\x7f should block rendering.", "policy": "img-src 'none'; media-src 'self'\u007F", "blocked": true },
+        { "name": "img-src 'self'; media-src 'self'\\x7f should allow rendering.", "policy": "img-src 'self'; media-src 'self'\u007F", "blocked": false },
+        { "name": "img-src 'self', img-src 'self'\\x7f should allow rendering.", "policy": "img-src 'self', img-src 'self'\u007F", "blocked": false },
+        { "name": "img-src 'none', img-src 'self'\\x7f should block rendering.", "policy": "img-src 'none', img-src 'self'\u007F", "blocked": true },
+        { "name": "img-src 'self', img-src\\x7f should allow rendering.", "policy": "img-src 'self', img-src\u007F", "blocked": false },
+        { "name": "img-src 'none', img-src\\x7f should block rendering.", "policy": "img-src 'none', img-src\u007F", "blocked": true }
+      ]
+    },
+    {
+      "file": "content-security-policy/parsing/invalid-directive.html",
+      "document": "http://web-platform.test:8000/content-security-policy/parsing/invalid-directive.html",
+      "url": "http://web-platform.test:8000/content-security-policy/support/fail.png",
+      "destination": "image",
+      "deliveries": ["meta"],
+      "cases": [
+        { "name": "Even if an unknown directive is specified, img-src is honored.", "policy": "img-src 'none'; aaa;", "blocked": true }
+      ]
+    },
+    {
+      "file": "content-security-policy/img-src/",
+      "document": "http://web-platform.test:8000/content-security-policy/img-src/test.html",
+      "destination": "image",
+      "deliveries": ["meta"],
+      "cases": [
+        { "name": "img-src-host-partial-wildcard-allowed.sub.html", "policy": "img-src *.web-platform.test:8000", "url": "http://www.web-platform.test:8000/content-security-policy/support/pass.png", "blocked": false },
+        { "name": "img-src-full-host-wildcard-blocked.sub.html", "policy": "img-src *.web-platform.test:8000", "url": "http://web-platform.test:8000/content-security-policy/support/fail.png", "blocked": true },
+        { "name": "img-src-port-wildcard-allowed.sub.html", "policy": "img-src http://www.web-platform.test:*", "url": "http://www.web-platform.test:8000/content-security-policy/support/pass.png", "blocked": false },
+        { "name": "img-src-4_1.sub.html: same origin", "policy": "img-src 'self' www.web-platform.test:8000", "url": "http://web-platform.test:8000/content-security-policy/support/pass.png", "blocked": false },
+        { "name": "img-src-4_1.sub.html: www1, not listed", "policy": "img-src 'self' www.web-platform.test:8000", "url": "http://www1.web-platform.test/content-security-policy/support/fail.png", "blocked": true },
+        { "name": "img-src-4_1.sub.html: www on the listed port", "policy": "img-src 'self' www.web-platform.test:8000", "url": "http://www.web-platform.test:8000/content-security-policy/support/pass.png", "blocked": false },
+        { "name": "img-src-wildcard-allowed.html: same origin", "policy": "img-src *;", "url": "http://web-platform.test:8000/content-security-policy/support/pass.png", "blocked": false },
+        { "name": "img-src-none-blocks-data-uri.html", "policy": "img-src 'none';", "url": "data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", "blocked": true },
+        { "name": "img-src-self-unique-origin.html: 'self' in a data: document matches nothing", "document": "data:text/html,%3Cscript%3E%3C/script%3E", "policy": "img-src 'self'", "url": "data:image/gif;base64,R0lGODlhEAAQAMQAAORHHOVSKudfOulrSOp3WOyDZu6QdvCchPGolfO0o", "blocked": true }
+      ]
+    },
+    {
+      "file": "content-security-policy/generic/source-list-wildcard-host-and-port.https.sub.html",
+      "document": "https://web-platform.test:8443/content-security-policy/generic/source-list-wildcard-host-and-port.https.sub.html",
+      "destination": "",
+      "deliveries": ["meta"],
+      "cases": [
+        { "name": "\"*:*\" with a path allows the path on the document's own origin", "policy": "connect-src *:*/content-security-policy/support/resource.py", "url": "https://web-platform.test:8443/content-security-policy/support/resource.py?same-origin", "blocked": false },
+        { "name": "\"*:*\" with a path allows the path on a different port", "policy": "connect-src *:*/content-security-policy/support/resource.py", "url": "https://web-platform.test:8444/content-security-policy/support/resource.py?other-port", "blocked": false },
+        { "name": "\"*:*\" with a path allows the path on a different host", "policy": "connect-src *:*/content-security-policy/support/resource.py", "url": "https://not-web-platform.test:8443/content-security-policy/support/resource.py?other-host", "blocked": false },
+        { "name": "\"*:*\" with a path does not allow other paths", "policy": "connect-src *:*/content-security-policy/support/resource.py", "url": "https://web-platform.test:8443/common/blank.html", "blocked": true }
+      ]
+    },
+    {
+      "file": "content-security-policy/generic/src-trailing-dot.sub.any.js",
+      "document": "http://web-platform.test:8000/content-security-policy/generic/src-trailing-dot.sub.any.html",
+      "destination": "",
+      "deliveries": ["header"],
+      "cases": [
+        { "name": "Fetch from host with trailing dot should be allowed by CSP.", "policy": "connect-src http://web-platform.test.:8000", "url": "http://web-platform.test.:8000/content-security-policy/support/resource.py", "blocked": false }
+      ]
+    },
+    {
+      "file": "content-security-policy/script-src/script-src-strict_dynamic_discard_source_expressions.html",
+      "document": "http://web-platform.test:8000/content-security-policy/script-src/script-src-strict_dynamic_discard_source_expressions.html",
+      "url": "http://web-platform.test:8000/content-security-policy/script-src/simpleSourcedScript.js",
+      "destination": "script",
+      "deliveries": ["header"],
+      "cases": [
+        { "name": "Script injected via `appendChild` is allowed with `strict-dynamic`, ignoring 'self'.", "policy": "script-src 'self' 'strict-dynamic' 'nonce-dummy'", "parser": "not-parser-inserted", "blocked": false },
+        { "name": "Parser-inserted same-origin script without a nonce is blocked: 'self' is discarded.", "policy": "script-src 'self' 'strict-dynamic' 'nonce-dummy'", "parser": "parser-inserted", "blocked": true },
+        { "name": "Parser-inserted script with the nonce is allowed.", "policy": "script-src 'self' 'strict-dynamic' 'nonce-dummy'", "parser": "parser-inserted", "nonce": "dummy", "blocked": false }
+      ]
+    },
+    {
+      "file": "content-security-policy/script-src/script-src-sri_hash.sub.html",
+      "document": "http://web-platform.test:8000/content-security-policy/script-src/script-src-sri_hash.sub.html",
+      "url": "http://web-platform.test:8000/content-security-policy/script-src/simpleSourcedScript.js",
+      "destination": "script",
+      "deliveries": ["header"],
+      "policy": "script-src www.web-platform.test:* 'nonce-dummy' 'sha256-wIc3KtqOuTFEu6t17sIBuOswgkV406VJvhSk79Gw6U0=' 'ShA256-L7/UQ9VWpyG7C9RDEC4ctS5hI3Zcw+ta+haPGlByG9c=' 'sha512-rYCVMxWV5nq8IsMo+UZNObWtEiWGok/vDN8BMoEQi41s0znSes6E1Q2aag3Lw3u2J1w2rqH7uF2ws6FpQhfSOA=='",
+      "cases": [
+        { "name": "matching integrity", "integrity": "sha256-L7/UQ9VWpyG7C9RDEC4ctS5hI3Zcw+ta+haPGlByG9c=", "blocked": false },
+        { "name": "multiple matching integrity", "integrity": "sha256-L7/UQ9VWpyG7C9RDEC4ctS5hI3Zcw+ta+haPGlByG9c= sha512-rYCVMxWV5nq8IsMo+UZNObWtEiWGok/vDN8BMoEQi41s0znSes6E1Q2aag3Lw3u2J1w2rqH7uF2ws6FpQhfSOA==", "blocked": false },
+        { "name": "no integrity", "integrity": "", "blocked": true },
+        { "name": "matching plus unsupported integrity", "integrity": "sha256-L7/UQ9VWpyG7C9RDEC4ctS5hI3Zcw+ta+haPGlByG9c= sha999-xyz", "blocked": false },
+        { "name": "mismatched integrity", "integrity": "sha256-xyz", "blocked": true },
+        { "name": "multiple mismatched integrity", "integrity": "sha256-xyz sha256-zyx", "blocked": true },
+        { "name": "partially matching integrity", "integrity": "sha256-L7/UQ9VWpyG7C9RDEC4ctS5hI3Zcw+ta+haPGlByG9c= sha256-xyz", "blocked": true },
+        { "name": "crossorigin no integrity but allowed host", "url": "http://www.web-platform.test:8000/content-security-policy/script-src/crossoriginScript.js", "integrity": "", "blocked": false },
+        { "name": "crossorigin mismatched integrity but allowed host", "url": "http://www.web-platform.test:8000/content-security-policy/script-src/crossoriginScript.js", "integrity": "sha256-kKJ5c48yxzaaSBupJSCmY50hkD8xbVgZgLHLtmnkeAo=", "blocked": false }
+      ]
+    },
+    {
+      "file": "content-security-policy/worker-src/",
+      "document": "http://web-platform.test:8000/content-security-policy/worker-src/test.html",
+      "url": "http://web-platform.test:8000/content-security-policy/support/ping.js",
+      "destination": "worker",
+      "deliveries": ["meta"],
+      "cases": [
+        { "name": "dedicated-child.sub.html: same origin", "policy": "child-src http://web-platform.test:8000 blob:", "blocked": false },
+        { "name": "dedicated-child.sub.html: blob:", "policy": "child-src http://web-platform.test:8000 blob:", "url": "blob:http://web-platform.test:8000/6b9f8a4e-0f33-4c39-9d7d-8e4ab6f1d6a1", "blocked": false },
+        { "name": "dedicated-fallback.sub.html: same origin", "policy": "worker-src http://web-platform.test:8000 blob:; child-src 'none'", "blocked": false },
+        { "name": "dedicated-list.sub.html: same origin", "policy": "worker-src http://web-platform.test:8000 blob:", "blocked": false },
+        { "name": "dedicated-none.sub.html: same origin", "policy": "worker-src 'none'", "blocked": true },
+        { "name": "dedicated-none.sub.html: blob:", "policy": "worker-src 'none'", "url": "blob:http://web-platform.test:8000/6b9f8a4e-0f33-4c39-9d7d-8e4ab6f1d6a1", "blocked": true },
+        { "name": "dedicated-self.sub.html", "policy": "worker-src 'self'", "blocked": false },
+        { "name": "dedicated-worker-src-child-fallback-blocked.sub.html", "policy": "child-src 'none'; script-src 'self'; default-src 'none'; ", "blocked": true },
+        { "name": "dedicated-worker-src-child-fallback.sub.html", "policy": "child-src 'self'; script-src 'none' 'nonce-foo'; default-src 'none'; ", "blocked": false },
+        { "name": "dedicated-worker-src-default-fallback.sub.html", "policy": "default-src 'self'", "blocked": false },
+        { "name": "dedicated-worker-src-script-fallback.sub.html", "policy": "script-src 'self'; default-src 'none'; ", "blocked": false },
+        { "name": "dedicated-worker-src-self-fallback.sub.html", "policy": "worker-src 'self'; child-src 'none'; script-src 'none' 'nonce-foo'; default-src 'none'; ", "blocked": false }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ extension DOMTree {
     _ data: String,
     in document: NodeID
   ) throws(DOMError) -> NodeID {
-    guard !isHTMLDocument(document) else { throw .notSupported }
+    guard !isHTMLDocument(nodeDocument(of: document)) else { throw .notSupported }
     guard !data.contains("]]>") else { throw .invalidCharacter }
     return addCharacterData(kind: .cdataSection, data: data, document: document)
   }

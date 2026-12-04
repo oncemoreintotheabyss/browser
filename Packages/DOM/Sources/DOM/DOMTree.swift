@@ -10,6 +10,9 @@
 /// snapshot that later changes to the original do not disturb, so a copy can be
 /// read on another thread while the original keeps changing.
 ///
+/// Nodes are created for a document: every creation method takes it as `in:`.
+/// Any node can be passed there, and stands for its node document.
+///
 /// Passing a `NodeID` to a tree that did not make it is a programming error.
 public struct DOMTree: Sendable {
   @usableFromInline var rows: ContiguousArray<NodeRow> = []
@@ -58,12 +61,16 @@ public struct DOMTree: Sendable {
   }
 
   /// Adds a row for a new node that is not in any tree yet.
+  ///
+  /// `document` may be any node; the new node's node document is that node's.
+  /// Every `in:` parameter of the creation methods ends up here, so they all
+  /// accept any node. Nil makes the new node its own node document, which is
+  /// what a document is.
   mutating func addNode(kind: NodeKind, document: NodeID?, payload: Int = 0) -> NodeID {
     precondition(rows.count < Int(NodeID.noRow), "a DOMTree holds at most 2^32 - 1 nodes")
     let row = UInt32(rows.count)
-    rows.append(
-      NodeRow(document: document?.row ?? row, payload: UInt32(payload), kind: kind)
-    )
+    let documentRow = document.map { rows[Int($0.row)].document } ?? row
+    rows.append(NodeRow(document: documentRow, payload: UInt32(payload), kind: kind))
     return NodeID(row: row)
   }
 }

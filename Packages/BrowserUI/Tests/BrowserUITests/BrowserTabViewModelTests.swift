@@ -189,6 +189,50 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
+  func `reload and stop are also separate actions, for the menu bar`() throws {
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+
+    viewModel.stopLoading()
+    #expect(!viewModel.isLoading)
+
+    viewModel.addressText = "exam"
+    viewModel.reload()
+    #expect(viewModel.isLoading)
+    #expect(page.reloadCount == 1)
+    #expect(viewModel.addressText == "https://example.com/")
+  }
+
+  @Test
+  func `reloading from the menu bar retries a failed navigation`() throws {
+    let url = try #require(URL(string: "https://example.invalid/page"))
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    page.failLoading(with: NavigationFailure(reason: .timedOut, url: url, description: ""))
+
+    viewModel.reload()
+
+    #expect(page.currentURL == url)
+    #expect(page.reloadCount == 0)
+  }
+
+  @Test
+  func `there is nothing to reload before anything has loaded`() throws {
+    #expect(!viewModel.canReload)
+
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    #expect(viewModel.canReload)
+  }
+
+  @Test
+  func `each request to open a location is a new request to focus the address bar`() {
+    #expect(viewModel.addressBarFocusRequestCount == 0)
+
+    viewModel.focusAddressBar()
+    viewModel.focusAddressBar()
+
+    #expect(viewModel.addressBarFocusRequestCount == 2)
+  }
+
+  @Test
   func `progress follows the page`() throws {
     #expect(viewModel.progress == 0.0)
 

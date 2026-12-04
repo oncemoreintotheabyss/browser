@@ -10,6 +10,5 @@ struct ReloadButton: View {
       systemImage: viewModel.isLoading ? "xmark" : "arrow.clockwise",
       action: viewModel.reloadOrStop
     )
-    .keyboardShortcut("r", modifiers: .command)
   }
 }

@@ -1,0 +1,11 @@
+# Changelog
+
+Newest first: add new entries at the top of their section.
+
+## Unreleased
+
+- Added reference-image tests: the DisplayList fixtures drawn at 1x and 2x and compared with committed PNGs within a tolerance; `RASTER_RECORD_REFERENCE_IMAGES=1` writes them again.
+- Added `PNGEncoder`, which encodes a `Bitmap` as PNG with ImageIO.
+- Added `CoreGraphicsRasterizer`, which draws every display list command: fills, borders, glyph runs, images, clips, transforms, and opacity groups.
+- Added the `Rasterizer` protocol, `RasterResources`, `Bitmap`, `Pixel`, and `RasterError`.
+- Generated the Raster package.

@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- SwiftLint's line length ignores lines whose length comes from a URL, so spec citations stay on one line.
 - CI's macOS jobs time out after 20 minutes; SwiftLint allows identifiers up to 70 characters and no longer flags `String(decoding:as:)`; `AGENT.md` spells out where fixtures and expected-failure lists live and when an inline lint disable is acceptable.
 - SwiftLint: `opening_brace` is off (it contradicts `swift format`) and `case` statements no longer count toward cyclomatic complexity.
 - CI builds and tests packages and apps once, in the merge queue, instead of on the pull request, in the queue, and again on `main`. Working out what a change affects moved to a Linux runner.

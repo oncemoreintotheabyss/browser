@@ -9,6 +9,7 @@
 #   script/changelog-collect --list    # print what is pending, change nothing
 #   script/changelog-collect --check   # fail if a fragment is malformed (run by script/lint-repo)
 
+require 'bundler/setup'
 require 'optparse'
 require_relative 'lib/changelog/collection'
 

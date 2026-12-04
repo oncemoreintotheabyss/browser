@@ -1,0 +1,77 @@
+1 [script-on] <p id="status"><noscript><strong>A</strong></noscript><span>
+5 [script-off] <table><td></tbody>A
+5 [script-on] <table><td></tbody>A
+6 [script-off] <table><td></thead>A
+6 [script-on] <table><td></thead>A
+7 [script-off] <table><td></tfoot>A
+7 [script-on] <table><td></tfoot>A
+8 [script-off] <table><thead><td></tbody>A
+8 [script-on] <table><thead><td></tbody>A
+10 [script-off] <table><input>
+10 [script-on] <table><input>
+11 [script-off] <b><em><dcell><postfield><postfield><postfield><postfield><m
+11 [script-on] <b><em><dcell><postfield><postfield><postfield><postfield><m
+12 [script-off] <b><em><foo><foo><aside></b>
+12 [script-on] <b><em><foo><foo><aside></b>
+13 [script-off] <b><em><foo><foo><aside></b></em>
+13 [script-on] <b><em><foo><foo><aside></b></em>
+14 [script-off] <b><em><foo><foo><foo><aside></b>
+14 [script-on] <b><em><foo><foo><foo><aside></b>
+15 [script-off] <b><em><foo><foo><foo><aside></b></em>
+15 [script-on] <b><em><foo><foo><foo><aside></b></em>
+16 [script-off] <b><em><foo><foo><foo><foo><foo><foo><foo><foo><foo><foo><as
+16 [script-on] <b><em><foo><foo><foo><foo><foo><foo><foo><foo><foo><foo><as
+17 [script-off] <b><em><foo><foob><foob><foob><foob><fooc><fooc><fooc><fooc>
+17 [script-on] <b><em><foo><foob><foob><foob><foob><fooc><fooc><fooc><fooc>
+18 [script-off] <option><XH<optgroup></optgroup>
+18 [script-on] <option><XH<optgroup></optgroup>
+19 [script-off] <svg><foreignObject><div>foo</div><plaintext></foreignObject
+19 [script-on] <svg><foreignObject><div>foo</div><plaintext></foreignObject
+20 [script-off] <svg><foreignObject></foreignObject><title></svg>foo
+20 [script-on] <svg><foreignObject></foreignObject><title></svg>foo
+21 [script-off] </foreignObject><plaintext><div>foo</div>
+21 [script-on] </foreignObject><plaintext><div>foo</div>
+22 [script-off] <svg xml:base xml:lang xml:space xml:baaah definitionurl>
+22 [script-on] <svg xml:base xml:lang xml:space xml:baaah definitionurl>
+23 [script-off] <math definitionurl xlink:title xlink:show>
+23 [script-on] <math definitionurl xlink:title xlink:show>
+24 [script-off] <math DEFINITIONURL>
+24 [script-on] <math DEFINITIONURL>
+26 [script-off] <select><option><hr>
+26 [script-on] <select><option><hr>
+27 [script-off] <select><optgroup><option><hr>
+27 [script-on] <select><optgroup><option><hr>
+28 [script-off] <select><optgroup><hr>
+28 [script-on] <select><optgroup><hr>
+29 [script-off] <select><option><optgroup><hr>
+29 [script-on] <select><option><optgroup><hr>
+30 [script-off] <table><tr><td><select><hr>
+30 [script-on] <table><tr><td><select><hr>
+31 [script-off] <table><tr><td><select><option><hr>
+31 [script-on] <table><tr><td><select><option><hr>
+32 [script-off] <table><tr><td><select><optgroup><option><hr>
+32 [script-on] <table><tr><td><select><optgroup><option><hr>
+33 [script-off] <table><tr><td><select><optgroup><hr>
+33 [script-on] <table><tr><td><select><optgroup><hr>
+34 [script-off] <table><tr><td><select><option><optgroup><hr>
+34 [script-on] <table><tr><td><select><option><optgroup><hr>
+35 [script-off] <select><div><i></div><option>option
+35 [script-on] <select><div><i></div><option>option
+36 [script-off] <div><i></div><option>option
+36 [script-on] <div><i></div><option>option
+40 [script-off] <select><button><select></select></button></select>
+40 [script-on] <select><button><select></select></button></select>
+41 [script-off] <select><button><div><select></select>
+41 [script-on] <select><button><div><select></select>
+42 [script-off] <select><div><option><img>option</option></div></select>
+42 [script-on] <select><div><option><img>option</option></div></select>
+43 [script-off] <select><input>
+43 [script-on] <select><input>
+44 [script-off] <select><button><selectedcontent></button><option>X
+44 [script-on] <select><button><selectedcontent></button><option>X
+45 [script-off] <select><button><selectedcontent></button><option>x<i>i<b>ib
+45 [script-on] <select><button><selectedcontent></button><option>x<i>i<b>ib
+46 [script-off] <select><button><selectedcontent></button><option>X<option>Y
+46 [script-on] <select><button><selectedcontent></button><option>X<option>Y
+47 [script-off] <select><button><selectedcontent></button><option>X<option s
+47 [script-on] <select><button><selectedcontent></button><option>X<option s

@@ -1,0 +1,2 @@
+0 [script-on] <table><tr><script>var t=document.querySelector('table');doc
+1 [script-on] <table><tr><script>var t=document.querySelector('table');doc

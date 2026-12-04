@@ -1,0 +1,34 @@
+0 [script-off] <a><p></a></p>
+0 [script-on] <a><p></a></p>
+1 [script-off] <a>1<p>2</a>3</p>
+1 [script-on] <a>1<p>2</a>3</p>
+2 [script-off] <a>1<button>2</a>3</button>
+2 [script-on] <a>1<button>2</a>3</button>
+3 [script-off] <a>1<b>2</a>3</b>
+3 [script-on] <a>1<b>2</a>3</b>
+4 [script-off] <a>1<div>2<div>3</a>4</div>5</div>
+4 [script-on] <a>1<div>2<div>3</a>4</div>5</div>
+5 [script-off] <table><a>1<p>2</a>3</p>
+5 [script-on] <table><a>1<p>2</a>3</p>
+6 [script-off] <b><b><a><p></a>
+6 [script-on] <b><b><a><p></a>
+7 [script-off] <b><a><b><p></a>
+7 [script-on] <b><a><b><p></a>
+8 [script-off] <a><b><b><p></a>
+8 [script-on] <a><b><b><p></a>
+9 [script-off] <p>1<s id="A">2<b id="B">3</p>4</s>5</b>
+9 [script-on] <p>1<s id="A">2<b id="B">3</p>4</s>5</b>
+10 [script-off] <table><a>1<td>2</td>3</table>
+10 [script-on] <table><a>1<td>2</td>3</table>
+11 [script-off] <table>A<td>B</td>C</table>
+11 [script-on] <table>A<td>B</td>C</table>
+12 [script-off] <a><svg><tr><input></a>
+12 [script-on] <a><svg><tr><input></a>
+13 [script-off] <div><a><b><div><div><div><div><div><div><div><div><div><div
+13 [script-on] <div><a><b><div><div><div><div><div><div><div><div><div><div
+14 [script-off] <div><a><b><u><i><code><div></a>
+14 [script-on] <div><a><b><u><i><code><div></a>
+16 [script-off] <p><b><b><b><b><p>x
+16 [script-on] <p><b><b><b><b><p>x
+17 [script-off] <b><em><foo><foob><fooc><aside></b></em>
+17 [script-on] <b><em><foo><foob><fooc><aside></b></em>

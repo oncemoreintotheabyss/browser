@@ -1,0 +1,94 @@
+1 [script-off] <html>?<frameset></frameset>
+1 [script-on] <html>?<frameset></frameset>
+2 [script-off] <html> ? <frameset></frameset>
+2 [script-on] <html> ? <frameset></frameset>
+3 [script-off] <html>a?a<frameset></frameset>
+3 [script-on] <html>a?a<frameset></frameset>
+4 [script-off] <html>??<frameset></frameset>
+4 [script-on] <html>??<frameset></frameset>
+5 [script-off] <html>?
+5 [script-on] <html>?
+9 [script-off] <plaintext>?filler?text?
+9 [script-on] <plaintext>?filler?text?
+10 [script-off] <svg><![CDATA[?filler?text?]]>
+10 [script-on] <svg><![CDATA[?filler?text?]]>
+13 [script-off] <body><svg><foreignObject>?filler?text
+13 [script-on] <body><svg><foreignObject>?filler?text
+14 [script-off] <svg>?filler?text
+14 [script-on] <svg>?filler?text
+15 [script-off] <svg>?<frameset>
+15 [script-on] <svg>?<frameset>
+16 [script-off] <svg>? <frameset>
+16 [script-on] <svg>? <frameset>
+17 [script-off] <svg>?a<frameset>
+17 [script-on] <svg>?a<frameset>
+18 [script-off] <svg>?</svg><frameset>
+18 [script-on] <svg>?</svg><frameset>
+19 [script-off] <svg>? </svg><frameset>
+19 [script-on] <svg>? </svg><frameset>
+20 [script-off] <svg>?a</svg><frameset>
+20 [script-on] <svg>?a</svg><frameset>
+21 [script-off] U+0000 NULL in a CDATA section in foreign content does not s
+21 [script-on] U+0000 NULL in a CDATA section in foreign content does not s
+22 [script-off] U+0000 NULL in a CDATA section at an HTML integration point 
+22 [script-on] U+0000 NULL in a CDATA section at an HTML integration point 
+23 [script-off] U+FFFD after U+0000 NULL in foreign content sets frameset-ok
+23 [script-on] U+FFFD after U+0000 NULL in foreign content sets frameset-ok
+24 [script-off] U+0000 NULL after a less-than sign is ignored in body
+24 [script-on] U+0000 NULL after a less-than sign is ignored in body
+25 [script-off] U+0000 NULL in a CDATA section at an HTML integration point 
+25 [script-on] U+0000 NULL in a CDATA section at an HTML integration point 
+26 [script-off] <svg><path></path></svg><frameset>
+26 [script-on] <svg><path></path></svg><frameset>
+27 [script-off] <svg><p><frameset>
+27 [script-on] <svg><p><frameset>
+28 [script-off] <!DOCTYPE html><pre>????A</pre>
+28 [script-on] <!DOCTYPE html><pre>????A</pre>
+29 [script-off] <!DOCTYPE html><pre>??A</pre>
+29 [script-on] <!DOCTYPE html><pre>??A</pre>
+30 [script-off] <!DOCTYPE html><pre>?A</pre>
+30 [script-on] <!DOCTYPE html><pre>?A</pre>
+31 [script-off] <!DOCTYPE html><table><tr><td><math><mtext>?a
+31 [script-on] <!DOCTYPE html><table><tr><td><math><mtext>?a
+32 [script-off] <!DOCTYPE html><table><tr><td><svg><foreignObject>?a
+32 [script-on] <!DOCTYPE html><table><tr><td><svg><foreignObject>?a
+33 [script-off] <!DOCTYPE html><math><mi>a?b
+33 [script-on] <!DOCTYPE html><math><mi>a?b
+34 [script-off] <!DOCTYPE html><math><mo>a?b
+34 [script-on] <!DOCTYPE html><math><mo>a?b
+35 [script-off] <!DOCTYPE html><math><mn>a?b
+35 [script-on] <!DOCTYPE html><math><mn>a?b
+36 [script-off] <!DOCTYPE html><math><ms>a?b
+36 [script-on] <!DOCTYPE html><math><ms>a?b
+37 [script-off] <!DOCTYPE html><math><mtext>a?b
+37 [script-on] <!DOCTYPE html><math><mtext>a?b
+38 [script-off] <math>?filler?text
+38 [script-on] <math>?filler?text
+39 [script-off] <math><![CDATA[?filler?text?]]>
+39 [script-on] <math><![CDATA[?filler?text?]]>
+40 [script-off] <math><annotation-xml>?x
+40 [script-on] <math><annotation-xml>?x
+41 [script-off] <math><annotation-xml encoding="text/html">?x
+41 [script-on] <math><annotation-xml encoding="text/html">?x
+42 [script-off] ?filler?text
+42 [script-on] ?filler?text
+43 [script-off] ?filler?text
+43 [script-on] ?filler?text
+44 [script-off] ?filler?text
+44 [script-on] ?filler?text
+45 [script-off] ?x
+45 [script-on] ?x
+46 [script-off] ?filler?text
+46 [script-on] ?filler?text
+47 [script-off] ?filler?text
+47 [script-on] ?filler?text
+48 [script-off] ?filler?text
+48 [script-on] ?filler?text
+49 [script-off] ?filler?text
+49 [script-on] ?filler?text
+50 [script-off] ?filler?text
+50 [script-on] ?filler?text
+51 [script-off] ?filler?text
+51 [script-on] ?filler?text
+52 [script-off] ?filler?text
+52 [script-on] ?filler?text

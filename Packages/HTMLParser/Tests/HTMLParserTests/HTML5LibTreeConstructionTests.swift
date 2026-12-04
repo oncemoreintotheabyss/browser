@@ -1,0 +1,64 @@
+import Foundation
+import Testing
+
+/// The conformance ratchet for tree construction: every html5lib tree-construction test
+/// either passes or is listed in
+/// `Tests/Fixtures/ExpectedFailures/wpt/html/syntax/parsing/resources/<file>.txt`. A test that
+/// fails without being listed is a regression; a listed test that passes must be taken off
+/// the list. So the lists can only shrink.
+///
+/// A test passes when the tree built from the events is the expected tree. The number of
+/// parse errors is not compared.
+///
+/// To rewrite the lists after making tests pass:
+///
+///     HTMLPARSER_UPDATE_EXPECTED_FAILURES=1 script/test
+@Suite struct HTML5LibTreeConstructionTests {
+  static let suitePath = "wpt/html/syntax/parsing/resources"
+
+  static let suiteFolder = ExpectedFailureList.packageFolder.appending(path: "Suites/\(suitePath)")
+
+  static let fileNames: [String] = {
+    let names = (try? FileManager.default.contentsOfDirectory(atPath: suiteFolder.path())) ?? []
+    return names.filter { $0.hasSuffix(".dat") }.sorted()
+  }()
+
+  @Test func suiteIsPresent() {
+    #expect(!Self.fileNames.isEmpty, "Suites/wpt is missing: run script/bootstrap")
+  }
+
+  @Test(arguments: fileNames)
+  func conformance(fileName: String) throws {
+    let url = Self.suiteFolder.appending(path: fileName)
+    let cases = try HTML5LibTreeConstructionCase.load(from: url)
+    var failures: [String] = []
+    var mismatches: [String] = []
+    var total = 0
+    for (index, testCase) in cases.enumerated() {
+      for isScriptingEnabled in testCase.scriptingModes {
+        total += 1
+        if let mismatch = testCase.mismatch(isScriptingEnabled: isScriptingEnabled) {
+          let mode = isScriptingEnabled ? "script-on" : "script-off"
+          let failure = "\(index) [\(mode)] \(testCase.summary)"
+          failures.append(failure)
+          mismatches.append("\(failure): \(mismatch)")
+        }
+      }
+    }
+    print("html5lib tree-construction/\(fileName): \(total - failures.count)/\(total) passing")
+    if ExpectedFailureList.isShowingFailures {
+      print(mismatches.joined(separator: "\n"))
+    }
+
+    let list = ExpectedFailureList(suitePath: Self.suitePath, fileName: fileName)
+    if ExpectedFailureList.isUpdating {
+      try list.write(failures)
+      return
+    }
+    let expected = list.read()
+    let unexpectedFailures = zip(failures, mismatches).filter { !expected.contains($0.0) }.map(\.1)
+    let unexpectedPasses = expected.subtracting(failures).sorted()
+    #expect(unexpectedFailures.isEmpty, "\(fileName): failing but not expected to")
+    #expect(unexpectedPasses.isEmpty, "\(fileName): passing, so remove from \(list.url.path())")
+  }
+}

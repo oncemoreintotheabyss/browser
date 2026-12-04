@@ -1,0 +1,54 @@
+0 [script-off] <!DOCTYPE html><math></math>
+0 [script-on] <!DOCTYPE html><math></math>
+1 [script-off] <!DOCTYPE html><body><math></math>
+1 [script-on] <!DOCTYPE html><body><math></math>
+2 [script-off] <!DOCTYPE html><math><mi>
+2 [script-on] <!DOCTYPE html><math><mi>
+3 [script-off] <!DOCTYPE html><math><annotation-xml><svg><u>
+3 [script-on] <!DOCTYPE html><math><annotation-xml><svg><u>
+4 [script-off] <!DOCTYPE html><body><select><math></math></select>
+4 [script-on] <!DOCTYPE html><body><select><math></math></select>
+5 [script-off] <!DOCTYPE html><body><select><option><math></math></option><
+5 [script-on] <!DOCTYPE html><body><select><option><math></math></option><
+6 [script-off] <!DOCTYPE html><body><table><math></math></table>
+6 [script-on] <!DOCTYPE html><body><table><math></math></table>
+7 [script-off] <!DOCTYPE html><body><table><math><mi>foo</mi></math></table
+7 [script-on] <!DOCTYPE html><body><table><math><mi>foo</mi></math></table
+8 [script-off] <!DOCTYPE html><body><table><math><mi>foo</mi><mi>bar</mi></
+8 [script-on] <!DOCTYPE html><body><table><math><mi>foo</mi><mi>bar</mi></
+9 [script-off] <!DOCTYPE html><body><table><tbody><math><mi>foo</mi><mi>bar
+9 [script-on] <!DOCTYPE html><body><table><tbody><math><mi>foo</mi><mi>bar
+10 [script-off] <!DOCTYPE html><body><table><tbody><tr><math><mi>foo</mi><mi
+10 [script-on] <!DOCTYPE html><body><table><tbody><tr><math><mi>foo</mi><mi
+11 [script-off] <!DOCTYPE html><body><table><tbody><tr><td><math><mi>foo</mi
+11 [script-on] <!DOCTYPE html><body><table><tbody><tr><td><math><mi>foo</mi
+12 [script-off] <!DOCTYPE html><body><table><tbody><tr><td><math><mi>foo</mi
+12 [script-on] <!DOCTYPE html><body><table><tbody><tr><td><math><mi>foo</mi
+13 [script-off] <!DOCTYPE html><body><table><caption><math><mi>foo</mi><mi>b
+13 [script-on] <!DOCTYPE html><body><table><caption><math><mi>foo</mi><mi>b
+14 [script-off] <!DOCTYPE html><body><table><caption><math><mi>foo</mi><mi>b
+14 [script-on] <!DOCTYPE html><body><table><caption><math><mi>foo</mi><mi>b
+15 [script-off] <!DOCTYPE html><body><table><caption><math><mi>foo</mi><mi>b
+15 [script-on] <!DOCTYPE html><body><table><caption><math><mi>foo</mi><mi>b
+16 [script-off] <!DOCTYPE html><body><table><colgroup><math><mi>foo</mi><mi>
+16 [script-on] <!DOCTYPE html><body><table><colgroup><math><mi>foo</mi><mi>
+17 [script-off] <!DOCTYPE html><body><table><tr><td><select><math><mi>foo</m
+17 [script-on] <!DOCTYPE html><body><table><tr><td><select><math><mi>foo</m
+18 [script-off] <!DOCTYPE html><body><table><select><math><mi>foo</mi><mi>ba
+18 [script-on] <!DOCTYPE html><body><table><select><math><mi>foo</mi><mi>ba
+19 [script-off] <!DOCTYPE html><body></body></html><math><mi>foo</mi><mi>bar
+19 [script-on] <!DOCTYPE html><body></body></html><math><mi>foo</mi><mi>bar
+20 [script-off] <!DOCTYPE html><body></body><math><mi>foo</mi><mi>bar</mi><p
+20 [script-on] <!DOCTYPE html><body></body><math><mi>foo</mi><mi>bar</mi><p
+21 [script-off] <!DOCTYPE html><frameset><math><mi></mi><mi></mi><p><span>
+21 [script-on] <!DOCTYPE html><frameset><math><mi></mi><mi></mi><p><span>
+22 [script-off] <!DOCTYPE html><frameset></frameset><math><mi></mi><mi></mi>
+22 [script-on] <!DOCTYPE html><frameset></frameset><math><mi></mi><mi></mi>
+23 [script-off] <!DOCTYPE html><body xlink:href=foo><math xlink:href=foo></m
+23 [script-on] <!DOCTYPE html><body xlink:href=foo><math xlink:href=foo></m
+24 [script-off] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm
+24 [script-on] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm
+25 [script-off] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm
+25 [script-on] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm
+26 [script-off] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm
+26 [script-on] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm

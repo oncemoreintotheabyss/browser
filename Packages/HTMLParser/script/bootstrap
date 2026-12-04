@@ -11,3 +11,8 @@ set -e
 cd "$(dirname "$0")/.."
 
 ../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests c5495c539ca8a79c3c5107f5f14010bcff9a35d5 tokenizer
+
+# html5lib-tests moved its tree-construction tests to web-platform-tests in June 2026
+# (html5lib-tests commit 224991ec), so the pinned html5lib-tests commit no longer has them.
+# The commit is the one the other packages pin, so the cache is shared.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 html/syntax/parsing/resources

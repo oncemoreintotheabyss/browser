@@ -27,6 +27,10 @@ public struct HTMLTokenizer: Sendable {
   var state = State.text(.data)
   var parseErrors: [HTMLParseError] = []
   var tag = TagBuilder()
+
+  /// The offset in the input of the `<` of the start tag being built, or last built. Tree
+  /// construction reads it to say where an element came from.
+  var startTagOffset = 0
   var comment = ""
   var doctype = HTMLDoctype()
   var processingInstructionTarget = ""

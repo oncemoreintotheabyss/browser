@@ -4,7 +4,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-The WHATWG HTML parser, [section 13.2 of the HTML standard](https://html.spec.whatwg.org/multipage/parsing.html). Today that is the tokenizer: it turns already-decoded text into tokens and parse errors. Tree construction comes next and will emit tree-construction events, not DOM nodes, so this package does not depend on the DOM package. Decoding bytes into text (encoding sniffing, `<meta charset>` prescan) is another package's job.
+The WHATWG HTML parser, [section 13.2 of the HTML standard](https://html.spec.whatwg.org/multipage/parsing.html): the tokenizer, which turns already-decoded text into tokens and parse errors, and the tree construction stage, which turns tokens into tree-construction events. The events are not DOM nodes, so this package does not depend on the DOM package; a later glue package applies them to a real DOM. Decoding bytes into text (encoding sniffing, `<meta charset>` prescan) is another package's job. Running scripts, `document.write()`, and incremental input are not built; the seams for them are described under Tree construction.
 
 ## Contract
 
@@ -15,8 +15,49 @@ Exposed to other packages. All are `Sendable` value types.
 - `HTMLToken`: `character`, `comment`, `doctype`, `endOfFile`, `endTag`, `processingInstruction`, `startTag`.
 - `HTMLAttribute`, `HTMLDoctype`: the data carried by start tag and DOCTYPE tokens.
 - `HTMLParseError`: an `HTMLParseErrorCode` (the specification's code, as a string) with a one-based line and column.
+- `HTMLTreeBuilder`, `HTMLTreeEvent`, and the plain data the events carry: see Tree construction.
 
 Consumed from other packages: nothing.
+
+## Tree construction
+
+`HTMLTreeBuilder` runs the tree construction stage (section 13.2.6) over the tokens of a tokenizer it owns. It never touches a DOM: whatever the specification says to do to the document comes out as an `HTMLTreeEvent`, and a consumer applies the events to whatever tree it has. Applying every event in order builds exactly the tree the specification builds.
+
+### Driving it
+
+- `HTMLTreeBuilder(_ text:, isScriptingEnabled:)` takes the whole document. The scripting flag decides how `<noscript>` is parsed.
+- `nextEvent()` returns one event per call and `nil` after `.finish`. The builder reads a token only when it has no event left to hand out.
+- `takeParseErrors()` drains the tokenizer's errors and tree construction's own, in the order found.
+
+### The events
+
+- `HTMLNodeID` names a node. `HTMLNodeID.document` is the document; it exists before the first event. The builder hands out the others in increasing order. Only elements and template contents get one: nothing else is ever named again.
+- `HTMLInsertionPoint` is a `parent` and an optional `before` sibling (`nil` means last child). `before` is only set by foster parenting.
+- `.createElement(id, HTMLElementDescription)`: namespace (`HTMLNamespace`: html, mathML, svg), local name, attributes (`HTMLTreeAttribute`: optional `HTMLAttributeNamespace`, optional prefix, local name, value), the `HTMLSourcePosition` of the start tag's `<` (`nil` for an implied or reopened element), and `formOwner`. The element is not in the tree yet.
+- `.createTemplateContents(id, template:)`: follows the `createElement` of an HTML `template`. What is parsed inside the template is inserted into this node.
+- `.insert(id, into:)`: put an element into the tree. If it was already in the tree, a `.remove(id)` came first.
+- `.insertText(text, into:)`: append to the text node just before the insertion point if there is one, otherwise insert a new text node. Consecutive characters that go to the same place are one event.
+- `.insertComment(data, into:)`, `.insertProcessingInstruction(target:data:into:)`, `.insertDocumentType(name:publicIdentifier:systemIdentifier:)` (always appended to the document).
+- `.addAttributes(attributes, element:)`: the attributes of a repeated `<html>` or `<body>` that the element did not have.
+- `.moveChildren(from:into:)` and `.remove(id)`: the adoption agency algorithm and `<frameset>` replacing `<body>`.
+- `.setDocumentMode(mode)`: quirks or limited quirks, at most once, before any element. No event means no-quirks.
+- `.closeElement(id)`: the element left the stack of open elements; the specification "finishes parsing its children" here. It can happen twice for `head`, and the element can still be named afterwards.
+- `.runScript(id)`: a `</script>` end tag closed this script. It is the last event of its token, so a consumer that stops pulling here has paused the parser right after the end tag.
+- `.finish`: the last event.
+
+### What the consumer does
+
+- Keeps the map from `HTMLNodeID` to its own nodes.
+- Does the DOM side of element creation: custom elements, the form owner checks that need the tree (`formOwner` is the form element pointer when the parser's side of the conditions holds), reset algorithms, and reading `<meta charset>`.
+- Merges text with the preceding text node on `.insertText`.
+
+The reference consumer is `TreeRecorder` in the tests: about a hundred lines that apply the events to a plain tree.
+
+### What is not built
+
+- Insertion modes and algorithms land over several pull requests. Until one lands, its tags are handled as "any other start tag" or "any other end tag", and the tests that need it are on the expected-failure lists. Built so far: "initial" through "after head", "text", a basic "in body", "after body", and "after after body". Still to come: the rest of "in body", formatting elements and the adoption agency algorithm, tables and foster parenting, templates, framesets, foreign content, and fragment parsing.
+- Script execution and `document.write()`: the builder stops at `.runScript`, but nothing can feed it more input yet. That needs incremental input in the tokenizer.
+- The sanitizer, declarative shadow roots, `<template for>` patching, speculative parsing, and `iframe srcdoc` documents (which skip the quirks decision).
 
 ## Layout
 
@@ -24,111 +65,57 @@ Consumed from other packages: nothing.
 - `HTMLTokenizer+State.swift` lists the groups and dispatches to them.
 - `InputStream.swift` is the preprocessed input: newline normalization, lookahead, and line and column numbers.
 - `NamedCharacterReferences/` holds the named character reference table, one generated file per first letter. Regenerate it with `rv run script/generate-named-character-references`; do not edit the files.
+- `TreeConstruction/` holds tree construction. The public types are one per file. `HTMLTreeBuilder.swift` has the state and the token loop; each insertion mode, or small group of related modes, is an extension in its own file (`HTMLTreeBuilder+InHead.swift`), one function per mode named `process<Mode>`, with a link to the specification. Shared algorithms are in `+Insertion`, `+OpenElements`, and `+Scope`.
 
 ## Conformance
 
-The suite is [html5lib-tests](https://github.com/html5lib/html5lib-tests) `tokenizer/*.test`, pinned in `script/bootstrap` and fetched to `Suites/html5lib-tests`.
+Two suites, both pinned in `script/bootstrap`:
 
-- `script/bootstrap` fetches the suite. `script/test` runs it along with the unit tests.
-- `Tests/Fixtures/ExpectedFailures/html5lib-tests/tokenizer/<file>.txt` lists the tests of one upstream file that are expected to fail, one per line: the test's index in the file, the initial state, and the description. No file means no expected failures.
-- The ratchet is `HTML5LibTokenizerTests`. It fails when a test fails that is not listed, and when a listed test passes. The lists only shrink.
+- [html5lib-tests](https://github.com/html5lib/html5lib-tests) `tokenizer/*.test`, fetched to `Suites/html5lib-tests`.
+- The html5lib tree-construction tests, `html/syntax/parsing/resources/*.dat` in [web-platform-tests](https://github.com/web-platform-tests/wpt), fetched to `Suites/wpt`. html5lib-tests moved them there in June 2026.
+
+How they are run:
+
+- `script/bootstrap` fetches the suites. `script/test` runs them along with the unit tests.
+- `Tests/Fixtures/ExpectedFailures/<suite path>/<file>.txt` lists the tests of one upstream file that are expected to fail, one per line. No file means no expected failures.
+- The ratchets are `HTML5LibTokenizerTests` and `HTML5LibTreeConstructionTests`. They fail when a test fails that is not listed, and when a listed test passes. The lists only shrink.
 - After making tests pass, rewrite the lists with `HTMLPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` and check that the diff only removes lines.
+- `HTMLPARSER_SHOW_FAILURES=1 script/test` prints what each failing test produced next to what it expected.
+
+Tokenizer:
+
+- A line is the test's index in the file, the initial state, and the description.
 - A test passes when the tokens and the parse errors (code, line, and column, in order) all match.
 - `xmlViolation.test` is not run. It tests the optional coercion of a DOM into an XML infoset, which is not tokenization.
-- `HTMLPARSER_SHOW_FAILURES=1 script/test` prints what each failing test produced next to what it expected.
 - Status: 7,026 of 7,046 runs pass (a test runs once per initial state). The 20 that do not are explained under Decisions.
 
-## Proposal: tree-construction events
+Tree construction:
 
-Not built yet. This is the proposed shape for the next task, so that the DOM package and this one can agree on it before either side depends on it.
-
-### The idea
-
-`HTMLTreeBuilder` runs the tree construction stage (section 13.2.6) over the tokenizer's tokens. It keeps its own stack of open elements, list of active formatting elements, and insertion modes, holding only what the algorithm reads: a node ID, a namespace, a local name, and attributes. It never touches a DOM. Whatever the specification says to do to the document comes out as an `HTMLTreeEvent`, and a consumer (the DOM package, a test serializer, a Markdown renderer) applies the events to whatever tree it has.
-
-### Types
-
-```swift
-/// Names a node the builder has asked to be created. The builder allocates them in order;
-/// `HTMLNodeID.document` is the document (or the fragment's root).
-public struct HTMLNodeID: Hashable, Sendable { public var rawValue: Int }
-
-public enum HTMLNamespace: Sendable { case html, mathML, svg }
-
-/// An attribute after the foreign-content adjustments: `xlink:href` has a namespace and prefix.
-public struct HTMLTreeAttribute: Equatable, Sendable {
-  public var namespace: HTMLAttributeNamespace?  // xlink, xml, xmlns
-  public var prefix: String?
-  public var localName: String
-  public var value: String
-}
-
-/// Where a node goes: the last child of `parent`, or just before `sibling` (foster parenting).
-public enum HTMLInsertionPoint: Equatable, Sendable {
-  case lastChild(of: HTMLNodeID)
-  case before(HTMLNodeID, in: HTMLNodeID)
-}
-
-public enum HTMLTreeEvent: Equatable, Sendable {
-  // Creating nodes. A created node is not in the tree until it is inserted.
-  case createComment(HTMLNodeID, data: String)
-  case createDocumentType(HTMLNodeID, name: String, publicIdentifier: String, systemIdentifier: String)
-  case createElement(HTMLNodeID, namespace: HTMLNamespace, localName: String, attributes: [HTMLTreeAttribute])
-  case createProcessingInstruction(HTMLNodeID, target: String, data: String)
-
-  // Changing the tree.
-  case insert(HTMLNodeID, at: HTMLInsertionPoint)
-  case insertText(String, at: HTMLInsertionPoint)       // merges with an adjacent text node
-  case remove(HTMLNodeID)                                // detach from its parent
-  case moveChildren(from: HTMLNodeID, to: HTMLNodeID)    // adoption agency
-  case addMissingAttributes([HTMLTreeAttribute], to: HTMLNodeID)  // a second <html> or <body>
-
-  // Facts about nodes that are not tree shape.
-  case associateForm(element: HTMLNodeID, form: HTMLNodeID)
-  case setTemplateContents(of: HTMLNodeID, to: HTMLNodeID)  // the template's DocumentFragment
-  case setDocumentMode(HTMLDocumentMode)                    // noQuirks, limitedQuirks, quirks
-  case encodingDeclared(String)                             // <meta charset>, for the decoder
-
-  // Lifecycle.
-  case elementClosed(HTMLNodeID)   // popped off the stack of open elements
-  case scriptReady(HTMLNodeID)     // </script>: the consumer runs it before pulling again
-  case parseError(HTMLParseError)
-  case finished
-}
-```
-
-### Driving it
-
-Pull-based, like the tokenizer: `mutating func nextEvent() -> HTMLTreeEvent?`. The builder owns the tokenizer, switches its state after `<script>`, `<style>`, `<title>`, and so on, and keeps `isCDATASectionAllowed` equal to "the adjusted current node is not in the HTML namespace". Because nothing runs ahead, a consumer that stops pulling at `scriptReady` has paused the parser, which is what `document.write()` and blocking scripts need.
-
-Configuration goes in at `init`: the scripting flag (it changes how `<noscript>` is parsed), and for fragment parsing the context element's namespace, local name, and attributes, whether a form element is an ancestor, and the document mode.
-
-### Text
-
-`insertText` carries a run of text, not one code point. The builder batches consecutive character tokens that go to the same place and flushes before any other event. The consumer does the merge the specification asks for: if the node before the insertion point is a text node, append to it.
-
-### What the builder does not ask the consumer
-
-Nothing, in the first version. The specification reads the DOM in a few places (does the table have a parent, for foster parenting; is the `<html>` element still the first on the stack). The builder answers from its own bookkeeping, which is right unless a script has moved those nodes during parsing. If that case is ever needed, the fix is a small protocol the consumer implements (`hasParent(_:)`), not a DOM dependency.
-
-### How it would be tested
-
-html5lib-tests `tree-construction/*.dat`. The test target gets a small recorder that applies events to a plain in-memory tree and serializes it in the suite's `#document` format, with the same per-file expected-failure ratchet as the tokenizer. The recorder also serves as the hand-written reference consumer for the DOM package to copy from.
-
-### Needed from the tokenizer first
-
-- Incremental input: an "append more text" call and an explicit "no more input", so that `document.write()` and network chunks work. Today the whole document is given at once.
-- Possibly runs of text as one token, if profiling shows the per-code-point tokens matter.
-
-### Open questions for the owner
-
-- Should `createElement` carry the source position of the start tag, for developer tools?
-- Should events be batched (`nextEvents() -> [HTMLTreeEvent]`) to cut per-event overhead across the package boundary? Easy to add later without changing the event type.
+- A line is the test's index in the file, the scripting flag, and the first line of the input.
+- A test runs with scripting off and with scripting on, unless it says `#script-off` or `#script-on`.
+- `TreeRecorder` applies the events to a plain tree, `HTML5LibTreeSerializer` writes it in the suite's format, and the test passes when that text equals `#document`. Parse errors are not compared.
+- `#document-fragment` tests are counted as failing until fragment parsing is built.
+- Status: see the pull request that last touched the lists; the count is printed per file by `script/test`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Unbuilt insertion modes fall through to "any other tag".** Tree construction lands over several pull requests. A tag whose handling is not written yet is treated as an ordinary element, which always terminates, and the tests that need it sit on the expected-failure lists. Rejected: one pull request for all of tree construction (thousands of lines through a merge queue), and an explicit "unimplemented" mode as the tokenizer had (there is no natural place to stop a tree builder).
+- **"Reprocess the token" goes straight to the new insertion mode's rules.** It does not go back through the tree construction dispatcher, so it cannot be diverted to the foreign content rules. Every place the specification reprocesses, the current node is an HTML element or the token is the end of the file, so the dispatcher would pick the HTML rules anyway.
+- **Tree construction's parse errors share one code and are not compared in conformance.** The specification says only "parse error" for them, so they are reported as `HTMLParseErrorCode.treeConstruction`, located at the end of the token being processed. The one exception has a code in the specification: `non-void-html-element-start-tag-with-trailing-solidus`, located at the start tag. The tree-construction tests list errors as free text whose count is known to differ between implementations, so the ratchet compares trees only. Rejected: inventing a code per error site (dozens of names nobody else uses), and not reporting them at all (a developer tool wants to know that an end tag was ignored).
+- **Errors are still drained, not events.** `HTMLTreeBuilder.takeParseErrors()` returns the tokenizer's errors and tree construction's own in the order they were found. Rejected: a `parseError` event as the proposal had, because most consumers ignore errors and would pay for them in the event stream.
+- **`createElement` carries the form element pointer, not a form association.** Whether an element is associated with the open form depends on DOM facts (is it form-associated, is it listed with a `form` attribute, is it in the same tree). The builder reports `formOwner` when its own side of the conditions holds and the consumer checks the rest. Rejected: an `associateForm` event, which would need the builder to know which elements are form-associated.
+- **No event for `<meta charset>`.** Changing the encoding is between the consumer and the decoder; the consumer sees the `meta` element and its attributes in `createElement`. Rejected: the proposal's `encodingDeclared` event, which would put encoding label parsing in this package.
+- **`closeElement` is sent for every element popped off the stack of open elements.** It is where the specification "finishes parsing the children" of an element, which is when a consumer processes a `style` or `title`, and it lets a consumer know an element is complete. Rejected: sending it only for elements with children-parsed steps, which would put a list of such elements in this package.
+- **`runScript` is the last event of its `</script>` token.** The builder reads a token only when its event queue is empty, so a consumer that stops pulling at `runScript` has paused the parser exactly where the specification runs the script. Nothing else is needed for the seam; what is missing is a way to feed the tokenizer more input.
+- **Text is batched the way the specification's "pending text" is.** Character tokens that go to the same insertion location are collected and sent as one `insertText`. The builder flushes before every other event, so events are always in tree order. The consumer does the final step, appending to a preceding text node.
+- **Element positions come from a second cursor over the input.** The tokenizer records the offset of the `<` of the start tag it is building (`startTagOffset`), and the builder turns offsets into lines and columns with its own copy of the input stream, which shares storage with the tokenizer's. Start tags and tree construction errors are located in input order, so the input is walked once. Rejected: a position on every `HTMLToken` (changes the tokenizer's contract and its tests), and using the tokenizer's own cursor (it serves the tokenizer's errors, which are located out of step with tags).
+- **Only elements and template contents have node identifiers.** Comments, document types, processing instructions, and text are each one `insert...` event, because the builder never refers to them again. The proposal had a create event and an insert event for every node. Rejected: that, which doubles the events for nothing.
+- **The builder's shadow of the tree is the stack of open elements and one parent pointer.** Each entry holds the element's identifier, namespace, local name, token attributes, and the node it was last inserted into. The parent is only read for elements on the stack (foster parenting asks for the table's parent, the adoption agency algorithm asks whether a node is in the tree), so it is only kept up to date there. Rejected: a full shadow tree with child lists, which would be a second DOM.
+- **Enum payload labels are at least three characters.** The repo's identifier lint applies to associated value labels, so events read `insert(_:into:)` and `addAttributes(_:element:)` where the proposal had `at:` and `to:`.
+- **The tree-construction tests come from web-platform-tests.** html5lib-tests deleted `tree-construction/` in June 2026 (its commit 224991ec, "Tree construction tests have moved to WPT"), so the commit this package pins for the tokenizer tests does not have them. They are fetched from `html/syntax/parsing/resources/` of WPT at the commit the other packages pin. Rejected: pinning a second, older html5lib-tests commit, which would freeze the tests at their last state before the move.
+- **The current specification is followed, including where it differs from older parsers.** There is no "in select" insertion mode any more, `select` is a scope boundary, processing instructions are tokens, and the adoption agency algorithm is the current text. The sanitizer, declarative shadow roots, `<template for>` patching, and speculative parsing are woven through the same text and are left out: they need a DOM or a fetcher.
 - **Twenty html5lib tests stay on the expected-failure lists.** Four in `unicodeCharsProblematic.test` feed a lone surrogate (see below). Sixteen in `test3.test` (`<?a a`, `<?a a?`, and their siblings) look like upstream mistakes: the input is five characters long, the expected `eof-in-processing-instruction` is at column 4 where every other end-of-file error is one past the end, and the `?` variants do not have the `?` in their input. Rejected: special-casing the column to match.
 - **A parse error is located at the character the state was looking at.** A state that consumes a character reports at that character, and the end of the input is one column past the last character. A state that finds an error without consuming (markup declaration open, named character reference, numeric character reference end) reports at the next character. The specification does not define locations; this is what html5lib-tests expects.
 - **Columns count UTF-16 code units.** A code point outside the Basic Multilingual Plane is two columns wide. Rejected: counting code points, which is more natural in Swift but disagrees with html5lib-tests and with how JavaScript-facing tools count.

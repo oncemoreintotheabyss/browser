@@ -1,0 +1,18 @@
+0 [script-off] direct div content
+0 [script-on] direct div content
+1 [script-off] direct textarea content
+1 [script-on] direct textarea content
+2 [script-off] textarea context puts the tokenizer in RCDATA, so tags are t
+2 [script-on] textarea context puts the tokenizer in RCDATA, so tags are t
+3 [script-off] style context puts the tokenizer in RAWTEXT, so character re
+3 [script-on] style context puts the tokenizer in RAWTEXT, so character re
+4 [script-off] plaintext context puts the tokenizer in PLAINTEXT, so even i
+4 [script-on] plaintext context puts the tokenizer in PLAINTEXT, so even i
+5 [script-off] setting html's innerHTML
+5 [script-on] setting html's innerHTML
+6 [script-off] <title>setting head's innerHTML</title>
+6 [script-on] <title>setting head's innerHTML</title>
+7 [script-off] direct <title> content
+7 [script-on] direct <title> content
+8 [script-off] <!-- inside </script> -->
+8 [script-on] <!-- inside </script> -->

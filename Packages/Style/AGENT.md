@@ -67,11 +67,22 @@ Apple Silicon laptop, Swift 6.4.2, release build, 17,276 elements (37,175 styled
 | bucketed, no ancestor filter | 202.7 | 11,736 |
 | bucketed, with the ancestor Bloom filter | 132.1 | 7,644 |
 
+Later, with list markers generated (41,415 styled nodes: each `li` has a `::marker`), measured back to back while other agents' builds kept the machine at a load average near 20, so the two rows compare with each other and not with the ones above:
+
+| Version | Time (ms) | ns per element |
+|---|---:|---:|
+| counters and markers | 168.4 | 9,745 |
+| class lists split on bytes, a cache key's parent hashed once per run of siblings | 137.7 | 7,973 |
+
 With matching cut short (every element taking its parent's style), the same page took 135.8 ms before the filter: matching was most of the time, and most of matching was selectors like `.c3 li a` walking up from every `a`. Re-run before changing anything on the matching or cascade path.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Class lists are split on bytes, and a cache key hashes its parent once
+
+The `class` attribute was split twice per element (rule buckets and the ancestor filter) into `Character`-split, Unicode-lowercased strings. Now it is split on its UTF-8 bytes at ASCII white space; bucket keys are ASCII-lowercased (`asciiLowercased()` returns the string itself when it has no uppercase ASCII), on both the rule and the element side, so a class or ID with non-ASCII uppercase letters goes in a bucket by its own spelling and the matcher still decides; the ancestor filter hashes each class straight from the bytes. The style cache's key used to hash the whole parent `ComputedElement` for every child; `CacheKey` now carries the parent's hash, computed once and remembered while the next element has the same parent (comparing a parent with itself is a few pointer comparisons, since copies share their groups). Together about 18% faster on the benchmark page (see Benchmark). Rejected: interning parents by identity, which `ComputedElement` (a value) does not have.
 
 ### Stylesheets are loaded through an asynchronous protocol the caller implements
 

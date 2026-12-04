@@ -4,6 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `clone(_:subtree:)` and `importNode(_:into:subtree:)`.
+- Added `normalize(_:)`.
+- Added `textContent(of:)` and `setTextContent(_:of:)`.
+- Added `replaceChild(_:with:in:)` and `replaceChildren(of:with:)`.
 - Added `adopt(_:into:)`, which moves a node and its descendants to another document.
 - Added `removeChild(_:from:)` and `remove(_:)`.
 - Added `insert(_:into:before:)` and `append(_:to:)` with the standard's pre-insert validity checks, including document fragments and adoption across documents.

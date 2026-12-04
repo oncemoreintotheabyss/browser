@@ -1,15 +1,29 @@
+/// Which of a parent's children "ensure pre-insert validity" should look past:
+/// the standard's `childrenToExclude`. Callers only ever pass nothing, the one
+/// child about to be replaced, or every child.
+enum ChildExclusion {
+  case none
+  case one(NodeID)
+  case all
+
+  func contains(_ child: NodeID) -> Bool {
+    switch self {
+    case .all: true
+    case .none: false
+    case .one(let excluded): excluded == child
+    }
+  }
+}
+
 extension DOMTree {
   /// Ensures pre-insert validity of `node` into `parent` before `child`.
-  ///
-  /// `excludedChild` is the standard's `childrenToExclude`, which only ever
-  /// holds nothing or the one child that is about to be replaced.
   ///
   /// https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity
   func ensurePreInsertValidity(
     of node: NodeID,
     into parent: NodeID,
     before child: NodeID?,
-    excluding excludedChild: NodeID? = nil
+    excluding exclusion: ChildExclusion = .none
   ) throws(DOMError) {
     let parentKind = kind(of: parent)
     guard parentKind == .document || parentKind == .documentFragment || parentKind == .element
@@ -22,7 +36,7 @@ extension DOMTree {
       if nodeKind == .documentType { throw .hierarchyRequest }
       return
     }
-    try ensureDocumentAccepts(node, into: parent, before: child, excluding: excludedChild)
+    try ensureDocumentAccepts(node, into: parent, before: child, excluding: exclusion)
   }
 
   /// The steps of "ensure pre-insert validity" that apply when the parent is a
@@ -31,7 +45,7 @@ extension DOMTree {
     _ node: NodeID,
     into parent: NodeID,
     before child: NodeID?,
-    excluding excludedChild: NodeID?
+    excluding exclusion: ChildExclusion
   ) throws(DOMError) {
     switch kind(of: node) {
     case .cdataSection, .document, .text:
@@ -43,11 +57,11 @@ extension DOMTree {
       let hasText = children(of: node).contains { kind(of: $0).isText }
       if elementCount > 1 || hasText { throw .hierarchyRequest }
       if elementCount == 0 { return }
-      try ensureDocumentAcceptsElement(parent, before: child, excluding: excludedChild)
+      try ensureDocumentAcceptsElement(parent, before: child, excluding: exclusion)
     case .element:
-      try ensureDocumentAcceptsElement(parent, before: child, excluding: excludedChild)
+      try ensureDocumentAcceptsElement(parent, before: child, excluding: exclusion)
     case .documentType:
-      try ensureDocumentAcceptsDoctype(parent, before: child, excluding: excludedChild)
+      try ensureDocumentAcceptsDoctype(parent, before: child, excluding: exclusion)
     }
   }
 
@@ -56,13 +70,13 @@ extension DOMTree {
   private func ensureDocumentAcceptsElement(
     _ document: NodeID,
     before child: NodeID?,
-    excluding excludedChild: NodeID?
+    excluding exclusion: ChildExclusion
   ) throws(DOMError) {
-    if hasChild(of: document, ofKind: .element, excluding: excludedChild) {
+    if hasChild(of: document, ofKind: .element, excluding: exclusion) {
       throw .hierarchyRequest
     }
     guard let child else { return }
-    if kind(of: child) == .documentType, child != excludedChild { throw .hierarchyRequest }
+    if kind(of: child) == .documentType, !exclusion.contains(child) { throw .hierarchyRequest }
     var following = nextSibling(of: child)
     while let sibling = following {
       if kind(of: sibling) == .documentType { throw .hierarchyRequest }
@@ -75,13 +89,13 @@ extension DOMTree {
   private func ensureDocumentAcceptsDoctype(
     _ document: NodeID,
     before child: NodeID?,
-    excluding excludedChild: NodeID?
+    excluding exclusion: ChildExclusion
   ) throws(DOMError) {
-    if hasChild(of: document, ofKind: .documentType, excluding: excludedChild) {
+    if hasChild(of: document, ofKind: .documentType, excluding: exclusion) {
       throw .hierarchyRequest
     }
     guard let child else {
-      if hasChild(of: document, ofKind: .element, excluding: excludedChild) {
+      if hasChild(of: document, ofKind: .element, excluding: exclusion) {
         throw .hierarchyRequest
       }
       return
@@ -96,11 +110,11 @@ extension DOMTree {
   private func hasChild(
     of parent: NodeID,
     ofKind kind: NodeKind,
-    excluding excludedChild: NodeID?
+    excluding exclusion: ChildExclusion
   ) -> Bool {
     var next = firstChild(of: parent)
     while let child = next {
-      if self.kind(of: child) == kind, child != excludedChild { return true }
+      if self.kind(of: child) == kind, !exclusion.contains(child) { return true }
       next = nextSibling(of: child)
     }
     return false

@@ -5,15 +5,12 @@ import Testing
 // Ported from web-platform-tests at 81d7e265a21b36ca4e752e6359d2024d8fffba78.
 // Each test names the file under dom/nodes/ it came from.
 @Suite struct RemovalTests {
-  var fixture: HTMLDocumentFixture
-  var tree: DOMTree {
-    get { fixture.tree }
-    set { fixture.tree = newValue }
-  }
+  var tree = DOMTree()
+  let fixture: HTMLDocumentFixture
   var document: NodeID { fixture.document }
 
   init() throws {
-    fixture = try HTMLDocumentFixture()
+    fixture = try HTMLDocumentFixture(in: &tree)
   }
 
   mutating func makeNodes(in document: NodeID) throws -> [NodeID] {
@@ -28,8 +25,7 @@ import Testing
   // affect it." and "Passing a non-detached ... to removeChild should not
   // affect it."
   @Test mutating func removeChildRefusesNodesThatAreNotChildren() throws {
-    let other = try HTMLDocumentFixture(tree: tree)
-    tree = other.tree
+    let other = try HTMLDocumentFixture(in: &tree)
     for owner in [fixture, other] {
       for node in try makeNodes(in: owner.document) {
         #expect(throws: DOMError.notFound) {

@@ -4,17 +4,18 @@ import DOM
 /// web-platform-test: a doctype, and `html` holding `head` (holding `title`)
 /// and `body`.
 ///
+/// It holds only the names of the nodes. The tree stays with the test, in one
+/// stored property, so that mutating it never copies it.
+///
 /// https://dom.spec.whatwg.org/#dom-domimplementation-createhtmldocument
 struct HTMLDocumentFixture {
-  var tree: DOMTree
   let document: NodeID
   let doctype: NodeID
   let documentElement: NodeID
   let head: NodeID
   let body: NodeID
 
-  init(tree: DOMTree = DOMTree(), title: String = "title") throws {
-    var tree = tree
+  init(in tree: inout DOMTree, title: String = "title") throws {
     document = tree.createDocument(language: .html)
     doctype = tree.createDocumentType(name: "html", in: document)
     documentElement = try tree.createElement("html", in: document)
@@ -27,6 +28,5 @@ struct HTMLDocumentFixture {
     try tree.append(titleElement, to: head)
     try tree.append(tree.createTextNode(title, in: document), to: titleElement)
     try tree.append(body, to: documentElement)
-    self.tree = tree
   }
 }

@@ -6,15 +6,12 @@ import Testing
 // dom/nodes/Node-insertBefore.html unless a test names another file. Each test
 // carries the upstream test's name.
 @Suite struct InsertionTests {
-  var fixture: HTMLDocumentFixture
-  var tree: DOMTree {
-    get { fixture.tree }
-    set { fixture.tree = newValue }
-  }
+  var tree = DOMTree()
+  let fixture: HTMLDocumentFixture
   var document: NodeID { fixture.document }
 
   init() throws {
-    fixture = try HTMLDocumentFixture()
+    fixture = try HTMLDocumentFixture(in: &tree)
   }
 
   mutating func expectHierarchyRequest(
@@ -247,8 +244,7 @@ import Testing
   // Node-appendChild.html, "Appending a document", "Adopting an orphan", and
   // "Adopting a non-orphan"
   @Test mutating func appendAdoptsNodesFromOtherDocuments() throws {
-    let other = try HTMLDocumentFixture(tree: tree)
-    tree = other.tree
+    let other = try HTMLDocumentFixture(in: &tree)
     expectHierarchyRequest(inserting: other.document, into: fixture.body, before: nil)
     let orphan = try tree.createElement("a", in: other.document)
     #expect(tree.nodeDocument(of: orphan) == other.document)

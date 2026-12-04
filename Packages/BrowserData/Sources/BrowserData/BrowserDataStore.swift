@@ -5,4 +5,4 @@
 /// used from any actor. ``SQLiteBrowserDataStore`` keeps it in a file;
 /// ``InMemoryBrowserDataStore`` keeps it until it is released, for tests and
 /// for anything that must leave nothing behind.
-public protocol BrowserDataStore: BookmarkStore, HistoryStore {}
+public protocol BrowserDataStore: BookmarkStore, HistoryStore, SessionStore, SettingsStore {}

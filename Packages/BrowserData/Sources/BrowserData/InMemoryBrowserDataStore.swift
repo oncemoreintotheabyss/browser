@@ -31,5 +31,9 @@ public actor InMemoryBrowserDataStore: BrowserDataStore {
   /// The identifiers of each folder's items in order; `nil` is the top level.
   var bookmarkOrder: [BookmarkItem.ID?: [BookmarkItem.ID]] = [:]
 
+  var session: SavedSession?
+
+  var settings: BrowserSettings?
+
   public init() {}
 }

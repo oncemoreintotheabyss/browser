@@ -8,7 +8,17 @@ enum SQLiteSchema {
   static let migrations: [String] = [
     history,
     bookmarks,
+    documents,
   ]
+
+  /// Small values saved whole, as JSON, under a name: the session and the
+  /// settings. A JSON document can gain fields without a migration.
+  private static let documents = """
+    CREATE TABLE documents (
+      name TEXT PRIMARY KEY,
+      json BLOB NOT NULL
+    );
+    """
 
   /// Bookmarks and folders in one table. A folder has no URL. `position`
   /// orders the items within a folder; deleting a folder deletes its items.

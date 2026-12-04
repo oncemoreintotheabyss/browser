@@ -9,7 +9,9 @@ public struct HTMLParseError: Equatable, Sendable {
   /// line break.
   public var line: Int
 
-  /// One-based column, counted in code points from the start of the line.
+  /// One-based column, counted in UTF-16 code units from the start of the line, which is how
+  /// JavaScript-facing tools count: a code point outside the Basic Multilingual Plane is two
+  /// columns wide.
   public var column: Int
 
   public init(code: HTMLParseErrorCode, line: Int, column: Int) {

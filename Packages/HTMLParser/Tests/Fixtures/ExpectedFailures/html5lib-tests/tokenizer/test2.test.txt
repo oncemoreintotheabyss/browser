@@ -1,9 +1,0 @@
-15 [Data state] Numeric entity representing the NUL character
-16 [Data state] Hexadecimal entity representing the NUL character
-17 [Data state] Numeric entity representing a codepoint after 1114111 (U+10FFFF)
-18 [Data state] Hexadecimal entity representing a codepoint after 1114111 (U+10FFFF)
-19 [Data state] Hexadecimal entity pair representing a surrogate pair
-20 [Data state] Hexadecimal entity with mixed uppercase and lowercase
-21 [Data state] Entity without a name
-22 [Data state] Unescaped ampersand in attribute value
-37 [Data state] Entity + newline

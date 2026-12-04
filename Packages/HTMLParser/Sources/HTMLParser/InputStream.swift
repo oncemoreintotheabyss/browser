@@ -12,7 +12,7 @@ struct InputStream: Sendable {
   // got to and only walks the input once.
   private var locatedOffset = 0
   private var locatedLine = 1
-  private var locatedLineStart = 0
+  private var locatedColumn = 1
 
   init(_ text: String) {
     var scalars = ContiguousArray<Unicode.Scalar>()
@@ -67,20 +67,24 @@ struct InputStream: Sendable {
     }
   }
 
-  /// The one-based line and column of the code point at `offset`.
+  /// The one-based line and column of the code point at `offset`. Columns count UTF-16 code
+  /// units, as html5lib-tests and JavaScript-facing tools do.
   mutating func location(of offset: Int) -> (line: Int, column: Int) {
     if offset < locatedOffset {
       locatedOffset = 0
       locatedLine = 1
-      locatedLineStart = 0
+      locatedColumn = 1
     }
     while locatedOffset < offset {
-      if scalars[locatedOffset] == "\n" {
+      let scalar = scalars[locatedOffset]
+      if scalar == "\n" {
         locatedLine += 1
-        locatedLineStart = locatedOffset + 1
+        locatedColumn = 1
+      } else {
+        locatedColumn += UTF16.width(scalar)
       }
       locatedOffset += 1
     }
-    return (locatedLine, offset - locatedLineStart + 1)
+    return (locatedLine, locatedColumn)
   }
 }

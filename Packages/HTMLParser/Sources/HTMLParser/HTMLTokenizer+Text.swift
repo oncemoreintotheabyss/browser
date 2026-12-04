@@ -28,7 +28,7 @@ extension HTMLTokenizer {
   // https://html.spec.whatwg.org/multipage/parsing.html#data-state
   private mutating func stepData() {
     switch consume() {
-    case "&": state = .unimplemented
+    case "&": startCharacterReference()
     case "<": state = .tag(.tagOpen)
     case "\0":
       report("unexpected-null-character")
@@ -41,7 +41,7 @@ extension HTMLTokenizer {
   // https://html.spec.whatwg.org/multipage/parsing.html#rcdata-state
   private mutating func stepRCDATA() {
     switch consume() {
-    case "&": state = .unimplemented
+    case "&": startCharacterReference()
     case "<": state = .rawText(.rcdataLessThanSign)
     case "\0": emitReplacementForNull()
     case nil: emitEndOfFile()

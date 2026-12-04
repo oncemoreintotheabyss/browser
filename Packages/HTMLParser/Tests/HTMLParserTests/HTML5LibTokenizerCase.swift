@@ -50,8 +50,9 @@ struct HTML5LibTokenizerCase {
     self.expectedErrors = try errors.map { try Self.parseError(json: $0) }
   }
 
-  /// Whether the tokenizer produces exactly the expected tokens and errors from `state`.
-  func passes(from state: HTMLTokenizerState) -> Bool {
+  /// Runs the tokenizer from `state`. Returns `nil` when it produces exactly the expected
+  /// tokens and errors, and otherwise what it produced instead.
+  func mismatch(from state: HTMLTokenizerState) -> String? {
     var tokenizer = HTMLTokenizer(input)
     tokenizer.switchState(to: state)
     tokenizer.lastStartTagName = lastStartTagName
@@ -61,8 +62,15 @@ struct HTML5LibTokenizerCase {
     while let token = tokenizer.nextToken() {
       tokens.append(token)
     }
-    return HTML5LibToken.coalescing(tokens) == expectedTokens
-      && tokenizer.takeParseErrors() == expectedErrors
+    let actualTokens = HTML5LibToken.coalescing(tokens)
+    let actualErrors = tokenizer.takeParseErrors()
+    if actualTokens != expectedTokens {
+      return "tokens \(actualTokens), expected \(expectedTokens)"
+    }
+    if actualErrors != expectedErrors {
+      return "errors \(actualErrors), expected \(expectedErrors)"
+    }
+    return nil
   }
 
   private static func initialState(named name: String) throws -> InitialState {

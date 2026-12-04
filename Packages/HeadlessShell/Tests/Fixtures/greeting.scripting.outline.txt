@@ -1,0 +1,26 @@
+#document (no-quirks mode)
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <title>
+        "Greeting"
+      "\n"
+    <body>
+      <p class="greeting" id="hello">
+        "Hello, "
+        <b>
+          "world"
+        "!\n"
+        <!-- a comment -->
+        "\n"
+        <template>
+          #content
+            <li>
+              "item"
+        "\n"
+        <svg:svg viewBox="0 0 2 2">
+          <svg:circle r="1">
+        "\n"
+        <noscript>
+          "<p>Scripts are off</p>"
+        "\n"

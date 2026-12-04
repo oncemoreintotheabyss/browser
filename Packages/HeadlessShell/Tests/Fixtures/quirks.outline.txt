@@ -1,0 +1,12 @@
+#document (quirks mode)
+  <html>
+    <head>
+    <body>
+      <p>
+        "No doctype, so the document is in quirks mode.\n"
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                "A table does not close the paragraph."
+        "\n"

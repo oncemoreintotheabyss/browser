@@ -1,0 +1,10 @@
+#document-fragment (context: table)
+  <tbody>
+    <tr>
+      <td>
+        "one"
+      <td>
+        "two\n"
+    <tr>
+      <td colspan="2">
+        "three\n"

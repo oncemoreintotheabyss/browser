@@ -1,0 +1,14 @@
+#!/bin/sh
+# Build HeadlessShell and run it, passing every argument through:
+#
+#   Packages/HeadlessShell/script/run page.html
+#   Packages/HeadlessShell/script/run --fragment td --format html5lib < cell.html
+#
+# It does not change directory, so relative file paths mean what they say.
+set -e
+
+package="$(cd "$(dirname "$0")/.." && pwd)"
+
+swift build --package-path "$package" --product HeadlessShell --quiet
+binaries="$(swift build --package-path "$package" --show-bin-path)"
+exec "$binaries/HeadlessShell" "$@"

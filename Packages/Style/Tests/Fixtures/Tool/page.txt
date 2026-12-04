@@ -1,0 +1,57 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    title
+      display: none;
+      "A small page"
+    "\n"
+    style
+      display: none;
+      "\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 40em; }\nh1 { color: #333; }\n.note { border-left: 4px solid teal; padding: 0 1em; }\n.note::before { content: \"Note: \"; font-weight: bold; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 640px;
+    "\n"
+    h1
+      color: rgb(51, 51, 51);
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 21.44px;
+      margin-top: 21.44px;
+      "Hello"
+    "\n"
+    p.note
+      border-left-color: rgb(0, 128, 128);
+      border-left-style: solid;
+      border-left-width: 4px;
+      display: block;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 16px;
+      padding-right: 16px;
+      p.note::before
+        font-family: system-ui, sans-serif;
+        font-weight: 700;
+        line-height: 1.5;
+        "Note: "
+      "Styled by "
+      em
+        font-family: system-ui, sans-serif;
+        font-style: italic;
+        line-height: 1.5;
+        "Style"
+      "."
+    "\n\n\n"

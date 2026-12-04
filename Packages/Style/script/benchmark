@@ -1,0 +1,8 @@
+#!/bin/sh
+# Time styling a large generated page against a few hundred rules, in a
+# release build. Not part of the test run. Pass an element count to change
+# the page size: script/benchmark 100000
+set -e
+cd "$(dirname "$0")/.."
+
+STYLE_BENCHMARK="${1:-20000}" swift test --configuration release --filter StyleBenchmark

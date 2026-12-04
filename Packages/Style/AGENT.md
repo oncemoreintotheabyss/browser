@@ -27,6 +27,10 @@ Exposed:
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
 - `FontMetrics`: the font metrics font-relative units use (fallbacks for now).
 
+### `print-styles`
+
+The command-line tool of milestone E-3: an HTML file in, every element with its computed style out. `script/run page.html` prints the readable form (`StyledDocument.dump(dom:)`: each element with the properties that are not at their initial values, then its children indented, text in quotes); `--json` prints `StyleOutput`'s JSON of the whole styled tree, which `render-page --styled-tree` reads; `--width` and `--height` set the viewport (800 by 600), and `--user-stylesheet FILE` adds user stylesheets. The executable is a thin shell around the `StyleTool` library (`StyleToolOptions`, `StylePrinter`), which parses with `DocumentParser`; the `Style` library itself does not depend on `DocumentParser`.
+
 ### What Layout and Paint get
 
 Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::before` and `::after` are element nodes with their text as a child text node; markers are not generated yet (`StyleOutput` has no `list-style` properties).
@@ -43,9 +47,29 @@ Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtur
 
 The expected failures are listed per upstream file in `Tests/ExpectedFailures/wpt/css/selectors/old-tests/<file>.txt`, by case name. A case that fails without being listed fails the test, and so does a listed case that passes; `STYLE_TIGHTEN_RATCHET=1 script/test` drops cases that now pass. `STYLE_WPT_VERBOSE=1` prints why each case fails. The remaining failures are `::first-line` and `::first-letter`, interaction (`:hover`, `:focus`, `:target` through `test_driver`), DOM mutation, and the CSSOM.
 
+**web-platform-tests' cascade layer files that keep their cases as data are run too.** `CascadeLayerTests` reads the `testCases` array of `css/css-cascade/layer-basic.html`, `layer-important.html`, and `layer-vs-inline-style.html` (`ScriptObjectList`, a reader of arrays of string-valued objects), adds each case's stylesheet (and `style` attribute) to the page, and checks the color the file checks; same ratchet. All 47 cases pass. The other files of the folder are reftests, use the CSSOM, or need `@import`; `revert-layer-001`, `002`, `003`, `005`, and `006.html` are ported by hand into `Tests/Fixtures/Documents/wpt-revert-layer.html` (citing the commit), and the specification's examples into `cascade.html`.
+
+## Benchmark
+
+`script/benchmark` runs `StyleBenchmark` in a release build; it is skipped unless `STYLE_BENCHMARK` is set, which the script does. Pass an element count to change the page size: `script/benchmark 100000`. It styles a generated, page-shaped document (sections of articles with headings, paragraphs of links, spans, and emphasis, and lists, with classes from a fixed pseudo-random sequence) against the user-agent stylesheet and `Tests/Fixtures/Benchmark/page.css` (534 selectors once expanded, many with descendant combinators), best of five runs, parsing excluded.
+
+Apple Silicon laptop, Swift 6.4.2, release build, 17,276 elements (37,175 styled nodes with text), measured while another agent's benchmark kept one core busy:
+
+| Version | Time (ms) | ns per element |
+|---|---:|---:|
+| bucketed, no ancestor filter, no style cache | 235.7 | 13,641 |
+| bucketed, no ancestor filter | 202.7 | 11,736 |
+| bucketed, with the ancestor Bloom filter | 132.1 | 7,644 |
+
+With matching cut short (every element taking its parent's style), the same page took 135.8 ms before the filter: matching was most of the time, and most of matching was selectors like `.c3 li a` walking up from every `a`. Re-run before changing anything on the matching or cascade path.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### An ancestor Bloom filter, because it measured a third faster
+
+Each filed selector keeps up to four hashes of the IDs, classes, and local names its compound selectors to the left of a child or descendant combinator require (`AncestorFilter.ancestorHashes`); the tree walk keeps a counting Bloom filter of its ancestors' hashes, pushing on entering an element and popping after its `::after`. A selector whose required hash is certainly absent is skipped before the matcher runs. On the benchmark page this took styling from 202.7 ms to 132.1 ms. Counters are 32-bit, so no document is deep enough to wrap one into a false "absent". Names are hashed in ASCII lowercase, so the filter stays a necessary condition in case-sensitive and case-insensitive documents alike. Rejected for now: nth-index caches and `:has()` filters, which nothing measured yet asks for.
 
 ### The CSS3 Selectors suite runs from the pinned checkout, scripts and all
 

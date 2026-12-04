@@ -15,16 +15,19 @@ extension RuleSet {
   }
 
   /// The rules whose selectors match `element`, or its `pseudoElement`,
-  /// looking only in the buckets the element can be in.
+  /// looking only in the buckets the element can be in, and skipping the
+  /// selectors whose ancestors `filter` rules out.
   func matches(
     _ element: NodeID,
     pseudoElement: PseudoElement?,
-    matcher: SelectorMatcher<DOMSelectorTree>
+    matcher: SelectorMatcher<DOMSelectorTree>,
+    filter: AncestorFilter
   ) -> Matches {
     let tree = matcher.tree.tree
     var entries: [MatchedRule] = []
     func consider(_ bucket: [Entry]?) {
       for entry in bucket ?? [] where entry.pseudoElement == pseudoElement {
+        guard filter.mayContainAll(entry.ancestorHashes) else { continue }
         let isMatch =
           pseudoElement == nil
           ? matcher.matches(entry.selector, element)

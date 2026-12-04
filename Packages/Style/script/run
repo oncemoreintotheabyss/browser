@@ -1,0 +1,9 @@
+#!/bin/sh
+# Build and run print-styles, passing every argument through. Paths in the
+# arguments are relative to where this is run from.
+#
+#   script/run page.html
+#   script/run --json --width 400 page.html
+set -e
+
+swift run --quiet --package-path "$(dirname "$0")/.." print-styles "$@"

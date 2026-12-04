@@ -1,0 +1,41 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n/* revert-layer-001.html */\n@layer { #t001 { background-color: green; } }\n@layer { #t001 { background-color: red; background-color: revert-layer; } }\n\n/* revert-layer-002.html */\n@layer { #t002 { background-color: green; } }\n#t002 { background-color: red; background-color: revert-layer; }\n\n/* revert-layer-003.html */\n@layer { #t003 { width: 100px; height: 100px; background-color: green; } }\n@layer {\n  #t003 { width: 200px; height: 200px; background-color: red; }\n  #t003 { all: revert-layer; }\n}\n\n/* revert-layer-005.html */\n@layer { #t005 { background-color: green; } }\n@layer {\n  #t005 {\n    background-color: red;\n    background-color: red !important;\n    background-color: revert-layer !important;\n  }\n}\n@layer { #t005 { background-color: red; background-color: red !important; } }\n\n/* revert-layer-006.html: revert-layer in an unlayered rule behaves as\n   revert, so display goes back to the user-agent stylesheet's block. */\n#t006 { color: green; background-color: green; display: inline; display: revert-layer; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#t001
+      background-color: rgb(0, 128, 0);
+      display: block;
+    "\n"
+    div#t002
+      background-color: rgb(0, 128, 0);
+      display: block;
+    "\n"
+    div#t003
+      background-color: rgb(0, 128, 0);
+      display: block;
+      height: 100px;
+      width: 100px;
+    "\n"
+    div#t005
+      background-color: rgb(0, 128, 0);
+      display: block;
+    "\n"
+    div#t006
+      background-color: rgb(0, 128, 0);
+      color: rgb(0, 128, 0);
+      display: block;
+    "\n\n\n"

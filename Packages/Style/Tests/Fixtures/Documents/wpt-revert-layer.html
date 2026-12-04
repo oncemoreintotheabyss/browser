@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!--
+  Ported from web-platform-tests at commit
+  81d7e265a21b36ca4e752e6359d2024d8fffba78, css/css-cascade/revert-layer-001,
+  002, 003, 005, and 006.html. Each file is a reftest with one #target that
+  must end up green; here each is one element, with the file's rules
+  rewritten to its own ID. The expected result is in each title.
+-->
+<style>
+/* revert-layer-001.html */
+@layer { #t001 { background-color: green; } }
+@layer { #t001 { background-color: red; background-color: revert-layer; } }
+
+/* revert-layer-002.html */
+@layer { #t002 { background-color: green; } }
+#t002 { background-color: red; background-color: revert-layer; }
+
+/* revert-layer-003.html */
+@layer { #t003 { width: 100px; height: 100px; background-color: green; } }
+@layer {
+  #t003 { width: 200px; height: 200px; background-color: red; }
+  #t003 { all: revert-layer; }
+}
+
+/* revert-layer-005.html */
+@layer { #t005 { background-color: green; } }
+@layer {
+  #t005 {
+    background-color: red;
+    background-color: red !important;
+    background-color: revert-layer !important;
+  }
+}
+@layer { #t005 { background-color: red; background-color: red !important; } }
+
+/* revert-layer-006.html: revert-layer in an unlayered rule behaves as
+   revert, so display goes back to the user-agent stylesheet's block. */
+#t006 { color: green; background-color: green; display: inline; display: revert-layer; }
+</style>
+</head>
+<body>
+<div id="t001" title="background green"></div>
+<div id="t002" title="background green"></div>
+<div id="t003" title="width 100px, height 100px, background green"></div>
+<div id="t005" title="background green"></div>
+<div id="t006" title="display block, green"></div>
+</body>
+</html>

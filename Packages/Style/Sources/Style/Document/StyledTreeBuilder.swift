@@ -24,6 +24,9 @@ struct StyledTreeBuilder {
   /// a `style` attribute: siblings matching the same rules under the same
   /// parent share one computation, and so one set of groups.
   var cache: [CacheKey: ComputedElement] = [:]
+  /// The ancestors of the element being styled, for rejecting selectors
+  /// early.
+  var ancestorFilter = AncestorFilter()
   private(set) var root: (fontSize: Double, lineHeight: Double)?
 
   struct CacheKey: Hashable {
@@ -67,8 +70,11 @@ struct StyledTreeBuilder {
       case .visit(let node, let parent, let parentStyle, let container):
         visit(node, parent: parent, parentStyle: parentStyle, container: container, steps: &steps)
       case .finish(let element, let styledNode, let style, let container):
+        // The element is still in the ancestor filter here, which can
+        // only make the filter say "maybe" more often, never wrongly "no".
         appendPseudoElement(
           .after, of: element, to: styledNode, style: style, container: container)
+        ancestorFilter.pop()
       }
     }
     return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
@@ -112,6 +118,7 @@ struct StyledTreeBuilder {
     let childContainer = style.style.display == .contents ? container : style.style.display
     appendPseudoElement(
       .before, of: element, to: styledNode, style: style, container: childContainer)
+    ancestorFilter.push(AncestorFilter.hashes(of: element, in: dom))
     steps.append(
       .finish(element: element, styledNode: styledNode, style: style, container: childContainer))
     for child in dom.children(of: element).reversed() {

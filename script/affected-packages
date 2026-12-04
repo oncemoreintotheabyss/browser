@@ -15,7 +15,8 @@
 # an app is affected when a file inside it changed, or when a package its
 # Xcode project references is affected. A change to a shared file (scripts,
 # CI, templates, lint config) affects every package and every app. Markdown
-# outside packages and apps affects nothing. With no base commit, everything
+# outside packages and apps affects nothing, and neither does project/ (the
+# plan and the generated conformance report). With no base commit, everything
 # is affected.
 
 require 'json'
@@ -90,7 +91,7 @@ if base.nil? || base.empty? || base.match?(NO_COMMIT)
 end
 
 changed = run('git', 'diff', '--name-only', "#{base}...HEAD", directory: root).lines(chomp: true)
-shared = changed.reject { it.start_with?('Packages/', 'Apps/') || it.end_with?('.md') }
+shared = changed.reject { it.start_with?('Packages/', 'Apps/', 'project/') || it.end_with?('.md') }
 
 if shared.any?
   puts JSON.generate(everything)

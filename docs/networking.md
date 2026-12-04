@@ -10,6 +10,7 @@ URLs, fetching, MIME types, cookies, and web security. Packages: `WebURL`, `Fetc
 - **Cookies.** The current cookie draft (RFC 6265bis, draft 22): parsing, storage with the public suffix list, `SameSite`, prefixes, and the Cookie header, in memory or on SQLite. Not yet called by Fetch: pull request 271 is in review.
 - **Structured fields.** `WebSecurity` has a parser for HTTP Structured Field Values (RFC 9651).
 - **Content Security Policy.** `WebSecurity` parses CSP Level 3 policies from headers and `<meta>` and answers the spec's checks: requests and redirects, responses, inline scripts, styles, and attributes (nonces, hashes, `'strict-dynamic'`, `'unsafe-hashes'`), `javascript:` URLs, form submissions, `frame-ancestors`, `base-uri`, and `eval` and WebAssembly. Violations come back as data. Not yet called by Fetch or documents; `Packages/WebSecurity/AGENT.md` says where they must call it.
+- **Mixed content and secure contexts.** `WebSecurity` decides which origins and URLs are potentially trustworthy, which environments are secure contexts, which requests mixed content upgrades or blocks, and what `upgrade-insecure-requests` upgrades. Not yet called by Fetch either.
 
 ## Conformance
 
@@ -20,6 +21,8 @@ URLs, fetching, MIME types, cookies, and web security. Packages: `WebURL`, `Fetc
 | WPT data URLs                   |      72 |    72 |
 | WPT referrer policy             |     212 |   212 |
 | WPT redirect mode               |      50 |    60 |
+| WPT mixed content               |     468 |   468 |
+| WPT upgrade-insecure-requests   |     492 |   492 |
 | http-state cookie parser corpus |     195 |   222 |
 
 The URL failures come from the system's ICU; the redirect-mode failures need CORS; the cookie differences are deliberate changes in the draft since RFC 6265.
@@ -28,7 +31,7 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 
 - HTTP/2, compressed responses (gzip, brotli), streaming bodies, connection reuse, and the HTTP cache: issue 262, paused.
 - CORS: cross-origin CORS requests fail closed.
-- Enforcing Content Security Policy (Fetch and documents do not call `WebSecurity` yet), mixed content blocking, HSTS, authentication, service workers.
+- Enforcing Content Security Policy and mixed content (Fetch and documents do not call `WebSecurity` yet), HSTS, authentication, service workers.
 
 ## Decisions worth knowing
 

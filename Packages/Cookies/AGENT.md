@@ -12,7 +12,24 @@ Not in scope: deciding a request's same-site status from documents and workers (
 
 ## Contract
 
-Filled in as the public API lands.
+Exposed, all `Sendable`:
+
+- `CookieStore`, the protocol every store implements; every method is `async throws`. `receive(setCookie:for:) -> Cookie?` parses one `Set-Cookie` value (5.6) and runs the storage model (5.7), returning the stored cookie, or nil when ignored. `cookieString(for:) -> String` is the `Cookie` header value for a request (5.8.3), empty when no cookie applies, and updates last-access-times. Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
+- `InMemoryCookieStore(clock:publicSuffixList:limits:)`, an actor, for private browsing and other packages' tests.
+- `CookieRequest(url:sameSiteStatus:api:method:isTopLevelNavigation:)`: the request a cookie arrives with or is retrieved for. `api` is `CookieAPI.http` (default) or `.nonHTTP` (`document.cookie`); `method` defaults to `GET`.
+- `SameSiteStatus` (`.sameSite`, `.crossSite`), with `init(url:siteForCookies:publicSuffixList:)` for 5.2 step 2 (nil site for cookies: no client, same-site).
+- `Site(_ origin:publicSuffixList:)`: HTML's "obtain a site" for a tuple origin (scheme and registrable domain).
+- `Cookie`: the stored fields of 5.7 (`name`, `value`, `expiryTime`, `domain`, `path`, `creationTime`, `lastAccessTime`, `isPersistent`, `isHostOnly`, `isSecureOnly`, `isHTTPOnly`, `sameSite`). `SameSite`: `.default`, `.lax`, `.none`, `.strict`.
+- `CookieClock` (`now()`) and `SystemCookieClock`; `CookieStoreLimits(cookiesPerDomain:cookies:)`.
+- `PublicSuffixList`: `bundled`, `init(_ text:)`, `publicSuffix(of:)`, `isPublicSuffix(_:)`, `registrableDomain(of:)`, over ASCII hosts as `WebURL` holds them.
+
+Cookie names, values, paths, and `Set-Cookie` and `Cookie` header values are byte strings carried as `String`s whose code points are the bytes, the isomorphic form `Fetch` uses for header values.
+
+Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules). Foundation from the system.
+
+### For Fetch
+
+In HTTP-network-or-cache fetch, when credentials are included, before sending: `let value = try await store.cookieString(for: request)` and, if `value` is not empty, append (`Cookie`, `value`) to the request's header list. After the response arrives (not for a 1xx), for each `Set-Cookie` value separately (never combined): `try await store.receive(setCookie: value, for: request)`. The `CookieRequest` for both is the request's current URL, `SameSiteStatus(url: currentURL, siteForCookies: client's site for cookies, or nil when there is no client)`, `api: .http`, the current method, and `isTopLevelNavigation` true for a navigation request of a top-level traversable. Each redirect hop is a new request: store that hop's `Set-Cookie`s against that hop's URL before following it.
 
 ## Conformance
 

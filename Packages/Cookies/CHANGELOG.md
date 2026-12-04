@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- `Site` and `SameSiteStatus(url:siteForCookies:)`, for callers working out a request's same-site status.
 - Port web-platform-tests' cookie name, value, invalid attribute, path, and prefix tests.
 - Run the http-state parser and date tests under the ratchet.
 - `CookieStore` and `InMemoryCookieStore`: the storage model (RFC 6265bis section 5.7) with expiry, replacement, excess removal, and the end of a session, and the retrieval algorithm that builds the `Cookie` header (5.8.3), with a clock passed in.

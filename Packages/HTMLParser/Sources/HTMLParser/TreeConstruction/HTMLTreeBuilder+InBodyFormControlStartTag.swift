@@ -51,6 +51,10 @@ extension HTMLTreeBuilder {
   }
 
   private mutating func processInBodyInputStartTag(_ tag: StartTag) {
+    if fragmentContext?.isHTML("select") == true {
+      parseError()
+      return
+    }
     if hasInScope("select") {
       parseError()
       popUntilPopped("select")
@@ -65,6 +69,10 @@ extension HTMLTreeBuilder {
   }
 
   private mutating func processInBodySelectStartTag(_ tag: StartTag) {
+    if fragmentContext?.isHTML("select") == true {
+      parseError()
+      return
+    }
     if hasInScope("select") {
       parseError()
       popUntilPopped("select")

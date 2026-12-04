@@ -1,4 +1,0 @@
-12 [script-off] <a><svg><tr><input></a>
-12 [script-on] <a><svg><tr><input></a>
-17 [script-off] <b><em><foo><foob><fooc><aside></b></em>
-17 [script-on] <b><em><foo><foob><fooc><aside></b></em>

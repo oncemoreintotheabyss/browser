@@ -83,6 +83,8 @@ public struct HTMLTreeBuilder: Sendable {
 // Reading tokens and handing them to the insertion modes.
 extension HTMLTreeBuilder {
   private mutating func processNextToken() {
+    let isInForeignContent = adjustedCurrentNode.map { $0.namespace != .html } ?? false
+    tokenizer.isCDATASectionAllowed = isInForeignContent
     guard let token = tokenizer.nextToken() else {
       stopParsing()
       return
@@ -136,7 +138,11 @@ extension HTMLTreeBuilder {
   /// The tree construction dispatcher
   /// (https://html.spec.whatwg.org/multipage/parsing.html#tree-construction-dispatcher).
   mutating func process(_ token: TreeToken) {
-    process(token, using: mode)
+    if isProcessedByInsertionMode(token) {
+      process(token, using: mode)
+    } else {
+      processInForeignContent(token)
+    }
   }
 
   /// Processes `token` "using the rules for" `mode`, leaving the insertion mode alone.

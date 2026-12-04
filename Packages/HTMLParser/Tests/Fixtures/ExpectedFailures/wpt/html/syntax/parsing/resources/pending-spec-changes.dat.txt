@@ -1,4 +1,0 @@
-1 [script-off] <!DOCTYPE html><table><caption><svg>foo</table>bar
-1 [script-on] <!DOCTYPE html><table><caption><svg>foo</table>bar
-2 [script-off] <table><tr><td><svg><desc><td></desc><circle>
-2 [script-on] <table><tr><td><svg><desc><td></desc><circle>

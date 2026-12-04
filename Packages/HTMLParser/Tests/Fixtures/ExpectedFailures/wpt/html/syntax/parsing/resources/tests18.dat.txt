@@ -1,6 +1,0 @@
-21 [script-off] <!doctype html><svg><plaintext>a</plaintext>b
-21 [script-on] <!doctype html><svg><plaintext>a</plaintext>b
-22 [script-off] <!doctype html><svg><title><plaintext>a</plaintext>b
-22 [script-on] <!doctype html><svg><title><plaintext>a</plaintext>b
-35 [script-off] <!doctype html><table><td><svg></svg>abc<td>
-35 [script-on] <!doctype html><table><td><svg></svg>abc<td>

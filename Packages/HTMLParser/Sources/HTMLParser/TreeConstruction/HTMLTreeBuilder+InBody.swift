@@ -78,6 +78,8 @@ extension HTMLTreeBuilder {
     }
     if missing.isEmpty { return }
     openElements[index].attributes += missing
+    // The root of a fragment is not an element the consumer has.
+    if element.id == .document { return }
     emit(.addAttributes(missing, element: element.id))
   }
 }

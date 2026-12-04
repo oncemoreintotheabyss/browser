@@ -39,17 +39,36 @@ struct HTML5LibTreeConstructionCase {
   /// Parses the input with the scripting flag set as given. Returns `nil` when the tree is
   /// exactly the expected one, and otherwise what was built instead.
   func mismatch(isScriptingEnabled: Bool) -> String? {
-    if fragmentContext != nil {
-      return "fragment parsing is not built yet"
-    }
-    let builder = HTMLTreeBuilder(data, isScriptingEnabled: isScriptingEnabled)
     do {
+      let builder = makeBuilder(isScriptingEnabled: isScriptingEnabled)
       let recorder = try TreeRecorder.record(builder)
       let actual = HTML5LibTreeSerializer.serialize(recorder.root)
       return actual == expectedDocument ? nil : "built\n\(actual)\nexpected\n\(expectedDocument)"
     } catch {
       return "events could not be applied: \(error)"
     }
+  }
+
+  private func makeBuilder(isScriptingEnabled: Bool) -> HTMLTreeBuilder {
+    guard let fragmentContext else {
+      return HTMLTreeBuilder(data, isScriptingEnabled: isScriptingEnabled)
+    }
+    return HTMLTreeBuilder(
+      fragment: data,
+      context: Self.context(named: fragmentContext),
+      isScriptingEnabled: isScriptingEnabled
+    )
+  }
+
+  /// The context element a `#document-fragment` line names: `td`, `svg path`, `math mi`.
+  private static func context(named name: String) -> HTMLFragmentContext {
+    if name.hasPrefix("svg ") {
+      return HTMLFragmentContext(namespace: .svg, localName: String(name.dropFirst(4)))
+    }
+    if name.hasPrefix("math ") {
+      return HTMLFragmentContext(namespace: .mathML, localName: String(name.dropFirst(5)))
+    }
+    return HTMLFragmentContext(localName: name)
   }
 }
 

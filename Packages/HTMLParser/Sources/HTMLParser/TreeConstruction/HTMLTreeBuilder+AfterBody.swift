@@ -11,7 +11,11 @@ extension HTMLTreeBuilder {
     case .endOfFile:
       stopParsing()
     case .endTag(let name) where name == "html":
-      mode = .afterAfterBody
+      if isParsingFragment {
+        parseError()
+      } else {
+        mode = .afterAfterBody
+      }
     case .processingInstruction(let target, let data):
       insertProcessingInstruction(target: target, data: data, at: insertionPointInRootElement)
     case .startTag(let tag) where tag.name == "html":

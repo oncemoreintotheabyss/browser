@@ -26,13 +26,21 @@ public struct HTMLTreeBuilder: Sendable {
   // construction's parse errors are located in input order, so it only walks the input once.
   var locator: InputStream
 
+  /// The context element when parsing a fragment.
+  var fragmentContext: OpenElement?
+
   var mode = InsertionMode.initial
   var originalMode = InsertionMode.initial
+  var templateModes: [InsertionMode] = []
   var openElements: [OpenElement] = []
+  var activeFormattingElements: [FormattingEntry] = []
   var headElement: OpenElement?
+  var formElementID: HTMLNodeID?
   var isFramesetOK = true
+  var isFosterParentingEnabled = false
   var documentMode = HTMLDocumentMode.noQuirks
   var pendingText: PendingText?
+  var pendingTableCharacters: [Unicode.Scalar] = []
   var shouldIgnoreNextLineFeed = false
   var isSelfClosingFlagAcknowledged = false
   var parseErrors: [HTMLParseError] = []
@@ -135,13 +143,24 @@ extension HTMLTreeBuilder {
   mutating func process(_ token: TreeToken, using mode: InsertionMode) {
     switch mode {
     case .afterAfterBody: processAfterAfterBody(token)
+    case .afterAfterFrameset: processAfterAfterFrameset(token)
     case .afterBody: processAfterBody(token)
+    case .afterFrameset: processAfterFrameset(token)
     case .afterHead: processAfterHead(token)
     case .beforeHTML: processBeforeHTML(token)
     case .beforeHead: processBeforeHead(token)
     case .inBody: processInBody(token)
+    case .inCaption: processInCaption(token)
+    case .inCell: processInCell(token)
+    case .inColumnGroup: processInColumnGroup(token)
+    case .inFrameset: processInFrameset(token)
     case .inHead: processInHead(token)
     case .inHeadNoscript: processInHeadNoscript(token)
+    case .inRow: processInRow(token)
+    case .inTable: processInTable(token)
+    case .inTableBody: processInTableBody(token)
+    case .inTableText: processInTableText(token)
+    case .inTemplate: processInTemplate(token)
     case .initial: processInitial(token)
     case .text: processText(token)
     }

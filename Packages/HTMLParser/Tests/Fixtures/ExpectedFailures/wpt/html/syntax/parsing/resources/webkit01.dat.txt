@@ -1,35 +1,9 @@
-11 [script-off] <div FOO ><img><img></div>
-11 [script-on] <div FOO ><img><img></div>
-17 [script-off] <body></br foo="bar"></body>
-17 [script-on] <body></br foo="bar"></body>
-19 [script-off] <body></body></br foo="bar">
-19 [script-on] <body></body></br foo="bar">
-30 [script-off] <html><frameset><!--1--><noframes>A</noframes><!--2--></fram
-30 [script-on] <html><frameset><!--1--><noframes>A</noframes><!--2--></fram
-31 [script-off] <select><option>A<select><option>B<select><option>C<select><
-31 [script-on] <select><option>A<select><option>B<select><option>C<select><
-32 [script-off] <dd><dd><dt><dt><dd><li><li>
-32 [script-on] <dd><dd><dt><dt><dd><li><li>
-33 [script-off] <div><b></div><div><nobr>a<nobr>
-33 [script-on] <div><b></div><div><nobr>a<nobr>
-36 [script-off] <kbd><table></kbd><col><select><tr>
-36 [script-on] <kbd><table></kbd><col><select><tr>
-37 [script-off] <kbd><table></kbd><col><select><tr></table><div>
-37 [script-on] <kbd><table></kbd><col><select><tr></table><div>
-38 [script-off] <a><li><style></style><title></title></a>
-38 [script-on] <a><li><style></style><title></title></a>
-39 [script-off] <font></p><p><meta><title></title></font>
-39 [script-on] <font></p><p><meta><title></title></font>
-40 [script-off] <a><center><title></title><a>
-40 [script-on] <a><center><title></title><a>
 41 [script-off] <svg><title><div>
 41 [script-on] <svg><title><div>
 42 [script-off] <svg><title><rect><div>
 42 [script-on] <svg><title><rect><div>
 43 [script-off] <svg><title><svg><div>
 43 [script-on] <svg><title><svg><div>
-45 [script-off] <ul><li><div id='foo'/>A</li><li>B<div>C</div></li></ul>
-45 [script-on] <ul><li><div id='foo'/>A</li><li>B<div>C</div></li></ul>
 46 [script-off] <svg><em><desc></em>
 46 [script-on] <svg><em><desc></em>
 47 [script-off] <table><tr><td><svg><desc><td></desc><circle>
@@ -38,7 +12,3 @@
 48 [script-on] <svg><tfoot></mi><td>
 49 [script-off] <math><mrow><mrow><mn>1</mn></mrow><mi>a</mi></mrow></math>
 49 [script-on] <math><mrow><mrow><mn>1</mn></mrow><mi>a</mi></mrow></math>
-50 [script-off] <!doctype html><input type="hidden"><frameset>
-50 [script-on] <!doctype html><input type="hidden"><frameset>
-51 [script-off] <!doctype html><input type="button"><frameset>
-51 [script-on] <!doctype html><input type="button"><frameset>

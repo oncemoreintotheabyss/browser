@@ -1,6 +1,0 @@
-5 [script-off] <!DOCTYPE html><body><menuitem>A<hr>B
-5 [script-on] <!DOCTYPE html><body><menuitem>A<hr>B
-6 [script-off] <!DOCTYPE html><li><menuitem><li>
-6 [script-on] <!DOCTYPE html><li><menuitem><li>
-8 [script-off] <!DOCTYPE html><p><b></p><menuitem>
-8 [script-on] <!DOCTYPE html><p><b></p><menuitem>

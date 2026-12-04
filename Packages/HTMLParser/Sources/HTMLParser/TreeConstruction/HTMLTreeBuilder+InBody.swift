@@ -24,6 +24,7 @@ extension HTMLTreeBuilder {
       parseError()
       return
     }
+    reconstructActiveFormattingElements()
     insertCharacter(scalar)
     if !scalar.isTreeConstructionWhitespace {
       isFramesetOK = false
@@ -31,6 +32,10 @@ extension HTMLTreeBuilder {
   }
 
   private mutating func processInBodyEndOfFile() {
+    if !templateModes.isEmpty {
+      processInTemplate(.endOfFile)
+      return
+    }
     reportElementsLeftOpenAtEndOfBody()
     stopParsing()
   }

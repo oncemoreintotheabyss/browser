@@ -1,2 +1,0 @@
-0 [script-off] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN"
-0 [script-on] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN"

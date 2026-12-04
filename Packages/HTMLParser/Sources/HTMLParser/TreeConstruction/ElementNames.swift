@@ -43,6 +43,14 @@ enum ElementNames {
 
   static let tableSections: Set<String> = ["tbody", "tfoot", "thead"]
 
+  /// The start tags that end a caption or a cell: the parts a table is made of.
+  static let tableStructure: Set<String> = [
+    "caption", "col", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr",
+  ]
+
+  /// The elements in which text is collected by the "in table text" insertion mode.
+  static let tableTextParents: Set<String> = ["table", "tbody", "template", "tfoot", "thead", "tr"]
+
   /// The elements foster parenting applies to when one of them is the target
   /// (https://html.spec.whatwg.org/multipage/parsing.html#appropriate-place-for-inserting-a-node).
   static let fosterParentingTargets: Set<String> = ["table", "tbody", "tfoot", "thead", "tr"]

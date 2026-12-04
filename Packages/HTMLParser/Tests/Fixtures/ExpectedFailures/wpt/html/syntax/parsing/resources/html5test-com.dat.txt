@@ -10,14 +10,6 @@
 17 [script-on] <math><mtext><![CDATA[x]]>
 18 [script-off] <math><mtext><i><![CDATA[x]]>
 18 [script-on] <math><mtext><i><![CDATA[x]]>
-20 [script-off] <textarea><!--</textarea>--></textarea>
-20 [script-on] <textarea><!--</textarea>--></textarea>
-21 [script-off] <textarea><!--</textarea>-->
-21 [script-on] <textarea><!--</textarea>-->
-25 [script-off] <table><form><input type=hidden><input></form><div></div></t
-25 [script-on] <table><form><input type=hidden><input></form><div></div></t
-26 [script-off] <i>A<b>B<p></i>C</b>D
-26 [script-on] <i>A<b>B<p></i>C</b>D
 28 [script-off] <svg></svg>
 28 [script-on] <svg></svg>
 29 [script-off] <math></math>

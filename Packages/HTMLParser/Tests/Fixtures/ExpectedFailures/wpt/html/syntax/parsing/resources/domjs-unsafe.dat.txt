@@ -4,14 +4,6 @@
 1 [script-on] <svg><![CDATA[foo?bar]]>
 2 [script-off] <svg><![CDATA[foo??bar]]>
 2 [script-on] <svg><![CDATA[foo??bar]]>
-36 [script-off] <table><colgroup> foo</colgroup></table>
-36 [script-on] <table><colgroup> foo</colgroup></table>
-39 [script-off] <frameset><html></frameset>
-39 [script-on] <frameset><html></frameset>
-40 [script-off] <frameset></frameset><html>
-40 [script-on] <frameset></frameset><html>
-41 [script-off] <frameset></frameset><!DOCTYPE html>
-41 [script-on] <frameset></frameset><!DOCTYPE html>
 43 [script-off] <svg><!DOCTYPE html></svg>
 43 [script-on] <svg><!DOCTYPE html></svg>
 44 [script-off] <svg><font></font></svg>

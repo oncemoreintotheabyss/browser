@@ -1,28 +1,2 @@
-1 [script-off] <!doctype html><table><title>X</title></table>
-1 [script-on] <!doctype html><table><title>X</title></table>
-7 [script-off] <!doctype html><table><meta></table>
-7 [script-on] <!doctype html><table><meta></table>
-8 [script-off] <!doctype html><table>X<tr><td><table> <meta></table></table
-8 [script-on] <!doctype html><table>X<tr><td><table> <meta></table></table
-15 [script-off] <!doctype html><listing>
-15 [script-on] <!doctype html><listing>
-16 [script-off] <!doctype html><select><input>X
-16 [script-on] <!doctype html><select><input>X
-17 [script-off] <!doctype html><select><select>X
-17 [script-on] <!doctype html><select><select>X
-19 [script-off] <!doctype html><table>X<input type=hidDEN></table>
-19 [script-on] <!doctype html><table>X<input type=hidDEN></table>
-22 [script-off] <!doctype html><table><input type=" hidden"><input type=hidD
-22 [script-on] <!doctype html><table><input type=" hidden"><input type=hidD
-23 [script-off] <!doctype html><table><select>X<tr>
-23 [script-on] <!doctype html><table><select>X<tr>
 27 [script-off] <body>X</body></body>
 27 [script-on] <body>X</body></body>
-29 [script-off] <table><tr><td><code></code> </table>
-29 [script-on] <table><tr><td><code></code> </table>
-30 [script-off] <table><b><tr><td>aaa</td></tr>bbb</table>ccc
-30 [script-on] <table><b><tr><td>aaa</td></tr>bbb</table>ccc
-31 [script-off] A<table><tr> B</tr> B</table>
-31 [script-on] A<table><tr> B</tr> B</table>
-32 [script-off] A<table><tr> B</tr> </em>C</table>
-32 [script-on] A<table><tr> B</tr> </em>C</table>

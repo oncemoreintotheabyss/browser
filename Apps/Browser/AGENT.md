@@ -31,7 +31,7 @@ xcodebuild -project Browser.xcodeproj -scheme Browser -destination 'generic/plat
 
 Newest first.
 
-- The home page is a hardcoded `https://example.com/`. A setting for it is later work (plan milestone A-7).
+- The home page is the `HomeURL` user default when set, else `https://example.com/`. There is no settings UI (plan milestone A-7); the default exists so the app can be launched at a chosen page (`open Browser.app --args -HomeURL <url>`), which is how a change is checked in the running app without typing into it. Rejected: a custom launch argument parser; the arguments domain of `UserDefaults` already does this.
 - The app is sandboxed with only the outgoing network entitlement, and uses the hardened runtime, set through build settings (`ENABLE_APP_SANDBOX`, `ENABLE_OUTGOING_NETWORK_CONNECTIONS`, `ENABLE_HARDENED_RUNTIME`) so there is no entitlements file. A browser should start from the least privilege that works.
 - The bundle identifier is `io.github.oncemoreintotheabyss.Browser`, derived from the repo's GitHub organization. It is a placeholder for the owner to replace; no signing team is set, so macOS builds are signed to run locally.
 - No asset catalog and no app icon yet; the Info.plist is generated from build settings. Fewer files to keep valid by hand.

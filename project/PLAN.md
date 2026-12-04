@@ -342,6 +342,20 @@ Others in the same spirit, to keep or strike:
 | Agent/LLM chat panel               | A side panel that can read the current page and answer, summarize, or act on it; model is the user's choice, local or remote                                      | A3 BrowserApp, E4 DOM, reader mode            |
 | Features built as extensions       | An extension system the browser's own optional features are built on (ad blocker, reader mode, feed reader), so they prove the API and can be removed or replaced | WebExtensions-style API, J-track, P5 Security |
 
+### Optional features, built in or as extensions
+
+Further ideas, each a candidate for an optional built-in feature or an extension on the system above. Very experimental, to keep or strike:
+
+| Idea | What it could be | Leans on |
+| --- | --- | --- |
+| Native media players | Replace the audio and video players on sites such as YouTube, Vimeo, Bandcamp, and Spotify with simpler native ones | E18 Media, AVFoundation, the extension system |
+| ZIM export | Export saved pages and sites as `.zim` archives, as part of page archiving; port the owner's existing Ruby ZIM tooling to Swift | Page archiving, P1 Fetch |
+| Outbox | Persistent social posting in the app: write once, publish to many places | P1 Fetch, P3 Cookies, the extension system |
+| One feed for everything | A reader for all of a person's feeds and social timelines in one place, with duplicates removed | RSS/Atom, P1 Fetch |
+| Agent panel, local first | The agent/LLM panel above with a local-only option (Apple's on-device Foundation Models, or models a person runs themselves, such as through Ollama), or bring your own key or account for remote providers. Needs very strict security, privacy, and sandboxing: what the agent can read, what it can do, and where data goes | Agent/LLM chat panel, P5 Security, P6 Processes |
+| Desktop widgets | A web page or a clipping of one as a desktop or home screen widget | WidgetKit, E11 Raster or WebKit snapshots |
+| Sherlock and Watson, again | Channels that query web services and show structured results natively (search, dictionary, flights, stocks, shipping), in the spirit of Apple's Sherlock and Karelia's Watson, rebuilt for today, probably as extensions | P1 Fetch, the extension system |
+
 ## Platform notes
 
 - Separate macOS and iOS/iPadOS builds are fine where needed; shared code is the default.

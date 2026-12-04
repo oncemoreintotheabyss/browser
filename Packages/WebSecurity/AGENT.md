@@ -24,6 +24,13 @@ Content Security Policy Level 3 ([spec](https://w3c.github.io/webappsec-csp/), r
 - `CSPEffectiveDirective`: `forRequest(destination:initiator:)`, `forInline(_:)`, `fallbackList(_:)`, `shouldExecute(_:_:in:)` (6.8).
 - `CSPViolation` (`policy`, `effectiveDirective`, `resource`, `sample`, and the fields only the caller knows: `url`, `referrer`, `status`, `sourceFile`, `lineNumber`, `columnNumber`; `reportURIEndpoints`, `reportToGroup`) and `CSPViolationReport` (the event's and report body's fields, `stripped(_:)`, `deprecatedSerialization` for `report-uri`).
 
+Secure Contexts ([spec](https://w3c.github.io/webappsec-secure-contexts/), with HTML's "secure context"), Mixed Content ([spec](https://w3c.github.io/webappsec-mixed-content/)), and Upgrade Insecure Requests ([spec](https://w3c.github.io/webappsec-upgrade-insecure-requests/)):
+
+- `Trustworthiness` (`standard`, or with the browser's `authenticatedSchemes` and `trustworthyOrigins`): `isPotentiallyTrustworthy(_:)` for an origin (3.1) and for a URL (3.2), which is what an a priori authenticated URL is.
+- `SecureContext.isSecureContext(_:topLevelCreationURL:trustworthiness:)`, with `Global` `.window`, `.worker(ownerIsSecureContext:)`, or `.worklet`.
+- `MixedContent` (made per client with `init(clientOrigin:ancestorOrigins:userAllowsMixedContent:trustworthiness:)`, which decides `prohibitsMixedSecurityContexts`, 4.3): `isUpgradeable(destination:initiator:)` (3.1), `upgraded(_:destination:initiator:)` (4.1), `shouldBlockRequest(currentURL:destination:isTopLevelNavigation:)` (4.4), `shouldBlockResponse(responseURL:destination:isTopLevelNavigation:)` (4.5), and `shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)` (5.2).
+- `InsecureRequestsPolicy` (`upgradesRequests`, `upgradeInsecureNavigations` of `HostAndPort`), `init(cspList:url:inherited:)` (3.1, 3.3), `upgraded(_:isNavigation:isFormSubmission:targetIsNested:)` (4.1), and `sendsHeader(navigationTo:isPreloadableHSTSHost:trustworthiness:)` (4.1 step 1).
+
 Consumed: `WebURL` (URLs and origins, which Fetch also passes around), Foundation, and CryptoKit (hash sources).
 
 ## Integration
@@ -36,16 +43,22 @@ Build a `CSPRequest` from the request (`RequestDestination(rawValue: request.des
 
 Step numbers are main fetch's in `whatwg/fetch` as read on 2026-12-04; the step names are what to look for if they move.
 
+The client also gives the request its `InsecureRequestsPolicy` and a `MixedContent` made from its origin and its ancestors' origins.
+
 - Step 4, "report Content Security Policy violations for request": `cspList.reportViolations(for:)`, and send each violation's reports.
-- Step 7, "should request be blocked by Content Security Policy", on every request and redirect: `cspList.shouldBlock(_:)`; a network error when `isBlocked`.
-- Step 20, "should internalResponse to request be blocked by Content Security Policy": `cspList.shouldBlock(responseAt: internalResponse.url, to:)`; a network error when `isBlocked`.
+- Step 5, "upgrade request to a potentially trustworthy URL, if appropriate": `insecureRequestsPolicy.upgraded(request.currentURL, isNavigation:isFormSubmission:targetIsNested:)`, and for a navigation request add `Upgrade-Insecure-Requests: 1` when `InsecureRequestsPolicy.sendsHeader(navigationTo:isPreloadableHSTSHost:)`.
+- Step 6, "upgrade a mixed content request to a potentially trustworthy URL, if appropriate": `mixedContent.upgraded(request.currentURL, destination:initiator:)`.
+- Step 7, on every request and redirect: a network error when `mixedContent.shouldBlockRequest(currentURL:destination:isTopLevelNavigation:)` ("should fetching request be blocked as mixed content") or `cspList.shouldBlock(_:).isBlocked` ("should request be blocked by Content Security Policy").
+- Step 20: a network error when `mixedContent.shouldBlockResponse(responseURL: internalResponse.url, ...)` ("should internalResponse to request be blocked as mixed content") or `cspList.shouldBlock(responseAt: internalResponse.url, to:).isBlocked` ("... by Content Security Policy").
 - A document response's own list: `CSPList(contentSecurityPolicy:contentSecurityPolicyReportOnly:responseURL:)` from the response's `Content-Security-Policy` and `Content-Security-Policy-Report-Only` values (`headerList.getDecodeAndSplit` is not needed: pass each field line; commas are split here).
 
 ### Document layer
 
 The document owns its `CSPList` (the policy container's), adds `<meta>` policies to it with `ContentSecurityPolicy(parsingMetaContent:)`, fills in each violation's `url`, `referrer`, `status`, and source position, fires `securitypolicyviolation` from `CSPViolationReport`, and queues reports.
 
-- Navigation: `shouldBlockNavigation(_:isFormSubmission:)` on the initiator's list before fetching; `shouldBlockNavigationResponse(at:ancestorOrigins:)` on the response's list before creating the document.
+- Navigation: `shouldBlockNavigation(_:isFormSubmission:)` on the initiator's list before fetching; `shouldBlockNavigationResponse(at:ancestorOrigins:)` on the response's list before creating the document. "Process a navigate response" and "download the hyperlink" abort when `mixedContent.shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)`.
+- A new document or worker gets `InsecureRequestsPolicy(cspList:url:inherited:)`, inheriting its embedding document's, and answers `isSecureContext` with `SecureContext.isSecureContext(_:topLevelCreationURL:)`.
+- The browser resolves `localhost` and `*.localhost` to loopback, which `Trustworthiness` assumes (let-localhost-be-localhost).
 - `<script>`, `<style>`, event handler attributes, and `style` attributes: `shouldBlockInline(_:type:source:)`.
 - `<base href>`: `shouldBlockBase(_:)`. `eval` and `Function`: `shouldBlockStringCompilation(source:)`. WebAssembly compilation: `shouldBlockWasmCompilation()`.
 
@@ -63,6 +76,7 @@ Run `script/bootstrap` once, then `script/test`.
 - [httpwg/structured-field-tests](https://github.com/httpwg/structured-field-tests) at `d2631437ac370a3a231be9f1d71aa8bfbf91a007` (BSD 3-clause, IETF Trust), read as data. Every file at the root is parsed, and what parses is compared with `expected` and serialized back to `canonical` (or `raw`); `serialisation-tests/` is serialized. All 2,162 cases pass.
 - web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`, the commit the other packages pin, fetched for `content-security-policy`, `mixed-content`, `permissions-policy`, and `secure-contexts`. Their tests are scripted pages, so the data-shaped cases are ported by hand to `Tests/Fixtures/`, each citing its upstream file, with wptserve's substitutions written out. The fixtures follow.
 - `content-security-policy/requests.json`: 103 of 103 request checks (`generic/only-valid-whitespaces-are-allowed.html`, `generic/invalid-characters-in-policy.html`, `generic/case-insensitive-scheme.sub.html`, `generic/source-list-wildcard-host-and-port.https.sub.html`, `generic/src-trailing-dot.sub.any.js`, `parsing/invalid-bytes.html`, `parsing/invalid-directive.html`, `img-src/`, `script-src/script-src-strict_dynamic_discard_source_expressions.html`, `script-src/script-src-sri_hash.sub.html`, `worker-src/dedicated-*`), each delivered by `<meta>`, by header, or both, as upstream does.
+- `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, read as they are with the dimensions in `common/security-features/tools/spec.src.json`: every delivery value, subresource, origin, and redirection that is not excluded, for a top-level `https:` document, through main fetch's security steps (`SecurityFeaturesFetch`, which writes out wptserve's ports so a "downgrade" origin only loads when upgraded). Mixed content 468 of 468, Upgrade Insecure Requests 492 of 492, reported as "wpt mixed-content" and "wpt upgrade-insecure-requests". The other source contexts (frames, workers) change nothing in these checks and are not run; `a-tag`, `area-tag`, `mathml-a-tag`, and `svg-a-tag` are excluded upstream.
 - `content-security-policy/inline.json`: 26 of 26 inline checks (`unsafe-hashes/`, `script-src/non-nonceable-elements.html`, `script-src/nonce-with-trailing-characters-blocked.html`, `parsing/keyword-source-with-trailing-characters.html`).
 
 The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. `WEBSECURITY_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are reported as "structured-field-tests".
@@ -70,6 +84,12 @@ The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- `file:` URLs are potentially trustworthy, as Secure Contexts says user agents should treat them. `WebURL` gives them an opaque origin (the URL standard leaves it to the implementation), which would end the origin algorithm at its first step, so the URL check answers for `file:` itself.
+- `localhost` and `*.localhost` are potentially trustworthy: the browser is to resolve them to loopback only (let-localhost-be-localhost), which Fetch must honor.
+- `block-all-mixed-content` is obsolete and has no effect, as the Mixed Content spec now upgrades or blocks everything; the `opt-in` deliveries in `mixed-content/spec.src.json` expect the same results as none.
+- The insecure requests policy is a value (`InsecureRequestsPolicy`) the caller keeps on its environment and copies into nested browsing contexts, rather than state here, since there are no environments here.
+- The mixed-content and upgrade-insecure-requests results are read from upstream `spec.src.json` files and reported, like Fetch's referrer-policy results. Rejected: porting the generated `gen/` pages, which are thousands of scripted files covering the same expansions.
 
 - CSP checks return violations as data (`CSPCheckResult`) instead of reporting them: this package has no global object, event loop, or network. The violation's global-dependent fields (`url`, `referrer`, `status`, source position) are filled in by the caller, which has them.
 - Ported web-platform-tests cases live in JSON fixtures under the ratchet with the name `nil` (not in the repo's conformance report, which counts upstream files read as they are). Rejected: reporting them as "wpt content-security-policy" numbers, which would compare hand-picked cases with whole upstream files.

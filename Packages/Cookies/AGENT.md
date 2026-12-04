@@ -16,7 +16,26 @@ Filled in as the public API lands.
 
 ## Conformance
 
-Filled in as the conformance tests land.
+Run `script/bootstrap` once, then `script/test`. Suites, pinned in `script/bootstrap`:
+
+- [http-state](https://github.com/abarth/http-state) at `155e45c6168e6de2eb727193010fd12e3c789185`, its last commit (2017; the repository is still at that address and not archived). It has no license file; its README says every contribution is an IETF Contribution under the IETF's Note Well. It is fetched at test time and never committed.
+- [publicsuffix/list](https://github.com/publicsuffix/list) `tests/`, at the commit of the bundled list.
+
+| Upstream | Passing | Total |
+| --- | ---: | ---: |
+| http-state `tests/data/parser` | 195 | 222 |
+| http-state `tests/data/dates/examples.json` | 15 | 15 |
+| http-state `tests/data/dates/bsd-examples.json` | 55 | 55 |
+| publicsuffix-list `tests/tests.txt` | 78 | 78 |
+
+The parser tests run as the suite's own server runs them (`HTTPStateParserTests` says how), with a clock fixed at the pinned commit's date. All 27 expected failures, in `Tests/ExpectedFailures/http-state/tests/data/parser.txt`, are places where the corpus expects RFC 6265 and draft 22 says otherwise:
+
+- A name-value pair without `=`, or with an empty name (`foo`, `=x`, `=a=bar`, `"foo;bar"=baz`): RFC 6265 5.2 ignored the cookie; draft 22 5.6 step 3 makes it a cookie with an empty name, sent as its value alone (5.8.3 step 6), and two such cookies replace each other. 0004, 0021, 0023 to 0028, chromium0009, chromium0010, chromium0012, mozilla0012, mozilla0014 to mozilla0017, name0017, name0023, name0025, name0028, name0031 to name0033.
+- A control character in the value (`AAA=BB` then NUL or CR): the corpus expects the value cut at it; draft 22 5.6 step 1 ignores the whole string. disabled-chromium0022, disabled-chromium0023.
+- An empty `Domain` after a real one (`domain=foo.example.org; domain=`): RFC 6265 5.2.3 ignored an empty `Domain`; draft 22 5.6.3 keeps it, so the last `Domain` is empty and the cookie is host-only. optional-domain0042.
+- A percent-encoded request path (`/cookie-parser-result/f%6Fo/bar` against `Path=/cookie-parser-result/foo/bar`): the corpus expects decoding; draft 22 5.6 says not to decode and 5.1.4 compares octets. disabled-path0029.
+
+`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", and "publicsuffix-list", under the area "URL and encoding", the template's nearest (a "Networking" area would fit better; that is a change to the template).
 
 ## Decisions
 

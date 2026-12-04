@@ -36,13 +36,14 @@ struct Ratchet {
     let failures = Set(outcomes.filter { !$0.passed }.map(\.name))
     let passes = Set(outcomes.filter(\.passed).map(\.name))
     let expected = read()
-    print("CONFORMANCE \(suite)/\(path): \(passes.count) of \(outcomes.count) passing")
+    let passing = outcomes.count { $0.passed }
+    print("CONFORMANCE \(suite)/\(path): \(passing) of \(outcomes.count) passing")
     try ConformanceResult(
       name: name,
       area: .urlAndEncoding,
       suite: suite,
       path: path,
-      passing: outcomes.count - failures.count,
+      passing: passing,
       total: outcomes.count,
       expectedFailures: expected.count
     ).write()

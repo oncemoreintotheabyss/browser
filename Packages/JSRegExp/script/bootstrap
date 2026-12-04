@@ -1,0 +1,15 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+#
+# test262 is pinned to the commit JSParser and JSLexer use. It appears at
+# Suites/test262 in this package. The pattern syntax tests under test/language
+# and test/annexB/language run in JSParser; this package runs the generated
+# property escape tests under test/built-ins/RegExp/property-escapes and reads
+# the rest of test/built-ins/RegExp only to port it with script/port-test262.
+set -e
+cd "$(dirname "$0")/.."
+
+../../script/fetch-suite test262 https://github.com/tc39/test262 44cb9212bee64bec2775f53af2c988662818eb66 \
+  test/built-ins/RegExp \
+  test/annexB/built-ins/RegExp

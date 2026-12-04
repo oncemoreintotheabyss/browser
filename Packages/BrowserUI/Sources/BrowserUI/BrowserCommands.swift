@@ -61,20 +61,17 @@ public struct BrowserCommands: Commands {
       Divider()
       Button("Show History", action: showHistory)
         .keyboardShortcut("y", modifiers: .command)
-        .disabled(window == nil)
+        .disabled(!canShowLibrary)
     }
     CommandMenu("Bookmarks") {
       Button("Show Bookmarks", action: showBookmarks)
         .keyboardShortcut("b", modifiers: [.command, .option])
-        .disabled(window == nil)
+        .disabled(!canShowLibrary)
       Button("Bookmark This Page", action: bookmarkPage)
         .keyboardShortcut("d", modifiers: .command)
         .disabled(tab?.pageURL == nil)
       Divider()
-      BookmarkMenuItems(nodes: model.bookmarks.tree) { url in
-        window?.show(url)
-      }
-      .disabled(window == nil)
+      BookmarkMenuItems(nodes: model.bookmarks.tree, open: open)
     }
     CommandGroup(before: .windowArrangement) {
       Button("Select Previous Tab", action: selectPreviousTab)
@@ -127,12 +124,40 @@ public struct BrowserCommands: Commands {
     tab?.goForward()
   }
 
+  /// Whether Show Bookmarks and Show History can act: on macOS they open
+  /// windows of their own; elsewhere they are sheets over a browser window.
+  private var canShowLibrary: Bool {
+    #if os(macOS)
+      true
+    #else
+      window != nil
+    #endif
+  }
+
   private func showHistory() {
-    window?.presentedSheet = .history
+    #if os(macOS)
+      openWindow(id: HistoryWindow.sceneID)
+    #else
+      window?.presentedSheet = .history
+    #endif
   }
 
   private func showBookmarks() {
-    window?.presentedSheet = .bookmarks
+    #if os(macOS)
+      openWindow(id: BookmarksWindow.sceneID)
+    #else
+      window?.presentedSheet = .bookmarks
+    #endif
+  }
+
+  /// Opens a bookmark in the browser window with the focus, else in the one
+  /// last in front, else in a new one.
+  private func open(_ url: URL) {
+    if let window {
+      window.show(url)
+    } else if !model.openInFrontmostWindow(url) {
+      openWindow(id: BrowserWindow.sceneID)
+    }
   }
 
   private func bookmarkPage() {

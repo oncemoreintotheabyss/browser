@@ -42,7 +42,7 @@ struct Ratchet {
     if let name {
       try ConformanceResult(
         name: name,
-        area: .urlAndEncoding,
+        area: .networking,
         suite: suite,
         path: path,
         passing: passing,

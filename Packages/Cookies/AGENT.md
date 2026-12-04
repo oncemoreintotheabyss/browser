@@ -70,7 +70,7 @@ web-platform-tests `cookies/` is driven by scripts and a server, so its data-sha
 
 The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. The one failure, "Set cookie but ignore value after LF", is the server's HTTP layer ending the header at the LF; given the whole string, draft 22 5.6 step 1 ignores it. What a `Set-Cookie` value with a bare LF becomes is up to `Fetch`'s HTTP parser. Ported results are not reported to the conformance dashboard: they are extracts, not the upstream files. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the `document.cookie` tests (they need a DOM).
 
-`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", and "publicsuffix-list", under the area "URL and encoding", the template's nearest (a "Networking" area would fit better; that is a change to the template).
+`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", and "publicsuffix-list", under the area "Networking".
 
 ## Decisions
 

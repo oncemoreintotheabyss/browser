@@ -1,0 +1,6 @@
+is-a-constructor.js sloppy
+is-a-constructor.js strict
+is-error-object.js sloppy
+is-error-object.js strict
+proto-from-ctor-realm.js sloppy
+proto-from-ctor-realm.js strict

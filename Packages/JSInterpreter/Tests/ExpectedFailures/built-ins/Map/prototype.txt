@@ -1,0 +1,8 @@
+Symbol.iterator.js sloppy
+Symbol.iterator.js strict
+Symbol.toStringTag.js sloppy
+Symbol.toStringTag.js strict
+constructor.js sloppy
+constructor.js strict
+descriptor.js sloppy
+descriptor.js strict

@@ -1,0 +1,4 @@
+character-class.js sloppy
+character-class.js strict
+special-property-value-Script_Extensions-Unknown.js sloppy
+special-property-value-Script_Extensions-Unknown.js strict

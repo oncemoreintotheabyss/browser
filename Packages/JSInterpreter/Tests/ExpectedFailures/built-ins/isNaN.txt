@@ -1,0 +1,2 @@
+return-true-nan.js sloppy
+return-true-nan.js strict

@@ -1,0 +1,16 @@
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+not-a-constructor.js sloppy
+not-a-constructor.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+this-value-invalid-date.js sloppy
+this-value-invalid-date.js strict
+this-value-non-date.js sloppy
+this-value-non-date.js strict
+this-value-non-object.js sloppy
+this-value-non-object.js strict
+this-value-valid-date.js sloppy
+this-value-valid-date.js strict

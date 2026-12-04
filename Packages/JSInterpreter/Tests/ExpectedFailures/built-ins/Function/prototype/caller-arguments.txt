@@ -1,0 +1,2 @@
+accessor-properties.js sloppy
+accessor-properties.js strict

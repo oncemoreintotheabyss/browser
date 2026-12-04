@@ -1,0 +1,2 @@
+initial-value.js sloppy
+initial-value.js strict

@@ -1,0 +1,8 @@
+S15.4.4.5_A2_T2.js sloppy
+S15.4.4.5_A2_T2.js strict
+coerced-separator-grow.js sloppy
+coerced-separator-grow.js strict
+coerced-separator-shrink.js sloppy
+coerced-separator-shrink.js strict
+resizable-buffer.js sloppy
+resizable-buffer.js strict

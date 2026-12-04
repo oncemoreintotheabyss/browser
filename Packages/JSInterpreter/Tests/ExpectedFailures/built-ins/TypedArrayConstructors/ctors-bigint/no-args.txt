@@ -1,0 +1,14 @@
+custom-proto-access-throws.js sloppy
+custom-proto-access-throws.js strict
+new-instance-extensibility.js sloppy
+new-instance-extensibility.js strict
+proto-from-ctor-realm.js sloppy
+proto-from-ctor-realm.js strict
+returns-object.js sloppy
+returns-object.js strict
+undefined-newtarget-throws.js sloppy
+undefined-newtarget-throws.js strict
+use-custom-proto-if-object.js sloppy
+use-custom-proto-if-object.js strict
+use-default-proto-if-custom-proto-is-not-object.js sloppy
+use-default-proto-if-custom-proto-is-not-object.js strict

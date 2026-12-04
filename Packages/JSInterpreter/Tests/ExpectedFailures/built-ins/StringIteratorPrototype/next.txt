@@ -1,0 +1,10 @@
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+next-iteration-surrogate-pairs.js sloppy
+next-iteration-surrogate-pairs.js strict
+next-iteration.js sloppy
+next-iteration.js strict
+next-missing-internal-slots.js sloppy
+next-missing-internal-slots.js strict

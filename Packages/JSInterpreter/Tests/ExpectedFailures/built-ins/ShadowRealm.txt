@@ -1,0 +1,16 @@
+constructor.js sloppy
+constructor.js strict
+descriptor.js sloppy
+descriptor.js strict
+extensibility.js sloppy
+extensibility.js strict
+instance-extensibility.js sloppy
+instance-extensibility.js strict
+instance.js sloppy
+instance.js strict
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+proto.js sloppy
+proto.js strict

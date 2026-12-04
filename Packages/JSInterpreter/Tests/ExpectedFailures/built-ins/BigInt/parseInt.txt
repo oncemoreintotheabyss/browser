@@ -1,0 +1,2 @@
+nonexistent.js sloppy
+nonexistent.js strict

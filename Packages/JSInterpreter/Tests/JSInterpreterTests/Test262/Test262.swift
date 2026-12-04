@@ -1,8 +1,8 @@
 import Foundation
 import Synchronization
 
-/// test262's `test/language`, as fetched by `script/bootstrap` into
-/// `Suites/test262`.
+/// test262's `test/language` and `test/built-ins`, as fetched by
+/// `script/bootstrap` into `Suites/test262`.
 enum Test262 {
   static let packageRoot = URL(filePath: #filePath)
     .deletingLastPathComponent()
@@ -13,9 +13,9 @@ enum Test262 {
   static let suiteRoot = packageRoot.appending(path: "Suites/test262")
   static let testRoot = suiteRoot.appending(path: "test")
 
-  /// The folder below `test/` that runs. The suite cache is shared with
-  /// other packages, which may have fetched more.
-  static let folder = "language"
+  /// The folders below `test/` that run, each as a test of its own. The
+  /// suite cache is shared with other packages, which may have fetched more.
+  static let folders = ["built-ins", "language"]
 
   /// A directory's score: how many runs it made and which of them failed. A
   /// run is one test file in one mode, written `file.js mode`.
@@ -26,7 +26,7 @@ enum Test262 {
 
   /// Every directory below `folder` that holds test files, relative to
   /// `testRoot`, sorted.
-  static func directories() -> [String] {
+  static func directories(in folder: String) -> [String] {
     let root = testRoot.appending(path: folder).path
     let subpaths = (try? FileManager.default.subpathsOfDirectory(atPath: root)) ?? []
     var directories: Set<String> = []
@@ -75,11 +75,11 @@ enum Test262 {
 
   /// Scores every directory on threads of their own with large stacks: the
   /// parser and compiler recurse, and so do calls from Swift into scripts.
-  static func scoreDirectories() -> [String: Tally] {
-    let directories = directories()
+  static func scoreDirectories(in folder: String) -> [String: Tally] {
+    let directories = directories(in: folder).filter(isSelected)
     let progress = Mutex(Progress())
     let group = DispatchGroup()
-    for _ in 0..<ProcessInfo.processInfo.activeProcessorCount {
+    for _ in 0..<threadCount {
       group.enter()
       let thread = Thread {
         while let directory = nextDirectory(of: directories, progress: progress) {

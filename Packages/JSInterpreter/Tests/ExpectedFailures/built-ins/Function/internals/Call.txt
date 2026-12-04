@@ -1,0 +1,2 @@
+class-ctor-realm.js sloppy
+class-ctor-realm.js strict

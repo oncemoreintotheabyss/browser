@@ -1,0 +1,4 @@
+detached-buffer.js sloppy
+detached-buffer.js strict
+return-buffer.js sloppy
+return-buffer.js strict

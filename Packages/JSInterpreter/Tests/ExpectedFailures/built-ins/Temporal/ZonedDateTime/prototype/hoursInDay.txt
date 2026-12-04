@@ -1,0 +1,10 @@
+basic.js sloppy
+basic.js strict
+branding.js sloppy
+branding.js strict
+get-start-of-day-throws.js sloppy
+get-start-of-day-throws.js strict
+next-day-out-of-range.js sloppy
+next-day-out-of-range.js strict
+prop-desc.js sloppy
+prop-desc.js strict

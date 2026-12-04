@@ -1,0 +1,4 @@
+weakset-prototype-constructor-intrinsic.js sloppy
+weakset-prototype-constructor-intrinsic.js strict
+weakset-prototype-constructor.js sloppy
+weakset-prototype-constructor.js strict

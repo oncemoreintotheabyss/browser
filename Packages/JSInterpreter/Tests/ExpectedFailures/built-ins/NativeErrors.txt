@@ -1,0 +1,4 @@
+cause_property_native_error.js sloppy
+cause_property_native_error.js strict
+message_property_native_error.js sloppy
+message_property_native_error.js strict

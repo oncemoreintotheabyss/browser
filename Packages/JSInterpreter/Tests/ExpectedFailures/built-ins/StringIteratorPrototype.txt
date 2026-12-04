@@ -1,0 +1,4 @@
+Symbol.toStringTag.js sloppy
+Symbol.toStringTag.js strict
+ancestry.js sloppy
+ancestry.js strict

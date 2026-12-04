@@ -1,0 +1,14 @@
+Basic_Emoji.js sloppy
+Basic_Emoji.js strict
+Emoji_Keycap_Sequence.js sloppy
+Emoji_Keycap_Sequence.js strict
+RGI_Emoji.js sloppy
+RGI_Emoji.js strict
+RGI_Emoji_Flag_Sequence.js sloppy
+RGI_Emoji_Flag_Sequence.js strict
+RGI_Emoji_Modifier_Sequence.js sloppy
+RGI_Emoji_Modifier_Sequence.js strict
+RGI_Emoji_Tag_Sequence.js sloppy
+RGI_Emoji_Tag_Sequence.js strict
+RGI_Emoji_ZWJ_Sequence.js sloppy
+RGI_Emoji_ZWJ_Sequence.js strict

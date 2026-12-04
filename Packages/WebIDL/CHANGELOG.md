@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The parse and webidl2.js ratchets report to the repo's conformance report.
 - Added `IDLWriter.writeFlattened(_:in:)`, which writes a merged interface with everything it inherits and includes, and the flattened `Node` and `Element` of WPT's `interfaces/` as fixtures.
 - Added validation of the merged model against the specification's rules (types, unions and distinguishability, overloads, members, dictionaries, declarations, constants, stringifiers, special operations, [Exposed] and [Global], extended attributes), reporting every error, and the WPT `interfaces/` validation ratchet.
 - Added `IDLModel`, which merges fragments: partial definitions into their definitions and included mixins into their interfaces, keeping where each member came from.

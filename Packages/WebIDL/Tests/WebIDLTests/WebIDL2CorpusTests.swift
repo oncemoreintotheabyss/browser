@@ -18,8 +18,17 @@ import WebIDL
         print(diagnostics.map(\.description).joined(separator: "\n"))
       }
     }
-    try Ratchet(name: "webidl2-syntax.txt")
-      .expectHolds(failing: failing, all: files.map(\.lastPathComponent))
+    let ratchet = Ratchet(name: "webidl2-syntax.txt")
+    try ConformanceResult(
+      name: "webidl2.js syntax",
+      area: .javaScript,
+      suite: "webidl2.js",
+      path: "test/syntax/idl",
+      passing: files.count - failing.count,
+      total: files.count,
+      expectedFailures: try ratchet.expectedFailures().count
+    ).write()
+    try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))
   }
 
   /// An invalid case passes when parsing and validating it gives an error on the line webidl2.js
@@ -43,8 +52,17 @@ import WebIDL
         failing.insert(file.lastPathComponent)
       }
     }
-    try Ratchet(name: "webidl2-invalid.txt")
-      .expectHolds(failing: failing, all: files.map(\.lastPathComponent))
+    let ratchet = Ratchet(name: "webidl2-invalid.txt")
+    try ConformanceResult(
+      name: "webidl2.js invalid",
+      area: .javaScript,
+      suite: "webidl2.js",
+      path: "test/invalid/idl",
+      passing: files.count - failing.count,
+      total: files.count,
+      expectedFailures: try ratchet.expectedFailures().count
+    ).write()
+    try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))
   }
 
   private static func diagnostics(of file: URL) throws -> [IDLDiagnostic] {

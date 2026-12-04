@@ -1,3 +1,10 @@
+/// A `template` that was copied with its subtree and whose template contents
+/// still have to be copied.
+private struct TemplateCopy {
+  let original: NodeID
+  let copy: NodeID
+}
+
 extension DOMTree {
   /// Copies `node`, as `Node.cloneNode()` does. The copy has no parent and the
   /// same node document as `node`; with `subtree` it also has copies of all of
@@ -25,7 +32,8 @@ extension DOMTree {
   }
 
   /// Walks the subtree with a loop rather than recursion: scripts can nest
-  /// nodes far deeper than the stack is.
+  /// nodes far deeper than the stack is. Template contents, which the HTML
+  /// standard's cloning steps copy, wait on a list for the same reason.
   ///
   /// https://dom.spec.whatwg.org/#concept-node-clone
   private mutating func cloneUnchecked(
@@ -33,13 +41,49 @@ extension DOMTree {
     into document: NodeID,
     subtree: Bool
   ) -> NodeID {
+    var templates: [TemplateCopy] = []
+    let copy = cloneSubtree(node, into: document, subtree: subtree, templates: &templates)
+    while let template = templates.popLast() {
+      copyTemplateContents(of: template, templates: &templates)
+    }
+    return copy
+  }
+
+  /// The cloning steps for `template` elements: copies of the children of the
+  /// original's template contents go into the copy's.
+  ///
+  /// https://html.spec.whatwg.org/multipage/scripting.html#template-clone-steps
+  private mutating func copyTemplateContents(
+    of template: TemplateCopy,
+    templates: inout [TemplateCopy]
+  ) {
+    guard let contents = templateContents(of: template.original),
+      let copyContents = templateContents(of: template.copy)
+    else { return }
+    let document = nodeDocument(of: copyContents)
+    for child in children(of: contents) {
+      let childCopy = cloneSubtree(child, into: document, subtree: true, templates: &templates)
+      link(childCopy, into: copyContents, before: nil)
+    }
+  }
+
+  /// Copies `node`, and its descendants with `subtree`, without their template
+  /// contents. Each template copied with `subtree` is added to `templates`.
+  private mutating func cloneSubtree(
+    _ node: NodeID,
+    into document: NodeID,
+    subtree: Bool,
+    templates: inout [TemplateCopy]
+  ) -> NodeID {
     let copy = cloneSingleNode(node, into: document)
     guard subtree else { return copy }
+    noteTemplate(node, copiedAs: copy, in: &templates)
     let document = kind(of: node) == .document ? copy : document
     var link = rows[Int(node.row)].firstChild
     var parentCopy = copy
     while link != NodeID.noRow {
       let childCopy = cloneSingleNode(NodeID(row: link), into: document)
+      noteTemplate(NodeID(row: link), copiedAs: childCopy, in: &templates)
       // The copy of a valid tree is a valid tree, so "append" cannot fail here.
       self.link(childCopy, into: parentCopy, before: nil)
       let firstChild = rows[Int(link)].firstChild
@@ -57,6 +101,15 @@ extension DOMTree {
     return copy
   }
 
+  private func noteTemplate(
+    _ original: NodeID,
+    copiedAs copy: NodeID,
+    in templates: inout [TemplateCopy]
+  ) {
+    guard templateContentsByTemplate[original.row] != nil else { return }
+    templates.append(TemplateCopy(original: original, copy: copy))
+  }
+
   /// https://dom.spec.whatwg.org/#clone-a-single-node
   private mutating func cloneSingleNode(_ node: NodeID, into document: NodeID) -> NodeID {
     let row = rows[Int(node.row)]
@@ -68,7 +121,7 @@ extension DOMTree {
         document: document
       )
     case .document:
-      documents.append(documents[Int(row.payload)])
+      documents.append(documents[Int(row.payload)].copied)
       return addNode(kind: .document, document: nil, payload: documents.count - 1)
     case .documentFragment:
       return createDocumentFragment(in: document)
@@ -81,8 +134,7 @@ extension DOMTree {
         in: document
       )
     case .element:
-      elements.append(elements[Int(row.payload)])
-      return addNode(kind: .element, document: document, payload: elements.count - 1)
+      return addElement(elements[Int(row.payload)], document: document)
     case .processingInstruction:
       return addProcessingInstruction(
         target: processingInstructionTargets[node.row] ?? "",

@@ -23,6 +23,11 @@ public struct DOMTree: Sendable {
   /// Keyed by the processing instruction's row. Processing instructions are
   /// rare, so their targets do not earn a column of their own.
   var processingInstructionTargets: [UInt32: String] = [:]
+  /// The row of each HTML `template`'s template contents, keyed by the
+  /// template's row. Templates are rare, like processing instructions.
+  var templateContentsByTemplate: [UInt32: UInt32] = [:]
+  /// The inverse: each template contents' host, keyed by the fragment's row.
+  var hostsByFragment: [UInt32: UInt32] = [:]
 
   /// Creates a tree with no nodes.
   public init() {}

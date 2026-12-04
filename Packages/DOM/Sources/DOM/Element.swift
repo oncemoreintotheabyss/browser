@@ -22,8 +22,19 @@ extension DOMTree {
     prefix: String? = nil,
     in document: NodeID
   ) -> NodeID {
-    elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
-    return addNode(kind: .element, document: document, payload: elements.count - 1)
+    addElement(
+      ElementRecord(namespace: namespace, prefix: prefix, localName: localName),
+      document: document
+    )
+  }
+
+  /// Adds a row for a new element, and its template contents when it is an
+  /// HTML `template`.
+  mutating func addElement(_ record: ElementRecord, document: NodeID) -> NodeID {
+    elements.append(record)
+    let element = addNode(kind: .element, document: document, payload: elements.count - 1)
+    establishTemplateContents(of: element)
+    return element
   }
 
   /// Creates an element, as `Document.createElement()` does: in an HTML

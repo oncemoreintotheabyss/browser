@@ -17,11 +17,34 @@ extension DOMTree {
   mutating func adoptUnchecked(_ node: NodeID, into document: NodeID) {
     unlink(node)
     guard rows[Int(node.row)].document != document.row else { return }
+    var pending = setNodeDocument(of: node, to: document)
+    while let (contents, document) = pending.popLast() {
+      guard rows[Int(contents.row)].document != document.row else { continue }
+      pending += setNodeDocument(of: contents, to: document)
+    }
+  }
+
+  /// Sets the node document of `node` and its descendants, and returns the
+  /// template contents among them with the document each must be adopted
+  /// into: the template element's adopting steps. A list rather than a
+  /// recursive call, because templates can nest deeper than the stack.
+  ///
+  /// https://html.spec.whatwg.org/multipage/scripting.html#template-adopting-steps
+  private mutating func setNodeDocument(
+    of node: NodeID,
+    to document: NodeID
+  ) -> [(NodeID, NodeID)] {
+    var templateContents: [(NodeID, NodeID)] = []
     var link = node.row
     while link != NodeID.noRow {
       rows[Int(link)].document = document.row
+      if let contents = templateContentsByTemplate[link] {
+        let owner = appropriateTemplateContentsOwnerDocument(of: document)
+        templateContents.append((NodeID(row: contents), owner))
+      }
       link = followingLink(link, within: node.row)
     }
+    return templateContents
   }
 
   /// The row after `link` in tree order among the inclusive descendants of

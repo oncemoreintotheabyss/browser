@@ -28,7 +28,7 @@ extension DOMTree {
     let parentKind = kind(of: parent)
     guard parentKind == .document || parentKind == .documentFragment || parentKind == .element
     else { throw .hierarchyRequest }
-    guard !isInclusiveAncestor(node, of: parent) else { throw .hierarchyRequest }
+    guard !isHostIncludingInclusiveAncestor(node, of: parent) else { throw .hierarchyRequest }
     if let child, self.parent(of: child) != parent { throw .notFound }
     let nodeKind = kind(of: node)
     guard nodeKind != .document else { throw .hierarchyRequest }

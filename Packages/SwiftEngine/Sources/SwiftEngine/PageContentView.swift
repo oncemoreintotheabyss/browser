@@ -5,11 +5,15 @@ import SwiftUI
 /// clicks on links followed and the pointer showing where links are.
 ///
 /// The scroll view's size is the page's viewport; when it or the display's
-/// scale changes, the page lays itself out again.
+/// scale changes, the page lays itself out again. It tells the page where it
+/// is scrolled and scrolls where the page asks.
 struct PageContentView: View {
   let page: SwiftPage
 
   @Environment(\.displayScale) private var displayScale
+
+  /// Where the scroll view is scrolled; moved when the page asks.
+  @State private var position = ScrollPosition(edge: .top)
 
   var body: some View {
     ScrollView(.vertical) {
@@ -29,6 +33,16 @@ struct PageContentView: View {
       }
     }
     .id(page.renderer.documentCount)
+    .scrollPosition($position)
+    .onScrollGeometryChange(for: Double.self) { geometry in
+      geometry.contentOffset.y + geometry.contentInsets.top
+    } action: { _, offset in
+      page.scrollPositionDidChange(to: offset)
+    }
+    .onChange(of: page.scrollRequest) { _, request in
+      guard let request else { return }
+      position.scrollTo(y: request.position)
+    }
     .onGeometryChange(for: CGSize.self) { proxy in
       proxy.size
     } action: { size in

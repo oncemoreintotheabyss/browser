@@ -46,7 +46,7 @@ extension JSRuntime {
       let position = try runtime.get(iterator, runtime.keys.iteratorIndex, receiver: call.this)
       let index = position.number ?? 0
       if index < Double(try runtime.lengthOfArrayLike(object)) {
-        element = try runtime.get(object, .index(UInt32(index)), receiver: iterated)
+        element = try runtime.get(object, runtime.indexKey(Int(index)), receiver: iterated)
         done = false
         runtime.defineBuiltinProperty(iterator, runtime.keys.iteratorIndex, .number(index + 1))
       } else {
@@ -91,7 +91,8 @@ extension JSRuntime {
     let object = try runtime.toObject(call.this)
     var length = try runtime.lengthOfArrayLike(object)
     for item in runtime.arguments(call) {
-      try runtime.putValue(.object(object), .index(UInt32(length)), item, isStrict: true)
+      try runtime.countStep()
+      try runtime.putValue(.object(object), runtime.indexKey(length), item, isStrict: true)
       length += 1
     }
     try runtime.putValue(
@@ -108,8 +109,9 @@ extension JSRuntime {
       ? [0x2C] : Array(runtime.heap.codeUnits(of: try runtime.toString(separatorValue)))
     var units: [UInt16] = []
     for index in 0..<length {
+      try runtime.countStep()
       if index > 0 { units += separator }
-      let element = try runtime.get(object, .index(UInt32(index)), receiver: .object(object))
+      let element = try runtime.get(object, runtime.indexKey(index), receiver: .object(object))
       if !element.isNullish { units += runtime.heap.codeUnits(of: try runtime.toString(element)) }
     }
     return .string(runtime.heap.makeString(units))
@@ -139,7 +141,8 @@ extension JSRuntime {
     let result = try runtime.makeArray([], prototype: runtime.currentRealm.arrayPrototype)
     _ = runtime.heap.root(.object(result))
     for index in 0..<length {
-      let key = PropertyKey.index(UInt32(index))
+      try runtime.countStep()
+      let key = runtime.indexKey(index)
       guard runtime.heap.hasProperty(object, key) else { continue }
       let element = try runtime.get(object, key, receiver: .object(object))
       let arguments = [element, .number(Double(index)), .object(object)]

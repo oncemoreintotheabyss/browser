@@ -18,7 +18,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values except `
 - `FragmentTree`: `viewport` and `root`. `dump()` gives a deterministic text form.
 - `Fragment`: one node of the layout tree, an enum: `.box(BoxFragment)`, `.line(LineFragment)`, `.text(TextFragment)`. `rectangle`, `node`, and `children` read the fields every case has.
 - `BoxFragment`: `kind` (`block`, `inline`, `atomicInline`), `node`, `borderBox`, `margin`, `border`, `padding`, `children`, and the derived `paddingBox` and `contentBox`.
-- `LineFragment`: one line box. `rectangle` (as wide as the block container's content box), `baseline` (down from the line's top), `children`.
+- `LineFragment`: one line box. `rectangle` (the space the floats leave beside the line inside the block container's content box: the whole content box width when there are none), `baseline` (down from the line's top), `children`.
 - `TextFragment`: a run of one text node's text on one line. `node` (the text node), `rectangle` (advance width by ascent plus descent), `baseline` (down from the rectangle's top), `text`.
 - `EdgeSizes`: top, right, bottom, left.
 
@@ -31,7 +31,8 @@ What Paint can rely on:
 - Children are in box tree order, which is document order. Paint, not Layout, sorts them into painting order (CSS 2, appendix E); `kind` and the node's style hold what that needs.
 - `margin` is for inspection only. An inline box's top and bottom margins are always 0 there: they have no effect on layout.
 - Fragments may overflow their parent (a child taller than a fixed-height parent, a negative margin, a word wider than its line, a hanging space). Layout does not clip.
-- A block container's children are either all boxes (block-level) or all lines. A line holds text, inline box pieces, and atomic inlines (`kind: atomicInline`, laid out inside like a block). An inline box's fragment holds text, inline box pieces, and atomic inlines.
+- A block container's children are either all boxes (block-level) or all lines, plus its floats. A line holds text, inline box pieces, and atomic inlines (`kind: atomicInline`, laid out inside like a block). An inline box's fragment holds text, inline box pieces, and atomic inlines.
+- A float is a `kind: block` fragment whose node's style has `float` other than `none`. It is a child of the fragment of the block container it is in (its containing block): among the block-level children in document order, or, in an inline formatting context, right after the line it was met on (a float inside an inline box is not a child of the inline box's fragment). Floats may overlap block-level siblings and stick out of their parent; lines never overlap them.
 - An inline box broken across lines or around a block has one fragment per piece, each with the same `node`. Its left border and padding are on the first piece only, its right ones on the last; a piece's `border` and `padding` say which sides it has. Paint draws each piece's background over its border box and its borders from `border`.
 - An inline box's border box is its content area (the font's ascent plus descent, around the baseline of its text) plus vertical padding and border, as CSS 2 section 10.6.1 has it; it may stick out of its line box.
 - Draw a text fragment by shaping `text` in the font of `styledTree.style(of: node)` and placing the run's origin at the fragment's left edge, `baseline` below its top. Collapsed white space is gone from `text`; a preserved tab is a fragment of its own whose `text` is `"\t"` and draws nothing. Hanging spaces at the end of a line are in `text` and in the width.
@@ -46,15 +47,17 @@ The compiler's `Codable`, as in `DisplayList`: a struct is an object keyed by pr
 - Block layout: the viewport as initial containing block; width and horizontal margins (`auto`, percentages, over-constrained, both directions); `box-sizing`; `min-width` and `max-width`; `height`, `min-height`, `max-height` including percentages against definite and indefinite heights; height from content; margin collapsing.
 - Inline layout: inline formatting contexts in line boxes; white space processing phases I and II for every `white-space-collapse` value, with `text-wrap-mode`; soft wrap opportunities after spaces and U+200B only; greedy line breaking; preserved tabs at tab stops of 8 spaces; hanging and conditionally hanging spaces; inline boxes split across lines; `line-height` with the strut, half-leading, and every `vertical-align` value; `text-align` (`justify` as `start`); lines that do not exist (section 9.4.2); inline-blocks with shrink-to-fit widths from min-content and max-content widths, aligned by their last line's baseline.
 - Not yet in inline layout: the Unicode line breaking algorithm (breaks after punctuation, in scripts without spaces), `word-break` and `overflow-wrap`, justification, bidirectional reordering (everything is laid out left to right; `direction` only picks the side for `start` and `end`), `text-indent`, `letter-spacing`, `word-spacing`, `tab-size` (not in the computed style yet), `::first-line`, East Asian segment break removal, replaced elements, kerning or shaping across the edges of text segments.
-- Relative positioning (CSS 2, section 9.4.3) of blocks, inline-blocks, and inline boxes: the fragment moves after layout, nothing else does.
-- Not yet: floats and `clear` (a float is laid out as if `float: none`), absolute, fixed, and sticky positioning (`absolute` and `fixed` boxes stay in flow; `sticky` is `static`), flex, grid, and table layout (their containers are laid out as block containers that start a block formatting context, table parts as blocks), `min-content`, `max-content`, and `fit-content` sizes (treated as `auto`), list markers outside the principal box, writing modes other than `horizontal-tb`, fragmentation.
+- Relative positioning (CSS 2, section 9.4.3) of blocks, inline-blocks, inline boxes, and floats: the fragment moves after layout, nothing else does.
+- Floats (CSS 2, section 9.5): out of flow and blockified; shrink-to-fit widths (10.3.5); placed by the nine rules of 9.5.1 among blocks and in lines; line boxes shortened beside them, and moved down when what is on them does not fit; `clear` and clearance (9.5.2) on blocks and floats; boxes that establish a block formatting context (`overflow` other than `visible`, `flow-root` and the other non-flow `display` values, floats, inline-blocks, the root) keep their floats in and their border boxes off the floats outside, narrowing beside them or moving below; `auto` heights of those boxes take in their floats (10.6.7).
+- Not yet: absolute, fixed, and sticky positioning (`absolute` and `fixed` boxes stay in flow; `sticky` is `static`), flex, grid, and table layout (their containers are laid out as block containers that start a block formatting context, table parts as blocks), `min-content`, `max-content`, and `fit-content` sizes (treated as `auto`), list markers outside the principal box, writing modes other than `horizontal-tb`, fragmentation.
 
 ## How the code is arranged
 
 - `Sources/Layout/BoxTree/`: `Box`, `BoxTreeBuilder`, and `AnonymousBoxes` (the two fix-ups that leave every block container with only block-level or only inline-level children).
-- `Sources/Layout/Block/`: one file per rule set. `BlockWidth` (CSS 2 sections 10.3.3 and 10.4), `BlockHeight` (10.5 and 10.7), `CollapsingMargin` (the arithmetic of 8.3.1), `MarginAdjacency` (which margins are adjoining), `BlockFlow` (stacking children and collapsing as it goes), `BlockLayout` (ties them together; 10.6.3).
+- `Sources/Layout/Block/`: one file per rule set. `BlockWidth` (CSS 2 sections 10.3.3 and 10.4), `BlockHeight` (10.5 and 10.7), `CollapsingMargin` (the arithmetic of 8.3.1), `MarginAdjacency` (which margins are adjoining), `FlowPosition` (where a block is in its block formatting context), `BlockFlow` (stacking children and collapsing as it goes), `BlockLayout` (ties them together; 10.6.3, 10.6.7) and `BlockContentsLayout` (a container's children: blocks and floats one under the other, or lines).
+- `Sources/Layout/Float/`: `FloatContext` (the floats of one block formatting context and the space they leave), `FloatPlacement` (the nine rules of 9.5.1), `FloatQueue` (floats waiting for margins to settle), `LaidOutFloat` (a sized float and its fragment), `ProvisionalFloats` (moving fragments of floats placed after their container was done), `InlineFloats` (floats met while filling lines), `Clearance` (9.5.2), `FloatAvoidance` (boxes that establish a block formatting context beside floats).
 - `Sources/Layout/Block/IntrinsicWidths.swift`: min-content and max-content widths (CSS Box Sizing 3, section 5), for shrink-to-fit.
-- `Sources/Layout/Inline/`: one inline formatting context goes through, in order, `InlineContentBuilder` (flattens the box tree into `InlineItem`s, running `WhiteSpaceCollapsing`, phase I, and `TextSegmenter`, which cuts text at soft wrap opportunities), `LineBreaker` (items into lines), `LineTrimming` (phase II), `HorizontalPlacement` (x positions, inline box pieces), `VerticalAlignment` and `LineBoxBuilder` (section 10.8, `text-align`), and `FragmentPlacement` (fragments). `InlineLayout` runs them. `StyledTextMeasurer` is the one place that talks to Typesetting.
+- `Sources/Layout/Inline/`: one inline formatting context goes through, in order, `InlineContentBuilder` (flattens the box tree into `InlineItem`s, running `WhiteSpaceCollapsing`, phase I, and `TextSegmenter`, which cuts text at soft wrap opportunities), `LineBreaker` (items into lines, one line at a time, each at its own width, handing floats to `InlineFloats`), `LineTrimming` (phase II), `HorizontalPlacement` (x positions, inline box pieces), `VerticalAlignment` and `LineBoxBuilder` (section 10.8, `text-align`), and `FragmentPlacement` (fragments). `InlineLayout` runs them. `StyledTextMeasurer` is the one place that talks to Typesetting.
 - `Sources/Layout/Fragments/`: the output types and `dump()`.
 - Every algorithm carries a comment citing the section it implements and quoting the sentences it follows. Keep that up: when the code and the quote disagree, one of them is a bug.
 
@@ -62,7 +65,7 @@ The compiler's `Codable`, as in `DisplayList`: a struct is an object keyed by pr
 
 Each block is laid out by itself and reports three things to its parent: the set of margins adjoining its top margin (its own, plus its first child's when nothing separates them, and so on down), the same for its bottom margin, and whether margins collapse through it. `BlockFlow` then walks the children in order, keeping the set of margins gathered since the last child that margins did not collapse through. A set is two numbers, the largest positive margin and the largest negative one, because that is all section 8.3.1's arithmetic needs.
 
-A child's layout does not depend on where it ends up, so nothing is laid out twice. That stops being true with floats (a line box is shortened by a float beside it, so a block's contents depend on its position): see "Next" below.
+With floats, a block's contents depend on where it is (a line beside a float is shorter), so each block is also told where it is before it is laid out: see the decision "Blocks know where they are in their block formatting context".
 
 ## Conformance
 
@@ -70,7 +73,7 @@ A child's layout does not depend on where it ends up, so nothing is laid out twi
 
 Until then:
 
-- `script/bootstrap` fetches five folders of `css/CSS2` at a pinned commit to `Suites/wpt`, for reading.
+- `script/bootstrap` fetches nine folders of `css/CSS2` at a pinned commit to `Suites/wpt`, for reading.
 - There is no ratchet: nothing runs wpt, so there is no pass count to hold.
 - Cases are ported by hand into `Tests/Fixtures/cases/`: a styled tree as JSON (what the test's markup and style sheet compute to) and the fragment tree it must lay out to, as the text `FragmentTree.dump()` writes. Each case's `source` names the wpt commit and file, or the section of the specification it is an example of, or `own`.
 - The expected geometry is exact. Everything here is arithmetic on the inputs, because every test measures text with Typesetting's fake, `FixedWidthTextMeasurer`: every character, space included, one em wide, ascent 0.8 em, descent 0.2 em, no line gap, x-height 0.8 em. Those are the numbers of Ahem, the font most wpt layout tests use, so a test written for Ahem ports with its own numbers.
@@ -91,13 +94,36 @@ Changing a fixture in StyleOutput changes files here: do both in one PR.
 In the order the milestones need them:
 
 1. Hand whole inline formatting contexts to Typesetting's paragraph layout (see "Layout measures words through Typesetting"): UAX #14 breaks, bidi, `overflow-wrap`, `word-break`, and shaping across segment edges. Needs Typesetting to reserve widths for inline box edges and atomic inlines and to take white space per span: a Typesetting task first.
-2. Floats and `clear`. Blocks must then know their position in the block formatting context while they are laid out. The usual way: lay a block out at the position its margins would give it if nothing more collapsed, and lay it out again if that turns out wrong. Line boxes then get shorter beside a float, so `LineBreaker` needs a width per line.
-3. Absolute and fixed positioning (CSS 2, sections 10.3.7 and 10.6.4): out of flow, laid out against the padding box of the nearest positioned ancestor once that is sized.
-4. Bidirectional reordering, `overflow-wrap`, `word-break`, and justification, most of which come with Typesetting's line breaking.
+2. Absolute and fixed positioning (CSS 2, sections 10.3.7 and 10.6.4): out of flow, laid out against the padding box of the nearest positioned ancestor once that is sized.
+3. Bidirectional reordering, `overflow-wrap`, `word-break`, and justification, most of which come with Typesetting's line breaking.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Blocks know where they are in their block formatting context
+
+Each block is laid out with a `FlowPosition`: the left edge of its containing block, and, instead of its top border edge (which depends on margins inside it that may collapse with its own), where the margins adjoining its top margin start and which margins they are. Its top border edge is then that start plus all of them collapsed together. A block passes the same thing on to its first child when their top margins adjoin, so the first child with a border, padding, a line, or clearance settles where every box in the chain is, in one pass. Coordinates are the block formatting context's: from the top-left corner of the border box of the box that establishes it; each such box starts its own `FloatContext` and its own coordinates, and its contents do not depend on where it is. Fragments stay relative to their parent.
+
+Rejected: what the previous Decisions here suggested, laying a block out where its own margin would put it and again when the margins of its children turn out to move it. That lays a block out twice per level of nesting in the worst case, and gets clearance wrong, since the hypothetical position of section 9.5.2 depends on margins further up. Rejected too: Blink's approach of resolving positions lazily and abandoning layouts, which needs mutable layout state per box.
+
+Blocks are still laid out once each, except a box that establishes a block formatting context beside floats (once more for each width it is tried at) and a block with `clear` when there are floats to clear (once more for its hypothetical position).
+
+### Floats wait for the margins above them to settle only at the top of their container
+
+A float met while its container's top margin still collapses with the margins inside it (nothing with a border, padding, or a line has come yet) is queued, and placed where the first such thing puts the container's top: in `<body><div style="float: left"></div><p>`, at the top of the body, below the paragraph's top margin collapsed with the body's. A float met later goes right away, below the margins gathered so far. If its container ends with the float still queued and its own top collapses with its parent's, the float stays queued for the parent; its fragment is put where it would go with nothing in the way and moved once the float is placed (`ProvisionalFloats`). A block with `clear` that would clear a queued float places it first and then always gets clearance. This is what browsers do: web-platform-tests `clear-clearance-calculation-001` and `adjoining-float-before-clearance` show both halves. CSS 2 only says how high a float may go.
+
+### A float goes on the line it is met on if it fits beside what is there
+
+A float in an inline formatting context goes at the top of the line it is met on when its margin box fits beside the line's content so far (its collapsible spaces left out) in the space the floats leave, or when the line is empty; otherwise it, and every float after it on that line, goes below the line. A line's width beside floats is found over the strut's height; a line that turns out taller is not checked again. A line whose content overflows the space beside a float moves down to where the next float ends and is tried again (section 9.5). Tab stops are still measured from the start of the line, not from the content edge, beside a left float.
+
+### Boxes beside floats take margins from the containing block's edge
+
+A box that establishes a block formatting context goes beside floats if it fits: its border box starts at the right of the left floats or at its left margin from the containing block's edge, whichever is further right, and the same on the right. So a float wider than the margin takes the margin up, as in browsers. An `auto` width narrows to the space left (within `min-width` and `max-width`); `auto` margins are 0 there. When it does not fit it moves down to where the next float ends. CSS 2 allows narrowing and leaves the rest to the browser.
+
+### Floats are children of their containing block's fragment
+
+A float's fragment is a child of the fragment of the block container it is in, in document order among its blocks, or after the line it was met on. Rejected: a child of the inline box it is inside (an inline box broken across lines has no one fragment to hold it, and Paint paints floats whole in their own step anyway) and a child of the line (a float is not on a line: it only shortens it). Paint finds floats from `ComputedStyle.float`, which is already how it paints them.
 
 ### Relative positioning moves the fragment, and percentages of an `auto` height are `auto`
 
@@ -145,11 +171,11 @@ CSS 2.2 says such a height's "used height is calculated as if 'auto' was specifi
 
 ### Blocks are laid out before they are placed
 
-`BlockLayout.layout` returns a block's fragment and its collapsing margins; the parent's `BlockFlow` places it. Rejected for now: passing the block formatting context's state (current position, pending margin) down into each child, as engines with floats do. It is needed for floats and nothing else, costs relayout when a guess is wrong, and would have made margin collapsing harder to check against the specification. The fragment's relative coordinates mean a placed subtree never needs touching again.
+`BlockLayout.layout` returns a block's fragment and its collapsing margins; the parent's `BlockFlow` places it. The fragment's relative coordinates mean a placed subtree never needs touching again. Floats added a position passed down into each child as well (see "Blocks know where they are in their block formatting context"); the collapsing margins still come back up the same way, and `BlockFlow` still decides where each child goes.
 
 ### Unsupported layout modes fall back to block flow
 
-A flex, grid, or table container is a block container that starts a block formatting context; table parts are blocks; `inline-flex` and friends are inline-blocks; floats and absolutely positioned boxes stay in normal flow. Rejected: dropping such boxes (content disappears) and trapping (a page with one flex container renders nothing). Content in the wrong place is the most useful wrong answer for the milestones before those modes exist.
+A flex, grid, or table container is a block container that starts a block formatting context; table parts are blocks; `inline-flex` and friends are inline-blocks; absolutely positioned boxes stay in normal flow. Rejected: dropping such boxes (content disappears) and trapping (a page with one flex container renders nothing). Content in the wrong place is the most useful wrong answer for the milestones before those modes exist.
 
 ### White space between blocks makes no box
 

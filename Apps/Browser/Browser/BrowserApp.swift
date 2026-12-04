@@ -17,6 +17,7 @@ struct BrowserApp: App {
       Settings {
         BrowserSettingsView(model: model)
       }
+      AboutWindow()
     #endif
   }
 

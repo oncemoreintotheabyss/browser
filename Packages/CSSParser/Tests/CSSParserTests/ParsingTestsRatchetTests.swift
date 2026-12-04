@@ -58,6 +58,15 @@ struct ParsingTestsRatchetTests {
         return actual != expected
       }.map(\.index))
     let expectedFailures = file.expectedFailures()
+    try ConformanceResult(
+      name: "css-parsing-tests",
+      area: .css,
+      suite: "css-parsing-tests",
+      path: "\(name).json",
+      passing: cases.count - failing.count,
+      total: cases.count,
+      expectedFailures: expectedFailures.count
+    ).write()
 
     let unexpectedFailures = failing.subtracting(expectedFailures).sorted()
     let unexpectedPasses = expectedFailures.subtracting(failing).sorted()

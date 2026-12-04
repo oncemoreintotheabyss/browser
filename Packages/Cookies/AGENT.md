@@ -1,0 +1,92 @@
+# Cookies
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+
+## Scope
+
+HTTP cookies as the current cookie draft defines them: [draft-ietf-httpbis-rfc6265bis-22](https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/22/) (December 2025), the revision that obsoletes RFC 6265. Section numbers in this package refer to that revision. This is component P3 in `project/PLAN.md`.
+
+In scope: parsing a `Set-Cookie` header (5.6) with its dates (5.1.1), the storage model (5.7), and the retrieval algorithm that builds the `Cookie` header (5.8).
+
+Not in scope: deciding a request's same-site status from documents and workers (5.2; the caller knows its documents), `document.cookie` itself (HTML), cookie partitioning (CHIPS), and the user's cookie policy.
+
+## Contract
+
+Exposed, all `Sendable`:
+
+- `CookieStore`, the protocol every store implements; every method is `async throws`. `receive(setCookie:for:) -> Cookie?` parses one `Set-Cookie` value (5.6) and runs the storage model (5.7), returning the stored cookie, or nil when ignored. `cookieString(for:) -> String` is the `Cookie` header value for a request (5.8.3), empty when no cookie applies, and updates last-access-times. Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
+- `InMemoryCookieStore(clock:publicSuffixList:limits:)`, an actor, for private browsing and other packages' tests.
+- `CookieRequest(url:sameSiteStatus:api:method:isTopLevelNavigation:)`: the request a cookie arrives with or is retrieved for. `api` is `CookieAPI.http` (default) or `.nonHTTP` (`document.cookie`); `method` defaults to `GET`.
+- `SameSiteStatus` (`.sameSite`, `.crossSite`), with `init(url:siteForCookies:publicSuffixList:)` for 5.2 step 2 (nil site for cookies: no client, same-site).
+- `Site(_ origin:publicSuffixList:)`: HTML's "obtain a site" for a tuple origin (scheme and registrable domain).
+- `Cookie`: the stored fields of 5.7 (`name`, `value`, `expiryTime`, `domain`, `path`, `creationTime`, `lastAccessTime`, `isPersistent`, `isHostOnly`, `isSecureOnly`, `isHTTPOnly`, `sameSite`). `SameSite`: `.default`, `.lax`, `.none`, `.strict`.
+- `CookieClock` (`now()`) and `SystemCookieClock`; `CookieStoreLimits(cookiesPerDomain:cookies:)`.
+- `PublicSuffixList`: `bundled`, `init(_ text:)`, `publicSuffix(of:)`, `isPublicSuffix(_:)`, `registrableDomain(of:)`, over ASCII hosts as `WebURL` holds them.
+
+Cookie names, values, paths, and `Set-Cookie` and `Cookie` header values are byte strings carried as `String`s whose code points are the bytes, the isomorphic form `Fetch` uses for header values.
+
+Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules). Foundation from the system.
+
+### For Fetch
+
+In HTTP-network-or-cache fetch, when credentials are included, before sending: `let value = try await store.cookieString(for: request)` and, if `value` is not empty, append (`Cookie`, `value`) to the request's header list. After the response arrives (not for a 1xx), for each `Set-Cookie` value separately (never combined): `try await store.receive(setCookie: value, for: request)`. The `CookieRequest` for both is the request's current URL, `SameSiteStatus(url: currentURL, siteForCookies: client's site for cookies, or nil when there is no client)`, `api: .http`, the current method, and `isTopLevelNavigation` true for a navigation request of a top-level traversable. Each redirect hop is a new request: store that hop's `Set-Cookie`s against that hop's URL before following it.
+
+## Conformance
+
+Run `script/bootstrap` once, then `script/test`. Suites, pinned in `script/bootstrap`:
+
+- [http-state](https://github.com/abarth/http-state) at `155e45c6168e6de2eb727193010fd12e3c789185`, its last commit (2017; the repository is still at that address and not archived). It has no license file; its README says every contribution is an IETF Contribution under the IETF's Note Well. It is fetched at test time and never committed.
+- [publicsuffix/list](https://github.com/publicsuffix/list) `tests/`, at the commit of the bundled list.
+
+| Upstream | Passing | Total |
+| --- | ---: | ---: |
+| http-state `tests/data/parser` | 195 | 222 |
+| http-state `tests/data/dates/examples.json` | 15 | 15 |
+| http-state `tests/data/dates/bsd-examples.json` | 55 | 55 |
+| publicsuffix-list `tests/tests.txt` | 78 | 78 |
+
+The parser tests run as the suite's own server runs them (`HTTPStateParserTests` says how), with a clock fixed at the pinned commit's date. All 27 expected failures, in `Tests/ExpectedFailures/http-state/tests/data/parser.txt`, are places where the corpus expects RFC 6265 and draft 22 says otherwise:
+
+- A name-value pair without `=`, or with an empty name (`foo`, `=x`, `=a=bar`, `"foo;bar"=baz`): RFC 6265 5.2 ignored the cookie; draft 22 5.6 step 3 makes it a cookie with an empty name, sent as its value alone (5.8.3 step 6), and two such cookies replace each other. 0004, 0021, 0023 to 0028, chromium0009, chromium0010, chromium0012, mozilla0012, mozilla0014 to mozilla0017, name0017, name0023, name0025, name0028, name0031 to name0033.
+- A control character in the value (`AAA=BB` then NUL or CR): the corpus expects the value cut at it; draft 22 5.6 step 1 ignores the whole string. disabled-chromium0022, disabled-chromium0023.
+- An empty `Domain` after a real one (`domain=foo.example.org; domain=`): RFC 6265 5.2.3 ignored an empty `Domain`; draft 22 5.6.3 keeps it, so the last `Domain` is empty and the cookie is host-only. optional-domain0042.
+- A percent-encoded request path (`/cookie-parser-result/f%6Fo/bar` against `Path=/cookie-parser-result/foo/bar`): the corpus expects decoding; draft 22 5.6 says not to decode and 5.1.4 compares octets. disabled-path0029.
+
+web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them; the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files are ported as code by `WPTPrefixHeaderTests`, because their cases come from loops.
+
+| Ported file | Passing | Total |
+| --- | ---: | ---: |
+| `cookies/name/name.html` | 45 | 45 |
+| `cookies/value/value.html` | 25 | 26 |
+| `cookies/attributes/invalid.html` | 26 | 26 |
+| `cookies/attributes/path.html` | 21 | 21 |
+| `cookies/prefix/__host.header.html` | 26 | 26 |
+| `cookies/prefix/__host.header.https.html` | 20 | 20 |
+| `cookies/prefix/__secure.header.html` | 16 | 16 |
+| `cookies/prefix/__secure.header.https.html` | 16 | 16 |
+
+Not ported from those files: the two 4096-octet cases of `value.html` (built with `repeat`; `SetCookieTests` covers the limit). The one failure, "Set cookie but ignore value after LF", is the server's HTTP layer ending the header at the LF; given the whole string, draft 22 5.6 step 1 ignores it. What a `Set-Cookie` value with a bare LF becomes is up to `Fetch`'s HTTP parser. Ported results are not reported to the conformance dashboard: they are extracts, not the upstream files. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), and the `document.cookie` and size tests (next).
+
+`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", and "publicsuffix-list", under the area "URL and encoding", the template's nearest (a "Networking" area would fit better; that is a change to the template).
+
+## Decisions
+
+Newest first. What was chosen, what was rejected, and why.
+
+- The algorithms are written once, in `CookieJar`, against an internal synchronous protocol, `CookieTable`. Each store is an actor that owns a table and calls the jar without suspending, so a `Set-Cookie` is checked against the store and applied in one step even when requests run concurrently; the SQLite table also wraps each call in a transaction. Rejected: an actor running the algorithms over an `async` store protocol (each `await` lets another call in between reading and writing, the reentrancy race), and putting the algorithms in each store (two copies to keep in step).
+- Creation-times are made unique: a new cookie created no later than the latest one the store has seen gets that time plus a microsecond, as Chrome's cookie store does. The retrieval order (5.8.3 step 4) sorts by creation-time, and a response that sets several cookies sets them in one instant (always, under a test clock); without this their order would be arbitrary. A replaced cookie keeps its old creation-time (5.7 step 23).
+- "Remove excess cookies" runs after every stored cookie, with limits of 180 cookies per domain and 3000 in all (`CookieStoreLimits`, Chrome's and Firefox's per-domain number; the draft gives 50 and 3000 as examples). It removes exactly the excess, in the draft's priority order, oldest last-access-time first, ties broken by creation-time. Rejected: Chrome's purge down to a lower mark (an optimization, not behavior the draft asks for).
+- Expired cookies are removed at the start of every operation, which is how "evict all expired cookies if at any time an expired cookie exists" (5.7) is met without a timer.
+- A "secure" connection (5.7 step 13, 5.8.3) is an `https` or `wss` URL, or a loopback host (`localhost`, `*.localhost`, `127.0.0.0/8`, `[::1]`), as Secure Contexts' "potentially trustworthy" treats them and as the draft's note suggests.
+- An IP address is a canonicalized host (5.1.2) as the URL serializes it, IPv6 in brackets. The draft's canonicalization accepts only domain labels, which would leave cookies unusable on IP hosts; browsers keep cookies on them host-only. Domain matching (5.1.3) still refuses to match a subdomain against an IP address.
+- The request's same-site status, its API (HTTP or non-HTTP), its method, and whether it is a top-level navigation are given by the caller in `CookieRequest`. Computing "site for cookies" (5.2) needs documents, navigables, and workers, which this package does not have. "The target browsing context ... is the active browsing context or a top-level traversable" in 5.8.3 is read as "the request is a top-level navigation".
+
+- The Public Suffix List is Mozilla's `public_suffix_list.dat`, committed unchanged in `Sources/Cookies/Resources/` and read once, lazily, through `Bundle.module` (`PublicSuffixList.bundled`). `script/update-public-suffix-list` (Ruby) copies it from a pinned commit of [publicsuffix/list](https://github.com/publicsuffix/list), checking that its section markers are there; to update, change `COMMIT` in that script and the matching commit in `script/bootstrap`, run it, run `script/cibuild`, and commit both. Rules in Unicode are converted to ASCII through `WebURL`'s host parser when the list is read, so they compare with hosts as URLs hold them; doing it at load (a few hundred rules) keeps the committed file byte-identical to upstream and needs no Punycode in Ruby. The ICANN and private sections are both used, as browsers do for cookies. The file is MPL 2.0 and keeps its license header; it is data read at run time, unmodified. Rejected: generating Swift source from the list (16,000 lines, against the 400-line file limit, and a diff nobody can review), fetching the list at run time (a network dependency at launch and in tests), and Apple API (there is no public one).
+- The list's own `tests/tests.txt` is fetched by `script/bootstrap` at the same commit and run under the ratchet. Its inputs are domain names as typed, so the test turns each into a URL's host first; `null` and a leading dot, which no host has, count as having no registrable domain.
+
+- `Partitioned` is not parsed. Revision 22 of the draft does not define it (it mentions partitioning only as something some user agents do, in 7.1); it lives in the separate CHIPS draft. An unknown attribute is ignored (5.6 step 7), which is what this package does with it until partitioning is taken on.
+- Cookie text is bytes, and the public API carries it as `String`s whose code points are the bytes (U+0000 to U+00FF), the same isomorphic form `Fetch` uses for header values. Every length in the draft is in octets, every comparison is bytewise, and a `Cookie` header must give back exactly the bytes a server sent, including bytes that are not UTF-8. A `Set-Cookie` string holding a code point above U+00FF is not a byte string and is ignored. Callers with UTF-8 text (`document.cookie`) encode it to UTF-8 and isomorphic-decode it first, as HTML says. Rejected: `[UInt8]` in the API (every caller converting), and UTF-8 `String`s (lossy for non-UTF-8 bytes, and the octet counts would need re-encoding).
+- The lifetime limit is the recommended 400 days (5.5), applied to `Expires` and `Max-Age` as they are parsed. A non-positive `Max-Age` and anything "earliest representable" is `Date.distantPast`; a session cookie's expiry-time is `Date.distantFuture`.
+
+- The spec is draft-ietf-httpbis-rfc6265bis-22, the latest revision on the IETF datatracker on 2026-12-03, which has not yet been published as an RFC. Moving to a later revision or the RFC means re-reading sections 5.1 to 5.8 against the code, which cites them.
+- Dates are computed with integer civil-date arithmetic in UTC (`CivilDate`), not `Calendar`: the algorithm needs exact rejection of days a month does not have and years before 1601, and integer arithmetic has no locale or time zone to get wrong.

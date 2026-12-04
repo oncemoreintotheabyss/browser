@@ -1,0 +1,14 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# The http-state working group's cookie tests: Set-Cookie headers and the
+# Cookie header the next request should carry, and cookie-date examples.
+# This is the repository's last commit (2017).
+../../script/fetch-suite http-state https://github.com/abarth/http-state 155e45c6168e6de2eb727193010fd12e3c789185 tests/data
+
+# The Public Suffix List's own tests, at the commit the bundled list comes
+# from (keep it equal to COMMIT in script/update-public-suffix-list).
+../../script/fetch-suite publicsuffix-list https://github.com/publicsuffix/list adbe358022d5d7024cbdfbbaa3c5e3f2ceac834c tests

@@ -1,4 +1,3 @@
-import BrowserData
 import BrowserUI
 import SwiftUI
 
@@ -8,7 +7,7 @@ import SwiftUI
 struct BrowserApp: App {
   @State private var model = BrowserModel(
     engines: EngineRegistry().engines,
-    store: InMemoryBrowserDataStore(),
+    store: DataStoreLocation(name: LaunchArguments().dataStoreName).makeStore(),
     homeURLOverride: LaunchArguments().homeURL
   )
 

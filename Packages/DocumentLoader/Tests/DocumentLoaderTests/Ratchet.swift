@@ -32,6 +32,7 @@ struct Ratchet {
     let failures = outcomes.filter { !$0.passed }.map(\.name)
     print(
       "CONFORMANCE \(upstreamPath): \(outcomes.count - failures.count)/\(outcomes.count) passing")
+    try reportResult(passing: outcomes.count - failures.count, total: outcomes.count)
     if Self.isUpdating {
       try write(failures)
       return
@@ -44,6 +45,24 @@ struct Ratchet {
     for name in expected.sorted() where passing.contains(name) {
       Issue.record("\(upstreamPath): unexpected pass, remove it from the list: \(name)")
     }
+  }
+
+  /// The row for the repo's conformance report: the suite and the upstream file's folder, such
+  /// as "wpt html/syntax/charset", under "URL and encoding" (see the package's Decisions).
+  private func reportResult(passing: Int, total: Int) throws {
+    let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
+    let suite = components[0]
+    let path = components[1]
+    let folder = path.split(separator: "/").dropLast().joined(separator: "/")
+    try ConformanceResult(
+      name: "\(suite) \(folder)",
+      area: .urlAndEncoding,
+      suite: suite,
+      path: path,
+      passing: passing,
+      total: total,
+      expectedFailures: read().count
+    ).write()
   }
 
   private func read() -> Set<String> {

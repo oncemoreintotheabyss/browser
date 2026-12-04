@@ -2,10 +2,45 @@
 # Fetch what this package's tests need. Runs on every machine and in CI
 # before the tests, so keep it fast and safe to run twice.
 #
-# To use an upstream conformance suite, pin it to a commit here:
-#
-#   ../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests <commit>
-#
-# It appears at Suites/html5lib-tests in this package.
+# The Unicode Character Database's conformance files for the bidirectional
+# and line breaking algorithms, for the Unicode version the system's ICU
+# implements (17.0.0 on macOS and iOS 27.2). They are published as plain
+# files, not in a git repository, so ../../script/fetch-suite cannot fetch
+# them; this does the same job with curl and a checksum. They live in the
+# cache fetch-suite uses and appear at Suites/ucd in this package.
 set -e
 cd "$(dirname "$0")/.."
+
+version="17.0.0"
+package="$(pwd)"
+cache="${BROWSER_SUITE_CACHE:-$HOME/Library/Caches/oncemoreintotheabyss/browser/suites}"
+suite="$cache/ucd/$version"
+lock="$suite.lock"
+
+mkdir -p "$cache/ucd"
+
+# One fetch at a time: many worktrees may bootstrap at once.
+until mkdir "$lock" 2>/dev/null; do
+  sleep 1
+done
+trap 'rmdir "$lock"' EXIT
+
+mkdir -p "$suite"
+
+# fetch <path under the version's ucd folder> <sha256>
+fetch() {
+  file="$suite/$(basename "$1")"
+  if [ ! -f "$file" ] || ! echo "$2  $file" | shasum -a 256 --check --status; then
+    curl --silent --show-error --fail --location --retry 3 \
+      --output "$file.partial" "https://www.unicode.org/Public/$version/ucd/$1"
+    echo "$2  $file.partial" | shasum -a 256 --check --status
+    mv "$file.partial" "$file"
+  fi
+}
+
+fetch BidiCharacterTest.txt a3e6e905ab5afbe318a96df5401d0372a04cd73ef139ab5e3cf0ae241c255488
+fetch auxiliary/LineBreakTest.txt e69884e0dde6a8724873f885d68c52dc14518abf9ae4ca9e2283b8773db3b752
+
+mkdir -p "$package/Suites"
+ln -sfn "$suite" "$package/Suites/ucd"
+echo "Suites/ucd -> $suite"

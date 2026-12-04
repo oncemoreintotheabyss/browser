@@ -64,6 +64,24 @@ public struct StyleResolver: Sendable {
       .style(tree, document: document)
   }
 
+  /// Styles a document as `styleDocument(_:document:environment:stylesheets:textMeasurer:)`
+  /// does, with its `link` elements' stylesheets and every `@import` in
+  /// its stylesheets fetched through `loader`, in document order.
+  public static func styleDocument(
+    _ tree: DOMTree,
+    document: NodeID,
+    environment: MediaEnvironment,
+    stylesheets: [Stylesheet] = [],
+    textMeasurer: (any TextMeasuring)? = nil,
+    loader: any StylesheetLoading
+  ) async -> StyledDocument {
+    let author = await DocumentStylesheets.authorStylesheets(
+      in: tree, document: document, loader: loader)
+    let sheets = [Stylesheet.userAgentHTML] + stylesheets + author
+    return StyleResolver(stylesheets: sheets, environment: environment, textMeasurer: textMeasurer)
+      .style(tree, document: document)
+  }
+
   /// The cascaded and computed values of one element or pseudo-element.
   func compute(
     _ matched: [MatchedDeclaration],

@@ -9,29 +9,66 @@ import DOM
 /// or `text/css` (ASCII case-insensitive); its `media` attribute limits
 /// where it applies. SVG's `style` element works the same way.
 ///
-/// `<link rel=stylesheet>` and `@import` need a loader, which the style
-/// stage does not have: whoever fetches stylesheets parses them with
-/// `Stylesheet(parsing:origin:)` and passes them to `StyleResolver` in
-/// document order with these.
+/// Without a loader, `<link rel=stylesheet>` and `@import` are left out:
+/// `authorStylesheets(in:document:)` reads only `style` elements. With one,
+/// `authorStylesheets(in:document:loader:)` also fetches linked stylesheets
+/// and imports, in document order.
 public enum DocumentStylesheets {
   public static func authorStylesheets(in tree: DOMTree, document: NodeID) -> [Stylesheet] {
     var sheets: [Stylesheet] = []
     for node in tree.descendants(of: document) where tree.kind(of: node) == .element {
-      guard tree.localName(of: node) == "style" else { continue }
-      let namespace = tree.namespaceURI(of: node)
-      guard namespace == Namespace.html || namespace == Namespace.svg else { continue }
-      if let type = tree.attribute(localName: "type", namespace: nil, of: node),
-        !type.isEmpty, type.lowercased() != "text/css"
-      {
-        continue
-      }
-      var sheet = Stylesheet(parsing: childText(of: node, in: tree), origin: .author)
-      if let media = tree.attribute(localName: "media", namespace: nil, of: node) {
-        sheet.limit(to: MediaQueryParser.parseList(media))
-      }
+      guard let text = styleElementText(node, in: tree) else { continue }
+      var sheet = Stylesheet(parsing: text, origin: .author)
+      limit(&sheet, toMediaOf: node, in: tree)
       sheets.append(sheet)
     }
     return sheets
+  }
+
+  /// The `style` elements and `link` elements with `rel=stylesheet`, in
+  /// tree order, with every `@import` loaded through `loader`. A linked
+  /// stylesheet that fails to load is left out.
+  public static func authorStylesheets(
+    in tree: DOMTree, document: NodeID, loader: any StylesheetLoading
+  ) async -> [Stylesheet] {
+    var sheets: [Stylesheet] = []
+    for node in tree.descendants(of: document) where tree.kind(of: node) == .element {
+      var sheet: Stylesheet
+      if let text = styleElementText(node, in: tree) {
+        sheet = await Stylesheet.load(parsing: text, origin: .author, url: nil, loader: loader)
+      } else if let href = LinkedStylesheet.href(of: node, in: tree),
+        let fetched = await loader.loadStylesheet(url: href, baseURL: nil)
+      {
+        sheet = await Stylesheet.load(
+          parsing: fetched.text, origin: .author, url: fetched.url, loader: loader)
+      } else {
+        continue
+      }
+      limit(&sheet, toMediaOf: node, in: tree)
+      sheets.append(sheet)
+    }
+    return sheets
+  }
+
+  /// The text of a `style` element that holds CSS, or nil for any other
+  /// element.
+  private static func styleElementText(_ node: NodeID, in tree: DOMTree) -> String? {
+    guard tree.localName(of: node) == "style" else { return nil }
+    let namespace = tree.namespaceURI(of: node)
+    guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
+    if let type = tree.attribute(localName: "type", namespace: nil, of: node),
+      !type.isEmpty, type.lowercased() != "text/css"
+    {
+      return nil
+    }
+    return childText(of: node, in: tree)
+  }
+
+  /// A `media` attribute limits the whole stylesheet.
+  private static func limit(_ sheet: inout Stylesheet, toMediaOf node: NodeID, in tree: DOMTree) {
+    if let media = tree.attribute(localName: "media", namespace: nil, of: node) {
+      sheet.limit(to: MediaQueryParser.parseList(media))
+    }
   }
 
   /// "Child text content": the data of the element's text children.

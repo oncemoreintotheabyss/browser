@@ -1,0 +1,91 @@
+{
+  "commands": [
+    { "pushTransform": { "transform": { "scaleX": 1, "shearY": 2, "shearX": 3, "scaleY": 4, "translationX": 5, "translationY": 6 } } },
+    { "pushClip": { "rectangle": { "origin": { "x": 1, "y": 2 }, "size": { "width": 3, "height": 4 } } } },
+    {
+      "pushRoundedClip": {
+        "roundedRectangle": {
+          "rectangle": { "origin": { "x": 1, "y": 2 }, "size": { "width": 30, "height": 40 } },
+          "topLeft": { "width": 1, "height": 2 },
+          "topRight": { "width": 3, "height": 4 },
+          "bottomRight": { "width": 5, "height": 6 },
+          "bottomLeft": { "width": 7, "height": 8 }
+        }
+      }
+    },
+    { "pushOpacity": { "opacity": 0.25 } },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 1, "y": 2 }, "size": { "width": 3, "height": 4 } },
+        "color": { "red": 0.25, "green": 0.5, "blue": 0.75, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "fillRoundedRectangle": {
+        "roundedRectangle": {
+          "rectangle": { "origin": { "x": 1, "y": 2 }, "size": { "width": 30, "height": 40 } },
+          "topLeft": { "width": 5, "height": 5 },
+          "topRight": { "width": 5, "height": 5 },
+          "bottomRight": { "width": 5, "height": 5 },
+          "bottomLeft": { "width": 5, "height": 5 }
+        },
+        "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "drawBorder": {
+        "border": {
+          "outline": {
+            "rectangle": { "origin": { "x": 1, "y": 2 }, "size": { "width": 30, "height": 40 } },
+            "topLeft": { "width": 0, "height": 0 },
+            "topRight": { "width": 0, "height": 0 },
+            "bottomRight": { "width": 0, "height": 0 },
+            "bottomLeft": { "width": 0, "height": 0 }
+          },
+          "top": { "width": 1, "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }, "style": "solid" },
+          "right": { "width": 2, "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }, "style": "dashed" },
+          "bottom": { "width": 3, "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }, "style": "dotted" },
+          "left": { "width": 0, "color": { "red": 0, "green": 0, "blue": 0, "alpha": 0, "colorSpace": "srgb" }, "style": "solid" }
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": { "source": { "installed": { "postScriptName": "Helvetica" } }, "size": 16, "variations": [] },
+          "origin": { "x": 10, "y": 20 },
+          "glyphs": [
+            { "identifier": 43, "position": { "x": 0, "y": 0 } },
+            { "identifier": 76, "position": { "x": 11.5, "y": 0 } }
+          ],
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "loaded": { "identifier": 7 } },
+            "size": 12.5,
+            "variations": [{ "axis": 2003265652, "value": 650 }]
+          },
+          "origin": { "x": 0, "y": 0 },
+          "glyphs": [],
+          "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+        }
+      }
+    },
+    {
+      "drawImage": {
+        "image": 9,
+        "source": { "origin": { "x": 0, "y": 0 }, "size": { "width": 64, "height": 32 } },
+        "destination": { "origin": { "x": 1, "y": 2 }, "size": { "width": 3, "height": 4 } }
+      }
+    },
+    { "popOpacity": {} },
+    { "popClip": {} },
+    { "popClip": {} },
+    { "popTransform": {} }
+  ]
+}

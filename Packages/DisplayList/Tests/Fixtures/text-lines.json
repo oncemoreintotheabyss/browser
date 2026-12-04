@@ -1,0 +1,261 @@
+{
+  "commands": [
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "installed": { "postScriptName": "Helvetica-Bold" } },
+            "size": 24.0,
+            "variations": []
+          },
+          "origin": { "x": 16.0, "y": 40.0 },
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+          "glyphs": [
+            { "identifier": 39, "position": { "x": 0.0, "y": 0 } },
+            { "identifier": 76, "position": { "x": 17.332, "y": 0 } },
+            { "identifier": 86, "position": { "x": 24.0, "y": 0 } },
+            { "identifier": 83, "position": { "x": 37.348, "y": 0 } },
+            { "identifier": 79, "position": { "x": 52.008, "y": 0 } },
+            { "identifier": 68, "position": { "x": 58.676, "y": 0 } },
+            { "identifier": 92, "position": { "x": 72.023, "y": 0 } },
+            { "identifier": 3, "position": { "x": 85.371, "y": 0 } },
+            { "identifier": 79, "position": { "x": 92.039, "y": 0 } },
+            { "identifier": 76, "position": { "x": 98.707, "y": 0 } },
+            { "identifier": 86, "position": { "x": 105.375, "y": 0 } },
+            { "identifier": 87, "position": { "x": 118.723, "y": 0 } }
+          ]
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "installed": { "postScriptName": "Helvetica" } },
+            "size": 16.0,
+            "variations": []
+          },
+          "origin": { "x": 16.0, "y": 72.0 },
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+          "glyphs": [
+            { "identifier": 55, "position": { "x": 0.0, "y": 0 } },
+            { "identifier": 75, "position": { "x": 9.773, "y": 0 } },
+            { "identifier": 72, "position": { "x": 18.672, "y": 0 } },
+            { "identifier": 3, "position": { "x": 27.57, "y": 0 } },
+            { "identifier": 84, "position": { "x": 32.016, "y": 0 } },
+            { "identifier": 88, "position": { "x": 40.914, "y": 0 } },
+            { "identifier": 76, "position": { "x": 49.813, "y": 0 } },
+            { "identifier": 70, "position": { "x": 53.367, "y": 0 } },
+            { "identifier": 78, "position": { "x": 61.367, "y": 0 } },
+            { "identifier": 3, "position": { "x": 69.367, "y": 0 } },
+            { "identifier": 69, "position": { "x": 73.813, "y": 0 } },
+            { "identifier": 85, "position": { "x": 82.711, "y": 0 } },
+            { "identifier": 82, "position": { "x": 88.039, "y": 0 } },
+            { "identifier": 90, "position": { "x": 96.938, "y": 0 } },
+            { "identifier": 81, "position": { "x": 108.492, "y": 0 } },
+            { "identifier": 3, "position": { "x": 117.391, "y": 0 } },
+            { "identifier": 73, "position": { "x": 121.836, "y": 0 } },
+            { "identifier": 82, "position": { "x": 126.281, "y": 0 } },
+            { "identifier": 91, "position": { "x": 135.18, "y": 0 } },
+            { "identifier": 3, "position": { "x": 143.18, "y": 0 } },
+            { "identifier": 77, "position": { "x": 147.625, "y": 0 } },
+            { "identifier": 88, "position": { "x": 151.18, "y": 0 } },
+            { "identifier": 80, "position": { "x": 160.078, "y": 0 } },
+            { "identifier": 83, "position": { "x": 173.406, "y": 0 } },
+            { "identifier": 86, "position": { "x": 182.305, "y": 0 } },
+            { "identifier": 3, "position": { "x": 190.305, "y": 0 } },
+            { "identifier": 82, "position": { "x": 194.75, "y": 0 } },
+            { "identifier": 89, "position": { "x": 203.648, "y": 0 } },
+            { "identifier": 72, "position": { "x": 211.648, "y": 0 } },
+            { "identifier": 85, "position": { "x": 220.547, "y": 0 } },
+            { "identifier": 3, "position": { "x": 225.875, "y": 0 } },
+            { "identifier": 87, "position": { "x": 230.32, "y": 0 } },
+            { "identifier": 75, "position": { "x": 234.766, "y": 0 } },
+            { "identifier": 72, "position": { "x": 243.664, "y": 0 } },
+            { "identifier": 3, "position": { "x": 252.563, "y": 0 } },
+            { "identifier": 79, "position": { "x": 257.008, "y": 0 } },
+            { "identifier": 68, "position": { "x": 260.563, "y": 0 } },
+            { "identifier": 93, "position": { "x": 269.461, "y": 0 } },
+            { "identifier": 92, "position": { "x": 277.461, "y": 0 } },
+            { "identifier": 3, "position": { "x": 285.461, "y": 0 } },
+            { "identifier": 71, "position": { "x": 289.906, "y": 0 } },
+            { "identifier": 82, "position": { "x": 298.805, "y": 0 } },
+            { "identifier": 74, "position": { "x": 307.703, "y": 0 } },
+            { "identifier": 17, "position": { "x": 316.602, "y": 0 } }
+          ]
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "installed": { "postScriptName": "Helvetica" } },
+            "size": 16.0,
+            "variations": []
+          },
+          "origin": { "x": 16.0, "y": 92.0 },
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+          "glyphs": [
+            { "identifier": 51, "position": { "x": 0.0, "y": 0 } },
+            { "identifier": 68, "position": { "x": 10.672, "y": 0 } },
+            { "identifier": 70, "position": { "x": 19.57, "y": 0 } },
+            { "identifier": 78, "position": { "x": 27.57, "y": 0 } },
+            { "identifier": 3, "position": { "x": 35.57, "y": 0 } },
+            { "identifier": 80, "position": { "x": 40.016, "y": 0 } },
+            { "identifier": 92, "position": { "x": 53.344, "y": 0 } },
+            { "identifier": 3, "position": { "x": 61.344, "y": 0 } },
+            { "identifier": 69, "position": { "x": 65.789, "y": 0 } },
+            { "identifier": 82, "position": { "x": 74.688, "y": 0 } },
+            { "identifier": 91, "position": { "x": 83.586, "y": 0 } },
+            { "identifier": 3, "position": { "x": 91.586, "y": 0 } },
+            { "identifier": 90, "position": { "x": 96.031, "y": 0 } },
+            { "identifier": 76, "position": { "x": 107.586, "y": 0 } },
+            { "identifier": 87, "position": { "x": 111.141, "y": 0 } },
+            { "identifier": 75, "position": { "x": 115.586, "y": 0 } },
+            { "identifier": 3, "position": { "x": 124.484, "y": 0 } },
+            { "identifier": 73, "position": { "x": 128.93, "y": 0 } },
+            { "identifier": 76, "position": { "x": 133.375, "y": 0 } },
+            { "identifier": 89, "position": { "x": 136.93, "y": 0 } },
+            { "identifier": 72, "position": { "x": 144.93, "y": 0 } },
+            { "identifier": 3, "position": { "x": 153.828, "y": 0 } },
+            { "identifier": 71, "position": { "x": 158.273, "y": 0 } },
+            { "identifier": 82, "position": { "x": 167.172, "y": 0 } },
+            { "identifier": 93, "position": { "x": 176.07, "y": 0 } },
+            { "identifier": 72, "position": { "x": 184.07, "y": 0 } },
+            { "identifier": 81, "position": { "x": 192.969, "y": 0 } },
+            { "identifier": 3, "position": { "x": 201.867, "y": 0 } },
+            { "identifier": 79, "position": { "x": 206.313, "y": 0 } },
+            { "identifier": 76, "position": { "x": 209.867, "y": 0 } },
+            { "identifier": 84, "position": { "x": 213.422, "y": 0 } },
+            { "identifier": 88, "position": { "x": 222.32, "y": 0 } },
+            { "identifier": 82, "position": { "x": 231.219, "y": 0 } },
+            { "identifier": 85, "position": { "x": 240.117, "y": 0 } },
+            { "identifier": 3, "position": { "x": 245.445, "y": 0 } },
+            { "identifier": 77, "position": { "x": 249.891, "y": 0 } },
+            { "identifier": 88, "position": { "x": 253.445, "y": 0 } },
+            { "identifier": 74, "position": { "x": 262.344, "y": 0 } },
+            { "identifier": 86, "position": { "x": 271.242, "y": 0 } },
+            { "identifier": 4, "position": { "x": 279.242, "y": 0 } }
+          ]
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "installed": { "postScriptName": "Helvetica" } },
+            "size": 16.0,
+            "variations": []
+          },
+          "origin": { "x": 16.0, "y": 112.0 },
+          "color": { "red": 0, "green": 0, "blue": 0.8, "alpha": 1, "colorSpace": "srgb" },
+          "glyphs": [
+            { "identifier": 36, "position": { "x": 0.0, "y": 0 } },
+            { "identifier": 3, "position": { "x": 10.672, "y": 0 } },
+            { "identifier": 79, "position": { "x": 15.117, "y": 0 } },
+            { "identifier": 76, "position": { "x": 18.672, "y": 0 } },
+            { "identifier": 81, "position": { "x": 22.227, "y": 0 } },
+            { "identifier": 78, "position": { "x": 31.125, "y": 0 } },
+            { "identifier": 15, "position": { "x": 39.125, "y": 0 } },
+            { "identifier": 3, "position": { "x": 43.57, "y": 0 } },
+            { "identifier": 76, "position": { "x": 48.016, "y": 0 } },
+            { "identifier": 81, "position": { "x": 51.57, "y": 0 } },
+            { "identifier": 3, "position": { "x": 60.469, "y": 0 } },
+            { "identifier": 69, "position": { "x": 64.914, "y": 0 } },
+            { "identifier": 79, "position": { "x": 73.813, "y": 0 } },
+            { "identifier": 88, "position": { "x": 77.367, "y": 0 } },
+            { "identifier": 72, "position": { "x": 86.266, "y": 0 } },
+            { "identifier": 29, "position": { "x": 95.164, "y": 0 } },
+            { "identifier": 3, "position": { "x": 99.609, "y": 0 } },
+            { "identifier": 19, "position": { "x": 104.055, "y": 0 } },
+            { "identifier": 20, "position": { "x": 112.953, "y": 0 } },
+            { "identifier": 21, "position": { "x": 121.852, "y": 0 } },
+            { "identifier": 22, "position": { "x": 130.75, "y": 0 } },
+            { "identifier": 23, "position": { "x": 139.648, "y": 0 } },
+            { "identifier": 24, "position": { "x": 148.547, "y": 0 } },
+            { "identifier": 25, "position": { "x": 157.445, "y": 0 } },
+            { "identifier": 26, "position": { "x": 166.344, "y": 0 } },
+            { "identifier": 27, "position": { "x": 175.242, "y": 0 } },
+            { "identifier": 28, "position": { "x": 184.141, "y": 0 } }
+          ]
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "installed": { "postScriptName": "Courier" } },
+            "size": 14.0,
+            "variations": []
+          },
+          "origin": { "x": 16.0, "y": 140.0 },
+          "color": { "red": 0.4, "green": 0.4, "blue": 0.4, "alpha": 1, "colorSpace": "srgb" },
+          "glyphs": [
+            { "identifier": 79, "position": { "x": 0.0, "y": 0 } },
+            { "identifier": 72, "position": { "x": 8.401, "y": 0 } },
+            { "identifier": 87, "position": { "x": 16.803, "y": 0 } },
+            { "identifier": 3, "position": { "x": 25.204, "y": 0 } },
+            { "identifier": 68, "position": { "x": 33.605, "y": 0 } },
+            { "identifier": 81, "position": { "x": 42.007, "y": 0 } },
+            { "identifier": 86, "position": { "x": 50.408, "y": 0 } },
+            { "identifier": 90, "position": { "x": 58.81, "y": 0 } },
+            { "identifier": 72, "position": { "x": 67.211, "y": 0 } },
+            { "identifier": 85, "position": { "x": 75.612, "y": 0 } },
+            { "identifier": 3, "position": { "x": 84.014, "y": 0 } },
+            { "identifier": 32, "position": { "x": 92.415, "y": 0 } },
+            { "identifier": 3, "position": { "x": 100.816, "y": 0 } },
+            { "identifier": 25, "position": { "x": 109.218, "y": 0 } },
+            { "identifier": 3, "position": { "x": 117.619, "y": 0 } },
+            { "identifier": 13, "position": { "x": 126.021, "y": 0 } },
+            { "identifier": 3, "position": { "x": 134.422, "y": 0 } },
+            { "identifier": 26, "position": { "x": 142.823, "y": 0 } }
+          ]
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": {
+            "source": { "installed": { "postScriptName": "TimesNewRomanPS-ItalicMT" } },
+            "size": 18.0,
+            "variations": []
+          },
+          "origin": { "x": 16.0, "y": 172.0 },
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+          "glyphs": [
+            { "identifier": 55, "position": { "x": 0.0, "y": 0 } },
+            { "identifier": 92, "position": { "x": 10.011, "y": 0 } },
+            { "identifier": 83, "position": { "x": 18.0, "y": 0 } },
+            { "identifier": 82, "position": { "x": 27.0, "y": 0 } },
+            { "identifier": 74, "position": { "x": 36.0, "y": 0 } },
+            { "identifier": 85, "position": { "x": 45.0, "y": 0 } },
+            { "identifier": 68, "position": { "x": 52.005, "y": 0 } },
+            { "identifier": 83, "position": { "x": 61.005, "y": 0 } },
+            { "identifier": 75, "position": { "x": 70.005, "y": 0 } },
+            { "identifier": 92, "position": { "x": 79.005, "y": 0 } },
+            { "identifier": 15, "position": { "x": 86.994, "y": 0 } },
+            { "identifier": 3, "position": { "x": 91.494, "y": 0 } },
+            { "identifier": 84, "position": { "x": 95.994, "y": 0 } },
+            { "identifier": 88, "position": { "x": 104.994, "y": 0 } },
+            { "identifier": 76, "position": { "x": 113.994, "y": 0 } },
+            { "identifier": 72, "position": { "x": 118.995, "y": 0 } },
+            { "identifier": 87, "position": { "x": 126.984, "y": 0 } },
+            { "identifier": 79, "position": { "x": 131.985, "y": 0 } },
+            { "identifier": 92, "position": { "x": 136.986, "y": 0 } },
+            { "identifier": 17, "position": { "x": 144.976, "y": 0 } }
+          ]
+        }
+      }
+    }
+  ]
+}

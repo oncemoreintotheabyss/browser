@@ -19,6 +19,9 @@ struct Workload {
 
   let steps: [BuildStep]
   let nodeCount: Int
+  /// Whether `DOMTree` records its changes while building, and drains them
+  /// at the end. The other candidates have no change log and ignore it.
+  var recordsChanges = false
 
   init(nodeCount: Int) {
     var generator = SplitMix64(state: 0x5EED)

@@ -99,21 +99,33 @@ enum Test262Harness {
 }
 
 /// The host-defined `$262` object (INTERPRETING.md), as far as the engine
-/// can support it: `global`, `gc`, and `evalScript`.
+/// can support it: `global`, `gc`, `evalScript`, and `createRealm`.
 enum Test262Host {
-  static func install(in runtime: inout JSRuntime) {
-    let host = runtime.makePlainObject()
-    let global = runtime.globalObject()
+  /// Defines `$262` on the realm's global object and returns it.
+  @discardableResult
+  static func install(in runtime: inout JSRuntime, realm: Int = 0) -> JSObject {
+    let host = runtime.makePlainObject(realm: realm)
+    let global = runtime.globalObject(realm: realm)
     runtime.defineProperty("$262", .object(host), on: global)
     runtime.defineProperty("global", .object(global), on: host)
-    runtime.defineFunction("gc", length: 0, on: host) { runtime, _ throws(JSThrow) in
+    runtime.defineFunction("gc", length: 0, on: host, realm: realm) { runtime, _ throws(JSThrow) in
       runtime.heap.collectGarbage()
       return .undefined
     }
-    runtime.defineFunction("evalScript", length: 1, on: host, Self.evalScript)
+    runtime.defineFunction("evalScript", length: 1, on: host, realm: realm) {
+      runtime, call throws(JSThrow) in
+      try evalScript(&runtime, call, realm: realm)
+    }
+    runtime.defineFunction("createRealm", length: 0, on: host, realm: realm) {
+      runtime, _ throws(JSThrow) in
+      .object(install(in: &runtime, realm: runtime.addRealm()))
+    }
+    return host
   }
 
-  static func evalScript(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue {
+  static func evalScript(_ runtime: inout JSRuntime, _ call: HostCall, realm: Int) throws(JSThrow)
+    -> JSValue
+  {
     let source = try runtime.string(of: runtime.argument(call, 0))
     let code: CodeBlock
     do {
@@ -121,6 +133,6 @@ enum Test262Host {
     } catch {
       throw runtime.makeError(.syntaxError, "\(error)")
     }
-    return try runtime.run(code)
+    return try runtime.run(code, realm: realm)
   }
 }

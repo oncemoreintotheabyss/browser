@@ -3,6 +3,13 @@ import JSHeap
 /// What an embedder (a shell, a test harness, Bindings) uses to add host
 /// objects and functions to a realm.
 extension JSRuntime {
+  /// Makes a new realm with its own intrinsics and global object, and
+  /// returns its number. Its realms are never freed.
+  public mutating func addRealm() -> Int {
+    realms.append(makeRealm())
+    return realms.count - 1
+  }
+
   /// The realm's global object.
   public func globalObject(realm: Int = 0) -> JSObject {
     realms[realm].globalObject

@@ -35,6 +35,95 @@ The suite is [html5lib-tests](https://github.com/html5lib/html5lib-tests) `token
 - After making tests pass, rewrite the lists with `HTMLPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` and check that the diff only removes lines.
 - A test passes when the tokens and the parse errors (code, line, and column, in order) all match.
 - `xmlViolation.test` is not run. It tests the optional coercion of a DOM into an XML infoset, which is not tokenization.
+- `HTMLPARSER_SHOW_FAILURES=1 script/test` prints what each failing test produced next to what it expected.
+- Status: 7,026 of 7,046 runs pass (a test runs once per initial state). The 20 that do not are explained under Decisions.
+
+## Proposal: tree-construction events
+
+Not built yet. This is the proposed shape for the next task, so that the DOM package and this one can agree on it before either side depends on it.
+
+### The idea
+
+`HTMLTreeBuilder` runs the tree construction stage (section 13.2.6) over the tokenizer's tokens. It keeps its own stack of open elements, list of active formatting elements, and insertion modes, holding only what the algorithm reads: a node ID, a namespace, a local name, and attributes. It never touches a DOM. Whatever the specification says to do to the document comes out as an `HTMLTreeEvent`, and a consumer (the DOM package, a test serializer, a Markdown renderer) applies the events to whatever tree it has.
+
+### Types
+
+```swift
+/// Names a node the builder has asked to be created. The builder allocates them in order;
+/// `HTMLNodeID.document` is the document (or the fragment's root).
+public struct HTMLNodeID: Hashable, Sendable { public var rawValue: Int }
+
+public enum HTMLNamespace: Sendable { case html, mathML, svg }
+
+/// An attribute after the foreign-content adjustments: `xlink:href` has a namespace and prefix.
+public struct HTMLTreeAttribute: Equatable, Sendable {
+  public var namespace: HTMLAttributeNamespace?  // xlink, xml, xmlns
+  public var prefix: String?
+  public var localName: String
+  public var value: String
+}
+
+/// Where a node goes: the last child of `parent`, or just before `sibling` (foster parenting).
+public enum HTMLInsertionPoint: Equatable, Sendable {
+  case lastChild(of: HTMLNodeID)
+  case before(HTMLNodeID, in: HTMLNodeID)
+}
+
+public enum HTMLTreeEvent: Equatable, Sendable {
+  // Creating nodes. A created node is not in the tree until it is inserted.
+  case createComment(HTMLNodeID, data: String)
+  case createDocumentType(HTMLNodeID, name: String, publicIdentifier: String, systemIdentifier: String)
+  case createElement(HTMLNodeID, namespace: HTMLNamespace, localName: String, attributes: [HTMLTreeAttribute])
+  case createProcessingInstruction(HTMLNodeID, target: String, data: String)
+
+  // Changing the tree.
+  case insert(HTMLNodeID, at: HTMLInsertionPoint)
+  case insertText(String, at: HTMLInsertionPoint)       // merges with an adjacent text node
+  case remove(HTMLNodeID)                                // detach from its parent
+  case moveChildren(from: HTMLNodeID, to: HTMLNodeID)    // adoption agency
+  case addMissingAttributes([HTMLTreeAttribute], to: HTMLNodeID)  // a second <html> or <body>
+
+  // Facts about nodes that are not tree shape.
+  case associateForm(element: HTMLNodeID, form: HTMLNodeID)
+  case setTemplateContents(of: HTMLNodeID, to: HTMLNodeID)  // the template's DocumentFragment
+  case setDocumentMode(HTMLDocumentMode)                    // noQuirks, limitedQuirks, quirks
+  case encodingDeclared(String)                             // <meta charset>, for the decoder
+
+  // Lifecycle.
+  case elementClosed(HTMLNodeID)   // popped off the stack of open elements
+  case scriptReady(HTMLNodeID)     // </script>: the consumer runs it before pulling again
+  case parseError(HTMLParseError)
+  case finished
+}
+```
+
+### Driving it
+
+Pull-based, like the tokenizer: `mutating func nextEvent() -> HTMLTreeEvent?`. The builder owns the tokenizer, switches its state after `<script>`, `<style>`, `<title>`, and so on, and keeps `isCDATASectionAllowed` equal to "the adjusted current node is not in the HTML namespace". Because nothing runs ahead, a consumer that stops pulling at `scriptReady` has paused the parser, which is what `document.write()` and blocking scripts need.
+
+Configuration goes in at `init`: the scripting flag (it changes how `<noscript>` is parsed), and for fragment parsing the context element's namespace, local name, and attributes, whether a form element is an ancestor, and the document mode.
+
+### Text
+
+`insertText` carries a run of text, not one code point. The builder batches consecutive character tokens that go to the same place and flushes before any other event. The consumer does the merge the specification asks for: if the node before the insertion point is a text node, append to it.
+
+### What the builder does not ask the consumer
+
+Nothing, in the first version. The specification reads the DOM in a few places (does the table have a parent, for foster parenting; is the `<html>` element still the first on the stack). The builder answers from its own bookkeeping, which is right unless a script has moved those nodes during parsing. If that case is ever needed, the fix is a small protocol the consumer implements (`hasParent(_:)`), not a DOM dependency.
+
+### How it would be tested
+
+html5lib-tests `tree-construction/*.dat`. The test target gets a small recorder that applies events to a plain in-memory tree and serializes it in the suite's `#document` format, with the same per-file expected-failure ratchet as the tokenizer. The recorder also serves as the hand-written reference consumer for the DOM package to copy from.
+
+### Needed from the tokenizer first
+
+- Incremental input: an "append more text" call and an explicit "no more input", so that `document.write()` and network chunks work. Today the whole document is given at once.
+- Possibly runs of text as one token, if profiling shows the per-code-point tokens matter.
+
+### Open questions for the owner
+
+- Should `createElement` carry the source position of the start tag, for developer tools?
+- Should events be batched (`nextEvents() -> [HTMLTreeEvent]`) to cut per-event overhead across the package boundary? Easy to add later without changing the event type.
 
 ## Decisions
 
@@ -50,7 +139,7 @@ Newest first. What was chosen, what was rejected, and why.
 - **States are nested enums, one per group.** `State` has one case per group and each group is an enum of its states, as in `.text(.rcdata)`. Rejected: one flat enum of all 84 states with a single `switch`, which the cyclomatic complexity lint (10) does not allow and which would put every state in one file; and a table of closures indexed by state, which is slower to dispatch and easy to get out of order.
 - **`xmlViolation.test` is excluded from the conformance run.** Its expected output assumes the "coercing an HTML DOM into an infoset" tweaks, which are optional and belong to whoever builds an XML infoset. Rejected: running it and listing its tests as permanent expected failures.
 - **Lone surrogates are not supported.** Input is a Swift `String`, which cannot hold one, so `surrogate-in-input-stream` is never reported, and the html5lib tests that feed a lone surrogate stay in the expected-failure lists. Rejected: tokenizing UTF-16 code units or raw `UInt32` code points, which would let `document.write()` pass surrogates through but would make every token carry non-`String` text.
-- **The input is normalized into an array of Unicode scalars up front.** Newline normalization, lookahead, reconsuming, and line and column numbers all become index arithmetic. Rejected for now: tokenizing the string's UTF-8 in place, which uses a quarter of the memory for ASCII and is the likely next step for speed; correct comes first.
+- **The input is normalized into an array of Unicode scalars up front.** Newline normalization, lookahead, reconsuming, and line and column numbers all become index arithmetic. Rejected for now: tokenizing the string's UTF-8 in place, which uses a quarter of the memory for ASCII and is the likely next step for speed; correct comes first. For reference, a release build tokenized 11.6 MB of ordinary markup in 0.37 s (about 30 MB/s) on an Apple Silicon Mac, measured once with a throwaway test.
 - **The whole document is given at once.** `HTMLTokenizer.init` takes the full text. Rejected for now: incremental input (network chunks, `document.write()`), which needs the tokenizer to suspend in the middle of a lookahead. The pull-based `nextToken()` was chosen so that adding an "append more input" call later does not change how tokens are read.
 - **Parse errors are collected and drained, not returned with tokens.** `takeParseErrors()` returns the errors found since the last call. Rejected: an error token in the token stream (most consumers ignore errors and would have to filter them), and a callback (a closure in a `Sendable` struct).
 - **Parse errors carry line and column.** They are computed only when an error is reported, by walking forward from the previous error's position, so well-formed input pays nothing. html5lib-tests checks them.

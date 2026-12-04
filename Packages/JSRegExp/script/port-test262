@@ -1,0 +1,57 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Regenerate Tests/Fixtures/test262/*.json: the cases of test262's
+# test/built-ins/RegExp and test/annexB/built-ins/RegExp that need no
+# interpreter, because they are a regular expression literal (or
+# `new RegExp` with string literals) applied to a string literal. Run
+# script/bootstrap first; it fetches Suites/test262 at the pinned commit. The
+# fixtures are committed, so run this only after changing the pinned commit or
+# the porting code in script/port_test262/.
+#
+# test262 files are read as text and never executed. Strings and patterns are
+# kept as JavaScript source text, escapes and all; the Swift tests decode them.
+#
+# Pass --skipped to list the calls that were found but not understood.
+
+require 'json'
+require_relative 'port_test262/match_cases'
+require_relative 'port_test262/syntax_error_cases'
+
+package_root = File.expand_path('..', __dir__)
+suite_root = File.realpath(File.join(package_root, 'Suites', 'test262'))
+test_root = File.join(suite_root, 'test')
+fixture_root = File.join(package_root, 'Tests', 'Fixtures', 'test262')
+
+files = Dir.glob('{built-ins,annexB/built-ins}/RegExp/**/*.js', base: test_root)
+           .reject { it.include?('/generated/') || it.end_with?('_FIXTURE.js') }.sort
+
+match_cases = []
+syntax_error_cases = []
+skipped = []
+files.each do |file|
+  text = File.read(File.join(test_root, file))
+  matches = MatchCases.new(file:, text:)
+  match_cases.concat(matches.cases)
+  skipped.concat(matches.skipped)
+  syntax_error_cases.concat(SyntaxErrorCases.new(file:, text:).cases)
+end
+
+def write_fixture(folder:, name:, description:, commit:, cases:)
+  content = { suite: 'https://github.com/tc39/test262', commit:, description:, cases: }
+  File.write(File.join(folder, name), "#{JSON.pretty_generate(content)}\n")
+  puts "wrote #{name} (#{cases.length} cases)"
+end
+
+commit = File.basename(suite_root)
+write_fixture(
+  folder: fixture_root, name: 'matches.json', commit:, cases: match_cases,
+  description: 'Calls of exec and test on a regular expression literal with a string literal, ' \
+               'and what each test asserts: whether it matches, and the captures and index.'
+)
+write_fixture(
+  folder: fixture_root, name: 'syntax-errors.json', commit:, cases: syntax_error_cases,
+  description: 'Patterns that must be a SyntaxError: negative parse tests, and new RegExp ' \
+               'with string literals inside assert.throws(SyntaxError, ...).'
+)
+puts(skipped.map { "  skipped #{it}" }) if ARGV.include?('--skipped')

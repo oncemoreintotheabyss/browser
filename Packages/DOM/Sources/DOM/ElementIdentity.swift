@@ -30,7 +30,7 @@ extension DOMTree {
     ignoringASCIICase: Bool = false
   ) -> Bool {
     guard let payload = elementPayload(of: node), !className.isEmpty else { return false }
-    let attributes = elements[payload].attributes
+    let attributes = attributeSlots(ofElementAt: payload)
     let index = attributes.firstIndex {
       $0.localName == "class" && $0.namespace == nil && $0.prefix == nil
     }
@@ -88,7 +88,7 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-named-attribute
   private func namedAttribute(_ localName: String, of node: NodeID) -> String? {
     guard let payload = elementPayload(of: node) else { return nil }
-    let attribute = elements[payload].attributes.first {
+    let attribute = attributeSlots(ofElementAt: payload).first {
       $0.localName == localName && $0.namespace == nil && $0.prefix == nil
     }
     return attribute?.value

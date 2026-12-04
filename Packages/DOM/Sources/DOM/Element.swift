@@ -3,7 +3,10 @@ struct ElementRecord: Sendable {
   var namespace: String?
   var prefix: String?
   var localName: String
-  var attributes: [Attribute] = []
+  /// Where this element's attributes start in the tree's `attributeSlots`,
+  /// and how many there are. See `AttributeSlots.swift`.
+  var attributeStart: UInt32 = 0
+  var attributeCount: UInt32 = 0
 
   var qualifiedName: String {
     guard let prefix else { return localName }

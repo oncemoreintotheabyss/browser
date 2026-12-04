@@ -32,6 +32,7 @@ enum ValueDescription {
     case .integer(let integer): "integer \(integer)"
     case .keyword(let keyword): keyword
     case .length(let length): self.length(length)
+    case .listStyleType(let type): listStyleType(type)
     case .number(let number): "number \(self.number(number))"
     case .tokens(let tokens): "tokens(\(tokens.count))"
     }
@@ -42,6 +43,14 @@ enum ValueDescription {
     if let percentage = length.percentage { parts.append(number(percentage) + "%") }
     parts += length.calculations.map(CalculationDescription.text)
     return parts.count == 1 ? parts[0] : "calc(" + parts.joined(separator: " + ") + ")"
+  }
+
+  static func listStyleType(_ type: ListStyleType) -> String {
+    switch type {
+    case .counterStyle(let name): "counter-style \(name)"
+    case .none: "none"
+    case .string(let text): "\"\(text)\""
+    }
   }
 
   static func color(_ color: StyleColor) -> String {

@@ -204,6 +204,8 @@ all: initial
   height: initial
   left: initial
   line-height: initial
+  list-style-position: initial
+  list-style-type: initial
   margin-bottom: initial
   margin-left: initial
   margin-right: initial

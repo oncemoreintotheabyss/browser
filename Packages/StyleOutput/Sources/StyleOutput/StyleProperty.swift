@@ -33,6 +33,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case height
   case left
   case lineHeight = "line-height"
+  case listStylePosition = "list-style-position"
+  case listStyleType = "list-style-type"
   case marginBottom = "margin-bottom"
   case marginLeft = "margin-left"
   case marginRight = "margin-right"
@@ -77,6 +79,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .fontStyle,
       .fontWeight,
       .lineHeight,
+      .listStylePosition,
+      .listStyleType,
       .overflowWrap,
       .textAlign,
       .textWrapMode,

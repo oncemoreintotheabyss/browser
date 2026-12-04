@@ -16,6 +16,8 @@ enum KeywordSerialization {
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
     case .lineHeight: lineHeight(style.lineHeight)
+    case .listStylePosition: style.listStylePosition.rawValue
+    case .listStyleType: listStyleType(style.listStyleType)
     case .opacity: ComputedValueSerialization.number(style.opacity)
     case .overflowWrap: style.overflowWrap.rawValue
     case .overflowX: style.overflowX.rawValue
@@ -45,6 +47,14 @@ enum KeywordSerialization {
     case .italic: "italic"
     case .normal: "normal"
     case .oblique(let degrees): "oblique \(ComputedValueSerialization.number(degrees))deg"
+    }
+  }
+
+  private static func listStyleType(_ type: ListStyleType) -> String {
+    switch type {
+    case .counterStyle(let name): name
+    case .none: "none"
+    case .string(let text): "\"\(text)\""
     }
   }
 

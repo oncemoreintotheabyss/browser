@@ -50,6 +50,8 @@ enum PropertyCopier {
     .height: copier(\.height),
     .left: copier(\.left),
     .lineHeight: copier(\.lineHeight),
+    .listStylePosition: copier(\.listStylePosition),
+    .listStyleType: copier(\.listStyleType),
     .marginBottom: copier(\.marginBottom),
     .marginLeft: copier(\.marginLeft),
     .marginRight: copier(\.marginRight),

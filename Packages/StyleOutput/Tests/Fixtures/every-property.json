@@ -30,6 +30,8 @@
       "height": { "percent": 50 },
       "left": { "percent": 10 },
       "line-height": { "number": 1.5 },
+      "list-style-position": "inside",
+      "list-style-type": { "string": "→ " },
       "margin-bottom": 12,
       "margin-left": "auto",
       "margin-right": { "percent": 5 },

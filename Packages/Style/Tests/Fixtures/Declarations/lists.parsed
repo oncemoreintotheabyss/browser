@@ -1,0 +1,47 @@
+list-style-type: disc
+  list-style-type: counter-style disc
+list-style-type: Decimal
+  list-style-type: counter-style decimal
+list-style-type: lower-roman
+  list-style-type: counter-style lower-roman
+list-style-type: my-style
+  list-style-type: counter-style my-style
+list-style-type: "→ "
+  list-style-type: "→ "
+list-style-type: none
+  list-style-type: none
+list-style-type: default
+  invalid
+list-style-type: 3
+  invalid
+list-style-position: inside
+  list-style-position: inside
+list-style-position: middle
+  invalid
+list-style: none
+  list-style-position: initial
+  list-style-type: none
+list-style: square inside
+  list-style-position: inside
+  list-style-type: counter-style square
+list-style: inside none
+  list-style-position: inside
+  list-style-type: none
+list-style: none none
+  list-style-position: initial
+  list-style-type: none
+list-style: none decimal
+  list-style-position: initial
+  list-style-type: counter-style decimal
+list-style: none none none
+  invalid
+list-style: outside
+  list-style-position: outside
+  list-style-type: initial
+list-style: "- " inside
+  list-style-position: inside
+  list-style-type: "- "
+list-style: url(bullet.png)
+  invalid
+list-style: disc disc
+  invalid

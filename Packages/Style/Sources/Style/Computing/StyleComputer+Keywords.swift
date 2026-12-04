@@ -13,6 +13,8 @@ extension StyleComputer {
     switch (property, value) {
     case (.display, .display(let display)):
       style.update(\.display, to: display)
+    case (.listStyleType, .listStyleType(let type)):
+      style.update(\.listStyleType, to: type)
     case (.opacity, .number(let number)):
       // CSS Color 4, section 3.3: clamped to [0, 1] when computed.
       style.update(\.opacity, to: min(max(number, 0), 1))
@@ -42,6 +44,7 @@ extension StyleComputer {
     case .clear: set(\.clear, keyword, &style)
     case .direction: set(\.direction, keyword, &style)
     case .float: set(\.float, keyword, &style)
+    case .listStylePosition: set(\.listStylePosition, keyword, &style)
     case .overflowWrap: set(\.overflowWrap, keyword, &style)
     case .overflowX: set(\.overflowX, keyword, &style)
     case .overflowY: set(\.overflowY, keyword, &style)

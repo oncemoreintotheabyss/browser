@@ -90,6 +90,9 @@ enum PropertyRegistry {
     "inset-inline-start": .logical(.inset(.inlineStart), SpacingProperties.insetValue),
     "left": .longhand(.left, SpacingProperties.insetValue),
     "line-height": FontProperties.lineHeight,
+    "list-style": ListStyleProperties.listStyle,
+    "list-style-position": ListStyleProperties.listStylePosition,
+    "list-style-type": ListStyleProperties.listStyleType,
     "margin": SpacingProperties.margin,
     "margin-block": SpacingProperties.blockPair(
       LogicalProperty.margin, SpacingProperties.marginValue),

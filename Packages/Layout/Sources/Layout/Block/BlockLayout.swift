@@ -1,49 +1,29 @@
 import DisplayList
 import StyleOutput
 
-/// What laying out the inside of a block container comes to, before the
-/// container's own height and margins are settled.
-struct BlockContents: Sendable {
-  /// The fragments of the contents, placed relative to the container's
-  /// border box.
-  var fragments: [Fragment] = []
-
-  /// The distance from the top content edge to the bottom border edge of
-  /// the last child that margins did not collapse through, or to the bottom
-  /// of the last line box.
-  var height = 0.0
-
-  /// The children's margins that collapse with the container's top margin.
-  var escapedTop = CollapsingMargin()
-
-  /// The margins below `height` that adjoin the last child's bottom margin.
-  var trailing = CollapsingMargin()
-
-  /// Whether there is at least one in-flow block-level child.
-  var hasInFlowChildren = false
-
-  /// Whether margins collapse through every in-flow block-level child.
-  var hasOnlyCollapsedThroughChildren = true
-
-  /// Whether the container holds line boxes.
-  var hasLineBoxes = false
-}
-
 /// Lays out block-level boxes in normal flow.
 ///
 /// [CSS 2, section 9.4.1](https://drafts.csswg.org/css2/#block-formatting)
 struct BlockLayout {
   let measurer: StyledTextMeasurer
 
-  /// Sizes a block-level box and places everything inside it.
-  func layout(_ box: Box, in containingBlock: ContainingBlock) -> LaidOutBlock {
+  /// Sizes a block-level box at `position` in its block formatting context
+  /// and places everything inside it. The floats of that context are in
+  /// `floats`, and the floats inside the box are added to them; a box that
+  /// establishes a block formatting context of its own keeps its floats to
+  /// itself and does not look at `position`.
+  ///
+  /// `width` replaces the used width and horizontal margins, for a box that
+  /// avoids floats.
+  func layout(
+    _ box: Box,
+    in containingBlock: ContainingBlock,
+    at position: FlowPosition,
+    floats: inout FloatContext,
+    width: BlockWidth.Solution? = nil
+  ) -> LaidOutBlock {
     let edges = BoxEdges(style: box.style, containingBlockWidth: containingBlock.width)
-    let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
-    let width =
-      box.kind == .atomicInline
-      ? rules.resolvedShrinkingToFit(
-        contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box))
-      : rules.resolved()
+    let width = width ?? usedWidth(of: box, edges: edges, in: containingBlock)
     let height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
     let adjacency = MarginAdjacency(box: box, edges: edges, height: height)
     let inside = ContainingBlock(
@@ -51,30 +31,37 @@ struct BlockLayout {
       height: height.forChildren,
       direction: box.style.direction
     )
-    let contents = layoutContents(of: box, in: inside, edges: edges, adjacency: adjacency)
-
     // Section 10.6.3: "If 'margin-top', or 'margin-bottom' are 'auto', their
     // used value is 0." Percentages refer to the containing block's width.
-    let marginTop = box.style.marginTop.lengthPercentage?.resolved(against: containingBlock.width)
-    let marginBottom = box.style.marginBottom.lengthPercentage?
-      .resolved(against: containingBlock.width)
+    let marginTop =
+      box.style.marginTop.lengthPercentage?.resolved(against: containingBlock.width) ?? 0
+    let marginBottom =
+      box.style.marginBottom.lengthPercentage?.resolved(against: containingBlock.width) ?? 0
+    let contents: BlockContents
+    if box.establishesBlockFormattingContext {
+      var own = FloatContext()
+      contents = layoutContents(adjacency, in: inside, frame: .formattingContextRoot, floats: &own)
+    } else {
+      let frame = position.frame(marginTop: marginTop, marginLeft: width.marginLeft)
+      contents = layoutContents(adjacency, in: inside, frame: frame, floats: &floats)
+    }
     var result = LaidOutBlock(
       fragment: BoxFragment(
         kind: box.kind == .atomicInline ? .atomicInline : .block,
         node: box.node,
         borderBox: Rectangle(left: width.marginLeft, top: 0, width: width.content, height: 0),
         margin: EdgeSizes(
-          top: marginTop ?? 0,
+          top: marginTop,
           right: width.marginRight,
-          bottom: marginBottom ?? 0,
+          bottom: marginBottom,
           left: width.marginLeft
         ),
         border: edges.border,
         padding: edges.padding,
         children: contents.fragments
       ),
-      marginTop: CollapsingMargin(marginTop ?? 0),
-      marginBottom: CollapsingMargin(marginBottom ?? 0),
+      marginTop: CollapsingMargin(marginTop),
+      marginBottom: CollapsingMargin(marginBottom),
       collapsesThrough: adjacency.ownMarginsAdjoin(contents: contents),
       relativeOffset: RelativeOffset.of(box.style, in: containingBlock)
     )
@@ -82,6 +69,20 @@ struct BlockLayout {
     result.fragment.borderBox.size.width += edges.horizontal
     result.fragment.borderBox.size.height = contentHeight + edges.vertical
     return result
+  }
+
+  /// The used width and horizontal margins: shrink-to-fit for inline-blocks
+  /// and floats (CSS 2, sections 10.3.9 and 10.3.5), section 10.3.3's
+  /// equation for the rest.
+  private func usedWidth(
+    of box: Box,
+    edges: BoxEdges,
+    in containingBlock: ContainingBlock
+  ) -> BlockWidth.Solution {
+    let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
+    guard box.kind == .atomicInline else { return rules.resolved() }
+    return rules.resolvedShrinkingToFit(
+      contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box))
   }
 
   /// Adds the children's margins that collapse with the box's own to
@@ -99,6 +100,13 @@ struct BlockLayout {
   /// 3. the bottom border edge of the last in-flow child whose top margin
   ///    doesn't collapse with the element's bottom margin
   /// 4. zero, otherwise"
+  ///
+  /// [Section 10.6.7](https://drafts.csswg.org/css2/#root-height), for a
+  /// box that establishes a block formatting context: "In addition, if the
+  /// element has any floating descendants whose bottom margin edge is below
+  /// the element's bottom content edge, then the height is increased to
+  /// include those edges. Only floats that participate in this block
+  /// formatting context are taken into account".
   private func settleVertically(
     _ block: inout LaidOutBlock,
     contents: BlockContents,
@@ -114,66 +122,9 @@ struct BlockLayout {
     } else {
       contentHeight += contents.trailing.resolved
     }
+    if let floatsBottom = contents.floatsBottom {
+      contentHeight = max(contentHeight, floatsBottom)
+    }
     return adjacency.height.used(contentHeight: contentHeight)
-  }
-
-  /// Lays out what is inside a block container: block-level boxes one under
-  /// the other, or inline-level boxes in lines.
-  private func layoutContents(
-    of box: Box,
-    in containingBlock: ContainingBlock,
-    edges: BoxEdges,
-    adjacency: MarginAdjacency
-  ) -> BlockContents {
-    let contentOrigin = Point(
-      x: edges.border.left + edges.padding.left,
-      y: edges.border.top + edges.padding.top
-    )
-    guard box.children.contains(where: \.isBlockLevel) else {
-      return layoutLines(of: box, in: containingBlock, origin: contentOrigin)
-    }
-    var flow = BlockFlow(
-      topAdjoinsFirstChild: adjacency.topAdjoinsFirstChild,
-      contentOrigin: contentOrigin
-    )
-    for child in box.children {
-      flow.place(layout(child, in: containingBlock))
-    }
-    return BlockContents(
-      fragments: flow.fragments,
-      height: flow.cursor,
-      escapedTop: flow.escapedTop,
-      trailing: flow.trailing,
-      hasInFlowChildren: true,
-      hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
-    )
-  }
-
-  /// Lays out a block container's inline-level children in line boxes: the
-  /// inline formatting context it establishes
-  /// ([CSS 2, section 9.4.2](https://drafts.csswg.org/css2/#inline-formatting)).
-  private func layoutLines(
-    of box: Box,
-    in containingBlock: ContainingBlock,
-    origin: Point
-  ) -> BlockContents {
-    guard !box.children.isEmpty else { return BlockContents() }
-    var builder = InlineContentBuilder(
-      measurer: measurer,
-      containingBlock: containingBlock,
-      layoutAtomic: { layout($0, in: containingBlock) }
-    )
-    let content = builder.build(box.children)
-    let lines = InlineLayout(measurer: measurer).layout(
-      content,
-      container: box.style,
-      width: containingBlock.width,
-      origin: origin
-    )
-    return BlockContents(
-      fragments: lines.lines,
-      height: lines.height,
-      hasLineBoxes: !lines.lines.isEmpty
-    )
   }
 }

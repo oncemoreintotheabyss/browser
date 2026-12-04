@@ -1,0 +1,301 @@
+{
+  "source": "Selectors Level 4, sections 4, 7, 13.3, 13.4, and 16.1",
+  "cases": [
+    {
+      "selector": ":is()"
+    },
+    {
+      "selector": ":where()"
+    },
+    {
+      "selector": ":is( )",
+      "serialization": ":is()"
+    },
+    {
+      "selector": ":is(a, :unknown, b)",
+      "serialization": ":is(a, b)"
+    },
+    {
+      "selector": ":is(a,,b)",
+      "serialization": ":is(a, b)"
+    },
+    {
+      "selector": ":is(:unknown)",
+      "serialization": ":is()"
+    },
+    {
+      "selector": ":is(a b > c)"
+    },
+    {
+      "selector": ":IS(a)",
+      "serialization": ":is(a)"
+    },
+    {
+      "selector": ":WHERE(a)",
+      "serialization": ":where(a)"
+    },
+    {
+      "selector": ":is(:is(:is(a)))"
+    },
+    {
+      "selector": ":is(a",
+      "serialization": ":is(a)"
+    },
+    {
+      "selector": ":is(> a)",
+      "serialization": ":is()"
+    },
+    {
+      "selector": ":matches(a)",
+      "invalid": true
+    },
+    {
+      "selector": ":-webkit-any(a)",
+      "invalid": true
+    },
+    {
+      "selector": ":NOT(a)",
+      "serialization": ":not(a)"
+    },
+    {
+      "selector": ":not(a,)",
+      "invalid": true
+    },
+    {
+      "selector": ":not(,a)",
+      "invalid": true
+    },
+    {
+      "selector": ":not(> a)",
+      "invalid": true
+    },
+    {
+      "selector": ":not(a b >)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(2n+1 of .a, .b)"
+    },
+    {
+      "selector": ":nth-child(even of li)",
+      "serialization": ":nth-child(2n of li)"
+    },
+    {
+      "selector": ":nth-child(odd)",
+      "serialization": ":nth-child(2n+1)"
+    },
+    {
+      "selector": ":nth-child(3)"
+    },
+    {
+      "selector": ":nth-child(0)"
+    },
+    {
+      "selector": ":nth-child(-3)"
+    },
+    {
+      "selector": ":nth-child(+3)",
+      "serialization": ":nth-child(3)"
+    },
+    {
+      "selector": ":NTH-CHILD(2N+1)",
+      "serialization": ":nth-child(2n+1)"
+    },
+    {
+      "selector": ":nth-last-child(-n+3 of li.important)"
+    },
+    {
+      "selector": ":nth-child(2n OF a)",
+      "serialization": ":nth-child(2n of a)"
+    },
+    {
+      "selector": ":nth-child(2n of a b > c)"
+    },
+    {
+      "selector": ":nth-child(n of :is(a, b))"
+    },
+    {
+      "selector": ":nth-child(even of.a)",
+      "serialization": ":nth-child(2n of .a)"
+    },
+    {
+      "selector": ":nth-child(2n of)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(of a)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(2n of :unknown)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(2n of a,)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(2n of a of b)"
+    },
+    {
+      "selector": ":nth-child()",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(a)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(2n, 3n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(1.5)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(2n+1)"
+    },
+    {
+      "selector": ":nth-last-of-type(odd)",
+      "serialization": ":nth-last-of-type(2n+1)"
+    },
+    {
+      "selector": ":nth-of-type(2n of a)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(2n of a)",
+      "invalid": true
+    },
+    {
+      "selector": ":lang(en)"
+    },
+    {
+      "selector": ":lang(\"en\")",
+      "serialization": ":lang(en)"
+    },
+    {
+      "selector": ":lang(en, fr)"
+    },
+    {
+      "selector": ":lang(en,fr-CA)",
+      "serialization": ":lang(en, fr-CA)"
+    },
+    {
+      "selector": ":lang(\"*-Latn\")"
+    },
+    {
+      "selector": ":lang(\"\")"
+    },
+    {
+      "selector": ":LANG(de)",
+      "serialization": ":lang(de)"
+    },
+    {
+      "selector": ":lang(en,)",
+      "invalid": true
+    },
+    {
+      "selector": ":lang()",
+      "invalid": true
+    },
+    {
+      "selector": ":lang(1)",
+      "invalid": true
+    },
+    {
+      "selector": ":lang(en fr)",
+      "invalid": true
+    },
+    {
+      "selector": ":lang(*-Latn)",
+      "invalid": true
+    },
+    {
+      "selector": ":dir(ltr)"
+    },
+    {
+      "selector": ":dir(RTL)",
+      "serialization": ":dir(rtl)"
+    },
+    {
+      "selector": ":dir(foo)"
+    },
+    {
+      "selector": ":dir( ltr )",
+      "serialization": ":dir(ltr)"
+    },
+    {
+      "selector": ":dir()",
+      "invalid": true
+    },
+    {
+      "selector": ":dir(ltr rtl)",
+      "invalid": true
+    },
+    {
+      "selector": ":dir(ltr, rtl)",
+      "invalid": true
+    },
+    {
+      "selector": ":dir(\"ltr\")",
+      "invalid": true
+    },
+    {
+      "selector": ":has(> a, + b, ~ c, d)"
+    },
+    {
+      "selector": ":has(>a)",
+      "serialization": ":has(> a)"
+    },
+    {
+      "selector": ":has( a )",
+      "serialization": ":has(a)"
+    },
+    {
+      "selector": ":HAS(a)",
+      "serialization": ":has(a)"
+    },
+    {
+      "selector": ":has(> a b + c)"
+    },
+    {
+      "selector": ":has(a >)",
+      "invalid": true
+    },
+    {
+      "selector": ":has(> > a)",
+      "invalid": true
+    },
+    {
+      "selector": ":has(a,)",
+      "invalid": true
+    },
+    {
+      "selector": ":has(:unknown)",
+      "invalid": true
+    },
+    {
+      "selector": ":is(:has(a))"
+    },
+    {
+      "selector": ":not(:has(a))"
+    },
+    {
+      "selector": ":has(:is(a, :has(b)))",
+      "serialization": ":has(:is(a))"
+    },
+    {
+      "selector": ":has(:not(:has(a)))",
+      "invalid": true
+    },
+    {
+      "selector": ":has(:nth-child(1 of :has(a)))",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(1 of :has(a))"
+    }
+  ]
+}

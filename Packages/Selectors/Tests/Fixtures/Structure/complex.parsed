@@ -1,0 +1,77 @@
+▿ Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "a", asciiLowercaseName: "a")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "b", asciiLowercaseName: "b")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "c", asciiLowercaseName: "c")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "d", asciiLowercaseName: "d")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: nil)), subclassSelectors: [], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.child, Selectors.SelectorCombinator.descendant, Selectors.SelectorCombinator.nextSibling, Selectors.SelectorCombinator.subsequentSibling], pseudoElement: nil), Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.nesting], implicitNamespace: nil)], combinators: [], pseudoElement: nil)]))
+  ▿ some: Selectors.SelectorList
+    ▿ selectors: 2 elements
+      ▿ Selectors.ComplexSelector
+        ▿ compounds: 5 elements
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "a", asciiLowercaseName: "a"))))
+              ▿ some: Selectors.TypeSelector
+                ▿ namespace: Selectors.SelectorNamespace.unprefixed
+                  ▿ unprefixed: (1 element)
+                    - defaultNamespace: nil
+                ▿ localName: Optional(Selectors.SelectorName(name: "a", asciiLowercaseName: "a"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "a"
+                    - asciiLowercaseName: "a"
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "b", asciiLowercaseName: "b"))))
+              ▿ some: Selectors.TypeSelector
+                ▿ namespace: Selectors.SelectorNamespace.unprefixed
+                  ▿ unprefixed: (1 element)
+                    - defaultNamespace: nil
+                ▿ localName: Optional(Selectors.SelectorName(name: "b", asciiLowercaseName: "b"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "b"
+                    - asciiLowercaseName: "b"
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "c", asciiLowercaseName: "c"))))
+              ▿ some: Selectors.TypeSelector
+                ▿ namespace: Selectors.SelectorNamespace.unprefixed
+                  ▿ unprefixed: (1 element)
+                    - defaultNamespace: nil
+                ▿ localName: Optional(Selectors.SelectorName(name: "c", asciiLowercaseName: "c"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "c"
+                    - asciiLowercaseName: "c"
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "d", asciiLowercaseName: "d"))))
+              ▿ some: Selectors.TypeSelector
+                ▿ namespace: Selectors.SelectorNamespace.unprefixed
+                  ▿ unprefixed: (1 element)
+                    - defaultNamespace: nil
+                ▿ localName: Optional(Selectors.SelectorName(name: "d", asciiLowercaseName: "d"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "d"
+                    - asciiLowercaseName: "d"
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: nil))
+              ▿ some: Selectors.TypeSelector
+                ▿ namespace: Selectors.SelectorNamespace.unprefixed
+                  ▿ unprefixed: (1 element)
+                    - defaultNamespace: nil
+                - localName: nil
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+        ▿ combinators: 4 elements
+          - Selectors.SelectorCombinator.child
+          - Selectors.SelectorCombinator.descendant
+          - Selectors.SelectorCombinator.nextSibling
+          - Selectors.SelectorCombinator.subsequentSibling
+        - pseudoElement: nil
+      ▿ Selectors.ComplexSelector
+        ▿ compounds: 1 element
+          ▿ Selectors.CompoundSelector
+            - typeSelector: nil
+            ▿ subclassSelectors: 1 element
+              - Selectors.SubclassSelector.nesting
+            - implicitNamespace: nil
+        - combinators: 0 elements
+        - pseudoElement: nil

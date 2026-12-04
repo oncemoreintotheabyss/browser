@@ -1,0 +1,163 @@
+{
+  "source": "Selectors Level 4, section 6",
+  "cases": [
+    {
+      "selector": "[a=\"b\" i]"
+    },
+    {
+      "selector": "[a=b I]",
+      "serialization": "[a=\"b\" i]"
+    },
+    {
+      "selector": "[a=\"b\" s]"
+    },
+    {
+      "selector": "[a=b S]",
+      "serialization": "[a=\"b\" s]"
+    },
+    {
+      "selector": "[a=\"b\"i]",
+      "serialization": "[a=\"b\" i]"
+    },
+    {
+      "selector": "[a=b x]",
+      "invalid": true
+    },
+    {
+      "selector": "[a=b i s]",
+      "invalid": true
+    },
+    {
+      "selector": "[a i]",
+      "invalid": true
+    },
+    {
+      "selector": "[ a ]",
+      "serialization": "[a]"
+    },
+    {
+      "selector": "[ a = b ]",
+      "serialization": "[a=\"b\"]"
+    },
+    {
+      "selector": "[a\n~=\tb]",
+      "serialization": "[a~=\"b\"]"
+    },
+    {
+      "selector": "[a~ =b]",
+      "invalid": true
+    },
+    {
+      "selector": "[a| =b]",
+      "invalid": true
+    },
+    {
+      "selector": "[a==b]",
+      "invalid": true
+    },
+    {
+      "selector": "[a!=b]",
+      "invalid": true
+    },
+    {
+      "selector": "[a=]",
+      "invalid": true
+    },
+    {
+      "selector": "[=b]",
+      "invalid": true
+    },
+    {
+      "selector": "[a=1]",
+      "invalid": true
+    },
+    {
+      "selector": "[a=#b]",
+      "invalid": true
+    },
+    {
+      "selector": "[a=\"b\" \"c\"]",
+      "invalid": true
+    },
+    {
+      "selector": "[]",
+      "invalid": true
+    },
+    {
+      "selector": "[ ]",
+      "invalid": true
+    },
+    {
+      "selector": "[a b]",
+      "invalid": true
+    },
+    {
+      "selector": "[*=b]",
+      "invalid": true
+    },
+    {
+      "selector": "[*]",
+      "invalid": true
+    },
+    {
+      "selector": "[a|b]",
+      "invalid": true
+    },
+    {
+      "selector": "[1]",
+      "invalid": true
+    },
+    {
+      "selector": "[\"a\"]",
+      "invalid": true
+    },
+    {
+      "selector": "[a=b]]",
+      "invalid": true
+    },
+    {
+      "selector": "a[b] [c",
+      "serialization": "a[b] [c]"
+    },
+    {
+      "selector": "[a=b",
+      "serialization": "[a=\"b\"]"
+    },
+    {
+      "selector": "[a=\"b",
+      "serialization": "[a=\"b\"]"
+    },
+    {
+      "selector": "[A]"
+    },
+    {
+      "selector": "[a=B]",
+      "serialization": "[a=\"B\"]"
+    },
+    {
+      "selector": "[a='b\"c']",
+      "serialization": "[a=\"b\\\"c\"]"
+    },
+    {
+      "selector": "[a=\"\"]"
+    },
+    {
+      "selector": "[\\31 a]"
+    },
+    {
+      "selector": "[a\\.b=c]",
+      "serialization": "[a\\.b=\"c\"]"
+    },
+    {
+      "selector": "[a][b]"
+    },
+    {
+      "selector": "*[a]",
+      "serialization": "[a]"
+    },
+    {
+      "selector": "a[b=c][d~=e i]",
+      "serialization": "a[b=\"c\"][d~=\"e\" i]"
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "source": "css/selectors/parsing/parse-anplusb.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":nth-child(1n+0)",
+      "serialization": ":nth-child(n)"
+    },
+    {
+      "selector": ":nth-child(n+0)",
+      "serialization": ":nth-child(n)"
+    },
+    {
+      "selector": ":nth-child(n)",
+      "serialization": ":nth-child(n)"
+    },
+    {
+      "selector": ":nth-child(-n+0)",
+      "serialization": ":nth-child(-n)"
+    },
+    {
+      "selector": ":nth-child(-n)",
+      "serialization": ":nth-child(-n)"
+    },
+    {
+      "selector": ":nth-child(N)",
+      "serialization": ":nth-child(n)"
+    },
+    {
+      "selector": ":nth-child(+n+3)",
+      "serialization": ":nth-child(n+3)"
+    },
+    {
+      "selector": ":nth-child( +n + 7 )",
+      "serialization": ":nth-child(n+7)"
+    },
+    {
+      "selector": ":nth-child(  N- 123)",
+      "serialization": ":nth-child(n-123)"
+    },
+    {
+      "selector": ":nth-child(n- 10)",
+      "serialization": ":nth-child(n-10)"
+    },
+    {
+      "selector": ":nth-child(-n\n- 1)",
+      "serialization": ":nth-child(-n-1)"
+    },
+    {
+      "selector": ":nth-child( 23n\n\n+\n\n123 )",
+      "serialization": ":nth-child(23n+123)"
+    },
+    {
+      "selector": ":nth-child(n- 1 2)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(n-b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(n-1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(-n -b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(-1n- b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(-n-13b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(-n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(-n+n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(+ 1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(  n +12 3)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(  12 n )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(+12n-0+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(+12N -- 1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(+12 N )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(+ n + 7)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(1n+0)",
+      "serialization": ":nth-last-child(n)"
+    },
+    {
+      "selector": ":nth-last-child(n+0)",
+      "serialization": ":nth-last-child(n)"
+    },
+    {
+      "selector": ":nth-last-child(n)",
+      "serialization": ":nth-last-child(n)"
+    },
+    {
+      "selector": ":nth-last-child(-n+0)",
+      "serialization": ":nth-last-child(-n)"
+    },
+    {
+      "selector": ":nth-last-child(-n)",
+      "serialization": ":nth-last-child(-n)"
+    },
+    {
+      "selector": ":nth-last-child(N)",
+      "serialization": ":nth-last-child(n)"
+    },
+    {
+      "selector": ":nth-last-child(+n+3)",
+      "serialization": ":nth-last-child(n+3)"
+    },
+    {
+      "selector": ":nth-last-child( +n + 7 )",
+      "serialization": ":nth-last-child(n+7)"
+    },
+    {
+      "selector": ":nth-last-child(  N- 123)",
+      "serialization": ":nth-last-child(n-123)"
+    },
+    {
+      "selector": ":nth-last-child(n- 10)",
+      "serialization": ":nth-last-child(n-10)"
+    },
+    {
+      "selector": ":nth-last-child(-n\n- 1)",
+      "serialization": ":nth-last-child(-n-1)"
+    },
+    {
+      "selector": ":nth-last-child( 23n\n\n+\n\n123 )",
+      "serialization": ":nth-last-child(23n+123)"
+    },
+    {
+      "selector": ":nth-last-child(n- 1 2)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(n-b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(n-1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(-n -b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(-1n- b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(-n-13b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(-n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(-n+n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(+ 1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(  n +12 3)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(  12 n )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(+12n-0+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(+12N -- 1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(+12 N )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-child(+ n + 7)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(1n+0)",
+      "serialization": ":nth-of-type(n)"
+    },
+    {
+      "selector": ":nth-of-type(n+0)",
+      "serialization": ":nth-of-type(n)"
+    },
+    {
+      "selector": ":nth-of-type(n)",
+      "serialization": ":nth-of-type(n)"
+    },
+    {
+      "selector": ":nth-of-type(-n+0)",
+      "serialization": ":nth-of-type(-n)"
+    },
+    {
+      "selector": ":nth-of-type(-n)",
+      "serialization": ":nth-of-type(-n)"
+    },
+    {
+      "selector": ":nth-of-type(N)",
+      "serialization": ":nth-of-type(n)"
+    },
+    {
+      "selector": ":nth-of-type(+n+3)",
+      "serialization": ":nth-of-type(n+3)"
+    },
+    {
+      "selector": ":nth-of-type( +n + 7 )",
+      "serialization": ":nth-of-type(n+7)"
+    },
+    {
+      "selector": ":nth-of-type(  N- 123)",
+      "serialization": ":nth-of-type(n-123)"
+    },
+    {
+      "selector": ":nth-of-type(n- 10)",
+      "serialization": ":nth-of-type(n-10)"
+    },
+    {
+      "selector": ":nth-of-type(-n\n- 1)",
+      "serialization": ":nth-of-type(-n-1)"
+    },
+    {
+      "selector": ":nth-of-type( 23n\n\n+\n\n123 )",
+      "serialization": ":nth-of-type(23n+123)"
+    },
+    {
+      "selector": ":nth-of-type(n- 1 2)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(n-b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(n-1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(-n -b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(-1n- b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(-n-13b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(-n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(-n+n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(+ 1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(  n +12 3)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(  12 n )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(+12n-0+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(+12N -- 1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(+12 N )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-of-type(+ n + 7)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(1n+0)",
+      "serialization": ":nth-last-of-type(n)"
+    },
+    {
+      "selector": ":nth-last-of-type(n+0)",
+      "serialization": ":nth-last-of-type(n)"
+    },
+    {
+      "selector": ":nth-last-of-type(n)",
+      "serialization": ":nth-last-of-type(n)"
+    },
+    {
+      "selector": ":nth-last-of-type(-n+0)",
+      "serialization": ":nth-last-of-type(-n)"
+    },
+    {
+      "selector": ":nth-last-of-type(-n)",
+      "serialization": ":nth-last-of-type(-n)"
+    },
+    {
+      "selector": ":nth-last-of-type(N)",
+      "serialization": ":nth-last-of-type(n)"
+    },
+    {
+      "selector": ":nth-last-of-type(+n+3)",
+      "serialization": ":nth-last-of-type(n+3)"
+    },
+    {
+      "selector": ":nth-last-of-type( +n + 7 )",
+      "serialization": ":nth-last-of-type(n+7)"
+    },
+    {
+      "selector": ":nth-last-of-type(  N- 123)",
+      "serialization": ":nth-last-of-type(n-123)"
+    },
+    {
+      "selector": ":nth-last-of-type(n- 10)",
+      "serialization": ":nth-last-of-type(n-10)"
+    },
+    {
+      "selector": ":nth-last-of-type(-n\n- 1)",
+      "serialization": ":nth-last-of-type(-n-1)"
+    },
+    {
+      "selector": ":nth-last-of-type( 23n\n\n+\n\n123 )",
+      "serialization": ":nth-last-of-type(23n+123)"
+    },
+    {
+      "selector": ":nth-last-of-type(n- 1 2)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(n-b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(n-1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(-n -b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(-1n- b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(-n-13b1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(-n-+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(-n+n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(+ 1n)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(  n +12 3)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(  12 n )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(+12n-0+1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(+12N -- 1)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(+12 N )",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-last-of-type(+ n + 7)",
+      "invalid": true
+    }
+  ]
+}

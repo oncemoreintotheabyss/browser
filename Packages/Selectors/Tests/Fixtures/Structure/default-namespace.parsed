@@ -1,0 +1,101 @@
+▿ Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("a")], implicitNamespace: Optional("http://www.w3.org/1999/xhtml")), Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.matchesAny(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("b")], implicitNamespace: Optional("http://www.w3.org/1999/xhtml")), Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("c")], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.descendant], pseudoElement: nil), Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: Optional("http://www.w3.org/1999/xhtml")), localName: Optional(Selectors.SelectorName(name: "d", asciiLowercaseName: "d")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [], pseudoElement: nil)]))), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.nthChild(CSSParser.CSSAnPlusB(step: 0, offset: 1), matching: Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("e")], implicitNamespace: Optional("http://www.w3.org/1999/xhtml"))], combinators: [], pseudoElement: nil)]))))], implicitNamespace: Optional("http://www.w3.org/1999/xhtml")), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.any, localName: Optional(Selectors.SelectorName(name: "f", asciiLowercaseName: "f")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.none, localName: Optional(Selectors.SelectorName(name: "g", asciiLowercaseName: "g")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.descendant, Selectors.SelectorCombinator.descendant, Selectors.SelectorCombinator.descendant], pseudoElement: nil)]))
+  ▿ some: Selectors.SelectorList
+    ▿ selectors: 1 element
+      ▿ Selectors.ComplexSelector
+        ▿ compounds: 4 elements
+          ▿ Selectors.CompoundSelector
+            - typeSelector: nil
+            ▿ subclassSelectors: 1 element
+              ▿ Selectors.SubclassSelector.class
+                - class: "a"
+            ▿ implicitNamespace: Optional("http://www.w3.org/1999/xhtml")
+              - some: "http://www.w3.org/1999/xhtml"
+          ▿ Selectors.CompoundSelector
+            - typeSelector: nil
+            ▿ subclassSelectors: 2 elements
+              ▿ Selectors.SubclassSelector.pseudoClass
+                ▿ pseudoClass: Selectors.PseudoClass.matchesAny
+                  ▿ matchesAny: Selectors.SelectorList
+                    ▿ selectors: 2 elements
+                      ▿ Selectors.ComplexSelector
+                        ▿ compounds: 2 elements
+                          ▿ Selectors.CompoundSelector
+                            - typeSelector: nil
+                            ▿ subclassSelectors: 1 element
+                              ▿ Selectors.SubclassSelector.class
+                                - class: "b"
+                            ▿ implicitNamespace: Optional("http://www.w3.org/1999/xhtml")
+                              - some: "http://www.w3.org/1999/xhtml"
+                          ▿ Selectors.CompoundSelector
+                            - typeSelector: nil
+                            ▿ subclassSelectors: 1 element
+                              ▿ Selectors.SubclassSelector.class
+                                - class: "c"
+                            - implicitNamespace: nil
+                        ▿ combinators: 1 element
+                          - Selectors.SelectorCombinator.descendant
+                        - pseudoElement: nil
+                      ▿ Selectors.ComplexSelector
+                        ▿ compounds: 1 element
+                          ▿ Selectors.CompoundSelector
+                            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: Optional("http://www.w3.org/1999/xhtml")), localName: Optional(Selectors.SelectorName(name: "d", asciiLowercaseName: "d"))))
+                              ▿ some: Selectors.TypeSelector
+                                ▿ namespace: Selectors.SelectorNamespace.unprefixed
+                                  ▿ unprefixed: (1 element)
+                                    ▿ defaultNamespace: Optional("http://www.w3.org/1999/xhtml")
+                                      - some: "http://www.w3.org/1999/xhtml"
+                                ▿ localName: Optional(Selectors.SelectorName(name: "d", asciiLowercaseName: "d"))
+                                  ▿ some: Selectors.SelectorName
+                                    - name: "d"
+                                    - asciiLowercaseName: "d"
+                            - subclassSelectors: 0 elements
+                            - implicitNamespace: nil
+                        - combinators: 0 elements
+                        - pseudoElement: nil
+              ▿ Selectors.SubclassSelector.pseudoClass
+                ▿ pseudoClass: Selectors.PseudoClass.nthChild
+                  ▿ nthChild: (2 elements)
+                    ▿ .0: CSSParser.CSSAnPlusB
+                      - step: 0
+                      - offset: 1
+                    ▿ matching: Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("e")], implicitNamespace: Optional("http://www.w3.org/1999/xhtml"))], combinators: [], pseudoElement: nil)]))
+                      ▿ some: Selectors.SelectorList
+                        ▿ selectors: 1 element
+                          ▿ Selectors.ComplexSelector
+                            ▿ compounds: 1 element
+                              ▿ Selectors.CompoundSelector
+                                - typeSelector: nil
+                                ▿ subclassSelectors: 1 element
+                                  ▿ Selectors.SubclassSelector.class
+                                    - class: "e"
+                                ▿ implicitNamespace: Optional("http://www.w3.org/1999/xhtml")
+                                  - some: "http://www.w3.org/1999/xhtml"
+                            - combinators: 0 elements
+                            - pseudoElement: nil
+            ▿ implicitNamespace: Optional("http://www.w3.org/1999/xhtml")
+              - some: "http://www.w3.org/1999/xhtml"
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.any, localName: Optional(Selectors.SelectorName(name: "f", asciiLowercaseName: "f"))))
+              ▿ some: Selectors.TypeSelector
+                - namespace: Selectors.SelectorNamespace.any
+                ▿ localName: Optional(Selectors.SelectorName(name: "f", asciiLowercaseName: "f"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "f"
+                    - asciiLowercaseName: "f"
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.none, localName: Optional(Selectors.SelectorName(name: "g", asciiLowercaseName: "g"))))
+              ▿ some: Selectors.TypeSelector
+                - namespace: Selectors.SelectorNamespace.none
+                ▿ localName: Optional(Selectors.SelectorName(name: "g", asciiLowercaseName: "g"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "g"
+                    - asciiLowercaseName: "g"
+            - subclassSelectors: 0 elements
+            - implicitNamespace: nil
+        ▿ combinators: 3 elements
+          - Selectors.SelectorCombinator.descendant
+          - Selectors.SelectorCombinator.descendant
+          - Selectors.SelectorCombinator.descendant
+        - pseudoElement: nil

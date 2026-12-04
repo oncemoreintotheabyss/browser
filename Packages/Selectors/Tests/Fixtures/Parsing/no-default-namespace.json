@@ -1,0 +1,36 @@
+{
+  "source": "Selectors Level 4, section 5.3, with only the prefix `svg` declared",
+  "namespacePrefixes": {
+    "svg": "http://www.w3.org/2000/svg"
+  },
+  "cases": [
+    {
+      "selector": "*|a",
+      "serialization": "a"
+    },
+    {
+      "selector": "*|*",
+      "serialization": "*"
+    },
+    {
+      "selector": "*|*.b",
+      "serialization": ".b"
+    },
+    {
+      "selector": "|a"
+    },
+    {
+      "selector": "|*"
+    },
+    {
+      "selector": "svg|a"
+    },
+    {
+      "selector": "[*|href]"
+    },
+    {
+      "selector": ":not(*|*)",
+      "serialization": ":not(*)"
+    }
+  ]
+}

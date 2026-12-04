@@ -1,0 +1,172 @@
+{
+  "source": "css/selectors/parsing/parse-is-where.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":is(div )",
+      "serialization": ":is(div)"
+    },
+    {
+      "selector": ":where(div )",
+      "serialization": ":where(div)"
+    },
+    {
+      "selector": ":is(div + bar, div ~ .baz)"
+    },
+    {
+      "selector": ":where(div + bar, div ~ .baz)"
+    },
+    {
+      "selector": ":is(:is(div))"
+    },
+    {
+      "selector": ":where(:is(div))"
+    },
+    {
+      "selector": ":is(:where(div))"
+    },
+    {
+      "selector": ":where(:where(div))"
+    },
+    {
+      "selector": ":host(:is(div))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:where(div))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:is(div ))",
+      "serialization": ":host(:is(div))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:where(div ))",
+      "serialization": ":host(:where(div))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:is(div .foo))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:where(div .foo))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":is(:hover, :active)"
+    },
+    {
+      "selector": ":where(:hover, :active)"
+    },
+    {
+      "selector": ":is(div):hover"
+    },
+    {
+      "selector": ":where(div):hover"
+    },
+    {
+      "selector": ":is(div)::before"
+    },
+    {
+      "selector": ":where(div)::before"
+    },
+    {
+      "selector": ":is(::before)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(::before)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":is(div) + bar"
+    },
+    {
+      "selector": ":where(div) + bar"
+    },
+    {
+      "selector": "::part(foo):is(:hover)",
+      "deviation": "`::part()` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": "::part(foo):where(:hover)",
+      "deviation": "`::part()` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": "::part(foo):is([attr='value'])",
+      "deviation": "`::part()` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": "::part(foo):where([attr='value'])",
+      "deviation": "`::part()` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":not(:is(div))"
+    },
+    {
+      "selector": ":not(:where(div))"
+    },
+    {
+      "selector": ":not(:is(div .foo))"
+    },
+    {
+      "selector": ":not(:where(div .foo))"
+    },
+    {
+      "selector": ":is(,,,)",
+      "serialization": ":is(, , , )",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(,,,)",
+      "serialization": ":where(, , , )",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":host(:is(,,,))",
+      "serialization": ":host(:is(, , , ))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:where(,,,))",
+      "serialization": ":host(:where(, , , ))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:is(.a, .b+.c, .d))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:where(.a, .b+.c, .d))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":is(::before:HOVER, .a)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(::before:HOVER, .a)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":has(:is(:has(.a+.b)))",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":has(:where(:has(.a+.b)))",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":is(::before:HOVER  )",
+      "serialization": ":is(::before:HOVER)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(::before:HOVER  )",
+      "serialization": ":where(::before:HOVER)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    }
+  ]
+}

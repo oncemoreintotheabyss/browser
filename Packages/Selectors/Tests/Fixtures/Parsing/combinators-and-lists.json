@@ -1,0 +1,171 @@
+{
+  "source": "Selectors Level 4, sections 3.9, 4.1, 14, and 16",
+  "cases": [
+    {
+      "selector": "a,b",
+      "serialization": "a, b"
+    },
+    {
+      "selector": "a , b",
+      "serialization": "a, b"
+    },
+    {
+      "selector": " a ",
+      "serialization": "a"
+    },
+    {
+      "selector": "a\n,\tb",
+      "serialization": "a, b"
+    },
+    {
+      "selector": "a,",
+      "invalid": true
+    },
+    {
+      "selector": ",a",
+      "invalid": true
+    },
+    {
+      "selector": "a,,b",
+      "invalid": true
+    },
+    {
+      "selector": "",
+      "invalid": true
+    },
+    {
+      "selector": " ",
+      "invalid": true
+    },
+    {
+      "selector": ",",
+      "invalid": true
+    },
+    {
+      "selector": "a>b",
+      "serialization": "a > b"
+    },
+    {
+      "selector": "a+b",
+      "serialization": "a + b"
+    },
+    {
+      "selector": "a~b",
+      "serialization": "a ~ b"
+    },
+    {
+      "selector": "a   b",
+      "serialization": "a b"
+    },
+    {
+      "selector": "a\n>\tb",
+      "serialization": "a > b"
+    },
+    {
+      "selector": "a/**/b",
+      "invalid": true
+    },
+    {
+      "selector": "a /**/ b",
+      "serialization": "a b"
+    },
+    {
+      "selector": "a/**/>/**/b",
+      "serialization": "a > b"
+    },
+    {
+      "selector": "a >",
+      "invalid": true
+    },
+    {
+      "selector": "> a",
+      "invalid": true
+    },
+    {
+      "selector": "+ a",
+      "invalid": true
+    },
+    {
+      "selector": "~ a",
+      "invalid": true
+    },
+    {
+      "selector": "a > > b",
+      "invalid": true
+    },
+    {
+      "selector": "a + ~ b",
+      "invalid": true
+    },
+    {
+      "selector": "a || b",
+      "invalid": true
+    },
+    {
+      "selector": "a >> b",
+      "invalid": true
+    },
+    {
+      "selector": "a >>> b",
+      "invalid": true
+    },
+    {
+      "selector": "a /deep/ b",
+      "invalid": true
+    },
+    {
+      "selector": "a.b c#d > e[f] + g:hover ~ h"
+    },
+    {
+      "selector": "a b, c > d"
+    },
+    {
+      "selector": "a!",
+      "invalid": true
+    },
+    {
+      "selector": "a{}",
+      "invalid": true
+    },
+    {
+      "selector": "a()",
+      "invalid": true
+    },
+    {
+      "selector": "(a)",
+      "invalid": true
+    },
+    {
+      "selector": "a;",
+      "invalid": true
+    },
+    {
+      "selector": "a, b;",
+      "invalid": true
+    },
+    {
+      "selector": "@a",
+      "invalid": true
+    },
+    {
+      "selector": "a%",
+      "invalid": true
+    },
+    {
+      "selector": "1a",
+      "invalid": true
+    },
+    {
+      "selector": "a 1",
+      "invalid": true
+    },
+    {
+      "selector": "\"a\"",
+      "invalid": true
+    },
+    {
+      "selector": "a b, 1",
+      "invalid": true
+    }
+  ]
+}

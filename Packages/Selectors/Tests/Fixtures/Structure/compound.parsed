@@ -1,0 +1,62 @@
+▿ Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.prefixed(prefix: "svg", namespace: "http://www.w3.org/2000/svg"), localName: Optional(Selectors.SelectorName(name: "A", asciiLowercaseName: "a")))), subclassSelectors: [Selectors.SubclassSelector.id("b"), Selectors.SubclassSelector.class("c"), Selectors.SubclassSelector.attribute(Selectors.AttributeSelector(namespace: Selectors.SelectorNamespace.none, name: Selectors.SelectorName(name: "D", asciiLowercaseName: "d"), comparison: Optional(Selectors.AttributeSelector.Comparison(matcher: Selectors.AttributeSelector.Matcher.dashMatch, value: "e", caseSensitivity: Selectors.AttributeSelector.CaseSensitivity.insensitive)))), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.state(Selectors.ElementState.hover)), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.nthChild(CSSParser.CSSAnPlusB(step: 2, offset: 1), matching: Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("f")], implicitNamespace: nil)], combinators: [], pseudoElement: nil)]))))], implicitNamespace: nil)], combinators: [], pseudoElement: Optional(Selectors.PseudoElementSelector(pseudoElement: Selectors.PseudoElement.before, pseudoClasses: [Selectors.PseudoClass.state(Selectors.ElementState.focus)])))]))
+  ▿ some: Selectors.SelectorList
+    ▿ selectors: 1 element
+      ▿ Selectors.ComplexSelector
+        ▿ compounds: 1 element
+          ▿ Selectors.CompoundSelector
+            ▿ typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.prefixed(prefix: "svg", namespace: "http://www.w3.org/2000/svg"), localName: Optional(Selectors.SelectorName(name: "A", asciiLowercaseName: "a"))))
+              ▿ some: Selectors.TypeSelector
+                ▿ namespace: Selectors.SelectorNamespace.prefixed
+                  ▿ prefixed: (2 elements)
+                    - prefix: "svg"
+                    - namespace: "http://www.w3.org/2000/svg"
+                ▿ localName: Optional(Selectors.SelectorName(name: "A", asciiLowercaseName: "a"))
+                  ▿ some: Selectors.SelectorName
+                    - name: "A"
+                    - asciiLowercaseName: "a"
+            ▿ subclassSelectors: 5 elements
+              ▿ Selectors.SubclassSelector.id
+                - id: "b"
+              ▿ Selectors.SubclassSelector.class
+                - class: "c"
+              ▿ Selectors.SubclassSelector.attribute
+                ▿ attribute: Selectors.AttributeSelector
+                  - namespace: Selectors.SelectorNamespace.none
+                  ▿ name: Selectors.SelectorName
+                    - name: "D"
+                    - asciiLowercaseName: "d"
+                  ▿ comparison: Optional(Selectors.AttributeSelector.Comparison(matcher: Selectors.AttributeSelector.Matcher.dashMatch, value: "e", caseSensitivity: Selectors.AttributeSelector.CaseSensitivity.insensitive))
+                    ▿ some: Selectors.AttributeSelector.Comparison
+                      - matcher: Selectors.AttributeSelector.Matcher.dashMatch
+                      - value: "e"
+                      - caseSensitivity: Selectors.AttributeSelector.CaseSensitivity.insensitive
+              ▿ Selectors.SubclassSelector.pseudoClass
+                ▿ pseudoClass: Selectors.PseudoClass.state
+                  - state: Selectors.ElementState.hover
+              ▿ Selectors.SubclassSelector.pseudoClass
+                ▿ pseudoClass: Selectors.PseudoClass.nthChild
+                  ▿ nthChild: (2 elements)
+                    ▿ .0: CSSParser.CSSAnPlusB
+                      - step: 2
+                      - offset: 1
+                    ▿ matching: Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.class("f")], implicitNamespace: nil)], combinators: [], pseudoElement: nil)]))
+                      ▿ some: Selectors.SelectorList
+                        ▿ selectors: 1 element
+                          ▿ Selectors.ComplexSelector
+                            ▿ compounds: 1 element
+                              ▿ Selectors.CompoundSelector
+                                - typeSelector: nil
+                                ▿ subclassSelectors: 1 element
+                                  ▿ Selectors.SubclassSelector.class
+                                    - class: "f"
+                                - implicitNamespace: nil
+                            - combinators: 0 elements
+                            - pseudoElement: nil
+            - implicitNamespace: nil
+        - combinators: 0 elements
+        ▿ pseudoElement: Optional(Selectors.PseudoElementSelector(pseudoElement: Selectors.PseudoElement.before, pseudoClasses: [Selectors.PseudoClass.state(Selectors.ElementState.focus)]))
+          ▿ some: Selectors.PseudoElementSelector
+            - pseudoElement: Selectors.PseudoElement.before
+            ▿ pseudoClasses: 1 element
+              ▿ Selectors.PseudoClass.state
+                - state: Selectors.ElementState.focus

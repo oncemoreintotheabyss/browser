@@ -7,23 +7,44 @@ RSpec.describe Conformance::Summary do
   let(:summary) { described_class.load([File.join(fixtures, 'results')]) }
 
   describe '.load' do
-    it 'reads every results file under the folders, sorted by package and name' do
-      names = summary.rows.map { [it.package, it.name] }
+    it 'reads every results file under the folders, sorted by package, name, and path' do
+      paths = summary.results.map { [it.package, it.path] }
 
-      expect(names).to eq(
+      expect(paths).to eq(
         [
-          ['HTMLParser', 'html5lib-tests tokenizer'],
-          ['HTMLParser', 'wpt tree construction'],
-          ['WebURL', 'wpt urltestdata']
+          %w[HTMLParser tokenizer/test1.test],
+          %w[HTMLParser tokenizer/test2.test],
+          %w[HTMLParser html/syntax/parsing/resources],
+          %w[WebURL url/resources/urltestdata.json]
         ]
       )
     end
 
-    it 'rejects two results with the same package and name' do
+    it 'rejects two results for the same package, name, and path' do
       folders = [File.join(fixtures, 'results'), File.join(fixtures, 'results/HTMLParser')]
 
       expect { described_class.load(folders) }
-        .to raise_error(Conformance::InvalidResult, /html5lib-tests tokenizer.*twice/)
+        .to raise_error(Conformance::InvalidResult, %r{html5lib-tests tokenizer.*tokenizer/test1.test.*twice})
+    end
+  end
+
+  describe '#rows' do
+    it 'adds up the results of a package that share a name into one row' do
+      rows = summary.rows.map { [it.package, it.name, it.path, it.passing, it.total, it.expected_failures] }
+
+      expect(rows).to eq(
+        [
+          ['HTMLParser', 'html5lib-tests tokenizer', 'tokenizer', 7026, 7046, 20],
+          ['HTMLParser', 'wpt tree construction', 'html/syntax/parsing/resources', 3890, 3904, 14],
+          ['WebURL', 'wpt urltestdata', 'url/resources/urltestdata.json', 897, 900, 3]
+        ]
+      )
+    end
+
+    it "keeps the area, suite, and revision of the row's results" do
+      expect(summary.rows.first).to have_attributes(
+        area: 'HTML', revision: 'c5495c539ca8a79c3c5107f5f14010bcff9a35d5', suite: 'html5lib-tests'
+      )
     end
   end
 

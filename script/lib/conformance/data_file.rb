@@ -21,7 +21,7 @@ module Conformance
     end
 
     def generate(history:, summary:)
-      data = { 'history' => history.to_data, 'results' => summary.rows.map(&:to_data) }
+      data = { 'history' => history.to_data, 'results' => summary.results.map(&:to_data) }
       "#{JSON.pretty_generate(data)}\n"
     end
   end

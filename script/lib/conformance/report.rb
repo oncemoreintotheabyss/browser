@@ -39,7 +39,7 @@ module Conformance
 
     def results
       rows = @summary.rows.map do |result|
-        upstream = "`#{result.suite}/#{result.path}`"
+        upstream = "`#{[result.suite, result.path].reject(&:empty?).join('/')}`"
         revision = "`#{result.revision[0, 7]}`"
         [result.package, result.name, upstream, revision, *numbers(result)]
       end

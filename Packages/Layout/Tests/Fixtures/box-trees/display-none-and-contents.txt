@@ -1,0 +1,12 @@
+block node=0
+  block anonymous
+    text node=4 "before "
+    text node=6 "promoted text"
+  block node=7
+  block anonymous
+    atomic-inline node=8
+      text node=9 "in an inline-block"
+  block node=10
+  block anonymous
+    inline node=11
+      text node=12 "  "

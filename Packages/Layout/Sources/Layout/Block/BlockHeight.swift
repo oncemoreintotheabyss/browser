@@ -1,0 +1,85 @@
+import StyleOutput
+
+/// What a block-level box's `height`, `min-height`, and `max-height` come to,
+/// as content-box heights.
+///
+/// [CSS 2, section 10.5](https://drafts.csswg.org/css2/#the-height-property),
+/// [section 10.6.3](https://drafts.csswg.org/css2/#normal-block), and
+/// [section 10.7](https://drafts.csswg.org/css2/#min-max-heights).
+struct BlockHeight: Hashable, Sendable {
+  /// The height `height` asks for, or nil when it is `auto` or behaves as
+  /// `auto`.
+  ///
+  /// Section 10.5, on a percentage: "If the height of the containing block
+  /// is not specified explicitly (i.e., it depends on content height), and
+  /// this element is not absolutely positioned, the used height is
+  /// calculated as if 'auto' was specified." Margin collapsing treats such a
+  /// height as `auto` too, as CSS 2.1 said in so many words ("the value
+  /// computes to 'auto'") and as browsers do. The sizing keywords
+  /// (`min-content` and the others) also behave
+  /// as `auto` on the block axis
+  /// ([CSS Box Sizing 3, section 3.1](https://drafts.csswg.org/css-sizing-3/#preferred-size-properties)).
+  var specified: Double?
+
+  /// The height `min-height` asks for; 0 for `auto`.
+  var minimum: Double
+
+  /// The height `max-height` asks for, or nil for no limit.
+  var maximum: Double?
+
+  /// Whether the computed value of `height` is zero, for the margin
+  /// collapsing rule that asks for "zero or 'auto' computed 'height'".
+  var isComputedZero: Bool
+
+  /// Whether the computed value of `min-height` is zero. `auto` counts: it
+  /// is 0 for a block in normal flow.
+  var isMinimumComputedZero: Bool
+
+  init(style: ComputedStyle, edges: BoxEdges, containingBlock: ContainingBlock) {
+    let extra = style.boxSizing == .borderBox ? edges.vertical : 0
+    func contentHeight(_ value: LengthPercentage?) -> Double? {
+      guard let value else { return nil }
+      // Section 10.7: a percentage against a height that depends on content
+      // "is treated as '0' (for 'min-height') or 'none' (for 'max-height')",
+      // which is what nil comes to at both uses below.
+      if value.hasPercentage, containingBlock.height == nil { return nil }
+      return max(0, value.resolved(against: containingBlock.height ?? 0) - extra)
+    }
+    specified = contentHeight(style.height.lengthPercentage)
+    minimum = contentHeight(style.minHeight.lengthPercentage) ?? 0
+    maximum = contentHeight(style.maxHeight.lengthPercentage)
+    isComputedZero = style.height.lengthPercentage.map(Self.isZero) ?? false
+    isMinimumComputedZero = style.minHeight.lengthPercentage.map(Self.isZero) ?? true
+  }
+
+  /// Whether a computed value is zero whatever it is resolved against.
+  private static func isZero(_ value: LengthPercentage) -> Bool {
+    value.resolved(against: 0) == 0 && value.resolved(against: 100) == 0
+  }
+
+  /// The used content height, given the height the contents come to.
+  ///
+  /// Section 10.7: "The tentative used height is calculated (without
+  /// 'min-height' and 'max-height') [...]. If this tentative height is
+  /// greater than 'max-height', the rules above are applied again, but this
+  /// time using the value of 'max-height' as the computed value for
+  /// 'height'. If the resulting height is smaller than 'min-height', the
+  /// rules above are applied again, but this time using the value of
+  /// 'min-height' as the computed value for 'height'."
+  func used(contentHeight: Double) -> Double {
+    var height = specified ?? contentHeight
+    if let maximum, height > maximum {
+      height = maximum
+    }
+    if height < minimum {
+      height = minimum
+    }
+    return height
+  }
+
+  /// The height the box's children resolve their percentage heights
+  /// against: known when `height` is not `auto`, and nil otherwise.
+  var forChildren: Double? {
+    specified == nil ? nil : used(contentHeight: 0)
+  }
+}

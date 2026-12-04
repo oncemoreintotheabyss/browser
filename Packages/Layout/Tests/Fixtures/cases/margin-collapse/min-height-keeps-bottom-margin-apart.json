@@ -1,0 +1,20 @@
+{
+  "description": "The third exception of section 8.3.1. A parent with min-height 30 and auto height has one empty child. The child's margins (20 and 40) collapse with the parent's top margin (10), putting the parent 40 below the box before it. Because the parent's top margin collapsed with its last child's bottom margin, that margin does not also collapse with the parent's bottom margin: the box after starts 10 below the parent, not 40.",
+  "source": "CSS 2, section 8.3.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        { "node": 2, "style": { "display": "block", "height": 10 } },
+        {
+          "node": 3,
+          "style": { "display": "block", "margin-bottom": 10, "margin-top": 10, "min-height": 30 },
+          "children": [{ "node": 4, "style": { "display": "block", "margin-bottom": 40, "margin-top": 20 } }]
+        },
+        { "node": 5, "style": { "display": "block", "height": 10 } }
+      ]
+    }
+  }
+}

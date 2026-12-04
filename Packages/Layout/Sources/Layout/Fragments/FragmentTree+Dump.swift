@@ -1,0 +1,71 @@
+import DisplayList
+
+extension FragmentTree {
+  /// The tree as text, one fragment per line, children indented under their
+  /// parent. The same tree always gives the same text, so tests compare it.
+  ///
+  ///     viewport 800x600
+  ///     block node=0 (0,0) 800x116
+  ///       block node=1 (8,8) 784x100 margin=[8 8 8 8] padding=[10 10 10 10]
+  ///
+  /// Positions here are absolute: relative to the top-left corner of the
+  /// viewport, like `getBoundingClientRect()` in a browser, and unlike the
+  /// rectangles in the tree, which are relative to the parent fragment.
+  /// Numbers are rounded to a thousandth of a pixel. Edge sizes are top,
+  /// right, bottom, left, and are left out when all four are zero.
+  public func dump() -> String {
+    var lines = ["viewport \(Dump.number(viewport.width))x\(Dump.number(viewport.height))"]
+    if let root {
+      Dump.append(.box(root), offset: .zero, depth: 0, to: &lines)
+    }
+    return lines.joined(separator: "\n") + "\n"
+  }
+}
+
+/// How ``FragmentTree/dump()`` writes its lines.
+enum Dump {
+  /// Appends the line for `fragment` and the lines of everything inside it.
+  static func append(_ fragment: Fragment, offset: Point, depth: Int, to lines: inout [String]) {
+    let rectangle = fragment.rectangle
+    let origin = Point(x: offset.x + rectangle.origin.x, y: offset.y + rectangle.origin.y)
+    let indentation = String(repeating: "  ", count: depth)
+    var line = "\(indentation)\(label(of: fragment))"
+    line += " (\(number(origin.x)),\(number(origin.y)))"
+    line += " \(number(rectangle.size.width))x\(number(rectangle.size.height))"
+    line += details(of: fragment)
+    lines.append(line)
+    for child in fragment.children {
+      append(child, offset: origin, depth: depth + 1, to: &lines)
+    }
+  }
+
+  /// The fragment's kind and where it came from.
+  static func label(of fragment: Fragment) -> String {
+    switch fragment {
+    case .box(let box):
+      box.kind.rawValue + (box.node.map { " node=\($0.index)" } ?? " anonymous")
+    }
+  }
+
+  /// What follows the rectangle on a fragment's line.
+  static func details(of fragment: Fragment) -> String {
+    switch fragment {
+    case .box(let box):
+      edges("margin", box.margin) + edges("border", box.border) + edges("padding", box.padding)
+    }
+  }
+
+  /// One set of edge sizes, or nothing when they are all zero.
+  static func edges(_ name: String, _ sizes: EdgeSizes) -> String {
+    guard sizes != .zero else { return "" }
+    let values = [sizes.top, sizes.right, sizes.bottom, sizes.left].map(number)
+    return " \(name)=[\(values.joined(separator: " "))]"
+  }
+
+  /// A number rounded to a thousandth, without a trailing `.0`.
+  static func number(_ value: Double) -> String {
+    let rounded = (value * 1000).rounded() / 1000
+    let text = String(rounded == 0 ? 0 : rounded)
+    return text.hasSuffix(".0") ? String(text.dropLast(2)) : text
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "description": "A box with height: auto (and a min-height and max-height that do not change it) has no bottom padding or border, so its bottom margin (40) collapses with its last child's (40): the next box starts 40 below, not 80.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/margin-padding-clear/margin-collapse-025.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "height": 80, "width": 100 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "margin-bottom": 40, "max-height": 40, "min-height": 10, "width": 100 },
+              "children": [
+                { "node": 4, "style": { "display": "block", "height": 20, "margin-bottom": 40, "width": 100 } }
+              ]
+            },
+            { "node": 5, "style": { "display": "block", "height": 20, "width": 100 } }
+          ]
+        }
+      ]
+    }
+  }
+}

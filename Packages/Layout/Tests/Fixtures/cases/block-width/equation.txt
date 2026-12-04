@@ -1,0 +1,9 @@
+viewport 800x600
+block node=0 (0,0) 800x70
+  block node=1 (10,0) 770x10 margin=[0 20 0 10] border=[0 3 0 0] padding=[0 0 0 5]
+  block node=2 (50,10) 300x10 margin=[0 450 0 50]
+  block node=3 (250,20) 300x10 margin=[0 250 0 250]
+  block node=4 (400,30) 300x10 margin=[0 100 0 400]
+  block node=5 (0,40) 900x10 margin=[0 -100 0 0]
+  block node=6 (-50,50) 900x10 margin=[0 -50 0 -50]
+  block node=7 (0,60) 700x10 margin=[0 100 0 0]

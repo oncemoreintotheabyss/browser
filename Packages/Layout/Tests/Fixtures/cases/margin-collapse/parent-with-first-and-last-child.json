@@ -1,0 +1,21 @@
+{
+  "description": "A parent with margins of 10 and one child with a top margin of 30 and a bottom margin of 25. The top margins collapse to 30, so parent and child both start at 30. The bottom margins collapse to 25, and that collapses with the next box's top margin of 5: the next box starts 25 below.",
+  "source": "CSS 2, section 8.3.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 10, "margin-top": 10 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 20, "margin-bottom": 25, "margin-top": 30 } }
+          ]
+        },
+        { "node": 4, "style": { "display": "block", "height": 10, "margin-top": 5 } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "description": "Inside a containing block 400 wide: a box whose width (50%), left padding (10%), and left margin (5%) are percentages of that width; a border-box box whose width of 300 includes 20 of padding and 5 of border on every side; and a border-box box whose padding and border are wider than its width, so its content box is 0 wide.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "width": 400 },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "height": 10,
+                "margin-left": { "percent": 5 },
+                "padding-left": { "percent": 10 },
+                "width": { "percent": 50 }
+              }
+            },
+            {
+              "node": 4,
+              "style": {
+                "border-bottom-style": "solid",
+                "border-bottom-width": 5,
+                "border-left-style": "solid",
+                "border-left-width": 5,
+                "border-right-style": "solid",
+                "border-right-width": 5,
+                "border-top-style": "solid",
+                "border-top-width": 5,
+                "box-sizing": "border-box",
+                "display": "block",
+                "padding-bottom": 20,
+                "padding-left": 20,
+                "padding-right": 20,
+                "padding-top": 20,
+                "width": 300
+              }
+            },
+            {
+              "node": 5,
+              "style": {
+                "box-sizing": "border-box",
+                "display": "block",
+                "height": 10,
+                "padding-left": 30,
+                "padding-right": 30,
+                "width": 40
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

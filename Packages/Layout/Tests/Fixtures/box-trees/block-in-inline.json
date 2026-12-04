@@ -1,0 +1,36 @@
+{
+  "description": "The second example of section 9.2.1.1: a P with display: inline that contains a SPAN with display: block. The P's inline box is broken around the SPAN into two pieces, each of which gets an anonymous block box in the BODY, and the SPAN's box becomes their sibling. The first piece has no end edge and the second no start edge.",
+  "source": "CSS 2, section 9.2.1.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "border-bottom-style": "solid",
+            "border-bottom-width": 1,
+            "border-left-style": "solid",
+            "border-left-width": 1,
+            "border-right-style": "solid",
+            "border-right-width": 1,
+            "border-top-style": "solid",
+            "border-top-width": 1,
+            "display": "inline"
+          },
+          "children": [
+            { "node": 3, "text": "This is anonymous text before the SPAN." },
+            {
+              "node": 4,
+              "style": { "display": "block" },
+              "children": [{ "node": 5, "text": "This is the content of SPAN." }]
+            },
+            { "node": 6, "text": "This is anonymous text after the SPAN." }
+          ]
+        }
+      ]
+    }
+  }
+}

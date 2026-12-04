@@ -1,0 +1,35 @@
+{
+  "description": "min-height and max-height. In order: a height of 100 limited to a max-height of 60 and then raised to a min-height of 80; an auto height of 20 from a child, raised to a min-height of 50; an auto height of 100 from a child, limited to a max-height of 30 (the child overflows); a border-box height of 100 that includes 10 of top padding and 5 of bottom border.",
+  "source": "CSS 2, section 10.7",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        { "node": 2, "style": { "display": "block", "height": 100, "max-height": 60, "min-height": 80 } },
+        {
+          "node": 3,
+          "style": { "display": "block", "min-height": 50 },
+          "children": [{ "node": 4, "style": { "display": "block", "height": 20 } }]
+        },
+        {
+          "node": 5,
+          "style": { "display": "block", "max-height": 30 },
+          "children": [{ "node": 6, "style": { "display": "block", "height": 100 } }]
+        },
+        {
+          "node": 7,
+          "style": {
+            "border-bottom-style": "solid",
+            "border-bottom-width": 5,
+            "box-sizing": "border-box",
+            "display": "block",
+            "height": 100,
+            "padding-top": 10
+          }
+        }
+      ]
+    }
+  }
+}

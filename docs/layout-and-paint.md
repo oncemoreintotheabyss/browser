@@ -8,6 +8,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 - **Block layout.** The CSS 2 visual formatting model: containing blocks, widths and margins including `auto`, percentages, `box-sizing`, min and max sizes, heights from content, and margin collapsing in all its cases.
 - **Inline layout.** White space processing for every `white-space-collapse` value, line breaking, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
 - **Floats and `clear`**, and relative positioning.
+- **Absolute and fixed positioning.** Boxes leave normal flow and are placed in their containing block (the nearest positioned ancestor's padding box, or the viewport) by CSS 2's width and height equations, from their static position when their insets are `auto`.
 - **Paint.** `Paint` walks the fragment tree in CSS 2's painting order (Appendix E): canvas background propagated from the root or body, backgrounds, borders in every line style, text, `visibility`, `opacity`, `overflow` clipping, floats, and stacking contexts with `z-index`.
 - **The display list.** `DisplayList` is plain-data drawing commands with its own geometry, so Paint and Raster never share objects.
 - **Raster.** `Raster` draws a display list with CoreGraphics and CoreText at any scale, skipping commands outside the visible area, and encodes PNGs. In the browser it draws 1024-pixel bands off the main actor and caches them, about 3 ms per band.
@@ -20,7 +21,7 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 
 ## What does not work yet
 
-- Absolute, fixed, and sticky positioning (absolutely positioned boxes are laid out in flow): in issue 192, paused.
+- Sticky positioning (laid out as static).
 - Layout breaks lines itself at spaces and lays text out left to right only. Typesetting can now lay out whole paragraphs with proper line breaking and bidirectional text; moving Layout onto it is part of issue 192.
 - Flexbox, grid, tables, replaced elements (images), list markers outside the box, justification, `text-indent`.
 - Link underlines, rounded corners, background images, shadows, transforms.

@@ -1,0 +1,1 @@
+- Absolutely and fixed positioned boxes are laid out out of flow, against their containing blocks (CSS 2, sections 10.3.7 and 10.6.4), as children of the containing block's fragment.

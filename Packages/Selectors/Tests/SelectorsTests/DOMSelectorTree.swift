@@ -134,10 +134,21 @@ struct DOMSelectorTree: SelectorTree {
     customStates[element]?.contains(name) ?? false
   }
 
-  /// The nearest `lang` attribute, looking up from the element. HTML's rule
-  /// also knows `xml:lang` and the document's pragma-set default language.
+  /// The language of the element by HTML's rule ("The lang and xml:lang
+  /// attributes"): looking up from the element, the first `xml:lang` in the
+  /// XML namespace, or `lang` in no namespace on an HTML or SVG element. An
+  /// empty value is a language that is not known. HTML's rule also falls
+  /// back on the document's pragma-set default language and on HTTP, which
+  /// this stand-in does not know.
   func language(of element: NodeID) -> String? {
-    nearestAttribute("lang", from: element)
+    var candidate: NodeID? = element
+    while let node = candidate {
+      if let value = declaredLanguage(of: node) {
+        return value
+      }
+      candidate = parent(of: node)
+    }
+    return nil
   }
 
   /// The nearest `dir` attribute that says `ltr` or `rtl`, and left to
@@ -147,6 +158,16 @@ struct DOMSelectorTree: SelectorTree {
     case "rtl": .rightToLeft
     default: .leftToRight
     }
+  }
+
+  /// The language the element's own attributes say, if they say one.
+  private func declaredLanguage(of element: NodeID) -> String? {
+    if let value = tree.attribute(localName: "lang", namespace: Namespace.xml, of: element) {
+      return value
+    }
+    let namespace = tree.namespaceURI(of: element)
+    guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
+    return tree.attribute(localName: "lang", namespace: nil, of: element)
   }
 
   private func nearestAttribute(_ name: String, from element: NodeID) -> String? {

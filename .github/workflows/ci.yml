@@ -66,6 +66,23 @@ jobs:
         run: |
           script/each-package bootstrap "$PACKAGE"
           script/cibuild "$PACKAGE"
+      # The conformance results the package's tests wrote, if it reports any
+      # (see "Conformance results" in AGENT.md). Kept even when tests fail.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: conformance-${{ matrix.package }}
+          path: Packages/${{ matrix.package }}/.build/conformance/
+          include-hidden-files: true
+          if-no-files-found: ignore
+      # The rendered and expected images of failed reference image tests.
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: reference-image-failures-${{ matrix.package }}
+          path: Packages/${{ matrix.package }}/.build/reference-image-failures/
+          include-hidden-files: true
+          if-no-files-found: ignore
 
   # Lint an app and build it for macOS and the iOS simulator, when the app or
   # a package its Xcode project references changed.
@@ -88,7 +105,7 @@ jobs:
         run: Apps/"$APP"/script/cibuild
 
   # What belongs to the repo rather than to one package: its Ruby (Brewfile,
-  # Gemfile, scripts) and every Markdown file.
+  # Gemfile, scripts and their specs) and every Markdown file.
   repo:
     name: Repo lint
     runs-on: ubuntu-latest
@@ -98,6 +115,7 @@ jobs:
         with:
           bundler-cache: true
       - run: script/lint-repo
+      - run: bundle exec rspec
 
   # The one check that branch rules require. Package job names vary per change;
   # this one is always present.

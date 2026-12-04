@@ -52,6 +52,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.packages != '[]'
     runs-on: xcode-27
+    # A crash inside swift test can hang instead of failing.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -72,6 +74,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.apps != '[]'
     runs-on: xcode-27
+    # A crash inside swift test can hang instead of failing.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

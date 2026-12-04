@@ -45,18 +45,20 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 
 - Swift only. SwiftUI only: no AppKit, no UIKit. Swift Testing only: no XCTest.
 - Swift 6 language mode, strict concurrency.
-- `script/lint` runs SwiftLint with `--strict` and its default limits: function body 50 lines, type body 250, file 400, cyclomatic complexity 10 (`case` statements are not counted), identifiers at least 3 characters. Design for them up front: one concept per file, small functions.
+- `script/lint` runs SwiftLint with `--strict` and its default limits: function body 50 lines, type body 250, file 400, cyclomatic complexity 10 (`case` statements are not counted), identifiers 3 to 70 characters, tuples of at most 2 members. Design for them up front: one concept per file, small functions.
+- Disable a lint rule inline only for a name that something outside this repo dictates (a two-letter keyword, a spec's own term), on the narrowest scope, and record it in your package's Decisions. Never to get an ordinary function past a limit.
 - Targets: macOS 27+ and iOS/iPadOS 27+, Apple Silicon.
 - Use Apple system frameworks for everything that is not the engine itself.
 - A package depends on other packages in this repo by relative path, and only when it truly needs to. Prefer a small protocol over a dependency.
 - No third-party dependencies without an issue discussing it first.
 - Simple is better than clever. Intention-revealing names, no abbreviations.
-- Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content. One sanctioned exception: a package that depends only on a protocol from another package may keep a small fake conformer in its own tests (as `BrowserUI` does with a fake engine).
-- Conformance suites (html5lib-tests, test262, web-platform-tests) are never committed. Your package's `script/bootstrap` pins one to a commit and fetches it with `../../script/fetch-suite`; it then appears at `Suites/<name>` in your package.
+- Where a test's input is a file or a document, it is a real fixture file in `Tests/Fixtures/`, not inline content or a mock. Expected-failure lists go in `Tests/ExpectedFailures/`. Both sit beside the test targets, not inside one, so SwiftPM does not warn about unhandled files; tests find them by a path relative to `#filePath`. One sanctioned exception to "no mocks": a package that depends only on a protocol from another package may keep a small fake conformer in its own tests (as `BrowserUI` does with a fake engine).
+- Conformance suites (html5lib-tests, test262, web-platform-tests) are never committed. Your package's `script/bootstrap` pins one to a commit and fetches it with `../../script/fetch-suite`; it then appears at `Suites/<name>` in your package. The cache is shared, so a suite folder may also hold folders another package asked for: enumerate only your own.
 - Keep the conformance ratchet inside your package: a list of expected failures per upstream test file, and a test that fails on an unexpected failure and on an unexpected pass. A pass count can then only go up, and the list shrinks as you go.
 - Record design decisions in a "Decisions" section of your package's `AGENT.md`: what you chose, what you rejected, and why. Decide and move on; do not block on a question.
 - Plain-text administrative files are Markdown with a `.md` extension.
-- Every file ends with a trailing newline.
+- Every file ends with a trailing newline, except a fixture whose point is how it ends.
+- A Ruby script in a package is linted by RuboCop and needs its execute bit. `mdl` rejects two headings with the same text in one Markdown file.
 
 ## Creating a package
 

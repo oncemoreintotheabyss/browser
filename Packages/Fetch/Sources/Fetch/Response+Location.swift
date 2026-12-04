@@ -1,0 +1,29 @@
+import WebURL
+
+extension Response {
+  /// What "location URL" can be: none (not a redirect, or no `Location`), failure (it does not
+  /// parse, or there is more than one), or a URL.
+  public enum LocationURL: Sendable, Hashable {
+    case none
+    case failure
+    case url(WebURL)
+  }
+
+  /// "Location URL": for a redirect status, `Location` parsed against the response's URL, with
+  /// the request's fragment when it has none of its own.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-response-location-url
+  public func locationURL(requestFragment: String?) -> LocationURL {
+    guard Status.isRedirect(status) else { return .none }
+    // "Extract header list values": `Location` allows one value, and its ABNF is a
+    // URI-reference, which the URL parser stands in for.
+    let values = headerList.filter { HTTPByte.caseInsensitiveEquals($0.name, "Location") }
+    guard let value = values.first?.value else { return .none }
+    guard values.count == 1 else { return .failure }
+    guard var location = WebURL(value, base: url) else { return .failure }
+    if location.fragment == nil, let requestFragment {
+      location.attributes.hash = "#" + requestFragment
+    }
+    return .url(location)
+  }
+}

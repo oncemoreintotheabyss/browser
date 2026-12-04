@@ -1,0 +1,36 @@
+import WebURL
+
+@testable import Fetch
+
+/// What a ported web-platform-tests page does when its script calls `fetch()`: requests from
+/// the page's origin with the page as referrer, mode "cors" unless the test says otherwise,
+/// through a `FixtureNetwork`.
+struct WPTPage {
+  /// `http://web-platform.test:8000`, wptserve's main origin.
+  static let origin = "http://web-platform.test:8000"
+
+  /// `http://www1.web-platform.test:8000`, its `REMOTE_ORIGIN`.
+  static let remoteOrigin = "http://www1.web-platform.test:8000"
+
+  let url: WebURL
+  let network = FixtureNetwork()
+
+  init(_ path: String) {
+    url = WebURL(Self.origin + path)!
+  }
+
+  /// A request as the `Request` constructor makes one from `input`, relative to the page.
+  func request(_ input: String, mode: RequestMode = .cors) -> Request? {
+    guard let target = WebURL(input, base: url) else { return nil }
+    var request = Request(url: target)
+    request.mode = mode
+    request.origin = .origin(url.origin)
+    request.referrer = .url(url)
+    request.isUnsafeRequest = true
+    return request
+  }
+
+  func fetch(_ request: Request) async -> Response {
+    await Fetcher(network: network).fetch(request)
+  }
+}

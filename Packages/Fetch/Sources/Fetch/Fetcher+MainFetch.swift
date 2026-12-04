@@ -1,0 +1,122 @@
+import MIMESniffing
+import WebURL
+
+extension Fetcher {
+  /// "Main fetch". Content Security Policy, mixed content, upgrading to HTTPS, HSTS, and
+  /// integrity metadata are not here yet (see the package's Seams). The filtering of step 14
+  /// is applied last, after the steps that change the internal response.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-main-fetch
+  func mainFetch(_ request: inout Request, isRecursive: Bool) async -> Response {
+    var response: Response?
+    if request.isLocalURLsOnly, !Self.isLocal(request.currentURL) {
+      response = .networkError("only local URLs may be fetched")
+    }
+    if BadPort.isBlocked(request.currentURL) {
+      response = .networkError("port \(request.currentURL.port ?? 0) is blocked")
+    }
+    if request.referrerPolicy == .none {
+      request.referrerPolicy = request.policyContainerReferrerPolicy
+    }
+    if request.referrer != .noReferrer {
+      request.referrer = Self.determineReferrer(request)
+    }
+    let fetched: Response
+    if let response {
+      fetched = response
+    } else {
+      fetched = await fetchForMode(&request)
+    }
+    if isRecursive { return fetched }
+    return Self.finish(fetched, for: request)
+  }
+
+  /// Step 12: the fetch the request's mode and URL call for.
+  private func fetchForMode(_ request: inout Request) async -> Response {
+    let url = request.currentURL
+    let isSameOriginBasic =
+      SameOrigin.check(request.origin, url) && request.responseTainting == .basic
+    let basicModes: Set<RequestMode> = [.navigate, .webSocket, .webTransport]
+    if isSameOriginBasic || url.scheme == "data" || basicModes.contains(request.mode) {
+      request.responseTainting = .basic
+      return await schemeFetch(&request)
+    }
+    switch request.mode {
+    case .sameOrigin:
+      return .networkError("a same-origin request to another origin")
+    case .noCORS:
+      guard request.redirectMode == .follow else {
+        return .networkError("a no-cors request must follow redirects")
+      }
+      request.responseTainting = .opaque
+      return await schemeFetch(&request)
+    default:
+      guard url.scheme == "http" || url.scheme == "https" else {
+        return .networkError("\(url.scheme): URLs cannot be fetched with CORS")
+      }
+      // Seam: CORS. A cross-origin request in "cors" mode needs the CORS check, and with
+      // unsafe methods or headers a CORS-preflight fetch; until those exist it fails closed.
+      request.responseTainting = .cors
+      return .networkError("CORS requests are not supported yet")
+    }
+  }
+
+  /// Steps 14 to 22, on a response from step 12.
+  static func finish(_ fetched: Response, for request: Request) -> Response {
+    guard !fetched.isNetworkError else {
+      var error = fetched
+      if error.urlList.isEmpty { error.urlList = request.urlList }
+      return error
+    }
+    var internalResponse = fetched.unfiltered
+    if internalResponse.urlList.isEmpty { internalResponse.urlList = request.urlList }
+    if let reason = blockedReason(internalResponse, for: request) {
+      return .networkError(reason)
+    }
+    let bodilessMethods: Set<Method> = ["HEAD", "CONNECT"]
+    if bodilessMethods.contains(request.method) || Status.isNullBody(internalResponse.status) {
+      internalResponse.body = nil
+    }
+    if fetched.internalResponse != nil {
+      // Already filtered: an opaque-redirect filtered response from HTTP fetch.
+      return Response(filtering: internalResponse, as: fetched.type)
+    }
+    switch request.responseTainting {
+    case .basic: return Response(filtering: internalResponse, as: .basic)
+    case .cors: return Response(filtering: internalResponse, as: .cors)
+    case .opaque: return Response(filtering: internalResponse, as: .opaque)
+    }
+  }
+
+  /// Step 20's checks that this package has: "should response to request be blocked due to
+  /// nosniff". Mixed content, CSP, and "due to its MIME type" (ORB's sibling) are seams.
+  ///
+  /// https://fetch.spec.whatwg.org/#should-response-to-request-be-blocked-due-to-nosniff?
+  static func blockedReason(_ response: Response, for request: Request) -> String? {
+    guard response.isNoSniff else { return nil }
+    let mimeType = response.mimeType
+    if request.destination.isScriptLike, mimeType.map(\.isJavaScript) != true {
+      return "nosniff: a script that is not a JavaScript MIME type"
+    }
+    if request.destination == .style, mimeType?.essence != "text/css" {
+      return "nosniff: a style sheet that is not text/css"
+    }
+    return nil
+  }
+
+  /// A URL whose scheme is "about", "blob", or "data".
+  ///
+  /// https://fetch.spec.whatwg.org/#is-local
+  static func isLocal(_ url: WebURL) -> Bool {
+    ["about", "blob", "data"].contains(url.scheme)
+  }
+
+  /// Step 9, "determine request's referrer". With no client, "client" is no referrer.
+  ///
+  /// https://w3c.github.io/webappsec-referrer-policy/#determine-requests-referrer
+  static func determineReferrer(_ request: Request) -> Referrer {
+    guard case .url(let source) = request.referrer else { return .noReferrer }
+    let referrer = request.referrerPolicy.referrer(source: source, currentURL: request.currentURL)
+    return referrer.map(Referrer.url) ?? .noReferrer
+  }
+}

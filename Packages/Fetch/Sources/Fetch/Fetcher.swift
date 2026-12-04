@@ -1,0 +1,63 @@
+import WebURL
+
+/// Runs the Fetch standard's "fetch" for a request and returns the response once its headers
+/// are in; an HTTP response's body may still be arriving as a stream.
+///
+/// There is no client (environment settings object) yet: a request's origin "client" becomes
+/// an opaque origin, its referrer "client" becomes no referrer, and its policy container's
+/// referrer policy is `Request.policyContainerReferrerPolicy`.
+///
+/// https://fetch.spec.whatwg.org/#fetching
+public struct Fetcher: Sendable {
+  /// The HTTP layer under "HTTP-network fetch".
+  public var network: any HTTPNetwork
+
+  /// The default `User-Agent` value, sent when a request has none.
+  ///
+  /// https://fetch.spec.whatwg.org/#default-user-agent-value
+  public var userAgent: String
+
+  /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
+  public static let defaultUserAgent =
+    "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Abyss/0.1"
+
+  public init(
+    network: any HTTPNetwork = NetworkFrameworkHTTP(),
+    userAgent: String = defaultUserAgent
+  ) {
+    self.network = network
+    self.userAgent = userAgent
+  }
+
+  /// "Fetch": steps 4 and 12 (populating the request from its client, and `Accept`), then main
+  /// fetch. Never throws: every failure is a network error.
+  public func fetch(_ request: Request) async -> Response {
+    var request = request
+    Self.populateFromClient(&request)
+    if !request.headerList.contains("Accept") {
+      request.headerList.append(name: "Accept", value: Self.acceptValue(for: request))
+    }
+    return await mainFetch(&request, isRecursive: false)
+  }
+
+  /// "Populate request from client", with no client: an opaque origin.
+  ///
+  /// https://fetch.spec.whatwg.org/#populate-request-from-client
+  static func populateFromClient(_ request: inout Request) {
+    if case .client = request.origin { request.origin = .origin(.opaque) }
+  }
+
+  /// Fetch step 12's `Accept` value for the request's initiator and destination.
+  static func acceptValue(for request: Request) -> String {
+    let document = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    if request.initiator == .prefetch { return document }
+    switch request.destination {
+    case .document, .frame, .iframe: return document
+    case .image: return "image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5"
+    case .json: return "application/json,*/*;q=0.5"
+    case .style: return "text/css,*/*;q=0.1"
+    case .text: return "text/plain,*/*;q=0.5"
+    default: return "*/*"
+    }
+  }
+}

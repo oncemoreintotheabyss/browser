@@ -1,0 +1,13 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# web-platform-tests at the commit DocumentParser, DocumentLoader, and
+# MIMESniffing pin, so the cache is shared. The data: URL data files are used as
+# they are; the scripted redirect and header tests are ported to Swift; and
+# referrer-policy/spec.src.json (a file at the root of a listed folder's parent,
+# which a cone-mode sparse checkout includes) holds the referrer policy
+# expectations.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 fetch/api/headers fetch/api/redirect fetch/data-urls referrer-policy/generic

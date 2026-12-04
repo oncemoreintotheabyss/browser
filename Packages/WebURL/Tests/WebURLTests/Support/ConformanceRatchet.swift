@@ -29,6 +29,15 @@ struct ConformanceRatchet {
     let failures = Set(results.filter { !$0.passed }.map(\.name))
     let passes = Set(results.filter(\.passed).map(\.name))
     print("\(upstreamFile): \(results.count { $0.passed }) of \(results.count) cases pass")
+    try ConformanceResult(
+      name: "wpt url",
+      area: .urlAndEncoding,
+      suite: "wpt",
+      path: "url/resources/\(upstreamFile)",
+      passing: results.count { $0.passed },
+      total: results.count,
+      expectedFailures: (try? loadExpectedFailures())?.count ?? 0
+    ).write()
 
     if ProcessInfo.processInfo.environment["WEBURL_RECORD_EXPECTED_FAILURES"] == "1" {
       try record(failures)

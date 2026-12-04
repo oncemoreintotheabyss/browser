@@ -22,11 +22,14 @@ import StyleOutput
 ///
 /// Segment breaks that collapse become spaces, which the transformation rules
 /// (section 4.1.3) leave to the browser; not removing them between East Asian
-/// characters is a known gap. Step 1 for `pre-line` needs nothing here: a
-/// preserved segment break ends the line, and phase II removes collapsible
-/// spaces at the end and start of every line.
+/// characters is a known gap. Step 1 matters for `pre-line`, whose segment
+/// breaks are preserved: spaces before one are removed from the text node
+/// they are in, and spaces after one are removed like a space after a
+/// space, across text nodes too.
 struct WhiteSpaceCollapsing {
-  /// Whether the last character kept was a collapsible space.
+  /// Whether the last character kept was a collapsible space, or a
+  /// preserved segment break among collapsible spaces: either way a
+  /// collapsible space next is removed.
   private(set) var followsCollapsibleSpace = false
 
   /// The text of one text node after phase I. Preserved segment breaks are
@@ -38,8 +41,12 @@ struct WhiteSpaceCollapsing {
     var result = String.UnicodeScalarView()
     for character in text.unicodeScalars {
       if character == WhiteSpace.lineFeed, preservesBreaks {
+        // Step 1: collapsible spaces on either side of a segment break go.
+        while collapses, result.last == WhiteSpace.space {
+          result.removeLast()
+        }
         result.append(WhiteSpace.lineFeed)
-        followsCollapsibleSpace = false
+        followsCollapsibleSpace = collapses
       } else if !WhiteSpace.isWhiteSpace(character) {
         result.append(character)
         followsCollapsibleSpace = false

@@ -1,0 +1,13 @@
+# Changelog
+
+Newest first: add new entries at the top of their section.
+
+## Unreleased
+
+- Ran the html5lib tree-construction tests through the real DOM, with an expected-failure ratchet.
+- Wrote trees in the html5lib tree-construction format.
+- Parsed fragments into an element, as setting `innerHTML` does.
+- Copied the selected option into `selectedcontent` while parsing.
+- Associated form controls with their form while parsing.
+- Parsed whole HTML documents into a `DOMTree`, with template contents in a side table.
+- Generated the DocumentParser package.

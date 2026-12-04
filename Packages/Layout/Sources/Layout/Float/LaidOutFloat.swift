@@ -49,23 +49,26 @@ struct LaidOutFloat: Sendable {
   /// floated, it may be shifted relative to this position").
   ///
   /// A float still waiting to be placed when its container is done (see
-  /// ``FloatQueue``) is put where it goes if nothing is in its way: at the
-  /// container's top, which the margins collapsing through the container
-  /// settle at the same place as the float.
+  /// ``FloatQueue``) is put at ``provisionalOrigin(containerTop:)`` for now.
   func fragment(in context: FloatContext, containerOrigin: Point) -> BoxFragment {
     var fragment = block.fragment
     let marginBox =
-      context.placements[node]
-      ?? Point(
-        x: placement.side == .right
-          ? placement.containingBlockRight - placement.size.width : placement.containingBlockLeft,
-        y: containerOrigin.y
-      )
+      context.placements[node] ?? provisionalOrigin(containerTop: containerOrigin.y)
     fragment.borderBox.origin = Point(
       x: marginBox.x + fragment.margin.left - containerOrigin.x + block.relativeOffset.x,
       y: marginBox.y + fragment.margin.top - containerOrigin.y + block.relativeOffset.y
     )
     return fragment
+  }
+
+  /// Where the float's margin box goes if nothing is in its way: at the top
+  /// of its container, on its side.
+  func provisionalOrigin(containerTop: Double) -> Point {
+    Point(
+      x: placement.side == .right
+        ? placement.containingBlockRight - placement.size.width : placement.containingBlockLeft,
+      y: containerTop
+    )
   }
 }
 

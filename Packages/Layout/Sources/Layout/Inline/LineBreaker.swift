@@ -78,7 +78,6 @@ struct LineBreaker {
       let item = items[index]
       index += 1
       if case .float(let float) = item {
-        let usedWidth = lineWidth + measure(group, at: lineWidth).width
         if let width = floats.floatMet(float, usedWidth: usedWidth) {
           self.available = width
         }
@@ -143,6 +142,36 @@ struct LineBreaker {
       lineWidth += width
     }
     line.items.append(contentsOf: group)
+  }
+
+  /// The width of what is on the line so far, the group being gathered
+  /// included, without the spaces that would be removed or hang at its
+  /// start and end were the line to end here.
+  private var usedWidth: Double {
+    let items = line.items + group
+    let (width, trailing) = measure(items, at: 0)
+    return width - trailing - leadingSpaceWidth(of: items)
+  }
+
+  /// The width of the collapsible spaces at the start of `items`, which are
+  /// removed at the start of a line (CSS Text 3, section 4.1.2).
+  private func leadingSpaceWidth(of items: [InlineItem]) -> Double {
+    var width = 0.0
+    for item in items {
+      switch item {
+      case .end, .float, .start:
+        continue
+      case .text(let segment) where segment.spacesCollapse:
+        let text = TextSegmenter.removingLeadingSpaces(segment.text)
+        guard text.isEmpty else {
+          return width + segment.width - widths.measurer.width(of: text, in: segment.style)
+        }
+        width += segment.width
+      case .atomic, .forcedBreak, .tab, .text:
+        return width
+      }
+    }
+    return width
   }
 
   /// The width of a group placed `start` from the start of the line, and

@@ -53,6 +53,11 @@ struct FloatContext: Sendable {
   /// ``FloatQueue``.
   var queue = FloatQueue()
 
+  /// Where the fragments of floats still waiting in the queue were put when
+  /// their containers were done, by node: the top-left corner of the margin
+  /// box. See ``ProvisionalFloats``.
+  var provisional: [StyledNodeID: Point] = [:]
+
   /// Whether no float has been placed.
   var isEmpty: Bool { floats.isEmpty }
 

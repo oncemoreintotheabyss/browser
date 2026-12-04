@@ -52,8 +52,9 @@ struct BlockFlow {
   /// Where the container is in the block formatting context.
   let frame: BlockFrame
 
-  /// The placed children.
-  private(set) var fragments: [Fragment] = []
+  /// The placed children. Only ``ProvisionalFloats`` changes them from
+  /// outside.
+  var fragments: [Fragment] = []
 
   /// The bottom border edge of the last child that margins did not collapse
   /// through, or 0 when there is none yet.
@@ -176,12 +177,18 @@ struct BlockFlow {
 
   /// Settles the container's top border edge if no child did, and puts the
   /// floats among the children, where the float context placed them.
-  mutating func finish(floatContext: FloatContext) {
+  ///
+  /// A float still waiting in the queue goes where it would with nothing
+  /// in its way, and `floatContext` notes that (see ``ProvisionalFloats``).
+  mutating func finish(floatContext: inout FloatContext) {
     if containerTop == nil {
       containerTop = endPosition
     }
     let origin = Point(x: frame.left, y: containerTop ?? 0)
     for (slot, float) in floats.reversed() {
+      if floatContext.placements[float.node] == nil {
+        floatContext.provisional[float.node] = float.provisionalOrigin(containerTop: origin.y)
+      }
       fragments.insert(.box(float.fragment(in: floatContext, containerOrigin: origin)), at: slot)
     }
     floats = []

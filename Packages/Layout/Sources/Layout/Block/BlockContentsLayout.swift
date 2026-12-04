@@ -72,6 +72,9 @@ extension BlockLayout {
     }
     for child in box.children where !child.isCollapsibleWhiteSpace {
       layoutChild(child, in: containingBlock, flow: &flow, floats: &floats)
+      if !floats.provisional.isEmpty {
+        flow.moveSettledFloats(context: &floats)
+      }
     }
     // Floats still waiting go where the margins gathered so far end, unless
     // those margins collapse with the container's own top margin and that
@@ -79,8 +82,9 @@ extension BlockLayout {
     // parent's top, and whatever settles that settles them.
     if !floats.queue.isEmpty, !(flow.isAtUnsettledTop && flow.frame.joinsContainerTop) {
       floats.placeQueued(at: flow.endPosition)
+      flow.moveSettledFloats(context: &floats)
     }
-    flow.finish(floatContext: floats)
+    flow.finish(floatContext: &floats)
     return BlockContents(
       fragments: flow.fragments,
       height: flow.cursor,

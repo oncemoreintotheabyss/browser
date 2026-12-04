@@ -4,6 +4,8 @@ Rules for anyone working in this repo. Many agents work here at the same time; t
 
 The plan is [project/PLAN.md](project/PLAN.md): components, how they depend on each other, and milestones. Read it to see where your task fits.
 
+[docs/](docs/SYSTEM.md) explains the system for people: a map, a page per area, and a journal. When your work changes what an area page says works or does not work, update that page in the same pull request, and add a line to the journal for a milestone or a notable decision.
+
 Packages may add their own `AGENT.md`. Read it before working in that package. Where it conflicts with this file, the package's file wins inside that package.
 
 ## Staying out of each other's way

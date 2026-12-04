@@ -13,10 +13,10 @@ class Fixture
 
   def write(folder:)
     content = {
-      suite: 'https://github.com/tc39/test262',
-      commit: @commit,
+      suite:       'https://github.com/tc39/test262',
+      commit:      @commit,
       description: @description,
-      cases: @cases
+      cases:       @cases
     }
     # Escaped, because many of the strings are invisible white space.
     json = JSON.pretty_generate(content, ascii_only: true)

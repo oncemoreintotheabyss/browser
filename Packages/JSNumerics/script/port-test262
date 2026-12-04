@@ -42,10 +42,10 @@ sources = [
 
 sources.each do |source|
   fixture = Fixture.new(
-    cases: source.cases,
-    commit: File.basename(suite_root),
+    cases:       source.cases,
+    commit:      File.basename(suite_root),
     description: source.description,
-    name: source.fixture_name
+    name:        source.fixture_name
   )
   fixture.write(folder: fixture_root)
   puts(source.skipped.map { "  skipped #{it}" }) if ARGV.include?('--skipped')

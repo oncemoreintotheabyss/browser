@@ -1,0 +1,31 @@
+# The app
+
+The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngine`, `BrowserUI`, `BrowserData`, and the Xcode project in `Apps/Browser`. Back to [the system map](SYSTEM.md).
+
+## What works
+
+- **Engines are swappable per tab.** The app talks only to `EngineInterface`: an `Engine` makes `Page`s, and a `Page` has a URL, a title, loading state, back and forward, a failure if navigation failed, and a SwiftUI content view. Two engines are registered: WebKit (the default) and "Swift", the project's own.
+- **The browser.** Windows and tabs (the engine is chosen per tab), an address bar that searches when the text is not an address (DuckDuckGo, Bing, or Brave Search), menu commands with the usual shortcuts, an error page with retry, history with suggestions as you type, bookmarks, session restore, and a Settings window.
+- **The Swift engine.** Loads pages through the project's own pipeline, scrolls (with keyboard scrolling), follows links, keeps back and forward history with scroll positions, and jumps to `#fragment` targets without refetching.
+- **iOS and iPadOS.** The app builds and launches in the simulators.
+
+## What does not work yet
+
+- In the Swift engine: JavaScript, images, linked stylesheets, forms, text selection, link underlines, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Long pages take seconds to render in a debug build.
+- Interaction on iOS has not been tested: the simulator tools cannot tap or type.
+- Downloads, private windows, find in page, and sync.
+- A change made less than a second before quitting is not saved; SwiftUI has no reliable hook at quit.
+- macOS's own window-tabbing menu items still appear; removing them needs AppKit, which the project does not use.
+- The bundle identifier, signing, and app icon are placeholders.
+
+## Decisions worth knowing
+
+- **SwiftUI only**, no AppKit or UIKit. This cost some workarounds: the navigation controls sit in a bar above the page, because a text field in the macOS window toolbar never takes keyboard focus.
+- **WebKit through its SwiftUI API** (`WebPage`, `WebView`), not `WKWebView`.
+- **History on SQLite** with a full-text index; suggestions take about a millisecond for specific text with 300,000 visits. SwiftData was rejected because its models cannot be shared across threads and it has no full-text index.
+- **Drawing in bands.** The Swift engine draws the page as 1024-pixel bands, off the main actor, cached.
+
+## Read more
+
+- `Apps/Browser/AGENT.md`, `Packages/EngineInterface/AGENT.md`, `Packages/BrowserUI/AGENT.md`, `Packages/BrowserData/AGENT.md`, `Packages/WebKitEngine/AGENT.md`, `Packages/SwiftEngine/AGENT.md`
+- Issues 17, 115, 163, 222, 249

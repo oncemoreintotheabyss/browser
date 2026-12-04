@@ -5,15 +5,15 @@
 # constants are understood; anything else is not ported.
 class NumberSource
   CONSTANTS = {
-    '+Infinity' => 'Infinity',
-    '-Infinity' => '-Infinity',
-    '-NaN' => 'NaN',
-    'Infinity' => 'Infinity',
-    'NaN' => 'NaN',
-    'Number.MAX_VALUE' => '1.7976931348623157e+308',
-    'Number.MIN_VALUE' => '5e-324',
+    '+Infinity'                => 'Infinity',
+    '-Infinity'                => '-Infinity',
+    '-NaN'                     => 'NaN',
+    'Infinity'                 => 'Infinity',
+    'NaN'                      => 'NaN',
+    'Number.MAX_VALUE'         => '1.7976931348623157e+308',
+    'Number.MIN_VALUE'         => '5e-324',
     'Number.NEGATIVE_INFINITY' => '-Infinity',
-    'Number.NaN' => 'NaN',
+    'Number.NaN'               => 'NaN',
     'Number.POSITIVE_INFINITY' => 'Infinity'
   }.freeze
   DECIMAL_LITERAL_CHARACTERS = '0123456789.eE+-'

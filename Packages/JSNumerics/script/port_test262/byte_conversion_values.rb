@@ -5,13 +5,13 @@
 class ByteConversionValues
   FILE = 'harness/byteConversionValues.js'
   OPERATIONS = {
-    toInt8: 'Int8',
-    toUint8: 'Uint8',
+    toInt8:       'Int8',
+    toUint8:      'Uint8',
     toUint8Clamp: 'Uint8Clamped',
-    toInt16: 'Int16',
-    toUint16: 'Uint16',
-    toInt32: 'Int32',
-    toUint32: 'Uint32'
+    toInt16:      'Int16',
+    toUint16:     'Uint16',
+    toInt32:      'Int32',
+    toUint32:     'Uint32'
   }.freeze
 
   def initialize(suite_root:)

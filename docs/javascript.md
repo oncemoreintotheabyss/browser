@@ -1,0 +1,42 @@
+# JavaScript
+
+The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`, `JSNumerics`, `JSHeap`, `JSBytecode`, `JSInterpreter`, `JSShell`, plus `EventLoop` and `WebIDL`, which will connect it to pages. Back to [the system map](SYSTEM.md).
+
+## What works
+
+- **Parsing.** The whole ECMAScript lexical and syntactic grammar for scripts and modules, early errors, and a scope analysis pass for the compiler. The syntax tree is flat plain data.
+- **Regular expressions.** A pattern parser for every mode (including `v` with set operations) and a backtracking matcher with its own stack, so long inputs cannot overflow the native stack. A step limit guards against catastrophic backtracking.
+- **Numbers.** Every numeric conversion the language needs, built on Swift's own shortest round-trip digits and correctly rounded parsing.
+- **The heap.** NaN-boxed 64-bit values, objects as rows in an index-addressed arena with no unsafe code, shapes with a transition tree, and a mark-sweep garbage collector that only runs at points the interpreter chooses.
+- **The interpreter.** A register bytecode and its compiler, and an interpreter that runs every operator and statement, closures, destructuring, spread, `try`/`catch`/`finally`, classes with fields and `super`, and generators.
+- **A REPL.** `JSShell` is a REPL and script runner.
+
+## Conformance (test262)
+
+| Suite                                                   | Passing |  Total |
+| ------------------------------------------------------- | ------: | -----: |
+| `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
+| `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
+| `test/language`: run through the interpreter            |  25,130 | 44,709 |
+| Generated RegExp property and set tests                 |     583 |    583 |
+
+The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). Most interpreter failures are missing built-ins.
+
+## What does not work yet
+
+- **Most of the standard library.** String, Number, and Boolean have empty prototypes; Promise, JSON, Reflect, Proxy, Map, Set, RegExp objects, and most of Object, Array, and Function are missing. In issue 272, paused with work in progress.
+- **Language features:** async functions and `await`, private names, `yield*`, modules, `with`, tagged templates, and direct `eval`.
+- **Pages.** The engine is not connected to the DOM. `WebIDL` parses the web platform's interface definitions (1,173 interfaces) for a binding generator that does not exist yet, and `EventLoop` models the HTML event loop with a seam for the interpreter that is not wired yet.
+- **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT, and there will never be one on iOS.
+
+## Decisions worth knowing
+
+- **Register bytecode,** chosen by measuring a prototype: the same loop took about 14 ns per iteration against about 26 for a stack machine.
+- **Collection only at safepoints.** Allocation never collects, so built-in functions do not have to protect their temporaries, the usual source of collector bugs.
+- **The heap is a noncopyable value passed `inout`.** Swift proves single ownership at compile time at no run-time cost.
+- **One spec deviation in the event loop.** After each microtask the loop restores the outer task rather than clearing it, so a repeating timer whose callback queues a microtask cannot escape the 4 ms clamp.
+
+## Read more
+
+- `AGENT.md` in each package listed above; `Packages/JSHeap/AGENT.md` has the full design study with its benchmarks.
+- Issues 12, 137, 15, 190, 162, 207, 272, 248, 221

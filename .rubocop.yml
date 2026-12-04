@@ -1,10 +1,25 @@
-# Lints the repo's Ruby: Brewfile, Gemfile, the Ruby scripts in script/, and
-# their specs in spec/.
+plugins:
+  - rubocop-rspec
+
+# Lints the repo's Ruby: Brewfile, Gemfile, the Ruby scripts in script/, and their specs in spec/.
 AllCops:
   NewCops: enable
 
-# An RSpec example group is one long block by design; its examples are not.
+Layout/HashAlignment:
+  EnforcedHashRocketStyle: table
+  EnforcedColonStyle: table
+
+# An RSpec example group is one long block by design. Its examples are not.
 Metrics/BlockLength:
   AllowedMethods:
     - context
     - describe
+
+# An example that checks one multi-line literal
+# (an attribute list, an array of records) is still one expectation.
+RSpec/ExampleLength:
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call

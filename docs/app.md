@@ -20,6 +20,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 
 ## Decisions worth knowing
 
+- **Built for iOS as if Apple allows third-party engines.** The project assumes Apple will allow, or be required to allow, non-WebKit rendering and JavaScript engines on iOS. Meanwhile the app can ship on WebKit and JavaScriptCore, because the renderer and the JavaScript engine are each swappable on their own, not just the whole engine per tab.
 - **SwiftUI only**, no AppKit or UIKit. This cost some workarounds: the navigation controls sit in a bar above the page, because a text field in the macOS window toolbar never takes keyboard focus.
 - **WebKit through its SwiftUI API** (`WebPage`, `WebView`), not `WKWebView`.
 - **History on SQLite** with a full-text index; suggestions take about a millisecond for specific text with 300,000 visits. SwiftData was rejected because its models cannot be shared across threads and it has no full-text index.

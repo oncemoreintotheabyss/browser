@@ -6,7 +6,7 @@ struct AddressBar: View {
   @FocusState private var isFocused: Bool
 
   var body: some View {
-    TextField("Enter a web address", text: $viewModel.addressText)
+    TextField("Search or enter a web address", text: $viewModel.addressText)
       .textFieldStyle(.roundedBorder)
       .autocorrectionDisabled()
       .focused($isFocused)

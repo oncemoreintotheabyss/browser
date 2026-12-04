@@ -17,13 +17,17 @@ final class BrowserTabViewModel {
   /// `nil` when the address bar is showing the page's own URL.
   private var typedAddress: String?
 
-  convenience init(engine: any Engine) {
-    self.init(engineName: engine.name, page: engine.makePage())
+  /// Where address bar text that is not an address is sent.
+  private let searchProvider: SearchProvider
+
+  convenience init(engine: any Engine, searchProvider: SearchProvider) {
+    self.init(engineName: engine.name, page: engine.makePage(), searchProvider: searchProvider)
   }
 
-  init(engineName: String, page: any Page) {
+  init(engineName: String, page: any Page, searchProvider: SearchProvider) {
     self.engineName = engineName
     self.page = page
+    self.searchProvider = searchProvider
   }
 
   /// The text in the address bar: what is being typed, or else the URL of
@@ -82,10 +86,12 @@ final class BrowserTabViewModel {
     page.load(url)
   }
 
-  /// Loads what is in the address bar. Text that is not an address is left
-  /// in place for the person to fix.
+  /// Loads what is in the address bar: the address, or a web search for text
+  /// that is not one. Does nothing when there is no text.
   func submitAddress() {
-    guard let url = TypedAddress(text: addressText).url else { return }
+    let typed = TypedAddress(text: addressText)
+    let searchURL = typed.searchTerms.flatMap(searchProvider.searchURL(for:))
+    guard let url = typed.url ?? searchURL else { return }
 
     load(url)
   }

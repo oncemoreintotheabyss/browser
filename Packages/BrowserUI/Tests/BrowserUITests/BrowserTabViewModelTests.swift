@@ -10,12 +10,12 @@ struct BrowserTabViewModelTests {
   let viewModel: BrowserTabViewModel
 
   init() {
-    viewModel = BrowserTabViewModel(engineName: "Fake", page: page)
+    viewModel = BrowserTabViewModel(engineName: "Fake", page: page, searchProvider: .example)
   }
 
   @Test
   func `a tab made from an engine gets that engine's name and a new page`() {
-    let viewModel = BrowserTabViewModel(engine: FakeEngine())
+    let viewModel = BrowserTabViewModel(engine: FakeEngine(), searchProvider: .example)
 
     #expect(viewModel.engineName == "Fake")
     #expect(viewModel.addressText.isEmpty)
@@ -31,12 +31,21 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
-  func `submitting text that is not an address loads nothing and keeps the text`() {
+  func `submitting text that is not an address searches for it with the tab's provider`() {
     viewModel.addressText = "two words"
     viewModel.submitAddress()
 
+    #expect(page.currentURL?.absoluteString == "https://search.example/?q=two%20words")
+    #expect(viewModel.addressText == "https://search.example/?q=two%20words")
+  }
+
+  @Test
+  func `submitting no text loads nothing`() {
+    viewModel.addressText = "  "
+    viewModel.submitAddress()
+
     #expect(page.currentURL == nil)
-    #expect(viewModel.addressText == "two words")
+    #expect(viewModel.addressText == "  ")
   }
 
   @Test

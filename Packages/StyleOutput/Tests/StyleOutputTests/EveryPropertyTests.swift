@@ -1,0 +1,125 @@
+import Foundation
+import StyleOutput
+import Testing
+
+/// Pins the JSON form of every property: `every-property.json` gives each one
+/// a value that is not its initial value, and must decode to exactly the
+/// style built here.
+@Suite struct EveryPropertyTests {
+  private func style() throws -> ComputedStyle {
+    let tree = try Fixture.everyProperty.styledTree()
+    return tree.style(of: try #require(tree.root))
+  }
+
+  /// The property names the encoded style has.
+  private func encodedKeys(of style: ComputedStyle) throws -> Set<String> {
+    let data = try JSONEncoder().encode(style)
+    let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+    return Set(object.keys)
+  }
+
+  @Test func decodesBoxProperties() throws {
+    let style = try style()
+
+    #expect(style.boxSizing == .borderBox)
+    #expect(style.clear == .both)
+    #expect(style.display == .flowRoot)
+    #expect(style.float == .left)
+    #expect(style.opacity == 0.5)
+    #expect(style.overflowX == .hidden)
+    #expect(style.overflowY == .scroll)
+    #expect(style.position == .relative)
+    #expect(style.verticalAlign == .textTop)
+    #expect(style.zIndex == .integer(3))
+  }
+
+  @Test func decodesSizeProperties() throws {
+    let style = try style()
+
+    #expect(style.bottom == .length(pixels: 7))
+    #expect(style.height == .percentage(percent: 50))
+    #expect(style.left == .percentage(percent: 10))
+    #expect(style.maxHeight == .length(pixels: 600))
+    #expect(style.maxWidth == .maxContent)
+    #expect(style.minHeight == .minContent)
+    #expect(style.minWidth == .length(pixels: 100))
+    #expect(style.right == .lengthPercentage(.calculation(pixels: 9, percent: 0)))
+    #expect(style.top == .length(pixels: -5))
+    #expect(style.width == .fitContent)
+  }
+
+  @Test func decodesSpacingProperties() throws {
+    let style = try style()
+
+    #expect(style.marginBottom == .length(pixels: 12))
+    #expect(style.marginLeft == .auto)
+    #expect(style.marginRight == .percentage(percent: 5))
+    #expect(style.marginTop == .length(pixels: -8))
+    #expect(style.paddingBottom == .length(pixels: 4))
+    #expect(style.paddingLeft == .percentage(percent: 2))
+    #expect(style.paddingRight == .length(pixels: 6))
+    #expect(style.paddingTop == .calculation(pixels: 8, percent: 1))
+  }
+
+  @Test func decodesBorderAndBackgroundProperties() throws {
+    let style = try style()
+    let gray = AbsoluteColor(red: 0.5, green: 0.5, blue: 0.5, alpha: 1)
+    let background = AbsoluteColor(red: 1, green: 0.5, blue: 0.25, alpha: 0.75)
+
+    #expect(style.backgroundColor == .absolute(background))
+    #expect(style.borderBottomColor == .absolute(.init(red: 0, green: 0, blue: 1, alpha: 1)))
+    #expect(style.borderBottomStyle == .dashed)
+    #expect(style.borderBottomWidth == 3)
+    #expect(style.borderLeftColor == .absolute(.init(red: 0, green: 1, blue: 0, alpha: 1)))
+    #expect(style.borderLeftStyle == .dotted)
+    #expect(style.borderLeftWidth == 4)
+    #expect(style.borderRightColor == .absolute(.init(red: 1, green: 0, blue: 0, alpha: 1)))
+    #expect(style.borderRightStyle == .double)
+    #expect(style.borderRightWidth == 2)
+    #expect(style.borderTopColor == .absolute(gray))
+    #expect(style.borderTopStyle == .solid)
+    #expect(style.borderTopWidth == 1)
+  }
+
+  @Test func decodesFontProperties() throws {
+    let style = try style()
+
+    #expect(style.fontFamily == [.named("Helvetica Neue"), .generic(.sansSerif)])
+    #expect(style.fontSize == 20)
+    #expect(style.fontStretch == 75)
+    #expect(style.fontStyle == .oblique(degrees: 14))
+    #expect(style.fontWeight == 700)
+  }
+
+  @Test func decodesTextProperties() throws {
+    let style = try style()
+
+    #expect(style.color == AbsoluteColor(red: 0.2, green: 0.4, blue: 0.6, alpha: 1))
+    #expect(style.direction == .rightToLeft)
+    #expect(style.lineHeight == .number(1.5))
+    #expect(style.overflowWrap == .anywhere)
+    #expect(style.textAlign == .justify)
+    #expect(style.textWrapMode == .noWrap)
+    #expect(style.visibility == .hidden)
+    #expect(style.whiteSpaceCollapse == .preserve)
+    #expect(style.wordBreak == .breakAll)
+    #expect(style.writingMode == .verticalRightToLeft)
+  }
+
+  @Test func coversEveryProperty() throws {
+    let keys = try encodedKeys(of: try style())
+
+    #expect(keys == Set(StyleProperty.allCases.map(\.rawValue)))
+  }
+
+  @Test func initialStyleEncodesAsAnEmptyObject() throws {
+    #expect(try encodedKeys(of: ComputedStyle()).isEmpty)
+  }
+
+  @Test func inheritingTakesExactlyTheInheritedProperties() throws {
+    let child = ComputedStyle(inheritingFrom: try style())
+    let inherited = StyleProperty.allCases.filter(\.isInherited).map(\.rawValue)
+
+    #expect(try encodedKeys(of: child) == Set(inherited))
+  }
+}

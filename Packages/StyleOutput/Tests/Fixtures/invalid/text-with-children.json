@@ -1,0 +1,9 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      { "node": 2, "text": "text", "children": [{ "node": 3, "text": "inside text" }] }
+    ]
+  }
+}

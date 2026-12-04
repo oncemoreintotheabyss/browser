@@ -1,0 +1,108 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 2,
+        "style": {
+          "display": "block",
+          "margin-bottom": 8,
+          "margin-left": 8,
+          "margin-right": 8,
+          "margin-top": 8
+        },
+        "children": [
+          {
+            "node": 3,
+            "style": { "display": "block", "margin-bottom": 16, "margin-top": 16 },
+            "children": [
+              { "node": 4, "text": "Plain text, then " },
+              {
+                "node": 5,
+                "style": { "font-style": "italic" },
+                "children": [{ "node": 6, "text": "emphasis" }]
+              },
+              { "node": 7, "text": ", then " },
+              {
+                "node": 8,
+                "style": { "font-weight": 700 },
+                "children": [
+                  { "node": 9, "text": "strong with " },
+                  {
+                    "node": 10,
+                    "style": { "font-style": "italic", "font-weight": 700 },
+                    "children": [{ "node": 11, "text": "nested emphasis" }]
+                  }
+                ]
+              },
+              { "node": 12, "text": ", a " },
+              {
+                "node": 13,
+                "style": {
+                  "background-color": { "red": 1, "green": 1, "blue": 0, "alpha": 1 },
+                  "border-bottom-style": "solid",
+                  "border-bottom-width": 1,
+                  "border-left-style": "solid",
+                  "border-left-width": 1,
+                  "border-right-style": "solid",
+                  "border-right-width": 1,
+                  "border-top-style": "solid",
+                  "border-top-width": 1,
+                  "margin-left": 2,
+                  "margin-right": 2,
+                  "padding-left": 4,
+                  "padding-right": 4
+                },
+                "children": [{ "node": 14, "text": "boxed span that is long enough to wrap" }]
+              },
+              { "node": 15, "text": " and some " },
+              {
+                "node": 16,
+                "style": {
+                  "color": { "red": 0.6, "green": 0, "blue": 0, "alpha": 1 },
+                  "font-family": ["monospace"],
+                  "font-size": 13
+                },
+                "children": [{ "node": 17, "text": "code()" }]
+              },
+              { "node": 18, "text": "." }
+            ]
+          },
+          {
+            "node": 19,
+            "style": { "display": "block", "line-height": { "pixels": 24 } },
+            "children": [
+              { "node": 20, "text": "Text before a block, " },
+              {
+                "node": 21,
+                "style": { "line-height": { "pixels": 24 } },
+                "children": [{ "node": 22, "text": "in a span" }]
+              },
+              {
+                "node": 23,
+                "style": {
+                  "display": "block",
+                  "line-height": { "pixels": 24 },
+                  "margin-bottom": 16,
+                  "margin-top": 16
+                },
+                "children": [{ "node": 24, "text": "The block." }]
+              },
+              { "node": 25, "text": "Text after it." }
+            ]
+          },
+          {
+            "node": 26,
+            "style": {
+              "display": "block",
+              "text-wrap-mode": "nowrap",
+              "white-space-collapse": "preserve"
+            },
+            "children": [{ "node": 27, "text": "preformatted   text\n  on two lines" }]
+          }
+        ]
+      }
+    ]
+  }
+}

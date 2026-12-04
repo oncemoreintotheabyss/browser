@@ -1,0 +1,7 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "childern": [{ "node": 2, "text": "lost" }]
+  }
+}

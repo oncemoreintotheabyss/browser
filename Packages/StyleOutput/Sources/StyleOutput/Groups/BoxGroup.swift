@@ -1,0 +1,105 @@
+/// The properties that say what kind of box an element makes and how it is
+/// taken out of, or kept in, normal flow. None of them inherit.
+struct BoxGroup: Hashable, Sendable {
+  var boxSizing = BoxSizing.contentBox
+  var clear = Clear.none
+  var display = Display.inline
+  var float = FloatSide.none
+  var opacity = 1.0
+  var overflowX = Overflow.visible
+  var overflowY = Overflow.visible
+  var position = Position.static
+  var verticalAlign = VerticalAlign.baseline
+  var zIndex = ZIndex.auto
+
+  init() {}
+
+  init(from container: KeyedDecodingContainer<StyleProperty>) throws {
+    boxSizing = try container.value(of: .boxSizing, default: boxSizing)
+    clear = try container.value(of: .clear, default: clear)
+    display = try container.value(of: .display, default: display)
+    float = try container.value(of: .float, default: float)
+    opacity = try container.value(of: .opacity, default: opacity)
+    overflowX = try container.value(of: .overflowX, default: overflowX)
+    overflowY = try container.value(of: .overflowY, default: overflowY)
+    position = try container.value(of: .position, default: position)
+    verticalAlign = try container.value(of: .verticalAlign, default: verticalAlign)
+    zIndex = try container.value(of: .zIndex, default: zIndex)
+  }
+
+  func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
+    let initial = Self()
+    try container.encode(boxSizing, as: .boxSizing, unless: initial.boxSizing)
+    try container.encode(clear, as: .clear, unless: initial.clear)
+    try container.encode(display, as: .display, unless: initial.display)
+    try container.encode(float, as: .float, unless: initial.float)
+    try container.encode(opacity, as: .opacity, unless: initial.opacity)
+    try container.encode(overflowX, as: .overflowX, unless: initial.overflowX)
+    try container.encode(overflowY, as: .overflowY, unless: initial.overflowY)
+    try container.encode(position, as: .position, unless: initial.position)
+    try container.encode(verticalAlign, as: .verticalAlign, unless: initial.verticalAlign)
+    try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
+  }
+}
+
+extension ComputedStyle {
+  /// `box-sizing`. Initial value: `content-box`.
+  public var boxSizing: BoxSizing {
+    get { box.value.boxSizing }
+    set { box.value.boxSizing = newValue }
+  }
+
+  /// `clear`. Initial value: `none`.
+  public var clear: Clear {
+    get { box.value.clear }
+    set { box.value.clear = newValue }
+  }
+
+  /// `display`. Initial value: `inline`.
+  public var display: Display {
+    get { box.value.display }
+    set { box.value.display = newValue }
+  }
+
+  /// `float`. Initial value: `none`.
+  public var float: FloatSide {
+    get { box.value.float }
+    set { box.value.float = newValue }
+  }
+
+  /// `opacity`, from 0 to 1. Initial value: 1.
+  public var opacity: Double {
+    get { box.value.opacity }
+    set { box.value.opacity = newValue }
+  }
+
+  /// `overflow-x`. Initial value: `visible`.
+  public var overflowX: Overflow {
+    get { box.value.overflowX }
+    set { box.value.overflowX = newValue }
+  }
+
+  /// `overflow-y`. Initial value: `visible`.
+  public var overflowY: Overflow {
+    get { box.value.overflowY }
+    set { box.value.overflowY = newValue }
+  }
+
+  /// `position`. Initial value: `static`.
+  public var position: Position {
+    get { box.value.position }
+    set { box.value.position = newValue }
+  }
+
+  /// `vertical-align`. Initial value: `baseline`.
+  public var verticalAlign: VerticalAlign {
+    get { box.value.verticalAlign }
+    set { box.value.verticalAlign = newValue }
+  }
+
+  /// `z-index`. Initial value: `auto`.
+  public var zIndex: ZIndex {
+    get { box.value.zIndex }
+    set { box.value.zIndex = newValue }
+  }
+}

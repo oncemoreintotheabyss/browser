@@ -80,6 +80,7 @@ Each run is scored under one of two ratchets:
 The expected failures are in `Tests/ExpectedFailures/<Parse or Reject>/`, one list per upstream directory, one run per line (`file.js mode`).
 A failure that is not listed fails the test run, and so does a listed run that no longer fails, so the lists only shrink.
 After a fix, `JSPARSER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists; read the diff before committing it.
+Both write their counts to `.build/conformance/` as `test262 parse` and `test262 reject`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
 The front matter is YAML. `Tests/JSParserTests/Support/YAMLSubsetParser.swift` is a small parser for the subset test262 writes, and `Test262Metadata` reads `flags`, `features`, and `negative` from its result.
 

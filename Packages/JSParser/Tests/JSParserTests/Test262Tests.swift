@@ -26,5 +26,17 @@ import Testing
     }
     let (runCount, passCount) = expected.check(results)
     print("test262 \(expected.list): \(passCount) / \(runCount) passing")
+    let expectedFailureCount = expected.directories().reduce(0) {
+      $0 + expected.runs(in: $1).count
+    }
+    try ConformanceResult(
+      name: "test262 \(expected.list.lowercased())",
+      area: .javaScript,
+      suite: "test262",
+      path: "test",
+      passing: passCount,
+      total: runCount,
+      expectedFailures: expectedFailureCount
+    ).write()
   }
 }

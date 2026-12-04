@@ -26,17 +26,33 @@ final class BrowserTabViewModel {
     self.page = page
   }
 
-  /// The text in the address bar: what is being typed, or else the page's URL.
+  /// The text in the address bar: what is being typed, or else the URL of
+  /// what the tab is showing.
   var addressText: String {
-    get { typedAddress ?? page.currentURL?.absoluteString ?? "" }
+    get { typedAddress ?? shownURL?.absoluteString ?? "" }
     set { typedAddress = newValue }
   }
 
   /// The tab's title: the page's title, or its host while it has none.
+  /// A failed navigation is titled by the host that failed.
   var title: String {
-    guard page.title.isEmpty else { return page.title }
+    guard navigationFailure != nil || page.title.isEmpty else { return page.title }
 
-    return page.currentURL?.host() ?? "New Tab"
+    return shownURL?.host() ?? "New Tab"
+  }
+
+  /// Why the tab is showing an error instead of the page, or `nil` when it is
+  /// showing the page. A navigation that was merely stopped is not an error.
+  var navigationFailure: NavigationFailure? {
+    guard let failure = page.lastNavigationFailure, failure.reason != .cancelled else { return nil }
+
+    return failure
+  }
+
+  /// The URL of what the tab is showing: the address that failed when it is
+  /// showing a failure, the page's own otherwise.
+  private var shownURL: URL? {
+    navigationFailure?.url ?? page.currentURL
   }
 
   var isLoading: Bool {
@@ -89,11 +105,20 @@ final class BrowserTabViewModel {
     page.goForward()
   }
 
-  /// Stops the load in progress, or reloads when there is none.
+  /// Stops the load in progress, or reloads when there is none. Reloading a
+  /// tab that is showing a failure retries the navigation that failed.
   func reloadOrStop() {
     guard !page.isLoading else { return page.stopLoading() }
 
+    retryFailedNavigation()
+  }
+
+  /// Loads the address that failed again. The engine's page still holds the
+  /// content from before the failure, so a plain reload would load that.
+  func retryFailedNavigation() {
     typedAddress = nil
-    page.reload()
+    guard let url = navigationFailure?.url else { return page.reload() }
+
+    page.load(url)
   }
 }

@@ -31,6 +31,13 @@ struct Box: Hashable, Sendable {
 
   var children: [Box] = []
 
+  /// The `::marker` box of a list item whose `list-style-position` is
+  /// `outside`: none, or one. It is not among the children: it is out of
+  /// flow, placed beside the item's first line box once the item is laid
+  /// out (see ``OutsideMarker``). An array because a struct cannot hold
+  /// an optional of itself.
+  var outsideMarkers: [Box] = []
+
   /// Whether this is the root element's box.
   var isRoot = false
 

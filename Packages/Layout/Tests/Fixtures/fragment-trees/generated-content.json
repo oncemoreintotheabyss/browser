@@ -56,27 +56,27 @@
                 },
                 "children" : [
                   {
-                    "line" : {
-                      "baseline" : 12.8,
+                    "box" : {
+                      "border" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      },
+                      "borderBox" : {
+                        "origin" : {
+                          "x" : -32,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 32
+                        }
+                      },
                       "children" : [
                         {
-                          "box" : {
-                            "border" : {
-                              "bottom" : 0,
-                              "left" : 0,
-                              "right" : 0,
-                              "top" : 0
-                            },
-                            "borderBox" : {
-                              "origin" : {
-                                "x" : 0,
-                                "y" : 0
-                              },
-                              "size" : {
-                                "height" : 16,
-                                "width" : 32
-                              }
-                            },
+                          "line" : {
+                            "baseline" : 12.8,
                             "children" : [
                               {
                                 "text" : {
@@ -96,29 +96,46 @@
                                 }
                               }
                             ],
-                            "kind" : "inline",
-                            "margin" : {
-                              "bottom" : 0,
-                              "left" : 0,
-                              "right" : 0,
-                              "top" : 0
-                            },
-                            "node" : 3,
-                            "padding" : {
-                              "bottom" : 0,
-                              "left" : 0,
-                              "right" : 0,
-                              "top" : 0
+                            "rectangle" : {
+                              "origin" : {
+                                "x" : 0,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 32
+                              }
                             }
                           }
-                        },
+                        }
+                      ],
+                      "kind" : "block",
+                      "margin" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      },
+                      "node" : 3,
+                      "padding" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      }
+                    }
+                  },
+                  {
+                    "line" : {
+                      "baseline" : 12.8,
+                      "children" : [
                         {
                           "text" : {
                             "baseline" : 12.8,
                             "node" : 5,
                             "rectangle" : {
                               "origin" : {
-                                "x" : 32,
+                                "x" : 0,
                                 "y" : 0
                               },
                               "size" : {
@@ -179,27 +196,27 @@
                 },
                 "children" : [
                   {
-                    "line" : {
-                      "baseline" : 12.8,
+                    "box" : {
+                      "border" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      },
+                      "borderBox" : {
+                        "origin" : {
+                          "x" : -32,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 32
+                        }
+                      },
                       "children" : [
                         {
-                          "box" : {
-                            "border" : {
-                              "bottom" : 0,
-                              "left" : 0,
-                              "right" : 0,
-                              "top" : 0
-                            },
-                            "borderBox" : {
-                              "origin" : {
-                                "x" : 0,
-                                "y" : 0
-                              },
-                              "size" : {
-                                "height" : 16,
-                                "width" : 32
-                              }
-                            },
+                          "line" : {
+                            "baseline" : 12.8,
                             "children" : [
                               {
                                 "text" : {
@@ -219,29 +236,46 @@
                                 }
                               }
                             ],
-                            "kind" : "inline",
-                            "margin" : {
-                              "bottom" : 0,
-                              "left" : 0,
-                              "right" : 0,
-                              "top" : 0
-                            },
-                            "node" : 7,
-                            "padding" : {
-                              "bottom" : 0,
-                              "left" : 0,
-                              "right" : 0,
-                              "top" : 0
+                            "rectangle" : {
+                              "origin" : {
+                                "x" : 0,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 32
+                              }
                             }
                           }
-                        },
+                        }
+                      ],
+                      "kind" : "block",
+                      "margin" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      },
+                      "node" : 7,
+                      "padding" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      }
+                    }
+                  },
+                  {
+                    "line" : {
+                      "baseline" : 12.8,
+                      "children" : [
                         {
                           "text" : {
                             "baseline" : 12.8,
                             "node" : 9,
                             "rectangle" : {
                               "origin" : {
-                                "x" : 32,
+                                "x" : 0,
                                 "y" : 0
                               },
                               "size" : {

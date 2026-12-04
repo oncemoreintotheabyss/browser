@@ -75,6 +75,7 @@ struct BlockLayout {
     let contentHeight = settleVertically(&result, contents: contents, adjacency: adjacency)
     result.fragment.borderBox.size.width += edges.horizontal
     result.fragment.borderBox.size.height = contentHeight + edges.vertical
+    OutsideMarker(blockLayout: self).place(of: box, in: &result.fragment, containingBlock: inside)
     return result
   }
 

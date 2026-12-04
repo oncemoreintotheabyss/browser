@@ -21,7 +21,32 @@ struct BoxTreeBuilder {
     var box = Box(kind: .block, node: root, style: style)
     box.isRoot = true
     box.children = tree.children(of: root).flatMap(boxes)
+    takeOutsideMarker(from: &box)
     return AnonymousBoxes.wrappingInlineRuns(in: box)
+  }
+
+  /// Moves a list item's `::marker` box out of its children when
+  /// `list-style-position` is `outside`.
+  ///
+  /// [CSS Lists 3, section 3.5](https://drafts.csswg.org/css-lists-3/#list-style-position-property):
+  /// "outside: The ::marker pseudo-element is an outside list item
+  /// marker", which section 3.1 places "outside the principal block box"
+  /// and lays out as an inline-block would be. An `inside` marker stays
+  /// the item's first inline box, where Style put it.
+  private func takeOutsideMarker(from box: inout Box) {
+    guard case .box(_, _, isListItem: true) = box.style.display,
+      box.style.listStylePosition == .outside,
+      let index = box.children.firstIndex(where: isMarker)
+    else { return }
+    var marker = box.children.remove(at: index)
+    marker.kind = .atomicInline
+    box.outsideMarkers = [marker]
+  }
+
+  private func isMarker(_ box: Box) -> Bool {
+    guard let node = box.node else { return false }
+    if case .text = box.kind { return false }
+    return tree.origin(of: node).pseudoElement == .marker
   }
 
   /// The boxes a styled node generates in its parent: none, one, or, for an
@@ -47,6 +72,7 @@ struct BoxTreeBuilder {
         box.kind = .block
       }
       box.children = children.flatMap(boxes)
+      takeOutsideMarker(from: &box)
       return box.kind == .inline
         ? AnonymousBoxes.splittingAroundBlocks(box)
         : [AnonymousBoxes.wrappingInlineRuns(in: box)]

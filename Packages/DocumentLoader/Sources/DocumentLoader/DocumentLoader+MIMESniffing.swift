@@ -7,9 +7,11 @@ import MIMESniffing
 extension DocumentLoader {
   /// `response` with `contentType` set to the computed MIME type when its own does not say
   /// what the bytes are (missing, unparsable, or `unknown/unknown` and the like): the rules
-  /// for identifying an unknown MIME type, scriptable types included. Otherwise unchanged.
+  /// for identifying an unknown MIME type, scriptable types included unless the response said
+  /// `nosniff`. Otherwise unchanged.
   static func sniffingUnknownType(of response: TransportResponse) -> TransportResponse {
-    let metadata = ResourceMetadata(contentType: response.contentType)
+    let metadata = ResourceMetadata(
+      contentType: response.contentType, isNoSniff: response.isNoSniff)
     if let supplied = metadata.suppliedMIMEType, !MIMETypeSniffer.isUnknown(supplied) {
       return response
     }
@@ -24,7 +26,8 @@ extension DocumentLoader {
   /// at all is one the caller built from bytes it knows are HTML (`response(for:)` always says
   /// what its bytes are), and is taken as `text/html`.
   static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
-    let metadata = ResourceMetadata(contentType: response.contentType ?? "text/html")
+    let metadata = ResourceMetadata(
+      contentType: response.contentType ?? "text/html", isNoSniff: response.isNoSniff)
     let mimeType = MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata)
     guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
     return mimeType

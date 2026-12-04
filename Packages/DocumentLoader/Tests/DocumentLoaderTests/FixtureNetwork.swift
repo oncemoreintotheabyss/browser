@@ -1,0 +1,36 @@
+import Fetch
+import Foundation
+import WebURL
+
+@testable import DocumentLoader
+
+/// A fake HTTP layer for Fetch that never touches the network. It serves
+/// `https://example.test/<name>` from `Tests/Fixtures/Responses/<name>`, with the headers in
+/// `<name>.headers` if there is one, in the format web-platform-tests uses. A `Location` header
+/// makes the response a 302 with no body, which Fetch follows.
+struct FixtureNetwork: HTTPNetwork {
+  struct NotFound: Error {}
+
+  static let folder = Ratchet.fixtures.appending(path: "Responses")
+
+  /// The loader's real transport, Fetch, over this network.
+  static let transport = FetchTransport(fetcher: Fetcher(network: FixtureNetwork()))
+
+  func send(_ request: Request) async throws -> Response {
+    let url = request.currentURL
+    guard url.host?.serialized == "example.test", case .segments(let segments) = url.path,
+      let name = segments.last
+    else { throw NotFound() }
+    let file = Self.folder.appending(path: name)
+    var headerList = HeaderList()
+    for (name, values) in HeadersFile.headers(for: file) {
+      for value in values { headerList.append(name: name, value: value) }
+    }
+    if headerList.contains("Location") {
+      return Response(status: 302, statusMessage: "Found", headerList: headerList, body: .bytes([]))
+    }
+    guard let body = FileManager.default.contents(atPath: file.path()) else { throw NotFound() }
+    return Response(
+      status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
+  }
+}

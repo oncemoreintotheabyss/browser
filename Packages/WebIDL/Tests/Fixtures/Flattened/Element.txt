@@ -1,0 +1,269 @@
+[Exposed=Window]
+interface Element : Node {
+  // interface Element [Exposed=Window], dom.idl:362:11
+  readonly attribute DOMString? namespaceURI;
+  readonly attribute DOMString? prefix;
+  readonly attribute DOMString localName;
+  readonly attribute DOMString tagName;
+  [CEReactions] attribute DOMString id;
+  [CEReactions] attribute DOMString className;
+  [SameObject, PutForwards=value] readonly attribute DOMTokenList classList;
+  [CEReactions, Unscopable] attribute DOMString slot;
+  boolean hasAttributes();
+  [SameObject] readonly attribute NamedNodeMap attributes;
+  sequence<DOMString> getAttributeNames();
+  DOMString? getAttribute(DOMString qualifiedName);
+  DOMString? getAttributeNS(DOMString? namespace, DOMString localName);
+  [CEReactions] undefined setAttribute(DOMString qualifiedName, (TrustedType or DOMString) value);
+  [CEReactions] undefined setAttributeNS(DOMString? namespace, DOMString qualifiedName, (TrustedType or DOMString) value);
+  [CEReactions] undefined removeAttribute(DOMString qualifiedName);
+  [CEReactions] undefined removeAttributeNS(DOMString? namespace, DOMString localName);
+  [CEReactions] boolean toggleAttribute(DOMString qualifiedName, optional boolean force);
+  boolean hasAttribute(DOMString qualifiedName);
+  boolean hasAttributeNS(DOMString? namespace, DOMString localName);
+  Attr? getAttributeNode(DOMString qualifiedName);
+  Attr? getAttributeNodeNS(DOMString? namespace, DOMString localName);
+  [CEReactions] Attr? setAttributeNode(Attr attr);
+  [CEReactions] Attr? setAttributeNodeNS(Attr attr);
+  [CEReactions] Attr removeAttributeNode(Attr attr);
+  ShadowRoot attachShadow(ShadowRootInit init);
+  readonly attribute ShadowRoot? shadowRoot;
+  readonly attribute CustomElementRegistry? customElementRegistry;
+  Element? closest(DOMString selectors);
+  boolean matches(DOMString selectors);
+  boolean webkitMatchesSelector(DOMString selectors);
+  HTMLCollection getElementsByTagName(DOMString qualifiedName);
+  HTMLCollection getElementsByTagNameNS(DOMString? namespace, DOMString localName);
+  HTMLCollection getElementsByClassName(DOMString classNames);
+  [CEReactions] Element? insertAdjacentElement(DOMString where, Element element);
+  undefined insertAdjacentText(DOMString where, DOMString data);
+  // partial interface Element, css-conditional-5.idl:18:19
+  [NewObject] ContainerQueryList matchContainer(CSSOMString query);
+  // partial interface Element, css-nav.idl:31:19
+  Node getSpatialNavigationContainer();
+  sequence<Node> focusableAreas(optional FocusableAreasOption option = {});
+  Node? spatialNavigationSearch(SpatialNavigationDirection dir, optional SpatialNavigationSearchOptions options = {});
+  // partial interface Element, css-pseudo.idl:15:19
+  CSSPseudoElement? pseudo(CSSOMString type);
+  // partial interface Element, css-shadow.idl:6:19
+  [SameObject, PutForwards=value] readonly attribute DOMTokenList part;
+  // partial interface Element, css-typed-om.idl:30:19
+  [SameObject] StylePropertyMapReadOnly computedStyleMap();
+  // partial interface Element, css-view-transitions.idl:20:19
+  ViewTransition startViewTransition(optional (ViewTransitionUpdateCallback or StartViewTransitionOptions) callbackOptions = {});
+  readonly attribute ViewTransition? activeViewTransition;
+  // partial interface Element, cssom-view.idl:123:19
+  DOMRectList getClientRects();
+  [NewObject] DOMRect getBoundingClientRect();
+  boolean checkVisibility(optional CheckVisibilityOptions options = {});
+  Promise<ScrollResult> scrollIntoView(optional (boolean or ScrollIntoViewOptions) arg = {});
+  Promise<ScrollResult> scroll(optional ScrollToOptions options = {});
+  Promise<ScrollResult> scroll(unrestricted double x, unrestricted double y);
+  Promise<ScrollResult> scrollTo(optional ScrollToOptions options = {});
+  Promise<ScrollResult> scrollTo(unrestricted double x, unrestricted double y);
+  Promise<ScrollResult> scrollBy(optional ScrollToOptions options = {});
+  Promise<ScrollResult> scrollBy(unrestricted double x, unrestricted double y);
+  attribute unrestricted double scrollTop;
+  attribute unrestricted double scrollLeft;
+  readonly attribute long scrollWidth;
+  readonly attribute long scrollHeight;
+  readonly attribute long clientTop;
+  readonly attribute long clientLeft;
+  readonly attribute long clientWidth;
+  readonly attribute long clientHeight;
+  readonly attribute double currentCSSZoom;
+  // partial interface Element, element-timing.idl:22:19
+  [CEReactions, Reflect] attribute DOMString elementTiming;
+  // partial interface Element, fullscreen.idl:22:19
+  Promise<undefined> requestFullscreen(optional FullscreenOptions options = {});
+  attribute EventHandler onfullscreenchange;
+  attribute EventHandler onfullscreenerror;
+  // partial interface Element, html.idl:2379:19
+  [CEReactions] undefined setHTML(DOMString html, optional SetHTMLOptions options = {});
+  [CEReactions] undefined appendHTML(DOMString html, optional SetHTMLOptions options = {});
+  [CEReactions] undefined prependHTML(DOMString html, optional SetHTMLOptions options = {});
+  [CEReactions, NewObject] WritableStream streamHTML(optional SetHTMLOptions options = {});
+  [NewObject] WritableStream streamAppendHTML(optional SetHTMLOptions options = {});
+  [NewObject] WritableStream streamPrependHTML(optional SetHTMLOptions options = {});
+  [CEReactions] undefined setHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [CEReactions] undefined appendHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [CEReactions] undefined prependHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [CEReactions, NewObject] WritableStream streamHTMLUnsafe(optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [NewObject] WritableStream streamAppendHTMLUnsafe(optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [NewObject] WritableStream streamPrependHTMLUnsafe(optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  DOMString getHTML(optional GetHTMLOptions options = {});
+  [CEReactions] attribute (TrustedHTML or [LegacyNullToEmptyString] DOMString) innerHTML;
+  [CEReactions] attribute (TrustedHTML or [LegacyNullToEmptyString] DOMString) outerHTML;
+  [CEReactions] undefined insertAdjacentHTML(DOMString position, (TrustedHTML or DOMString) string);
+  // partial interface Element, pointerevents.idl:44:19
+  undefined setPointerCapture(long pointerId);
+  undefined releasePointerCapture(long pointerId);
+  boolean hasPointerCapture(long pointerId);
+  // partial interface Element, pointerlock.idl:10:19
+  Promise<undefined> requestPointerLock(optional PointerLockOptions options = {});
+  // interface mixin Region, css-regions.idl:24:17
+  readonly attribute CSSOMString regionOverset;
+  sequence<Range>? getRegionFlowRanges();
+  // interface mixin GeometryUtils, cssom-view.idl:186:17
+  sequence<DOMQuad> getBoxQuads(optional BoxQuadOptions options = {});
+  DOMQuad convertQuadFromNode(DOMQuadInit quad, GeometryNode from, optional ConvertCoordinateOptions options = {});
+  DOMQuad convertRectFromNode(DOMRectReadOnly rect, GeometryNode from, optional ConvertCoordinateOptions options = {});
+  DOMPoint convertPointFromNode(DOMPointInit point, GeometryNode from, optional ConvertCoordinateOptions options = {});
+  // interface mixin ParentNode, dom.idl:118:17
+  [SameObject] readonly attribute HTMLCollection children;
+  readonly attribute Element? firstElementChild;
+  readonly attribute Element? lastElementChild;
+  readonly attribute unsigned long childElementCount;
+  [CEReactions, Unscopable] undefined prepend((Node or DOMString)... nodes);
+  [CEReactions, Unscopable] undefined append((Node or DOMString)... nodes);
+  [CEReactions, Unscopable] undefined replaceChildren((Node or DOMString)... nodes);
+  [CEReactions] undefined moveBefore(Node node, Node? child);
+  Element? querySelector(DOMString selectors);
+  [NewObject] NodeList querySelectorAll(DOMString selectors);
+  // interface mixin NonDocumentTypeChildNode, dom.idl:137:17
+  readonly attribute Element? previousElementSibling;
+  readonly attribute Element? nextElementSibling;
+  // partial interface mixin NonDocumentTypeChildNode, html.idl:2417:25
+  [CEReactions] undefined beforeHTML(DOMString html, optional SetHTMLOptions options = {});
+  [CEReactions] undefined afterHTML(DOMString html, optional SetHTMLOptions options = {});
+  [CEReactions] undefined replaceWithHTML(DOMString html, optional SetHTMLOptions options = {});
+  [NewObject] WritableStream streamBeforeHTML(optional SetHTMLOptions options = {});
+  [NewObject] WritableStream streamAfterHTML(optional SetHTMLOptions options = {});
+  [CEReactions, NewObject] WritableStream streamReplaceWithHTML(optional SetHTMLOptions options = {});
+  [CEReactions] undefined beforeHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [CEReactions] undefined afterHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [CEReactions] undefined replaceWithHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [NewObject] WritableStream streamBeforeHTMLUnsafe(optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [NewObject] WritableStream streamAfterHTMLUnsafe(optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  [CEReactions, NewObject] WritableStream streamReplaceWithHTMLUnsafe(optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+  // interface mixin ChildNode, dom.idl:144:17
+  [CEReactions, Unscopable] undefined before((Node or DOMString)... nodes);
+  [CEReactions, Unscopable] undefined after((Node or DOMString)... nodes);
+  [CEReactions, Unscopable] undefined replaceWith((Node or DOMString)... nodes);
+  [CEReactions, Unscopable] undefined remove();
+  // interface mixin Slottable, dom.idl:154:17
+  readonly attribute HTMLSlotElement? assignedSlot;
+  // interface mixin ARIAMixin, wai-aria.idl:6:17
+  [CEReactions, Reflect] attribute DOMString? role;
+  [CEReactions, Reflect="aria-activedescendant"] attribute Element? ariaActiveDescendantElement;
+  [CEReactions, Reflect="aria-atomic"] attribute DOMString? ariaAtomic;
+  [CEReactions, Reflect="aria-autocomplete"] attribute DOMString? ariaAutoComplete;
+  [CEReactions, Reflect="aria-braillelabel"] attribute DOMString? ariaBrailleLabel;
+  [CEReactions, Reflect="aria-brailleroledescription"] attribute DOMString? ariaBrailleRoleDescription;
+  [CEReactions, Reflect="aria-busy"] attribute DOMString? ariaBusy;
+  [CEReactions, Reflect="aria-checked"] attribute DOMString? ariaChecked;
+  [CEReactions, Reflect="aria-colcount"] attribute DOMString? ariaColCount;
+  [CEReactions, Reflect="aria-colindex"] attribute DOMString? ariaColIndex;
+  [CEReactions, Reflect="aria-colindextext"] attribute DOMString? ariaColIndexText;
+  [CEReactions, Reflect="aria-colspan"] attribute DOMString? ariaColSpan;
+  [CEReactions, Reflect="aria-controls"] attribute FrozenArray<Element>? ariaControlsElements;
+  [CEReactions, Reflect="aria-current"] attribute DOMString? ariaCurrent;
+  [CEReactions, Reflect="aria-describedby"] attribute FrozenArray<Element>? ariaDescribedByElements;
+  [CEReactions, Reflect="aria-description"] attribute DOMString? ariaDescription;
+  [CEReactions, Reflect="aria-details"] attribute FrozenArray<Element>? ariaDetailsElements;
+  [CEReactions, Reflect="aria-disabled"] attribute DOMString? ariaDisabled;
+  [CEReactions, Reflect="aria-errormessage"] attribute FrozenArray<Element>? ariaErrorMessageElements;
+  [CEReactions, Reflect="aria-expanded"] attribute DOMString? ariaExpanded;
+  [CEReactions, Reflect="aria-flowto"] attribute FrozenArray<Element>? ariaFlowToElements;
+  [CEReactions, Reflect="aria-haspopup"] attribute DOMString? ariaHasPopup;
+  [CEReactions, Reflect="aria-hidden"] attribute DOMString? ariaHidden;
+  [CEReactions, Reflect="aria-invalid"] attribute DOMString? ariaInvalid;
+  [CEReactions, Reflect="aria-keyshortcuts"] attribute DOMString? ariaKeyShortcuts;
+  [CEReactions, Reflect="aria-label"] attribute DOMString? ariaLabel;
+  [CEReactions, Reflect="aria-labelledby"] attribute FrozenArray<Element>? ariaLabelledByElements;
+  [CEReactions, Reflect="aria-level"] attribute DOMString? ariaLevel;
+  [CEReactions, Reflect="aria-live"] attribute DOMString? ariaLive;
+  [CEReactions, Reflect="aria-modal"] attribute DOMString? ariaModal;
+  [CEReactions, Reflect="aria-multiline"] attribute DOMString? ariaMultiLine;
+  [CEReactions, Reflect="aria-multiselectable"] attribute DOMString? ariaMultiSelectable;
+  [CEReactions, Reflect="aria-orientation"] attribute DOMString? ariaOrientation;
+  [CEReactions, Reflect="aria-owns"] attribute FrozenArray<Element>? ariaOwnsElements;
+  [CEReactions, Reflect="aria-placeholder"] attribute DOMString? ariaPlaceholder;
+  [CEReactions, Reflect="aria-posinset"] attribute DOMString? ariaPosInSet;
+  [CEReactions, Reflect="aria-pressed"] attribute DOMString? ariaPressed;
+  [CEReactions, Reflect="aria-readonly"] attribute DOMString? ariaReadOnly;
+  [CEReactions, Reflect="aria-relevant"] attribute DOMString? ariaRelevant;
+  [CEReactions, Reflect="aria-required"] attribute DOMString? ariaRequired;
+  [CEReactions, Reflect="aria-roledescription"] attribute DOMString? ariaRoleDescription;
+  [CEReactions, Reflect="aria-rowcount"] attribute DOMString? ariaRowCount;
+  [CEReactions, Reflect="aria-rowindex"] attribute DOMString? ariaRowIndex;
+  [CEReactions, Reflect="aria-rowindextext"] attribute DOMString? ariaRowIndexText;
+  [CEReactions, Reflect="aria-rowspan"] attribute DOMString? ariaRowSpan;
+  [CEReactions, Reflect="aria-selected"] attribute DOMString? ariaSelected;
+  [CEReactions, Reflect="aria-setsize"] attribute DOMString? ariaSetSize;
+  [CEReactions, Reflect="aria-sort"] attribute DOMString? ariaSort;
+  [CEReactions, Reflect="aria-valuemax"] attribute DOMString? ariaValueMax;
+  [CEReactions, Reflect="aria-valuemin"] attribute DOMString? ariaValueMin;
+  [CEReactions, Reflect="aria-valuenow"] attribute DOMString? ariaValueNow;
+  [CEReactions, Reflect="aria-valuetext"] attribute DOMString? ariaValueText;
+  // interface mixin ARIANotifyMixin, wai-aria.idl:67:17
+  undefined ariaNotify(DOMString announcement, optional AriaNotificationOptions options = {});
+  // interface mixin Animatable, web-animations.idl:126:17
+  Animation animate(object? keyframes, optional (unrestricted double or KeyframeAnimationOptions) options = {});
+  sequence<Animation> getAnimations(optional GetAnimationsOptions options = {});
+};
+
+// inherited by Element
+[Exposed=Window]
+interface Node : EventTarget {
+  // interface Node [Exposed=Window], dom.idl:209:11
+  const unsigned short ELEMENT_NODE = 1;
+  const unsigned short ATTRIBUTE_NODE = 2;
+  const unsigned short TEXT_NODE = 3;
+  const unsigned short CDATA_SECTION_NODE = 4;
+  const unsigned short ENTITY_REFERENCE_NODE = 5;
+  const unsigned short ENTITY_NODE = 6;
+  const unsigned short PROCESSING_INSTRUCTION_NODE = 7;
+  const unsigned short COMMENT_NODE = 8;
+  const unsigned short DOCUMENT_NODE = 9;
+  const unsigned short DOCUMENT_TYPE_NODE = 10;
+  const unsigned short DOCUMENT_FRAGMENT_NODE = 11;
+  const unsigned short NOTATION_NODE = 12;
+  readonly attribute unsigned short nodeType;
+  readonly attribute DOMString nodeName;
+  readonly attribute USVString baseURI;
+  readonly attribute boolean isConnected;
+  readonly attribute Document? ownerDocument;
+  Node getRootNode(optional GetRootNodeOptions options = {});
+  readonly attribute Node? parentNode;
+  readonly attribute Element? parentElement;
+  boolean hasChildNodes();
+  [SameObject] readonly attribute NodeList childNodes;
+  readonly attribute Node? firstChild;
+  readonly attribute Node? lastChild;
+  readonly attribute Node? previousSibling;
+  readonly attribute Node? nextSibling;
+  [CEReactions] attribute DOMString? nodeValue;
+  [CEReactions] attribute DOMString? textContent;
+  [CEReactions] undefined normalize();
+  [CEReactions, NewObject] Node cloneNode(optional boolean subtree = false);
+  boolean isEqualNode(Node? otherNode);
+  boolean isSameNode(Node? otherNode);
+  const unsigned short DOCUMENT_POSITION_DISCONNECTED = 0x01;
+  const unsigned short DOCUMENT_POSITION_PRECEDING = 0x02;
+  const unsigned short DOCUMENT_POSITION_FOLLOWING = 0x04;
+  const unsigned short DOCUMENT_POSITION_CONTAINS = 0x08;
+  const unsigned short DOCUMENT_POSITION_CONTAINED_BY = 0x10;
+  const unsigned short DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC = 0x20;
+  unsigned short compareDocumentPosition(Node other);
+  boolean contains(Node? other);
+  DOMString? lookupPrefix(DOMString? namespace);
+  DOMString? lookupNamespaceURI(DOMString? prefix);
+  boolean isDefaultNamespace(DOMString? namespace);
+  [CEReactions] Node insertBefore(Node node, Node? child);
+  [CEReactions] Node appendChild(Node node);
+  [CEReactions] Node replaceChild(Node node, Node child);
+  [CEReactions] Node removeChild(Node child);
+};
+
+// inherited by Element
+[Exposed=*]
+interface EventTarget {
+  // interface EventTarget [Exposed=*], dom.idl:63:11
+  constructor();
+  undefined addEventListener(DOMString type, EventListener? callback, optional (AddEventListenerOptions or boolean) options = {});
+  undefined removeEventListener(DOMString type, EventListener? callback, optional (EventListenerOptions or boolean) options = {});
+  boolean dispatchEvent(Event event);
+  // partial interface EventTarget, observable.idl:104:19
+  Observable when(DOMString type, optional ObservableEventListenerOptions options = {});
+};

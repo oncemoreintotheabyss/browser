@@ -23,6 +23,12 @@ struct Ratchet {
 
   /// Checks `failing` against the list, given every case's name in `all`.
   func expectHolds(failing: Set<String>, all: [String]) throws {
+    let environment = ProcessInfo.processInfo.environment
+    if environment["WEBIDL_RECORD_FIXTURES"] != nil
+      && !FileManager.default.fileExists(atPath: url.path)
+    {
+      try write(failing)
+    }
     let expected = try expectedFailures()
     let unexpectedFailures = failing.subtracting(expected).sorted()
     let unexpectedPasses = expected.subtracting(failing).sorted()
@@ -33,7 +39,11 @@ struct Ratchet {
       #expect(
         unexpectedPasses.isEmpty, "\(name): passing, remove from the list: \(unexpectedPasses)")
     }
-    print("\(name): \(all.count - failing.count) / \(all.count) passing")
+    if all.isEmpty {
+      print("\(name): \(failing.count) failing")
+    } else {
+      print("\(name): \(all.count - failing.count) / \(all.count) passing")
+    }
   }
 
   private func write(_ names: Set<String>) throws {

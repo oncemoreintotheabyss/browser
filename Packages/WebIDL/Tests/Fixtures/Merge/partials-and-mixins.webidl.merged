@@ -1,0 +1,65 @@
+[Exposed=Window]
+interface Element : Node {  // 37:11
+  // interface Element [Exposed=Window], partials-and-mixins.webidl:37:11
+  attribute DOMString id;  // 38:23
+  // interface mixin ChildNode, partials-and-mixins.webidl:28:17
+  undefined remove();  // 29:13
+};
+
+// inherited by Element
+[Exposed=Window]
+interface Node : EventTarget {  // 11:11
+  // interface Node [Exposed=Window], partials-and-mixins.webidl:11:11
+  readonly attribute DOMString nodeName;  // 12:32
+  // partial interface Node [SecureContext], partials-and-mixins.webidl:16:19
+  undefined normalize();  // 17:13
+  // interface mixin ParentNode, partials-and-mixins.webidl:20:17
+  readonly attribute unsigned long childElementCount;  // 21:36
+  // partial interface mixin ParentNode, partials-and-mixins.webidl:24:25
+  undefined append(Node node);  // 25:13
+  // interface mixin ChildNode, partials-and-mixins.webidl:28:17
+  undefined remove();  // 29:13
+};
+
+// inherited by Element
+[Exposed=Window]
+interface EventTarget {  // 6:11
+  // interface EventTarget [Exposed=Window], partials-and-mixins.webidl:6:11
+  undefined addEventListener(DOMString type);  // 7:13
+};
+
+[Exposed=Window]
+interface EventTarget {  // 6:11
+  // interface EventTarget [Exposed=Window], partials-and-mixins.webidl:6:11
+  undefined addEventListener(DOMString type);  // 7:13
+};
+
+[Exposed=Window]
+interface Node : EventTarget {  // 11:11
+  // interface Node [Exposed=Window], partials-and-mixins.webidl:11:11
+  readonly attribute DOMString nodeName;  // 12:32
+  // partial interface Node [SecureContext], partials-and-mixins.webidl:16:19
+  undefined normalize();  // 17:13
+  // interface mixin ParentNode, partials-and-mixins.webidl:20:17
+  readonly attribute unsigned long childElementCount;  // 21:36
+  // partial interface mixin ParentNode, partials-and-mixins.webidl:24:25
+  undefined append(Node node);  // 25:13
+  // interface mixin ChildNode, partials-and-mixins.webidl:28:17
+  undefined remove();  // 29:13
+};
+
+// inherited by Node
+[Exposed=Window]
+interface EventTarget {  // 6:11
+  // interface EventTarget [Exposed=Window], partials-and-mixins.webidl:6:11
+  undefined addEventListener(DOMString type);  // 7:13
+};
+
+[Global=Window, Exposed=Window]
+interface Window {  // 2:11
+};
+
+partials-and-mixins.webidl:52:11: error: Node is already defined at partials-and-mixins.webidl:11:11 [duplicate-definition]
+partials-and-mixins.webidl:43:19: error: partial interface Missing extends no interface of that name [partial-without-definition]
+partials-and-mixins.webidl:47:1: error: Node includes NotAMixin: NotAMixin is not an interface mixin [includes-unknown-mixin]
+partials-and-mixins.webidl:49:1: error: NotAnInterface includes ChildNode: NotAnInterface is not an interface [includes-unknown-interface]

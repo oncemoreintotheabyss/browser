@@ -22,14 +22,22 @@ import WebIDL
       .expectHolds(failing: failing, all: files.map(\.lastPathComponent))
   }
 
-  /// An invalid case passes when it gives an error on the line webidl2.js gives its first error.
+  /// An invalid case passes when parsing and validating it gives an error on the line webidl2.js
+  /// gives its first error.
   @Test func invalidFilesAreRejectedOnTheSameLine() throws {
     let files = try Suite.files(in: "webidl2.js/test/invalid/idl", suffix: ".webidl")
     try #require(files.count > 50)
     var failing: Set<String> = []
     for file in files {
       let expectedLine = try Self.baselineLine(for: file)
-      let lines = try Self.diagnostics(of: file).filter { $0.severity == .error }.map(
+      let fragment = IDLParser(source: try Suite.text(of: file), sourceName: file.lastPathComponent)
+        .parse()
+      let errors = IDLModel(fragments: [fragment]).errors
+      if ProcessInfo.processInfo.environment["WEBIDL_PRINT_DIAGNOSTICS"] != nil {
+        print("\(file.lastPathComponent) (line \(expectedLine)):")
+        print(errors.map { "  \($0)" }.joined(separator: "\n"))
+      }
+      let lines = errors.map(
         \.location.line)
       if !lines.contains(expectedLine) {
         failing.insert(file.lastPathComponent)

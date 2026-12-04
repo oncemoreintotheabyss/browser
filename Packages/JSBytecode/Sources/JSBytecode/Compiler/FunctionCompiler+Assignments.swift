@@ -1,0 +1,143 @@
+import JSParser
+
+/// A reference an assignment or update writes, with its base and key
+/// already evaluated.
+enum AssignmentTarget {
+  case identifier(JSNodeID)
+  case property(object: Register, name: NameIndex)
+  case indexed(object: Register, key: Register)
+}
+
+/// Assignments and updates (13.15.2, 13.4).
+extension FunctionCompiler {
+  /// Evaluates the parts of a simple assignment target that come before
+  /// the value: the base object and the key.
+  mutating func evaluateTarget(_ node: JSNodeID) throws(JSCompileError) -> AssignmentTarget {
+    switch tree[node].kind {
+    case .identifier: return .identifier(node)
+    case .parenthesizedExpression(let inner): return try evaluateTarget(inner)
+    case .memberExpression(let object, let property, let isComputed, _):
+      if case .superExpression = tree[object].kind {
+        throw error("super is not supported yet", at: object)
+      }
+      if case .privateName = tree[property].kind {
+        throw error("Private names are not supported yet", at: property)
+      }
+      let base = allocate()
+      try compileExpression(object, into: base)
+      if !isComputed { return .property(object: base, name: name(ofIdentifier: property)) }
+      let key = allocate()
+      try compileExpression(property, into: key)
+      return .indexed(object: base, key: key)
+    default: throw error("Invalid assignment target", at: node)
+    }
+  }
+
+  mutating func readTarget(_ target: AssignmentTarget, into destination: Register)
+    throws(JSCompileError)
+  {
+    switch target {
+    case .identifier(let node): try compileIdentifier(node, into: destination)
+    case .property(let object, let name): emit(.getProperty(destination, object, name))
+    case .indexed(let object, let key): emit(.getIndexed(destination, object, key))
+    }
+  }
+
+  mutating func writeTarget(_ target: AssignmentTarget, from value: Register, mode: WriteMode)
+    throws(JSCompileError)
+  {
+    switch target {
+    case .identifier(let node): try assignIdentifier(node, from: value, mode: mode)
+    case .property(let object, let name): emit(.setProperty(object, name, value))
+    case .indexed(let object, let key): emit(.setIndexed(object, key, value))
+    }
+  }
+
+  mutating func compileAssignment(
+    _ operation: JSAssignmentOperator,
+    _ left: JSNodeID,
+    _ right: JSNodeID,
+    into destination: Register
+  ) throws(JSCompileError) {
+    noteLocation(of: left)
+    switch tree[left].kind {
+    case .objectPattern, .arrayPattern:
+      try compileExpression(right, into: destination)
+      try bindPattern(left, from: destination, mode: .assign)
+      return
+    default: break
+    }
+    let mark = nextRegister
+    let target = try evaluateTarget(left)
+    let naming = namingName(of: left)
+    if operation == .assign {
+      try compileValue(right, named: naming, into: destination)
+      try writeTarget(target, from: destination, mode: .assign)
+    } else if operation.isLogical {
+      try readTarget(target, into: destination)
+      let toEnd = emitShortCircuit(Self.logicalOperator(of: operation), destination)
+      try compileValue(right, named: naming, into: destination)
+      try writeTarget(target, from: destination, mode: .assign)
+      bind(toEnd, to: here)
+    } else if let binary = Self.binaryOperator(of: operation) {
+      try readTarget(target, into: destination)
+      let value = try compileOperand(right)
+      emit(Self.instruction(for: binary, destination, destination, value))
+      try writeTarget(target, from: destination, mode: .assign)
+    }
+    release(to: mark)
+  }
+
+  /// The name an anonymous function assigned to `left` gets: only a bare
+  /// identifier names it (`(a) = function () {}` does not).
+  func namingName(of left: JSNodeID) -> [UInt16]? {
+    guard case .identifier(let nameID) = tree[left].kind else { return nil }
+    return Array(tree.name(nameID).utf16)
+  }
+
+  mutating func compileValue(_ node: JSNodeID, named: [UInt16]?, into destination: Register)
+    throws(JSCompileError)
+  {
+    if let named {
+      try compileNamed(node, name: named, into: destination)
+    } else {
+      try compileExpression(node, into: destination)
+    }
+  }
+
+  static func logicalOperator(of operation: JSAssignmentOperator) -> JSLogicalOperator {
+    switch operation {
+    case .logicalAnd: .logicalAnd
+    case .logicalOr: .logicalOr
+    default: .nullishCoalescing
+    }
+  }
+
+  /// `++` and `--`, prefix and postfix.
+  mutating func compileUpdate(
+    _ operation: JSUpdateOperator,
+    _ argument: JSNodeID,
+    isPrefix: Bool,
+    into destination: Register
+  ) throws(JSCompileError) {
+    if let register = writableBindingRegister(argument) {
+      // `increment` performs ToNumeric itself, so the old value is the only
+      // thing the postfix form needs to keep.
+      let source = isPrefix ? register : destination
+      if !isPrefix { emit(.toNumeric(destination, register)) }
+      emit(operation == .increment ? .increment(register, source) : .decrement(register, source))
+      if isPrefix { emit(.move(destination, register)) }
+      return
+    }
+    let mark = nextRegister
+    let target = try evaluateTarget(argument)
+    let oldValue = allocate()
+    let newValue = allocate()
+    try readTarget(target, into: oldValue)
+    emit(.toNumeric(oldValue, oldValue))
+    emit(operation == .increment ? .increment(newValue, oldValue) : .decrement(newValue, oldValue))
+    try writeTarget(target, from: newValue, mode: .assign)
+    emit(.move(destination, isPrefix ? newValue : oldValue))
+    release(to: mark)
+  }
+}

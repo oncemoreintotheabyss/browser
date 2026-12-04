@@ -1,0 +1,36 @@
+script "" [usesThis] length 0 parameters 0 registers 7
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 getGlobal(r4, n0)
+  6 loadUndefined(r5)
+  7 loadInteger(r6, 10)
+  8 call(r3, r4, 1)
+  9 return(r3)
+  n0 = sum
+  global function n0
+  f0:
+    normal "sum" [constructor] length 1 parameters 1 registers 10
+      0 nop
+      1 loadInteger(r6, 0)
+      2 move(r4, r6)
+      3 loadInteger(r7, 0)
+      4 move(r6, r7)
+      5 lessThan(r7, r6, r2)
+      6 jumpIfFalse(r7, @16)
+      7 loadInteger(r9, 2)
+      8 remainder(r8, r6, r9)
+      9 loadInteger(r9, 0)
+      10 strictEqual(r7, r8, r9)
+      11 jumpIfFalse(r7, @13)
+      12 jump(@14)
+      13 add(r4, r4, r6)
+      14 increment(r6, r6)
+      15 jump(@5)
+      16 return(r4)
+      17 loadUndefined(r5)
+      18 return(r5)
+      n0 = total
+      n1 = index

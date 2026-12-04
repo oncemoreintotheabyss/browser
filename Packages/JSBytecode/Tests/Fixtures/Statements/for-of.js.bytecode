@@ -1,0 +1,44 @@
+script "" [usesThis] length 0 parameters 0 registers 14
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 newArray(r4)
+  4 initializeGlobalLexical(n0, r4)
+  5 createEnvironment(r4, r2, 1)
+  6 newArray(r9)
+  7 loadConstant(r10, c0)
+  8 appendElement(r9, r10)
+  9 loadConstant(r10, c1)
+  10 appendElement(r9, r10)
+  11 getIterator(r5, r9)
+  12 iteratorStep(r10, r5, @28)
+  13 createEnvironment(r4, r2, 1)
+  14 setSlot(r4, 0, 0, r10)
+  15 getSlot(r12, r4, 0, 0)
+  16 loadConstant(r13, c1)
+  17 strictEqual(r11, r12, r13)
+  18 jumpIfFalse(r11, @21)
+  19 iteratorClose(r5, false)
+  20 jump(@28)
+  21 getGlobal(r12, n0)
+  22 getProperty(r11, r12, n2)
+  23 createClosure(r13, f0, r4)
+  24 call(r3, r11, 1)
+  25 jump(@12)
+  26 iteratorClose(r5, true)
+  27 throw(r8)
+  28 return(r3)
+  c0 = "a"
+  c1 = "b"
+  n0 = names
+  n1 = value
+  n2 = push
+  handler [13, 25) -> @26 in r8
+  global let n0
+  f0:
+    arrow "" [] length 0 parameters 0 registers 4
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r3, r2, 0, 0)
+      2 checkInitialized(r3, n0)
+      3 return(r3)
+      n0 = value

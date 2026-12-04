@@ -1,0 +1,71 @@
+extension CodeBlock {
+  /// A deterministic text form of the code and every function inside it, for
+  /// tests and for reading.
+  public func disassembly() -> String {
+    var lines: [String] = []
+    appendDisassembly(to: &lines, indent: "")
+    return lines.joined(separator: "\n") + "\n"
+  }
+
+  private func appendDisassembly(to lines: inout [String], indent: String) {
+    let title = String(decoding: name, as: UTF16.self)
+    lines.append(
+      "\(indent)\(kind.rawValue) \"\(title)\" \(flagNames) length \(length) parameters "
+        + "\(parameterCount) registers \(registerCount)")
+    if let argumentsRegister { lines.append("\(indent)  arguments in \(argumentsRegister)") }
+    if let restRegister { lines.append("\(indent)  rest in \(restRegister)") }
+    for (position, instruction) in instructions.enumerated() {
+      lines.append("\(indent)  \(position) \(Self.text(of: instruction))")
+    }
+    for (index, constant) in constants.enumerated() {
+      lines.append("\(indent)  c\(index) = \(Self.text(of: constant))")
+    }
+    for (index, name) in names.enumerated() {
+      lines.append("\(indent)  n\(index) = \(String(decoding: name, as: UTF16.self))")
+    }
+    for handler in handlers {
+      lines.append(
+        "\(indent)  handler [\(handler.start), \(handler.end)) -> \(handler.handler) in "
+          + "\(handler.register)")
+    }
+    appendGlobals(to: &lines, indent: indent)
+    for (index, function) in functions.enumerated() {
+      lines.append("\(indent)  f\(index):")
+      function.appendDisassembly(to: &lines, indent: indent + "    ")
+    }
+  }
+
+  private func appendGlobals(to lines: inout [String], indent: String) {
+    if !globals.variables.isEmpty {
+      lines.append(
+        "\(indent)  global var \(globals.variables.map(\.description).joined(separator: " "))")
+    }
+    if !globals.functions.isEmpty {
+      lines.append(
+        "\(indent)  global function \(globals.functions.map(\.description).joined(separator: " "))")
+    }
+    if !globals.lexicals.isEmpty {
+      let lexicals = globals.lexicals.map { ($0.isConstant ? "const " : "let ") + "\($0.name)" }
+      lines.append("\(indent)  global \(lexicals.joined(separator: ", "))")
+    }
+  }
+
+  private var flagNames: String {
+    var names: [String] = []
+    if flags.contains(.strict) { names.append("strict") }
+    if flags.contains(.constructor) { names.append("constructor") }
+    if flags.contains(.usesThis) { names.append("usesThis") }
+    return "[" + names.joined(separator: ", ") + "]"
+  }
+
+  static func text(of instruction: Instruction) -> String {
+    String(describing: instruction)
+  }
+
+  static func text(of constant: Constant) -> String {
+    switch constant {
+    case .number(let number): "\(number)"
+    case .string(let units): "\"\(String(decoding: units, as: UTF16.self))\""
+    }
+  }
+}

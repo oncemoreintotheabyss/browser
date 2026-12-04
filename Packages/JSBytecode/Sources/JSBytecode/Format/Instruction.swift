@@ -1,0 +1,186 @@
+/// One instruction of the register machine.
+///
+/// Operands name registers of the running frame, labels, and indices into
+/// the code's tables. The destination register comes first. Every payload
+/// fits in 8 bytes, so an instruction is 12 bytes in an array.
+///
+/// The ECMA-262 operation each instruction performs is named on its case;
+/// the interpreter cites the sections.
+public enum Instruction: Hashable, Sendable {
+  // MARK: Values
+
+  case move(Register, Register)
+  case loadConstant(Register, ConstantIndex)
+  case loadInteger(Register, Int32)
+  case loadUndefined(Register)
+  case loadNull(Register)
+  case loadBoolean(Register, Bool)
+  /// A binding in its temporal dead zone.
+  case loadEmpty(Register)
+  /// The `new.target` of the frame.
+  case loadNewTarget(Register)
+  /// The callee's [[Environment]].
+  case loadClosureEnvironment(Register)
+  /// Throws a ReferenceError naming the binding if the register is empty.
+  case checkInitialized(Register, NameIndex)
+
+  // MARK: Operators
+
+  case add(Register, Register, Register)
+  case subtract(Register, Register, Register)
+  case multiply(Register, Register, Register)
+  case divide(Register, Register, Register)
+  case remainder(Register, Register, Register)
+  case exponentiate(Register, Register, Register)
+  case leftShift(Register, Register, Register)
+  case signedRightShift(Register, Register, Register)
+  case unsignedRightShift(Register, Register, Register)
+  case bitwiseAnd(Register, Register, Register)
+  case bitwiseOr(Register, Register, Register)
+  case bitwiseXor(Register, Register, Register)
+  case equal(Register, Register, Register)
+  case notEqual(Register, Register, Register)
+  case strictEqual(Register, Register, Register)
+  case strictNotEqual(Register, Register, Register)
+  case lessThan(Register, Register, Register)
+  case lessThanOrEqual(Register, Register, Register)
+  case greaterThan(Register, Register, Register)
+  case greaterThanOrEqual(Register, Register, Register)
+  case instanceOf(Register, Register, Register)
+  /// `key in object`: destination, key, object.
+  case hasProperty(Register, Register, Register)
+  case negate(Register, Register)
+  case bitwiseNot(Register, Register)
+  case logicalNot(Register, Register)
+  case typeOf(Register, Register)
+  /// ToNumeric: unary `+`, and the old value of `x++`.
+  case toNumeric(Register, Register)
+  case increment(Register, Register)
+  case decrement(Register, Register)
+  case toPropertyKey(Register, Register)
+  /// ToString, for template literals.
+  case toString(Register, Register)
+  /// ToObject, which throws a TypeError for undefined and null.
+  case toObject(Register, Register)
+
+  // MARK: Control
+
+  case jump(Label)
+  case jumpIfTrue(Register, Label)
+  case jumpIfFalse(Register, Label)
+  case jumpIfNullish(Register, Label)
+  case jumpIfNotNullish(Register, Label)
+  case jumpIfUndefined(Register, Label)
+  case jumpIfNotUndefined(Register, Label)
+  case `return`(Register)
+  case `throw`(Register)
+  /// Throws a TypeError: an assignment to a `const` or a strict mode
+  /// assignment to a function expression's name.
+  case throwConstantAssignment(NameIndex)
+  case nop
+
+  // MARK: Environments
+
+  /// A new environment: destination, the parent's register (undefined for
+  /// none), and the slot count. Its slots start empty.
+  case createEnvironment(Register, Register, UInt16)
+  /// Replaces the environment in the register with a copy.
+  case copyEnvironment(Register)
+  /// Destination, environment, how many parents to go up, slot.
+  case getSlot(Register, Register, UInt16, UInt16)
+  /// Environment, how many parents to go up, slot, value.
+  case setSlot(Register, UInt16, UInt16, Register)
+
+  // MARK: Globals
+
+  /// GlobalDeclarationInstantiation for the script's declarations.
+  case declareGlobals
+  /// ResolveBinding and GetValue for a name no scope declares.
+  case getGlobal(Register, NameIndex)
+  /// The same, but undefined for an unresolvable name: `typeof name`.
+  case getGlobalOrUndefined(Register, NameIndex)
+  /// PutValue to a name no scope declares.
+  case setGlobal(NameIndex, Register)
+  /// InitializeBinding of a script's `let`, `const`, or `class`.
+  case initializeGlobalLexical(NameIndex, Register)
+  /// CreateGlobalFunctionBinding.
+  case defineGlobalFunction(NameIndex, Register)
+  /// `delete name` for a name no scope declares.
+  case deleteGlobal(Register, NameIndex)
+
+  // MARK: Properties
+
+  case getProperty(Register, Register, NameIndex)
+  /// Destination, object, key.
+  case getIndexed(Register, Register, Register)
+  /// Object, name, value.
+  case setProperty(Register, NameIndex, Register)
+  /// Object, key, value.
+  case setIndexed(Register, Register, Register)
+  case deleteProperty(Register, Register, NameIndex)
+  case deleteIndexed(Register, Register, Register)
+
+  // MARK: Literals
+
+  case newObject(Register)
+  case newArray(Register)
+  /// CreateDataPropertyOrThrow: object, name, value.
+  case defineField(Register, NameIndex, Register)
+  /// CreateDataPropertyOrThrow: object, key, value.
+  case defineIndexedField(Register, Register, Register)
+  /// Object, key, getter function.
+  case defineGetter(Register, Register, Register)
+  /// Object, key, setter function.
+  case defineSetter(Register, Register, Register)
+  /// `__proto__: value` in an object literal.
+  case setPrototypeFromLiteral(Register, Register)
+  /// CopyDataProperties: target, source, the first of the keys to leave
+  /// out, and their count. `{ ...source }` and `{ a, ...rest } = source`.
+  case copyDataProperties(Register, Register, Register, UInt16)
+  /// Appends the value at the array's length.
+  case appendElement(Register, Register)
+  /// Adds a hole: increments the array's length.
+  case appendHole(Register)
+  /// Appends every value an iterable produces. `[...iterable]`.
+  case appendSpread(Register, Register)
+  /// A RegExp object: destination, pattern, flags.
+  case newRegularExpression(Register, ConstantIndex, ConstantIndex)
+
+  // MARK: Functions
+
+  /// A new function object: destination, its code, and the environment it
+  /// closes over.
+  case createClosure(Register, FunctionIndex, Register)
+  /// SetFunctionName with a computed key: function, key.
+  case setFunctionName(Register, Register)
+  /// MakeMethod: function, home object.
+  case setHomeObject(Register, Register)
+  /// Destination, the first of the callee, `this`, and the arguments, and
+  /// the argument count.
+  case call(Register, Register, UInt16)
+  /// The same, with the arguments in an array in the first argument's place.
+  case callWithSpread(Register, Register)
+  /// Destination, the first of the constructor, an unused register, and
+  /// the arguments, and the argument count.
+  case construct(Register, Register, UInt16)
+  case constructWithSpread(Register, Register)
+
+  // MARK: Iteration
+
+  /// GetIterator: three registers from the first (iterator, next method,
+  /// done), and the iterable.
+  case getIterator(Register, Register)
+  /// IteratorStepValue: destination, iterator record; jumps to the label
+  /// when done.
+  case iteratorStep(Register, Register, Label)
+  /// IteratorClose, unless the record is done. With true, for a throw
+  /// completion: what `return` does or throws is ignored.
+  case iteratorClose(Register, Bool)
+  /// The rest of an iterator's values, in a new array.
+  case iteratorRest(Register, Register)
+  /// Three registers from the first (the keys, the position, the object),
+  /// and the object.
+  case forInPrepare(Register, Register)
+  /// Destination, the registers of `forInPrepare`; jumps when done.
+  case forInNext(Register, Register, Label)
+}

@@ -1,0 +1,127 @@
+/// The compiled code of one Script or function: its instructions and the
+/// tables they index.
+///
+/// A code block is plain data, `Sendable`, and knows nothing of any heap:
+/// strings and names are UTF-16 code units, which the interpreter turns into
+/// heap strings and property keys when it loads the code. Nested functions
+/// are code blocks of their own in `functions`.
+public struct CodeBlock: Hashable, Sendable {
+  public var kind: FunctionKind
+  /// The function's name as SetFunctionName would give it, when it is known
+  /// at compile time; empty otherwise.
+  public var name: [UInt16]
+  public var flags: CodeFlags
+  /// ExpectedArgumentCount: the function's `length`.
+  public var length: Int
+  /// How many argument registers the frame starts with, from
+  /// `Register.firstArgument`: one per formal parameter before a rest
+  /// parameter.
+  public var parameterCount: Int
+  /// How many registers a frame needs, the callee, `this`, and the
+  /// arguments included.
+  public var registerCount: Int
+  public var instructions: [Instruction]
+  public var constants: [Constant]
+  /// Identifiers and property names, as UTF-16 code units.
+  public var names: [[UInt16]]
+  public var functions: [CodeBlock]
+  /// Innermost first, so the first handler that covers a position is the
+  /// one to use.
+  public var handlers: [ExceptionHandler]
+  public var lineTable: LineTable
+  /// Where the interpreter puts the arguments object when the frame starts.
+  public var argumentsRegister: Register?
+  /// Where the interpreter puts the array of the arguments past
+  /// `parameterCount` when the frame starts.
+  public var restRegister: Register?
+  /// The names a Script declares at its top level.
+  public var globals: GlobalDeclarations
+
+  public init(kind: FunctionKind) {
+    self.kind = kind
+    name = []
+    flags = []
+    length = 0
+    parameterCount = 0
+    registerCount = 2
+    instructions = []
+    constants = []
+    names = []
+    functions = []
+    handlers = []
+    lineTable = LineTable()
+    globals = GlobalDeclarations()
+  }
+}
+
+/// What a code block is the body of.
+public enum FunctionKind: String, Hashable, Sendable {
+  case script
+  /// A function declaration or expression.
+  case normal
+  case arrow
+  /// A method of an object literal.
+  case method
+  case getter
+  case setter
+}
+
+public struct CodeFlags: OptionSet, Hashable, Sendable {
+  public let rawValue: UInt8
+
+  public init(rawValue: UInt8) {
+    self.rawValue = rawValue
+  }
+
+  public static let strict = Self(rawValue: 1 << 0)
+  /// The function has [[Construct]].
+  public static let constructor = Self(rawValue: 1 << 1)
+  /// The function's code uses `this` (or an arrow function inside it does),
+  /// so a sloppy mode call must compute it.
+  public static let usesThis = Self(rawValue: 1 << 2)
+}
+
+/// A range of instructions whose exceptions go to `handler`, with the
+/// thrown value in `register`.
+public struct ExceptionHandler: Hashable, Sendable {
+  /// The first instruction covered.
+  public var start: UInt32
+  /// The instruction just past the last one covered.
+  public var end: UInt32
+  public var handler: Label
+  public var register: Register
+
+  public init(start: UInt32, end: UInt32, handler: Label, register: Register) {
+    self.start = start
+    self.end = end
+    self.handler = handler
+    self.register = register
+  }
+}
+
+/// The names a Script declares at its top level, which
+/// GlobalDeclarationInstantiation checks and creates before the script runs.
+///
+/// ECMA-262 section 16.1.7: <https://tc39.es/ecma262/#sec-globaldeclarationinstantiation>
+public struct GlobalDeclarations: Hashable, Sendable {
+  /// `var` names, functions excluded.
+  public var variables: [NameIndex] = []
+  /// Functions declared at the top level, each once.
+  public var functions: [NameIndex] = []
+  /// `let`, `const`, and `class` names, with whether each is constant.
+  public var lexicals: [LexicalDeclaration] = []
+
+  public init() {}
+
+  public var isEmpty: Bool { variables.isEmpty && functions.isEmpty && lexicals.isEmpty }
+}
+
+public struct LexicalDeclaration: Hashable, Sendable {
+  public var name: NameIndex
+  public var isConstant: Bool
+
+  public init(name: NameIndex, isConstant: Bool) {
+    self.name = name
+    self.isConstant = isConstant
+  }
+}

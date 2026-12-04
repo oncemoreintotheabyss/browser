@@ -66,7 +66,8 @@ Every component is its own Swift package under `Packages/`. Status: **works** me
 | `TextEncoding`    | Networking       | Every WHATWG Encoding decoder                                  | works                        |
 | `MIMESniffing`    | Networking       | MIME types and the MIME Sniffing standard                      | works                        |
 | `Fetch`           | Networking       | Requests, responses, redirects, its own HTTP/1.1               | partial                      |
-| `Cookies`         | Networking       | The cookie draft, with SQLite storage                          | works, not yet used by Fetch |
+| `Cookies`         | Networking       | The cookie draft, with SQLite storage                          | works                        |
+| `HTTPCache`       | Networking       | A private HTTP cache (RFC 9111) for Fetch, memory or disk      | groundwork                   |
 | `WebSecurity`     | Networking       | Structured fields so far; CSP, mixed content, HSTS to come     | partial                      |
 | `DocumentLoader`  | HTML             | Bytes to a parsed document, with encoding sniffing             | works                        |
 | `HTMLParser`      | HTML             | Tokenizer and tree builder                                     | works                        |

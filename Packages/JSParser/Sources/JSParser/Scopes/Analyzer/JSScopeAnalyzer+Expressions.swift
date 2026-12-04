@@ -80,20 +80,26 @@ extension JSScopeAnalyzer {
     }
   }
 
-  /// A call. `eval(...)`, unparenthesized and not optional, is a direct eval candidate
-  /// (PerformEval): if `eval` turns out to be the intrinsic at run time, the code it evaluates sees
-  /// the caller's scope.
+  /// A call. `eval(...)` is a direct eval candidate (PerformEval): if `eval` turns out to be the
+  /// intrinsic at run time, the code it evaluates sees the caller's scope.
   private mutating func visitCall(callee: JSNodeID, arguments: JSNodeList, isOptional: Bool) {
-    switch tree[callee].kind {
-    case .superExpression:
+    if case .superExpression = tree[callee].kind {
       markFunctionUses([.usesSuperCall, .usesThis, .usesNewTarget])
-    case .identifier(let name) where !isOptional && tree.name(name) == "eval":
+    } else {
       visit(callee)
-      markDirectEval()
-    default:
-      visit(callee)
+      if !isOptional, isEvalReference(callee) { markDirectEval() }
     }
     visit(arguments)
+  }
+
+  /// Whether `nodeID` evaluates to a Reference named `eval` that is not a property: `eval` itself,
+  /// or `eval` in parentheses, which keep the Reference. `(0, eval)` and `eval?.()` do not.
+  private func isEvalReference(_ nodeID: JSNodeID) -> Bool {
+    switch tree[nodeID].kind {
+    case .identifier(let name): tree.name(name) == "eval"
+    case .parenthesizedExpression(let expression): isEvalReference(expression)
+    default: false
+    }
   }
 
   private mutating func markDirectEval() {

@@ -1,12 +1,14 @@
-script [0..<140] []
+script [0..<170] []
   - var a @4 [read, captured]
   - function b @16 [captured]
   - function e @57 [captured]
+  - function i @149 [captured]
   function [7..<47] [directEval, sloppyDirectEval, usesThis, usesSuperProperty, usesNewTarget, needsArgumentsObject]
     - parameter c @18 [read, captured]
   function [48..<103] [strict, directEval, usesThis, usesSuperProperty, usesNewTarget, needsArgumentsObject]
   with [104..<123] []
     block [113..<123] []
+  function [140..<169] [directEval, sloppyDirectEval, usesThis, usesSuperProperty, usesNewTarget, needsArgumentsObject]
 references:
   eval @23 read -> free dynamic
   c @28 read -> parameter @18
@@ -18,3 +20,4 @@ references:
   g @115 write -> free dynamic
   a @119 read -> var @4 dynamic
   eval @128 read -> free
+  eval @156 read -> free dynamic

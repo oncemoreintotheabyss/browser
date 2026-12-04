@@ -39,24 +39,39 @@ public struct DOMTree: Sendable {
   public init() {}
 
   /// The stored row of `node`. Every read of a node a caller named goes
-  /// through here.
+  /// through here, and stops the program when `node` was reclaimed.
   @inlinable
   func row(of node: NodeID) -> NodeRow {
-    rows[Int(node.row)]
+    let row = rows[Int(node.row)]
+    precondition(row.generation == node.generation, "a NodeID of a reclaimed node was used")
+    return row
   }
 
   /// The row number of `node`, for walks that start from a node a caller
-  /// named and then follow stored links.
+  /// named and then follow stored links. Checked like ``row(of:)``.
   @inlinable
   func checkedRow(of node: NodeID) -> UInt32 {
-    node.row
+    precondition(
+      rows[Int(node.row)].generation == node.generation,
+      "a NodeID of a reclaimed node was used"
+    )
+    return node.row
   }
 
   /// The node stored in `row`. Every `NodeID` made from a stored row number
   /// goes through here.
   @inlinable
   func node(atRow row: UInt32) -> NodeID {
-    NodeID(row: row)
+    NodeID(row: row, generation: rows[Int(row)].generation)
+  }
+
+  /// Whether `node` names a node of this tree that has not been reclaimed.
+  /// The JavaScript bindings and anything else that keeps `NodeID`s across a
+  /// call to ``reclaim(keeping:)`` can ask this before reading.
+  public func isValid(_ node: NodeID) -> Bool {
+    guard Int(node.row) < rows.count else { return false }
+    let row = rows[Int(node.row)]
+    return row.generation == node.generation && row.document != NodeID.noRow
   }
 
   /// The node a stored link names, or nil when the link is empty.

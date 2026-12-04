@@ -110,6 +110,10 @@ extension BlockLayout {
       flow.add(float)
       return
     }
+    if child.establishesBlockFormattingContext {
+      layoutAvoidingFloats(child, in: containingBlock, flow: &flow, floats: &floats)
+      return
+    }
     if child.style.clear != .none,
       layoutWithClearance(child, in: containingBlock, flow: &flow, floats: &floats)
     {

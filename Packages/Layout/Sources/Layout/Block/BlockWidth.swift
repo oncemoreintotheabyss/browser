@@ -76,7 +76,7 @@ struct BlockWidth {
   /// `box-sizing: border-box` the value includes padding and border, and the
   /// content box is floored at zero
   /// ([CSS Box Sizing 3, section 3.3](https://drafts.csswg.org/css-sizing-3/#box-sizing)).
-  private func contentWidth(_ value: LengthPercentage) -> Double {
+  func contentWidth(_ value: LengthPercentage) -> Double {
     let width = value.resolved(against: containingBlock.width)
     switch style.boxSizing {
     case .borderBox: return max(0, width - edges.horizontal)
@@ -87,7 +87,7 @@ struct BlockWidth {
   /// A margin's value, or nil for `auto`. Percentages refer to the width of
   /// the containing block
   /// ([CSS 2, section 8.3](https://drafts.csswg.org/css2/#margin-properties)).
-  private func margin(_ value: LengthPercentageOrAuto) -> Double? {
+  func margin(_ value: LengthPercentageOrAuto) -> Double? {
     value.lengthPercentage?.resolved(against: containingBlock.width)
   }
 

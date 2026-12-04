@@ -1,0 +1,24 @@
+{
+  "description": "Boxes that establish a block formatting context keep their border boxes off the floats (CSS 2, section 9.5): one with an auto width narrows to the space between a left and a right float, its left margin taken up by the wider float; one with a width that does not fit beside the left float moves down to where the float ends, and the block after it follows it down.",
+  "source": "CSS 2, section 9.5",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "flow-root", "width": 200 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "float": "left", "height": 30, "width": 50 } },
+            { "node": 4, "style": { "display": "block", "float": "right", "height": 10, "width": 40 } },
+            { "node": 5, "style": { "display": "block", "height": 10, "margin-left": 20, "overflow-x": "hidden", "overflow-y": "hidden" } },
+            { "node": 6, "style": { "display": "block", "height": 10, "overflow-x": "hidden", "overflow-y": "hidden", "width": 160 } },
+            { "node": 7, "style": { "display": "block", "height": 5 } }
+          ]
+        }
+      ]
+    }
+  }
+}

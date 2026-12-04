@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added boxes that establish a block formatting context keeping clear of floats (CSS 2, section 9.5): beside them, narrowed if their width is `auto`, or below them.
+
 - Added `clear` and clearance (CSS 2, section 9.5.2) for blocks and floats, with the margin collapsing it interrupts, and floats at the top of a block whose margins are still collapsing waiting for them to settle, as browsers do.
 
 - Added floats in inline content and line boxes shortened beside floats: a float goes at the top of the line it is met on if it fits there and below it if not, and a line too narrow for its content beside a float moves down. A line fragment's rectangle is now the space beside the floats, not always the whole content box. A float met in an inline formatting context is a child of the block container's fragment, after the line it was met on.

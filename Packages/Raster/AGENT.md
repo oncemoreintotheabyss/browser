@@ -26,7 +26,7 @@ What the CoreGraphics backend does with each command:
 
 - Surface: starts transparent. `size * scale` pixels, rounded up; 1 to 16384 pixels on a side, otherwise `RasterError.invalidSurface`.
 - `fillRectangle`, `fillRoundedRectangle`: antialiased fills. On whole device pixels they are exact. Corners are quarter ellipses; radii are clamped to the rectangle but not otherwise corrected (the producer resolves overlapping radii).
-- `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths. Sides join on the line from the outer corner to the inner corner. All styles are drawn solid (see Decisions).
+- `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths. Sides join on the line from the outer corner to the inner corner. `solid`, `double`, `groove`, `ridge`, `inset`, and `outset` are drawn; `dashed` and `dotted` are drawn solid (see Decisions).
 - `drawGlyphRun`: glyph outlines filled with CoreText, gray antialiasing, fractional positions kept. A run whose font cannot be found draws nothing.
 - `drawImage`: the source part scaled to the destination with CoreGraphics' default interpolation. An image missing from the resources draws nothing.
 - `pushClip`, `pushRoundedClip`, `pushTransform`, `pushOpacity` and their pops: one stack. A pop closes the innermost push whatever its kind, a pop with nothing open is ignored, and pushes left open are closed at the end.
@@ -63,15 +63,22 @@ Newest first. What was chosen, what was rejected, and why.
 
 A file that imports both SwiftUI and DisplayList sees two `Color`s, `Font`s, `Rectangle`s, and `RoundedRectangle`s, and `DisplayList.Color` does not help, because `DisplayList` there means the type, not the module. Write the module selector: `DisplayList::Color`.
 
-### Border sides of different colors are painted in a group, then cut to the band
+### Border sides that differ are painted in a group, then cut to the band
 
-When the sides differ in color, each side's part of the box is filled, without antialiasing and replacing what is under it, inside a transparency layer that is clipped to the band. The band's antialiased edge is therefore applied once. Rejected: clipping to each side's part and filling the band four times. Where two sides both touch a pixel on the band's curved edge, that pixel is blended twice and comes out heavier than the same border in one color; `BorderTests.roundedSidesTogetherCoverWhatOneColorCovers` caught it. Rejected: antialiasing the joins. Two half-covered fills leave the background showing through as a faint diagonal line. The cost is a jagged join at 1x and one layer per multi-colored border; a border of one color, the usual case, takes neither path and is a single fill.
+When the sides differ in color, or any has a style other than a solid line, each side's part of the box is filled, without antialiasing and replacing what is under it, inside a transparency layer that is clipped to the band. The band's antialiased edge is therefore applied once. Rejected: clipping to each side's part and filling the band four times. Where two sides both touch a pixel on the band's curved edge, that pixel is blended twice and comes out heavier than the same border in one color; `BorderTests.roundedSidesTogetherCoverWhatOneColorCovers` caught it. Rejected: antialiasing the joins. Two half-covered fills leave the background showing through as a faint diagonal line. The cost is a jagged join at 1x and one layer per multi-colored border; a border of one color, the usual case, takes neither path and is a single fill.
 
 A side's part of the box is a six-cornered polygon: the two outer corners, the two corners of the padding box, and, where the padding box's corner is itself rounded, the far corner of that curve's bounding box. Rejected: half planes through the outer and inner corners. They are unbounded, and reach the band on the far side of the box.
 
-### Every border style is drawn solid for now
+### Border styles: double and the four 3D styles are drawn; dashed and dotted are solid for now
 
-`dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, and `outset` are accepted and drawn as `solid`. A wrong style still puts a line of the correct width and color in the correct place, which is what layout debugging needs first. Next: `double` (two bands, each a third of the width), then the four shaded styles (colors derived from the side's color), then dashes and dots, which need CSS's rules for fitting whole dashes to a side.
+Each side is painted in its own style inside the group described below, so styles can differ per side and all of them follow rounded corners.
+
+- `double`: the side's color, with the middle third of the width cleared. A side thinner than 3 CSS pixels is solid, since it has no room for a gap.
+- `inset`, `outset`: the top and left sides in one shade and the bottom and right in the other. The dark shade is two thirds of each color component; the light shade is the color itself.
+- `groove`, `ridge`: the outer half of the width as `inset` and the inner half as `outset`, or the reverse.
+- `dashed`, `dotted`: drawn as `solid`. A wrong style still puts a line of the correct width and color in the correct place.
+
+Limits: CSS leaves the shades of the 3D styles to the browser, and browsers lighten very dark colors so that a black groove is still visible; here black stays black and the two halves look the same. Dashes and dots are the next thing to add. The design that fits the rest: for each side, stroke the middle line of the band (`edge(inset: 0.5)`) with a dash pattern and a line wide enough to cover the band, inside the same group, so the band clip and the side's region trim it. The work is in the pattern: CSS wants whole dashes at both ends of a side, so the gap must be fitted to the length of each side's stretch of that line, corners included.
 
 ### Text: gray antialiasing, subpixel positions, no LCD smoothing
 

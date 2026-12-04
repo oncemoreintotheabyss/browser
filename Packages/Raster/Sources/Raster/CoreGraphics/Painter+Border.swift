@@ -4,24 +4,26 @@ import DisplayList
 /// Borders.
 extension Painter {
   /// Draws a border as the band between the border box and the padding
-  /// box. Every style is drawn as a solid line for now.
+  /// box.
   func draw(_ border: Border) {
     let geometry = BorderGeometry(border)
-    let edges = [border.top, border.right, border.bottom, border.left]
-    let colors = Set(edges.filter { $0.width > 0 }.map(\.color))
+    let visible = BorderSide.allCases.map { border.edge($0) }.filter { $0.width > 0 }
+    guard let first = visible.first else { return }
 
-    if colors.count == 1, let color = colors.first {
-      // One color all round: no joins to cut, so the band is filled whole.
-      context.setFillColor(color.coreGraphicsColor)
+    let plain = visible.allSatisfy { $0.color == first.color && $0.style.isDrawnSolid }
+    if plain {
+      // One color all round and nothing but solid lines: no joins to cut,
+      // so the band is filled whole.
+      context.setFillColor(first.color.coreGraphicsColor)
       context.addPath(geometry.band)
       context.fillPath(using: .evenOdd)
-    } else if !colors.isEmpty {
+    } else {
       drawSides(of: geometry)
     }
   }
 
-  /// Draws sides of different colors: paints each side's part of the box
-  /// in its color, off to one side, then lets only the band through.
+  /// Draws sides that differ in color or style: paints each side's part of
+  /// the box, off to one side, then lets only the band through.
   ///
   /// The band's antialiased edge is applied once, to the finished picture,
   /// so the border covers exactly what a border of one color would. Inside
@@ -36,13 +38,8 @@ extension Painter {
     context.beginTransparencyLayer(auxiliaryInfo: nil)
     context.setShouldAntialias(false)
     context.setBlendMode(.copy)
-    for side in BorderSide.allCases {
-      let edge = geometry.border.edge(side)
-      guard edge.width > 0 else { continue }
-
-      context.setFillColor(edge.color.coreGraphicsColor)
-      context.addPath(geometry.region(of: side))
-      context.fillPath()
+    for side in BorderSide.allCases where geometry.border.edge(side).width > 0 {
+      paint(side, of: geometry)
     }
     context.endTransparencyLayer()
     context.restoreGState()
@@ -57,5 +54,13 @@ extension Border {
     case .right: right
     case .top: top
     }
+  }
+}
+
+extension BorderStyle {
+  /// Whether the style is, today, painted as one unbroken line in the
+  /// side's own color.
+  var isDrawnSolid: Bool {
+    self == .solid || self == .dashed || self == .dotted
   }
 }

@@ -24,6 +24,7 @@ enum ValueDescription {
     switch value {
     case .color(let color): self.color(color)
     case .content(let content): self.content(content)
+    case .counterChanges(let changes): counterChanges(changes)
     case .display(let display): display.keyword ?? "\(display)"
     case .fontFamily(let families): families.map(family).joined(separator: ", ")
     case .fontSize(let size): fontSize(size)
@@ -43,6 +44,14 @@ enum ValueDescription {
     if let percentage = length.percentage { parts.append(number(percentage) + "%") }
     parts += length.calculations.map(CalculationDescription.text)
     return parts.count == 1 ? parts[0] : "calc(" + parts.joined(separator: " + ") + ")"
+  }
+
+  static func counterChanges(_ changes: [CounterChange]) -> String {
+    guard !changes.isEmpty else { return "none" }
+    return changes.map { change in
+      let name = change.isReversed ? "reversed(\(change.name))" : change.name
+      return change.value.map { "\(name) \($0)" } ?? name
+    }.joined(separator: " ")
   }
 
   static func listStyleType(_ type: ListStyleType) -> String {
@@ -108,6 +117,9 @@ enum ValueDescription {
         switch item {
         case .attribute(let name): "attr(\(name))"
         case .closeQuote: "close-quote"
+        case .counter(let name, let style): "counter(\(name), \(style))"
+        case .counters(let name, let separator, let style):
+          "counters(\(name), \"\(separator)\", \(style))"
         case .noCloseQuote: "no-close-quote"
         case .noOpenQuote: "no-open-quote"
         case .openQuote: "open-quote"

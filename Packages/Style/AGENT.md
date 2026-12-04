@@ -34,7 +34,7 @@ The command-line tool of milestone E-3: an HTML file in, every element with its 
 
 ### What Layout and Paint get
 
-Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::before` and `::after` are element nodes with their text as a child text node; markers are not generated yet, though `list-style-type` and `list-style-position` are computed.
+Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::marker`, `::before`, and `::after` are element nodes with their text as a child text node, counters already resolved into it. A list item (`display` with `isListItem`) gets a `::marker` first child when its marker has content: `content` on `::marker`, else the marker string of `list-style-type` (`"1. "`, `"• "`, a string). Layout places it by the item's `list-style-position` (see `StyleOutput`'s "What goes in the tree").
 
 ## Conformance
 
@@ -71,6 +71,12 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Counters are resolved during the tree walk, in tree order
+
+`counter-reset`, `counter-increment`, and `counter-set` are Style's own properties, like `content` (new `PropertyID` cases and a `SpecifiedValue.counterChanges` case, additive for the same reason as the `list-style` decision below). The tree walk keeps CSS Lists 3, section 4.4's CSS counters sets (`CounterScopes`): each element and generated pseudo-element inherits counters from its preceding sibling or parent and their values from the element before it in tree order, then applies reset, increment (with the implicit `list-item` increment of section 4.6), and set, unless it is `display: none` (section 4.5); `counter()` and `counters()` read the result, and instantiate a counter at 0 when there is none. Only the sets an unfinished parent or the next sibling still needs are kept. HTML's list attributes are presentational hints (`PresentationalHints`): `li value` as `counter-set: list-item value`, `ol start` and `reversed` as `counter-reset`, as section 15.3.7 of the HTML Standard says, in the user-agent origin after every user-agent rule; an element with one is not shared through the style cache. A reversed counter given no starting value gets section 4.4.2's value only for `list-item`, from the list's own `li` elements in the DOM (their `value` attributes included); computing it in general needs the styles of elements not yet styled, so other reversed counters start at 0. `::marker` rules are filed in the rule set now, and the user-agent stylesheet gives markers `white-space: pre`; other `::marker` property restrictions (section 3.1.1) are not applied.
+
+Counter styles: `decimal`, `decimal-leading-zero`, the numeric scripts of CSS Counter Styles 3, section 6.1, `lower-roman` and `upper-roman` (1 to 3999), `lower-alpha`, `upper-alpha`, `lower-latin`, `upper-latin`, `lower-greek`, and the bullets `disc`, `circle`, `square`, `disclosure-open`, and `disclosure-closed`. The other predefined styles (CJK, Hebrew, Armenian, Georgian, kana, Ethiopic) and `@counter-style` rules, which are dropped, fall back to `decimal`, which is what a style that does not exist does. Rejected: a counters pass over the finished styled tree, which would have to write text into the tree after the fact.
 
 ### `list-style` without images, and a `SpecifiedValue` case for its type
 

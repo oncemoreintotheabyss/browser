@@ -127,7 +127,7 @@ content: "a" attr(title) open-quote close-quote no-open-quote no-close-quote
 content: "x" / "alt"
   content: "x"
 content: counter(item)
-  invalid
+  content: counter(item, decimal)
 content: url(a.png)
   invalid
 --Brand-color: #f00

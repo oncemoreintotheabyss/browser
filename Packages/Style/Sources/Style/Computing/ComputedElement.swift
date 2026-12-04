@@ -13,6 +13,11 @@ struct ComputedElement: Hashable {
   /// The computed `content`, read for `::before` and `::after`.
   var content: GeneratedContent
 
+  /// The computed `counter-reset`, `counter-increment`, and `counter-set`
+  /// (CSS Lists 3, section 4): what the element does to counters. Not
+  /// inherited.
+  var counters = CounterProperties.Computed()
+
   /// What the root element's parent would be: nothing set, nothing
   /// inherited.
   static let initial = Self(style: .initial, customProperties: [:], content: .normal)

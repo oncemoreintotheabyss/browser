@@ -118,6 +118,11 @@ html
       li
         display: list-item;
         text-align: left;
+        li::marker
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "• "
         "one"
         ol
           display: block;
@@ -128,6 +133,12 @@ html
             display: list-item;
             list-style-type: decimal;
             text-align: left;
+            li::marker
+              list-style-type: decimal;
+              text-align: left;
+              text-wrap-mode: nowrap;
+              white-space-collapse: preserve;
+              "1. "
             "nested"
     "\n"
     blockquote

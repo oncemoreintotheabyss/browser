@@ -1,0 +1,38 @@
+counter-reset: none
+  counter-reset: none
+counter-reset: chapter
+  counter-reset: chapter
+counter-reset: chapter 3 section
+  counter-reset: chapter 3 section
+counter-reset: reversed(list-item)
+  counter-reset: reversed(list-item)
+counter-reset: reversed(list-item) 5
+  counter-reset: reversed(list-item) 5
+counter-reset: none chapter
+  invalid
+counter-reset: inherit 1
+  invalid
+counter-reset: 3
+  invalid
+counter-increment: list-item -1
+  counter-increment: list-item -1
+counter-increment: reversed(list-item)
+  invalid
+counter-set: section
+  counter-set: section
+counter-set: section calc(2 * 3)
+  counter-set: section 6
+content: counter(item)
+  content: counter(item, decimal)
+content: counter(item, upper-roman) ". "
+  content: counter(item, upper-roman) ". "
+content: counters(item, ".")
+  content: counters(item, ".", decimal)
+content: counters(item, ".", lower-alpha)
+  content: counters(item, ".", lower-alpha)
+content: counters(item)
+  invalid
+content: counter(none)
+  invalid
+content: counter(item, none)
+  content: counter(item, none)

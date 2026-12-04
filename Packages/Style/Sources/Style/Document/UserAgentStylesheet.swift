@@ -142,12 +142,25 @@ enum UserAgentStylesheet {
     }
     dd { margin-inline-start: 40px; }
     dir, menu, ol, ul { padding-inline-start: 40px; }
+    ol, ul, menu { counter-reset: list-item; }
     ol { list-style-type: decimal; }
     dir, menu, ul { list-style-type: disc; }
     :is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: circle; }
     :is(dir, menu, ol, ul) :is(dir, menu, ol, ul) :is(dir, menu, ul) {
       list-style-type: square;
     }
+    /* The presentational hints of the type attribute. */
+    ol[type="1"], li[type="1"] { list-style-type: decimal; }
+    ol[type=a s], li[type=a s] { list-style-type: lower-alpha; }
+    ol[type=A s], li[type=A s] { list-style-type: upper-alpha; }
+    ol[type=i s], li[type=i s] { list-style-type: lower-roman; }
+    ol[type=I s], li[type=I s] { list-style-type: upper-roman; }
+    ul[type=none i], li[type=none i] { list-style-type: none; }
+    ul[type=disc i], li[type=disc i] { list-style-type: disc; }
+    ul[type=circle i], li[type=circle i] { list-style-type: circle; }
+    ul[type=square i], li[type=square i] { list-style-type: square; }
+    /* CSS Lists 3, section 3.1: a marker's white space is kept. */
+    ::marker { white-space: pre; }
 
     /* 15.3.8 Tables */
     table { display: table; }
@@ -212,6 +225,7 @@ enum UserAgentStylesheet {
     details, summary { display: block; }
     details > summary:first-of-type {
       display: list-item;
+      counter-increment: list-item 0;
       list-style: disclosure-closed inside;
     }
     details[open] > summary:first-of-type { list-style-type: disclosure-open; }

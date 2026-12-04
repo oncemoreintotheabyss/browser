@@ -1,10 +1,12 @@
 import CSSParser
+import StyleOutput
 
 /// `content`: CSS Generated Content 3, section 1.
 ///
 /// `normal | none | <content-list> [ / <string>+ ]?`, where the list items
-/// supported are strings, `attr()` with an attribute name, and the four
-/// quote keywords. Images, counters, `leader()`, and `contents` are not,
+/// supported are strings, `attr()` with an attribute name, `counter()`,
+/// `counters()`, and the four quote keywords. Images, `leader()`, and
+/// `contents` are not,
 /// so a declaration using them is invalid here. The alternative text after
 /// `/` is matched and dropped: it is for speech, not rendering.
 enum ContentProperty {
@@ -52,8 +54,44 @@ enum ContentProperty {
         return nil
       }
       return .attribute(name)
+    case .function(let function) where function.name.asciiLowercased() == "counter":
+      return counter(function.value, hasSeparator: false)
+    case .function(let function) where function.name.asciiLowercased() == "counters":
+      return counter(function.value, hasSeparator: true)
     default:
       return nil
     }
+  }
+
+  /// `counter( <counter-name>, <counter-style>? )` and `counters(
+  /// <counter-name>, <string>, <counter-style>? )`: CSS Lists 3, section
+  /// 4.7. The style defaults to `decimal`; only named counter styles are
+  /// supported, not `symbols()`.
+  private static func counter(_ values: [CSSComponentValue], hasSeparator: Bool)
+    -> GeneratedContent.Item?
+  {
+    var arguments = ValueCursor(values)
+    guard case .identifier(let identifier) = arguments.consume()?.tokenKind,
+      let name = CounterProperties.counterName(identifier)
+    else { return nil }
+    var separator = ""
+    if hasSeparator {
+      guard arguments.consumeComma(), case .string(let text) = arguments.consume()?.tokenKind
+      else { return nil }
+      separator = text
+    }
+    var style = "decimal"
+    if arguments.consumeComma() {
+      // `none` "inserts nothing" (section 4.7's example, from CSS 2).
+      switch ListStyleProperties.type(&arguments) {
+      case .counterStyle(let named)?: style = named
+      case ListStyleType.none?: style = "none"
+      default: return nil
+      }
+    }
+    guard arguments.isAtEnd else { return nil }
+    return hasSeparator
+      ? .counters(name: name, separator: separator, style: style)
+      : .counter(name: name, style: style)
   }
 }

@@ -5,10 +5,13 @@ import StyleOutput
 /// The cascade runs over these. Most are the physical longhands of
 /// `StyleOutput`; the flow-relative ones are mapped onto those once the
 /// element's `writing-mode` and `direction` are known; `content` is read
-/// by Style itself to generate `::before` and `::after`; custom properties
-/// carry their names.
+/// by Style itself to generate `::before` and `::after`, and so are the
+/// counter properties; custom properties carry their names.
 public enum PropertyID: Sendable, Hashable {
   case content
+  case counterIncrement
+  case counterReset
+  case counterSet
   case custom(String)
   case logical(LogicalProperty)
   case physical(StyleProperty)
@@ -17,6 +20,9 @@ public enum PropertyID: Sendable, Hashable {
   public var name: String {
     switch self {
     case .content: "content"
+    case .counterIncrement: "counter-increment"
+    case .counterReset: "counter-reset"
+    case .counterSet: "counter-set"
     case .custom(let name): name
     case .logical(let property): property.name
     case .physical(let property): property.rawValue
@@ -27,7 +33,7 @@ public enum PropertyID: Sendable, Hashable {
   /// do (CSS Variables 1, section 2: "Inherited: yes"); `content` does not.
   var isInherited: Bool {
     switch self {
-    case .content: false
+    case .content, .counterIncrement, .counterReset, .counterSet: false
     case .custom: true
     case .logical: false
     case .physical(let property): property.isInherited

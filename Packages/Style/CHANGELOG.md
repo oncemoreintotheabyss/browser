@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Counters: `counter-reset` (with `reversed()`), `counter-increment`, `counter-set`, and `counter()` and `counters()` in `content`, with CSS Lists 3's inheritance and nesting and the implicit `list-item` counter. List items get `::marker` nodes with their marker string; HTML's `ol start`, `reversed`, `type`, and `li value` are honored.
 - `list-style-type`, `list-style-position`, and the `list-style` shorthand, computed into `StyleOutput`'s new properties, with HTML's list styles in the user-agent stylesheet.
 - `ex`, `ch`, `cap`, `ic`, their root forms, and `lh` under `line-height: normal` use the first available font's metrics from `Typesetting` when `StyleResolver` is given a `TextMeasuring`; `print-styles` measures with the system's fonts.
 - CSS Color 4 and 5: `lab()`, `lch()`, `oklab()`, `oklch()`, `color()` with every predefined space, relative colors, `color-mix()`, and `light-dark()`, converted to sRGB with the spec's gamut mapping. `currentcolor` inside a color function and math functions that need the element's font are resolved when computed. web-platform-tests' color parsing files run under the ratchet: 11038 of 11055 cases pass. Keywords compare in ASCII case only, so a Kelvin sign is not a `k`.

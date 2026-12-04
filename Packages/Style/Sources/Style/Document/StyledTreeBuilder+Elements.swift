@@ -14,12 +14,14 @@ extension StyledTreeBuilder {
     let matches = ruleSet.matches(
       element, pseudoElement: nil, matcher: matcher, filter: ancestorFilter)
     let styleAttribute = styleAttributeDeclarations(of: element)
+    let hints = PresentationalHints.declarations(of: element, in: matcher.tree.tree)
     let key = CacheKey(
       parent: parent, containerDisplay: container, matches: matches, pseudoElement: nil)
-    let isCacheable = styleAttribute.isEmpty && !isRoot
+    let isCacheable = styleAttribute.isEmpty && hints.isEmpty && !isRoot
     if isCacheable, let cached = cache[key] { return cached }
     let matched =
-      ruleSet.declarations(of: matches) + ruleSet.styleAttributeDeclarations(styleAttribute)
+      ruleSet.declarations(of: matches) + ruleSet.presentationalHintDeclarations(hints)
+      + ruleSet.styleAttributeDeclarations(styleAttribute)
     let computer = StyleComputer(
       parent: parent,
       root: isRoot ? nil : root,
@@ -48,6 +50,40 @@ extension StyledTreeBuilder {
     }
   }
 
+  /// The computed values of one of the element's pseudo-elements, or nil
+  /// when no rule names it.
+  mutating func computePseudoElement(
+    _ kind: StyleOutput.PseudoElement,
+    of element: NodeID,
+    style: ComputedElement,
+    container: Display?
+  ) -> ComputedElement? {
+    let selected: Selectors.PseudoElement
+    switch kind {
+    case .after: selected = .after
+    case .before: selected = .before
+    case .marker: selected = .marker
+    }
+    let ruleSet = resolver.ruleSet
+    let matches = ruleSet.matches(
+      element, pseudoElement: selected, matcher: matcher, filter: ancestorFilter)
+    guard !matches.entries.isEmpty else { return nil }
+    let key = CacheKey(
+      parent: style, containerDisplay: container, matches: matches, pseudoElement: kind)
+    if let cached = cache[key] { return cached }
+    let computer = StyleComputer(
+      parent: style,
+      root: root,
+      environment: resolver.environment,
+      isRoot: false,
+      containerDisplay: container,
+      fontMetrics: resolver.fontMetrics
+    )
+    let computed = resolver.compute(ruleSet.declarations(of: matches), computer: computer)
+    cache[key] = computed
+    return computed
+  }
+
   /// Adds `::before` or `::after` as the last child of the element's
   /// styled node, when rules give it a `content` that generates a box. CSS
   /// Generated Content 3, section 1: `normal` "for ::before and ::after ...
@@ -60,68 +96,29 @@ extension StyledTreeBuilder {
     style: ComputedElement,
     container: Display?
   ) {
-    let selected: Selectors.PseudoElement = kind == .before ? .before : .after
-    let ruleSet = resolver.ruleSet
-    let matches = ruleSet.matches(
-      element, pseudoElement: selected, matcher: matcher, filter: ancestorFilter)
-    guard !matches.entries.isEmpty else { return }
-    let key = CacheKey(
-      parent: style, containerDisplay: container, matches: matches, pseudoElement: kind)
-    let computed: ComputedElement
-    if let cached = cache[key] {
-      computed = cached
-    } else {
-      let computer = StyleComputer(
-        parent: style,
-        root: root,
-        environment: resolver.environment,
-        isRoot: false,
-        containerDisplay: container,
-        fontMetrics: resolver.fontMetrics
-      )
-      computed = resolver.compute(ruleSet.declarations(of: matches), computer: computer)
-      cache[key] = computed
-    }
-    guard case .items(let items) = computed.content, computed.style.display != .none else {
-      return
-    }
-    let text = generatedText(items, of: element)
+    guard
+      let computed = computePseudoElement(kind, of: element, style: style, container: container),
+      case .items(let items) = computed.content, computed.style.display != .none
+    else { return }
+    var counters = elementCounters(computed, of: element, parent: styledNode)
+    let text = generatedText(items, of: element, counters: &counters)
+    appendGeneratedNode(kind, of: element, style: computed, text: text, to: styledNode)
+    counterScopes.record(
+      counters.set, node: counters.creator, parent: styledNode.index, hasChildren: false)
+  }
+
+  /// Adds a pseudo-element's node and its text.
+  mutating func appendGeneratedNode(
+    _ kind: StyleOutput.PseudoElement,
+    of element: NodeID,
+    style: ComputedElement,
+    text: String,
+    to styledNode: StyledNodeID
+  ) {
     let origin = origin(of: element, pseudoElement: kind)
-    let pseudoNode = tree.appendElement(style: computed.style, origin: origin, to: styledNode)
+    let pseudoNode = tree.appendElement(style: style.style, origin: origin, to: styledNode)
     if !text.isEmpty {
       tree.appendText(text, origin: origin, to: pseudoNode)
     }
-  }
-
-  /// The text of a `content` list. Quotes nest across the document in tree
-  /// order (CSS Generated Content 3, section 4.2): `open-quote` uses the
-  /// quote for the current depth and goes one deeper, `close-quote` goes
-  /// one shallower and uses that depth's, and "a close-quote or
-  /// no-close-quote that would make the quote depth negative ... is
-  /// ignored".
-  /// `quotes` is not supported, so the quotes are `auto`'s for English:
-  /// double curly quotes outside, single ones inside.
-  mutating func generatedText(_ items: [GeneratedContent.Item], of element: NodeID) -> String {
-    var text = ""
-    for item in items {
-      switch item {
-      case .string(let string):
-        text += string
-      case .attribute(let name):
-        text += matcher.tree.tree.attribute(localName: name, namespace: nil, of: element) ?? ""
-      case .openQuote:
-        text += quoteDepth == 0 ? "\u{201C}" : "\u{2018}"
-        quoteDepth += 1
-      case .noOpenQuote:
-        quoteDepth += 1
-      case .closeQuote:
-        guard quoteDepth > 0 else { continue }
-        quoteDepth -= 1
-        text += quoteDepth == 0 ? "\u{201D}" : "\u{2019}"
-      case .noCloseQuote:
-        quoteDepth = max(quoteDepth - 1, 0)
-      }
-    }
-    return text
   }
 }

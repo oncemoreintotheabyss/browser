@@ -20,6 +20,8 @@ struct StyledTreeBuilder {
   var styledNodes: [NodeID: StyledNodeID] = [:]
   /// The depth of nested quotes, for `open-quote` and `close-quote`.
   var quoteDepth = 0
+  /// Counters, as the walk meets elements in tree order.
+  var counterScopes = CounterScopes()
   /// Computed styles by everything that decides them, for elements without
   /// a `style` attribute: siblings matching the same rules under the same
   /// parent share one computation, and so one set of groups.
@@ -67,6 +69,8 @@ struct StyledTreeBuilder {
       metrics: rootMetrics)
     let rootNode = tree.setRoot(style: rootStyle.style, origin: origin(of: rootElement))
     styledNodes[rootElement] = rootNode
+    let rootCounters = elementCounters(rootStyle, of: rootElement, parent: nil)
+    counterScopes.record(rootCounters.set, node: rootNode.index, parent: nil, hasChildren: true)
     var steps: [Step] = []
     enter(rootElement, styledNode: rootNode, style: rootStyle, container: nil, steps: &steps)
     while let step = steps.popLast() {
@@ -78,6 +82,7 @@ struct StyledTreeBuilder {
         // only make the filter say "maybe" more often, never wrongly "no".
         appendPseudoElement(
           .after, of: element, to: styledNode, style: style, container: container)
+        counterScopes.finish(node: styledNode.index)
         ancestorFilter.pop()
       }
     }
@@ -96,6 +101,9 @@ struct StyledTreeBuilder {
       let style = computeElement(node, parent: parentStyle, container: container, isRoot: false)
       let styledNode = tree.appendElement(style: style.style, origin: origin(of: node), to: parent)
       styledNodes[node] = styledNode
+      let counters = elementCounters(style, of: node, parent: parent)
+      counterScopes.record(
+        counters.set, node: styledNode.index, parent: parent.index, hasChildren: true)
       enter(node, styledNode: styledNode, style: style, container: container, steps: &steps)
     case .cdataSection, .text:
       let styledNode = tree.appendText(
@@ -120,6 +128,7 @@ struct StyledTreeBuilder {
     steps: inout [Step]
   ) {
     let childContainer = style.style.display == .contents ? container : style.style.display
+    appendMarker(of: element, to: styledNode, style: style, container: childContainer)
     appendPseudoElement(
       .before, of: element, to: styledNode, style: style, container: childContainer)
     ancestorFilter.push(AncestorFilter.hashes(of: element, in: dom))

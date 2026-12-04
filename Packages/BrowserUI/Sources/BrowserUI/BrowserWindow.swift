@@ -15,6 +15,7 @@ public struct BrowserWindow: View {
   /// SwiftUI re-creating this view's value never makes a second set of tabs.
   @State private var viewModel: BrowserWindowViewModel?
 
+  @Environment(\.appearsActive) private var appearsActive
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openWindow) private var openWindow
   @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
@@ -32,6 +33,11 @@ public struct BrowserWindow: View {
           }
           .focusedSceneValue(viewModel)
           .onChange(of: viewModel.hasNoTabsLeft, closeWhenNoTabsAreLeft)
+          .onChange(of: appearsActive, initial: true) {
+            if appearsActive {
+              model.windowCameToFront(viewModel)
+            }
+          }
           .onDisappear {
             model.closeWindow(viewModel)
           }

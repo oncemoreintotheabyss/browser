@@ -27,6 +27,14 @@ public final class BrowserModel {
   /// The open windows, in the order they opened.
   private(set) var windows: [BrowserWindowViewModel] = []
 
+  /// The browser window last in front, where a page opened from the
+  /// bookmarks or history window goes. Set by ``windowCameToFront(_:)``.
+  @ObservationIgnored var frontmostWindow: BrowserWindowViewModel?
+
+  /// A page for the next window to open to, because none was open to show
+  /// it. Set by ``openInFrontmostWindow(_:)``.
+  @ObservationIgnored var urlForNextWindow: URL?
+
   let store: any BrowserDataStore
 
   private let homeURLOverride: URL?
@@ -104,7 +112,10 @@ public final class BrowserModel {
       searchProvider: settings.searchProvider,
       store: store
     )
-    if windowsToRestore.isEmpty {
+    if let url = urlForNextWindow {
+      window.openTab(loading: url)
+      urlForNextWindow = nil
+    } else if windowsToRestore.isEmpty {
       window.openTab(loading: homeURL)
     } else {
       window.restore(windowsToRestore.removeFirst())
@@ -125,6 +136,9 @@ public final class BrowserModel {
   /// Forgets a window that has closed, so the session no longer has it.
   func closeWindow(_ window: BrowserWindowViewModel) {
     windows.removeAll { $0 === window }
+    if frontmostWindow === window {
+      frontmostWindow = nil
+    }
   }
 
   /// Puts new settings in effect, in every open window, and saves them.

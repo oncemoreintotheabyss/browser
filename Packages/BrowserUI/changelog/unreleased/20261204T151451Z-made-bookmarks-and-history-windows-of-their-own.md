@@ -1,0 +1,1 @@
+- Made bookmarks and history windows of their own on macOS; pages opened from them go to the browser window last in front.

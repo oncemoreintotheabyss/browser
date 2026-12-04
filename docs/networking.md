@@ -8,7 +8,8 @@ URLs, fetching, MIME types, cookies, and web security. Packages: `WebURL`, `Fetc
 - **Fetch.** The Fetch standard's request and response model, main fetch, HTTP fetch with its own redirect handling, `data:`, `about:blank`, and `file:` URLs, referrer policy, and network errors with a reason. It has its own HTTP/1.1 client on Apple's Network framework. It has loaded example.com, danluu.com, and `http://info.cern.ch` in the browser.
 - **MIME types.** One shared MIME type and the MIME Sniffing standard's algorithms, used by the loader and image decoding.
 - **Cookies.** The current cookie draft (RFC 6265bis, draft 22): parsing, storage with the public suffix list, `SameSite`, prefixes, and the Cookie header, in memory or on SQLite. Not yet called by Fetch: pull request 271 is in review.
-- **Structured fields.** `WebSecurity` has a parser for HTTP Structured Field Values (RFC 9651), the start of Content Security Policy, mixed content, HSTS, and Permissions Policy (issue 269, paused).
+- **Structured fields.** `WebSecurity` has a parser for HTTP Structured Field Values (RFC 9651).
+- **Content Security Policy.** `WebSecurity` parses CSP Level 3 policies from headers and `<meta>` and answers the spec's checks: requests and redirects, responses, inline scripts, styles, and attributes (nonces, hashes, `'strict-dynamic'`, `'unsafe-hashes'`), `javascript:` URLs, form submissions, `frame-ancestors`, `base-uri`, and `eval` and WebAssembly. Violations come back as data. Not yet called by Fetch or documents; `Packages/WebSecurity/AGENT.md` says where they must call it.
 
 ## Conformance
 
@@ -27,7 +28,7 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 
 - HTTP/2, compressed responses (gzip, brotli), streaming bodies, connection reuse, and the HTTP cache: issue 262, paused.
 - CORS: cross-origin CORS requests fail closed.
-- Content Security Policy, mixed content blocking, HSTS, authentication, service workers.
+- Enforcing Content Security Policy (Fetch and documents do not call `WebSecurity` yet), mixed content blocking, HSTS, authentication, service workers.
 
 ## Decisions worth knowing
 

@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Attributes are stored in one array for the whole tree instead of a list per element: building a tree is about 15% faster and dropping it more than twice as fast.
 - `script/benchmark` compares two ways of storing attributes: a list per element, and one array for the whole tree. `script/benchmark <count> attributes` runs only those and `DOMTree`.
 - Added `reclaim(keeping:)`, which frees every node not reachable from the given nodes and reuses their rows, and `isValid(_:)`. `NodeID` carries a generation, so reading through the `NodeID` of a reclaimed node stops the program instead of reading whatever replaced it.
 - `element(withID:in:)` reads an index of IDs instead of walking the tree.

@@ -62,12 +62,28 @@ Its last row is not a candidate but `DOMTree` itself, driven through its public 
 In rough order of who is waiting for it:
 
 - The standard's mutation records, built on the change log (see "A change log the owner drains").
-- Attributes in one array owned by the tree (see "The reads that traversal is made of are inlinable").
 - `Attr` nodes, `isEqualNode`, `CharacterData` offsets (`substringData`, `insertData`, `splitText`), shadow trees, events, ranges, `NodeIterator` and `TreeWalker`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Attributes in one array for the whole tree
+
+Chosen: every attribute of every element is an `Attribute` in one array the tree owns, `attributeSlots`; an element's record holds where its attributes start and how many there are (two `UInt32`s where the list used to be, so the record is no bigger). An element's attributes are contiguous and in order. Adding one to an element whose range is not at the end of the array first moves the range to the end and empties the old slots; removing one moves the rest of the range up. When more than half the array (and more than 1,024 slots) is unused, it is compacted in one pass over the element records, only between operations, never while a range is moving. Freeing an element empties its slots. Copies append the original's attributes one by one (by index: a slice of the array held across an append would copy the whole array, which is also why moving a range appends slot by slot).
+
+Why: each element with attributes used to make one heap allocation for its list, which building and tearing down paid for. A parser adds an element's attributes right after creating it, so its range is at the end of the array and nothing ever moves while a page is built.
+
+Measured first as two candidates in `script/benchmark` (`script/benchmark 1000000 attributes`): a row arena with string names and either a list per element or one array, otherwise identical. Quiet runs, nanoseconds per node: build 47.3 to 50.0 against 43.6 to 46.8, teardown 22.7 to 23.3 against 8.6 to 8.9, the reads the same. Then `DOMTree` itself, interleaved runs of `script/benchmark 1000000 public` before and after:
+
+| `DOMTree` through its public API | Build | Match name | Match class | Walk to root | Rotate | Teardown |
+|----------------------------------|------:|-----------:|------------:|-------------:|-------:|---------:|
+| a list per element               |  84.8 |       14.7 |        33.1 |         16.2 |   17.0 |     22.7 |
+| one array for the tree           |  72.0 |       14.9 |        33.5 |         15.4 |   17.2 |      8.8 |
+
+Cost: `attributes(of:)` now copies the element's attributes into a new array instead of handing out the stored one; it is used for serialization, not on the matching paths, which read the slots in place. Changing an attribute of an element whose range is not at the end moves its attributes, which a script setting attributes on old elements pays for; the compaction bounds the waste at half the array.
+
+Rejected: a list per element (the old design, slower above); a fixed number of inline attributes per record (it grows every element, most of which have one or two attributes, and still needs a fallback).
 
 ### An index of IDs for the whole tree, filtered at lookup
 
@@ -174,7 +190,7 @@ The standard calls this the document's "type" ("xml" or "html"). `DocumentType` 
 
 ### Attributes are values on their element, not nodes in the tree
 
-Chosen: an element's attributes are a list of plain values (namespace, prefix, local name, value) stored with the element.
+Chosen: an element's attributes are a list of plain values (namespace, prefix, local name, value) stored with the element (since moved into one array for the whole tree; see "Attributes in one array for the whole tree").
 
 Rejected: an `Attr` node per attribute, as the standard's IDL has it. Attributes never participate in the tree (no parent, no children, no siblings), so making each one a row would spend 28 bytes of links on nothing, and the parser, selector matching, and style only ever want name and value. The Bindings package can give scripts `Attr` objects whose identity is (element, namespace, local name); detached `Attr` nodes (`createAttribute`, `setAttributeNode`) can be added then as a side table without changing how elements store attributes.
 

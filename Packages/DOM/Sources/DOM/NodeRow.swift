@@ -3,15 +3,20 @@
 ///
 /// Links are row numbers, with `NodeID.noRow` for "none". Keep this small and
 /// free of references: traversal reads rows and nothing else.
+///
+/// It is usable from inline code, not public: the reads that traversal is made
+/// of are inlined into the packages that call them, and those need to see the
+/// layout. Nothing outside this package can name it.
+@usableFromInline
 struct NodeRow: Sendable {
-  var parent = NodeID.noRow
-  var firstChild = NodeID.noRow
-  var lastChild = NodeID.noRow
-  var previousSibling = NodeID.noRow
-  var nextSibling = NodeID.noRow
+  @usableFromInline var parent = NodeID.noRow
+  @usableFromInline var firstChild = NodeID.noRow
+  @usableFromInline var lastChild = NodeID.noRow
+  @usableFromInline var previousSibling = NodeID.noRow
+  @usableFromInline var nextSibling = NodeID.noRow
   /// The row of this node's node document. A document's is its own row.
-  var document: UInt32
+  @usableFromInline var document: UInt32
   /// An index into the side array for this node's kind.
-  var payload: UInt32
-  var kind: NodeKind
+  @usableFromInline var payload: UInt32
+  @usableFromInline var kind: NodeKind
 }

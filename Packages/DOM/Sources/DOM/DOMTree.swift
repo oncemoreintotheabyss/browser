@@ -12,7 +12,7 @@
 ///
 /// Passing a `NodeID` to a tree that did not make it is a programming error.
 public struct DOMTree: Sendable {
-  var rows: ContiguousArray<NodeRow> = []
+  @usableFromInline var rows: ContiguousArray<NodeRow> = []
   var documents: ContiguousArray<DocumentRecord> = []
   var documentTypes: ContiguousArray<DocumentTypeRecord> = []
   var elements: ContiguousArray<ElementRecord> = []
@@ -25,6 +25,7 @@ public struct DOMTree: Sendable {
   public init() {}
 
   /// What kind of node `node` is.
+  @inlinable
   public func kind(of node: NodeID) -> NodeKind {
     rows[Int(node.row)].kind
   }
@@ -33,6 +34,7 @@ public struct DOMTree: Sendable {
   /// adopted into. A document's node document is itself.
   ///
   /// https://dom.spec.whatwg.org/#concept-node-document
+  @inlinable
   public func nodeDocument(of node: NodeID) -> NodeID {
     NodeID(row: rows[Int(node.row)].document)
   }

@@ -222,6 +222,36 @@ import Testing
     #expect(tree.elements(withClassNames: "b", in: document) == [fixture.documentElement])
   }
 
+  // Not from web-platform-tests: `hasClass` must agree with `classNames`.
+  // https://dom.spec.whatwg.org/#concept-class
+  @Test mutating func hasClassAgreesWithClassNames() throws {
+    let element = try tree.append(tree.createElement("div", in: document), to: fixture.body)
+    let values = [
+      "", " ", "a", " a ", "a b", "ab", "a\tb\nc\u{C}d\re", "A", "é É", "aa a", "b a b",
+    ]
+    let candidates = ["", "a", "b", "c", "d", "e", "ab", "aa", "A", "é", "É", "a b", " "]
+    for value in values {
+      try setClass(value, on: element)
+      let classes = tree.classNames(of: element)
+      for candidate in candidates {
+        #expect(
+          tree.hasClass(candidate, of: element) == classes.contains(candidate),
+          "\(candidate.debugDescription) in \(value.debugDescription)"
+        )
+      }
+    }
+    try setClass("Foo bar", on: element)
+    #expect(!tree.hasClass("foo", of: element))
+    #expect(tree.hasClass("foo", of: element, ignoringASCIICase: true))
+    #expect(tree.hasClass("BAR", of: element, ignoringASCIICase: true))
+    #expect(!tree.hasClass("fo", of: element, ignoringASCIICase: true))
+    try setClass("\u{212A}", on: element)
+    #expect(!tree.hasClass("k", of: element, ignoringASCIICase: true))
+    tree.removeAttribute("class", from: element)
+    #expect(!tree.hasClass("a", of: element))
+    #expect(!tree.hasClass("a", of: document))
+  }
+
   // getElementsByClassName-03.htm through getElementsByClassName-06.htm
   @Test mutating func changesToTheClassAttributeShow() throws {
     try setClass("a", on: fixture.documentElement)

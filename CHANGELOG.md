@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The conformance result template has a "Networking" area; every package's copy is recopied.
 - CI uploads each package job's conformance results, and a failed job's reference image failures, as artifacts, and runs the repo's RSpec specs. A weekly (and manually triggered) Conformance workflow tests every opted-in package and opens or updates one pull request refreshing `project/CONFORMANCE.md`.
 - Conformance results: packages copy `Templates/Conformance/ConformanceResult.swift` into their tests to write each ratchet's counts as JSON to `.build/conformance/`, and `script/conformance` runs, collects, and prints them, and writes `project/CONFORMANCE.md` and `project/conformance.json`. The repo's Ruby has RSpec specs in `spec/`. A change under `project/` no longer tests every package.
 - SwiftLint's line length ignores lines whose length comes from a URL, so spec citations stay on one line.

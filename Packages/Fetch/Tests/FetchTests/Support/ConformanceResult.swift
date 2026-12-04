@@ -15,6 +15,7 @@ struct ConformanceResult {
     case css = "CSS"
     case html = "HTML"
     case javaScript = "JavaScript"
+    case networking = "Networking"
     case text = "Text"
     case urlAndEncoding = "URL and encoding"
   }

@@ -13,15 +13,15 @@ import StyleOutput
 /// 2. Child stacking contexts with negative levels.
 /// 3. The backgrounds and borders of its in-flow, non-positioned,
 ///    block-level descendants, in tree order.
-/// 4. Its inline content, line by line: for each box on the line its
+/// 4. Its non-positioned floats, each painted whole.
+/// 5. Its inline content, line by line: for each box on the line its
 ///    background and border, then its text; an inline-block "as if it
 ///    generated a new stacking context".
-/// 5. Positioned descendants and child stacking contexts of level 0, in
+/// 6. Positioned descendants and child stacking contexts of level 0, in
 ///    tree order.
-/// 6. Child stacking contexts with positive levels.
+/// 7. Child stacking contexts with positive levels.
 ///
-/// Floats (step 5 of the appendix) are laid out in flow by Layout and so are
-/// painted as blocks; outlines (step 10) are not in the computed style.
+/// Outlines (step 10 of the appendix) are not in the computed style.
 struct LayerPainter {
   let styledTree: StyledTree
   let snapping: PixelSnapping
@@ -97,17 +97,46 @@ struct LayerPainter {
       return
     }
     paintBlockBackgrounds(in: placed)
+    paintFloats(in: placed)
     paintInlineContent(in: placed)
+  }
+
+  /// A box painted whole, "as if it created a new stacking context": its
+  /// background and border, then its block backgrounds, floats, and inline
+  /// content. Its layers belong to the stacking context around it.
+  private mutating func paintAtomically(_ placed: PlacedBox) {
+    paintDecorations(of: placed)
+    clipped(placed) {
+      $0.paintBlockBackgrounds(in: placed)
+      $0.paintFloats(in: placed)
+      $0.paintInlineContent(in: placed)
+    }
   }
 
   /// Step 3: the backgrounds and borders of the in-flow, non-positioned,
   /// block-level descendants of a box, in tree order.
   private mutating func paintBlockBackgrounds(in placed: PlacedBox) {
     for child in placed.box.children {
-      guard case .box(let box) = child, box.kind == .block, !isLayer(box) else { continue }
+      guard case .box(let box) = child, isInFlowBlock(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
       paintDecorations(of: childPlaced)
       clipped(childPlaced) { $0.paintBlockBackgrounds(in: childPlaced) }
+    }
+  }
+
+  /// Step 5 of appendix E: "All non-positioned floating descendants, in
+  /// tree order. For each one of these, treat the element as if it created
+  /// a new stacking context". Floats are found through the in-flow blocks
+  /// around them; a float inside a float is painted with it.
+  private mutating func paintFloats(in placed: PlacedBox) {
+    for child in placed.box.children {
+      guard case .box(let box) = child, box.kind == .block, !isLayer(box) else { continue }
+      let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
+      if isFloat(box) {
+        paintAtomically(childPlaced)
+      } else {
+        clipped(childPlaced) { $0.paintFloats(in: childPlaced) }
+      }
     }
   }
 
@@ -122,7 +151,7 @@ struct LayerPainter {
         }
         continue
       }
-      guard box.kind == .block, !isLayer(box) else { continue }
+      guard isInFlowBlock(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
       clipped(childPlaced) { $0.paintInlineContent(in: childPlaced) }
     }
@@ -137,17 +166,14 @@ struct LayerPainter {
     }
     guard case .box(let box) = fragment, !isLayer(box) else { return }
     let placed = PlacedBox(box: box, parentOrigin: parentOrigin)
-    paintDecorations(of: placed)
     guard box.kind == .atomicInline else {
+      paintDecorations(of: placed)
       for child in box.children {
         paintInlineLevel(child, parentOrigin: placed.origin)
       }
       return
     }
-    clipped(placed) {
-      $0.paintBlockBackgrounds(in: placed)
-      $0.paintInlineContent(in: placed)
-    }
+    paintAtomically(placed)
   }
 
   /// A run of text, in its parent element's `color` and font, with its
@@ -219,5 +245,18 @@ struct LayerPainter {
   private func isLayer(_ box: BoxFragment) -> Bool {
     guard let node = box.node else { return false }
     return PaintRole(style: styledTree.style(of: node), isRoot: false).isLayer
+  }
+
+  /// Whether a box has `float` other than `none`. Style blockifies floats,
+  /// so a float's fragment is a block.
+  private func isFloat(_ box: BoxFragment) -> Bool {
+    guard let node = box.node else { return false }
+    return styledTree.style(of: node).float != .none
+  }
+
+  /// Whether a box is an in-flow, non-positioned, block-level box: what
+  /// steps 4 and 7 of appendix E walk.
+  private func isInFlowBlock(_ box: BoxFragment) -> Bool {
+    box.kind == .block && !isLayer(box) && !isFloat(box)
   }
 }

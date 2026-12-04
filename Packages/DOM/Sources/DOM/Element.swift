@@ -37,6 +37,7 @@ extension DOMTree {
     in document: NodeID
   ) throws(DOMError) -> NodeID {
     guard NameValidation.isValidElementLocalName(localName) else { throw .invalidCharacter }
+    let document = nodeDocument(of: document)
     let isHTML = isHTMLDocument(document)
     let isXHTML = contentType(of: document) == "application/xhtml+xml"
     return createElement(

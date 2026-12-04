@@ -56,9 +56,23 @@ It compares storage designs on a page-shaped tree: building it by appending in d
 
 Its last row is not a candidate but `DOMTree` itself, driven through its public API from another module, as consumers do. Watch that row when changing anything on a hot path.
 
+## Not here yet
+
+In rough order of who is waiting for it:
+
+- A record of what changed (inserted, removed, attribute set) for the owner to drain, so Document and Style can react without `DOMTree` calling out.
+- Reclaiming removed nodes: the sweep and the generation count described under "How the JavaScript engine is expected to hold nodes".
+- An index from ID to element per document, so `element(withID:in:)` does not walk the tree.
+- Attributes in one array owned by the tree (see "The reads that traversal is made of are inlinable").
+- `Attr` nodes, `isEqualNode`, `CharacterData` offsets (`substringData`, `insertData`, `splitText`), shadow trees, events, ranges, `NodeIterator` and `TreeWalker`.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Creation methods accept any node as the document
+
+Every creation method takes `in:`, the document the node is created for. Passing a node that is not a document used to produce a node whose node document was not a document. Now any node stands for its node document. Rejected: trapping, and making `in:` a distinct `DocumentID` type, for the same reasons as "Kind-specific reads return nil for other kinds".
 
 ### The reads that traversal is made of are inlinable
 

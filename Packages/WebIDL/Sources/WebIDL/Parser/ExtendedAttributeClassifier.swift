@@ -15,21 +15,34 @@ struct ExtendedAttributeClassifier {
     self.parser = GrammarParser(tokens: tokens + [end])
   }
 
-  /// The extended attribute, with `.unrecognized` as its value when it matches no syntax.
-  mutating func classify() -> IDLExtendedAttribute {
+  /// The errors in extended attributes nested in this one's arguments.
+  var nestedDiagnostics: [IDLDiagnostic] { parser.diagnostics }
+
+  /// The extended attribute, and when it matches no syntax, an `.unrecognized` value and the
+  /// error that says where it stops matching.
+  mutating func classify() -> (IDLExtendedAttribute, IDLSyntaxError?) {
     let location = tokens[0].location
+    let unrecognized = IDLExtendedAttribute.Value.unrecognized(tokens.map(\.text))
     guard tokens[0].kind == .identifier else {
-      return IDLExtendedAttribute(
-        name: tokens[0].text, value: .unrecognized(tokens.map(\.text)), location: location)
+      let error = parser.unexpected(expected: "the name of an extended attribute")
+      return (
+        IDLExtendedAttribute(name: tokens[0].text, value: unrecognized, location: location), error
+      )
     }
     let name = GrammarParser.identifierValue(parser.advance().text)
     do throws(IDLSyntaxError) {
       let value = try parseValue()
-      guard parser.isAtEnd else { throw parser.unexpected(expected: "the end") }
-      return IDLExtendedAttribute(name: name, value: value, location: location)
+      guard parser.isAtEnd else {
+        throw parser.unexpected(expected: "the end of the extended attribute")
+      }
+      return (IDLExtendedAttribute(name: name, value: value, location: location), nil)
     } catch {
-      return IDLExtendedAttribute(
-        name: name, value: .unrecognized(tokens.map(\.text)), location: location)
+      let syntaxError = IDLSyntaxError(
+        message: "[\(name)] matches no extended attribute syntax: \(error.message)",
+        location: error.location)
+      return (
+        IDLExtendedAttribute(name: name, value: unrecognized, location: location), syntaxError
+      )
     }
   }
 

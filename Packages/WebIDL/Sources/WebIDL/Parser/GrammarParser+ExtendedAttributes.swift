@@ -29,7 +29,15 @@ extension GrammarParser {
       }
     } while !at(",") && !at("]")
     var classifier = ExtendedAttributeClassifier(tokens: Array(tokens[start..<position]))
-    return classifier.classify()
+    let (extendedAttribute, error) = classifier.classify()
+    diagnostics += classifier.nestedDiagnostics
+    if let error {
+      // The grammar accepts the tokens, so this is not a syntax error that stops the definition.
+      diagnostics.append(
+        IDLDiagnostic(
+          rule: "extended-attribute-syntax", message: error.message, location: error.location))
+    }
+    return extendedAttribute
   }
 
   /// https://webidl.spec.whatwg.org/#prod-ExtendedAttributeInner

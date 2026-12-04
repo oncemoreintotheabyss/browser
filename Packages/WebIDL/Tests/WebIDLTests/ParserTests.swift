@@ -21,13 +21,15 @@ import WebIDL
     try fixture.expectListing(listing + "\n")
   }
 
-  /// Writing the definitions back and parsing that gives the same definitions.
+  /// Writing the definitions back and parsing that gives the same definitions, and the same
+  /// errors but for the syntax errors in definitions that were left out.
   @Test(arguments: Self.fixtures)
   func writtenDefinitionsParseTheSame(fixture: Fixture) throws {
     let fragment = IDLParser(source: try fixture.source(), sourceName: fixture.sourceName).parse()
     let written = IDLWriter().write(fragment.definitions)
     let reparsed = IDLParser(source: written, sourceName: fixture.sourceName).parse()
-    #expect(reparsed.diagnostics.isEmpty)
+    let keptRules = fragment.diagnostics.map(\.rule).filter { $0 != "syntax" }
+    #expect(reparsed.diagnostics.map(\.rule) == keptRules)
     #expect(IDLWriter().write(reparsed.definitions) == written)
   }
 

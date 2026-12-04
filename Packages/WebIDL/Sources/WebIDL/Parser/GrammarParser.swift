@@ -59,10 +59,16 @@ struct GrammarParser {
     text.hasPrefix("_") ? String(text.dropFirst()) : text
   }
 
+  /// An error at the current token. At the end of the input, the error is placed at the last
+  /// token, where the missing text belongs, rather than past any trailing comments.
   func unexpected(expected: String) -> IDLSyntaxError {
-    let found = isAtEnd ? "the end of the input" : "'\(current.text)'"
+    guard isAtEnd else {
+      return IDLSyntaxError(
+        message: "Expected \(expected), found '\(current.text)'", location: current.location)
+    }
+    let location = position > 0 ? tokens[position - 1].location : current.location
     return IDLSyntaxError(
-      message: "Expected \(expected), found \(found)", location: current.location)
+      message: "Expected \(expected), found the end of the input", location: location)
   }
 
   /// Moves to `index`, for skipping past a definition with a syntax error.

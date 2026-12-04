@@ -3,3 +3,5 @@ interface Attributes {  // 15:11
   [CEReactions, Reflect] attribute DOMString title;  // 16:46
 };
 
+extended-attributes.webidl:12:11: error: [Weird] matches no extended attribute syntax: Expected the end of the extended attribute, found 'b' [extended-attribute-syntax]
+extended-attributes.webidl:13:11: error: [Nested] matches no extended attribute syntax: Expected an identifier, found ',' [extended-attribute-syntax]

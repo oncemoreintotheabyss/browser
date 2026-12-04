@@ -10,11 +10,20 @@ Not here: functions as callables, environments, the interpreter, built-in constr
 
 ## Contract
 
-Nothing is exposed to other packages yet beyond what the Decisions below promise. The interpreter, built-ins, and Bindings will build against:
+Exposed to other packages (the interpreter, built-ins, and Bindings):
 
 - `JSHeap`: a noncopyable struct that owns every cell of one agent. All reading, mutation, and allocation go through it, and its owner passes it `inout`.
-- `JSValue`: a 64-bit NaN-boxed value. It is meaningful only with the heap that made it, like a `NodeID` with its `DOMTree`.
-- Handles for each kind of cell (`JSObject`, `JSString`, `JSSymbol`) and `PropertyKey`.
+- `JSValue`: a 64-bit NaN-boxed value with type tests (`isNumber`, `isObject`, ...) and accessors (`number`, `string`, `object`, ...). It is meaningful only with the heap that made it, like a `NodeID` with its `DOMTree`. Its `==` is bit identity, not any language equality.
+- `JSString`, `JSSymbol`, `JSObject`: handles naming one cell each.
+- Strings: `makeString`, `codeUnits(of:)`, `length(of:)`, `stringsEqual`, `repairedSwiftString(of:)`. Atoms: `atom`, `atomize`, `isAtom`. Symbols: `makeSymbol(description:)`, `description(of:)`.
+- Equality: `sameValue`, `sameValueZero`, `isStrictlyEqual`.
+- The collector: `collectGarbageIfDue()` at safepoints, `collectGarbage()`, and `CollectionPolicy` (`.standard`, `.stress`). Roots: `openRootScope`, `root`, `heap[root]`, `closeRootScope`; `makePersistentRoot`, `value(of:)`, `releasePersistentRoot`; `makeWeakReference(to:)`, `target(of:)`, `releaseWeakReference`.
+
+Consumed: nothing yet. `Packages/JSNumerics/` will be, by relative path, when a conversion needs it.
+
+How the API is shaped, as in `Packages/DOM/`: everything is a method on `JSHeap` that takes the handle it is about. Methods that only read are callable on a borrowed heap; methods that allocate or change cells are `mutating`.
+
+Because `JSHeap` is noncopyable, `#expect(heap.isAtom(string))` does not compile in a test: the macro wants to copy the receiver. Bind the result to a local first.
 
 ## Conformance
 
@@ -39,6 +48,20 @@ The candidates check each other's answers before any timing is printed. Re-run i
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### Released roots and weak references trap when used
+
+Using a persistent root or weak reference after releasing it, or releasing it twice, is a precondition failure in every build. These are embedder bugs that would otherwise silently name another slot.
+
+### Dead-cell checks are assertions
+
+Chosen: reading, writing, or marking a dead row traps in debug builds, which is where tests and the stress mode run. In release builds a stale index is a bounds-checked read of a dead or reused row: a wrong answer, never memory unsafety.
+
+Rejected for now: a generation count in every value, checked on every access. It would take 16 of the payload's spare bits and a comparison per access. Reconsider if stale values turn up in release builds.
+
+### The atom table is a dictionary keyed by code units
+
+The table maps an atom's code-unit array to its row. The array buffer is shared with the string's row, so an atom is stored once. `atomize` turns an existing string into the atom when there is none yet, without copying it.
 
 ### Ideas taken from other engines
 

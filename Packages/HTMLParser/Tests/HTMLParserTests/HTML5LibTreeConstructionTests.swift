@@ -88,6 +88,15 @@ import Testing
     }
 
     let list = ExpectedFailureList(suitePath: Self.suitePath, fileName: fileName)
+    try ConformanceResult(
+      name: "html5lib tree construction",
+      area: .html,
+      suite: "wpt",
+      path: "html/syntax/parsing/resources/\(fileName)",
+      passing: total - failures.count,
+      total: total,
+      expectedFailures: list.read().count
+    ).write()
     if ExpectedFailureList.isUpdating {
       try list.write(failures)
       return

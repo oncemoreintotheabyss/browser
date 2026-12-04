@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The tokenizer and tree-construction ratchets write their counts, one result per upstream file, for the repo's conformance report.
 - Added `isIframeSrcdoc` to `HTMLTreeBuilder`: an iframe srcdoc document stays in no-quirks mode and needs no DOCTYPE.
 - Added fragment parsing: `HTMLTreeBuilder(fragment:context:isScriptingEnabled:)` with an `HTMLFragmentContext` describing the context element.
 - Added foreign content: SVG and MathML elements with their tag name and attribute adjustments, integration points, CDATA sections, and the tree construction dispatcher.

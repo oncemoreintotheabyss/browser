@@ -14,7 +14,7 @@ extension JSHeap {
         worklist.append(property.setter)
       }
     } else {
-      let slotCount = shapes[row.shape].slotCount
+      let slotCount = shapes.slotCount(of: row.shape)
       for slot in 0..<min(slotCount, ObjectRow.inlineSlotCount) { worklist.append(row.slots[slot]) }
       if row.overflow != SideTable<[JSValue]>.none {
         worklist.append(contentsOf: overflowSlots[row.overflow])

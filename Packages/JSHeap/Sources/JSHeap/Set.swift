@@ -4,7 +4,8 @@ extension JSHeap {
   /// loop. An accessor's setter is user code, so it is returned for the
   /// interpreter to call; the result is then true.
   ///
-  /// ECMA-262 sections 10.1.9.1 and 10.1.9.2: <https://tc39.es/ecma262/#sec-ordinarysetwithowndescriptor>
+  /// ECMA-262 sections 10.1.9.1 and 10.1.9.2:
+  /// <https://tc39.es/ecma262/#sec-ordinarysetwithowndescriptor>
   @discardableResult
   public mutating func set(
     _ object: JSObject,
@@ -12,24 +13,29 @@ extension JSHeap {
     _ value: JSValue,
     receiver: JSValue
   ) throws(ObjectOperationError) -> SetResult {
-    // Step 1 of OrdinarySetWithOwnDescriptor: no property anywhere on the
-    // chain acts as a writable data property.
-    let found =
-      ownPropertyOnChain(from: object, key)
-      ?? OwnProperty(attributes: .defaultData, value: .undefined)
-    if found.isAccessor {
-      if found.setter.isUndefined { return .completed(false) }
-      return .callSetter(found.setter, receiver: receiver)
+    let found = ownPropertyOnChain(from: object, key)
+    if let (holder, property) = found {
+      if property.isAccessor {
+        if property.setter.isUndefined { return .completed(false) }
+        return .callSetter(property.setter, receiver: receiver)
+      }
+      if !property.attributes.contains(.writable) { return .completed(false) }
+      if receiver == .object(holder), !(key == lengthKey && isArray(holder)) {
+        // The receiver's own property is this writable data property, and
+        // [[DefineOwnProperty]] with only a [[Value]] replaces its value and
+        // nothing else (for an array, an index it has is below its length).
+        replaceOwnProperty(
+          OwnProperty(attributes: property.attributes, value: value), of: holder, key)
+        return .completed(true)
+      }
+    } else if receiver == .object(object), objects[object.index].kind == .ordinary {
+      // Nothing on the chain, and the receiver has no own property: this is
+      // CreateDataProperty on an ordinary object.
+      guard isExtensible(object) else { return .completed(false) }
+      addOwnProperty(OwnProperty(attributes: .defaultData, value: value), to: object, key)
+      return .completed(true)
     }
-    if !found.attributes.contains(.writable) { return .completed(false) }
-    guard let receiverObject = receiver.object else { return .completed(false) }
-    // receiver.[[GetOwnProperty]] and [[DefineOwnProperty]]: ordinary or
-    // array here; a proxy receiver will need its own.
-    guard let existing = self.ownProperty(of: receiverObject, key) else {
-      return .completed(try createDataProperty(receiverObject, key, value))
-    }
-    if existing.isAccessor || !existing.attributes.contains(.writable) { return .completed(false) }
-    return .completed(try defineOwnProperty(receiverObject, key, PropertyDescriptor(value: value)))
+    return try setOnReceiver(key, value, receiver: receiver)
   }
 
   /// [[Set]] with the object as its own receiver: what `object[key] = value`
@@ -43,12 +49,33 @@ extension JSHeap {
     try set(object, key, value, receiver: .object(object))
   }
 
-  /// The first own property for `key` on the object or its prototype chain:
-  /// the ownDesc that OrdinarySetWithOwnDescriptor ends up acting on.
-  private func ownPropertyOnChain(from object: JSObject, _ key: PropertyKey) -> OwnProperty? {
+  /// Steps 2.b to 2.e of OrdinarySetWithOwnDescriptor, once ownDesc is known
+  /// to be a writable data property (or absent everywhere on the chain).
+  private mutating func setOnReceiver(
+    _ key: PropertyKey,
+    _ value: JSValue,
+    receiver: JSValue
+  ) throws(ObjectOperationError) -> SetResult {
+    guard let receiverObject = receiver.object else { return .completed(false) }
+    // receiver.[[GetOwnProperty]] and [[DefineOwnProperty]]: ordinary or
+    // array here; a proxy receiver will need its own.
+    guard let existing = ownProperty(of: receiverObject, key) else {
+      return .completed(try createDataProperty(receiverObject, key, value))
+    }
+    if existing.isAccessor || !existing.attributes.contains(.writable) { return .completed(false) }
+    return .completed(try defineOwnProperty(receiverObject, key, PropertyDescriptor(value: value)))
+  }
+
+  /// The first own property for `key` on the object or its prototype chain,
+  /// and the object that has it: the ownDesc OrdinarySetWithOwnDescriptor
+  /// ends up acting on.
+  private func ownPropertyOnChain(
+    from object: JSObject,
+    _ key: PropertyKey
+  ) -> (holder: JSObject, property: OwnProperty)? {
     var cursor: JSObject? = object
     while let current = cursor {
-      if let property = ownProperty(of: current, key) { return property }
+      if let property = ownProperty(of: current, key) { return (current, property) }
       cursor = getPrototypeOf(current)
     }
     return nil

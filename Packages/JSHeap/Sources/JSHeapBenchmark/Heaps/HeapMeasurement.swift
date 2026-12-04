@@ -11,7 +11,7 @@ struct HeapMeasurement {
   var teardown = Timing()
   var answers: [Double] = []
 
-  static func measure<Heap: HeapCandidate>(
+  static func measure<Heap: HeapCandidate & ~Copyable>(
     _ heap: Heap.Type,
     workload: HeapWorkload,
     rounds: Int
@@ -23,7 +23,7 @@ struct HeapMeasurement {
     return measurement
   }
 
-  private mutating func round<Heap: HeapCandidate>(
+  private mutating func round<Heap: HeapCandidate & ~Copyable>(
     _ heap: Heap.Type,
     workload: HeapWorkload
   ) -> [Double] {

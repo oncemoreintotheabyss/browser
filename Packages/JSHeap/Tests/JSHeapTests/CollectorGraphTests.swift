@@ -21,9 +21,11 @@ import Testing
   @Test func anUnreachableCycleIsCollected() throws {
     var heap = JSHeap()
     _ = try makeCycle(1_000, in: &heap)
-    #expect(heap.objects.liveCount == 1_000)
+    #expect(
+      heap.statistics == HeapStatistics(objects: 1_000, strings: 1, symbols: 0, collections: 0))
     heap.collectGarbage()
-    #expect(heap.objects.liveCount == 0)
+    // The atom "next" lives on in the shape that uses it.
+    #expect(heap.statistics == HeapStatistics(objects: 0, strings: 1, symbols: 0, collections: 1))
   }
 
   @Test func aReachableCycleSurvivesWhole() throws {

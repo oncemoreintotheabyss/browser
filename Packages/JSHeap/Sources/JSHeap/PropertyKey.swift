@@ -14,7 +14,28 @@ public struct PropertyKey: Hashable, Sendable {
     case symbol(JSSymbol)
   }
 
-  let storage: Storage
+  /// The kind in the high 32 bits (0 an index, 1 a string, 2 a symbol) and
+  /// the index or the cell's row in the low 32, so comparing and hashing a
+  /// key is one word.
+  private let bits: UInt64
+
+  init(storage: Storage) {
+    bits =
+      switch storage {
+      case .index(let index): UInt64(index)
+      case .string(let string): 1 << 32 | UInt64(string.index)
+      case .symbol(let symbol): 2 << 32 | UInt64(symbol.index)
+      }
+  }
+
+  var storage: Storage {
+    let payload = UInt32(truncatingIfNeeded: bits)
+    switch bits >> 32 {
+    case 0: return .index(payload)
+    case 1: return .string(JSString(index: payload))
+    default: return .symbol(JSSymbol(index: payload))
+    }
+  }
 
   /// The largest array index, 2^32 − 2.
   public static let largestArrayIndex: UInt32 = 4_294_967_294
@@ -31,8 +52,7 @@ public struct PropertyKey: Hashable, Sendable {
 
   /// The array index this key is, if it is one.
   public var arrayIndex: UInt32? {
-    if case .index(let index) = storage { return index }
-    return nil
+    bits >> 32 == 0 ? UInt32(truncatingIfNeeded: bits) : nil
   }
 
   public var symbol: JSSymbol? {

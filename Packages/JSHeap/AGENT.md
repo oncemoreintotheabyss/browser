@@ -47,11 +47,33 @@ It compares, on the same workload for every candidate in a table:
 
 The candidates check each other's answers before any timing is printed. Re-run it before changing the storage design, and add a candidate there before adopting it.
 
+The object-storage table's last row is not a candidate but `JSHeap` itself, driven through its public API from another module, as the interpreter will drive it. Watch that row when changing anything on a hot path.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### The real heap, measured against its prototype
+
+The object-storage table's last row is `JSHeap` itself, driven through its public API from the benchmark's module: every property access is a [[Get]] or [[Set]] by key, with the shape lookup and no inline cache.
+
+| `JSHeap` through its public API | Bytes per object | Build | Chase | Rewire | Trace | Drop half and collect |
+|---|---:|---:|---:|---:|---:|---:|
+| first version | 73 | 1062.9 | 179.6 | 248.1 | 139.8 | 343.9 |
+| after the changes below | 73 | 325.5 | 134.0 | 149.3 | 140.5 | 232.7 |
+| prototype: index arena, inline slots in the row | 48 | 14.6 | 89.7 | 9.0 | 106.1 | 140.7 |
+
+Build is six [[Set]]s per object and rewire one, so a [[Set]] costs about 55 nanoseconds and a [[Get]] about 20 more than the prototype's raw slot read. What brought it down, found with the Time Profiler, without changing behavior:
+
+- Shape fields are read in place; the shape table's subscript returned a whole `Shape`, retaining and releasing its collections on every lookup.
+- A `PropertyKey` is one word, so comparing and hashing it is one word.
+- Shapes of up to 8 properties are searched linearly instead of hashed, and each shape checks its first transition before its transition table.
+- [[Set]] on an own writable data property of the receiver writes the value directly, and [[Set]] of a new key on an ordinary extensible receiver adds it directly; both are what the specification's longer path computes.
+- The collector skips the host-data lookup when no object has host data.
+
+What is left is one shape lookup per access, which is what an inline cache removes: the interpreter should cache (shape, slot) per access site, as the property-lookup table shows (1.1 against 2.6 nanoseconds). Memory is 73 bytes per object against the prototype's 48: the real row also carries kind, extensibility, prototype, and side-table indices.
 
 ### Getters and setters are handed back, not called
 

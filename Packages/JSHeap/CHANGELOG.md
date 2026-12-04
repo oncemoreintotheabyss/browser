@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `HeapStatistics`, and a benchmark row for the real heap through its public API; made [[Get]] and [[Set]] about three times faster on it.
 - Added objects: shapes with a transition tree, four inline slots and overflow slots, dictionary mode, an element store for array indices, and the ordinary internal methods [[GetPrototypeOf]], [[SetPrototypeOf]], [[IsExtensible]], [[PreventExtensions]], [[GetOwnProperty]], [[DefineOwnProperty]] with ValidateAndApplyPropertyDescriptor, [[HasProperty]], [[Get]], [[Set]], [[Delete]], and [[OwnPropertyKeys]].
 - Added Array exotic objects: ArrayCreate, their [[DefineOwnProperty]], and ArraySetLength.
 - Added `typeOf`, `toNumber` for primitives, and `PropertyKey`.

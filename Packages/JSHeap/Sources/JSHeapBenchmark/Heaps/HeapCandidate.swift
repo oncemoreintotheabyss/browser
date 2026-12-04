@@ -4,7 +4,7 @@
 /// reference `next`, a reference `other`, and a number `serial`. The `next`
 /// links form one cycle through every object in a shuffled order, so following
 /// them chases pointers across the whole heap, and `other` points anywhere.
-protocol HeapCandidate {
+protocol HeapCandidate: ~Copyable {
   static var title: String { get }
 
   /// Lines of unsafe code (pointer arithmetic, unmanaged references, manual

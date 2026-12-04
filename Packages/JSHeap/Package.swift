@@ -27,6 +27,7 @@ let package = Package(
     ),
     .executableTarget(
       name: "JSHeapBenchmark",
+      dependencies: ["JSHeap"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,6 @@
+2:1 identifier a
+3:15 identifier b
+4:1 other /
+4:2 symbol *
+4:4 identifier unterminated
+5:1 endOfFile 

@@ -31,7 +31,13 @@ Secure Contexts ([spec](https://w3c.github.io/webappsec-secure-contexts/), with 
 - `MixedContent` (made per client with `init(clientOrigin:ancestorOrigins:userAllowsMixedContent:trustworthiness:)`, which decides `prohibitsMixedSecurityContexts`, 4.3): `isUpgradeable(destination:initiator:)` (3.1), `upgraded(_:destination:initiator:)` (4.1), `shouldBlockRequest(currentURL:destination:isTopLevelNavigation:)` (4.4), `shouldBlockResponse(responseURL:destination:isTopLevelNavigation:)` (4.5), and `shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)` (5.2).
 - `InsecureRequestsPolicy` (`upgradesRequests`, `upgradeInsecureNavigations` of `HostAndPort`), `init(cspList:url:inherited:)` (3.1, 3.3), `upgraded(_:isNavigation:isFormSubmission:targetIsNested:)` (4.1), and `sendsHeader(navigationTo:isPreloadableHSTSHost:trustworthiness:)` (4.1 step 1).
 
-Consumed: `WebURL` (URLs and origins, which Fetch also passes around), Foundation, and CryptoKit (hash sources).
+HTTP Strict Transport Security ([RFC 6797](https://www.rfc-editor.org/rfc/rfc6797.html)):
+
+- `StrictTransportSecurity` (`maxAge`, `includeSubDomains`), `init?(parsing:)` (6.1).
+- `HSTSStore`, a protocol of `async throws` calls usable from any actor: `receive(_:for:overSecureTransport:)` (8.1, 8.1.1), `isKnownHSTSHost(_:)` (8.2), `isPreloaded(_:)`, `upgraded(_:)` (8.3 under main fetch's conditions), `entries()`, `remove(host:)`, `removeAll()`. Two actors conform: `InMemoryHSTSStore` and `SQLiteHSTSStore(url:clock:preloadList:)`. `HSTSEntry` (`host`, `expiry`, `includeSubDomains`).
+- `HSTSClock` (`SystemHSTSClock`), and the preload list seam `HSTSPreloadList` (`entry(forHost:)`, with `HSTSPreloadEntry`), with `EmptyHSTSPreloadList` and `InMemoryHSTSPreloadList`. No list is bundled.
+
+Consumed: `WebURL` (URLs and origins, which Fetch also passes around), Foundation, CryptoKit (hash sources), and the system SQLite (`SQLite3`).
 
 ## Integration
 
@@ -49,6 +55,8 @@ The client also gives the request its `InsecureRequestsPolicy` and a `MixedConte
 - Step 5, "upgrade request to a potentially trustworthy URL, if appropriate": `insecureRequestsPolicy.upgraded(request.currentURL, isNavigation:isFormSubmission:targetIsNested:)`, and for a navigation request add `Upgrade-Insecure-Requests: 1` when `InsecureRequestsPolicy.sendsHeader(navigationTo:isPreloadableHSTSHost:)`.
 - Step 6, "upgrade a mixed content request to a potentially trustworthy URL, if appropriate": `mixedContent.upgraded(request.currentURL, destination:initiator:)`.
 - Step 7, on every request and redirect: a network error when `mixedContent.shouldBlockRequest(currentURL:destination:isTopLevelNavigation:)` ("should fetching request be blocked as mixed content") or `cspList.shouldBlock(_:).isBlocked` ("should request be blocked by Content Security Policy").
+- Step 10 ("set request's current URL's scheme to https if ... Known HSTS Host"): `request.currentURL = try await hstsStore.upgraded(request.currentURL)`. Step 5's `Upgrade-Insecure-Requests` header asks `await hstsStore.isPreloaded(url.host)` for "preloadable HSTS host".
+- HTTP-network fetch, once a response arrives (beside where cookies are stored): `try await hstsStore.receive(values, for: request.currentURL, overSecureTransport:)` with the `Strict-Transport-Security` field lines in order, uncombined, and `overSecureTransport` true only for `https` with no certificate errors.
 - Step 20: a network error when `mixedContent.shouldBlockResponse(responseURL: internalResponse.url, ...)` ("should internalResponse to request be blocked as mixed content") or `cspList.shouldBlock(responseAt: internalResponse.url, to:).isBlocked` ("... by Content Security Policy").
 - A document response's own list: `CSPList(contentSecurityPolicy:contentSecurityPolicyReportOnly:responseURL:)` from the response's `Content-Security-Policy` and `Content-Security-Policy-Report-Only` values (`headerList.getDecodeAndSplit` is not needed: pass each field line; commas are split here).
 
@@ -84,6 +92,12 @@ The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- HSTS follows `Cookies`' shape: a public `async` store protocol, an in-memory and an SQLite actor, and the algorithms written once (`HSTSPolicy`) against an internal synchronous `HSTSTable`, so a response's header is checked and applied in one step. The SQLite wrapper is copied from `Cookies` (itself a copy of `BrowserData`'s), with `SQLiteError` made internal so a module importing both packages sees one public `SQLiteError`. Rejected: depending on `Cookies` for it (an unrelated contract), and a shared SQLite package now (a separate task, for when Storage needs one too; all copies move there then).
+- Known HSTS Host names are stored ASCII lowercase without a trailing dot, so `a.example.` matches `a.example`, as browsers do; RFC 6797 compares labels and does not say.
+- A `max-age` beyond 2^31 seconds is taken as 2^31, as RFC 9111 section 1.2.2 allows for delta-seconds. A field with a repeated directive (in any case), a valued `includeSubDomains`, or anything outside the grammar is ignored as a whole (6.1 rule 4); only a response's first field line counts (8.1), so Fetch passes the lines uncombined.
+- Preloaded hosts are Known HSTS Hosts whatever the store holds: `max-age=0` cannot remove a preloaded host. No list is bundled; the seam is `HSTSPreloadList`.
+- Expired entries are evicted when a lookup meets them and by `entries()` (8.1.1), not by a timer.
 
 - `file:` URLs are potentially trustworthy, as Secure Contexts says user agents should treat them. `WebURL` gives them an opaque origin (the URL standard leaves it to the implementation), which would end the origin algorithm at its first step, so the URL check answers for `file:` itself.
 - `localhost` and `*.localhost` are potentially trustworthy: the browser is to resolve them to loopback only (let-localhost-be-localhost), which Fetch must honor.

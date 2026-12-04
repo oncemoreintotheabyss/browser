@@ -11,6 +11,7 @@ URLs, fetching, MIME types, cookies, and web security. Packages: `WebURL`, `Fetc
 - **Structured fields.** `WebSecurity` has a parser for HTTP Structured Field Values (RFC 9651).
 - **Content Security Policy.** `WebSecurity` parses CSP Level 3 policies from headers and `<meta>` and answers the spec's checks: requests and redirects, responses, inline scripts, styles, and attributes (nonces, hashes, `'strict-dynamic'`, `'unsafe-hashes'`), `javascript:` URLs, form submissions, `frame-ancestors`, `base-uri`, and `eval` and WebAssembly. Violations come back as data. Not yet called by Fetch or documents; `Packages/WebSecurity/AGENT.md` says where they must call it.
 - **Mixed content and secure contexts.** `WebSecurity` decides which origins and URLs are potentially trustworthy, which environments are secure contexts, which requests mixed content upgrades or blocks, and what `upgrade-insecure-requests` upgrades. Not yet called by Fetch either.
+- **HSTS.** `WebSecurity` parses `Strict-Transport-Security` (RFC 6797), keeps Known HSTS Hosts in memory or on SQLite with a clock passed in, matches subdomains, and upgrades `http` URLs. A browser-supplied preload list plugs in; none is bundled. Not yet called by Fetch.
 
 ## Conformance
 
@@ -31,7 +32,7 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 
 - HTTP/2, compressed responses (gzip, brotli), streaming bodies, connection reuse, and the HTTP cache: issue 262, paused.
 - CORS: cross-origin CORS requests fail closed.
-- Enforcing Content Security Policy and mixed content (Fetch and documents do not call `WebSecurity` yet), HSTS, authentication, service workers.
+- Enforcing Content Security Policy, mixed content, and HSTS (Fetch and documents do not call `WebSecurity` yet), an HSTS preload list, authentication, service workers.
 
 ## Decisions worth knowing
 

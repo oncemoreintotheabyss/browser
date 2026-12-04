@@ -17,13 +17,14 @@ let package = Package(
   dependencies: [
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
+    .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "DocumentLoader",
-      dependencies: ["DOM", "DocumentParser", "TextEncoding", "WebURL"],
+      dependencies: ["DOM", "DocumentParser", "MIMESniffing", "TextEncoding", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

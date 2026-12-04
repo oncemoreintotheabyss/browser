@@ -29,4 +29,14 @@ enum ASCII {
   static func lowercased(_ byte: UInt8) -> UInt8 {
     isUppercaseLetter(byte) ? byte + 0x20 : byte
   }
+
+  /// `text` with A to Z lowercased and every other code point left alone.
+  static func lowercased(_ text: String) -> String {
+    var lowercased = String.UnicodeScalarView()
+    for scalar in text.unicodeScalars {
+      let isUppercase = scalar.isASCII && isUppercaseLetter(UInt8(scalar.value))
+      lowercased.append(isUppercase ? Unicode.Scalar(UInt8(scalar.value) + 0x20) : scalar)
+    }
+    return String(lowercased)
+  }
 }

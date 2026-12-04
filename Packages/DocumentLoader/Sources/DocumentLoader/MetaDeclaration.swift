@@ -37,7 +37,7 @@ enum MetaDeclaration {
       return encoding
     }
     guard let httpEquiv = dom.attribute("http-equiv", of: element),
-      MIMETypeParser.asciiLowercased(httpEquiv) == "content-type",
+      ASCII.lowercased(httpEquiv) == "content-type",
       let content = dom.attribute("content", of: element)
     else { return nil }
     return MetaContentCharset.encoding(in: content)

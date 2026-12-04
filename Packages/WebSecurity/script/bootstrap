@@ -1,0 +1,14 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# The httpwg structured field tests (BSD 3-clause, IETF Trust), read as data
+# by the RFC 9651 parser's ratchet.
+../../script/fetch-suite structured-field-tests https://github.com/httpwg/structured-field-tests d2631437ac370a3a231be9f1d71aa8bfbf91a007
+
+# web-platform-tests at the commit the other packages pin, so the cache is
+# shared. Their cases are scripted; the data-shaped ones are ported by hand to
+# Tests/Fixtures/, citing the upstream file.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 content-security-policy mixed-content permissions-policy secure-contexts

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Measure parsing a large document into the DOM, in a release build. Not part of
+# the test run. With no argument it generates an 8 MB page; pass a byte count for
+# another size, or a path to parse a file:
+#
+#   script/benchmark
+#   script/benchmark 1000000
+#   script/benchmark ~/page.html
+set -e
+
+package="$(cd "$(dirname "$0")/.." && pwd)"
+
+swift run --package-path "$package" --configuration release DocumentParserBenchmark "$@"

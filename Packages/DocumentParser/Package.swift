@@ -26,6 +26,13 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    .executableTarget(
+      name: "DocumentParserBenchmark",
+      dependencies: ["DOM", "DocumentParser", "HTMLParser"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
     .testTarget(
       name: "DocumentParserTests",
       dependencies: ["DOM", "DocumentParser", "HTMLParser"],

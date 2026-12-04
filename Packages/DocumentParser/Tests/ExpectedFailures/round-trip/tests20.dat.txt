@@ -1,0 +1,4 @@
+34 [script-off] <!doctype html><p><button><plaintext>
+34 [script-on] <!doctype html><p><button><plaintext>
+41 [script-off] <p><table></p>
+41 [script-on] <p><table></p>

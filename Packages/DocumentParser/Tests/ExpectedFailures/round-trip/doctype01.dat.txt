@@ -1,0 +1,32 @@
+13 [script-off] <!DOCTYPE potato SYSTEM 'taco"'>Hello
+13 [script-on] <!DOCTYPE potato SYSTEM 'taco"'>Hello
+14 [script-off] <!DOCTYPE potato SYSTEM "taco">Hello
+14 [script-on] <!DOCTYPE potato SYSTEM "taco">Hello
+15 [script-off] <!DOCTYPE potato SYSTEM "tai'co">Hello
+15 [script-on] <!DOCTYPE potato SYSTEM "tai'co">Hello
+22 [script-off] <!DOCTYPE potato PUBLIC "go'of">Hello
+22 [script-on] <!DOCTYPE potato PUBLIC "go'of">Hello
+23 [script-off] <!DOCTYPE potato PUBLIC 'go'of'>Hello
+23 [script-on] <!DOCTYPE potato PUBLIC 'go'of'>Hello
+24 [script-off] <!DOCTYPE potato PUBLIC 'go:hh   of' >Hello
+24 [script-on] <!DOCTYPE potato PUBLIC 'go:hh   of' >Hello
+25 [script-off] <!DOCTYPE potato PUBLIC "W3C-//dfdf" SYSTEM ggg>Hello
+25 [script-on] <!DOCTYPE potato PUBLIC "W3C-//dfdf" SYSTEM ggg>Hello
+26 [script-off] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+26 [script-on] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+28 [script-off] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+28 [script-on] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+29 [script-off] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN"
+29 [script-on] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN"
+31 [script-off] <!DOCTYPE html PUBLIC
+31 [script-on] <!DOCTYPE html PUBLIC
+32 [script-off] <!DOCTYPE HTML SYSTEM "http://www.w3.org/DTD/HTML4-strict.dt
+32 [script-on] <!DOCTYPE HTML SYSTEM "http://www.w3.org/DTD/HTML4-strict.dt
+33 [script-off] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN""http://www
+33 [script-on] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN""http://www
+34 [script-off] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"'http://www
+34 [script-on] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"'http://www
+35 [script-off] <!DOCTYPE HTML PUBLIC"-//W3C//DTD HTML 4.01//EN"'http://www.
+35 [script-on] <!DOCTYPE HTML PUBLIC"-//W3C//DTD HTML 4.01//EN"'http://www.
+36 [script-off] <!DOCTYPE HTML PUBLIC'-//W3C//DTD HTML 4.01//EN''http://www.
+36 [script-on] <!DOCTYPE HTML PUBLIC'-//W3C//DTD HTML 4.01//EN''http://www.

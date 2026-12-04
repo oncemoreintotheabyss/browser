@@ -24,6 +24,23 @@ struct InlineContent: Sendable {
   /// Where each span starts in the paragraph's text, in UTF-16 code units.
   var spanStarts: [Int] = []
 
+  /// For each span of text, ``SourcedText/boundaries``: for each UTF-16
+  /// offset into the span's text, its end included, the offset into its
+  /// text node's text. Empty for other spans.
+  var sourceOffsets: [[Int]] = []
+
+  /// For each UTF-16 offset in `range` of the paragraph's text, its end
+  /// included, the offset into the text node's text. `range` is inside
+  /// one span of text, or reaches its end.
+  func sourceOffsets(of range: Range<Int>) -> [Int] {
+    guard let span = span(at: range.lowerBound), !sourceOffsets[span].isEmpty else {
+      return Array(repeating: 0, count: range.count + 1)
+    }
+    let start = spanStarts[span]
+    let offsets = sourceOffsets[span]
+    return (range.lowerBound...range.upperBound).map { offsets[min($0 - start, offsets.count - 1)] }
+  }
+
   /// The index of the span that holds the code unit at `offset`, or of the
   /// last span when there is none (`offset` is the end).
   func span(at offset: Int) -> Int? {

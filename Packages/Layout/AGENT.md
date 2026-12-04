@@ -19,7 +19,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values except `
 - `Fragment`: one node of the layout tree, an enum: `.box(BoxFragment)`, `.line(LineFragment)`, `.text(TextFragment)`. `rectangle`, `node`, and `children` read the fields every case has.
 - `BoxFragment`: `kind` (`block`, `inline`, `atomicInline`), `node`, `borderBox`, `margin`, `border`, `padding`, `children`, and the derived `paddingBox` and `contentBox`.
 - `LineFragment`: one line box. `rectangle` (the space the floats leave beside the line inside the block container's content box: the whole content box width when there are none), `baseline` (down from the line's top), `children`.
-- `TextFragment`: a run of one text node's text on one line. `node` (the text node), `rectangle` (advance width by ascent plus descent), `baseline` (down from the rectangle's top), `text`.
+- `TextFragment`: a run of one text node's text on one line. `node` (the text node), `rectangle` (advance width by ascent plus descent), `baseline` (down from the rectangle's top), `text`, `bidiLevel`, `sourceOffsets` (for each UTF-16 offset into `text`, its end included, the offset into the text node's text it stands for), and `caretPositions` (for each such offset, where the caret goes, from the rectangle's left edge). For hit testing and selection: `isRightToLeft`, `sourceRange`, `sourceOffset(nearestTo:)`, and `horizontalExtent(ofSource:)`.
 - `EdgeSizes`: top, right, bottom, left.
 
 What Paint can rely on:
@@ -105,6 +105,10 @@ In the order the milestones need them:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### A text fragment says where its text came from and where its carets go
+
+Selection names places in the DOM, and hit testing finds them from a point, so each `TextFragment` carries, for every UTF-16 offset into its `text` (end included), the offset into its text node's text (`sourceOffsets`) and the caret's distance from its left edge (`caretPositions`), and its `bidiLevel`. White space processing keeps where each kept code unit came from (`SourcedText`): a space that stands for collapsed ones comes from the first, and the offset after it is the next kept character's, so a collapsed run of spaces is selected whole. Caret positions come from the line's shaped runs (`CaretPositions`): a cluster is as wide as its glyphs' advances, and offsets inside a ligature share its width evenly; in right-to-left text they go down. A tab's are its two edges; hanging spaces share their width evenly. Rejected: shaping the fragment's text again in hit testing and in Paint (two more places that must shape exactly as Layout did, with fonts they would have to resolve again); one compressed map of the gaps instead of two arrays (smaller, but every reader would need the decoding, and a long page costs about 2 MB more as it is). The JSON fixtures in `fragment-trees/` grew the three keys; `dump()` is unchanged, so no case moved.
 
 ### An outside marker is placed after its list item is laid out
 

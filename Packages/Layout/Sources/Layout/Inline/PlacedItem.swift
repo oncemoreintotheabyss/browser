@@ -29,6 +29,16 @@ struct PlacedText: Sendable {
   var text: String
   var left: Double
   var width: Double
+
+  /// The paragraph's text it holds.
+  var range: Range<Int>
+
+  /// Its embedding level from the bidirectional algorithm.
+  var level: UInt8 = 0
+
+  /// For each UTF-16 offset in `text`, its end included, where the caret
+  /// before it goes, from `left`.
+  var caretPositions: [Double]
 }
 
 /// One piece of an inline box: the part of it on one line.

@@ -34,32 +34,37 @@ struct WhiteSpaceCollapsing {
 
   /// The text of one text node after phase I. Preserved segment breaks are
   /// line feeds; preserved tabs are tabs; every other white space character
-  /// that is kept is a space.
-  mutating func process(_ text: String, collapse: WhiteSpaceCollapse) -> String {
+  /// that is kept is a space. The result says where each of its UTF-16 code
+  /// units came from in `text` (see ``SourcedText``).
+  mutating func process(_ text: String, collapse: WhiteSpaceCollapse) -> SourcedText {
     let collapses = WhiteSpace.collapsesSpaces(collapse)
     let preservesBreaks = WhiteSpace.preservesBreaks(collapse)
-    var result = String.UnicodeScalarView()
+    var result = SourcedText()
+    var source = 0
     for character in text.unicodeScalars {
+      defer { source += character.utf16.count }
       if character == WhiteSpace.lineFeed, preservesBreaks {
         // Step 1: collapsible spaces on either side of a segment break go.
         while collapses, result.last == WhiteSpace.space {
           result.removeLast()
         }
-        result.append(WhiteSpace.lineFeed)
+        result.append(WhiteSpace.lineFeed, from: source)
         followsCollapsibleSpace = collapses
       } else if !WhiteSpace.isWhiteSpace(character) {
-        result.append(character)
+        result.append(character, from: source)
         followsCollapsibleSpace = false
       } else if collapses {
         if !followsCollapsibleSpace {
-          result.append(WhiteSpace.space)
+          result.append(WhiteSpace.space, from: source)
         }
         followsCollapsibleSpace = true
       } else {
-        result.append(character == WhiteSpace.tab ? WhiteSpace.tab : WhiteSpace.space)
+        let kept = character == WhiteSpace.tab ? WhiteSpace.tab : WhiteSpace.space
+        result.append(kept, from: source)
       }
     }
-    return String(result)
+    result.end = source
+    return result
   }
 
   /// Records content that is not text, such as an atomic inline, between two

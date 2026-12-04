@@ -1,0 +1,41 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = attempt
+  global function n0
+  f0:
+    normal "attempt" [constructor] length 1 parameters 1 registers 11
+      0 nop
+      1 move(r9, r2)
+      2 loadUndefined(r10)
+      3 call(r8, r9, 0)
+      4 move(r6, r8)
+      5 loadInteger(r5, 2)
+      6 jump(@15)
+      7 jump(@12)
+      8 move(r8, r7)
+      9 move(r6, r8)
+      10 loadInteger(r5, 2)
+      11 jump(@15)
+      12 loadInteger(r5, 0)
+      13 jump(@15)
+      14 loadInteger(r5, 1)
+      15 loadNull(r2)
+      16 loadInteger(r7, 1)
+      17 strictEqual(r8, r5, r7)
+      18 jumpIfFalse(r8, @20)
+      19 throw(r6)
+      20 loadInteger(r7, 2)
+      21 strictEqual(r8, r5, r7)
+      22 jumpIfFalse(r8, @24)
+      23 return(r6)
+      24 loadUndefined(r4)
+      25 return(r4)
+      n0 = work
+      n1 = error
+      handler [1, 7) -> @8 in r7
+      handler [1, 12) -> @14 in r6

@@ -1,0 +1,64 @@
+import JSParser
+
+/// Compiles one Script or function body to a `CodeBlock`. Nested functions
+/// get compilers of their own.
+struct FunctionCompiler {
+  let unit: CompilationUnit
+  var code: CodeBlock
+  /// The scope the function's `this`, `arguments`, and `var` belong to.
+  let functionScope: JSScopeID
+  var isStrict: Bool
+  /// The next free register; registers below it are in use.
+  var nextRegister: UInt16
+  /// The registers of the bindings placed in registers, in scopes open now.
+  var bindingRegisters: [JSBindingID: Register] = [:]
+  /// The environments this function has made and not yet left, innermost
+  /// last.
+  var openEnvironments: [OpenEnvironment] = []
+  /// The scopes whose environments are on the callee's [[Environment]]
+  /// chain, innermost first.
+  let outerScopes: [JSScopeID]
+  /// Where the function keeps its [[Environment]] when it needs it.
+  var closureEnvironment = Register(0)
+  var usesClosureEnvironment = false
+  /// Statements that `break`, `continue`, and `return` leave or cross,
+  /// innermost last.
+  var controls: [ControlEntry] = []
+  var constantIndices: [Constant: UInt32] = [:]
+  var nameIndices: [[UInt16]: UInt32] = [:]
+  /// The completion value of a Script, for an embedder that prints it.
+  var completion: Register?
+  /// Jumps to the end of the optional chain being compiled, innermost last.
+  var chainExits: [[Int]] = []
+  /// Labels written just before the statement being compiled.
+  var pendingLabels: [JSNameID] = []
+
+  init(
+    unit: CompilationUnit,
+    kind: FunctionKind,
+    functionScope: JSScopeID,
+    outerScopes: [JSScopeID],
+    isStrict: Bool
+  ) {
+    self.unit = unit
+    self.functionScope = functionScope
+    self.outerScopes = outerScopes
+    self.isStrict = isStrict
+    code = CodeBlock(kind: kind)
+    nextRegister = 2
+    if isStrict { code.flags.insert(.strict) }
+  }
+
+  var tree: JSSyntaxTree { unit.tree }
+  var analysis: JSScopeAnalysis { unit.analysis }
+
+  func error(_ message: String, at node: JSNodeID) -> JSCompileError {
+    JSCompileError(message: message, offset: Int(tree[node].range.start))
+  }
+}
+
+/// An environment the function has made for a scope.
+struct OpenEnvironment {
+  var scope: JSScopeID
+  var register: Register
+}

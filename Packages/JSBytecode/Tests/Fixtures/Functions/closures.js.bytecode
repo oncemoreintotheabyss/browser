@@ -1,0 +1,45 @@
+script "" [usesThis] length 0 parameters 0 registers 7
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 getGlobal(r5, n0)
+  6 loadUndefined(r6)
+  7 call(r4, r5, 0)
+  8 setGlobal(n1, r4)
+  9 getGlobal(r4, n1)
+  10 loadUndefined(r5)
+  11 call(r3, r4, 0)
+  12 return(r3)
+  n0 = counter
+  n1 = next
+  global var n1
+  global function n0
+  f0:
+    normal "counter" [constructor] length 0 parameters 0 registers 6
+      0 loadClosureEnvironment(r2)
+      1 createEnvironment(r3, r2, 1)
+      2 loadInteger(r5, 0)
+      3 setSlot(r3, 0, 0, r5)
+      4 createClosure(r5, f0, r3)
+      5 return(r5)
+      6 loadUndefined(r4)
+      7 return(r4)
+      n0 = count
+      f0:
+        normal "" [constructor] length 0 parameters 0 registers 7
+          0 loadClosureEnvironment(r2)
+          1 getSlot(r4, r2, 0, 0)
+          2 checkInitialized(r4, n0)
+          3 loadInteger(r5, 1)
+          4 add(r4, r4, r5)
+          5 getSlot(r6, r2, 0, 0)
+          6 checkInitialized(r6, n0)
+          7 setSlot(r2, 0, 0, r4)
+          8 getSlot(r4, r2, 0, 0)
+          9 checkInitialized(r4, n0)
+          10 return(r4)
+          11 loadUndefined(r3)
+          12 return(r3)
+          n0 = count

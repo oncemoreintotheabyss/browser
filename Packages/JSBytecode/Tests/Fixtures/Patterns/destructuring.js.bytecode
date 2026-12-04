@@ -1,0 +1,45 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = pick
+  global function n0
+  f0:
+    normal "pick" [constructor] length 1 parameters 1 registers 16
+      0 nop
+      1 jumpIfNotNullish(r2, @3)
+      2 toObject(r7, r2)
+      3 loadConstant(r8, c0)
+      4 getIndexed(r10, r2, r8)
+      5 move(r4, r10)
+      6 loadConstant(r9, c1)
+      7 getIndexed(r10, r2, r9)
+      8 getIterator(r11, r10)
+      9 loadUndefined(r15)
+      10 iteratorStep(r15, r11, @11)
+      11 jumpIfNotUndefined(r15, @13)
+      12 loadConstant(r15, c2)
+      13 move(r5, r15)
+      14 iteratorRest(r15, r11)
+      15 move(r6, r15)
+      16 iteratorClose(r11, false)
+      17 jump(@20)
+      18 iteratorClose(r11, true)
+      19 throw(r14)
+      20 add(r9, r4, r5)
+      21 getProperty(r10, r6, n3)
+      22 add(r8, r9, r10)
+      23 return(r8)
+      24 loadUndefined(r7)
+      25 return(r7)
+      c0 = "name"
+      c1 = "tags"
+      c2 = "none"
+      n0 = name
+      n1 = first
+      n2 = others
+      n3 = length
+      handler [9, 16) -> @18 in r14

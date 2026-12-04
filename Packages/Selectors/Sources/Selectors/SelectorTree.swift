@@ -75,9 +75,11 @@ public protocol SelectorTree {
   /// already made `localName` lowercase where HTML says so.
   func attribute(_ localName: String, namespace: String?, of element: Element) -> String?
 
-  /// The values of the element's attributes with this local name in any
-  /// namespace and in none, for `[*|name]`. Rare, so it may allocate.
-  func attributes(_ localName: String, of element: Element) -> [String]
+  /// The values of the element's attributes that have this local name and
+  /// are in a namespace, whichever it is, for `[*|name]`. The attribute in
+  /// no namespace is not among them; the matcher asks for it with
+  /// ``attribute(_:namespace:of:)``. Rare, so it may allocate.
+  func namespacedAttributes(_ localName: String, of element: Element) -> [String]
 
   // MARK: Document
 

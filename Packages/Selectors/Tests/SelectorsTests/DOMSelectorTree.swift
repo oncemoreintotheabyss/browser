@@ -103,8 +103,10 @@ struct DOMSelectorTree: SelectorTree {
     tree.attribute(localName: localName, namespace: namespace, of: element)
   }
 
-  func attributes(_ localName: String, of element: NodeID) -> [String] {
-    tree.attributes(of: element).filter { $0.localName == localName }.map(\.value)
+  func namespacedAttributes(_ localName: String, of element: NodeID) -> [String] {
+    tree.attributes(of: element)
+      .filter { $0.namespace != nil && $0.localName == localName }
+      .map(\.value)
   }
 
   // MARK: Document

@@ -24,7 +24,7 @@ Exposed, all `Sendable`, `Hashable` plain data:
 - `SelectorParser`: created with the `SelectorNamespaces` a stylesheet declares; `parseSelectorList` and `parseRelativeSelectorList` each take component values or text and return `nil` for an invalid selector.
 - `serialization` on `SelectorList`, `ComplexSelector`, and `RelativeSelector`: the CSSOM's "serialize a group of selectors".
 - `SelectorSpecificity`: `identifiers`, `classes`, `types` (the specification's A, B, C), `Comparable`. `ComplexSelector.specificity` computes it; `SelectorList.maximumSpecificity` is what `:is()` uses, not what a style rule uses.
-- `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it. Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, attribute lookup (by namespace, and in any namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `language`, `directionality` (`Directionality`).
+- `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it. Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, attribute lookup (by namespace and local name, and by local name in every namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `language`, `directionality` (`Directionality`).
 - `SelectorMatcher<Tree>`: created with a tree and an optional `scope` element; `matches(_:_:)` for a `SelectorList` or a `ComplexSelector`, `matchesOriginatingElement(_:_:)` for a selector with a pseudo-element, and `specificity(of:matching:)` for the most specific selector of a list that matches.
 
 Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization`. The tests also use `DOM`, to prove `SelectorTree` against the real tree; the library does not.
@@ -39,12 +39,12 @@ Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization
 
 ## Conformance
 
-"Done" is defined by web-platform-tests, folder `css/selectors`. Those tests are JavaScript against the DOM and CSSOM, and nothing in this repo can run them yet, so there is no ratchet to keep for this package. Until there is one:
+"Done" is defined by web-platform-tests, folder `css/selectors`. Those tests are JavaScript against the DOM and CSSOM, and nothing in this repo can run them yet. `script/bootstrap` fetches `css/selectors` at a pinned commit to `Suites/wpt`. What is done with it:
 
-- `script/bootstrap` fetches `css/selectors` at a pinned commit to `Suites/wpt`, for reading.
-- Cases are ported by hand into fixture files. Each ported file names the wpt file and commit it came from.
-- A ported case that this package deliberately does not satisfy carries a `deviation` with the reason, and the test fails if such a case starts passing. That is the nearest thing to a ratchet here: the list of deviations can only shrink.
-- When the Bindings package can run wpt, the ratchet (expected failures per upstream file) belongs with whatever runs `querySelector` and `selectorText`; decide then.
+- **Three upstream files are run as they are, under a ratchet.** `css/selectors/attribute-selectors/attribute-case/semantics.html`, `syntax.html`, and `cssom.html` keep their cases as JavaScript array literals of strings. `WPTAttributeCaseTests` reads the literals from the pinned checkout (`ScriptValue`) and does what each test's script does with a case, against a `DOMTree`, in the same three documents: HTML, HTML in quirks mode, and XML. The ratchet is `ConformanceRatchet`: the cases expected to fail are listed by name, one per line, in `Tests/ExpectedFailures/wpt/<path of the upstream file>.txt`; a file with no list has no expected failures, which is where all three stand. A case that fails without being listed fails the test, and so does a listed case that passes. `SELECTORS_TIGHTEN_RATCHET=1 script/test` drops cases that now pass from the lists. The test prints `wpt/<path>: <passing> / <total> passing` for each file.
+- **Everything else is ported by hand into fixture files.** Each ported file names the wpt file and commit it came from, and says what was changed to turn a page and a script into a tree and a list.
+- A ported case that this package deliberately does not satisfy carries a `deviation` with the reason, and the test fails if such a case starts passing, so the list of deviations can only shrink.
+- When the Bindings package can run wpt, the ratchet for the rest of `css/selectors` belongs with whatever runs `querySelector` and `selectorText`; decide then. Look for more upstream files whose cases are plain data before porting by hand: `ScriptValue` reads any `var name = [...]` of strings and arrays.
 
 `CSSParser`'s css-parsing-tests suite has nothing for selectors: its files cover component values, declarations, rules, An+B, and colors.
 
@@ -58,6 +58,9 @@ The fixtures, all under `Tests/Fixtures/`:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **`[*|name]` asks the tree twice: for the attribute in no namespace, and for the ones in a namespace.** HTML's rules (lowercase names, case-insensitive values of some attributes) are about attributes in no namespace only, so the matcher has to know which kind a value came from: `[*|lang='a']` must not match `xml:lang="A"` on an HTML element, though `[lang='a']` matches `lang="A"`. wpt's `attribute-case/semantics.html` found this. Rejected: one protocol method returning every value with that local name, which loses the distinction.
+- **wpt files whose cases are data are run from the pinned checkout, not ported.** The attribute-case tests are lists of strings in a script; a 100-line reader of JavaScript array literals turns them into a conformance test that tracks upstream and has a real ratchet. Rejected: converting them to fixture files once, which goes stale, and evaluating the script, which needs a JavaScript engine.
 
 - **Matching fixtures are XML trees read by Foundation's `XMLParser`.** The trees are real markup in real files, namespaces included, and an HTML document is written as XHTML and built as an HTML document. Rejected: depending on `HTMLParser` to read wpt's HTML as it is, which would tie this package's tests to tree construction that is still being built; and describing trees in JSON, which nobody can read.
 - **The `DOMTree` conformer is a wrapper in the tests, `DOMSelectorTree`.** The library must not depend on `DOM`, and `DOM` must not know selectors, so the conformance belongs to whoever owns both: see "What the Style package should know". A wrapper, not an extension of `DOMTree`, because the host state needs somewhere to live and a retroactive conformance could be declared twice.

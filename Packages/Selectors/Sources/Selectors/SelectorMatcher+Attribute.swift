@@ -1,42 +1,15 @@
-extension SelectorMatcher {
-  /// Whether the element has an attribute the attribute selector
-  /// represents (section 6).
-  @inlinable
-  func matches(_ selector: AttributeSelector, _ element: Element) -> Bool {
-    let isHTML = tree.isHTMLElementInHTMLDocument(element)
-    switch selector.namespace {
-    case .any:
-      let name = isHTML ? selector.name.asciiLowercaseName : selector.name.name
-      guard let comparison = selector.comparison else {
-        return !tree.attributes(name, of: element).isEmpty
-      }
-      let ignoringCase = comparison.ignoresASCIICase(name: selector.name, onHTMLElement: isHTML)
-      return tree.attributes(name, of: element).contains {
-        comparison.matches($0, ignoringASCIICase: ignoringCase)
-      }
-    case .none, .unprefixed:
-      // The name of an attribute of an HTML element in an HTML document is
-      // compared in lowercase.
-      let name = isHTML ? selector.name.asciiLowercaseName : selector.name.name
-      guard let value = tree.attribute(name, namespace: nil, of: element) else { return false }
-      guard let comparison = selector.comparison else { return true }
-      let ignoringCase = comparison.ignoresASCIICase(name: selector.name, onHTMLElement: isHTML)
-      return comparison.matches(value, ignoringASCIICase: ignoringCase)
-    case .prefixed(_, let namespace):
-      // The name of an attribute that has a namespace is compared as it is,
-      // and so is its value.
-      let name = selector.name.name
-      guard let value = tree.attribute(name, namespace: namespace, of: element) else {
-        return false
-      }
-      guard let comparison = selector.comparison else { return true }
-      let ignoringCase = comparison.caseSensitivity == .insensitive
-      return comparison.matches(value, ignoringASCIICase: ignoringCase)
-    }
-  }
-}
+// Comparing attribute values: Selectors Level 4, sections 6.1 to 6.3.
 
 extension AttributeSelector.Comparison {
+  /// Whether the value of an attribute that has a namespace is what this
+  /// comparison asks for. Only the `i` flag makes it ignore case: what HTML
+  /// says about some attributes' values is about attributes in no
+  /// namespace.
+  @usableFromInline
+  func matchesNamespaced(_ attributeValue: String) -> Bool {
+    matches(attributeValue, ignoringASCIICase: caseSensitivity == .insensitive)
+  }
+
   /// Whether values are compared without regard to ASCII case: with the
   /// `i` flag, or with no flag for one of the attributes HTML lists, on an
   /// HTML element in an HTML document (section 6.3).

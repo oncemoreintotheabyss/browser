@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html style="font-size: 20px">
+<head>
+<!-- Math functions (CSS Values 4, section 10) resolved at computed-value time: each element's expected result is in its title. The viewport is 800 by 600. -->
+<style>
+#min { width: min(1em, 30px); height: max(10vw, 2rem); }
+#clamp { font-size: 10px; width: clamp(5em, 10vw, 90px); margin-left: clamp(none, 2em, 30px); }
+#sum { font-size: 10px; width: calc(10% + min(1em, 20px) * 2); }
+#font-size { font-size: max(1em, 30px); padding-left: 1em; }
+#negative { padding-left: min(-1em, 10px); }
+#infinite { width: calc(infinity * 1px); margin-left: calc(-infinity * 1em); height: calc(1px * NaN); }
+#trigonometry { font-size: 10px; width: calc(1em * cos(60deg)); height: calc(hypot(3em, 4em) * sign(1em - 5px)); }
+</style>
+</head>
+<body>
+<div id="min" title="width 20px (1em of 20px); height 80px (10vw of 800px)"></div>
+<div id="clamp" title="width 80px (10vw, between 50px and 90px); margin-left 20px"></div>
+<div id="sum" title="width calc(20px + 10%): min(10px, 20px) * 2 is 20px"></div>
+<div id="font-size" title="font-size 30px (1em is the parent's 20px); padding-left 30px"></div>
+<div id="negative" title="padding-left 0: -20px clamped"></div>
+<div id="infinite" title="width 33554428px, margin-left -33554428px, height 0 (NaN censored)"></div>
+<div id="trigonometry" title="width 5px; height 50px"></div>
+</body>
+</html>

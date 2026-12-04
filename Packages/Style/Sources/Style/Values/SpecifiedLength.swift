@@ -14,6 +14,12 @@ public struct SpecifiedLength: Sendable, Hashable {
   /// computes to a `LengthPercentage.calculation`.
   public var percentage: Double?
 
+  /// The parts of a math function that are not a sum of units and cannot
+  /// be resolved before the element is known (`min(1em, 20px)`), each a
+  /// length to resolve to pixels and add. Never holds a percentage: a
+  /// percentage inside `min()` and the like needs layout (see Decisions).
+  public var calculations: [CalculationNode] = []
+
   /// One unit and its amount.
   public struct Term: Sendable, Hashable {
     public var value: Double
@@ -56,14 +62,21 @@ public struct SpecifiedLength: Sendable, Hashable {
     if let percentage = rhs.percentage {
       sum.percentage = (sum.percentage ?? 0) + percentage
     }
+    sum.calculations += rhs.calculations
     return sum
+  }
+
+  static func += (lhs: inout Self, rhs: Self) {
+    lhs = lhs + rhs
   }
 
   /// The value with every part multiplied by `factor`.
   static func * (lhs: Self, factor: Double) -> Self {
-    Self(
+    var product = Self(
       terms: lhs.terms.map { Term(value: $0.value * factor, unit: $0.unit) },
       percentage: lhs.percentage.map { $0 * factor }
     )
+    product.calculations = lhs.calculations.map { .product([$0, .number(factor)]) }
+    return product
   }
 }

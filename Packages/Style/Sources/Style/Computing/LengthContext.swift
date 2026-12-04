@@ -57,17 +57,29 @@ struct LengthContext {
     }
   }
 
+  /// The largest length, in CSS pixels, an infinite calculation is clamped
+  /// to (CSS Values 4, section 10.12, leaves the limit to the UA): the
+  /// largest layout unit of Chromium, so that layout never sees infinity.
+  static let largestLength = 33_554_428.0
+
   /// The sum of the value's lengths, in CSS pixels, ignoring any
-  /// percentage.
+  /// percentage, censored as a top-level calculation (CSS Values 4,
+  /// section 10.9.2).
   func pixels(_ length: SpecifiedLength) -> Double {
-    length.terms.reduce(0) { $0 + $1.value * pixels(per: $1.unit) }
+    let terms = length.terms.reduce(0) { $0 + $1.value * pixels(per: $1.unit) }
+    guard !length.calculations.isEmpty || !terms.isFinite else { return terms }
+    let evaluator = CalculationEvaluator(pixelsPerUnit: { pixels(per: $0) })
+    let total = length.calculations.reduce(terms) { $0 + (evaluator.evaluate($1) ?? 0) }
+    return CalculationEvaluator.censored(total, limit: Self.largestLength)
   }
 
   /// The computed `<length-percentage>`: lengths absolute, a percentage
   /// kept (CSS Values 4, section 5.6.1).
   func lengthPercentage(_ length: SpecifiedLength) -> LengthPercentage {
-    guard let percent = length.percentage else { return .length(pixels: pixels(length)) }
-    if length.terms.isEmpty { return .percentage(percent: percent) }
+    guard let written = length.percentage else { return .length(pixels: pixels(length)) }
+    let percent =
+      written.isFinite ? written : CalculationEvaluator.censored(written, limit: Self.largestLength)
+    if length.terms.isEmpty, length.calculations.isEmpty { return .percentage(percent: percent) }
     return .calculation(pixels: pixels(length), percent: percent)
   }
 }

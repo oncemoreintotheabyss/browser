@@ -1,7 +1,7 @@
 import StyleOutput
 
 /// `list-style-type`, `list-style-position`, and the `list-style`
-/// shorthand: CSS Lists 3, sections 3.1 to 3.4.
+/// shorthand: CSS Lists 3, sections 3.4 to 3.6.
 ///
 /// `list-style-image` is not supported: `StyleOutput` has no images yet.
 /// The shorthand matches `none` for it and refuses any other image.
@@ -35,7 +35,7 @@ enum ListStyleProperties {
   }
 
   /// `<'list-style-position'> || <'list-style-image'> || <'list-style-type'>`
-  /// (section 3.4). A lone `none` sets both the image and the type, which
+  /// (section 3.6). A lone `none` sets both the image and the type, which
   /// is the type's `none` here.
   static let listStyle = PropertyDefinition(
     longhands: [.physical(.listStylePosition), .physical(.listStyleType)]

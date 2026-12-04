@@ -5,7 +5,7 @@
 /// so Layout needs this only to know that the item has a marker and how it
 /// was made (a bullet such as `disc` hangs differently from a number).
 ///
-/// [CSS Lists 3, section 3.1](https://drafts.csswg.org/css-lists-3/#text-markers)
+/// [CSS Lists 3, section 3.4](https://drafts.csswg.org/css-lists-3/#text-markers)
 ///
 /// In JSON: `"none"`, a counter style's name such as `"disc"` or
 /// `"decimal"`, or `{ "string": "→ " }`.

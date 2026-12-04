@@ -1,0 +1,8 @@
+#!/bin/sh
+# Compare the candidate designs for values, object storage, rooting, and
+# property lookup. Not part of the test run. Pass an object count to change the
+# workload size: script/benchmark 100000
+set -e
+cd "$(dirname "$0")/.."
+
+swift run --configuration release JSHeapBenchmark "$@"

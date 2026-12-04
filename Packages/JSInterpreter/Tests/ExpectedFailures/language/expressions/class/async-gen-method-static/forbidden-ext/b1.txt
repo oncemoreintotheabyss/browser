@@ -1,0 +1,2 @@
+cls-expr-async-gen-meth-static-forbidden-ext-direct-access-prop-arguments.js sloppy
+cls-expr-async-gen-meth-static-forbidden-ext-direct-access-prop-caller.js sloppy

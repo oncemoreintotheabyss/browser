@@ -1,0 +1,2 @@
+cptn-value.js sloppy
+cptn-value.js strict

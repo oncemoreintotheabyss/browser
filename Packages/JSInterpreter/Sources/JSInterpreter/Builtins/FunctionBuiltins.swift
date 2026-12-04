@@ -1,0 +1,109 @@
+import JSHeap
+import JSNumerics
+
+/// %Function.prototype%'s methods, the Function constructor, and
+/// %ThrowTypeError% (ECMA-262 section 20.2), as far as the language tests
+/// need them.
+extension JSRuntime {
+  mutating func installFunctionBuiltins(_ context: inout RealmContext) {
+    let prototype = context.realm.functionPrototype
+    defineMethod(prototype, "call", 1, context, Self.functionCall)
+    defineMethod(prototype, "apply", 2, context, Self.functionApply)
+    defineMethod(prototype, "bind", 1, context, Self.functionBind)
+    defineMethod(prototype, "toString", 0, context, Self.functionToString)
+    let thrower = makeBuiltin(
+      "", length: 0, realm: context.index, prototype: prototype, Self.throwTypeError)
+    _ = heap.preventExtensions(thrower)
+    _ = heap.makePersistentRoot(.object(thrower))
+    context.realm.throwTypeError = thrower
+    defineConstructor("Function", 1, prototype: prototype, context, Self.functionConstructor)
+  }
+
+  /// Function.prototype.call ( thisArg, ...args ).
+  static func functionCall(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    let arguments = runtime.arguments(call)
+    return try runtime.callFunction(
+      call.this, this: arguments.first ?? .undefined, arguments: Array(arguments.dropFirst()))
+  }
+
+  /// Function.prototype.apply ( thisArg, argArray ).
+  static func functionApply(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    let list = try runtime.listFromArrayLike(runtime.argument(call, 1))
+    return try runtime.callFunction(call.this, this: runtime.argument(call, 0), arguments: list)
+  }
+
+  static func functionToString(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    guard runtime.heap.isCallable(call.this) else {
+      throw runtime.makeError(.typeError, "Function.prototype.toString requires a function")
+    }
+    return .string(runtime.heap.makeString("function () { [native code] }"))
+  }
+
+  /// %ThrowTypeError%.
+  static func throwTypeError(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    throw runtime.makeError(.typeError, "'caller', 'callee', and 'arguments' may not be accessed")
+  }
+
+  /// Function ( ...parameterArgs, bodyArg ): CreateDynamicFunction needs a
+  /// parse mode for function bodies the parser does not have yet.
+  static func functionConstructor(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    throw runtime.makeError(.syntaxError, "Making functions from strings is not supported yet")
+  }
+
+  /// Function.prototype.bind ( thisArg, ...args ).
+  ///
+  /// ECMA-262 section 20.2.3.2: <https://tc39.es/ecma262/#sec-function.prototype.bind>
+  static func functionBind(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    guard let target = call.this.object, runtime.heap.isCallable(call.this) else {
+      throw runtime.makeError(.typeError, "Bind must be called on a function")
+    }
+    let arguments = runtime.arguments(call)
+    let bound = runtime.heap.makeBoundFunction(
+      BoundFunctionSlots(
+        target: target, boundThis: arguments.first ?? .undefined,
+        boundArguments: Array(arguments.dropFirst())),
+      prototype: runtime.heap.getPrototypeOf(target))
+    // Reading the target's length and name may run getters.
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    _ = runtime.heap.root(.object(bound))
+    var length = 0.0
+    if runtime.heap.getOwnProperty(target, runtime.keys.length) != nil,
+      let targetLength = try runtime.get(target, runtime.keys.length, receiver: call.this).number
+    {
+      length = max(0, toIntegerOrInfinity(targetLength) - Double(max(arguments.count - 1, 0)))
+    }
+    let targetName = try runtime.get(target, runtime.keys.name, receiver: call.this)
+    let name = targetName.string.map { runtime.heap.codeUnits(of: $0) } ?? []
+    let boundName = JSValue.string(runtime.heap.makeString(Array("bound ".utf16) + name))
+    runtime.defineFunctionProperties(bound, length: 0, name: boundName)
+    _ = try? runtime.heap.defineOwnProperty(
+      bound, runtime.keys.length, PropertyDescriptor(value: .number(length)))
+    return .object(bound)
+  }
+
+  /// CreateListFromArrayLike ( obj ).
+  ///
+  /// ECMA-262 section 7.3.18: <https://tc39.es/ecma262/#sec-createlistfromarraylike>
+  mutating func listFromArrayLike(_ value: JSValue) throws(JSThrow) -> [JSValue] {
+    if value.isNullish { return [] }
+    guard let object = value.object else {
+      throw makeError(.typeError, "CreateListFromArrayLike called on a non-object")
+    }
+    let length = toLength(try toNumber(get(object, keys.length, receiver: value)))
+    var list: [JSValue] = []
+    for index in 0..<length {
+      list.append(try get(object, .index(UInt32(index)), receiver: value))
+    }
+    return list
+  }
+}

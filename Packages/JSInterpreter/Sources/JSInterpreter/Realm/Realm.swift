@@ -1,0 +1,101 @@
+import JSHeap
+
+/// A realm: its intrinsics, its global object, and the global declarative
+/// record. The intrinsics are persistent roots, so they live as long as the
+/// runtime.
+///
+/// ECMA-262 section 9.3: <https://tc39.es/ecma262/#sec-code-realms>
+struct Realm {
+  var globalObject: JSObject
+  var objectPrototype: JSObject
+  var functionPrototype: JSObject
+  var arrayPrototype: JSObject
+  var stringPrototype: JSObject
+  var numberPrototype: JSObject
+  var booleanPrototype: JSObject
+  var symbolPrototype: JSObject
+  var arrayIteratorPrototype: JSObject
+  var errorPrototypes: [ErrorKind: JSObject] = [:]
+  /// %Array.prototype.values%, which is also every arguments object's
+  /// @@iterator.
+  var arrayValues: JSObject
+  /// %ThrowTypeError%.
+  var throwTypeError: JSObject
+  /// The global declarative record's bindings, as properties of an object
+  /// no script can reach.
+  var lexicals: JSObject
+  /// [[VarNames]]: names `var` and function declarations of scripts bound.
+  var varNames: Set<PropertyKey> = []
+}
+
+extension JSRuntime {
+  /// CreateRealm and SetDefaultGlobalBindings, with the few intrinsics the
+  /// language needs before the built-in library exists.
+  mutating func makeRealm() -> Realm {
+    let index = UInt32(realms.count)
+    let objectPrototype = heap.makeObject(prototype: nil)
+    let functionPrototype = heap.makeHostFunction(
+      HostFunctionSlots(
+        function: register { _, _ in .undefined }, realm: index, isConstructor: false),
+      prototype: objectPrototype)
+    let arrayPrototype =
+      (try? heap.makeArray(prototype: objectPrototype))
+      ?? heap.makeObject(prototype: objectPrototype)
+    let realm = Realm(
+      globalObject: heap.makeObject(prototype: objectPrototype), objectPrototype: objectPrototype,
+      functionPrototype: functionPrototype, arrayPrototype: arrayPrototype,
+      stringPrototype: heap.makeObject(prototype: objectPrototype),
+      numberPrototype: heap.makeObject(prototype: objectPrototype),
+      booleanPrototype: heap.makeObject(prototype: objectPrototype),
+      symbolPrototype: heap.makeObject(prototype: objectPrototype),
+      arrayIteratorPrototype: heap.makeObject(prototype: objectPrototype),
+      arrayValues: objectPrototype, throwTypeError: objectPrototype,
+      lexicals: heap.makeObject(prototype: nil))
+    // Everything else is reachable from these.
+    for object in [
+      realm.globalObject, objectPrototype, functionPrototype, arrayPrototype, realm.stringPrototype,
+      realm.numberPrototype, realm.booleanPrototype, realm.symbolPrototype,
+      realm.arrayIteratorPrototype, realm.lexicals,
+    ] {
+      _ = heap.makePersistentRoot(.object(object))
+    }
+    defineFunctionProperties(functionPrototype, length: 0, name: .string(heap.makeString("")))
+    var context = RealmContext(realm: realm, index: index)
+    installFunctionBuiltins(&context)
+    installObjectBuiltins(&context)
+    installErrorBuiltins(&context)
+    installArrayBuiltins(&context)
+    installGlobalBuiltins(&context)
+    return context.realm
+  }
+
+  /// Adds a host function to the table and returns its number.
+  mutating func register(_ function: @escaping HostFunction) -> UInt32 {
+    hostFunctions.append(function)
+    return UInt32(hostFunctions.count - 1)
+  }
+
+  /// A new built-in function object with its `length` and `name`.
+  mutating func makeBuiltin(
+    _ name: String,
+    length: Int,
+    realm: UInt32,
+    prototype: JSObject,
+    isConstructor: Bool = false,
+    data: JSValue = .undefined,
+    _ body: @escaping HostFunction
+  ) -> JSObject {
+    let slots = HostFunctionSlots(
+      function: register(body), realm: realm, isConstructor: isConstructor, data: data)
+    let function = heap.makeHostFunction(slots, prototype: prototype)
+    defineFunctionProperties(function, length: length, name: .string(heap.makeString(name)))
+    return function
+  }
+
+  /// Defines a property the way built-ins are: writable, configurable, not
+  /// enumerable.
+  mutating func defineBuiltinProperty(_ object: JSObject, _ key: PropertyKey, _ value: JSValue) {
+    _ = try? heap.defineOwnProperty(
+      object, key, .data(value, writable: true, enumerable: false, configurable: true))
+  }
+}

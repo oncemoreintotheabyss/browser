@@ -1,0 +1,162 @@
+import JSHeap
+
+/// The Object constructor and %Object.prototype% (ECMA-262 section 20.1), as
+/// far as the language tests and the test harness need them.
+extension JSRuntime {
+  mutating func installObjectBuiltins(_ context: inout RealmContext) {
+    let prototype = context.realm.objectPrototype
+    let object = defineConstructor(
+      "Object", 1, prototype: prototype, context, Self.objectConstructor)
+    defineMethod(prototype, "hasOwnProperty", 1, context, Self.objectHasOwnProperty)
+    defineMethod(prototype, "propertyIsEnumerable", 1, context, Self.objectPropertyIsEnumerable)
+    defineMethod(prototype, "isPrototypeOf", 1, context, Self.objectIsPrototypeOf)
+    defineMethod(prototype, "valueOf", 0, context, Self.objectValueOf)
+    defineMethod(prototype, "toString", 0, context, Self.objectToString)
+    defineMethod(object, "create", 2, context, Self.objectCreate)
+    defineMethod(object, "defineProperty", 3, context, Self.objectDefineProperty)
+    defineMethod(object, "freeze", 1, context, Self.objectFreeze)
+    defineMethod(
+      object, "getOwnPropertyDescriptor", 2, context, Self.objectGetOwnPropertyDescriptor)
+    defineMethod(object, "getOwnPropertyNames", 1, context, Self.objectGetOwnPropertyNames)
+    defineMethod(object, "getPrototypeOf", 1, context, Self.objectGetPrototypeOf)
+    defineMethod(object, "isExtensible", 1, context, Self.objectIsExtensible)
+    defineMethod(object, "keys", 1, context, Self.objectKeys)
+    defineMethod(object, "preventExtensions", 1, context, Self.objectPreventExtensions)
+    defineMethod(object, "setPrototypeOf", 2, context, Self.objectSetPrototypeOf)
+  }
+
+  static func objectConstructor(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let value = runtime.argument(call, 0)
+    if value.isNullish {
+      return .object(runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype))
+    }
+    return .object(try runtime.toObject(value))
+  }
+
+  static func objectHasOwnProperty(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let key = try runtime.toPropertyKey(runtime.argument(call, 0))
+    let object = try runtime.toObject(call.this)
+    return .boolean(runtime.heap.getOwnProperty(object, key) != nil)
+  }
+
+  static func objectPropertyIsEnumerable(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    let key = try runtime.toPropertyKey(runtime.argument(call, 0))
+    let object = try runtime.toObject(call.this)
+    return .boolean(runtime.heap.getOwnProperty(object, key)?.enumerable == true)
+  }
+
+  static func objectIsPrototypeOf(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    guard var current = runtime.argument(call, 0).object else { return .false }
+    let object = try runtime.toObject(call.this)
+    while let next = runtime.heap.getPrototypeOf(current) {
+      if next == object { return .true }
+      current = next
+    }
+    return .false
+  }
+
+  static func objectValueOf(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    .object(try runtime.toObject(call.this))
+  }
+
+  static func objectToString(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    try runtime.objectToString(call.this)
+  }
+
+  static func objectCreate(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    let prototype = runtime.argument(call, 0)
+    guard prototype.isObject || prototype.isNull else {
+      throw runtime.makeError(.typeError, "Object prototype may only be an Object or null")
+    }
+    return .object(runtime.heap.makeObject(prototype: prototype.object))
+  }
+
+  static func objectGetPrototypeOf(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let target = try runtime.toObject(runtime.argument(call, 0))
+    return runtime.heap.getPrototypeOf(target).map(JSValue.object) ?? .null
+  }
+
+  static func objectGetOwnPropertyDescriptor(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    let target = try runtime.toObject(runtime.argument(call, 0))
+    let key = try runtime.toPropertyKey(runtime.argument(call, 1))
+    guard let descriptor = runtime.heap.getOwnProperty(target, key) else { return .undefined }
+    return .object(runtime.fromPropertyDescriptor(descriptor))
+  }
+
+  static func objectGetOwnPropertyNames(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    try runtime.ownKeys(runtime.argument(call, 0), onlyEnumerable: false)
+  }
+
+  static func objectKeys(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue {
+    try runtime.ownKeys(runtime.argument(call, 0), onlyEnumerable: true)
+  }
+
+  static func objectIsExtensible(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    guard let target = runtime.argument(call, 0).object else { return .false }
+    return .boolean(runtime.heap.isExtensible(target))
+  }
+
+  static func objectPreventExtensions(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    if let target = runtime.argument(call, 0).object { _ = runtime.heap.preventExtensions(target) }
+    return runtime.argument(call, 0)
+  }
+
+  /// Object.freeze ( O ): SetIntegrityLevel frozen.
+  static func objectFreeze(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
+  {
+    guard let target = runtime.argument(call, 0).object else { return runtime.argument(call, 0) }
+    _ = runtime.heap.preventExtensions(target)
+    for key in runtime.heap.ownPropertyKeys(target) {
+      guard let current = runtime.heap.getOwnProperty(target, key) else { continue }
+      let frozen =
+        current.isAccessorDescriptor
+        ? PropertyDescriptor(configurable: false)
+        : PropertyDescriptor(writable: false, configurable: false)
+      _ = try? runtime.heap.defineOwnProperty(target, key, frozen)
+    }
+    return runtime.argument(call, 0)
+  }
+
+  /// Object.prototype.toString ( ), without the built-in tags that wait for
+  /// the built-ins.
+  ///
+  /// ECMA-262 section 20.1.3.6: <https://tc39.es/ecma262/#sec-object.prototype.tostring>
+  mutating func objectToString(_ value: JSValue) throws(JSThrow) -> JSValue {
+    if value.isUndefined { return .string(heap.makeString("[object Undefined]")) }
+    if value.isNull { return .string(heap.makeString("[object Null]")) }
+    let object = try toObject(value)
+    var tag = "Object"
+    if heap.isArray(object) {
+      tag = "Array"
+    } else if heap.isCallable(.object(object)) {
+      tag = "Function"
+    } else if heap.getOwnProperty(object, keys.callee) != nil {
+      tag = "Arguments"
+    }
+    let custom = try get(object, .symbol(symbols.toStringTag), receiver: value)
+    if let string = custom.string { tag = heap.repairedSwiftString(of: string) }
+    return .string(heap.makeString("[object \(tag)]"))
+  }
+}

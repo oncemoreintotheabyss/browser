@@ -1,0 +1,2 @@
+S12.13_A3_T4.js sloppy
+S12.13_A3_T4.js strict

@@ -1,0 +1,2 @@
+gen-func-decl-forbidden-ext-direct-access-prop-arguments.js sloppy
+gen-func-decl-forbidden-ext-direct-access-prop-caller.js sloppy

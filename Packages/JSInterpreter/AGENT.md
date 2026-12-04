@@ -1,0 +1,81 @@
+# JSInterpreter
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+
+## Scope
+
+JSInterpreter runs `JSBytecode` code over a `JSHeap`: the run loop, frames and calls, exceptions and unwinding, safepoints, inline caches, realms with a minimal set of intrinsics, the global environment, and the abstract operations the bytecode needs (ToPrimitive, ToNumber, ToString through JSNumerics, ToPropertyKey, ToObject, the comparison and equality algorithms, OrdinaryHasInstance, GetValue and PutValue, Call and Construct, GetIterator and its relatives).
+
+The built-in library is not here yet beyond what the language tests and the test262 harness need; that is J-4. What exists: `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString`, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Error` and the six NativeErrors with `message`, `cause`, and `Error.prototype.toString`, `String`, `Number`, and `Boolean` as conversion functions with empty prototypes, `Symbol` with the four well-known symbols the engine uses, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
+
+## Contract
+
+- `JSRuntime`: a noncopyable struct owning one agent's heap (`heap`), realms, loaded code, and run loop. `evaluateScript(_:realm:)` parses, compiles, and runs a Script and returns its completion value, or throws `JSEvaluationError` (`.syntax`, `.unsupported` for what the compiler cannot do yet, `.uncaught` with the thrown value). `compile(_:)` and `run(_:realm:)` do the two halves. Top-level declarations persist between scripts in a realm.
+- `display(_:)` shows a value the way a console does, without running user code. `string(of:)` and `property(_:of:)` are ToString and GetValue for embedders.
+- Host functions: `HostFunction` is `(inout JSRuntime, HostCall) throws(JSThrow) -> JSValue`. `defineFunction(_:length:on:realm:_:)`, `defineProperty(_:_:on:)`, `makePlainObject(realm:)`, `globalObject(realm:)`, `argument(_:_:)`, `arguments(_:)`, and `makeError(_:_:)` (a `JSThrow` holding a new error object of an `ErrorKind`).
+- `callFunction(_:this:arguments:)` and `constructFunction(_:arguments:newTarget:)` are Call and Construct from Swift.
+- `output` is where `print` writes. `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
+
+Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
+
+## Conformance
+
+test262's `test/language`, pinned to JSParser's commit, is fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
+
+- A test with `negative: phase: parse` passes if parsing throws a SyntaxError. One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type. Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`). A construct the compiler does not support fails the run; it never counts as a SyntaxError. Modules fail until there are modules.
+- Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
+- The expected failures are in `Tests/ExpectedFailures/<directory>.txt`, one run per line (`file.js mode`). An unlisted failure fails the test, and so does a listed run that passes, so the lists only shrink. After a fix, `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites them; read the diff before committing.
+- The whole run takes about 40 seconds on an 8-core Apple M1 in a debug build, so it is part of `script/test`. It prints the totals per top-level folder.
+
+| test262 `test/language` | Passing | Runs |
+|---|---:|---:|
+| all | 16,975 | 44,709 |
+| expressions | 8,311 | 21,394 |
+| statements | 5,724 | 18,119 |
+| literals | 868 | 1,041 |
+| identifiers | 415 | 535 |
+| block-scope | 286 | 287 |
+| function-code | 235 | 281 |
+| asi | 204 | 204 |
+| types | 178 | 211 |
+| arguments-object | 102 | 460 |
+| module-code | 0 | 602 |
+| eval-code | 15 | 454 |
+
+Most failures are built-ins that do not exist yet (J-4), then classes, generators, and async functions (not compiled yet), then modules and `eval`.
+
+## Benchmark
+
+`script/benchmark` builds and runs `JSInterpreterBenchmark` in release mode; it is not part of the test run. It times small programs from source to result, and the dispatch prototypes that chose the bytecode's design (see `Packages/JSBytecode/AGENT.md`). Apple M1, Swift 6.4.2, best of 5:
+
+| Program | Work | Milliseconds | Nanoseconds per unit |
+|---|---:|---:|---:|
+| loop with arithmetic, in a function | 10,000,000 iterations | 539.9 | 54.0 |
+| property access on one shape, in a function | 10,000,000 iterations | 570.1 | 57.0 |
+| closures: make one and call it | 1,000,000 closures | 605.0 | 605.0 |
+| the arithmetic loop at a Script's top level | 10,000,000 iterations | 893.1 | 89.3 |
+| recursive calls (`fib(25)`) | 242,785 calls | 47.4 | 195.1 |
+
+For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 ns per iteration, so the run loop spends about 6 ns per instruction against the prototype's 2.7. A call costs about 190 ns; the profile shows it in frame setup (growing and shrinking the register file, the frame array, loading the callee's code) and in copies the optimizer does not remove. Making a closure costs about 600 ns: a function object, its `length` and `name`, and for a constructor its `prototype` object. These are the first places to look.
+
+## Decisions
+
+Newest first. What was chosen, what was rejected, and why.
+
+- **Global bindings have inline caches too.** A `getGlobal` or `setGlobal` caches the slot of the realm's hidden declarative-record object or of the global object, checking the hidden one first so a lexical binding wins. A cached global-object slot stays right because the hidden object only gains names in `declareGlobals`, which empties every cache. A binding in its temporal dead zone holds `JSValue.empty` in the hidden object (never a language-visible property) and a constant is read-only there, so neither needs a side table. Measured: a loop at a Script's top level went from 146.5 to 89.3 ns per iteration, and `fib(25)` from 256.7 to 195.1 ns per call.
+- **Loaded code is a class.** `LoadedCode` holds the code block, its constants as heap values, its names as property keys, and the numbers of its nested functions; the run loop's state copies out the arrays it reads on every instruction. As a struct, every access to it copied every array of the code block (retains and releases): `fib` took 334 ns per call before, 257 after.
+- **Calls between scripts do not recurse natively.** A `call` or `construct` instruction on an ECMAScript function pushes a frame in the same run loop, whose window starts at the caller's callee register (so arguments are not copied), and `return` pops it. Only calls from Swift (getters, setters, `valueOf`, callbacks of built-ins, the embedder) start a nested run loop, bounded by `maximumNestedRuns`. So `maximumCallDepth` frames of recursion need no native stack, and an exception unwinds frames in a loop, looking up each frame's handler table, stopping at the frame a run loop started with.
+- **The register file is the heap's root stack.** A frame's registers are a window of it, grown on call and shrunk on return, so every value a frame holds is a root and a safepoint needs no stack map. Safepoints are at back edges, calls, and returns; nothing allocates in between that needs a root, because allocation never collects.
+- **Run loop state lives in a local struct passed `inout`.** The position, the frame's base, and the arrays the instructions index are in `ExecutionState`; the heap is a stored property of the runtime, which the run loop owns `inout`. Rejected: keeping the current frame in the frame array and reading it on every instruction.
+- **The dispatch is a flat switch with a fallback.** The run loop's switch has the most frequent instructions, one line each; its `default` calls a second function with the rest, split again by group to stay within 50 lines per function. A rare instruction pays a second switch; a frequent one pays nothing (see JSBytecode's decisions for the measurements).
+- **Host functions are a table of Swift functions, numbered in the heap.** Each built-in is a static function of type `HostFunction`, registered once per realm; the heap's host function slot holds its number and a data value (the error constructors keep their kind there). Rejected: closures written inline in the installation code, which the formatter and the linter cannot agree on, and which make installation functions too long.
+- **Arrow functions capture `this` and `new.target` in their function object.** The heap's `FunctionSlots` has `lexicalThis` and `lexicalNewTarget`, set when the arrow is made, and the frame of an arrow starts with them in register 1 and as its `new.target`. Classes will need derived constructors' arrows to read `this` after `super()`, from an environment instead.
+- **Closures use the heap's environments, one per scope with captured bindings.** Each environment is an object row with a parent link and slots, kept in a register while its scope runs; JSBytecode decides which scopes get one. Measured with the closure benchmark: 605 ns to make a closure over a parameter and call it once, of which the environment is one allocation; the function object and its properties cost more.
+- **Arguments objects are unmapped.** Every arguments object is CreateUnmappedArgumentsObject's, even in sloppy functions with simple parameters, where the specification maps indices to the parameters. The mapped exotic object is a later change; test262's `arguments-object` folder tracks it.
+- **Primitives get plain wrapper objects.** ToObject of a primitive makes an ordinary object whose prototype is the primitive's (String, Number, Boolean, Symbol); the [[StringData]] and the other wrapper slots wait for the built-ins. Property reads on a string handle `length` and indices directly.
+- **The test262 run is part of `script/test`.** It takes about 40 seconds in a debug build on threads with 256 MB stacks (the parser, the compiler, and nested run loops recurse), well under the minute the task allows. Each run gets a fresh runtime, and the harness files are compiled once and shared.
+- **The front matter is read with a copy of JSParser's YAML subset parser.** A test target cannot depend on another package's test target, and moving the parser into a library for two test targets is a shared change for later. `Test262Metadata` here also reads `includes`.
+
+### Ideas taken from other engines
+
+No code was copied. Ideas, from public design documents: inline caches keyed by shape (V8, SpiderMonkey), frames as windows of one register file (Lua, JavaScriptCore), handler tables for exceptions (JavaScriptCore), and a global property cache invalidated wholesale on rare events (SpiderMonkey's and V8's global property cells, in a much simpler form).

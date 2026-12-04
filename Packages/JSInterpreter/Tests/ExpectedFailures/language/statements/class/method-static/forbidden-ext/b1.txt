@@ -1,0 +1,2 @@
+cls-decl-meth-static-forbidden-ext-direct-access-prop-arguments.js sloppy
+cls-decl-meth-static-forbidden-ext-direct-access-prop-caller.js sloppy

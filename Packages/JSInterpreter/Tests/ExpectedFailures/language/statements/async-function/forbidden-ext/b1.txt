@@ -1,0 +1,2 @@
+async-func-decl-forbidden-ext-direct-access-prop-arguments.js sloppy
+async-func-decl-forbidden-ext-direct-access-prop-caller.js sloppy

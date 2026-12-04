@@ -1,0 +1,10 @@
+S8.4_A7.1.js sloppy
+S8.4_A7.2.js sloppy
+S8.4_A7.3.js sloppy
+S8.4_A7.4.js sloppy
+S8.4_A9_T1.js sloppy
+S8.4_A9_T1.js strict
+S8.4_A9_T2.js sloppy
+S8.4_A9_T2.js strict
+S8.4_A9_T3.js sloppy
+S8.4_A9_T3.js strict

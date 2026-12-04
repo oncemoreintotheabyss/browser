@@ -1,0 +1,16 @@
+using-allowed-at-top-level-of-module.js module
+using-allows-bindingidentifier.js sloppy
+using-allows-bindingidentifier.js strict
+using-allows-multiple-bindings.js sloppy
+using-allows-multiple-bindings.js strict
+using-for-statement.js sloppy
+using-for-statement.js strict
+using-invalid-assignment-next-expression-for.js sloppy
+using-invalid-assignment-next-expression-for.js strict
+using-invalid-assignment-statement-body-for-of.js sloppy
+using-invalid-assignment-statement-body-for-of.js strict
+using-not-allowed-at-top-level-of-eval.js sloppy
+using-not-allowed-at-top-level-of-eval.js strict
+using-outer-inner-using-bindings.js sloppy
+using-outer-inner-using-bindings.js strict
+using.js module

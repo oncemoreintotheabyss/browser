@@ -1,0 +1,4 @@
+async-gen-func-expr-forbidden-ext-direct-access-prop-arguments.js sloppy
+async-gen-func-expr-forbidden-ext-direct-access-prop-caller.js sloppy
+async-gen-named-func-expr-forbidden-ext-direct-access-prop-arguments.js sloppy
+async-gen-named-func-expr-forbidden-ext-direct-access-prop-caller.js sloppy

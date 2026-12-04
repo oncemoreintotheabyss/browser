@@ -1,0 +1,8 @@
+getter-duplicates.js sloppy
+getter-duplicates.js strict
+getter.js sloppy
+getter.js strict
+setter-duplicates.js sloppy
+setter-duplicates.js strict
+setter.js sloppy
+setter.js strict

@@ -1,0 +1,4 @@
+forward-reference.js sloppy
+forward-reference.js strict
+invalid-lone-surrogate-groupname.js sloppy
+invalid-lone-surrogate-groupname.js strict

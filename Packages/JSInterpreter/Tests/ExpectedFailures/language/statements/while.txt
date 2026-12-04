@@ -1,0 +1,15 @@
+S12.6.2_A3.js sloppy
+S12.6.2_A3.js strict
+S12.6.2_A5.js sloppy
+S12.6.2_A5.js strict
+S12.6.2_A7.js sloppy
+S12.6.2_A7.js strict
+S12.6.2_A8.js sloppy
+S12.6.2_A8.js strict
+cptn-abrupt-empty.js sloppy
+cptn-abrupt-empty.js strict
+cptn-iter.js sloppy
+cptn-iter.js strict
+cptn-no-iter.js sloppy
+cptn-no-iter.js strict
+tco-body.js strict

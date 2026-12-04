@@ -1,0 +1,11 @@
+decorator-call-expr-identifier-reference-yield.js sloppy
+decorator-call-expr-identifier-reference.js sloppy
+decorator-call-expr-identifier-reference.js strict
+decorator-member-expr-decorator-member-expr.js sloppy
+decorator-member-expr-decorator-member-expr.js strict
+decorator-member-expr-identifier-reference-yield.js sloppy
+decorator-member-expr-identifier-reference.js sloppy
+decorator-member-expr-identifier-reference.js strict
+decorator-parenthesized-expr-identifier-reference-yield.js sloppy
+decorator-parenthesized-expr-identifier-reference.js sloppy
+decorator-parenthesized-expr-identifier-reference.js strict

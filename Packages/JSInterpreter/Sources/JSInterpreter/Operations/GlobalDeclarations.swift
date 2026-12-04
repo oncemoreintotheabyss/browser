@@ -1,0 +1,76 @@
+import JSBytecode
+import JSHeap
+
+extension JSRuntime {
+  /// GlobalDeclarationInstantiation ( script, env ): checks that the
+  /// script's top-level names do not clash with what earlier scripts
+  /// declared, then creates its `var` and lexical bindings. Functions are
+  /// made and bound by the instructions after this one.
+  ///
+  /// ECMA-262 section 16.1.7: <https://tc39.es/ecma262/#sec-globaldeclarationinstantiation>
+  mutating func declareGlobals(_ state: ExecutionState) throws(JSThrow) {
+    let declarations = codes[state.codeID].block.globals
+    let index = realmIndex(state)
+    let global = realms[index].globalObject
+    for lexical in declarations.lexicals {
+      let key = key(lexical.name, state)
+      let realm = realms[index]
+      if realm.varNames.contains(key) || heap.getOwnProperty(realm.lexicals, key) != nil
+        || heap.getOwnProperty(global, key)?.configurable == false
+      {
+        throw makeError(
+          .syntaxError, "Identifier '\(nameText(lexical.name, state))' has already been declared")
+      }
+    }
+    for name in declarations.functions + declarations.variables
+    where heap.getOwnProperty(realms[index].lexicals, key(name, state)) != nil {
+      throw makeError(
+        .syntaxError, "Identifier '\(nameText(name, state))' has already been declared")
+    }
+    try checkFunctionsCanBeDeclared(declarations.functions, global, state)
+    for name in declarations.variables {
+      let key = key(name, state)
+      if heap.getOwnProperty(global, key) == nil, !heap.isExtensible(global) {
+        throw makeError(.typeError, "Cannot define global variable '\(nameText(name, state))'")
+      }
+    }
+    for lexical in declarations.lexicals {
+      let key = key(lexical.name, state)
+      let binding = PropertyDescriptor.data(
+        .empty, writable: !lexical.isConstant, enumerable: false, configurable: true)
+      _ = try? heap.defineOwnProperty(realms[index].lexicals, key, binding)
+    }
+    // A new lexical binding may shadow a global property a cache points at.
+    if !declarations.lexicals.isEmpty {
+      for position in caches.indices { caches[position] = nil }
+    }
+    for name in declarations.variables {
+      let key = key(name, state)
+      if heap.getOwnProperty(global, key) == nil {
+        _ = try? heap.defineOwnProperty(
+          global, key, .data(.undefined, writable: true, enumerable: true, configurable: false))
+      }
+      realms[index].varNames.insert(key)
+    }
+  }
+
+  /// CanDeclareGlobalFunction for each function.
+  private mutating func checkFunctionsCanBeDeclared(
+    _ functions: [NameIndex],
+    _ global: JSObject,
+    _ state: ExecutionState
+  ) throws(JSThrow) {
+    for name in functions {
+      let key = key(name, state)
+      guard let existing = heap.getOwnProperty(global, key) else {
+        if heap.isExtensible(global) { continue }
+        throw makeError(.typeError, "Cannot declare global function '\(nameText(name, state))'")
+      }
+      if existing.configurable == true { continue }
+      if existing.isDataDescriptor, existing.writable == true, existing.enumerable == true {
+        continue
+      }
+      throw makeError(.typeError, "Cannot redefine global function '\(nameText(name, state))'")
+    }
+  }
+}

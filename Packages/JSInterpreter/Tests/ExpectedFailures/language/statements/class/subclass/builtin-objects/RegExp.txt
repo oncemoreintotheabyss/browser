@@ -1,0 +1,6 @@
+lastIndex.js sloppy
+lastIndex.js strict
+regular-subclassing.js sloppy
+regular-subclassing.js strict
+super-must-be-called.js sloppy
+super-must-be-called.js strict

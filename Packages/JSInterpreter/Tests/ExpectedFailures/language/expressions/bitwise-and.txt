@@ -1,0 +1,14 @@
+S11.10.1_A1.js sloppy
+S11.10.1_A1.js strict
+bigint-and-number.js sloppy
+bigint-and-number.js strict
+bigint-errors.js sloppy
+bigint-errors.js strict
+bigint-non-primitive.js sloppy
+bigint-non-primitive.js strict
+bigint-toprimitive.js sloppy
+bigint-toprimitive.js strict
+bigint-wrapped-values.js sloppy
+bigint-wrapped-values.js strict
+bigint.js sloppy
+bigint.js strict

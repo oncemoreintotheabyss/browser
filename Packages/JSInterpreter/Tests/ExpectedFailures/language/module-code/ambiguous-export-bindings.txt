@@ -1,0 +1,10 @@
+error-export-from-named-as.js module
+error-export-from-named.js module
+error-import-named-as.js module
+error-import-named.js module
+import-and-export-propagates-binding.js module
+namespace-unambiguous-if-export-star-as-from-and-import-star-as-and-export.js module
+namespace-unambiguous-if-export-star-as-from.js module
+namespace-unambiguous-if-import-source-and-export.js module
+namespace-unambiguous-if-import-star-as-and-export.js module
+omitted-from-namespace.js module

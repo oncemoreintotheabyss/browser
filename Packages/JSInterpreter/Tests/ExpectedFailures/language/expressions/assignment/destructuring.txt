@@ -1,0 +1,9 @@
+default-expr-throws-iterator-return-is-not-callable.js sloppy
+default-expr-throws-iterator-return-is-not-callable.js strict
+iterator-destructuring-property-reference-target-evaluation-order.js sloppy
+iterator-destructuring-property-reference-target-evaluation-order.js strict
+keyed-destructuring-property-reference-target-evaluation-order-with-bindings.js sloppy
+keyed-destructuring-property-reference-target-evaluation-order.js sloppy
+keyed-destructuring-property-reference-target-evaluation-order.js strict
+target-assign-throws-iterator-return-is-not-callable.js sloppy
+target-assign-throws-iterator-return-is-not-callable.js strict

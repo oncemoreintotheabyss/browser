@@ -1,0 +1,4 @@
+S12.4_A2_T1.js sloppy
+S12.4_A2_T1.js strict
+S12.4_A2_T2.js sloppy
+S12.4_A2_T2.js strict

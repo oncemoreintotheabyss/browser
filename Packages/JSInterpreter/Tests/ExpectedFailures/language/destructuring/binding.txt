@@ -1,0 +1,3 @@
+keyed-destructuring-property-reference-target-evaluation-order-with-bindings.js sloppy
+typedarray-backed-by-resizable-buffer.js sloppy
+typedarray-backed-by-resizable-buffer.js strict

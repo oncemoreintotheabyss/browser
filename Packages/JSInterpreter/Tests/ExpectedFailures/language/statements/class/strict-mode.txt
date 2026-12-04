@@ -1,0 +1,2 @@
+arguments-callee.js sloppy
+arguments-callee.js strict

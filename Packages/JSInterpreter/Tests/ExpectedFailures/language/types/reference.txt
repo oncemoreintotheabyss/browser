@@ -1,0 +1,6 @@
+get-value-prop-base-primitive-realm.js sloppy
+get-value-prop-base-primitive-realm.js strict
+put-value-prop-base-primitive-realm.js sloppy
+put-value-prop-base-primitive-realm.js strict
+put-value-prop-base-primitive.js sloppy
+put-value-prop-base-primitive.js strict

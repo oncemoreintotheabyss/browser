@@ -1,0 +1,2 @@
+decorator-member-expr-private-identifier.js sloppy
+decorator-member-expr-private-identifier.js strict

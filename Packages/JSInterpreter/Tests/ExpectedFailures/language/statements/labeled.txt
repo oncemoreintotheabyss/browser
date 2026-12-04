@@ -1,0 +1,7 @@
+cptn-break.js sloppy
+cptn-break.js strict
+cptn-nrml.js sloppy
+cptn-nrml.js strict
+tco.js strict
+value-await-module-escaped.js module
+value-await-module.js module

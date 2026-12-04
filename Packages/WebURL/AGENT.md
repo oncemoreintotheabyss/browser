@@ -47,6 +47,8 @@ At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The tes
 
 The expected failures are listed per upstream file in `Tests/WebURLTests/ExpectedFailures/`. The IDNA results depend on the ICU of the machine running the tests.
 
+`ConformanceRatchet` also writes each file's counts to `.build/conformance/` under the name `wpt url`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
+
 Not run: the `URLSearchParams` tests (out of scope), `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM.
 
 ### Foundation measurement

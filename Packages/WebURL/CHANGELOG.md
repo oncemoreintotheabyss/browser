@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The conformance ratchet writes its counts, one result per upstream file, for the repo's conformance report.
 - Added a round-trip check: every URL the conformance suite produces serializes to a string that parses back to the same URL.
 - Added the WPT IDNA files (`toascii.json`, `IdnaTestV2.json`, `IdnaTestV2-removed.json`) and `urltestdata-javascript-only.json` to the conformance ratchet.
 - Added the setters of the `URL` interface as settable properties of `WebURL.Attributes`, checked against WPT `setters_tests.json`.

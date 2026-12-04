@@ -21,6 +21,9 @@ let package = Package(
     .target(
       name: "Cookies",
       dependencies: ["WebURL"],
+      resources: [
+        .process("Resources")
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

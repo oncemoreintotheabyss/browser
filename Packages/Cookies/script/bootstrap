@@ -1,11 +1,9 @@
 #!/bin/sh
 # Fetch what this package's tests need. Runs on every machine and in CI
 # before the tests, so keep it fast and safe to run twice.
-#
-# To use an upstream conformance suite, pin it to a commit here:
-#
-#   ../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests <commit>
-#
-# It appears at Suites/html5lib-tests in this package.
 set -e
 cd "$(dirname "$0")/.."
+
+# The Public Suffix List's own tests, at the commit the bundled list comes
+# from (keep it equal to COMMIT in script/update-public-suffix-list).
+../../script/fetch-suite publicsuffix-list https://github.com/publicsuffix/list adbe358022d5d7024cbdfbbaa3c5e3f2ceac834c tests

@@ -1,39 +1,72 @@
 /// The garbage collector: a stop-the-world, non-moving mark-sweep.
 ///
-/// Marking starts from the root stack and the persistent roots, and follows
-/// references with an explicit worklist, never recursion, so a deep graph
-/// cannot overflow the native stack. Sweeping frees every unmarked row onto
-/// its arena's free list, drops dead atoms from the atom table, and clears
-/// weak references whose targets died.
+/// Marking starts from the root stack, the persistent roots, and the keys of
+/// every shape (shapes are never collected), and follows references with an
+/// explicit worklist, never recursion, so a deep graph cannot overflow the
+/// native stack. Sweeping frees every unmarked row onto its arena's free
+/// list, drops dead atoms from the atom table, and clears weak references
+/// whose targets died.
 extension JSHeap {
   /// Collects if the policy says a collection is due. The owner calls this at
   /// safepoints, where every value it still needs is reachable from a root.
   public mutating func collectGarbageIfDue() {
+    var tracer = NoHostTracer()
+    collectGarbageIfDue(hostTracer: &tracer)
+  }
+
+  public mutating func collectGarbageIfDue(hostTracer: inout some HostTracer) {
     let threshold = max(policy.minimumAllocationsBetweenCollections, survivorsOfLastCollection)
     if policy.collectsAtEverySafepoint || cellsAllocatedSinceCollection >= threshold {
-      collectGarbage()
+      collectGarbage(hostTracer: &hostTracer)
     }
   }
 
   /// Collects now. Every value not reachable from a root is freed.
   public mutating func collectGarbage() {
+    var tracer = NoHostTracer()
+    collectGarbage(hostTracer: &tracer)
+  }
+
+  /// Collects now, asking `hostTracer` what objects with host data keep
+  /// alive.
+  public mutating func collectGarbage(hostTracer: inout some HostTracer) {
     var worklist = rootStack
     worklist.append(contentsOf: persistentRoots.values)
-    markReachable(from: &worklist)
+    worklist.append(contentsOf: shapes.shapes.compactMap { $0.keys.last.map(Self.value(ofKey:)) })
+    if let lengthKey { worklist.append(Self.value(ofKey: lengthKey)) }
+    markReachable(from: &worklist, hostTracer: &hostTracer)
     clearDeadWeakReferences()
     sweep()
     collectionCount += 1
     cellsAllocatedSinceCollection = 0
-    survivorsOfLastCollection = strings.liveCount + symbols.liveCount
+    survivorsOfLastCollection = strings.liveCount + symbols.liveCount + objects.liveCount
   }
 
-  private mutating func markReachable(from worklist: inout [JSValue]) {
+  /// The cell a key refers to, as a value, or undefined for an index.
+  static func value(ofKey key: PropertyKey) -> JSValue {
+    switch key.storage {
+    case .index: .undefined
+    case .string(let string): .string(string)
+    case .symbol(let symbol): .symbol(symbol)
+    }
+  }
+
+  private mutating func markReachable(
+    from worklist: inout [JSValue], hostTracer: inout some HostTracer
+  ) {
     while let value = worklist.popLast() {
       if let string = value.string {
         _ = strings.mark(string.index)
       } else if let symbol = value.symbol, symbols.mark(symbol.index) {
         if let description = symbols[symbol.index].description {
           worklist.append(.string(description))
+        }
+      } else if let object = value.object, objects.mark(object.index) {
+        appendReferences(of: object, to: &worklist)
+        if !hostData.isEmpty, let data = hostData[object.index] {
+          var marker = HostMarker()
+          hostTracer.trace(object, hostData: data, marker: &marker)
+          worklist.append(contentsOf: marker.values)
         }
       }
     }
@@ -43,6 +76,7 @@ extension JSHeap {
   func isUnmarkedCell(_ value: JSValue) -> Bool {
     if let string = value.string { return !strings.isMarked(string.index) }
     if let symbol = value.symbol { return !symbols.isMarked(symbol.index) }
+    if let object = value.object { return !objects.isMarked(object.index) }
     return false
   }
 
@@ -59,5 +93,8 @@ extension JSHeap {
     }
     for units in deadAtoms { atoms[units] = nil }
     symbols.sweep(deadRow: .dead)
+    var deadObjects: [(UInt32, ObjectRow)] = []
+    objects.sweep(deadRow: .dead) { index, row in deadObjects.append((index, row)) }
+    for (index, row) in deadObjects { releaseSideTables(of: row, index: index) }
   }
 }

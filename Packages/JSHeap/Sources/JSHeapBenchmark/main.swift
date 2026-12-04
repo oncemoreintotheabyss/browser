@@ -39,6 +39,7 @@ let heaps = [
   HeapMeasurement.measure(SlotPoolHeap.self, workload: heapWorkload, rounds: rounds),
   HeapMeasurement.measure(InlineSlotArenaHeap.self, workload: heapWorkload, rounds: rounds),
   HeapMeasurement.measure(RawPageHeap.self, workload: heapWorkload, rounds: rounds),
+  HeapMeasurement.measure(PublicAPIHeap.self, workload: heapWorkload, rounds: rounds),
 ]
 check(heaps.map(\.title), heaps.map(\.answers))
 print("## Object storage and lifetime")

@@ -16,10 +16,14 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - `JSValue`: a 64-bit NaN-boxed value with type tests (`isNumber`, `isObject`, ...) and accessors (`number`, `string`, `object`, ...). It is meaningful only with the heap that made it, like a `NodeID` with its `DOMTree`. Its `==` is bit identity, not any language equality.
 - `JSString`, `JSSymbol`, `JSObject`: handles naming one cell each.
 - Strings: `makeString`, `codeUnits(of:)`, `length(of:)`, `stringsEqual`, `repairedSwiftString(of:)`. Atoms: `atom`, `atomize`, `isAtom`. Symbols: `makeSymbol(description:)`, `description(of:)`.
-- Equality: `sameValue`, `sameValueZero`, `isStrictlyEqual`.
+- Equality and types: `sameValue`, `sameValueZero`, `isStrictlyEqual`, `typeOf`, and `toNumber` for every value but an object.
+- Property keys: `PropertyKey`, made from a string with `propertyKey(_:)` (which turns array indices into `.index` keys and everything else into atoms), or `.index(_:)` and `.symbol(_:)`.
+- Objects: `makeObject(prototype:)` (OrdinaryObjectCreate), `makeArray(length:prototype:)` (ArrayCreate), `isArray`, `length(ofArray:)`, and the internal methods: `getPrototypeOf`, `setPrototypeOf`, `isExtensible`, `preventExtensions`, `getOwnProperty`, `defineOwnProperty`, `hasProperty`, `get`, `set`, `delete`, `ownPropertyKeys`, plus `createDataProperty`. `PropertyDescriptor` is the spec's descriptor with optional fields.
+- The seams for user code: `get` returns `GetResult`, which is a value or a getter for the interpreter to call; `set` returns `SetResult`, which is a Boolean or a setter to call. `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeError of ToNumber on a Symbol, and `needsPrimitive` where the specification would run ToPrimitive on an object.
+- Host data and tracing for Bindings: `setHostData(_:of:)`, `hostData(of:)`, the `HostTracer` protocol and `HostMarker`, and `collectGarbage(hostTracer:)`.
 - The collector: `collectGarbageIfDue()` at safepoints, `collectGarbage()`, and `CollectionPolicy` (`.standard`, `.stress`). Roots: `openRootScope`, `root`, `heap[root]`, `closeRootScope`; `makePersistentRoot`, `value(of:)`, `releasePersistentRoot`; `makeWeakReference(to:)`, `target(of:)`, `releaseWeakReference`.
 
-Consumed: nothing yet. `Packages/JSNumerics/` will be, by relative path, when a conversion needs it.
+Consumed: `Packages/JSNumerics/` by relative path, for `stringToNumber` and `toUInt32`.
 
 How the API is shaped, as in `Packages/DOM/`: everything is a method on `JSHeap` that takes the handle it is about. Methods that only read are callable on a borrowed heap; methods that allocate or change cells are `mutating`.
 
@@ -43,11 +47,57 @@ It compares, on the same workload for every candidate in a table:
 
 The candidates check each other's answers before any timing is printed. Re-run it before changing the storage design, and add a candidate there before adopting it.
 
+The object-storage table's last row is not a candidate but `JSHeap` itself, driven through its public API from another module, as the interpreter will drive it. Watch that row when changing anything on a hot path.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### The real heap, measured against its prototype
+
+The object-storage table's last row is `JSHeap` itself, driven through its public API from the benchmark's module: every property access is a [[Get]] or [[Set]] by key, with the shape lookup and no inline cache.
+
+| `JSHeap` through its public API | Bytes per object | Build | Chase | Rewire | Trace | Drop half and collect |
+|---|---:|---:|---:|---:|---:|---:|
+| first version | 73 | 1062.9 | 179.6 | 248.1 | 139.8 | 343.9 |
+| after the changes below | 73 | 325.5 | 134.0 | 149.3 | 140.5 | 232.7 |
+| prototype: index arena, inline slots in the row | 48 | 14.6 | 89.7 | 9.0 | 106.1 | 140.7 |
+
+Build is six [[Set]]s per object and rewire one, so a [[Set]] costs about 55 nanoseconds and a [[Get]] about 20 more than the prototype's raw slot read. What brought it down, found with the Time Profiler, without changing behavior:
+
+- Shape fields are read in place; the shape table's subscript returned a whole `Shape`, retaining and releasing its collections on every lookup.
+- A `PropertyKey` is one word, so comparing and hashing it is one word.
+- Shapes of up to 8 properties are searched linearly instead of hashed, and each shape checks its first transition before its transition table.
+- [[Set]] on an own writable data property of the receiver writes the value directly, and [[Set]] of a new key on an ordinary extensible receiver adds it directly; both are what the specification's longer path computes.
+- The collector skips the host-data lookup when no object has host data.
+
+What is left is one shape lookup per access, which is what an inline cache removes: the interpreter should cache (shape, slot) per access site, as the property-lookup table shows (1.1 against 2.6 nanoseconds). Memory is 73 bytes per object against the prototype's 48: the real row also carries kind, extensibility, prototype, and side-table indices.
+
+### Getters and setters are handed back, not called
+
+`get` returns `.callGetter(getter, receiver:)` where OrdinaryGet would call a getter, and `set` returns `.callSetter(setter, receiver:)` where OrdinarySetWithOwnDescriptor would call a setter (the interpreter then treats [[Set]] as true). This package never runs user code, so it cannot hold a value across a safepoint by accident. Rejected: a callback protocol for calling functions. It would let user code run inside an internal method, in the middle of the heap's own bookkeeping.
+
+### ToNumber of an object is the interpreter's
+
+`toNumber` covers every value but an object, and throws `needsPrimitive` for one. ArraySetLength therefore throws `needsPrimitive` when given an object as the new length; the interpreter must perform ToUint32 and ToNumber itself (two observable ToPrimitive calls, in that order) and call again with the Number. For primitives the two conversions are not observable, so one ToNumber serves both.
+
+### An array's `length` lives in its element store
+
+`length` is not a slot in the shape: the element store holds it and whether it is writable, and the storage layer reports it as a non-enumerable, non-configurable data property. So an array's shape describes only its other named properties, and growing an array by an index never touches a shape. The atom `"length"` is made with the first array and is a root from then on. `makeArray` takes its prototype from the caller, because the intrinsics (%Array.prototype%) belong to the realm, which does not exist yet.
+
+### Changing a property's attributes goes to dictionary mode
+
+Rejected for now: "reconfigure" transitions in the shape tree, which would keep frozen and sealed objects shared. `Object.freeze` on a shaped object therefore makes it a dictionary. Add the transition when profiles show frozen objects on hot paths.
+
+### Shapes copy their parent's table
+
+Each shape holds its full key list and the entries alongside, copied from its parent when the transition is first made; past 8 keys it also holds a key-to-position table. Lookup is a scan of at most 8 one-word keys or one hash, listing keys is one array, and the copying is bounded by the 64-property limit. Rejected: walking parent links on every lookup (pointer chasing linear in the property count).
+
+### Exit tests are not used
+
+A test that expects a process to crash (Swift Testing's `#expect(processExitsWith:)`) hung `swift test` on this machine instead of finishing, so the stress mode's trap is not tested by crashing; the tests check instead that a value without a root names a dead row that stays dead.
 
 ### Released roots and weak references trap when used
 
@@ -97,9 +147,9 @@ Chosen:
 
 - Named properties are found through a shape: an immutable record of keys, their attributes, and their slot numbers, shared by every object that got the same properties in the same order. Shapes form a transition tree, so building two objects the same way gives them the same shape. Lookup without a cache walks the shape's chain; with an inline cache it is one comparison of shape numbers and a slot read.
 - The first four slots live inline in the object's row; the rest in a per-object overflow array in a side table, so rows stay plain bits.
-- An object goes to dictionary mode (its own table of keys, no shared shape) when a property is deleted or it has more than 64 named properties, so scripts that use objects as maps do not grow the tree without bound.
+- An object goes to dictionary mode (its own table of keys, no shared shape) when a property is deleted, when a property's attributes change, or when it has more than 64 named properties, so scripts that use objects as maps do not grow the tree without bound.
 - An accessor property takes two slots, getter and setter. Attributes (writable, enumerable, configurable) are in the shape entry.
-- Keys are an atom (a string) or a symbol. Array indices (canonical numeric strings below 2^32 − 1) never reach the shape: every object, not only arrays, keeps them in a separate element store, dense with holes or, past a threshold of holes or for any non-default attribute, a dictionary. This gives `[[OwnPropertyKeys]]` its spec order for free: indices ascending from the element store, then strings and symbols in creation order from the shape.
+- Keys are an atom (a string) or a symbol. Array indices (canonical numeric strings below 2^32 − 1) never reach the shape: every object, not only arrays, keeps them in a separate element store. It has a dense part, an array with holes for default-attribute data properties, and a sparse dictionary for the rest (other attributes, accessors, and indices more than 1,024 past the end of the dense part); an index is in one or the other. This gives `[[OwnPropertyKeys]]` its spec order for free: indices ascending from the element store, then strings and symbols in creation order from the shape.
 - The prototype link is in the object's row, not the shape. An inline cache for a property found on a prototype must therefore check the prototype too; moving the prototype into the shape is a later change if that check shows up.
 
 | Candidate | Bytes per object | Build per object | Lookup |
@@ -127,10 +177,10 @@ Rejected for now: a moving or generational collector. Either needs the barrier a
 Chosen: allocation never collects. The collector runs only when its owner calls for it at a safepoint, which the interpreter places where every live value is in its register file: loop back-edges, calls, and returns. So a built-in that allocates and calls no script cannot have a value freed under it, and needs no rooting at all. This is a built-in that allocates twice:
 
 ```swift
-func makePair(_ heap: inout JSHeap) -> JSObject {
-  let pair = heap.makeObject()
+func makePair(_ heap: inout JSHeap, prototype: JSObject) throws(ObjectOperationError) -> JSObject {
+  let pair = heap.makeObject(prototype: prototype)
   let name = heap.makeString("pair")  // cannot collect, so `pair` is safe
-  heap.set(pair, key: .string(heap.atom("name")), to: .string(name))
+  try heap.createDataProperty(pair, heap.propertyKey("name"), .string(name))
   return pair
 }
 ```
@@ -140,10 +190,11 @@ A built-in that holds a value across a call into scripts (`Array.prototype.map` 
 ```swift
 let scope = heap.openRootScope()
 defer { heap.closeRootScope(scope) }
-let result = heap.root(.object(heap.makeArray()))
+let result = heap.root(.object(try heap.makeArray(prototype: arrayPrototype)))
 for index in 0..<length {
   let mapped = try interpreter.call(callback, &heap, ...)  // may collect
-  heap.set(heap.object(at: result), index: index, to: mapped)
+  guard let array = heap[result].object else { break }
+  try heap.createDataProperty(array, .index(index), mapped)
 }
 ```
 

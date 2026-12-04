@@ -127,6 +127,47 @@ import Testing
     )
   }
 
+  @Test func floatsPaintWholeAfterBlockBackgroundsAndBeforeText() {
+    var page = TestPage()
+    let floated = page.element(colored(red) { $0.float = .left })
+    let inside = page.element(colored(green), in: floated)
+    let paragraph = page.element(colored(blue))
+    let words = page.text("A", in: paragraph)
+    let text = TextFragment(
+      node: words,
+      rectangle: Rectangle(left: 0, top: 0, width: 16, height: 16),
+      baseline: 13,
+      text: "A"
+    )
+    let line = LineFragment(
+      rectangle: Rectangle(left: 0, top: 0, width: 100, height: 16),
+      baseline: 13,
+      children: [.text(text)]
+    )
+    let root = block(
+      page.root, 0, 0, 100, 40,
+      children: [
+        .box(block(floated, 0, 0, 20, 20, children: [.box(block(inside, 0, 0, 10, 10))])),
+        .box(block(paragraph, 0, 20, 100, 16, children: [.line(line)])),
+      ]
+    )
+    let glyphRun = GlyphRun(
+      font: Font(source: .installed(postScriptName: "FixedWidth"), size: 16),
+      origin: Point(x: 0, y: 33),
+      glyphs: [Glyph(identifier: 65, position: Point(x: 0, y: 0))],
+      color: .black
+    )
+    #expect(
+      page.paint(root) == [
+        whiteCanvas,
+        fill(0, 20, 100, 16, blue),
+        fill(0, 0, 20, 20, red),
+        fill(0, 0, 10, 10, green),
+        .drawGlyphRun(glyphRun: glyphRun),
+      ]
+    )
+  }
+
   @Test func opacityIsAGroupAroundTheBoxAndItsDescendants() {
     var page = TestPage()
     let faded = page.element(colored(red) { $0.opacity = 0.5 })

@@ -26,7 +26,7 @@ What Raster can rely on:
 
 ## What is painted
 
-In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-order), for each stacking context: its background and border; child stacking contexts with negative `z-index`; backgrounds and borders of in-flow, non-positioned block-level descendants in tree order; inline content line by line (each inline box piece's background and border, then what is inside it; an inline-block whole, as if it were a stacking context); positioned descendants and level-0 stacking contexts in tree order; child stacking contexts with positive `z-index`.
+In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-order), for each stacking context: its background and border; child stacking contexts with negative `z-index`; backgrounds and borders of in-flow, non-positioned block-level descendants in tree order; non-positioned floats in tree order, each whole, as if it were a stacking context; inline content line by line (each inline box piece's background and border, then what is inside it; an inline-block whole, as if it were a stacking context); positioned descendants and level-0 stacking contexts in tree order; child stacking contexts with positive `z-index`.
 
 - Canvas: the root's background color, or the body's when the root's is transparent (CSS Backgrounds 3, section 2.11). That element's own box then paints no background.
 - Backgrounds: `background-color` over the border box.
@@ -57,6 +57,10 @@ Painting is defined by web-platform-tests reference tests (`css/CSS2/zindex`, `c
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Floats are painted in their own step before Layout places them
+
+A box whose computed `float` is not `none` is skipped by the block background and inline content walks and painted whole in step 5 of appendix E, found from `ComputedStyle.float`, so no fragment field is needed. Layout still lays floats out in flow, so today the only visible change is order where boxes overlap; when Layout floats them, Paint is already right. A float's own floats and inline content are painted with it; its positioned descendants still go to the stacking context around it.
 
 ### Paint shapes text again, through a protocol
 

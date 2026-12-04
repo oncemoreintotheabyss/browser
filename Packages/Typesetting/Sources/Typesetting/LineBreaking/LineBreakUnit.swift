@@ -66,6 +66,14 @@ struct LineBreakUnitBuilder {
   /// CSS `word-break`. `normal` is the untailored algorithm.
   var wordBreak = WordBreak.normal
 
+  /// CSS `word-break` for each character, when they differ: in place of
+  /// ``wordBreak`` unless empty.
+  var wordBreaks: [WordBreak] = []
+
+  /// ``treatsConditionalStartersAsNonstarters`` for each character, when
+  /// it differs: in place of that unless empty.
+  var conditionalStartersAreNonstarters: [Bool] = []
+
   /// The indices of the characters that stand for atomic inlines. Marks
   /// do not attach to them: CSS keeps an atomic inline whole and breaks
   /// around it by its own rules.
@@ -74,7 +82,7 @@ struct LineBreakUnitBuilder {
   func units(of scalars: [Unicode.Scalar]) -> [LineBreakUnit] {
     var units: [LineBreakUnit] = []
     for (index, scalar) in scalars.enumerated() {
-      let breakClass = resolvedClass(of: scalar)
+      let breakClass = resolvedClass(of: scalar, at: index)
       let isMark = breakClass == .combiningMark || breakClass == .zeroWidthJoiner
       if isMark, let last = units.last, acceptsMarks(last) {
         units[units.count - 1].endsWithJoiner = breakClass == .zeroWidthJoiner
@@ -88,7 +96,7 @@ struct LineBreakUnitBuilder {
         units.append(unit)
         continue
       }
-      var unit = unit(for: scalar, at: index, breakClass: tailoredClass(breakClass))
+      var unit = unit(for: scalar, at: index, breakClass: tailoredClass(breakClass, at: index))
       unit.isAtomicInline = atomicInlines.contains(index)
       units.append(unit)
     }
@@ -103,8 +111,9 @@ struct LineBreakUnitBuilder {
   /// classes: `break-all` treats letters and digits as ideographs, between
   /// which a line may break; `keep-all` treats ideographs and Korean
   /// syllables as letters, between which it may not.
-  private func tailoredClass(_ breakClass: LineBreakClass) -> LineBreakClass {
-    switch (wordBreak, breakClass) {
+  private func tailoredClass(_ breakClass: LineBreakClass, at index: Int) -> LineBreakClass {
+    let wordBreak = wordBreaks.isEmpty ? wordBreak : wordBreaks[index]
+    return switch (wordBreak, breakClass) {
     case (.breakAll, .alphabetic), (.breakAll, .hebrewLetter), (.breakAll, .numeric): .ideographic
     case (.keepAll, .ideographic): .alphabetic
     case (.keepAll, let other) where other.isHangul: .alphabetic
@@ -114,14 +123,19 @@ struct LineBreakUnitBuilder {
 
   /// Rule LB1: the classes that need context this algorithm does not have
   /// are given a fixed class.
-  private func resolvedClass(of scalar: Unicode.Scalar) -> LineBreakClass {
+  private func resolvedClass(of scalar: Unicode.Scalar, at index: Int) -> LineBreakClass {
     switch scalar.lineBreakClass {
     case .ambiguous, .surrogate, .unknown: .alphabetic
     case .complexContext: scalar.isNonspacingOrSpacingMark ? .combiningMark : .alphabetic
     case .conditionalJapaneseStarter:
-      treatsConditionalStartersAsNonstarters ? .nonstarter : .ideographic
+      treatsConditionalStarterAsNonstarter(at: index) ? .nonstarter : .ideographic
     case let other: other
     }
+  }
+
+  private func treatsConditionalStarterAsNonstarter(at index: Int) -> Bool {
+    conditionalStartersAreNonstarters.isEmpty
+      ? treatsConditionalStartersAsNonstarters : conditionalStartersAreNonstarters[index]
   }
 
   private func unit(for scalar: Unicode.Scalar, at index: Int, breakClass: LineBreakClass)

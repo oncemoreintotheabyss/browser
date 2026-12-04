@@ -16,7 +16,7 @@ Exposed to other packages, all `Sendable` plain data unless noted:
 - `FontResolver`: `resolve(_:) -> ResolvedFont?` and `metrics(of:) -> FontMetrics?`. Stateless and `Sendable`.
 - Shaping: `TextShaper` (`shape(_:font:direction:) -> [ShapedRun]`, `metrics(of:)`), `ShapedRun`, `ShapedGlyph`, `TextDirection`. `ShapedRun.glyphRun(origin:color:)` gives the display list's `GlyphRun`.
 - Measuring, what Layout depends on: the protocol `TextMeasuring` with `lines(of: Paragraph, availableWidth:) -> [TextLine]` and `metrics(of: FontRequest) -> FontMetrics?`. `TextMeasurer` conforms with the system's fonts; `FixedWidthTextMeasurer` is the fake for tests. Every conformer also has `minContentWidth(of:)` and `maxContentWidth(of:)`.
-- Paragraphs: `Paragraph` (`spans: [TextSpan]`, `inlineBoxes: [InlineBox]`, `style: ParagraphStyle`), `InlineBox` (`spans`, `startEdge`, `endEdge`, `direction`), `TextSpan` (text and `FontRequest`, or an `AtomicInline` in place of text), `AtomicInline` (`width`, `ascent`, `descent`), `ParagraphStyle` (`direction`, `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak`), `WhiteSpace`, `WordBreak`, `OverflowWrap`, `LineBreak`. Lines: `TextLine` (`range`, `runs`, `width`, `trailingWhitespaceWidth`, `ascent`, `descent`, `lineGap`, `endsWithForcedBreak`, `atomicInlines`, `inlineBoxFragments`), `LineRun` (`run`, `offset`, `spanIndex`, `bidiLevel`), `LineAtomicInline` (`atomicInline`, `spanIndex`, `offset`, `bidiLevel`), and `InlineBoxFragment` (`boxIndex`, `offset`, `width`, `includesLeftEdge`, `includesRightEdge`).
+- Paragraphs: `Paragraph` (`spans: [TextSpan]`, `inlineBoxes: [InlineBox]`, `style: ParagraphStyle`), `InlineBox` (`spans`, `startEdge`, `endEdge`, `direction`, and optional `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak` that inherit when nil), `TextSpan` (text and `FontRequest`, or an `AtomicInline` in place of text), `AtomicInline` (`width`, `ascent`, `descent`), `ParagraphStyle` (`direction`, `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak`), `WhiteSpace`, `WordBreak`, `OverflowWrap`, `LineBreak`. Lines: `TextLine` (`range`, `runs`, `width`, `trailingWhitespaceWidth`, `ascent`, `descent`, `lineGap`, `endsWithForcedBreak`, `atomicInlines`, `inlineBoxFragments`), `LineRun` (`run`, `offset`, `spanIndex`, `bidiLevel`), `LineAtomicInline` (`atomicInline`, `spanIndex`, `offset`, `bidiLevel`), and `InlineBoxFragment` (`boxIndex`, `offset`, `width`, `includesLeftEdge`, `includesRightEdge`).
 
 Consumed from other packages: `DisplayList` (`../DisplayList`), for `Font`, `FontSource`, `FontVariation`, `FontIdentifier`, `Point`, `Color`, `Glyph`, and `GlyphRun`. A font is named here exactly as a display list names it.
 
@@ -57,6 +57,7 @@ There is no upstream suite for font matching against an operating system's fonts
 - `TextShaperTests`: glyph counts, clusters, monotonic positions, forced direction, and that shaped glyph identifiers are the font's own for those letters.
 - `FontFallbackTests`: runs split where a fallback font takes over, the request's later families come before the system's, and for eleven scripts every run is in a font a rasterizer can find by name.
 - `FixedWidthShaperTests` and `FixedWidthTextMeasurerTests`: paragraphs broken into lines with the fake, with exact widths, ranges, offsets, and levels: wrapping, hanging spaces, forced breaks, `pre`, `nowrap`, `overflow-wrap`, `word-break`, `line-break: anywhere`, both paragraph directions, and several spans.
+- `BoxBreakingTests`: `white-space`, `word-break`, `overflow-wrap`, and `line-break` on inline boxes, and `white-space: break-spaces`, with the fake, exact; cases ported from web-platform-tests 81d7e265 `css/css-text/white-space/white-space-wrap-after-nowrap-001.html`, `break-spaces-003.html`, `-004.html`, `-007.html`, `-010.html`, and `css/css-text/line-breaking/line-breaking-009.html` to `-011.html` and `line-breaking-ic-001.html`.
 - `InlineBoxTests`: inline box edges with the fake, exact: on one line, split across lines, nested, empty, after hanging space, split by bidi reordering (CSS Writing Modes 3 §2.4.5), and in both box directions.
 - `AtomicInlineTests`: atomic inlines with the fake, exact; the line breaking cases are ported from web-platform-tests `css/css-text/line-breaking/line-breaking-atomic-*.html` and `line-breaking-replaced-*.html` at commit 81d7e265 (fetched by `script/bootstrap` into `Suites/wpt` as reading material; each test names its file).
 - `TextMeasurerTests`: the same with real fonts, as relationships: lines tile the text, fit the width, need no more lines when wider, and carry the font's metrics.
@@ -66,15 +67,21 @@ There is no upstream suite for font matching against an operating system's fonts
 
 What inline layout will ask for, most needed first:
 
-1. Inline boxes and atomic inlines in a paragraph: a span's start and end edges (margin, border, padding) take width on the line, and an image or inline block is an object of fixed width, ascent, and descent that breaks like an ideograph (U+FFFC). Both belong on `TextSpan` or beside it, and come back on `TextLine` so Layout can place them.
-2. Per-span `white-space`, `word-break`, and `overflow-wrap`, which CSS allows; `white-space: break-spaces`.
-3. `letter-spacing`, `word-spacing`, `tab-size`, and `font-feature-settings` while shaping.
-4. Dictionary breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA).
-5. The system UI fonts, once `DisplayList.FontSource` can name them (see the generic families decision).
+1. `letter-spacing`, `word-spacing`, `tab-size`, and `font-feature-settings` while shaping.
+2. Dictionary breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA).
+3. The system UI fonts, once `DisplayList.FontSource` can name them (see the generic families decision).
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Line breaking properties are set on inline boxes and inherited
+
+`InlineBox` has optional `whiteSpace`, `wordBreak`, `overflowWrap`, and `lineBreak`; nil inherits from the enclosing box, and outermost boxes from `ParagraphStyle`. Text takes its innermost box's values (`BreakingStyles`). This is where CSS puts them: they apply to inline boxes, and a text node has no style of its own but its parent's. Rejected: the same properties on `TextSpan` (two places to say one thing, and the nearest common ancestor of two spans, which CSS Text 3 §5.5 asks for, would still need the boxes).
+
+Which box decides at a break, by CSS Text 3 §5.5: after a space or tab, the box that holds it; between two other characters, their nearest common ancestor (the innermost box holding both spans, or the paragraph). The spec leaves which box's `line-break`, `word-break`, and `overflow-wrap` decide at a boundary undefined; here `word-break` and `line-break: strict` act per character (they change a character's class), and `line-break: anywhere` and `overflow-wrap` take the nearest common ancestor's, like `white-space`. Whether a trailing space hangs is the space's own box's `white-space`.
+
+`white-space: break-spaces` is a new `WhiteSpace` case: a break after every space and tab, even between two (but not before a forced break), and spaces and tabs never hang. Adding a case to a public enum would break an exhaustive `switch` elsewhere; Layout has none over this type (checked on main). Rejected: switching to CSS Text 4's longhands (`white-space-collapse` and `text-wrap-mode`): collapsing is the caller's, so only wrapping and hanging matter here, which this enum already says; the `WhiteSpace` doc gives the mapping. Not done: `pre-wrap`'s conditional hanging before a forced break (spaces hang unconditionally), and other space separators (U+3000 and the like) hanging.
 
 ### Inline boxes are span ranges with two edge widths, and lines report their fragments
 

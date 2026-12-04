@@ -24,11 +24,12 @@ struct ParagraphTypesetter {
     let items = itemizer.items(in: text.scalars.indices, levels: bidi.levels)
     let advances = AdvanceTable(session: session, items: items)
     let tree = InlineBoxTree(boxes: paragraph.inlineBoxes, text: text)
+    let styles = BreakingStyles(paragraphStyle: paragraph.style, tree: tree, text: text)
 
     let fitter = LineFitter(
       text: text,
-      style: paragraph.style,
-      opportunities: BreakOpportunityFinder(style: paragraph.style).opportunities(in: text),
+      styles: styles,
+      opportunities: BreakOpportunityFinder(styles: styles).opportunities(in: text),
       advances: advances,
       tree: tree,
       availableWidth: availableWidth

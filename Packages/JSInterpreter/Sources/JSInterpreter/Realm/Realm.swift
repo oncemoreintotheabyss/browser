@@ -80,6 +80,7 @@ extension JSRuntime {
     installNumberBuiltins(&context)
     installStringBuiltins(&context)
     installSymbolBuiltins(&context)
+    installReflectBuiltins(&context)
     installMathBuiltins(&context)
     installGeneratorBuiltins(&context)
     return context.realm

@@ -16,6 +16,8 @@ struct CommonKeys {
   let valueOf: PropertyKey
   let iteratedObject: PropertyKey
   let iteratorIndex: PropertyKey
+  /// A class constructor's [[Fields]].
+  let classFields: PropertyKey
   let returnKey: PropertyKey
 
   init(_ heap: inout JSHeap) {
@@ -43,6 +45,9 @@ struct CommonKeys {
     let index = heap.makeSymbol(description: heap.makeString("[[ArrayIteratorNextIndex]]"))
     _ = heap.makePersistentRoot(.symbol(index))
     iteratorIndex = .symbol(index)
+    let fields = heap.makeSymbol(description: heap.makeString("[[Fields]]"))
+    _ = heap.makePersistentRoot(.symbol(fields))
+    classFields = .symbol(fields)
   }
 }
 

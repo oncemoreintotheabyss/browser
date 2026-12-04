@@ -1,4 +1,0 @@
-new-symbol-with-super-throws.js sloppy
-new-symbol-with-super-throws.js strict
-symbol-valid-as-extends-value.js sloppy
-symbol-valid-as-extends-value.js strict

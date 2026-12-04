@@ -1,4 +1,0 @@
-access.js sloppy
-access.js strict
-default-constructor.js sloppy
-default-constructor.js strict

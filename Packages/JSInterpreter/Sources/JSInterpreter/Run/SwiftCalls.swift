@@ -43,10 +43,11 @@ extension JSRuntime {
     }
     switch heap.callableSlots(of: constructor) {
     case .function(let function):
-      let this = try ordinaryCreateFromConstructor(target, realm: function.realm)
+      let this: JSValue =
+        function.flags.contains(.derived)
+        ? .empty : .object(try ordinaryCreateFromConstructor(target, realm: function.realm))
       return try callCode(
-        function, callee: constructor, this: .object(this), arguments: arguments,
-        newTarget: target)
+        function, callee: constructor, this: this, arguments: arguments, newTarget: target)
     case .host(let host):
       return try callHost(
         host, callee: constructor, this: .undefined, arguments: arguments, newTarget: target)

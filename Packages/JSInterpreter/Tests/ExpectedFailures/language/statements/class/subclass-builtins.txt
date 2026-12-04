@@ -14,10 +14,6 @@ subclass-DataView.js sloppy
 subclass-DataView.js strict
 subclass-Date.js sloppy
 subclass-Date.js strict
-subclass-Error.js sloppy
-subclass-Error.js strict
-subclass-EvalError.js sloppy
-subclass-EvalError.js strict
 subclass-Float32Array.js sloppy
 subclass-Float32Array.js strict
 subclass-Float64Array.js sloppy
@@ -38,10 +34,6 @@ subclass-Object.js sloppy
 subclass-Object.js strict
 subclass-Promise.js sloppy
 subclass-Promise.js strict
-subclass-RangeError.js sloppy
-subclass-RangeError.js strict
-subclass-ReferenceError.js sloppy
-subclass-ReferenceError.js strict
 subclass-RegExp.js sloppy
 subclass-RegExp.js strict
 subclass-Set.js sloppy
@@ -50,12 +42,6 @@ subclass-SharedArrayBuffer.js sloppy
 subclass-SharedArrayBuffer.js strict
 subclass-String.js sloppy
 subclass-String.js strict
-subclass-SyntaxError.js sloppy
-subclass-SyntaxError.js strict
-subclass-TypeError.js sloppy
-subclass-TypeError.js strict
-subclass-URIError.js sloppy
-subclass-URIError.js strict
 subclass-Uint16Array.js sloppy
 subclass-Uint16Array.js strict
 subclass-Uint32Array.js sloppy

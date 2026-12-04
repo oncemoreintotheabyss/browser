@@ -32,6 +32,9 @@ struct FunctionCompiler {
   var chainExits: [[Int]] = []
   /// Labels written just before the statement being compiled.
   var pendingLabels: [JSNameID] = []
+  /// Whether `this` starts uninitialized: a derived class's constructor,
+  /// or an arrow function inside one.
+  var isDerivedConstructor = false
 
   init(
     unit: CompilationUnit,

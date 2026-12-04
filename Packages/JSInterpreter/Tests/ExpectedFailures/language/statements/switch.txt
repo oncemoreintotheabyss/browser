@@ -48,8 +48,6 @@ scope-lex-async-function.js sloppy
 scope-lex-async-function.js strict
 scope-lex-async-generator.js sloppy
 scope-lex-async-generator.js strict
-scope-lex-class.js sloppy
-scope-lex-class.js strict
 scope-lex-generator.js sloppy
 scope-lex-generator.js strict
 scope-var-none-case.js sloppy

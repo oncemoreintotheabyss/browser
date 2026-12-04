@@ -10,5 +10,3 @@ fn-name-fn.js sloppy
 fn-name-fn.js strict
 fn-name-gen.js sloppy
 fn-name-gen.js strict
-static-init-await-binding-valid.js sloppy
-static-init-await-binding-valid.js strict

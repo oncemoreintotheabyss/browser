@@ -64,6 +64,8 @@ public enum FunctionKind: String, Hashable, Sendable {
   case method
   case getter
   case setter
+  /// A class's constructor: callable only with `new`.
+  case classConstructor
 }
 
 public struct CodeFlags: OptionSet, Hashable, Sendable {
@@ -79,6 +81,8 @@ public struct CodeFlags: OptionSet, Hashable, Sendable {
   /// The function's code uses `this` (or an arrow function inside it does),
   /// so a sloppy mode call must compute it.
   public static let usesThis = Self(rawValue: 1 << 2)
+  /// A derived class's constructor: `this` is bound by `super()`.
+  public static let derived = Self(rawValue: 1 << 3)
 }
 
 /// A range of instructions whose exceptions go to `handler`, with the

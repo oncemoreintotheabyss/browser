@@ -10,6 +10,10 @@ extension FunctionCompiler {
         tree[node].kind
     else { return }
     try checkSupportedMember(object, property)
+    if Self.isSuper(tree[object].kind) {
+      try compileSuperProperty(property, isComputed: isComputed, into: destination)
+      return
+    }
     let mark = nextRegister
     let base = try compileOperand(object, before: isComputed ? tree[property].range : nil)
     if isOptional { chainExits[chainExits.count - 1].append(emitJump { .jumpIfNullish(base, $0) }) }
@@ -24,10 +28,12 @@ extension FunctionCompiler {
     release(to: mark)
   }
 
+  static func isSuper(_ kind: JSNodeKind) -> Bool {
+    if case .superExpression = kind { return true }
+    return false
+  }
+
   func checkSupportedMember(_ object: JSNodeID, _ property: JSNodeID) throws(JSCompileError) {
-    if case .superExpression = tree[object].kind {
-      throw error("super is not supported yet", at: object)
-    }
     if case .privateName = tree[property].kind {
       throw error("Private names are not supported yet", at: property)
     }
@@ -52,12 +58,19 @@ extension FunctionCompiler {
     guard case .callExpression(let callee, let arguments, let isOptional) = tree[node].kind else {
       return
     }
-    if case .superExpression = tree[callee].kind {
-      throw error("super is not supported yet", at: callee)
-    }
     let mark = nextRegister
     let hasSpread = tree[arguments].contains { Self.isSpread(tree[$0].kind) }
     let first = allocate(hasSpread ? 3 : 2 + Int(arguments.count))
+    if Self.isSuper(tree[callee].kind) {
+      try compileArguments(arguments, from: first.advanced(by: 2), spread: hasSpread)
+      noteLocation(of: node)
+      emit(
+        hasSpread
+          ? .superCallWithSpread(destination, first)
+          : .superCall(destination, first, UInt16(arguments.count)))
+      release(to: mark)
+      return
+    }
     try compileCallee(callee, into: first)
     if isOptional {
       chainExits[chainExits.count - 1].append(emitJump { .jumpIfNullish(first, $0) })
@@ -90,6 +103,11 @@ extension FunctionCompiler {
     }
     try checkSupportedMember(object, property)
     let thisValue = first.advanced(by: 1)
+    if Self.isSuper(tree[object].kind) {
+      compileThis(into: thisValue)
+      try compileSuperProperty(property, isComputed: isComputed, into: first)
+      return
+    }
     try compileExpression(object, into: thisValue)
     if isOptional {
       chainExits[chainExits.count - 1].append(emitJump { .jumpIfNullish(thisValue, $0) })

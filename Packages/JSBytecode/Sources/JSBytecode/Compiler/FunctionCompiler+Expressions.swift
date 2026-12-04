@@ -13,7 +13,8 @@ extension FunctionCompiler {
     case .booleanLiteral(let value): emit(.loadBoolean(destination, value))
     case .nullLiteral: emit(.loadNull(destination))
     case .identifier: try compileIdentifier(node, into: destination)
-    case .thisExpression: emit(.move(destination, .this))
+    case .thisExpression: compileThis(into: destination)
+    case .classExpression(let parts): try compileClass(node, parts, name: nil, into: destination)
     case .parenthesizedExpression(let inner): try compileExpression(inner, into: destination)
     case .sequenceExpression(let expressions):
       for expression in tree[expressions] { try compileExpression(expression, into: destination) }
@@ -151,6 +152,8 @@ extension FunctionCompiler {
       try compileFunction(inner, function, name: name, into: destination)
     case .arrowFunctionExpression(let function):
       try compileFunction(inner, function, name: name, into: destination)
+    case .classExpression(let parts) where parts.name == nil:
+      try compileClass(inner, parts, name: name, into: destination)
     default: try compileExpression(node, into: destination)
     }
   }
@@ -162,6 +165,7 @@ extension FunctionCompiler {
     while case .parenthesizedExpression(let expression) = tree[inner].kind { inner = expression }
     switch tree[inner].kind {
     case .functionExpression(let function): return function.name == nil
+    case .classExpression(let parts): return parts.name == nil
     case .arrowFunctionExpression: return true
     default: return false
     }

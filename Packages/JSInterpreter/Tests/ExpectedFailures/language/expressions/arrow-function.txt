@@ -7,10 +7,6 @@ length-dflt.js sloppy
 length-dflt.js strict
 lexical-super-call-from-within-constructor.js sloppy
 lexical-super-call-from-within-constructor.js strict
-lexical-super-property-from-within-constructor.js sloppy
-lexical-super-property-from-within-constructor.js strict
-lexical-super-property.js sloppy
-lexical-super-property.js strict
 lexical-supercall-from-immediately-invoked-arrow.js sloppy
 lexical-supercall-from-immediately-invoked-arrow.js strict
 name.js sloppy

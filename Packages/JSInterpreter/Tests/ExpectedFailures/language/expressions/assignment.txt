@@ -25,9 +25,5 @@ fn-name-lhs-cover.js sloppy
 fn-name-lhs-cover.js strict
 fn-name-lhs-member.js sloppy
 fn-name-lhs-member.js strict
-target-super-computed-reference-null.js sloppy
-target-super-computed-reference-null.js strict
 target-super-computed-reference.js sloppy
 target-super-computed-reference.js strict
-target-super-identifier-reference-null.js sloppy
-target-super-identifier-reference-null.js strict

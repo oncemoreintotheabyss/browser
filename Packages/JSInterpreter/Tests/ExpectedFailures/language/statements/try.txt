@@ -30,8 +30,6 @@ cptn-finally-wo-catch.js strict
 cptn-try.js sloppy
 cptn-try.js strict
 scope-catch-param-var-none.js sloppy
-static-init-await-binding-valid.js sloppy
-static-init-await-binding-valid.js strict
 tco-catch-finally.js strict
 tco-catch.js strict
 tco-finally.js strict

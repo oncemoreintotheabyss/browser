@@ -1,2 +1,0 @@
-with-new-target.js sloppy
-with-new-target.js strict

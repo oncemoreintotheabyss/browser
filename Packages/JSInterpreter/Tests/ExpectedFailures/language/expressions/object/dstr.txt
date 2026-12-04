@@ -700,8 +700,6 @@ meth-ary-ptrn-elem-ary-elision-iter.js sloppy
 meth-ary-ptrn-elem-ary-elision-iter.js strict
 meth-ary-ptrn-elem-ary-empty-init.js sloppy
 meth-ary-ptrn-elem-ary-empty-init.js strict
-meth-ary-ptrn-elem-id-init-fn-name-class.js sloppy
-meth-ary-ptrn-elem-id-init-fn-name-class.js strict
 meth-ary-ptrn-elem-id-init-fn-name-gen.js sloppy
 meth-ary-ptrn-elem-id-init-fn-name-gen.js strict
 meth-ary-ptrn-elem-id-iter-val-array-prototype.js sloppy
@@ -728,8 +726,6 @@ meth-dflt-ary-ptrn-elem-ary-elision-iter.js sloppy
 meth-dflt-ary-ptrn-elem-ary-elision-iter.js strict
 meth-dflt-ary-ptrn-elem-ary-empty-init.js sloppy
 meth-dflt-ary-ptrn-elem-ary-empty-init.js strict
-meth-dflt-ary-ptrn-elem-id-init-fn-name-class.js sloppy
-meth-dflt-ary-ptrn-elem-id-init-fn-name-class.js strict
 meth-dflt-ary-ptrn-elem-id-init-fn-name-gen.js sloppy
 meth-dflt-ary-ptrn-elem-id-init-fn-name-gen.js strict
 meth-dflt-ary-ptrn-elem-id-iter-val-array-prototype.js sloppy
@@ -750,8 +746,6 @@ meth-dflt-ary-ptrn-rest-id-elision-next-err.js sloppy
 meth-dflt-ary-ptrn-rest-id-elision-next-err.js strict
 meth-dflt-ary-ptrn-rest-id-iter-step-err.js sloppy
 meth-dflt-ary-ptrn-rest-id-iter-step-err.js strict
-meth-dflt-obj-ptrn-id-init-fn-name-class.js sloppy
-meth-dflt-obj-ptrn-id-init-fn-name-class.js strict
 meth-dflt-obj-ptrn-id-init-fn-name-gen.js sloppy
 meth-dflt-obj-ptrn-id-init-fn-name-gen.js strict
 meth-dflt-obj-ptrn-rest-getter.js sloppy
@@ -760,8 +754,6 @@ meth-dflt-obj-ptrn-rest-skip-non-enumerable.js sloppy
 meth-dflt-obj-ptrn-rest-skip-non-enumerable.js strict
 meth-dflt-obj-ptrn-rest-val-obj.js sloppy
 meth-dflt-obj-ptrn-rest-val-obj.js strict
-meth-obj-ptrn-id-init-fn-name-class.js sloppy
-meth-obj-ptrn-id-init-fn-name-class.js strict
 meth-obj-ptrn-id-init-fn-name-gen.js sloppy
 meth-obj-ptrn-id-init-fn-name-gen.js strict
 meth-obj-ptrn-rest-getter.js sloppy

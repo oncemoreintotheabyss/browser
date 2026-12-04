@@ -21,6 +21,8 @@ final class LoadedCode {
   let isStrict: Bool
   let usesThis: Bool
   let isConstructor: Bool
+  /// A derived class's constructor: `super()` binds its `this`.
+  let isDerived: Bool
   let kind: FunctionKind
   /// The function's `name` when known at compile time, made once.
   var name: JSValue = .undefined
@@ -41,6 +43,7 @@ final class LoadedCode {
     isStrict = block.flags.contains(.strict)
     usesThis = block.flags.contains(.usesThis)
     isConstructor = block.flags.contains(.constructor)
+    isDerived = block.flags.contains(.derived)
     kind = block.kind
   }
 }

@@ -131,9 +131,13 @@ extension JSRuntime {
   mutating func returnFromFrame(_ result: JSValue, _ state: inout ExecutionState) throws(JSThrow)
     -> JSValue?
   {
-    let frame = frames.removeLast()
     var value = result
-    if frame.isConstruct, !value.isObject { value = heap[register: frame.base + 1] }
+    if let frame = frames.last, frame.isConstruct, !value.isObject {
+      // Throws, if it does, from the constructor's own frame.
+      let this = heap[register: frame.base + 1]
+      value = codes[frame.codeID].isDerived ? try derivedConstructorResult(value, this: this) : this
+    }
+    let frame = frames.removeLast()
     heap.truncateRegisters(to: frame.restoreHeight)
     guard let returnRegister = frame.returnRegister else { return value }
     heap[register: returnRegister] = value

@@ -4,8 +4,6 @@ const-ary-ptrn-elem-ary-elision-iter.js sloppy
 const-ary-ptrn-elem-ary-elision-iter.js strict
 const-ary-ptrn-elem-ary-empty-init.js sloppy
 const-ary-ptrn-elem-ary-empty-init.js strict
-const-ary-ptrn-elem-id-init-fn-name-class.js sloppy
-const-ary-ptrn-elem-id-init-fn-name-class.js strict
 const-ary-ptrn-elem-id-init-fn-name-gen.js sloppy
 const-ary-ptrn-elem-id-init-fn-name-gen.js strict
 const-ary-ptrn-elem-id-iter-val-array-prototype.js sloppy
@@ -30,8 +28,6 @@ const-ary-ptrn-rest-id-iter-close.js sloppy
 const-ary-ptrn-rest-id-iter-close.js strict
 const-ary-ptrn-rest-id-iter-step-err.js sloppy
 const-ary-ptrn-rest-id-iter-step-err.js strict
-const-obj-ptrn-id-init-fn-name-class.js sloppy
-const-obj-ptrn-id-init-fn-name-class.js strict
 const-obj-ptrn-id-init-fn-name-gen.js sloppy
 const-obj-ptrn-id-init-fn-name-gen.js strict
 const-obj-ptrn-rest-getter.js sloppy
@@ -46,8 +42,6 @@ let-ary-ptrn-elem-ary-elision-iter.js sloppy
 let-ary-ptrn-elem-ary-elision-iter.js strict
 let-ary-ptrn-elem-ary-empty-init.js sloppy
 let-ary-ptrn-elem-ary-empty-init.js strict
-let-ary-ptrn-elem-id-init-fn-name-class.js sloppy
-let-ary-ptrn-elem-id-init-fn-name-class.js strict
 let-ary-ptrn-elem-id-init-fn-name-gen.js sloppy
 let-ary-ptrn-elem-id-init-fn-name-gen.js strict
 let-ary-ptrn-elem-id-iter-val-array-prototype.js sloppy
@@ -72,8 +66,6 @@ let-ary-ptrn-rest-id-iter-close.js sloppy
 let-ary-ptrn-rest-id-iter-close.js strict
 let-ary-ptrn-rest-id-iter-step-err.js sloppy
 let-ary-ptrn-rest-id-iter-step-err.js strict
-let-obj-ptrn-id-init-fn-name-class.js sloppy
-let-obj-ptrn-id-init-fn-name-class.js strict
 let-obj-ptrn-id-init-fn-name-gen.js sloppy
 let-obj-ptrn-id-init-fn-name-gen.js strict
 let-obj-ptrn-rest-getter.js sloppy
@@ -88,8 +80,6 @@ var-ary-ptrn-elem-ary-elision-iter.js sloppy
 var-ary-ptrn-elem-ary-elision-iter.js strict
 var-ary-ptrn-elem-ary-empty-init.js sloppy
 var-ary-ptrn-elem-ary-empty-init.js strict
-var-ary-ptrn-elem-id-init-fn-name-class.js sloppy
-var-ary-ptrn-elem-id-init-fn-name-class.js strict
 var-ary-ptrn-elem-id-init-fn-name-gen.js sloppy
 var-ary-ptrn-elem-id-init-fn-name-gen.js strict
 var-ary-ptrn-elem-id-iter-val-array-prototype.js sloppy
@@ -114,8 +104,6 @@ var-ary-ptrn-rest-id-iter-close.js sloppy
 var-ary-ptrn-rest-id-iter-close.js strict
 var-ary-ptrn-rest-id-iter-step-err.js sloppy
 var-ary-ptrn-rest-id-iter-step-err.js strict
-var-obj-ptrn-id-init-fn-name-class.js sloppy
-var-obj-ptrn-id-init-fn-name-class.js strict
 var-obj-ptrn-id-init-fn-name-gen.js sloppy
 var-obj-ptrn-id-init-fn-name-gen.js strict
 var-obj-ptrn-rest-getter.js sloppy

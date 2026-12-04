@@ -43,16 +43,8 @@ fn-name-gen.js sloppy
 fn-name-gen.js strict
 getter-prop-desc.js sloppy
 getter-prop-desc.js strict
-getter-super-prop.js sloppy
-getter-super-prop.js strict
-ident-name-prop-name-literal-await-static-init.js sloppy
-ident-name-prop-name-literal-await-static-init.js strict
-identifier-shorthand-static-init-await-valid.js sloppy
-identifier-shorthand-static-init-await-valid.js strict
 literal-property-name-bigint.js sloppy
 literal-property-name-bigint.js strict
-method.js sloppy
-method.js strict
 object-spread-proxy-get-not-called-on-dontenum-keys.js sloppy
 object-spread-proxy-get-not-called-on-dontenum-keys.js strict
 object-spread-proxy-no-excluded-keys.js sloppy
@@ -83,5 +75,3 @@ setter-length-dflt.js sloppy
 setter-length-dflt.js strict
 setter-prop-desc.js sloppy
 setter-prop-desc.js strict
-setter-super-prop.js sloppy
-setter-super-prop.js strict

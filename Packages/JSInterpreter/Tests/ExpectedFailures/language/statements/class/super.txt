@@ -1,16 +1,2 @@
 in-constructor-superproperty-evaluation.js sloppy
 in-constructor-superproperty-evaluation.js strict
-in-constructor.js sloppy
-in-constructor.js strict
-in-getter.js sloppy
-in-getter.js strict
-in-methods.js sloppy
-in-methods.js strict
-in-setter.js sloppy
-in-setter.js strict
-in-static-getter.js sloppy
-in-static-getter.js strict
-in-static-methods.js sloppy
-in-static-methods.js strict
-in-static-setter.js sloppy
-in-static-setter.js strict

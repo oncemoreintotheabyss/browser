@@ -1,0 +1,4352 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "NumericLiteral: the value of a literal, and which source text is not one.",
+  "cases": [
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "2",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "3",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "4",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "5",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "6",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "7",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "8",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T1.js",
+      "literal": "9",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "11",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "22",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "33",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "44",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "55",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "66",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "77",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "88",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.1_T2.js",
+      "literal": "99",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "0e1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "1e1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "2e1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "3e1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "4e1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "5e1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "6e1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "7e1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "8e1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T1.js",
+      "literal": "9e1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "0E1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "1E1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "2E1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "3E1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "4E1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "5E1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "6E1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "7E1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "8E1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T2.js",
+      "literal": "9E1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "0e-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "1e-1",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "2e-1",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "3e-1",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "4e-1",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "5e-1",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "6e-1",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "7e-1",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "8e-1",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T3.js",
+      "literal": "9e-1",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "0E-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "1E-1",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "2E-1",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "3E-1",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "4E-1",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "5E-1",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "6E-1",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "7E-1",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "8E-1",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T4.js",
+      "literal": "9E-1",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "0e+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "1e+1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "2e+1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "3e+1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "4e+1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "5e+1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "6e+1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "7e+1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "8e+1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T5.js",
+      "literal": "9e+1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "0E+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "1E+1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "2E+1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "3E+1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "4E+1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "5E+1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "6E+1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "7E+1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "8E+1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T6.js",
+      "literal": "9E+1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "0e0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "1e0",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "2e0",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "3e0",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "4e0",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "5e0",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "6e0",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "7e0",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "8e0",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T7.js",
+      "literal": "9e0",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "0E0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "1E0",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "2E0",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "3E0",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "4E0",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "5E0",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "6E0",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "7E0",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "8E0",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A1.2_T8.js",
+      "literal": "9E0",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".0",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".1",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".2",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".3",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".4",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".5",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".6",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".7",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".8",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T1.js",
+      "literal": ".9",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".00",
+      "expected": "0.00"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".11",
+      "expected": "0.11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".22",
+      "expected": "0.22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".33",
+      "expected": "0.33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".44",
+      "expected": "0.44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".55",
+      "expected": "0.55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".66",
+      "expected": "0.66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".77",
+      "expected": "0.77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".88",
+      "expected": "0.88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T2.js",
+      "literal": ".99",
+      "expected": "0.99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".00",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".10",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".20",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".30",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".40",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".50",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".60",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".70",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".80",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.1_T3.js",
+      "literal": ".90",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".0e1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".1e1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".2e1",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".3e1",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".4e1",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".5e1",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".6e1",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".7e1",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".8e1",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T1.js",
+      "literal": ".9e1",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".0E1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".1E1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".2E1",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".3E1",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".4E1",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".5E1",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".6E1",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".7E1",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".8E1",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T2.js",
+      "literal": ".9E1",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".0e-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".1e-1",
+      "expected": "0.01"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".2e-1",
+      "expected": "0.02"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".3e-1",
+      "expected": "0.03"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".4e-1",
+      "expected": "0.04"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".5e-1",
+      "expected": "0.05"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".6e-1",
+      "expected": "0.06"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".7e-1",
+      "expected": "0.07"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".8e-1",
+      "expected": "0.08"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T3.js",
+      "literal": ".9e-1",
+      "expected": "0.09"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".0E-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".1E-1",
+      "expected": "0.01"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".2E-1",
+      "expected": "0.02"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".3E-1",
+      "expected": "0.03"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".4E-1",
+      "expected": "0.04"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".5E-1",
+      "expected": "0.05"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".6E-1",
+      "expected": "0.06"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".7E-1",
+      "expected": "0.07"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".8E-1",
+      "expected": "0.08"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T4.js",
+      "literal": ".9E-1",
+      "expected": "0.09"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".0e+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".1e+1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".2e+1",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".3e+1",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".4e+1",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".5e+1",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".6e+1",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".7e+1",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".8e+1",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T5.js",
+      "literal": ".9e+1",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".0E+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".1E+1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".2E+1",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".3E+1",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".4E+1",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".5E+1",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".6E+1",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".7E+1",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".8E+1",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T6.js",
+      "literal": ".9E+1",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".0e0",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".1e0",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".2e0",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".3e0",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".4e0",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".5e0",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".6e0",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".7e0",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".8e0",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T7.js",
+      "literal": ".9e0",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".0E0",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".1E0",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".2E0",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".3E0",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".4E0",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".5E0",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".6E0",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".7E0",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".8E0",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A2.2_T8.js",
+      "literal": ".9E0",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "0.",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "1.",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "2.",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "3.",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "4.",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "5.",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "6.",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "7.",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "8.",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T1.js",
+      "literal": "9.",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "11.",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "22.",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "33.",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "44.",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "55.",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "66.",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "77.",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "88.",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.1_T2.js",
+      "literal": "99.",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "0.0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "1.0",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "2.0",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "3.0",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "4.0",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "5.0",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "6.0",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "7.0",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "8.0",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T1.js",
+      "literal": "9.0",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "0.00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "1.00",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "2.00",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "3.00",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "4.00",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "5.00",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "6.00",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "7.00",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "8.00",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T2.js",
+      "literal": "9.00",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "0.0",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "1.1",
+      "expected": "1.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "2.2",
+      "expected": "2.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "3.3",
+      "expected": "3.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "4.4",
+      "expected": "4.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "5.5",
+      "expected": "5.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "6.6",
+      "expected": "6.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "7.7",
+      "expected": "7.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "8.8",
+      "expected": "8.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.2_T3.js",
+      "literal": "9.9",
+      "expected": "9.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "0.e1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "1.e1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "2.e1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "3.e1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "4.e1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "5.e1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "6.e1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "7.e1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "8.e1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T1.js",
+      "literal": "9.e1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "0.E1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "1.E1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "2.E1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "3.E1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "4.E1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "5.E1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "6.E1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "7.E1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "8.E1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T2.js",
+      "literal": "9.E1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "0.e-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "1.e-1",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "2.e-1",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "3.e-1",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "4.e-1",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "5.e-1",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "6.e-1",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "7.e-1",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "8.e-1",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T3.js",
+      "literal": "9.e-1",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "0.E-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "1.E-1",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "2.E-1",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "3.E-1",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "4.E-1",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "5.E-1",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "6.E-1",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "7.E-1",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "8.E-1",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T4.js",
+      "literal": "9.E-1",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "0.e+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "1.e+1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "2.e+1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "3.e+1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "4.e+1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "5.e+1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "6.e+1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "7.e+1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "8.e+1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T5.js",
+      "literal": "9.e+1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "0.E+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "1.E+1",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "2.E+1",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "3.E+1",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "4.E+1",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "5.E+1",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "6.E+1",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "7.E+1",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "8.E+1",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T6.js",
+      "literal": "9.E+1",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "0.e0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "1.e0",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "2.e0",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "3.e0",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "4.e0",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "5.e0",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "6.e0",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "7.e0",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "8.e0",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T7.js",
+      "literal": "9.e0",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "0.E0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "1.E0",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "2.E0",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "3.E0",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "4.E0",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "5.E0",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "6.E0",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "7.E0",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "8.E0",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.3_T8.js",
+      "literal": "9.E0",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "0.0e1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "1.1e1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "2.2e1",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "3.3e1",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "4.4e1",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "5.5e1",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "6.6e1",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "7.7e1",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "8.8e1",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T1.js",
+      "literal": "9.9e1",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "0.0E1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "1.1E1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "2.2E1",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "3.3E1",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "4.4E1",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "5.5E1",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "6.6E1",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "7.7E1",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "8.8E1",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T2.js",
+      "literal": "9.9E1",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "0.0e-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "1.1e-1",
+      "expected": "0.11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "2.2e-1",
+      "expected": "0.22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "3.3e-1",
+      "expected": "0.33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "4.4e-1",
+      "expected": "0.44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "5.5e-1",
+      "expected": "0.55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "6.6e-1",
+      "expected": "0.66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "7.7e-1",
+      "expected": "0.77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "8.8e-1",
+      "expected": "0.88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T3.js",
+      "literal": "9.9e-1",
+      "expected": "0.99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "0.0E-1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "1.1E-1",
+      "expected": "0.11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "2.2E-1",
+      "expected": "0.22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "3.3E-1",
+      "expected": "0.33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "4.4E-1",
+      "expected": "0.44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "5.5E-1",
+      "expected": "0.55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "6.6E-1",
+      "expected": "0.66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "7.7E-1",
+      "expected": "0.77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "8.8E-1",
+      "expected": "0.88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T4.js",
+      "literal": "9.9E-1",
+      "expected": "0.99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "0.0e+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "1.1e+1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "2.2e+1",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "3.3e+1",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "4.4e+1",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "5.5e+1",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "6.6e+1",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "7.7e+1",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "8.8e+1",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T5.js",
+      "literal": "9.9e+1",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "0.0E+1",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "1.1E+1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "2.2E+1",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "3.3E+1",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "4.4E+1",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "5.5E+1",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "6.6E+1",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "7.7E+1",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "8.8E+1",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T6.js",
+      "literal": "9.9E+1",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "0.0e0",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "1.1e0",
+      "expected": "1.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "2.2e0",
+      "expected": "2.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "3.3e0",
+      "expected": "3.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "4.4e0",
+      "expected": "4.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "5.5e0",
+      "expected": "5.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "6.6e0",
+      "expected": "6.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "7.7e0",
+      "expected": "7.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "8.8e0",
+      "expected": "8.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T7.js",
+      "literal": "9.9e0",
+      "expected": "9.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "0.0E0",
+      "expected": "0.0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "1.1E0",
+      "expected": "1.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "2.2E0",
+      "expected": "2.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "3.3E0",
+      "expected": "3.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "4.4E0",
+      "expected": "4.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "5.5E0",
+      "expected": "5.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "6.6E0",
+      "expected": "6.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "7.7E0",
+      "expected": "7.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "8.8E0",
+      "expected": "8.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A3.4_T8.js",
+      "literal": "9.9E0",
+      "expected": "9.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "0e01",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "1e01",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "2e01",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "3e01",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "4e01",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "5e01",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "6e01",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "7e01",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "8e01",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T1.js",
+      "literal": "9e01",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "0E01",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "1E01",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "2E01",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "3E01",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "4E01",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "5E01",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "6E01",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "7E01",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "8E01",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T2.js",
+      "literal": "9E01",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "0e-01",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "1e-01",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "2e-01",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "3e-01",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "4e-01",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "5e-01",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "6e-01",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "7e-01",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "8e-01",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T3.js",
+      "literal": "9e-01",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "0E-01",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "1E-01",
+      "expected": "0.1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "2E-01",
+      "expected": "0.2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "3E-01",
+      "expected": "0.3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "4E-01",
+      "expected": "0.4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "5E-01",
+      "expected": "0.5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "6E-01",
+      "expected": "0.6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "7E-01",
+      "expected": "0.7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "8E-01",
+      "expected": "0.8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T4.js",
+      "literal": "9E-01",
+      "expected": "0.9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "0e+01",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "1e+01",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "2e+01",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "3e+01",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "4e+01",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "5e+01",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "6e+01",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "7e+01",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "8e+01",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T5.js",
+      "literal": "9e+01",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "0E+01",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "1E+01",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "2E+01",
+      "expected": "20"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "3E+01",
+      "expected": "30"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "4E+01",
+      "expected": "40"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "5E+01",
+      "expected": "50"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "6E+01",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "7E+01",
+      "expected": "70"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "8E+01",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T6.js",
+      "literal": "9E+01",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "0e00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "1e00",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "2e00",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "3e00",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "4e00",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "5e00",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "6e00",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "7e00",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "8e00",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T7.js",
+      "literal": "9e00",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "0E00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "1E00",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "2E00",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "3E00",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "4E00",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "5E00",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "6E00",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "7E00",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "8E00",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A4.2_T8.js",
+      "literal": "9E00",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x2",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x3",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x4",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x5",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x6",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x7",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x8",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0x9",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0xA",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0xB",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0xC",
+      "expected": "12"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0xD",
+      "expected": "13"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0xE",
+      "expected": "14"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T1.js",
+      "literal": "0xF",
+      "expected": "15"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X2",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X3",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X4",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X5",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X6",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X7",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X8",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0X9",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0XA",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0XB",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0XC",
+      "expected": "12"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0XD",
+      "expected": "13"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0XE",
+      "expected": "14"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T2.js",
+      "literal": "0XF",
+      "expected": "15"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x10",
+      "expected": "16"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x100",
+      "expected": "256"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x1000",
+      "expected": "4096"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x10000",
+      "expected": "65536"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x100000",
+      "expected": "1048576"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x1000000",
+      "expected": "16777216"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T3.js",
+      "literal": "0x10000000",
+      "expected": "268435456"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X10",
+      "expected": "16"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X100",
+      "expected": "256"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X1000",
+      "expected": "4096"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X10000",
+      "expected": "65536"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X100000",
+      "expected": "1048576"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X1000000",
+      "expected": "16777216"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T4.js",
+      "literal": "0X10000000",
+      "expected": "268435456"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x010",
+      "expected": "16"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x0100",
+      "expected": "256"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x01000",
+      "expected": "4096"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x010000",
+      "expected": "65536"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x0100000",
+      "expected": "1048576"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x01000000",
+      "expected": "16777216"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T5.js",
+      "literal": "0x010000000",
+      "expected": "268435456"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X010",
+      "expected": "16"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X0100",
+      "expected": "256"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X01000",
+      "expected": "4096"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X010000",
+      "expected": "65536"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X0100000",
+      "expected": "1048576"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X01000000",
+      "expected": "16777216"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T6.js",
+      "literal": "0X010000000",
+      "expected": "268435456"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T7.js",
+      "literal": "0xa",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T7.js",
+      "literal": "0xb",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T7.js",
+      "literal": "0xc",
+      "expected": "12"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T7.js",
+      "literal": "0xd",
+      "expected": "13"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T7.js",
+      "literal": "0xe",
+      "expected": "14"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T7.js",
+      "literal": "0xf",
+      "expected": "15"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T8.js",
+      "literal": "0Xa",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T8.js",
+      "literal": "0Xb",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T8.js",
+      "literal": "0Xc",
+      "expected": "12"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T8.js",
+      "literal": "0Xd",
+      "expected": "13"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T8.js",
+      "literal": "0Xe",
+      "expected": "14"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A5.1_T8.js",
+      "literal": "0Xf",
+      "expected": "15"
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A6.1_T1.js",
+      "literal": "0x",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A6.1_T2.js",
+      "literal": "0X",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A6.2_T1.js",
+      "literal": "0xG",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/S7.8.3_A6.2_T2.js",
+      "literal": "0xg",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/binary-invalid-digit.js",
+      "literal": "0b2",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/binary-invalid-leading.js",
+      "literal": "00b0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/binary-invalid-truncated.js",
+      "literal": "0b",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b10",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B10",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b010",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B010",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b11",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B11",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0b011",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/binary.js",
+      "literal": "0B011",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer-strict.js",
+      "literal": "00",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "02",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "03",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "04",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "05",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "06",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "07",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "000",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "001",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "002",
+      "expected": "2"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "003",
+      "expected": "3"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "004",
+      "expected": "4"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "005",
+      "expected": "5"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "006",
+      "expected": "6"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "007",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "070",
+      "expected": "56"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "071",
+      "expected": "57"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "072",
+      "expected": "58"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "073",
+      "expected": "59"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "074",
+      "expected": "60"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "075",
+      "expected": "61"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "076",
+      "expected": "62"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integer.js",
+      "literal": "077",
+      "expected": "63"
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integery-000-strict.js",
+      "literal": "000",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integery-005-strict.js",
+      "literal": "005",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integery-01-strict.js",
+      "literal": "01",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integery-010-strict.js",
+      "literal": "010",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integery-06-strict.js",
+      "literal": "06",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/legacy-octal-integery-07-strict.js",
+      "literal": "07",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer-strict.js",
+      "literal": "08",
+      "legacy": true
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "08",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "09",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "008",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "018",
+      "expected": "18"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "028",
+      "expected": "28"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "038",
+      "expected": "38"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "048",
+      "expected": "48"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "058",
+      "expected": "58"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "068",
+      "expected": "68"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "078",
+      "expected": "78"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "088",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "098",
+      "expected": "98"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0708",
+      "expected": "708"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0718",
+      "expected": "718"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0728",
+      "expected": "728"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0738",
+      "expected": "738"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0748",
+      "expected": "748"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0758",
+      "expected": "758"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0768",
+      "expected": "768"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0778",
+      "expected": "778"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0788",
+      "expected": "788"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0798",
+      "expected": "798"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "009",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "019",
+      "expected": "19"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "029",
+      "expected": "29"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "039",
+      "expected": "39"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "049",
+      "expected": "49"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "059",
+      "expected": "59"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "069",
+      "expected": "69"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "079",
+      "expected": "79"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "089",
+      "expected": "89"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "099",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0709",
+      "expected": "709"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0719",
+      "expected": "719"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0729",
+      "expected": "729"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0739",
+      "expected": "739"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0749",
+      "expected": "749"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0759",
+      "expected": "759"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0769",
+      "expected": "769"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0779",
+      "expected": "779"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0789",
+      "expected": "789"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0799",
+      "expected": "799"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "080",
+      "expected": "80"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "081",
+      "expected": "81"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "082",
+      "expected": "82"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "083",
+      "expected": "83"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "084",
+      "expected": "84"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "085",
+      "expected": "85"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "086",
+      "expected": "86"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "087",
+      "expected": "87"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "088",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "089",
+      "expected": "89"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0780",
+      "expected": "780"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0781",
+      "expected": "781"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0782",
+      "expected": "782"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0783",
+      "expected": "783"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0784",
+      "expected": "784"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0785",
+      "expected": "785"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0786",
+      "expected": "786"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0787",
+      "expected": "787"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0788",
+      "expected": "788"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0789",
+      "expected": "789"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "090",
+      "expected": "90"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "091",
+      "expected": "91"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "092",
+      "expected": "92"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "093",
+      "expected": "93"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "094",
+      "expected": "94"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "095",
+      "expected": "95"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "096",
+      "expected": "96"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "097",
+      "expected": "97"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "098",
+      "expected": "98"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "099",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0790",
+      "expected": "790"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0791",
+      "expected": "791"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0792",
+      "expected": "792"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0793",
+      "expected": "793"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0794",
+      "expected": "794"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0795",
+      "expected": "795"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0796",
+      "expected": "796"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0797",
+      "expected": "797"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0798",
+      "expected": "798"
+    },
+    {
+      "file": "test/language/literals/numeric/non-octal-decimal-integer.js",
+      "literal": "0799",
+      "expected": "799"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bd-nsl-bd-err.js",
+      "literal": "0b_1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bd-nsl-bd.js",
+      "literal": "0b0_1",
+      "sameAs": "0b01"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bd-nsl-bd.js",
+      "literal": "0B0_1",
+      "sameAs": "0B01"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bd-nsl-bds.js",
+      "literal": "0b0_10",
+      "sameAs": "0b010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bd-nsl-bds.js",
+      "literal": "0B0_10",
+      "sameAs": "0B010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bds-nsl-bd.js",
+      "literal": "0b01_0",
+      "sameAs": "0b010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bds-nsl-bd.js",
+      "literal": "0B01_0",
+      "sameAs": "0B010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bds-nsl-bds.js",
+      "literal": "0b01_00",
+      "sameAs": "0b0100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-bds-nsl-bds.js",
+      "literal": "0B01_00",
+      "sameAs": "0B0100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-nsl-bd-dunder-err.js",
+      "literal": "0b0__0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-bil-nsl-bd-err.js",
+      "literal": "0b0_",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-dot-dd-ep-sign-minus-dd-nsl-dd.js",
+      "literal": "1.0e-1_0",
+      "expected": "1.0e-10"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-dot-dd-ep-sign-minus-dds-nsl-dd.js",
+      "literal": "1.0e-10_0",
+      "expected": "1.0e-100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-dot-dd-ep-sign-plus-dd-nsl-dd.js",
+      "literal": "1.0e+1_0",
+      "expected": "1.0e+10"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-dot-dd-ep-sign-plus-dds-nsl-dd.js",
+      "literal": "1.0e+10_0",
+      "expected": "1.0e+100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_0",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_2",
+      "expected": "12"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_3",
+      "expected": "13"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_4",
+      "expected": "14"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_5",
+      "expected": "15"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_6",
+      "expected": "16"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_7",
+      "expected": "17"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_8",
+      "expected": "18"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dd-one-of.js",
+      "literal": "1_9",
+      "expected": "19"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-dds-dunder-err.js",
+      "literal": "1__0123456789",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dd-nsl-err.js",
+      "literal": "1_",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-dot-dd-nsl-dd-ep-dd.js",
+      "literal": "10.00_01e2",
+      "expected": "10.0001e2"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_0",
+      "expected": "1234567890"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_1",
+      "expected": "1234567891"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_2",
+      "expected": "1234567892"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_3",
+      "expected": "1234567893"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_4",
+      "expected": "1234567894"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_5",
+      "expected": "1234567895"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_6",
+      "expected": "1234567896"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_7",
+      "expected": "1234567897"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_8",
+      "expected": "1234567898"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dd.js",
+      "literal": "123456789_9",
+      "expected": "1234567899"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-dds-dunder-err.js",
+      "literal": "10__0123456789",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dds-nsl-err.js",
+      "literal": "10_",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dil-dot-dds-nsl-ep-dd-err.js",
+      "literal": "10.0_e1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dil-dot-nsl-dd-err.js",
+      "literal": "10._1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dil-dot-nsl-ep-err.js",
+      "literal": "10._e1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dil-dot-nsl-err.js",
+      "literal": "10._",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-dd-nsl-dd-ep.js",
+      "literal": ".0_1e2",
+      "expected": ".01e2"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-dd-nsl-dds-ep.js",
+      "literal": ".1_01e2",
+      "expected": ".101e2"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-dds-nsl-dd-ep.js",
+      "literal": ".10_1e2",
+      "expected": ".101e2"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-dds-nsl-dds-ep.js",
+      "literal": ".00_01e2",
+      "expected": ".0001e2"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-dds-nsl-ep-err.js",
+      "literal": ".0_e1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-nsl-ep-err.js",
+      "literal": "._e1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-dot-nsl-err.js",
+      "literal": "._",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hd-nsl-hd-err.js",
+      "literal": "0x_1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hd-nsl-hd.js",
+      "literal": "0x0_1",
+      "sameAs": "0x01"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hd-nsl-hd.js",
+      "literal": "0X0_1",
+      "sameAs": "0X01"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hd-nsl-hds.js",
+      "literal": "0x0_10",
+      "sameAs": "0x010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hd-nsl-hds.js",
+      "literal": "0X0_10",
+      "sameAs": "0X010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hds-nsl-hd.js",
+      "literal": "0x01_0",
+      "sameAs": "0x010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hds-nsl-hd.js",
+      "literal": "0X01_0",
+      "sameAs": "0X010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hds-nsl-hds.js",
+      "literal": "0x01_00",
+      "sameAs": "0x0100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-hds-nsl-hds.js",
+      "literal": "0X01_00",
+      "sameAs": "0X0100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-nsl-hd-dunder-err.js",
+      "literal": "0x0__0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-nsl-hd-err.js",
+      "literal": "0x0_",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x0_0",
+      "sameAs": "0x00"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x1_1",
+      "sameAs": "0x11"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x2_2",
+      "sameAs": "0x22"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x3_3",
+      "sameAs": "0x33"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x4_4",
+      "sameAs": "0x44"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x5_5",
+      "sameAs": "0x55"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x6_6",
+      "sameAs": "0x66"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x7_7",
+      "sameAs": "0x77"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x8_8",
+      "sameAs": "0x88"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0x9_9",
+      "sameAs": "0x99"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xa_a",
+      "sameAs": "0xaa"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xb_b",
+      "sameAs": "0xbb"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xc_c",
+      "sameAs": "0xcc"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xd_d",
+      "sameAs": "0xdd"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xe_e",
+      "sameAs": "0xee"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xf_f",
+      "sameAs": "0xff"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xA_A",
+      "sameAs": "0xAA"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xB_B",
+      "sameAs": "0xBB"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xC_C",
+      "sameAs": "0xCC"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xD_D",
+      "sameAs": "0xDD"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xE_E",
+      "sameAs": "0xEE"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-hil-od-nsl-od-one-of.js",
+      "literal": "0xF_F",
+      "sameAs": "0xFF"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-lol-00-err.js",
+      "literal": "00_0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-lol-01-err.js",
+      "literal": "01_0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-lol-07-err.js",
+      "literal": "07_0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-lol-0_0-err.js",
+      "literal": "0_0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-lol-0_1-err.js",
+      "literal": "0_1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-lol-0_7-err.js",
+      "literal": "0_7",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nonoctal-08-err.js",
+      "literal": "08_0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nonoctal-09-err.js",
+      "literal": "09_0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nonoctal-0_8-err.js",
+      "literal": "0_8",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nonoctal-0_9-err.js",
+      "literal": "0_9",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "1_0",
+      "expected": "10"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "1_1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "2_2",
+      "expected": "22"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "3_3",
+      "expected": "33"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "4_4",
+      "expected": "44"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "5_5",
+      "expected": "55"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "6_6",
+      "expected": "66"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "7_7",
+      "expected": "77"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "8_8",
+      "expected": "88"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd-one-of.js",
+      "literal": "9_9",
+      "expected": "99"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dd.js",
+      "literal": "1_1",
+      "expected": "11"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dds-dunder-err.js",
+      "literal": "0__0123456789",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dds-leading-zero-err.js",
+      "literal": "0_0123456789",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-nzd-nsl-dds.js",
+      "literal": "1_0123456789",
+      "expected": "10123456789"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-nsl-od-dunder-err.js",
+      "literal": "0o0__0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-nsl-od-err.js",
+      "literal": "0o0_",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-err.js",
+      "literal": "0o_1",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o0_0",
+      "sameAs": "0o00"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o1_1",
+      "sameAs": "0o11"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o2_2",
+      "sameAs": "0o22"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o3_3",
+      "sameAs": "0o33"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o4_4",
+      "sameAs": "0o44"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o5_5",
+      "sameAs": "0o55"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o6_6",
+      "sameAs": "0o66"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od-one-of.js",
+      "literal": "0o7_7",
+      "sameAs": "0o77"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od.js",
+      "literal": "0o0_1",
+      "sameAs": "0o01"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-od.js",
+      "literal": "0O0_1",
+      "sameAs": "0O01"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-ods.js",
+      "literal": "0o0_10",
+      "sameAs": "0o010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-od-nsl-ods.js",
+      "literal": "0O0_10",
+      "sameAs": "0O010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-ods-nsl-od.js",
+      "literal": "0o01_0",
+      "sameAs": "0o010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-ods-nsl-od.js",
+      "literal": "0O01_0",
+      "sameAs": "0O010"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-ods-nsl-ods.js",
+      "literal": "0o01_00",
+      "sameAs": "0o0100"
+    },
+    {
+      "file": "test/language/literals/numeric/numeric-separators/numeric-separator-literal-oil-ods-nsl-ods.js",
+      "literal": "0O01_00",
+      "sameAs": "0O0100"
+    },
+    {
+      "file": "test/language/literals/numeric/octal-invalid-digit.js",
+      "literal": "0o8",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/octal-invalid-leading.js",
+      "literal": "00o0",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/octal-invalid-truncated.js",
+      "literal": "0o",
+      "invalid": true
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O0",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O00",
+      "expected": "0"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O1",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O01",
+      "expected": "1"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o7",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O7",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o07",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O07",
+      "expected": "7"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o10",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O10",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o010",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O010",
+      "expected": "8"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o11",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O11",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o011",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O011",
+      "expected": "9"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o77",
+      "expected": "63"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O77",
+      "expected": "63"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0o077",
+      "expected": "63"
+    },
+    {
+      "file": "test/language/literals/numeric/octal.js",
+      "literal": "0O077",
+      "expected": "63"
+    }
+  ]
+}

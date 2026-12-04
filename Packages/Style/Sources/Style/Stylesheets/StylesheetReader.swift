@@ -112,7 +112,7 @@ struct StylesheetReader {
       return
     case "import":
       if !isPastImports, context.parentSelectors == nil, context.layer == nil,
-        let parsed = ImportRuleParser.parse(rule.prelude)
+        let parsed = ImportRuleParser.parse(rule.prelude), parsed.isSupported
       {
         let layer: LayerName? =
           switch parsed.layer {
@@ -120,7 +120,9 @@ struct StylesheetReader {
           case .named(let name): name
           case .none: nil
           }
-        imports.append(ImportRule(url: parsed.url, layer: layer, media: parsed.media))
+        var importRule = ImportRule(url: parsed.url, layer: layer, media: parsed.media)
+        importRule.position = items.count
+        imports.append(importRule)
       }
       return
     case "namespace":

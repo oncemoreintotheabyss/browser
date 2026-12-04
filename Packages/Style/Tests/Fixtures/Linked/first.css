@@ -1,0 +1,4 @@
+@import "imported.css";
+@import url(cycle.css);
+#link { color: rgb(0, 0, 1); }
+#import-order { color: rgb(0, 0, 2); }

@@ -38,11 +38,11 @@ extension RuleSet {
       }
     }
     if let id = tree.id(of: element) {
-      consider(byID[id.lowercased()])
+      consider(byID[id.asciiLowercased()])
     }
     if let classes = tree.attribute(localName: "class", namespace: nil, of: element) {
-      var seen = Set<String>()
-      for name in Self.classNames(classes) where seen.insert(name).inserted {
+      let names = Self.classNames(classes)
+      for (index, name) in names.enumerated() where !names[..<index].contains(name) {
         consider(byClass[name])
       }
     }
@@ -55,9 +55,18 @@ extension RuleSet {
 
   /// The class names of a `class` attribute in ASCII lowercase: the
   /// attribute split on ASCII white space (DOM, section 4.9, "classes").
+  /// Split on the UTF-8 bytes, since ASCII white space is never part of
+  /// another character.
   static func classNames(_ value: String) -> [String] {
-    value.split { $0 == " " || $0 == "\t" || $0 == "\n" || $0 == "\r" || $0 == "\u{0C}" }
-      .map { $0.lowercased() }
+    value.utf8.split(whereSeparator: isASCIIWhitespace).map {
+      String(Substring($0)).asciiLowercased()
+    }
+  }
+
+  /// ASCII white space (Infra): tab, line feed, form feed, carriage
+  /// return, and space.
+  static func isASCIIWhitespace(_ byte: UInt8) -> Bool {
+    byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0C || byte == 0x0D
   }
 
   /// Every declaration of the matched rules, with its cascade priority.

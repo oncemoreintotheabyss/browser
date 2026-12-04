@@ -15,10 +15,12 @@ extension StyledTreeBuilder {
       element, pseudoElement: nil, matcher: matcher, filter: ancestorFilter)
     let styleAttribute = styleAttributeDeclarations(of: element)
     let hints = PresentationalHints.declarations(of: element, in: matcher.tree.tree)
-    let key = CacheKey(
-      parent: parent, containerDisplay: container, matches: matches, pseudoElement: nil)
     let isCacheable = styleAttribute.isEmpty && hints.isEmpty && !isRoot
-    if isCacheable, let cached = cache[key] { return cached }
+    let key =
+      isCacheable
+      ? cacheKey(parent: parent, containerDisplay: container, matches: matches, pseudoElement: nil)
+      : nil
+    if let key, let cached = cache[key] { return cached }
     let matched =
       ruleSet.declarations(of: matches) + ruleSet.presentationalHintDeclarations(hints)
       + ruleSet.styleAttributeDeclarations(styleAttribute)
@@ -31,7 +33,7 @@ extension StyledTreeBuilder {
       fontMetrics: resolver.fontMetrics
     )
     let computed = resolver.compute(matched, computer: computer)
-    if isCacheable { cache[key] = computed }
+    if let key { cache[key] = computed }
     return computed
   }
 
@@ -68,7 +70,7 @@ extension StyledTreeBuilder {
     let matches = ruleSet.matches(
       element, pseudoElement: selected, matcher: matcher, filter: ancestorFilter)
     guard !matches.entries.isEmpty else { return nil }
-    let key = CacheKey(
+    let key = cacheKey(
       parent: style, containerDisplay: container, matches: matches, pseudoElement: kind)
     if let cached = cache[key] { return cached }
     let computer = StyleComputer(

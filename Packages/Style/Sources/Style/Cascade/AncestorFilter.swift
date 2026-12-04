@@ -29,7 +29,11 @@ struct AncestorFilter {
     if let name = tree.localName(of: element) { hashes.append(hash(name)) }
     if let id = tree.id(of: element) { hashes.append(hash(id)) }
     if let classes = tree.attribute(localName: "class", namespace: nil, of: element) {
-      for name in RuleSet.classNames(classes) { hashes.append(hash(name)) }
+      // Each class hashed from the attribute's bytes, without making a
+      // string of it.
+      for name in classes.utf8.split(whereSeparator: RuleSet.isASCIIWhitespace) {
+        hashes.append(hash(bytes: name))
+      }
     }
     return hashes
   }
@@ -59,8 +63,12 @@ struct AncestorFilter {
 
   /// FNV-1a over the ASCII-lowercased UTF-8 bytes.
   static func hash(_ name: String) -> UInt32 {
+    hash(bytes: name.utf8)
+  }
+
+  static func hash(bytes: some Sequence<UInt8>) -> UInt32 {
     var hash: UInt32 = 2_166_136_261
-    for byte in name.utf8 {
+    for byte in bytes {
       let folded = (0x41...0x5A).contains(byte) ? byte + 0x20 : byte
       hash = (hash ^ UInt32(folded)) &* 16_777_619
     }

@@ -125,9 +125,9 @@ public struct RuleSet: Sendable {
     )
     let key = selector.bucketKey
     if let id = key.id {
-      byID[id.lowercased(), default: []].append(entry)
+      byID[id.asciiLowercased(), default: []].append(entry)
     } else if let name = key.classes.first {
-      byClass[name.lowercased(), default: []].append(entry)
+      byClass[name.asciiLowercased(), default: []].append(entry)
     } else if let name = key.localName {
       byLocalName[name.asciiLowercaseName, default: []].append(entry)
     } else {

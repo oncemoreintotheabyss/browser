@@ -2,7 +2,8 @@ import CSSParser
 
 /// `@import [ <url> | <string> ] [ layer | layer(<layer-name>) ]?
 /// [ supports( ... ) ]? <media-query-list>?`: CSS Cascading and
-/// Inheritance 5, section 2. The `supports()` condition is skipped.
+/// Inheritance 5, section 2. The `supports()` condition does not depend on
+/// the document, so it is evaluated here.
 enum ImportRuleParser {
   enum Layer {
     case anonymous
@@ -14,6 +15,9 @@ enum ImportRuleParser {
     var url: String
     var layer: Layer
     var media: MediaQueryList
+    /// Whether the `supports()` condition, if any, holds: "If the
+    /// conditions are not met, the @import rule ... is not loaded".
+    var isSupported = true
   }
 
   static func parse(_ prelude: [CSSComponentValue]) -> Parsed? {
@@ -30,10 +34,17 @@ enum ImportRuleParser {
         items.removeFirst()
       }
     }
+    var isSupported = true
     if case .function(let function) = items.first, function.name.lowercased() == "supports" {
+      guard let result = SupportsCondition.evaluateImportCondition(function.value) else {
+        return nil
+      }
+      isSupported = result
       items.removeFirst()
     }
-    return Parsed(url: url, layer: layer, media: MediaQueryParser.parseList(Array(items)))
+    return Parsed(
+      url: url, layer: layer, media: MediaQueryParser.parseList(Array(items)),
+      isSupported: isSupported)
   }
 
   private static func url(_ value: CSSComponentValue) -> String? {

@@ -31,11 +31,50 @@ struct StyledTreeBuilder {
   var ancestorFilter = AncestorFilter()
   private(set) var root: StyleComputer.RootFont?
 
+  /// The last parent hashed for a cache key, and its hash: siblings share
+  /// a parent, and comparing one parent with the same one is a few pointer
+  /// comparisons where hashing it walks every value.
+  var parentHashMemo: (parent: ComputedElement, hash: Int)?
+
   struct CacheKey: Hashable {
     var parent: ComputedElement
+    /// `parent`'s hash, computed once for all its children.
+    var parentHash: Int
     var containerDisplay: Display?
     var matches: RuleSet.Matches
     var pseudoElement: StyleOutput.PseudoElement?
+
+    func hash(into hasher: inout Hasher) {
+      hasher.combine(parentHash)
+      hasher.combine(containerDisplay)
+      hasher.combine(matches)
+      hasher.combine(pseudoElement)
+    }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+      lhs.parentHash == rhs.parentHash && lhs.matches == rhs.matches
+        && lhs.containerDisplay == rhs.containerDisplay && lhs.pseudoElement == rhs.pseudoElement
+        && lhs.parent == rhs.parent
+    }
+  }
+
+  /// A cache key, hashing `parent` only when it is not the last parent.
+  mutating func cacheKey(
+    parent: ComputedElement,
+    containerDisplay: Display?,
+    matches: RuleSet.Matches,
+    pseudoElement: StyleOutput.PseudoElement?
+  ) -> CacheKey {
+    let parentHash: Int
+    if let memo = parentHashMemo, memo.parent == parent {
+      parentHash = memo.hash
+    } else {
+      parentHash = parent.hashValue
+      parentHashMemo = (parent, parentHash)
+    }
+    return CacheKey(
+      parent: parent, parentHash: parentHash, containerDisplay: containerDisplay,
+      matches: matches, pseudoElement: pseudoElement)
   }
 
   init(resolver: StyleResolver, matcher: SelectorMatcher<DOMSelectorTree>) {

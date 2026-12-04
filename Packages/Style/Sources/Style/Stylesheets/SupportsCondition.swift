@@ -16,6 +16,13 @@ enum SupportsCondition {
     return result
   }
 
+  /// The argument of `@import`'s `supports()`: `<supports-condition> |
+  /// <declaration>` (CSS Cascading and Inheritance 5, section 2), or nil
+  /// when it is neither.
+  static func evaluateImportCondition(_ values: [CSSComponentValue]) -> Bool? {
+    evaluate(values, namespaces: SelectorNamespaces()) ?? declaration(values)
+  }
+
   /// `not <in-parens> | <in-parens> [ and <in-parens> ]* | <in-parens> [
   /// or <in-parens> ]*`
   private static func condition(_ cursor: inout ValueCursor, _ namespaces: SelectorNamespaces)
@@ -57,7 +64,7 @@ enum SupportsCondition {
 
   /// `<declaration>`: whether it is supported, or nil when the parentheses
   /// do not hold a declaration.
-  private static func declaration(_ values: [CSSComponentValue]) -> Bool? {
+  static func declaration(_ values: [CSSComponentValue]) -> Bool? {
     var items = values.filter { !$0.isWhitespace }
     guard items.count >= 2, case .identifier(let name) = items[0].tokenKind,
       items[1].tokenKind == .colon

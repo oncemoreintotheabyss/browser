@@ -6,7 +6,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The style stage of the rendering pipeline, between the DOM and Layout: parsing declarations into typed values, reading stylesheets, matching their rules against a `DOMTree`, the cascade of [CSS Cascading and Inheritance 5](https://drafts.csswg.org/css-cascade-5/), inheritance, computed values, and building the `StyledTree` of `StyleOutput` that Layout consumes.
 
-Not here: tokenizing and parsing CSS syntax (`CSSParser`), selectors (`Selectors`), used values and anything that needs layout (`Layout`), fetching stylesheets.
+Not here: tokenizing and parsing CSS syntax (`CSSParser`), selectors (`Selectors`), used values and anything that needs layout (`Layout`), resolving URLs and fetching stylesheets (the caller's `StylesheetLoading`).
 
 ## Contract
 
@@ -18,7 +18,8 @@ Exposed:
 - `PropertyID`, `LogicalProperty`, `LogicalSide`, `SpecifiedValue`, `SpecifiedLength`, `LengthUnit`, `GeneratedContent`, `CSSWideKeyword`, `UnparsedValue`: the specified values, as plain data.
 - `CalculationNode`: a math function's calculation tree, as plain data, for the parts of a `SpecifiedLength` (`calculations`) that are resolved when computed.
 
-- `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`) for a future loader. `Stylesheet.declarations(ofStyleAttribute:)`.
+- `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`, with its `position` among the items) when not loaded. `Stylesheet.declarations(ofStyleAttribute:)`.
+- `StylesheetLoading` (the loader protocol callers implement: `loadStylesheet(url:baseURL:) async -> FetchedStylesheet?`), `FetchedStylesheet`, `Stylesheet.load(parsing:origin:url:loader:) async` (a stylesheet with its `@import`s loaded in place), `DocumentStylesheets.authorStylesheets(in:document:loader:) async` (`style` and `link rel=stylesheet` in tree order), and `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:loader:) async`.
 - `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
 - `CascadeOrigin`: user agent, user, author.
 - `StyleResolver(stylesheets:environment:textMeasurer:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:)` does it all with the user-agent stylesheet and the document's `style` elements. `textMeasurer` (any `Typesetting.TextMeasuring`, default nil) gives the font-relative units real metrics: pass `TextMeasurer()` in the browser, `FixedWidthTextMeasurer()` in tests.
@@ -38,7 +39,7 @@ Everything `StyleOutput`'s "What computed means here" promises: lengths in pixel
 
 ## Conformance
 
-Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtures/Declarations/` holds pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to; `Tests/Fixtures/Stylesheets/` holds stylesheets and what they read to. `Tests/Fixtures/Documents/` holds HTML documents, parsed by `DocumentParser`, and `<name>.styled`, their dump; each element's `title` says what the specification expects, and `cascade.html` ports the examples of CSS Cascading and Inheritance 5, sections 6 and 7 (with `cascade.user.css` as a user stylesheet). `STYLE_RECORD_FIXTURES=1 script/test` records the `.parsed` or `.styled` file of a new fixture; check it against the specifications before committing it.
+Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtures/Declarations/` holds pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to; `Tests/Fixtures/Stylesheets/` holds stylesheets and what they read to. `Tests/Fixtures/Documents/` holds HTML documents, parsed by `DocumentParser`, and `<name>.styled`, their dump; each element's `title` says what the specification expects, and `cascade.html` ports the examples of CSS Cascading and Inheritance 5, sections 6 and 7 (with `cascade.user.css` as a user stylesheet). `Tests/Fixtures/Linked/` is a page with `link` elements and `@import`s and the stylesheets they load, read by a loader over the folder; `Tests/Fixtures/FontMetrics/` is styled with `FixedWidthTextMeasurer`. `STYLE_RECORD_FIXTURES=1 script/test` records the `.parsed` or `.styled` file of a new fixture; check it against the specifications before committing it.
 
 **web-platform-tests' CSS3 Selectors suite is run under a ratchet.** `script/bootstrap` fetches `css/selectors` and `css/css-cascade` at the commit the other packages use. `CSS3SelectorsTests` reads every `css/selectors/old-tests/css3-modsel-*.xml` with Foundation's `XMLParser` into an XML `DOMTree`, styles it with the user-agent stylesheet and its `style` elements, and then:
 
@@ -66,11 +67,26 @@ Apple Silicon laptop, Swift 6.4.2, release build, 17,276 elements (37,175 styled
 | bucketed, no ancestor filter | 202.7 | 11,736 |
 | bucketed, with the ancestor Bloom filter | 132.1 | 7,644 |
 
+Later, with list markers generated (41,415 styled nodes: each `li` has a `::marker`), measured back to back while other agents' builds kept the machine at a load average near 20, so the two rows compare with each other and not with the ones above:
+
+| Version | Time (ms) | ns per element |
+|---|---:|---:|
+| counters and markers | 168.4 | 9,745 |
+| class lists split on bytes, a cache key's parent hashed once per run of siblings | 137.7 | 7,973 |
+
 With matching cut short (every element taking its parent's style), the same page took 135.8 ms before the filter: matching was most of the time, and most of matching was selectors like `.c3 li a` walking up from every `a`. Re-run before changing anything on the matching or cascade path.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Class lists are split on bytes, and a cache key hashes its parent once
+
+The `class` attribute was split twice per element (rule buckets and the ancestor filter) into `Character`-split, Unicode-lowercased strings. Now it is split on its UTF-8 bytes at ASCII white space; bucket keys are ASCII-lowercased (`asciiLowercased()` returns the string itself when it has no uppercase ASCII), on both the rule and the element side, so a class or ID with non-ASCII uppercase letters goes in a bucket by its own spelling and the matcher still decides; the ancestor filter hashes each class straight from the bytes. The style cache's key used to hash the whole parent `ComputedElement` for every child; `CacheKey` now carries the parent's hash, computed once and remembered while the next element has the same parent (comparing a parent with itself is a few pointer comparisons, since copies share their groups). Together about 18% faster on the benchmark page (see Benchmark). Rejected: interning parents by identity, which `ComputedElement` (a value) does not have.
+
+### Stylesheets are loaded through an asynchronous protocol the caller implements
+
+Style decides what to load and where it goes; the caller resolves URLs, fetches, and decodes, behind `StylesheetLoading.loadStylesheet(url:baseURL:) async -> FetchedStylesheet?`. Asynchronous, because fetching waits on the network and the engine's callers are asynchronous already; a synchronous protocol would make the loader block a thread per fetch. URLs stay strings: `baseURL` is the importing stylesheet's URL as the loader returned it, or nil for the document's base URL (a `link`, or an `@import` in a `style` element), so Style needs no URL package. An imported stylesheet's items take the place of its `@import` (CSS Cascading and Inheritance 5, section 2: "as if they were written in place of the @import rule"), with the import's media as a condition on each item and the import's layer around them, declared where the import stood; anonymous layers of an imported stylesheet are renumbered past the importer's. `supports()` is evaluated while reading, and a false one drops the import ("is not loaded"). A failed fetch, or an import of a stylesheet it is already inside (a cycle), is left out; chains stop at 16 imports. `link` elements count when HTML, `rel` has `stylesheet` and not `alternate`, `href` is not empty, `disabled` is absent, and `type` is absent or `text/css`; their `media` limits the stylesheet, and they take their place in tree order among `style` elements. The synchronous `styleDocument` and `authorStylesheets(in:document:)` are unchanged and load nothing. Fetches run one after another, in document order; parallel fetching, preloading, and render-blocking are the loader's and the engine's to add. Rejected: returning the list of URLs for the caller to fetch and pass back, which makes every caller rebuild the import tree and its cascade positions.
 
 ### Counters are resolved during the tree walk, in tree order
 
@@ -159,7 +175,7 @@ Nesting, `@supports`, and `@namespace` do not depend on the document, so reading
 
 ### At-rules without a cascade effect here are dropped
 
-`@font-face`, `@keyframes`, `@page`, `@property`, `@counter-style`, `@container`, `@scope`, `@starting-style`, and unknown at-rules are dropped with their contents. `@container` and `@scope` hold style rules, but applying them needs layout and scoping roots; dropping them is what a browser that does not support them does. `@import` is a seam: its URL, layer, and media are kept in `Stylesheet.imports`, and a loader passes each fetched stylesheet in before the importing one. `<link rel=stylesheet>` is the same seam on the document side.
+`@font-face`, `@keyframes`, `@page`, `@property`, `@counter-style`, `@container`, `@scope`, `@starting-style`, and unknown at-rules are dropped with their contents. `@container` and `@scope` hold style rules, but applying them needs layout and scoping roots; dropping them is what a browser that does not support them does. `@import` and `<link rel=stylesheet>` are loaded through `StylesheetLoading` (see the loading decision).
 
 ### Media features have fixed answers but the viewport
 

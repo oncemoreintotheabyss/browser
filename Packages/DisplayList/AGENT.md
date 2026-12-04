@@ -30,6 +30,10 @@ Rules every producer and consumer can rely on:
 - A consumer skips a `drawImage` or `drawGlyphRun` whose identifier or font it cannot resolve. It draws nothing for it and carries on.
 - The list has no size. Whoever draws it chooses the surface.
 
+### Using these types next to SwiftUI
+
+`Color`, `Font`, `Rectangle`, and `RoundedRectangle` are also names in SwiftUI. A file that imports both sees two of each. `DisplayList.Color` does not pick one, because inside such a file `DisplayList` means the type, not the module. Write the module selector instead: `DisplayList::Color`, `DisplayList::Size`. Raster's `DisplayListView` does this.
+
 ## JSON
 
 Every type uses the `Codable` conformance the compiler synthesizes, so the JSON is the Swift declaration read aloud: a struct is an object keyed by property name, a command is an object with one key (the case name) whose value is an object keyed by the case's labels, and a command without values is `{ "popClip": {} }`. `ImageIdentifier` and `FontIdentifier` are bare numbers. `ColorSpace` and `BorderStyle` are strings. Every key is required. `Tests/Fixtures/every-command.json` shows each command once and `EveryCommandTests` pins it.
@@ -78,7 +82,7 @@ Three pop commands, not one. A reader of a dumped list, or a test, can see which
 
 ### Borders are one command for the whole box
 
-`drawBorder` carries the border box with its radii and four `BorderEdge` values (width, color, style). Rejected: one command per side. How two sides meet at a corner (the diagonal join, and the curve when there is a radius) depends on both of them, so a rasterizer needs them together. `BorderStyle` lists every CSS style that draws something, although the first rasterizer draws only some; adding cases later would be a contract change for every consumer's `switch`. `none` and `hidden` are a width of zero, not a style. Not covered yet: `border-image`, and outlines (an outline can be expressed as a second `drawBorder` on a larger box).
+`drawBorder` carries the border box with its radii and four `BorderEdge` values (width, color, style). Rejected: one command per side. How two sides meet at a corner (the diagonal join, and the curve when there is a radius) depends on both of them, so a rasterizer needs them together. `BorderStyle` lists every CSS style that draws something from the start, since adding cases later would be a contract change for every consumer's `switch`. How a style looks (the length of a dash, the shade of a groove) is the rasterizer's choice, as CSS leaves it to the browser. `none` and `hidden` are a width of zero, not a style. Not covered yet: `border-image`, and outlines (an outline can be expressed as a second `drawBorder` on a larger box).
 
 ### A font is a PostScript name or an identifier, plus size and variation axes
 

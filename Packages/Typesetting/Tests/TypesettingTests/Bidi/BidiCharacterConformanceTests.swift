@@ -57,6 +57,15 @@ import Testing
     try #require(cases.count > 90_000, "Suites/ucd is missing or short: run script/bootstrap")
 
     let failures = cases.count { !$0.passes }
+    try ConformanceResult(
+      name: "Unicode bidi",
+      area: .text,
+      suite: "ucd",
+      path: "BidiCharacterTest.txt",
+      passing: cases.count - failures,
+      total: cases.count,
+      expectedFailures: Self.allowedFailures
+    ).write()
     print(
       "BidiCharacterTest \(UnicodeConformanceFile.fetchedVersion): \(cases.count - failures) of \(cases.count) pass"
     )

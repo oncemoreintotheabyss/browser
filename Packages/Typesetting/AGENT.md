@@ -49,6 +49,8 @@ Two Unicode algorithms have Unicode's own test files, fetched by `script/bootstr
 
 When the fetched files' Unicode version is not the one the system's ICU implements, both tests only require 99% to pass: the character properties come from ICU and differ by version.
 
+Both write their counts to `.build/conformance/` as `Unicode bidi` and `Unicode line breaking`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report; the revision is the Unicode version.
+
 There is no upstream suite for font matching against an operating system's fonts. The tests are instead:
 
 - `FontFaceMatcherTests`: the style matching step of the CSS font matching algorithm on made-up families, with exact expectations.

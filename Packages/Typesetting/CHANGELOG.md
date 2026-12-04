@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The bidi and line breaking conformance tests write their counts for the repo's conformance report.
 - Added dictionary word breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA), from CoreFoundation's word tokenizer.
 - Added `TextSpan.fontFeatures` and `FontFeature` for `font-feature-settings`, and `TextShaper.shape(_:font:direction:features:)`. Letter spacing turns optional ligatures off unless the span's features turn them on.
 - Added `TextSpan.tabSize` and `TabSize`: a preserved tab advances to the next tab stop, as CSS Text 3 §4.2 says, instead of CoreText's default stops.

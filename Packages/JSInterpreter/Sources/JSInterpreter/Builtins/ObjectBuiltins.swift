@@ -1,7 +1,6 @@
 import JSHeap
 
-/// The Object constructor and %Object.prototype% (ECMA-262 section 20.1), as
-/// far as the language tests and the test harness need them.
+/// The Object constructor and %Object.prototype% (ECMA-262 section 20.1).
 extension JSRuntime {
   mutating func installObjectBuiltins(_ context: inout RealmContext) {
     let prototype = context.realm.objectPrototype
@@ -23,11 +22,17 @@ extension JSRuntime {
     defineMethod(object, "keys", 1, context, Self.objectKeys)
     defineMethod(object, "preventExtensions", 1, context, Self.objectPreventExtensions)
     defineMethod(object, "setPrototypeOf", 2, context, Self.objectSetPrototypeOf)
+    installObjectStatics(object, context)
+    installObjectPrototypeExtras(prototype, context)
   }
 
   static func objectConstructor(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
+    if !call.newTarget.isUndefined, call.newTarget != call.callee {
+      let prototype = try runtime.prototype(from: call.newTarget) { $0.objectPrototype }
+      return .object(runtime.heap.makeObject(prototype: prototype))
+    }
     let value = runtime.argument(call, 0)
     if value.isNullish {
       return .object(runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype))
@@ -80,7 +85,15 @@ extension JSRuntime {
     guard prototype.isObject || prototype.isNull else {
       throw runtime.makeError(.typeError, "Object prototype may only be an Object or null")
     }
-    return .object(runtime.heap.makeObject(prototype: prototype.object))
+    let object = runtime.heap.makeObject(prototype: prototype.object)
+    let properties = runtime.argument(call, 1)
+    if !properties.isUndefined {
+      let scope = runtime.heap.openRootScope()
+      defer { runtime.heap.closeRootScope(scope) }
+      _ = runtime.heap.root(.object(object))
+      try runtime.defineProperties(object, properties)
+    }
+    return .object(object)
   }
 
   static func objectGetPrototypeOf(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
@@ -119,7 +132,9 @@ extension JSRuntime {
   static func objectPreventExtensions(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    if let target = runtime.argument(call, 0).object { _ = runtime.heap.preventExtensions(target) }
+    if let target = runtime.argument(call, 0).object, !runtime.heap.preventExtensions(target) {
+      throw runtime.makeError(.typeError, "Cannot prevent extensions")
+    }
     return runtime.argument(call, 0)
   }
 
@@ -127,14 +142,8 @@ extension JSRuntime {
   static func objectFreeze(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
   {
     guard let target = runtime.argument(call, 0).object else { return runtime.argument(call, 0) }
-    _ = runtime.heap.preventExtensions(target)
-    for key in runtime.heap.ownPropertyKeys(target) {
-      guard let current = runtime.heap.getOwnProperty(target, key) else { continue }
-      let frozen =
-        current.isAccessorDescriptor
-        ? PropertyDescriptor(configurable: false)
-        : PropertyDescriptor(writable: false, configurable: false)
-      _ = try? runtime.heap.defineOwnProperty(target, key, frozen)
+    guard try runtime.setIntegrityLevel(target, frozen: true) else {
+      throw runtime.makeError(.typeError, "Cannot freeze the object")
     }
     return runtime.argument(call, 0)
   }

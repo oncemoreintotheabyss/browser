@@ -12,8 +12,6 @@ member-expression-async-this.js sloppy
 member-expression-async-this.js strict
 member-expression.js sloppy
 member-expression.js strict
-new-target-optional-call.js sloppy
-new-target-optional-call.js strict
 optional-call-preserves-this.js sloppy
 optional-call-preserves-this.js strict
 optional-chain-async-optional-chain-square-brackets.js sloppy

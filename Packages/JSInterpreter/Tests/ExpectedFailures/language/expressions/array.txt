@@ -1,2 +1,0 @@
-spread-obj-with-overrides.js sloppy
-spread-obj-with-overrides.js strict

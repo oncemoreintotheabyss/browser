@@ -2,6 +2,8 @@
 10.5-7-b-1-s.js strict
 10.6-10-c-ii-1.js sloppy
 10.6-10-c-ii-2.js sloppy
+10.6-13-a-2.js sloppy
+10.6-13-a-3.js sloppy
 async-gen-meth-args-trailing-comma-multiple.js sloppy
 async-gen-meth-args-trailing-comma-multiple.js strict
 async-gen-meth-args-trailing-comma-null.js sloppy

@@ -1,6 +1,2 @@
-S15.3.5.2_A1_T1.js sloppy
-S15.3.5.2_A1_T1.js strict
-S15.3.5.2_A1_T2.js sloppy
-S15.3.5.2_A1_T2.js strict
 property-order.js sloppy
 property-order.js strict

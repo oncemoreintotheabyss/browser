@@ -1,6 +1,4 @@
 cause_abrupt.js sloppy
 cause_abrupt.js strict
-is-a-constructor.js sloppy
-is-a-constructor.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict

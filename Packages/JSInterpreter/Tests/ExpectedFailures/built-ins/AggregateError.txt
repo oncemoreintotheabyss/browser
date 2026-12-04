@@ -1,5 +1,3 @@
-is-a-constructor.js sloppy
-is-a-constructor.js strict
 newtarget-proto-custom.js sloppy
 newtarget-proto-custom.js strict
 newtarget-proto-fallback.js sloppy

@@ -1,7 +1,3 @@
-call-construct-invocation.js sloppy
-call-construct-invocation.js strict
-call-spread-obj-with-overrides.js sloppy
-call-spread-obj-with-overrides.js strict
 prop-dot-cls-val-from-eval.js sloppy
 prop-dot-cls-val-from-eval.js strict
 prop-dot-obj-ref-non-strict.js sloppy

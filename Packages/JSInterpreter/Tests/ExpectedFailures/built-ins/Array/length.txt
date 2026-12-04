@@ -1,8 +1,0 @@
-define-own-prop-length-coercion-order-set.js sloppy
-define-own-prop-length-coercion-order-set.js strict
-define-own-prop-length-coercion-order.js sloppy
-define-own-prop-length-coercion-order.js strict
-define-own-prop-length-no-value-order.js sloppy
-define-own-prop-length-no-value-order.js strict
-define-own-prop-length-overflow-realm.js sloppy
-define-own-prop-length-overflow-realm.js strict

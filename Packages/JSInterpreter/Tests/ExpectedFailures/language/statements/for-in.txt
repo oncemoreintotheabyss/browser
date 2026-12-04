@@ -22,8 +22,6 @@ cptn-expr-skip-itr.js sloppy
 cptn-expr-skip-itr.js strict
 cptn-expr-zero-itr.js sloppy
 cptn-expr-zero-itr.js strict
-order-enumerable-shadowed.js sloppy
-order-enumerable-shadowed.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict
 scope-head-var-none.js sloppy

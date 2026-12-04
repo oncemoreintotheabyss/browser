@@ -1,15 +1,7 @@
-has-instance.js sloppy
-has-instance.js strict
 instance-construct-throws.js sloppy
 instance-construct-throws.js strict
-instance-length.js sloppy
-instance-length.js strict
-instance-name.js sloppy
-instance-name.js strict
 instance-prototype.js sloppy
 instance-prototype.js strict
-instance-restricted-properties.js sloppy
-instance-restricted-properties.js strict
 instance-yield-expr-in-param.js sloppy
 instance-yield-expr-in-param.js strict
 invoked-as-constructor-no-arguments.js sloppy

@@ -15,7 +15,6 @@
 12.10.1-10-s.js strict
 12.10.1-12-s.js sloppy
 12.10.1-13-s.js sloppy
-12.10.1-5-s.js strict
 S12.10_A1.10_T1.js sloppy
 S12.10_A1.10_T2.js sloppy
 S12.10_A1.10_T3.js sloppy

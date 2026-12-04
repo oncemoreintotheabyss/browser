@@ -1,6 +1,4 @@
 builtin-getter-name.js sloppy
 builtin-getter-name.js strict
-cross-realm.js sloppy
-cross-realm.js strict
 subclassing.js sloppy
 subclassing.js strict

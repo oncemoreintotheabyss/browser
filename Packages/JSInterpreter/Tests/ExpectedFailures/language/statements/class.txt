@@ -14,8 +14,6 @@ cpn-class-decl-fields-methods-computed-property-name-from-async-arrow-function-e
 cpn-class-decl-fields-methods-computed-property-name-from-await-expression.js module
 cptn-decl.js sloppy
 cptn-decl.js strict
-restricted-properties.js sloppy
-restricted-properties.js strict
 static-init-arguments-functions.js sloppy
 static-init-arguments-functions.js strict
 static-init-arguments-methods.js sloppy

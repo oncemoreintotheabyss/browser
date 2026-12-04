@@ -1,2 +1,0 @@
-is-constructor.js sloppy
-is-constructor.js strict

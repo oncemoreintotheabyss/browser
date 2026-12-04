@@ -1,2 +1,0 @@
-symbol.js sloppy
-symbol.js strict

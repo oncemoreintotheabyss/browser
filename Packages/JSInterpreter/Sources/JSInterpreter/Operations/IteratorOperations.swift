@@ -1,0 +1,104 @@
+import JSHeap
+
+/// Iterating from Swift, for built-ins that take an iterable: every value in
+/// turn, with the iterator closed when the work on a value throws.
+extension JSRuntime {
+  /// Runs `body` on every value `iterable` produces (GetIterator, then
+  /// IteratorStepValue until done). When `body` throws, the iterator is
+  /// closed (IteratorClose with a throw completion) and the error rethrown.
+  mutating func forEachValue(
+    of iterable: JSValue,
+    _ body: (inout JSRuntime, JSValue) throws(JSThrow) -> Void
+  ) throws(JSThrow) {
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
+    let (iterator, next) = try iteratorAndNext(of: iterable)
+    _ = heap.root(iterator)
+    _ = heap.root(next)
+    let current = heap.root(.undefined)
+    while true {
+      try countStep()
+      let result = try callFunction(next, this: iterator, arguments: [])
+      guard result.isObject else { throw makeError(.typeError, "Iterator result is not an object") }
+      heap[current] = result
+      if toBoolean(try getValue(result, keys.done)) { return }
+      let value = try getValue(result, keys.value)
+      heap[current] = value
+      do {
+        try body(&self, value)
+      } catch {
+        closeIteratorAfterThrow(iterator)
+        throw error
+      }
+    }
+  }
+
+  /// IteratorClose ( iteratorRecord, completion ) for a throw completion:
+  /// calls `return` if there is one and ignores what it does.
+  ///
+  /// ECMA-262 section 7.4.11: <https://tc39.es/ecma262/#sec-iteratorclose>
+  mutating func closeIteratorAfterThrow(_ iterator: JSValue) {
+    guard let method = try? getValue(iterator, keys.returnKey), !method.isNullish else { return }
+    _ = try? callFunction(method, this: iterator, arguments: [])
+  }
+
+  /// AddEntriesFromIterable's loop: each value must be an object, whose
+  /// `0` and `1` are the key and value given to `adder`.
+  ///
+  /// ECMA-262 section 24.1.1.2: <https://tc39.es/ecma262/#sec-add-entries-from-iterable>
+  mutating func forEachEntry(
+    of iterable: JSValue,
+    _ adder: (inout JSRuntime, JSValue, JSValue) throws(JSThrow) -> Void
+  ) throws(JSThrow) {
+    try forEachValue(of: iterable) { runtime, item throws(JSThrow) in
+      guard let entry = item.object else {
+        throw runtime.makeError(
+          .typeError, "Iterator value \(runtime.display(item)) is not an entry object")
+      }
+      let key = try runtime.get(entry, .index(0), receiver: item)
+      let scope = runtime.heap.openRootScope()
+      defer { runtime.heap.closeRootScope(scope) }
+      _ = runtime.heap.root(key)
+      let value = try runtime.get(entry, .index(1), receiver: item)
+      _ = runtime.heap.root(value)
+      try adder(&runtime, key, value)
+    }
+  }
+
+  /// GroupBy ( items, callback, keyCoercion ): the groups in the order
+  /// their keys first appeared. `coerce` turns the callback's result into
+  /// the key (ToPropertyKey's value, or a Map key); keys are compared by
+  /// identity, so `coerce` must canonicalize them.
+  ///
+  /// ECMA-262 section 7.3.35: <https://tc39.es/ecma262/#sec-groupby>
+  mutating func groupBy(
+    _ items: JSValue,
+    _ callback: JSValue,
+    coerce: (inout JSRuntime, JSValue) throws(JSThrow) -> JSValue
+  ) throws(JSThrow) -> [(key: JSValue, values: [JSValue])] {
+    if items.isNullish { throw makeError(.typeError, "groupBy requires an iterable") }
+    guard heap.isCallable(callback) else {
+      throw makeError(.typeError, "groupBy requires a callable callback")
+    }
+    var groups: [(key: JSValue, values: [JSValue])] = []
+    var positions: [JSValue: Int] = [:]
+    var index = 0.0
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
+    try forEachValue(of: items) { runtime, value throws(JSThrow) in
+      _ = runtime.heap.root(value)
+      let result = try runtime.callFunction(
+        callback, this: .undefined, arguments: [value, .number(index)])
+      let key = try coerce(&runtime, result)
+      _ = runtime.heap.root(key)
+      index += 1
+      if let position = positions[key] {
+        groups[position].values.append(value)
+      } else {
+        positions[key] = groups.count
+        groups.append((key, [value]))
+      }
+    }
+    return groups
+  }
+}

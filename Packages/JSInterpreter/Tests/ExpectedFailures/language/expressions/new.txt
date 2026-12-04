@@ -2,7 +2,3 @@ S11.2.2_A1.1.js sloppy
 S11.2.2_A1.1.js strict
 S11.2.2_A1.2.js sloppy
 S11.2.2_A1.2.js strict
-non-ctor-err-realm.js sloppy
-non-ctor-err-realm.js strict
-spread-obj-with-overrides.js sloppy
-spread-obj-with-overrides.js strict

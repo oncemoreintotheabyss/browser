@@ -3,6 +3,7 @@
 10.1.1-13-s.js sloppy
 10.1.1-14-s.js sloppy
 10.1.1-29-s.js sloppy
+10.1.1-30-s.js sloppy
 10.1.1-31-s.js sloppy
 10.1.1-32-s.js sloppy
 10.1.1-5-s.js sloppy

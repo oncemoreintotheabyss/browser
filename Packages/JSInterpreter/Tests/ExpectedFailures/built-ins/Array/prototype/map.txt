@@ -40,8 +40,6 @@ create-ctor-poisoned.js sloppy
 create-ctor-poisoned.js strict
 create-non-array-invalid-len.js sloppy
 create-non-array-invalid-len.js strict
-create-proto-from-ctor-realm-array.js sloppy
-create-proto-from-ctor-realm-array.js strict
 create-proto-from-ctor-realm-non-array.js sloppy
 create-proto-from-ctor-realm-non-array.js strict
 create-proxy.js sloppy

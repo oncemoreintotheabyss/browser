@@ -1,0 +1,20 @@
+{
+  "description": "Absolutely positioned boxes are out of flow and blockified (CSS 2, sections 9.6 and 9.7), and never float: one among text stays in the text's anonymous block; one between two blocks with only white space around it becomes a child of their container; an inline one with a float is a block that does not float; and the root is in flow whatever its position.",
+  "source": "CSS 2, section 9.7",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "position": "absolute" },
+      "children": [
+        { "node": 2, "text": "a" },
+        { "node": 3, "style": { "display": "block", "position": "absolute" } },
+        { "node": 4, "style": { "display": "block" } },
+        { "node": 5, "text": " " },
+        { "node": 6, "style": { "display": "inline", "float": "left", "position": "fixed" }, "children": [{ "node": 7, "text": "b" }] },
+        { "node": 8, "text": " " },
+        { "node": 9, "style": { "display": "block" } }
+      ]
+    }
+  }
+}

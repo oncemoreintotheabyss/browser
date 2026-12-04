@@ -39,6 +39,12 @@ struct InlineContentBuilder {
   }
 
   private mutating func append(_ box: Box) {
+    if box.isAbsolutelyPositioned, let node = box.node {
+      // Out of flow, like a float, but taking no room at all: it is laid
+      // out once its containing block is (see ``AbsolutePositioning``).
+      content.items.append(.absolute(node))
+      return
+    }
     if box.isFloat {
       // A float is out of flow: white space on either side of it collapses
       // as if it were not there.

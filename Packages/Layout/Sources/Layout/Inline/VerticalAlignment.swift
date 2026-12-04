@@ -83,6 +83,9 @@ struct VerticalAlignment {
       }
       aligned.children = children
       return aligned
+    case .absolute:
+      // Takes no room, so it makes nothing taller.
+      return AlignedItem(item: item, shift: 0, subtreeTop: 0, subtreeBottom: 0)
     case .atomic(let index, _):
       let atomic = content.atomics[index]
       let above = AtomicBaseline(block: atomic.block, style: atomic.style).ascent

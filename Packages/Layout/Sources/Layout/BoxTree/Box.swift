@@ -56,13 +56,28 @@ struct Box: Hashable, Sendable {
   /// ``BoxTreeBuilder`` does again for trees that did not come from Style).
   /// A text box carries its parent's style, so it is never a float itself.
   var isFloat: Bool {
-    if isRoot || style.float == .none { return false }
+    if isRoot || style.float == .none || isAbsolutelyPositioned { return false }
     if case .text = kind { return false }
     return true
   }
 
-  /// Whether the box is taken out of normal flow: it floats.
-  var isOutOfFlow: Bool { isFloat }
+  /// Whether the box is absolutely positioned: `position` is `absolute` or
+  /// `fixed`.
+  ///
+  /// [CSS 2, section 9.6](https://drafts.csswg.org/css2/#absolute-positioning):
+  /// "In the absolute positioning model, a box is explicitly offset with
+  /// respect to its containing block. It is removed from the normal flow
+  /// entirely (it has no impact on later siblings)." The root element is
+  /// laid out in flow whatever its `position`: it has nothing to be out of.
+  var isAbsolutelyPositioned: Bool {
+    if isRoot { return false }
+    if case .text = kind { return false }
+    return style.position == .absolute || style.position == .fixed
+  }
+
+  /// Whether the box is taken out of normal flow: it floats or is
+  /// absolutely positioned.
+  var isOutOfFlow: Bool { isFloat || isAbsolutelyPositioned }
 
   var isAnonymous: Bool { node == nil }
 

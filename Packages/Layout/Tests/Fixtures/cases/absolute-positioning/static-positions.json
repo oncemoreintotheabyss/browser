@@ -1,0 +1,32 @@
+{
+  "description": "Absolutely positioned boxes with every inset auto go to their static positions in the initial containing block, and take no room: a block below the previous block's bottom margin (which the next block's top margin still collapses with), an inline-level box where it would have started on its line, and, in a right-to-left container, a box placed from the right.",
+  "source": "CSS 2, section 10.3.7",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        { "node": 2, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "margin-bottom": 20 } },
+        { "node": 3, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 5, "position": "absolute", "width": 30 } },
+        { "node": 4, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "margin-top": 5 } },
+        {
+          "node": 5,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "children": [
+            { "node": 6, "text": "ab" },
+            { "node": 7, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "position": "absolute", "width": 10 } },
+            { "node": 8, "text": "cd" }
+          ]
+        },
+        {
+          "node": 9,
+          "style": { "direction": "rtl", "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10 },
+          "children": [
+            { "node": 10, "style": { "direction": "rtl", "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 5, "position": "absolute", "width": 30 } }
+          ]
+        }
+      ]
+    }
+  }
+}

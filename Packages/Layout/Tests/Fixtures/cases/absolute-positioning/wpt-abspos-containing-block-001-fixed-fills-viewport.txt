@@ -1,0 +1,4 @@
+viewport 800x600
+block node=0 (0,0) 800x100
+  block node=1 (100,100) 600x0 margin=[100 100 100 100]
+  block node=2 (0,0) 800x600

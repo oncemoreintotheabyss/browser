@@ -1,0 +1,40 @@
+{
+  "description": "The rules of CSS 2 sections 10.3.7 and 10.6.4 in a 400 by 200 containing block: right set and left and width auto (shrink-to-fit, placed from the right); every value set with auto margins, which center; auto margins that would be negative across, where margin-left is 0; max-height clamping a height between insets, after which the auto margins center; percentages of the containing block's width and height; bottom set with top and height auto (height from content); and an over-constrained box in a right-to-left containing block, where left gives way.",
+  "source": "CSS 2, section 10.3.7",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 200, "position": "relative", "width": 400 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "position": "absolute", "right": 10, "top": 20 },
+              "children": [{ "node": 4, "text": "abc" }]
+            },
+            { "node": 5, "style": { "bottom": 0, "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 50, "left": 10, "margin-bottom": "auto", "margin-left": "auto", "margin-right": "auto", "margin-top": "auto", "position": "absolute", "right": 10, "top": 0, "width": 100 } },
+            { "node": 6, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "left": 0, "margin-left": "auto", "margin-right": "auto", "position": "absolute", "right": 0, "top": 0, "width": 500 } },
+            { "node": 7, "style": { "bottom": 0, "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "left": 0, "margin-bottom": "auto", "margin-top": "auto", "max-height": 40, "position": "absolute", "top": 0, "width": 10 } },
+            { "node": 8, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": { "percent": 10 }, "left": { "percent": 50 }, "position": "absolute", "top": { "percent": 25 }, "width": { "percent": 10 } } },
+            {
+              "node": 9,
+              "style": { "bottom": 0, "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "left": 0, "position": "absolute" },
+              "children": [{ "node": 10, "text": "xy" }]
+            }
+          ]
+        },
+        {
+          "node": 11,
+          "style": { "direction": "rtl", "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 20, "position": "relative", "width": 100 },
+          "children": [
+            { "node": 12, "style": { "direction": "rtl", "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 5, "left": 10, "position": "absolute", "right": 10, "width": 50 } }
+          ]
+        }
+      ]
+    }
+  }
+}

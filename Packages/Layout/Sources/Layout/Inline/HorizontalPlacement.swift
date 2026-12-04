@@ -8,6 +8,10 @@ indirect enum PlacedItem: Sendable {
 
   /// An atomic inline: its index, and where its left margin edge is.
   case atomic(index: Int, left: Double)
+
+  /// The static position of an absolutely positioned box: where on the
+  /// line it would have started.
+  case absolute(node: StyledNodeID, left: Double)
 }
 
 struct PlacedText: Sendable {
@@ -97,6 +101,8 @@ struct HorizontalPlacement {
     case .atomic(let index):
       append(.atomic(index: index, left: cursor))
       cursor += widths.content.atomics[index].outerWidth
+    case .absolute(let node):
+      append(.absolute(node: node, left: cursor))
     case .float, .forcedBreak:
       break
     }

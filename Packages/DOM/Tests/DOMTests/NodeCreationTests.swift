@@ -105,6 +105,22 @@ import Testing
     #expect(tree.nodeDocument(of: instruction) == document)
   }
 
+  // Not from wpt: the parser's entry point takes what it is given.
+  @Test(arguments: [("A", "?>"), ("", "x"), ("0", "x"), ("xml-stylesheet", "href='a.css'")])
+  func createProcessingInstructionUnchecked(target: String, data: String) {
+    var tree = DOMTree()
+    let document = tree.createDocument(language: .html)
+    let instruction = tree.createProcessingInstruction(
+      uncheckedTarget: target,
+      data: data,
+      in: document
+    )
+    #expect(tree.kind(of: instruction) == .processingInstruction)
+    #expect(tree.target(of: instruction) == target)
+    #expect(tree.data(of: instruction) == data)
+    #expect(tree.nodeDocument(of: instruction) == document)
+  }
+
   // DOMImplementation-createDocumentType.html
   @Test(
     arguments: [

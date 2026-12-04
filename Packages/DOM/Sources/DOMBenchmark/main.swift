@@ -8,17 +8,24 @@ let none = UInt32.max
 /// The name stored on nodes that are not elements.
 let textName = UInt32.max
 
-let nodeCount = CommandLine.arguments.dropFirst().first.flatMap { Int($0) } ?? 1_000_000
+let arguments = CommandLine.arguments.dropFirst()
+let nodeCount = arguments.first.flatMap { Int($0) } ?? 1_000_000
+/// With `public`, only `DOMTree` itself is measured: quicker when comparing two
+/// versions of it on a busy machine.
+let onlyPublicAPI = arguments.dropFirst().first == "public"
 let rounds = 7
 let workload = Workload(nodeCount: nodeCount)
 
-let measurements = [
-  Measurement.measure(ChildArrayClassGraph.self, workload: workload, rounds: rounds),
-  Measurement.measure(LinkedClassGraph.self, workload: workload, rounds: rounds),
-  Measurement.measure(RowArena.self, workload: workload, rounds: rounds),
-  Measurement.measure(ColumnArena.self, workload: workload, rounds: rounds),
-  Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds),
-]
+let measurements =
+  onlyPublicAPI
+  ? [Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds)]
+  : [
+    Measurement.measure(ChildArrayClassGraph.self, workload: workload, rounds: rounds),
+    Measurement.measure(LinkedClassGraph.self, workload: workload, rounds: rounds),
+    Measurement.measure(RowArena.self, workload: workload, rounds: rounds),
+    Measurement.measure(ColumnArena.self, workload: workload, rounds: rounds),
+    Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds),
+  ]
 
 for measurement in measurements where measurement.answers != measurements[0].answers {
   fatalError("\(measurement.title) disagrees with \(measurements[0].title)")

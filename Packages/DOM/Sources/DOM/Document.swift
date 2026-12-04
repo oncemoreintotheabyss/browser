@@ -23,6 +23,21 @@ struct DocumentRecord: Sendable {
   var language: DocumentLanguage
   var contentType: String
   var mode = DocumentMode.noQuirks
+  /// The row of this document's inert template document, once one is needed.
+  ///
+  /// https://html.spec.whatwg.org/multipage/scripting.html#associated-inert-template-document
+  var inertTemplateDocument = NodeID.noRow
+  /// Whether this document was made to own template contents. Such a document
+  /// owns the contents of its own templates.
+  var isInertTemplateDocument = false
+
+  /// The record for a copy of this document: the same language, content type,
+  /// and mode, and no inert template document of its own yet.
+  ///
+  /// https://dom.spec.whatwg.org/#clone-a-single-node
+  var copied: DocumentRecord {
+    DocumentRecord(language: language, contentType: contentType, mode: mode)
+  }
 }
 
 extension DOMTree {

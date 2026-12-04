@@ -2,10 +2,11 @@
 # Fetch what this package's tests need. Runs on every machine and in CI
 # before the tests, so keep it fast and safe to run twice.
 #
-# web-platform-tests dom/ is reading material only: its tests are JavaScript,
-# which nothing here can run yet. Cases are ported by hand into Tests/, each
-# with a comment naming this commit and the file it came from.
+# web-platform-tests dom/ and the template element's tests are reading
+# material only: they are JavaScript, which nothing here can run yet. Cases are
+# ported by hand into Tests/, each with a comment naming this commit and the
+# file it came from.
 set -e
 cd "$(dirname "$0")/.."
 
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 dom
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 dom html/semantics/scripting-1/the-template-element

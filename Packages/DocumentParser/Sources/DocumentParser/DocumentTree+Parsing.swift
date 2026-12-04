@@ -36,22 +36,10 @@ extension DocumentTree {
     )
     let applier = TreeEventApplier(document: document, root: fragment)
     run(builder, applier: applier)
-    let target = templateTarget(of: context) ?? context
+    // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#target-for-html-insertion
+    let target = dom.templateContents(of: context) ?? context
     try? dom.replaceChildren(of: target, with: fragment)
     applier.fragmentInserted(into: target, in: &self)
-  }
-
-  /// The template contents of `context` when it is an HTML `template`. A template the parser
-  /// did not make (one created through the DOM directly) gets its contents now: the DOM does
-  /// not run the HTML standard's creation steps, which would have made them already.
-  ///
-  /// https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#target-for-html-insertion
-  private mutating func templateTarget(of context: NodeID) -> NodeID? {
-    guard dom.isHTMLElement(context, named: "template") else { return nil }
-    if let contents = templateContents(of: context) { return contents }
-    let contents = dom.createDocumentFragment(in: dom.nodeDocument(of: context))
-    templateContentsByTemplate[context] = contents
-    return contents
   }
 
   private mutating func run(_ builder: consuming HTMLTreeBuilder, applier: TreeEventApplier) {

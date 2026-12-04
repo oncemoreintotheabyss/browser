@@ -16,6 +16,18 @@ extension DOMTree {
     return addProcessingInstruction(target: target, data: data, document: document)
   }
 
+  /// Creates a processing instruction without checking its target or data, as
+  /// a parser does.
+  ///
+  /// https://dom.spec.whatwg.org/#concept-pi-target
+  public mutating func createProcessingInstruction(
+    uncheckedTarget target: String,
+    data: String,
+    in document: NodeID
+  ) -> NodeID {
+    addProcessingInstruction(target: target, data: data, document: document)
+  }
+
   /// The target of the processing instruction `node`, or nil when it is not a
   /// processing instruction.
   ///

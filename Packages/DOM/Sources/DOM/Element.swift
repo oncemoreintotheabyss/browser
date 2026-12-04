@@ -23,7 +23,13 @@ extension DOMTree {
     in document: NodeID
   ) -> NodeID {
     elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
-    return addNode(kind: .element, document: document, payload: elements.count - 1)
+    let element = addNode(kind: .element, document: document, payload: elements.count - 1)
+    // Counting first is cheaper than comparing strings, and rules out nearly
+    // every element.
+    if localName.utf8.count == 8, localName == "template", namespace == Namespace.html {
+      establishTemplateContents(of: element)
+    }
+    return element
   }
 
   /// Creates an element, as `Document.createElement()` does: in an HTML

@@ -73,4 +73,17 @@ import Testing
       #expect(tree.tagName(of: element) == uppercased)
     }
   }
+
+  // Not from wpt: like the creation methods, adoption takes any node to mean
+  // its node document.
+  @Test mutating func adoptingIntoANodeMeansItsDocument() throws {
+    let other = tree.createDocument(language: .html)
+    let element = try tree.createElement("div", in: document)
+    let template = try tree.createElement("template", in: document)
+    let otherElement = try tree.createElement("p", in: other)
+    try tree.adopt(element, into: otherElement)
+    try tree.adopt(template, into: otherElement)
+    #expect(tree.nodeDocument(of: element) == other)
+    #expect(tree.nodeDocument(of: template) == other)
+  }
 }

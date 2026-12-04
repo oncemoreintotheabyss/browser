@@ -17,11 +17,14 @@ public struct JSHeap: ~Copyable {
   var overflowSlots = SideTable<[JSValue]>()
   var dictionaries = SideTable<PropertyDictionary>()
   var elementStores = SideTable<ElementStore>()
+  var callables = SideTable<CallableSlots>()
   var hostData: [UInt32: UInt64] = [:]
   /// The key `"length"`, made when the first array is, and kept alive from
   /// then on.
   var lengthKey: PropertyKey?
-  var rootStack: [JSValue] = []
+  /// The root stack, which is also the interpreter's register file, and so
+  /// reachable from inlined code in other modules.
+  @usableFromInline var rootStack: [JSValue] = []
   var persistentRoots = SlotTable()
   var weakReferences = SlotTable()
   let policy: CollectionPolicy

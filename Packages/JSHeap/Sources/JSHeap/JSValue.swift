@@ -58,8 +58,10 @@ extension JSValue {
   public static let `true` = Self(.boolean, payload: 1)
   public static let `false` = Self(.boolean, payload: 0)
 
-  /// A hole or an unwritten slot. Not a language value.
-  static let empty = Self(.empty, payload: 0)
+  /// A hole or an unwritten slot. Not a language value: scripts never see
+  /// it. The interpreter uses it for a binding in its temporal dead zone,
+  /// and must never store it in a property.
+  public static let empty = Self(.empty, payload: 0)
 
   @inlinable public static func number(_ number: Double) -> Self {
     Self(bits: number.isNaN ? canonicalNaN : number.bitPattern)
@@ -91,7 +93,7 @@ extension JSValue {
   @inlinable public var isString: Bool { has(.string) }
   @inlinable public var isSymbol: Bool { has(.symbol) }
   @inlinable public var isObject: Bool { has(.object) }
-  var isEmpty: Bool { bits == Self.empty.bits }
+  @inlinable public var isEmpty: Bool { bits == Self.empty.bits }
 
   @inlinable public var number: Double? {
     isNumber ? Double(bitPattern: bits) : nil

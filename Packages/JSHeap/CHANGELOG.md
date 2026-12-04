@@ -4,6 +4,11 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the register file API over the root stack: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, and `heap[register:]`.
+- Added the inline-cache API: `shapeID(of:)`, `cacheableProperty`, `cachedValue`, and `setCachedValue`.
+- Added environments for captured bindings, `copyEnvironment`, and made `JSValue.empty` public for bindings in their temporal dead zone.
+- Added function objects: ECMAScript functions, bound functions, and host functions, with `callableSlots(of:)` as the seam for [[Call]] and [[Construct]], `isCallable`, and `isConstructor`; `typeOf` now answers `"function"`.
+
 - Added `HeapStatistics`, and a benchmark row for the real heap through its public API; made [[Get]] and [[Set]] about three times faster on it.
 - Added objects: shapes with a transition tree, four inline slots and overflow slots, dictionary mode, an element store for array indices, and the ordinary internal methods [[GetPrototypeOf]], [[SetPrototypeOf]], [[IsExtensible]], [[PreventExtensions]], [[GetOwnProperty]], [[DefineOwnProperty]] with ValidateAndApplyPropertyDescriptor, [[HasProperty]], [[Get]], [[Set]], [[Delete]], and [[OwnPropertyKeys]].
 - Added Array exotic objects: ArrayCreate, their [[DefineOwnProperty]], and ArraySetLength.

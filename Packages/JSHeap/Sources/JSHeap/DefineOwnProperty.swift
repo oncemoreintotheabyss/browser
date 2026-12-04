@@ -12,8 +12,9 @@ extension JSHeap {
     _ descriptor: PropertyDescriptor
   ) throws(ObjectOperationError) -> Bool {
     switch objects[object.index].kind {
-    case .ordinary: ordinaryDefineOwnProperty(object, key, descriptor)
     case .array: try arrayDefineOwnProperty(object, key, descriptor)
+    case .boundFunction, .environment, .function, .hostFunction, .ordinary:
+      ordinaryDefineOwnProperty(object, key, descriptor)
     }
   }
 

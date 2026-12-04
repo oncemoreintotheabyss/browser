@@ -1,0 +1,7 @@
+viewport 800x600
+block node=0 (0,0) 800x600
+  block node=1 (0,0) 800x300
+    block node=2 (0,0) 800x150
+  block node=3 (0,300) 800x20
+    block node=4 (0,300) 800x20
+      block node=5 (0,300) 800x20

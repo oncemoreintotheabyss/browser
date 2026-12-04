@@ -1,0 +1,16 @@
+{
+  "description": "Four adjoining margins of mixed sign: 30, then an empty box's -20 and 50, then -5. The largest negative (20) is deducted from the largest positive (50), so the last box starts 30 below the first. The empty box sits where its top margin alone would put it: 30 - 20 = 10 below the first.",
+  "source": "CSS 2, section 8.3.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        { "node": 2, "style": { "display": "block", "height": 10, "margin-bottom": 30 } },
+        { "node": 3, "style": { "display": "block", "margin-bottom": 50, "margin-top": -20 } },
+        { "node": 4, "style": { "display": "block", "height": 10, "margin-top": -5 } }
+      ]
+    }
+  }
+}

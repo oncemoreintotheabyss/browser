@@ -1,0 +1,93 @@
+import DisplayList
+import StyleOutput
+
+/// What kind of box a ``BoxFragment`` is a piece of. Paint needs this to
+/// order its work: the backgrounds of blocks are drawn before any inline
+/// content, and an atomic inline is drawn whole, in its place in the line.
+///
+/// [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-order)
+public enum BoxFragmentKind: String, Sendable, Hashable, Codable {
+  /// An inline-level box that is laid out as a block inside
+  /// (`display: inline-block`) and sits in a line as one unbreakable piece.
+  case atomicInline
+
+  /// A block-level box: a block container in its parent's block flow.
+  case block
+
+  /// One piece of an inline box (a `<span>`, an `<em>`). An inline box that
+  /// is broken across lines, or around a block, has one fragment per piece.
+  case inline
+}
+
+/// The geometry of one box, or of one piece of a box that was broken.
+///
+/// `borderBox` is in CSS pixels, relative to the top-left corner of the
+/// parent fragment's own rectangle. A subtree therefore does not change when
+/// only its position does.
+public struct BoxFragment: Sendable, Hashable, Codable {
+  /// What kind of box this is a piece of.
+  public var kind: BoxFragmentKind
+
+  /// The styled node the box was generated for, whose computed style says
+  /// how to paint it. Nil for an anonymous box, which has no background, no
+  /// border, and nothing else to paint but its children.
+  public var node: StyledNodeID?
+
+  /// The border box: the rectangle that the border's outer edge follows.
+  public var borderBox: Rectangle
+
+  /// The used margins. They are outside `borderBox` and are here for
+  /// inspection; nothing is painted in them.
+  public var margin: EdgeSizes
+
+  /// The used border widths. A side where an inline box was broken has
+  /// width 0 and no border is painted there.
+  public var border: EdgeSizes
+
+  /// The used padding.
+  public var padding: EdgeSizes
+
+  /// The fragments inside this one, in the order the box tree has them.
+  public var children: [Fragment]
+
+  /// The padding box, in the same coordinates as `borderBox`: what
+  /// `overflow` clips to and what a background fills by default along with
+  /// the border area.
+  public var paddingBox: Rectangle {
+    Rectangle(
+      left: borderBox.origin.x + border.left,
+      top: borderBox.origin.y + border.top,
+      width: borderBox.size.width - border.horizontal,
+      height: borderBox.size.height - border.vertical
+    )
+  }
+
+  /// The content box, in the same coordinates as `borderBox`.
+  public var contentBox: Rectangle {
+    Rectangle(
+      left: borderBox.origin.x + border.left + padding.left,
+      top: borderBox.origin.y + border.top + padding.top,
+      width: borderBox.size.width - border.horizontal - padding.horizontal,
+      height: borderBox.size.height - border.vertical - padding.vertical
+    )
+  }
+
+  /// Creates a box fragment.
+  public init(
+    kind: BoxFragmentKind,
+    node: StyledNodeID?,
+    borderBox: Rectangle,
+    margin: EdgeSizes = .zero,
+    border: EdgeSizes = .zero,
+    padding: EdgeSizes = .zero,
+    children: [Fragment] = []
+  ) {
+    self.kind = kind
+    self.node = node
+    self.borderBox = borderBox
+    self.margin = margin
+    self.border = border
+    self.padding = padding
+    self.children = children
+  }
+}

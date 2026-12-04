@@ -1,0 +1,6 @@
+block node=0
+  block node=1
+    block anonymous
+      text node=2 "\n  Some text\n  "
+    block node=3
+      text node=4 "More text\n"

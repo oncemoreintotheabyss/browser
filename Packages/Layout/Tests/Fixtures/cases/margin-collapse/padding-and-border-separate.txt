@@ -1,0 +1,5 @@
+viewport 800x600
+block node=0 (0,0) 800x112
+  block node=1 (0,10) 800x82 margin=[10 0 10 0] border=[0 0 2 0] padding=[5 0 0 0]
+    block node=2 (0,45) 800x20 margin=[30 0 25 0]
+  block node=3 (0,102) 800x10 margin=[5 0 0 0]

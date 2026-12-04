@@ -1,0 +1,62 @@
+import StyleOutput
+
+/// Builds the box tree from the styled tree.
+///
+/// [CSS Display 4, section 2](https://drafts.csswg.org/css-display-4/#the-display-properties)
+/// says which boxes an element generates;
+/// [CSS 2, sections 9.2.1.1 and 9.2.2.1](https://drafts.csswg.org/css2/#anonymous-block-level)
+/// say where anonymous boxes are added.
+struct BoxTreeBuilder {
+  let tree: StyledTree
+
+  /// The root element's box, or nil when the tree is empty or its root has
+  /// `display: none`.
+  func build() -> Box? {
+    guard let root = tree.root else { return nil }
+    let style = tree.style(of: root)
+    guard style.display != .none else { return nil }
+    // The root element's box is always block-level. Style blockifies it
+    // (CSS Display 4, section 2.7); this holds the line for a tree that
+    // did not come from Style.
+    var box = Box(kind: .block, node: root, style: style)
+    box.isRoot = true
+    box.children = tree.children(of: root).flatMap(boxes)
+    return AnonymousBoxes.wrappingInlineRuns(in: box)
+  }
+
+  /// The boxes a styled node generates in its parent: none, one, or, for an
+  /// element with `display: contents` or an inline box split around a block,
+  /// several.
+  func boxes(for node: StyledNodeID) -> [Box] {
+    let style = tree.style(of: node)
+    if let text = tree.text(of: node) {
+      return [Box(kind: .text(text), node: node, style: style)]
+    }
+    let children = tree.children(of: node)
+    switch style.display {
+    case .none:
+      return []
+    case .contents:
+      return children.flatMap(boxes)
+    case .box, .layoutInternal:
+      var box = Box(kind: kind(for: style.display), node: node, style: style)
+      box.children = children.flatMap(boxes)
+      return box.kind == .inline
+        ? AnonymousBoxes.splittingAroundBlocks(box)
+        : [AnonymousBoxes.wrappingInlineRuns(in: box)]
+    }
+  }
+
+  /// The kind of box a `display` value makes.
+  ///
+  /// Only flow layout exists so far. A flex, grid, or table container is
+  /// laid out as a block container that starts a block formatting context,
+  /// and the parts of a table as blocks.
+  private func kind(for display: Display) -> Box.Kind {
+    switch display {
+    case .box(.inline, .flow, _): .inline
+    case .box(.inline, _, _): .atomicInline
+    case .box(.block, _, _), .contents, .layoutInternal, .none: .block
+    }
+  }
+}

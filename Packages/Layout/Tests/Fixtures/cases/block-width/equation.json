@@ -1,0 +1,49 @@
+{
+  "description": "The equation of section 10.3.3, one rule per box, each 10 tall in a viewport 800 wide. In order: auto width fills what margins, border, and padding leave; all values given, so margin-right gives way; both margins auto, so the box is centered; only margin-left auto; a box wider than its containing block, whose auto margins become 0; negative margins make an auto width wider than the containing block; a width from calc(100% - 100px).",
+  "source": "CSS 2, section 10.3.3",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "border-right-style": "solid",
+            "border-right-width": 3,
+            "display": "block",
+            "height": 10,
+            "margin-left": 10,
+            "margin-right": 20,
+            "padding-left": 5
+          }
+        },
+        {
+          "node": 3,
+          "style": { "display": "block", "height": 10, "margin-left": 50, "margin-right": 50, "width": 300 }
+        },
+        {
+          "node": 4,
+          "style": { "display": "block", "height": 10, "margin-left": "auto", "margin-right": "auto", "width": 300 }
+        },
+        {
+          "node": 5,
+          "style": { "display": "block", "height": 10, "margin-left": "auto", "margin-right": 100, "width": 300 }
+        },
+        {
+          "node": 6,
+          "style": { "display": "block", "height": 10, "margin-left": "auto", "margin-right": "auto", "width": 900 }
+        },
+        {
+          "node": 7,
+          "style": { "display": "block", "height": 10, "margin-left": -50, "margin-right": -50 }
+        },
+        {
+          "node": 8,
+          "style": { "display": "block", "height": 10, "width": { "pixels": -100, "percent": 100 } }
+        }
+      ]
+    }
+  }
+}

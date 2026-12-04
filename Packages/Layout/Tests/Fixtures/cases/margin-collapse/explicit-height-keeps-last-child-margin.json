@@ -1,0 +1,19 @@
+{
+  "description": "A last child's bottom margin only adjoins its parent's when the parent's height is auto. Here the parent is 50 tall, so the child's bottom margin of 40 stays inside and the next box starts its own top margin of 10 below the parent.",
+  "source": "CSS 2, section 8.3.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "height": 50 },
+          "children": [{ "node": 3, "style": { "display": "block", "height": 20, "margin-bottom": 40 } }]
+        },
+        { "node": 4, "style": { "display": "block", "height": 10, "margin-top": 10 } }
+      ]
+    }
+  }
+}

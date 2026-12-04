@@ -1,0 +1,30 @@
+{
+  "description": "Two blocks, with only white space between them, inside an inline that is inside another inline. Both inlines are broken around the pair of blocks as one break: nothing is put between the blocks. The side before the blocks is empty and still gets its pieces, as the specification asks (\"even if either side is empty\").",
+  "source": "CSS 2, section 9.2.1.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": {},
+          "children": [
+            {
+              "node": 3,
+              "style": {},
+              "children": [
+                { "node": 4, "style": { "display": "block" } },
+                { "node": 5, "text": "\n  " },
+                { "node": 6, "style": { "display": "block" } },
+                { "node": 7, "text": "inner tail" }
+              ]
+            },
+            { "node": 8, "text": "outer tail" }
+          ]
+        }
+      ]
+    }
+  }
+}

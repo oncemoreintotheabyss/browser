@@ -1,0 +1,21 @@
+{
+  "description": "With no positive margin adjoining, a top margin of -40 is deducted from zero: the second box starts 40 above the first one's bottom edge, which is above the first box.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/margin-padding-clear/margin-collapse-004.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block" },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 20 } },
+            { "node": 4, "style": { "display": "block", "height": 20, "margin-top": -40 } }
+          ]
+        }
+      ]
+    }
+  }
+}

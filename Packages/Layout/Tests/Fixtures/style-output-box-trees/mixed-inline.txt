@@ -1,0 +1,29 @@
+block node=0
+  block node=1
+    block node=2
+      text node=3 "Plain text, then "
+      inline node=4
+        text node=5 "emphasis"
+      text node=6 ", then "
+      inline node=7
+        text node=8 "strong with "
+        inline node=9
+          text node=10 "nested emphasis"
+      text node=11 ", a "
+      inline node=12
+        text node=13 "boxed span that is long enough to wrap"
+      text node=14 " and some "
+      inline node=15
+        text node=16 "code()"
+      text node=17 "."
+    block node=18
+      block anonymous
+        text node=19 "Text before a block, "
+        inline node=20
+          text node=21 "in a span"
+      block node=22
+        text node=23 "The block."
+      block anonymous
+        text node=24 "Text after it."
+    block node=25
+      text node=26 "preformatted   text\n  on two lines"

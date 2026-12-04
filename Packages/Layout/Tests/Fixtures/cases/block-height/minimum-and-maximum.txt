@@ -1,0 +1,8 @@
+viewport 800x600
+block node=0 (0,0) 800x260
+  block node=1 (0,0) 800x80
+  block node=2 (0,80) 800x50
+    block node=3 (0,80) 800x20
+  block node=4 (0,130) 800x30
+    block node=5 (0,130) 800x100
+  block node=6 (0,160) 800x100 border=[0 0 5 0] padding=[10 0 0 0]

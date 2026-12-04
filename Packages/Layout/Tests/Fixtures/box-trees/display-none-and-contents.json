@@ -1,0 +1,40 @@
+{
+  "description": "An element with display: none generates no boxes, and neither does anything inside it. An element with display: contents generates no box of its own, but its children generate theirs as if they were children of its parent: here the block inside it makes the text beside it need an anonymous block box. An inline-block is an atomic inline, and preserved white space is never dropped.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "none" },
+          "children": [
+            { "node": 3, "style": { "display": "block" }, "children": [{ "node": 4, "text": "never shown" }] }
+          ]
+        },
+        { "node": 5, "text": "before " },
+        {
+          "node": 6,
+          "style": { "display": "contents" },
+          "children": [
+            { "node": 7, "text": "promoted text" },
+            { "node": 8, "style": { "display": "block" } }
+          ]
+        },
+        {
+          "node": 9,
+          "style": { "display": "inline-block" },
+          "children": [{ "node": 10, "text": "in an inline-block" }]
+        },
+        { "node": 11, "style": { "display": "block" } },
+        {
+          "node": 12,
+          "style": { "white-space-collapse": "preserve" },
+          "children": [{ "node": 13, "text": "  " }]
+        }
+      ]
+    }
+  }
+}

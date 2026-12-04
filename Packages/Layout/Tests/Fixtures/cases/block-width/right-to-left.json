@@ -1,0 +1,24 @@
+{
+  "description": "When the containing block's direction is rtl, an over-constrained box gives way on margin-left instead of margin-right: a box 300 wide with margins of 50 ends 50 from the right edge.",
+  "source": "CSS 2, section 10.3.3",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "direction": "rtl", "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "direction": "rtl",
+            "display": "block",
+            "height": 10,
+            "margin-left": 50,
+            "margin-right": 50,
+            "width": 300
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+block node=0
+  block node=5
+    block node=7
+      text node=8 "The quick brown fox"
+    block node=10
+      text node=11 "The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs."
+    block node=13
+      text node=14 "Jumps over"
+    block node=16
+      text node=17 "How vexingly quick\n    daft zebras jump."
+    block node=19
+      text node=20 "The end."

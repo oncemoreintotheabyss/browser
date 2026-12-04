@@ -1,0 +1,36 @@
+{
+  "description": "min-width and max-width, each applied by solving the width equation again. In order: an auto width of 800 limited to 500, with auto margins that then center it; a width of 100 raised to a min-width of 300, which wins over a max-width of 200; a max-width of 50% of the containing block; a border-box box whose max-width of 200 includes its padding.",
+  "source": "CSS 2, section 10.4",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "height": 10, "margin-left": "auto", "margin-right": "auto", "max-width": 500 }
+        },
+        {
+          "node": 3,
+          "style": { "display": "block", "height": 10, "max-width": 200, "min-width": 300, "width": 100 }
+        },
+        {
+          "node": 4,
+          "style": { "display": "block", "height": 10, "max-width": { "percent": 50 } }
+        },
+        {
+          "node": 5,
+          "style": {
+            "box-sizing": "border-box",
+            "display": "block",
+            "height": 10,
+            "max-width": 200,
+            "padding-left": 25,
+            "padding-right": 25
+          }
+        }
+      ]
+    }
+  }
+}

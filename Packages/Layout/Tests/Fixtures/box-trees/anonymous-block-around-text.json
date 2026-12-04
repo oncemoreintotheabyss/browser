@@ -1,0 +1,26 @@
+{
+  "description": "The example of section 9.2.1.1: a DIV with text and then a P. The DIV has a block-level box inside it, so the text before it gets an anonymous block box. The white space after the P would collapse away and gets no box.",
+  "source": "CSS 2, section 9.2.1.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block" },
+          "children": [
+            { "node": 3, "text": "\n  Some text\n  " },
+            {
+              "node": 4,
+              "style": { "display": "block" },
+              "children": [{ "node": 5, "text": "More text\n" }]
+            },
+            { "node": 6, "text": "\n" }
+          ]
+        }
+      ]
+    }
+  }
+}

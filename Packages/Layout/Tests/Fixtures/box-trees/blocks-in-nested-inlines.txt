@@ -1,0 +1,11 @@
+block node=0
+  block anonymous
+    inline node=1 no-end-edge
+      inline node=2 no-end-edge
+  block node=3
+  block node=5
+  block anonymous
+    inline node=1 no-start-edge
+      inline node=2 no-start-edge
+        text node=6 "inner tail"
+      text node=7 "outer tail"

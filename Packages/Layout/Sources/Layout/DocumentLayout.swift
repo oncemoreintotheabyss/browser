@@ -1,0 +1,39 @@
+import DisplayList
+import StyleOutput
+
+/// Lays out a document for a viewport.
+///
+///     let layout = DocumentLayout(viewport: Size(width: 800, height: 600))
+///     let fragments = layout.fragmentTree(for: styledTree)
+public struct DocumentLayout: Sendable {
+  /// The size of the viewport, in CSS pixels.
+  public var viewport: Size
+
+  /// Creates a layout for a viewport of the given size.
+  public init(viewport: Size) {
+    self.viewport = viewport
+  }
+
+  /// Builds the box tree for a styled tree and lays it out.
+  ///
+  /// [CSS 2, section 10.1](https://drafts.csswg.org/css2/#containing-block-details):
+  /// "The containing block in which the root element lives is a rectangle
+  /// called the initial containing block. For continuous media, it has the
+  /// dimensions of the viewport and is anchored at the canvas origin".
+  public func fragmentTree(for tree: StyledTree) -> FragmentTree {
+    guard let root = BoxTreeBuilder(tree: tree).build() else {
+      return FragmentTree(viewport: viewport, root: nil)
+    }
+    let initialContainingBlock = ContainingBlock(
+      width: viewport.width,
+      height: viewport.height,
+      direction: root.style.direction
+    )
+    let laidOut = BlockLayout().layout(root, in: initialContainingBlock)
+    var fragment = laidOut.fragment
+    // The root element's margins do not collapse with anything
+    // (CSS 2, section 8.3.1), so its top margin is all there is above it.
+    fragment.borderBox.origin.y = fragment.margin.top
+    return FragmentTree(viewport: viewport, root: fragment)
+  }
+}

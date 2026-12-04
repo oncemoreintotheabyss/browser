@@ -1,0 +1,47 @@
+{
+  "description": "An empty box is the first child of a box with a top border, so its margins cannot collapse with its parent's top margin. Its top border edge is where it would be had it a bottom border: 32 below the parent's border. The three borders end up evenly spaced, 32 apart.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/margin-padding-clear/margin-collapse-030.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "border-top-style": "solid", "border-top-width": 16, "display": "block", "width": 80 },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "border-top-style": "solid",
+                "border-top-width": 16,
+                "display": "block",
+                "margin-bottom": 64,
+                "margin-top": 32,
+                "width": 80
+              },
+              "children": [
+                {
+                  "node": 4,
+                  "style": { "display": "block", "height": 0, "margin-bottom": 32, "margin-top": 32, "width": 80 }
+                },
+                {
+                  "node": 5,
+                  "style": {
+                    "border-top-style": "solid",
+                    "border-top-width": 16,
+                    "display": "block",
+                    "margin-bottom": 32,
+                    "margin-top": 32,
+                    "width": 80
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

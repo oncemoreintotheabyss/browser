@@ -1,0 +1,20 @@
+{
+  "description": "A box with height: 0 that has an in-flow child, read literally. The child is empty, so its margins (30 and 30) collapse with the box's top margin (10) to 30. A last child's bottom margin only adjoins a parent's bottom margin when the parent's height is auto, and the fourth pair of the definition asks for no in-flow children, so the box's own bottom margin (20) is not adjoining anything above it: the next box starts 30 + 20 below the first. Browsers treat this box as collapsed through and put the next box 30 below.",
+  "source": "CSS 2, section 8.3.1",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        { "node": 2, "style": { "display": "block", "height": 10 } },
+        {
+          "node": 3,
+          "style": { "display": "block", "height": 0, "margin-bottom": 20, "margin-top": 10 },
+          "children": [{ "node": 4, "style": { "display": "block", "margin-bottom": 30, "margin-top": 30 } }]
+        },
+        { "node": 5, "style": { "display": "block", "height": 10 } }
+      ]
+    }
+  }
+}

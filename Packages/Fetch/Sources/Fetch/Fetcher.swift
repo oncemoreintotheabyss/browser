@@ -22,6 +22,11 @@ public struct Fetcher: Sendable {
   /// `Set-Cookie` response headers. `nil` is a user agent configured to disable cookies.
   public var cookieStore: (any CookieStore)?
 
+  /// The HTTP cache. There is no client to determine a network partition key from, so every
+  /// request uses this one partition. `nil` is no cache: every request's cache mode becomes
+  /// "no-store".
+  public var httpCache: (any HTTPCachePartition)?
+
   /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
   public static let defaultUserAgent =
     "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Abyss/0.1"
@@ -29,11 +34,13 @@ public struct Fetcher: Sendable {
   public init(
     network: any HTTPNetwork = NetworkFrameworkHTTP(),
     userAgent: String = defaultUserAgent,
-    cookieStore: (any CookieStore)? = nil
+    cookieStore: (any CookieStore)? = nil,
+    httpCache: (any HTTPCachePartition)? = nil
   ) {
     self.network = network
     self.userAgent = userAgent
     self.cookieStore = cookieStore
+    self.httpCache = httpCache
   }
 
   /// "Fetch": steps 4 and 12 (populating the request from its client, and `Accept`), then main

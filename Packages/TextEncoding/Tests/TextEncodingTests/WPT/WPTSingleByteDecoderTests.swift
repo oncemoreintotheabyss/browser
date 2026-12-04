@@ -25,7 +25,7 @@ private struct FatalFixture: Decodable {
   @Test func singleByteDecoder() throws {
     let indexes = try WPTSingleByteIndexes().indexes
     let bytes = Array(UInt8(0)..<255)
-    var results: [ConformanceResult] = []
+    var results: [ConformanceCaseResult] = []
 
     for entry in try WPTEncodingsTable().singleByteEntries {
       let indexName = entry.name == "ISO-8859-8-I" ? "ISO-8859-8" : entry.name
@@ -37,7 +37,7 @@ private struct FatalFixture: Decodable {
       for label in entry.labels {
         let hookOutput = Encoding(label: label)?.decode(bytes)
         results.append(
-          ConformanceResult(
+          ConformanceCaseResult(
             name: "\(entry.name): \(label) (XMLHttpRequest)",
             failure: Self.failure(output: hookOutput, expected: expected)
           )
@@ -50,7 +50,7 @@ private struct FatalFixture: Decodable {
           failure = "wrong encoding"
         }
         results.append(
-          ConformanceResult(name: "\(entry.name): \(label) (TextDecoder)", failure: failure)
+          ConformanceCaseResult(name: "\(entry.name): \(label) (TextDecoder)", failure: failure)
         )
       }
     }
@@ -74,7 +74,7 @@ private struct FatalFixture: Decodable {
     let path = "WPTData/encoding/textdecoder-fatal-single-byte.any.js.json"
     let data = try Data(contentsOf: Fixtures.root.appending(path: path))
     let fixture = try JSONDecoder().decode(FatalFixture.self, from: data)
-    var results: [ConformanceResult] = []
+    var results: [ConformanceCaseResult] = []
 
     for entry in fixture.singleByteEncodings {
       let bad = Set(Hexadecimal.bytes(entry.bad))
@@ -83,14 +83,14 @@ private struct FatalFixture: Decodable {
         let output = try? decoder?.decode([byte])
         if bad.contains(byte) {
           results.append(
-            ConformanceResult(
+            ConformanceCaseResult(
               name: "Throw due to fatal flag: \(entry.encoding) doesn't have a pointer \(byte)",
               failure: output == nil ? nil : "did not throw"
             )
           )
         } else {
           results.append(
-            ConformanceResult(
+            ConformanceCaseResult(
               name: "Not throw: \(entry.encoding) has a pointer \(byte)",
               failure: output == nil ? "threw" : nil
             )

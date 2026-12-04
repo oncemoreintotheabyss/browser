@@ -7,7 +7,7 @@ import TextEncoding
   /// encoding/textdecoder-labels.any.js
   @Test func textDecoderLabels() throws {
     let whitespace = [" ", "\t", "\n", "\u{0C}", "\r"]
-    var results: [ConformanceResult] = []
+    var results: [ConformanceCaseResult] = []
     for entry in try WPTEncodingsTable().entries where entry.name != "replacement" {
       let expectedName = entry.name.lowercased()
       for label in entry.labels {
@@ -19,7 +19,7 @@ import TextEncoding
           TextDecoder(label: $0)?.encoding.name.lowercased() != expectedName
         }
         let failure = mismatches.isEmpty ? nil : "wrong encoding for \(mismatches.debugDescription)"
-        results.append(ConformanceResult(name: "\(label) => \(entry.name)", failure: failure))
+        results.append(ConformanceCaseResult(name: "\(label) => \(entry.name)", failure: failure))
       }
     }
     try ConformanceRatchet(upstream: "encoding/textdecoder-labels.any.js").check(results)
@@ -40,7 +40,7 @@ import TextEncoding
       }
     }
     let results = labels.map { label in
-      ConformanceResult(
+      ConformanceCaseResult(
         name: "Invalid label \(label.debugDescription) should be rejected by TextDecoder.",
         failure: TextDecoder(label: label) == nil ? nil : "was accepted"
       )
@@ -50,11 +50,11 @@ import TextEncoding
 
   /// encoding/api-replacement-encodings.any.js
   @Test func replacementLabelsAreRejectedByTextDecoder() throws {
-    var results: [ConformanceResult] = []
+    var results: [ConformanceCaseResult] = []
     for entry in try WPTEncodingsTable().entries where entry.name == "replacement" {
       for label in entry.labels {
         results.append(
-          ConformanceResult(
+          ConformanceCaseResult(
             name: "Label for \"replacement\" should be rejected by API: \(label)",
             failure: TextDecoder(label: label) == nil ? nil : "was accepted"
           )

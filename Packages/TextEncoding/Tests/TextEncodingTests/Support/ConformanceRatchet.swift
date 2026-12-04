@@ -2,7 +2,7 @@ import Foundation
 import Testing
 
 /// The outcome of one conformance case.
-struct ConformanceResult {
+struct ConformanceCaseResult {
   let name: String
   /// What went wrong, or `nil` when the case passed.
   let failure: String?
@@ -23,10 +23,19 @@ struct ConformanceRatchet {
   /// How many unexpected results to report one by one before summarizing.
   private static let reportLimit = 10
 
-  func check(_ results: [ConformanceResult]) throws {
+  func check(_ results: [ConformanceCaseResult]) throws {
     let expectedFailures = try expectedFailures()
     let failed = results.filter { $0.failure != nil }
     let failedNames = Set(failed.map(\.name))
+    try ConformanceResult(
+      name: "wpt encoding",
+      area: .urlAndEncoding,
+      suite: "wpt",
+      path: upstream,
+      passing: results.count - failed.count,
+      total: results.count,
+      expectedFailures: expectedFailures.count
+    ).write()
 
     let unexpectedFailures = failed.filter { !expectedFailures.contains($0.name) }
     for result in unexpectedFailures.prefix(Self.reportLimit) {

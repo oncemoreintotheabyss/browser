@@ -67,7 +67,7 @@ Not ported, because they test the JavaScript binding rather than decoding: attri
 
 Not used, because they need a document loader, a network stack, or an encoder, none of which this package has: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, `unsupported-labels.window.js`, and every `*-encode-*` and `*-encoder.*` test.
 
-Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`.
+Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`, and writes the counts to `.build/conformance/` under the name `wpt encoding` with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report. The per-case outcome the ratchet checks is `ConformanceCaseResult`.
 
 ## Status and next steps
 

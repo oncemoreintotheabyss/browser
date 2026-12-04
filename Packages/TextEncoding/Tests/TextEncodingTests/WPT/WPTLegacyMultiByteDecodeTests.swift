@@ -19,7 +19,7 @@ import Testing
         let codePoint = span.codePoint ?? ""
         let expected = Hexadecimal.normalized(mappings[codePoint] ?? codePoint)
         let actual = Hexadecimal.scalars(span.text)
-        return ConformanceResult(
+        return ConformanceCaseResult(
           name: "U+\(codePoint) \(span.bytes ?? "")",
           failure: actual == expected ? nil : "expected \(expected), got \(actual)"
         )
@@ -38,7 +38,7 @@ import Testing
       let results = zip(file.cases, spans).map { testCase, span in
         let expected = Hexadecimal.normalized(testCase.expected)
         let actual = Hexadecimal.scalars(span.text)
-        return ConformanceResult(
+        return ConformanceCaseResult(
           name: testCase.name,
           failure: actual == expected ? nil : "expected \(expected), got \(actual)"
         )

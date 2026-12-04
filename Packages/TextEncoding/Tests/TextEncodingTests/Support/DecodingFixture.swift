@@ -68,8 +68,8 @@ struct DecodingFixture: Decodable {
 
   /// Runs every case and returns its name with a description of what went
   /// wrong, or `nil` when the case passed.
-  func run() -> [ConformanceResult] {
-    cases.map { ConformanceResult(name: $0.name, failure: $0.failure()) }
+  func run() -> [ConformanceCaseResult] {
+    cases.map { ConformanceCaseResult(name: $0.name, failure: $0.failure()) }
   }
 }
 

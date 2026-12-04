@@ -37,7 +37,8 @@ private struct GBKFixture: Decodable {
           failure = "\(label): got \(output.map(Hexadecimal.scalars) ?? "nothing")"
         }
       }
-      results.append(ConformanceResult(name: "gb18030 decoder: range \(number)", failure: failure))
+      results.append(
+        ConformanceCaseResult(name: "gb18030 decoder: range \(number)", failure: failure))
     }
     try ConformanceRatchet(upstream: try #require(fixture.upstream)).check(results)
   }
@@ -75,7 +76,7 @@ private struct GBKFixture: Decodable {
     let codePoints = fixture.codePoints.joined(separator: " ").split(separator: " ")
     try #require(codePoints.count == fixture.gbkPointers.count)
 
-    var results: [ConformanceResult] = []
+    var results: [ConformanceCaseResult] = []
     for (pointer, codePoint) in zip(fixture.gbkPointers, codePoints) {
       let lead = UInt8(pointer / 190 + 0x81)
       let trail = pointer % 190
@@ -85,7 +86,7 @@ private struct GBKFixture: Decodable {
       let expected = Hexadecimal.normalized(String(codePoint))
       let actual = output.map(Hexadecimal.scalars)
       results.append(
-        ConformanceResult(
+        ConformanceCaseResult(
           name: "gbk pointer: \(pointer)",
           failure: actual == expected ? nil : "expected \(expected), got \(actual ?? "nothing")"
         )

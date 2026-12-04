@@ -142,6 +142,12 @@ enum UserAgentStylesheet {
     }
     dd { margin-inline-start: 40px; }
     dir, menu, ol, ul { padding-inline-start: 40px; }
+    ol { list-style-type: decimal; }
+    dir, menu, ul { list-style-type: disc; }
+    :is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: circle; }
+    :is(dir, menu, ol, ul) :is(dir, menu, ol, ul) :is(dir, menu, ul) {
+      list-style-type: square;
+    }
 
     /* 15.3.8 Tables */
     table { display: table; }
@@ -204,7 +210,11 @@ enum UserAgentStylesheet {
 
     /* 15.5.5 The details and summary elements */
     details, summary { display: block; }
-    details > summary:first-of-type { display: list-item; }
+    details > summary:first-of-type {
+      display: list-item;
+      list-style: disclosure-closed inside;
+    }
+    details[open] > summary:first-of-type { list-style-type: disclosure-open; }
 
     /* 15.5.13 to 15.5.17: marquee, and the widgets the prose says "render
        as an 'inline-block' box". */

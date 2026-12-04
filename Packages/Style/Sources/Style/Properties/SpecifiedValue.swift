@@ -18,6 +18,7 @@ public enum SpecifiedValue: Sendable, Hashable {
   case integer(Int)
   case keyword(String)
   case length(SpecifiedLength)
+  case listStyleType(ListStyleType)
   case number(Double)
   /// The value of a custom property: its component values as written,
   /// without white space at either end (CSS Variables 1, section 2).

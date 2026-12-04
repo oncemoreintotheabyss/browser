@@ -34,7 +34,7 @@ The command-line tool of milestone E-3: an HTML file in, every element with its 
 
 ### What Layout and Paint get
 
-Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::before` and `::after` are element nodes with their text as a child text node; markers are not generated yet (`StyleOutput` has no `list-style` properties).
+Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::before` and `::after` are element nodes with their text as a child text node; markers are not generated yet, though `list-style-type` and `list-style-position` are computed.
 
 ## Conformance
 
@@ -71,6 +71,10 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `list-style` without images, and a `SpecifiedValue` case for its type
+
+`list-style-type` and `list-style-position` are `StyleOutput` properties now (added for markers, as that package's Decisions and contract say). `list-style-image` is not: `StyleOutput` has no images, so the shorthand matches `none` for it and makes a declaration with any other image invalid, as a browser without image markers would. A `<string>` type needs a specified value of its own, so `SpecifiedValue` has a `listStyleType` case. Adding a case to a public enum would break a switch over it in another package; none switches over `SpecifiedValue` (checked on main: `RenderPage` and `SwiftEngine` call only `StyleResolver.styleDocument`). Counter style names are matched in ASCII lowercase when predefined and kept as written otherwise (CSS Counter Styles 3, section 3).
 
 ### Font metrics come from `Typesetting`, so `Style` depends on it
 

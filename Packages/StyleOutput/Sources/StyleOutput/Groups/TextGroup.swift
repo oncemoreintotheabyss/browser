@@ -5,6 +5,8 @@ struct TextGroup: Hashable, Sendable {
   var color = AbsoluteColor.black
   var direction = Direction.leftToRight
   var lineHeight = LineHeight.normal
+  var listStylePosition = ListStylePosition.outside
+  var listStyleType = ListStyleType.disc
   var overflowWrap = OverflowWrap.normal
   var textAlign = TextAlign.start
   var textWrapMode = TextWrapMode.wrap
@@ -19,6 +21,8 @@ struct TextGroup: Hashable, Sendable {
     color = try container.value(of: .color, default: color)
     direction = try container.value(of: .direction, default: direction)
     lineHeight = try container.value(of: .lineHeight, default: lineHeight)
+    listStylePosition = try container.value(of: .listStylePosition, default: listStylePosition)
+    listStyleType = try container.value(of: .listStyleType, default: listStyleType)
     overflowWrap = try container.value(of: .overflowWrap, default: overflowWrap)
     textAlign = try container.value(of: .textAlign, default: textAlign)
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
@@ -33,6 +37,12 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(color, as: .color, unless: initial.color)
     try container.encode(direction, as: .direction, unless: initial.direction)
     try container.encode(lineHeight, as: .lineHeight, unless: initial.lineHeight)
+    try container.encode(
+      listStylePosition,
+      as: .listStylePosition,
+      unless: initial.listStylePosition
+    )
+    try container.encode(listStyleType, as: .listStyleType, unless: initial.listStyleType)
     try container.encode(overflowWrap, as: .overflowWrap, unless: initial.overflowWrap)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
@@ -66,6 +76,18 @@ extension ComputedStyle {
   public var lineHeight: LineHeight {
     get { text.value.lineHeight }
     set { text.value.lineHeight = newValue }
+  }
+
+  /// `list-style-position`. Initial value: `outside`.
+  public var listStylePosition: ListStylePosition {
+    get { text.value.listStylePosition }
+    set { text.value.listStylePosition = newValue }
+  }
+
+  /// `list-style-type`. Initial value: `disc`.
+  public var listStyleType: ListStyleType {
+    get { text.value.listStyleType }
+    set { text.value.listStyleType = newValue }
   }
 
   /// `overflow-wrap`. Initial value: `normal`.

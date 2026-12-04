@@ -1,0 +1,1 @@
+- Added the `CharacterData` offset methods, counting UTF-16 code units: `dataLength(of:)`, `substringData`, `appendData`, `insertData`, `deleteData`, and `replaceData`; `splitText(_:at:)` and `wholeText(of:)`; and `DOMError.indexSize`. Each change is recorded in the change log.

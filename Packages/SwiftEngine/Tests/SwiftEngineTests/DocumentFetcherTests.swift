@@ -1,5 +1,6 @@
 import DocumentLoader
 import EngineInterface
+import Fetch
 import Foundation
 import Testing
 import WebURL
@@ -58,6 +59,24 @@ import WebURL
   ])
   func urlErrorsAreSorted(code: URLError.Code, reason: NavigationFailure.Reason) {
     #expect(LoadFailure(transportError: URLError(code)).reason == reason)
+  }
+
+  @Test(arguments: [
+    (NetworkError.Kind.blocked, NavigationFailure.Reason.other),
+    (.badServerResponse, .other),
+    (.cannotConnect, .cannotConnectToHost),
+    (.cannotFindHost, .cannotFindHost),
+    (.cancelled, .cancelled),
+    (.connectionLost, .cannotConnectToHost),
+    (.fileNotFound, .other),
+    (.notConnectedToInternet, .noNetwork),
+    (.secureConnectionFailed, .tlsFailure),
+    (.timedOut, .timedOut),
+    (.other, .other),
+  ])
+  func networkErrorsAreSorted(kind: NetworkError.Kind, reason: NavigationFailure.Reason) {
+    let failure = LoadFailure(transportError: NetworkError(kind, "What went wrong"))
+    #expect(failure == LoadFailure(reason: reason, description: "What went wrong"))
   }
 
   @Test func otherSchemesAreNotLoaded() async throws {

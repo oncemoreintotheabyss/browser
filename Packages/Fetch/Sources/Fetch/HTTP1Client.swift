@@ -25,7 +25,7 @@ struct HTTP1Client: Sendable {
       do {
         return try await exchange(request, on: reused, endpoint)
       } catch {
-        guard error.isBeforeResponse, error.error.kind == .connectionLost else { throw error.error }
+        guard error.isRetryable else { throw error.error }
       }
     }
     let transport = try await connector.connect(to: endpoint)
@@ -40,6 +40,14 @@ struct HTTP1Client: Sendable {
   struct ExchangeFailure: Error {
     var error: NetworkError
     var isBeforeResponse: Bool
+
+    /// Whether a request that failed this way on a reused connection may go out again: no
+    /// byte of a response came, and the failure was the connection's, not the fetch being
+    /// cancelled or the server taking too long. A connection the server closed while it sat
+    /// idle can fail a write with an error that reads as anything from "reset" to "cancelled".
+    var isRetryable: Bool {
+      isBeforeResponse && !Task.isCancelled && error.kind != .timedOut
+    }
   }
 
   /// Writes the request and reads the response's head; the body follows as it is read.

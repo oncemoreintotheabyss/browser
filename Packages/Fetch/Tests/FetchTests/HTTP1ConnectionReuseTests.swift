@@ -64,6 +64,28 @@ import WebURL
     #expect(connector.transports[0].sent.count == 2)
   }
 
+  @Test(arguments: [NetworkError.Kind.cancelled, .connectionLost, .other])
+  func aReusedConnectionThatFailsTheWriteIsRetried(kind: NetworkError.Kind) async throws {
+    let connector = ScriptedConnector([
+      [try Self.respond("content-length"), .failSend(kind)], [try Self.respond("chunked")],
+    ])
+    let client = HTTP1Client(connector: connector)
+    _ = try await Self.body(client)
+    #expect(try await Self.body(client) == "hello, world!!!")
+    #expect(connector.transports.count == 2)
+  }
+
+  @Test func aTimeoutOnAReusedConnectionIsNotRetried() async throws {
+    let connector = ScriptedConnector([
+      [try Self.respond("content-length"), .failSend(.timedOut)], [try Self.respond("chunked")],
+    ])
+    let client = HTTP1Client(connector: connector)
+    _ = try await Self.body(client)
+    let error = await #expect(throws: NetworkError.self) { try await Self.body(client) }
+    #expect(error?.kind == .timedOut)
+    #expect(connector.transports.count == 1)
+  }
+
   @Test func theRetryIsOnlyOnce() async throws {
     let connector = ScriptedConnector([[try Self.respond("content-length"), .close], [.close]])
     let client = HTTP1Client(connector: connector)

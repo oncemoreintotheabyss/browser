@@ -15,12 +15,17 @@ struct PageContentView: View {
   /// Where the scroll view is scrolled; moved when the page asks.
   @State private var position = ScrollPosition(edge: .top)
 
+  /// Whether the page has the keyboard focus, which a click gives it: the
+  /// scrolling keys work only then, so they never reach the address bar.
+  @FocusState private var isFocused: Bool
+
   var body: some View {
     ScrollView(.vertical) {
       if let rendered = page.rendered {
         PageCanvas(rendered: rendered, shownCount: page.renderer.shownCount)
           .equatable()
           .onTapGesture { location in
+            isFocused = true
             page.activateLink(at: Point(x: location.x, y: location.y))
           }
           .onContinuousHover { phase in
@@ -33,6 +38,16 @@ struct PageContentView: View {
       }
     }
     .id(page.renderer.documentCount)
+    .focusable()
+    .focusEffectDisabled()
+    .focused($isFocused)
+    .onKeyPress(keys: KeyboardScroll.keys) { press in
+      guard let scroll = KeyboardScroll(key: press.key, modifiers: press.modifiers) else {
+        return .ignored
+      }
+      page.scroll(scroll)
+      return .handled
+    }
     .scrollPosition($position)
     .onScrollGeometryChange(for: Double.self) { geometry in
       geometry.contentOffset.y + geometry.contentInsets.top

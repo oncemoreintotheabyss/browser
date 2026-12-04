@@ -11,11 +11,21 @@ extension SwiftPage {
   /// shown page scrolls.
   func scroll(to position: Double) {
     let contentHeight = rendered?.contentSize.height ?? 0
-    let viewportHeight = renderer.shownViewport?.size.height ?? viewport.size.height
-    let limited = min(max(0, position), max(0, contentHeight - viewportHeight))
+    let limited = min(max(0, position), max(0, contentHeight - shownViewportHeight))
     scrollPosition = limited
     scrollRequestCount += 1
     scrollRequest = ScrollRequest(position: limited, number: scrollRequestCount)
+  }
+
+  /// Scrolls as a key asks, from where the view is scrolled.
+  func scroll(_ keyboardScroll: KeyboardScroll) {
+    let target = keyboardScroll.position(from: scrollPosition, viewportHeight: shownViewportHeight)
+    scroll(to: target)
+  }
+
+  /// The height of the viewport the shown rendering was made for.
+  private var shownViewportHeight: Double {
+    renderer.shownViewport?.size.height ?? viewport.size.height
   }
 
   /// Scrolls a document that has just been shown: to the position saved in

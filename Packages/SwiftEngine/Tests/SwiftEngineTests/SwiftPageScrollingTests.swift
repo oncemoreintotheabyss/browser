@@ -131,6 +131,21 @@ import Typesetting
     #expect(page.history.entries.count == 2)
   }
 
+  @Test func keysScrollWithinThePage() async throws {
+    try await load("anchors.html")
+    page.scroll(.pageDown)
+    #expect(requested == 525)
+    page.scroll(.lineUp)
+    #expect(requested == 485)
+    page.scroll(.bottom)
+    #expect(requested == 3580)
+    page.scroll(.lineDown)
+    #expect(requested == 3580)
+    page.scroll(.top)
+    page.scroll(.pageUp)
+    #expect(requested == 0)
+  }
+
   @Test func goingBackToAnotherDocumentsFragmentEntryFetchesOnceThenOnlyScrolls() async throws {
     try await load("anchors.html")
     page.activateLink(at: Point(x: 5, y: 10))

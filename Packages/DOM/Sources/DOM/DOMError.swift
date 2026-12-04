@@ -4,6 +4,8 @@
 public enum DOMError: Error, Hashable, Sendable {
   /// The operation would yield an incorrect node tree.
   case hierarchyRequest
+  /// The attribute belongs to another element.
+  case inUseAttribute
   /// A string contains characters that are not allowed there.
   case invalidCharacter
   /// A name and a namespace do not go together.
@@ -17,6 +19,7 @@ public enum DOMError: Error, Hashable, Sendable {
   public var exceptionName: String {
     switch self {
     case .hierarchyRequest: "HierarchyRequestError"
+    case .inUseAttribute: "InUseAttributeError"
     case .invalidCharacter: "InvalidCharacterError"
     case .namespace: "NamespaceError"
     case .notFound: "NotFoundError"

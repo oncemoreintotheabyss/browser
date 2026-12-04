@@ -1,0 +1,1 @@
+- Added `Attr` nodes: `AttributeNodeID`, `createAttribute`, `attributeNode(_:of:)` and its namespace and index forms, `setAttributeNode`, `removeAttributeNode`, `attributeCount(of:)`, `ownerElement(of:)`, `setValue(_:of:)`, and `DOMError.inUseAttribute`.

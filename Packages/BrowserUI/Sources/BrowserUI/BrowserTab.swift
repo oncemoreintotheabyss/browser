@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One tab: the engine's content view under a toolbar of navigation controls.
+/// One tab: the engine's content view under a bar of navigation controls.
 struct BrowserTab: View {
   let viewModel: BrowserTabViewModel
 
@@ -9,18 +9,11 @@ struct BrowserTab: View {
       .overlay(alignment: .top) {
         LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
       }
-      .navigationTitle(viewModel.title)
-      .toolbar {
-        ToolbarItemGroup(placement: .navigation) {
-          HistoryButtons(viewModel: viewModel)
-        }
-        ToolbarItem(placement: .principal) {
-          AddressBar(viewModel: viewModel)
-        }
-        ToolbarItem(placement: .primaryAction) {
-          ReloadButton(viewModel: viewModel)
-        }
+      .safeAreaBar(edge: .top) {
+        NavigationBar(viewModel: viewModel)
       }
+      .navigationTitle(viewModel.title)
+      .focusedSceneValue(viewModel)
   }
 
   /// The page, or the reason there is no page to show.

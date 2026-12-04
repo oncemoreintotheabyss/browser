@@ -18,5 +18,8 @@ struct BrowserApp: App {
     WindowGroup {
       BrowserWindow(engine: engine, homeURL: homeURL)
     }
+    .commands {
+      BrowserCommands()
+    }
   }
 }

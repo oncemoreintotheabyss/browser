@@ -10,12 +10,12 @@ struct BrowserTabViewModelTests {
   let viewModel: BrowserTabViewModel
 
   init() {
-    viewModel = BrowserTabViewModel(engineName: "Fake", page: page)
+    viewModel = BrowserTabViewModel(engineName: "Fake", page: page, searchProvider: .example)
   }
 
   @Test
   func `a tab made from an engine gets that engine's name and a new page`() {
-    let viewModel = BrowserTabViewModel(engine: FakeEngine())
+    let viewModel = BrowserTabViewModel(engine: FakeEngine(), searchProvider: .example)
 
     #expect(viewModel.engineName == "Fake")
     #expect(viewModel.addressText.isEmpty)
@@ -31,12 +31,21 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
-  func `submitting text that is not an address loads nothing and keeps the text`() {
+  func `submitting text that is not an address searches for it with the tab's provider`() {
     viewModel.addressText = "two words"
     viewModel.submitAddress()
 
+    #expect(page.currentURL?.absoluteString == "https://search.example/?q=two%20words")
+    #expect(viewModel.addressText == "https://search.example/?q=two%20words")
+  }
+
+  @Test
+  func `submitting no text loads nothing`() {
+    viewModel.addressText = "  "
+    viewModel.submitAddress()
+
     #expect(page.currentURL == nil)
-    #expect(viewModel.addressText == "two words")
+    #expect(viewModel.addressText == "  ")
   }
 
   @Test
@@ -177,6 +186,50 @@ struct BrowserTabViewModelTests {
 
     #expect(page.currentURL == url)
     #expect(page.reloadCount == 0)
+  }
+
+  @Test
+  func `reload and stop are also separate actions, for the menu bar`() throws {
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+
+    viewModel.stopLoading()
+    #expect(!viewModel.isLoading)
+
+    viewModel.addressText = "exam"
+    viewModel.reload()
+    #expect(viewModel.isLoading)
+    #expect(page.reloadCount == 1)
+    #expect(viewModel.addressText == "https://example.com/")
+  }
+
+  @Test
+  func `reloading from the menu bar retries a failed navigation`() throws {
+    let url = try #require(URL(string: "https://example.invalid/page"))
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    page.failLoading(with: NavigationFailure(reason: .timedOut, url: url, description: ""))
+
+    viewModel.reload()
+
+    #expect(page.currentURL == url)
+    #expect(page.reloadCount == 0)
+  }
+
+  @Test
+  func `there is nothing to reload before anything has loaded`() throws {
+    #expect(!viewModel.canReload)
+
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    #expect(viewModel.canReload)
+  }
+
+  @Test
+  func `each request to open a location is a new request to focus the address bar`() {
+    #expect(viewModel.addressBarFocusRequestCount == 0)
+
+    viewModel.focusAddressBar()
+    viewModel.focusAddressBar()
+
+    #expect(viewModel.addressBarFocusRequestCount == 2)
   }
 
   @Test

@@ -1,0 +1,20 @@
+import SwiftUI
+
+/// The row of controls above the page: back and forward, the address bar,
+/// and reload or stop.
+struct NavigationBar: View {
+  let viewModel: BrowserTabViewModel
+
+  var body: some View {
+    HStack(spacing: 12) {
+      HistoryButtons(viewModel: viewModel)
+      AddressBar(viewModel: viewModel)
+      ReloadButton(viewModel: viewModel)
+    }
+    .labelStyle(.iconOnly)
+    .buttonStyle(.borderless)
+    .padding(.horizontal, 12)
+    .padding(.vertical, 8)
+    .frame(maxWidth: .infinity)
+  }
+}

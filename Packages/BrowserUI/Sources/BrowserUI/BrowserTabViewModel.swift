@@ -17,13 +17,22 @@ final class BrowserTabViewModel {
   /// `nil` when the address bar is showing the page's own URL.
   private var typedAddress: String?
 
-  convenience init(engine: any Engine) {
-    self.init(engineName: engine.name, page: engine.makePage())
+  /// How many times the address bar has been asked to take the focus. The
+  /// address bar focuses itself each time this changes; a count, not a flag,
+  /// so that asking twice in a row is two changes.
+  private(set) var addressBarFocusRequestCount = 0
+
+  /// Where address bar text that is not an address is sent.
+  private let searchProvider: SearchProvider
+
+  convenience init(engine: any Engine, searchProvider: SearchProvider) {
+    self.init(engineName: engine.name, page: engine.makePage(), searchProvider: searchProvider)
   }
 
-  init(engineName: String, page: any Page) {
+  init(engineName: String, page: any Page, searchProvider: SearchProvider) {
     self.engineName = engineName
     self.page = page
+    self.searchProvider = searchProvider
   }
 
   /// The text in the address bar: what is being typed, or else the URL of
@@ -82,10 +91,12 @@ final class BrowserTabViewModel {
     page.load(url)
   }
 
-  /// Loads what is in the address bar. Text that is not an address is left
-  /// in place for the person to fix.
+  /// Loads what is in the address bar: the address, or a web search for text
+  /// that is not one. Does nothing when there is no text.
   func submitAddress() {
-    guard let url = TypedAddress(text: addressText).url else { return }
+    let typed = TypedAddress(text: addressText)
+    let searchURL = typed.searchTerms.flatMap(searchProvider.searchURL(for:))
+    guard let url = typed.url ?? searchURL else { return }
 
     load(url)
   }
@@ -108,9 +119,30 @@ final class BrowserTabViewModel {
   /// Stops the load in progress, or reloads when there is none. Reloading a
   /// tab that is showing a failure retries the navigation that failed.
   func reloadOrStop() {
-    guard !page.isLoading else { return page.stopLoading() }
+    guard !page.isLoading else { return stopLoading() }
 
+    reload()
+  }
+
+  /// Whether there is anything to load again.
+  var canReload: Bool {
+    shownURL != nil
+  }
+
+  /// Loads what the tab is showing again. When that is a failure, this
+  /// retries the navigation that failed.
+  func reload() {
     retryFailedNavigation()
+  }
+
+  func stopLoading() {
+    page.stopLoading()
+  }
+
+  /// Asks the address bar to take the keyboard focus and select its text,
+  /// ready for a new address to be typed over it.
+  func focusAddressBar() {
+    addressBarFocusRequestCount += 1
   }
 
   /// Loads the address that failed again. The engine's page still holds the

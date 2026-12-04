@@ -1,0 +1,265 @@
+{
+  "commands" : [
+    {
+      "fillRectangle" : {
+        "color" : {
+          "alpha" : 1,
+          "blue" : 1,
+          "colorSpace" : "srgb",
+          "green" : 1,
+          "red" : 1
+        },
+        "rectangle" : {
+          "origin" : {
+            "x" : 0,
+            "y" : 0
+          },
+          "size" : {
+            "height" : 600,
+            "width" : 800
+          }
+        }
+      }
+    },
+    {
+      "fillRectangle" : {
+        "color" : {
+          "alpha" : 1,
+          "blue" : 0.9,
+          "colorSpace" : "srgb",
+          "green" : 0.9,
+          "red" : 0.9
+        },
+        "rectangle" : {
+          "origin" : {
+            "x" : 28,
+            "y" : 20
+          },
+          "size" : {
+            "height" : 182,
+            "width" : 330
+          }
+        }
+      }
+    },
+    {
+      "drawBorder" : {
+        "border" : {
+          "bottom" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 0
+            },
+            "style" : "solid",
+            "width" : 5
+          },
+          "left" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 0
+            },
+            "style" : "solid",
+            "width" : 5
+          },
+          "outline" : {
+            "bottomLeft" : {
+              "height" : 0,
+              "width" : 0
+            },
+            "bottomRight" : {
+              "height" : 0,
+              "width" : 0
+            },
+            "rectangle" : {
+              "origin" : {
+                "x" : 28,
+                "y" : 20
+              },
+              "size" : {
+                "height" : 182,
+                "width" : 330
+              }
+            },
+            "topLeft" : {
+              "height" : 0,
+              "width" : 0
+            },
+            "topRight" : {
+              "height" : 0,
+              "width" : 0
+            }
+          },
+          "right" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 0
+            },
+            "style" : "solid",
+            "width" : 5
+          },
+          "top" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 0
+            },
+            "style" : "solid",
+            "width" : 5
+          }
+        }
+      }
+    },
+    {
+      "drawBorder" : {
+        "border" : {
+          "bottom" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 1
+            },
+            "style" : "solid",
+            "width" : 1
+          },
+          "left" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 1
+            },
+            "style" : "solid",
+            "width" : 1
+          },
+          "outline" : {
+            "bottomLeft" : {
+              "height" : 0,
+              "width" : 0
+            },
+            "bottomRight" : {
+              "height" : 0,
+              "width" : 0
+            },
+            "rectangle" : {
+              "origin" : {
+                "x" : 118,
+                "y" : 45
+              },
+              "size" : {
+                "height" : 72,
+                "width" : 150
+              }
+            },
+            "topLeft" : {
+              "height" : 0,
+              "width" : 0
+            },
+            "topRight" : {
+              "height" : 0,
+              "width" : 0
+            }
+          },
+          "right" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 1
+            },
+            "style" : "solid",
+            "width" : 1
+          },
+          "top" : {
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "colorSpace" : "srgb",
+              "green" : 0,
+              "red" : 1
+            },
+            "style" : "solid",
+            "width" : 1
+          }
+        }
+      }
+    },
+    {
+      "fillRectangle" : {
+        "color" : {
+          "alpha" : 1,
+          "blue" : 1,
+          "colorSpace" : "srgb",
+          "green" : 0,
+          "red" : 0
+        },
+        "rectangle" : {
+          "origin" : {
+            "x" : 134,
+            "y" : 61
+          },
+          "size" : {
+            "height" : 40,
+            "width" : 118
+          }
+        }
+      }
+    },
+    {
+      "fillRectangle" : {
+        "color" : {
+          "alpha" : 1,
+          "blue" : 0,
+          "colorSpace" : "srgb",
+          "green" : 0.5,
+          "red" : 0
+        },
+        "rectangle" : {
+          "origin" : {
+            "x" : 43,
+            "y" : 142
+          },
+          "size" : {
+            "height" : 30,
+            "width" : 200
+          }
+        }
+      }
+    },
+    {
+      "fillRectangle" : {
+        "color" : {
+          "alpha" : 1,
+          "blue" : 0,
+          "colorSpace" : "srgb",
+          "green" : 0.6,
+          "red" : 1
+        },
+        "rectangle" : {
+          "origin" : {
+            "x" : 8,
+            "y" : 252
+          },
+          "size" : {
+            "height" : 20,
+            "width" : 784
+          }
+        }
+      }
+    }
+  ]
+}

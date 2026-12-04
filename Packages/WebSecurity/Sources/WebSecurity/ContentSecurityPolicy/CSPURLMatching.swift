@@ -1,6 +1,6 @@
 import WebURL
 
-/// Matching a URL against a source list (section 6.7.2.5 to 6.7.2.11).
+/// Matching a URL against a source list (sections 6.7.2.7 to 6.7.2.12).
 ///
 /// https://w3c.github.io/webappsec-csp/#matching-urls
 enum CSPURLMatching {

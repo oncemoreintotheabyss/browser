@@ -148,7 +148,7 @@ extension DOMTree {
   }
 
   /// https://dom.spec.whatwg.org/#concept-element-attributes-get-by-name
-  private func attributeIndex(qualifiedName: String, of element: NodeID) -> Int? {
+  func attributeIndex(qualifiedName: String, of element: NodeID) -> Int? {
     guard let payload = elementPayload(of: element) else { return nil }
     let name =
       isHTMLElementInHTMLDocument(element) ? qualifiedName.asciiLowercased() : qualifiedName
@@ -158,7 +158,7 @@ extension DOMTree {
   }
 
   /// https://dom.spec.whatwg.org/#concept-element-attributes-get-by-namespace
-  private func attributeIndex(
+  func attributeIndex(
     localName: String,
     namespace: String?,
     of element: NodeID

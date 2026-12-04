@@ -109,6 +109,7 @@ extension DOMTree {
         $0.localName == "id" && $0.namespace == nil
       }
       indexIDChange(of: node(atRow: row), localName: "id", namespace: nil, from: id?.value, to: nil)
+      detachAttributeNodes(of: node(atRow: row))
       removeAttributeSlots(ofElementAt: payload)
       elements[payload] = ElementRecord(namespace: nil, prefix: nil, localName: "")
       templateContentsByTemplate[row] = nil

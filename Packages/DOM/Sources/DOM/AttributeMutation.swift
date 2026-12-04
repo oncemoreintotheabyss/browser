@@ -59,6 +59,34 @@ extension DOMTree {
       to: nil
     )
     attributeRemoved(attribute, from: element)
+    detachAttributeNode(for: attribute, removedFrom: element)
     return attribute
+  }
+
+  /// Puts `attribute`, which has the same namespace and local name, in place of
+  /// the attribute at `index` of the element record at `payload`.
+  ///
+  /// https://dom.spec.whatwg.org/#concept-element-attributes-replace
+  mutating func replaceAttribute(
+    at index: Int,
+    of element: NodeID,
+    payload: Int,
+    with attribute: Attribute
+  ) {
+    let old = attributeSlot(index, ofElementAt: payload)
+    attributeSlots[Int(elements[payload].attributeStart) + index] = attribute
+    indexIDChange(
+      of: element,
+      localName: attribute.localName,
+      namespace: attribute.namespace,
+      from: old.value,
+      to: attribute.value
+    )
+    attributeSet(
+      element,
+      localName: attribute.localName,
+      namespace: attribute.namespace,
+      oldValue: old.value
+    )
   }
 }

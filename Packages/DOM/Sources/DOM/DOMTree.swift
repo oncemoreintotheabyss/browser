@@ -24,6 +24,11 @@ public struct DOMTree: Sendable {
   var attributeSlots: ContiguousArray<Attribute> = []
   /// How many of `attributeSlots` belong to no element.
   var unusedAttributeSlotCount = 0
+  /// Every `Attr` node anyone has asked for. See `AttributeNode.swift`.
+  var attributeNodes: ContiguousArray<AttributeNodeRecord> = []
+  /// The attached `Attr` nodes of each element that has any. See
+  /// `AttributeNodeOwnership.swift`.
+  var attributeNodesByElement: [NodeID: [AttributeNodeID]] = [:]
   var characterData: ContiguousArray<String> = []
   /// Keyed by the processing instruction's row. Processing instructions are
   /// rare, so their targets do not earn a column of their own.

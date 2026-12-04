@@ -17,18 +17,19 @@ let package = Package(
   dependencies: [
     .package(path: "../DisplayList"),
     .package(path: "../StyleOutput"),
+    .package(path: "../Typesetting"),
   ],
   targets: [
     .target(
       name: "Layout",
-      dependencies: ["DisplayList", "StyleOutput"],
+      dependencies: ["DisplayList", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "LayoutTests",
-      dependencies: ["DisplayList", "Layout", "StyleOutput"],
+      dependencies: ["DisplayList", "Layout", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

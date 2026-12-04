@@ -1,0 +1,12 @@
+{
+  "description": "Under white-space: normal a tab and a line feed after the text collapse into one space, which is removed at the end of the line: the text is 2em wide in a block 3em wide. Only the block under test is ported; Ahem at 16 pixels, the default font size.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/text/white-space-processing-002.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "height": 16, "margin-bottom": 3, "width": 48 },
+      "children": [{ "node": 2, "text": "XX\t\n" }]
+    }
+  }
+}

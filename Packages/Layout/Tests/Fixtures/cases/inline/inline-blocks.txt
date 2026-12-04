@@ -1,0 +1,15 @@
+viewport 800x600
+block node=0 (0,0) 800x52
+  block node=1 (0,0) 300x16 margin=[0 500 0 0]
+    line (0,0) 300x16 baseline=11
+      text node=2 (0,3) 30x10 baseline=8 "aa "
+      atomicInline node=3 (33,0) 56x16 margin=[0 3 0 3] border=[1 1 1 1] padding=[2 2 2 2]
+        line (36,3) 50x10 baseline=8
+          text node=4 (36,3) 50x10 baseline=8 "bb cc"
+      text node=5 (92,3) 30x10 baseline=8 " dd"
+  block node=6 (0,16) 800x36
+    line (0,16) 800x36 baseline=34
+      text node=7 (0,42) 10x10 baseline=8 "x"
+      atomicInline node=8 (10,16) 20x30 margin=[0 0 4 0]
+        line (10,16) 20x10 baseline=8
+          text node=9 (10,16) 10x10 baseline=8 "y"

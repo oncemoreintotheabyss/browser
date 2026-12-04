@@ -3,18 +3,22 @@ import Foundation
 import Layout
 import StyleOutput
 import Testing
+import Typesetting
 
 /// The fixtures Paint builds against: for each styled tree in the StyleOutput
 /// package's fixtures that Layout can lay out in full, the fragment tree it
 /// lays out to in a viewport 800 wide and 600 tall, as JSON
 /// (`Tests/Fixtures/fragment-trees/<name>.json`) and as text beside it.
 @Suite struct FragmentTreeFixtureTests {
-  static let names = ["nested-blocks"]
+  static let names = [
+    "generated-content", "headings-and-paragraphs", "mixed-inline", "nested-blocks",
+  ]
 
   private static let viewport = Size(width: 800, height: 600)
 
   private func layout(_ name: String) throws -> FragmentTree {
-    DocumentLayout(viewport: Self.viewport).fragmentTree(for: try Fixtures.styledTree(named: name))
+    DocumentLayout(viewport: Self.viewport, textMeasurer: FixedWidthTextMeasurer())
+      .fragmentTree(for: try Fixtures.styledTree(named: name))
   }
 
   private func jsonURL(_ name: String) -> URL {

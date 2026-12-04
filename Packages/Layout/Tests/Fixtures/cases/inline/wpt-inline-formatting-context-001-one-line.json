@@ -1,0 +1,26 @@
+{
+  "description": "Three inline elements in a 600 wide block with a 1 pixel border, each holding Filler Text, fit on one line one after the other. The white space between them collapses into the spaces their text ends with. Ported with a font of 10 pixels in Ahem where the test uses the default font.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/linebox/inline-formatting-context-001.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "border-bottom-style": "solid", "border-bottom-width": 1,
+        "border-left-style": "solid", "border-left-width": 1,
+        "border-right-style": "solid", "border-right-width": 1,
+        "border-top-style": "solid", "border-top-width": 1,
+        "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 600
+      },
+      "children": [
+        { "node": 2, "text": "\n            " },
+        { "node": 3, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "children": [{ "node": 4, "text": "Filler Text " }] },
+        { "node": 5, "text": "\n            " },
+        { "node": 6, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "children": [{ "node": 7, "text": "Filler Text " }] },
+        { "node": 8, "text": "\n            " },
+        { "node": 9, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "children": [{ "node": 10, "text": "Filler Text" }] },
+        { "node": 11, "text": "\n        " }
+      ]
+    }
+  }
+}

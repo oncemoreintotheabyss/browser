@@ -1,0 +1,105 @@
+import DisplayList
+import StyleOutput
+
+/// Turns one line's placed items into a line fragment: aligns them
+/// vertically, sizes the line box, and applies `text-align`.
+struct LineBoxBuilder {
+  let content: InlineContent
+  let measurer: StyledTextMeasurer
+
+  /// The block container's style: the strut's font and line height, and
+  /// `text-align` and `direction`.
+  let container: ComputedStyle
+
+  /// The width of the line box.
+  let available: Double
+
+  /// The line fragment for `items`, which take `width`, of which
+  /// `hangingWidth` hangs at the end. `origin` is the top-left corner of the
+  /// line box in the block container's border box.
+  func line(
+    _ items: [PlacedItem],
+    width: Double,
+    hangingWidth: Double,
+    origin: Point
+  ) -> LineFragment {
+    // "On a block container element whose content is composed of
+    // inline-level elements, 'line-height' specifies the minimal height of
+    // line boxes within the element. [...] exactly as if each line box
+    // starts with a zero-width inline box with the element's font and line
+    // height properties. We call that imaginary box a "strut.""
+    // (CSS 2, section 10.8.1)
+    let strut = InlineMetrics(style: container, measurer: measurer)
+    let aligned = VerticalAlignment(content: content, measurer: measurer)
+      .align(items, in: strut)
+    var extent = (top: -strut.ascentWithLeading, bottom: strut.descentWithLeading)
+    for item in aligned where item.lineRelative == nil {
+      extent.top = min(extent.top, item.shift + item.subtreeTop)
+      extent.bottom = max(extent.bottom, item.shift + item.subtreeBottom)
+    }
+    // Boxes aligned to the top or bottom of the line box go last, and only
+    // make it taller when they are taller than it: top-aligned ones extend
+    // it downward, then bottom-aligned ones upward.
+    let lineRelative = Self.lineRelativeSubtrees(in: aligned)
+    for (kind, height) in lineRelative where kind == .top {
+      extent.bottom = max(extent.bottom, extent.top + height)
+    }
+    for (kind, height) in lineRelative where kind == .bottom {
+      extent.top = min(extent.top, extent.bottom - height)
+    }
+    let placement = FragmentPlacement(
+      content: content,
+      measurer: measurer,
+      lineTop: extent.top,
+      lineBottom: extent.bottom,
+      offset: alignmentOffset(contentWidth: width - hangingWidth)
+    )
+    return LineFragment(
+      rectangle: Rectangle(
+        left: origin.x,
+        top: origin.y,
+        width: available,
+        height: extent.bottom - extent.top
+      ),
+      baseline: -extent.top,
+      children: aligned.map { placement.fragment(for: $0, parentBaseline: 0, parentOrigin: .zero) }
+    )
+  }
+
+  /// The heights of the aligned subtrees of every item aligned to the top or
+  /// bottom of the line box, at any depth.
+  private static func lineRelativeSubtrees(
+    in items: [AlignedItem]
+  ) -> [(AlignedItem.LineRelative, Double)] {
+    items.flatMap { item in
+      var found = lineRelativeSubtrees(in: item.children)
+      if let kind = item.lineRelative {
+        found.insert((kind, item.subtreeBottom - item.subtreeTop), at: 0)
+      }
+      return found
+    }
+  }
+
+  /// How far the content of the line moves right.
+  ///
+  /// [CSS Text 3, section 7.1](https://drafts.csswg.org/css-text-3/#text-align-property):
+  /// `start` and `end` are the line's start and end edges for the block
+  /// container's `direction`. "If (after justification, if any) the inline
+  /// contents of a line box are too long to fit within it, then the
+  /// contents are start-aligned". `justify` is laid out as `start`:
+  /// justification is not done yet.
+  private func alignmentOffset(contentWidth: Double) -> Double {
+    let free = available - contentWidth
+    let isRightToLeft = container.direction == .rightToLeft
+    if free < 0 {
+      return isRightToLeft ? free : 0
+    }
+    switch container.textAlign {
+    case .center: return free / 2
+    case .left: return 0
+    case .right: return free
+    case .end: return isRightToLeft ? 0 : free
+    case .justify, .start: return isRightToLeft ? free : 0
+    }
+  }
+}

@@ -1,0 +1,4 @@
+viewport 800x600
+block node=0 (0,0) 48x16 margin=[0 752 3 0]
+  line (0,0) 48x16 baseline=12.8
+    text node=1 (0,0) 32x16 baseline=12.8 "XX"

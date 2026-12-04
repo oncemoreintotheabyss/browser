@@ -1,0 +1,330 @@
+{
+  "description": "Each block holds an x in Ahem at 10 pixels and a span aligned by one value of vertical-align: super, sub, raised by 5, text-top, middle, bottom, and text-bottom, the last four with a font size of 20; then a span aligned to the top of a line made 30 tall by a span lowered by 20. sub and super use WebKit offsets, a fifth and a third of the parent font size plus one pixel.",
+  "source": "own",
+  "viewport": {
+    "width": 800,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block",
+        "font-family": [
+          {
+            "name": "Ahem"
+          }
+        ],
+        "font-size": 10
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 3,
+              "text": "x"
+            },
+            {
+              "node": 4,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "vertical-align": "super"
+              },
+              "children": [
+                {
+                  "node": 5,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 6,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 7,
+              "text": "x"
+            },
+            {
+              "node": 8,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "vertical-align": "sub"
+              },
+              "children": [
+                {
+                  "node": 9,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 10,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 11,
+              "text": "x"
+            },
+            {
+              "node": 12,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "vertical-align": 5
+              },
+              "children": [
+                {
+                  "node": 13,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 14,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 15,
+              "text": "x"
+            },
+            {
+              "node": 16,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 20,
+                "vertical-align": "text-top"
+              },
+              "children": [
+                {
+                  "node": 17,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 18,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 19,
+              "text": "x"
+            },
+            {
+              "node": 20,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 20,
+                "vertical-align": "middle"
+              },
+              "children": [
+                {
+                  "node": 21,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 22,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 23,
+              "text": "x"
+            },
+            {
+              "node": 24,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 20,
+                "vertical-align": "bottom"
+              },
+              "children": [
+                {
+                  "node": 25,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 26,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 27,
+              "text": "x"
+            },
+            {
+              "node": 28,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 20,
+                "vertical-align": "text-bottom"
+              },
+              "children": [
+                {
+                  "node": 29,
+                  "text": "y"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 30,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 31,
+              "text": "x"
+            },
+            {
+              "node": 32,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 20,
+                "vertical-align": "top"
+              },
+              "children": [
+                {
+                  "node": 33,
+                  "text": "y"
+                }
+              ]
+            },
+            {
+              "node": 34,
+              "style": {
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "vertical-align": -20
+              },
+              "children": [
+                {
+                  "node": 35,
+                  "text": "z"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

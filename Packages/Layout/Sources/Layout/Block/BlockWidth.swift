@@ -41,6 +41,35 @@ struct BlockWidth {
     return solution
   }
 
+  /// The width and margins of an inline-block, whose contents have the
+  /// intrinsic widths `contents`.
+  ///
+  /// [CSS 2, section 10.3.9](https://drafts.csswg.org/css2/#inlineblock-width):
+  /// "If 'width' is 'auto', the used value is the shrink-to-fit width as for
+  /// floating elements. A computed value of 'auto' for 'margin-left' or
+  /// 'margin-right' becomes a used value of '0'." Section 10.3.5: the
+  /// shrink-to-fit width is "min(max(preferred minimum width, available
+  /// width), preferred width)", where the available width is "the width of
+  /// the containing block minus the used values of 'margin-left',
+  /// 'border-left-width', 'padding-left', 'padding-right',
+  /// 'border-right-width', 'margin-right'". Section 10.4 then applies
+  /// `min-width` and `max-width` as for a block.
+  func resolvedShrinkingToFit(contents: IntrinsicSizes) -> Solution {
+    let marginLeft = margin(style.marginLeft) ?? 0
+    let marginRight = margin(style.marginRight) ?? 0
+    let available = containingBlock.width - marginLeft - marginRight - edges.horizontal
+    var width =
+      style.width.lengthPercentage.map(contentWidth)
+      ?? min(max(contents.minimum, available), contents.maximum)
+    if let maximum = style.maxWidth.lengthPercentage.map(contentWidth), width > maximum {
+      width = maximum
+    }
+    if let minimum = style.minWidth.lengthPercentage.map(contentWidth), width < minimum {
+      width = minimum
+    }
+    return Solution(content: width, marginLeft: marginLeft, marginRight: marginRight)
+  }
+
   /// A width property's value as a content-box width.
   ///
   /// Percentages refer to the width of the containing block. Under

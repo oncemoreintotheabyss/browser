@@ -1,17 +1,27 @@
 import DisplayList
 import StyleOutput
+import Typesetting
 
 /// Lays out a document for a viewport.
 ///
-///     let layout = DocumentLayout(viewport: Size(width: 800, height: 600))
+///     let layout = DocumentLayout(
+///       viewport: Size(width: 800, height: 600),
+///       textMeasurer: TextMeasurer()
+///     )
 ///     let fragments = layout.fragmentTree(for: styledTree)
 public struct DocumentLayout: Sendable {
   /// The size of the viewport, in CSS pixels.
   public var viewport: Size
 
-  /// Creates a layout for a viewport of the given size.
-  public init(viewport: Size) {
+  /// What measures text: Typesetting's `TextMeasurer` for the system's
+  /// fonts, or its `FixedWidthTextMeasurer` in tests.
+  public var textMeasurer: any TextMeasuring
+
+  /// Creates a layout for a viewport of the given size, measuring text with
+  /// `textMeasurer`.
+  public init(viewport: Size, textMeasurer: any TextMeasuring) {
     self.viewport = viewport
+    self.textMeasurer = textMeasurer
   }
 
   /// Builds the box tree for a styled tree and lays it out.
@@ -29,7 +39,8 @@ public struct DocumentLayout: Sendable {
       height: viewport.height,
       direction: root.style.direction
     )
-    let laidOut = BlockLayout().layout(root, in: initialContainingBlock)
+    let measurer = StyledTextMeasurer(measurer: textMeasurer)
+    let laidOut = BlockLayout(measurer: measurer).layout(root, in: initialContainingBlock)
     var fragment = laidOut.fragment
     // The root element's margins do not collapse with anything
     // (CSS 2, section 8.3.1), so its top margin is all there is above it.

@@ -1,0 +1,42 @@
+viewport 800x600
+block node=0 (0,0) 800x224
+  block node=1 (8,16) 784x200 margin=[8 8 8 8]
+    block node=2 (8,16) 784x48 margin=[16 0 16 0]
+      line (8,16) 784x16 baseline=12.8
+        text node=3 (8,16) 272x16 baseline=12.8 "Plain text, then "
+        inline node=4 (280,16) 128x16
+          text node=5 (280,16) 128x16 baseline=12.8 "emphasis"
+        text node=6 (408,16) 112x16 baseline=12.8 ", then "
+        inline node=7 (520,16) 176x16
+          text node=8 (520,16) 176x16 baseline=12.8 "strong with"
+      line (8,32) 784x16 baseline=12.8
+        inline node=7 (8,32) 240x16
+          inline node=9 (8,32) 240x16
+            text node=10 (8,32) 240x16 baseline=12.8 "nested emphasis"
+        text node=11 (248,32) 64x16 baseline=12.8 ", a "
+        inline node=12 (314,31) 373x18 margin=[0 0 0 2] border=[1 0 1 1] padding=[0 0 0 4]
+          text node=13 (319,32) 368x16 baseline=12.8 "boxed span that is long"
+      line (8,48) 784x16 baseline=12.8
+        inline node=12 (8,47) 229x18 margin=[0 2 0 0] border=[1 1 1 0] padding=[0 4 0 0]
+          text node=13 (8,48) 224x16 baseline=12.8 "enough to wrap"
+        text node=14 (239,48) 160x16 baseline=12.8 " and some "
+        inline node=15 (399,50.4) 78x13
+          text node=16 (399,50.4) 78x13 baseline=10.4 "code()"
+        text node=17 (477,48) 16x16 baseline=12.8 "."
+    block node=18 (8,80) 784x104
+      block anonymous (8,80) 784x24
+        line (8,80) 784x24 baseline=16.8
+          text node=19 (8,84) 336x16 baseline=12.8 "Text before a block, "
+          inline node=20 (344,84) 144x16
+            text node=21 (344,84) 144x16 baseline=12.8 "in a span"
+      block node=22 (8,120) 784x24 margin=[16 0 16 0]
+        line (8,120) 784x24 baseline=16.8
+          text node=23 (8,124) 160x16 baseline=12.8 "The block."
+      block anonymous (8,160) 784x24
+        line (8,160) 784x24 baseline=16.8
+          text node=24 (8,164) 224x16 baseline=12.8 "Text after it."
+    block node=25 (8,184) 784x32
+      line (8,184) 784x16 baseline=12.8
+        text node=26 (8,184) 304x16 baseline=12.8 "preformatted   text"
+      line (8,200) 784x16 baseline=12.8
+        text node=26 (8,200) 224x16 baseline=12.8 "  on two lines"

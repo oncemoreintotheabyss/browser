@@ -3,6 +3,7 @@ import Foundation
 import Layout
 import StyleOutput
 import Testing
+import Typesetting
 
 /// One case file: a styled tree, the viewport to lay it out for, and where
 /// the case came from. What it must come to is the text file of the same
@@ -20,7 +21,9 @@ struct LayoutCase: Decodable {
 
   /// The layout of the case's tree, as ``FragmentTree/dump()`` writes it.
   func dump() -> String {
-    DocumentLayout(viewport: viewport).fragmentTree(for: tree).dump()
+    DocumentLayout(viewport: viewport, textMeasurer: FixedWidthTextMeasurer())
+      .fragmentTree(for: tree)
+      .dump()
   }
 }
 

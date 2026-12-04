@@ -33,11 +33,17 @@ struct BlockContents: Sendable {
 ///
 /// [CSS 2, section 9.4.1](https://drafts.csswg.org/css2/#block-formatting)
 struct BlockLayout {
+  let measurer: StyledTextMeasurer
+
   /// Sizes a block-level box and places everything inside it.
   func layout(_ box: Box, in containingBlock: ContainingBlock) -> LaidOutBlock {
     let edges = BoxEdges(style: box.style, containingBlockWidth: containingBlock.width)
-    let width = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
-      .resolved()
+    let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
+    let width =
+      box.kind == .atomicInline
+      ? rules.resolvedShrinkingToFit(
+        contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box))
+      : rules.resolved()
     let height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
     let adjacency = MarginAdjacency(box: box, edges: edges, height: height)
     let inside = ContainingBlock(
@@ -54,7 +60,7 @@ struct BlockLayout {
       .resolved(against: containingBlock.width)
     var result = LaidOutBlock(
       fragment: BoxFragment(
-        kind: .block,
+        kind: box.kind == .atomicInline ? .atomicInline : .block,
         node: box.node,
         borderBox: Rectangle(left: width.marginLeft, top: 0, width: width.content, height: 0),
         margin: EdgeSizes(
@@ -118,17 +124,16 @@ struct BlockLayout {
     edges: BoxEdges,
     adjacency: MarginAdjacency
   ) -> BlockContents {
+    let contentOrigin = Point(
+      x: edges.border.left + edges.padding.left,
+      y: edges.border.top + edges.padding.top
+    )
     guard box.children.contains(where: \.isBlockLevel) else {
-      // Inline formatting contexts are not laid out yet: a block container
-      // of inline-level boxes has no line boxes and so no content height.
-      return BlockContents()
+      return layoutLines(of: box, in: containingBlock, origin: contentOrigin)
     }
     var flow = BlockFlow(
       topAdjoinsFirstChild: adjacency.topAdjoinsFirstChild,
-      contentOrigin: Point(
-        x: edges.border.left + edges.padding.left,
-        y: edges.border.top + edges.padding.top
-      )
+      contentOrigin: contentOrigin
     )
     for child in box.children {
       flow.place(layout(child, in: containingBlock))
@@ -140,6 +145,34 @@ struct BlockLayout {
       trailing: flow.trailing,
       hasInFlowChildren: true,
       hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
+    )
+  }
+
+  /// Lays out a block container's inline-level children in line boxes: the
+  /// inline formatting context it establishes
+  /// ([CSS 2, section 9.4.2](https://drafts.csswg.org/css2/#inline-formatting)).
+  private func layoutLines(
+    of box: Box,
+    in containingBlock: ContainingBlock,
+    origin: Point
+  ) -> BlockContents {
+    guard !box.children.isEmpty else { return BlockContents() }
+    var builder = InlineContentBuilder(
+      measurer: measurer,
+      containingBlockWidth: containingBlock.width,
+      layoutAtomic: { layout($0, in: containingBlock) }
+    )
+    let content = builder.build(box.children)
+    let lines = InlineLayout(measurer: measurer).layout(
+      content,
+      container: box.style,
+      width: containingBlock.width,
+      origin: origin
+    )
+    return BlockContents(
+      fragments: lines.lines,
+      height: lines.height,
+      hasLineBoxes: !lines.lines.isEmpty
     )
   }
 }

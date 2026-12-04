@@ -1,0 +1,16 @@
+{
+  "description": "A block whose only content is an empty span between white space. The line holds no text and no box with margins, padding, or borders, so it does not exist and the block is 0 tall.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/linebox/empty-inline-001.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        { "node": 2, "text": "\n            " },
+        { "node": 3, "style": {} },
+        { "node": 4, "text": "\n        " }
+      ]
+    }
+  }
+}

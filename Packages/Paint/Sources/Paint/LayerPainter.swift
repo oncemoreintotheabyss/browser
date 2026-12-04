@@ -25,6 +25,7 @@ import StyleOutput
 struct LayerPainter {
   let styledTree: StyledTree
   let snapping: PixelSnapping
+  let textShaper: any GlyphRunShaping
 
   /// Elements whose background is on the canvas instead of their own box.
   let propagatedBackgrounds: Set<StyledNodeID>
@@ -32,9 +33,15 @@ struct LayerPainter {
   /// What has been painted so far.
   private(set) var commands: [Command] = []
 
-  init(styledTree: StyledTree, snapping: PixelSnapping, propagatedBackgrounds: Set<StyledNodeID>) {
+  init(
+    styledTree: StyledTree,
+    snapping: PixelSnapping,
+    textShaper: any GlyphRunShaping,
+    propagatedBackgrounds: Set<StyledNodeID>
+  ) {
     self.styledTree = styledTree
     self.snapping = snapping
+    self.textShaper = textShaper
     self.propagatedBackgrounds = propagatedBackgrounds
   }
 
@@ -121,9 +128,13 @@ struct LayerPainter {
     }
   }
 
-  /// One fragment on a line: a piece of an inline box with what is inside
-  /// it, or an inline-block, painted whole.
+  /// One fragment on a line: a run of text, a piece of an inline box with
+  /// what is inside it, or an inline-block, painted whole.
   private mutating func paintInlineLevel(_ fragment: Fragment, parentOrigin: Point) {
+    if case .text(let text) = fragment {
+      paintText(text, parentOrigin: parentOrigin)
+      return
+    }
     guard case .box(let box) = fragment, !isLayer(box) else { return }
     let placed = PlacedBox(box: box, parentOrigin: parentOrigin)
     paintDecorations(of: placed)
@@ -136,6 +147,33 @@ struct LayerPainter {
     clipped(placed) {
       $0.paintBlockBackgrounds(in: placed)
       $0.paintInlineContent(in: placed)
+    }
+  }
+
+  /// A run of text, in its parent element's `color` and font, with its
+  /// origin `baseline` below the top of its rectangle (step 7.2.1.4.1 of
+  /// appendix E: "the text"). A text node's style is its parent element's,
+  /// so its parent's `visibility` decides.
+  ///
+  /// Text that is only spaces and tabs draws no ink and is skipped: Layout
+  /// gives a preserved tab a fragment of its own whose `text` is a tab, and
+  /// says it draws nothing. The baseline is snapped to a device pixel, the
+  /// horizontal position is not (Raster keeps glyphs at fractional
+  /// positions, so they stay where Layout measured them).
+  private mutating func paintText(_ text: TextFragment, parentOrigin: Point) {
+    let style = styledTree.style(of: text.node)
+    guard style.visibility == .visible, text.text.contains(where: { $0 != " " && $0 != "\t" })
+    else {
+      return
+    }
+    let origin = Point(
+      x: parentOrigin.x + text.rectangle.origin.x,
+      y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)
+    )
+    let runs = textShaper.glyphRuns(
+      of: text.text, style: style, origin: origin, color: Color(style.color))
+    for run in runs where !run.glyphs.isEmpty {
+      commands.append(.drawGlyphRun(glyphRun: run))
     }
   }
 

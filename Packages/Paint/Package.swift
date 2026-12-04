@@ -18,11 +18,12 @@ let package = Package(
     .package(path: "../DisplayList"),
     .package(path: "../Layout"),
     .package(path: "../StyleOutput"),
+    .package(path: "../Typesetting"),
   ],
   targets: [
     .target(
       name: "Paint",
-      dependencies: ["DisplayList", "Layout", "StyleOutput"],
+      dependencies: ["DisplayList", "Layout", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

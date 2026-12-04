@@ -26,9 +26,18 @@ public struct DocumentPainter: Sendable {
   /// device pixels, and so are text baselines.
   public var scale: Double
 
+  /// What turns the text of text fragments into glyphs.
+  public var textShaper: any GlyphRunShaping
+
   /// Creates a painter for the fragment trees of one styled tree.
-  public init(styledTree: StyledTree, canvasColor: Color = .white, scale: Double = 1) {
+  public init(
+    styledTree: StyledTree,
+    textShaper: any GlyphRunShaping = SystemGlyphRunShaper(),
+    canvasColor: Color = .white,
+    scale: Double = 1
+  ) {
     self.styledTree = styledTree
+    self.textShaper = textShaper
     self.canvasColor = canvasColor
     self.scale = scale
   }
@@ -50,6 +59,7 @@ public struct DocumentPainter: Sendable {
     var painter = LayerPainter(
       styledTree: styledTree,
       snapping: snapping,
+      textShaper: textShaper,
       propagatedBackgrounds: canvas.propagatedFrom
     )
     painter.paint(rootLayer)

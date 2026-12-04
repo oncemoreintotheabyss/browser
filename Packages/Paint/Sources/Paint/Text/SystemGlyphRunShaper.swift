@@ -1,0 +1,61 @@
+import DisplayList
+import StyleOutput
+import Typesetting
+
+/// Shapes text with the system's fonts, through Typesetting's
+/// `FontResolver` and `TextShaper`: the same fonts Layout's `TextMeasurer`
+/// measured with, so glyphs fill the widths Layout gave them.
+public struct SystemGlyphRunShaper: GlyphRunShaping {
+  private let resolver = FontResolver()
+  private let shaper = TextShaper()
+
+  /// Creates a shaper. It holds nothing; Typesetting remembers fonts.
+  public init() {}
+
+  public func glyphRuns(of text: String, style: ComputedStyle, origin: Point, color: Color)
+    -> [GlyphRun]
+  {
+    guard let font = resolver.resolve(FontRequest(style)) else { return [] }
+    var penX = origin.x
+    var runs: [GlyphRun] = []
+    for shaped in shaper.shape(text, font: font, direction: .leftToRight) {
+      runs.append(shaped.glyphRun(origin: Point(x: penX, y: origin.y), color: color))
+      penX += shaped.advance
+    }
+    return runs
+  }
+}
+
+extension FontRequest {
+  /// The font a computed style asks for. The two packages spell the same
+  /// CSS values: `font-family`, `font-weight`, `font-style`,
+  /// `font-stretch`, `font-size`. Layout makes the same request when it
+  /// measures.
+  init(_ style: ComputedStyle) {
+    self.init(
+      families: style.fontFamily.map(Self.family),
+      weight: style.fontWeight,
+      style: Self.fontStyle(style.fontStyle),
+      stretch: style.fontStretch,
+      size: style.fontSize
+    )
+  }
+
+  private static func family(_ family: StyleOutput.FontFamily) -> Typesetting.FontFamily {
+    switch family {
+    case .generic(let generic):
+      Typesetting.GenericFontFamily(rawValue: generic.rawValue).map { .generic($0) }
+        ?? .generic(.serif)
+    case .named(let name):
+      .named(name)
+    }
+  }
+
+  private static func fontStyle(_ style: StyleOutput.FontStyle) -> Typesetting.FontStyle {
+    switch style {
+    case .italic: .italic
+    case .normal: .normal
+    case .oblique: .oblique
+    }
+  }
+}

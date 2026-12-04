@@ -10,11 +10,13 @@ Not here: layout (Layout), the cascade (Style), drawing pixels (Raster), scrolli
 
 ## Contract
 
-Consumed: `FragmentTree`, `Fragment`, `BoxFragment`, `EdgeSizes` from `Layout`; `StyledTree`, `ComputedStyle`, and its value types from `StyleOutput`; every command and value type of `DisplayList`.
+Consumed: `FragmentTree`, `Fragment`, `BoxFragment`, `LineFragment`, `TextFragment`, `EdgeSizes` from `Layout`; `StyledTree`, `ComputedStyle`, and its value types from `StyleOutput`; every command and value type of `DisplayList`; `FontResolver`, `FontRequest`, `TextShaper`, and `ShapedRun.glyphRun(origin:color:)` from `Typesetting`.
 
 Exposed:
 
-- `DocumentPainter`: `DocumentPainter(styledTree:canvasColor:scale:).displayList(for: FragmentTree) -> DisplayList`. `canvasColor` defaults to white, `scale` (device pixels per CSS pixel) to 1. `Sendable`.
+- `DocumentPainter`: `DocumentPainter(styledTree:textShaper:canvasColor:scale:).displayList(for: FragmentTree) -> DisplayList`. `textShaper` defaults to `SystemGlyphRunShaper()`, `canvasColor` to white, `scale` (device pixels per CSS pixel) to 1. `Sendable`.
+- `GlyphRunShaping`: the protocol for turning a text fragment's text into glyph runs, `glyphRuns(of:style:origin:color:)`.
+- `SystemGlyphRunShaper`: the conformer that uses the system's fonts through Typesetting.
 
 What Raster can rely on:
 
@@ -29,6 +31,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - Canvas: the root's background color, or the body's when the root's is transparent (CSS Backgrounds 3, section 2.11). That element's own box then paints no background.
 - Backgrounds: `background-color` over the border box.
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style. `none` and `hidden` are a width of 0. A border none of whose sides draws is left out.
+- Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top. Fragments of only spaces and tabs are skipped. Runs from fallback fonts follow each other by their advances.
 - `visibility: hidden` and `collapse`: the box paints nothing of its own; its descendants still paint if they are visible.
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
 - Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1. A positioned box with `z-index: auto` is painted in step 8 and leaves its positioned descendants to the parent stacking context.
@@ -36,10 +39,10 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 
 Not painted yet, and what is missing for it:
 
-- Text: needs Layout's line and text fragments (Layout PR 185) and Typesetting's shaper.
+- Text in a right-to-left direction: Layout lays everything out left to right, and Paint shapes every fragment left to right. When Layout reorders bidirectional text, `TextFragment` needs to say its direction (or its bidi level).
 - `border-radius`, background images, `background-clip`, `box-shadow`, outlines, `text-decoration`, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
 - Replaced elements (images): no fragment or style carries an image.
-- Positioning: Layout ignores `top`, `left`, `right`, `bottom` and leaves absolute and fixed boxes in flow, so a positioned box is painted where its static position is, in its stacking order. When Layout positions them, an absolutely positioned box should only be clipped by ancestors in its containing block chain; today it gets every clipping ancestor between it and its stacking context, which is right for relative positioning only. Fixed boxes should be painted relative to the viewport.
+- Positioning: Layout offsets relatively positioned boxes but leaves absolute and fixed boxes in flow, so those are painted at their static position, in their stacking order. When Layout positions them, an absolutely positioned box should only be clipped by ancestors in its containing block chain; today it gets every clipping ancestor between it and its stacking context, which is right for relative positioning only. Fixed boxes should be painted relative to the viewport.
 - The root's and the body's `overflow` propagate to the viewport (CSS Overflow 3, section 3.3); the viewport is the surface, so the root clips nothing and the body's `overflow` clips the body as if it were any box.
 - Scroll containers (`overflow: scroll` and `auto`) are clipped but not scrollable, and draw no scroll bars.
 
@@ -47,12 +50,21 @@ Not painted yet, and what is missing for it:
 
 Painting is defined by web-platform-tests reference tests (`css/CSS2/zindex`, `css/css-backgrounds`, `css/css-color` for `opacity`), which need the whole pipeline to run. Until then:
 
-- `CanvasTests`, `BoxDecorationTests`, `PaintOrderTests`: rules, each on a fragment tree built in the test, compared command for command.
-- `FragmentTreeFixtureTests`: every fragment tree in `../Layout/Tests/Fixtures/fragment-trees/`, painted with the styled tree of the same name from `../StyleOutput/Tests/Fixtures/`, must give the display list in `Tests/Fixtures/display-lists/` of the same name. `RECORD_FIXTURES=1 script/test` writes what Paint produces over the expected files; read every changed command before committing.
+- `CanvasTests`, `BoxDecorationTests`, `PaintOrderTests`, `TextTests`: rules, each on a fragment tree built in the test, compared command for command.
+- `FragmentTreeFixtureTests`: every fragment tree in `../Layout/Tests/Fixtures/fragment-trees/`, painted with the styled tree of the same name from `../StyleOutput/Tests/Fixtures/`, must give the display list in `Tests/Fixtures/display-lists/` of the same name. `RECORD_FIXTURES=1 script/test` writes what Paint produces over the expected files; read every changed command before committing. A new fragment tree in Layout fails `everyExpectedDisplayListHasAFragmentTree` until its display list is recorded here.
+- Text in these tests is shaped by `FakeGlyphRunShaper` (in the tests): one glyph per character, one em apart, in a font named `FixedWidth`, each glyph's identifier its code point. That is how Layout's fixtures were measured, and it makes the expected lists independent of the machine's fonts. The real shaper has one test of where it puts runs; pixels from real fonts are checked by the end-to-end tool's reference images.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Paint shapes text again, through a protocol
+
+A text fragment carries text, not glyphs (Layout's decision), so Paint shapes it in the style's font. `GlyphRunShaping` is a one-method protocol so that Paint's tests can use a fake whose glyphs are the same on every machine; `SystemGlyphRunShaper` asks Typesetting's `FontResolver` and `TextShaper`, which Layout's `TextMeasurer` measured with, so the widths agree. The `ComputedStyle` to `FontRequest` mapping is the same few lines as Layout's internal `StyledTextMeasurer.fontRequest`. Rejected: glyphs in the fragment tree (a contract change in Layout, and the fragment tree would stop being portable between machines); depending on `Typesetting`'s internal fake shaper (it is not public). Costs: each text run is shaped twice, once to measure and once to paint, and a run is shaped without its neighbors, as Layout measured it. If Layout ever keeps its shaped runs, Paint should take them.
+
+### Text is not drawn where it is only spaces and tabs
+
+Layout gives a preserved tab its own fragment whose text is a tab and says it draws nothing; a run of hanging spaces is the same. Such fragments are skipped rather than shaped into glyphs with no ink.
 
 ### The body is the root's first child element that has a box
 

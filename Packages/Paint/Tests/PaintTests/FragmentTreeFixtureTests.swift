@@ -10,7 +10,10 @@ import Testing
 @Suite struct FragmentTreeFixtureTests {
   @Test(arguments: try Fixtures.fragmentTreeNames())
   func paintsTheExpectedDisplayList(name: String) throws {
-    let painter = DocumentPainter(styledTree: try Fixtures.styledTree(named: name))
+    let painter = DocumentPainter(
+      styledTree: try Fixtures.styledTree(named: name),
+      textShaper: FakeGlyphRunShaper()
+    )
     let displayList = painter.displayList(for: try Fixtures.fragmentTree(named: name))
     let url = Fixtures.displayListURL(named: name)
     if Fixtures.isRecording {

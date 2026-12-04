@@ -1,0 +1,1 @@
+- Retried an idempotent request on a new connection after any failure before its response on a reused one, not only a lost connection, except a cancelled fetch or a timeout.

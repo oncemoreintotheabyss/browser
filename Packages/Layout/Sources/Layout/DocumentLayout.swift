@@ -3,7 +3,7 @@ import StyleOutput
 
 /// Lays out a document for a viewport.
 ///
-///     let layout = DocumentLayout(viewport: Size(width: 800, height: 600))
+///     let layout = DocumentLayout(viewport: Size(width: 800, height: 600), textMeasurer: measurer)
 ///     let fragments = layout.fragmentTree(for: styledTree)
 public struct DocumentLayout: Sendable {
   /// The size of the viewport, in CSS pixels.

@@ -16,19 +16,22 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../DOM"),
+    .package(path: "../DocumentLoader"),
     .package(path: "../DocumentParser"),
+    .package(path: "../TextEncoding"),
+    .package(path: "../WebURL"),
   ],
   targets: [
     .executableTarget(
       name: "HeadlessShell",
-      dependencies: ["DOM", "DocumentParser"],
+      dependencies: ["DOM", "DocumentLoader", "DocumentParser", "TextEncoding", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "HeadlessShellTests",
-      dependencies: ["HeadlessShell"],
+      dependencies: ["DocumentLoader", "HeadlessShell", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

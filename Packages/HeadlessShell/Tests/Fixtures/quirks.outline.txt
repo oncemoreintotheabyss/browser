@@ -1,3 +1,4 @@
+#encoding windows-1252 (tentative)
 #document (quirks mode)
   <html>
     <head>

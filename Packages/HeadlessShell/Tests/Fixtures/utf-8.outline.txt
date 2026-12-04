@@ -1,0 +1,9 @@
+#encoding UTF-8 (tentative)
+#document (no-quirks mode)
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <title>
+        "Café"
+      "\n"
+    <body>

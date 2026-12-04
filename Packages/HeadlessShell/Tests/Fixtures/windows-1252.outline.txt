@@ -1,0 +1,9 @@
+#encoding windows-1252 (tentative)
+#document (no-quirks mode)
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <title>
+        "Café “quoted”"
+      "\n"
+    <body>

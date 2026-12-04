@@ -12,7 +12,7 @@ Not here: the Fetch standard (CORS, referrer policy, cookies, the HTTP cache, re
 
 Exposed, all `Sendable`:
 
-- `DocumentLoader`: `load(_: WebURL) async throws(LoadingError) -> LoadedDocument` for `file`, `http`, and `https` URLs; `document(from: TransportResponse, isLocal:) throws(LoadingError) -> LoadedDocument` for bytes that have already arrived (standard input, say). Configured with a transport, a default encoding (windows-1252), and the parser's scripting flag.
+- `DocumentLoader`: `load(_: WebURL) async throws(LoadingError) -> LoadedDocument` for `file`, `http`, and `https` URLs; `document(from: TransportResponse, isLocal:) throws(LoadingError) -> LoadedDocument` for bytes that have already arrived (standard input, say); `response(for:)` to get a URL's bytes without parsing them; `decode(_:isLocal:)` to decode an HTML response without parsing it, for markup parsed some other way (a fragment). Configured with a transport, a default encoding (windows-1252), and the parser's scripting flag.
 - `LoadedDocument`: the `DocumentTree`, the document's `NodeID`, its `url` (the final one, after redirects), `mimeType`, `encoding`, and `confidence`.
 - `LoadingError`: `unreadableFile`, `unsupportedMIMEType` (anything but `text/html`), `unsupportedScheme`, `transportFailed`, each with a `message`.
 - `HTTPTransport`: the protocol a transport conforms to, one `fetch(_: WebURL) async throws -> TransportResponse` that follows redirects. `URLSessionTransport` is the real one. `TransportResponse` is the final URL, the `Content-Type` header value, and the body.

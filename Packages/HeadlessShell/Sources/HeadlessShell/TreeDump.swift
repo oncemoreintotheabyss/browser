@@ -1,28 +1,41 @@
 import DOM
+import DocumentLoader
 import DocumentParser
+import TextEncoding
 
-/// Parses markup as the options say and writes the resulting tree.
+/// Parses a response as the options say and writes the resulting tree.
 struct TreeDump {
   let options: Options
 
-  /// The printed tree, ending with a newline.
-  func render(_ html: String) -> String {
-    var tree = DocumentTree()
+  /// The printed tree, ending with a newline. `isLocal` says the bytes came from this machine,
+  /// which lets the loader detect UTF-8.
+  func render(_ response: TransportResponse, isLocal: Bool) throws(LoadingError) -> String {
+    let loader = DocumentLoader(isScriptingEnabled: options.isScriptingEnabled)
+    var tree: DocumentTree
     let root: NodeID
     let heading: String
+    let encoding: SniffedEncoding
     if let fragmentContext = options.fragmentContext {
-      root = parseFragment(html, context: fragmentContext, into: &tree)
+      let decoded = try loader.decode(response, isLocal: isLocal)
+      tree = DocumentTree()
+      root = parseFragment(decoded.text, context: fragmentContext, into: &tree)
       heading = "#document-fragment (context: \(fragmentContext))"
+      encoding = decoded.encoding
     } else {
-      root = tree.parseDocument(html, isScriptingEnabled: options.isScriptingEnabled)
+      let loaded = try loader.document(from: response, isLocal: isLocal)
+      tree = loaded.tree
+      root = loaded.document
       heading = "#document (\(Self.modeName(tree.dom.mode(of: root) ?? .noQuirks)))"
+      encoding = SniffedEncoding(encoding: loaded.encoding, confidence: loaded.confidence)
     }
     switch options.format {
     case .html5lib:
       let text = tree.html5libFormat(of: root)
       return text.isEmpty ? "" : text + "\n"
     case .outline:
-      let lines = [heading] + TreeOutline(tree: tree).lines(under: root, depth: 1)
+      let lines =
+        [Self.encodingLine(encoding), heading]
+        + TreeOutline(tree: tree).lines(under: root, depth: 1)
       return lines.joined(separator: "\n") + "\n"
     }
   }
@@ -39,6 +52,13 @@ struct TreeDump {
     let context = tree.dom.createElement(localName: localName, namespace: namespace, in: document)
     tree.parseFragment(html, into: context, isScriptingEnabled: options.isScriptingEnabled)
     return tree.templateContents(of: context) ?? context
+  }
+
+  /// `#encoding windows-1252 (tentative)`: the encoding's name in the standard and the
+  /// confidence.
+  static func encodingLine(_ sniffed: SniffedEncoding) -> String {
+    let confidence = sniffed.confidence == .certain ? "certain" : "tentative"
+    return "#encoding \(sniffed.encoding.name) (\(confidence))"
   }
 
   /// `td` is an HTML element; `svg path` and `math mi` are in those namespaces.

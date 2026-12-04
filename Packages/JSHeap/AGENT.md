@@ -25,6 +25,7 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - Inline caches: `shapeID(of:)`, `cacheableProperty(_:_:)` gives a `CachedProperty`, and `cachedValue(of:_:)` and `setCachedValue(_:of:_:)` read and write it, returning nil or false on a miss. The validity rule is on `CachedProperty`: same shape means same slot and attributes for an own data property.
 - The register file: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, `heap[register:]`, all inlinable, over the root stack.
 - Host data and tracing for Bindings: `setHostData(_:of:)`, `hostData(of:)`, the `HostTracer` protocol and `HostMarker`, and `collectGarbage(hostTracer:)`.
+- Internal slots of built-in objects: `InternalSlots` (a `kind` the interpreter numbers, strong `values`, untraced `positions` for Map and Set lookups, weak-keyed `ephemerons` for WeakMap, WeakSet, and WeakRef, FinalizationRegistry `weakCells` of `WeakCell`, and the `finalized` held values a collection moved out of them), with `internalSlots(of:)`, `setInternalSlots(_:of:)`, and `withInternalSlots(of:_:)` to change them in place.
 - The collector: `collectGarbageIfDue()` at safepoints, `collectGarbage()`, and `CollectionPolicy` (`.standard`, `.stress`). Roots: `openRootScope`, `root`, `heap[root]`, `closeRootScope`; `makePersistentRoot`, `value(of:)`, `releasePersistentRoot`; `makeWeakReference(to:)`, `target(of:)`, `releaseWeakReference`.
 
 Consumed: `Packages/JSNumerics/` by relative path, for `stringToNumber` and `toUInt32`.
@@ -58,6 +59,10 @@ The object-storage table's last row is not a candidate but `JSHeap` itself, driv
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### Internal slots of built-ins are opaque values in a side map
+
+[[BooleanData]], [[StringData]], [[ErrorData]], [[MapData]], [[WeakRefTarget]], and the rest are one `InternalSlots` per object, in a dictionary keyed by the object's row like host data, freed when the object is swept. The heap traces them but does not know what they mean: the interpreter numbers the kinds. Weakness is the heap's, since only the collector can see it: ephemerons are marked in rounds after everything else (an entry's value is marked once its key is, until a round marks nothing), then entries with dead keys are removed and FinalizationRegistry cells with dead targets move their held values to `finalized` for the interpreter to clean up. Rejected: internal slots as properties under symbols no script can name (the interpreter's stopgap for generators and iterators), since `Reflect.ownKeys` and `Object.getOwnPropertySymbols` would show them, and weakness cannot be expressed that way; a field in every object row (most objects have no internal slots, and the row is already 73 bytes); and a heap type per built-in (the heap would grow with the library).
 
 ### Functions and environments are object rows; their slots live in a side table
 

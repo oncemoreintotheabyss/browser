@@ -1,0 +1,1 @@
+- Built-in objects can have internal slots, including ephemerons and FinalizationRegistry cells the collector treats weakly.

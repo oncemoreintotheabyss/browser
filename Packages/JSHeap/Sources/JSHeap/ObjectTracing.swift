@@ -28,6 +28,11 @@ extension JSHeap {
     if row.callable != SideTable<CallableSlots>.none {
       worklist.append(contentsOf: callables[row.callable].referencedValues)
     }
+    if !internalSlots.isEmpty, let slots = internalSlots[object.index] {
+      worklist.append(contentsOf: slots.values)
+      worklist.append(contentsOf: slots.weakCells.map(\.heldValue))
+      worklist.append(contentsOf: slots.finalized)
+    }
   }
 
   /// Frees the side-table entries and host data of an object being swept.
@@ -37,5 +42,6 @@ extension JSHeap {
     if row.elements != SideTable<ElementStore>.none { elementStores.remove(row.elements) }
     if row.callable != SideTable<CallableSlots>.none { callables.remove(row.callable) }
     hostData[index] = nil
+    internalSlots[index] = nil
   }
 }

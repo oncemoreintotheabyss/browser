@@ -1,0 +1,2 @@
+color: hwb(calc(110deg + (sign(2cqw - 10px) * 10deg)) 30 50 / 51%) computes to rgba(77, 128, 77, 0.51)
+color: hwb(calc(110deg + (sign(2cqw - 10px) * 10deg)) 30 50 / 52%) computes to rgba(94, 128, 77, 0.52)

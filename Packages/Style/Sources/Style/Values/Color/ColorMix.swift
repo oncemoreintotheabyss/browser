@@ -1,6 +1,6 @@
 import CSSParser
 
-/// `color-mix()`: CSS Color 5, section 2, with the percentages normalized
+/// `color-mix()`: CSS Color 5, section 3, with the percentages normalized
 /// as CSS Values 5, section 6.1, says, and each pair of colors
 /// interpolated as CSS Color 4, section 13, says.
 enum ColorMix {
@@ -61,21 +61,23 @@ enum ColorMix {
   }
 
   private static func percentage(_ value: CSSComponentValue) -> Double? {
-    let percent: Double
     switch value {
     case .token(let token):
-      guard case .percentage(let number) = token.kind else { return nil }
-      percent = number.value
+      guard case .percentage(let number) = token.kind, (0...100).contains(number.value) else {
+        return nil
+      }
+      return number.value
     case .function(let function):
+      // A math function is clamped to the range (CSS Values 4, section
+      // 10.12), not invalid outside it.
       guard case .percentage(let number) = Calculation.component(function) else { return nil }
-      percent = number
+      return min(max(number, 0), 100)
     case .block:
       return nil
     }
-    return (0...100).contains(percent) ? percent : nil
   }
 
-  /// "Calculate a color-mix()" (CSS Color 5, section 2.3).
+  /// "Calculate a color-mix()" (CSS Color 5, section 3.3).
   static func mix(_ written: [Item], method: ColorInterpolation.Method) -> ColorValue {
     let (items, leftover) = normalized(written)
     var stack = Array(items.reversed())

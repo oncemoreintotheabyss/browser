@@ -1,0 +1,2 @@
+color: rgba(calc(50% + (sign(2cqw - 10px) * 10%)), 0%, 0%, 51%) computes to rgba(153, 0, 0, 0.51)
+color: rgba(calc(50% + (sign(2cqw - 10px) * 10%)), 0%, 0%, 52%) computes to rgba(102, 0, 0, 0.52)

@@ -2,7 +2,8 @@ import CSSParser
 import StyleOutput
 
 /// `<color>`, CSS Color 4, section 4.1, and CSS Color 5's `color-mix()`
-/// (section 2) and relative colors (section 4). Every color is converted
+/// (section 3), relative colors (section 4), and `light-dark()` (section
+/// 7). Every color is converted
 /// to sRGB and gamut mapped (CSS Color 4, section 14.2) while parsing,
 /// since `StyleOutput.AbsoluteColor` is sRGB; see Decisions in AGENT.md.
 extension ValueCursor {
@@ -20,37 +21,55 @@ extension ValueCursor {
 
 /// Reads one `<color>` component value.
 enum ColorParser {
+  /// What `currentcolor` inside a color function stands for, while a
+  /// declaration holding one is parsed again at computed-value time; nil
+  /// while parsing a stylesheet, when it is not known.
+  @TaskLocal static var currentColor: AbsoluteColor?
+
   /// The color, `currentcolor` included.
   static func styleColor(_ value: CSSComponentValue) -> StyleColor? {
-    if case .identifier(let name) = value.tokenKind, name.lowercased() == "currentcolor" {
+    if case .identifier(let name) = value.tokenKind, name.asciiLowercased() == "currentcolor" {
       return .currentColor
     }
     return Self.value(value).map { .absolute($0.absolute) }
   }
 
-  /// The color in its own space. Nil for `currentcolor`, which cannot be
-  /// known while parsing, and so for a color mixed with or relative to it.
+  /// The color in its own space. `currentcolor` is `currentColor`, and nil
+  /// while that is not known, and so is a color mixed with or relative to
+  /// it.
   static func value(_ value: CSSComponentValue) -> ColorValue? {
     switch value {
     case .token(let token):
       switch token.kind {
       case .hash(let digits, _): hexColor(digits).map(ColorValue.init)
-      case .identifier(let name): keywordColor(name.lowercased()).map(ColorValue.init)
+      case .identifier(let name): keywordColor(name.asciiLowercased()).map(ColorValue.init)
       default: nil
       }
     case .function(let function):
-      if function.name.lowercased() == "color-mix" {
-        ColorMix.parse(function)
-      } else {
-        ColorFunction.parse(function)
+      switch function.name.asciiLowercased() {
+      case "color-mix": ColorMix.parse(function)
+      case "light-dark": lightDark(function)
+      default: ColorFunction.parse(function)
       }
     case .block:
       nil
     }
   }
 
-  /// Sections 6.1 to 6.4, but `currentcolor`.
+  /// `light-dark(<color>, <color>)` (CSS Color 5, section 7): the first
+  /// color, since the used color scheme is always light here (see the
+  /// media features decision).
+  private static func lightDark(_ function: CSSFunction) -> ColorValue? {
+    let items = function.value.filter { !$0.isWhitespace }
+    guard items.count == 3, items[1].tokenKind == .comma, let light = value(items[0]),
+      self.value(items[2]) != nil
+    else { return nil }
+    return light
+  }
+
+  /// Sections 6.1 to 6.4.
   private static func keywordColor(_ name: String) -> AbsoluteColor? {
+    if name == "currentcolor" { return currentColor }
     if name == "transparent" { return .transparent }
     if let value = NamedColors.table[name] { return AbsoluteColor(rgb: value) }
     return SystemColors.color(named: name)

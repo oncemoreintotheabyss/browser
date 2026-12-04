@@ -26,9 +26,17 @@ public enum DeclarationParser {
       values = definition.longhands.map {
         .unparsed(UnparsedValue(declaredName: name, longhand: $0, values: declaration.value))
       }
-    } else {
-      guard let parsed = parseValue(declaration.value, as: definition) else { return [] }
+    } else if let parsed = parseValue(declaration.value, as: definition) {
       values = parsed
+    } else {
+      // A value that needs the element, `currentcolor` inside a color
+      // function or a number from a relative length (`calc(1em / 1px)`),
+      // is parsed again when computed; it must parse now with any color
+      // and lengths in their place.
+      guard parsesForSomeElement(declaration.value, as: definition) else { return [] }
+      values = definition.longhands.map {
+        .unparsed(UnparsedValue(declaredName: name, longhand: $0, values: declaration.value))
+      }
     }
     return zip(definition.longhands, values).map(PropertyDeclaration.init)
   }
@@ -60,6 +68,19 @@ public enum DeclarationParser {
     let properties =
       StyleProperty.allCases.filter { $0 != .direction }.map(PropertyID.physical) + [.content]
     return properties.map { PropertyDeclaration(property: $0, value: .cssWide(keyword)) }
+  }
+
+  /// Whether `values` parse once `currentcolor` and the relative lengths
+  /// are known.
+  private static func parsesForSomeElement(
+    _ values: [CSSComponentValue], as definition: PropertyDefinition
+  ) -> Bool {
+    let parsed = ColorParser.$currentColor.withValue(.black) {
+      CalculationEvaluator.$relativeLengths.withValue(.placeholder) {
+        parseValue(values, as: definition)
+      }
+    }
+    return parsed != nil
   }
 
   /// Whether `var()` appears anywhere in the value, nested or not.

@@ -1,5 +1,5 @@
 /// The color spaces a `<color>` can be written in, and in which colors can
-/// be mixed: CSS Color 4, sections 5 to 10, and CSS Color 5, section 2.
+/// be mixed: CSS Color 4, sections 5 to 10, and CSS Color 5, section 3.
 enum ColorSpace: String, CaseIterable, Sendable {
   case a98RGB = "a98-rgb"
   case displayP3 = "display-p3"

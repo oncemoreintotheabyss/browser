@@ -88,11 +88,13 @@ enum ColorFunction {
   }
 
   /// `<hue>` in degrees (section 4.3), nil when missing. Nil overall for a
-  /// percentage.
+  /// percentage. An infinite hue, which a math function censors to the
+  /// largest number, is 0.
   static func hue(_ component: Component) -> Double?? {
     switch component {
     case .none: .some(nil)
-    case .number(let number), .angle(let number): number.isFinite ? number : 0
+    case .number(let number), .angle(let number):
+      Swift.abs(number) < .greatestFiniteMagnitude ? number : 0
     case .percentage: nil
     }
   }

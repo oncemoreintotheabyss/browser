@@ -14,7 +14,7 @@ extension ColorFunction {
     /// Splits the function's arguments. `color()` names its space first;
     /// otherwise `space` is the function's own. Legacy syntax is
     /// recognized by its commas and allows neither `none` nor an origin
-    /// (CSS Color 4, section 4.1.2; CSS Color 5, section 4.1).
+    /// (CSS Color 4, section 4.1.2; CSS Color 5, section 4.2).
     init?(_ values: [CSSComponentValue], space functionSpace: ColorSpace?) {
       var items = values.filter { !$0.isWhitespace }[...]
       if case .identifier(let name) = items.first?.tokenKind, name.lowercased() == "from" {
@@ -84,18 +84,23 @@ extension ColorFunction {
     }
 
     /// The component keywords of relative color syntax: the origin's
-    /// components in `space`, as numbers (CSS Color 5, section 4.1), nil
+    /// components in `space`, as numbers (CSS Color 5, section 4.2), nil
     /// for a missing one. `rgb()` gives them from 0 to 255.
     private static func keywords(of origin: ColorValue?, in space: ColorSpace, scale: Double)
       -> [String: Double?]
     {
       guard let origin else { return [:] }
-      let converted = origin.converted(to: space)
+      // Converted keeping missing components missing, as interpolation
+      // does (CSS Color 4, section 13.4).
+      let converted = ColorInterpolation.converted(origin, to: space)
       var keywords: [String: Double?] = ["alpha": converted.alpha]
       for (index, name) in space.componentKeywords.enumerated() {
         let value = converted.components[index]
-        keywords[name] =
-          index == space.hueIndex ? value.map(PolarColor.normalizedHue) : value.map { $0 * scale }
+        // `updateValue`, since assigning nil through the subscript would
+        // remove the keyword instead of making it missing.
+        keywords.updateValue(
+          index == space.hueIndex ? value.map(PolarColor.normalizedHue) : value.map { $0 * scale },
+          forKey: name)
       }
       return keywords
     }

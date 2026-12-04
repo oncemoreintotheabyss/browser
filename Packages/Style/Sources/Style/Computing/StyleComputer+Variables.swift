@@ -1,4 +1,5 @@
 import CSSParser
+import StyleOutput
 
 extension StyleComputer {
   /// The element's custom properties: inherited from the parent, then set
@@ -23,12 +24,24 @@ extension StyleComputer {
     return isChanged ? VariableSubstitution.resolveCustomProperties(properties) : properties
   }
 
+  /// What a value parsed again at computed-value time knows of the
+  /// element.
+  struct ElementContext {
+    /// What `currentcolor` inside a color function stands for.
+    var currentColor: AbsoluteColor
+    /// The relative lengths of math functions that must resolve to a
+    /// number.
+    var lengths: LengthContext
+  }
+
   /// A declared value with `var()` substituted and parsed again for its
-  /// longhand. A value that fails is "invalid at computed-value time",
-  /// which behaves as `unset` (CSS Variables 1, section 3).
-  func substituted(_ value: DeclaredValue, _ customProperties: [String: [CSSComponentValue]])
-    -> DeclaredValue
-  {
+  /// longhand, knowing `element`. A value that fails is "invalid at
+  /// computed-value time", which behaves as `unset` (CSS Variables 1,
+  /// section 3).
+  func substituted(
+    _ value: DeclaredValue, _ customProperties: [String: [CSSComponentValue]],
+    element: ElementContext? = nil
+  ) -> DeclaredValue {
     guard case .unparsed(let unparsed) = value else { return value }
     guard
       let substituted = VariableSubstitution.substitute(
@@ -39,7 +52,12 @@ extension StyleComputer {
     if let keyword = CSSWideKeyword(substituted) {
       return .cssWide(keyword)
     }
-    guard let parsed = DeclarationParser.parseValue(substituted, as: definition) else {
+    let reparsed = ColorParser.$currentColor.withValue(element?.currentColor) {
+      CalculationEvaluator.$relativeLengths.withValue(element?.lengths) {
+        DeclarationParser.parseValue(substituted, as: definition)
+      }
+    }
+    guard let parsed = reparsed else {
       return .cssWide(.unset)
     }
     return parsed[index]

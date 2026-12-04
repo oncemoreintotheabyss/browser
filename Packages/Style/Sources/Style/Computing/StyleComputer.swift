@@ -19,6 +19,12 @@ struct StyleComputer {
   /// The order properties are computed in: those others depend on first.
   /// `font-size` is what `em` means everywhere else, `line-height` is what
   /// `lh` means, and `color` is what `currentcolor` means.
+  /// The properties whose relative lengths are the parent's font's
+  /// (CSS Values 4, section 6.1.1).
+  static let fontProperties: Set<StyleProperty> = [
+    .fontFamily, .fontSize, .fontStretch, .fontStyle, .fontWeight,
+  ]
+
   static let order: [StyleProperty] =
     [.fontSize, .fontFamily, .fontStretch, .fontStyle, .fontWeight, .lineHeight, .color]
     + StyleProperty.allCases.filter {
@@ -31,16 +37,24 @@ struct StyleComputer {
     var values: [StyleProperty: DeclaredValue] = [:]
     var content = GeneratedContent.normal
     for (id, declared) in cascaded {
-      let value = substituted(declared, customProperties)
       switch id {
-      case .physical(let property): values[property] = value
-      case .content: content = computedContent(value)
+      case .physical(let property): values[property] = declared
+      case .content: content = computedContent(substituted(declared, customProperties))
       case .custom, .logical: break
       }
     }
     var style = ComputedStyle(inheritingFrom: parent.style)
     for property in Self.order {
-      guard let value = values[property] else { continue }
+      guard let declared = values[property] else { continue }
+      // Substituted in order, so that `currentcolor` inside a color
+      // function is the element's computed `color` (its parent's in
+      // `color` itself), and relative lengths are the element's font's.
+      let value = substituted(
+        declared, customProperties,
+        element: ElementContext(
+          currentColor: property == .color ? parent.style.color : style.color,
+          lengths: Self.fontProperties.contains(property) ? parentLengths : lengths(of: style)))
+      values[property] = value
       apply(value, to: property, in: &style)
     }
     adjust(&style, cascaded: values)

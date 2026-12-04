@@ -1,0 +1,8 @@
+viewport 800x600
+block node=0 (0,0) 120x60 margin=[0 680 0 0]
+  line (0,0) 120x20 baseline=16
+    text node=1 (0,0) 280x20 baseline=16 "xxxx xxxx xxxx"
+  line (0,20) 120x20 baseline=16
+    text node=1 (0,20) 280x20 baseline=16 "xxxx xxxx xxxx"
+  line (0,40) 120x20 baseline=16
+    text node=1 (0,40) 240x20 baseline=16 "            "

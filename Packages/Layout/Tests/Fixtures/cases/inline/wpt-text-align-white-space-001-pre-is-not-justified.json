@@ -1,0 +1,15 @@
+{
+  "description": "text-align: justify on preformatted text that is wider than its block: the lines overflow and are start-aligned, and the preserved spaces after the last line feed make a line of their own. Only the block under test is ported.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/text/text-align-white-space-001.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 },
+        "text-align": "justify", "text-wrap-mode": "nowrap", "white-space-collapse": "preserve", "width": 120
+      },
+      "children": [{ "node": 2, "text": "xxxx xxxx xxxx\nxxxx xxxx xxxx\n            " }]
+    }
+  }
+}

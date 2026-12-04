@@ -12,6 +12,7 @@ URLs, fetching, MIME types, cookies, and web security. Packages: `WebURL`, `Fetc
 - **Content Security Policy.** `WebSecurity` parses CSP Level 3 policies from headers and `<meta>` and answers the spec's checks: requests and redirects, responses, inline scripts, styles, and attributes (nonces, hashes, `'strict-dynamic'`, `'unsafe-hashes'`), `javascript:` URLs, form submissions, `frame-ancestors`, `base-uri`, and `eval` and WebAssembly. Violations come back as data. Not yet called by Fetch or documents; `Packages/WebSecurity/AGENT.md` says where they must call it.
 - **Mixed content and secure contexts.** `WebSecurity` decides which origins and URLs are potentially trustworthy, which environments are secure contexts, which requests mixed content upgrades or blocks, and what `upgrade-insecure-requests` upgrades. Not yet called by Fetch either.
 - **HSTS.** `WebSecurity` parses `Strict-Transport-Security` (RFC 6797), keeps Known HSTS Hosts in memory or on SQLite with a clock passed in, matches subdomains, and upgrades `http` URLs. A browser-supplied preload list plugs in; none is bundled. Not yet called by Fetch.
+- **Permissions Policy.** `WebSecurity` parses `Permissions-Policy` (on the structured field parser) and `<iframe allow>`, inherits policies into frames, and answers whether a feature is enabled in a document for an origin, with violation reports as data. Its registry holds seven features so far. Not yet called by documents.
 
 ## Conformance
 

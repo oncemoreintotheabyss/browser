@@ -37,6 +37,15 @@ HTTP Strict Transport Security ([RFC 6797](https://www.rfc-editor.org/rfc/rfc679
 - `HSTSStore`, a protocol of `async throws` calls usable from any actor: `receive(_:for:overSecureTransport:)` (8.1, 8.1.1), `isKnownHSTSHost(_:)` (8.2), `isPreloaded(_:)`, `upgraded(_:)` (8.3 under main fetch's conditions), `entries()`, `remove(host:)`, `removeAll()`. Two actors conform: `InMemoryHSTSStore` and `SQLiteHSTSStore(url:clock:preloadList:)`. `HSTSEntry` (`host`, `expiry`, `includeSubDomains`).
 - `HSTSClock` (`SystemHSTSClock`), and the preload list seam `HSTSPreloadList` (`entry(forHost:)`, with `HSTSPreloadEntry`), with `EmptyHSTSPreloadList` and `InMemoryHSTSPreloadList`. No list is bundled.
 
+Permissions Policy ([spec](https://w3c.github.io/webappsec-permissions-policy/), read at `w3c/webappsec-permissions-policy@0ee9044`):
+
+- `PermissionsPolicyFeature` (`name`, `defaultAllowlist` `.all` or `.self`) and `PermissionsPolicyRegistry` (the supported features as data; `standard`, or the browser's own).
+- `PermissionsPolicyAllowlist` (`isAll`, `expressions`, `selfOrigin`, `srcOrigin`, `matches(_:)`, 4.7).
+- `DeclaredPermissionsPolicy` (`declarations`, `reportingConfiguration`), `init(parsingHeader:origin:registry:)` on the structured field parser (9.1, 9.2).
+- `PermissionsPolicyDirective.parse(_:containerOrigin:targetOrigin:registry:)` for the `allow` attribute (9.3) and `containerPolicy(allow:allowFullscreen:documentOrigin:declaredOrigin:registry:)` (9.4).
+- `PermissionsPolicy` (`inheritedPolicy`, `declaredPolicy`), `init(container:origin:isReportOnly:registry:)` (9.5), `init(container:origin:header:isReportOnly:registry:)` (9.6), `check(_:origin:documentOrigin:)` (9.9), `reportingEndpoint(for:)` (9.11); `PermissionsPolicy.Container` (the container's node document's policies and origin, and the container policy, for 9.7).
+- `PermissionsPolicyDocument` (`policy`, `reportOnlyPolicy`, `origin`) with `isFeatureEnabled(_:for:report:)` (9.10), returning whether it is enabled and a `PermissionsPolicyViolation` (`feature`, `disposition`, `endpoint`) to report.
+
 Consumed: `WebURL` (URLs and origins, which Fetch also passes around), Foundation, CryptoKit (hash sources), and the system SQLite (`SQLite3`).
 
 ## Integration
@@ -67,6 +76,7 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 - Navigation: `shouldBlockNavigation(_:isFormSubmission:)` on the initiator's list before fetching; `shouldBlockNavigationResponse(at:ancestorOrigins:)` on the response's list before creating the document. "Process a navigate response" and "download the hyperlink" abort when `mixedContent.shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)`.
 - A new document or worker gets `InsecureRequestsPolicy(cspList:url:inherited:)`, inheriting its embedding document's, and answers `isSecureContext` with `SecureContext.isSecureContext(_:topLevelCreationURL:)`.
 - The browser resolves `localhost` and `*.localhost` to loopback, which `Trustworthiness` assumes (let-localhost-be-localhost).
+- Permissions Policy: when a document is created, its policy is `PermissionsPolicy(container:origin:header:)` with the response's `Permissions-Policy` value (and a report-only one from `Permissions-Policy-Report-Only` with `isReportOnly: true`). For a child navigable, `container` holds the parent document's policies and origin and `PermissionsPolicyDirective.containerPolicy(allow:allowFullscreen:documentOrigin:declaredOrigin:)` from the `<iframe>`'s attributes; a top-level document passes nil. Every feature check (fullscreen, autoplay, payment, and so on) asks `PermissionsPolicyDocument.isFeatureEnabled(_:for:)` and reports the violation it returns.
 - `<script>`, `<style>`, event handler attributes, and `style` attributes: `shouldBlockInline(_:type:source:)`.
 - `<base href>`: `shouldBlockBase(_:)`. `eval` and `Function`: `shouldBlockStringCompilation(source:)`. WebAssembly compilation: `shouldBlockWasmCompilation()`.
 
@@ -76,6 +86,7 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 - Trusted Types (`'trusted-types-eval'`, `require-trusted-types-for`, `trusted-types`) is not done; string compilation is checked without it.
 - `connect-src` for WebTransport with a hash list (`'unsafe-webtransport-hashes'`) is not done: `CSPRequest` has no mode.
 - `sandbox` is parsed and kept; turning it into HTML's sandboxing flags and the worker initialization check are the document layer's.
+- Permissions Policy: the `document.permissionsPolicy` introspection API (7), potential-violation reports for containers (9.12), "should request be allowed to use feature" (9.15, for Client Hints), workers and worklets (an open spec issue), and `document.domain` ("same origin-domain" is "same origin" here) are not done. The standard registry holds seven features; the browser adds the others with their default allowlists as it implements them.
 
 ## Conformance
 
@@ -85,6 +96,7 @@ Run `script/bootstrap` once, then `script/test`.
 - web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`, the commit the other packages pin, fetched for `content-security-policy`, `mixed-content`, `permissions-policy`, and `secure-contexts`. Their tests are scripted pages, so the data-shaped cases are ported by hand to `Tests/Fixtures/`, each citing its upstream file, with wptserve's substitutions written out. The fixtures follow.
 - `content-security-policy/requests.json`: 103 of 103 request checks (`generic/only-valid-whitespaces-are-allowed.html`, `generic/invalid-characters-in-policy.html`, `generic/case-insensitive-scheme.sub.html`, `generic/source-list-wildcard-host-and-port.https.sub.html`, `generic/src-trailing-dot.sub.any.js`, `parsing/invalid-bytes.html`, `parsing/invalid-directive.html`, `img-src/`, `script-src/script-src-strict_dynamic_discard_source_expressions.html`, `script-src/script-src-sri_hash.sub.html`, `worker-src/dedicated-*`), each delivered by `<meta>`, by header, or both, as upstream does.
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, read as they are with the dimensions in `common/security-features/tools/spec.src.json`: every delivery value, subresource, origin, and redirection that is not excluded, for a top-level `https:` document, through main fetch's security steps (`SecurityFeaturesFetch`, which writes out wptserve's ports so a "downgrade" origin only loads when upgraded). Mixed content 468 of 468, Upgrade Insecure Requests 492 of 492, reported as "wpt mixed-content" and "wpt upgrade-insecure-requests". The other source contexts (frames, workers) change nothing in these checks and are not run; `a-tag`, `area-tag`, `mathml-a-tag`, and `svg-a-tag` are excluded upstream.
+- `permissions-policy/header-policy.json`: 44 of 44 subframe checks from `permissions-policy-header-policy-*.https.sub.html` (a top-level document's header, an `<iframe>`'s `allow`, and its origin).
 - `content-security-policy/inline.json`: 26 of 26 inline checks (`unsafe-hashes/`, `script-src/non-nonceable-elements.html`, `script-src/nonce-with-trailing-characters-blocked.html`, `parsing/keyword-source-with-trailing-characters.html`).
 
 The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. `WEBSECURITY_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are reported as "structured-field-tests".
@@ -92,6 +104,11 @@ The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- The Permissions Policy feature registry is data the browser passes in (`PermissionsPolicyRegistry`), and the standard one lists only the seven features whose default allowlist could be checked in a spec or a web-platform-tests default-policy test. Rejected: copying the companion `features.md` list, which names about sixty features but not their defaults; guessing defaults would silently enable features in cross-origin frames.
+- A `Permissions-Policy` member whose value is a lone string is read as a one-item list, as the structured header serialization (5.2) allows; the construct algorithm (9.2) alone would give it an empty allowlist.
+- An `allow` attribute origin whose host holds `*` is ignored: the attribute serialization forbids it (5.1), and `permissions-policy-header-policy-allowed-for-wildcard.https.sub.html` expects it. The header keeps wildcard host sources, which that test also expects.
+- Permissions-source-expressions are `CSPSourceExpression` scheme and host sources, matched with CSP's URL matching, as the spec defines them.
 
 - HSTS follows `Cookies`' shape: a public `async` store protocol, an in-memory and an SQLite actor, and the algorithms written once (`HSTSPolicy`) against an internal synchronous `HSTSTable`, so a response's header is checked and applied in one step. The SQLite wrapper is copied from `Cookies` (itself a copy of `BrowserData`'s), with `SQLiteError` made internal so a module importing both packages sees one public `SQLiteError`. Rejected: depending on `Cookies` for it (an unrelated contract), and a shared SQLite package now (a separate task, for when Storage needs one too; all copies move there then).
 - Known HSTS Host names are stored ASCII lowercase without a trailing dot, so `a.example.` matches `a.example`, as browsers do; RFC 6797 compares labels and does not say.

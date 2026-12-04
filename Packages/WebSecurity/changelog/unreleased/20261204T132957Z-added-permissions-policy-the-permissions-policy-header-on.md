@@ -1,0 +1,1 @@
+- Added Permissions Policy: the Permissions-Policy header on the structured field parser, the allow attribute, the feature registry as data, inherited policies, and is feature enabled in document for origin.

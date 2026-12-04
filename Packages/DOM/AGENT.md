@@ -14,7 +14,7 @@ Exposed to other packages:
 
 - `DOMTree`: a value that owns every node of a group of documents that can exchange nodes. All reading and mutation goes through it.
 - `NodeID`: a small `Sendable`, `Hashable` handle naming one node of a `DOMTree`. It says nothing about how nodes are stored.
-- `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `Namespace`, `DOMError`: plain values.
+- `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `Namespace`, `DOMError`, `DOMChange`: plain values.
 
 Consumed from other packages: nothing.
 
@@ -23,6 +23,7 @@ What each consumer is expected to use:
 - A tree builder: `createDocument`, the non-throwing `createElement(localName:namespace:prefix:in:)`, `setAttribute(_: Attribute, on:)`, `createTextNode`, `createComment`, `createProcessingInstruction(uncheckedTarget:data:in:)`, `createDocumentType(name:...)`, `append`, `insert`, `setMode`, and `templateContents(of:)`, the fragment a `template`'s children go into. `append` and `insert` throw when the standard says the node cannot go there (a second element in a document, say); the parser's rule for that case is to drop the node.
 - Selector matching and style: `following(_:within:)`, `parent(of:)`, the sibling reads, `kind(of:)`, `localName(of:)`, `namespaceURI(of:)`, `id(of:)`, `hasClass(_:of:ignoringASCIICase:)`, `attribute(localName:namespace:of:)`. These allocate nothing.
 - Layout: `firstChild(of:)`, `nextSibling(of:)`, `parent(of:)`, `kind(of:)`, `data(of:)`.
+- Whoever owns the tree and must react to its changes (style and layout invalidation, a document layer running `<script>` and `<style>`): `startRecordingChanges()`, then `takeChanges()` whenever it wants the `DOMChange`s since the last call. There is one log per tree, so one owner drains it and hands the records to the others.
 - Bindings: everything; each method names the member of the standard it implements.
 
 How the API is shaped, so additions stay consistent:
@@ -60,15 +61,38 @@ Its last row is not a candidate but `DOMTree` itself, driven through its public 
 
 In rough order of who is waiting for it:
 
-- A record of what changed (inserted, removed, attribute set) for the owner to drain, so Document and Style can react without `DOMTree` calling out.
 - Reclaiming removed nodes: the sweep and the generation count described under "How the JavaScript engine is expected to hold nodes".
-- An index from ID to element per document, so `element(withID:in:)` does not walk the tree.
+- The standard's mutation records, built on the change log (see "A change log the owner drains").
 - Attributes in one array owned by the tree (see "The reads that traversal is made of are inlinable").
 - `Attr` nodes, `isEqualNode`, `CharacterData` offsets (`substringData`, `insertData`, `splitText`), shadow trees, events, ranges, `NodeIterator` and `TreeWalker`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### An index of IDs for the whole tree, filtered at lookup
+
+Chosen: one dictionary for the whole `DOMTree` from ID to the rows of every element that has that ID, wherever the element is (any document, template contents, a detached subtree). Only attribute changes and copies update it; insertion, removal, and adoption never touch it. `element(withID:in:)` takes the candidates that are descendants of the root (a walk up from each candidate) and returns the first in tree order. Tree order, not the order IDs were set, still decides between duplicates.
+
+Rejected: an index per document of connected elements only, as engines keep for `getElementById`. Keeping it right means walking every inserted or removed subtree for IDs on every insertion and removal, which the parser does all day, and adoption would have to move entries between documents. The cost moved here is a lookup that grows with the number of elements sharing one ID across the tree, which is one in a valid page.
+
+Cost: a set of an attribute checks whether its local name is two bytes long before comparing it with `id`. Building the benchmark's tree measured 76 to 77 nanoseconds per node against 75 to 77 without the index (interleaved runs, `script/benchmark 1000000 public`; the workload has no IDs).
+
+### A change log the owner drains
+
+Chosen: every mutation appends a `DOMChange` to a list in the tree while recording is on, and the owner takes the list with `takeChanges()` whenever it wants. Records are plain data: insertion with the parent and the new siblings, removal with the old parent and old siblings, an attribute set (old value nil when added) or removed with its local name, namespace, and old value, and a character data change with the old value. There is one record per node: moving a node is a removal then an insertion, and inserting a fragment moves each child. Recording happens in the few primitives every mutation goes through (`link`, `unlink`, the three attribute list changes, the character data change), so no public method can forget it. Copies made by `clone` record their own assembly, which nobody can be watching; that is harmless and keeps the primitives simple.
+
+Recording is off until `startRecordingChanges()`, and then each mutation tests one flag. Measured on the benchmark's build (interleaved runs, `script/benchmark 1000000 public [recording]`, nanoseconds per node): off 75.1 to 75.3 against 74.7 to 74.9 before the log existed, so within noise; on 96.5 to 97.2, because every node then appends a record and every element an attribute record holding its strings.
+
+Rejected: callbacks (they would make `DOMTree` hold closures, losing `Sendable` and value semantics); a ring buffer that always records (it costs on every mutation whether anyone reads it or not, and a full ring loses records, so a consumer would need a way to know it missed some); a log per consumer (the owner fans out instead, which keeps the tree's state small).
+
+What the standard's mutation records will need from this (DOM, "Mutation observers"):
+
+- A `childList` record lists all nodes added and removed by one operation, with the previous and next sibling of the whole batch. Per-node records do not say where an operation starts and ends; the bindings will need either an operation marker in the log or to build records inside the method that performs the operation.
+- Inserting a fragment queues one record for the fragment's removed children (with the suppress observers flag, so only when observed) and one for the insertion; replacing all children queues one record. Here those are sequences of per-node records.
+- An attribute record names the attribute's local name and namespace and carries the old value only when an observer asked for it; this log always carries it.
+- `characterData` records carry the old value, as here. Observers on ancestors with `subtree` are matched by walking up from the target at the time of the mutation, which the log cannot do later; that is another reason the bindings may build records at the call rather than from the drained log.
+- Transient registered observers on removed nodes, and the "suppress observers" flag the parser and `replaceAll` use, have no equivalent here yet.
 
 ### The parser's processing instruction entry point is labeled `uncheckedTarget:`
 
@@ -123,7 +147,7 @@ The standard's `replaceChildren(...nodes)` first converts its arguments (nodes a
 
 The standard's insert, remove, and adopt algorithms also update live ranges and node iterators, queue mutation records, assign slots, enqueue custom element reactions, and run hooks other standards define (insertion steps, removing steps, adopting steps, children changed steps, post-connection steps). None of those exist yet, so the algorithms here are the validity checks plus the changes to the tree. The exception is the HTML `template` element's adopting and cloning steps (see "Template contents live in the DOM"). "Host-including inclusive ancestor" follows template contents' hosts; there are no shadow roots yet.
 
-Expected next: when the Document package needs to react to tree changes (a `<script>` being connected, a `<style>` changing), `DOMTree` should record what changed (a small log of inserted and removed nodes that the owner drains), not call back into other packages. A callback would make `DOMTree` hold a closure, which would cost it `Sendable` and value semantics.
+When the Document package needs to react to tree changes (a `<script>` being connected, a `<style>` changing), it reads the change log (see "A change log the owner drains"); `DOMTree` does not call back into other packages.
 
 ### Removed nodes are not freed
 

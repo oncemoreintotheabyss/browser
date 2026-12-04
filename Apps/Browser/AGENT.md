@@ -15,9 +15,10 @@ This is the only place that imports an engine package (`WebKitEngine`) next to `
 - `script/build`: builds the macOS app into `DerivedData/` (ignored by git).
 - `script/run`: builds, then launches the macOS app.
 
-The project depends on `../../Packages/BrowserUI`, `../../Packages/WebKitEngine`, `../../Packages/SwiftEngine`, and `../../Packages/BrowserData` as local packages.
+The project depends on `../../Packages/BrowserUI`, `../../Packages/WebKitEngine`, `../../Packages/SwiftEngine`, `../../Packages/BrowserData`, and `../../Packages/Cookies` as local packages.
 
 The app keeps its data (history, bookmarks, the session, settings) in one SQLite file, `Browser/BrowserData.sqlite` in its Application Support folder; the sandbox puts that inside the app's container (on macOS, `~/Library/Containers/io.github.oncemoreintotheabyss.Browser/Data/Library/Application Support/`). For a manual check, launch with `-DataStoreName Scratch` to use `Browser/Scratch.sqlite` instead and leave the real store alone.
+Cookies for the Swift engine are in a second file beside it, `Browser/<name>.cookies.sqlite` (`BrowserData.cookies.sqlite`, or `Scratch.cookies.sqlite` with `-DataStoreName Scratch`).
 To add another local package, add an `XCLocalSwiftPackageReference`, an `XCSwiftPackageProductDependency`, and a `PBXBuildFile` in the Frameworks phase, or use Xcode's Add Package Dependencies.
 
 ## Checks
@@ -36,6 +37,7 @@ To look at the app in a simulator without opening Simulator: `xcrun simctl boot 
 
 Newest first.
 
+- Cookies are on for the Swift engine. The app owns one `SQLiteCookieStore` (`CookieStoreLocation`, falling back to an `InMemoryCookieStore` with a logged error when the file cannot be opened) and hands it to `SwiftEngine(cookieStore:)`. At launch `CookieSessionStart` calls `endSession()` unless the last session is restored (the `restoresLastSession` setting is on and no `-HomeURL` was given), so restored tabs keep their session cookies. A separate file rather than tables in `BrowserData.sqlite`: the `Cookies` package owns its schema, and a private window or a profile can swap the whole store. Known gap: `endSession()` runs in a task after the settings are read, so a page that loads in the first instant after launch could still send a session cookie from before. WebKit keeps its own cookies; the two engines do not share a jar. The project lists `Cookies` as a direct package dependency, because the app names its types.
 - `SwiftEngine` is registered after `WebKitEngine`, so WebKit stays the default for a new tab and the engine picker offers "Swift". Checked in the running macOS app: switching a tab to Swift reloads its address with the Swift engine, links and back and forward work. Plain `http` sites other than localhost fail under App Transport Security with the Swift engine (URLSession enforces it, WebKit's web content does not); allowing them needs an Info.plist with `NSAppTransportSecurity`, which the generated Info.plist cannot hold. Left for a decision of its own.
 - The store is `BrowserData`'s `SQLiteBrowserDataStore` at `Application Support/Browser/<name>.sqlite`, where the name is `BrowserData` unless the `-DataStoreName` launch argument gives another (letters, digits, and hyphens only, so it cannot leave the folder). A store that cannot be opened (for example, one written by a newer build) is left untouched, the failure is logged, and the app runs on an in-memory store rather than not starting. The project lists `BrowserData` as a direct package dependency, because the app now names its types; before, it only arrived through `BrowserUI`.
 - Checked in the running macOS app with a scratch store: two windows with three tabs were saved on quit and came back as two windows with the same tabs and selection; restored tabs did not add visits; turning off restore, setting a home page, and choosing Bing in Settings were saved and took effect after a relaunch.

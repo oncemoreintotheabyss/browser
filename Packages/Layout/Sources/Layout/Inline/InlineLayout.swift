@@ -56,6 +56,10 @@ struct InlineLayout {
     /// How far down from the top of the content box the next line goes.
     var offset = 0.0
 
+    /// The static positions of absolutely positioned boxes on a line that
+    /// does not exist, which have no line fragment to go in.
+    var staticPositions: [Fragment] = []
+
     /// The top of the next line in the block formatting context.
     var top: Double { frame.position.y + offset }
   }
@@ -87,6 +91,8 @@ struct InlineLayout {
         result.fragments.append(.line(line))
         result.hasLines = true
       }
+      result.fragments.append(contentsOf: state.staticPositions)
+      state.staticPositions = []
       // A float's fragment follows the line it was met on.
       for index in state.floats.takePlaced() {
         let float = content.floats[index].fragment(
@@ -118,11 +124,18 @@ struct InlineLayout {
       }
       let (items, trailingHangingWidth) = trimming.trimmed(line)
       let placed = state.placement.place(items)
+      let band = state.floats.band
       guard Self.exists(items, endsWithForcedBreak: line.endsWithForcedBreak, in: content) else {
+        state.staticPositions = Self.staticPositions(
+          in: items,
+          at: Point(
+            x: band.left - state.frame.position.x + state.frame.origin.x,
+            y: state.frame.origin.y + state.offset
+          )
+        )
         state.floats.finishLine(bottom: state.top)
         return .some(nil)
       }
-      let band = state.floats.band
       if placed.width - trailingHangingWidth > band.width, band.isShortened,
         let below = state.floats.context.nextBottom(below: state.top)
       {
@@ -153,6 +166,19 @@ struct InlineLayout {
     }
   }
 
+  /// The static positions of the absolutely positioned boxes among `items`,
+  /// all at `origin`: the start of a line that does not exist, and so has
+  /// no height and no content to come after.
+  private static func staticPositions(in items: [InlineItem], at origin: Point) -> [Fragment] {
+    items.compactMap { item in
+      guard case .absolute(let node) = item else { return nil }
+      return StaticPosition.placeholder(
+        for: node,
+        at: Rectangle(origin: origin, size: Size(width: 0, height: 0))
+      )
+    }
+  }
+
   /// Whether a line exists at all.
   ///
   /// Section 9.4.2: "Line boxes that contain no text, no preserved white
@@ -173,7 +199,7 @@ struct InlineLayout {
       switch item {
       case .atomic, .tab: true
       case .end(let index), .start(let index): content.boxes[index].hasNonZeroEdges
-      case .float, .forcedBreak: false
+      case .absolute, .float, .forcedBreak: false
       case .text(let segment): !segment.text.isEmpty
       }
     }

@@ -46,6 +46,18 @@ struct FragmentPlacement {
       )
     case .inline(let piece):
       return .box(inlineFragment(piece, item: item, baseline: baseline, parentOrigin: parentOrigin))
+    case .absolute(let node, let left):
+      // The static position of a box that was inline-level: where it
+      // would have started on the line, at the top of the line box.
+      return StaticPosition.placeholder(
+        for: node,
+        at: Rectangle(
+          left: left + offset - parentOrigin.x,
+          top: -parentOrigin.y,
+          width: 0,
+          height: 0
+        )
+      )
     case .atomic(let index, let left):
       let atomic = content.atomics[index]
       var fragment = atomic.block.fragment

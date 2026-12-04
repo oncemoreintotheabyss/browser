@@ -13,7 +13,7 @@ struct InlineWidths {
     case .start(let index): content.boxes[index].startWidth
     case .end(let index): content.boxes[index].endWidth
     case .atomic(let index): content.atomics[index].outerWidth
-    case .float, .forcedBreak: 0
+    case .absolute, .float, .forcedBreak: 0
     }
   }
 

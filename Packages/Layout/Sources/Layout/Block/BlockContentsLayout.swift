@@ -103,6 +103,10 @@ extension BlockLayout {
     flow: inout BlockFlow,
     floats: inout FloatContext
   ) {
+    if child.isAbsolutelyPositioned, let node = child.node {
+      flow.addStaticPosition(of: node, width: containingBlock.width)
+      return
+    }
     let containingBlockLeft = flow.frame.left + flow.contentOrigin.x
     if child.isFloat {
       let float = layoutFloat(child, in: containingBlock, containingBlockLeft: containingBlockLeft)

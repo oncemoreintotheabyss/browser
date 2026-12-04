@@ -14,17 +14,24 @@ struct BlockLayout {
   /// itself and does not look at `position`.
   ///
   /// `width` replaces the used width and horizontal margins, for a box that
-  /// avoids floats.
+  /// avoids floats or is absolutely positioned. `height` replaces the
+  /// content height `height` asks for (`min-height` and `max-height` still
+  /// apply), for an absolutely positioned box whose `top` and `bottom` set
+  /// it.
   func layout(
     _ box: Box,
     in containingBlock: ContainingBlock,
     at position: FlowPosition,
     floats: inout FloatContext,
-    width: BlockWidth.Solution? = nil
+    width: BlockWidth.Solution? = nil,
+    height specifiedHeight: Double? = nil
   ) -> LaidOutBlock {
     let edges = BoxEdges(style: box.style, containingBlockWidth: containingBlock.width)
     let width = width ?? usedWidth(of: box, edges: edges, in: containingBlock)
-    let height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
+    var height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
+    if let specifiedHeight {
+      height.specified = specifiedHeight
+    }
     let adjacency = MarginAdjacency(box: box, edges: edges, height: height)
     let inside = ContainingBlock(
       width: width.content,

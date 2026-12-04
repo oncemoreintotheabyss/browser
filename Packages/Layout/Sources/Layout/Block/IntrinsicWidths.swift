@@ -31,8 +31,10 @@ struct IntrinsicWidths {
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest
       // min-content contribution of its in-flow or floated children"; and
-      // the same for max-content.
-      return box.children.reduce(.zero) { sizes, child in
+      // the same for max-content. Absolutely positioned children
+      // contribute nothing.
+      let children = box.children.filter { !$0.isAbsolutelyPositioned }
+      return children.reduce(.zero) { sizes, child in
         let contribution = contribution(of: child)
         return IntrinsicSizes(
           minimum: max(sizes.minimum, contribution.minimum),

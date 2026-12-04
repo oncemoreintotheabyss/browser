@@ -120,7 +120,7 @@ struct LineBreaker {
     case .tab(let tab):
       group.append(item)
       groupEndsAtOpportunity = tab.breaksAfter
-    case .end, .float, .start:
+    case .absolute, .end, .float, .start:
       group.append(item)
     }
   }
@@ -159,7 +159,7 @@ struct LineBreaker {
     var width = 0.0
     for item in items {
       switch item {
-      case .end, .float, .start:
+      case .absolute, .end, .float, .start:
         continue
       case .text(let segment) where segment.spacesCollapse:
         let text = TextSegmenter.removingLeadingSpaces(segment.text)
@@ -187,7 +187,7 @@ struct LineBreaker {
       width += widths.width(of: item, at: start + width)
       switch item {
       case .text(let segment): trailing = segment.trailingSpaceWidth
-      case .end, .float, .forcedBreak: break
+      case .absolute, .end, .float, .forcedBreak: break
       case .atomic, .start, .tab: trailing = 0
       }
     }

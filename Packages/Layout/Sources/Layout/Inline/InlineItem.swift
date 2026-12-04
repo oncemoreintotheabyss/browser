@@ -26,6 +26,10 @@ enum InlineItem: Sendable {
   /// the line; the line breaker hands it to the float context where it is
   /// met, and it never ends up in a line's items.
   case float(Int)
+
+  /// An absolutely positioned box. It takes no room on the line; where it
+  /// would have been is its static position (CSS 2, section 10.3.7).
+  case absolute(StyledNodeID)
 }
 
 /// A run of text between two soft wrap opportunities, or from one to the

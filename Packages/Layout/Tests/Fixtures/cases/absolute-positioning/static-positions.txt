@@ -1,0 +1,12 @@
+viewport 800x600
+block node=0 (0,0) 800x60
+  block node=1 (0,0) 800x10 margin=[0 0 20 0]
+  block node=2 (0,30) 30x5
+  block node=3 (0,30) 800x10 margin=[5 0 0 0]
+  block node=4 (0,40) 800x10
+    line (0,40) 800x10 baseline=8
+      text node=5 (0,40) 20x10 baseline=8 "ab"
+      text node=7 (20,40) 20x10 baseline=8 "cd"
+  block node=6 (20,40) 10x10
+  block node=8 (0,50) 800x10
+  block node=9 (770,50) 30x5

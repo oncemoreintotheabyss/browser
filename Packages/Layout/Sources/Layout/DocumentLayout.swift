@@ -39,16 +39,34 @@ public struct DocumentLayout: Sendable {
       height: viewport.height,
       direction: root.style.direction
     )
-    let measurer = StyledTextMeasurer(measurer: textMeasurer)
+    let blockLayout = BlockLayout(measurer: StyledTextMeasurer(measurer: textMeasurer))
     var floats = FloatContext()
-    let laidOut = BlockLayout(measurer: measurer)
-      .layout(root, in: initialContainingBlock, at: .origin, floats: &floats)
+    let laidOut = blockLayout.layout(
+      root, in: initialContainingBlock, at: .origin, floats: &floats)
     var fragment = laidOut.fragment
     // The root element's margins do not collapse with anything
     // (CSS 2, section 8.3.1), so its top margin is all there is above it.
     fragment.borderBox.origin.y = fragment.margin.top
     fragment.borderBox.origin.x += laidOut.relativeOffset.x
     fragment.borderBox.origin.y += laidOut.relativeOffset.y
-    return FragmentTree(viewport: viewport, root: fragment)
+    let positioning = AbsolutePositioning(
+      tree: tree,
+      boxes: Self.absolutelyPositionedBoxes(in: root),
+      viewport: viewport,
+      layout: AbsoluteBoxLayout(blockLayout: blockLayout)
+    )
+    return FragmentTree(viewport: viewport, root: positioning.placingBoxes(in: fragment))
+  }
+
+  /// Every absolutely positioned box in the box tree under `box`, by node.
+  private static func absolutelyPositionedBoxes(in box: Box) -> [StyledNodeID: Box] {
+    var found: [StyledNodeID: Box] = [:]
+    for child in box.children {
+      found.merge(absolutelyPositionedBoxes(in: child)) { first, _ in first }
+      if child.isAbsolutelyPositioned, let node = child.node {
+        found[node] = child
+      }
+    }
+    return found
   }
 }

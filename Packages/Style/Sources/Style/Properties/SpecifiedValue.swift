@@ -10,6 +10,9 @@ import StyleOutput
 public enum SpecifiedValue: Sendable, Hashable {
   case color(StyleColor)
   case content(GeneratedContent)
+  /// `counter-reset`, `counter-increment`, or `counter-set`: the counters
+  /// named, in order; empty for `none`.
+  case counterChanges([CounterChange])
   case display(Display)
   case fontFamily([FontFamily])
   case fontSize(FontSize)
@@ -41,6 +44,24 @@ public enum SpecifiedValue: Sendable, Hashable {
   }
 }
 
+/// One counter of `counter-reset`, `counter-increment`, or `counter-set`
+/// (CSS Lists 3, sections 4.1 and 4.2) and its integer.
+public struct CounterChange: Sendable, Hashable {
+  public var name: String
+  /// The integer written; nil when left out, which is 0 for a reset and a
+  /// set, 1 for an increment, and "computed from the list" for a reversed
+  /// reset.
+  public var value: Int?
+  /// Whether `counter-reset` names it as `reversed(name)`.
+  public var isReversed: Bool
+
+  public init(name: String, value: Int?, isReversed: Bool = false) {
+    self.name = name
+    self.value = value
+    self.isReversed = isReversed
+  }
+}
+
 /// The value of `content`: CSS Generated Content 3, section 1.
 public enum GeneratedContent: Sendable, Hashable {
   case none
@@ -52,6 +73,11 @@ public enum GeneratedContent: Sendable, Hashable {
     /// `attr(name)`: the element's attribute, or nothing.
     case attribute(String)
     case closeQuote
+    /// `counter(name, style)`: the innermost counter of that name.
+    case counter(name: String, style: String)
+    /// `counters(name, separator, style)`: every counter of that name,
+    /// outermost first.
+    case counters(name: String, separator: String, style: String)
     case noCloseQuote
     case noOpenQuote
     case openQuote

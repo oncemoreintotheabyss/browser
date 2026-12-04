@@ -47,12 +47,13 @@ struct StyleComputer {
   func compute(_ cascaded: [PropertyID: DeclaredValue]) -> ComputedElement {
     let customProperties = computeCustomProperties(cascaded)
     var values: [StyleProperty: DeclaredValue] = [:]
-    var content = GeneratedContent.normal
+    var computed = ComputedElement(
+      style: .initial, customProperties: customProperties, content: .normal)
     for (id, declared) in cascaded {
       switch id {
       case .physical(let property): values[property] = declared
-      case .content: content = computedContent(substituted(declared, customProperties))
       case .custom, .logical: break
+      default: computeOwnProperty(id, substituted(declared, customProperties), into: &computed)
       }
     }
     var style = ComputedStyle(inheritingFrom: parent.style)
@@ -76,16 +77,38 @@ struct StyleComputer {
       computer.apply(value, to: property, in: &style)
     }
     computer.adjust(&style, cascaded: values)
-    return ComputedElement(style: style, customProperties: customProperties, content: content)
+    computed.style = style
+    return computed
   }
 
-  /// `content` is not inherited: `inherit` takes the parent's, anything
-  /// else that is not a value is `normal`.
-  private func computedContent(_ value: DeclaredValue) -> GeneratedContent {
-    switch value {
-    case .specified(.content(let content)): content
-    case .cssWide(.inherit): parent.content
-    default: .normal
+  /// The properties Style keeps for itself: `content` and the counter
+  /// properties. None inherits: `inherit` takes the parent's, anything
+  /// else that is not a value is the initial value.
+  private func computeOwnProperty(
+    _ id: PropertyID, _ value: DeclaredValue, into computed: inout ComputedElement
+  ) {
+    let isInherit = value == .cssWide(.inherit)
+    let changes: [CounterChange]
+    if case .specified(.counterChanges(let specified)) = value {
+      changes = specified
+    } else {
+      changes = []
+    }
+    switch id {
+    case .content:
+      if case .specified(.content(let content)) = value {
+        computed.content = content
+      } else {
+        computed.content = isInherit ? parent.content : .normal
+      }
+    case .counterIncrement:
+      computed.counters.increment = isInherit ? parent.counters.increment : changes
+    case .counterReset:
+      computed.counters.reset = isInherit ? parent.counters.reset : changes
+    case .counterSet:
+      computed.counters.set = isInherit ? parent.counters.set : changes
+    default:
+      break
     }
   }
 

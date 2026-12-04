@@ -235,5 +235,8 @@ all: initial
   writing-mode: initial
   z-index: initial
   content: initial
+  counter-increment: initial
+  counter-reset: initial
+  counter-set: initial
 all: red
   invalid

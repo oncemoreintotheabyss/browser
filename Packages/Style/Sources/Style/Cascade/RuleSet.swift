@@ -26,8 +26,8 @@ public struct RuleSet: Sendable {
     var selector: ComplexSelector
     var specificity: SelectorSpecificity
     var rule: Int
-    /// The pseudo-element the selector styles, if any; only `::before` and
-    /// `::after` are kept.
+    /// The pseudo-element the selector styles, if any; only `::before`,
+    /// `::after`, and `::marker` are kept.
     var pseudoElement: PseudoElement?
     /// What the subject's ancestors must have, for the `AncestorFilter`.
     var ancestorHashes: [UInt32]
@@ -113,7 +113,7 @@ public struct RuleSet: Sendable {
   private mutating func file(_ selector: ComplexSelector, rule: Int) {
     var pseudoElement: PseudoElement?
     if let selected = selector.pseudoElement?.pseudoElement {
-      guard selected == .before || selected == .after else { return }
+      guard selected == .before || selected == .after || selected == .marker else { return }
       pseudoElement = selected
     }
     let entry = Entry(

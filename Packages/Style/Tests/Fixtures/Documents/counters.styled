@@ -1,0 +1,465 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#inheritance { counter-reset: example 0; }\n#inheritance > .item, #inheritance .inner { counter-increment: example; }\n#inheritance > .item::before, #inheritance .inner::before { content: counter(example); }\n#inheritance > .last::before { content: counter(example); }\n\n#headings { counter-reset: h1 h2 h3; }\n#headings h1 { counter-increment: h1; counter-reset: h2 h3; }\n#headings h2 { counter-increment: h2; counter-reset: h3; }\n#headings h3 { counter-increment: h3; }\n#headings h1::before { content: counter(h1, upper-alpha) \" \"; }\n#headings h2::before { content: counter(h1, upper-alpha) \".\" counter(h2, decimal) \" \"; }\n#headings h3::before { content: counter(h1, upper-alpha) \".\" counter(h2, decimal) \".\" counter(h3, lower-roman) \" \"; }\n#headings .hidden { display: none; }\n\n#nested li::marker { content: \"(\" counters(list-item, \".\") \") \"; }\n\n#styles .string { list-style-type: \"→ \"; }\n#styles .none { list-style-type: none; }\n#styles .roman { list-style-type: upper-roman; }\n#styles .zero { list-style-type: decimal-leading-zero; }\n#styles .unknown { list-style-type: my-style; }\n#styles .no-marker::marker { content: none; }\n#styles .set { counter-set: list-item 7; }\n#styles .twice { counter-increment: list-item 2; }\n\n#bullets li { list-style-type: inherit; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#inheritance
+      display: block;
+      "\n  "
+      div.item
+        display: block;
+        div.item::before
+          "1"
+        "foo "
+        div.inner
+          display: block;
+          div.inner::before
+            "2"
+          "bar"
+      "\n  "
+      div.last
+        display: block;
+        div.last::before
+          "2"
+      "\n"
+    "\n\n"
+    div#headings
+      display: block;
+      "\n  "
+      h1
+        display: block;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 21.44px;
+        margin-top: 21.44px;
+        h1::before
+          font-size: 32px;
+          font-weight: 700;
+          "A "
+        "First"
+      "\n  "
+      h2
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 19.92px;
+        margin-top: 19.92px;
+        h2::before
+          font-size: 24px;
+          font-weight: 700;
+          "A.1 "
+        "First"
+      "\n  "
+      h2.hidden
+        display: none;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 19.92px;
+        margin-top: 19.92px;
+        h2.hidden::before
+          font-size: 24px;
+          font-weight: 700;
+          "A.1 "
+      "\n  "
+      h2
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 19.92px;
+        margin-top: 19.92px;
+        h2::before
+          font-size: 24px;
+          font-weight: 700;
+          "A.2 "
+        "Second"
+      "\n  "
+      h3
+        display: block;
+        font-size: 18.72px;
+        font-weight: 700;
+        margin-bottom: 18.72px;
+        margin-top: 18.72px;
+        h3::before
+          font-size: 18.72px;
+          font-weight: 700;
+          "A.2.i "
+        "First"
+      "\n  "
+      h1
+        display: block;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 21.44px;
+        margin-top: 21.44px;
+        h1::before
+          font-size: 32px;
+          font-weight: 700;
+          "B "
+        "Second"
+      "\n  "
+      h2
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 19.92px;
+        margin-top: 19.92px;
+        h2::before
+          font-size: 24px;
+          font-weight: 700;
+          "B.1 "
+        "First"
+      "\n"
+    "\n\n"
+    ol#nested
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "(1) "
+        "one"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "(2) "
+        "two\n    "
+        ol
+          display: block;
+          list-style-type: decimal;
+          padding-left: 40px;
+          text-align: left;
+          "\n      "
+          li
+            display: list-item;
+            list-style-type: decimal;
+            text-align: left;
+            li::marker
+              list-style-type: decimal;
+              text-align: left;
+              text-wrap-mode: nowrap;
+              white-space-collapse: preserve;
+              "(2.1) "
+            "nested one"
+          "\n      "
+          li
+            display: list-item;
+            list-style-type: decimal;
+            text-align: left;
+            li::marker
+              list-style-type: decimal;
+              text-align: left;
+              text-wrap-mode: nowrap;
+              white-space-collapse: preserve;
+              "(2.2) "
+            "nested two"
+          "\n    "
+        "\n  "
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "(3) "
+        "three"
+      "\n"
+    "\n\n"
+    ol#attributes
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "3. "
+        "start"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "10. "
+        "value"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "11. "
+        "after value"
+      "\n"
+    "\n\n"
+    ol#reversed
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "3. "
+        "first"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "2. "
+        "second"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "1. "
+        "third"
+      "\n"
+    "\n\n"
+    ol#reversed-start
+      display: block;
+      list-style-type: lower-roman;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: lower-roman;
+        text-align: left;
+        li::marker
+          list-style-type: lower-roman;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "x. "
+        "first"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: lower-roman;
+        text-align: left;
+        li::marker
+          list-style-type: lower-roman;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "ix. "
+        "second"
+      "\n"
+    "\n\n"
+    ol#styles
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li.string
+        display: list-item;
+        list-style-type: "→ ";
+        text-align: left;
+        li.string::marker
+          list-style-type: "→ ";
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "→ "
+        "string"
+      "\n  "
+      li.none
+        display: list-item;
+        list-style-type: none;
+        text-align: left;
+        "none"
+      "\n  "
+      li.roman
+        display: list-item;
+        list-style-type: upper-roman;
+        text-align: left;
+        li.roman::marker
+          list-style-type: upper-roman;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "III. "
+        "roman"
+      "\n  "
+      li.zero
+        display: list-item;
+        list-style-type: decimal-leading-zero;
+        text-align: left;
+        li.zero::marker
+          list-style-type: decimal-leading-zero;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "04. "
+        "leading zero"
+      "\n  "
+      li.unknown
+        display: list-item;
+        list-style-type: my-style;
+        text-align: left;
+        li.unknown::marker
+          list-style-type: my-style;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "5. "
+        "unknown"
+      "\n  "
+      li.no-marker
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        "content none"
+      "\n  "
+      li.set
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li.set::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "7. "
+        "set"
+      "\n  "
+      li.twice
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li.twice::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "9. "
+        "twice"
+      "\n"
+    "\n\n"
+    ul#bullets
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        text-align: left;
+        li::marker
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "• "
+        "disc\n    "
+        ul
+          display: block;
+          list-style-type: circle;
+          padding-left: 40px;
+          text-align: left;
+          "\n      "
+          li
+            display: list-item;
+            list-style-type: circle;
+            text-align: left;
+            li::marker
+              list-style-type: circle;
+              text-align: left;
+              text-wrap-mode: nowrap;
+              white-space-collapse: preserve;
+              "◦ "
+            "circle\n        "
+            ul
+              display: block;
+              list-style-type: square;
+              padding-left: 40px;
+              text-align: left;
+              li
+                display: list-item;
+                list-style-type: square;
+                text-align: left;
+                li::marker
+                  list-style-type: square;
+                  text-align: left;
+                  text-wrap-mode: nowrap;
+                  white-space-collapse: preserve;
+                  "▪ "
+                "square"
+            "\n      "
+          "\n    "
+        "\n  "
+      "\n"
+    "\n\n\n"

@@ -87,6 +87,29 @@ extension RuleSet {
     return result
   }
 
+  /// The declarations of presentational hints: in the user-agent origin
+  /// (see the origins decision), after every user-agent rule.
+  func presentationalHintDeclarations(_ declarations: [CascadeDeclaration])
+    -> [MatchedDeclaration]
+  {
+    let afterEveryLayer = Int(Int32.max)
+    return declarations.enumerated().map { position, declaration in
+      MatchedDeclaration(
+        priority: CascadePriority(
+          level: CascadePriority.level(origin: .userAgent, isImportant: false),
+          layer: afterEveryLayer,
+          specificity: .zero,
+          order: rules.count
+        ),
+        position: position,
+        declaration: declaration.declaration,
+        origin: .userAgent,
+        layerRank: afterEveryLayer,
+        rule: -2
+      )
+    }
+  }
+
   /// The declarations of a `style` attribute, which are author-origin,
   /// element-attached, and after every stylesheet (section 6.1).
   func styleAttributeDeclarations(_ declarations: [CascadeDeclaration]) -> [MatchedDeclaration] {

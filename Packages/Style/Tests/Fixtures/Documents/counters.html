@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Counters and markers: CSS Lists 3, sections 3 and 4, and the HTML Standard's list rendering (section 15.3.8). Each element's title says what its marker or generated text must be. -->
+<style>
+#inheritance { counter-reset: example 0; }
+#inheritance > .item, #inheritance .inner { counter-increment: example; }
+#inheritance > .item::before, #inheritance .inner::before { content: counter(example); }
+#inheritance > .last::before { content: counter(example); }
+
+#headings { counter-reset: h1 h2 h3; }
+#headings h1 { counter-increment: h1; counter-reset: h2 h3; }
+#headings h2 { counter-increment: h2; counter-reset: h3; }
+#headings h3 { counter-increment: h3; }
+#headings h1::before { content: counter(h1, upper-alpha) " "; }
+#headings h2::before { content: counter(h1, upper-alpha) "." counter(h2, decimal) " "; }
+#headings h3::before { content: counter(h1, upper-alpha) "." counter(h2, decimal) "." counter(h3, lower-roman) " "; }
+#headings .hidden { display: none; }
+
+#nested li::marker { content: "(" counters(list-item, ".") ") "; }
+
+#styles .string { list-style-type: "→ "; }
+#styles .none { list-style-type: none; }
+#styles .roman { list-style-type: upper-roman; }
+#styles .zero { list-style-type: decimal-leading-zero; }
+#styles .unknown { list-style-type: my-style; }
+#styles .no-marker::marker { content: none; }
+#styles .set { counter-set: list-item 7; }
+#styles .twice { counter-increment: list-item 2; }
+
+#bullets li { list-style-type: inherit; }
+</style>
+</head>
+<body>
+<div id="inheritance">
+  <div class="item" title="1">foo <div class="inner" title="2">bar</div></div>
+  <div class="last" title="2: inherits the counter from its sibling and the value from bar"></div>
+</div>
+
+<div id="headings">
+  <h1 title="A">First</h1>
+  <h2 title="A.1">First</h2>
+  <h2 class="hidden" title="no box, so no increment"></h2>
+  <h2 title="A.2">Second</h2>
+  <h3 title="A.2.i">First</h3>
+  <h1 title="B">Second</h1>
+  <h2 title="B.1">First</h2>
+</div>
+
+<ol id="nested">
+  <li title="(1)">one</li>
+  <li title="(2)">two
+    <ol>
+      <li title="(2.1)">nested one</li>
+      <li title="(2.2)">nested two</li>
+    </ol>
+  </li>
+  <li title="(3)">three</li>
+</ol>
+
+<ol id="attributes" start="3">
+  <li title="3.">start</li>
+  <li value="10" title="10.">value</li>
+  <li title="11.">after value</li>
+</ol>
+
+<ol id="reversed" reversed>
+  <li title="3.">first</li>
+  <li title="2.">second</li>
+  <li title="1.">third</li>
+</ol>
+
+<ol id="reversed-start" reversed start="10" type="i">
+  <li title="x.">first</li>
+  <li title="ix.">second</li>
+</ol>
+
+<ol id="styles">
+  <li class="string" title="→ ">string</li>
+  <li class="none" title="no marker">none</li>
+  <li class="roman" title="III.">roman</li>
+  <li class="zero" title="04.">leading zero</li>
+  <li class="unknown" title="5.: an unknown style is decimal">unknown</li>
+  <li class="no-marker" title="no marker">content none</li>
+  <li class="set" title="7.">set</li>
+  <li class="twice" title="9.">twice</li>
+</ol>
+
+<ul id="bullets">
+  <li title="• ">disc
+    <ul>
+      <li title="◦ ">circle
+        <ul><li title="▪ ">square</li></ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+</body>
+</html>

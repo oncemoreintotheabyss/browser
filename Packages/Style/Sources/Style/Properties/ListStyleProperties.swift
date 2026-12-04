@@ -15,7 +15,7 @@ enum ListStyleProperties {
 
   /// `<counter-style> | <string> | none`. A counter style is named by a
   /// `<custom-ident>`; the predefined names are matched in ASCII lowercase,
-  /// as CSS Counter Styles 3, section 3, says, and others kept as written.
+  /// as CSS Counter Styles 3, section 2.1, says, and others kept as written.
   static func type(_ cursor: inout ValueCursor) -> ListStyleType? {
     switch cursor.next?.tokenKind {
     case .identifier(let name):

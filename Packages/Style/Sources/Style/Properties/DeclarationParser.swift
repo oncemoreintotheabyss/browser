@@ -66,7 +66,8 @@ public enum DeclarationParser {
   private static func all(_ value: [CSSComponentValue]) -> [PropertyDeclaration] {
     guard let keyword = CSSWideKeyword(value) else { return [] }
     let properties =
-      StyleProperty.allCases.filter { $0 != .direction }.map(PropertyID.physical) + [.content]
+      StyleProperty.allCases.filter { $0 != .direction }.map(PropertyID.physical)
+      + [.content, .counterIncrement, .counterReset, .counterSet]
     return properties.map { PropertyDeclaration(property: $0, value: .cssWide(keyword)) }
   }
 

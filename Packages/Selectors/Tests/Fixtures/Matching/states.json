@@ -1,5 +1,5 @@
 {
-  "source": "Selectors Level 4, sections 8, 9, and 12: the pseudo-classes whose truth comes from the host. The tree's test-states attributes say which states each element is in. Written for this package; the expected matches were worked out by hand.",
+  "source": "Selectors Level 4, sections 8, 9, and 12, and the HTML Standard, section 4.16.3: the pseudo-classes whose truth comes from the host. The tree's test-states and test-custom-states attributes say which states and custom states each element is in. Written for this package; the expected matches were worked out by hand.",
   "cases": [
     { "selector": ":hover", "matches": ["link"] },
     { "selector": "a:link:hover", "matches": ["link"] },
@@ -27,6 +27,14 @@
     { "selector": ":is(:hover, :focus)", "matches": ["link", "input"] },
     { "selector": "form:has(:focus)", "matches": ["form"] },
     { "selector": "form:has(:checked + :disabled)", "matches": ["form"] },
-    { "selector": ":focus ~ input", "matches": ["other"] }
+    { "selector": ":focus ~ input", "matches": ["other"] },
+    { "selector": ":user-valid", "matches": ["input"] },
+    { "selector": ":popover-open", "matches": ["menu"] },
+    { "selector": ":state(open)", "matches": ["toggle"] },
+    { "selector": ":state(--busy)", "matches": ["toggle"] },
+    { "selector": ":state(Open)", "matches": [] },
+    { "selector": ":state(closed)", "matches": [] },
+    { "selector": "body:has(:state(open))", "matches": ["body"] },
+    { "selector": ":not(:state(open))", "matches": ["root", "body", "link", "form", "input", "other", "menu"] }
   ]
 }

@@ -22,6 +22,7 @@ extension SelectorParser {
       return parseNth(arguments, context: context).map { .nthLastChild($0.0, matching: $0.1) }
     case "nth-last-of-type": return CSSAnPlusB(Array(arguments)).map { .nthLastOfType($0) }
     case "nth-of-type": return CSSAnPlusB(Array(arguments)).map { .nthOfType($0) }
+    case "state": return Self.parseCustomState(arguments)
     case "where": return .where(parseForgivingSelectorList(arguments, context: context))
     default: return nil
     }
@@ -122,6 +123,16 @@ extension SelectorParser {
     guard let direction = cursor.consumeIdentifier() else { return nil }
     cursor.skipWhitespace()
     return cursor.isAtEnd ? .dir(direction.asciiLowercased()) : nil
+  }
+
+  /// Parses the argument of `:state()`: one identifier, kept as written
+  /// (HTML Standard, section 4.16.3).
+  private static func parseCustomState(_ values: ArraySlice<CSSComponentValue>) -> PseudoClass? {
+    var cursor = SelectorCursor(values)
+    cursor.skipWhitespace()
+    guard let name = cursor.consumeIdentifier() else { return nil }
+    cursor.skipWhitespace()
+    return cursor.isAtEnd ? .customState(name) : nil
   }
 
   /// Parses the argument of `:lang()`: language ranges between commas, each

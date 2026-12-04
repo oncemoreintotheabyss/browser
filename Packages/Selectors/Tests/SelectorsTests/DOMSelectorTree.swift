@@ -24,6 +24,10 @@ struct DOMSelectorTree: SelectorTree {
   /// the document: focus, hover, form control state, link history.
   var states: [NodeID: Set<ElementState>] = [:]
 
+  /// The custom states the test says each custom element has. A real host
+  /// answers from the element's `CustomStateSet`.
+  var customStates: [NodeID: Set<String>] = [:]
+
   // MARK: Structure
 
   func parent(of element: NodeID) -> NodeID? {
@@ -124,6 +128,10 @@ struct DOMSelectorTree: SelectorTree {
 
   func hasState(_ state: ElementState, _ element: NodeID) -> Bool {
     states[element]?.contains(state) ?? false
+  }
+
+  func hasCustomState(_ name: String, _ element: NodeID) -> Bool {
+    customStates[element]?.contains(name) ?? false
   }
 
   /// The nearest `lang` attribute, looking up from the element. HTML's rule

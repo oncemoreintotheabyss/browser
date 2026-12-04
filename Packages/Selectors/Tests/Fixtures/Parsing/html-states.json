@@ -1,0 +1,23 @@
+{
+  "source": "Selectors Level 4, sections 13.3 and 13.5 (:in-range, :out-of-range, :user-valid, :user-invalid), and the pseudo-classes the HTML Standard defines in section 4.16.3, Pseudo-classes, for form controls, dialogs and popovers, details, and media elements",
+  "cases": [
+    { "selector": ":autofill" },
+    { "selector": ":buffering" },
+    { "selector": ":in-range" },
+    { "selector": ":modal" },
+    { "selector": ":muted" },
+    { "selector": ":open" },
+    { "selector": ":out-of-range" },
+    { "selector": ":paused" },
+    { "selector": ":playing" },
+    { "selector": ":popover-open" },
+    { "selector": ":seeking" },
+    { "selector": ":stalled" },
+    { "selector": ":user-invalid" },
+    { "selector": ":user-valid" },
+    { "selector": ":volume-locked" },
+    { "selector": "INPUT:IN-RANGE", "serialization": "INPUT:in-range" },
+    { "selector": ":open()", "invalid": true },
+    { "selector": "::before:user-valid", "invalid": true }
+  ]
+}

@@ -1,9 +1,11 @@
-<html xmlns="http://www.w3.org/1999/xhtml">
-<body>
+<html xmlns="http://www.w3.org/1999/xhtml" id="root">
+<body id="body">
 <a id="link" test-states="link any-link hover">link</a>
 <form id="form" test-states="focus-within valid">
-<input id="input" test-states="focus focus-visible enabled checked required valid read-write"/>
+<input id="input" test-states="focus focus-visible enabled checked required valid user-valid read-write"/>
 <input id="other" test-states="disabled optional read-only"/>
 </form>
+<div id="menu" popover="" test-states="popover-open"></div>
+<my-toggle id="toggle" test-custom-states="open --busy"></my-toggle>
 </body>
 </html>

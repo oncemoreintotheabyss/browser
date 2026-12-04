@@ -196,7 +196,9 @@ extension CSSSyntaxParser {
 }
 
 extension CSSComponentValue {
-  /// The kind of the token, when this is a preserved token.
+  /// The kind of the token when this is a preserved token, and `nil` when
+  /// it is a function or a block. For matching a grammar against component
+  /// values without unwrapping each one.
   var tokenKind: CSSToken.Kind? {
     if case .token(let token) = self { token.kind } else { nil }
   }

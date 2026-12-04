@@ -21,6 +21,7 @@ Exposed, all `Sendable` plain data:
 - `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
 - `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
 - `CSSAnPlusB`: the step and offset of an An+B, matched from component values with `CSSAnPlusB(_:)`.
+- `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", for every package that writes CSS back out.
 
 Consumed: nothing. This package depends on no other package.
 
@@ -58,6 +59,8 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Identifier and string serialization live here, as `CSSSerialization`.** The CSSOM defines them, not CSS Syntax, but they are the tokenizer's rules for names and strings run backwards, and Selectors and Style both need them to serialize what they parsed. Rejected: a copy in each of those packages, and a CSSOM package of its own for two functions.
 
 - **An+B lives here, with `step` and `offset` for the specification's A and B.** The notation is defined by CSS Syntax, section 6, in terms of tokens, and css-parsing-tests has a file for it, so it belongs next to the tokenizer rather than in Selectors. `CSSAnPlusB(_:)` matches a whole list of component values; a caller with `2n+1 of .item` passes the part before the `of`. Rejected: single-letter property names, which the lint rules and the style guide both refuse.
 

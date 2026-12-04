@@ -13,13 +13,13 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 
 ## Conformance
 
-| Suite | Passing | Total |
-| --- | ---: | ---: |
-| css-tokenizer-tests | 291 | 291 |
-| css-parsing-tests (component values, An+B) | 176 | 188 |
-| Selectors: WPT cases run or ported | 767 | 767 |
-| WPT `css3-modsel-*`, through the cascade | 190 | 222 |
-| WPT cascade layer tests | 47 | 47 |
+| Suite                                      | Passing | Total |
+| ------------------------------------------ | ------: | ----: |
+| css-tokenizer-tests                        |     291 |   291 |
+| css-parsing-tests (component values, An+B) |     176 |   188 |
+| Selectors: WPT cases run or ported         |     767 |   767 |
+| WPT `css3-modsel-*`, through the cascade   |     190 |   222 |
+| WPT cascade layer tests                    |      47 |    47 |
 
 The css-parsing-tests failures follow a 2021 draft that has since changed.
 

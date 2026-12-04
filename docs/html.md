@@ -12,12 +12,12 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 
 ## Conformance
 
-| Suite | Passing | Total |
-| --- | ---: | ---: |
-| html5lib tokenizer tests | 7,026 | 7,046 |
-| Tree construction (`html/syntax/parsing`), through the real DOM | 3,898 | 3,904 |
-| html5lib encoding prescan | 82 | 82 |
-| WPT encoding-sniffing pages | 129 | 141 |
+| Suite                                                           | Passing | Total |
+| --------------------------------------------------------------- | ------: | ----: |
+| html5lib tokenizer tests                                        |   7,026 | 7,046 |
+| Tree construction (`html/syntax/parsing`), through the real DOM |   3,898 | 3,904 |
+| html5lib encoding prescan                                       |      82 |    82 |
+| WPT encoding-sniffing pages                                     |     129 |   141 |
 
 The tokenizer failures need lone surrogates (which a Swift `String` cannot hold) or look like mistakes in the upstream data. The tree-construction failures need a script to run during parsing. Live numbers are in [`project/CONFORMANCE.md`](../project/CONFORMANCE.md).
 

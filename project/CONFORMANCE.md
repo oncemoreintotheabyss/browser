@@ -8,41 +8,41 @@ Updated 2026-12-04 at commit `2d10a14`.
 
 ## By area
 
-| Area | Passing | Total | Percent |
-| :--- | ---: | ---: | ---: |
-| CSS | 1,234 | 1,246 | 99.0% |
-| HTML | 10,916 | 10,950 | 99.6% |
-| JavaScript | 66,123 | 66,882 | 98.8% |
-| Text | 111,045 | 111,045 | 100.0% |
-| URL and encoding | 376,761 | 376,778 | 99.9% |
-| Total | 566,079 | 566,901 | 99.8% |
+| Area             | Passing |   Total | Percent |
+| :--------------- | ------: | ------: | ------: |
+| CSS              |   1,234 |   1,246 |   99.0% |
+| HTML             |  10,916 |  10,950 |   99.6% |
+| JavaScript       |  66,123 |  66,882 |   98.8% |
+| Text             | 111,045 | 111,045 |  100.0% |
+| URL and encoding | 376,761 | 376,778 |   99.9% |
+| Total            | 566,079 | 566,901 |   99.8% |
 
 ## By package
 
-| Package | Suite | Upstream | Revision | Passing | Total | Percent |
-| :--- | :--- | :--- | :--- | ---: | ---: | ---: |
-| CSSParser | css-parsing-tests | `css-parsing-tests` | `203ce36` | 176 | 188 | 93.6% |
-| CSSParser | css-tokenizer-tests | `css-tokenizer-tests` | `0db1d12` | 291 | 291 | 100.0% |
-| Fetch | wpt fetch | `wpt/fetch` | `81d7e26` | 237 | 247 | 95.9% |
-| Fetch | wpt referrer-policy | `wpt/referrer-policy/spec.src.json` | `81d7e26` | 212 | 212 | 100.0% |
-| HTMLParser | html5lib tokenizer | `html5lib-tests/tokenizer` | `c5495c5` | 7,026 | 7,046 | 99.7% |
-| HTMLParser | html5lib tree construction | `wpt/html/syntax/parsing/resources` | `81d7e26` | 3,890 | 3,904 | 99.6% |
-| JSLexer | test262 reject | `test262/test` | `44cb921` | 175 | 495 | 35.3% |
-| JSLexer | test262 tokenize | `test262/test` | `44cb921` | 20,180 | 20,200 | 99.9% |
-| JSParser | test262 parse | `test262/test` | `44cb921` | 36,885 | 37,304 | 98.8% |
-| JSParser | test262 reject | `test262/test` | `44cb921` | 8,300 | 8,300 | 100.0% |
-| JSRegExp | test262 generated RegExp | `test262/test/built-ins/RegExp` | `44cb921` | 583 | 583 | 100.0% |
-| Selectors | wpt css/selectors | `wpt/css/selectors/attribute-selectors/attribute-case` | `81d7e26` | 767 | 767 | 100.0% |
-| TextEncoding | wpt encoding | `wpt/encoding` | `81d7e26` | 372,154 | 372,154 | 100.0% |
-| Typesetting | Unicode bidi | `ucd/BidiCharacterTest.txt` | `17.0.0` | 91,707 | 91,707 | 100.0% |
-| Typesetting | Unicode line breaking | `ucd/auxiliary/LineBreakTest.txt` | `17.0.0` | 19,338 | 19,338 | 100.0% |
-| WebURL | wpt url | `wpt/url/resources` | `81d7e26` | 4,158 | 4,165 | 99.8% |
+| Package      | Suite                      | Upstream                                               | Revision  | Passing |   Total | Percent |
+| :----------- | :------------------------- | :----------------------------------------------------- | :-------- | ------: | ------: | ------: |
+| CSSParser    | css-parsing-tests          | `css-parsing-tests`                                    | `203ce36` |     176 |     188 |   93.6% |
+| CSSParser    | css-tokenizer-tests        | `css-tokenizer-tests`                                  | `0db1d12` |     291 |     291 |  100.0% |
+| Fetch        | wpt fetch                  | `wpt/fetch`                                            | `81d7e26` |     237 |     247 |   95.9% |
+| Fetch        | wpt referrer-policy        | `wpt/referrer-policy/spec.src.json`                    | `81d7e26` |     212 |     212 |  100.0% |
+| HTMLParser   | html5lib tokenizer         | `html5lib-tests/tokenizer`                             | `c5495c5` |   7,026 |   7,046 |   99.7% |
+| HTMLParser   | html5lib tree construction | `wpt/html/syntax/parsing/resources`                    | `81d7e26` |   3,890 |   3,904 |   99.6% |
+| JSLexer      | test262 reject             | `test262/test`                                         | `44cb921` |     175 |     495 |   35.3% |
+| JSLexer      | test262 tokenize           | `test262/test`                                         | `44cb921` |  20,180 |  20,200 |   99.9% |
+| JSParser     | test262 parse              | `test262/test`                                         | `44cb921` |  36,885 |  37,304 |   98.8% |
+| JSParser     | test262 reject             | `test262/test`                                         | `44cb921` |   8,300 |   8,300 |  100.0% |
+| JSRegExp     | test262 generated RegExp   | `test262/test/built-ins/RegExp`                        | `44cb921` |     583 |     583 |  100.0% |
+| Selectors    | wpt css/selectors          | `wpt/css/selectors/attribute-selectors/attribute-case` | `81d7e26` |     767 |     767 |  100.0% |
+| TextEncoding | wpt encoding               | `wpt/encoding`                                         | `81d7e26` | 372,154 | 372,154 |  100.0% |
+| Typesetting  | Unicode bidi               | `ucd/BidiCharacterTest.txt`                            | `17.0.0`  |  91,707 |  91,707 |  100.0% |
+| Typesetting  | Unicode line breaking      | `ucd/auxiliary/LineBreakTest.txt`                      | `17.0.0`  |  19,338 |  19,338 |  100.0% |
+| WebURL       | wpt url                    | `wpt/url/resources`                                    | `81d7e26` |   4,158 |   4,165 |   99.8% |
 
 ## History
 
 One row per update, newest first.
 
-| Date | Commit | Passing | Total | Percent |
-| :--- | :--- | ---: | ---: | ---: |
-| 2026-12-04 | `2d10a14` | 566,079 | 566,901 | 99.8% |
-| 2026-12-04 | `caca7ae` | 565,630 | 566,442 | 99.8% |
+| Date       | Commit    | Passing |   Total | Percent |
+| :--------- | :-------- | ------: | ------: | ------: |
+| 2026-12-04 | `2d10a14` | 566,079 | 566,901 |   99.8% |
+| 2026-12-04 | `caca7ae` | 565,630 | 566,442 |   99.8% |

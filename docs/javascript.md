@@ -13,12 +13,12 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 
 ## Conformance (test262)
 
-| Suite | Passing | Total |
-| --- | ---: | ---: |
-| `test/language` and `annexB/language`: must parse | 36,885 | 37,304 |
-| `test/language` and `annexB/language`: must be rejected | 8,300 | 8,300 |
-| `test/language`: run through the interpreter | 25,130 | 44,709 |
-| Generated RegExp property and set tests | 583 | 583 |
+| Suite                                                   | Passing |  Total |
+| ------------------------------------------------------- | ------: | -----: |
+| `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
+| `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
+| `test/language`: run through the interpreter            |  25,130 | 44,709 |
+| Generated RegExp property and set tests                 |     583 |    583 |
 
 The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). Most interpreter failures are missing built-ins.
 

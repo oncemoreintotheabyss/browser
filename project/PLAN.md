@@ -94,13 +94,13 @@ Tracks: **A** app, **E** rendering engine, **J** JavaScript engine, **P** platfo
 
 ### A: App
 
-| #   | Component       | Does                                                                   | Depends on  | Leaf |
-| --- | --------------- | ---------------------------------------------------------------------- | ----------- | ---- |
-| A1  | EngineInterface | The engine protocol and shared value types                             | none        | yes  |
-| A2  | WebKitEngine    | Adapter: WebKit behind A1                                              | A1          |      |
+| #   | Component       | Does                                                                                                                                               | Depends on  | Leaf |
+| --- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ---- |
+| A1  | EngineInterface | The engine protocol and shared value types                                                                                                         | none        | yes  |
+| A2  | WebKitEngine    | Adapter: WebKit behind A1                                                                                                                          | A1          |      |
 | A3  | BrowserApp      | macOS + iOS/iPadOS SwiftUI app: windows, tabs, address bar, navigation. Built as the `BrowserUI` package plus a thin Xcode shell in `Apps/Browser` | A1          |      |
-| A4  | BrowserData     | History, bookmarks, session restore, settings (SwiftData/SQLite)       | none        | yes  |
-| A5  | SwiftEngine     | Adapter: our engine behind A1                                          | A1, E-track |      |
+| A4  | BrowserData     | History, bookmarks, session restore, settings (SwiftData/SQLite)                                                                                   | none        | yes  |
+| A5  | SwiftEngine     | Adapter: our engine behind A1                                                                                                                      | A1, E-track |      |
 
 ### E: Rendering engine
 
@@ -250,11 +250,11 @@ Three suites are the real yardsticks. The Acid tests are demo milestones. The re
 
 ### The main three
 
-| Suite | Covers | Notes |
-| --- | --- | --- |
+| Suite                    | Covers                                                                              | Notes                                                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | web-platform-tests (WPT) | Nearly everything: HTML, CSS, DOM, URL, Encoding, Fetch, SVG, MathML, accessibility | The shared suite all engines use. wpt.fyi shows pass rates per browser, and the yearly Interop effort picks focus areas from it. |
-| test262 | JavaScript language and built-ins | The official ECMAScript suite. test262.fyi compares engines. |
-| html5lib-tests | HTML tokenizer and tree construction | Plain data files, usable without a JavaScript engine. |
+| test262                  | JavaScript language and built-ins                                                   | The official ECMAScript suite. test262.fyi compares engines.                                                                     |
+| html5lib-tests           | HTML tokenizer and tree construction                                                | Plain data files, usable without a JavaScript engine.                                                                            |
 
 Most of WPT needs a working JavaScript engine and DOM bindings to run. Until then only its data files (URL, Encoding, IDNA) and its reference-image tests are usable.
 
@@ -262,26 +262,26 @@ Most of WPT needs a working JavaScript engine and DOM bindings to run. Until the
 
 Pass/fail pictures: good milestone demos, poor progress meters.
 
-| Test | Year | Exercises |
-| --- | ---: | --- |
-| Acid1 | 1998 | CSS1 box model, floats |
-| Acid2 | 2005 | CSS 2.1 positioning, tables, generated content, error handling; the smiley face |
+| Test  | Year | Exercises                                                                                                                    |
+| ----- | ---: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Acid1 | 1998 | CSS1 box model, floats                                                                                                       |
+| Acid2 | 2005 | CSS 2.1 positioning, tables, generated content, error handling; the smiley face                                              |
 | Acid3 | 2008 | 100 subtests across DOM, JavaScript, SVG, and CSS; standards have moved since, so even current browsers do not all score 100 |
 
 ### Narrower conformance suites
 
-| Area | Suite | Whose job here |
-| --- | --- | --- |
-| Unicode text | Unicode's own test files: bidi, line breaking, grapheme breaking, normalization, IDNA | E9 Text, E1 URL |
-| Text shaping | unicode-org text-rendering-tests | Mostly CoreText's |
-| WebAssembly | The WebAssembly spec test suite | J13 WebAssembly |
-| WebGL and WebGPU | Khronos WebGL conformance suite; WebGPU CTS | E19 Canvas |
-| PNG | PngSuite | Mostly ImageIO's |
-| SVG | W3C SVG 1.1 test suite; resvg's test collection | E14 SVG |
-| MathML | WPT `mathml/`; Mozilla's MathML torture test as a visual check | E20 MathML |
-| HTTP caching | cache-tests.fyi | P2 HTTPCache |
-| HTTP/2 | h2spec | URLSession's |
-| JSON | JSONTestSuite | J6 JSBuiltins |
+| Area             | Suite                                                                                 | Whose job here    |
+| ---------------- | ------------------------------------------------------------------------------------- | ----------------- |
+| Unicode text     | Unicode's own test files: bidi, line breaking, grapheme breaking, normalization, IDNA | E9 Text, E1 URL   |
+| Text shaping     | unicode-org text-rendering-tests                                                      | Mostly CoreText's |
+| WebAssembly      | The WebAssembly spec test suite                                                       | J13 WebAssembly   |
+| WebGL and WebGPU | Khronos WebGL conformance suite; WebGPU CTS                                           | E19 Canvas        |
+| PNG              | PngSuite                                                                              | Mostly ImageIO's  |
+| SVG              | W3C SVG 1.1 test suite; resvg's test collection                                       | E14 SVG           |
+| MathML           | WPT `mathml/`; Mozilla's MathML torture test as a visual check                        | E20 MathML        |
+| HTTP caching     | cache-tests.fyi                                                                       | P2 HTTPCache      |
+| HTTP/2           | h2spec                                                                                | URLSession's      |
+| JSON             | JSONTestSuite                                                                         | J6 JSBuiltins     |
 
 ### Performance, not correctness
 
@@ -333,18 +333,18 @@ Others in the same spirit, to keep or strike:
 
 Checked against the macOS 27.2 and iOS 27.2 SDKs in Xcode 27.2. "Importable" means the SDK ships a Swift-importable module, so it is public API on that platform. A library that is present but not importable has no public headers there: treat it as unavailable.
 
-| Library | Swift module | macOS | iOS/iPadOS |
-| --- | --- | --- | --- |
-| libxml2 | `libxml2` | importable | importable |
-| SQLite | `SQLite3` | importable | importable |
-| zlib | `zlib` | importable | importable |
-| ICU | `ICU` | importable | importable |
-| Compression (zlib, LZ4, LZMA, LZFSE, Brotli) | `Compression` | importable | importable |
-| Apple Archive | `AppleArchive` | importable | importable |
-| libxslt | `libxslt` | importable | present, not importable |
-| libcurl | none | present, headers only | absent |
-| libffi | none | present | absent |
-| expat, bzip2, liblzma, libarchive, iconv | none | present, not importable | present, not importable |
+| Library                                      | Swift module   | macOS                   | iOS/iPadOS              |
+| -------------------------------------------- | -------------- | ----------------------- | ----------------------- |
+| libxml2                                      | `libxml2`      | importable              | importable              |
+| SQLite                                       | `SQLite3`      | importable              | importable              |
+| zlib                                         | `zlib`         | importable              | importable              |
+| ICU                                          | `ICU`          | importable              | importable              |
+| Compression (zlib, LZ4, LZMA, LZFSE, Brotli) | `Compression`  | importable              | importable              |
+| Apple Archive                                | `AppleArchive` | importable              | importable              |
+| libxslt                                      | `libxslt`      | importable              | present, not importable |
+| libcurl                                      | none           | present, headers only   | absent                  |
+| libffi                                       | none           | present                 | absent                  |
+| expat, bzip2, liblzma, libarchive, iconv     | none           | present, not importable | present, not importable |
 
 Use these only where they are not the thing being built. An XML parser for feeds may sit on libxml2; the HTML parser may not.
 

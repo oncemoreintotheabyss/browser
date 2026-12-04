@@ -12,14 +12,14 @@ URLs, fetching, MIME types, cookies, and web security. Packages: `WebURL`, `Fetc
 
 ## Conformance
 
-| Suite | Passing | Total |
-| --- | ---: | ---: |
-| WPT `url/` (all files) | 4,158 | 4,165 |
-| WPT MIME types | 958 | 958 |
-| WPT data URLs | 72 | 72 |
-| WPT referrer policy | 212 | 212 |
-| WPT redirect mode | 50 | 60 |
-| http-state cookie parser corpus | 195 | 222 |
+| Suite                           | Passing | Total |
+| ------------------------------- | ------: | ----: |
+| WPT `url/` (all files)          |   4,158 | 4,165 |
+| WPT MIME types                  |     958 |   958 |
+| WPT data URLs                   |      72 |    72 |
+| WPT referrer policy             |     212 |   212 |
+| WPT redirect mode               |      50 |    60 |
+| http-state cookie parser corpus |     195 |   222 |
 
 The URL failures come from the system's ICU; the redirect-mode failures need CORS; the cookie differences are deliberate changes in the draft since RFC 6265.
 

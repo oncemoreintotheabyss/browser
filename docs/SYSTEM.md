@@ -55,45 +55,45 @@ JSInterpreter on JSHeap (NaN-boxed values, mark-sweep garbage collector)
 
 Every component is its own Swift package under `Packages/`. Status: **works** means it does its job for the pages and programs tried so far; **partial** means a known large part is missing; **groundwork** means built and tested but not used by anything yet.
 
-| Package | Area | What it does | Status |
-| --- | --- | --- | --- |
-| `EngineInterface` | App | The protocol every engine implements; the app talks only to it | works |
-| `WebKitEngine` | App | WebKit behind `EngineInterface` | works |
-| `SwiftEngine` | App | The project's own engine behind `EngineInterface` | partial |
-| `BrowserUI` | App | Windows, tabs, address bar, menus, settings | works |
-| `BrowserData` | App | History, bookmarks, sessions, settings on SQLite | works |
-| `WebURL` | Networking | WHATWG URL parsing | works |
-| `TextEncoding` | Networking | Every WHATWG Encoding decoder | works |
-| `MIMESniffing` | Networking | MIME types and the MIME Sniffing standard | works |
-| `Fetch` | Networking | Requests, responses, redirects, its own HTTP/1.1 | partial |
-| `Cookies` | Networking | The cookie draft, with SQLite storage | works, not yet used by Fetch |
-| `WebSecurity` | Networking | Structured fields so far; CSP, mixed content, HSTS to come | partial |
-| `DocumentLoader` | HTML | Bytes to a parsed document, with encoding sniffing | works |
-| `HTMLParser` | HTML | Tokenizer and tree builder | works |
-| `DOM` | HTML | The node tree | works |
-| `DocumentParser` | HTML | HTML into the DOM, and serialization | works |
-| `HeadlessShell` | HTML | Command-line tool printing the DOM of a file or URL | works |
-| `CSSParser` | CSS | CSS Syntax: tokenizer and parser | works |
-| `Selectors` | CSS | Selectors Level 4: parsing, specificity, matching | works |
-| `Style` | CSS | Cascade and computed values | partial |
-| `StyleOutput` | CSS | The contract from Style to Layout | works |
-| `Typesetting` | Text | Fonts, shaping, bidi, line breaking on CoreText | works |
-| `Layout` | Layout and paint | Box tree, block and inline layout, floats | partial |
-| `Paint` | Layout and paint | Fragment tree to display list | partial |
-| `DisplayList` | Layout and paint | The contract from Paint to Raster | works |
-| `Raster` | Layout and paint | Display list to pixels | works |
-| `Images` | Layout and paint | Image sniffing and decoding with ImageIO | groundwork |
-| `RenderPage` | Layout and paint | Command-line tool: HTML in, PNG out | works |
-| `JSLexer` | JavaScript | The lexical grammar | works |
-| `JSParser` | JavaScript | Syntax tree, early errors, scope analysis | works |
-| `JSRegExp` | JavaScript | Regular expression parser and matcher | works |
-| `JSNumerics` | JavaScript | Numeric conversions | works |
-| `JSHeap` | JavaScript | Values, objects, garbage collector | works |
-| `JSBytecode` | JavaScript | Bytecode and compiler | partial |
-| `JSInterpreter` | JavaScript | The interpreter and its built-ins | partial |
-| `JSShell` | JavaScript | REPL and script runner | works |
-| `EventLoop` | JavaScript | The HTML event loop | groundwork |
-| `WebIDL` | JavaScript | Web IDL parser and the web platform's IDL | groundwork |
+| Package           | Area             | What it does                                                   | Status                       |
+| ----------------- | ---------------- | -------------------------------------------------------------- | ---------------------------- |
+| `EngineInterface` | App              | The protocol every engine implements; the app talks only to it | works                        |
+| `WebKitEngine`    | App              | WebKit behind `EngineInterface`                                | works                        |
+| `SwiftEngine`     | App              | The project's own engine behind `EngineInterface`              | partial                      |
+| `BrowserUI`       | App              | Windows, tabs, address bar, menus, settings                    | works                        |
+| `BrowserData`     | App              | History, bookmarks, sessions, settings on SQLite               | works                        |
+| `WebURL`          | Networking       | WHATWG URL parsing                                             | works                        |
+| `TextEncoding`    | Networking       | Every WHATWG Encoding decoder                                  | works                        |
+| `MIMESniffing`    | Networking       | MIME types and the MIME Sniffing standard                      | works                        |
+| `Fetch`           | Networking       | Requests, responses, redirects, its own HTTP/1.1               | partial                      |
+| `Cookies`         | Networking       | The cookie draft, with SQLite storage                          | works, not yet used by Fetch |
+| `WebSecurity`     | Networking       | Structured fields so far; CSP, mixed content, HSTS to come     | partial                      |
+| `DocumentLoader`  | HTML             | Bytes to a parsed document, with encoding sniffing             | works                        |
+| `HTMLParser`      | HTML             | Tokenizer and tree builder                                     | works                        |
+| `DOM`             | HTML             | The node tree                                                  | works                        |
+| `DocumentParser`  | HTML             | HTML into the DOM, and serialization                           | works                        |
+| `HeadlessShell`   | HTML             | Command-line tool printing the DOM of a file or URL            | works                        |
+| `CSSParser`       | CSS              | CSS Syntax: tokenizer and parser                               | works                        |
+| `Selectors`       | CSS              | Selectors Level 4: parsing, specificity, matching              | works                        |
+| `Style`           | CSS              | Cascade and computed values                                    | partial                      |
+| `StyleOutput`     | CSS              | The contract from Style to Layout                              | works                        |
+| `Typesetting`     | Text             | Fonts, shaping, bidi, line breaking on CoreText                | works                        |
+| `Layout`          | Layout and paint | Box tree, block and inline layout, floats                      | partial                      |
+| `Paint`           | Layout and paint | Fragment tree to display list                                  | partial                      |
+| `DisplayList`     | Layout and paint | The contract from Paint to Raster                              | works                        |
+| `Raster`          | Layout and paint | Display list to pixels                                         | works                        |
+| `Images`          | Layout and paint | Image sniffing and decoding with ImageIO                       | groundwork                   |
+| `RenderPage`      | Layout and paint | Command-line tool: HTML in, PNG out                            | works                        |
+| `JSLexer`         | JavaScript       | The lexical grammar                                            | works                        |
+| `JSParser`        | JavaScript       | Syntax tree, early errors, scope analysis                      | works                        |
+| `JSRegExp`        | JavaScript       | Regular expression parser and matcher                          | works                        |
+| `JSNumerics`      | JavaScript       | Numeric conversions                                            | works                        |
+| `JSHeap`          | JavaScript       | Values, objects, garbage collector                             | works                        |
+| `JSBytecode`      | JavaScript       | Bytecode and compiler                                          | partial                      |
+| `JSInterpreter`   | JavaScript       | The interpreter and its built-ins                              | partial                      |
+| `JSShell`         | JavaScript       | REPL and script runner                                         | works                        |
+| `EventLoop`       | JavaScript       | The HTML event loop                                            | groundwork                   |
+| `WebIDL`          | JavaScript       | Web IDL parser and the web platform's IDL                      | groundwork                   |
 
 The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the engines.
 

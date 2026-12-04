@@ -10,21 +10,21 @@ How code in this repo is written, for agents and humans alike.
 
 An initialism or acronym is written the way it is written in prose, not as if it were an ordinary word.
 
-| Yes | No |
-|---|---|
-| `HTTPParser` | `HttpParser` |
-| `JSONValue` | `JsonValue` |
+| Yes           | No            |
+| ------------- | ------------- |
+| `HTTPParser`  | `HttpParser`  |
+| `JSONValue`   | `JsonValue`   |
 | `parseHTML()` | `parseHtml()` |
-| `baseURL` | `baseUrl` |
-| `nodeID` | `nodeId` |
-| `CSSOMView` | `CssomView` |
+| `baseURL`     | `baseUrl`     |
+| `nodeID`      | `nodeId`      |
+| `CSSOMView`   | `CssomView`   |
 
 When a lowerCamelCase name starts with an initialism, the whole initialism is lowercase, following the Swift API Design Guidelines:
 
-| Yes | No |
-|---|---|
-| `urlParser` | `uRLParser`, `URLParser` (for a variable) |
-| `htmlDocument` | `hTMLDocument` |
-| `id` | `iD` |
+| Yes            | No                                        |
+| -------------- | ----------------------------------------- |
+| `urlParser`    | `uRLParser`, `URLParser` (for a variable) |
+| `htmlDocument` | `hTMLDocument`                            |
+| `id`           | `iD`                                      |
 
 This applies everywhere a name appears: types, functions, properties, enum cases, files, folders, and package names.

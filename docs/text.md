@@ -13,10 +13,10 @@ Fonts, shaping, bidirectional text, and line breaking. Package: `Typesetting`. B
 
 ## Conformance
 
-| Suite | Passing | Total |
-| --- | ---: | ---: |
-| Unicode `BidiCharacterTest.txt` (Unicode 17) | 91,707 | 91,707 |
-| Unicode `LineBreakTest.txt` (Unicode 17) | 19,338 | 19,338 |
+| Suite                                        | Passing |  Total |
+| -------------------------------------------- | ------: | -----: |
+| Unicode `BidiCharacterTest.txt` (Unicode 17) |  91,707 | 91,707 |
+| Unicode `LineBreakTest.txt` (Unicode 17)     |  19,338 | 19,338 |
 
 ## What does not work yet
 

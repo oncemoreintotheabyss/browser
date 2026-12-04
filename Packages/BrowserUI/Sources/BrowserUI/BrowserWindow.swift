@@ -34,7 +34,7 @@ public struct BrowserWindow: View {
   }
 
   public var body: some View {
-    NavigationStack {
+    Group {
       if let viewModel {
         selectedTab(of: viewModel)
           .safeAreaBar(edge: .top) {
@@ -42,6 +42,8 @@ public struct BrowserWindow: View {
           }
           .focusedSceneValue(viewModel)
           .onChange(of: viewModel.hasNoTabsLeft, closeWhenNoTabsAreLeft)
+      } else {
+        Color.clear
       }
     }
     .onAppear(perform: openFirstTab)

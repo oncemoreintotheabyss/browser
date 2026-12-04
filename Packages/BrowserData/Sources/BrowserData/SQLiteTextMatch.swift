@@ -21,9 +21,15 @@ struct SQLiteTextMatch {
     } else {
       source = "pages p"
       condition = #"(p.url LIKE ? ESCAPE '\' OR p.title LIKE ? ESCAPE '\')"#
-      let pattern = SQLiteValue.text("%\(Self.escapedForLike(text))%")
+      let pattern = SQLiteValue.text(Self.likePattern(containing: text))
       values = [pattern, pattern]
     }
+  }
+
+  /// A `LIKE` pattern, for use with `ESCAPE '\'`, that matches any text
+  /// containing `text`.
+  static func likePattern(containing text: String) -> String {
+    "%\(escapedForLike(text))%"
   }
 
   /// An FTS5 phrase that matches the text exactly: quoted, with its own

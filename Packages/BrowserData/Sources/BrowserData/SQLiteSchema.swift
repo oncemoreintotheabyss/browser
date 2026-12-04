@@ -6,8 +6,23 @@
 /// schema is a new migration at the end of the list.
 enum SQLiteSchema {
   static let migrations: [String] = [
-    history
+    history,
+    bookmarks,
   ]
+
+  /// Bookmarks and folders in one table. A folder has no URL. `position`
+  /// orders the items within a folder; deleting a folder deletes its items.
+  private static let bookmarks = """
+    CREATE TABLE bookmark_items (
+      id TEXT PRIMARY KEY,
+      folder_id TEXT REFERENCES bookmark_items (id) ON DELETE CASCADE,
+      url TEXT,
+      title TEXT NOT NULL,
+      position INTEGER NOT NULL
+    );
+    CREATE INDEX bookmark_items_by_folder ON bookmark_items (folder_id, position);
+    CREATE INDEX bookmark_items_by_url ON bookmark_items (url);
+    """
 
   /// Pages and their visits, and a trigram full-text index over each page's
   /// URL and title for substring search.

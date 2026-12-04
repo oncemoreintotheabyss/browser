@@ -26,5 +26,10 @@ public actor InMemoryBrowserDataStore: BrowserDataStore {
 
   var nextVisitID: Int64 = 1
 
+  var bookmarkItemsByID: [BookmarkItem.ID: BookmarkItem] = [:]
+
+  /// The identifiers of each folder's items in order; `nil` is the top level.
+  var bookmarkOrder: [BookmarkItem.ID?: [BookmarkItem.ID]] = [:]
+
   public init() {}
 }

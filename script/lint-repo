@@ -1,11 +1,19 @@
 #!/bin/sh
 # Lint what belongs to the repo rather than to one package: its Ruby
-# (Brewfile, Gemfile, scripts) and every Markdown file, packages included.
+# (Brewfile, Gemfile, scripts), every Markdown file, packages included, and
+# every pending changelog entry.
 set -e
 cd "$(dirname "$0")/.."
 
 echo "==> rubocop"
 bundle exec rubocop
 
+# Changelog entries are single list items, not documents, so
+# script/changelog-collect checks them instead of mdl.
 echo "==> mdl"
-bundle exec mdl .
+git ls-files -z --cached --others --exclude-standard '*.md' \
+  | grep -zv 'changelog/unreleased/' \
+  | xargs -0 bundle exec mdl
+
+echo "==> changelog entries"
+script/changelog-collect --check

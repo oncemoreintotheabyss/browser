@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Add a changelog entry for your pull request. Run it once per change worth
+# noting; commit the file it prints.
+#
+#   script/changelog-add "Added the thing."                  # the package you are in, else the repo
+#   script/changelog-add --package DOM "Added the thing."    # a package by name
+#   script/changelog-add --repo "Changed CI."                 # the repo-wide changelog
+#
+# Each entry is its own file under changelog/unreleased/ (in the repo root or
+# the package), so two pull requests never edit the same file and never
+# conflict. script/changelog-collect later moves them into CHANGELOG.md.
+
+require 'optparse'
+require_relative 'lib/changelog/entry'
+
+root = File.expand_path('..', __dir__)
+target = nil
+
+parser = OptionParser.new do |options|
+  options.banner = 'usage: script/changelog-add [--package Name | --repo] "Entry text."'
+  options.on('--package NAME', 'Add to a package\'s changelog') { target = File.join(root, 'Packages', it) }
+  options.on('--repo', 'Add to the repo-wide changelog') { target = root }
+end
+text = parser.parse(ARGV).join(' ')
+abort parser.banner if text.strip.empty?
+
+# Without a flag: the package whose folder you are in, otherwise the repo.
+if target.nil?
+  relative = File.expand_path(Dir.pwd).delete_prefix("#{root}/")
+  package = relative.start_with?('Packages/') ? relative.split('/')[1] : nil
+  target = package ? File.join(root, 'Packages', package) : root
+end
+abort "no CHANGELOG.md in #{target}" unless File.exist?(File.join(target, 'CHANGELOG.md'))
+
+begin
+  path = Changelog::Entry.add(directory: File.join(target, Changelog::Entry::FOLDER), text:)
+  puts path.delete_prefix("#{root}/")
+rescue Changelog::InvalidEntry => e
+  abort e.message
+end

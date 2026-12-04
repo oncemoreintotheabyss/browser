@@ -126,6 +126,9 @@ public struct ImportRule: Sendable, Hashable {
   /// was given.
   public var layer: LayerName?
   public var media: MediaQueryList
+  /// Where the rule stood: how many of the stylesheet's `items` came
+  /// before it (only `@layer` statements can).
+  public var position = 0
 
   public init(url: String, layer: LayerName?, media: MediaQueryList) {
     self.url = url

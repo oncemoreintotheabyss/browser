@@ -25,6 +25,7 @@ struct BrowserTab: View {
       NavigationFailureView(failure: failure, retry: viewModel.retryFailedNavigation)
     } else {
       viewModel.content
+        .ignoresSafeArea(.container, edges: .bottom)
     }
   }
 }

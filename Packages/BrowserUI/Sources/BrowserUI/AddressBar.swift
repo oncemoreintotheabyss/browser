@@ -10,7 +10,7 @@ struct AddressBar: View {
   var body: some View {
     TextField("Search or enter a web address", text: $viewModel.addressText, selection: $selection)
       .textFieldStyle(.roundedBorder)
-      .autocorrectionDisabled()
+      .addressInputTraits()
       .focused($isFocused)
       .frame(minWidth: 120, maxWidth: .infinity)
       .onSubmit(submit)

@@ -27,6 +27,9 @@ script/build
 xcodebuild -project Browser.xcodeproj -scheme Browser -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData -quiet build
 ```
 
+To look at the app in a simulator without opening Simulator: `xcrun simctl boot <device>`, build with `-destination 'platform=iOS Simulator,id=<device>'`, `xcrun simctl install <device> DerivedData/Build/Products/Debug-iphonesimulator/Browser.app`, `xcrun simctl launch <device> io.github.oncemoreintotheabyss.Browser -HomeURL <url>`, `xcrun simctl io <device> screenshot <file>`, then `xcrun simctl shutdown <device>`.
+`simctl` cannot tap or type, so this shows layout and loading, not interaction.
+
 ## Decisions
 
 Newest first.

@@ -1,0 +1,13 @@
+{
+  "source": "css/selectors/has-argument-with-explicit-scope.html: its test_selector_all() calls. Its compare_selector_all() calls, which compare two selectors with each other, are not ported.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":has(:scope)", "within": "scope1", "matches": [] },
+    { "selector": ":has(:scope .c)", "within": "scope1", "matches": [] },
+    { "selector": ":has(.a :scope)", "within": "scope1", "matches": [] },
+    { "selector": ".a:has(:scope) .c", "within": "scope1", "matches": ["d02", "d03"] },
+    { "selector": ".a:has(:scope) .c", "within": "scope2", "matches": [] },
+    { "selector": ".c:has(:is(:scope .d))", "within": "scope1", "matches": ["d02", "d03"] },
+    { "selector": ".c:has(:is(:scope .d))", "within": "scope2", "matches": [] }
+  ]
+}

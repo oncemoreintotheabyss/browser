@@ -1,0 +1,7 @@
+<html xmlns="http://www.w3.org/1999/xhtml" id="root" lang="en">
+<head id="head"><title id="title">Root</title></head>
+<body id="body">
+<p id="p">Test passes if there is a filled green square and <strong id="strong">no red</strong>.</p>
+<div id="div"></div>
+</body>
+</html>

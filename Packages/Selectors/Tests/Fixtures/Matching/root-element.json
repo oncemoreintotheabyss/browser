@@ -1,0 +1,29 @@
+{
+  "source": "css/selectors/child-indexed-pseudo-class.html: its rootOfSubtreeSelectors, checked with matches() on the document element (its checks on an element without a parent and on the child of a document fragment are not ported: the fixture is one document). css/selectors/scope-selector.html: document.querySelector(':scope'). css/selectors/scope-without-scoping.html and css/selectors/root-siblings.html: the selector of the rule that must, or must not, apply to the div.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":first-child", "element": "root", "matches": ["root"] },
+    { "selector": ":last-child", "element": "root", "matches": ["root"] },
+    { "selector": ":only-child", "element": "root", "matches": ["root"] },
+    { "selector": ":first-of-type", "element": "root", "matches": ["root"] },
+    { "selector": ":last-of-type", "element": "root", "matches": ["root"] },
+    { "selector": ":only-of-type", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-child(1)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-child(n)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-last-child(1)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-last-child(n)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-of-type(1)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-of-type(n)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-last-of-type(1)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-last-of-type(n)", "element": "root", "matches": ["root"] },
+    { "selector": ":nth-child(0)", "element": "root", "matches": [] },
+    { "selector": ":nth-child(2)", "element": "root", "matches": [] },
+    { "selector": ":nth-last-child(2)", "element": "root", "matches": [] },
+    { "selector": ":nth-of-type(2)", "element": "root", "matches": [] },
+    { "selector": ":nth-last-of-type(2)", "element": "root", "matches": [] },
+    { "selector": ":scope", "first": "root" },
+    { "selector": ":scope", "matches": ["root"] },
+    { "selector": ":scope > body > div", "matches": ["div"] },
+    { "selector": "* ~ :root div", "matches": [] }
+  ]
+}

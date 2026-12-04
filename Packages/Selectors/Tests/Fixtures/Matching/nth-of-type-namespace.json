@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/nth-of-type-namespace.html: span elements of the same local name in three namespaces, where the last of each namespace must be counted among its own namespace only. The test builds 100 spans per namespace by script and its one selector is [test-span]:nth-of-type(100); the tree here has 3 per namespace and the first case says 3. The other cases are not in the test: they ask the same of the other typed pseudo-classes.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "[test-span]:nth-of-type(3)", "matches": ["html", "dummy1", "dummy2"] },
+    { "selector": "[test-span]:nth-last-of-type(1)", "matches": ["html", "dummy1", "dummy2"] },
+    { "selector": "[test-span]:nth-of-type(6)", "matches": [] },
+    { "selector": "[test-span]:nth-of-type(9)", "matches": [] },
+    { "selector": "[test-span]:last-of-type", "matches": ["html", "dummy1", "dummy2"] }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "source": "css/selectors/is-where-not.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":not(:is(#a))",
+      "within": "main",
+      "matches": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:where(#b))",
+      "within": "main",
+      "matches": [
+        "a",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:where(:root #c))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(#a, #b))",
+      "within": "main",
+      "matches": [
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(#b div))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(#a div, div + div))",
+      "within": "main",
+      "matches": [
+        "a",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(span))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(div))",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":not(:is(*|div))",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":not(:is(*|*))",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":not(:is(*))",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":not(:is(svg|div))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(:not(div)))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(span, b, i))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":not(:is(span, b, i, div))",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":not(:is(#b ~ div div, * + #c))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "selector": ":not(:is(div > :not(#e)))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ]
+    },
+    {
+      "selector": ":not(:is(div > :not(:where(#e, #f))))",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f"
+      ]
+    }
+  ]
+}

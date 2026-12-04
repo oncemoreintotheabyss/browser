@@ -1,0 +1,9 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<a id="link" test-states="link any-link hover">link</a>
+<form id="form" test-states="focus-within valid">
+<input id="input" test-states="focus focus-visible enabled checked required valid read-write"/>
+<input id="other" test-states="disabled optional read-only"/>
+</form>
+</body>
+</html>

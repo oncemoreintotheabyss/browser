@@ -1,0 +1,27 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <title>CSS: 15 simple tests of :empty</title>
+ </head>
+ <body>
+  <p>Below there should be fifteen big green boxes and no red.</p>
+  <tests xmlns="http://www.example.org/" type="positive">
+    <test1 id="p1"/>
+    <test2 id="p2"></test2>
+    <test3 id="p3"><!-- --></test3>
+    <test4 id="p4"><?testfour?></test4>
+    <test5 id="p5" title="data"></test5>
+  </tests>
+  <tests xmlns="http://www.example.org/" type="negative">
+    <test1 id="n1"><test1 id="n1a"> </test1></test1>
+    <test2 id="n2">green!</test2>
+    <test3 id="n3">&gt;&lt;</test3>
+    <test4 id="n4">&#x2211;</test4>
+    <test5 id="n5"><test5 id="n5a"/></test5>
+    <test6 id="n6"> </test6>
+    <test7 id="n7"> <!-- --></test7>
+    <test8 id="n8"> <?testfour?></test8>
+    <test9 id="n9"><!-- --> </test9>
+    <test10 id="n10"><?testfour?> </test10>
+  </tests>
+ </body>
+</html>

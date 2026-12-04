@@ -1,0 +1,130 @@
+{
+  "source": "css/selectors/is-where-basic.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":is()",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":is(#a)",
+      "within": "main",
+      "matches": [
+        "a"
+      ]
+    },
+    {
+      "selector": ":is(#a, #f)",
+      "within": "main",
+      "matches": [
+        "a",
+        "f"
+      ]
+    },
+    {
+      "selector": ":is(#a, #c) :where(#a #d, #c #f)",
+      "within": "main",
+      "matches": [
+        "d",
+        "f"
+      ]
+    },
+    {
+      "selector": "#c > :is(#c > #f)",
+      "within": "main",
+      "matches": [
+        "f"
+      ]
+    },
+    {
+      "selector": "#c > :is(#b > #f)",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": "#a div:is(#d)",
+      "within": "main",
+      "matches": [
+        "d"
+      ]
+    },
+    {
+      "selector": ":is(div) > div",
+      "within": "main",
+      "matches": [
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":is(*) > div",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":is(*) div",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": "div > :where(#e, #f)",
+      "within": "main",
+      "matches": [
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": "div > :where(*)",
+      "within": "main",
+      "matches": [
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":is(*) > :where(*)",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "selector": ":is(#a + #b) + :is(#c)",
+      "within": "main",
+      "matches": [
+        "c"
+      ]
+    },
+    {
+      "selector": ":is(#a, #b) + div",
+      "within": "main",
+      "matches": [
+        "b",
+        "c"
+      ]
+    }
+  ]
+}

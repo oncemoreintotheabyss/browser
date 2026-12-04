@@ -15,7 +15,10 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../CSSParser")
+    .package(path: "../CSSParser"),
+    // For the tests only: the library reaches a tree through `SelectorTree`
+    // and must not depend on the DOM package.
+    .package(path: "../DOM"),
   ],
   targets: [
     .target(
@@ -27,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "SelectorsTests",
-      dependencies: ["Selectors"],
+      dependencies: ["DOM", "Selectors"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

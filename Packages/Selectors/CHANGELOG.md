@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added matching fixtures: trees as XML with the elements each selector matches, ported from web-platform-tests and written from the specifications, run against the real `DOMTree`.
+- Added `SelectorMatcher`, matching selectors against any `SelectorTree`, including `:has()`, `:nth-child(An+B of S)`, `:lang()`, `:dir()`, and `:scope`.
+- Added `SelectorTree`, the protocol a tree conforms to, and `Directionality`.
 - Added `SelectorSpecificity`, `ComplexSelector.specificity`, and `SelectorList.maximumSpecificity`.
 - Added parsing fixtures ported from web-platform-tests `css/selectors/parsing/`, and fixtures written from the specifications.
 - Added `serialization`, the CSSOM's "serialize a group of selectors".

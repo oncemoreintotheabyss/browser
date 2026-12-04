@@ -1,0 +1,22 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>:dir()</title></head>
+<body>
+  <div id="outer">
+    <div id="div1"></div>
+    <div id="div2" dir="ltr">
+      <div id="div2_1"></div>
+      <div id="div2_2" dir="ltr"></div>
+      <div id="div2_3" dir="rtl"></div>
+    </div>
+    <div id="div3" dir="rtl">
+      <div id="div3_1">
+        <div id="div3_1_1"></div>
+      </div>
+      <div id="div3_2" dir="ltr"></div>
+      <div id="div3_3" dir="rtl"></div>
+    </div>
+    <div id="div4" dir="lol"></div>
+    <div id="div5" dir="auto"></div>
+  </div>
+</body>
+</html>

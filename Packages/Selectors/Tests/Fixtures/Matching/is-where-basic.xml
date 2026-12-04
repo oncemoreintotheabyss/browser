@@ -1,0 +1,9 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<main id="main">
+  <div id="a"><div id="d"></div></div>
+  <div id="b"><div id="e"></div></div>
+  <div id="c"><div id="f"></div></div>
+</main>
+</body>
+</html>

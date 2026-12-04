@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/is-default-ns-003.html, not-default-ns-003.html: the selectors of their style rules, under their '@namespace \"http://www.w3.org/1999/xhtml\"'. The tree is the tests' svg, with ids added. Each test passes when its rule applies, or does not, as listed here.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "defaultNamespace": "http://www.w3.org/1999/xhtml",
+  "cases": [
+    { "selector": "*|*.a", "matches": ["text"] },
+    { "selector": "*|*:is(.container .a)", "matches": [] },
+    { "selector": "*|g *|*:not(.container .a)", "matches": ["text"] }
+  ]
+}

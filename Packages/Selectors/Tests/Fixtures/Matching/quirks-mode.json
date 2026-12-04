@@ -1,0 +1,19 @@
+{
+  "source": "Selectors Level 4, sections 6.6 and 6.7: in quirks mode IDs and classes are matched without regard to ASCII case; HTML, 'Case-sensitivity of selectors': attribute selectors on id and class are not. Written for this package; the expected matches were worked out by hand.",
+  "quirksMode": true,
+  "cases": [
+    { "selector": "#Main", "matches": ["Main"] },
+    { "selector": "#main", "matches": ["Main"] },
+    { "selector": "#MAIN", "matches": ["Main"] },
+    { "selector": "#mains", "matches": [] },
+    { "selector": ".Box", "matches": ["Main"] },
+    { "selector": ".box", "matches": ["Main"] },
+    { "selector": ".ITEM", "matches": ["Main"] },
+    { "selector": ".boxes", "matches": [] },
+    { "selector": "div.box.item#main", "matches": ["Main"] },
+    { "selector": "[id=main]", "matches": [] },
+    { "selector": "[id=Main]", "matches": ["Main"] },
+    { "selector": "[class~=box]", "matches": [] },
+    { "selector": "[class~=Box]", "matches": ["Main"] }
+  ]
+}

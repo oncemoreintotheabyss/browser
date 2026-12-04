@@ -1,0 +1,6 @@
+<html xmlns="http://www.w3.org/1999/xhtml" id="html">
+<body id="body">
+<div id="div"></div>
+<input id="input" test-states="disabled"/>
+</body>
+</html>

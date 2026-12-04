@@ -1,0 +1,9 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="svg" width="200" height="100">
+  <g id="g" class="container">
+    <text id="text" class="a" y="1em">FAIL if this text is visible</text>
+  </g>
+</svg>
+</body>
+</html>

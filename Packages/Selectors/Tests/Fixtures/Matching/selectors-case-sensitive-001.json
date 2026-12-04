@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/selectors-case-sensitive-001.html: two elements named U+212A KELVIN SIGN, one in the HTML namespace and one in another, which the selector \\212A must match and 'k' must not. The last two cases are not in the test: 'K' must not match either, although the Kelvin sign is canonically equivalent to it.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "\\212A", "matches": ["kelvin", "kelvin-with-namespace"] },
+    { "selector": "k", "matches": [] },
+    { "selector": "K", "matches": [] },
+    { "selector": "#container > :not(K)", "matches": ["kelvin", "kelvin-with-namespace"] }
+  ]
+}

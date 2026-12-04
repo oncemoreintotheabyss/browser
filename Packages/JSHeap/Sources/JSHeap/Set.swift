@@ -28,9 +28,10 @@ extension JSHeap {
           OwnProperty(attributes: property.attributes, value: value), of: holder, key)
         return .completed(true)
       }
-    } else if receiver == .object(object), objects[object.index].kind == .ordinary {
+    } else if receiver == .object(object), objects[object.index].kind != .array {
       // Nothing on the chain, and the receiver has no own property: this is
-      // CreateDataProperty on an ordinary object.
+      // CreateDataProperty on an object with the ordinary
+      // [[DefineOwnProperty]] (every kind but arrays).
       guard isExtensible(object) else { return .completed(false) }
       addOwnProperty(OwnProperty(attributes: .defaultData, value: value), to: object, key)
       return .completed(true)

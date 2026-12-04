@@ -14,7 +14,9 @@ extension JSHeap {
         worklist.append(property.setter)
       }
     } else {
-      let slotCount = shapes.slotCount(of: row.shape)
+      // An environment has slots but no shape, and uses all of them.
+      let slotCount =
+        row.kind == .environment ? ObjectRow.inlineSlotCount : shapes.slotCount(of: row.shape)
       for slot in 0..<min(slotCount, ObjectRow.inlineSlotCount) { worklist.append(row.slots[slot]) }
       if row.overflow != SideTable<[JSValue]>.none {
         worklist.append(contentsOf: overflowSlots[row.overflow])
@@ -23,6 +25,9 @@ extension JSHeap {
     if row.elements != SideTable<ElementStore>.none {
       worklist.append(contentsOf: elementStores[row.elements].referencedValues)
     }
+    if row.callable != SideTable<CallableSlots>.none {
+      worklist.append(contentsOf: callables[row.callable].referencedValues)
+    }
   }
 
   /// Frees the side-table entries and host data of an object being swept.
@@ -30,6 +35,7 @@ extension JSHeap {
     if row.isDictionaryMode { dictionaries.remove(row.dictionary) }
     if row.overflow != SideTable<[JSValue]>.none { overflowSlots.remove(row.overflow) }
     if row.elements != SideTable<ElementStore>.none { elementStores.remove(row.elements) }
+    if row.callable != SideTable<CallableSlots>.none { callables.remove(row.callable) }
     hostData[index] = nil
   }
 }

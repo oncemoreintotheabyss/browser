@@ -4,9 +4,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-The JavaScript engine's memory: the value type, heap strings and symbols, the atom table, ordinary and array objects with the ECMA-262 internal methods that need no evaluation of user code, and the garbage collector that decides when all of them die.
+The JavaScript engine's memory: the value type, heap strings and symbols, the atom table, ordinary and array objects with the ECMA-262 internal methods that need no evaluation of user code, function objects and the environments closures keep, and the garbage collector that decides when all of them die.
 
-Not here: functions as callables, environments, the interpreter, built-in constructors, proxies, typed arrays, BigInt arithmetic, and modules. Numeric conversions come from `Packages/JSNumerics/`.
+Not here: running functions (the interpreter, `Packages/JSInterpreter/`), built-in constructors, proxies, typed arrays, BigInt arithmetic, and modules. Numeric conversions come from `Packages/JSNumerics/`.
 
 ## Contract
 
@@ -20,6 +20,10 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - Property keys: `PropertyKey`, made from a string with `propertyKey(_:)` (which turns array indices into `.index` keys and everything else into atoms), or `.index(_:)` and `.symbol(_:)`.
 - Objects: `makeObject(prototype:)` (OrdinaryObjectCreate), `makeArray(length:prototype:)` (ArrayCreate), `isArray`, `length(ofArray:)`, and the internal methods: `getPrototypeOf`, `setPrototypeOf`, `isExtensible`, `preventExtensions`, `getOwnProperty`, `defineOwnProperty`, `hasProperty`, `get`, `set`, `delete`, `ownPropertyKeys`, plus `createDataProperty`. `PropertyDescriptor` is the spec's descriptor with optional fields.
 - The seams for user code: `get` returns `GetResult`, which is a value or a getter for the interpreter to call; `set` returns `SetResult`, which is a Boolean or a setter to call. `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeError of ToNumber on a Symbol, and `needsPrimitive` where the specification would run ToPrimitive on an object.
+- Functions, and the seam for [[Call]] and [[Construct]]: `makeFunction` (ECMAScript function objects, with `FunctionSlots`: the code and realm as the interpreter's indices, [[Environment]], [[HomeObject]], the lexical `this` and `new.target` of an arrow function, and `FunctionFlags`), `makeBoundFunction` (`BoundFunctionSlots`), `makeHostFunction` (`HostFunctionSlots`: a function number in the embedder's table and a data value). `callableSlots(of:)` says what a call would run; the interpreter runs it. `isCallable`, `isConstructor`, and `typeOf` answers `"function"` for all three kinds.
+- Environments for captured bindings: `makeEnvironment(parent:slotCount:initialValue:)`, `environmentSlot`, `setEnvironmentSlot`, `parent(ofEnvironment:)`, `copyEnvironment` (CreatePerIterationEnvironment). `JSValue.empty` is public so a slot can be in its temporal dead zone; it must never be stored in a property.
+- Inline caches: `shapeID(of:)`, `cacheableProperty(_:_:)` gives a `CachedProperty`, and `cachedValue(of:_:)` and `setCachedValue(_:of:_:)` read and write it, returning nil or false on a miss. The validity rule is on `CachedProperty`: same shape means same slot and attributes for an own data property.
+- The register file: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, `heap[register:]`, all inlinable, over the root stack.
 - Host data and tracing for Bindings: `setHostData(_:of:)`, `hostData(of:)`, the `HostTracer` protocol and `HostMarker`, and `collectGarbage(hostTracer:)`.
 - The collector: `collectGarbageIfDue()` at safepoints, `collectGarbage()`, and `CollectionPolicy` (`.standard`, `.stress`). Roots: `openRootScope`, `root`, `heap[root]`, `closeRootScope`; `makePersistentRoot`, `value(of:)`, `releasePersistentRoot`; `makeWeakReference(to:)`, `target(of:)`, `releaseWeakReference`.
 
@@ -54,6 +58,18 @@ The object-storage table's last row is not a candidate but `JSHeap` itself, driv
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### Functions and environments are object rows; their slots live in a side table
+
+A function object of any kind is an object row (so it has properties, a shape, and a prototype like any other) whose `callable` field names its internal slots in a side table: `FunctionSlots`, `BoundFunctionSlots`, or `HostFunctionSlots`. The heap does not know what `code`, `realm`, or a host function number mean: the interpreter owns compiled code and realms, and keeps tables they index. A host function is a number, not a Swift closure, so the heap stays plain data and `Sendable`, and so the closures (which take the heap `inout`) never live inside it. Rejected: a closure per host function stored in the heap (a reference type in every function row, and a heap that cannot be `Sendable`).
+
+An environment is an object row too, of kind `environment`: its parent in the prototype field, its slots in the inline slots and the overflow array, no shape. The collector already traces exactly that, so environments cost no new arena, no new sweep, and no new value tag. It is never a language value; the interpreter is the only code that can name one. Rejected: a separate arena of environment rows each holding a Swift array (an allocation and a reference count per environment, measured as 6.6 times slower to allocate than inline slots in the object-storage table); a separate arena with inline slots (the same layout as an object row, duplicated). The interpreter's measurements of closures are in its own `AGENT.md`.
+
+The arrow function's `this` and `new.target` are slots of the function (`lexicalThis`, `lexicalNewTarget`) rather than bindings in an environment, so an arrow function that uses `this` needs no environment at all. A derived class constructor's `this` changes after `super()`; when classes come, arrows inside one must read it from an environment instead.
+
+### The inline cache caches own data properties only
+
+`cacheableProperty` answers only for an own data property of an object in shape mode, and the cache's validity is one comparison of shape numbers, because a shape fixes every own named property's slot and attributes and shapes are never reused. A property found on a prototype is not cacheable yet: validating it needs the receiver's shape, the prototype's identity, and the prototype's shape (the prototype link is in the row, not the shape). Add a `cacheableInheritedProperty` with that three-part check when method calls show up in profiles.
 
 ### The real heap, measured against its prototype
 

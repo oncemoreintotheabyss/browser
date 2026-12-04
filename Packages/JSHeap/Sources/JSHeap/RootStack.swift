@@ -40,3 +40,27 @@ extension JSHeap {
     set { rootStack[root.position] = newValue }
   }
 }
+
+/// The root stack as the interpreter's register file. A frame is a window of
+/// it: the interpreter pushes registers when a call begins, addresses them
+/// by absolute position, and truncates when the call returns. Root scopes
+/// opened above the top frame stay compatible, since both are heights.
+extension JSHeap {
+  /// How many values are on the root stack: the top of the register file.
+  @inlinable public var registerCount: Int { rootStack.count }
+
+  /// Grows the register file by `count` registers, each undefined.
+  @inlinable public mutating func pushRegisters(_ count: Int) {
+    rootStack.append(contentsOf: repeatElement(JSValue.undefined, count: count))
+  }
+
+  /// Shrinks the register file to `count` registers.
+  @inlinable public mutating func truncateRegisters(to count: Int) {
+    rootStack.removeSubrange(count...)
+  }
+
+  @inlinable public subscript(register position: Int) -> JSValue {
+    get { rootStack[position] }
+    set { rootStack[position] = newValue }
+  }
+}

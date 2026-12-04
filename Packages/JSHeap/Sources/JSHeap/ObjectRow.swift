@@ -6,6 +6,25 @@ enum ObjectKind: UInt8 {
   /// An Array exotic object (10.4.2): its own [[DefineOwnProperty]] and a
   /// `length` kept in its element store.
   case array
+  /// An ECMAScript function object (10.2): ordinary internal methods plus
+  /// [[Call]], and [[Construct]] if its slots say so.
+  case function
+  /// A bound function exotic object (10.4.1).
+  case boundFunction
+  /// A built-in function implemented by the embedder (10.3).
+  case hostFunction
+  /// Not a language object: an environment the interpreter keeps captured
+  /// bindings in. Its parent environment is in `prototype`, and its slots
+  /// are the inline and overflow slots, with no shape.
+  case environment
+
+  /// Whether the kind has [[Call]].
+  var isCallable: Bool {
+    switch self {
+    case .boundFunction, .function, .hostFunction: true
+    case .array, .environment, .ordinary: false
+    }
+  }
 }
 
 /// An object cell: its internal slots and its first slots of named
@@ -27,6 +46,8 @@ struct ObjectRow {
   var overflow = SideTable<[JSValue]>.none
   /// The element store, or `SideTable.none` until the first index property.
   var elements = SideTable<ElementStore>.none
+  /// The internal slots of a function of any kind, or `SideTable.none`.
+  var callable = SideTable<CallableSlots>.none
   var slots = InlineArray<4, JSValue>(repeating: .undefined)
 
   var isDictionaryMode: Bool { dictionary != SideTable<PropertyDictionary>.none }

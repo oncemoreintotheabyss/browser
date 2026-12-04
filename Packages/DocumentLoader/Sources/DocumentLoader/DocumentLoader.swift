@@ -1,4 +1,5 @@
 import Foundation
+import MIMESniffing
 import TextEncoding
 import UniformTypeIdentifiers
 import WebURL
@@ -88,13 +89,14 @@ public struct DocumentLoader: Sendable {
     return (text: sniffed.encoding.decode(response.body), encoding: sniffed)
   }
 
-  /// The response's MIME type, which must be HTML. Without a `Content-Type` that parses, it is
-  /// taken to be HTML: the MIME Sniffing Standard's rules for unknown types are not implemented
-  /// yet.
+  /// The response's computed MIME type, which must be HTML: the MIME Sniffing Standard's
+  /// algorithm for a browsing context, with the supplied type extracted from `Content-Type`.
+  /// A response without a usable one is sniffed, scriptable types included.
+  ///
+  /// https://mimesniff.spec.whatwg.org/#sniffing-in-a-browsing-context
   static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
-    let mimeType =
-      response.contentType.flatMap(MIMEType.extract(fromContentType:))
-      ?? MIMEType(type: "text", subtype: "html")
+    let metadata = ResourceMetadata(contentType: response.contentType)
+    let mimeType = MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata)
     guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
     return mimeType
   }

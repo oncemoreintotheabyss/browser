@@ -83,10 +83,23 @@ import WebURL
     #expect(Self.title(of: remote) == "cafÃ©")
   }
 
-  @Test func aFileWithoutAnExtensionIsTakenAsHTML() async throws {
+  @Test func aFileWithoutAnExtensionIsSniffedAsHTML() async throws {
     let loaded = try await Self.loader.load(Self.file("no-extension"))
 
     #expect(loaded.mimeType.essence == "text/html")
+  }
+
+  @Test func aResponseWithoutAContentTypeIsSniffed() async throws {
+    let html = try await Self.loader.load(Self.web("no-extension"))
+    #expect(html.mimeType.essence == "text/html")
+
+    let plain = MIMEType(type: "text", subtype: "plain")
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.web("no-extension-plain"))
+    }
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.file("no-extension-plain"))
+    }
   }
 
   @Test func refusesAResponseThatIsNotHTML() async throws {

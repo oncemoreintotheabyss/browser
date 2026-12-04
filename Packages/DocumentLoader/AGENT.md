@@ -4,9 +4,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-The first step of plan component E16's loading pipeline, for milestone E-6: bytes in, a parsed HTML document out. It reads `file` URLs from disk and fetches `http` and `https` URLs through a small transport, takes the MIME type and `charset` from `Content-Type`, runs the HTML standard's encoding sniffing algorithm (byte order mark, transport `charset`, the `<meta>` prescan of the first 1024 bytes, "get an XML encoding", a default), decodes with `TextEncoding`, parses with `DocumentParser`, and reparses when a `meta` the parser meets changes a tentative encoding.
+The first step of plan component E16's loading pipeline, for milestone E-6: bytes in, a parsed HTML document out. It reads `file` URLs from disk and fetches `http` and `https` URLs through a small transport, takes the MIME type and `charset` from `Content-Type` and runs MIME sniffing for a browsing context (`MIMESniffing`), runs the HTML standard's encoding sniffing algorithm (byte order mark, transport `charset`, the `<meta>` prescan of the first 1024 bytes, "get an XML encoding", a default), decodes with `TextEncoding`, parses with `DocumentParser`, and reparses when a `meta` the parser meets changes a tentative encoding.
 
-Not here: the Fetch standard (CORS, referrer policy, cookies, the HTTP cache, request bodies), the MIME Sniffing Standard's content sniffing, documents that are not HTML (XML, plain text, images), navigation and session history, incremental (streaming) parsing, scripts, and setting the document's URL, encoding, and content type on the DOM's document node, which has no fields for them yet.
+Not here: the Fetch standard (CORS, referrer policy, cookies, the HTTP cache, request bodies), MIME types and sniffing themselves (`MIMESniffing`), documents that are not HTML (XML, plain text, images), navigation and session history, incremental (streaming) parsing, scripts, and setting the document's URL, encoding, and content type on the DOM's document node, which has no fields for them yet.
 
 ## Contract
 
@@ -17,17 +17,17 @@ Exposed, all `Sendable`:
 - `LoadingError`: `unreadableFile`, `unsupportedMIMEType` (anything but `text/html`), `unsupportedScheme`, `transportFailed`, each with a `message`.
 - `HTTPTransport`: the protocol a transport conforms to, one `fetch(_: WebURL) async throws -> TransportResponse` that follows redirects. `URLSessionTransport` is the real one. `TransportResponse` is the final URL, the `Content-Type` header value, and the body.
 - `EncodingSniffer`, `SniffedEncoding`, `Confidence`: the encoding sniffing algorithm on its own, for callers that decode without parsing a document (a fragment, say).
-- `MIMEType`: the MIME Sniffing Standard's record, with `init?(parsing:)`, `essence`, `isHTML`, a parameter subscript, `serialized`, and Fetch's `extract(fromContentType:)`.
+- `MIMEType`: an alias of `MIMESniffing.MIMEType`, which used to live here, so `DocumentLoader.MIMEType` still names it.
 
-Consumed: `DocumentTree` from `DocumentParser`; `DOMTree` reads and `NodeID` from `DOM`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`. Foundation (`URLSession`, `FileManager`) and UniformTypeIdentifiers (a file extension's MIME type) from the system.
+Consumed: `DocumentTree` from `DocumentParser`; `DOMTree` reads and `NodeID` from `DOM`; `MIMEType`, `ResourceMetadata`, and `MIMETypeSniffer` from `MIMESniffing`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`. Foundation (`URLSession`, `FileManager`) and UniformTypeIdentifiers (a file extension's MIME type) from the system.
 
 ## Conformance
 
 Run `script/bootstrap` once, then `script/test`. Each conformance test prints `CONFORMANCE <upstream file>: <passing>/<total> passing`.
 
 - html5lib-tests `encoding/tests1.dat`, `tests2.dat`, `test-yahoo-jp.dat`, at the commit `HTMLParser` pins: each document is loaded from its bytes with no `Content-Type` and the windows-1252 default, and the encoding it ends up with is compared. 82 of 82 pass. `encoding/scripted/tests1.dat` needs `document.write()` and is not run.
-- web-platform-tests MIME type data, at the commit `DocumentParser` pins: `mimesniff/mime-types/resources/mime-types.json` and `generated-mime-types.json` (parsing, serializing, and the `charset` each yields) and `fetch/content-type/resources/content-types.json` (extracting a MIME type from several `Content-Type` headers), used as they are. 978 of 978 pass.
-- web-platform-tests pages, same commit, loaded from `Suites/wpt` as the test server sends them: with the `Content-Type` of a `.headers` file beside the page, or as `text/html` with no `charset`. 129 of 141 pass.
+- web-platform-tests MIME type data (978 of 978) moved to `MIMESniffing` with the parser.
+- web-platform-tests pages, at the commit `DocumentParser` pins, loaded from `Suites/wpt` as the test server sends them: with the `Content-Type` of a `.headers` file beside the page, or as `text/html` with no `charset`. 129 of 141 pass.
 - The `html/syntax/charset/*.html` reftests: the page is loaded and its paragraph starting `Test:` must read `ж` exactly when its reference is a `match`.
 - `html/syntax/xmldecl/xmldecl-1.html` and `xmldecl-2.html`: the pages are parsed for their `div` classes (the expected encoding) and `iframe` sources (the pages to load). `xmldecl-3.html` needs a server that trickles bytes.
 - Pages that report through JavaScript, ported by hand to `Tests/Fixtures/WPT/`, one JSON file per upstream file at its path plus `.json`. Each case names the upstream test, the page it loads (the test itself or its frame's resource), and the expected encoding and an element's text or attribute. Ported: `encoding/bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html` (the HTML resources; the XML ones need an XML loader), `html/syntax/charset/meta-*.html`, and `html/syntax/parsing-html-fragments/the-input-byte-stream-*.html`.
@@ -45,7 +45,8 @@ The expected failures, and why:
 
 - **Changing the encoding while parsing** needs an incremental parser. Until then the whole document is parsed once, and if the parser made a `meta` that changes a tentative encoding, it is parsed again (`HTMLDocumentParse`). When `HTMLTreeBuilder` takes input in chunks, the change belongs at the `meta` start tag, with step 5's on-the-fly switch when the bytes so far decode the same.
 - **Fetch** replaces `URLSessionTransport` and `HTTPTransport`, and the reading of `file` URLs: requests with headers and methods, CORS, referrer policy, cookies, the cache, and network errors as the standard defines them. The loader only needs a final URL, a `Content-Type` value, and a body.
-- **MIME sniffing**: a response without a usable `Content-Type`, and a file whose extension names no type, are taken as HTML. The MIME Sniffing Standard's "rules for identifying an unknown MIME type" go here.
+- **No-sniff**: `X-Content-Type-Options: nosniff` turns off sniffing for scriptable types. The transport hands over no headers but `Content-Type`, so `ResourceMetadata.isNoSniff` is always false here until Fetch's response replaces `TransportResponse`.
+- **Documents that are not HTML**: a sniffed `text/plain`, XML, or image is `unsupportedMIMEType`. HTML's loaders for plain text (a `pre` element), XML, and media documents go here.
 - **Steps 2, 6, and 7 of encoding sniffing** (a user's override, a same-origin parent document's encoding, a remembered encoding) need a browsing context; `defaultEncoding` is where a caller can pass the parent's encoding today.
 - **The document node** should carry the URL, encoding, and content type once the DOM has fields for them; today they travel beside it in `LoadedDocument`.
 
@@ -53,6 +54,8 @@ The expected failures, and why:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Responses are sniffed as in a browsing context** (MIME Sniffing section 8.1, the MIME type sniffing algorithm), with the supplied type extracted from `Content-Type` and the apache bug flag on its last value. A response or file with no usable type is HTML only when the unknown-type rules say so; a sniffed `text/plain` is refused like a labeled one. This supersedes "A response without a parsable `Content-Type` is HTML" below. Test harnesses that serve pages the way wptserve does (`.html` as `text/html`) and html5lib's encoding documents now pass `text/html` explicitly, which is what they always meant; `utf-16le-bom.html` got a `.headers` file, since a byte order mark alone sniffs as `text/plain`. A caller with bytes it knows are HTML (standard input to a tool, say) should pass `text/html` too.
+- **`MIMEType` moved to `MIMESniffing`, and a `public typealias` keeps `DocumentLoader.MIMEType`.** The images package and Fetch need the same type. The alias keeps every caller that names `MIMEType` after `import DocumentLoader` compiling, with or without `import MIMESniffing` beside it (Swift resolves an alias to the type it names, not as a second candidate). Rejected: `@_exported import`, an underscored attribute that also re-exports everything else. This supersedes "MIME types are parsed here, not in a package of their own" below.
 - **Expected encodings in web-platform-tests pages are read from the pages themselves where they say it in markup.** The charset reftests' `<link rel>` and the xmldecl tests' `div` classes are upstream's data; reading them with this package's own parser avoids hand-copying 100 expectations. Scripted tests are ported by hand to JSON (written once by a throwaway Ruby script from upstream's assertions, then checked by hand; the JSON is the source of truth). Rejected: copying the pages into fixtures (the suite is pinned and fetched, so a copy only rots).
 - **A frame's parent encoding is modeled by `defaultEncoding`** in the `utf-32*.html` ports. Upstream loads the resources in an `iframe` of a UTF-8 or windows-1252 page, and step 6 of the sniffing algorithm returns the parent's encoding. A caller with a parent document can do the same.
 - **The ratchet is per upstream file**, as in the other packages, so the reftests have one list each. Test names are upstream's test names; html5lib cases are named by number and the start of their first line, with bytes outside printable ASCII written `\xNN`.

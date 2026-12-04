@@ -5,8 +5,8 @@ import WebURL
 
 @testable import DocumentLoader
 
-/// html5lib-tests' encoding tests: each document is parsed from its bytes with no transport
-/// information and the windows-1252 default, as the files assume, and the encoding it ends up
+/// html5lib-tests' encoding tests: each document is parsed from its bytes as `text/html` with no
+/// `charset` and the windows-1252 default, as the files assume, and the encoding it ends up
 /// with is compared: the sniffing algorithm's, or the one a `meta` past the prescan changed to.
 ///
 /// `encoding/scripted/tests1.dat` is not run: it needs `document.write()`.
@@ -26,7 +26,9 @@ import WebURL
     let url = try #require(WebURL("https://html5lib.test/"))
     let outcomes = try cases.map { testCase in
       let expected = Encoding(label: testCase.expectedLabel)
-      let response = TransportResponse(url: url, contentType: nil, body: testCase.data)
+      // HTML without a `charset`: the cases are documents, and some do not look like markup
+      // to MIME sniffing.
+      let response = TransportResponse(url: url, contentType: "text/html", body: testCase.data)
       let loaded = try DocumentLoader().document(from: response)
       return (name: testCase.name, passed: expected != nil && loaded.encoding == expected)
     }

@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `CSSSerialization.anPlusB(_:)`, "serialize an `<an+b>` value".
+- Made `CSSComponentValue.tokenKind` and `isWhitespace` public, for grammars matched against component values.
+- Added `CSSSerialization`, the CSSOM's "serialize an identifier" and "serialize a string".
 - Added `CSSAnPlusB`, the An+B notation of `:nth-child()`, matched from component values.
 - Added the parser entry points for stylesheets, rules, and declarations, with nesting, and the result types `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, and `CSSDeclaration`.
 - Added `CSSSyntaxParser` with the entry points that parse component values, and the result types `CSSComponentValue`, `CSSFunction`, and `CSSSimpleBlock`.

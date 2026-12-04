@@ -2,29 +2,41 @@ import BrowserData
 import BrowserUI
 import SwiftUI
 
-/// The app is a thin shell: it lists the engines and shows a browser window
-/// per scene. Everything else lives in packages.
+/// The app is a thin shell: it lists the engines, picks the store, and shows
+/// a browser window per scene. Everything else lives in packages.
 @main
 struct BrowserApp: App {
-  private let engineRegistry = EngineRegistry()
-  private let searchProvider = SearchProvider.duckDuckGo
-
-  /// The `HomeURL` user default when it holds a URL, which a launch argument
-  /// can set (`-HomeURL https://example.org/`), otherwise example.com.
-  private let homeURL =
-    UserDefaults.standard.string(forKey: "HomeURL").flatMap(URL.init(string:))
-    ?? URL(string: "https://example.com/")
+  @State private var model = BrowserModel(
+    engines: EngineRegistry().engines,
+    store: InMemoryBrowserDataStore(),
+    homeURLOverride: LaunchArguments().homeURL
+  )
 
   var body: some Scene {
-    WindowGroup {
-      BrowserWindow(
-        engines: engineRegistry.engines,
-        homeURL: homeURL,
-        searchProvider: searchProvider
-      )
+    browserWindows
+    #if os(macOS)
+      Settings {
+        BrowserSettingsView(model: model)
+      }
+    #endif
+  }
+
+  /// The browser windows. On macOS the system does not reopen them itself:
+  /// `BrowserUI` restores the last session from the store instead.
+  private var browserWindows: some Scene {
+    #if os(macOS)
+      windowGroup.restorationBehavior(.disabled)
+    #else
+      windowGroup
+    #endif
+  }
+
+  private var windowGroup: some Scene {
+    WindowGroup(id: BrowserWindow.sceneID) {
+      BrowserWindow(model: model)
     }
     .commands {
-      BrowserCommands()
+      BrowserCommands(model: model)
     }
   }
 }

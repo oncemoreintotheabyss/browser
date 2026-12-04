@@ -34,6 +34,32 @@ final class BookmarkLibrary {
     nodes.contains { $0.item.url == url || contains(url, in: $0.children) }
   }
 
+  /// Every folder, in tree order, for choosing where to move an item.
+  var folders: [BookmarkItem] {
+    allItems.filter(\.isFolder)
+  }
+
+  /// The bookmarks whose title or address contains `text`, ignoring case,
+  /// in tree order.
+  func bookmarks(matching text: String) -> [BookmarkItem] {
+    let text = text.trimmingCharacters(in: .whitespaces)
+    guard !text.isEmpty else { return [] }
+
+    return allItems.filter { item in
+      guard let url = item.url else { return false }
+      return item.title.localizedStandardContains(text)
+        || url.absoluteString.localizedStandardContains(text)
+    }
+  }
+
+  /// Every item, each folder followed by what is in it.
+  private var allItems: [BookmarkItem] {
+    func flattened(_ nodes: [BookmarkNode]) -> [BookmarkItem] {
+      nodes.flatMap { [$0.item] + flattened($0.children) }
+    }
+    return flattened(tree)
+  }
+
   /// Bookmarks `url` at the end of the top level, unless it is bookmarked
   /// already.
   func addBookmark(url: URL, title: String) async {

@@ -3,11 +3,15 @@ public import SwiftUI
 /// The browser's menu bar commands, which act on the window that has the
 /// keyboard focus and on its selected tab.
 ///
-/// The app adds these to its scene with `.commands { BrowserCommands() }`.
+/// The app adds these to its scene with `.commands { BrowserCommands(model:) }`.
 public struct BrowserCommands: Commands {
   @FocusedValue(BrowserWindowViewModel.self) private var window
 
-  public init() {}
+  private let model: BrowserModel
+
+  public init(model: BrowserModel) {
+    self.model = model
+  }
 
   public var body: some Commands {
     CommandGroup(after: .newItem) {
@@ -42,6 +46,23 @@ public struct BrowserCommands: Commands {
       Button("Forward", action: goForward)
         .keyboardShortcut("]", modifiers: .command)
         .disabled(tab?.canGoForward != true)
+      Divider()
+      Button("Show History", action: showHistory)
+        .keyboardShortcut("y", modifiers: .command)
+        .disabled(window == nil)
+    }
+    CommandMenu("Bookmarks") {
+      Button("Show Bookmarks", action: showBookmarks)
+        .keyboardShortcut("b", modifiers: [.command, .option])
+        .disabled(window == nil)
+      Button("Bookmark This Page", action: bookmarkPage)
+        .keyboardShortcut("d", modifiers: .command)
+        .disabled(tab?.pageURL == nil)
+      Divider()
+      BookmarkMenuItems(nodes: model.bookmarks.tree) { url in
+        window?.show(url)
+      }
+      .disabled(window == nil)
     }
     CommandGroup(before: .windowArrangement) {
       Button("Select Previous Tab", action: selectPreviousTab)
@@ -92,6 +113,23 @@ public struct BrowserCommands: Commands {
 
   private func goForward() {
     tab?.goForward()
+  }
+
+  private func showHistory() {
+    window?.presentedSheet = .history
+  }
+
+  private func showBookmarks() {
+    window?.presentedSheet = .bookmarks
+  }
+
+  private func bookmarkPage() {
+    guard let url = tab?.pageURL else { return }
+
+    let title = tab?.pageTitle ?? ""
+    Task {
+      await model.bookmarks.addBookmark(url: url, title: title)
+    }
   }
 
   private func selectPreviousTab() {

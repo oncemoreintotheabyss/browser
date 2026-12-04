@@ -1,0 +1,54 @@
+import Foundation
+import SwiftUI
+
+/// The sheet with the bookmarks and the history, one at a time, switched by
+/// a picker. Opening a page from it shows the page and closes the sheet.
+struct LibrarySheet: View {
+  /// The two lists the sheet can show.
+  enum Section: String, CaseIterable, Identifiable {
+    case bookmarks = "Bookmarks"
+    case history = "History"
+
+    var id: Self {
+      self
+    }
+  }
+
+  let model: BrowserModel
+  let window: BrowserWindowViewModel
+
+  @State var section: Section
+
+  @Environment(\.dismiss) private var dismiss
+
+  var body: some View {
+    NavigationStack {
+      Group {
+        switch section {
+        case .bookmarks: BookmarkList(library: model.bookmarks, open: open)
+        case .history: HistoryList(store: model.store, open: open)
+        }
+      }
+      .toolbar {
+        ToolbarItem(placement: .principal) {
+          Picker("Show", selection: $section) {
+            ForEach(Section.allCases) { section in
+              Text(section.rawValue).tag(section)
+            }
+          }
+          .pickerStyle(.segmented)
+          .fixedSize()
+        }
+        ToolbarItem(placement: .confirmationAction) {
+          Button("Done") { dismiss() }
+        }
+      }
+    }
+    .frame(minWidth: 480, minHeight: 420)
+  }
+
+  private func open(_ url: URL) {
+    window.show(url)
+    dismiss()
+  }
+}

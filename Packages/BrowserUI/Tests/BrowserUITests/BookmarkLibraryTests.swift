@@ -43,6 +43,10 @@ struct BookmarkLibraryTests {
     #expect(library.contains(swift))
     #expect(library.tree.first?.children.map(\.item.title) == ["Swift.org"])
 
+    #expect(library.folders == [folder])
+    #expect(library.bookmarks(matching: "SWIFT.ORG").map(\.id) == [bookmark.id])
+    #expect(library.bookmarks(matching: "folder").isEmpty)
+
     await library.delete(id: folder.id)
     #expect(library.tree.isEmpty)
     #expect(!library.contains(swift))

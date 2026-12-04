@@ -108,6 +108,19 @@ final class BrowserWindowViewModel {
     hasOpenedTab && tabs.isEmpty
   }
 
+  /// The sheet the window is showing over its tabs, if any.
+  var presentedSheet: BrowserSheet?
+
+  /// Shows `url` in the selected tab, or in a new tab when there is none.
+  func show(_ url: URL) {
+    guard let selectedTab else {
+      openTab(loading: url)
+      return
+    }
+
+    selectedTab.load(url)
+  }
+
   /// Opens a tab next to the selected one and selects it.
   ///
   /// - Parameters:

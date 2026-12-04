@@ -1,37 +1,26 @@
-public import BrowserData
-public import EngineInterface
-public import Foundation
 public import SwiftUI
 
 /// The contents of one browser window: a bar of tabs, and the selected tab.
 ///
-/// This is the package's root view. The app hands it the engines it has, and
-/// shows one of these per window.
+/// This is the package's root view. The app shows one per window, in a
+/// `WindowGroup` whose identifier is ``sceneID``, so that a window can open
+/// the others a restored session needs.
 public struct BrowserWindow: View {
-  private let engines: [any Engine]
-  private let homeURL: URL?
-  private let searchProvider: SearchProvider
+  /// The identifier the app gives the `WindowGroup` of browser windows.
+  public static let sceneID = "browser-window"
+
+  private let model: BrowserModel
 
   /// Made when the window first appears rather than in `init`, so that
   /// SwiftUI re-creating this view's value never makes a second set of tabs.
   @State private var viewModel: BrowserWindowViewModel?
 
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.openWindow) private var openWindow
   @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
 
-  /// - Parameters:
-  ///   - engines: The engines a tab can be rendered with. The first is the
-  ///     default; with more than one, the window offers the choice per tab.
-  ///   - homeURL: What the window's first tab loads, or `nil` to start empty.
-  ///   - searchProvider: Where address bar text that is not an address is sent.
-  public init(
-    engines: [any Engine],
-    homeURL: URL? = nil,
-    searchProvider: SearchProvider = .duckDuckGo
-  ) {
-    self.engines = engines
-    self.homeURL = homeURL
-    self.searchProvider = searchProvider
+  public init(model: BrowserModel) {
+    self.model = model
   }
 
   public var body: some View {
@@ -43,11 +32,17 @@ public struct BrowserWindow: View {
           }
           .focusedSceneValue(viewModel)
           .onChange(of: viewModel.hasNoTabsLeft, closeWhenNoTabsAreLeft)
+          .onDisappear {
+            model.closeWindow(viewModel)
+          }
+          .sheet(item: Bindable(viewModel).presentedSheet) { sheet in
+            sheetContent(sheet, in: viewModel)
+          }
       } else {
         Color.clear
       }
     }
-    .onAppear(perform: openFirstTab)
+    .task(openFirstTabs)
   }
 
   /// The selected tab. Each tab is a distinct view, so that one tab's focus
@@ -65,12 +60,30 @@ public struct BrowserWindow: View {
     }
   }
 
-  private func openFirstTab() {
+  @ViewBuilder
+  private func sheetContent(_ sheet: BrowserSheet, in viewModel: BrowserWindowViewModel)
+    -> some View
+  {
+    switch sheet {
+    case .bookmarks: LibrarySheet(model: model, window: viewModel, section: .bookmarks)
+    case .history: LibrarySheet(model: model, window: viewModel, section: .history)
+    case .settings: SettingsSheet(model: model)
+    }
+  }
+
+  /// Once the store has been read, opens this window's tabs: a restored
+  /// window's, or one at the home page. The first window to open also opens
+  /// a window for each other saved window.
+  private func openFirstTabs() async {
+    await model.load()
     guard viewModel == nil else { return }
 
-    let newViewModel = BrowserWindowViewModel(engines: engines, searchProvider: searchProvider)
-    newViewModel.openTab(loading: homeURL)
-    viewModel = newViewModel
+    viewModel = model.openWindow()
+    guard supportsMultipleWindows else { return }
+
+    for _ in 0..<model.takeWindowsToOpen() {
+      openWindow(id: Self.sceneID)
+    }
   }
 
   /// Closing the last tab closes the window. Where a window cannot be
@@ -82,6 +95,7 @@ public struct BrowserWindow: View {
       return
     }
 
+    model.closeWindow(viewModel)
     dismiss()
   }
 }

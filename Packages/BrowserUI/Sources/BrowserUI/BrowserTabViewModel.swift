@@ -154,6 +154,17 @@ final class BrowserTabViewModel: Identifiable {
     return failure
   }
 
+  /// The address of the page the tab is showing, for bookmarking it, or
+  /// `nil` when it is showing a failure or nothing.
+  var pageURL: URL? {
+    navigationFailure == nil ? page.currentURL : nil
+  }
+
+  /// The page's own title. Empty when it has none.
+  var pageTitle: String {
+    page.title
+  }
+
   /// The URL of what the tab is showing: the address that failed when it is
   /// showing a failure, the page's own otherwise.
   private var shownURL: URL? {

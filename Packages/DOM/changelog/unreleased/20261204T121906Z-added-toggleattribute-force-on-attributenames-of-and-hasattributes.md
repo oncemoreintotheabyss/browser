@@ -1,0 +1,1 @@
+- Added `toggleAttribute(_:force:on:)`, `attributeNames(of:)`, and `hasAttributes(_:)`.

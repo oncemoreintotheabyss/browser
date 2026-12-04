@@ -21,18 +21,15 @@ extension Fetcher {
     if httpRequest.headerList.contains("Range") {
       httpRequest.headerList.append(name: "Accept-Encoding", value: "identity")
     }
+    // "Modify httpRequest's header list per HTTP": the codings decoded here.
+    if !httpRequest.headerList.contains("Accept-Encoding") {
+      httpRequest.headerList.append(
+        name: "Accept-Encoding", value: ContentCoding.acceptEncodingValue)
+    }
     let includeCredentials = Self.includesCredentials(httpRequest)
     if includeCredentials { await appendCookie(&httpRequest) }
-    var response: Response
-    do {
-      response = try await network.send(httpRequest)
-    } catch let error as NetworkError {
-      return .networkError(error)
-    } catch {
-      return .networkError(NetworkError(.other, String(describing: error)))
-    }
-    // HTTP-network fetch: store the response's cookies, on every redirect hop.
-    if includeCredentials { await storeSetCookies(of: response, for: httpRequest) }
+    var response = await httpNetworkFetch(httpRequest, includeCredentials: includeCredentials)
+    if response.isNetworkError { return response }
     response.urlList = httpRequest.urlList
     return response
   }

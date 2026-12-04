@@ -24,7 +24,7 @@ Exposed, all `Sendable`:
 - `DataURL`: the `data:` URL processor, `mimeType` and `body`.
 - `HTTPNetwork`: the protocol under "HTTP-network fetch", `send(_ request: Request) async throws -> Response`, which must not follow redirects. `NetworkFrameworkHTTP` is the real one (`timeout`); a thrown `NetworkError` keeps its kind.
 
-Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), and `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`). Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), and Network.framework from the system.
+Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), and `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`). Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), Compression (DEFLATE and Brotli), and Network.framework from the system.
 
 ## Conformance
 
@@ -48,12 +48,14 @@ Tests never touch the network: `FixtureNetwork` serves `Tests/Fixtures/Responses
 - **Clients and policy containers**: there is no environment settings object. A request's origin "client" becomes an opaque origin, its referrer "client" becomes no referrer, and its policy container's referrer policy is `policyContainerReferrerPolicy`.
 - **Authentication**: 401 and 407 handling, authentication entries, and URL credentials (steps 15 to 17 and 21 of HTTP-network-or-cache fetch).
 - **Fetch metadata (`Sec-Fetch-*`), `Accept-Language`, priority, integrity metadata, CSP, mixed content, upgrade-insecure-requests, HSTS, the cross-origin resource policy check, ORB ("should response to request be blocked due to its MIME type"), timing info**: not done.
-- **HTTP**: HTTP/1.1 only, one request per connection (`Connection: close`), no content codings (`Accept-Encoding: identity`), bodies delivered all at once. HTTP/2 and 3, connection reuse, decoding gzip and brotli, streaming bodies as they arrive (`ResponseBody.stream` exists for it), and proxies are next.
+- **HTTP**: HTTP/1.1 only, one request per connection (`Connection: close`), bodies delivered all at once. Content codings `gzip`, `deflate`, and `br` are decoded; `zstd` waits for a decoder in the system. HTTP/2 and 3, connection reuse, streaming bodies as they arrive (`ResponseBody.stream` exists for it), and proxies are next.
 - **`blob:` URLs** need a blob URL store: a network error for now.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Content codings are decoded in HTTP-network fetch with Apple's `Compression` framework, and `Accept-Encoding` offers exactly what it decodes: `gzip, deflate, br`.** Its headers list LZ4, ZLIB (raw DEFLATE), LZMA, Brotli, LZFSE, and buffer-only Apple formats; no Zstandard, so `zstd` is not offered. gzip's header and zlib's two-byte header are read here and the DEFLATE inside goes to `COMPRESSION_ZLIB`. `deflate` without a zlib header is taken as raw DEFLATE, as browsers do for servers that send it. Checksums and anything after the first gzip member are not checked, also as browsers do; `Compression` has no CRC-32. A list with an unknown coding is passed through untouched (the standard's "not supported"); data that does not decode is a `badServerResponse` network error, or an error from the body stream once the response has been handed on. Decoding happens in `Fetcher`, not in `HTTPNetwork`, so every network (and the fixtures) gets it, and a future cache stores decoded bodies. Rejected: `NSData.decompressed(using:)`, which needs the whole body and knows neither gzip's header nor zlib's.
 
 - **Cookies come from a `CookieStore` the caller gives `Fetcher`, optional.** `nil` is the standard's "user agent configured to disable cookies", so tests and callers that want none pass nothing; the store is a protocol, so a private window and a profile can use different stores. A store that throws is treated as having no cookies and storing none: a broken store should not fail a page load. `Set-Cookie` values are passed one at a time from the unfiltered header list, never combined, and stored in HTTP-network-or-cache fetch right after the network returns, so each redirect hop stores its cookies against its own URL before the next hop asks for them. "Top-level navigation" is mode "navigate" with destination "document" (an iframe's is "iframe").
 

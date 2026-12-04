@@ -1,9 +1,3 @@
-0 [script-off] <!DOCTYPE html><p><b><i><u></p> <p>X
-0 [script-on] <!DOCTYPE html><p><b><i><u></p> <p>X
-1 [script-off] <p><b><i><u></p>
-1 [script-on] <p><b><i><u></p>
-2 [script-off] <!doctype html></html> <head>
-2 [script-on] <!doctype html></html> <head>
 6 [script-off] <!doctype html><table> X<meta></table>
 6 [script-on] <!doctype html><table> X<meta></table>
 7 [script-off] <!doctype html><table> x</table>

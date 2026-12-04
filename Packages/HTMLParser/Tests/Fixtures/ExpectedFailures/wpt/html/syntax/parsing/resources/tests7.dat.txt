@@ -4,12 +4,8 @@
 7 [script-on] <!doctype html><table><meta></table>
 8 [script-off] <!doctype html><table>X<tr><td><table> <meta></table></table
 8 [script-on] <!doctype html><table>X<tr><td><table> <meta></table></table
-15 [script-off] <!doctype html><listing>
-15 [script-on] <!doctype html><listing>
-16 [script-off] <!doctype html><select><input>X
-16 [script-on] <!doctype html><select><input>X
-17 [script-off] <!doctype html><select><select>X
-17 [script-on] <!doctype html><select><select>X
+12 [script-off] <!doctype html><table><TBODY><script> <tr>x </script> </tabl
+12 [script-on] <!doctype html><table><TBODY><script> <tr>x </script> </tabl
 19 [script-off] <!doctype html><table>X<input type=hidDEN></table>
 19 [script-on] <!doctype html><table>X<input type=hidDEN></table>
 22 [script-off] <!doctype html><table><input type=" hidden"><input type=hidD

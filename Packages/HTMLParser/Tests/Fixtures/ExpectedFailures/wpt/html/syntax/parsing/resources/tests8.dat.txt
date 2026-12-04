@@ -6,7 +6,3 @@
 6 [script-on] x<table>x
 7 [script-off] x<table><table>x
 7 [script-on] x<table><table>x
-8 [script-off] <b>a<div></div><div></b>y
-8 [script-on] <b>a<div></div><div></b>y
-9 [script-off] <a><div><p></a>
-9 [script-on] <a><div><p></a>

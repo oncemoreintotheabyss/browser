@@ -149,4 +149,43 @@ import Testing
     )
     #expect(builder.takeParseErrors() == [expected])
   }
+
+  @Test func namesTheOpenFormWhenCreatingAnElement() {
+    let events = Self.events(from: HTMLTreeBuilder("<form><input></form><input>"))
+
+    // html 1, head 2, body 3, form 4, input 5, input 6.
+    let insideForm = HTMLElementDescription(
+      localName: "input",
+      position: HTMLSourcePosition(line: 1, column: 7),
+      formOwner: Self.node(4)
+    )
+    let afterForm = HTMLElementDescription(
+      localName: "input",
+      position: HTMLSourcePosition(line: 1, column: 21)
+    )
+    #expect(events.contains(.createElement(Self.node(5), insideForm)))
+    #expect(events.contains(.createElement(Self.node(6), afterForm)))
+  }
+
+  @Test func movesChildrenInTheAdoptionAgencyAlgorithm() {
+    let events = Self.events(from: HTMLTreeBuilder("<b><p>x</b>y"))
+
+    // html 1, head 2, body 3, b 4, p 5, and the b recreated inside the p is 6.
+    let moved: [HTMLTreeEvent] = [
+      .remove(Self.node(5)),
+      .insert(Self.node(5), into: Self.lastChild(of: 3)),
+      .createElement(Self.node(6), HTMLElementDescription(localName: "b")),
+      .moveChildren(from: Self.node(5), into: Self.node(6)),
+      .insert(Self.node(6), into: Self.lastChild(of: 5)),
+      .closeElement(Self.node(4)),
+    ]
+    let start = events.firstIndex(of: .remove(Self.node(5))) ?? 0
+    #expect(Array(events[start...].prefix(moved.count)) == moved)
+  }
+
+  @Test func ignoresALineFeedRightAfterPre() throws {
+    let recorder = try TreeRecorder.record(HTMLTreeBuilder("<pre>\n\na</pre>"))
+
+    #expect(HTML5LibTreeSerializer.serialize(recorder.root).contains("\"\na\""))
+  }
 }

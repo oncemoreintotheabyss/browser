@@ -1,23 +1,7 @@
-0 [script-off] <!DOCTYPE html><body><a href='#1'><nobr>1<nobr></a><br><a hr
-0 [script-on] <!DOCTYPE html><body><a href='#1'><nobr>1<nobr></a><br><a hr
-1 [script-off] <!DOCTYPE html><body><b><nobr>1<nobr></b><i><nobr>2<nobr></i
-1 [script-on] <!DOCTYPE html><body><b><nobr>1<nobr></b><i><nobr>2<nobr></i
 2 [script-off] <!DOCTYPE html><body><b><nobr>1<table><nobr></b><i><nobr>2<n
 2 [script-on] <!DOCTYPE html><body><b><nobr>1<table><nobr></b><i><nobr>2<n
 3 [script-off] <!DOCTYPE html><body><b><nobr>1<table><tr><td><nobr></b><i><
 3 [script-on] <!DOCTYPE html><body><b><nobr>1<table><tr><td><nobr></b><i><
-4 [script-off] <!DOCTYPE html><body><b><nobr>1<div><nobr></b><i><nobr>2<nob
-4 [script-on] <!DOCTYPE html><body><b><nobr>1<div><nobr></b><i><nobr>2<nob
-5 [script-off] <!DOCTYPE html><body><b><nobr>1<nobr></b><div><i><nobr>2<nob
-5 [script-on] <!DOCTYPE html><body><b><nobr>1<nobr></b><div><i><nobr>2<nob
-6 [script-off] <!DOCTYPE html><body><b><nobr>1<nobr><ins></b><i><nobr>
-6 [script-on] <!DOCTYPE html><body><b><nobr>1<nobr><ins></b><i><nobr>
-7 [script-off] <!DOCTYPE html><body><b><nobr>1<ins><nobr></b><i>2
-7 [script-on] <!DOCTYPE html><body><b><nobr>1<ins><nobr></b><i>2
-8 [script-off] <!DOCTYPE html><body><b>1<nobr></b><i><nobr>2</i>
-8 [script-on] <!DOCTYPE html><body><b>1<nobr></b><i><nobr>2</i>
-9 [script-off] <p><code x</code></p>
-9 [script-on] <p><code x</code></p>
 10 [script-off] <!DOCTYPE html><svg><foreignObject><p><i></p>a
 10 [script-on] <!DOCTYPE html><svg><foreignObject><p><i></p>a
 11 [script-off] <!DOCTYPE html><table><tr><td><svg><foreignObject><p><i></p>
@@ -26,8 +10,6 @@
 12 [script-on] <!DOCTYPE html><math><mtext><p><i></p>a
 13 [script-off] <!DOCTYPE html><table><tr><td><math><mtext><p><i></p>a
 13 [script-on] <!DOCTYPE html><table><tr><td><math><mtext><p><i></p>a
-15 [script-off] <button><p><button>
-15 [script-on] <button><p><button>
 16 [script-off] <svg></p><foo>
 16 [script-on] <svg></p><foo>
 17 [script-off] <svg></br><foo>

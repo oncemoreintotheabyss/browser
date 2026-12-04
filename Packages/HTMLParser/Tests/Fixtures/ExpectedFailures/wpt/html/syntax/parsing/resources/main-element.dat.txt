@@ -1,6 +1,2 @@
-0 [script-off] <!doctype html><p>foo<main>bar<p>baz
-0 [script-on] <!doctype html><p>foo<main>bar<p>baz
-1 [script-off] <!doctype html><main><p>foo</main>bar
-1 [script-on] <!doctype html><main><p>foo</main>bar
 2 [script-off] <!DOCTYPE html>xxx<svg><x><g><a><main><b>
 2 [script-on] <!DOCTYPE html>xxx<svg><x><g><a><main><b>

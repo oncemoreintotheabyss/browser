@@ -24,6 +24,7 @@ extension HTMLTreeBuilder {
       parseError()
       return
     }
+    reconstructActiveFormattingElements()
     insertCharacter(scalar)
     if !scalar.isTreeConstructionWhitespace {
       isFramesetOK = false

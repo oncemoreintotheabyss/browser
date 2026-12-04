@@ -1,11 +1,7 @@
-1 [script-off] <textarea>test</div>test
-1 [script-on] <textarea>test</div>test
 2 [script-off] <table><td>
 2 [script-on] <table><td>
 3 [script-off] <table><td>test</tbody></table>
 3 [script-on] <table><td>test</tbody></table>
-4 [script-off] <frame>test
-4 [script-on] <frame>test
 5 [script-off] <!DOCTYPE html><frameset>test
 5 [script-on] <!DOCTYPE html><frameset>test
 6 [script-off] <!DOCTYPE html><frameset> te st
@@ -14,33 +10,11 @@
 7 [script-on] <!DOCTYPE html><frameset></frameset> te st
 8 [script-off] <!DOCTYPE html><frameset><!DOCTYPE html>
 8 [script-on] <!DOCTYPE html><frameset><!DOCTYPE html>
-9 [script-off] <!DOCTYPE html><font><p><b>test</font>
-9 [script-on] <!DOCTYPE html><font><p><b>test</font>
-10 [script-off] <!DOCTYPE html><dt><div><dd>
-10 [script-on] <!DOCTYPE html><dt><div><dd>
 12 [script-off] <table><plaintext><td>
 12 [script-on] <table><plaintext><td>
-13 [script-off] <plaintext></plaintext>
-13 [script-on] <plaintext></plaintext>
 14 [script-off] <!DOCTYPE html><table><tr>TEST
 14 [script-on] <!DOCTYPE html><table><tr>TEST
-25 [script-off] <!doctypehtml><p><li>
-25 [script-on] <!doctypehtml><p><li>
-26 [script-off] <!doctypehtml><p><dt>
-26 [script-on] <!doctypehtml><p><dt>
-27 [script-off] <!doctypehtml><p><dd>
-27 [script-on] <!doctypehtml><p><dd>
-28 [script-off] <!doctypehtml><p><form>
-28 [script-on] <!doctypehtml><p><form>
 35 [script-off] <!DOCTYPE html><table><caption>test TEST</caption><td>test
 35 [script-on] <!DOCTYPE html><table><caption>test TEST</caption><td>test
-36 [script-off] <!DOCTYPE html><select><option><optgroup>
-36 [script-on] <!DOCTYPE html><select><option><optgroup>
-37 [script-off] <!DOCTYPE html><select><optgroup><option></optgroup><option>
-37 [script-on] <!DOCTYPE html><select><optgroup><option></optgroup><option>
-38 [script-off] <!DOCTYPE html><select><optgroup><option><optgroup>
-38 [script-on] <!DOCTYPE html><select><optgroup><option><optgroup>
-40 [script-off] <!DOCTYPE html><font><input><input></font>
-40 [script-on] <!DOCTYPE html><font><input><input></font>
 60 [script-off] <!DOCTYPE html><table><tr><td></p></table>
 60 [script-on] <!DOCTYPE html><table><tr><td></p></table>

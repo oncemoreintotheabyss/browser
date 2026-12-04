@@ -1,31 +1,11 @@
-0 [script-off] <!doctype html><p><button><button>
-0 [script-on] <!doctype html><p><button><button>
-38 [script-off] <!doctype html><p><button></p>
-38 [script-on] <!doctype html><p><button></p>
-39 [script-off] <!doctype html><button><p></button>x
-39 [script-on] <!doctype html><button><p></button>x
-40 [script-off] <!doctype html><address><button></address>a
-40 [script-on] <!doctype html><address><button></address>a
 41 [script-off] <p><table></p>
 41 [script-on] <p><table></p>
 42 [script-off] <!doctype html><svg>
 42 [script-on] <!doctype html><svg>
-43 [script-off] <!doctype html><p><figcaption>
-43 [script-on] <!doctype html><p><figcaption>
-44 [script-off] <!doctype html><p><summary>
-44 [script-on] <!doctype html><p><summary>
-45 [script-off] <!doctype html><form><table><form>
-45 [script-on] <!doctype html><form><table><form>
-46 [script-off] <!doctype html><table><form><form>
-46 [script-on] <!doctype html><table><form><form>
-47 [script-off] <!doctype html><table><form></table><form>
-47 [script-on] <!doctype html><table><form></table><form>
 48 [script-off] <!doctype html><svg><foreignObject><p>
 48 [script-on] <!doctype html><svg><foreignObject><p>
 49 [script-off] <!doctype html><svg><title>abc
 49 [script-on] <!doctype html><svg><title>abc
-51 [script-off] <option><option>
-51 [script-on] <option><option>
 52 [script-off] <math><annotation-xml><div>
 52 [script-on] <math><annotation-xml><div>
 53 [script-off] <math><annotation-xml encoding="application/svg+xml"><div>

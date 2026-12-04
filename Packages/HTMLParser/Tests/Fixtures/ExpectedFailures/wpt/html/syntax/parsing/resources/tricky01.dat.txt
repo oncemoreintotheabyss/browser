@@ -1,18 +1,6 @@
-0 [script-off] <b><p>Bold </b> Not bold</p>
-0 [script-on] <b><p>Bold </b> Not bold</p>
-1 [script-off] <html>
-1 [script-on] <html>
-2 [script-off] <html><body>
-2 [script-on] <html><body>
-3 [script-off] <html>
-3 [script-on] <html>
-4 [script-off] <html><body>
-4 [script-on] <html><body>
 5 [script-off] <table><center> <font>a</center> <img> <tr><td> </td> </tr> 
 5 [script-on] <table><center> <font>a</center> <img> <tr><td> </td> </tr> 
 6 [script-off] <table><tr><p><a><p>You should see this text.
 6 [script-on] <table><tr><p><a><p>You should see this text.
 7 [script-off] <TABLE>
 7 [script-on] <TABLE>
-8 [script-off] <html>
-8 [script-on] <html>

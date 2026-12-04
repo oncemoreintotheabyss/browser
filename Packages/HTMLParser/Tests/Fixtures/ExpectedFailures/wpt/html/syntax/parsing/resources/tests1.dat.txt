@@ -1,91 +1,25 @@
-1 [script-off] <p>One<p>Two
-1 [script-on] <p>One<p>Two
-2 [script-off] Line1<br>Line2<br>Line3<br>Line4
-2 [script-on] Line1<br>Line2<br>Line3<br>Line4
 19 [script-off] <b><table><td><i></table>
 19 [script-on] <b><table><td><i></table>
 20 [script-off] <b><table><td></b><i></table>X
 20 [script-on] <b><table><td></b><i></table>X
-21 [script-off] <h1>Hello<h2>World
-21 [script-on] <h1>Hello<h2>World
-22 [script-off] <a><p>X<a>Y</a>Z</p></a>
-22 [script-on] <a><p>X<a>Y</a>Z</p></a>
-23 [script-off] <b><button>foo</b>bar
-23 [script-on] <b><button>foo</b>bar
-25 [script-off] <p><b><div><marquee></p></b></div>X
-25 [script-on] <p><b><div><marquee></p></b></div>X
-26 [script-off] <script><div></script></div><title><p></title><p><p>
-26 [script-on] <script><div></script></div><title><p></title><p><p>
-28 [script-off] <p><hr></p>
-28 [script-on] <p><hr></p>
-29 [script-off] <select><b><option><select><option></b></select>X
-29 [script-on] <select><b><option><select><option></b></select>X
 30 [script-off] <a><table><td><a><table></table><a></tr><a></table><b>X</b>C
 30 [script-on] <a><table><td><a><table></table><a></tr><a></table><b>X</b>C
-31 [script-off] <a X>0<b>1<a Y>2
-31 [script-on] <a X>0<b>1<a Y>2
 32 [script-off] <!-----><font><div>hello<table>excite!<b>me!<th><i>please!</
 32 [script-on] <!-----><font><div>hello<table>excite!<b>me!<th><i>please!</
-33 [script-off] <!DOCTYPE html><li>hello<li>world<ul>how<li>do</ul>you</body
-33 [script-on] <!DOCTYPE html><li>hello<li>world<ul>how<li>do</ul>you</body
-34 [script-off] <!DOCTYPE html>A<option>B<optgroup>C<select>D</option>E
-34 [script-on] <!DOCTYPE html>A<option>B<optgroup>C<select>D</option>E
-51 [script-off] <b><p></b>TEST
-51 [script-on] <b><p></b>TEST
-52 [script-off] <p id=a><b><p id=b></b>TEST
-52 [script-on] <p id=a><b><p id=b></b>TEST
-53 [script-off] <b id=a><p><b id=b></p></b>TEST
-53 [script-on] <b id=a><p><b id=b></p></b>TEST
-56 [script-off] <font><p>hello<b>cruel</font>world
-56 [script-on] <font><p>hello<b>cruel</font>world
-60 [script-off] <b>A<cite>B<div>C</b>D
-60 [script-on] <b>A<cite>B<div>C</b>D
-70 [script-off] <DIV> abc <B> def <I> ghi <P> jkl </B>
-70 [script-on] <DIV> abc <B> def <I> ghi <P> jkl </B>
-71 [script-off] <DIV> abc <B> def <I> ghi <P> jkl </B> mno
-71 [script-on] <DIV> abc <B> def <I> ghi <P> jkl </B> mno
-72 [script-off] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I>
-72 [script-on] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I>
-73 [script-off] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I> pqr
-73 [script-on] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I> pqr
-74 [script-off] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I> pqr </P>
-74 [script-on] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I> pqr </P>
-75 [script-off] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I> pqr </P> stu
-75 [script-on] <DIV> abc <B> def <I> ghi <P> jkl </B> mno </I> pqr </P> stu
 77 [script-off] <a href="blah">aba<table><a href="foo">br<tr><td></td></tr>x
 77 [script-on] <a href="blah">aba<table><a href="foo">br<tr><td></td></tr>x
 78 [script-off] <a href="blah">aba<table><tr><td><a href="foo">br</td></tr>x
 78 [script-on] <a href="blah">aba<table><tr><td><a href="foo">br</td></tr>x
 79 [script-off] <table><a href="blah">aba<tr><td><a href="foo">br</td></tr>x
 79 [script-on] <table><a href="blah">aba<tr><td><a href="foo">br</td></tr>x
-81 [script-off] <wbr><strike><code></strike><code><strike></code>
-81 [script-on] <wbr><strike><code></strike><code><strike></code>
 86 [script-off] <table><tr><tr><td><td><span><th><span>X</table>
 86 [script-on] <table><tr><tr><td><td><span><th><span>X</table>
-88 [script-off] <textarea><p></textarea>
-88 [script-on] <textarea><p></textarea>
-89 [script-off] <p><image></p>
-89 [script-on] <p><image></p>
 90 [script-off] <a><table><a></table><p><a><div><a>
 90 [script-on] <a><table><a></table><p><a><div><a>
 93 [script-off] <b><table><td></b><i></table>
 93 [script-on] <b><table><td></b><i></table>
-94 [script-off] <h1><h2>
-94 [script-on] <h1><h2>
-95 [script-off] <a><p><a></a></p></a>
-95 [script-on] <a><p><a></a></p></a>
-96 [script-off] <b><button></b></button></b>
-96 [script-on] <b><button></b></button></b>
-97 [script-off] <p><b><div><marquee></p></b></div>
-97 [script-on] <p><b><div><marquee></p></b></div>
-98 [script-off] <script></script></div><title></title><p><p>
-98 [script-on] <script></script></div><title></title><p><p>
-99 [script-off] <select><b><option><select><option></b></select>
-99 [script-on] <select><b><option><select><option></b></select>
 101 [script-off] <a><table><td><a><table></table><a></tr><a></table><a>
 101 [script-on] <a><table><td><a><table></table><a></tr><a></table><a>
-102 [script-off] <ul><li></li><div><li></div><li><li><div><li><address><li><b
-102 [script-on] <ul><li></li><div><li></div><li><li><div><li><address><li><b
 104 [script-off] <frameset><frame><frameset><frame></frameset><noframes></nof
 104 [script-on] <frameset><frame><frameset><frame></frameset><noframes></nof
 105 [script-off] <h1><table><td><h3></table><h3></h1>
@@ -96,8 +30,6 @@
 107 [script-on] <table><col><tbody><col><tr><col><td><col></table><col>
 108 [script-off] <table><colgroup><tbody><colgroup><tr><colgroup><td><colgrou
 108 [script-on] <table><colgroup><tbody><colgroup><tr><colgroup><td><colgrou
-109 [script-off] </strong></b></em></i></u></strike></s></blink></tt></pre></
-109 [script-on] </strong></b></em></i></u></strike></s></blink></tt></pre></
 110 [script-off] <table><tr></strong></b></em></i></u></strike></s></blink></
 110 [script-on] <table><tr></strong></b></em></i></u></strike></s></blink></
 111 [script-off] <frameset>

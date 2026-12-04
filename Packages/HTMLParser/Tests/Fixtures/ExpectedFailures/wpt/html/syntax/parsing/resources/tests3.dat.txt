@@ -1,26 +1,2 @@
-4 [script-off] <!DOCTYPE html><html><head></head><body><pre>
-4 [script-on] <!DOCTYPE html><html><head></head><body><pre>
-5 [script-off] <!DOCTYPE html><html><head></head><body><pre>
-5 [script-on] <!DOCTYPE html><html><head></head><body><pre>
-6 [script-off] <!DOCTYPE html><html><head></head><body><pre>
-6 [script-on] <!DOCTYPE html><html><head></head><body><pre>
-7 [script-off] <!DOCTYPE html><html><head></head><body><pre>
-7 [script-on] <!DOCTYPE html><html><head></head><body><pre>
-11 [script-off] <!DOCTYPE html><pre>&#x0a;&#x0a;A</pre>
-11 [script-on] <!DOCTYPE html><pre>&#x0a;&#x0a;A</pre>
-14 [script-off] <textarea>foo<span>bar</span><i>baz
-14 [script-on] <textarea>foo<span>bar</span><i>baz
-16 [script-off] <!DOCTYPE html><textarea>
-16 [script-on] <!DOCTYPE html><textarea>
-17 [script-off] <!DOCTYPE html><textarea>
-17 [script-on] <!DOCTYPE html><textarea>
-18 [script-off] <!DOCTYPE html><textarea>
-18 [script-on] <!DOCTYPE html><textarea>
-19 [script-off] <!DOCTYPE html><html><head></head><body><ul><li><div><p><li>
-19 [script-on] <!DOCTYPE html><html><head></head><body><ul><li><div><p><li>
-20 [script-off] <!doctype html><nobr><nobr><nobr>
-20 [script-on] <!doctype html><nobr><nobr><nobr>
-21 [script-off] <!doctype html><nobr><nobr></nobr><nobr>
-21 [script-on] <!doctype html><nobr><nobr></nobr><nobr>
 22 [script-off] <!doctype html><html><body><p><table></table></body></html>
 22 [script-on] <!doctype html><html><body><p><table></table></body></html>

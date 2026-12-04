@@ -43,7 +43,8 @@ extension HTMLTreeBuilder {
       namespace: namespace,
       localName: localName,
       attributes: attributes,
-      position: position
+      position: position,
+      formOwner: namespace == .html ? formOwnerForNewElement : nil
     )
     emit(.createElement(id, description))
     if element.isHTML("template") {
@@ -52,6 +53,17 @@ extension HTMLTreeBuilder {
       emit(.createTemplateContents(contents, template: id))
     }
     return element
+  }
+
+  /// The form element pointer, when the parser's side of the conditions for associating a
+  /// new element with it holds (step 29 of creating an element for a token).
+  private var formOwnerForNewElement: HTMLNodeID? {
+    isParsingTemplateContents ? nil : formElementID
+  }
+
+  /// https://html.spec.whatwg.org/multipage/parsing.html#parsing-html-templates
+  var isParsingTemplateContents: Bool {
+    hasOpenHTMLElement("template")
   }
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#insert-an-element-at-the-adjusted-insertion-location

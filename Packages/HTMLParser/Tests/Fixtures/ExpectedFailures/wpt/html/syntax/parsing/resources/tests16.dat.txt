@@ -1,24 +1,2 @@
-88 [script-off] <!doctype html><noscript><iframe></noscript>X
-91 [script-off] <!doctype html><textarea><!--<textarea></textarea>--></texta
-91 [script-on] <!doctype html><textarea><!--<textarea></textarea>--></texta
-95 [script-off] <!doctype html><iframe><!--<iframe></iframe>--></iframe>
-95 [script-on] <!doctype html><iframe><!--<iframe></iframe>--></iframe>
-96 [script-off] <!doctype html><iframe>...<!--X->...<!--/X->...</iframe>
-96 [script-on] <!doctype html><iframe>...<!--X->...<!--/X->...</iframe>
-97 [script-off] <!doctype html><xmp><!--<xmp></xmp>--></xmp>
-97 [script-on] <!doctype html><xmp><!--<xmp></xmp>--></xmp>
-98 [script-off] <!doctype html><noembed><!--<noembed></noembed>--></noembed>
-98 [script-on] <!doctype html><noembed><!--<noembed></noembed>--></noembed>
-185 [script-off] <noscript><iframe></noscript>X
-188 [script-off] <textarea><!--<textarea></textarea>--></textarea>
-188 [script-on] <textarea><!--<textarea></textarea>--></textarea>
-190 [script-off] <iframe><!--<iframe></iframe>--></iframe>
-190 [script-on] <iframe><!--<iframe></iframe>--></iframe>
-191 [script-off] <iframe>...<!--X->...<!--/X->...</iframe>
-191 [script-on] <iframe>...<!--X->...<!--/X->...</iframe>
-192 [script-off] <xmp><!--<xmp></xmp>--></xmp>
-192 [script-on] <xmp><!--<xmp></xmp>--></xmp>
-193 [script-off] <noembed><!--<noembed></noembed>--></noembed>
-193 [script-on] <noembed><!--<noembed></noembed>--></noembed>
 195 [script-off] <!doctype html><table><td><span><font></span><span>
 195 [script-on] <!doctype html><table><td><span><font></span><span>

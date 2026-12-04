@@ -8,8 +8,6 @@
 4 [script-on] <html>??<frameset></frameset>
 5 [script-off] <html>?
 5 [script-on] <html>?
-9 [script-off] <plaintext>?filler?text?
-9 [script-on] <plaintext>?filler?text?
 10 [script-off] <svg><![CDATA[?filler?text?]]>
 10 [script-on] <svg><![CDATA[?filler?text?]]>
 13 [script-off] <body><svg><foreignObject>?filler?text
@@ -42,12 +40,6 @@
 26 [script-on] <svg><path></path></svg><frameset>
 27 [script-off] <svg><p><frameset>
 27 [script-on] <svg><p><frameset>
-28 [script-off] <!DOCTYPE html><pre>????A</pre>
-28 [script-on] <!DOCTYPE html><pre>????A</pre>
-29 [script-off] <!DOCTYPE html><pre>??A</pre>
-29 [script-on] <!DOCTYPE html><pre>??A</pre>
-30 [script-off] <!DOCTYPE html><pre>?A</pre>
-30 [script-on] <!DOCTYPE html><pre>?A</pre>
 31 [script-off] <!DOCTYPE html><table><tr><td><math><mtext>?a
 31 [script-on] <!DOCTYPE html><table><tr><td><math><mtext>?a
 32 [script-off] <!DOCTYPE html><table><tr><td><svg><foreignObject>?a

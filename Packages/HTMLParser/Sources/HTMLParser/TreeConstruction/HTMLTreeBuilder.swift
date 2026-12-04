@@ -29,7 +29,9 @@ public struct HTMLTreeBuilder: Sendable {
   var mode = InsertionMode.initial
   var originalMode = InsertionMode.initial
   var openElements: [OpenElement] = []
+  var activeFormattingElements: [FormattingEntry] = []
   var headElement: OpenElement?
+  var formElementID: HTMLNodeID?
   var isFramesetOK = true
   var documentMode = HTMLDocumentMode.noQuirks
   var pendingText: PendingText?

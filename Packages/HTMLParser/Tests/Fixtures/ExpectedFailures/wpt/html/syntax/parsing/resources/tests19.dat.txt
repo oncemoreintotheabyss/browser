@@ -1,45 +1,13 @@
 0 [script-off] <!doctype html><math><mn DefinitionUrl="foo">
 0 [script-on] <!doctype html><math><mn DefinitionUrl="foo">
-3 [script-off] <!doctype html><body><p><pre>
-3 [script-on] <!doctype html><body><p><pre>
-4 [script-off] <!doctype html><body><p><listing>
-4 [script-on] <!doctype html><body><p><listing>
-5 [script-off] <!doctype html><p><plaintext>
-5 [script-on] <!doctype html><p><plaintext>
-6 [script-off] <!doctype html><p><h1>
-6 [script-on] <!doctype html><p><h1>
-8 [script-off] <!doctype html><ruby><p><rp>
-8 [script-on] <!doctype html><ruby><p><rp>
-10 [script-off] <!doctype html><ruby><div><p><rp>
-10 [script-on] <!doctype html><ruby><div><p><rp>
-11 [script-off] <!doctype html><ruby><p><rt>
-11 [script-on] <!doctype html><ruby><p><rt>
-13 [script-off] <!doctype html><ruby><div><p><rt>
-13 [script-on] <!doctype html><ruby><div><p><rt>
-14 [script-off] <html><ruby>a<rb>b<rt></ruby></html>
-14 [script-on] <html><ruby>a<rb>b<rt></ruby></html>
-15 [script-off] <html><ruby>a<rp>b<rt></ruby></html>
-15 [script-on] <html><ruby>a<rp>b<rt></ruby></html>
-16 [script-off] <html><ruby>a<rt>b<rt></ruby></html>
-16 [script-on] <html><ruby>a<rt>b<rt></ruby></html>
-17 [script-off] <html><ruby>a<rtc>b<rt>c<rb>d</ruby></html>
-17 [script-on] <html><ruby>a<rtc>b<rt>c<rb>d</ruby></html>
 18 [script-off] <!doctype html><math/><foo>
 18 [script-on] <!doctype html><math/><foo>
 19 [script-off] <!doctype html><svg/><foo>
 19 [script-on] <!doctype html><svg/><foo>
-21 [script-off] <!doctype html><h1><div><h3><span></h1>foo
-21 [script-on] <!doctype html><h1><div><h3><span></h1>foo
-23 [script-off] <!doctype html><h3><li>abc</h2>foo
-23 [script-on] <!doctype html><h3><li>abc</h2>foo
 24 [script-off] <!doctype html><table>abc<!--foo-->
 24 [script-on] <!doctype html><table>abc<!--foo-->
 26 [script-off] <!doctype html><table> b <!--foo-->
 26 [script-on] <!doctype html><table> b <!--foo-->
-27 [script-off] <!doctype html><select><option><option>
-27 [script-on] <!doctype html><select><option><option>
-29 [script-off] <!doctype html><dd><optgroup><dd>
-29 [script-on] <!doctype html><dd><optgroup><dd>
 30 [script-off] <!doctype html><p><math><mi><p><h1>
 30 [script-on] <!doctype html><p><math><mi><p><h1>
 31 [script-off] <!doctype html><p><math><mo><p><h1>
@@ -154,25 +122,13 @@
 86 [script-on] <!doctype html><p><math><mn><span></p>a
 87 [script-off] <!doctype html><math></html>
 87 [script-on] <!doctype html><math></html>
-92 [script-off] <!doctype html><image/>
-92 [script-on] <!doctype html><image/>
 93 [script-off] <!doctype html>a<i>b<table>c<b>d</i>e</b>f
 93 [script-on] <!doctype html>a<i>b<table>c<b>d</i>e</b>f
 94 [script-off] <!doctype html><table><i>a<b>b<div>c<a>d</i>e</b>f
 94 [script-on] <!doctype html><table><i>a<b>b<div>c<a>d</i>e</b>f
-95 [script-off] <!doctype html><i>a<b>b<div>c<a>d</i>e</b>f
-95 [script-on] <!doctype html><i>a<b>b<div>c<a>d</i>e</b>f
 96 [script-off] <!doctype html><table><i>a<b>b<div>c</i>
 96 [script-on] <!doctype html><table><i>a<b>b<div>c</i>
 97 [script-off] <!doctype html><table><i>a<div>b<tr>c<b>d</i>e
 97 [script-on] <!doctype html><table><i>a<div>b<tr>c<b>d</i>e
 98 [script-off] <!doctype html><table><td><table><i>a<div>b<b>c</i>d
 98 [script-on] <!doctype html><table><td><table><i>a<div>b<b>c</i>d
-103 [script-off] <!doctype html><figcaption><article></figcaption>a
-103 [script-on] <!doctype html><figcaption><article></figcaption>a
-104 [script-off] <!doctype html><summary><article></summary>a
-104 [script-on] <!doctype html><summary><article></summary>a
-105 [script-off] <!doctype html><p><a><plaintext>b
-105 [script-on] <!doctype html><p><a><plaintext>b
-106 [script-off] <!DOCTYPE html><div>a<a></div>b<p>c</p>d
-106 [script-on] <!DOCTYPE html><div>a<a></div>b<p>c</p>d

@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the rest of the "in body" insertion mode: block, list, heading, form, and form control tags, the list of active formatting elements with the Noah's Ark clause and reconstruction, and the adoption agency algorithm. `createElement` now carries the form element pointer as `formOwner`.
 - Added `HTMLTreeBuilder`, which runs tree construction and emits `HTMLTreeEvent` values instead of building a DOM. This first part handles the "initial" through "after head" insertion modes, "text", a basic "in body", and the modes after the body.
 - Added the tree-construction event types: `HTMLTreeEvent`, `HTMLNodeID`, `HTMLInsertionPoint`, `HTMLElementDescription`, `HTMLTreeAttribute`, `HTMLNamespace`, `HTMLAttributeNamespace`, `HTMLDocumentMode`, and `HTMLSourcePosition`.
 - Added the html5lib tree-construction conformance ratchet, with a recorder that applies the events to a plain tree. The tests are fetched from web-platform-tests, where html5lib-tests moved them.

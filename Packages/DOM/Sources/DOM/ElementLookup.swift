@@ -5,16 +5,13 @@ extension DOMTree {
   /// The first element, in tree order, among the descendants of `root` whose ID
   /// is `id`, as `getElementById()` returns it.
   ///
+  /// It reads an index of IDs rather than walking the tree, so its cost
+  /// depends on how many elements share `id`, not on the size of the tree.
+  ///
   /// https://dom.spec.whatwg.org/#get-an-element-by-id
   public func element(withID id: String, in root: NodeID) -> NodeID? {
     guard !id.isEmpty else { return nil }
-    var link = followingLink(root.row, within: root.row)
-    while link != NodeID.noRow {
-      let node = NodeID(row: link)
-      if rows[Int(link)].kind == .element, self.id(of: node) == id { return node }
-      link = followingLink(link, within: root.row)
-    }
-    return nil
+    return indexedElement(withID: id, in: root)
   }
 
   /// The elements among the descendants of `root` that

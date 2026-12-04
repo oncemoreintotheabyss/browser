@@ -1,0 +1,66 @@
+script "" [usesThis] length 0 parameters 0 registers 16
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createEnvironment(r5, r2, 1)
+  4 getGlobal(r7, n1)
+  5 createClass(r6, f0, r5)
+  6 loadConstant(r8, c0)
+  7 createClosure(r9, f1, r5)
+  8 setHomeObject(r9, r7)
+  9 newArray(r10)
+  10 appendElement(r10, r8)
+  11 appendElement(r10, r9)
+  12 loadConstant(r11, c1)
+  13 createClosure(r12, f2, r5)
+  14 loadConstant(r13, c2)
+  15 createClosure(r14, f3, r5)
+  16 defineClassMethod(r7, r13, r14, 1)
+  17 setClassFields(r6, r10)
+  18 setSlot(r5, 0, 0, r6)
+  19 setHomeObject(r12, r6)
+  20 move(r14, r12)
+  21 move(r15, r6)
+  22 call(r13, r14, 0)
+  23 defineIndexedField(r6, r11, r13)
+  24 move(r4, r6)
+  25 initializeGlobalLexical(n0, r4)
+  26 return(r3)
+  c0 = "x"
+  c1 = "origin"
+  c2 = "length"
+  n0 = Point
+  n1 = Object
+  global let n0
+  f0:
+    classConstructor "Point" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 7
+      0 nop
+      1 superCall(r4, r5, 0)
+      2 loadUndefined(r3)
+      3 return(r3)
+  f1:
+    method "" [strict] length 0 parameters 0 registers 4
+      0 nop
+      1 loadInteger(r3, 1)
+      2 return(r3)
+  f2:
+    method "" [strict] length 0 parameters 0 registers 6
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r4, r2, 0, 0)
+      2 checkInitialized(r4, n0)
+      3 construct(r3, r4, 0)
+      4 return(r3)
+      n0 = Point
+  f3:
+    getter "get length" [strict, usesThis] length 0 parameters 0 registers 9
+      0 nop
+      1 move(r7, r1)
+      2 loadConstant(r8, c0)
+      3 getSuperProperty(r6, r8)
+      4 call(r5, r6, 0)
+      5 move(r6, r1)
+      6 strictEqual(r4, r5, r6)
+      7 return(r4)
+      8 loadUndefined(r3)
+      9 return(r3)
+      c0 = "valueOf"

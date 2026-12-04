@@ -55,6 +55,7 @@ extension CodeBlock {
     if flags.contains(.strict) { names.append("strict") }
     if flags.contains(.constructor) { names.append("constructor") }
     if flags.contains(.usesThis) { names.append("usesThis") }
+    if flags.contains(.derived) { names.append("derived") }
     return "[" + names.joined(separator: ", ") + "]"
   }
 

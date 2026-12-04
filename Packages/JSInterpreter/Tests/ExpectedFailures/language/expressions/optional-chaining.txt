@@ -20,5 +20,3 @@ optional-chain-async-optional-chain-square-brackets.js sloppy
 optional-chain-async-optional-chain-square-brackets.js strict
 optional-chain-async-square-brackets.js sloppy
 optional-chain-async-square-brackets.js strict
-super-property-optional-call.js sloppy
-super-property-optional-call.js strict

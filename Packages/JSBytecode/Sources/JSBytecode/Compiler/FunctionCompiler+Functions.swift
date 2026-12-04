@@ -12,29 +12,42 @@ extension FunctionCompiler {
     kind requestedKind: FunctionKind = .normal,
     into destination: Register
   ) throws(JSCompileError) {
+    let parent = currentEnvironment()
+    let index = try compileFunctionCode(node, function, name: explicitName, kind: requestedKind)
+    emit(.createClosure(destination, index, parent))
+  }
+
+  /// Compiles a function into a code block of its own, nested in this one,
+  /// and returns its index.
+  mutating func compileFunctionCode(
+    _ node: JSNodeID,
+    _ function: JSFunction,
+    name explicitName: [UInt16]?,
+    kind requestedKind: FunctionKind,
+    isDerived: Bool = false
+  ) throws(JSCompileError) -> FunctionIndex {
     if function.flags.contains(.generator) || function.flags.contains(.async) {
       throw error("Generators and async functions are not supported yet", at: node)
     }
-    let scopes = analysis.scopes(openedBy: node)
-    guard let functionScope = scopes.last else {
+    guard let functionScope = analysis.scopes(openedBy: node).last else {
       throw error("A function without a scope", at: node)
     }
     var kind = requestedKind
     if case .arrowFunctionExpression = tree[node].kind { kind = .arrow }
-    let parent = currentEnvironment()
     var compiler = FunctionCompiler(
       unit: unit, kind: kind, functionScope: functionScope, outerScopes: environmentChain(),
-      isStrict: function.flags.contains(.strict))
+      isStrict: function.flags.contains(.strict) || kind == .classConstructor)
     compiler.code.name =
       function.name.map { Array(tree[$0].nameText(in: tree).utf16) } ?? explicitName ?? []
-    try compiler.compileFunctionCode(node, function)
+    if isDerived { compiler.code.flags.insert(.derived) }
+    compiler.isDerivedConstructor = isDerived || (kind == .arrow && isDerivedConstructor)
+    try compiler.compileOwnCode(node, function)
     code.functions.append(compiler.code)
-    let index = FunctionIndex(UInt32(code.functions.count - 1))
-    emit(.createClosure(destination, index, parent))
+    return FunctionIndex(UInt32(code.functions.count - 1))
   }
 
   /// The function's own code: its prologue, then its body.
-  mutating func compileFunctionCode(_ node: JSNodeID, _ function: JSFunction)
+  mutating func compileOwnCode(_ node: JSNodeID, _ function: JSFunction)
     throws(JSCompileError)
   {
     let parameters = Array(tree[function.parameters])
@@ -42,12 +55,13 @@ extension FunctionCompiler {
     let positional = hasRest ? parameters.dropLast() : parameters[...]
     code.parameterCount = positional.count
     code.length = positional.prefix { !Self.hasDefault(tree[$0].kind) }.count
-    if code.kind == .normal { code.flags.insert(.constructor) }
+    if code.kind == .normal || code.kind == .classConstructor { code.flags.insert(.constructor) }
     if analysis[functionScope].flags.contains(.usesThis) { code.flags.insert(.usesThis) }
     nextRegister = UInt16(2 + positional.count)
     code.registerCount = max(code.registerCount, Int(nextRegister))
     closureEnvironment = allocate()
     emit(.nop)
+    if code.kind == .classConstructor, !code.flags.contains(.derived) { emit(.initializeFields) }
     let isSimple = function.flags.contains(.simpleParameters)
     if isSimple { placeSimpleParameters(positional) }
     _ = enterScopes(openedBy: node)

@@ -1,9 +1,5 @@
 eval-var-scope-syntax-err.js sloppy
-length-dflt.js sloppy
-length-dflt.js strict
 name-eval-stricteval.js sloppy
-name.js sloppy
-name.js strict
 named-no-strict-reassign-fn-name-in-body-in-eval.js sloppy
 named-strict-error-reassign-fn-name-in-body-in-eval.js strict
 param-dflt-yield-non-strict.js sloppy
@@ -13,9 +9,5 @@ scope-param-elem-var-close.js sloppy
 scope-param-elem-var-open.js sloppy
 scope-param-rest-elem-var-close.js sloppy
 scope-param-rest-elem-var-open.js sloppy
-static-init-await-binding.js sloppy
-static-init-await-binding.js strict
-static-init-await-reference.js sloppy
-static-init-await-reference.js strict
 unscopables-with-in-nested-fn.js sloppy
 unscopables-with.js sloppy

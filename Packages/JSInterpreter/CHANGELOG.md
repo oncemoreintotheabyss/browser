@@ -4,6 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the few Math functions the harness and the language tests use, and `isNaN` and `isFinite`.
+
+- Added classes: `createClass`, class methods, fields and [[Fields]], derived constructors with `super()`, and `super` property access.
+
 - Added inline caches for global bindings and made calls about 40% cheaper.
 - Added the benchmark: small programs from source to result, and the dispatch prototypes behind the bytecode's design.
 - Added the test262 `test/language` run with expected-failure lists per directory, and `$262`.

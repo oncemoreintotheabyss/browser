@@ -4,8 +4,6 @@ ary-ptrn-elem-ary-elision-iter.js sloppy
 ary-ptrn-elem-ary-elision-iter.js strict
 ary-ptrn-elem-ary-empty-init.js sloppy
 ary-ptrn-elem-ary-empty-init.js strict
-ary-ptrn-elem-id-init-fn-name-class.js sloppy
-ary-ptrn-elem-id-init-fn-name-class.js strict
 ary-ptrn-elem-id-init-fn-name-gen.js sloppy
 ary-ptrn-elem-id-init-fn-name-gen.js strict
 ary-ptrn-elem-id-iter-val-array-prototype.js sloppy
@@ -26,13 +24,5 @@ ary-ptrn-rest-id-elision-next-err.js sloppy
 ary-ptrn-rest-id-elision-next-err.js strict
 ary-ptrn-rest-id-iter-step-err.js sloppy
 ary-ptrn-rest-id-iter-step-err.js strict
-obj-ptrn-id-init-fn-name-class.js sloppy
-obj-ptrn-id-init-fn-name-class.js strict
 obj-ptrn-id-init-fn-name-gen.js sloppy
 obj-ptrn-id-init-fn-name-gen.js strict
-obj-ptrn-rest-getter.js sloppy
-obj-ptrn-rest-getter.js strict
-obj-ptrn-rest-skip-non-enumerable.js sloppy
-obj-ptrn-rest-skip-non-enumerable.js strict
-obj-ptrn-rest-val-obj.js sloppy
-obj-ptrn-rest-val-obj.js strict

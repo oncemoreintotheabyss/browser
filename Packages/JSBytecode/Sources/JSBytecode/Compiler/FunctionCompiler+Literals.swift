@@ -69,6 +69,7 @@ extension FunctionCompiler {
       let function = allocate()
       let functionKind: FunctionKind = flags.contains(.method) ? .method : .normal
       try compileValue(value, named: fixedKey, kind: functionKind, into: function)
+      if functionKind == .method { emit(.setHomeObject(function, object)) }
       emit(.defineField(object, name(fixedKey), function))
       return
     }
@@ -80,14 +81,17 @@ extension FunctionCompiler {
       let functionKind: FunctionKind = flags.contains(.method) ? .method : .normal
       try compileValue(value, named: nil, kind: functionKind, into: function)
       if isAnonymousFunction(value) { emit(.setFunctionName(function, keyRegister)) }
+      if functionKind == .method { emit(.setHomeObject(function, object)) }
       emit(.defineIndexedField(object, keyRegister, function))
     case .getter:
       try compileAccessor(
         value, kind: .getter, key: fixedKey, keyRegister: keyRegister, into: function)
+      emit(.setHomeObject(function, object))
       emit(.defineGetter(object, keyRegister, function))
     case .setter:
       try compileAccessor(
         value, kind: .setter, key: fixedKey, keyRegister: keyRegister, into: function)
+      emit(.setHomeObject(function, object))
       emit(.defineSetter(object, keyRegister, function))
     }
   }

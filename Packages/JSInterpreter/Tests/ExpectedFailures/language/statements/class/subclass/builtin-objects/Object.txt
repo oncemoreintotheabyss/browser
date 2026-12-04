@@ -1,7 +1,3 @@
-constructor-return-undefined-throws.js sloppy
-constructor-return-undefined-throws.js strict
-constructor-returns-non-object.js sloppy
-constructor-returns-non-object.js strict
 regular-subclassing.js sloppy
 regular-subclassing.js strict
 replacing-prototype.js sloppy

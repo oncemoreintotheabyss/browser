@@ -12,8 +12,6 @@ native-call.js sloppy
 native-call.js strict
 null.js sloppy
 null.js strict
-number.js sloppy
-number.js strict
 proxy.js sloppy
 proxy.js strict
 string.js sloppy

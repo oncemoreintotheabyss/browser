@@ -6,8 +6,6 @@ S11.8.6_A4_T2.js sloppy
 S11.8.6_A4_T2.js strict
 S11.8.6_A4_T3.js sloppy
 S11.8.6_A4_T3.js strict
-S11.8.6_A6_T2.js sloppy
-S11.8.6_A6_T2.js strict
 S11.8.6_A7_T3.js sloppy
 S11.8.6_A7_T3.js strict
 S15.3.5.3_A1_T1.js sloppy

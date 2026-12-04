@@ -24,6 +24,10 @@ extension JSRuntime {
       slots.flags.insert(.lexicalThis)
       slots.lexicalThis = value(.this, state)
       slots.lexicalNewTarget = frames[frames.count - 1].newTarget
+      // `super` in an arrow function means its enclosing method's.
+      if case .function(let enclosing) = heap.callableSlots(of: value(.callee, state)) {
+        slots.homeObject = enclosing.homeObject
+      }
     }
     let object = heap.makeFunction(slots, prototype: realms[Int(code.realm)].functionPrototype)
     defineFunctionProperties(object, length: code.block.length, name: code.name)
@@ -111,8 +115,9 @@ extension JSRuntime {
       set(destination, state, try constructFunction(constructor, arguments: arguments))
       return
     }
-    let this = try ordinaryCreateFromConstructor(constructor, realm: function.realm)
-    heap[register: base + 1] = .object(this)
+    heap[register: base + 1] =
+      function.flags.contains(.derived)
+      ? .empty : .object(try ordinaryCreateFromConstructor(constructor, realm: function.realm))
     try safepoint()
     frames[frames.count - 1].next = state.next
     try pushFrame(

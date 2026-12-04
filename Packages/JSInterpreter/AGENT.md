@@ -6,7 +6,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 JSInterpreter runs `JSBytecode` code over a `JSHeap`: the run loop, frames and calls, exceptions and unwinding, safepoints, inline caches, realms with a minimal set of intrinsics, the global environment, and the abstract operations the bytecode needs (ToPrimitive, ToNumber, ToString through JSNumerics, ToPropertyKey, ToObject, the comparison and equality algorithms, OrdinaryHasInstance, GetValue and PutValue, Call and Construct, GetIterator and its relatives).
 
-The built-in library is not here yet beyond what the language tests and the test262 harness need; that is J-4. What exists: `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString`, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Error` and the six NativeErrors with `message`, `cause`, and `Error.prototype.toString`, `String`, `Number`, and `Boolean` as conversion functions with empty prototypes, `Symbol` with the four well-known symbols the engine uses, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
+The built-in library is not here yet beyond what the language tests and the test262 harness need; that is J-4. What exists: `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString`, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Error` and the six NativeErrors with `message`, `cause`, and `Error.prototype.toString`, `String`, `Number`, and `Boolean` as conversion functions with empty prototypes, `Symbol` with the four well-known symbols the engine uses, `Math` (`abs`, `ceil`, `floor`, `max`, `min`, `pow`, `round`, `sqrt`, `trunc`, and four constants), `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
 
@@ -29,20 +29,20 @@ test262's `test/language`, pinned to JSParser's commit, is fetched by `script/bo
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 16,975 | 44,709 |
-| expressions | 8,311 | 21,394 |
-| statements | 5,724 | 18,119 |
+| all | 20,995 | 44,709 |
+| expressions | 10,304 | 21,394 |
+| statements | 7,580 | 18,119 |
 | literals | 868 | 1,041 |
 | identifiers | 415 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 235 | 281 |
 | asi | 204 | 204 |
-| types | 178 | 211 |
-| arguments-object | 102 | 460 |
-| module-code | 0 | 602 |
+| types | 187 | 211 |
+| arguments-object | 164 | 460 |
+| module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
-Most failures are built-ins that do not exist yet (J-4), then classes, generators, and async functions (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then generators, async functions, and private names (not compiled yet), then modules and `eval`.
 
 ## Benchmark
 
@@ -62,6 +62,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A class constructor's [[Fields]] is a hidden array property.** `setClassFields` stores the keys and initializer functions in an array under a symbol no script can reach, and `initializeFields` reads it from the running constructor (the callee register). A derived constructor's frame starts with `this` empty; `super()` constructs the constructor's [[Prototype]] with the frame's `new.target`, binds `this`, and runs the fields. An arrow function copies its enclosing function's [[HomeObject]] when it is made, so `super.x` works inside it. Rejected: a new heap slot for fields, since the heap would gain a class-specific field for what an array already holds. Known gap: an arrow function inside a derived constructor captures `this` when it is made, so one made before `super()` sees it unbound.
 - **Global bindings have inline caches too.** A `getGlobal` or `setGlobal` caches the slot of the realm's hidden declarative-record object or of the global object, checking the hidden one first so a lexical binding wins. A cached global-object slot stays right because the hidden object only gains names in `declareGlobals`, which empties every cache. A binding in its temporal dead zone holds `JSValue.empty` in the hidden object (never a language-visible property) and a constant is read-only there, so neither needs a side table. Measured: a loop at a Script's top level went from 146.5 to 89.3 ns per iteration, and `fib(25)` from 256.7 to 195.1 ns per call.
 - **Loaded code is a class.** `LoadedCode` holds the code block, its constants as heap values, its names as property keys, and the numbers of its nested functions; the run loop's state copies out the arrays it reads on every instruction. As a struct, every access to it copied every array of the code block (retains and releases): `fib` took 334 ns per call before, 257 after.
 - **Calls between scripts do not recurse natively.** A `call` or `construct` instruction on an ECMAScript function pushes a frame in the same run loop, whose window starts at the caller's callee register (so arguments are not copied), and `return` pops it. Only calls from Swift (getters, setters, `valueOf`, callbacks of built-ins, the embedder) start a nested run loop, bounded by `maximumNestedRuns`. So `maximumCallDepth` frames of recursion need no native stack, and an exception unwinds frames in a loop, looking up each frame's handler table, stopping at the frame a run loop started with.

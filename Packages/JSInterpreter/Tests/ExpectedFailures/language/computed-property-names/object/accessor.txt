@@ -1,4 +1,0 @@
-getter-super.js sloppy
-getter-super.js strict
-setter-super.js sloppy
-setter-super.js strict

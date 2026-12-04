@@ -37,7 +37,7 @@ extension FunctionCompiler {
       try compileSwitch(node, discriminant, cases)
     case .tryStatement(let block, let handler, let finalizer):
       try compileTry(block, handler, finalizer)
-    case .classDeclaration: throw error("Classes are not supported yet", at: node)
+    case .classDeclaration(let parts): try compileClassDeclaration(node, parts)
     case .withStatement: throw error("with is not supported yet", at: node)
     default: throw error("\(Self.kindName(tree[node].kind)) is not supported yet", at: node)
     }
@@ -140,6 +140,20 @@ extension FunctionCompiler {
     }
     try compileStatement(node)
     leaveScopes(mark)
+  }
+
+  /// A class declaration binds its name in the enclosing scope once the
+  /// class is made (BindingClassDeclarationEvaluation).
+  private mutating func compileClassDeclaration(_ node: JSNodeID, _ parts: JSClass)
+    throws(JSCompileError)
+  {
+    let mark = nextRegister
+    let value = allocate()
+    try compileClass(node, parts, name: nil, into: value)
+    if let nameNode = parts.name, let binding = analysis.binding(declaredBy: nameNode) {
+      try writeBinding(binding, from: value, mode: .initialize, at: nameNode)
+    }
+    release(to: mark)
   }
 
   mutating func compileBlock(_ node: JSNodeID, _ body: JSNodeList) throws(JSCompileError) {

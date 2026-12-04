@@ -1,0 +1,114 @@
+import JSParser
+
+/// Field initializers and static blocks, each a method of its own whose
+/// scope the analysis opens at the element, and `super`.
+extension FunctionCompiler {
+  /// A field's initializer, as a method returning the value, closed over
+  /// here. Returns the register holding it.
+  mutating func compileFieldInitializer(
+    _ element: JSNodeID,
+    _ value: JSNodeID,
+    key: Register,
+    _ flags: JSClassElementFlags
+  ) throws(JSCompileError) -> Register {
+    let fixedKey = flags.contains(.computed) ? nil : staticKey(tree[element].fieldKey)
+    return try compileElementFunction(element) { compiler throws(JSCompileError) in
+      let result = compiler.allocate()
+      try compiler.compileValue(value, named: fixedKey, into: result)
+      compiler.emit(.return(result))
+    }
+  }
+
+  /// A static block, as a method.
+  mutating func compileStaticBlock(_ element: JSNodeID) throws(JSCompileError) -> Register {
+    guard case .staticBlock(let body) = tree[element].kind else { return allocate() }
+    return try compileElementFunction(element) { compiler throws(JSCompileError) in
+      try compiler.hoistFunctions(in: compiler.tree[body])
+      for statement in compiler.tree[body] { try compiler.compileStatement(statement) }
+      let result = compiler.allocate()
+      compiler.emit(.loadUndefined(result))
+      compiler.emit(.return(result))
+    }
+  }
+
+  private mutating func compileElementFunction(
+    _ element: JSNodeID,
+    _ body: (inout FunctionCompiler) throws(JSCompileError) -> Void
+  ) throws(JSCompileError) -> Register {
+    guard let scope = analysis.scopes(openedBy: element).first else {
+      throw error("A class element without a scope", at: element)
+    }
+    let parent = currentEnvironment()
+    var compiler = FunctionCompiler(
+      unit: unit, kind: .method, functionScope: scope, outerScopes: environmentChain(),
+      isStrict: true)
+    if analysis[scope].flags.contains(.usesThis) { compiler.code.flags.insert(.usesThis) }
+    compiler.closureEnvironment = compiler.allocate()
+    compiler.emit(.nop)
+    _ = compiler.enterScopes(openedBy: element)
+    try body(&compiler)
+    compiler.finishClosureEnvironment()
+    code.functions.append(compiler.code)
+    let closure = allocate()
+    emit(.createClosure(closure, FunctionIndex(UInt32(code.functions.count - 1)), parent))
+    return closure
+  }
+
+  /// Runs a static field's initializer or a static block with the
+  /// constructor as `this`, and defines the field.
+  mutating func runStatic(key: Register?, function: Register?, on constructor: Register)
+    throws(JSCompileError)
+  {
+    let mark = nextRegister
+    let value = allocate()
+    if let function {
+      emit(.setHomeObject(function, constructor))
+      let first = allocate(2)
+      emit(.move(first, function))
+      emit(.move(first.advanced(by: 1), constructor))
+      emit(.call(value, first, 0))
+    } else {
+      emit(.loadUndefined(value))
+    }
+    if let key { emit(.defineIndexedField(constructor, key, value)) }
+    release(to: mark)
+  }
+
+  /// The binding a class's own name makes inside the class.
+  func innerNameBinding(of node: JSNodeID) -> JSBindingID? {
+    for scope in analysis.scopes(openedBy: node) {
+      if let binding = analysis[scope].bindings.first(where: { analysis[$0].kind == .className }) {
+        return binding
+      }
+    }
+    return nil
+  }
+
+  /// `this`: in a derived constructor it is in its temporal dead zone until
+  /// `super()` returns.
+  mutating func compileThis(into destination: Register) {
+    emit(.move(destination, .this))
+    if isDerivedConstructor { emit(.checkInitialized(destination, name(Array("this".utf16)))) }
+  }
+
+  /// `super.name` and `super[key]` (13.3.7).
+  mutating func compileSuperProperty(
+    _ property: JSNodeID,
+    isComputed: Bool,
+    into destination: Register
+  ) throws(JSCompileError) {
+    let mark = nextRegister
+    let key = allocate()
+    try compilePropertyKey(property, fixedKey: isComputed ? nil : staticKey(property), into: key)
+    emit(.getSuperProperty(destination, key))
+    release(to: mark)
+  }
+}
+
+extension JSNode {
+  /// The key of a `propertyDefinition`.
+  var fieldKey: JSNodeID {
+    if case .propertyDefinition(let key, _, _) = kind { return key }
+    return JSNodeID(index: 0)
+  }
+}

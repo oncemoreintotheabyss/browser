@@ -29,8 +29,6 @@ module-import-unwrapped.js module
 module-self-import-async-resolution-ticks.js module
 module-sync-import-async-resolution-ticks.js module
 new-await-parens.js module
-new-await-script-code.js sloppy
-new-await-script-code.js strict
 new-await.js module
 no-operand.js module
 pending-async-dep-from-cycle.js module

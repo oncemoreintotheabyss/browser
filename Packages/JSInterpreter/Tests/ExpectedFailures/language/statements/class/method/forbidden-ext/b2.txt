@@ -1,3 +1,0 @@
-cls-decl-meth-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
-cls-decl-meth-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
-cls-decl-meth-forbidden-ext-indirect-access-prop-caller.js sloppy

@@ -1,8 +1,12 @@
+import EngineInterface
 import SwiftUI
 
 /// One tab: the engine's content view under a bar of navigation controls.
 struct BrowserTab: View {
   let viewModel: BrowserTabViewModel
+
+  /// The engines the tab can switch between. Empty when there is no choice.
+  let engineChoices: [any Engine]
 
   var body: some View {
     content
@@ -10,10 +14,9 @@ struct BrowserTab: View {
         LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
       }
       .safeAreaBar(edge: .top) {
-        NavigationBar(viewModel: viewModel)
+        NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
       }
       .navigationTitle(viewModel.title)
-      .focusedSceneValue(viewModel)
   }
 
   /// The page, or the reason there is no page to show.

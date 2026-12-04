@@ -267,13 +267,17 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
-  func `each request to open a location is a new request to focus the address bar`() {
-    #expect(viewModel.addressBarFocusRequestCount == 0)
+  func `a request to focus the address bar waits until the address bar takes it`() {
+    #expect(!viewModel.isAddressBarFocusRequested)
 
     viewModel.focusAddressBar()
-    viewModel.focusAddressBar()
+    #expect(viewModel.isAddressBarFocusRequested)
 
-    #expect(viewModel.addressBarFocusRequestCount == 2)
+    viewModel.addressBarTookFocus()
+    #expect(!viewModel.isAddressBarFocusRequested)
+
+    viewModel.focusAddressBar()
+    #expect(viewModel.isAddressBarFocusRequested)
   }
 
   @Test

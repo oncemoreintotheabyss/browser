@@ -22,10 +22,10 @@ final class BrowserTabViewModel: Identifiable {
   /// `nil` when the address bar is showing the page's own URL.
   private var typedAddress: String?
 
-  /// How many times the address bar has been asked to take the focus. The
-  /// address bar focuses itself each time this changes; a count, not a flag,
-  /// so that asking twice in a row is two changes.
-  private(set) var addressBarFocusRequestCount = 0
+  /// Whether the address bar has been asked to take the focus and has not
+  /// done so yet. The request waits here until an address bar is on screen
+  /// to honor it, so it can be made of a tab that is not showing yet.
+  private(set) var isAddressBarFocusRequested = false
 
   /// Where address bar text that is not an address is sent.
   private let searchProvider: SearchProvider
@@ -169,7 +169,12 @@ final class BrowserTabViewModel: Identifiable {
   /// Asks the address bar to take the keyboard focus and select its text,
   /// ready for a new address to be typed over it.
   func focusAddressBar() {
-    addressBarFocusRequestCount += 1
+    isAddressBarFocusRequested = true
+  }
+
+  /// Called by the address bar once it has taken the focus it was asked to.
+  func addressBarTookFocus() {
+    isAddressBarFocusRequested = false
   }
 
   /// Loads the address that failed again. The engine's page still holds the

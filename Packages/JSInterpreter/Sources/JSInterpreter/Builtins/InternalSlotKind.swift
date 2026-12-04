@@ -24,6 +24,13 @@ enum InternalSlotKind: UInt8 {
   case mapIterator
   /// [[NumberData]] in `values[0]`.
   case numberData
+  /// [[OriginalSource]] in `values[0]`, [[OriginalFlags]] in `values[1]`,
+  /// and [[RegExpMatcher]] as a position in the runtime's matcher table in
+  /// `values[2]`.
+  case regExp
+  /// A RegExp String Iterator: [[IteratingRegExp]], [[IteratedString]],
+  /// [[Global]], [[Unicode]], and [[Done]] in `values[0...4]`.
+  case regExpStringIterator
   /// [[SetData]]: keys in `values`, `.empty` for a deleted one, and each
   /// live key's position in `positions`.
   case set

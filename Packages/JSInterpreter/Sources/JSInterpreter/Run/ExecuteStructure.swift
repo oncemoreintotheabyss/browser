@@ -78,8 +78,11 @@ extension JSRuntime {
     case .appendHole(let array): try appendHole(value(array, state))
     case .appendSpread(let array, let source):
       try appendSpread(value(array, state), value(source, state))
-    case .newRegularExpression:
-      throw makeError(.syntaxError, "Regular expressions are not supported yet")
+    case .newRegularExpression(let destination, let pattern, let flags):
+      // A literal's pattern is checked at parse time; RegExpCreate cannot fail here.
+      let regExp = try regExpCreate(
+        state.constants[Int(pattern.index)], flags: state.constants[Int(flags.index)])
+      set(destination, state, regExp)
     default: try executeIteration(instruction, &state)
     }
   }

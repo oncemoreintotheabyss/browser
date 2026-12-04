@@ -19,11 +19,12 @@ let package = Package(
     .package(path: "../JSHeap"),
     .package(path: "../JSNumerics"),
     .package(path: "../JSParser"),
+    .package(path: "../JSRegExp"),
   ],
   targets: [
     .target(
       name: "JSInterpreter",
-      dependencies: ["JSBytecode", "JSHeap", "JSNumerics", "JSParser"],
+      dependencies: ["JSBytecode", "JSHeap", "JSNumerics", "JSParser", "JSRegExp"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -174,6 +174,7 @@ extension JSRuntime {
     case .booleanData: return "Boolean"
     case .errorData: return "Error"
     case .numberData: return "Number"
+    case .regExp: return "RegExp"
     case .stringData: return "String"
     default: return "Object"
     }

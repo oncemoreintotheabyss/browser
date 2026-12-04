@@ -19,10 +19,13 @@ Exposed to other packages:
 - `DecodedImage`: `image` (a `CGImage`: RGBA, 8 bits per channel, premultiplied, sRGB, oriented), `metadata`, `orientation`, `naturalDimensions`, `byteCount`.
 - `ImageMetadata`: `typeIdentifier`, `pixelDimensions` (as stored), `orientation`, `exifResolution`, `hasAlpha`, `colorProfileName`, `frameCount`, and `naturalDimensions(orientation:)`, HTML's natural size in CSS pixels at density 1.
 - `ImageDimensions`, `EXIFOrientation`, `EXIFResolution`, `CSSImageOrientation` (`fromImage`, `none`), `ImageDecodingError` (`unsupportedType`, `undecodable`, `tooLarge`).
+- `AnimationDecoder`: `init?(_:orientation:)` (`nil` for an image that is not animated), `timeline`, `frameCount`, `frame(at:)`. Not `Sendable`.
+- `AnimationTimeline`: `frameDurations` (`Duration`s, after the minimum-delay rule), `repetition` (`forever` or `times(n)`, the number of plays), `cycleDuration`, `frameIndex(at:)`, `isFinished(at:)`, `shortDelayReplacement`.
+- `ImageCache`: decoded images by `ImageIdentifier` within `byteBudget`, least recently used dropped first. `insert(_:for:)`, `image(for:)`, `remove(_:)`, `byteCount`, `count`, and `rasterImages(for:)`, given a `DisplayList` or identifiers, which is the `images` table of Raster's `RasterResources`. `Sendable`.
 
-Consumed from other packages: nothing yet.
+Consumed from other packages: `ImageIdentifier` and `DisplayList` from `DisplayList` (`../DisplayList`). Not Raster: `rasterImages(for:)` returns the dictionary `RasterResources(images:)` takes, so Images does not depend on a rasterizer.
 
-Supported formats, decoded through ImageIO and tested on macOS 27.2: PNG, JPEG, GIF, WebP, AVIF, HEIC, BMP, ICO. Also allowed, untested because macOS cannot write them: CUR, HEIF, and HEIC sequences. SVG is `unsupportedType`. ImageIO on macOS 27.2 reads more (`CGImageSourceCopyTypeIdentifiers()`: TIFF, JPEG 2000, JPEG XL, camera raw formats, PSD, OpenEXR, DICOM, KTX, ASTC, DDS, ICNS, TGA, SGI, PBM, PICT, and others); they are refused (see Decisions).
+Supported formats, decoded through ImageIO and tested on macOS 27.2: PNG, JPEG, GIF, WebP, AVIF, HEIC, BMP, ICO; animated GIF, APNG, animated WebP, and AVIF sequences. Also allowed, untested because macOS cannot write them: CUR, HEIF, and HEIC sequences. SVG is `unsupportedType`. ImageIO on macOS 27.2 reads more (`CGImageSourceCopyTypeIdentifiers()`: TIFF, JPEG 2000, JPEG XL, camera raw formats, PSD, OpenEXR, DICOM, KTX, ASTC, DDS, ICNS, TGA, SGI, PBM, PICT, and others); they are refused (see Decisions).
 
 ## Conformance
 
@@ -33,6 +36,7 @@ Supported formats, decoded through ImageIO and tested on macOS 27.2: PNG, JPEG, 
 - `ImageSnifferTests`: the signature of every fixture.
 - `WPTDensityCorrectionTests`: the cases of `density-size-correction/density-corrected-natural-size.html` (which writes EXIF tags with piexif in script) as `EXIFResolution` values, and the natural sizes of the JPEGs in `density-size-correction/resources/` that `density-corrected-size-img.html` and `density-corrected-image-svg.html` and their references imply.
 - `DecodingTests`, `OrientationTests`, `IncrementalDecodingTests`: pixels, sizes, alpha, color conversion, orientation, and partial data, against the fixtures.
+- `AnimationTests`, `AnimationTimelineTests`, `ImageCacheTests`: frame order, delays, and loop counts of every animated format; the timeline's arithmetic; the cache's budget, its order of eviction, its use from many tasks at once, and DisplayList's `images.json` fixture.
 
 ## Fixtures
 
@@ -53,6 +57,22 @@ What macOS cannot write comes from web-platform-tests through `Suites/wpt`: `ima
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The cache is a class behind a `Mutex`, with a linear search for the least recently used
+
+`ImageCache` is shared by whoever decodes (the loader's side) and whoever draws (Raster's caller), possibly on different threads, so it is a `final class` that is `Sendable` because its only mutable state sits in a `Synchronization.Mutex`. Rejected: an actor, which would make the rasterizer's caller `await` to build `RasterResources` for every frame; a `DispatchQueue` (more ceremony, same effect). The budget counts decoded bytes (`DecodedImage.byteCount`), which is what memory pressure is about; encoded bytes are not kept. An image larger than the whole budget is refused rather than emptying the cache for nothing. Eviction finds the oldest use by scanning every entry: a page has hundreds of images, not millions. Replace it with a linked list when a profile says so. The cache holds one image per identifier: for an animation, the caller stores the frame now showing.
+
+### Images depends on DisplayList, not on Raster
+
+The cache is keyed by `ImageIdentifier`, the name display lists already use, so it depends on `DisplayList`, which itself depends on nothing. It returns `[ImageIdentifier: CGImage]`, exactly what `RasterResources(images:)` takes, so it does not need Raster; a Metal rasterizer would take the same table.
+
+### Animation: decode frames when due; Chromium's loop counts; WebKit's and Firefox's minimum delay
+
+`AnimationDecoder` keeps the `CGImageSource` and decodes a frame when asked, so a long animation (WPT's AVIF has 1801 frames) never holds them all. `AnimationTimeline` is plain data: a compositor asks `frameIndex(at:)` for the time since the animation began. Rejected: `CGAnimateImageDataWithBlock` (`CGImageAnimation.h`), which owns the clock and calls back on a queue of its choosing, the opposite of a compositor that drives frames.
+
+Delays come from ImageIO's per-format dictionaries (`{GIF}`, `{PNG}`, `{WebP}`, `{AVIS}`, `{HEICS}`; keys in `CGImageProperties.h`): the frame's own `UnclampedDelayTime` if it has one, else its `DelayTime`, else the container's `FrameInfo` entry (AVIF and HEIC sequences only have that). ImageIO's `DelayTime` is clamped to 100 ms (50 ms for APNG), which browsers do not do. The HTML standard sets no minimum delay. The rule used is WebKit's, which says it follows Firefox: a delay under 11 ms (that is, 10 ms or less, GIF's 0 and 1 centiseconds) becomes 100 ms (`ImageDecoderCG::frameDurationAtIndex`, `Source/WebCore/platform/graphics/cg/ImageDecoderCG.cpp`, WebKit commit `cdccd9bd2d3f`). Chromium's equivalent was not found in its current image decoders and is not claimed here.
+
+ImageIO reports each format's loop count raw. GIF's NETSCAPE count is repeats after the first play, so `n` is `n + 1` plays; APNG's `num_plays`, WebP's loop count, and the AVIF and HEIC sequences' count plays. 0 is forever, and a GIF without the extension plays once. Source for the difference: Chromium's `webp_image_decoder.cc` ("Repetition count is treated as n + 1 cycles for GIF. WebP defines loop count as the number of cycles, with 0 meaning infinite", commit `60e35bb563cc`). WebKit treats every format's count as GIF's. The AVIF and HEIC reading is an assumption with no fixture that has a finite count. Only formats with an animation dictionary animate: an ICO's entries are not frames. Frames come back at canvas size; whether ImageIO composites partial frames correctly is untested, since no fixture has partial frames.
 
 ### The incremental decoder is a non-`Sendable` class; decoded images are `Sendable` values
 

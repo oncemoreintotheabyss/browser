@@ -14,16 +14,20 @@ let package = Package(
       targets: ["Images"]
     )
   ],
+  dependencies: [
+    .package(path: "../DisplayList")
+  ],
   targets: [
     .target(
       name: "Images",
+      dependencies: ["DisplayList"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "ImagesTests",
-      dependencies: ["Images"],
+      dependencies: ["DisplayList", "Images"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

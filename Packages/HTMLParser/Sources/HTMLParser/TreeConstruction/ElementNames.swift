@@ -22,6 +22,24 @@ enum ElementNames {
 
   static let mathMLTextIntegrationPoints: Set<String> = ["mi", "mn", "mo", "ms", "mtext"]
 
+  /// The HTML elements a search for an element "in scope" stops at. The MathML and SVG
+  /// ones are the special elements of those namespaces.
+  static let scopeBoundaries: Set<String> = [
+    "applet", "caption", "html", "marquee", "object", "select", "table", "td", "template", "th",
+  ]
+
+  /// What list item scope adds to the scope boundaries.
+  static let listContainers: Set<String> = ["ol", "ul"]
+
+  /// The boundaries of table scope, which are also what "clear the stack back to a table
+  /// context" stops at.
+  static let tableScopeBoundaries: Set<String> = ["html", "table", "template"]
+
+  static let tableOrTemplate: Set<String> = ["table", "template"]
+
+  /// The special elements a new list item looks past when it closes an open one.
+  static let transparentToListItems: Set<String> = ["address", "div", "p"]
+
   static let headings: Set<String> = ["h1", "h2", "h3", "h4", "h5", "h6"]
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#generate-implied-end-tags

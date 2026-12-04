@@ -1,0 +1,42 @@
+import Foundation
+import StyleOutput
+
+/// A styled tree file in `Tests/Fixtures/`.
+enum Fixture: String, CaseIterable {
+  case everyProperty = "every-property"
+  case generatedContent = "generated-content"
+  case headingsAndParagraphs = "headings-and-paragraphs"
+  case mixedInline = "mixed-inline"
+  case nestedBlocks = "nested-blocks"
+
+  /// The package's `Tests/Fixtures/` folder, found from this file's path.
+  static let folder = URL(filePath: #filePath)
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+    .appending(path: "Fixtures")
+
+  /// The file's bytes.
+  func data() throws -> Data {
+    try Data(contentsOf: Self.folder.appending(path: "\(rawValue).json"))
+  }
+
+  /// The file decoded.
+  func styledTree() throws -> StyledTree {
+    try JSONDecoder().decode(StyledTree.self, from: data())
+  }
+}
+
+/// A file in `Tests/Fixtures/invalid/` that must not decode.
+enum InvalidFixture: String, CaseIterable {
+  case elementWithoutStyle = "element-without-style"
+  case textWithChildren = "text-with-children"
+  case unknownKeyword = "unknown-keyword"
+  case unknownNodeKey = "unknown-node-key"
+  case unknownProperty = "unknown-property"
+
+  /// The file's bytes.
+  func data() throws -> Data {
+    try Data(contentsOf: Fixture.folder.appending(path: "invalid/\(rawValue).json"))
+  }
+}

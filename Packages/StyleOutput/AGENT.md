@@ -1,0 +1,182 @@
+# StyleOutput
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+
+## Scope
+
+What Style produces and Layout consumes, as plain data: the computed style of one element (`ComputedStyle`) and the document as a tree of styled elements and text runs (`StyledTree`). It is the contract between the two stages. Style, Layout, and Paint are built against this package and its fixtures.
+
+Not here: the cascade, selector matching, parsing of property values, shorthands, logical properties, custom properties, used values, or anything that needs layout. No Foundation in the sources and no dependency on any other package, in particular not on DOM, CSSParser, or Selectors. If a change needs an `import`, it belongs somewhere else.
+
+## Contract
+
+Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
+
+- `ComputedStyle`: one typed member per CSS longhand, named after the property in lowerCamelCase (`margin-top` is `marginTop`). `ComputedStyle()` and `ComputedStyle.initial` have every property at its initial value. `ComputedStyle(inheritingFrom:)` is what an element starts from before declarations apply: inherited properties from the parent, the rest initial. It is also the style of an anonymous box.
+- `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
+- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `TextAlign`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`.
+- `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
+- `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
+
+Consumed from other packages: nothing.
+
+### What "computed" means here
+
+Rules Style must keep and Layout relies on:
+
+- Lengths are CSS pixels. Font-relative and viewport-relative units are already resolved.
+- Percentages stay percentages and `auto` stays `auto`. `calc()` mixing both is `LengthPercentage.calculation`.
+- `line-height` given as a number stays a number; given as a percentage it is already a length.
+- `font-weight` is a number (`bolder` and `lighter` resolved), `font-size` is pixels, `font-stretch` is a percentage.
+- A border width is 0 when that border's style is `none` or `hidden`.
+- `color` is never `currentcolor`. Other colors may be: `StyleColor.currentColor` is resolved by whoever uses it, with `resolved(currentColor:)`.
+- `vertical-align` percentages are already lengths.
+- `display` is already adjusted for floats, absolute positioning, and the root element (blockification). Layout takes it as given.
+- All properties are physical longhands. Logical properties (`margin-inline-start`) and shorthands (`margin`, `overflow`, `white-space`) are mapped by Style. `white-space` is its two longhands, `whiteSpaceCollapse` and `textWrapMode`.
+- Padding and border widths are never negative.
+
+### What goes in the tree
+
+- The root is the root element. Every element is a node, including those with `display: none` and `display: contents`; Layout decides what makes a box.
+- Text nodes carry the document's text unchanged, white space included. Layout applies `white-space`. A text node has no style of its own: `style(of:)` on it answers its parent's.
+- Comments, doctypes, and processing instructions are left out.
+- Generated content is spelled out as nodes, because Layout cannot run the cascade. A `::marker`, `::before`, or `::after` is an element node whose `origin` names the originating element and the pseudo-element, placed where CSS puts it (marker first, then `::before`, then the element's children, then `::after`), with its text as a text node inside carrying the same origin. Style resolves counters and `content` to that text.
+- `StyledNodeOrigin.node` is a `UInt64` the builder chooses and maps back to its own node. Nothing downstream interprets it.
+- Not covered yet: replaced elements (an image needs its natural size and an image identifier on the node), `::first-line` and `::first-letter` (they restyle part of a text run, so they are not nodes), and form controls.
+
+## JSON
+
+A computed style is an object keyed by CSS property name, and it reads like a declaration block: `{ "display": "block", "margin-top": 8, "width": { "percent": 50 } }`.
+
+- A property that is absent has its initial value (not its parent's value: a fixture spells out inherited values on every element, as Style's output would have them). A style at its initial value is `{}`.
+- A key that is not a property is an error, so a misspelled name cannot pass unseen. So is a keyword the property does not have.
+- Keywords are strings spelled as CSS spells them: `"border-box"`, `"horizontal-tb"`, `"inline-block"`.
+- A bare number is CSS pixels for a length (`"margin-top": 8`), and the plain number for `opacity`, `font-weight`, `font-stretch`, and `z-index`. Never a string with a unit.
+- A percentage is `{ "percent": 50 }`; a `calc()` sum is `{ "pixels": 10, "percent": 50 }`.
+- `line-height` is `"normal"`, `{ "number": 1.5 }`, or `{ "pixels": 24 }`; a bare number is refused because it could mean either.
+- A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
+- `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
+- `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.
+
+A styled tree is nested the way the document is:
+
+```json
+{ "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      { "node": 2, "text": "Hello" },
+      { "node": 1, "pseudoElement": "after", "style": {}, "children": [] }
+    ]
+} }
+```
+
+A node with `text` is a text run. Any other node is an element and must have `style`; `children` may be left out. Reading a file adds nodes in document order, so `StyledNodeID`s count up from 0 in the order nodes appear in the file. Layout's fixtures refer to styled nodes by that number.
+
+`Tests/Fixtures/every-property.json` shows every property once with a value that is not its initial value, and `EveryPropertyTests` pins it.
+
+## Fixtures
+
+`Tests/Fixtures/*.json`, each a `StyledTree`. All are written by hand, with the values a browser's default style sheet would give (`body` margin 8, `h1` 32 pixels bold with margins of 21.44, `p` margins of 16).
+
+- `every-property.json`: one element with every property set to something other than its initial value.
+- `generated-content.json`: a list whose items have `::marker` nodes; an inline element with `::before` and `::after`; a `display: contents` element with a block child.
+- `headings-and-paragraphs.json`: `html`, a `display: none` `head`, and a `body` with two headings and three paragraphs, with the white space text nodes a real document has between them. One paragraph has a line break in its source text, one is centered.
+- `mixed-inline.json`: a paragraph with plain text, emphasis, nested emphasis in bold, a span with border, padding, margin, and background that is long enough to wrap, and monospace text in another size and color; a block that holds text, an inline, a block, and more text (so anonymous block boxes are needed); a block with preserved white space.
+- `nested-blocks.json`: blocks without text. A fixed-width box with margin, border, and padding holding a `border-box` child with percentage width and padding and `auto` side margins, then a sibling whose margins collapse with it and whose `max-width` applies; then three nested blocks whose top margins collapse through each other.
+
+`Tests/Fixtures/invalid/*.json` are files that must fail to decode, one mistake each.
+
+Other packages read these by relative path (`../StyleOutput/Tests/Fixtures/`). Layout's expected fragment trees are recorded from them: change a fixture here and Layout's fixtures change in the same PR.
+
+## Conformance
+
+There is no upstream suite for this package: it holds data, and the behavior that produces and consumes the data is tested in Style and Layout. The tests here are:
+
+- `EveryPropertyTests`: the JSON form of every property; that the fixture covers every `StyleProperty`; that the initial style encodes as `{}`; that `init(inheritingFrom:)` copies exactly the properties `isInherited` names.
+- `FixtureTests`: every fixture decodes, survives encoding and decoding, and numbers its nodes in document order; every invalid file is refused; every file in the folders is covered.
+- `ComputedStyleTests` and `StyledTreeTests`: initial values, value semantics of the shared storage, and building and reading a tree.
+
+Initial values and "Inherited" come from each property's definition table in its specification, linked from the type or member.
+
+## Adding a property
+
+1. Add the value type, if it needs one, as its own file in `Values/`. A keyword-only property is a `String` enum whose raw values are the CSS keywords.
+2. Add the case to `StyleProperty`, in alphabetical order, and to one of the two lists in `isInherited`.
+3. Add it to the group in `Groups/` it belongs with: the stored field with its initial value, a line in `init(from:)`, a line in `encode(to:)`, and the public member on `ComputedStyle`. Keep each of those lists alphabetical. An inherited property goes in a group of inherited properties (`FontGroup`, `TextGroup`) and nowhere else, since `init(inheritingFrom:)` copies whole groups.
+4. Give it a value in `every-property.json` that is not its initial value, and an expectation in `EveryPropertyTests`. `coversEveryProperty` fails until the fixture has it.
+
+## Decisions
+
+Newest first. What was chosen, what was rejected, and why.
+
+### The package is `StyleOutput`, not `ComputedStyle`
+
+The working name was `ComputedStyle`, which is also the name of the main type. `DisplayList` shows what that costs: inside any file that imports the module, `ComputedStyle.Display` would mean a member of the type, not of the module, so a name clash with another module can only be resolved with the module selector `ComputedStyle::Display`. No type here is named `StyleOutput`, so `StyleOutput.Position` always works. The name also says what the package is (what Style puts out) and leaves `Style` free for the package that does the cascade. Rejected: `StyledTree` (the same clash with the other main type), `ComputedStyles` (one letter from the type).
+
+### Grouped, shared, copy-on-write storage behind flat members
+
+A `ComputedStyle` is seven references to groups of properties (`BoxGroup`, `SizeGroup`, `SpacingGroup`, `BorderGroup`, `BackgroundGroup`, `FontGroup`, `TextGroup`), each behind `Shared`, a small copy-on-write box. The public members are flat (`style.marginTop`) and say nothing about the groups.
+
+Evaluated against a flat struct with one stored field per property:
+
+- A flat struct is the simplest thing and is what the public API looks like. But every element then owns every property: hundreds of bytes each now, kilobytes at a few hundred properties, times every element, and copying a style to change one property copies all of it.
+- Grouped and shared, an element that sets nothing shares all seven initial groups; a child that changes no inherited property shares its parent's two inherited groups by copying two pointers, which makes `init(inheritingFrom:)` constant time; and equality checks a pointer before it compares values. This is how WebKit (`RenderStyle`'s `StyleRareNonInheritedData` and friends), Blink (`ComputedStyle` groups), and Gecko (style structs) hold computed styles.
+- The cost is one allocation when a group first differs, an indirection per read, and a class with `@unchecked Sendable` inside `Shared`. It is sound because the stored value is only written while exactly one `Shared` holds the reference.
+
+Because the members are flat, regrouping (splitting rare properties from common ones once there are measurements) changes no caller. Rejected: exposing the groups (`style.box.display`), which would make the grouping part of the contract. Rejected: a dictionary keyed by property with type-erased values, which loses the typed members and costs a hash per read.
+
+Inherited and non-inherited properties never share a group. That is what lets inheritance be a copy of two references, and it is why a new inherited property must go in an inherited group.
+
+### The tree is a flat array with links; its JSON is nested
+
+`StyledTree` stores nodes in one array, each with parent, first child, last child, and next sibling links, and `StyledNodeID` is an index into it. Rejected: a tree of values (a node holding an array of child nodes). That is the obvious shape and its `Codable` is free, but every node then costs an array allocation, walking to a parent is impossible without a second structure, and there is no cheap, stable name for a node. Layout needs that name: each fragment says which styled node it came from, and Paint goes from there to the style in one array read. The DOM package made the same choice for the same reasons, and `project/PLAN.md` lists class and value graphs as a known performance trap.
+
+The JSON does not mirror the storage. A flat array with hand-numbered links is miserable to write and easy to get wrong, so the file is nested like the document and identifiers are assigned on reading, in document order.
+
+`StyledNodeID.index` is public, unlike the DOM's row number, because another package's fixtures (Layout's fragment trees) must be able to name a styled node in JSON.
+
+### Generated content is nodes in the tree
+
+`::before`, `::after`, and `::marker` are element nodes with text children, told apart by `StyledNodeOrigin.pseudoElement`. Rejected: a `content` property on the element for Layout to expand. Layout would need the pseudo-element's own computed style, which only the cascade can produce, and counters, which need a walk of the whole document. With nodes, Layout needs no special case to lay them out. A marker still needs positioning rules of its own (`list-style-position`), which is why its origin says it is one.
+
+### Text nodes have no style
+
+A text node holds text and nothing else; `style(of:)` answers its parent's style. Rejected: storing a style on each text node (one more reference per text node that always equals the parent's inherited properties) and making the caller look up the parent (every caller would write the same two lines).
+
+### A node's origin is a number, not a DOM `NodeID`
+
+The contract may not depend on DOM, so that Layout and Paint can be built and tested without it. `StyledNodeOrigin.node` is a `UInt64` that Style fills from a `NodeID` and maps back. Rejected: a generic parameter on the tree (it would spread through every signature in Layout and Paint for a value neither reads).
+
+### JSON keys are CSS property names, absent means initial, and unknown keys are errors
+
+`DisplayList` uses the compiler's `Codable` everywhere and requires every key. Here that would make a fixture unwritable: 56 properties per element, most of them at their initial value, and compiler-made enum JSON such as `{ "lengthPercentage": { "_0": { "length": { "pixels": 8 } } } }`. So this package writes its own coding, and pays for it with `EveryPropertyTests`, which pins each property's form.
+
+- Keys are the CSS names (`"margin-top"`), so a fixture reads like CSS and `StyleProperty` is both the list of properties and the coding key.
+- An absent property is its initial value, and encoding leaves out initial values. Rejected: absent means inherited from the parent. Decoding a style would then depend on where it sits in a tree, and a fixture would no longer show the computed values the contract is about.
+- Since absent keys are allowed, a misspelled key would be silently dropped. `UnknownKeys` makes it an error instead, for styles and for tree nodes.
+- Lengths are bare numbers and keywords are bare strings; only percentages and the few values that carry something else are objects.
+
+### Properties are physical longhands
+
+`marginTop`, not `marginBlockStart`; `overflowX` and `overflowY`, not `overflow`. The computed style has one slot per longhand and Style maps logical properties onto physical ones using `direction` and `writing-mode`, as the cascade specifies. Rejected: storing flow-relative values, which is what a layout engine for vertical text would prefer; only `horizontal-tb` is laid out so far and the mapping can move later without changing the JSON.
+
+### `white-space` is its two longhands
+
+`whiteSpaceCollapse` and `textWrapMode`, as CSS Text 4 defines the shorthand. Rejected: one `WhiteSpace` enum of the CSS 2 keywords. Collapsing and wrapping are decided at different points of inline layout, and the two-property form is where the specifications are going. The doc comment on `WhiteSpaceCollapse` maps the old keywords.
+
+### Own color type, not `DisplayList.Color`
+
+`AbsoluteColor` has the same four fields as the display list's color, so Paint converts field for field. Rejected: depending on `DisplayList` for one struct. Style would then depend on the drawing contract, and computed colors need a wrapper anyway (`StyleColor`, for `currentcolor`). There is no color space field yet; when wide gamut arrives it is added with sRGB as the absent-key default.
+
+### Where CSS leaves an initial value to the browser
+
+`color` starts as opaque black (`CanvasText` in a light color scheme) and `font-family` as the generic `serif`, which is what browsers do. Border widths start at 0 because the initial style is `none` (the computed value of `medium` under `none`).
+
+### `min-width` and `min-height` start at `auto`
+
+As CSS Box Sizing 3 defines them, not 0 as CSS 2 did. For a block box in normal flow `auto` behaves as 0; it matters once flex and grid items exist.
+
+### Names that differ from the CSS property
+
+`FloatSide` for the value of `float` (the member is still `style.float`), because a type named `Float` would shadow Swift's. `LineStyle` for border styles, which is CSS's own name for the value type (`<line-style>`) and does not clash with the display list's `BorderStyle`.

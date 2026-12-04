@@ -1,0 +1,83 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 2,
+        "style": {
+          "display": "block",
+          "margin-bottom": 16,
+          "margin-top": 16,
+          "padding-left": 40
+        },
+        "children": [
+          {
+            "node": 3,
+            "style": { "display": "list-item" },
+            "children": [
+              {
+                "node": 3,
+                "pseudoElement": "marker",
+                "style": {},
+                "children": [{ "node": 3, "pseudoElement": "marker", "text": "• " }]
+              },
+              { "node": 4, "text": "First item" }
+            ]
+          },
+          {
+            "node": 5,
+            "style": { "display": "list-item" },
+            "children": [
+              {
+                "node": 5,
+                "pseudoElement": "marker",
+                "style": {},
+                "children": [{ "node": 5, "pseudoElement": "marker", "text": "• " }]
+              },
+              { "node": 6, "text": "Second item" }
+            ]
+          }
+        ]
+      },
+      {
+        "node": 7,
+        "style": { "display": "block" },
+        "children": [
+          { "node": 8, "text": "She said " },
+          {
+            "node": 9,
+            "style": {},
+            "children": [
+              {
+                "node": 9,
+                "pseudoElement": "before",
+                "style": {},
+                "children": [{ "node": 9, "pseudoElement": "before", "text": "“" }]
+              },
+              { "node": 10, "text": "hello" },
+              {
+                "node": 9,
+                "pseudoElement": "after",
+                "style": {},
+                "children": [{ "node": 9, "pseudoElement": "after", "text": "”" }]
+              }
+            ]
+          },
+          { "node": 11, "text": " and left." }
+        ]
+      },
+      {
+        "node": 12,
+        "style": { "display": "contents" },
+        "children": [
+          {
+            "node": 13,
+            "style": { "display": "block" },
+            "children": [{ "node": 14, "text": "A child of a display: contents element." }]
+          }
+        ]
+      }
+    ]
+  }
+}

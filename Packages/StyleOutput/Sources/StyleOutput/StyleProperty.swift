@@ -1,0 +1,114 @@
+/// Every property a ``ComputedStyle`` holds, named as CSS names it. All are
+/// longhands, and all are physical: Style maps the logical properties
+/// (`margin-inline-start`) onto these.
+///
+/// The raw value is the CSS property name, which is also the property's key
+/// in a computed style's JSON. One case per line, in alphabetical order.
+public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, CodingKey {
+  case backgroundColor = "background-color"
+  case borderBottomColor = "border-bottom-color"
+  case borderBottomStyle = "border-bottom-style"
+  case borderBottomWidth = "border-bottom-width"
+  case borderLeftColor = "border-left-color"
+  case borderLeftStyle = "border-left-style"
+  case borderLeftWidth = "border-left-width"
+  case borderRightColor = "border-right-color"
+  case borderRightStyle = "border-right-style"
+  case borderRightWidth = "border-right-width"
+  case borderTopColor = "border-top-color"
+  case borderTopStyle = "border-top-style"
+  case borderTopWidth = "border-top-width"
+  case bottom
+  case boxSizing = "box-sizing"
+  case clear
+  case color
+  case direction
+  case display
+  case float
+  case fontFamily = "font-family"
+  case fontSize = "font-size"
+  case fontStretch = "font-stretch"
+  case fontStyle = "font-style"
+  case fontWeight = "font-weight"
+  case height
+  case left
+  case lineHeight = "line-height"
+  case marginBottom = "margin-bottom"
+  case marginLeft = "margin-left"
+  case marginRight = "margin-right"
+  case marginTop = "margin-top"
+  case maxHeight = "max-height"
+  case maxWidth = "max-width"
+  case minHeight = "min-height"
+  case minWidth = "min-width"
+  case opacity
+  case overflowWrap = "overflow-wrap"
+  case overflowX = "overflow-x"
+  case overflowY = "overflow-y"
+  case paddingBottom = "padding-bottom"
+  case paddingLeft = "padding-left"
+  case paddingRight = "padding-right"
+  case paddingTop = "padding-top"
+  case position
+  case right
+  case textAlign = "text-align"
+  case textWrapMode = "text-wrap-mode"
+  case top
+  case verticalAlign = "vertical-align"
+  case visibility
+  case whiteSpaceCollapse = "white-space-collapse"
+  case width
+  case wordBreak = "word-break"
+  case writingMode = "writing-mode"
+  case zIndex = "z-index"
+
+  /// Whether a child takes its parent's computed value when no declaration
+  /// sets the property, as each property's definition table says under
+  /// "Inherited". When this is false the child takes the initial value.
+  ///
+  /// Every case is listed, so adding a property means deciding this.
+  public var isInherited: Bool {
+    switch self {
+    case .color,
+      .direction,
+      .fontFamily,
+      .fontSize,
+      .fontStretch,
+      .fontStyle,
+      .fontWeight,
+      .lineHeight,
+      .overflowWrap,
+      .textAlign,
+      .textWrapMode,
+      .visibility,
+      .whiteSpaceCollapse,
+      .wordBreak,
+      .writingMode:
+      true
+    case .backgroundColor,
+      .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
+      .borderLeftColor, .borderLeftStyle, .borderLeftWidth,
+      .borderRightColor, .borderRightStyle, .borderRightWidth,
+      .borderTopColor, .borderTopStyle, .borderTopWidth,
+      .bottom,
+      .boxSizing,
+      .clear,
+      .display,
+      .float,
+      .height,
+      .left,
+      .marginBottom, .marginLeft, .marginRight, .marginTop,
+      .maxHeight, .maxWidth, .minHeight, .minWidth,
+      .opacity,
+      .overflowX, .overflowY,
+      .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,
+      .position,
+      .right,
+      .top,
+      .verticalAlign,
+      .width,
+      .zIndex:
+      false
+    }
+  }
+}

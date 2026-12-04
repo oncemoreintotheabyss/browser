@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `HTMLTreeBuilder`, which runs tree construction and emits `HTMLTreeEvent` values instead of building a DOM. This first part handles the "initial" through "after head" insertion modes, "text", a basic "in body", and the modes after the body.
+- Added the tree-construction event types: `HTMLTreeEvent`, `HTMLNodeID`, `HTMLInsertionPoint`, `HTMLElementDescription`, `HTMLTreeAttribute`, `HTMLNamespace`, `HTMLAttributeNamespace`, `HTMLDocumentMode`, and `HTMLSourcePosition`.
+- Added the html5lib tree-construction conformance ratchet, with a recorder that applies the events to a plain tree. The tests are fetched from web-platform-tests, where html5lib-tests moved them.
 - Documented a proposed shape for tree-construction events in `AGENT.md`.
 - Removed the placeholder for unwritten states: every state of the specification is now implemented.
 - Changed parse error columns to count UTF-16 code units, and errors found without consuming a character to be reported at the next character, as html5lib-tests expects.

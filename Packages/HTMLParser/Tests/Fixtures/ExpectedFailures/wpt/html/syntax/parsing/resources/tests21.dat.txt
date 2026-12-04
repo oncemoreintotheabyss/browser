@@ -1,0 +1,44 @@
+0 [script-off] <svg><![CDATA[foo]]>
+0 [script-on] <svg><![CDATA[foo]]>
+1 [script-off] <math><![CDATA[foo]]>
+1 [script-on] <math><![CDATA[foo]]>
+3 [script-off] <svg><![CDATA[foo
+3 [script-on] <svg><![CDATA[foo
+4 [script-off] <svg><![CDATA[
+4 [script-on] <svg><![CDATA[
+5 [script-off] <svg><![CDATA[]]>
+5 [script-on] <svg><![CDATA[]]>
+6 [script-off] <svg><![CDATA[]] >]]>
+6 [script-on] <svg><![CDATA[]] >]]>
+7 [script-off] <svg><![CDATA[]]
+7 [script-on] <svg><![CDATA[]]
+8 [script-off] <svg><![CDATA[]
+8 [script-on] <svg><![CDATA[]
+9 [script-off] <svg><![CDATA[]>a
+9 [script-on] <svg><![CDATA[]>a
+10 [script-off] <!DOCTYPE html><svg><![CDATA[foo]]]>
+10 [script-on] <!DOCTYPE html><svg><![CDATA[foo]]]>
+11 [script-off] <!DOCTYPE html><svg><![CDATA[foo]]]]>
+11 [script-on] <!DOCTYPE html><svg><![CDATA[foo]]]]>
+12 [script-off] <!DOCTYPE html><svg><![CDATA[foo]]]]]>
+12 [script-on] <!DOCTYPE html><svg><![CDATA[foo]]]]]>
+13 [script-off] <svg><foreignObject><div><![CDATA[foo]]>
+13 [script-on] <svg><foreignObject><div><![CDATA[foo]]>
+14 [script-off] <svg><![CDATA[<svg>]]>
+14 [script-on] <svg><![CDATA[<svg>]]>
+15 [script-off] <svg><![CDATA[</svg>a]]>
+15 [script-on] <svg><![CDATA[</svg>a]]>
+16 [script-off] <svg><![CDATA[<svg>a
+16 [script-on] <svg><![CDATA[<svg>a
+17 [script-off] <svg><![CDATA[</svg>a
+17 [script-on] <svg><![CDATA[</svg>a
+18 [script-off] <svg><![CDATA[<svg>]]><path>
+18 [script-on] <svg><![CDATA[<svg>]]><path>
+19 [script-off] <svg><![CDATA[<svg>]]></path>
+19 [script-on] <svg><![CDATA[<svg>]]></path>
+20 [script-off] <svg><![CDATA[<svg>]]><!--path-->
+20 [script-on] <svg><![CDATA[<svg>]]><!--path-->
+21 [script-off] <svg><![CDATA[<svg>]]>path
+21 [script-on] <svg><![CDATA[<svg>]]>path
+22 [script-off] <svg><![CDATA[<!--svg-->]]>
+22 [script-on] <svg><![CDATA[<!--svg-->]]>

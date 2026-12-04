@@ -1,0 +1,6 @@
+110 [script-off] <table><tr><?something></tr></table>
+110 [script-on] <table><tr><?something></tr></table>
+120 [script-off] <body><textarea><?something></textarea>
+120 [script-on] <body><textarea><?something></textarea>
+123 [script-off] <template><?pi>
+123 [script-on] <template><?pi>

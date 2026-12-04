@@ -1,0 +1,20 @@
+0 [script-off] <!DOCTYPE html><p><b><i><u></p> <p>X
+0 [script-on] <!DOCTYPE html><p><b><i><u></p> <p>X
+1 [script-off] <p><b><i><u></p>
+1 [script-on] <p><b><i><u></p>
+2 [script-off] <!doctype html></html> <head>
+2 [script-on] <!doctype html></html> <head>
+6 [script-off] <!doctype html><table> X<meta></table>
+6 [script-on] <!doctype html><table> X<meta></table>
+7 [script-off] <!doctype html><table> x</table>
+7 [script-on] <!doctype html><table> x</table>
+8 [script-off] <!doctype html><table> x </table>
+8 [script-on] <!doctype html><table> x </table>
+9 [script-off] <!doctype html><table><tr> x</table>
+9 [script-on] <!doctype html><table><tr> x</table>
+10 [script-off] <!doctype html><table>X<style> <tr>x </style> </table>
+10 [script-on] <!doctype html><table>X<style> <tr>x </style> </table>
+11 [script-off] <!doctype html><div><table><a>foo</a> <tr><td>bar</td> </tr>
+11 [script-on] <!doctype html><div><table><a>foo</a> <tr><td>bar</td> </tr>
+12 [script-off] <frame></frame></frame><frameset><frame><frameset><frame></f
+12 [script-on] <frame></frame></frame><frameset><frame><frameset><frame></f

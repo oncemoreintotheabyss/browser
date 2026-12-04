@@ -1,0 +1,36 @@
+0 [script-off] <table><th>
+0 [script-on] <table><th>
+1 [script-off] <table><td>
+1 [script-on] <table><td>
+2 [script-off] <table><col foo='bar'>
+2 [script-on] <table><col foo='bar'>
+3 [script-off] <table><colgroup></html>foo
+3 [script-on] <table><colgroup></html>foo
+5 [script-off] <table></body></caption></col></colgroup></html></tbody></td
+5 [script-on] <table></body></caption></col></colgroup></html></tbody></td
+6 [script-off] <table><select><option>3</select></table>
+6 [script-on] <table><select><option>3</select></table>
+7 [script-off] <table><select><table></table></select></table>
+7 [script-on] <table><select><table></table></select></table>
+8 [script-off] <table><select></table>
+8 [script-on] <table><select></table>
+9 [script-off] <table><select><option>A<tr><td>B</td></tr></table>
+9 [script-on] <table><select><option>A<tr><td>B</td></tr></table>
+10 [script-off] <table><td></body></caption></col></colgroup></html>foo
+10 [script-on] <table><td></body></caption></col></colgroup></html>foo
+11 [script-off] <table><td>A</table>B
+11 [script-on] <table><td>A</table>B
+12 [script-off] <table><tr><caption>
+12 [script-on] <table><tr><caption>
+13 [script-off] <table><tr></body></caption></col></colgroup></html></td></t
+13 [script-on] <table><tr></body></caption></col></colgroup></html></td></t
+14 [script-off] <table><td><tr>
+14 [script-on] <table><td><tr>
+15 [script-off] <table><td><button><td>
+15 [script-on] <table><td><button><td>
+16 [script-off] <table><tr><td><svg><desc><td>
+16 [script-on] <table><tr><td><svg><desc><td>
+17 [script-off] <div><table><svg><foreignObject><select><table><s>
+17 [script-on] <div><table><svg><foreignObject><select><table><s>
+18 [script-off] <table>a<!doctype html>
+18 [script-on] <table>a<!doctype html>

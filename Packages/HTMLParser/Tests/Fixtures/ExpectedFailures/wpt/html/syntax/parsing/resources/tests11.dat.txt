@@ -1,0 +1,26 @@
+0 [script-off] <!DOCTYPE html><body><svg attributeName='' attributeType='' 
+0 [script-on] <!DOCTYPE html><body><svg attributeName='' attributeType='' 
+1 [script-off] <!DOCTYPE html><BODY><SVG ATTRIBUTENAME='' ATTRIBUTETYPE='' 
+1 [script-on] <!DOCTYPE html><BODY><SVG ATTRIBUTENAME='' ATTRIBUTETYPE='' 
+2 [script-off] <!DOCTYPE html><body><svg attributename='' attributetype='' 
+2 [script-on] <!DOCTYPE html><body><svg attributename='' attributetype='' 
+3 [script-off] <!DOCTYPE html><body><math attributeName='' attributeType=''
+3 [script-on] <!DOCTYPE html><body><math attributeName='' attributeType=''
+4 [script-off] <!DOCTYPE html><body><svg contentScriptType='' contentStyleT
+4 [script-on] <!DOCTYPE html><body><svg contentScriptType='' contentStyleT
+5 [script-off] <!DOCTYPE html><body><svg CONTENTSCRIPTTYPE='' CONTENTSTYLET
+5 [script-on] <!DOCTYPE html><body><svg CONTENTSCRIPTTYPE='' CONTENTSTYLET
+6 [script-off] <!DOCTYPE html><body><svg contentscripttype='' contentstylet
+6 [script-on] <!DOCTYPE html><body><svg contentscripttype='' contentstylet
+7 [script-off] <!DOCTYPE html><body><math contentScriptType='' contentStyle
+7 [script-on] <!DOCTYPE html><body><math contentScriptType='' contentStyle
+8 [script-off] <!DOCTYPE html><body><svg><altGlyph /><altGlyphDef /><altGly
+8 [script-on] <!DOCTYPE html><body><svg><altGlyph /><altGlyphDef /><altGly
+9 [script-off] <!DOCTYPE html><body><svg><altglyph /><altglyphdef /><altgly
+9 [script-on] <!DOCTYPE html><body><svg><altglyph /><altglyphdef /><altgly
+10 [script-off] <!DOCTYPE html><BODY><SVG><ALTGLYPH /><ALTGLYPHDEF /><ALTGLY
+10 [script-on] <!DOCTYPE html><BODY><SVG><ALTGLYPH /><ALTGLYPHDEF /><ALTGLY
+11 [script-off] <!DOCTYPE html><body><math><altGlyph /><altGlyphDef /><altGl
+11 [script-on] <!DOCTYPE html><body><math><altGlyph /><altGlyphDef /><altGl
+12 [script-off] <!DOCTYPE html><body><svg><solidColor /></svg>
+12 [script-on] <!DOCTYPE html><body><svg><solidColor /></svg>

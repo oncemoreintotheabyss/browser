@@ -8,10 +8,11 @@ cd "$(dirname "$0")/.."
 echo "==> rubocop"
 bundle exec rubocop
 
-# Changelog entries are single list items, not documents, so
-# script/changelog-collect checks them instead of mdl.
+# Tracked files only, as `mdl .` with git_recurse did: CI installs gems under
+# vendor/, whose Markdown is not ours. Changelog entries are single list
+# items, not documents, so script/changelog-collect checks them instead.
 echo "==> mdl"
-git ls-files -z --cached --others --exclude-standard '*.md' \
+git ls-files -z '*.md' \
   | grep -zv 'changelog/unreleased/' \
   | xargs -0 bundle exec mdl
 

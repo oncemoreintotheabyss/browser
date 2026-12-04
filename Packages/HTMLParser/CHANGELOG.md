@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `isIframeSrcdoc` to `HTMLTreeBuilder`: an iframe srcdoc document stays in no-quirks mode and needs no DOCTYPE.
 - Added fragment parsing: `HTMLTreeBuilder(fragment:context:isScriptingEnabled:)` with an `HTMLFragmentContext` describing the context element.
 - Added foreign content: SVG and MathML elements with their tag name and attribute adjustments, integration points, CDATA sections, and the tree construction dispatcher.
 - Added the table insertion modes ("in table" through "in cell") with foster parenting, templates with the stack of template insertion modes and "reset the insertion mode appropriately", and the frameset insertion modes.

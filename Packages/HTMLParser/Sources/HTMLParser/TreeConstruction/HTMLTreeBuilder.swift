@@ -22,6 +22,11 @@ public struct HTMLTreeBuilder: Sendable {
   /// Whether scripting is enabled, which decides how `<noscript>` is parsed.
   public let isScriptingEnabled: Bool
 
+  /// Whether the document is an iframe srcdoc document
+  /// (https://html.spec.whatwg.org/multipage/iframe-embed-object.html#an-iframe-srcdoc-document),
+  /// which is never put in quirks or limited-quirks mode and needs no DOCTYPE.
+  public let isIframeSrcdoc: Bool
+
   // A second cursor over the tokenizer's input, for positions. Start tags and tree
   // construction's parse errors are located in input order, so it only walks the input once.
   var locator: InputStream
@@ -52,10 +57,11 @@ public struct HTMLTreeBuilder: Sendable {
   var isFinished = false
 
   /// Creates a builder for `text`, which is the whole document, already decoded.
-  public init(_ text: String, isScriptingEnabled: Bool = false) {
+  public init(_ text: String, isScriptingEnabled: Bool = false, isIframeSrcdoc: Bool = false) {
     tokenizer = HTMLTokenizer(text)
     locator = tokenizer.input
     self.isScriptingEnabled = isScriptingEnabled
+    self.isIframeSrcdoc = isIframeSrcdoc
   }
 
   /// Returns the next event, or `nil` once ``HTMLTreeEvent/finish`` has been returned.

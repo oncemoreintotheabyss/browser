@@ -2,10 +2,11 @@ import DisplayList
 import Foundation
 import Raster
 import RenderPage
+import StyleOutput
 import Testing
 
-/// The sample pages, from styled tree to PNG through every stage, compared
-/// with their reference images.
+/// The sample pages through every stage, from their HTML and from their
+/// styled trees, compared with their reference images.
 @Suite struct SampleTests {
   struct Sample: Sendable, CustomTestStringConvertible {
     var name: String
@@ -17,6 +18,7 @@ import Testing
 
     var testDescription: String { "\(name)@\(Int(scale))x" }
 
+    var html: URL { ReferenceImage.fixtures.appending(path: "samples/\(name).html") }
     var styledTree: URL { ReferenceImage.fixtures.appending(path: "samples/\(name).json") }
     var reference: URL { ReferenceImage.fixtures.appending(path: "samples/\(testDescription).png") }
 
@@ -24,6 +26,10 @@ import Testing
     /// 48 per channel and 1% of pixels for text.
     var channelTolerance: Int { hasText ? 48 : 8 }
     var pixelShare: Double { hasText ? 0.01 : 0.001 }
+
+    var pipeline: PagePipeline {
+      PagePipeline(viewport: Size(width: 400, height: 300), scale: scale)
+    }
   }
 
   static let samples = [
@@ -33,13 +39,44 @@ import Testing
     Sample(name: "mixed-inline-text", scale: 1, hasText: true),
   ]
 
+  /// The styled tree is what a browser's cascade gives the page, so this is
+  /// the picture the reference images record.
   @Test(arguments: samples)
-  func matchesItsReferenceImage(sample: Sample) throws {
-    let pipeline = PagePipeline(viewport: Size(width: 400, height: 300), scale: sample.scale)
-    let png = try pipeline.png(of: .styledTree(sample.styledTree))
+  func styledTreeMatchesItsReferenceImage(sample: Sample) throws {
+    let png = try sample.pipeline.png(of: .styledTree(sample.styledTree))
     if ReferenceImage.isRecording {
       try png.write(to: sample.reference)
     }
+    try expectMatch(png, sample: sample, path: "styled-tree")
+  }
+
+  @Test(arguments: samples)
+  func htmlMatchesItsReferenceImage(sample: Sample) throws {
+    let png = try sample.pipeline.png(of: .html(sample.html))
+    try expectMatch(png, sample: sample, path: "html")
+  }
+
+  /// Style's output for each page is its styled tree, except where Style
+  /// still differs from browsers (see the package's Decisions).
+  @Test(arguments: ["boxes", "headings-and-paragraphs"])
+  func styleGivesTheSampleStyledTree(name: String) throws {
+    let sample = Sample(name: name, scale: 1, hasText: true)
+    let expected = try JSONDecoder().decode(
+      StyledTree.self, from: Data(contentsOf: sample.styledTree))
+    #expect(try sample.pipeline.styledTree(ofHTMLFile: sample.html) == expected)
+  }
+
+  @Test func styleGivesMixedInlineTextItsStyledTree() throws {
+    let sample = Sample(name: "mixed-inline-text", scale: 1, hasText: true)
+    let expected = try JSONDecoder().decode(
+      StyledTree.self, from: Data(contentsOf: sample.styledTree))
+    let styled = try sample.pipeline.styledTree(ofHTMLFile: sample.html)
+    withKnownIssue("Style has no 13 pixel default for monospace text") {
+      #expect(styled == expected)
+    }
+  }
+
+  private func expectMatch(_ png: Data, sample: Sample, path: String) throws {
     let actual = try ReferenceImage.bitmap(png: png, scale: sample.scale)
     let expected = try ReferenceImage.bitmap(
       png: Data(contentsOf: sample.reference), scale: sample.scale)
@@ -52,7 +89,7 @@ import Testing
       let failures = ReferenceImage.packages.appending(
         path: "RenderPage/.build/reference-image-failures")
       try FileManager.default.createDirectory(at: failures, withIntermediateDirectories: true)
-      try png.write(to: failures.appending(path: "\(sample.testDescription).actual.png"))
+      try png.write(to: failures.appending(path: "\(sample.testDescription).\(path).actual.png"))
     }
     #expect(
       differing <= allowed,

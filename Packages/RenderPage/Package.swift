@@ -20,11 +20,14 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../DisplayList"),
+    .package(path: "../DocumentLoader"),
     .package(path: "../Layout"),
     .package(path: "../Paint"),
     .package(path: "../Raster"),
+    .package(path: "../Style"),
     .package(path: "../StyleOutput"),
     .package(path: "../Typesetting"),
+    .package(path: "../WebURL"),
   ],
   targets: [
     .executableTarget(
@@ -36,14 +39,17 @@ let package = Package(
     ),
     .target(
       name: "RenderPage",
-      dependencies: ["DisplayList", "Layout", "Paint", "Raster", "StyleOutput", "Typesetting"],
+      dependencies: [
+        "DisplayList", "DocumentLoader", "Layout", "Paint", "Raster", "Style", "StyleOutput",
+        "Typesetting", "WebURL",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "RenderPageTests",
-      dependencies: ["DisplayList", "Raster", "RenderPage"],
+      dependencies: ["DisplayList", "Raster", "RenderPage", "StyleOutput"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

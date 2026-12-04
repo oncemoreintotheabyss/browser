@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'json'
+require_relative 'count'
 
 module Conformance
   class InvalidResult < StandardError; end
@@ -9,12 +10,12 @@ module Conformance
   # of one upstream suite file or directory pass. Packages write them with
   # their copy of Templates/Conformance/ConformanceResult.swift.
   Result = Data.define(:area, :expected_failures, :name, :package, :passing, :path, :revision, :suite, :total) do
+    include Percent
+
     def self.read(file)
       fields = JSON.parse(File.read(file))
       new(**ResultFields.new(fields:, file:).to_h)
     end
-
-    def failing = total - passing
   end
 
   # Checks the JSON of one results file and turns it into Result's fields.

@@ -60,6 +60,10 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 - Every file ends with a trailing newline, except a fixture whose point is how it ends.
 - A Ruby script in a package is linted by RuboCop and needs its execute bit. `mdl` rejects two headings with the same text in one Markdown file.
 
+## Conformance results
+
+Every package with a conformance ratchet reports its numbers to [project/CONFORMANCE.md](project/CONFORMANCE.md), the project's measure of progress. Opt yours in: copy `Templates/Conformance/ConformanceResult.swift` unchanged into your test target, and have each ratchet call `ConformanceResult(name:area:suite:path:passing:total:expectedFailures:).write()` once per upstream file or directory, after counting and before checking. Results with the same `name` add up to one row of the report. They land in your package's `.build/conformance/`; `script/conformance` prints them, and `script/conformance --write` regenerates the report, which nobody edits by hand. Never edit your copy, only recopy it: a missing area is a change to the template, in its own PR.
+
 ## Creating a package
 
 Run `script/generate Name`. Do not create one by hand.

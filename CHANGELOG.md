@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Conformance results: packages copy `Templates/Conformance/ConformanceResult.swift` into their tests to write each ratchet's counts as JSON to `.build/conformance/`, and `script/conformance` runs, collects, and prints them, and writes `project/CONFORMANCE.md` and `project/conformance.json`. The repo's Ruby has RSpec specs in `spec/`. A change under `project/` no longer tests every package.
 - SwiftLint's line length ignores lines whose length comes from a URL, so spec citations stay on one line.
 - CI's macOS jobs time out after 20 minutes; SwiftLint allows identifiers up to 70 characters and no longer flags `String(decoding:as:)`; `AGENT.md` spells out where fixtures and expected-failure lists live and when an inline lint disable is acceptable.
 - SwiftLint: `opening_brace` is off (it contradicts `swift format`) and `case` statements no longer count toward cyclomatic complexity.

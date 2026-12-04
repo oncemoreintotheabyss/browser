@@ -1,0 +1,10 @@
+{
+  "area" : "HTML",
+  "expectedFailures" : 0,
+  "name" : "html5lib-tests tokenizer",
+  "package" : "HTMLParser",
+  "passing" : 10,
+  "path" : "tokenizer",
+  "revision" : "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
+  "suite" : "html5lib-tests"
+}

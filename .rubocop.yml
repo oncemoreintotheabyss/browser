@@ -1,3 +1,10 @@
-# Lints the repo's Ruby: Brewfile, Gemfile, and the Ruby scripts in script/.
+# Lints the repo's Ruby: Brewfile, Gemfile, the Ruby scripts in script/, and
+# their specs in spec/.
 AllCops:
   NewCops: enable
+
+# An RSpec example group is one long block by design; its examples are not.
+Metrics/BlockLength:
+  AllowedMethods:
+    - context
+    - describe

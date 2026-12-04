@@ -1,0 +1,62 @@
+# frozen_string_literal: true
+
+require_relative 'count'
+require_relative 'result'
+
+module Conformance
+  # Every result found in some folders, the report's rows, and totals by area
+  # and overall.
+  class Summary
+    attr_reader :results
+
+    # Reads every results file under the folders, at any depth.
+    def self.load(folders)
+      files = folders.flat_map { |folder| Dir.glob('**/*.json', base: folder).map { File.join(folder, it) } }
+      new(files.map { Result.read(it) })
+    end
+
+    def initialize(results)
+      @results = results.sort_by { [it.package, it.name, it.path] }
+      duplicate = @results.map { [it.package, it.name, it.path] }.each_cons(2).find { |first, second| first == second }
+      return unless duplicate
+
+      package, name, path = duplicate.first
+      raise InvalidResult, "#{package} reports #{name.inspect} for #{path} twice"
+    end
+
+    # One row per package and name: a package may report a suite file by file
+    # under one name, and the row adds them up under the path they share.
+    def rows
+      @results.chunk_while { |first, second| [first.package, first.name] == [second.package, second.name] }
+              .map { row(it) }
+    end
+
+    def areas
+      @results.group_by(&:area).sort.map { |name, results| count(name, results) }
+    end
+
+    def total = count('Total', @results)
+
+    private
+
+    def row(results)
+      results.first.with(
+        expected_failures: results.sum(&:expected_failures),
+        passing: results.sum(&:passing),
+        path: common_path(results.map(&:path)),
+        revision: results.map(&:revision).uniq.join(' '),
+        total: results.sum(&:total)
+      )
+    end
+
+    def common_path(paths)
+      folders = paths.map { it.split('/') }
+      shared = folders.first.take_while.with_index { |folder, index| folders.all? { it[index] == folder } }
+      shared.join('/')
+    end
+
+    def count(name, results)
+      Count.new(name:, passing: results.sum(&:passing), total: results.sum(&:total))
+    end
+  end
+end

@@ -1,0 +1,62 @@
+{
+  "history": [
+    {
+      "commit": "abc1234",
+      "date": "2026-12-03",
+      "passing": 11813,
+      "total": 11850
+    },
+    {
+      "commit": "0123abc",
+      "date": "2026-11-26",
+      "passing": 11000,
+      "total": 11850
+    }
+  ],
+  "results": [
+    {
+      "area": "HTML",
+      "expectedFailures": 10,
+      "name": "html5lib-tests tokenizer",
+      "package": "HTMLParser",
+      "passing": 5000,
+      "path": "tokenizer/test1.test",
+      "revision": "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
+      "suite": "html5lib-tests",
+      "total": 5010
+    },
+    {
+      "area": "HTML",
+      "expectedFailures": 10,
+      "name": "html5lib-tests tokenizer",
+      "package": "HTMLParser",
+      "passing": 2026,
+      "path": "tokenizer/test2.test",
+      "revision": "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
+      "suite": "html5lib-tests",
+      "total": 2036
+    },
+    {
+      "area": "HTML",
+      "expectedFailures": 14,
+      "name": "wpt tree construction",
+      "package": "HTMLParser",
+      "passing": 3890,
+      "path": "html/syntax/parsing/resources",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 3904
+    },
+    {
+      "area": "URL and encoding",
+      "expectedFailures": 3,
+      "name": "wpt urltestdata",
+      "package": "WebURL",
+      "passing": 897,
+      "path": "url/resources/urltestdata.json",
+      "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "suite": "wpt",
+      "total": 900
+    }
+  ]
+}

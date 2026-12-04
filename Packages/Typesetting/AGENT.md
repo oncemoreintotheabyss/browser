@@ -57,6 +57,7 @@ There is no upstream suite for font matching against an operating system's fonts
 - `TextShaperTests`: glyph counts, clusters, monotonic positions, forced direction, and that shaped glyph identifiers are the font's own for those letters.
 - `FontFallbackTests`: runs split where a fallback font takes over, the request's later families come before the system's, and for eleven scripts every run is in a font a rasterizer can find by name.
 - `FixedWidthShaperTests` and `FixedWidthTextMeasurerTests`: paragraphs broken into lines with the fake, with exact widths, ranges, offsets, and levels: wrapping, hanging spaces, forced breaks, `pre`, `nowrap`, `overflow-wrap`, `word-break`, `line-break: anywhere`, both paragraph directions, and several spans.
+- `DictionaryBreakTests`: Thai, Lao, Khmer, and Myanmar break between words, never inside a character, and not under `nowrap`.
 - `TabSizeTests`: tab stops in spaces and pixels, the half-`ch` rule, a size of zero, and tabs in line fitting, with the fake, exact.
 - `SpacingTests`: `letter-spacing` and `word-spacing` with the fake, exact: trimmed at line ends (web-platform-tests 81d7e265 `css/css-text/letter-spacing/letter-spacing-trim-end-001.html`), averaged between spans, counted when fitting, atomic inlines as one unit, invisible characters skipped, after bidi reordering.
 - `BoxBreakingTests`: `white-space`, `word-break`, `overflow-wrap`, and `line-break` on inline boxes, and `white-space: break-spaces`, with the fake, exact; cases ported from web-platform-tests 81d7e265 `css/css-text/white-space/white-space-wrap-after-nowrap-001.html`, `break-spaces-003.html`, `-004.html`, `-007.html`, `-010.html`, and `css/css-text/line-breaking/line-breaking-009.html` to `-011.html` and `line-breaking-ic-001.html`.
@@ -70,14 +71,17 @@ There is no upstream suite for font matching against an operating system's fonts
 What inline layout will ask for, most needed first:
 
 1. `unicode-bidi` on inline boxes (`embed`, `isolate`, `bidi-override`, `isolate-override`, `plaintext`): bidi controls around a box's text, CSS Writing Modes 3 §2.4.2. Boxes are transparent to bidi now.
-2. Dictionary breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA).
-3. A line start offset for tab stops (`text-indent`, floats), `pre-wrap`'s conditional hanging before a forced break, and no letter spacing inside cursive scripts.
-4. `font-kerning`, the language tag (`lang`) while shaping, and `box-decoration-break: clone`.
-5. The system UI fonts, once `DisplayList.FontSource` can name them (see the generic families decision).
+2. A line start offset for tab stops (`text-indent`, floats), `pre-wrap`'s conditional hanging before a forced break, and no letter spacing inside cursive scripts.
+3. `font-kerning`, the language tag (`lang`) while shaping, and `box-decoration-break: clone`.
+4. The system UI fonts, once `DisplayList.FontSource` can name them (see the generic families decision).
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Thai, Lao, Khmer, and Myanmar break at words from CoreFoundation's tokenizer
+
+Inside each run of line breaking class SA, `DictionaryWordBreaks` asks `CFStringTokenizer` (`kCFStringTokenizerUnitWord`, declared in the SDK's public `CFStringTokenizer.h`) for word boundaries, and `BreakOpportunityFinder` allows a break at each one that starts a character, before `white-space` and the rest are applied (so `nowrap` still holds). The tokenizer uses the system's dictionaries; on macOS 27.2 it splits all four scripts into words. The untailored algorithm still resolves SA to AL, so the conformance file is untouched. Rejected: ICU's `ubrk` dictionary break iterator (no public header in the SDK, as for the rest of ICU's iterators); a break between every pair of letters, which CSS Text 3 §5.5 allows only when the UA cannot find words. Because word lists are the system's, `DictionaryBreakTests` uses common words and the fake, not exact sentences in rare vocabulary.
 
 ### `font-feature-settings` goes on the span and onto a copy of the font
 
@@ -135,7 +139,7 @@ Itemization splits at bidi level, span, and script changes. A character of no sc
 
 `BidiParagraph` and `BidiLineOrder` (UAX #9) and `LineBreakAnalysis` (UAX #14) are this package's own code. Only the character properties (Bidi_Class, paired brackets, Line_Break) come from the system's ICU through `u_charDirection` and `u_getIntPropertyValue` in `uchar.h`. Rejected: ICU's `ubidi` and `ubrk`, which the macOS and iOS SDKs do not ship headers for (the SDK's `unicode/` folder has `uchar.h` but not `ubidi.h` or `ubrk.h`), so using them would mean declaring private interfaces by hand. Rejected: CoreText's own bidi and `CTTypesetter`'s line breaks, which cannot be told CSS's `white-space`, `word-break`, `overflow-wrap`, or `line-break`, and which report neither levels per character nor break opportunities. Owning the algorithms also means CSS's tailorings sit on top of an untailored, conformance-tested core.
 
-Rule LB1 resolves AI, SG, and XX to AL, SA to AL (CM for a mark), and CJ to NS, the defaults the conformance file assumes. The one tailoring the core offers is CJ as ID (`LineBreakUnitBuilder.treatsConditionalStartersAsNonstarters`), which CSS's `line-break: normal` and `loose` want. Known limit: SA (Thai, Lao, Khmer, Myanmar) gets no dictionary breaks, so a Thai sentence breaks only at spaces.
+Rule LB1 resolves AI, SG, and XX to AL, SA to AL (CM for a mark), and CJ to NS, the defaults the conformance file assumes. The one tailoring the core offers is CJ as ID (`LineBreakUnitBuilder.treatsConditionalStartersAsNonstarters`), which CSS's `line-break: normal` and `loose` want. SA (Thai, Lao, Khmer, Myanmar) gets its word breaks on top, from a dictionary (see the dictionary breaks decision).
 
 ### A fallback font is named by its PostScript name, even when Raster cannot find it
 

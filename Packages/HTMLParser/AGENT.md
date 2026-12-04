@@ -86,6 +86,7 @@ How they are run:
 - The ratchets are `HTML5LibTokenizerTests` and `HTML5LibTreeConstructionTests`. They fail when a test fails that is not listed, and when a listed test passes. The lists only shrink.
 - After making tests pass, rewrite the lists with `HTMLPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` and check that the diff only removes lines.
 - `HTMLPARSER_SHOW_FAILURES=1 script/test` prints what each failing test produced next to what it expected.
+- Both ratchets write one result per upstream file to `.build/conformance/` with `ConformanceResult.swift` (a copy of the repo's template), under the names `html5lib tokenizer` and `html5lib tree construction`.
 
 Tokenizer:
 

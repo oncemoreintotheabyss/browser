@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added the EUC-KR decoder, with index EUC-KR generated from the standard's index file.
 - Added the Big5 decoder, with index Big5 generated from the standard's index file.
 - Added the gb18030 decoder, which GBK shares, with index gb18030 and index gb18030 ranges generated from the standard's index files.
 - Added the 28 legacy single-byte encodings (IBM866, ISO-8859-2 to -16, KOI8-R, KOI8-U, macintosh, windows-874, windows-1250 to -1258, x-mac-cyrillic), with indexes generated from the standard's index files.

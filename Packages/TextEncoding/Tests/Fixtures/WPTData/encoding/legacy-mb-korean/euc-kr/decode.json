@@ -1,0 +1,31 @@
+{
+  "folder": "legacy-mb-korean/euc-kr",
+  "characterFiles": [
+    { "upstream": "euckr-decode-cseuckr.html", "resource": "euckr_chars-cseuckr.html" },
+    { "upstream": "euckr-decode-csksc56011987.html", "resource": "euckr_chars-csksc56011987.html" },
+    { "upstream": "euckr-decode-iso-ir-149.html", "resource": "euckr_chars-iso-ir-149.html" },
+    { "upstream": "euckr-decode-korean.html", "resource": "euckr_chars-korean.html" },
+    { "upstream": "euckr-decode-ks_c_5601-1987.html", "resource": "euckr_chars-ks_c_5601-1987.html" },
+    { "upstream": "euckr-decode-ks_c_5601-1989.html", "resource": "euckr_chars-ks_c_5601-1989.html" },
+    { "upstream": "euckr-decode-ksc5601.html", "resource": "euckr_chars-ksc5601.html" },
+    { "upstream": "euckr-decode-ksc_5601.html", "resource": "euckr_chars-ksc_5601.html" },
+    { "upstream": "euckr-decode-windows-949.html", "resource": "euckr_chars-windows-949.html" },
+    { "upstream": "euckr-decode.html", "resource": "euckr_chars.html" }
+  ],
+  "errorFiles": [
+    {
+      "upstream": "euckr-decode-errors.html",
+      "resource": "euckr_errors.html",
+      "cases": [
+        { "name": "lead not 0x00 and no more bytes: B0", "expected": "FFFD" },
+        { "name": "lead not 0x00 and no more bytes: B0 B5 B0", "expected": "AC20 FFFD" },
+        { "name": "lead not 0x00 and no more bytes: B0 B0 B0", "expected": "AC19 FFFD" },
+        { "name": "lead byte outside 0x81-0xFE: FF", "expected": "FFFD" },
+        { "name": "lead byte outside 0x81-0xFE: B0 B0 FF", "expected": "AC20 FFFD" },
+        { "name": "trail byte outside 0x41-0xFE: B0 31", "expected": "FFFD 31" },
+        { "name": "trail byte outside 0x41-0xFE: B0 FF", "expected": "FFFD" },
+        { "name": "pointer is null: 81 5B", "expected": "FFFD 5B" }
+      ]
+    }
+  ]
+}

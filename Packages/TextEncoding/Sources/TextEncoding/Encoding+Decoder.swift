@@ -20,7 +20,7 @@ extension Encoding {
     switch self {
     case .big5: Big5Decoder()
     case .eucJP: PendingDecoder()
-    case .eucKR: PendingDecoder()
+    case .eucKR: EUCKRDecoder()
     case .gb18030: GB18030Decoder()
     case .gbk: GB18030Decoder()
     case .iso2022JP: PendingDecoder()

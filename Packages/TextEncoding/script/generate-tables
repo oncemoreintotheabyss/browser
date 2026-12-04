@@ -180,6 +180,7 @@ module TableGenerator
     # The index file's name without "index-" and ".txt" => the Swift property.
     INDEXES = {
       'big5' => 'big5',
+      'euc-kr' => 'eucKR',
       'gb18030' => 'gb18030'
     }.freeze
 

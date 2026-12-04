@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Drawing commands wholly outside the surface, after transforms and clips, are skipped: a band of a long page draws in less than half the time.
 - Borders draw the `dashed` and `dotted` styles, following rounded corners.
 - Borders draw the `double`, `groove`, `ridge`, `inset`, and `outset` styles.
 - Added `DisplayListView`, a SwiftUI view that shows a display list at the display's scale.

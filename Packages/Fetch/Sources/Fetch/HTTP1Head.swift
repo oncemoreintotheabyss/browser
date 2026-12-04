@@ -1,0 +1,74 @@
+/// A response's status line and header section (RFC 9112 sections 4 and 5).
+struct HTTP1Head: Sendable {
+  var majorVersion: Int
+  var minorVersion: Int
+  var response: Response
+
+  /// Parses the status line, `HTTP-version SP status-code SP [ reason-phrase ]`. The space
+  /// before an empty reason phrase may be missing, as many servers leave it out.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc9112#section-4
+  init(statusLine: [UInt8]) throws(HTTP1Failure) {
+    let text = HTTPByte.isomorphicDecode(statusLine)
+    let parts = text.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false)
+    guard parts.count >= 2, let version = Self.version(parts[0]),
+      let status = Self.statusCode(parts[1])
+    else { throw .malformed("not an HTTP/1 status line: \(text.prefix(100))") }
+    majorVersion = version.major
+    minorVersion = version.minor
+    response = Response(status: status, statusMessage: parts.count > 2 ? String(parts[2]) : "")
+  }
+
+  /// `HTTP/` DIGIT `.` DIGIT, with a major version of 1: anything else is not HTTP/1.
+  private static func version(_ text: Substring) -> (major: Int, minor: Int)? {
+    let bytes = Array(text.utf8)
+    guard bytes.count == 8, text.hasPrefix("HTTP/"), bytes[6] == UInt8(ascii: "."),
+      bytes[5] == UInt8(ascii: "1"), isDigit(bytes[7])
+    else { return nil }
+    return (1, Int(bytes[7] - UInt8(ascii: "0")))
+  }
+
+  /// Three digits.
+  private static func statusCode(_ text: Substring) -> Int? {
+    guard text.utf8.count == 3, text.utf8.allSatisfy(isDigit) else { return nil }
+    return Int(text)
+  }
+
+  private static func isDigit(_ byte: UInt8) -> Bool {
+    (UInt8(ascii: "0")...UInt8(ascii: "9")).contains(byte)
+  }
+
+  /// Adds the field lines of the header section to the response's header list.
+  ///
+  /// A line that starts with whitespace continues the field before it (obsolete line folding,
+  /// replaced by a space, RFC 9112 section 5.2); before the first field it is ignored (section
+  /// 2.2). A line whose name is not a token, or that has no colon, is ignored. CR and NUL in a
+  /// value become spaces (RFC 9110 section 5.5).
+  mutating func addFieldLines(_ lines: [[UInt8]]) {
+    var headers: [Header] = []
+    for line in lines {
+      let text = HTTPByte.isomorphicDecode(line.map { $0 == 0x0D || $0 == 0x00 ? 0x20 : $0 })
+      if let first = text.unicodeScalars.first, HTTPByte.isTabOrSpace(first) {
+        if !headers.isEmpty { headers[headers.count - 1].value += " " + Header.normalize(text) }
+        continue
+      }
+      guard let colon = text.firstIndex(of: ":") else { continue }
+      let name = String(text[..<colon])
+      guard Header.isName(name) else { continue }
+      let value = Header.normalize(String(text[text.index(after: colon)...]))
+      headers.append(Header(name: name, value: value))
+    }
+    response.headerList = HeaderList(headers)
+  }
+
+  /// Whether the connection stays open after this response (RFC 9112 section 9.3): not when
+  /// `Connection` has `close`; for HTTP/1.1, otherwise yes; for HTTP/1.0, only with
+  /// `keep-alive`.
+  var isPersistent: Bool {
+    let options = (response.headerList.getDecodeAndSplit("Connection") ?? []).map(
+      HTTPByte.lowercased)
+    if options.contains("close") { return false }
+    if minorVersion >= 1 { return true }
+    return options.contains("keep-alive")
+  }
+}

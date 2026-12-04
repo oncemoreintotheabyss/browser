@@ -1,0 +1,6 @@
+calc(cos(180deg * sibling-index()) is -1 as <number>
+calc(cos(pi * sibling-index()) is -1 as <number>
+calc(sin(180deg * sibling-index()) is 0 as <number>
+calc(sin(pi * sibling-index()) is 0 as <number>
+calc(tan(180deg * sibling-index()) is 0 as <number>
+calc(tan(pi * sibling-index()) is 0 as <number>

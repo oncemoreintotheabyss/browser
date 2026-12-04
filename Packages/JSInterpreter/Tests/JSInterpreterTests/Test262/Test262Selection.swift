@@ -12,6 +12,9 @@ extension Test262 {
     .map { $0.trimmingCharacters(in: .whitespaces) }
     .filter { !$0.isEmpty }
 
+  /// Whether to print why each failing run failed: `JSINTERPRETER_TEST262_VERBOSE`.
+  static let isVerbose = ProcessInfo.processInfo.environment["JSINTERPRETER_TEST262_VERBOSE"] != nil
+
   /// Whether only some directories run, so the totals are partial.
   static var isPartial: Bool { !selection.isEmpty }
 

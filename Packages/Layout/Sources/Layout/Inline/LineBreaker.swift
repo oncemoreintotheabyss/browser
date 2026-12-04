@@ -6,9 +6,18 @@ struct InlineLine: Sendable {
   var endsWithForcedBreak = false
 }
 
-/// Distributes inline items among lines of a given width, greedily: each
-/// line takes as much as fits, breaking at the last soft wrap opportunity
-/// before it would overflow.
+/// What the line breaker tells about the floats it meets.
+protocol LineFloatHandling {
+  /// A float met while filling a line, whose content so far takes
+  /// `usedWidth`. Answers the width the line has from now on, or nil when
+  /// it has not changed.
+  mutating func floatMet(_ index: Int, usedWidth: Double) -> Double?
+}
+
+/// Breaks inline items into lines one at a time, greedily: each line takes
+/// as much as fits, breaking at the last soft wrap opportunity before it
+/// would overflow. Each line may have a width of its own, since floats
+/// shorten some lines and not others.
 ///
 /// [CSS Text 3, section 5](https://drafts.csswg.org/css-text-3/#line-breaking):
 /// "When wrapping is enabled (see white-space), the UA must minimize the
@@ -28,13 +37,22 @@ struct InlineLine: Sendable {
 /// deciding whether content fits (section 4.1.2: "characters that
 /// conditionally hang are not considered when measuring the line's contents
 /// for fit").
+///
+/// The breaker is a value: copying it saves where it is, so a line can be
+/// tried again lower down.
 struct LineBreaker {
   let widths: InlineWidths
+  let items: [InlineItem]
 
-  /// The width of the line boxes.
-  let available: Double
+  /// The width of the line being filled.
+  private var available = 0.0
 
-  private var lines: [InlineLine] = []
+  /// The next item to take.
+  private var index = 0
+
+  /// Lines that are complete and not handed out yet.
+  private var finished: [InlineLine] = []
+
   private var line = InlineLine()
   private var lineWidth = 0.0
   private var group: [InlineItem] = []
@@ -43,21 +61,40 @@ struct LineBreaker {
   /// item that is not the end of an inline box starts a new group.
   private var groupEndsAtOpportunity = false
 
-  init(widths: InlineWidths, available: Double) {
+  init(widths: InlineWidths, items: [InlineItem]) {
     self.widths = widths
-    self.available = available
+    self.items = items
   }
 
-  /// The lines `items` fall into.
-  mutating func lines(of items: [InlineItem]) -> [InlineLine] {
-    for item in items {
-      take(item)
+  /// The next line, filled to `available`, or nil when every item is on a
+  /// line. Content carried over from the previous line is on it whatever
+  /// its width.
+  mutating func nextLine<Floats: LineFloatHandling>(
+    available: Double,
+    floats: inout Floats
+  ) -> InlineLine? {
+    self.available = available
+    while finished.isEmpty, index < items.count {
+      let item = items[index]
+      index += 1
+      if case .float(let float) = item {
+        let usedWidth = lineWidth + measure(group, at: lineWidth).width
+        if let width = floats.floatMet(float, usedWidth: usedWidth) {
+          self.available = width
+        }
+      } else {
+        take(item)
+      }
     }
-    commitGroup()
-    if !line.items.isEmpty {
-      lines.append(line)
+    if finished.isEmpty {
+      commitGroup()
     }
-    return lines
+    if finished.isEmpty, !line.items.isEmpty {
+      finished.append(line)
+      line = InlineLine()
+      lineWidth = 0
+    }
+    return finished.isEmpty ? nil : finished.removeFirst()
   }
 
   private mutating func take(_ item: InlineItem) {
@@ -75,7 +112,7 @@ struct LineBreaker {
       group.append(item)
       commitGroup()
       line.endsWithForcedBreak = true
-      lines.append(line)
+      finished.append(line)
       line = InlineLine()
       lineWidth = 0
     case .text(let segment):
@@ -84,7 +121,7 @@ struct LineBreaker {
     case .tab(let tab):
       group.append(item)
       groupEndsAtOpportunity = tab.breaksAfter
-    case .end, .start:
+    case .end, .float, .start:
       group.append(item)
     }
   }
@@ -99,7 +136,7 @@ struct LineBreaker {
     guard !group.isEmpty else { return }
     let (width, trailing) = measure(group, at: lineWidth)
     if !line.items.isEmpty, lineWidth + width - trailing > available {
-      lines.append(line)
+      finished.append(line)
       line = InlineLine()
       lineWidth = measure(group, at: 0).width
     } else {
@@ -109,7 +146,8 @@ struct LineBreaker {
   }
 
   /// The width of a group placed `start` from the start of the line, and
-  /// the width of the spaces at its end that would be removed or hang there.
+  /// the width of the spaces at its end that would be removed or hang
+  /// there.
   private func measure(
     _ items: [InlineItem],
     at start: Double
@@ -120,11 +158,35 @@ struct LineBreaker {
       width += widths.width(of: item, at: start + width)
       switch item {
       case .text(let segment): trailing = segment.trailingSpaceWidth
-      case .end, .forcedBreak: break
+      case .end, .float, .forcedBreak: break
       case .atomic, .start, .tab: trailing = 0
       }
     }
     return (width, trailing)
+  }
+}
+
+/// Floats handled by nothing: for breaking content that has none, or whose
+/// floats do not change the line.
+struct IgnoredFloats: LineFloatHandling {
+  mutating func floatMet(_ index: Int, usedWidth: Double) -> Double? { nil }
+}
+
+extension LineBreaker {
+  /// Every line of `items` at one width, for content whose floats do not
+  /// change the lines.
+  static func lines(
+    of items: [InlineItem],
+    widths: InlineWidths,
+    available: Double
+  ) -> [InlineLine] {
+    var breaker = LineBreaker(widths: widths, items: items)
+    var floats = IgnoredFloats()
+    var lines: [InlineLine] = []
+    while let line = breaker.nextLine(available: available, floats: &floats) {
+      lines.append(line)
+    }
+    return lines
   }
 }
 

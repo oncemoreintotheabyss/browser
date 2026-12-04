@@ -53,7 +53,12 @@ extension BlockLayout {
         // through.
         floats.placeQueued(at: frame.top)
       }
-      contents = layoutLines(of: box, in: containingBlock, origin: contentOrigin)
+      let lineFrame = LineFrame(
+        origin: contentOrigin,
+        position: Point(x: frame.left + contentOrigin.x, y: frame.top + contentOrigin.y),
+        width: containingBlock.width
+      )
+      contents = layoutLines(of: box, in: containingBlock, frame: lineFrame, floats: &floats)
     }
     if box.establishesBlockFormattingContext, let bottom = floats.lowestBottom {
       contents.floatsBottom = bottom - frame.top - contentOrigin.y
@@ -92,7 +97,8 @@ extension BlockLayout {
   private func layoutLines(
     of box: Box,
     in containingBlock: ContainingBlock,
-    origin: Point
+    frame: LineFrame,
+    floats: inout FloatContext
   ) -> BlockContents {
     guard !box.children.isEmpty else { return BlockContents() }
     var builder = InlineContentBuilder(
@@ -101,19 +107,22 @@ extension BlockLayout {
       layoutAtomic: { atomic in
         var unused = FloatContext()
         return layout(atomic, in: containingBlock, at: .origin, floats: &unused)
+      },
+      layoutFloat: { float in
+        layoutFloat(float, in: containingBlock, containingBlockLeft: frame.position.x)
       }
     )
     let content = builder.build(box.children)
     let lines = InlineLayout(measurer: measurer).layout(
       content,
       container: box.style,
-      width: containingBlock.width,
-      origin: origin
+      frame: frame,
+      floats: &floats
     )
     return BlockContents(
-      fragments: lines.lines,
+      fragments: lines.fragments,
       height: lines.height,
-      hasLineBoxes: !lines.lines.isEmpty
+      hasLineBoxes: lines.hasLines
     )
   }
 }

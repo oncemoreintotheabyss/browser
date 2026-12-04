@@ -21,6 +21,11 @@ enum InlineItem: Sendable {
 
   /// A preserved line feed: a forced line break.
   case forcedBreak
+
+  /// A float: an index into ``InlineContent/floats``. It takes no room on
+  /// the line; the line breaker hands it to the float context where it is
+  /// met, and it never ends up in a line's items.
+  case float(Int)
 }
 
 /// A run of text between two soft wrap opportunities, or from one to the
@@ -117,4 +122,5 @@ struct InlineContent: Sendable {
   var items: [InlineItem] = []
   var boxes: [InlineBoxInfo] = []
   var atomics: [AtomicInline] = []
+  var floats: [LaidOutFloat] = []
 }

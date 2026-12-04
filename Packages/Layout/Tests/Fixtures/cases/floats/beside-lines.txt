@@ -1,0 +1,14 @@
+viewport 800x600
+block node=0 (0,0) 800x45
+  block node=1 (0,0) 100x45 margin=[0 700 0 0]
+    line (30,0) 70x10 baseline=8
+      text node=2 (30,0) 30x10 baseline=8 "aa "
+      text node=4 (60,0) 40x10 baseline=8 "bbbb"
+    block node=3 (0,0) 30x25
+    line (30,10) 70x10 baseline=8
+      text node=4 (30,10) 20x10 baseline=8 "cc"
+    line (0,25) 100x10 baseline=8
+      text node=4 (0,25) 120x10 baseline=8 "dddddddddddd"
+    block node=5 (80,35) 20x10
+    line (0,35) 80x10 baseline=8
+      text node=4 (0,35) 10x10 baseline=8 "e"

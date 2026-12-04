@@ -12,17 +12,22 @@ struct InlineContentBuilder {
   /// Lays out an atomic inline.
   let layoutAtomic: (Box) -> LaidOutBlock
 
+  /// Lays out a float.
+  let layoutFloat: (Box) -> LaidOutFloat
+
   private var content = InlineContent()
   private var collapsing = WhiteSpaceCollapsing()
 
   init(
     measurer: StyledTextMeasurer,
     containingBlock: ContainingBlock,
-    layoutAtomic: @escaping (Box) -> LaidOutBlock
+    layoutAtomic: @escaping (Box) -> LaidOutBlock,
+    layoutFloat: @escaping (Box) -> LaidOutFloat
   ) {
     self.measurer = measurer
     self.containingBlock = containingBlock
     self.layoutAtomic = layoutAtomic
+    self.layoutFloat = layoutFloat
   }
 
   /// The content of a block container whose children are inline-level.
@@ -34,6 +39,13 @@ struct InlineContentBuilder {
   }
 
   private mutating func append(_ box: Box) {
+    if box.isFloat {
+      // A float is out of flow: white space on either side of it collapses
+      // as if it were not there.
+      content.items.append(.float(content.floats.count))
+      content.floats.append(layoutFloat(box))
+      return
+    }
     switch box.kind {
     case .text(let text):
       guard let node = box.node else { return }

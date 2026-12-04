@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added floats in inline content and line boxes shortened beside floats: a float goes at the top of the line it is met on if it fits there and below it if not, and a line too narrow for its content beside a float moves down. A line fragment's rectangle is now the space beside the floats, not always the whole content box. A float met in an inline formatting context is a child of the block container's fragment, after the line it was met on.
+
 - Added floats among blocks (CSS 2, section 9.5.1): out of flow, shrink-to-fit, placed by the nine rules, and taken into the height of the box that establishes their block formatting context (section 10.6.7). A float's fragment is a child of its parent's fragment, among the other children in document order.
 
 - Added relative positioning of blocks, inline-blocks, and inline boxes.

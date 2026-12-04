@@ -32,7 +32,7 @@ struct LineTrimming {
     var index = items.startIndex
     while index < items.endIndex {
       switch items[index] {
-      case .end, .start:
+      case .end, .float, .start:
         index += 1
       case .text(let segment) where segment.spacesCollapse:
         let text = TextSegmenter.removingLeadingSpaces(segment.text)
@@ -56,7 +56,7 @@ struct LineTrimming {
     var index = items.endIndex - 1
     while index >= items.startIndex {
       switch items[index] {
-      case .end, .forcedBreak, .start:
+      case .end, .float, .forcedBreak, .start:
         index -= 1
       case .text(let segment) where segment.spacesCollapse:
         let text = TextSegmenter.removingTrailingSpaces(segment.text)

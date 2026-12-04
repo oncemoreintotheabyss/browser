@@ -12,6 +12,35 @@ struct LaidOutFloat: Sendable {
   /// What the float context needs to place it.
   var placement: FloatToPlace
 
+  init(node: StyledNodeID, block: LaidOutBlock, placement: FloatToPlace) {
+    self.node = node
+    self.block = block
+    self.placement = placement
+  }
+
+  /// A stand-in for `box` that only has a width, for intrinsic widths.
+  init(measuring box: Box, width: Double) {
+    node = box.node ?? StyledNodeID(index: -1)
+    block = LaidOutBlock(
+      fragment: BoxFragment(
+        kind: .block,
+        node: box.node,
+        borderBox: Rectangle(left: 0, top: 0, width: width, height: 0)
+      ),
+      marginTop: CollapsingMargin(),
+      marginBottom: CollapsingMargin(),
+      collapsesThrough: false
+    )
+    placement = FloatToPlace(
+      node: node,
+      side: box.style.float,
+      clear: box.style.clear,
+      size: Size(width: width, height: 0),
+      containingBlockLeft: 0,
+      containingBlockRight: width
+    )
+  }
+
   /// The float's fragment once the float context has placed it, relative
   /// to the border box of the block container whose border box is at
   /// `containerOrigin` in the block formatting context. Relative

@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Template contents come from the DOM, owned by an inert template document; the side table is gone. Processing instructions use the DOM's non-throwing parser entry point.
+
 - Added `script/benchmark`, which measures parsing a large document into the DOM in a release build.
 
 - Serialized HTML fragments from the DOM, tested by round-tripping the tree-construction suite.

@@ -6,7 +6,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The node tree of the [DOM Standard](https://dom.spec.whatwg.org/): documents, doctypes, document fragments, elements, text, comments, processing instructions, CDATA sections, and attributes; the tree mutation algorithms with their validity checks; traversal and lookup; namespaces and name validation.
 
-Not here: events, ranges, mutation observers, shadow trees, custom elements, anything HTML-specific (that is the Document package), and anything about JavaScript bindings (that is the Bindings package). Parsing is the HTMLParser package's job; it emits tree-construction events and something else applies them to this tree.
+Not here: events, ranges, mutation observers, shadow trees, custom elements, anything HTML-specific except the `template` element's template contents, which change what the tree algorithms do (the rest is the Document package), and anything about JavaScript bindings (that is the Bindings package). Parsing is the HTMLParser package's job; it emits tree-construction events and something else applies them to this tree.
 
 ## Contract
 
@@ -20,7 +20,7 @@ Consumed from other packages: nothing.
 
 What each consumer is expected to use:
 
-- A tree builder: `createDocument`, the non-throwing `createElement(localName:namespace:prefix:in:)`, `setAttribute(_: Attribute, on:)`, `createTextNode`, `createComment`, `createDocumentType(name:...)`, `append`, `insert`, `setMode`. `append` and `insert` throw when the standard says the node cannot go there (a second element in a document, say); the parser's rule for that case is to drop the node.
+- A tree builder: `createDocument`, the non-throwing `createElement(localName:namespace:prefix:in:)`, `setAttribute(_: Attribute, on:)`, `createTextNode`, `createComment`, `createProcessingInstruction(uncheckedTarget:data:in:)`, `createDocumentType(name:...)`, `append`, `insert`, `setMode`, and `templateContents(of:)`, the fragment a `template`'s children go into. `append` and `insert` throw when the standard says the node cannot go there (a second element in a document, say); the parser's rule for that case is to drop the node.
 - Selector matching and style: `following(_:within:)`, `parent(of:)`, the sibling reads, `kind(of:)`, `localName(of:)`, `namespaceURI(of:)`, `id(of:)`, `hasClass(_:of:ignoringASCIICase:)`, `attribute(localName:namespace:of:)`. These allocate nothing.
 - Layout: `firstChild(of:)`, `nextSibling(of:)`, `parent(of:)`, `kind(of:)`, `data(of:)`.
 - Bindings: everything; each method names the member of the standard it implements.
@@ -42,15 +42,15 @@ The storage behind `DOMTree` (see Decisions) is private. Do not expose row numbe
 
 ## Conformance
 
-"Done" is defined by web-platform-tests, folder `dom/nodes`. Those tests are JavaScript and nothing in this repo can run them yet, so there is no ratchet to keep for this package yet. Until there is one:
+"Done" is defined by web-platform-tests, folder `dom/nodes`, plus the DOM side of `html/semantics/scripting-1/the-template-element`. Those tests are JavaScript and nothing in this repo can run them yet, so there is no ratchet to keep for this package yet. Until there is one:
 
-- `script/bootstrap` fetches `dom/` at a pinned commit to `Suites/wpt` for reading.
+- `script/bootstrap` fetches `dom/` and `html/semantics/scripting-1/the-template-element/` at a pinned commit to `Suites/wpt` for reading.
 - Cases are ported by hand into Swift tests. Each ported test carries a comment naming the wpt commit and the file it came from.
 - When the Bindings package can run wpt against this tree, the ratchet (expected failures per upstream file) belongs there or here; decide then.
 
 ## Benchmark
 
-`script/benchmark` builds and runs the `DOMBenchmark` executable in release mode. It is not part of `script/test`. Pass a node count to change the tree size: `script/benchmark 50000`.
+`script/benchmark` builds and runs the `DOMBenchmark` executable in release mode. It is not part of `script/test`. Pass a node count to change the tree size: `script/benchmark 50000`. Add `public` to measure only `DOMTree` itself (`script/benchmark 1000000 public`), which is quicker when comparing two versions of it. The machine is often shared with other builds, so compare versions by interleaving runs of both binaries, not against a number recorded on another day.
 
 It compares storage designs on a page-shaped tree: building it by appending in document order, matching by name and by class in tree order, walking from every node to the root, moving children, and tearing the tree down. Re-run it before changing the storage design, and add a candidate there before adopting it.
 
@@ -69,6 +69,27 @@ In rough order of who is waiting for it:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The parser's processing instruction entry point is labeled `uncheckedTarget:`
+
+`createProcessingInstruction(target:data:in:)` already names the throwing, script-facing method, and the existing signatures cannot change. The non-throwing one is `createProcessingInstruction(uncheckedTarget:data:in:)`. Rejected: an unlabeled first argument, which reads as the same method.
+
+### `adopt(_:into:)` takes any node as the document
+
+It adopts into the given node's node document, as the creation methods treat `in:`. Before, a non-document left nodes whose node document was not a document, which the template adopting steps would index out of range on. Recorded as a bug fix.
+
+### Template contents live in the DOM
+
+Chosen: every element created in the HTML namespace with local name `template`, by any path (`createElement` in all its forms, `clone`, `importNode`, the parser), gets its template contents at creation: a document fragment whose host is the template and whose node document is the template's node document's appropriate template contents owner document (HTML, "The `template` element"). The tree algorithms run the template's steps: adoption adopts the contents into the new document's owner document, cloning with `subtree` copies the contents' children, and the pre-insert and replace checks use "host-including inclusive ancestor", so a template cannot go into its own contents. `templateContents(of:)` and `host(of:)` read them.
+
+- Storage: two dictionaries keyed by row (template to contents, contents to host), like processing instruction targets: templates are rare, so they do not earn a column. A template's row also carries a flag, `hasTemplateContents`, which fits in the row's padding (the row is still 32 bytes), so adoption, cloning, and the hierarchy check test a bit instead of hashing. The inert document is recorded on the document's record.
+- Cost: element creation checks for a template by counting the local name's UTF-8 bytes before comparing it with `template`. Comparing the strings first, or copying the record out to compare, added 5 to 25 nanoseconds to every element built; with the count first, building measured 71 to 77 nanoseconds per node against 70 to 77 before (interleaved runs on a loaded machine, `script/benchmark 1000000 public`).
+- The inert template document is made the first time a document needs one, for every document. The standard makes one per document "not created by this algorithm", whether or not it has a browsing context; the test that template contents' owner differs from the template's document holds for documents without one too. It has the same language as its document, and the default content type for that language (`text/html` for HTML).
+- A copy of a document does not share its inert template document; it gets its own when it needs one.
+- Cloning and adoption reach nested template contents through a work list, not recursion, for the same reason the tree walks do not recurse.
+- "Host-including inclusive ancestor" only walks up through hosts when the node being inserted has children or template contents; a fresh leaf, which is what a parser inserts, costs what it did.
+
+Rejected: leaving template contents to the Document package or to `DocumentParser`'s side table. Their existence changes adoption, cloning, and the hierarchy checks, which are this package's algorithms, and a side table outside would not be told when `clone` or `adopt` runs.
 
 ### Creation methods accept any node as the document
 
@@ -100,7 +121,7 @@ The standard's `replaceChildren(...nodes)` first converts its arguments (nodes a
 
 ### Mutation algorithms do the tree surgery and nothing else, for now
 
-The standard's insert, remove, and adopt algorithms also update live ranges and node iterators, queue mutation records, assign slots, enqueue custom element reactions, and run hooks other standards define (insertion steps, removing steps, adopting steps, children changed steps, post-connection steps). None of those exist yet, so the algorithms here are the validity checks plus the changes to the tree. "Host-including inclusive ancestor" is plain inclusive ancestor, because there are no shadow roots or template contents yet.
+The standard's insert, remove, and adopt algorithms also update live ranges and node iterators, queue mutation records, assign slots, enqueue custom element reactions, and run hooks other standards define (insertion steps, removing steps, adopting steps, children changed steps, post-connection steps). None of those exist yet, so the algorithms here are the validity checks plus the changes to the tree. The exception is the HTML `template` element's adopting and cloning steps (see "Template contents live in the DOM"). "Host-including inclusive ancestor" follows template contents' hosts; there are no shadow roots yet.
 
 Expected next: when the Document package needs to react to tree changes (a `<script>` being connected, a `<style>` changing), `DOMTree` should record what changed (a small log of inserted and removed nodes that the owner drains), not call back into other packages. A callback would make `DOMTree` hold a closure, which would cost it `Sendable` and value semantics.
 

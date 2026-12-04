@@ -4,6 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- `script/benchmark <count> public` measures `DOMTree` alone.
+- Added `createProcessingInstruction(uncheckedTarget:data:in:)`, the parser's entry point, which checks nothing.
+- Fixed `adopt(_:into:)` given a node that is not a document: it adopts into that node's node document, as the creation methods do.
+- Every HTML `template` has template contents, a document fragment owned by an inert document, adopted with the template and copied by `clone`. Added `templateContents(of:)` and `host(of:)`. Inserting a template into its own contents throws.
 - Creation methods accept any node as `in:`, meaning that node's document.
 - Made the reads traversal is built from inlinable across packages; walking and matching through the public API is 2 to 3 times faster.
 - Added `hasClass(_:of:ignoringASCIICase:)`, which tests one class without building the class list.

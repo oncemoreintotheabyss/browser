@@ -15,12 +15,12 @@ enum AnonymousBoxes {
   /// generates no boxes. This is what keeps the line breaks between two
   /// paragraphs in the source from becoming empty boxes between them.
   static func wrappingInlineRuns(in container: Box) -> Box {
-    guard container.children.contains(where: \.isBlockLevel) else { return container }
+    guard container.children.contains(where: \.isInFlowBlockLevel) else { return container }
     var result = container
     result.children = []
     var run: [Box] = []
     for child in container.children {
-      if child.isBlockLevel {
+      if child.isInFlowBlockLevel {
         result.children.append(contentsOf: anonymousBlock(holding: run, in: container))
         result.children.append(child)
         run = []
@@ -34,8 +34,15 @@ enum AnonymousBoxes {
 
   /// The anonymous block box for one run of inline-level boxes, or nothing
   /// when the run is empty or would collapse away.
+  ///
+  /// Floats are not inline-level, but they stay in the run they are in, so
+  /// that a float among text is placed with the line it is on. A run of
+  /// nothing but floats and white space gets no box: the floats become
+  /// children of the container among its blocks.
   private static func anonymousBlock(holding run: [Box], in container: Box) -> [Box] {
-    guard !run.allSatisfy(\.isCollapsibleWhiteSpace) else { return [] }
+    guard !run.allSatisfy(\.isCollapsibleWhiteSpaceOrOutOfFlow) else {
+      return run.filter(\.isOutOfFlow)
+    }
     // "The properties of anonymous boxes are inherited from the enclosing
     // non-anonymous box [...]. Non-inherited properties have their initial
     // value."
@@ -59,15 +66,18 @@ enum AnonymousBoxes {
   /// inline box it is split in turn; if it is a block container, the inline
   /// pieces are wrapped in anonymous block boxes.
   static func splittingAroundBlocks(_ inline: Box) -> [Box] {
-    guard inline.children.contains(where: \.isBlockLevel) else { return [inline] }
+    guard inline.children.contains(where: \.isInFlowBlockLevel) else { return [inline] }
     var pieces: [Box] = []
     var run: [Box] = []
     for child in inline.children {
-      if child.isBlockLevel {
-        // Blocks with only collapsible white space between them are one
-        // break, not two: nothing is put between them.
-        if pieces.isEmpty || !run.allSatisfy(\.isCollapsibleWhiteSpace) {
+      if child.isInFlowBlockLevel {
+        // Blocks with only collapsible white space and out-of-flow boxes
+        // between them are one break, not two: nothing is put between them
+        // but the out-of-flow boxes.
+        if pieces.isEmpty || !run.allSatisfy(\.isCollapsibleWhiteSpaceOrOutOfFlow) {
           pieces.append(piece(of: inline, holding: run, isFirst: pieces.isEmpty, isLast: false))
+        } else {
+          pieces.append(contentsOf: run.filter(\.isOutOfFlow))
         }
         pieces.append(child)
         run = []

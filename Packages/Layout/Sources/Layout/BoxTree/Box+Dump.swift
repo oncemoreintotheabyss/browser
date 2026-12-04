@@ -18,6 +18,7 @@ extension Box {
     if case .text(let text) = kind {
       line += " \(text.debugDescription)"
     }
+    if isFloat { line += " float=\(style.float.rawValue)" }
     if !hasStartEdge { line += " no-start-edge" }
     if !hasEndEdge { line += " no-end-edge" }
     lines.append(line)

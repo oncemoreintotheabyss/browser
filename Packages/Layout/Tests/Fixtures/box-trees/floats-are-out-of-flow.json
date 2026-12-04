@@ -1,0 +1,35 @@
+{
+  "description": "Floats are out of flow and blockified (CSS 2, sections 9.5 and 9.7): a float among text stays in the text's anonymous block; a float between two blocks with only white space around it becomes a child of their container and makes no anonymous block; a float inside an inline box split around a block stays in the piece it was in, and one between two blocks there makes no piece; an inline float is a block; floats alone in a block do not make it hold block-level boxes.",
+  "source": "CSS 2, section 9.5",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        { "node": 2, "text": "a" },
+        { "node": 3, "style": { "display": "block", "float": "left" } },
+        { "node": 4, "style": { "display": "block" } },
+        { "node": 5, "text": " " },
+        { "node": 6, "style": { "display": "inline", "float": "right" }, "children": [{ "node": 7, "text": "b" }] },
+        { "node": 8, "text": " " },
+        { "node": 9, "style": { "display": "block" } },
+        {
+          "node": 10,
+          "style": {},
+          "children": [
+            { "node": 11, "style": { "display": "block", "float": "left" } },
+            { "node": 12, "style": { "display": "block" } },
+            { "node": 13, "style": { "display": "block", "float": "left" } },
+            { "node": 14, "style": { "display": "block" } }
+          ]
+        },
+        {
+          "node": 15,
+          "style": { "display": "block" },
+          "children": [{ "node": 16, "style": { "display": "block", "float": "left" } }]
+        }
+      ]
+    }
+  }
+}

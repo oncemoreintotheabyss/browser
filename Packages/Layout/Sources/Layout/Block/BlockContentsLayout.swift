@@ -20,28 +20,70 @@ extension BlockLayout {
       x: edges.border.left + edges.padding.left,
       y: edges.border.top + edges.padding.top
     )
-    guard box.children.contains(where: \.isBlockLevel) else {
-      return layoutLines(of: box, in: containingBlock, origin: contentOrigin)
+    var contents: BlockContents
+    if box.children.contains(where: \.isInFlowBlockLevel) {
+      var flow = BlockFlow(
+        topAdjoinsFirstChild: adjacency.topAdjoinsFirstChild,
+        contentOrigin: contentOrigin,
+        frame: frame
+      )
+      if !adjacency.topAdjoinsFirstChild {
+        // A top border or padding, or a new formatting context, settles
+        // where the margins above end.
+        floats.placeQueued(at: frame.top)
+      }
+      for child in box.children {
+        layoutChild(child, in: containingBlock, flow: &flow, floats: &floats)
+      }
+      if !floats.queue.isEmpty {
+        floats.placeQueued(at: flow.endPosition)
+      }
+      flow.finish(floatContext: floats)
+      contents = BlockContents(
+        fragments: flow.fragments,
+        height: flow.cursor,
+        escapedTop: flow.escapedTop,
+        trailing: flow.trailing,
+        hasInFlowChildren: true,
+        hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
+      )
+    } else {
+      if !box.children.isEmpty {
+        // Inline content goes in line boxes, which margins do not collapse
+        // through.
+        floats.placeQueued(at: frame.top)
+      }
+      contents = layoutLines(of: box, in: containingBlock, origin: contentOrigin)
     }
-    var flow = BlockFlow(
-      topAdjoinsFirstChild: adjacency.topAdjoinsFirstChild,
-      contentOrigin: contentOrigin,
-      frame: frame
-    )
-    let containingBlockLeft = frame.left + contentOrigin.x
-    for child in box.children {
-      let position = flow.nextPosition(containingBlockLeft: containingBlockLeft)
-      flow.place(layout(child, in: containingBlock, at: position, floats: &floats))
+    if box.establishesBlockFormattingContext, let bottom = floats.lowestBottom {
+      contents.floatsBottom = bottom - frame.top - contentOrigin.y
     }
-    flow.finish(floatContext: floats)
-    return BlockContents(
-      fragments: flow.fragments,
-      height: flow.cursor,
-      escapedTop: flow.escapedTop,
-      trailing: flow.trailing,
-      hasInFlowChildren: true,
-      hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
-    )
+    return contents
+  }
+
+  /// Lays out one child of a block container whose children are block-level
+  /// boxes, and places it in `flow`.
+  private func layoutChild(
+    _ child: Box,
+    in containingBlock: ContainingBlock,
+    flow: inout BlockFlow,
+    floats: inout FloatContext
+  ) {
+    let containingBlockLeft = flow.frame.left + flow.contentOrigin.x
+    if child.isFloat {
+      let float = layoutFloat(child, in: containingBlock, containingBlockLeft: containingBlockLeft)
+      floats.queue.append(float.placement)
+      flow.add(float)
+      return
+    }
+    let position = flow.nextPosition(containingBlockLeft: containingBlockLeft)
+    let laidOut = layout(child, in: containingBlock, at: position, floats: &floats)
+    flow.place(laidOut)
+    if !laidOut.collapsesThrough, !floats.queue.isEmpty {
+      // A box with nothing inside that settles its position (an empty box
+      // with a height) still ends the margins above.
+      floats.placeQueued(at: position.top(marginTop: laidOut.marginTop))
+    }
   }
 
   /// Lays out a block container's inline-level children in line boxes: the

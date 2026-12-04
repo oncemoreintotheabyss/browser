@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added floats among blocks (CSS 2, section 9.5.1): out of flow, shrink-to-fit, placed by the nine rules, and taken into the height of the box that establishes their block formatting context (section 10.6.7). A float's fragment is a child of its parent's fragment, among the other children in document order.
+
 - Added relative positioning of blocks, inline-blocks, and inline boxes.
 - Added fragment tree fixtures with text for Paint: `generated-content`, `headings-and-paragraphs`, and `mixed-inline`.
 - Added inline-blocks, sized by shrink-to-fit from min-content and max-content widths, and aligned by their last line's baseline.

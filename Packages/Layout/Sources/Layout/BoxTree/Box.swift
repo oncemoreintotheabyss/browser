@@ -44,7 +44,25 @@ struct Box: Hashable, Sendable {
   /// and padding.
   var hasEndEdge = true
 
-  var isBlockLevel: Bool { kind == .block }
+  /// Whether the box is block-level and in normal flow: what makes a block
+  /// container's children block-level boxes rather than inline content.
+  var isInFlowBlockLevel: Bool { kind == .block && !isOutOfFlow }
+
+  /// Whether the box floats.
+  ///
+  /// [CSS 2, section 9.7](https://drafts.csswg.org/css2/#dis-pos-flo): the
+  /// root element and absolutely positioned boxes do not float, and a
+  /// float's `display` is blockified, which Style has done (and
+  /// ``BoxTreeBuilder`` does again for trees that did not come from Style).
+  /// A text box carries its parent's style, so it is never a float itself.
+  var isFloat: Bool {
+    if isRoot || style.float == .none { return false }
+    if case .text = kind { return false }
+    return true
+  }
+
+  /// Whether the box is taken out of normal flow: it floats.
+  var isOutOfFlow: Bool { isFloat }
 
   var isAnonymous: Bool { node == nil }
 
@@ -57,6 +75,10 @@ struct Box: Hashable, Sendable {
     return WhiteSpace.collapsesAway(text, under: style.whiteSpaceCollapse)
   }
 
+  /// Whether the box is collapsible white space or out of flow: what may sit
+  /// between two blocks without making a box of its own there.
+  var isCollapsibleWhiteSpaceOrOutOfFlow: Bool { isCollapsibleWhiteSpace || isOutOfFlow }
+
   /// Whether the box starts a new block formatting context for its contents.
   ///
   /// [CSS 2, section 9.4.1](https://drafts.csswg.org/css2/#block-formatting)
@@ -64,7 +86,13 @@ struct Box: Hashable, Sendable {
   /// The root element's box is counted too, since its margins never collapse
   /// ([CSS 2, section 8.3.1](https://drafts.csswg.org/css2/#collapsing-margins)).
   var establishesBlockFormattingContext: Bool {
-    if isRoot || kind == .atomicInline { return true }
+    // Section 9.4.1: "Floats, absolutely positioned elements, block
+    // containers (such as inline-blocks, table-cells, and table-captions)
+    // that are not block boxes, and block boxes with 'overflow' other than
+    // 'visible' (except when that value has been propagated to the
+    // viewport) establish new block formatting contexts for their
+    // contents."
+    if isRoot || kind == .atomicInline || isOutOfFlow { return true }
     if style.overflowX != .visible || style.overflowY != .visible { return true }
     if case .box(_, let inside, _) = style.display, inside != .flow { return true }
     return false

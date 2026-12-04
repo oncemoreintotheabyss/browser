@@ -28,7 +28,7 @@ struct IntrinsicWidths {
 
   /// The widths of a block container's content box.
   func contentSizes(of box: Box) -> IntrinsicSizes {
-    if box.children.contains(where: \.isBlockLevel) {
+    if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest
       // min-content contribution of its in-flow or floated children"; and
       // the same for max-content.

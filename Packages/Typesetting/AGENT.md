@@ -4,16 +4,72 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-TODO: one paragraph on what this package does and what it does not do.
+Text, between style and paint: which installed font a CSS font request means, what that font measures, which glyphs a string becomes and where they go, where a paragraph may break, and how it falls into lines for a given width. This is the one package that talks to CoreText for shaping and metrics. The plan calls the component "Text" (E9); see Decisions for the name.
+
+Not here: drawing glyphs (Raster), deciding what text a box contains or where a line box goes (Layout), CSS parsing or the cascade (Style), loading web fonts from data (the seam is described below), hyphenation, justification, vertical writing, ruby, text decoration painting, selection, and editing.
 
 ## Contract
 
-TODO: the types this package exposes to other packages, and the ones it consumes.
+Exposed to other packages, all `Sendable` plain data unless noted:
+
+- Fonts: `FontRequest` (the computed `font-family`, `font-weight`, `font-style`, `font-stretch`, `font-size`), `FontFamily`, `GenericFontFamily`, `FontStyle`, `ResolvedFont`, `FontMetrics`.
+- `FontResolver`: `resolve(_:) -> ResolvedFont?` and `metrics(of:) -> FontMetrics?`. Stateless and `Sendable`.
+
+Consumed from other packages: `DisplayList` (`../DisplayList`), for `Font`, `FontSource`, `FontVariation`, and `FontIdentifier`. A font is named here exactly as a display list names it.
+
+Rules every consumer can rely on:
+
+- Lengths are CSS pixels. `y` grows downward wherever a position has one.
+- No CoreText, CoreGraphics, or CoreFoundation type appears in the public API.
+- A `ResolvedFont` only names faces that `CTFontCreateWithName` finds again under the same PostScript name, which is the test Raster applies before drawing a glyph run.
+- Nothing is synthesized: a request for bold or italic that no installed face satisfies resolves to the nearest real face, and `ResolvedFont` says what that face is.
+
+### Web fonts
+
+Not loaded yet. Two seams are in place. `FontCatalog` (internal) is what `FontResolver` asks for the faces of a family; a catalog that knows `@font-face` rules goes in front of `SystemFontCatalog`. `CoreTextFontFactory` (internal) is where a `FontSource.loaded` identifier will be looked up in a table of font data, as Raster's `FontResolver` already does.
 
 ## Conformance
 
-TODO: which upstream test suite defines "done" here, and how to run it.
+There is no upstream suite for font matching against an operating system's fonts. The tests are instead:
+
+- `FontFaceMatcherTests`: the style matching step of the CSS font matching algorithm on made-up families, with exact expectations.
+- `FontResolverTests`: resolution against fonts that ship with every macOS and iOS (Helvetica, Times, Times New Roman, Courier, Apple Color Emoji), and that every generic family resolves to a face a rasterizer can find by name.
+- `FontMetricsTests`: how metrics relate to each other and to the font size. Exact values differ between OS versions and are not asserted.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Font catalog queries are serialized and remembered
+
+`SystemFontCatalog` holds one process-wide lock around `CTFontDescriptorCreateMatchingFontDescriptors` and keeps each family's faces for the life of the process. Found the hard way: that call waits on a reply from the system's font daemon, and with several in flight at once from one process (Swift Testing runs tests in parallel) the replies stop coming and every caller hangs forever. Seen on macOS 27.2. Known limit: a font installed while the process runs is not seen. Add invalidation on `kCTFontManagerRegisteredFontsChangedNotification` when the browser can install fonts.
+
+### `line-height: normal` is ascent plus descent plus line gap, unrounded
+
+CSS asks only for a reasonable value based on the font. `FontMetrics.normalLineHeight` adds the three numbers CoreText reports. Not done: WebKit rounds each of the three to whole pixels, and adds 15% to the ascent of Times, Helvetica, and Courier to match what those fonts measured in classic Mac OS. Layout will want both when it is compared with WebKit pixel for pixel; rounding is layout's call, and the 15% rule belongs here when that comparison starts.
+
+### Font matching is implemented here; CoreText lists the faces
+
+The CSS algorithm's style matching (stretch, then style, then weight, with its direction rules) is `FontFaceMatcher`, written out and tested with exact numbers. CoreText supplies only the list of a family's faces and their traits. Rejected: asking `CTFontDescriptorCreateMatchingFontDescriptor` for a family plus weight and slant traits. Its tie-breaking is not CSS's (a request for 500 with only 400 and 700 installed must pick 400; CoreText's nearest-trait match is not documented to) and it cannot be tested without knowing a machine's fonts.
+
+Where CoreText is relied on instead of the algorithm:
+
+- Family lookup. A family name is matched by CoreText, without regard to case. CSS's rule that localized family names also match is whatever CoreText does.
+- Traits. A face's weight is CoreText's normalized weight trait mapped to the CSS scale (`CoreTextTraitScale`), not the font's `OS/2` weight class: some system fonts have no `OS/2` table (Courier) or report 400 for every named instance (San Francisco, New York).
+- Italic and oblique are one thing. CoreText has a single italic trait, so `italic` and `oblique` both prefer any slanted face.
+- Per-character fallback (steps 5 to 7 of the algorithm: the next family that has the character, then system fallback) happens while shaping, by CoreText's cascade, with the request's later families at the front of the cascade list.
+- Not implemented: `font-variation-settings` and matching against a variable font's axis ranges (a variable face is matched through its named instances), `font-synthesis`, `unicode-range`, `font-size-adjust`, and `font-language-override`.
+
+### Generic families are a list of public families, Safari's defaults first
+
+`GenericFontFamily.candidateFamilyNames` gives each generic family an ordered list; the first that is installed is used. `serif` is Times, `sans-serif` Helvetica, `monospace` Courier, `cursive` Apple Chancery (Snell Roundhand on iOS), `fantasy` Papyrus, as in Safari, so that a page drawn here and by the WebKit oracle starts from the same faces. `math` is STIX Two Math and `emoji` is Apple Color Emoji. A request that names nothing installed gets `serif`.
+
+`system-ui`, `ui-sans-serif`, `ui-serif`, `ui-monospace`, and `ui-rounded` should be San Francisco and New York. Those faces have private PostScript names beginning with a dot (`.SFNS-Regular`), which `CTFontCreateWithName` refuses with a warning and answers with Times; they are only reachable through `CTFontCreateUIFontForLanguage` and friends, and `DisplayList.FontSource` has no case for that. Until it does, these five stand in with Helvetica Neue, Times New Roman, Menlo, and Arial Rounded MT Bold. What `DisplayList` needs is in the package's task report on issue 145: a `FontSource` case that names a system UI font by design (default, serif, monospaced, rounded) and weight.
+
+### Depends on `DisplayList` and names fonts with its `Font`
+
+`ResolvedFont` and everything shaped from it carry `DisplayList.Font`. Rejected: this package's own font reference with a documented one-to-one mapping. The mapping would have to change every time `DisplayList.Font` does, and until someone noticed, text would be measured with one font and drawn with another. `DisplayList` is plain data with no dependencies of its own, so the cost is one more package in Layout's graph. A file that imports this package and SwiftUI does not see two `Font`s unless it also imports `DisplayList`.
+
+### The package is named `Typesetting`
+
+A module named `Text` would hide SwiftUI's `Text` view in every file that imported both, and SwiftUI is the app's UI framework. `Typesetting` says what the package does (fonts, shaping, line breaking) and no type of that name exists in Foundation, SwiftUI, CoreText, or CoreGraphics (checked against the macOS 27.2 SDK's Swift interfaces; SwiftUI has `TypesettingLanguage`, which is a different name). Rejected: `TextShaping` (shaping is a third of it), `TextLayout` (reads as a layout mode, and Layout is another package), `Typography` (the craft, not the mechanism). Type names avoid the SDK's too: no `TextStyle` or `WritingDirection`, both of which SwiftUI or Foundation declare.

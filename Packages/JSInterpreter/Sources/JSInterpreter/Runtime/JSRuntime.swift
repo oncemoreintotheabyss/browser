@@ -45,6 +45,9 @@ public struct JSRuntime: ~Copyable {
   var keptObjects: [PersistentRoot] = []
   /// Every FinalizationRegistry, weakly, for `runFinalizationCleanup`.
   var finalizationRegistries: [WeakReference] = []
+  /// Compiled regular expressions, one per distinct source and flags; a
+  /// RegExp object's internal slots hold its matcher's position here.
+  var regExpMatchers = RegExpMatcherTable()
 
   public init(policy: CollectionPolicy = .standard) {
     var heap = JSHeap(policy: policy)

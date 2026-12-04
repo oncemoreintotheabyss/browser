@@ -7,5 +7,3 @@ resizable-buffer.js sloppy
 resizable-buffer.js strict
 this-not-callable-realm.js sloppy
 this-not-callable-realm.js strict
-this-not-callable.js sloppy
-this-not-callable.js strict

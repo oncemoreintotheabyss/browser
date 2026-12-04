@@ -1,4 +1,2 @@
-S15.5.4.18_A1_T14.js sloppy
-S15.5.4.18_A1_T14.js strict
 S15.5.4.18_A1_T3.js sloppy
 S15.5.4.18_A1_T3.js strict

@@ -1,4 +1,2 @@
 builtin-getter-name.js sloppy
 builtin-getter-name.js strict
-subclassing.js sloppy
-subclassing.js strict

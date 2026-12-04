@@ -1,7 +1,5 @@
 Final_Sigma_U180E.js sloppy
 Final_Sigma_U180E.js strict
-S15.5.4.16_A1_T14.js sloppy
-S15.5.4.16_A1_T14.js strict
 S15.5.4.16_A1_T3.js sloppy
 S15.5.4.16_A1_T3.js strict
 special_casing_conditional.js sloppy

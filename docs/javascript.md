@@ -8,7 +8,8 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 - **Regular expressions.** A pattern parser for every mode (including `v` with set operations) and a backtracking matcher with its own stack, so long inputs cannot overflow the native stack. A step limit guards against catastrophic backtracking.
 - **Numbers.** Every numeric conversion the language needs, built on Swift's own shortest round-trip digits and correctly rounded parsing.
 - **The heap.** NaN-boxed 64-bit values, objects as rows in an index-addressed arena with no unsafe code, shapes with a transition tree, and a mark-sweep garbage collector that only runs at points the interpreter chooses.
-- **The interpreter.** A register bytecode and its compiler, and an interpreter that runs every operator and statement, closures, destructuring, spread, `try`/`catch`/`finally`, classes with fields and `super`, and generators.
+- **The interpreter.** A register bytecode and its compiler, and an interpreter that runs every operator and statement, closures, destructuring, spread, `try`/`catch`/`finally`, classes with fields and `super`, generators, and regular expression literals.
+- **The standard library.** Object, Function (including the Function constructor), Boolean, Number, Symbol, String, the Error types with AggregateError, Array, Math, JSON, Reflect, Map, Set (with the set methods), WeakMap, WeakSet, WeakRef, FinalizationRegistry, and RegExp. Built-in objects keep real internal slots in the heap; the weak collections use the collector's ephemerons.
 - **A REPL.** `JSShell` is a REPL and script runner.
 
 ## Conformance (test262)
@@ -17,14 +18,15 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 | ------------------------------------------------------- | ------: | -----: |
 | `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
 | `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
-| `test/language`: run through the interpreter            |  25,130 | 44,709 |
+| `test/language`: run through the interpreter            |  25,876 | 44,709 |
+| `test/built-ins`: run through the interpreter           |  22,314 | 46,235 |
 | Generated RegExp property and set tests                 |     583 |    583 |
 
-The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). Most interpreter failures are missing built-ins.
+The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins total leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Most remaining failures are built-ins that do not exist yet (Temporal, typed arrays, Promise, Proxy, Date, BigInt), then async functions and direct `eval`.
 
 ## What does not work yet
 
-- **Most of the standard library.** String, Number, and Boolean have empty prototypes; Promise, JSON, Reflect, Proxy, Map, Set, RegExp objects, and most of Object, Array, and Function are missing. In issue 272, paused with work in progress.
+- **The rest of the standard library.** Promise and async functions, Proxy, Date, BigInt, typed arrays and ArrayBuffer, Iterator helpers, Temporal, Intl, generator functions made from strings, `Math.sumPrecise`, `JSON.rawJSON`, and Annex B's RegExp legacy. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
 - **Language features:** async functions and `await`, private names, `yield*`, modules, `with`, tagged templates, and direct `eval`.
 - **Pages.** The engine is not connected to the DOM. `WebIDL` parses the web platform's interface definitions (1,173 interfaces) for a binding generator that does not exist yet, and `EventLoop` models the HTML event loop with a seam for the interpreter that is not wired yet.
 - **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT. The interpreter has to be fast on its own, since iOS does not allow third-party JITs today, but nothing in the design rules one out.
@@ -35,6 +37,7 @@ The parse failures are all proposals not in ECMA-262 (decorators, `import defer`
 - **Register bytecode,** chosen by measuring a prototype: the same loop took about 14 ns per iteration against about 26 for a stack machine.
 - **Collection only at safepoints.** Allocation never collects, so built-in functions do not have to protect their temporaries, the usual source of collector bugs.
 - **The heap is a noncopyable value passed `inout`.** Swift proves single ownership at compile time at no run-time cost.
+- **Built-ins follow the specification's generic steps.** Every Array method works on any array-like through the internal methods, with no fast paths yet; each loop counts toward the step limit, so a built-in over a huge array-like stops like a script's own loop.
 - **One spec deviation in the event loop.** After each microtask the loop restores the outer task rather than clearing it, so a repeating timer whose callback queues a microtask cannot escape the 4 ms clamp.
 
 ## Read more

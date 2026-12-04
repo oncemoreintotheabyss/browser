@@ -90,14 +90,6 @@ extension JSRuntime {
     return try callFunction(method, this: regExp, arguments: [string])
   }
 
-  /// RegExpCreate ( P, F ): the seam for RegExp objects, which do not exist
-  /// yet.
-  ///
-  /// ECMA-262 section 22.2.3.1: <https://tc39.es/ecma262/#sec-regexpcreate>
-  mutating func regExpCreate(_ pattern: JSValue, flags: JSValue) throws(JSThrow) -> JSValue {
-    throw makeError(.typeError, "RegExp objects are not supported yet")
-  }
-
   /// The check replaceAll and matchAll make on a regular expression: its
   /// `flags` must include `g`.
   mutating func requireGlobalFlag(_ value: JSValue, _ method: String) throws(JSThrow) {

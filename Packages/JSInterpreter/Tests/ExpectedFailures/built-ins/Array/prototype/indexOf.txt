@@ -1,7 +1,5 @@
 15.4.4.14-1-11.js sloppy
 15.4.4.14-1-11.js strict
-15.4.4.14-1-12.js sloppy
-15.4.4.14-1-12.js strict
 calls-only-has-on-prototype-after-length-zeroed.js sloppy
 calls-only-has-on-prototype-after-length-zeroed.js strict
 coerced-searchelement-fromindex-grow.js sloppy

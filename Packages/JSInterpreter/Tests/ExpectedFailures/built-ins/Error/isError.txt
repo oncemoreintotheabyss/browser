@@ -1,6 +1,2 @@
 bigints.js sloppy
 bigints.js strict
-non-error-objects-other-realm.js sloppy
-non-error-objects-other-realm.js strict
-non-error-objects.js sloppy
-non-error-objects.js strict

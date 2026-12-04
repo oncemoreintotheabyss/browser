@@ -45,6 +45,9 @@ enum Intrinsic: Hashable {
   case finalizationRegistryPrototype
   case mapIteratorPrototype
   case mapPrototype
+  case regExpConstructor
+  case regExpPrototype
+  case regExpStringIteratorPrototype
   case setIteratorPrototype
   case setPrototype
   case weakMapPrototype
@@ -108,6 +111,7 @@ extension JSRuntime {
     installSymbolBuiltins(&context)
     installReflectBuiltins(&context)
     installJSONBuiltins(&context)
+    installRegExpBuiltins(&context)
     installMapBuiltins(&context)
     installSetBuiltins(&context)
     installWeakCollections(&context)

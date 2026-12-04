@@ -37,12 +37,6 @@ extension JSRuntime {
     return isRegExpObject(value)
   }
 
-  /// Whether `value` has [[RegExpMatcher]]. No object does until RegExp
-  /// objects exist.
-  func isRegExpObject(_ value: JSValue) -> Bool {
-    false
-  }
-
   /// The search string of `includes`, `startsWith`, and `endsWith`, which
   /// may not be a regular expression.
   private mutating func searchString(_ call: HostCall, _ method: String) throws(JSThrow)

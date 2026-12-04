@@ -9,8 +9,8 @@ public struct TextLine: Sendable, Hashable {
   /// space and the line feed are not in them.
   public var runs: [LineRun]
 
-  /// The width of the line's content: the sum of its runs' advances.
-  /// Hanging white space is not counted.
+  /// The width of the line's content: the sum of its runs' advances and
+  /// its atomic inlines' widths. Hanging white space is not counted.
   public var width: Double
 
   /// The width of the white space that hangs at the end of the line. Zero
@@ -31,6 +31,11 @@ public struct TextLine: Sendable, Hashable {
   /// because it was full or the paragraph ended.
   public var endsWithForcedBreak: Bool
 
+  /// The atomic inlines on the line, left to right. Their widths are in
+  /// ``width``; their ascents and descents are not in ``ascent`` and
+  /// ``descent``, which are only the fonts'.
+  public var atomicInlines: [LineAtomicInline]
+
   /// Creates a line.
   public init(
     range: Range<Int>,
@@ -40,7 +45,8 @@ public struct TextLine: Sendable, Hashable {
     ascent: Double,
     descent: Double,
     lineGap: Double,
-    endsWithForcedBreak: Bool
+    endsWithForcedBreak: Bool,
+    atomicInlines: [LineAtomicInline] = []
   ) {
     self.range = range
     self.runs = runs
@@ -50,5 +56,6 @@ public struct TextLine: Sendable, Hashable {
     self.descent = descent
     self.lineGap = lineGap
     self.endsWithForcedBreak = endsWithForcedBreak
+    self.atomicInlines = atomicInlines
   }
 }

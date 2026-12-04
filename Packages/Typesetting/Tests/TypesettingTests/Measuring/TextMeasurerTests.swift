@@ -61,6 +61,26 @@ import Typesetting
     #expect(lines.allSatisfy { $0.width <= 80 })
   }
 
+  @Test func anAtomicInlineAddsExactlyItsWidthAndIsNotShaped() throws {
+    let words = TextMeasurer().lines(
+      of: Paragraph(spans: [
+        TextSpan(text: "ab ", font: Self.font), TextSpan(text: "cd", font: Self.font),
+      ]),
+      availableWidth: .infinity)
+    let spans = [
+      TextSpan(text: "ab ", font: Self.font),
+      TextSpan(atomicInline: AtomicInline(width: 30, ascent: 20, descent: 0), font: Self.font),
+      TextSpan(text: "cd", font: Self.font),
+    ]
+    let line = try #require(
+      TextMeasurer().lines(of: Paragraph(spans: spans), availableWidth: .infinity).only)
+    let wordsWidth = try #require(words.only).width
+
+    #expect(abs(line.width - wordsWidth - 30) < 0.001)
+    #expect(line.runs.map(\.spanIndex) == [0, 2])
+    #expect(line.atomicInlines.map(\.spanIndex) == [1])
+  }
+
   @Test func mixedDirectionTextIsInFontsARasterizerCanFind() throws {
     let line = try #require(
       Self.lines("Hello \u{05E9}\u{05DC}\u{05D5}\u{05DD} world", width: .infinity).only)

@@ -22,8 +22,9 @@ public struct Paragraph: Sendable, Hashable {
     self.init(spans: [TextSpan(text: text, font: font)], style: style)
   }
 
-  /// The spans' texts joined in order.
+  /// The spans' texts joined in order, with U+FFFC OBJECT REPLACEMENT
+  /// CHARACTER for each atomic inline.
   public var text: String {
-    spans.map(\.text).joined()
+    spans.map(\.paragraphText).joined()
   }
 }

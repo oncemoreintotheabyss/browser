@@ -1,15 +1,43 @@
 /// A piece of a paragraph's text in one font: the text of one inline box,
-/// or of the part of one between two others.
+/// or of the part of one between two others. Or, instead of text, one
+/// atomic inline.
 public struct TextSpan: Sendable, Hashable {
-  /// The text.
+  /// The text. For a span that holds an atomic inline, U+FFFC OBJECT
+  /// REPLACEMENT CHARACTER, whatever it is set to: the object stands in the
+  /// paragraph's text as that one character.
   public var text: String
 
-  /// The font the text asks for.
+  /// The font the text asks for. A span that holds an atomic inline has no
+  /// text to draw, and its font counts toward nothing.
   public var font: FontRequest
 
-  /// Creates a span.
+  /// The atomic inline the span holds instead of text, if any.
+  public var atomicInline: AtomicInline?
+
+  /// Creates a span of text.
   public init(text: String, font: FontRequest) {
     self.text = text
     self.font = font
+  }
+
+  /// Creates a span that holds an atomic inline: an image, an inline
+  /// block, an inline table.
+  ///
+  /// - Parameters:
+  ///   - atomicInline: The object.
+  ///   - font: The font of the box the object is in. It decides nothing
+  ///     today; it is here so that every span has one.
+  public init(atomicInline: AtomicInline, font: FontRequest) {
+    self.text = Self.objectReplacementCharacter
+    self.font = font
+    self.atomicInline = atomicInline
+  }
+
+  /// The character an atomic inline stands as in the paragraph's text.
+  static let objectReplacementCharacter = "\u{FFFC}"
+
+  /// The text the span contributes to its paragraph.
+  var paragraphText: String {
+    atomicInline == nil ? text : Self.objectReplacementCharacter
   }
 }

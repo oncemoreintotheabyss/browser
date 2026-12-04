@@ -20,7 +20,7 @@ final class ShapingSession {
 
   /// The glyph runs of an item, in drawing order, with ranges and clusters
   /// as UTF-16 offsets into the paragraph's text. Empty when the item's
-  /// font cannot be found.
+  /// font cannot be found, and for an atomic inline.
   func runs(of item: TextItem) -> [ShapedRun] {
     if let known = shaped[item] {
       return known
@@ -31,7 +31,9 @@ final class ShapingSession {
   }
 
   private func shape(_ item: TextItem) -> [ShapedRun] {
-    guard let font = fonts[item.spanIndex] else { return [] }
+    guard let font = fonts[item.spanIndex], text.atomicInlines[item.spanIndex] == nil else {
+      return []
+    }
 
     let start = text.offsets[item.range.lowerBound]
     let runs = shaper.shape(text.string(in: item.range), font: font, direction: item.direction)

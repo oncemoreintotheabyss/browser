@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added atomic inlines to paragraphs: `TextSpan(atomicInline:font:)` holds an `AtomicInline` (width, ascent, descent) that stands in the text as U+FFFC, is a neutral for the bidirectional algorithm, breaks by CSS Text's rule for atomic inlines, and comes back on `TextLine.atomicInlines` as `LineAtomicInline`s with their offsets and levels. `script/bootstrap` also fetches web-platform-tests `css/css-text` folders to port cases from.
 - Fixed shaped runs of right-to-left text that ends in a space: CoreText hangs that space at a negative position, and every run's glyphs were shifted left by its width.
 - Added `minContentWidth(of:)` and `maxContentWidth(of:)` to every `TextMeasuring`: a paragraph's intrinsic widths.
 - Added paragraph layout and the measuring interface Layout depends on: `TextMeasuring` (`lines(of:availableWidth:)`, `metrics(of:)`), with `TextMeasurer` over CoreText and `FixedWidthTextMeasurer`, a fake with Ahem's metrics that is exact on every machine. A `Paragraph` of `TextSpan`s with a `ParagraphStyle` (`direction`, `white-space`, `word-break`, `overflow-wrap`, `line-break`) breaks into `TextLine`s of `LineRun`s: shaped runs placed in visual order, with the line's metrics. Itemization splits text by bidi level, script, and span.

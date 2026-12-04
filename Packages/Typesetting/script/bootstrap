@@ -44,3 +44,13 @@ fetch auxiliary/LineBreakTest.txt e69884e0dde6a8724873f885d68c52dc14518abf9ae4ca
 mkdir -p "$package/Suites"
 ln -sfn "$suite" "$package/Suites/ucd"
 echo "Suites/ucd -> $suite"
+
+# web-platform-tests css/css-text is reading material only: its tests
+# compare rendered pages, which needs the whole pipeline. Cases are ported
+# by hand into tests that name this commit and the file they came from.
+# Only the folders ported from are fetched.
+rmdir "$lock"
+trap - EXIT
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
+  css/css-text/line-breaking css/css-text/white-space css/css-text/letter-spacing \
+  css/css-text/word-spacing css/css-text/tab-size

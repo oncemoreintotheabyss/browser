@@ -1,0 +1,170 @@
+public import BrowserData
+public import EngineInterface
+public import Foundation
+import Observation
+
+/// The browser as a whole, shared by all its windows: the engines, the store,
+/// the settings, the bookmarks, and the open windows, which it saves as the
+/// session whenever they change and restores at launch.
+///
+/// The app makes one, calls nothing on it, and hands it to every
+/// ``BrowserWindow``, to ``BrowserCommands``, and to ``BrowserSettingsView``.
+@MainActor
+@Observable
+public final class BrowserModel {
+  /// The engines a tab can be rendered with. The first is the default.
+  public let engines: [any Engine]
+
+  /// The settings in effect. Change them with ``updateSettings(_:)``.
+  public private(set) var settings = BrowserSettings()
+
+  /// The bookmarks, kept up to date for menus and lists.
+  let bookmarks: BookmarkLibrary
+
+  /// Whether the settings and the saved session have been read.
+  private(set) var isLoaded = false
+
+  /// The open windows, in the order they opened.
+  private(set) var windows: [BrowserWindowViewModel] = []
+
+  let store: any BrowserDataStore
+
+  private let homeURLOverride: URL?
+
+  /// Saved windows waiting for a window to open them.
+  private var windowsToRestore: [SavedWindow] = []
+
+  /// Whether a window has been told how many restored windows to open.
+  private var hasHandedOutWindowsToOpen = false
+
+  private let sessionSaveDelay: Duration
+
+  @ObservationIgnored private var loading: Task<Void, Never>?
+  @ObservationIgnored private var sessionWatcher: Task<Void, Never>?
+  @ObservationIgnored private var pendingSessionSave: Task<Void, Never>?
+
+  /// - Parameters:
+  ///   - engines: The engines a tab can be rendered with. The first is the
+  ///     default; with more than one, each tab offers the choice.
+  ///   - store: Where history, bookmarks, the session, and settings are kept.
+  ///   - homeURLOverride: A home page that wins over the setting, for
+  ///     scripted launches. When given, the last session is not restored.
+  ///   - sessionSaveDelay: How long the windows must stay unchanged before
+  ///     the session is saved.
+  public init(
+    engines: [any Engine],
+    store: any BrowserDataStore,
+    homeURLOverride: URL? = nil,
+    sessionSaveDelay: Duration = .seconds(1)
+  ) {
+    self.engines = engines
+    self.store = store
+    self.homeURLOverride = homeURLOverride
+    self.sessionSaveDelay = sessionSaveDelay
+    bookmarks = BookmarkLibrary(store: store)
+  }
+
+  isolated deinit {
+    loading?.cancel()
+    sessionWatcher?.cancel()
+    pendingSessionSave?.cancel()
+  }
+
+  /// What a new window's first tab loads: the override, else the setting.
+  var homeURL: URL? {
+    homeURLOverride ?? settings.homeURL
+  }
+
+  /// Reads the settings, the bookmarks, and the session to restore, once.
+  /// Every caller waits for the same read. A store that cannot be read
+  /// leaves the defaults in place.
+  func load() async {
+    if loading == nil {
+      loading = Task { await readStore() }
+    }
+    await loading?.value
+  }
+
+  private func readStore() async {
+    settings = (try? await store.loadSettings()) ?? BrowserSettings()
+    if homeURLOverride == nil, settings.restoresLastSession {
+      let session = try? await store.loadSession()
+      windowsToRestore = session?.windows.filter { !$0.tabs.isEmpty } ?? []
+    }
+    await bookmarks.refresh()
+    isLoaded = true
+    watchSession()
+  }
+
+  /// Makes the state for a window that is opening: the next saved window
+  /// to restore, if any is left, otherwise one tab at the home page.
+  func openWindow() -> BrowserWindowViewModel {
+    let window = BrowserWindowViewModel(
+      engines: engines,
+      searchProvider: settings.searchProvider,
+      store: store
+    )
+    if windowsToRestore.isEmpty {
+      window.openTab(loading: homeURL)
+    } else {
+      window.restore(windowsToRestore.removeFirst())
+    }
+    windows.append(window)
+    return window
+  }
+
+  /// How many more windows the first window to open should open, so that
+  /// every saved window is restored. Nonzero once at most.
+  func takeWindowsToOpen() -> Int {
+    guard !hasHandedOutWindowsToOpen else { return 0 }
+
+    hasHandedOutWindowsToOpen = true
+    return windowsToRestore.count
+  }
+
+  /// Forgets a window that has closed, so the session no longer has it.
+  func closeWindow(_ window: BrowserWindowViewModel) {
+    windows.removeAll { $0 === window }
+  }
+
+  /// Puts new settings in effect, in every open window, and saves them.
+  public func updateSettings(_ newSettings: BrowserSettings) {
+    settings = newSettings
+    for window in windows {
+      window.searchProvider = newSettings.searchProvider
+    }
+    Task { [store] in
+      try? await store.saveSettings(newSettings)
+    }
+  }
+
+  /// The session to save: every open window with tabs, then the saved
+  /// windows not restored yet, so they are not lost before they open.
+  var savedSession: SavedSession {
+    let openWindows = windows.map(\.savedWindow).filter { !$0.tabs.isEmpty }
+    return SavedSession(windows: openWindows + windowsToRestore)
+  }
+
+  /// Saves the session each time it has stayed unchanged for
+  /// ``sessionSaveDelay``.
+  private func watchSession() {
+    sessionWatcher = Task { [weak self] in
+      let sessions = Observations { [weak self] in self?.savedSession }
+      for await session in sessions {
+        guard let session else { continue }
+
+        self?.saveSession(session)
+      }
+    }
+  }
+
+  private func saveSession(_ session: SavedSession) {
+    pendingSessionSave?.cancel()
+    pendingSessionSave = Task { [store, sessionSaveDelay] in
+      try? await Task.sleep(for: sessionSaveDelay)
+      guard !Task.isCancelled else { return }
+
+      try? await store.saveSession(session)
+    }
+  }
+}

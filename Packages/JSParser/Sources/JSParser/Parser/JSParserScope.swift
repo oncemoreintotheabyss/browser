@@ -128,13 +128,4 @@ extension JSParser {
     }
     return isRedeclared
   }
-
-  /// Whether `name` is the parameter of an enclosing `catch (name)` clause of the current function.
-  func isSimpleCatchParameterInScope(_ name: JSNameID) -> Bool {
-    for scope in scopes.reversed() {
-      if scope.simpleCatchParameter == name { return true }
-      if scope.isVariableScope { break }
-    }
-    return false
-  }
 }

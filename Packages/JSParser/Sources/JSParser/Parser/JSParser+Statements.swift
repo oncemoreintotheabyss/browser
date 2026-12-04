@@ -54,12 +54,21 @@ extension JSParser {
 
   private mutating func parseExpressionOrLabeledStatement() throws(JSSyntaxError) -> JSNodeID {
     let start = startOffset
-    let expression = try parseExpression()
+    let expression = isArgumentsLabelStart ? try parseLabelIdentifier() : try parseExpression()
     if let name = identifierName(of: expression), isPunctuator(.colon) {
       return try parseLabeledStatement(label: expression, name: name, from: start)
     }
     try consumeSemicolon()
     return makeNode(.expressionStatement(expression: expression, isDirective: false), from: start)
+  }
+
+  /// Whether the statement starts with the label `arguments:` where a reference to `arguments` is
+  /// an error. A label is not a reference.
+  private var isArgumentsLabelStart: Bool {
+    guard context.contains(.forbidArguments), case .identifierName(let name) = token.kind,
+      name.name == "arguments"
+    else { return false }
+    return peekToken()?.kind == .punctuator(.colon)
   }
 
   private mutating func parseLabeledStatement(
@@ -127,7 +136,7 @@ extension JSParser {
     try advance()
     var label: JSNodeID?
     if isIdentifierStart, !token.isPrecededByLineTerminator {
-      let identifier = try parseIdentifierReference()
+      let identifier = try parseLabelIdentifier()
       let name = identifierName(of: identifier)
       guard let target = labels.last(where: { $0.name == name }) else {
         throw syntaxError("Undefined label", at: self.start(of: identifier))
@@ -221,6 +230,8 @@ extension JSParser {
     try expect(.rightParenthesis)
     try expect(.leftBrace)
     pushScope(.block)
+    let outerSwitchCaseScopeDepth = switchCaseScopeDepth
+    switchCaseScopeDepth = scopes.count
     breakableDepth += 1
     let mark = scratch.count
     var hasDefault = false
@@ -229,6 +240,7 @@ extension JSParser {
     }
     try advance()
     breakableDepth -= 1
+    switchCaseScopeDepth = outerSwitchCaseScopeDepth
     popScope()
     let kind = JSNodeKind.switchStatement(discriminant: discriminant, cases: finishList(from: mark))
     return makeNode(kind, from: start)

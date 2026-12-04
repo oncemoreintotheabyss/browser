@@ -21,7 +21,8 @@ struct JSParserContext: OptionSet {
   /// `return` is allowed: inside a function body.
   static let `return` = JSParserContext(rawValue: 1 << 5)
 
-  /// Inside a class static block, where `await` is reserved, arrow functions included.
+  /// Inside a class static block, where `await` is reserved. Functions inside it, arrow functions
+  /// included, start afresh.
   static let staticBlock = JSParserContext(rawValue: 1 << 6)
 
   /// Strict mode code.
@@ -38,7 +39,7 @@ struct JSParserContext: OptionSet {
 
   /// What an arrow function keeps from the code around it.
   static let inheritedByArrowFunctions: JSParserContext = [
-    .forbidArguments, .newTarget, .staticBlock, .strict, .superCall, .superProperty,
+    .forbidArguments, .newTarget, .strict, .superCall, .superProperty,
   ]
 }
 

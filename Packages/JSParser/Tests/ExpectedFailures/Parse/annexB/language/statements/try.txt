@@ -1,2 +1,0 @@
-catch-redeclared-for-of-var.js sloppy
-catch-redeclared-for-of-var.js strict

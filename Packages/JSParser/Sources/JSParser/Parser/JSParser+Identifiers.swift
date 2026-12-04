@@ -40,23 +40,39 @@ extension JSParser {
 
   /// An IdentifierReference or a LabelIdentifier.
   mutating func parseIdentifierReference() throws(JSSyntaxError) -> JSNodeID {
-    try parseIdentifier(isBinding: false)
+    try parseIdentifier(as: .reference)
   }
 
   /// A BindingIdentifier.
   mutating func parseBindingIdentifier() throws(JSSyntaxError) -> JSNodeID {
-    try parseIdentifier(isBinding: true)
+    try parseIdentifier(as: .binding)
   }
 
-  private mutating func parseIdentifier(isBinding: Bool) throws(JSSyntaxError) -> JSNodeID {
+  /// A LabelIdentifier: reserved words apply, but a label named `arguments` refers to nothing.
+  mutating func parseLabelIdentifier() throws(JSSyntaxError) -> JSNodeID {
+    try parseIdentifier(as: .label)
+  }
+
+  private enum IdentifierRole {
+    case binding
+    case label
+    case reference
+  }
+
+  private mutating func parseIdentifier(as role: IdentifierRole) throws(JSSyntaxError) -> JSNodeID {
     guard case .identifierName(let name) = token.kind else { throw unexpectedToken() }
     let start = startOffset
     try checkIdentifier(name, at: start)
     let nameID = intern(name.name)
-    if isBinding {
+    switch role {
+    case .binding:
       try checkBindingName(nameID, at: start)
-    } else if nameID == wellKnownNames.arguments, context.contains(.forbidArguments) {
-      throw syntaxError("'arguments' is not allowed in a class field or static block", at: start)
+    case .label:
+      break
+    case .reference:
+      if nameID == wellKnownNames.arguments, context.contains(.forbidArguments) {
+        throw syntaxError("'arguments' is not allowed in a class field or static block", at: start)
+      }
     }
     if nameID == wellKnownNames.await {
       lastAwaitIdentifierOffset = start

@@ -58,6 +58,9 @@ public struct JSParser {
   /// How many enclosing statements of the current function `continue` can continue.
   var iterationDepth = 0
 
+  /// The number of scopes while the statements directly in a `switch` case are parsed, or -1.
+  var switchCaseScopeDepth = -1
+
   var classes: [JSParserClassState] = []
 
   var module = JSParserModuleState()

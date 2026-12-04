@@ -112,15 +112,6 @@ extension JSParser {
     guard case .variableDeclarator(let target, let initializer) = self.kind(of: declarator) else {
       return
     }
-    if isKeyword(.of), kind == .var {
-      var names: [JSNodeID] = []
-      collectBoundNames(of: target, into: &names)
-      for name in names {
-        if let nameID = identifierName(of: name), isSimpleCatchParameterInScope(nameID) {
-          throw syntaxError("Identifier has already been declared", at: start(of: name))
-        }
-      }
-    }
     if isKeyword(.in), kind == .using || kind == .awaitUsing {
       throw syntaxError("A using declaration is not allowed in a for-in statement")
     }

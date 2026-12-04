@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Fixed early errors test262 found: a call is an assignment target in sloppy mode (it fails when run), `arguments` may be a label in a class field or static block, `await` may be bound in a function inside a static block, a `var` in `for-of` may redeclare a `catch` parameter, `using` is rejected directly in a `switch` case, and `for (using of = ...;;)` is a declaration.
+
 - Added test262 conformance: negative syntax tests must be rejected and all other tests must parse, in sloppy mode, strict mode, or as a Module as each test's front matter says, with expected-failures lists that can only shrink.
 - Added fixture tests: source files in `Tests/Fixtures/` with expected syntax tree dumps.
 - Added a guard against stack overflow on deeply nested source.

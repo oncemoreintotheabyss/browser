@@ -19,7 +19,7 @@
               {
                 "node": 3,
                 "pseudoElement": "marker",
-                "style": {},
+                "style": { "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" },
                 "children": [{ "node": 3, "pseudoElement": "marker", "text": "• " }]
               },
               { "node": 4, "text": "First item" }
@@ -32,7 +32,7 @@
               {
                 "node": 5,
                 "pseudoElement": "marker",
-                "style": {},
+                "style": { "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" },
                 "children": [{ "node": 5, "pseudoElement": "marker", "text": "• " }]
               },
               { "node": 6, "text": "Second item" }

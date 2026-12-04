@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Fixed shaped runs of right-to-left text that ends in a space: CoreText hangs that space at a negative position, and every run's glyphs were shifted left by its width.
+- Added `minContentWidth(of:)` and `maxContentWidth(of:)` to every `TextMeasuring`: a paragraph's intrinsic widths.
+- Added paragraph layout and the measuring interface Layout depends on: `TextMeasuring` (`lines(of:availableWidth:)`, `metrics(of:)`), with `TextMeasurer` over CoreText and `FixedWidthTextMeasurer`, a fake with Ahem's metrics that is exact on every machine. A `Paragraph` of `TextSpan`s with a `ParagraphStyle` (`direction`, `white-space`, `word-break`, `overflow-wrap`, `line-break`) breaks into `TextLine`s of `LineRun`s: shaped runs placed in visual order, with the line's metrics. Itemization splits text by bidi level, script, and span.
 - Added the Unicode Line Breaking Algorithm (UAX #14) over the system ICU's character properties: `LineBreakAnalysis` says where a line may, must, and must not break.
 - Added the Unicode Bidirectional Algorithm (UAX #9) over the system ICU's character properties: `BidiParagraph` resolves embedding levels and `BidiLineOrder` applies the per-line rules. `script/bootstrap` fetches Unicode's `BidiCharacterTest.txt` and `LineBreakTest.txt`.
 - Added shaping: `TextShaper` turns a string in one direction into `ShapedRun`s of `ShapedGlyph`s (glyph identifier, position, advance, cluster) with CoreText, and `ShapedRun.glyphRun(origin:color:)` converts a run to a display list glyph run.

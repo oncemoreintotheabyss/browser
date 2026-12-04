@@ -47,6 +47,9 @@ struct LineBreakUnitBuilder {
   /// `line-break: strict`. Otherwise CJ resolves to ID.
   var treatsConditionalStartersAsNonstarters = true
 
+  /// CSS `word-break`. `normal` is the untailored algorithm.
+  var wordBreak = WordBreak.normal
+
   func units(of scalars: [Unicode.Scalar]) -> [LineBreakUnit] {
     var units: [LineBreakUnit] = []
     for (index, scalar) in scalars.enumerated() {
@@ -62,9 +65,22 @@ struct LineBreakUnitBuilder {
         units.append(unit)
         continue
       }
-      units.append(unit(for: scalar, at: index, breakClass: breakClass))
+      units.append(unit(for: scalar, at: index, breakClass: tailoredClass(breakClass)))
     }
     return units
+  }
+
+  /// CSS `word-break`, as CSS Text defines it in terms of this algorithm's
+  /// classes: `break-all` treats letters and digits as ideographs, between
+  /// which a line may break; `keep-all` treats ideographs and Korean
+  /// syllables as letters, between which it may not.
+  private func tailoredClass(_ breakClass: LineBreakClass) -> LineBreakClass {
+    switch (wordBreak, breakClass) {
+    case (.breakAll, .alphabetic), (.breakAll, .hebrewLetter), (.breakAll, .numeric): .ideographic
+    case (.keepAll, .ideographic): .alphabetic
+    case (.keepAll, let other) where other.isHangul: .alphabetic
+    default: breakClass
+    }
   }
 
   /// Rule LB1: the classes that need context this algorithm does not have

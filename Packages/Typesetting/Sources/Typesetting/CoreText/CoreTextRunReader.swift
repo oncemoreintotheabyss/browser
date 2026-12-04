@@ -26,13 +26,26 @@ struct CoreTextRunReader {
     guard let coreTextRuns = CTLineGetGlyphRuns(line) as? [CTRun] else { return [] }
 
     var runs: [ShapedRun] = []
-    var origin = 0.0
+    // The line does not always start at zero: CoreText hangs the trailing
+    // white space of a right-to-left line to the left of it, at a negative
+    // position. The first glyph is where the pen starts.
+    var origin = coreTextRuns.first.map(Self.firstGlyphPosition) ?? 0
     for coreTextRun in coreTextRuns {
       let run = shapedRun(from: coreTextRun, origin: origin)
       origin += run.advance
       runs.append(run)
     }
     return runs
+  }
+
+  /// Where a run's first glyph is along the line, or zero for a run with
+  /// no glyphs.
+  private static func firstGlyphPosition(of run: CTRun) -> Double {
+    guard CTRunGetGlyphCount(run) > 0 else { return 0 }
+
+    var position = CGPoint.zero
+    CTRunGetPositions(run, CFRange(location: 0, length: 1), &position)
+    return Double(position.x)
   }
 
   /// One run. CoreText positions glyphs from the start of the line with

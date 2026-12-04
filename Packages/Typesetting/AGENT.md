@@ -15,6 +15,8 @@ Exposed to other packages, all `Sendable` plain data unless noted:
 - Fonts: `FontRequest` (the computed `font-family`, `font-weight`, `font-style`, `font-stretch`, `font-size`), `FontFamily`, `GenericFontFamily`, `FontStyle`, `ResolvedFont`, `FontMetrics`.
 - `FontResolver`: `resolve(_:) -> ResolvedFont?` and `metrics(of:) -> FontMetrics?`. Stateless and `Sendable`.
 - Shaping: `TextShaper` (`shape(_:font:direction:) -> [ShapedRun]`, `metrics(of:)`), `ShapedRun`, `ShapedGlyph`, `TextDirection`. `ShapedRun.glyphRun(origin:color:)` gives the display list's `GlyphRun`.
+- Measuring, what Layout depends on: the protocol `TextMeasuring` with `lines(of: Paragraph, availableWidth:) -> [TextLine]` and `metrics(of: FontRequest) -> FontMetrics?`. `TextMeasurer` conforms with the system's fonts; `FixedWidthTextMeasurer` is the fake for tests. Every conformer also has `minContentWidth(of:)` and `maxContentWidth(of:)`.
+- Paragraphs: `Paragraph` (`spans: [TextSpan]`, `style: ParagraphStyle`), `TextSpan` (text and `FontRequest`), `ParagraphStyle` (`direction`, `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak`), `WhiteSpace`, `WordBreak`, `OverflowWrap`, `LineBreak`. Lines: `TextLine` (`range`, `runs`, `width`, `trailingWhitespaceWidth`, `ascent`, `descent`, `lineGap`, `endsWithForcedBreak`) and `LineRun` (`run`, `offset`, `spanIndex`, `bidiLevel`).
 
 Consumed from other packages: `DisplayList` (`../DisplayList`), for `Font`, `FontSource`, `FontVariation`, `FontIdentifier`, `Point`, `Color`, `Glyph`, and `GlyphRun`. A font is named here exactly as a display list names it.
 
@@ -24,6 +26,10 @@ Rules every consumer can rely on:
 - Every offset into text (`ShapedGlyph.cluster`, `ShapedRun.range`) is a UTF-16 code unit offset into the string that was passed in.
 - Glyphs and runs are in drawing order, left to right, whatever direction the text reads in. Glyph positions are relative to their run's origin on the baseline, which is what `DisplayList.GlyphRun` wants.
 - A `ShapedRun` has one font. Text that needed a fallback font comes back as several runs.
+- A paragraph's text is its spans' texts joined. Every offset in a `TextLine` and its runs is into that joined text. The lines' ranges tile it in order; a line's range includes its hanging white space and the line feed that ended it, neither of which is in its runs.
+- A line's runs are in drawing order; a run is drawn at the line's left edge plus `LineRun.offset`, on the baseline. Alignment, `text-indent`, and where the baseline goes are Layout's.
+- A line's `ascent`, `descent`, and `lineGap` are the largest of its spans' first available fonts (not of fallback fonts). Applying `line-height` is Layout's.
+- The fake's numbers are fixed and may be asserted exactly: every character one em wide, ascent 0.8 em, descent 0.2 em, no line gap. Its font, `FixedWidth`, is drawn by nothing.
 - No CoreText, CoreGraphics, or CoreFoundation type appears in the public API.
 - A `ResolvedFont` only names faces that `CTFontCreateWithName` finds again under the same PostScript name, which is the test Raster applies before drawing a glyph run.
 - Nothing is synthesized: a request for bold or italic that no installed face satisfies resolves to the nearest real face, and `ResolvedFont` says what that face is.
@@ -48,10 +54,25 @@ There is no upstream suite for font matching against an operating system's fonts
 - `FontMetricsTests`: how metrics relate to each other and to the font size. Exact values differ between OS versions and are not asserted.
 - `TextShaperTests`: glyph counts, clusters, monotonic positions, forced direction, and that shaped glyph identifiers are the font's own for those letters.
 - `FontFallbackTests`: runs split where a fallback font takes over, the request's later families come before the system's, and for eleven scripts every run is in a font a rasterizer can find by name.
+- `FixedWidthShaperTests` and `FixedWidthTextMeasurerTests`: paragraphs broken into lines with the fake, with exact widths, ranges, offsets, and levels: wrapping, hanging spaces, forced breaks, `pre`, `nowrap`, `overflow-wrap`, `word-break`, `line-break: anywhere`, both paragraph directions, and several spans.
+- `TextMeasurerTests`: the same with real fonts, as relationships: lines tile the text, fit the width, need no more lines when wider, and carry the font's metrics.
+- `ScriptResolverTests`: which script spaces, punctuation, and marks take.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Layout measures through a protocol, and the fake ships in the package
+
+`TextMeasuring` is a protocol with two requirements, so that Layout's tests run against `FixedWidthTextMeasurer` and never depend on which fonts a machine has, and so that Layout does not need to know CoreText exists. The fake is public and lives in the library, not in a test target, because other packages' tests need it and a test target cannot be depended on. It runs the same paragraph code as the real one (bidi, line breaking, fitting) behind two internal seams, `FontResolving` and `RunShaping`; only fonts and shaping are arithmetic. Its numbers are the Ahem test font's (every glyph one em square, ascent 0.8 em), which web-platform-tests already uses for exactly this reason, so expectations written against it read the way layout tests elsewhere do. Rejected: a fake per consuming package (each would differ, and none would break lines the real way); a configurable advance per character (no test has needed it yet).
+
+### A paragraph is spans with one style, and lines are fitted first-fit
+
+`Paragraph` is the text of one inline formatting context as spans, each with its own `FontRequest`, and one `ParagraphStyle` for all of it. CSS lets `white-space`, `word-break`, and the rest differ per inline box; one style per paragraph is what block-level text needs first, and per-span styles can be added to `TextSpan` without changing the shape of the output. Collapsing white space is the caller's: the text is taken as already collapsed, and a line feed still in it always forces a break, which is also how to write `<br>`. Atomic inlines (images, inline blocks) are not represented yet.
+
+Lines are chosen first-fit: each line takes everything up to the last break opportunity that fits. Widths for that come from shaping each item whole once (`AdvanceTable`, charging each cluster's advance to its first code unit), and each line is then shaped again from its own items, so a line that ends inside an item gets that item's halves shaped apart. Spaces and tabs at the end of a line hang (not counted in `width`, reported as `trailingWhitespaceWidth`) except in `white-space: pre`. Rejected: Knuth–Plass optimal breaking (no browser does it for `text-wrap: wrap`); `CTTypesetterSuggestLineBreak` (CoreText's opportunities, not CSS's).
+
+Itemization splits at bidi level, span, and script changes. A character of no script of its own (Common or Inherited: spaces, punctuation, digits, marks) takes the script before it, or the first after it at the start. Rejected: matching paired punctuation to its opening script as UAX #24's informative extension describes; a space between Hebrew and Latin text may therefore be its own run, which costs nothing visible.
 
 ### The bidirectional and line breaking algorithms are written here, over ICU's character properties
 

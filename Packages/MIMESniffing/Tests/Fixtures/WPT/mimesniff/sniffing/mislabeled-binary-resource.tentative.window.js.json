@@ -1,0 +1,23 @@
+{
+  "upstream": "mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js",
+  "cases": [
+    {
+      "name": "Navigation: binary data served as text/plain should trigger download",
+      "resource": "mimesniff/sniffing/resources/test-file.zip",
+      "contentType": "text/plain",
+      "computed": "application/octet-stream"
+    },
+    {
+      "name": "Navigation: HTML served as text/plain must not be rendered as HTML",
+      "resource": "mimesniff/sniffing/resources/html-content.html",
+      "contentType": "text/plain",
+      "computed": "text/plain"
+    },
+    {
+      "name": "Navigation: PNG served as text/plain must not be sniffed as image",
+      "resource": "mimesniff/sniffing/resources/png-image.png",
+      "contentType": "text/plain",
+      "computed": "application/octet-stream"
+    }
+  ]
+}

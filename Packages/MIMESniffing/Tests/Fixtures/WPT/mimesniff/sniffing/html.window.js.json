@@ -1,0 +1,17 @@
+{
+  "upstream": "mimesniff/sniffing/html.window.js",
+  "cases": [
+    {
+      "name": "HTML is not sniffed for a \"feed\": atom",
+      "resource": "mimesniff/sniffing/support/atom.html",
+      "contentType": "text/html",
+      "computed": "text/html"
+    },
+    {
+      "name": "HTML is not sniffed for a \"feed\": rss",
+      "resource": "mimesniff/sniffing/support/rss.html",
+      "contentType": "text/html",
+      "computed": "text/html"
+    }
+  ]
+}

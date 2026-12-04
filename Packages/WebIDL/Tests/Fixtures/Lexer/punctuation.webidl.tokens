@@ -1,0 +1,27 @@
+1:1 symbol (
+1:3 symbol )
+1:5 symbol [
+1:7 symbol ]
+1:9 symbol {
+1:11 symbol }
+1:13 symbol ,
+1:15 symbol ;
+1:17 symbol :
+1:19 symbol =
+1:21 symbol <
+1:23 symbol >
+1:25 symbol ?
+1:27 symbol *
+1:29 symbol .
+1:31 symbol ...
+1:35 symbol -
+1:37 other @
+1:39 other /
+1:41 other é
+2:1 string "a string"
+2:12 string ""
+2:15 string "spans
+lines"
+4:1 other "
+4:2 identifier unterminated
+5:1 endOfFile 

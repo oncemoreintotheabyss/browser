@@ -1,0 +1,35 @@
+[Exposed=Window]
+interface Node : EventTarget {  // 2:11
+  readonly attribute unsigned short nodeType;  // 3:37
+};
+
+partial interface Node {  // 6:19
+  undefined normalize();  // 7:13
+};
+
+interface mixin ParentNode {  // 10:17
+  readonly attribute unsigned long childElementCount;  // 11:36
+};
+
+partial interface mixin ParentNode {  // 14:25
+  const short ZERO = 0;  // 15:15
+};
+
+Node includes ParentNode;  // 18:1
+
+callback interface NodeFilter {  // 20:20
+  const unsigned short FILTER_ACCEPT = 1;  // 21:24
+  unsigned short acceptNode(Node node);  // 22:18
+};
+
+[Exposed=*]
+namespace console {  // 26:11
+  undefined log(any... data);  // 27:13
+  readonly attribute long count;  // 28:27
+  const long LIMIT = 3;  // 29:14
+};
+
+partial namespace console {  // 32:19
+  undefined clear();  // 33:13
+};
+

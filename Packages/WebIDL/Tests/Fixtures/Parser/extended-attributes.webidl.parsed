@@ -1,0 +1,7 @@
+[NoArgs, ArgList(long a, optional DOMString b), Ident=Window, IdentList=(Window,Worker), Wildcard=*, String="a string", Integer=42, Decimal=1.5, IntegerList=(1,2,3), NamedArgList=Image(unsigned long width, unsigned long height), Weird = a b c, Nested ( a , ( b ) , [ c ] , { d } )]
+interface Attributes {  // 15:11
+  [CEReactions, Reflect] attribute DOMString title;  // 16:46
+};
+
+extended-attributes.webidl:12:11: error: [Weird] matches no extended attribute syntax: Expected the end of the extended attribute, found 'b' [extended-attribute-syntax]
+extended-attributes.webidl:13:11: error: [Nested] matches no extended attribute syntax: Expected an identifier, found ',' [extended-attribute-syntax]

@@ -1,0 +1,68 @@
+interface Members {  // 1:11
+  constructor();  // 2:3
+  constructor(long a, optional DOMString b = "x");  // 3:3
+  const boolean T = true;  // 4:17
+  const boolean F = false;  // 5:17
+  const long HEX = 0x1F;  // 6:14
+  const long NEGATIVE = -7;  // 7:14
+  const long OCTAL = 017;  // 8:14
+  const double D = 1.5e3;  // 9:16
+  const unrestricted double I = Infinity;  // 10:29
+  const unrestricted double M = -Infinity;  // 11:29
+  const unrestricted float N = NaN;  // 12:28
+  const MyLong ALIAS = 1;  // 13:16
+  attribute DOMString plain;  // 14:23
+  readonly attribute DOMString readOnly;  // 15:32
+  static attribute long staticCount;  // 16:25
+  static readonly attribute long staticReadOnly;  // 17:34
+  stringifier attribute DOMString href;  // 18:35
+  stringifier readonly attribute DOMString name;  // 19:44
+  inherit attribute DOMString inherited;  // 20:31
+  attribute DOMString required;  // 21:23
+  stringifier;  // 22:3
+  undefined regular();  // 23:13
+  static Members create();  // 24:18
+  getter DOMString(unsigned long index);  // 25:20
+  getter any namedItem(DOMString name);  // 26:14
+  setter undefined(DOMString name, any value);  // 27:20
+  deleter undefined(DOMString name);  // 28:21
+  boolean includes(any value);  // 29:11
+  undefined variadic(long first, long... rest);  // 30:13
+  undefined keywords(long attribute, long callback, long required, long unrestricted);  // 31:13
+  undefined defaults(optional long a = 1, optional double b = -1.5, optional DOMString? c = null, optional sequence<long> d = [], optional Options e = {}, optional any f = undefined, optional boolean g = false, optional unrestricted double h = NaN);  // 32:13
+  undefined annotated([Clamp] long a, optional [EnforceRange] long b);  // 35:13
+};
+
+interface Pairs {  // 38:11
+  iterable<DOMString, long>;  // 39:3
+};
+
+interface Values {  // 42:11
+  iterable<long>;  // 43:3
+  async_iterable<long>;  // 44:3
+};
+
+interface AsyncPairs {  // 47:11
+  async_iterable<DOMString, long>(optional Options options = {});  // 48:3
+};
+
+interface AsyncEmpty {  // 51:11
+  async_iterable<long>();  // 52:3
+};
+
+interface Maps {  // 55:11
+  maplike<DOMString, long>;  // 56:3
+};
+
+interface ReadOnlyMaps {  // 59:11
+  readonly maplike<DOMString, long>;  // 60:12
+};
+
+interface Sets {  // 63:11
+  setlike<long>;  // 64:3
+};
+
+interface ReadOnlySets {  // 67:11
+  readonly setlike<long>;  // 68:12
+};
+

@@ -1,0 +1,13 @@
+1:1 symbol interface
+1:11 identifier _interface
+1:22 identifier Node
+1:27 identifier -foo
+1:32 identifier _bar
+1:37 identifier a1
+1:40 identifier Const
+2:1 symbol ArrayBuffer
+2:13 symbol async_iterable
+2:28 symbol unsigned
+2:37 symbol long
+2:42 symbol long
+3:1 endOfFile 

@@ -1,0 +1,55 @@
+interface Types {  // 1:11
+  attribute any a;  // 2:17
+  attribute boolean b;  // 3:21
+  attribute byte c;  // 4:18
+  attribute octet d;  // 5:19
+  attribute short e;  // 6:19
+  attribute unsigned short f;  // 7:28
+  attribute long g;  // 8:18
+  attribute unsigned long h;  // 9:27
+  attribute long long i;  // 10:23
+  attribute unsigned long long j;  // 11:32
+  attribute float k;  // 12:19
+  attribute unrestricted float l;  // 13:32
+  attribute double m;  // 14:20
+  attribute unrestricted double n;  // 15:33
+  attribute bigint o;  // 16:20
+  attribute DOMString p;  // 17:23
+  attribute ByteString q;  // 18:24
+  attribute USVString r;  // 19:23
+  attribute object s;  // 20:20
+  attribute symbol t;  // 21:20
+  attribute Node u;  // 22:18
+  attribute Node? v;  // 23:19
+  attribute sequence<long> w;  // 24:28
+  attribute async_sequence<long> x;  // 25:34
+  attribute FrozenArray<DOMString> y;  // 26:36
+  attribute ObservableArray<Node> z;  // 27:35
+  attribute record<DOMString, long> aa;  // 28:37
+  attribute Promise<undefined> ab;  // 29:32
+  attribute Promise<Promise<any>> ac;  // 30:35
+  attribute (long or DOMString) ad;  // 31:33
+  attribute (long or (DOMString or Node)? or sequence<long>)? ae;  // 32:63
+  attribute ([Clamp] long or DOMString) af;  // 33:41
+  attribute [EnforceRange] long ag;  // 34:33
+  attribute sequence<[Clamp] long?> ah;  // 35:37
+  attribute record<USVString, [LegacyNullToEmptyString] DOMString> ai;  // 36:68
+  attribute ArrayBuffer aj;  // 37:25
+  attribute SharedArrayBuffer ak;  // 38:31
+  attribute DataView al;  // 39:22
+  attribute Int8Array am;  // 40:23
+  attribute Int16Array an;  // 41:24
+  attribute Int32Array ao;  // 42:24
+  attribute Uint8Array ap;  // 43:24
+  attribute Uint16Array aq;  // 44:25
+  attribute Uint32Array ar;  // 45:25
+  attribute Uint8ClampedArray as;  // 46:31
+  attribute BigInt64Array at;  // 47:27
+  attribute BigUint64Array au;  // 48:28
+  attribute Float16Array av;  // 49:26
+  attribute Float32Array aw;  // 50:26
+  attribute Float64Array ax;  // 51:26
+  attribute undefined? ay;  // 52:24
+  attribute double? az;  // 53:21
+};
+

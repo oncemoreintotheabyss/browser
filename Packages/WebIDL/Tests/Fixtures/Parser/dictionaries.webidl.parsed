@@ -1,0 +1,33 @@
+dictionary Base {  // 1:12
+  long base;  // 2:8
+};
+
+[Exposed=Window]
+dictionary Options : Base {  // 6:12
+  required DOMString name;  // 7:22
+  required [EnforceRange] long count;  // 8:32
+  boolean flag = false;  // 9:11
+  DOMString text = "default";  // 10:13
+  sequence<long> list = [];  // 11:18
+  Base nested = {};  // 12:8
+  any value = null;  // 13:7
+  [Clamp] long clamped;  // 14:16
+};
+
+partial dictionary Options {  // 17:20
+  long more;  // 18:8
+};
+
+enum Mode { "a", "b-c", "" };  // 21:6
+
+enum Trailing { "x", "y" };  // 23:6
+
+typedef (long or DOMString) LongOrString;  // 25:29
+
+typedef [Clamp] long ClampedLong;  // 27:22
+
+callback Handler = undefined (Event event, optional long detail);  // 29:10
+
+[LegacyTreatNonObjectAsNull]
+callback EventHandlerNonNull = any (Event event);  // 32:10
+

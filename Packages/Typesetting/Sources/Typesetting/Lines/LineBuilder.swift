@@ -30,7 +30,7 @@ struct LineBuilder {
       range: text.codeUnitRange(of: fitted.range),
       runs: placer.runs,
       width: placer.position,
-      trailingWhitespaceWidth: advances.width(of: fitted.contentEnd..<fitted.hangingEnd),
+      trailingWhitespaceWidth: advances.advanceWidth(of: fitted.contentEnd..<fitted.hangingEnd),
       ascent: metrics.map(\.ascent).max() ?? 0,
       descent: metrics.map(\.descent).max() ?? 0,
       lineGap: metrics.map(\.lineGap).max() ?? 0,

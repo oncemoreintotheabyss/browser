@@ -29,6 +29,10 @@ struct LinePlacer {
   /// Each open fragment's left side, by box.
   private var openFragments: [Int: InlineBoxFragment] = [:]
   private var seenBoxes: Set<Int> = []
+
+  /// The last letter spacing unit placed, which the next one is spaced
+  /// from.
+  private var previousUnit: LetterSpacing.Unit?
   private var lastPieceIndex: [Int: Int] = [:]
 
   init(session: ShapingSession, tree: InlineBoxTree, line: Range<Int>, boxes: Set<Int>) {
@@ -58,7 +62,13 @@ struct LinePlacer {
   }
 
   private mutating func place(_ item: TextItem) {
-    if let atomicInline = session.text.atomicInlines[item.spanIndex] {
+    let text = session.text
+    let spacing = text.spans[item.spanIndex].letterSpacing
+    if let atomicInline = text.atomicInlines[item.spanIndex] {
+      let unit = LetterSpacing.Unit(
+        offset: text.offsets[item.range.lowerBound], spacing: spacing, isAtomicInline: true)
+      position += previousUnit.map { LetterSpacing.gap(between: $0, and: unit) } ?? 0
+      previousUnit = unit
       atomicInlines.append(
         LineAtomicInline(
           atomicInline: atomicInline,
@@ -69,7 +79,10 @@ struct LinePlacer {
       position += atomicInline.width
       return
     }
-    for run in session.runs(of: item) {
+    for shaped in session.runs(of: item) {
+      let (run, leadingGap) = LetterSpacing.spaced(
+        shaped, spacing: spacing, after: &previousUnit, text: text)
+      position += leadingGap
       runs.append(
         LineRun(run: run, offset: position, spanIndex: item.spanIndex, bidiLevel: item.level))
       position += run.advance

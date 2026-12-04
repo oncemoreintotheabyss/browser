@@ -37,6 +37,7 @@ final class ShapingSession {
 
     let start = text.offsets[item.range.lowerBound]
     let runs = shaper.shape(text.string(in: item.range), font: font, direction: item.direction)
+    let wordSpacing = text.spans[item.spanIndex].wordSpacing
     return runs.map { run in
       var moved = run
       moved.range = (run.range.lowerBound + start)..<(run.range.upperBound + start)
@@ -45,7 +46,7 @@ final class ShapingSession {
         glyph.cluster += start
         return glyph
       }
-      return moved
+      return WordSpacing.applied(to: moved, spacing: wordSpacing, text: text)
     }
   }
 

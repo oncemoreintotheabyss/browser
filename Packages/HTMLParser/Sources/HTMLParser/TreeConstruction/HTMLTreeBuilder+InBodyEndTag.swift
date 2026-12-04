@@ -40,6 +40,8 @@ extension HTMLTreeBuilder {
         insertHTMLElement(named: "p")
       }
       closeParagraph()
+    case "template":
+      processInHead(token)
     default:
       processAnyOtherEndTagInBody(name)
     }

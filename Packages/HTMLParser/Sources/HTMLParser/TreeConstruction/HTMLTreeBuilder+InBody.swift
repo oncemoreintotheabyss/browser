@@ -32,6 +32,10 @@ extension HTMLTreeBuilder {
   }
 
   private mutating func processInBodyEndOfFile() {
+    if !templateModes.isEmpty {
+      processInTemplate(.endOfFile)
+      return
+    }
     reportElementsLeftOpenAtEndOfBody()
     stopParsing()
   }

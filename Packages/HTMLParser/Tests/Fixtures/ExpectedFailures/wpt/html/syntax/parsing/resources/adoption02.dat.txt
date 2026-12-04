@@ -1,4 +1,0 @@
-2 [script-off] <nobr><table><marquee></table><nobr>
-2 [script-on] <nobr><table><marquee></table><nobr>
-3 [script-off] <a><table><marquee></table><a>
-3 [script-on] <a><table><marquee></table><a>

@@ -43,6 +43,8 @@ extension HTMLTreeBuilder {
       // The consumer sets the script's parser document and "already started" when it creates
       // the element; the builder only has to read its text.
       parseTextElement(for: tag, tokenizerState: .scriptData)
+    case "template":
+      processTemplateStartTag(tag)
     case "title":
       parseTextElement(for: tag, tokenizerState: .rcdata)
     default:
@@ -57,6 +59,8 @@ extension HTMLTreeBuilder {
     case "head":
       popCurrentNode()
       mode = .afterHead
+    case "template":
+      processTemplateEndTag()
     default:
       parseError()
     }
@@ -116,6 +120,8 @@ extension HTMLTreeBuilder {
       insertComment(data)
     case .doctype:
       parseError()
+    case .endTag(let name) where name == "template":
+      processInHead(token)
     case .endTag(let name) where !["body", "br", "html"].contains(name):
       parseError()
     case .processingInstruction(let target, let data):
@@ -129,7 +135,8 @@ extension HTMLTreeBuilder {
 
   private mutating func processAfterHeadStartTag(_ tag: StartTag, token: TreeToken) {
     switch tag.name {
-    case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "title":
+    case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template",
+      "title":
       parseError()
       guard let head = headElement else { return }
       openElements.append(head)
@@ -139,6 +146,9 @@ extension HTMLTreeBuilder {
       insertHTMLElement(for: tag)
       isFramesetOK = false
       mode = .inBody
+    case "frameset":
+      insertHTMLElement(for: tag)
+      mode = .inFrameset
     case "head":
       parseError()
     case "html":

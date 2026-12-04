@@ -1,4 +1,0 @@
-110 [script-off] <table><tr><?something></tr></table>
-110 [script-on] <table><tr><?something></tr></table>
-123 [script-off] <template><?pi>
-123 [script-on] <template><?pi>

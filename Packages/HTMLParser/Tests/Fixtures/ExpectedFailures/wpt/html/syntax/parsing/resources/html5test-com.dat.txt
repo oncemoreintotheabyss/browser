@@ -10,8 +10,6 @@
 17 [script-on] <math><mtext><![CDATA[x]]>
 18 [script-off] <math><mtext><i><![CDATA[x]]>
 18 [script-on] <math><mtext><i><![CDATA[x]]>
-25 [script-off] <table><form><input type=hidden><input></form><div></div></t
-25 [script-on] <table><form><input type=hidden><input></form><div></div></t
 28 [script-off] <svg></svg>
 28 [script-on] <svg></svg>
 29 [script-off] <math></math>

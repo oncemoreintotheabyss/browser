@@ -1,9 +1,3 @@
-30 [script-off] <html><frameset><!--1--><noframes>A</noframes><!--2--></fram
-30 [script-on] <html><frameset><!--1--><noframes>A</noframes><!--2--></fram
-36 [script-off] <kbd><table></kbd><col><select><tr>
-36 [script-on] <kbd><table></kbd><col><select><tr>
-37 [script-off] <kbd><table></kbd><col><select><tr></table><div>
-37 [script-on] <kbd><table></kbd><col><select><tr></table><div>
 41 [script-off] <svg><title><div>
 41 [script-on] <svg><title><div>
 42 [script-off] <svg><title><rect><div>
@@ -18,7 +12,3 @@
 48 [script-on] <svg><tfoot></mi><td>
 49 [script-off] <math><mrow><mrow><mn>1</mn></mrow><mi>a</mi></mrow></math>
 49 [script-on] <math><mrow><mrow><mn>1</mn></mrow><mi>a</mi></mrow></math>
-50 [script-off] <!doctype html><input type="hidden"><frameset>
-50 [script-on] <!doctype html><input type="hidden"><frameset>
-51 [script-off] <!doctype html><input type="button"><frameset>
-51 [script-on] <!doctype html><input type="button"><frameset>

@@ -1,13 +1,3 @@
-5 [script-off] <table><td></tbody>A
-5 [script-on] <table><td></tbody>A
-6 [script-off] <table><td></thead>A
-6 [script-on] <table><td></thead>A
-7 [script-off] <table><td></tfoot>A
-7 [script-on] <table><td></tfoot>A
-8 [script-off] <table><thead><td></tbody>A
-8 [script-on] <table><thead><td></tbody>A
-10 [script-off] <table><input>
-10 [script-on] <table><input>
 11 [script-off] <b><em><dcell><postfield><postfield><postfield><postfield><m
 11 [script-on] <b><em><dcell><postfield><postfield><postfield><postfield><m
 16 [script-off] <b><em><foo><foo><foo><foo><foo><foo><foo><foo><foo><foo><as
@@ -26,16 +16,6 @@
 23 [script-on] <math definitionurl xlink:title xlink:show>
 24 [script-off] <math DEFINITIONURL>
 24 [script-on] <math DEFINITIONURL>
-30 [script-off] <table><tr><td><select><hr>
-30 [script-on] <table><tr><td><select><hr>
-31 [script-off] <table><tr><td><select><option><hr>
-31 [script-on] <table><tr><td><select><option><hr>
-32 [script-off] <table><tr><td><select><optgroup><option><hr>
-32 [script-on] <table><tr><td><select><optgroup><option><hr>
-33 [script-off] <table><tr><td><select><optgroup><hr>
-33 [script-on] <table><tr><td><select><optgroup><hr>
-34 [script-off] <table><tr><td><select><option><optgroup><hr>
-34 [script-on] <table><tr><td><select><option><optgroup><hr>
 44 [script-off] <select><button><selectedcontent></button><option>X
 44 [script-on] <select><button><selectedcontent></button><option>X
 45 [script-off] <select><button><selectedcontent></button><option>x<i>i<b>ib

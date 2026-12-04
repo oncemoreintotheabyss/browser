@@ -14,7 +14,23 @@ extension HTMLTreeBuilder {
   /// https://html.spec.whatwg.org/multipage/parsing.html#appropriate-place-for-inserting-a-node
   func appropriateInsertionPoint(overrideTarget: OpenElement? = nil) -> HTMLInsertionPoint {
     guard let target = overrideTarget ?? currentNode else { return Self.documentInsertionPoint }
+    if isFosterParentingEnabled && target.isHTML(oneOf: ElementNames.fosterParentingTargets) {
+      return fosterParentInsertionPoint
+    }
     return insertionPoint(inside: target)
+  }
+
+  /// Step 3 of the appropriate place for inserting a node: content misnested in a table goes
+  /// just before the table.
+  private var fosterParentInsertionPoint: HTMLInsertionPoint {
+    let index = openElements.lastIndex { $0.isHTML(oneOf: ["table", "template"]) }
+    guard let index, index > 0 else {
+      return openElements.first.map(insertionPoint(inside:)) ?? Self.documentInsertionPoint
+    }
+    let element = openElements[index]
+    if element.isHTML("template") { return insertionPoint(inside: element) }
+    if let parent = element.parent { return HTMLInsertionPoint(parent: parent, before: element.id) }
+    return insertionPoint(inside: openElements[index - 1])
   }
 
   /// The end of `element`'s children, or of its template contents if it is a `template`.

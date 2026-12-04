@@ -84,6 +84,7 @@ extension HTML5LibTreeConstructionCase {
         current = HTML5LibTreeConstructionCase()
         section = line == "#data" ? .data : .description
       case "#data" where section == .description:
+        finishSection()
         section = .data
       case "#document" where isBetweenDataAndDocument:
         finishSection()

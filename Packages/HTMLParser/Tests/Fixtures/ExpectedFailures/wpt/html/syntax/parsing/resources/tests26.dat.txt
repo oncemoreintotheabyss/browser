@@ -1,7 +1,3 @@
-2 [script-off] <!DOCTYPE html><body><b><nobr>1<table><nobr></b><i><nobr>2<n
-2 [script-on] <!DOCTYPE html><body><b><nobr>1<table><nobr></b><i><nobr>2<n
-3 [script-off] <!DOCTYPE html><body><b><nobr>1<table><tr><td><nobr></b><i><
-3 [script-on] <!DOCTYPE html><body><b><nobr>1<table><tr><td><nobr></b><i><
 10 [script-off] <!DOCTYPE html><svg><foreignObject><p><i></p>a
 10 [script-on] <!DOCTYPE html><svg><foreignObject><p><i></p>a
 11 [script-off] <!DOCTYPE html><table><tr><td><svg><foreignObject><p><i></p>

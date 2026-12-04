@@ -1,2 +1,0 @@
-22 [script-off] <!doctype html><html><body><p><table></table></body></html>
-22 [script-on] <!doctype html><html><body><p><table></table></body></html>

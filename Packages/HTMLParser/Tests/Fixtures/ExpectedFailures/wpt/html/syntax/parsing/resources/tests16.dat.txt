@@ -1,2 +1,0 @@
-195 [script-off] <!doctype html><table><td><span><font></span><span>
-195 [script-on] <!doctype html><table><td><span><font></span><span>

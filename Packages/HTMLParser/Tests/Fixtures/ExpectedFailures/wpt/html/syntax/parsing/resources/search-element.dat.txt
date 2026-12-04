@@ -1,8 +1,2 @@
-0 [script-off] search start tag closes an open p element
-0 [script-on] search start tag closes an open p element
 2 [script-off] <!DOCTYPE html>xxx<svg><x><g><a><search><b>
 2 [script-on] <!DOCTYPE html>xxx<svg><x><g><a><search><b>
-5 [script-off] search is in the special category, so an li start tag does n
-5 [script-on] search is in the special category, so an li start tag does n
-6 [script-off] search is in the special category, so a dt start tag does no
-6 [script-on] search is in the special category, so a dt start tag does no

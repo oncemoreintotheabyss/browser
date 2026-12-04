@@ -38,10 +38,6 @@
 18 [script-on] <!DOCTYPE html><body></body></html><svg><g>foo</g><g>bar</g>
 19 [script-off] <!DOCTYPE html><body></body><svg><g>foo</g><g>bar</g><p>baz
 19 [script-on] <!DOCTYPE html><body></body><svg><g>foo</g><g>bar</g><p>baz
-20 [script-off] <!DOCTYPE html><frameset><svg><g></g><g></g><p><span>
-20 [script-on] <!DOCTYPE html><frameset><svg><g></g><g></g><p><span>
-21 [script-off] <!DOCTYPE html><frameset></frameset><svg><g></g><g></g><p><s
-21 [script-on] <!DOCTYPE html><frameset></frameset><svg><g></g><g></g><p><s
 22 [script-off] <!DOCTYPE html><body xlink:href=foo><svg xlink:href=foo></sv
 22 [script-on] <!DOCTYPE html><body xlink:href=foo><svg xlink:href=foo></sv
 23 [script-off] <!DOCTYPE html><body xlink:href=foo xml:lang=en><svg><g xml:

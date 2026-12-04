@@ -1,9 +1,3 @@
-5 [script-off] <table><a>1<p>2</a>3</p>
-5 [script-on] <table><a>1<p>2</a>3</p>
-10 [script-off] <table><a>1<td>2</td>3</table>
-10 [script-on] <table><a>1<td>2</td>3</table>
-11 [script-off] <table>A<td>B</td>C</table>
-11 [script-on] <table>A<td>B</td>C</table>
 12 [script-off] <a><svg><tr><input></a>
 12 [script-on] <a><svg><tr><input></a>
 17 [script-off] <b><em><foo><foob><fooc><aside></b></em>

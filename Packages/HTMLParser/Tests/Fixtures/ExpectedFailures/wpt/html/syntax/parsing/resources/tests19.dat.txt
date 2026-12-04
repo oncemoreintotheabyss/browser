@@ -4,10 +4,6 @@
 18 [script-on] <!doctype html><math/><foo>
 19 [script-off] <!doctype html><svg/><foo>
 19 [script-on] <!doctype html><svg/><foo>
-24 [script-off] <!doctype html><table>abc<!--foo-->
-24 [script-on] <!doctype html><table>abc<!--foo-->
-26 [script-off] <!doctype html><table> b <!--foo-->
-26 [script-on] <!doctype html><table> b <!--foo-->
 30 [script-off] <!doctype html><p><math><mi><p><h1>
 30 [script-on] <!doctype html><p><math><mi><p><h1>
 31 [script-off] <!doctype html><p><math><mo><p><h1>
@@ -18,117 +14,13 @@
 33 [script-on] <!doctype html><p><math><ms><p><h1>
 34 [script-off] <!doctype html><p><math><mtext><p><h1>
 34 [script-on] <!doctype html><p><math><mtext><p><h1>
-35 [script-off] <!doctype html><frameset></noframes>
-35 [script-on] <!doctype html><frameset></noframes>
-37 [script-off] <!doctype html><html c=d><frameset></frameset></html><html a
-37 [script-on] <!doctype html><html c=d><frameset></frameset></html><html a
-38 [script-off] <!doctype html><html><frameset></frameset></html><!--foo-->
-38 [script-on] <!doctype html><html><frameset></frameset></html><!--foo-->
-39 [script-off] <!doctype html><html><frameset></frameset></html>  
-39 [script-on] <!doctype html><html><frameset></frameset></html>  
-40 [script-off] <!doctype html><html><frameset></frameset></html>abc
-40 [script-on] <!doctype html><html><frameset></frameset></html>abc
-41 [script-off] <!doctype html><html><frameset></frameset></html><p>
-41 [script-on] <!doctype html><html><frameset></frameset></html><p>
-42 [script-off] <!doctype html><html><frameset></frameset></html></p>
-42 [script-on] <!doctype html><html><frameset></frameset></html></p>
-43 [script-off] <html><frameset></frameset></html><!doctype html>
-43 [script-on] <html><frameset></frameset></html><!doctype html>
-44 [script-off] <!doctype html><body><frameset>
-44 [script-on] <!doctype html><body><frameset>
-45 [script-off] <!doctype html><p><frameset><frame>
-45 [script-on] <!doctype html><p><frameset><frame>
-46 [script-off] <!doctype html><p>a<frameset>
-46 [script-on] <!doctype html><p>a<frameset>
-47 [script-off] U+FFFD character sets frameset-ok to "not ok"
-47 [script-on] U+FFFD character sets frameset-ok to "not ok"
-48 [script-off] U+FFFD from a character reference sets frameset-ok to "not o
-48 [script-on] U+FFFD from a character reference sets frameset-ok to "not o
-49 [script-off] Null character reference becomes U+FFFD and sets frameset-ok
-49 [script-on] Null character reference becomes U+FFFD and sets frameset-ok
-50 [script-off] U+FFFD in foreign content sets frameset-ok to "not ok"
-50 [script-on] U+FFFD in foreign content sets frameset-ok to "not ok"
-51 [script-off] <!doctype html><p> <frameset><frame>
-51 [script-on] <!doctype html><p> <frameset><frame>
-52 [script-off] <!doctype html><pre><frameset>
-52 [script-on] <!doctype html><pre><frameset>
-53 [script-off] <!doctype html><listing><frameset>
-53 [script-on] <!doctype html><listing><frameset>
-54 [script-off] <!doctype html><li><frameset>
-54 [script-on] <!doctype html><li><frameset>
-55 [script-off] <!doctype html><dd><frameset>
-55 [script-on] <!doctype html><dd><frameset>
-56 [script-off] <!doctype html><dt><frameset>
-56 [script-on] <!doctype html><dt><frameset>
-57 [script-off] <!doctype html><button><frameset>
-57 [script-on] <!doctype html><button><frameset>
-58 [script-off] <!doctype html><applet><frameset>
-58 [script-on] <!doctype html><applet><frameset>
-59 [script-off] <!doctype html><marquee><frameset>
-59 [script-on] <!doctype html><marquee><frameset>
-60 [script-off] <!doctype html><object><frameset>
-60 [script-on] <!doctype html><object><frameset>
-61 [script-off] <!doctype html><table><frameset>
-61 [script-on] <!doctype html><table><frameset>
-62 [script-off] <!doctype html><area><frameset>
-62 [script-on] <!doctype html><area><frameset>
-63 [script-off] <!doctype html><basefont><frameset>
-63 [script-on] <!doctype html><basefont><frameset>
-64 [script-off] <!doctype html><bgsound><frameset>
-64 [script-on] <!doctype html><bgsound><frameset>
-65 [script-off] <!doctype html><br><frameset>
-65 [script-on] <!doctype html><br><frameset>
-66 [script-off] <!doctype html><embed><frameset>
-66 [script-on] <!doctype html><embed><frameset>
-67 [script-off] <!doctype html><img><frameset>
-67 [script-on] <!doctype html><img><frameset>
-68 [script-off] <!doctype html><input><frameset>
-68 [script-on] <!doctype html><input><frameset>
-69 [script-off] <!doctype html><keygen><frameset>
-69 [script-on] <!doctype html><keygen><frameset>
-70 [script-off] <!doctype html><wbr><frameset>
-70 [script-on] <!doctype html><wbr><frameset>
-71 [script-off] <!doctype html><hr><frameset>
-71 [script-on] <!doctype html><hr><frameset>
-72 [script-off] <!doctype html><textarea></textarea><frameset>
-72 [script-on] <!doctype html><textarea></textarea><frameset>
-73 [script-off] <!doctype html><xmp></xmp><frameset>
-73 [script-on] <!doctype html><xmp></xmp><frameset>
-74 [script-off] <!doctype html><iframe></iframe><frameset>
-74 [script-on] <!doctype html><iframe></iframe><frameset>
-75 [script-off] <!doctype html><select></select><frameset>
-75 [script-on] <!doctype html><select></select><frameset>
-76 [script-off] <!doctype html><svg></svg><frameset><frame>
-76 [script-on] <!doctype html><svg></svg><frameset><frame>
-77 [script-off] <!doctype html><math></math><frameset><frame>
-77 [script-on] <!doctype html><math></math><frameset><frame>
-78 [script-off] <!doctype html><svg><foreignObject><div> <frameset><frame>
-78 [script-on] <!doctype html><svg><foreignObject><div> <frameset><frame>
+50 [script-off] <!doctype html><svg>&#xFFFD;</svg><frameset><frame>
+50 [script-on] <!doctype html><svg>&#xFFFD;</svg><frameset><frame>
 79 [script-off] <!doctype html><svg>a</svg><frameset><frame>
 79 [script-on] <!doctype html><svg>a</svg><frameset><frame>
-80 [script-off] <!doctype html><svg> </svg><frameset><frame>
-80 [script-on] <!doctype html><svg> </svg><frameset><frame>
-81 [script-off] <html>aaa<frameset></frameset>
-81 [script-on] <html>aaa<frameset></frameset>
-82 [script-off] <html> a <frameset></frameset>
-82 [script-on] <html> a <frameset></frameset>
-83 [script-off] <!doctype html><div><frameset>
-83 [script-on] <!doctype html><div><frameset>
-84 [script-off] <!doctype html><div><body><frameset>
-84 [script-on] <!doctype html><div><body><frameset>
 85 [script-off] <!doctype html><p><math></p>a
 85 [script-on] <!doctype html><p><math></p>a
 86 [script-off] <!doctype html><p><math><mn><span></p>a
 86 [script-on] <!doctype html><p><math><mn><span></p>a
 87 [script-off] <!doctype html><math></html>
 87 [script-on] <!doctype html><math></html>
-93 [script-off] <!doctype html>a<i>b<table>c<b>d</i>e</b>f
-93 [script-on] <!doctype html>a<i>b<table>c<b>d</i>e</b>f
-94 [script-off] <!doctype html><table><i>a<b>b<div>c<a>d</i>e</b>f
-94 [script-on] <!doctype html><table><i>a<b>b<div>c<a>d</i>e</b>f
-96 [script-off] <!doctype html><table><i>a<b>b<div>c</i>
-96 [script-on] <!doctype html><table><i>a<b>b<div>c</i>
-97 [script-off] <!doctype html><table><i>a<div>b<tr>c<b>d</i>e
-97 [script-on] <!doctype html><table><i>a<div>b<tr>c<b>d</i>e
-98 [script-off] <!doctype html><table><td><table><i>a<div>b<b>c</i>d
-98 [script-on] <!doctype html><table><td><table><i>a<div>b<b>c</i>d

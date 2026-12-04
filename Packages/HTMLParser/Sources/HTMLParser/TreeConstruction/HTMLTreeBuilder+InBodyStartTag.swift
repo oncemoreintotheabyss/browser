@@ -12,7 +12,8 @@ extension HTMLTreeBuilder {
       "ol", "p", "search", "section", "summary", "ul":
       closeParagraphInButtonScope()
       insertHTMLElement(for: tag)
-    case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "title":
+    case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template",
+      "title":
       processInHead(token)
     case "body":
       processInBodyBodyStartTag(tag)
@@ -22,6 +23,8 @@ extension HTMLTreeBuilder {
       processInBodyListItemStartTag(tag, closing: ["dd", "dt"])
     case "form":
       processInBodyFormStartTag(tag)
+    case "frameset":
+      processInBodyFramesetStartTag(tag)
     case "h1", "h2", "h3", "h4", "h5", "h6":
       processInBodyHeadingStartTag(tag)
     case "html":
@@ -37,6 +40,13 @@ extension HTMLTreeBuilder {
       closeParagraphInButtonScope()
       insertHTMLElement(for: tag)
       tokenizer.switchState(to: .plaintext)
+    case "table":
+      if documentMode != .quirks {
+        closeParagraphInButtonScope()
+      }
+      insertHTMLElement(for: tag)
+      isFramesetOK = false
+      mode = .inTable
     default:
       processInBodyPhrasingStartTag(tag)
     }

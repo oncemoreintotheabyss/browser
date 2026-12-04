@@ -40,10 +40,6 @@
 19 [script-on] <!DOCTYPE html><body></body></html><math><mi>foo</mi><mi>bar
 20 [script-off] <!DOCTYPE html><body></body><math><mi>foo</mi><mi>bar</mi><p
 20 [script-on] <!DOCTYPE html><body></body><math><mi>foo</mi><mi>bar</mi><p
-21 [script-off] <!DOCTYPE html><frameset><math><mi></mi><mi></mi><p><span>
-21 [script-on] <!DOCTYPE html><frameset><math><mi></mi><mi></mi><p><span>
-22 [script-off] <!DOCTYPE html><frameset></frameset><math><mi></mi><mi></mi>
-22 [script-on] <!DOCTYPE html><frameset></frameset><math><mi></mi><mi></mi>
 23 [script-off] <!DOCTYPE html><body xlink:href=foo><math xlink:href=foo></m
 23 [script-on] <!DOCTYPE html><body xlink:href=foo><math xlink:href=foo></m
 24 [script-off] <!DOCTYPE html><body xlink:href=foo xml:lang=en><math><mi xm

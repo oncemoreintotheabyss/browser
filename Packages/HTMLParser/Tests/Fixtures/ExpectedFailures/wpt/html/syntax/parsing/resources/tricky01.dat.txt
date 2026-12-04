@@ -1,6 +1,0 @@
-5 [script-off] <table><center> <font>a</center> <img> <tr><td> </td> </tr> 
-5 [script-on] <table><center> <font>a</center> <img> <tr><td> </td> </tr> 
-6 [script-off] <table><tr><p><a><p>You should see this text.
-6 [script-on] <table><tr><p><a><p>You should see this text.
-7 [script-off] <TABLE>
-7 [script-on] <TABLE>

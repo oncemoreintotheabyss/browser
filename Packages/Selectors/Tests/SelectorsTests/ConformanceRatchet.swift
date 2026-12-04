@@ -33,6 +33,15 @@ enum ConformanceRatchet {
 
     print("wpt/\(path): \(cases.count - failures.count) / \(cases.count) passing")
     #expect(!cases.isEmpty, "\(path) has no cases")
+    try ConformanceResult(
+      name: "wpt css/selectors",
+      area: .css,
+      suite: "wpt",
+      path: path,
+      passing: cases.count - failures.count,
+      total: cases.count,
+      expectedFailures: expected.count
+    ).write()
 
     let unexpectedFailures = failures.subtracting(expected).sorted()
     #expect(unexpectedFailures == [], "\(path): failed without being listed")

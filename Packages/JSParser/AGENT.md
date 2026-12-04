@@ -7,7 +7,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 JSParser implements the syntactic grammar of ECMAScript ([ECMA-262, "ECMAScript Language: Scripts and Modules"](https://tc39.es/ecma262/#sec-ecmascript-language-scripts-and-modules) and the sections on expressions, statements, functions, and classes it builds on) plus the syntactic parts of Annex B.
 It turns the source text of a Script or a Module into a syntax tree, and reports the early errors: the static semantics rules that make a text a `SyntaxError` before any of it runs.
 
-It does not evaluate anything, and it does not validate regular expression patterns or flags: that is JSRegExp (J7), and `Parser/JSParser+RegularExpressions.swift` is the seam where it will plug in.
+It does not evaluate anything, and it does not validate regular expression patterns (it checks only their flags): that is JSRegExp (J7), and `Parser/JSParser+RegularExpressions.swift` is the seam where it will plug in.
 It does not implement proposals that are not in ECMA-262 (decorators, `import defer`, `import source`).
 Scope analysis for the compiler is not done yet: see "What the compiler will need".
 
@@ -85,6 +85,7 @@ Recording never overwrites an existing dump.
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Regular expression flags are checked in the parser; patterns wait for JSRegExp.** A flag that is not one of `dgimsuvy`, a repeated flag, or `u` with `v` is a `SyntaxError` (IsValidRegularExpressionLiteral and ParsePattern), and checking that needs no pattern grammar. Rejected: leaving flags to JSRegExp too (two test262 tests stay failing for a check of ten lines). When JSRegExp exists it may take the check over; the seam is the one place that calls it.
 - **The parser checks the stack it has left instead of counting nesting levels.** `checkStackDepth()` compares the address of a local with the thread's stack bounds (`pthread_get_stackaddr_np`) wherever the grammar recurses, and throws a `JSSyntaxError` with `isResourceLimit`. Rejected: a fixed maximum depth (a debug build on a 512 KB secondary thread overflows at about twenty levels, while the main thread could take hundreds; no one number fits). The test262 run uses its own threads with large stacks for the same reason.
 - **Early errors about names are found with a scope stack that is thrown away.** Each scope keeps three sets (lexical, `var`, repeatable functions), following the rules of VarDeclaredNames and LexicallyDeclaredNames. It is not the scope analysis the compiler needs; see "What the compiler will need".
 - **Function parameters are declared after the directive prologue.** A `"use strict"` in the body applies to the parameters and the name before it, so they are parsed first, then checked and declared once the prologue has been read. A body with `"use strict"` and non-simple parameters is an error, so only plain names are ever rechecked.

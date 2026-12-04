@@ -114,10 +114,6 @@ early-err-arithmetic-modifiers-should-not-unicode-case-fold-i.js sloppy
 early-err-arithmetic-modifiers-should-not-unicode-case-fold-i.js strict
 early-err-arithmetic-modifiers-should-not-unicode-case-fold-s.js sloppy
 early-err-arithmetic-modifiers-should-not-unicode-case-fold-s.js strict
-early-err-bad-flag.js sloppy
-early-err-bad-flag.js strict
-early-err-dup-flag.js sloppy
-early-err-dup-flag.js strict
 early-err-modifiers-code-point-repeat-i-1.js sloppy
 early-err-modifiers-code-point-repeat-i-1.js strict
 early-err-modifiers-code-point-repeat-i-2.js sloppy

@@ -54,7 +54,6 @@ What is not ported, and why:
 
 - `old-tests/css3-modsel-*.xml`, the CSS3 Selectors suite: each observes its selectors through the cascade (`getComputedStyle()` colors after several competing rules), with a dozen different assertion helpers. Porting them means working out each winning rule by hand; running them needs a cascade, which is Style's. They are the best next source of matching cases once Style can run them.
 - Tests of dynamic changes (`*-invalidation*`, `child-indexed-during-parse`, the second half of `first-of-type` and friends), of focus, hover, and form state decided by the host (`focus-visible-*`, `user-valid`, `modal-pseudo-class`, `open-pseudo`), of shadow trees (`featureless-*`, `is-where-shadow`), reftests, and `.tentative` files.
-- `nth-child-large-anplusb-clamp.html`: it needs `CSSAnPlusB` to clamp integers out of range rather than reject them, which is a `CSSParser` change.
 
 `CSSParser`'s css-parsing-tests suite has nothing for selectors: its files cover component values, declarations, rules, An+B, and colors.
 

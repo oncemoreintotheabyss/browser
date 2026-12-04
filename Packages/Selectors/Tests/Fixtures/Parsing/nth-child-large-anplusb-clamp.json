@@ -1,0 +1,18 @@
+{
+  "source": "css/selectors/nth-child-large-anplusb-clamp.html: the selectorText of each inserted rule, where An+B coefficients beyond the 32-bit int range serialize as 2147483647.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":nth-child(99999999999999999999)",
+      "serialization": ":nth-child(2147483647)"
+    },
+    {
+      "selector": ":nth-child(99999999999999999999n)",
+      "serialization": ":nth-child(2147483647n)"
+    },
+    {
+      "selector": ":nth-child(2n+99999999999999999999)",
+      "serialization": ":nth-child(2n+2147483647)"
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 #!/bin/sh
+# Run the package's tests.
+#
+#   script/test                         everything, test262 included
+#   script/test built-ins/Array ...     only the test262 tests, in these
+#                                       directories of test/ (and below)
+#
+# test262 scores directories on at most four threads outside CI; set
+# JSINTERPRETER_TEST262_THREADS to change that.
 set -e
 cd "$(dirname "$0")/.."
 
-swift test
+if [ $# -eq 0 ]; then
+  swift test
+else
+  JSINTERPRETER_TEST262=$(IFS=,; echo "$*") swift test --filter Test262Tests
+fi

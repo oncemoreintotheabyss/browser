@@ -1,0 +1,12 @@
+S25.4.4.2_A1.1_T1.js sloppy
+S25.4.4.2_A1.1_T1.js strict
+S25.4.5_A3.1_T1.js sloppy
+S25.4.5_A3.1_T1.js strict
+Symbol.toStringTag.js sloppy
+Symbol.toStringTag.js strict
+no-promise-state.js sloppy
+no-promise-state.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+proto.js sloppy
+proto.js strict

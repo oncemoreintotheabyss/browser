@@ -1,0 +1,10 @@
+15.2.3.13-2-10.js sloppy
+15.2.3.13-2-10.js strict
+15.2.3.13-2-12.js sloppy
+15.2.3.13-2-12.js strict
+15.2.3.13-2-19.js sloppy
+15.2.3.13-2-19.js strict
+15.2.3.13-2-20.js sloppy
+15.2.3.13-2-20.js strict
+15.2.3.13-2-9.js sloppy
+15.2.3.13-2-9.js strict

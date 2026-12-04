@@ -1,0 +1,8 @@
+blank-duration.js sloppy
+blank-duration.js strict
+branding.js sloppy
+branding.js strict
+nanoseconds.js sloppy
+nanoseconds.js strict
+prop-desc.js sloppy
+prop-desc.js strict

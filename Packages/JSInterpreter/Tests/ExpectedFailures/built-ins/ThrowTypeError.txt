@@ -1,0 +1,13 @@
+distinct-cross-realm.js sloppy
+distinct-cross-realm.js strict
+frozen.js sloppy
+frozen.js strict
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+property-order.js sloppy
+property-order.js strict
+unique-per-realm-function-proto.js sloppy
+unique-per-realm-function-proto.js strict
+unique-per-realm-non-simple.js sloppy

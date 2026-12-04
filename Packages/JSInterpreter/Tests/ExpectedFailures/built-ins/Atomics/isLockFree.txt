@@ -1,0 +1,12 @@
+corner-cases.js sloppy
+corner-cases.js strict
+descriptor.js sloppy
+descriptor.js strict
+expected-return-value.js sloppy
+expected-return-value.js strict
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+not-a-constructor.js sloppy
+not-a-constructor.js strict

@@ -1,0 +1,10 @@
+length.js sloppy
+length.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+return-value.js sloppy
+return-value.js strict
+symbol-species-name.js sloppy
+symbol-species-name.js strict
+symbol-species.js sloppy
+symbol-species.js strict

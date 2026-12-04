@@ -1,0 +1,12 @@
+ctx-ctor.js sloppy
+ctx-ctor.js strict
+ctx-non-ctor.js sloppy
+ctx-non-ctor.js strict
+ctx-non-object.js sloppy
+ctx-non-object.js strict
+promise.js sloppy
+promise.js strict
+resolvers.js sloppy
+resolvers.js strict
+result.js sloppy
+result.js strict

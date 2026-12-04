@@ -1,0 +1,10 @@
+length-throws-typeerror.js sloppy
+length-throws-typeerror.js strict
+length.js sloppy
+length.js strict
+name-throws-typeerror.js sloppy
+name-throws-typeerror.js strict
+name.js sloppy
+name.js strict
+throws-typeerror-on-revoked-proxy.js sloppy
+throws-typeerror-on-revoked-proxy.js strict

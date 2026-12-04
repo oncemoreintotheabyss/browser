@@ -20,12 +20,17 @@ Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, an
 
 ## Conformance
 
-test262's `test/language`, pinned to JSParser's commit, is fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
+test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
 
 - A test with `negative: phase: parse` passes if parsing throws a SyntaxError. One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type. Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`). A construct the compiler does not support fails the run; it never counts as a SyntaxError. Modules fail until there are modules.
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
 - The expected failures are in `Tests/ExpectedFailures/<directory>.txt`, one run per line (`file.js mode`). An unlisted failure fails the test, and so does a listed run that passes, so the lists only shrink. After a fix, `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites them; read the diff before committing.
-- The whole run takes about 40 seconds on an 8-core Apple M1 in a debug build, so it is part of `script/test`. It prints the totals per top-level folder.
+- The two folders are two tests, run one after the other. Each scores directories on at most four threads outside CI and on every core in CI (`JSINTERPRETER_TEST262_THREADS` overrides). The whole run takes under two minutes on an 8-core Apple M1 in a debug build at four threads (language about 40 seconds, built-ins about 65), so all of it is part of `script/test` and CI runs all of it. Each prints its totals per top-level folder and reports to `project/CONFORMANCE.md`.
+- While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them with `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1`. A partial run reports no conformance numbers.
+
+| test262 `test/built-ins` | Passing | Runs |
+|---|---:|---:|
+| all | 6,550 | 47,485 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
@@ -61,6 +66,9 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **test262's built-ins run in `script/test`, on four threads locally.** The full run (language and built-ins) is under two minutes at four threads, inside CI's 20-minute job, so it needs no separate script; CI runs it on every core. The run used to take every core, which overheated a laptop shared with other agents, so outside CI it takes four, and `script/test <directories>` runs a subset while working. Rejected: a separate `script/test262` left out of `script/cibuild`, since a ratchet CI does not run stops being a ratchet.
+- **Built-in loops count toward the step limit.** `countStep()` is called once per iteration of a built-in's loop over an array-like (`join`, `map`, `push`, CreateListFromArrayLike), so `Array.prototype.join.call({ length: 1e15 })` stops like a script's own loop. It is not a safepoint: a built-in may hold unrooted values.
 
 - **A suspended generator keeps its registers in an environment cell.** `generatorStart` and `yield` copy the frame's registers into a cell held by the generator (under a symbol no script can reach, with the code, the position, and [[GeneratorState]] as numbers beside it) and leave the frame the way `return` does; `next`, `throw`, and `return` copy them back into a new frame on top of the register file and run it in a nested run loop. The cell is traced like any environment, so a suspended generator keeps what its frame held alive. A generator is resumed from Swift, so it counts toward `maximumNestedRuns`. Rejected: keeping suspended frames on a side stack (a generator can outlive the call that made it and be resumed from anywhere), and a heap cell kind for generators (the cell and four properties are enough until profiles say otherwise).
 - **A class constructor's [[Fields]] is a hidden array property.** `setClassFields` stores the keys and initializer functions in an array under a symbol no script can reach, and `initializeFields` reads it from the running constructor (the callee register). A derived constructor's frame starts with `this` empty; `super()` constructs the constructor's [[Prototype]] with the frame's `new.target`, binds `this`, and runs the fields. An arrow function copies its enclosing function's [[HomeObject]] when it is made, so `super.x` works inside it. Rejected: a new heap slot for fields, since the heap would gain a class-specific field for what an array already holds. Known gap: an arrow function inside a derived constructor captures `this` when it is made, so one made before `super()` sees it unbound.

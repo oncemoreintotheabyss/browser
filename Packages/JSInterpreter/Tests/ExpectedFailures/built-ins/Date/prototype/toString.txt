@@ -1,0 +1,16 @@
+format.js sloppy
+format.js strict
+invalid-date.js sloppy
+invalid-date.js strict
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+negative-year.js sloppy
+negative-year.js strict
+non-date-receiver.js sloppy
+non-date-receiver.js strict
+not-a-constructor.js sloppy
+not-a-constructor.js strict
+prop-desc.js sloppy
+prop-desc.js strict

@@ -90,6 +90,18 @@ extension JSRuntime {
     }
   }
 
+  /// Counts one iteration of a loop in a built-in toward the step limit,
+  /// so a built-in over a huge array-like stops the way a script's loop
+  /// does. Not a safepoint: the built-in may hold unrooted values.
+  mutating func countStep() throws(JSThrow) {
+    guard let stepLimit else { return }
+    stepsTaken += 1
+    if stepsTaken > stepLimit {
+      isInterrupted = true
+      throw JSThrow(.string(heap.makeString("The script ran past its step limit")))
+    }
+  }
+
   /// Finds the handler for an exception: in the running frame, or in a
   /// caller's, popping the frames in between. Rethrows when it reaches the
   /// frame this run loop started with.

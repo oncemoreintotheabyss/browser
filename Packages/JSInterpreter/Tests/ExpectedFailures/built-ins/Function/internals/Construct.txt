@@ -1,0 +1,8 @@
+base-ctor-revoked-proxy-realm.js sloppy
+base-ctor-revoked-proxy-realm.js strict
+base-ctor-revoked-proxy.js sloppy
+base-ctor-revoked-proxy.js strict
+derived-return-val-realm.js sloppy
+derived-return-val-realm.js strict
+derived-this-uninitialized-realm.js sloppy
+derived-this-uninitialized-realm.js strict

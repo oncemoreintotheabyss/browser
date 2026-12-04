@@ -1,0 +1,8 @@
+Symbol.toStringTag.js sloppy
+Symbol.toStringTag.js strict
+constructor.js sloppy
+constructor.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+proto.js sloppy
+proto.js strict

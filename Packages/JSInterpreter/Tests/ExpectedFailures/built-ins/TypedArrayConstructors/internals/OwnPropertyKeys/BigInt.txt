@@ -1,0 +1,8 @@
+integer-indexes-and-string-and-symbol-keys-.js sloppy
+integer-indexes-and-string-and-symbol-keys-.js strict
+integer-indexes-and-string-keys.js sloppy
+integer-indexes-and-string-keys.js strict
+integer-indexes.js sloppy
+integer-indexes.js strict
+not-enumerable-keys.js sloppy
+not-enumerable-keys.js strict

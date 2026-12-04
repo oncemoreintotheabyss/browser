@@ -1,0 +1,2 @@
+removed-does-not-trigger.js sloppy
+removed-does-not-trigger.js strict

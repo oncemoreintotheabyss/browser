@@ -1,0 +1,6 @@
+S15.7.3.6_A2.js sloppy
+S15.7.3.6_A2.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+value.js sloppy
+value.js strict

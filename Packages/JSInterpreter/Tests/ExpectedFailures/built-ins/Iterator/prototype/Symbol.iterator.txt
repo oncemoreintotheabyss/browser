@@ -1,0 +1,2 @@
+return-val.js sloppy
+return-val.js strict

@@ -1,0 +1,6 @@
+builtin.js sloppy
+builtin.js strict
+constructor.js sloppy
+constructor.js strict
+prop-desc.js sloppy
+prop-desc.js strict

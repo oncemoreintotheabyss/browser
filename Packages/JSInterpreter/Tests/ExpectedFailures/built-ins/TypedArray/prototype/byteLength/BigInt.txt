@@ -1,0 +1,8 @@
+detached-buffer.js sloppy
+detached-buffer.js strict
+resizable-array-buffer-auto.js sloppy
+resizable-array-buffer-auto.js strict
+resizable-array-buffer-fixed.js sloppy
+resizable-array-buffer-fixed.js strict
+return-bytelength.js sloppy
+return-bytelength.js strict

@@ -22,17 +22,24 @@ struct ExpectedFailures: Sendable {
     return Set(text.split(separator: "\n").map(String.init))
   }
 
-  /// Every directory that has a list, relative to test262's `test/`.
-  func directories() -> [String] {
-    let subpaths = (try? FileManager.default.subpathsOfDirectory(atPath: root.path)) ?? []
-    return subpaths.filter { $0.hasSuffix(".txt") }.map { String($0.dropLast(4)) }.sorted()
+  /// Every selected directory below `folder` that has a list, relative to
+  /// test262's `test/`.
+  func directories(in folder: String) -> [String] {
+    let path = root.appending(path: folder).path
+    let subpaths = (try? FileManager.default.subpathsOfDirectory(atPath: path)) ?? []
+    return subpaths.filter { $0.hasSuffix(".txt") }
+      .map { "\(folder)/\($0.dropLast(4))" }
+      .filter(Test262.isSelected)
+      .sorted()
   }
 
-  /// Records an issue for every difference between what failed and what was
-  /// expected to. Returns the runs and passes per directory.
-  func check(_ results: [String: Test262.Tally]) -> [String: (runs: Int, passes: Int)] {
+  /// Records an issue for every difference between what failed in `folder`
+  /// and what was expected to. Returns the runs and passes per directory.
+  func check(_ results: [String: Test262.Tally], in folder: String) -> [String: (
+    runs: Int, passes: Int
+  )] {
     var scores: [String: (runs: Int, passes: Int)] = [:]
-    for directory in Set(results.keys).union(directories()).sorted() {
+    for directory in Set(results.keys).union(directories(in: folder)).sorted() {
       let result = results[directory] ?? Test262.Tally()
       let expected = runs(in: directory)
       let actual = Set(result.failures)
@@ -47,10 +54,10 @@ struct ExpectedFailures: Sendable {
     return scores
   }
 
-  /// Rewrites every list to match `results`; read the diff before
-  /// committing it.
-  func record(_ results: [String: Test262.Tally]) throws {
-    for directory in Set(results.keys).union(directories()) {
+  /// Rewrites every list below `folder` to match `results`; read the diff
+  /// before committing it.
+  func record(_ results: [String: Test262.Tally], in folder: String) throws {
+    for directory in Set(results.keys).union(directories(in: folder)) {
       let runs = (results[directory]?.failures ?? []).sorted()
       let url = url(for: directory)
       if runs.isEmpty {

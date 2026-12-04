@@ -1,0 +1,10 @@
+prop-desc.js sloppy
+prop-desc.js strict
+this-val-non-obj.js sloppy
+this-val-non-obj.js strict
+this-val-obj-non-symbol.js sloppy
+this-val-obj-non-symbol.js strict
+this-val-obj-symbol.js sloppy
+this-val-obj-symbol.js strict
+this-val-symbol.js sloppy
+this-val-symbol.js strict

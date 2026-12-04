@@ -1,0 +1,6 @@
+cross-realm.js sloppy
+cross-realm.js strict
+no-key.js sloppy
+no-key.js strict
+prop-desc.js sloppy
+prop-desc.js strict

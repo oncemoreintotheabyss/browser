@@ -1,0 +1,5 @@
+length.js module
+name.js module
+proto.js module
+prototype.js module
+throw-from-constructor.js module

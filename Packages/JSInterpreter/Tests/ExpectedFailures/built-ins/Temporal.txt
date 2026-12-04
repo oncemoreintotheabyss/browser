@@ -1,0 +1,6 @@
+getOwnPropertyNames.js sloppy
+getOwnPropertyNames.js strict
+keys.js sloppy
+keys.js strict
+prop-desc.js sloppy
+prop-desc.js strict

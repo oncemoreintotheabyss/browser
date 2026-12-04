@@ -1,0 +1,12 @@
+invokes-return.js sloppy
+invokes-return.js strict
+is-function.js sloppy
+is-function.js strict
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+return-val.js sloppy
+return-val.js strict

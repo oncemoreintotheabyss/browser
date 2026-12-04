@@ -1,0 +1,2 @@
+no-species.js sloppy
+no-species.js strict

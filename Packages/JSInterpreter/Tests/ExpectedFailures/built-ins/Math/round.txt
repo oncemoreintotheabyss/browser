@@ -1,0 +1,2 @@
+S15.8.2.15_A7.js sloppy
+S15.8.2.15_A7.js strict

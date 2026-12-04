@@ -102,8 +102,16 @@ extension JSRuntime {
     let length = toLength(try toNumber(get(object, keys.length, receiver: value)))
     var list: [JSValue] = []
     for index in 0..<length {
-      list.append(try get(object, .index(UInt32(index)), receiver: value))
+      try countStep()
+      list.append(try get(object, indexKey(index), receiver: value))
     }
     return list
+  }
+
+  /// The property key of an integer index: an array index below 2^32 - 1,
+  /// a string above it (ToString of the number).
+  mutating func indexKey(_ index: Int) -> PropertyKey {
+    if index <= Int(PropertyKey.largestArrayIndex) { return .index(UInt32(index)) }
+    return heap.propertyKey(numberToString(Double(index)))
   }
 }

@@ -1,0 +1,2 @@
+methods-called-as-functions.js sloppy
+methods-called-as-functions.js strict

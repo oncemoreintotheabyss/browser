@@ -1,0 +1,3 @@
+toString-default-attributes-non-strict.js sloppy
+toString.js sloppy
+toString.js strict

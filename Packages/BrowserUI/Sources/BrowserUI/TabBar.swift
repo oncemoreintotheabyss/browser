@@ -23,6 +23,9 @@ struct TabBar: View {
       NewTabButton(viewModel: viewModel)
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
+      BrowserMenuButton(viewModel: viewModel)
+        .labelStyle(.iconOnly)
+        .buttonStyle(.borderless)
     }
     .padding(.horizontal, 12)
     .padding(.top, 8)

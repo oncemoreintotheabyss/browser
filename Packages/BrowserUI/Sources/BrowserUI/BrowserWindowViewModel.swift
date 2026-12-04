@@ -1,3 +1,4 @@
+import BrowserData
 import EngineInterface
 import Foundation
 import Observation
@@ -20,11 +21,75 @@ final class BrowserWindowViewModel {
   /// its first tab yet from one whose tabs have all been closed.
   private var hasOpenedTab = false
 
-  private let searchProvider: SearchProvider
+  /// Where address bar text that is not an address is sent, by every tab in
+  /// the window.
+  var searchProvider: SearchProvider {
+    didSet {
+      for tab in tabs {
+        tab.searchProvider = searchProvider
+      }
+    }
+  }
 
-  init(engines: [any Engine], searchProvider: SearchProvider) {
+  /// Where the window's tabs find bookmarks and history, or `nil` for none.
+  private let store: (any BrowserDataStore)?
+
+  /// Whether the window's tabs record the pages they show in history. A
+  /// private window will not.
+  private let recordsHistory: Bool
+
+  init(
+    engines: [any Engine],
+    searchProvider: SearchProvider,
+    store: (any BrowserDataStore)? = nil,
+    recordsHistory: Bool = true
+  ) {
     self.engines = engines
     self.searchProvider = searchProvider
+    self.store = store
+    self.recordsHistory = recordsHistory
+  }
+
+  /// What a saved session keeps of this window: its tabs in order and which
+  /// one is selected.
+  var savedWindow: SavedWindow {
+    SavedWindow(tabs: tabs.map(\.savedTab), selectedTabIndex: selectedTabIndex)
+  }
+
+  /// Opens the tabs of a saved window after any this window has, each with
+  /// the engine it had (or the first engine, when that one is gone), loading
+  /// the address it was showing, and selects the tab that was selected.
+  func restore(_ savedWindow: SavedWindow) {
+    let restoredTabs = savedWindow.tabs.compactMap(makeTab(restoring:))
+    guard !restoredTabs.isEmpty else { return }
+
+    tabs.append(contentsOf: restoredTabs)
+    let selectedIndex = savedWindow.selectedTabIndex.flatMap { index in
+      restoredTabs.indices.contains(index) ? index : nil
+    }
+    selectedTabID = restoredTabs[selectedIndex ?? 0].id
+    hasOpenedTab = true
+  }
+
+  private func makeTab(restoring savedTab: SavedTab) -> BrowserTabViewModel? {
+    let savedEngine = engines.first { $0.identifier == savedTab.engineIdentifier }
+    guard let engine = savedEngine ?? engines.first else { return nil }
+
+    let tab = makeTab(engine: engine, restoredURL: savedTab.url)
+    if let url = savedTab.url {
+      tab.load(url)
+    }
+    return tab
+  }
+
+  private func makeTab(engine: any Engine, restoredURL: URL? = nil) -> BrowserTabViewModel {
+    BrowserTabViewModel(
+      engine: engine,
+      searchProvider: searchProvider,
+      history: recordsHistory ? store : nil,
+      suggestionStore: store,
+      restoredURL: restoredURL
+    )
   }
 
   /// The tab the window is showing, or `nil` when it has no tabs.
@@ -44,6 +109,19 @@ final class BrowserWindowViewModel {
     hasOpenedTab && tabs.isEmpty
   }
 
+  /// The sheet the window is showing over its tabs, if any.
+  var presentedSheet: BrowserSheet?
+
+  /// Shows `url` in the selected tab, or in a new tab when there is none.
+  func show(_ url: URL) {
+    guard let selectedTab else {
+      openTab(loading: url)
+      return
+    }
+
+    selectedTab.load(url)
+  }
+
   /// Opens a tab next to the selected one and selects it.
   ///
   /// - Parameters:
@@ -54,7 +132,7 @@ final class BrowserWindowViewModel {
   func openTab(engine: (any Engine)? = nil, loading url: URL? = nil) -> BrowserTabViewModel? {
     guard let engine = engine ?? engines.first else { return nil }
 
-    let tab = BrowserTabViewModel(engine: engine, searchProvider: searchProvider)
+    let tab = makeTab(engine: engine)
     if let url {
       tab.load(url)
     } else {

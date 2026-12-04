@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Settings: `BrowserSettingsView` for the home page, the search provider, and restoring the last session; a sheet on iOS.
+- Bookmarks and history: Bookmark This Page (Command-D), a Bookmarks menu, and a sheet with the bookmarks (search, rename, move, delete, new folder) and the history (search, delete, clear the last hour, today, or everything), from Show Bookmarks (Option-Command-B), Show History (Command-Y), or a menu at the end of the tab bar.
+- The address bar suggests bookmarks and visited pages as an address is typed; the arrow keys move through them, Return opens one, Escape hides them.
+- `BrowserModel` holds the store, settings, bookmarks, and windows; the session is saved a second after it last changed and restored at launch, each saved window in its own window. `BrowserWindow(model:)` and `BrowserCommands(model:)` replace the old initializers.
+- Tabs record visits in history when a page finishes loading, and update the title when it arrives.
+- `SearchProvider` moved to `BrowserData`, which `BrowserUI` now depends on.
 - Engines are matched by their stable `identifier` rather than their display name.
 - iOS and iPadOS: the empty navigation bar above the tab bar is gone, the page reaches the bottom edge of the screen, and the address bar no longer capitalizes what is typed and has a Go key.
 - The engine is chosen per tab: `BrowserWindow` takes a list of engines, and with more than one the tab bar names each tab's engine, the New Tab button offers a tab per engine, and a picker switches the selected tab to another engine.

@@ -1,3 +1,4 @@
+import BrowserData
 import EngineInterface
 import Foundation
 import Observation
@@ -19,8 +20,17 @@ final class BrowserTabViewModel: Identifiable {
   private var page: any Page
 
   /// What has been typed into the address bar and not yet submitted.
-  /// `nil` when the address bar is showing the page's own URL.
-  private var typedAddress: String?
+  /// `nil` when the address bar is showing the page's own URL. Suggestions
+  /// follow it.
+  private(set) var typedAddress: String? {
+    didSet { suggestForTypedAddress() }
+  }
+
+  /// The pages suggested for what is typed, or `nil` when the tab has
+  /// nowhere to find them.
+  let suggestions: AddressSuggestions?
+
+  @ObservationIgnored var suggestionUpdate: Task<Void, Never>?
 
   /// Whether the address bar has been asked to take the focus and has not
   /// done so yet. The request waits here until an address bar is on screen
@@ -28,18 +38,81 @@ final class BrowserTabViewModel: Identifiable {
   private(set) var isAddressBarFocusRequested = false
 
   /// Where address bar text that is not an address is sent.
-  private let searchProvider: SearchProvider
+  var searchProvider: SearchProvider
 
-  convenience init(engine: any Engine, searchProvider: SearchProvider) {
-    self.init(engine: engine, page: engine.makePage(), searchProvider: searchProvider)
+  /// Watches the page and records its visits, while there is a history to
+  /// record them in.
+  @ObservationIgnored private var historyWatcher: Task<Void, Never>?
+
+  convenience init(
+    engine: any Engine,
+    searchProvider: SearchProvider,
+    history: (any HistoryStore)? = nil,
+    suggestionStore: (any BrowserDataStore)? = nil,
+    restoredURL: URL? = nil
+  ) {
+    self.init(
+      engine: engine,
+      page: engine.makePage(),
+      searchProvider: searchProvider,
+      history: history,
+      suggestionStore: suggestionStore,
+      restoredURL: restoredURL
+    )
   }
 
-  /// - Parameter page: A page made by `engine`. Passed in so a test can keep
-  ///   hold of the page its tab is showing.
-  init(engine: any Engine, page: any Page, searchProvider: SearchProvider) {
+  /// - Parameters:
+  ///   - page: A page made by `engine`. Passed in so a test can keep hold of
+  ///     the page its tab is showing.
+  ///   - history: Where the tab records the pages it shows, or `nil` to
+  ///     record nothing, as a private window will.
+  ///   - suggestionStore: Where the address bar finds pages to suggest, or
+  ///     `nil` to suggest nothing.
+  ///   - restoredURL: The address a restored tab is about to load again,
+  ///     which is not recorded as a new visit when it does.
+  init(
+    engine: any Engine,
+    page: any Page,
+    searchProvider: SearchProvider,
+    history: (any HistoryStore)? = nil,
+    suggestionStore: (any BrowserDataStore)? = nil,
+    restoredURL: URL? = nil
+  ) {
     self.engine = engine
     self.page = page
     self.searchProvider = searchProvider
+    suggestions = suggestionStore.map(AddressSuggestions.init(store:))
+    if let history {
+      watchVisits(recordingIn: history, restoredURL: restoredURL)
+    }
+  }
+
+  isolated deinit {
+    historyWatcher?.cancel()
+    suggestionUpdate?.cancel()
+  }
+
+  /// Follows the page's state, whichever engine's page it is, and tells
+  /// `history` about each visit and title the ``VisitRecorder`` picks out.
+  /// Changes are written one at a time, in order. A store that fails to
+  /// record is ignored: losing a visit must not disturb browsing.
+  private func watchVisits(recordingIn history: any HistoryStore, restoredURL: URL?) {
+    historyWatcher = Task { [weak self] in
+      var recorder = VisitRecorder(restoredURL: restoredURL)
+      let snapshots = Observations { [weak self] in
+        self.map { PageSnapshot(of: $0.page) }
+      }
+      for await snapshot in snapshots {
+        guard let snapshot, let change = recorder.change(for: snapshot) else { continue }
+
+        switch change {
+        case .visit(let url, let title):
+          _ = try? await history.recordVisit(url: url, title: title, at: .now)
+        case .title(let title, let url):
+          try? await history.updateTitle(title, for: url)
+        }
+      }
+    }
   }
 
   /// The name of the engine rendering this tab.
@@ -50,6 +123,13 @@ final class BrowserTabViewModel: Identifiable {
   /// The stable identifier of the engine rendering this tab.
   var engineIdentifier: String {
     engine.identifier
+  }
+
+  /// What a saved session keeps of this tab: the address it is showing (the
+  /// one that failed, when it is showing a failure), the page's title, and
+  /// the engine.
+  var savedTab: SavedTab {
+    SavedTab(url: shownURL, title: page.title, engineIdentifier: engine.identifier)
   }
 
   /// Renders this tab with another engine: a new page from that engine takes
@@ -69,9 +149,18 @@ final class BrowserTabViewModel: Identifiable {
 
   /// The text in the address bar: what is being typed, or else the URL of
   /// what the tab is showing.
+  ///
+  /// Setting the text it already shows is not typing. A macOS text field
+  /// writes its text back when it ends editing, after a submitted address
+  /// has started loading; taken as typing, that would bring up suggestions
+  /// for the page's own address.
   var addressText: String {
     get { typedAddress ?? shownURL?.absoluteString ?? "" }
-    set { typedAddress = newValue }
+    set {
+      guard typedAddress != nil || newValue != addressText else { return }
+
+      typedAddress = newValue
+    }
   }
 
   /// The tab's title: the page's title, or its host while it has none.
@@ -88,6 +177,17 @@ final class BrowserTabViewModel: Identifiable {
     guard let failure = page.lastNavigationFailure, failure.reason != .cancelled else { return nil }
 
     return failure
+  }
+
+  /// The address of the page the tab is showing, for bookmarking it, or
+  /// `nil` when it is showing a failure or nothing.
+  var pageURL: URL? {
+    navigationFailure == nil ? page.currentURL : nil
+  }
+
+  /// The page's own title. Empty when it has none.
+  var pageTitle: String {
+    page.title
   }
 
   /// The URL of what the tab is showing: the address that failed when it is
@@ -123,9 +223,14 @@ final class BrowserTabViewModel: Identifiable {
     page.load(url)
   }
 
-  /// Loads what is in the address bar: the address, or a web search for text
-  /// that is not one. Does nothing when there is no text.
+  /// Loads what is in the address bar: the highlighted suggestion, else the
+  /// address, or a web search for text that is not one. Does nothing when
+  /// there is no text.
   func submitAddress() {
+    if let suggestion = highlightedSuggestion {
+      return load(suggestion.url)
+    }
+
     let typed = TypedAddress(text: addressText)
     let searchURL = typed.searchTerms.flatMap(searchProvider.searchURL(for:))
     guard let url = typed.url ?? searchURL else { return }

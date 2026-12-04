@@ -15,19 +15,20 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../EngineInterface")
+    .package(path: "../BrowserData"),
+    .package(path: "../EngineInterface"),
   ],
   targets: [
     .target(
       name: "BrowserUI",
-      dependencies: ["EngineInterface"],
+      dependencies: ["BrowserData", "EngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "BrowserUITests",
-      dependencies: ["BrowserUI", "EngineInterface"],
+      dependencies: ["BrowserData", "BrowserUI", "EngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

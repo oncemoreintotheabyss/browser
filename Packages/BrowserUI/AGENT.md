@@ -7,13 +7,21 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 The SwiftUI views and view models of the browser's own interface: the window, the tab bar, the address bar, the navigation buttons, the loading indicator, the menu bar commands, and the place where an engine's content goes.
 A window holds any number of tabs, and each tab is rendered by the engine chosen for it.
 It knows engines only through `EngineInterface` and must never depend on `WebKitEngine` or any other engine package.
-It holds no app entry point (that is `Apps/Browser`) and no persistence (history, bookmarks, settings are later packages).
+It decides when history, bookmarks, the session, and settings change (recording visits, saving the session, the settings view) and shows them (suggestions, the Bookmarks menu, the bookmarks and history sheet); `BrowserData` stores them.
+It holds no app entry point (that is `Apps/Browser`) and does not choose a store: the app hands one in.
 
 ## Contract
 
-Exposed: `BrowserWindow(engines:homeURL:searchProvider:)`, the root view, one per window; `BrowserCommands`, the menu bar commands; and `SearchProvider`, the value that says where a search goes. Everything else is internal.
+Exposed:
 
-Consumed: `Engine` and `Page` from `EngineInterface`.
+- `BrowserModel(engines:store:homeURLOverride:sessionSaveDelay:)`: the browser as a whole, one per app, shared by every window: engines, store, settings (`settings`, `updateSettings(_:)`), bookmarks, the open windows, and session save and restore.
+- `BrowserWindow(model:)`: the root view, one per window, in a `WindowGroup` whose identifier is `BrowserWindow.sceneID`.
+- `BrowserCommands(model:)`: the menu bar commands.
+- `BrowserSettingsView(model:)`: the settings form, for the app's `Settings` scene on macOS.
+
+Everything else is internal.
+
+Consumed: `Engine` and `Page` from `EngineInterface`; the store protocols, models, and `SearchProvider` from `BrowserData` (the tests use its `InMemoryBrowserDataStore`).
 
 Layout rules: one view per file, one view model per file, one model per file.
 
@@ -25,6 +33,18 @@ No upstream suite. View models and models are tested with Swift Testing against 
 
 Newest first.
 
+- The Close Tab and Close Window commands replace the system's Close only while a browser window has the focus (`if window != nil` in `BrowserCommands`). Seen in the running app: with them always in place, Command-W did nothing in the Settings window, because the replacement was disabled there and the system's Close was gone.
+- Setting `addressText` to the text it already shows is not typing. Seen in the running app: after Return, the macOS text field writes its text back once the load has started, which brought up suggestions for the page's own address.
+- Settings: on macOS, `BrowserSettingsView` in the app's `Settings` scene, which brings Command-Comma; on iOS, a sheet from the menu at the end of the tab bar. Each change is saved at once through `BrowserModel.updateSettings(_:)`; the search provider reaches every open tab. The home page is applied as soon as the typed text is an address (by `TypedAddress`'s rules), and empty text means windows start empty. The choice of providers is `SearchProvider.builtIn`; a custom template is not offered yet.
+- Bookmarks and history are one sheet per window (`LibrarySheet`) with a segmented picker, opened by Show Bookmarks (Option-Command-B, Bookmarks menu) and Show History (Command-Y, History menu), as in Safari, or from the menu at the end of the tab bar. A sheet rather than a window, because it works the same on iOS and opening a page from it knows which window to show it in. Each list has a search field; a row's context menu deletes it (and renames or moves a bookmark); the history has Clear History for the last hour, today, or everything. The segmented picker is above the list rather than in the toolbar: in a sheet on macOS a `principal` toolbar item was not shown at all.
+- Bookmark This Page (Command-D) adds the page at the end of the top level with its title (its host when it has none) and does nothing for a page already bookmarked; renaming and filing happen in the bookmarks sheet. The Bookmarks menu lists the tree, folders as submenus, and opens a bookmark in the focused window's tab. Rejected for now: a sheet to choose the folder on every Command-D (one more step for the common case).
+- Address bar suggestions are `AddressSuggestions`, owned by each tab: up to three bookmarks whose title or URL contains the text, then history pages as ranked by the store, eight at most, each URL once. They update on every change of the typed text, a newer lookup replacing an older one. They show in an overlay at the top of the tab's content, under the address bar, only while there is typed text. Down and Up move a highlight (`onKeyPress` on the text field, checked to reach it in the running app); Return opens the highlighted one, or what was typed when none is; Escape hides them and keeps the text; clicking one opens it. The arrow keys are left to the text field when there are no suggestions. Rejected: a popover (on macOS it takes the key focus from the text field).
+- Session restore: `BrowserModel` reads the settings and the saved session once (`load()`), then each `BrowserWindow`, as it appears, asks it for a window (`openWindow()`): the next saved window not yet restored, or one tab at the home page. The first window also learns how many saved windows are left (`takeWindowsToOpen()`, nonzero once) and opens that many with `openWindow(id: BrowserWindow.sceneID)`, so several windows come back as several windows. A tab whose engine is not in the list comes back with the first engine. Where windows cannot be opened (`supportsMultipleWindows` false, an iPhone), only the first saved window opens; the others stay in the saved session. A home page given at launch (`homeURLOverride`, the app's `-HomeURL`) skips the restore, so scripted checks start where they ask to.
+- Session save: `BrowserModel.savedSession` is every open window's `savedWindow` plus the saved windows not restored yet (so a restore under way cannot lose them). It is observed with `Observations`, and saved once it has not changed for `sessionSaveDelay` (one second by default), each change restarting the wait. A window that closes (last tab closed, or `onDisappear`) leaves the session. Known gap: a change made less than the delay before quitting is not saved, because there is no SwiftUI-only hook that runs reliably at quit.
+- A visit is recorded when a tab's page has finished loading an `http` or `https` address without failing and that address differs from the one this tab recorded last (`VisitRecorder`). So a reload, or switching the tab's engine, is not a new visit; going back to the previous page is. Failed and stopped loads are not visits. A title that arrives after the visit updates the page's title in history. A restored tab starts with its address as already recorded, so a relaunch does not add a visit per restored tab. Rejected: watching for the `isLoading` true-to-false edge (`Observations` may coalesce a fast load into one change) and hooking `load(_:)` (misses links followed inside the page).
+- The private-browsing seam: a tab records visits only when given a `history` store; `BrowserWindowViewModel(recordsHistory: false)` makes tabs that record nothing but still get suggestions. A private window will pass `false`; nothing does yet.
+- A tab follows its page with `Observations` in a task it cancels in `isolated deinit`; it reads `self.page` inside the observed closure, so switching engines is followed without restarting. Store errors while recording are ignored (`try?`): losing a visit must not disturb browsing.
+- `SearchProvider` moved to `BrowserData` (it is a stored setting now). This package re-exports nothing; the app imports `BrowserData` itself.
 - Engines are told apart by `Engine.identifier` everywhere: switching a tab's engine, the picker's checked item, and the `ForEach` identity in the picker and the New Tab menu. The name is only shown. This replaces matching by `name`, so two engines that share a name are still two choices.
 - The address bar's text input settings are in `addressInputTraits()`, the package's one `#if os(iOS)`: `textInputAutocapitalization` does not exist on macOS. The URL keyboard is not asked for, because `keyboardType` takes a UIKit type and the address bar also takes search terms.
 - The engine's content view ignores the bottom safe area, so a page runs to the bottom edge of an iPhone or iPad screen instead of stopping above the home indicator with a blank strip under it (seen in the simulators). The failure view keeps the safe area.

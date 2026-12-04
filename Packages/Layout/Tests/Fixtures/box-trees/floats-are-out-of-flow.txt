@@ -1,0 +1,18 @@
+block node=0
+  block anonymous
+    text node=1 "a"
+    block node=2 float=left
+  block node=3
+  block node=5 float=right
+    text node=6 "b"
+  block node=8
+  block anonymous
+    inline node=9 no-end-edge
+      block node=10 float=left
+  block node=11
+  block node=12 float=left
+  block node=13
+  block anonymous
+    inline node=9 no-start-edge
+  block node=14
+    block node=15 float=left

@@ -97,7 +97,7 @@ struct HorizontalPlacement {
     case .atomic(let index):
       append(.atomic(index: index, left: cursor))
       cursor += widths.content.atomics[index].outerWidth
-    case .forcedBreak:
+    case .float, .forcedBreak:
       break
     }
   }

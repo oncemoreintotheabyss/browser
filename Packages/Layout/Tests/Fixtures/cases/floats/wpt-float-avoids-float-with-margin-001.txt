@@ -1,0 +1,6 @@
+viewport 800x600
+block node=0 (0,0) 800x56
+  block node=1 (8,8) 784x40 margin=[8 8 8 8]
+    block node=2 (8,8) 100x40 margin=[0 684 0 0]
+      block node=4 (58,8) 50x10
+      block node=6 (48,18) 20x20 margin=[0 0 0 40]

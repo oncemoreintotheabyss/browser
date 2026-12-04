@@ -1,0 +1,30 @@
+{
+  "description": "A left float whose left margin makes its margin box too wide for the space left of an earlier right float moves down below the right float (section 9.5.1, rule 3, counts outer edges).",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/floats/float-avoids-float-with-margin-001.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "height": 40, "line-height": { "number": 1 }, "width": 100 },
+              "children": [
+                { "node": 4, "text": "\n " },
+                { "node": 5, "style": { "display": "block", "float": "right", "font-family": [{ "name": "Ahem" }], "font-size": 20, "height": 10, "line-height": { "number": 1 }, "width": 50 } },
+                { "node": 6, "text": "\n " },
+                { "node": 7, "style": { "display": "block", "float": "left", "font-family": [{ "name": "Ahem" }], "font-size": 20, "height": 20, "line-height": { "number": 1 }, "margin-left": 40, "width": 20 } },
+                { "node": 8, "text": "\n" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

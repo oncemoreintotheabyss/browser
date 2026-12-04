@@ -40,7 +40,9 @@ public struct DocumentLayout: Sendable {
       direction: root.style.direction
     )
     let measurer = StyledTextMeasurer(measurer: textMeasurer)
-    let laidOut = BlockLayout(measurer: measurer).layout(root, in: initialContainingBlock)
+    var floats = FloatContext()
+    let laidOut = BlockLayout(measurer: measurer)
+      .layout(root, in: initialContainingBlock, at: .origin, floats: &floats)
     var fragment = laidOut.fragment
     // The root element's margins do not collapse with anything
     // (CSS 2, section 8.3.1), so its top margin is all there is above it.

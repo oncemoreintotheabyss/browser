@@ -1,0 +1,24 @@
+{
+  "description": "A float met after text on a line counts that text when deciding whether it fits beside it: the second float, as wide as the space left beside the first, does not fit beside the H and goes below the line.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/floats/floats-placement-vertical-004.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-size": 5 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-size": 5, "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8, "width": 200 },
+          "children": [
+            { "node": 3, "text": "\n\n" },
+            { "node": 4, "style": { "display": "block", "float": "left", "font-size": 5, "height": 100, "width": 100 } },
+            { "node": 5, "text": "\nH\n" },
+            { "node": 6, "style": { "display": "block", "float": "left", "font-size": 5, "height": 100, "width": 100 } },
+            { "node": 7, "text": "\n" }
+          ]
+        }
+      ]
+    }
+  }
+}

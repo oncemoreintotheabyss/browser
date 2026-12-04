@@ -1,0 +1,7 @@
+viewport 800x600
+block node=0 (0,0) 800x113
+  block node=1 (8,8) 200x5 margin=[8 592 8 8]
+    line (108,8) 100x5 baseline=4
+      text node=4 (108,8) 5x5 baseline=4 "H"
+    block node=3 (8,8) 100x100
+    block node=5 (108,13) 100x100

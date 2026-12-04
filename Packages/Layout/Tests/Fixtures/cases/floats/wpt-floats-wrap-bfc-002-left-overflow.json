@@ -1,0 +1,40 @@
+{
+  "description": "A box with overflow: hidden beside a left float 100 wide, in a block formatting context 300 wide, narrows to the 200 left beside it. It holds two inline-blocks 150 wide, which go on two lines, so it is as tall as the float. The test's table cell is a block with display: flow-root here.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/floats/floats-wrap-bfc-002-left-overflow.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "flow-root", "width": 300 },
+              "children": [
+                { "node": 4, "text": "\n  " },
+                { "node": 5, "style": { "display": "block", "float": "left", "height": 100, "width": 100 } },
+                { "node": 6, "text": "\n  " },
+                {
+                  "node": 7,
+                  "style": { "display": "block", "overflow-x": "hidden", "overflow-y": "hidden" },
+                  "children": [
+                    { "node": 8, "text": "\n    " },
+                    { "node": 9, "style": { "display": "inline-block", "height": 50, "vertical-align": "bottom", "width": 150 } },
+                    { "node": 10, "text": "\n    " },
+                    { "node": 11, "style": { "display": "inline-block", "height": 50, "vertical-align": "bottom", "width": 150 } },
+                    { "node": 12, "text": "\n  " }
+                  ]
+                },
+                { "node": 13, "text": "\n" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

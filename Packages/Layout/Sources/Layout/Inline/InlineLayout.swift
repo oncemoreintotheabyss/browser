@@ -1,6 +1,23 @@
 import DisplayList
 import StyleOutput
 
+/// Where the content box of a block container that holds lines is.
+struct LineFrame: Sendable {
+  /// The top-left corner of the content box in the container's border box.
+  var origin: Point
+
+  /// The same corner in the block formatting context.
+  var position: Point
+
+  /// The width of the content box.
+  var width: Double
+
+  /// The container's border box in the block formatting context.
+  var containerOrigin: Point {
+    Point(x: position.x - origin.x, y: position.y - origin.y)
+  }
+}
+
 /// Lays out an inline formatting context: the inline-level children of one
 /// block container, in line boxes stacked from the top of its content box.
 ///
@@ -10,57 +27,130 @@ import StyleOutput
 /// boxes. Thus, a paragraph is a vertical stack of line boxes. Line boxes
 /// are stacked with no vertical separation (except as specified elsewhere)
 /// and they never overlap."
+///
+/// [Section 9.5](https://drafts.csswg.org/css2/#floats): "a line box next
+/// to a float is shortened to make room for the margin box of the float.
+/// [...] If a shortened line box is too small to contain any content, then
+/// the line box is shifted downward (and its width recomputed) until either
+/// some content fits or there are no more floats present." A line is too
+/// small when what is on it overflows it, which only happens when it holds
+/// a single piece that cannot be broken.
 struct InlineLayout {
   let measurer: StyledTextMeasurer
 
-  /// The line boxes, and the distance from the top of the first to the
-  /// bottom of the last.
+  /// The line boxes and the floats among them, and the distance from the
+  /// top of the content box to the bottom of the last line.
   struct Result {
-    var lines: [Fragment] = []
+    var fragments: [Fragment] = []
     var height = 0.0
+    var hasLines = false
   }
 
-  /// Lays out `content` in line boxes `width` wide whose first top-left
-  /// corner is `origin` in the container's border box.
+  /// What carries over from one line to the next.
+  private struct LinesState {
+    let frame: LineFrame
+    var breaker: LineBreaker
+    var placement: HorizontalPlacement
+    var floats: InlineFloats
+
+    /// How far down from the top of the content box the next line goes.
+    var offset = 0.0
+
+    /// The top of the next line in the block formatting context.
+    var top: Double { frame.position.y + offset }
+  }
+
+  /// Lays out `content` in line boxes in `frame`, beside and below the
+  /// floats of its block formatting context, adding its own floats to them.
   func layout(
     _ content: InlineContent,
     container: ComputedStyle,
-    width: Double,
-    origin: Point
+    frame: LineFrame,
+    floats: inout FloatContext
   ) -> Result {
     let widths = InlineWidths(content: content, measurer: measurer)
-    var breaker = LineBreaker(widths: widths, available: width)
-    var placement = HorizontalPlacement(widths: widths)
-    let trimming = LineTrimming(measurer: measurer)
-    let builder = LineBoxBuilder(
-      content: content,
-      measurer: measurer,
-      container: container,
-      available: width
+    var state = LinesState(
+      frame: frame,
+      breaker: LineBreaker(widths: widths, items: content.items),
+      placement: HorizontalPlacement(widths: widths),
+      floats: InlineFloats(
+        floats: content.floats,
+        context: floats,
+        left: frame.position.x,
+        right: frame.position.x + frame.width,
+        lineHeight: InlineMetrics(style: container, measurer: measurer).lineHeight
+      )
     )
     var result = Result()
-    for line in breaker.lines(of: content.items) {
+    while let line = nextLine(&state, content: content, container: container) {
+      if let line {
+        result.fragments.append(.line(line))
+        result.hasLines = true
+      }
+      // A float's fragment follows the line it was met on.
+      for index in state.floats.takePlaced() {
+        let float = content.floats[index].fragment(
+          in: state.floats.context, containerOrigin: frame.containerOrigin)
+        result.fragments.append(.box(float))
+      }
+    }
+    result.height = state.offset
+    floats = state.floats.context
+    return result
+  }
+
+  /// Fills and builds the next line. Answers nil when there are no more
+  /// lines, and a nil line for a line that does not exist.
+  private func nextLine(
+    _ state: inout LinesState,
+    content: InlineContent,
+    container: ComputedStyle
+  ) -> LineFragment?? {
+    let trimming = LineTrimming(measurer: measurer)
+    while true {
+      state.floats.startLine(at: state.top)
+      let saved = state
+      guard
+        let line = state.breaker.nextLine(available: state.floats.band.width, floats: &state.floats)
+      else {
+        state.floats.finishLine(bottom: state.top)
+        return nil
+      }
       let (items, trailingHangingWidth) = trimming.trimmed(line)
-      var hangingWidth = trailingHangingWidth
-      let placed = placement.place(items)
+      let placed = state.placement.place(items)
       guard Self.exists(items, endsWithForcedBreak: line.endsWithForcedBreak, in: content) else {
+        state.floats.finishLine(bottom: state.top)
+        return .some(nil)
+      }
+      let band = state.floats.band
+      if placed.width - trailingHangingWidth > band.width, band.isShortened,
+        let below = state.floats.context.nextBottom(below: state.top)
+      {
+        state = saved
+        state.offset = below - state.frame.position.y
         continue
       }
       // Spaces before a forced break hang only if they would overflow
       // (CSS Text 3, section 4.1.2: "conditionally hang").
-      if line.endsWithForcedBreak, placed.width <= width {
-        hangingWidth = 0
-      }
-      let fragment = builder.line(
+      let spacesFitBeforeBreak = line.endsWithForcedBreak && placed.width <= band.width
+      let fragment = LineBoxBuilder(
+        content: content,
+        measurer: measurer,
+        container: container,
+        available: band.width
+      ).line(
         placed.items,
         width: placed.width,
-        hangingWidth: hangingWidth,
-        origin: Point(x: origin.x, y: origin.y + result.height)
+        hangingWidth: spacesFitBeforeBreak ? 0 : trailingHangingWidth,
+        origin: Point(
+          x: band.left - state.frame.position.x + state.frame.origin.x,
+          y: state.frame.origin.y + state.offset
+        )
       )
-      result.lines.append(.line(fragment))
-      result.height += fragment.rectangle.size.height
+      state.offset += fragment.rectangle.size.height
+      state.floats.finishLine(bottom: state.top)
+      return fragment
     }
-    return result
   }
 
   /// Whether a line exists at all.
@@ -83,7 +173,7 @@ struct InlineLayout {
       switch item {
       case .atomic, .tab: true
       case .end(let index), .start(let index): content.boxes[index].hasNonZeroEdges
-      case .forcedBreak: false
+      case .float, .forcedBreak: false
       case .text(let segment): !segment.text.isEmpty
       }
     }

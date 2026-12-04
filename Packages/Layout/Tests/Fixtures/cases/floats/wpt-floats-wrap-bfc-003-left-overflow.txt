@@ -1,0 +1,8 @@
+viewport 800x600
+block node=0 (0,0) 800x116
+  block node=1 (8,8) 784x100 margin=[8 8 8 8]
+    block node=2 (8,8) 300x100 margin=[0 484 0 0]
+      block node=4 (8,8) 100x100
+      block node=6 (108,8) 200x50 margin=[0 0 0 100]
+        line (108,8) 200x50 baseline=46.8
+          atomicInline node=8 (108,8) 250x50

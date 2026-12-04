@@ -124,14 +124,6 @@
 15.2.3.6-4-589.js strict
 15.2.3.6-4-591.js sloppy
 15.2.3.6-4-591.js strict
-15.2.3.6-4-603.js sloppy
-15.2.3.6-4-603.js strict
-15.2.3.6-4-604.js sloppy
-15.2.3.6-4-604.js strict
-15.2.3.6-4-607.js sloppy
-15.2.3.6-4-607.js strict
-15.2.3.6-4-608.js sloppy
-15.2.3.6-4-608.js strict
 15.2.3.6-4-612.js sloppy
 15.2.3.6-4-612.js strict
 15.2.3.6-4-613.js sloppy

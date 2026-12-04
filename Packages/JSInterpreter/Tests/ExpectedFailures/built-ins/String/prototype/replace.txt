@@ -8,10 +8,6 @@ S15.5.4.11_A1_T16.js sloppy
 S15.5.4.11_A1_T16.js strict
 S15.5.4.11_A1_T17.js sloppy
 S15.5.4.11_A1_T17.js strict
-S15.5.4.11_A1_T5.js sloppy
-S15.5.4.11_A1_T5.js strict
-S15.5.4.11_A1_T6.js sloppy
-S15.5.4.11_A1_T6.js strict
 S15.5.4.11_A1_T8.js sloppy
 S15.5.4.11_A1_T8.js strict
 S15.5.4.11_A2_T1.js sloppy

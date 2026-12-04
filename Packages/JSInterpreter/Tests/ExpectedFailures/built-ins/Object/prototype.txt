@@ -1,8 +1,4 @@
-setPrototypeOf-with-different-values.js sloppy
-setPrototypeOf-with-different-values.js strict
 setPrototypeOf-with-non-circular-values-__proto__.js sloppy
 setPrototypeOf-with-non-circular-values-__proto__.js strict
 setPrototypeOf-with-non-circular-values.js sloppy
 setPrototypeOf-with-non-circular-values.js strict
-setPrototypeOf-with-same-value.js sloppy
-setPrototypeOf-with-same-value.js strict

@@ -1,7 +1,3 @@
-consistent-value-function-arguments.js sloppy
-consistent-value-function-arguments.js strict
-consistent-value-function-caller.js sloppy
-consistent-value-function-caller.js strict
 consistent-value-regexp-dollar1.js sloppy
 consistent-value-regexp-dollar1.js strict
 consistent-writable-regexp-dollar1.js sloppy

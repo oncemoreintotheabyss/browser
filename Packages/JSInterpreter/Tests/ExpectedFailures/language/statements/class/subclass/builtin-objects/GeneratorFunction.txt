@@ -1,10 +1,4 @@
-instance-length.js sloppy
-instance-length.js strict
-instance-name.js sloppy
-instance-name.js strict
 instance-prototype.js sloppy
 instance-prototype.js strict
 regular-subclassing.js sloppy
 regular-subclassing.js strict
-super-must-be-called.js sloppy
-super-must-be-called.js strict

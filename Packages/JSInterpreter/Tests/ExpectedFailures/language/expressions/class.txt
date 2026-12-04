@@ -71,5 +71,3 @@ private-static-setter-multiple-evaluations-of-class-factory.js strict
 private-static-setter-multiple-evaluations-of-class-function-ctor.js sloppy
 private-static-setter-multiple-evaluations-of-class-function-ctor.js strict
 private-static-setter-multiple-evaluations-of-class-realm.js sloppy
-restricted-properties.js sloppy
-restricted-properties.js strict

@@ -18,8 +18,6 @@ eval-spread.js sloppy
 eval-spread.js strict
 eval-strictness-inherit-non-strict.js sloppy
 eval-strictness-inherit-strict.js strict
-spread-obj-with-overrides.js sloppy
-spread-obj-with-overrides.js strict
 tco-call-args.js strict
 tco-member-args.js strict
 tco-non-eval-function-dynamic.js sloppy

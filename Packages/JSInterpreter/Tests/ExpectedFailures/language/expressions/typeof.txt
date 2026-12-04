@@ -4,10 +4,6 @@ built-in-exotic-objects-no-call.js sloppy
 built-in-exotic-objects-no-call.js strict
 built-in-functions.js sloppy
 built-in-functions.js strict
-built-in-ordinary-objects-no-call.js sloppy
-built-in-ordinary-objects-no-call.js strict
-get-value.js sloppy
-get-value.js strict
 native-call.js sloppy
 native-call.js strict
 null.js sloppy

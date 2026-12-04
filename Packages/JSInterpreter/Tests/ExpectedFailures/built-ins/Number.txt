@@ -1,6 +1,4 @@
 bigint-conversion.js sloppy
 bigint-conversion.js strict
-is-a-constructor.js sloppy
-is-a-constructor.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict

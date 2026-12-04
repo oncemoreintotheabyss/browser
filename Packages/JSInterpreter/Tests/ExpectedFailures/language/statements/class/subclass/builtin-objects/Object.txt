@@ -1,4 +1,0 @@
-regular-subclassing.js sloppy
-regular-subclassing.js strict
-replacing-prototype.js sloppy
-replacing-prototype.js strict

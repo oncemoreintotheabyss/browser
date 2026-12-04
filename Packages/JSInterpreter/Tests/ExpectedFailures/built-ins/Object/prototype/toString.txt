@@ -2,8 +2,6 @@ Object.prototype.toString.call-bigint.js sloppy
 Object.prototype.toString.call-bigint.js strict
 Object.prototype.toString.call-date.js sloppy
 Object.prototype.toString.call-date.js strict
-Object.prototype.toString.call-function.js sloppy
-Object.prototype.toString.call-function.js strict
 Object.prototype.toString.call-regexp.js sloppy
 Object.prototype.toString.call-regexp.js strict
 proxy-array.js sloppy

@@ -1,2 +1,0 @@
-method-symbol-order.js sloppy
-method-symbol-order.js strict

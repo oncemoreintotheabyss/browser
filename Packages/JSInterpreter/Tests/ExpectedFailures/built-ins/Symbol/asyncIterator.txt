@@ -1,2 +1,0 @@
-cross-realm.js sloppy
-cross-realm.js strict

@@ -1,5 +1,3 @@
-ArrowFunction_restricted-properties.js sloppy
-ArrowFunction_restricted-properties.js strict
 cannot-override-this-with-thisArg.js sloppy
 cannot-override-this-with-thisArg.js strict
 eval-var-scope-syntax-err.js sloppy

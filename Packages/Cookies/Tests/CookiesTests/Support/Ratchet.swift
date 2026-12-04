@@ -18,8 +18,9 @@ struct Ratchet {
   static let isUpdating =
     ProcessInfo.processInfo.environment["COOKIES_UPDATE_EXPECTED_FAILURES"] == "1"
 
-  /// The row of the repo's conformance report, such as `http-state parser`.
-  let name: String
+  /// The row of the repo's conformance report, such as `http-state parser`, or nil for cases
+  /// ported from an upstream file rather than read from it, which are not reported.
+  let name: String?
 
   /// The suite's folder in `Suites/`, such as `http-state`.
   let suite: String
@@ -38,15 +39,17 @@ struct Ratchet {
     let expected = read()
     let passing = outcomes.count { $0.passed }
     print("CONFORMANCE \(suite)/\(path): \(passing) of \(outcomes.count) passing")
-    try ConformanceResult(
-      name: name,
-      area: .urlAndEncoding,
-      suite: suite,
-      path: path,
-      passing: passing,
-      total: outcomes.count,
-      expectedFailures: expected.count
-    ).write()
+    if let name {
+      try ConformanceResult(
+        name: name,
+        area: .urlAndEncoding,
+        suite: suite,
+        path: path,
+        passing: passing,
+        total: outcomes.count,
+        expectedFailures: expected.count
+      ).write()
+    }
 
     if Self.isUpdating {
       try write(failures)

@@ -24,7 +24,7 @@ struct IntrinsicSizes: Hashable, Sendable {
 /// `auto` and as none, which is how CSS Box Sizing 3 (section 5.2.1) treats
 /// percentages that would make the result cyclic.
 struct IntrinsicWidths {
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The widths of a block container's content box.
   func contentSizes(of box: Box) -> IntrinsicSizes {

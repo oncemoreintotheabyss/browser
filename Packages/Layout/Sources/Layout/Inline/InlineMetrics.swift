@@ -23,7 +23,7 @@ struct InlineMetrics: Sendable {
 
   var fontSize: Double
 
-  init(style: ComputedStyle, measurer: any TextMeasuring) {
+  init(style: ComputedStyle, measurer: StyledTextMeasurer) {
     extents = measurer.extents(of: style)
     fontSize = style.fontSize
     lineHeight = style.lineHeight.resolved(fontSize: style.fontSize) ?? extents.normalLineHeight

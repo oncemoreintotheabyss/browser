@@ -4,9 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+
 - Added fragment tree fixtures with text for Paint: `generated-content`, `headings-and-paragraphs`, and `mixed-inline`.
 - Added inline-blocks, sized by shrink-to-fit from min-content and max-content widths, and aligned by their last line's baseline.
-- Added inline layout: line boxes, white space processing, line breaking at spaces, inline boxes split across lines, `line-height` and `vertical-align`, `text-align`, measured through a provisional `TextMeasuring` protocol. `DocumentLayout` now takes a text measurer. `Fragment` has `line` and `text` cases.
+- Added inline layout: line boxes, white space processing, line breaking at spaces, inline boxes split across lines, `line-height` and `vertical-align`, `text-align`, measured through Typesetting's `TextMeasuring`. `DocumentLayout(viewport:textMeasurer:)` takes Typesetting's `TextMeasurer`, or `FixedWidthTextMeasurer` in tests. `Fragment` has `line` and `text` cases.
 
 - Added `Tests/Fixtures/fragment-trees/nested-blocks`, a fragment tree fixture for Paint, as JSON and as text.
 - Added margin collapsing per CSS 2 section 8.3.1: siblings, parent with first and last child, through empty boxes, and the cases that prevent it, with cases ported from web-platform-tests.

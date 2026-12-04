@@ -7,7 +7,7 @@ import StyleOutput
 /// corner is 0, 0) and written relative to the parent fragment.
 struct FragmentPlacement {
   let content: InlineContent
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The top and bottom of the line box, relative to its baseline.
   let lineTop: Double

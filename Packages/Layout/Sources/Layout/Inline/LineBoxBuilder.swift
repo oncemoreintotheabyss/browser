@@ -5,7 +5,7 @@ import StyleOutput
 /// vertically, sizes the line box, and applies `text-align`.
 struct LineBoxBuilder {
   let content: InlineContent
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The block container's style: the strut's font and line height, and
   /// `text-align` and `direction`.

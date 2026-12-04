@@ -11,7 +11,7 @@ import StyleOutput
 /// are stacked with no vertical separation (except as specified elsewhere)
 /// and they never overlap."
 struct InlineLayout {
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The line boxes, and the distance from the top of the first to the
   /// bottom of the last.

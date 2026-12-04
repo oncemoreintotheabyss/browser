@@ -17,7 +17,7 @@
 /// Inline box boundaries do not stop a sequence: the spaces are found by
 /// looking through the starts and ends of inline boxes.
 struct LineTrimming {
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The line's items with collapsible spaces removed from both ends, and
   /// the width of preserved spaces that hang at its end.

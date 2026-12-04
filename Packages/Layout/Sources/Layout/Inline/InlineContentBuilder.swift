@@ -3,7 +3,7 @@ import StyleOutput
 /// Flattens the inline-level children of a block container into the items
 /// of its inline formatting context, collapsing white space on the way.
 struct InlineContentBuilder {
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The width of the block container's content box, which percentages on
   /// inline boxes' padding and margins refer to.
@@ -16,7 +16,7 @@ struct InlineContentBuilder {
   private var collapsing = WhiteSpaceCollapsing()
 
   init(
-    measurer: any TextMeasuring,
+    measurer: StyledTextMeasurer,
     containingBlockWidth: Double,
     layoutAtomic: @escaping (Box) -> LaidOutBlock
   ) {

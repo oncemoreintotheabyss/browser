@@ -3,7 +3,7 @@ import StyleOutput
 /// How much room each inline item takes on a line.
 struct InlineWidths {
   let content: InlineContent
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// The width of `item` when it starts `start` from the start of the line.
   func width(of item: InlineItem, at start: Double) -> Double {

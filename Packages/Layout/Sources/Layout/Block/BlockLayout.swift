@@ -33,7 +33,7 @@ struct BlockContents: Sendable {
 ///
 /// [CSS 2, section 9.4.1](https://drafts.csswg.org/css2/#block-formatting)
 struct BlockLayout {
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// Sizes a block-level box and places everything inside it.
   func layout(_ box: Box, in containingBlock: ContainingBlock) -> LaidOutBlock {

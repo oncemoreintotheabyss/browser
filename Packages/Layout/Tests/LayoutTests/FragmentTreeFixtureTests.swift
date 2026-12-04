@@ -3,6 +3,7 @@ import Foundation
 import Layout
 import StyleOutput
 import Testing
+import Typesetting
 
 /// The fixtures Paint builds against: for each styled tree in the StyleOutput
 /// package's fixtures that Layout can lay out in full, the fragment tree it
@@ -16,7 +17,7 @@ import Testing
   private static let viewport = Size(width: 800, height: 600)
 
   private func layout(_ name: String) throws -> FragmentTree {
-    DocumentLayout(viewport: Self.viewport, textMeasurer: AhemTextMeasurer())
+    DocumentLayout(viewport: Self.viewport, textMeasurer: FixedWidthTextMeasurer())
       .fragmentTree(for: try Fixtures.styledTree(named: name))
   }
 

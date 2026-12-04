@@ -48,7 +48,7 @@ struct AlignedItem: Sendable {
 /// inline box, which is what browsers do and what CSS Inline 3 specifies.
 struct VerticalAlignment {
   let content: InlineContent
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
 
   /// Aligns items whose parent has the given metrics.
   func align(_ items: [PlacedItem], in parent: InlineMetrics) -> [AlignedItem] {

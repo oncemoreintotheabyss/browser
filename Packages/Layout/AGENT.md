@@ -10,12 +10,11 @@ Not here: the cascade (Style), painting order and display lists (Paint), fonts a
 
 ## Contract
 
-Consumed: `StyledTree` and `ComputedStyle` from `StyleOutput` (read its `AGENT.md` for what Style guarantees), and `Point`, `Size`, `Rectangle` from `DisplayList`.
+Consumed: `StyledTree` and `ComputedStyle` from `StyleOutput` (read its `AGENT.md` for what Style guarantees); `Point`, `Size`, `Rectangle` from `DisplayList`; and from `Typesetting`, the `TextMeasuring` protocol (`lines(of:availableWidth:)` and `metrics(of:)`) with `Paragraph`, `ParagraphStyle`, `FontRequest`, and `FontMetrics`.
 
 Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values except `DocumentLayout` and the measuring protocol:
 
 - `DocumentLayout`: `DocumentLayout(viewport:textMeasurer:).fragmentTree(for:)` lays out a `StyledTree`.
-- `TextMeasuring` and `FontExtents`: what Layout asks of text. Provisional: see "Text measuring is provisional" under Decisions.
 - `FragmentTree`: `viewport` and `root`. `dump()` gives a deterministic text form.
 - `Fragment`: one node of the layout tree, an enum: `.box(BoxFragment)`, `.line(LineFragment)`, `.text(TextFragment)`. `rectangle`, `node`, and `children` read the fields every case has.
 - `BoxFragment`: `kind` (`block`, `inline`, `atomicInline`), `node`, `borderBox`, `margin`, `border`, `padding`, `children`, and the derived `paddingBox` and `contentBox`.
@@ -54,7 +53,7 @@ The compiler's `Codable`, as in `DisplayList`: a struct is an object keyed by pr
 - `Sources/Layout/BoxTree/`: `Box`, `BoxTreeBuilder`, and `AnonymousBoxes` (the two fix-ups that leave every block container with only block-level or only inline-level children).
 - `Sources/Layout/Block/`: one file per rule set. `BlockWidth` (CSS 2 sections 10.3.3 and 10.4), `BlockHeight` (10.5 and 10.7), `CollapsingMargin` (the arithmetic of 8.3.1), `MarginAdjacency` (which margins are adjoining), `BlockFlow` (stacking children and collapsing as it goes), `BlockLayout` (ties them together; 10.6.3).
 - `Sources/Layout/Block/IntrinsicWidths.swift`: min-content and max-content widths (CSS Box Sizing 3, section 5), for shrink-to-fit.
-- `Sources/Layout/Inline/`: one inline formatting context goes through, in order, `InlineContentBuilder` (flattens the box tree into `InlineItem`s, running `WhiteSpaceCollapsing`, phase I, and `TextSegmenter`, which cuts text at soft wrap opportunities), `LineBreaker` (items into lines), `LineTrimming` (phase II), `HorizontalPlacement` (x positions, inline box pieces), `VerticalAlignment` and `LineBoxBuilder` (section 10.8, `text-align`), and `FragmentPlacement` (fragments). `InlineLayout` runs them. `TextMeasuring.swift` is the provisional protocol.
+- `Sources/Layout/Inline/`: one inline formatting context goes through, in order, `InlineContentBuilder` (flattens the box tree into `InlineItem`s, running `WhiteSpaceCollapsing`, phase I, and `TextSegmenter`, which cuts text at soft wrap opportunities), `LineBreaker` (items into lines), `LineTrimming` (phase II), `HorizontalPlacement` (x positions, inline box pieces), `VerticalAlignment` and `LineBoxBuilder` (section 10.8, `text-align`), and `FragmentPlacement` (fragments). `InlineLayout` runs them. `StyledTextMeasurer` is the one place that talks to Typesetting.
 - `Sources/Layout/Fragments/`: the output types and `dump()`.
 - Every algorithm carries a comment citing the section it implements and quoting the sentences it follows. Keep that up: when the code and the quote disagree, one of them is a bug.
 
@@ -73,14 +72,14 @@ Until then:
 - `script/bootstrap` fetches five folders of `css/CSS2` at a pinned commit to `Suites/wpt`, for reading.
 - There is no ratchet: nothing runs wpt, so there is no pass count to hold.
 - Cases are ported by hand into `Tests/Fixtures/cases/`: a styled tree as JSON (what the test's markup and style sheet compute to) and the fragment tree it must lay out to, as the text `FragmentTree.dump()` writes. Each case's `source` names the wpt commit and file, or the section of the specification it is an example of, or `own`.
-- The expected geometry is exact. Everything here is arithmetic on the inputs, because every test measures text with `AhemTextMeasurer` (in `Tests/LayoutTests/Support/`): every character, space included, one em wide, ascent 0.8 em, descent 0.2 em, no line gap, x-height 0.8 em. Those are the numbers of Ahem, the font most wpt layout tests use, so a test written for Ahem ports with its own numbers.
+- The expected geometry is exact. Everything here is arithmetic on the inputs, because every test measures text with Typesetting's fake, `FixedWidthTextMeasurer`: every character, space included, one em wide, ascent 0.8 em, descent 0.2 em, no line gap, x-height 0.8 em. Those are the numbers of Ahem, the font most wpt layout tests use, so a test written for Ahem ports with its own numbers.
 
 ## Fixtures
 
 - `Tests/Fixtures/cases/<area>/<name>.json` and `.txt`: one case each, as above. The `.json` holds `description`, `source`, `viewport`, and `tree` (a `StyledTree`).
 - `Tests/Fixtures/box-trees/<name>.json` and `.txt`: the same, but the text is the box tree (`Box.dump()`), for the rules that decide which boxes exist.
 - `Tests/Fixtures/style-output-box-trees/<name>.txt`: the box trees of the StyleOutput package's fixtures.
-- `Tests/Fixtures/fragment-trees/<name>.json` and `.txt`: for Paint. The fragment tree of `../StyleOutput/Tests/Fixtures/<name>.json` laid out in a viewport 800 wide and 600 tall, as JSON and as text, with text measured by `AhemTextMeasurer`. So far: `generated-content`, `headings-and-paragraphs`, `mixed-inline`, `nested-blocks`. Text widths in them are Ahem's, not any real font's: Paint should draw them with whatever font it resolves and expect glyphs not to fill the boxes exactly.
+- `Tests/Fixtures/fragment-trees/<name>.json` and `.txt`: for Paint. The fragment tree of `../StyleOutput/Tests/Fixtures/<name>.json` laid out in a viewport 800 wide and 600 tall, as JSON and as text, with text measured by `FixedWidthTextMeasurer`. So far: `generated-content`, `headings-and-paragraphs`, `mixed-inline`, `nested-blocks`. Text widths in them are Ahem's, not any real font's: Paint should draw them with whatever font it resolves and expect glyphs not to fill the boxes exactly.
 
 Expected files are written by hand where the arithmetic is short (every case in `cases/` so far was). `RECORD_FIXTURES=1 script/test` writes what Layout produces over what was expected; read the diff before committing it, since a recorded file only proves that Layout does what it did.
 
@@ -90,7 +89,7 @@ Changing a fixture in StyleOutput changes files here: do both in one PR.
 
 In the order the milestones need them:
 
-1. Move onto Typesetting's measuring protocol once it is on `main` (see "Text measuring is provisional").
+1. Hand whole inline formatting contexts to Typesetting's paragraph layout (see "Layout measures words through Typesetting"): UAX #14 breaks, bidi, `overflow-wrap`, `word-break`, and shaping across segment edges. Needs Typesetting to reserve widths for inline box edges and atomic inlines and to take white space per span: a Typesetting task first.
 2. Floats and `clear`. Blocks must then know their position in the block formatting context while they are laid out. The usual way: lay a block out at the position its margins would give it if nothing more collapsed, and lay it out again if that turns out wrong. Line boxes then get shorter beside a float, so `LineBreaker` needs a width per line.
 3. Relative positioning (an offset applied after layout), then absolute and fixed.
 4. Bidirectional reordering, `overflow-wrap`, `word-break`, and justification, most of which come with Typesetting's line breaking.
@@ -99,20 +98,13 @@ In the order the milestones need them:
 
 Newest first. What was chosen, what was rejected, and why.
 
-### Text measuring is provisional
+### Layout measures words through Typesetting
 
-The task was to build inline layout on Typesetting's measuring protocol. When inline layout was written, that protocol was not on `main` (it was in review as PR 174, not queued), so Layout defines the narrowest thing it needs, `TextMeasuring` with `extents(of:)` (ascent, descent, line gap, x-height of a style's first available font) and `width(of:in:)` (the advance of a string in a style's font), and does its own segmenting and line breaking on top. Every call passes a `ComputedStyle`, so the protocol carries no font type.
+Inline layout was first written on a provisional protocol of Layout's own (`width(of:in:)` and `extents(of:)`), because Typesetting's `TextMeasuring` was still in review; it landed (PR 174) before this work merged, and Layout moved onto it in the same PR. Typesetting's protocol is paragraph-level: `lines(of: Paragraph, availableWidth:)` and `metrics(of: FontRequest)`, with one `ParagraphStyle` per paragraph and no room for inline box margins, borders, and padding or atomic inlines. So Layout keeps its own segmenting and line breaking and uses Typesetting narrowly, in `StyledTextMeasurer` (internal): the width of a segment is the one line of a one-span paragraph under `white-space: pre`; a style's extents are `FontMetrics`; a `ComputedStyle` maps field for field onto a `FontRequest`. When Typesetting resolves no font, the extents are an em box with Ahem's proportions, so lines keep a height.
 
-Reconciling with Typesetting once its `TextMeasuring` is on `main`: its protocol is paragraph-level (`lines(of: Paragraph, availableWidth:)` and `metrics(of: FontRequest)`), with one `ParagraphStyle` per paragraph and no room for inline box margins, borders, and padding or atomic inlines. Two ways:
+Tests use Typesetting's `FixedWidthTextMeasurer`, whose numbers are Ahem's. Ported wpt tests mostly use Ahem, so their geometry ports unchanged, and every expected file is exact arithmetic.
 
-- Narrow: Layout depends on Typesetting, keeps its own line breaking, and implements its `width(of:in:)` and `extents(of:)` over Typesetting (map `ComputedStyle` to a `FontRequest`; width is the single line of a one-span `pre` paragraph; extents are `FontMetrics`). The two protocols here go, `AhemTextMeasurer` gives way to Typesetting's `FixedWidthTextMeasurer`, whose numbers are the same, so no expected file changes. Cheap, but Layout keeps breaking only at spaces and lays out left to right.
-- Full: Typesetting's paragraphs grow what Layout needs (per-span white space, widths reserved for inline box edges and atomic inlines), and Layout hands it each inline formatting context's text. Then UAX #14, bidi, `overflow-wrap`, and shaping across segment edges come for free.
-
-Start with the narrow one; the full one needs a change in Typesetting, which is another task. Rejected for now: depending on Typesetting's unmerged branch.
-
-### An Ahem fake measures text in tests
-
-`AhemTextMeasurer` gives every character the advance of one em and the font Ahem's vertical metrics. Ported wpt tests mostly use Ahem, so their geometry ports unchanged, and every expected file is exact arithmetic. Rejected: a fake with per-character widths (no case needed one), and real fonts (expectations would depend on the machine).
+What this costs: Layout breaks only at spaces, lays out left to right, and loses kerning and shaping across segment edges, all of which Typesetting's paragraph layout already does. The way forward is for Typesetting's paragraphs to grow what Layout needs (per-span white space, widths reserved for inline box edges and atomic inlines) and for Layout to hand it each inline formatting context; that needs a change in Typesetting, which is another task. Rejected: building on Typesetting's paragraph layout now and dropping inline box edges from line fitting (padded spans would overflow their lines); a fake of Layout's own (it would differ from the one every other package tests with).
 
 ### Layout segments and breaks lines itself
 

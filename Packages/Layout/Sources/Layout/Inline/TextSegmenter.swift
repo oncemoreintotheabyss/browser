@@ -18,7 +18,7 @@ import StyleOutput
 /// opportunity exists after every space and every tab." With `nowrap` there
 /// are none.
 struct TextSegmenter {
-  let measurer: any TextMeasuring
+  let measurer: StyledTextMeasurer
   let node: StyledNodeID
   let style: ComputedStyle
 

@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added fragment parsing: `HTMLTreeBuilder(fragment:context:isScriptingEnabled:)` with an `HTMLFragmentContext` describing the context element.
+- Added foreign content: SVG and MathML elements with their tag name and attribute adjustments, integration points, CDATA sections, and the tree construction dispatcher.
 - Added the table insertion modes ("in table" through "in cell") with foster parenting, templates with the stack of template insertion modes and "reset the insertion mode appropriately", and the frameset insertion modes.
 - Added the rest of the "in body" insertion mode: block, list, heading, form, and form control tags, the list of active formatting elements with the Noah's Ark clause and reconstruction, and the adoption agency algorithm. `createElement` now carries the form element pointer as `formOwner`.
 - Added `HTMLTreeBuilder`, which runs tree construction and emits `HTMLTreeEvent` values instead of building a DOM. This first part handles the "initial" through "after head" insertion modes, "text", a basic "in body", and the modes after the body.

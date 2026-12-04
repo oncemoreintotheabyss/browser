@@ -24,6 +24,8 @@ extension HTMLTreeBuilder {
   /// https://html.spec.whatwg.org/multipage/parsing.html#pop-the-current-node-off-the-stack-of-open-elements
   mutating func popCurrentNode() {
     guard let element = openElements.popLast() else { return }
+    // The root of a fragment is the consumer's own node, not an element the parser opened.
+    if element.id == .document { return }
     emit(.closeElement(element.id))
   }
 

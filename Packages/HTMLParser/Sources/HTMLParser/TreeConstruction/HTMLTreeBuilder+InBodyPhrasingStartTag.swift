@@ -25,6 +25,8 @@ extension HTMLTreeBuilder {
       var image = tag
       image.name = "img"
       processInBodyVoidStartTag(image)
+    case "math":
+      processInBodyForeignStartTag(tag, namespace: .mathML)
     case "nobr":
       processInBodyNobrStartTag(tag)
     case "noembed":
@@ -35,6 +37,8 @@ extension HTMLTreeBuilder {
       insertHTMLElement(for: tag)
       popCurrentNode()
       acknowledgeSelfClosingFlag()
+    case "svg":
+      processInBodyForeignStartTag(tag, namespace: .svg)
     case "textarea":
       insertHTMLElement(for: tag)
       shouldIgnoreNextLineFeed = true
@@ -75,6 +79,16 @@ extension HTMLTreeBuilder {
       reconstructActiveFormattingElements()
     }
     pushActiveFormattingElement(insertHTMLElement(for: tag))
+  }
+
+  /// `<math>` and `<svg>`: the start of foreign content.
+  private mutating func processInBodyForeignStartTag(_ tag: StartTag, namespace: HTMLNamespace) {
+    reconstructActiveFormattingElements()
+    insertForeignElement(for: tag, namespace: namespace)
+    if tag.isSelfClosing {
+      popCurrentNode()
+      acknowledgeSelfClosingFlag()
+    }
   }
 
   /// `<area>`, `<br>`, `<embed>`, `<img>`, `<keygen>`, and `<wbr>`.

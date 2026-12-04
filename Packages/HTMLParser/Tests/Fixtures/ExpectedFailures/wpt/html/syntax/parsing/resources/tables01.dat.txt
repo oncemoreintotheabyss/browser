@@ -1,4 +1,0 @@
-16 [script-off] <table><tr><td><svg><desc><td>
-16 [script-on] <table><tr><td><svg><desc><td>
-17 [script-off] <div><table><svg><foreignObject><select><table><s>
-17 [script-on] <div><table><svg><foreignObject><select><table><s>

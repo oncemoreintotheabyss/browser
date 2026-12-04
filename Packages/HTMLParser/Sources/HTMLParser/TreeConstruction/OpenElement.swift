@@ -16,21 +16,45 @@ struct OpenElement: Sendable {
   /// The template contents, when this is an HTML `template` element.
   var templateContents: HTMLNodeID?
 
+  /// Whether the element is in the special category
+  /// (https://html.spec.whatwg.org/multipage/parsing.html#special). This and
+  /// `isScopeBoundary` are worked out once, because the stack of open elements is searched
+  /// for them over and over.
+  let isSpecial: Bool
+
+  /// Whether a search for an element "in scope" stops at this element
+  /// (https://html.spec.whatwg.org/multipage/parsing.html#has-an-element-in-scope).
+  let isScopeBoundary: Bool
+
+  init(
+    id: HTMLNodeID,
+    namespace: HTMLNamespace,
+    localName: String,
+    attributes: [HTMLTreeAttribute]
+  ) {
+    self.id = id
+    self.namespace = namespace
+    self.localName = localName
+    self.attributes = attributes
+    switch namespace {
+    case .html:
+      isSpecial = ElementNames.special.contains(localName)
+      isScopeBoundary = ElementNames.scopeBoundaries.contains(localName)
+    case .mathML:
+      isSpecial = ElementNames.mathMLSpecial.contains(localName)
+      isScopeBoundary = isSpecial
+    case .svg:
+      isSpecial = ElementNames.svgSpecial.contains(localName)
+      isScopeBoundary = isSpecial
+    }
+  }
+
   func isHTML(_ name: String) -> Bool {
     namespace == .html && localName == name
   }
 
   func isHTML(oneOf names: Set<String>) -> Bool {
     namespace == .html && names.contains(localName)
-  }
-
-  /// https://html.spec.whatwg.org/multipage/parsing.html#special
-  var isSpecial: Bool {
-    switch namespace {
-    case .html: ElementNames.special.contains(localName)
-    case .mathML: ElementNames.mathMLSpecial.contains(localName)
-    case .svg: ElementNames.svgSpecial.contains(localName)
-    }
   }
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#mathml-text-integration-point

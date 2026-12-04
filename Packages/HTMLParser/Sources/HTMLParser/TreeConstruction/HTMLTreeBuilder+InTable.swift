@@ -113,7 +113,7 @@ extension HTMLTreeBuilder {
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#clear-the-stack-back-to-a-table-context
   private mutating func clearStackBackToTableContext() {
-    clearStackBack(to: ["html", "table", "template"])
+    clearStackBack(to: ElementNames.tableScopeBoundaries)
   }
 
   /// Pops the current node until it is an HTML element with one of `names`.

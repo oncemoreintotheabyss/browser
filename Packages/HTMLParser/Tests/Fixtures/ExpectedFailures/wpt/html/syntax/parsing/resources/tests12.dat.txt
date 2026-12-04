@@ -1,4 +1,0 @@
-0 [script-off] <!DOCTYPE html><body><p>foo<math><mtext><i>baz</i></mtext><a
-0 [script-on] <!DOCTYPE html><body><p>foo<math><mtext><i>baz</i></mtext><a
-1 [script-off] <!DOCTYPE html><body>foo<math><mtext><i>baz</i></mtext><anno
-1 [script-on] <!DOCTYPE html><body>foo<math><mtext><i>baz</i></mtext><anno

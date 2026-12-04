@@ -9,22 +9,10 @@ enum ElementScope: Sendable {
   /// Whether the search stops at `element`.
   func isBoundary(_ element: OpenElement) -> Bool {
     switch self {
-    case .button: Self.isRegularBoundary(element) || element.isHTML("button")
-    case .listItem: Self.isRegularBoundary(element) || element.isHTML(oneOf: ["ol", "ul"])
-    case .regular: Self.isRegularBoundary(element)
-    case .table: element.isHTML(oneOf: ["html", "table", "template"])
-    }
-  }
-
-  private static let htmlBoundaries: Set<String> = [
-    "applet", "caption", "html", "marquee", "object", "select", "table", "td", "template", "th",
-  ]
-
-  private static func isRegularBoundary(_ element: OpenElement) -> Bool {
-    switch element.namespace {
-    case .html: htmlBoundaries.contains(element.localName)
-    case .mathML: ElementNames.mathMLSpecial.contains(element.localName)
-    case .svg: ElementNames.svgSpecial.contains(element.localName)
+    case .button: element.isScopeBoundary || element.isHTML("button")
+    case .listItem: element.isScopeBoundary || element.isHTML(oneOf: ElementNames.listContainers)
+    case .regular: element.isScopeBoundary
+    case .table: element.isHTML(oneOf: ElementNames.tableScopeBoundaries)
     }
   }
 }

@@ -1,2 +1,0 @@
-27 [script-off] <body>X</body></body>
-27 [script-on] <body>X</body></body>

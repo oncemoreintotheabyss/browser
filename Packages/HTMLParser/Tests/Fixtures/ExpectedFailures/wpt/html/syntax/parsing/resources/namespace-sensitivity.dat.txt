@@ -1,2 +1,0 @@
-0 [script-off] <body><table><tr><td><svg><td><foreignObject><span></td>Foo
-0 [script-on] <body><table><tr><td><svg><td><foreignObject><span></td>Foo

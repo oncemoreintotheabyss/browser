@@ -1,2 +1,0 @@
-2 [script-off] <!DOCTYPE html>xxx<svg><x><g><a><main><b>
-2 [script-on] <!DOCTYPE html>xxx<svg><x><g><a><main><b>

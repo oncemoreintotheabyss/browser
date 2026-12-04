@@ -23,7 +23,7 @@ extension HTMLTreeBuilder {
   /// Step 3 of the appropriate place for inserting a node: content misnested in a table goes
   /// just before the table.
   private var fosterParentInsertionPoint: HTMLInsertionPoint {
-    let index = openElements.lastIndex { $0.isHTML(oneOf: ["table", "template"]) }
+    let index = openElements.lastIndex { $0.isHTML(oneOf: ElementNames.tableOrTemplate) }
     guard let index, index > 0 else {
       return openElements.first.map(insertionPoint(inside:)) ?? Self.documentInsertionPoint
     }
@@ -74,12 +74,14 @@ extension HTMLTreeBuilder {
   /// The form element pointer, when the parser's side of the conditions for associating a
   /// new element with it holds (step 29 of creating an element for a token).
   private var formOwnerForNewElement: HTMLNodeID? {
-    isParsingTemplateContents ? nil : formElementID
+    isParsingTemplateContents || isParsingFragment ? nil : formElementID
   }
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#parsing-html-templates
   var isParsingTemplateContents: Bool {
-    hasOpenHTMLElement("template")
+    // A template is on the stack of open elements, or is the context element, exactly when
+    // the stack of template insertion modes is not empty: both are pushed and popped together.
+    !templateModes.isEmpty
   }
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#insert-an-element-at-the-adjusted-insertion-location
@@ -140,8 +142,8 @@ extension HTMLTreeBuilder {
       return
     }
     flushPendingText()
-    // A document cannot have text for a child, so that text is dropped.
-    if point.parent == .document { return }
+    // A document cannot have text for a child, so that text is dropped. A fragment can.
+    if point.parent == .document && !isParsingFragment { return }
     pendingText = PendingText(location: point, data: String(scalar))
   }
 

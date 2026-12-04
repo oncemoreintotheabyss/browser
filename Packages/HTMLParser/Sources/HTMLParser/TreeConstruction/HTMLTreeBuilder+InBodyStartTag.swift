@@ -99,7 +99,7 @@ extension HTMLTreeBuilder {
         popUntilPopped(node.localName)
         break
       }
-      if node.isSpecial && !node.isHTML(oneOf: ["address", "div", "p"]) { break }
+      if node.isSpecial && !node.isHTML(oneOf: ElementNames.transparentToListItems) { break }
     }
     closeParagraphInButtonScope()
     insertHTMLElement(for: tag)

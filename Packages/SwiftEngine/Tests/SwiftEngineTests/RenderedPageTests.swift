@@ -25,6 +25,16 @@ import WebURL
       DocumentTitle(tree: document.tree.dom, document: document.document).text == "The first page")
   }
 
+  @Test func aStyledPageRendersWithItsOwnStyleSheet() async throws {
+    let page = try await rendered("welcome.html")
+    guard case .fillRectangle(_, let canvas) = page.displayList.commands.first else {
+      Issue.record("The list does not start with the canvas")
+      return
+    }
+    // The body's #fdfaf3, propagated to the canvas.
+    #expect(canvas.red == 0xfd / 255.0 && canvas.blue == 0xf3 / 255.0)
+  }
+
   @Test func aDocumentWithoutATitleHasAnEmptyOne() async throws {
     let document = try await FixtureTransport.document("based.html")
     #expect(DocumentTitle(tree: document.tree.dom, document: document.document).text.isEmpty)

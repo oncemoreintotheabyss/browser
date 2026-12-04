@@ -1,4 +1,5 @@
 import EngineInterface
+import SwiftEngine
 import WebKitEngine
 
 /// The engines this app was built with. A tab can be rendered by any of them.
@@ -7,6 +8,7 @@ import WebKitEngine
 struct EngineRegistry {
   /// The first engine is the one a new tab uses unless another is chosen.
   let engines: [any Engine] = [
-    WebKitEngine()
+    WebKitEngine(),
+    SwiftEngine(),
   ]
 }

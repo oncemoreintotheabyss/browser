@@ -11,6 +11,7 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - One task, one package, one worktree, one branch, one PR.
 - Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
 - Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
+- A task issue has the `task` label and its track's label, sits under its component's tracking issue as a sub-issue, and carries the milestone it serves. When the task is done, close it with a comment summarizing what landed, what was decided, and what is still owed.
 - Shared files (root `script/`, `.github/`, `Templates/`, lint and format config, this file) change in their own PRs, never bundled with package work.
 - Do not add files that every feature must edit. No central registries, no root manifest listing packages.
 - Inside a package, put each spec unit in its own file (one CSS property, one JS builtin, one layout mode). Keep registration tables one entry per line, alphabetized.
@@ -33,6 +34,9 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - PRs merge automatically when CI is green. CI is the only reviewer, so do not weaken a check to get a PR through.
 - Open the PR ready, not draft, then queue it: `gh pr merge --auto --squash`. It merges through the merge queue once the `CI` check passes.
 - `main` only accepts squash merges through the merge queue. Do not push to it.
+- Packages and apps are built and tested in the merge queue, not on the pull request, because macOS runners are scarce. A pull request only gets the repo lint. So a green pull request proves little: `script/cibuild` passing locally is what keeps your change from failing in the queue.
+- If your pull request is still open well after you queued it, it may have been dropped from the queue by a failure. Find the run with `gh run list --event merge_group` (the branch name contains `pr-<number>`), read it with `gh run view <id> --log-failed`, fix it on the same branch, and queue it again.
+- The merge queue is the bottleneck. Prefer a few coherent pull requests of a few hundred lines over many tiny ones; keep the commits inside them small.
 - Conformance pass counts may only go up.
 
 ## Code
@@ -41,12 +45,13 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 
 - Swift only. SwiftUI only: no AppKit, no UIKit. Swift Testing only: no XCTest.
 - Swift 6 language mode, strict concurrency.
+- `script/lint` runs SwiftLint with `--strict` and its default limits: function body 50 lines, type body 250, file 400, cyclomatic complexity 10 (`case` statements are not counted), identifiers at least 3 characters. Design for them up front: one concept per file, small functions.
 - Targets: macOS 27+ and iOS/iPadOS 27+, Apple Silicon.
 - Use Apple system frameworks for everything that is not the engine itself.
 - A package depends on other packages in this repo by relative path, and only when it truly needs to. Prefer a small protocol over a dependency.
 - No third-party dependencies without an issue discussing it first.
 - Simple is better than clever. Intention-revealing names, no abbreviations.
-- Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content.
+- Tests use real fixture files in `Tests/Fixtures/`, not mocks or inline content. One sanctioned exception: a package that depends only on a protocol from another package may keep a small fake conformer in its own tests (as `BrowserUI` does with a fake engine).
 - Conformance suites (html5lib-tests, test262, web-platform-tests) are never committed. Your package's `script/bootstrap` pins one to a commit and fetches it with `../../script/fetch-suite`; it then appears at `Suites/<name>` in your package.
 - Keep the conformance ratchet inside your package: a list of expected failures per upstream test file, and a test that fails on an unexpected failure and on an unexpected pass. A pass count can then only go up, and the list shrinks as you go.
 - Record design decisions in a "Decisions" section of your package's `AGENT.md`: what you chose, what you rejected, and why. Decide and move on; do not block on a question.

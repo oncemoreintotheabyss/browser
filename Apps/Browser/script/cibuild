@@ -1,0 +1,15 @@
+#!/bin/sh
+# Lint, then build for macOS and for the iOS simulator.
+set -e
+cd "$(dirname "$0")/.."
+
+script/lint
+script/build
+
+xcodebuild \
+  -project Browser.xcodeproj \
+  -scheme Browser \
+  -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath DerivedData \
+  -quiet \
+  build

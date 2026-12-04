@@ -98,7 +98,7 @@ Tracks: **A** app, **E** rendering engine, **J** JavaScript engine, **P** platfo
 | --- | --------------- | ---------------------------------------------------------------------- | ----------- | ---- |
 | A1  | EngineInterface | The engine protocol and shared value types                             | none        | yes  |
 | A2  | WebKitEngine    | Adapter: WebKit behind A1                                              | A1          |      |
-| A3  | BrowserApp      | macOS + iOS/iPadOS SwiftUI app: windows, tabs, address bar, navigation | A1          |      |
+| A3  | BrowserApp      | macOS + iOS/iPadOS SwiftUI app: windows, tabs, address bar, navigation. Built as the `BrowserUI` package plus a thin Xcode shell in `Apps/Browser` | A1          |      |
 | A4  | BrowserData     | History, bookmarks, session restore, settings (SwiftData/SQLite)       | none        | yes  |
 | A5  | SwiftEngine     | Adapter: our engine behind A1                                          | A1, E-track |      |
 

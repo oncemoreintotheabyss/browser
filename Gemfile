@@ -5,4 +5,5 @@ source 'https://rubygems.org'
 group :development do
   gem 'mdl', require: false
   gem 'rubocop', require: false
+  gem 'xcodeproj', require: false
 end

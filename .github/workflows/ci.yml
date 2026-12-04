@@ -1,10 +1,13 @@
 name: CI
 
+# The heavy jobs (packages and apps, on macOS runners) run once per change, in
+# the merge queue. macOS runners are the scarce resource: running the same
+# work on the pull request, in the queue, and again on main made every merge
+# wait three times. A pull request gets the cheap checks only, and `main` only
+# changes through the queue, so there is no run on push.
 on:
   merge_group:
   pull_request:
-  push:
-    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -21,20 +24,28 @@ jobs:
   # Work out which packages this change affects, so only those are tested.
   changes:
     name: Affected packages
-    runs-on: xcode-27
+    if: github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
     outputs:
+      apps: ${{ steps.affected.outputs.apps }}
       packages: ${{ steps.affected.outputs.packages }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - uses: ruby/setup-ruby@v1.347.0
+        with:
+          bundler-cache: true
       - id: affected
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          BASE: ${{ github.event.merge_group.base_sha }}
         run: |
-          packages=$(script/affected-packages "$BASE")
+          packages=$(bundle exec script/affected-packages "$BASE")
           echo "$packages"
           echo "packages=$packages" >> "$GITHUB_OUTPUT"
+          apps=$(bundle exec script/affected-packages --apps "$BASE")
+          echo "$apps"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
 
   package:
     name: ${{ matrix.package }}
@@ -54,6 +65,24 @@ jobs:
           script/each-package bootstrap "$PACKAGE"
           script/cibuild "$PACKAGE"
 
+  # Lint an app and build it for macOS and the iOS simulator, when the app or
+  # a package its Xcode project references changed.
+  app:
+    name: ${{ matrix.app }} app
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew bundle --file=Brewfile
+      - env:
+          APP: ${{ matrix.app }}
+        run: Apps/"$APP"/script/cibuild
+
   # What belongs to the repo rather than to one package: its Ruby (Brewfile,
   # Gemfile, scripts) and every Markdown file.
   repo:
@@ -70,16 +99,21 @@ jobs:
   # this one is always present.
   ci:
     name: CI
-    needs: [changes, package, repo]
+    needs: [app, changes, package, repo]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - env:
+          APP: ${{ needs.app.result }}
           CHANGES: ${{ needs.changes.result }}
+          EVENT: ${{ github.event_name }}
           PACKAGE: ${{ needs.package.result }}
           REPO: ${{ needs.repo.result }}
         run: |
-          echo "changes: $CHANGES, package: $PACKAGE, repo: $REPO"
-          [ "$CHANGES" = "success" ]
+          echo "$EVENT: changes: $CHANGES, package: $PACKAGE, app: $APP, repo: $REPO"
           [ "$REPO" = "success" ]
+          # On a pull request only the repo lint runs; the rest is skipped.
+          if [ "$EVENT" = "pull_request" ]; then exit 0; fi
+          [ "$CHANGES" = "success" ]
+          [ "$APP" = "success" ] || [ "$APP" = "skipped" ]
           [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

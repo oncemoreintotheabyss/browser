@@ -4,12 +4,19 @@
 # Print, as a JSON array, the packages that need testing for the changes
 # between a base commit and HEAD. CI uses this to test only what changed.
 #
-#   script/affected-packages origin/main
+#   bundle exec script/affected-packages origin/main
+#   bundle exec script/affected-packages --apps origin/main
+#
+# Runs on Linux as well as macOS, so CI can work this out without using a
+# macOS runner.
 #
 # A package is affected when a file inside it changed, or when a package it
-# depends on is affected. A change to a shared file (scripts, CI, templates,
-# lint config) affects every package. Markdown outside packages affects none.
-# With no base commit, every package is affected.
+# depends on is affected. With --apps the apps in Apps/ are printed instead:
+# an app is affected when a file inside it changed, or when a package its
+# Xcode project references is affected. A change to a shared file (scripts,
+# CI, templates, lint config) affects every package and every app. Markdown
+# outside packages and apps affects nothing. With no base commit, everything
+# is affected.
 
 require 'json'
 require 'open3'
@@ -30,34 +37,67 @@ def local_dependencies(package_directory)
   local.map { File.basename(it.fetch(:path)) }
 end
 
+# The packages an app's Xcode project references by relative path.
+def referenced_packages(app_directory)
+  require 'xcodeproj'
+
+  Dir.glob(File.join(app_directory, '*.xcodeproj')).flat_map do |project_path|
+    references = Xcodeproj::Project.open(project_path).root_object.package_references
+    local = references.grep(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
+
+    local.map { File.basename(it.relative_path) }
+  end
+end
+
+# The given packages plus everything that depends on them, directly or not.
+def with_dependents(affected, dependencies)
+  loop do
+    dependents = dependencies.keys.select { !affected.include?(it) && dependencies.fetch(it).intersect?(affected) }
+    return affected if dependents.empty?
+
+    affected += dependents
+  end
+end
+
+def affected_packages(packages:, changed:, root:)
+  changed_packages = changed.filter_map { it.split('/')[1] if it.start_with?('Packages/') }.uniq & packages
+  return changed_packages if changed_packages.empty?
+
+  dependencies = packages.to_h { [it, local_dependencies(File.join(root, 'Packages', it))] }
+
+  with_dependents(changed_packages, dependencies)
+end
+
+def affected_apps(apps:, changed:, packages:, root:)
+  apps.select do |app|
+    changed_inside = changed.any? { it.start_with?("Apps/#{app}/") && !it.end_with?('.md') }
+
+    changed_inside || referenced_packages(File.join(root, 'Apps', app)).intersect?(packages)
+  end
+end
+
 root = File.expand_path('..', __dir__)
-base = ARGV.first
+arguments = ARGV.dup
+want_apps = arguments.delete('--apps')
+base = arguments.first
 packages = Dir.glob('Packages/*/Package.swift', base: root).map { it.split('/')[1] }.sort
+apps = Dir.glob('Apps/*/', base: root).map { it.split('/')[1] }.sort
+everything = want_apps ? apps : packages
 
 if base.nil? || base.empty? || base.match?(NO_COMMIT)
-  puts JSON.generate(packages)
+  puts JSON.generate(everything)
   exit
 end
 
 changed = run('git', 'diff', '--name-only', "#{base}...HEAD", directory: root).lines(chomp: true)
-shared = changed.reject { it.start_with?('Packages/') || it.end_with?('.md') }
+shared = changed.reject { it.start_with?('Packages/', 'Apps/') || it.end_with?('.md') }
 
 if shared.any?
-  puts JSON.generate(packages)
+  puts JSON.generate(everything)
   exit
 end
 
-affected = changed.filter_map { it.split('/')[1] if it.start_with?('Packages/') }.uniq & packages
-
-if affected.any?
-  dependencies = packages.to_h { [it, local_dependencies(File.join(root, 'Packages', it))] }
-
-  loop do
-    dependents = packages.select { !affected.include?(it) && dependencies.fetch(it).intersect?(affected) }
-    break if dependents.empty?
-
-    affected.concat(dependents)
-  end
-end
+affected = affected_packages(packages:, changed:, root:)
+affected = affected_apps(apps:, changed:, packages: affected, root:) if want_apps
 
 puts JSON.generate(affected.sort)

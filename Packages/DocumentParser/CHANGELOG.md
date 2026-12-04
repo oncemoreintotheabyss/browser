@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The tree-construction ratchet reports to the repo's conformance report.
 - Template contents come from the DOM, owned by an inert template document; the side table is gone. Processing instructions use the DOM's non-throwing parser entry point.
 
 - Added `script/benchmark`, which measures parsing a large document into the DOM in a release build.

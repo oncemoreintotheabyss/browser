@@ -1,0 +1,36 @@
+| <!DOCTYPE html>
+| <html>
+|   <head>
+|     <title>
+|       "Greeting"
+|     "
+"
+|   <body>
+|     <p>
+|       class="greeting"
+|       id="hello"
+|       "Hello, "
+|       <b>
+|         "world"
+|       "!
+"
+|       <!--  a comment  -->
+|       "
+"
+|       <template>
+|         content
+|           <li>
+|             "item"
+|       "
+"
+|       <svg svg>
+|         viewBox="0 0 2 2"
+|         <svg circle>
+|           r="1"
+|       "
+"
+|       <noscript>
+|     <p>
+|       "Scripts are off"
+|     "
+"

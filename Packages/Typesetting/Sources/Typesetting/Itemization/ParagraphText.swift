@@ -21,6 +21,10 @@ struct ParagraphText {
   /// For each span, the atomic inline it holds instead of text, if any.
   let atomicInlines: [AtomicInline?]
 
+  /// For each span, the index of its first scalar, and one more entry: the
+  /// number of scalars. A span of empty text starts where the next does.
+  let spanStarts: [Int]
+
   /// For each scalar, whether a user-perceived character (an extended
   /// grapheme cluster) starts there, and one more entry, true, for the end
   /// of the text.
@@ -31,7 +35,9 @@ struct ParagraphText {
     var scalars: [Unicode.Scalar] = []
     var offsets: [Int] = []
     var spanIndices: [Int] = []
+    var spanStarts: [Int] = []
     for (spanIndex, span) in spans.enumerated() {
+      spanStarts.append(scalars.count)
       for scalar in span.paragraphText.unicodeScalars {
         offsets.append(codeUnits.count)
         scalars.append(scalar)
@@ -40,6 +46,7 @@ struct ParagraphText {
       }
     }
     offsets.append(codeUnits.count)
+    spanStarts.append(scalars.count)
 
     // A character may straddle two spans (a combining mark that starts a
     // span), so characters are counted in the joined text.
@@ -56,6 +63,7 @@ struct ParagraphText {
     self.offsets = offsets
     self.spanIndices = spanIndices
     self.startsCharacter = startsCharacter
+    self.spanStarts = spanStarts
     atomicInlines = spans.map(\.atomicInline)
   }
 

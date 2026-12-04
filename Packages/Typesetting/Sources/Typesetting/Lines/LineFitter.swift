@@ -30,10 +30,19 @@ struct LineFitter {
   let opportunities: [LineBreakOpportunity]
 
   let advances: AdvanceTable
+
+  /// The inline boxes, whose edges take width on the lines they are on.
+  let tree: InlineBoxTree
+
   let availableWidth: Double
 
-  /// The paragraph's lines, in order. Their ranges tile the text.
+  /// The paragraph's lines, in order. Their ranges tile the text. A
+  /// paragraph with no text has no lines, unless it has inline boxes: then
+  /// it has one empty line, for their edges.
   func lines() -> [FittedLine] {
+    guard !text.scalars.isEmpty || tree.boxes.isEmpty else {
+      return [FittedLine(range: 0..<0, contentEnd: 0, hangingEnd: 0, isForced: false)]
+    }
     var lines: [FittedLine] = []
     var start = 0
     while start < text.scalars.count {
@@ -66,7 +75,7 @@ struct LineFitter {
 
   private func fits(_ line: FittedLine) -> Bool {
     // A width that is not a number constrains nothing.
-    !(advances.width(of: line.content) > availableWidth)
+    !(advances.width(of: line.content) + tree.edgeWidth(ofLine: line.range) > availableWidth)
   }
 
   /// `overflow-wrap`: when the first unbreakable stretch of a line does

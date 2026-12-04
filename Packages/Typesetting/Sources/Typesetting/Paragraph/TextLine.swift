@@ -9,8 +9,9 @@ public struct TextLine: Sendable, Hashable {
   /// space and the line feed are not in them.
   public var runs: [LineRun]
 
-  /// The width of the line's content: the sum of its runs' advances and
-  /// its atomic inlines' widths. Hanging white space is not counted.
+  /// The width of the line's content: the sum of its runs' advances, its
+  /// atomic inlines' widths, and the widths of the inline box edges on it.
+  /// Hanging white space is not counted.
   public var width: Double
 
   /// The width of the white space that hangs at the end of the line. Zero
@@ -36,6 +37,13 @@ public struct TextLine: Sendable, Hashable {
   /// ``descent``, which are only the fonts'.
   public var atomicInlines: [LineAtomicInline]
 
+  /// The fragments of inline boxes on the line, in the order of the boxes
+  /// in ``Paragraph/inlineBoxes`` (so a parent's come before its
+  /// children's), and left to right within one box. Their edges' widths
+  /// are in ``width``, and every run and atomic inline is placed clear of
+  /// them.
+  public var inlineBoxFragments: [InlineBoxFragment]
+
   /// Creates a line.
   public init(
     range: Range<Int>,
@@ -46,7 +54,8 @@ public struct TextLine: Sendable, Hashable {
     descent: Double,
     lineGap: Double,
     endsWithForcedBreak: Bool,
-    atomicInlines: [LineAtomicInline] = []
+    atomicInlines: [LineAtomicInline] = [],
+    inlineBoxFragments: [InlineBoxFragment] = []
   ) {
     self.range = range
     self.runs = runs
@@ -57,5 +66,6 @@ public struct TextLine: Sendable, Hashable {
     self.lineGap = lineGap
     self.endsWithForcedBreak = endsWithForcedBreak
     self.atomicInlines = atomicInlines
+    self.inlineBoxFragments = inlineBoxFragments
   }
 }

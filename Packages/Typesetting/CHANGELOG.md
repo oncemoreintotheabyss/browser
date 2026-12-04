@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added inline boxes to paragraphs: `Paragraph.inlineBoxes` holds `InlineBox`es (a range of spans, start and end edge widths, and a direction) whose edges take width on the lines where the boxes start and end, and `TextLine.inlineBoxFragments` reports each box's `InlineBoxFragment`s on the line, with their edges assigned in visual order as CSS Writing Modes 3 §2.4.5 says, so Layout can draw backgrounds and borders.
 - Added atomic inlines to paragraphs: `TextSpan(atomicInline:font:)` holds an `AtomicInline` (width, ascent, descent) that stands in the text as U+FFFC, is a neutral for the bidirectional algorithm, breaks by CSS Text's rule for atomic inlines, and comes back on `TextLine.atomicInlines` as `LineAtomicInline`s with their offsets and levels. `script/bootstrap` also fetches web-platform-tests `css/css-text` folders to port cases from.
 - Fixed shaped runs of right-to-left text that ends in a space: CoreText hangs that space at a negative position, and every run's glyphs were shifted left by its width.
 - Added `minContentWidth(of:)` and `maxContentWidth(of:)` to every `TextMeasuring`: a paragraph's intrinsic widths.

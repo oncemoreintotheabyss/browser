@@ -8,12 +8,22 @@ public struct Paragraph: Sendable, Hashable {
   /// The text and its fonts, in order.
   public var spans: [TextSpan]
 
+  /// The inline boxes the spans are in, parents before children. A span
+  /// in no box is directly in the paragraph's root inline box, whose edges
+  /// take no room.
+  public var inlineBoxes: [InlineBox]
+
   /// How the paragraph breaks into lines.
   public var style: ParagraphStyle
 
-  /// Creates a paragraph from spans.
-  public init(spans: [TextSpan], style: ParagraphStyle = ParagraphStyle()) {
+  /// Creates a paragraph from spans and the inline boxes around them.
+  public init(
+    spans: [TextSpan],
+    inlineBoxes: [InlineBox] = [],
+    style: ParagraphStyle = ParagraphStyle()
+  ) {
     self.spans = spans
+    self.inlineBoxes = inlineBoxes
     self.style = style
   }
 

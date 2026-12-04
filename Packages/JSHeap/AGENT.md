@@ -93,7 +93,7 @@ Rejected for now: "reconfigure" transitions in the shape tree, which would keep 
 
 ### Shapes copy their parent's table
 
-Each shape holds its full key list and key-to-slot table, copied from its parent when the transition is first made. Lookup is one hash, listing keys is one array, and the copying is bounded by the 64-property limit. Rejected: walking parent links on every lookup (linear in the property count, and the benchmark's uncached lookup is already 2.4 times a cached one).
+Each shape holds its full key list and the entries alongside, copied from its parent when the transition is first made; past 8 keys it also holds a key-to-position table. Lookup is a scan of at most 8 one-word keys or one hash, listing keys is one array, and the copying is bounded by the 64-property limit. Rejected: walking parent links on every lookup (pointer chasing linear in the property count).
 
 ### Exit tests are not used
 

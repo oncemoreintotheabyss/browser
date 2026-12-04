@@ -1,2 +1,0 @@
-regular-subclassing.js sloppy
-regular-subclassing.js strict

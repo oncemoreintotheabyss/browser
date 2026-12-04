@@ -108,8 +108,6 @@ create-species-abrupt.js sloppy
 create-species-abrupt.js strict
 create-species-neg-zero.js sloppy
 create-species-neg-zero.js strict
-create-species-non-ctor.js sloppy
-create-species-non-ctor.js strict
 create-species-null.js sloppy
 create-species-null.js strict
 create-species-poisoned.js sloppy

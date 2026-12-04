@@ -1,12 +1,2 @@
-description-symboldescriptivestring.js sloppy
-description-symboldescriptivestring.js strict
-descriptor.js sloppy
-descriptor.js strict
-get.js sloppy
-get.js strict
 this-val-non-symbol.js sloppy
 this-val-non-symbol.js strict
-this-val-symbol.js sloppy
-this-val-symbol.js strict
-wrapper.js sloppy
-wrapper.js strict

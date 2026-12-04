@@ -1,8 +1,4 @@
 S15.4.4.7_A2_T2.js sloppy
 S15.4.4.7_A2_T2.js strict
-length-near-integer-limit-set-failure.js sloppy
-length-near-integer-limit-set-failure.js strict
 throws-if-integer-limit-exceeded.js sloppy
 throws-if-integer-limit-exceeded.js strict
-throws-with-string-receiver.js sloppy
-throws-with-string-receiver.js strict

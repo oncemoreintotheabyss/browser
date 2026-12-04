@@ -1,7 +1,5 @@
 S11.4.7_A1.js sloppy
 S11.4.7_A1.js strict
-S11.4.7_A4.2.js sloppy
-S11.4.7_A4.2.js strict
 bigint-non-primitive.js sloppy
 bigint-non-primitive.js strict
 bigint.js sloppy

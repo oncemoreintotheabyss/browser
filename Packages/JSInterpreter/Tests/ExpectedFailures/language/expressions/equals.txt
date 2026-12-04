@@ -1,17 +1,7 @@
 S11.9.1_A1.js sloppy
 S11.9.1_A1.js strict
-S11.9.1_A4.1_T1.js sloppy
-S11.9.1_A4.1_T1.js strict
-S11.9.1_A4.1_T2.js sloppy
-S11.9.1_A4.1_T2.js strict
-S11.9.1_A4.3.js sloppy
-S11.9.1_A4.3.js strict
 S11.9.1_A6.1.js sloppy
 S11.9.1_A6.1.js strict
-S11.9.1_A6.2_T2.js sloppy
-S11.9.1_A6.2_T2.js strict
-S11.9.1_A7.1.js sloppy
-S11.9.1_A7.1.js strict
 bigint-and-bigint.js sloppy
 bigint-and-bigint.js strict
 bigint-and-boolean.js sloppy
@@ -28,9 +18,3 @@ bigint-and-object.js sloppy
 bigint-and-object.js strict
 bigint-and-string.js sloppy
 bigint-and-string.js strict
-coerce-symbol-to-prim-return-obj.js sloppy
-coerce-symbol-to-prim-return-obj.js strict
-symbol-abstract-equality-comparison.js sloppy
-symbol-abstract-equality-comparison.js strict
-symbol-strict-equality-comparison.js sloppy
-symbol-strict-equality-comparison.js strict

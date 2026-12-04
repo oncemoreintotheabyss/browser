@@ -10,14 +10,6 @@ flags-nonglobal-throws.js sloppy
 flags-nonglobal-throws.js strict
 flags-undefined-throws.js sloppy
 flags-undefined-throws.js strict
-length.js sloppy
-length.js strict
-name.js sloppy
-name.js strict
-not-a-constructor.js sloppy
-not-a-constructor.js strict
-prop-desc.js sloppy
-prop-desc.js strict
 regexp-get-matchAll-throws.js sloppy
 regexp-get-matchAll-throws.js strict
 regexp-is-null.js sloppy
@@ -26,8 +18,6 @@ regexp-is-undefined-or-null-invokes-matchAll.js sloppy
 regexp-is-undefined-or-null-invokes-matchAll.js strict
 regexp-is-undefined.js sloppy
 regexp-is-undefined.js strict
-regexp-matchAll-invocation.js sloppy
-regexp-matchAll-invocation.js strict
 regexp-matchAll-is-undefined-or-null.js sloppy
 regexp-matchAll-is-undefined-or-null.js strict
 regexp-matchAll-not-callable.js sloppy
@@ -44,7 +34,5 @@ regexp-prototype-matchAll-throws.js sloppy
 regexp-prototype-matchAll-throws.js strict
 regexp-prototype-matchAll-v-u-flag.js sloppy
 regexp-prototype-matchAll-v-u-flag.js strict
-this-val-non-obj-coercible.js sloppy
-this-val-non-obj-coercible.js strict
 toString-this-val.js sloppy
 toString-this-val.js strict

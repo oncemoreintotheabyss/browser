@@ -70,12 +70,6 @@ set-expand.js sloppy
 set-expand.js strict
 set.js sloppy
 set.js strict
-string-astral-truncated.js sloppy
-string-astral-truncated.js strict
-string-astral.js sloppy
-string-astral.js strict
-string-bmp.js sloppy
-string-bmp.js strict
 typedarray-backed-by-resizable-buffer-grow-before-end.js sloppy
 typedarray-backed-by-resizable-buffer-grow-before-end.js strict
 typedarray-backed-by-resizable-buffer-grow-mid-iteration.js sloppy

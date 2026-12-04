@@ -46,6 +46,7 @@ extension JSRuntime {
 
   mutating func makeErrorObject(_ kind: ErrorKind, _ message: String, realm: Realm) -> JSObject {
     let error = heap.makeObject(prototype: realm.errorPrototypes[kind])
+    heap.setInternalSlots(InternalSlots(kind: InternalSlotKind.errorData.rawValue), of: error)
     _ = try? heap.defineOwnProperty(
       error, keys.message,
       .data(

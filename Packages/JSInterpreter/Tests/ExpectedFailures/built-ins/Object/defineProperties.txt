@@ -614,8 +614,6 @@
 15.2.3.7-6-a-138.js strict
 15.2.3.7-6-a-139.js sloppy
 15.2.3.7-6-a-139.js strict
-15.2.3.7-6-a-14.js sloppy
-15.2.3.7-6-a-14.js strict
 15.2.3.7-6-a-140.js sloppy
 15.2.3.7-6-a-140.js strict
 15.2.3.7-6-a-141.js sloppy
@@ -636,8 +634,6 @@
 15.2.3.7-6-a-148.js strict
 15.2.3.7-6-a-149.js sloppy
 15.2.3.7-6-a-149.js strict
-15.2.3.7-6-a-15.js sloppy
-15.2.3.7-6-a-15.js strict
 15.2.3.7-6-a-150.js sloppy
 15.2.3.7-6-a-150.js strict
 15.2.3.7-6-a-151.js sloppy
@@ -654,8 +650,6 @@
 15.2.3.7-6-a-157.js strict
 15.2.3.7-6-a-159.js sloppy
 15.2.3.7-6-a-159.js strict
-15.2.3.7-6-a-16.js sloppy
-15.2.3.7-6-a-16.js strict
 15.2.3.7-6-a-161.js sloppy
 15.2.3.7-6-a-161.js strict
 15.2.3.7-6-a-162.js sloppy

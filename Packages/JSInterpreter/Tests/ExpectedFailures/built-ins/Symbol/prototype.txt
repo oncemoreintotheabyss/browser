@@ -1,2 +1,0 @@
-Symbol.toStringTag.js sloppy
-Symbol.toStringTag.js strict

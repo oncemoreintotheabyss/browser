@@ -139,24 +139,34 @@ extension JSRuntime {
     return runtime.argument(call, 0)
   }
 
-  /// Object.prototype.toString ( ), without the built-in tags that wait for
-  /// the built-ins.
+  /// Object.prototype.toString ( ).
   ///
   /// ECMA-262 section 20.1.3.6: <https://tc39.es/ecma262/#sec-object.prototype.tostring>
   mutating func objectToString(_ value: JSValue) throws(JSThrow) -> JSValue {
     if value.isUndefined { return .string(heap.makeString("[object Undefined]")) }
     if value.isNull { return .string(heap.makeString("[object Null]")) }
     let object = try toObject(value)
-    var tag = "Object"
-    if heap.isArray(object) {
-      tag = "Array"
-    } else if heap.isCallable(.object(object)) {
-      tag = "Function"
-    } else if heap.getOwnProperty(object, keys.callee) != nil {
-      tag = "Arguments"
-    }
-    let custom = try get(object, .symbol(symbols.toStringTag), receiver: value)
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
+    _ = heap.root(.object(object))
+    var tag = builtinTag(of: object)
+    let custom = try get(object, .symbol(symbols.toStringTag), receiver: .object(object))
     if let string = custom.string { tag = heap.repairedSwiftString(of: string) }
     return .string(heap.makeString("[object \(tag)]"))
+  }
+
+  /// The builtinTag of Object.prototype.toString: from the object's kind
+  /// and internal slots.
+  private func builtinTag(of object: JSObject) -> String {
+    if heap.isArray(object) { return "Array" }
+    if heap.isCallable(.object(object)) { return "Function" }
+    if heap.getOwnProperty(object, keys.callee) != nil { return "Arguments" }
+    switch heap.internalSlots(of: object).flatMap({ InternalSlotKind(rawValue: $0.kind) }) {
+    case .booleanData: return "Boolean"
+    case .errorData: return "Error"
+    case .numberData: return "Number"
+    case .stringData: return "String"
+    default: return "Object"
+    }
   }
 }

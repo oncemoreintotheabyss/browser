@@ -7,12 +7,6 @@
 11.13.2-6-s.js sloppy
 11.13.2-8-s.js sloppy
 11.13.2-9-s.js sloppy
-S11.13.2_A4.2_T2.3.js sloppy
-S11.13.2_A4.2_T2.3.js strict
-S11.13.2_A4.2_T2.7.js sloppy
-S11.13.2_A4.2_T2.7.js strict
-S11.13.2_A4.2_T2.9.js sloppy
-S11.13.2_A4.2_T2.9.js strict
 S11.13.2_A5.10_T1.js sloppy
 S11.13.2_A5.10_T2.js sloppy
 S11.13.2_A5.10_T3.js sloppy

@@ -1,5 +1,3 @@
-basic.js sloppy
-basic.js strict
 builtin-getter-name.js sloppy
 builtin-getter-name.js strict
 cross-realm.js sloppy

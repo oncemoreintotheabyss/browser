@@ -1,6 +1,0 @@
-S15.7.3.2_A2.js sloppy
-S15.7.3.2_A2.js strict
-S15.7.3.2_A3.js sloppy
-S15.7.3.2_A3.js strict
-value.js sloppy
-value.js strict

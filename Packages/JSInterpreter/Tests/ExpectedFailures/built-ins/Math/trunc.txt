@@ -1,4 +1,0 @@
-trunc-sampleTests.js sloppy
-trunc-sampleTests.js strict
-trunc-specialVals.js sloppy
-trunc-specialVals.js strict

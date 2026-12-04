@@ -1,0 +1,1 @@
+- Boolean, Number, Symbol, and String objects with real internal slots; the Number, Symbol, and String constructors and prototypes; AggregateError, Error.isError, and [[ErrorData]] on every error; parseInt and parseFloat.

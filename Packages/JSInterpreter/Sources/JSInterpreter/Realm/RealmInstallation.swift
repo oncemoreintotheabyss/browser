@@ -25,6 +25,51 @@ extension JSRuntime {
     return function
   }
 
+  /// Defines a built-in method under a symbol, named after the symbol's
+  /// description in brackets: `[Symbol.iterator]`.
+  @discardableResult
+  mutating func defineMethod(
+    _ object: JSObject,
+    symbol: JSSymbol,
+    _ length: Int,
+    _ context: RealmContext,
+    _ body: @escaping HostFunction
+  ) -> JSObject {
+    let description = heap.description(of: symbol).map { heap.repairedSwiftString(of: $0) } ?? ""
+    let function = makeBuiltin(
+      "[\(description)]", length: length, realm: context.index,
+      prototype: context.realm.functionPrototype, body)
+    defineBuiltinProperty(object, .symbol(symbol), .object(function))
+    return function
+  }
+
+  /// Defines a built-in accessor with a getter and no setter, named
+  /// `get <name>`.
+  @discardableResult
+  mutating func defineGetter(
+    _ object: JSObject,
+    key: PropertyKey,
+    name: String,
+    _ context: RealmContext,
+    _ body: @escaping HostFunction
+  ) -> JSObject {
+    let getter = makeBuiltin(
+      "get \(name)", length: 0, realm: context.index, prototype: context.realm.functionPrototype,
+      body)
+    _ = try? heap.defineOwnProperty(
+      object, key,
+      PropertyDescriptor(
+        getter: .object(getter), setter: .undefined, enumerable: false, configurable: true))
+    return getter
+  }
+
+  /// Defines `@@toStringTag` as built-ins do: read-only, configurable.
+  mutating func defineToStringTag(_ object: JSObject, _ tag: String) {
+    _ = try? heap.defineOwnProperty(
+      object, .symbol(symbols.toStringTag),
+      .data(.string(heap.makeString(tag)), writable: false, enumerable: false, configurable: true))
+  }
+
   /// Defines a global constructor and links it with its prototype object
   /// both ways.
   @discardableResult

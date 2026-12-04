@@ -16,7 +16,10 @@ extension JSRuntime {
       throw makeError(.typeError, "Object.defineProperty called on non-object")
     }
     let key = try toPropertyKey(argument(call, 1))
-    let descriptor = try toPropertyDescriptor(argument(call, 2))
+    var descriptor = try toPropertyDescriptor(argument(call, 2))
+    if heap.isArray(target), key == keys.length, let value = descriptor.value, value.isObject {
+      descriptor.value = .number(try arrayLengthNumber(value))
+    }
     let defined: Bool
     do {
       defined = try heap.defineOwnProperty(target, key, descriptor)

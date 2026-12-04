@@ -6,7 +6,13 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 JSInterpreter runs `JSBytecode` code over a `JSHeap`: the run loop, frames and calls, exceptions and unwinding, safepoints, inline caches, realms with a minimal set of intrinsics, the global environment, and the abstract operations the bytecode needs (ToPrimitive, ToNumber, ToString through JSNumerics, ToPropertyKey, ToObject, the comparison and equality algorithms, OrdinaryHasInstance, GetValue and PutValue, Call and Construct, GetIterator and its relatives).
 
-The built-in library is not here yet beyond what the language tests and the test262 harness need; that is J-4. What exists: `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString`, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Error` and the six NativeErrors with `message`, `cause`, and `Error.prototype.toString`, `String`, `Number`, and `Boolean` as conversion functions with empty prototypes, `Symbol` with the four well-known symbols the engine uses, `Math` (`abs`, `ceil`, `floor`, `max`, `min`, `pow`, `round`, `sqrt`, `trunc`, and four constants), `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
+The built-in library is J-4 (issue 272), arriving one family per pull request. What exists:
+
+- `Boolean`, `Number` (every constant, `isFinite`, `isInteger`, `isNaN`, `isSafeInteger`, and the prototype's `toExponential`, `toFixed`, `toLocaleString`, `toPrecision`, `toString`, `valueOf` through JSNumerics), `parseFloat`, `parseInt`.
+- `Symbol` with all thirteen well-known symbols, `Symbol.for` and `keyFor`, and the prototype's `description`, `toString`, `valueOf`, and @@toPrimitive.
+- `String` (`fromCharCode`, `fromCodePoint`, `raw`) and String objects; the prototype's `at`, `charAt`, `charCodeAt`, `codePointAt`, `concat`, `endsWith`, `includes`, `indexOf`, `isWellFormed`, `lastIndexOf`, `localeCompare`, `normalize`, `padEnd`, `padStart`, `repeat`, `replace`, `replaceAll`, `slice`, `split`, `startsWith`, `substring`, the four case conversions, `toString`, `toWellFormed`, `trim`, `trimEnd`, `trimStart` (and Annex B's `trimLeft` and `trimRight`), `valueOf`, and @@iterator with String Iterators. `match`, `matchAll`, and `search` defer to the argument's @@match, @@matchAll, and @@search; without one they need RegExp objects, which `regExpCreate` stands in for.
+- `Error`, the six NativeErrors, and `AggregateError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
+- `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString` with the built-in tags, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Math` (`abs`, `ceil`, `floor`, `max`, `min`, `pow`, `round`, `sqrt`, `trunc`, and four constants), `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
 
@@ -30,11 +36,11 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 6,550 | 47,485 |
+| all | 9,502 | 47,485 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 25,130 | 44,709 |
+| all | 25,480 | 44,709 |
 | expressions | 12,444 | 21,394 |
 | statements | 9,495 | 18,119 |
 | literals | 868 | 1,041 |
@@ -67,6 +73,13 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Built-ins keep their internal slots in JSHeap's `InternalSlots`.** `InternalSlotKind` numbers the kinds ([[BooleanData]], [[ErrorData]], a String Iterator's state, and the rest as they come), and `makeObject(prototype:slots:values:)`, `hasSlots`, and `slotValue` read and make them. ToObject makes real wrappers, and the engine's own errors have [[ErrorData]], so `Object.prototype.toString` and `Error.isError` see them. Rejected: hidden symbol-keyed properties, which `Reflect.ownKeys` would show; array iterators, generators, and class fields still use them, and move over as their families are done.
+- **String objects make their index properties up front.** StringCreate defines each code unit as a non-writable, enumerable, non-configurable property and `length` beside it, instead of a String exotic kind in the heap whose [[GetOwnProperty]] computes them. Every observable answer is the same; the cost is a property per code unit, paid only by `new String` and ToObject of a string, never by a method call on a primitive. Revisit if profiles show long String objects.
+- **GetSubstitution takes a `SubstitutionMatch`.** The matched text, the string, the position, the captures, and the named captures travel together, so RegExp's @@replace can reuse it.
+- **The global symbol registry is the runtime's, keyed by code units.** Its symbols are persistent roots: a registered symbol never dies, as the specification's CanBeHeldWeakly assumes.
+- **A failing test262 run says why.** `Test262Run.failure()` returns the reason (the thrown error's string, a compile error, a missing async completion), and `JSINTERPRETER_TEST262_VERBOSE=1 script/test built-ins/X` prints it for each failing run. A Swift trap inside a run (an out-of-range index, say) hangs `swift test` instead of failing it; run the directory alone with `timeout` to find it.
+- **ArraySetLength's conversions are the interpreter's.** When the heap answers `needsPrimitive` for an object assigned to an array's `length` (by [[Set]] or `Object.defineProperty`), `arrayLengthNumber` runs ToNumber twice (ToUint32's and ToNumber's ToPrimitive, as the specification observes) and the heap is asked again with the Number.
+
 - **test262's built-ins run in `script/test`, on four threads locally.** The full run (language and built-ins) is under two minutes at four threads, inside CI's 20-minute job, so it needs no separate script; CI runs it on every core. The run used to take every core, which overheated a laptop shared with other agents, so outside CI it takes four, and `script/test <directories>` runs a subset while working. Rejected: a separate `script/test262` left out of `script/cibuild`, since a ratchet CI does not run stops being a ratchet.
 - **Built-in loops count toward the step limit.** `countStep()` is called once per iteration of a built-in's loop over an array-like (`join`, `map`, `push`, CreateListFromArrayLike), so `Array.prototype.join.call({ length: 1e15 })` stops like a script's own loop. It is not a safepoint: a built-in may hold unrooted values.
 
@@ -82,7 +95,6 @@ Newest first. What was chosen, what was rejected, and why.
 - **Arrow functions capture `this` and `new.target` in their function object.** The heap's `FunctionSlots` has `lexicalThis` and `lexicalNewTarget`, set when the arrow is made, and the frame of an arrow starts with them in register 1 and as its `new.target`. Classes will need derived constructors' arrows to read `this` after `super()`, from an environment instead.
 - **Closures use the heap's environments, one per scope with captured bindings.** Each environment is an object row with a parent link and slots, kept in a register while its scope runs; JSBytecode decides which scopes get one. Measured with the closure benchmark: 605 ns to make a closure over a parameter and call it once, of which the environment is one allocation; the function object and its properties cost more.
 - **Arguments objects are unmapped.** Every arguments object is CreateUnmappedArgumentsObject's, even in sloppy functions with simple parameters, where the specification maps indices to the parameters. The mapped exotic object is a later change; test262's `arguments-object` folder tracks it.
-- **Primitives get plain wrapper objects.** ToObject of a primitive makes an ordinary object whose prototype is the primitive's (String, Number, Boolean, Symbol); the [[StringData]] and the other wrapper slots wait for the built-ins. Property reads on a string handle `length` and indices directly.
 - **The test262 run is part of `script/test`.** It takes about 40 seconds in a debug build on threads with 256 MB stacks (the parser, the compiler, and nested run loops recurse), well under the minute the task allows. Each run gets a fresh runtime, and the harness files are compiled once and shared.
 - **The front matter is read with a copy of JSParser's YAML subset parser.** A test target cannot depend on another package's test target, and moving the parser into a library for two test targets is a shared change for later. `Test262Metadata` here also reads `includes`.
 

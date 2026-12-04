@@ -1,7 +1,0 @@
-S8.5_A1.js sloppy
-S8.5_A1.js strict
-S8.5_A12.1.js sloppy
-S8.5_A12.1.js strict
-S8.5_A12.2.js sloppy
-S8.5_A12.2.js strict
-S8.5_A9.js sloppy

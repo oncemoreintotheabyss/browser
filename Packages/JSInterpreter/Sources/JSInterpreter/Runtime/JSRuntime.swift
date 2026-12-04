@@ -37,6 +37,9 @@ public struct JSRuntime: ~Copyable {
   /// a RangeError. Calls between scripts do not count.
   public var maximumNestedRuns = 300
   var nestedRuns = 0
+  /// The GlobalSymbolRegistry of `Symbol.for`, keyed by code units, shared
+  /// by every realm. Its symbols are persistent roots: they never die.
+  var symbolRegistry: [[UInt16]: JSSymbol] = [:]
 
   public init(policy: CollectionPolicy = .standard) {
     var heap = JSHeap(policy: policy)

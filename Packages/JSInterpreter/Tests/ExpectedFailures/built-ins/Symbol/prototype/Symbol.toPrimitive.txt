@@ -1,16 +1,2 @@
-length.js sloppy
-length.js strict
-name.js sloppy
-name.js strict
-prop-desc.js sloppy
-prop-desc.js strict
-redefined-symbol-wrapper-ordinary-toprimitive.js sloppy
-redefined-symbol-wrapper-ordinary-toprimitive.js strict
 removed-symbol-wrapper-ordinary-toprimitive.js sloppy
 removed-symbol-wrapper-ordinary-toprimitive.js strict
-this-val-non-obj.js sloppy
-this-val-non-obj.js strict
-this-val-obj-symbol-wrapper.js sloppy
-this-val-obj-symbol-wrapper.js strict
-this-val-symbol.js sloppy
-this-val-symbol.js strict

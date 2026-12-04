@@ -17,37 +17,53 @@ struct Test262Run {
 
   /// Whether the test passed.
   func passes() -> Bool {
-    if mode == .module { return false }
+    failure() == nil
+  }
+
+  /// Why the test failed, or nil if it passed.
+  func failure() -> String? {
+    if mode == .module { return "modules are not supported" }
     var runtime = JSRuntime()
     runtime.stepLimit = Self.stepLimit
     let log = OutputLog()
     runtime.output = { log.lines.append($0) }
     Test262Host.install(in: &runtime)
     for file in metadata.harness {
-      guard let code = Test262Harness.code(for: file) else { return false }
-      do { _ = try runtime.run(code) } catch { return false }
+      guard let code = Test262Harness.code(for: file) else { return "\(file) does not compile" }
+      do { _ = try runtime.run(code) } catch {
+        return "\(file) threw \(Self.describe(error.value, in: &runtime))"
+      }
     }
     let text = mode == .strict ? "\"use strict\";\n" + source : source
     let code: CodeBlock
     do {
       code = try JSRuntime.compile(text)
     } catch {
-      if case .syntax = error { return metadata.negativePhase == "parse" }
-      return false
+      if case .syntax = error, metadata.negativePhase == "parse" { return nil }
+      return "does not compile: \(error)"
     }
-    if metadata.negativePhase == "parse" || metadata.negativePhase == "resolution" { return false }
+    if metadata.negativePhase == "parse" || metadata.negativePhase == "resolution" {
+      return "compiled, but should not"
+    }
     do {
       _ = try runtime.run(code)
     } catch {
+      let thrown = Self.describe(error.value, in: &runtime)
       guard metadata.negativePhase == "runtime", let type = metadata.negativeType else {
-        return false
+        return "threw \(thrown)"
       }
       return Self.constructorName(of: error.value, in: &runtime) == type
+        ? nil : "threw \(thrown), not a \(type)"
     }
-    if metadata.flags.contains("async") {
-      return log.lines.contains("Test262:AsyncTestComplete")
+    if metadata.flags.contains("async"), !log.lines.contains("Test262:AsyncTestComplete") {
+      return "did not print Test262:AsyncTestComplete: \(log.lines.joined(separator: " | "))"
     }
-    return metadata.negativePhase == nil
+    return metadata.negativePhase == nil ? nil : "threw nothing"
+  }
+
+  /// A thrown value as text, for reading why a run failed.
+  static func describe(_ value: JSValue, in runtime: inout JSRuntime) -> String {
+    (try? runtime.string(of: value)) ?? runtime.display(value)
   }
 
   /// The `name` of the thrown value's constructor, as test262 compares

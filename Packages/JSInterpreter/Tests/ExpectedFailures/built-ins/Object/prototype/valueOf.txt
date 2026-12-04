@@ -1,6 +1,0 @@
-S15.2.4.4_A1_T1.js sloppy
-S15.2.4.4_A1_T1.js strict
-S15.2.4.4_A1_T2.js sloppy
-S15.2.4.4_A1_T2.js strict
-S15.2.4.4_A1_T3.js sloppy
-S15.2.4.4_A1_T3.js strict

@@ -1,7 +1,5 @@
 is-a-constructor.js sloppy
 is-a-constructor.js strict
-property-cast-nan-infinity.js sloppy
-property-cast-nan-infinity.js strict
 proto-from-ctor-realm-one.js sloppy
 proto-from-ctor-realm-one.js strict
 proto-from-ctor-realm-two.js sloppy

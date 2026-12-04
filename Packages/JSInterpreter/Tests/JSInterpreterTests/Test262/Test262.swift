@@ -62,7 +62,9 @@ enum Test262 {
       for mode in metadata.modes {
         tally.runCount += 1
         let run = Test262Run(source: source, metadata: metadata, mode: mode)
-        if !run.passes() { tally.failures.append("\(fileName) \(mode.rawValue)") }
+        guard let failure = run.failure() else { continue }
+        tally.failures.append("\(fileName) \(mode.rawValue)")
+        if isVerbose { print("\(directory)/\(fileName) \(mode.rawValue): \(failure)") }
       }
     }
     return tally

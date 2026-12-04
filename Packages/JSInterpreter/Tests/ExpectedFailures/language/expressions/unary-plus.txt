@@ -2,13 +2,5 @@ S11.4.6_A1.js sloppy
 S11.4.6_A1.js strict
 S9.3_A1_T2.js sloppy
 S9.3_A1_T2.js strict
-S9.3_A2_T2.js sloppy
-S9.3_A2_T2.js strict
-S9.3_A3_T2.js sloppy
-S9.3_A3_T2.js strict
-S9.3_A4.2_T2.js sloppy
-S9.3_A4.2_T2.js strict
-S9.3_A5_T2.js sloppy
-S9.3_A5_T2.js strict
 bigint-throws.js sloppy
 bigint-throws.js strict

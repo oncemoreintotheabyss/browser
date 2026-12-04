@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Drew bands off the main actor into pictures kept per rendering, band, and scale (the 24 most recently used), so scrolling over drawn bands only shows them again; added a release-build benchmark of drawing every band of a long page.
+
 - Kept the scroll view across documents and made it fill its space: a new document no longer opened at the last document's scroll offset, and the viewport no longer took the width of the last rendering.
 - Fetched `http` and `https` through `FetchTransport` (Fetch over Network.framework), so plain `http` pages load, and sorted Fetch's network errors into the navigation failure reasons.
 

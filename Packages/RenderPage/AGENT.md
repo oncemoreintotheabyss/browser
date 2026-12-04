@@ -50,6 +50,20 @@ Missing: HTML in. `DocumentParser` (HTML into a `DOMTree`) is on main; Style (is
 RECORD_REFERENCE_IMAGES=1 script/test
 ```
 
+## Acid1
+
+The plan's later layout milestone is the CSS1 test `test5526c.htm` (W3C CSS1 test suite, `sec5526c.htm`, last modified 1 December 1998): a `dl` whose `dt` floats left and whose `dd` floats right and holds four floated `li` boxes, a floated `blockquote` and `h1`, a `form` with two radio buttons, and a final paragraph with `clear: both`. What each stage lacks to render it, as of this package's creation:
+
+- HTML: nothing known. `DocumentParser` builds the DOM, including the `style` element's text and the `style` attribute.
+- Style (not on main, issue 182): everything. In particular the `font` shorthand with a line height (`font: 10px/1 Verdana, sans-serif`), `em` lengths against a 10 pixel font, percentages kept as percentages (`width: 10.638%`, `41.17%`), `rgb()`, hex and named colors, the `border`, `border-width` (four values), `border-style`, `border-color`, `margin`, and `padding` shorthands, type, id, and descendant selectors (`form p`), the `style` attribute, and a user agent style sheet for `dl`, `dt`, `dd`, `ul`, `li`, `blockquote`, `address`, `h1`, `p`, `form`, and `input`. Selector matching is in `Selectors` and the parser in `CSSParser`; the cascade that uses them is the missing part.
+- StyleOutput: replaced elements and form controls are not covered (its `AGENT.md` says so). The two `<input type="radio">` need an intrinsic size (13 by 13 pixels in WebKit, with margins) to take room on their lines, even though the test excludes how widgets look.
+- Layout: floats and `clear` (its "Next", item 2): left and right float placement per CSS 2 section 9.5.1, line boxes shortened beside floats, block formatting contexts not overlapping floats, and `clear: both` with clearance. Today floats are laid out in flow, so the whole test stacks vertically. Also atomic inline sizing for the radio buttons, and `line-height: 1.9` on the form's paragraphs (supported).
+- Paint: nothing for the boxes once Layout places floats: floats are painted in their own step (CSS 2 appendix E, step 5), with solid borders, backgrounds, and the root's blue background on the canvas. Missing: painting form controls (Acid1 excludes their look, but something should be drawn), and `body` is detected by position, not by name (see Paint's Decisions).
+- Typesetting: Verdana ships with macOS, so `font-family: Verdana` resolves; nothing missing for this test.
+- DisplayList and Raster: nothing missing.
+
+So the order is Style, then floats and `clear` in Layout, then replaced elements through StyleOutput, Layout, and Paint. Once those land, add `acid1.html` as a sample with WebKit's rendering as the reference, at a looser tolerance for text.
+
 ## Conformance
 
 None of its own: the stages carry theirs. The samples are this package's tests; once HTML goes in, web-platform-tests reference tests can be run through `PagePipeline` (render the test and its reference, compare), and the ratchet for them belongs here.

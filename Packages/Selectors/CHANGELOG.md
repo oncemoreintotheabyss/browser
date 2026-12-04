@@ -4,6 +4,9 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `script/benchmark`, timing matching against a large `DOMTree` with and without bucket keys.
+- Added `SelectorBucketKey` and `ComplexSelector.bucketKey`, the fast-reject data for bucketing rules.
+- Added `parseNestedSelectorList`, `replacingNestingSelector(with:)`, and `containsNestingSelector`, for CSS Nesting.
 - Added a conformance ratchet over web-platform-tests `css/selectors/attribute-selectors/attribute-case/`, run from the pinned checkout.
 - Changed `SelectorTree.attributes(_:of:)` to `namespacedAttributes(_:of:)`, so that `[*|name]` applies HTML's case rules only to the attribute in no namespace.
 - Added matching fixtures: trees as XML with the elements each selector matches, ported from web-platform-tests and written from the specifications, run against the real `DOMTree`.

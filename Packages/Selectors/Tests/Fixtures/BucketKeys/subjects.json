@@ -1,0 +1,23 @@
+{
+  "source": "Written for this package: what the rightmost compound selector of each selector requires of an element, for bucketing rules.",
+  "cases": [
+    { "selector": "div", "localName": "div", "classes": [] },
+    { "selector": "DIV.a#b", "localName": "DIV", "id": "b", "classes": ["a"] },
+    { "selector": "a b > c.d.e", "localName": "c", "classes": ["d", "e"] },
+    { "selector": "*", "classes": [] },
+    { "selector": "svg|*", "classes": [] },
+    { "selector": "svg|rect.x", "localName": "rect", "classes": ["x"] },
+    { "selector": ".a .b", "classes": ["b"] },
+    { "selector": "#a #b", "id": "b", "classes": [] },
+    { "selector": "#a#b", "id": "a", "classes": [] },
+    { "selector": ".a.a", "classes": ["a", "a"] },
+    { "selector": ":hover", "classes": [] },
+    { "selector": "[class~=a][id=b]", "classes": [] },
+    { "selector": ":is(.a, #b)", "classes": [] },
+    { "selector": ".a:not(.b):is(#c)", "classes": ["a"] },
+    { "selector": "li.item:nth-child(2 of .x)", "localName": "li", "classes": ["item"] },
+    { "selector": "a.b::before", "localName": "a", "classes": ["b"] },
+    { "selector": "a ::before", "classes": [] },
+    { "selector": "&.a", "classes": ["a"] }
+  ]
+}

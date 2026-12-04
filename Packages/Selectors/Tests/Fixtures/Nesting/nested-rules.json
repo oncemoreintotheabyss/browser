@@ -1,0 +1,150 @@
+{
+  "source": "CSS Nesting, sections 3.1 and 4: a nested style rule's prelude is a relative selector list, relative to `&` unless a selector contains `&` and starts with no combinator; `&` is the parent rule's selector list wrapped in `:is()`, without its pseudo-elements. Written for this package; the expected values were worked out by hand.",
+  "cases": [
+    {
+      "parent": "a, b",
+      "nested": "& c",
+      "absolute": "& c",
+      "resolved": ":is(a, b) c",
+      "specificities": [[0, 0, 2]]
+    },
+    {
+      "parent": "#a, b",
+      "nested": "& c",
+      "absolute": "& c",
+      "resolved": ":is(#a, b) c",
+      "specificities": [[1, 0, 1]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ".bar",
+      "absolute": "& .bar",
+      "resolved": ":is(.foo) .bar",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "> .bar",
+      "absolute": "& > .bar",
+      "resolved": ":is(.foo) > .bar",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "& > .bar",
+      "absolute": "& > .bar",
+      "resolved": ":is(.foo) > .bar",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "+ .bar, ~ .baz",
+      "absolute": "& + .bar, & ~ .baz",
+      "resolved": ":is(.foo) + .bar, :is(.foo) ~ .baz",
+      "specificities": [[0, 2, 0], [0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "&.bar",
+      "absolute": "&.bar",
+      "resolved": ":is(.foo).bar",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ".bar &",
+      "absolute": ".bar &",
+      "resolved": ".bar :is(.foo)",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ".bar, .baz &",
+      "absolute": "& .bar, .baz &",
+      "resolved": ":is(.foo) .bar, .baz :is(.foo)",
+      "specificities": [[0, 2, 0], [0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ":is(&) .bar",
+      "absolute": ":is(&) .bar",
+      "resolved": ":is(:is(.foo)) .bar",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": "article",
+      "nested": ":where(&)",
+      "absolute": ":where(&)",
+      "resolved": ":where(:is(article))",
+      "specificities": [[0, 0, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ":not(&)",
+      "absolute": ":not(&)",
+      "resolved": ":not(:is(.foo))",
+      "specificities": [[0, 1, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ".bar:has(> &)",
+      "absolute": ".bar:has(> &)",
+      "resolved": ".bar:has(> :is(.foo))",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ":nth-child(2 of &)",
+      "absolute": ":nth-child(2 of &)",
+      "resolved": ":nth-child(2 of :is(.foo))",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "& &",
+      "absolute": "& &",
+      "resolved": ":is(.foo) :is(.foo)",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "> & .bar",
+      "absolute": "& > & .bar",
+      "resolved": ":is(.foo) > :is(.foo) .bar",
+      "specificities": [[0, 3, 0]]
+    },
+    {
+      "parent": ".foo, .foo::before, .foo::after",
+      "nested": "&:hover",
+      "absolute": "&:hover",
+      "resolved": ":is(.foo):hover",
+      "specificities": [[0, 2, 0]]
+    },
+    {
+      "parent": ".foo::before",
+      "nested": "&:hover",
+      "absolute": "&:hover",
+      "resolved": ":is():hover",
+      "specificities": [[0, 1, 0]]
+    },
+    {
+      "parent": ".foo",
+      "nested": ".bar::before",
+      "absolute": "& .bar::before",
+      "resolved": ":is(.foo) .bar::before",
+      "specificities": [[0, 2, 1]]
+    },
+    {
+      "parent": ".foo",
+      "nested": "div&",
+      "absolute": "div&",
+      "resolved": "div:is(.foo)",
+      "specificities": [[0, 1, 1]]
+    },
+    { "parent": ".foo", "nested": ">" },
+    { "parent": ".foo", "nested": ".bar >" },
+    { "parent": ".foo", "nested": "" },
+    { "parent": ".foo", "nested": ".bar, :unknown" },
+    { "parent": ".foo", "nested": "&div" }
+  ]
+}

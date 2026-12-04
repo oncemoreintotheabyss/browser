@@ -168,7 +168,95 @@ module TableGenerator
       SwiftFile.new(name: "SingleByteIndex+#{@encoding}.swift", source: @index.file_name).write(body)
     end
   end
+
+  # The index of a legacy multi-byte encoding: a code point for every pointer
+  # from 0 to the last one the index has. It is written as several files of
+  # one array each, so that no generated file is longer than the linter allows.
+  class CodePointIndex
+    UNMAPPED = 0xFFFF
+    PER_ROW = 10
+    ROWS_PER_PART = 385
+
+    # The index file's name without "index-" and ".txt" => the Swift property.
+    INDEXES = {
+      'gb18030' => 'gb18030'
+    }.freeze
+
+    def initialize(name:)
+      @name = name
+      @property = INDEXES.fetch(name)
+      @index = Index.new(file_name: "index-#{name}.txt")
+    end
+
+    def generate
+      parts = values.each_slice(PER_ROW * ROWS_PER_PART).to_a
+      parts.each_with_index { |part, number| generate_part(part, number + 1) }
+      generate_whole(parts.size)
+    end
+
+    private
+
+    def values
+      code_points = @index.code_points
+      abort "#{@index.file_name} maps a pointer to U+FFFF, the marker for unmapped" if code_points.value?(UNMAPPED)
+      (0..code_points.keys.max).map { code_points.fetch(it, UNMAPPED) }
+    end
+
+    def generate_part(part, number)
+      body = <<~SWIFT
+        extension CodePointIndex {
+          /// Part #{number} of index #{@name}. 0xFFFF marks a pointer the index does not have.
+          static let #{@property}Part#{number}: [UInt32] = [
+        #{ArrayRows.new(values: part, per_row: PER_ROW, digits: 4)}
+          ]
+        }
+      SWIFT
+      SwiftFile.new(name: "CodePointIndex+#{@name}+Part#{number}.swift", source: @index.file_name).write(body)
+    end
+
+    def generate_whole(part_count)
+      rows = (1..part_count).map { "    #{@property}Part#{it}," }
+      body = <<~SWIFT
+        extension CodePointIndex {
+          /// Index #{@name}.
+          static let #{@property} = CodePointIndex(parts: [
+        #{rows.join("\n")}
+          ])
+        }
+      SWIFT
+      SwiftFile.new(name: "CodePointIndex+#{@name}.swift", source: @index.file_name).write(body)
+    end
+  end
+
+  # Index gb18030 ranges: pairs of a pointer and the code point it maps to,
+  # each starting a range that runs up to the next pair.
+  class GB18030Ranges
+    SOURCE = 'index-gb18030-ranges.txt'
+
+    ROW = '    (pointer: %<pointer>d, codePoint: 0x%<code_point>04X),'
+
+    def generate
+      body = <<~SWIFT
+        extension GB18030Ranges {
+          /// Index gb18030 ranges, in pointer order.
+          static let ranges: [(pointer: Int, codePoint: UInt32)] = [
+        #{rows.join("\n")}
+          ]
+        }
+      SWIFT
+      SwiftFile.new(name: 'GB18030Ranges+Ranges.swift', source: SOURCE).write(body)
+    end
+
+    private
+
+    def rows
+      ranges = Index.new(file_name: SOURCE).code_points.sort
+      ranges.map { |pointer, code_point| format(ROW, pointer:, code_point:) }
+    end
+  end
 end
 
 TableGenerator::LabelTable.new.generate
 TableGenerator::SingleByteIndex::ENCODINGS.each { TableGenerator::SingleByteIndex.new(encoding: it).generate }
+TableGenerator::CodePointIndex::INDEXES.each_key { TableGenerator::CodePointIndex.new(name: it).generate }
+TableGenerator::GB18030Ranges.new.generate

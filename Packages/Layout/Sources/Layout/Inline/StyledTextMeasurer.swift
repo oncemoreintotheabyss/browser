@@ -25,11 +25,10 @@ struct FontExtents: Sendable, Hashable {
 }
 
 /// What Layout asks of text, in terms of computed styles: how tall a style's
-/// font is and how wide a string is in it. It asks Typesetting's measurer.
+/// font is and how wide a string is in it. It asks Typesetting's measurer,
+/// which also breaks whole paragraphs into lines (see ``LineSource``).
 ///
-/// Layout segments text and breaks lines itself (see "Layout measures words
-/// through Typesetting" in AGENT.md), so it only needs Typesetting to
-/// measure one run of text at a time: a one-span paragraph under
+/// A string's width is the one line of a one-span paragraph under
 /// `white-space: pre`, so nothing in it collapses, wraps, or hangs.
 struct StyledTextMeasurer: Sendable {
   let measurer: any TextMeasuring

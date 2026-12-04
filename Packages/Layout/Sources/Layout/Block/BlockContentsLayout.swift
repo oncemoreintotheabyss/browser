@@ -168,7 +168,7 @@ extension BlockLayout {
         layoutFloat(float, in: containingBlock, containingBlockLeft: frame.position.x)
       }
     )
-    let content = builder.build(box.children)
+    let content = builder.build(box.children, container: box.style)
     let lines = InlineLayout(measurer: measurer).layout(
       content,
       container: box.style,

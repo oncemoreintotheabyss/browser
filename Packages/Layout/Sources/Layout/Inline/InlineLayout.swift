@@ -1,5 +1,6 @@
 import DisplayList
 import StyleOutput
+import Typesetting
 
 /// Where the content box of a block container that holds lines is.
 struct LineFrame: Sendable {
@@ -20,6 +21,8 @@ struct LineFrame: Sendable {
 
 /// Lays out an inline formatting context: the inline-level children of one
 /// block container, in line boxes stacked from the top of its content box.
+/// Typesetting breaks the lines and places what is on them; this decides
+/// each line's width and where it goes, and builds its fragment.
 ///
 /// [CSS 2, section 9.4.2](https://drafts.csswg.org/css2/#inline-formatting):
 /// "When several inline-level boxes cannot fit horizontally within a single
@@ -49,9 +52,16 @@ struct InlineLayout {
   /// What carries over from one line to the next.
   private struct LinesState {
     let frame: LineFrame
-    var breaker: LineBreaker
-    var placement: HorizontalPlacement
     var floats: InlineFloats
+
+    /// Where the next line starts in the paragraph's text.
+    var start = 0
+
+    /// How many lines, existing or not, are done.
+    var lineCount = 0
+
+    /// The floats already met on a line.
+    var metFloats: Set<Int> = []
 
     /// How far down from the top of the content box the next line goes.
     var offset = 0.0
@@ -72,11 +82,15 @@ struct InlineLayout {
     frame: LineFrame,
     floats: inout FloatContext
   ) -> Result {
-    let widths = InlineWidths(content: content, measurer: measurer)
+    var lines = Lines(
+      content: content,
+      container: container,
+      measurer: measurer,
+      source: LineSource(content: content, measurer: measurer.measurer),
+      placement: LinePlacement(content: content, measurer: measurer)
+    )
     var state = LinesState(
       frame: frame,
-      breaker: LineBreaker(widths: widths, items: content.items),
-      placement: HorizontalPlacement(widths: widths),
       floats: InlineFloats(
         floats: content.floats,
         context: floats,
@@ -86,8 +100,11 @@ struct InlineLayout {
       )
     )
     var result = Result()
-    while let line = nextLine(&state, content: content, container: container) {
-      if let line {
+    var done = false
+    while !done {
+      let line = lines.next(&state)
+      done = line == nil
+      if let line = line ?? nil {
         result.fragments.append(.line(line))
         result.hasLines = true
       }
@@ -105,48 +122,125 @@ struct InlineLayout {
     return result
   }
 
-  /// Fills and builds the next line. Answers nil when there are no more
-  /// lines, and a nil line for a line that does not exist.
-  private func nextLine(
-    _ state: inout LinesState,
-    content: InlineContent,
-    container: ComputedStyle
-  ) -> LineFragment?? {
-    let trimming = LineTrimming(measurer: measurer)
-    while true {
-      state.floats.startLine(at: state.top)
-      let saved = state
-      guard
-        let line = state.breaker.nextLine(available: state.floats.band.width, floats: &state.floats)
-      else {
-        state.floats.finishLine(bottom: state.top)
-        return nil
+  /// Fills and builds lines one at a time.
+  private struct Lines {
+    let content: InlineContent
+    let container: ComputedStyle
+    let measurer: StyledTextMeasurer
+    var source: LineSource
+    let placement: LinePlacement
+
+    /// The next line. Answers nil when there are no more lines, and a nil
+    /// line for a line that does not exist.
+    mutating func next(_ state: inout LinesState) -> LineFragment?? {
+      while state.start < content.length || state.lineCount == 0 {
+        state.floats.startLine(at: state.top)
+        let saved = state
+        guard let line = fill(&state), line.range.upperBound > state.start || state.lineCount == 0
+        else { break }
+        let placed = placement.place(line, absolutes: absolutes(on: line))
+        let band = state.floats.band
+        guard placed.exists else {
+          state.staticPositions = staticPositions(on: line, state: state)
+          finish(line, state: &state)
+          return .some(nil)
+        }
+        if line.width > band.width, band.isShortened,
+          let below = state.floats.context.nextBottom(below: state.top)
+        {
+          state = saved
+          state.offset = below - state.frame.position.y
+          continue
+        }
+        let fragment = build(placed, line: line, state: state)
+        state.offset += fragment.rectangle.size.height
+        finish(line, state: &state)
+        return fragment
       }
-      let (items, trailingHangingWidth) = trimming.trimmed(line)
-      let placed = state.placement.place(items)
+      placeLeftovers(&state)
+      return nil
+    }
+
+    /// The line from `state.start`, at the width the floats leave, which
+    /// narrows as floats met on it are placed beside it.
+    private mutating func fill(_ state: inout LinesState) -> TextLine? {
+      var width = state.floats.band.width
+      while let line = source.line(from: state.start, width: width) {
+        guard let (index, offset) = firstUnmetFloat(on: line, met: state.metFloats) else {
+          return line
+        }
+        state.metFloats.insert(index)
+        let used = LinePosition(line: line).left(of: offsetBeforeSpaces(offset))
+        if let narrower = state.floats.floatMet(index, usedWidth: used) {
+          width = narrower
+        }
+      }
+      return nil
+    }
+
+    /// The first float on `line` not met yet, and where it is. A float at
+    /// the line's end is met on it, as it is met before what follows.
+    private func firstUnmetFloat(on line: TextLine, met: Set<Int>) -> (Int, Int)? {
+      for marker in content.markers {
+        guard case .float(let index) = marker.kind, !met.contains(index) else { continue }
+        let end = line.range.upperBound
+        let isOnLine =
+          line.range.lowerBound <= marker.offset
+          && (marker.offset < end || (marker.offset == end && !line.endsWithForcedBreak))
+        if isOnLine { return (index, marker.offset) }
+      }
+      return nil
+    }
+
+    /// `offset` moved back over the spaces before it, which would be
+    /// removed or hang if the line ended there, so they take no room
+    /// beside a float.
+    private func offsetBeforeSpaces(_ offset: Int) -> Int {
+      let text = placement.leaves.text
+      var offset = offset
+      while offset > 0, text[offset - 1] == 0x20 {
+        offset -= 1
+      }
+      return offset
+    }
+
+    /// The absolutely positioned boxes whose static position is on `line`:
+    /// those before a character on it, or at the end of the text on the
+    /// last line.
+    private func absolutes(on line: TextLine) -> [OutOfFlowMarker] {
+      content.markers.filter { marker in
+        guard case .absolute = marker.kind else { return false }
+        return line.range.contains(marker.offset)
+          || (marker.offset == content.length && line.range.upperBound == content.length)
+      }
+    }
+
+    /// Placeholders for the static positions on a line that does not
+    /// exist: at its start, since it has no height and nothing to come
+    /// before them.
+    private func staticPositions(on line: TextLine, state: LinesState) -> [Fragment] {
+      let origin = lineOrigin(state)
+      return absolutes(on: line).compactMap { marker in
+        guard case .absolute(let node) = marker.kind else { return nil }
+        return StaticPosition.placeholder(
+          for: node, at: Rectangle(origin: origin, size: Size(width: 0, height: 0)))
+      }
+    }
+
+    /// Where the line box goes in the block container's border box.
+    private func lineOrigin(_ state: LinesState) -> Point {
+      Point(
+        x: state.floats.band.left - state.frame.position.x + state.frame.origin.x,
+        y: state.frame.origin.y + state.offset
+      )
+    }
+
+    private func build(_ placed: PlacedLine, line: TextLine, state: LinesState) -> LineFragment {
       let band = state.floats.band
-      guard Self.exists(items, endsWithForcedBreak: line.endsWithForcedBreak, in: content) else {
-        state.staticPositions = Self.staticPositions(
-          in: items,
-          at: Point(
-            x: band.left - state.frame.position.x + state.frame.origin.x,
-            y: state.frame.origin.y + state.offset
-          )
-        )
-        state.floats.finishLine(bottom: state.top)
-        return .some(nil)
-      }
-      if placed.width - trailingHangingWidth > band.width, band.isShortened,
-        let below = state.floats.context.nextBottom(below: state.top)
-      {
-        state = saved
-        state.offset = below - state.frame.position.y
-        continue
-      }
       // Spaces before a forced break hang only if they would overflow
       // (CSS Text 3, section 4.1.2: "conditionally hang").
-      let spacesFitBeforeBreak = line.endsWithForcedBreak && placed.width <= band.width
-      let fragment = LineBoxBuilder(
+      let spacesFit = line.endsWithForcedBreak && placed.width <= band.width
+      return LineBoxBuilder(
         content: content,
         measurer: measurer,
         container: container,
@@ -154,53 +248,35 @@ struct InlineLayout {
       ).line(
         placed.items,
         width: placed.width,
-        hangingWidth: spacesFitBeforeBreak ? 0 : trailingHangingWidth,
-        origin: Point(
-          x: band.left - state.frame.position.x + state.frame.origin.x,
-          y: state.frame.origin.y + state.offset
-        )
+        hangingWidth: spacesFit ? 0 : placed.hangingWidth,
+        origin: lineOrigin(state)
       )
-      state.offset += fragment.rectangle.size.height
+    }
+
+    private func finish(_ line: TextLine, state: inout LinesState) {
+      state.start = line.range.upperBound
+      state.lineCount += 1
       state.floats.finishLine(bottom: state.top)
-      return fragment
     }
-  }
 
-  /// The static positions of the absolutely positioned boxes among `items`,
-  /// all at `origin`: the start of a line that does not exist, and so has
-  /// no height and no content to come after.
-  private static func staticPositions(in items: [InlineItem], at origin: Point) -> [Fragment] {
-    items.compactMap { item in
-      guard case .absolute(let node) = item else { return nil }
-      return StaticPosition.placeholder(
-        for: node,
-        at: Rectangle(origin: origin, size: Size(width: 0, height: 0))
-      )
-    }
-  }
-
-  /// Whether a line exists at all.
-  ///
-  /// Section 9.4.2: "Line boxes that contain no text, no preserved white
-  /// space, no inline elements with non-zero margins, padding, or borders,
-  /// and no other in-flow content (such as images, inline blocks or inline
-  /// tables), and do not end with a preserved newline must be treated as
-  /// zero-height line boxes for the purposes of determining the positions of
-  /// any elements inside of them, and must be treated as not existing for
-  /// any other purpose." Such a line makes no fragment: the empty inline
-  /// boxes on it have nothing to paint.
-  static func exists(
-    _ items: [InlineItem],
-    endsWithForcedBreak: Bool,
-    in content: InlineContent
-  ) -> Bool {
-    if endsWithForcedBreak { return true }
-    return items.contains { item in
-      switch item {
-      case .atomic, .tab: true
-      case .end(let index), .start(let index): content.boxes[index].hasNonZeroEdges
-      case .absolute, .float, .forcedBreak: false
-      case .text(let segment): !segment.text.isEmpty
+    /// Floats and static positions that no line held, because there was no
+    /// text left: at the top of the next line.
+    private func placeLeftovers(_ state: inout LinesState) {
+      state.floats.startLine(at: state.top)
+      for marker in content.markers {
+        guard case .float(let index) = marker.kind, !state.metFloats.contains(index) else {
+          continue
+        }
+        state.metFloats.insert(index)
+        _ = state.floats.floatMet(index, usedWidth: 0)
+      }
+      state.floats.finishLine(bottom: state.top)
+      guard state.lineCount == 0 else { return }
+      let origin = lineOrigin(state)
+      state.staticPositions = content.markers.compactMap { marker in
+        guard case .absolute(let node) = marker.kind else { return nil }
+        return StaticPosition.placeholder(
+          for: node, at: Rectangle(origin: origin, size: Size(width: 0, height: 0)))
       }
     }
   }

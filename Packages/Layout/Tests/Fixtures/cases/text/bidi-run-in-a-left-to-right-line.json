@@ -1,0 +1,12 @@
+{
+  "description": "Hebrew in a left-to-right paragraph is a right-to-left run (the Unicode Bidirectional Algorithm, through Typesetting): its text is a fragment of its own at its level, between the two left-to-right pieces of the same text node, whose text stays in logical order.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [{ "node": 2, "text": "ab אב cd" }]
+    }
+  }
+}

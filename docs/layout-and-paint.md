@@ -6,7 +6,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 
 - **Boxes.** `Layout` builds the box tree (block and inline boxes, anonymous boxes, `display: none` and `contents`).
 - **Block layout.** The CSS 2 visual formatting model: containing blocks, widths and margins including `auto`, percentages, `box-sizing`, min and max sizes, heights from content, and margin collapsing in all its cases.
-- **Inline layout.** White space processing for every `white-space-collapse` value, line breaking, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
+- **Inline layout.** Each paragraph is handed to Typesetting, which breaks lines by the Unicode line breaking algorithm (with `word-break` and `overflow-wrap`), reorders bidirectional text, and shapes whole runs. Layout does white space processing for every `white-space-collapse` value, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
 - **Floats and `clear`**, and relative positioning.
 - **Absolute and fixed positioning.** Boxes leave normal flow and are placed in their containing block (the nearest positioned ancestor's padding box, or the viewport) by CSS 2's width and height equations, from their static position when their insets are `auto`.
 - **Paint.** `Paint` walks the fragment tree in CSS 2's painting order (Appendix E): canvas background propagated from the root or body, backgrounds, borders in every line style, text, `visibility`, `opacity`, `overflow` clipping, floats, and stacking contexts with `z-index`.
@@ -22,7 +22,7 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 ## What does not work yet
 
 - Sticky positioning (laid out as static).
-- Layout breaks lines itself at spaces and lays text out left to right only. Typesetting can now lay out whole paragraphs with proper line breaking and bidirectional text; moving Layout onto it is part of issue 192.
+- `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
 - Flexbox, grid, tables, replaced elements (images), list markers outside the box, justification, `text-indent`.
 - Link underlines, rounded corners, background images, shadows, transforms.
 - Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.

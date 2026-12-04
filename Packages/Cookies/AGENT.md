@@ -16,6 +16,7 @@ Exposed, all `Sendable`:
 
 - `CookieStore`, the protocol every store implements; every method is `async throws`. `receive(setCookie:for:) -> Cookie?` parses one `Set-Cookie` value (5.6) and runs the storage model (5.7), returning the stored cookie, or nil when ignored. `cookieString(for:) -> String` is the `Cookie` header value for a request (5.8.3), empty when no cookie applies, and updates last-access-times. Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
 - `InMemoryCookieStore(clock:publicSuffixList:limits:)`, an actor, for private browsing and other packages' tests.
+- `SQLiteCookieStore(url:clock:publicSuffixList:limits:)`, an actor over one SQLite database file, the persistent store; it throws `SQLiteError` when the file cannot be opened or comes from a newer schema. It keeps session cookies until `endSession()`, which the app calls when it decides the session is over (at launch, unless it restores the last session).
 - `CookieRequest(url:sameSiteStatus:api:method:isTopLevelNavigation:)`: the request a cookie arrives with or is retrieved for. `api` is `CookieAPI.http` (default) or `.nonHTTP` (`document.cookie`); `method` defaults to `GET`.
 - `SameSiteStatus` (`.sameSite`, `.crossSite`), with `init(url:siteForCookies:publicSuffixList:)` for 5.2 step 2 (nil site for cookies: no client, same-site).
 - `Site(_ origin:publicSuffixList:)`: HTML's "obtain a site" for a tuple origin (scheme and registrable domain).
@@ -25,7 +26,7 @@ Exposed, all `Sendable`:
 
 Cookie names, values, paths, and `Set-Cookie` and `Cookie` header values are byte strings carried as `String`s whose code points are the bytes, the isomorphic form `Fetch` uses for header values.
 
-Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules). Foundation from the system.
+Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules). Foundation and the SDK's `SQLite3` module from the system.
 
 ### For Fetch
 
@@ -52,26 +53,32 @@ The parser tests run as the suite's own server runs them (`HTTPStateParserTests`
 - An empty `Domain` after a real one (`domain=foo.example.org; domain=`): RFC 6265 5.2.3 ignored an empty `Domain`; draft 22 5.6.3 keeps it, so the last `Domain` is empty and the cookie is host-only. optional-domain0042.
 - A percent-encoded request path (`/cookie-parser-result/f%6Fo/bar` against `Path=/cookie-parser-result/foo/bar`): the corpus expects decoding; draft 22 5.6 says not to decode and 5.1.4 compares octets. disabled-path0029.
 
-web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them; the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files are ported as code by `WPTPrefixHeaderTests`, because their cases come from loops.
+web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, `attributes/max-age.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, and `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`.
 
 | Ported file | Passing | Total |
 | --- | ---: | ---: |
 | `cookies/name/name.html` | 45 | 45 |
 | `cookies/value/value.html` | 25 | 26 |
 | `cookies/attributes/invalid.html` | 26 | 26 |
+| `cookies/attributes/max-age.html` | 10 | 10 |
 | `cookies/attributes/path.html` | 21 | 21 |
+| `cookies/size/name-and-value.html` | 11 | 11 |
 | `cookies/prefix/__host.header.html` | 26 | 26 |
 | `cookies/prefix/__host.header.https.html` | 20 | 20 |
 | `cookies/prefix/__secure.header.html` | 16 | 16 |
 | `cookies/prefix/__secure.header.https.html` | 16 | 16 |
 
-Not ported from those files: the two 4096-octet cases of `value.html` (built with `repeat`; `SetCookieTests` covers the limit). The one failure, "Set cookie but ignore value after LF", is the server's HTTP layer ending the header at the LF; given the whole string, draft 22 5.6 step 1 ignores it. What a `Set-Cookie` value with a bare LF becomes is up to `Fetch`'s HTTP parser. Ported results are not reported to the conformance dashboard: they are extracts, not the upstream files. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), and the `document.cookie` and size tests (next).
+The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. The one failure, "Set cookie but ignore value after LF", is the server's HTTP layer ending the header at the LF; given the whole string, draft 22 5.6 step 1 ignores it. What a `Set-Cookie` value with a bare LF becomes is up to `Fetch`'s HTTP parser. Ported results are not reported to the conformance dashboard: they are extracts, not the upstream files. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the `document.cookie` tests (they need a DOM).
 
 `COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", and "publicsuffix-list", under the area "URL and encoding", the template's nearest (a "Networking" area would fit better; that is a change to the template).
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- The persistent store is the system SQLite through the SDK's `SQLite3` module, following `BrowserData`'s choice and its reasons (no third-party code, ships with macOS and iOS, one file, numbered `user_version` migrations, a newer database refused). One table keyed by name, domain, host-only flag, and path (`WITHOUT ROWID`), indexed by domain (retrieval looks up a host and its parent domains) and by expiry-time (expired cookies are removed by range). WAL journaling; every call is one transaction.
+- `BrowserData`'s SQLite wrapper (`SQLiteConnection`, `SQLiteValue`, `SQLiteRow`, `SQLiteError`) is copied, trimmed to text, integer, and real columns, not shared. It is internal to `BrowserData`, so sharing means changing that package's contract in a separate PR, and depending on `BrowserData` would tie the network stack to the browser's history and bookmarks package. The copy is about 200 lines that rarely change. Rejected: making `BrowserData`'s wrapper public (another package's contract), and a new shared `SQLite` package now (a separate task; worth doing when Storage, P4, needs SQLite too, at which point both copies should move into it).
+- The store-specific tests run against both stores (`StoreKind`): `StoreKindTests` covers each table operation through the public API, and the whole http-state parser corpus runs on both and must give the same results. The algorithm tests run on the in-memory store only, since the algorithms are the same code for both.
 
 - The algorithms are written once, in `CookieJar`, against an internal synchronous protocol, `CookieTable`. Each store is an actor that owns a table and calls the jar without suspending, so a `Set-Cookie` is checked against the store and applied in one step even when requests run concurrently; the SQLite table also wraps each call in a transaction. Rejected: an actor running the algorithms over an `async` store protocol (each `await` lets another call in between reading and writing, the reentrancy race), and putting the algorithms in each store (two copies to keep in step).
 - Creation-times are made unique: a new cookie created no later than the latest one the store has seen gets that time plus a microsecond, as Chrome's cookie store does. The retrieval order (5.8.3 step 4) sorts by creation-time, and a response that sets several cookies sets them in one instant (always, under a test clock); without this their order would be arbitrary. A replaced cookie keeps its old creation-time (5.7 step 23).

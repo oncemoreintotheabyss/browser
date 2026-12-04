@@ -6,10 +6,21 @@ import WebURL
 struct StoreHarness {
   let store: any CookieStore
   let clock: ManualClock
+  private let directory: TemporaryDirectory?
 
+  /// An in-memory store.
   init(limits: CookieStoreLimits = CookieStoreLimits()) {
     clock = ManualClock()
     store = InMemoryCookieStore(clock: clock, limits: limits)
+    directory = nil
+  }
+
+  /// A store of `kind`; an SQLite one in a temporary folder that lives as long as the harness.
+  init(_ kind: StoreKind, limits: CookieStoreLimits = CookieStoreLimits()) throws {
+    let directory = try TemporaryDirectory()
+    clock = ManualClock()
+    store = try kind.makeStore(clock: clock, limits: limits, directory: directory)
+    self.directory = directory
   }
 
   static func request(

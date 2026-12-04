@@ -2,6 +2,9 @@
 # Rules disabled here are ones that contradict what `swift format` produces,
 # or that misfire on this codebase.
 disabled_rules:
+  # Both contradict `swift format` when it wraps a long signature or a
+  # typed-throws closure's parameter list.
+  - closure_parameter_position
   - opening_brace
   # Fires on String(decoding: bytes, as: UTF8.self), which is not a Data conversion.
   - optional_data_string_conversion

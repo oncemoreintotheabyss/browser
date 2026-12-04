@@ -39,6 +39,7 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - Packages and apps are built and tested in the merge queue, not on the pull request, because macOS runners are scarce. A pull request only gets the repo lint. So a green pull request proves little: `script/cibuild` passing locally is what keeps your change from failing in the queue.
 - If your pull request is still open well after you queued it, it may have been dropped from the queue by a failure. Find the run with `gh run list --event merge_group` (the branch name contains `pr-<number>`), read it with `gh run view <id> --log-failed`, fix it on the same branch, and queue it again.
 - The merge queue is the bottleneck. Prefer a few coherent pull requests of a few hundred lines over many tiny ones; keep the commits inside them small.
+- Pull requests are squash-merged, so after one merges, a branch stacked on it cannot be rebased plainly: its old commits conflict with the squashed one. Rebase only your own commits with `git rebase --onto origin/main <old-base-branch>`, or branch afresh from `origin/main` and cherry-pick them. Do not stack two queued pull requests that edit the same lines (a `CHANGELOG.md` entry, an `AGENT.md` section, an expected-failure list): the queue marks the second unmergeable. Wait for the first to merge.
 - Conformance pass counts may only go up.
 
 ## Code

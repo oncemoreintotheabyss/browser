@@ -1,9 +1,19 @@
 plugins:
   - rubocop-rspec
 
+# Add to RuboCop's default exclusions (which include vendor/, where CI installs
+# gems) instead of replacing them.
+inherit_mode:
+  merge:
+    - Exclude
+
 # Lints the repo's Ruby: Brewfile, Gemfile, the Ruby scripts in script/, and their specs in spec/.
 AllCops:
   NewCops: enable
+  # Agent worktrees are whole copies of the repo; scanning them multiplies the
+  # work and lints other branches' files.
+  Exclude:
+    - .claude/**/*
 
 Layout/HashAlignment:
   EnforcedHashRocketStyle: table

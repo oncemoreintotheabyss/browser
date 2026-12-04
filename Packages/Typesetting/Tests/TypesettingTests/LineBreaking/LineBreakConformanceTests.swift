@@ -43,6 +43,15 @@ import Testing
     try #require(cases.count > 19_000, "Suites/ucd is missing or short: run script/bootstrap")
 
     let failed = cases.filter { !$0.passes }
+    try ConformanceResult(
+      name: "Unicode line breaking",
+      area: .text,
+      suite: "ucd",
+      path: "auxiliary/LineBreakTest.txt",
+      passing: cases.count - failed.count,
+      total: cases.count,
+      expectedFailures: Self.allowedFailures
+    ).write()
     let version = UnicodeConformanceFile.fetchedVersion
     print("LineBreakTest \(version): \(cases.count - failed.count) of \(cases.count) pass")
     for failure in failed.prefix(20) {

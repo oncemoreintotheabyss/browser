@@ -1,2 +1,0 @@
-class-declaration-computed-method-generator-definition.js sloppy
-class-declaration-computed-method-generator-definition.js strict

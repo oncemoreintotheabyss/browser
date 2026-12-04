@@ -1,4 +1,2 @@
-generator.js sloppy
-generator.js strict
 symbol.js sloppy
 symbol.js strict

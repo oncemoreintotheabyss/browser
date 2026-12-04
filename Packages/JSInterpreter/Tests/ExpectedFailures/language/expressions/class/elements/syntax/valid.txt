@@ -18,14 +18,10 @@ grammar-special-prototype-async-gen-meth-valid.js sloppy
 grammar-special-prototype-async-gen-meth-valid.js strict
 grammar-special-prototype-async-meth-valid.js sloppy
 grammar-special-prototype-async-meth-valid.js strict
-grammar-special-prototype-gen-meth-valid.js sloppy
-grammar-special-prototype-gen-meth-valid.js strict
 grammar-static-ctor-async-gen-meth-valid.js sloppy
 grammar-static-ctor-async-gen-meth-valid.js strict
 grammar-static-ctor-async-meth-valid.js sloppy
 grammar-static-ctor-async-meth-valid.js strict
-grammar-static-ctor-gen-meth-valid.js sloppy
-grammar-static-ctor-gen-meth-valid.js strict
 grammar-static-private-async-gen-meth-prototype.js sloppy
 grammar-static-private-async-gen-meth-prototype.js strict
 grammar-static-private-async-meth-prototype.js sloppy

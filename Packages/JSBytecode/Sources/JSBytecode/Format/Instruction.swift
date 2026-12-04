@@ -191,6 +191,17 @@ public enum Instruction: Hashable, Sendable {
   /// `super[key] = value`: key, value.
   case setSuperProperty(Register, Register)
 
+  // MARK: Generators
+
+  /// The end of a generator function's declaration instantiation: makes
+  /// the generator object, keeps it in the register, suspends the frame in
+  /// it, and returns it to the caller.
+  case generatorStart(Register)
+  /// `yield`: the first of two registers that receive, on resumption, the
+  /// value sent and how (0 next, 1 throw, 2 return); the value yielded; the
+  /// generator.
+  case yield(Register, Register, Register)
+
   // MARK: Iteration
 
   /// GetIterator: three registers from the first (iterator, next method,

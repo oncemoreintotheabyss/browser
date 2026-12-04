@@ -28,7 +28,6 @@ extension JSRuntime {
       case .loadInteger(let destination, let integer):
         set(destination, state, .number(Double(integer)))
       case .loadUndefined(let destination): set(destination, state, .undefined)
-      case .loadBoolean(let destination, let boolean): set(destination, state, .boolean(boolean))
       case .add(let destination, let left, let right):
         set(destination, state, try add(value(left, state), value(right, state)))
       case .subtract(let destination, let left, let right):
@@ -58,13 +57,14 @@ extension JSRuntime {
         set(destination, state, slotValue(value(environment, state), hops: hops, slot: slot))
       case .setSlot(let environment, let hops, let slot, let source):
         setSlotValue(value(environment, state), hops: hops, slot: slot, value(source, state))
-      case .checkInitialized(let register, let name): try checkInitialized(register, name, state)
       case .getGlobal(let destination, let name):
         set(destination, state, try getGlobal(name, state, orUndefined: false))
       case .call(let destination, let first, let count):
         try call(destination, first, Int(count), &state)
       case .return(let result):
         if let value = try returnFromFrame(value(result, state), &state) { return value }
+      case .generatorStart, .yield:
+        if let value = try executeGenerator(instruction, &state) { return value }
       default: try executeOther(instruction, &state)
       }
     }

@@ -47,6 +47,8 @@ extension FunctionCompiler {
           destination, constant(.string(Array(tree.name(pattern).utf16))),
           constant(.string(Array(tree.name(flags).utf16)))))
     case .metaProperty(.newTarget): emit(.loadNewTarget(destination))
+    case .yieldExpression(let argument, let isDelegate):
+      try compileYield(argument, isDelegate: isDelegate, into: destination, at: node)
     default: throw error("\(Self.kindName(tree[node].kind)) is not supported yet", at: node)
     }
   }

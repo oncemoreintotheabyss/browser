@@ -26,14 +26,15 @@ extension FunctionCompiler {
     kind requestedKind: FunctionKind,
     isDerived: Bool = false
   ) throws(JSCompileError) -> FunctionIndex {
-    if function.flags.contains(.generator) || function.flags.contains(.async) {
-      throw error("Generators and async functions are not supported yet", at: node)
+    if function.flags.contains(.async) {
+      throw error("Async functions are not supported yet", at: node)
     }
     guard let functionScope = analysis.scopes(openedBy: node).last else {
       throw error("A function without a scope", at: node)
     }
     var kind = requestedKind
     if case .arrowFunctionExpression = tree[node].kind { kind = .arrow }
+    if function.flags.contains(.generator) { kind = .generator }
     var compiler = FunctionCompiler(
       unit: unit, kind: kind, functionScope: functionScope, outerScopes: environmentChain(),
       isStrict: function.flags.contains(.strict) || kind == .classConstructor)
@@ -189,6 +190,13 @@ extension FunctionCompiler {
     let mark = enterScopes(openedBy: function.body)
     try initializeBodyVariables(function.body)
     try hoistFunctions(in: tree[statements])
+    if code.kind == .generator {
+      // Declaration instantiation is done; the body runs on the first
+      // `next()` (EvaluateGeneratorBody).
+      let generator = allocate()
+      generatorRegister = generator
+      emit(.generatorStart(generator))
+    }
     for statement in tree[statements] { try compileStatement(statement) }
     leaveScopes(mark)
     emit(.loadUndefined(result))

@@ -4,8 +4,6 @@ goal-async-function-params-or-body.js sloppy
 goal-async-function-params-or-body.js strict
 goal-async-generator-params-or-body.js sloppy
 goal-async-generator-params-or-body.js strict
-goal-generator-params-or-body.js sloppy
-goal-generator-params-or-body.js strict
 goal-module-nested-function.js module
 goal-module.js module
 invalid-assignment-target-array-destructuring-expr.js module

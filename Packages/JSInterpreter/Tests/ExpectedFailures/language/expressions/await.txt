@@ -10,8 +10,6 @@ await-awaits-thenables-that-throw.js sloppy
 await-awaits-thenables-that-throw.js strict
 await-awaits-thenables.js sloppy
 await-awaits-thenables.js strict
-await-in-generator.js sloppy
-await-in-generator.js strict
 await-in-nested-function.js sloppy
 await-in-nested-function.js strict
 await-in-nested-generator.js sloppy

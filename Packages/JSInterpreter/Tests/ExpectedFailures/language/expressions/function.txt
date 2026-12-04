@@ -2,7 +2,6 @@ eval-var-scope-syntax-err.js sloppy
 name-eval-stricteval.js sloppy
 named-no-strict-reassign-fn-name-in-body-in-eval.js sloppy
 named-strict-error-reassign-fn-name-in-body-in-eval.js strict
-param-dflt-yield-non-strict.js sloppy
 param-eval-stricteval.js sloppy
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy

@@ -1,6 +1,2 @@
-constructor-can-be-generator.js sloppy
-constructor-can-be-generator.js strict
-generator.js sloppy
-generator.js strict
 symbol.js sloppy
 symbol.js strict

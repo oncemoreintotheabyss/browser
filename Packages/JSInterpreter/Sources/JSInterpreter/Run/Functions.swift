@@ -31,7 +31,14 @@ extension JSRuntime {
     }
     let object = heap.makeFunction(slots, prototype: realms[Int(code.realm)].functionPrototype)
     defineFunctionProperties(object, length: code.block.length, name: code.name)
-    if flags.contains(.constructor) {
+    if code.kind == .generator {
+      // A generator function's `prototype` is its generators' prototype,
+      // with no `constructor` (27.3.4.3).
+      let prototype = heap.makeObject(prototype: realms[Int(code.realm)].generatorPrototype)
+      _ = try? heap.defineOwnProperty(
+        object, keys.prototype,
+        .data(.object(prototype), writable: true, enumerable: false, configurable: false))
+    } else if flags.contains(.constructor) {
       let prototype = heap.makeObject(prototype: realms[Int(code.realm)].objectPrototype)
       _ = try? heap.defineOwnProperty(
         prototype, keys.constructor,

@@ -66,6 +66,8 @@ public enum FunctionKind: String, Hashable, Sendable {
   case setter
   /// A class's constructor: callable only with `new`.
   case classConstructor
+  /// A generator function or method: a call returns a generator.
+  case generator
 }
 
 public struct CodeFlags: OptionSet, Hashable, Sendable {

@@ -27,5 +27,3 @@ private-field-rhs-unresolvable.js sloppy
 private-field-rhs-unresolvable.js strict
 private-field-rhs-yield-present.js sloppy
 private-field-rhs-yield-present.js strict
-rhs-yield-present.js sloppy
-rhs-yield-present.js strict

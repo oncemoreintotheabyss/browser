@@ -41,10 +41,25 @@ The html5lib tree-construction tests, `html/syntax/parsing/resources/*.dat` in w
 
 Serialization is checked by round trips. `HTMLSerializationRoundTripTests` parses every document input of the same suite, serializes it, parses the result, and compares the two trees. `Tests/ExpectedFailures/round-trip/<file>.txt` lists the inputs that do not survive, with the same ratchet. Every one is a case the standard says does not round-trip: a doctype's public and system identifiers are not serialized (so the mode changes), `plaintext` has no end tag, a leading newline in `pre`, `textarea`, and `listing` is dropped, a carriage return becomes a newline, text that looks like markup in `script` or a comment, and trees the parser builds but would not build from their own markup (nested `a` through a `table`, a `p` around a `table` in quirks mode). Status: 3,319 of 3,492 document runs round-trip.
 
+## Benchmark
+
+`script/benchmark` builds and runs the `DocumentParserBenchmark` executable in release mode. It is not part of `script/test`. It parses a document three ways and reports the best of five rounds: the tree builder's events with nothing applying them, the same parse into a `DOMTree`, and serializing the tree back to HTML. With no argument it generates an 8 MB page of ordinary markup (`SyntheticPage`); pass a byte count for another size, or a path to parse a file.
+
+Apple M1, Swift 6.4.2, release build:
+
+| Input                                         |    Size | Events alone | Into `DOMTree` | Serialize |
+|-----------------------------------------------|--------:|-------------:|---------------:|----------:|
+| generated page                                |  8.0 MB |     9.9 MB/s |       9.7 MB/s | 41.2 MB/s |
+| HTML standard, multipage `parsing.html`       | 0.87 MB |    11.7 MB/s |      11.2 MB/s | 40.7 MB/s |
+| HTML standard, multipage `form-elements.html` | 0.46 MB |    11.8 MB/s |      11.1 MB/s | 41.0 MB/s |
+
+Applying the events to the DOM costs 2 to 5 percent on top of the tree builder: building is dominated by tokenization and tree construction, not by the DOM. The place to look for parsing speed is `HTMLParser` (its Decisions name tokenizing UTF-8 in place and interning names as the next steps).
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **The benchmark generates its input.** A large real page cannot be committed (fixtures are small) and fetching one makes the numbers depend on the network and on the page changing. The generated page has the shape of real markup, and a file path can be given to measure a real page. Rejected: a test with a time limit, which is flaky in CI.
 - **HTML serialization lives here, next to parsing.** It needs the template contents side table, and it is the inverse of what this package does. It walks with an explicit stack, not the standard's recursion. Elements that serialize as void and the raw text parents are HTML-namespace checks: the standard's element types are HTML elements. Scripting is a parameter, false by default, because no document has a browsing context yet; a document parsed with scripting on must be serialized with it on to round-trip its `noscript`. Rejected: a separate serializer package (one more package for one file, and it would need the side table too).
 - **Serialization is tested by round-tripping the parser's own suite**, with a ratchet of the inputs the standard says do not survive. Rejected: comparing with a browser's `innerHTML` output (nothing in the repo runs one), and hand-written expected strings for the whole suite.
 - **The package is named `DocumentParser`.** It collides with nothing in Foundation, SwiftUI, or WebKit (checked against the SDK's headers and Swift interfaces). Rejected: `HTMLDocument` (the DOM interface of that name will want it in the Bindings or Document package), `DOMParser` (a web API a binding will expose), and `HTMLTreeBuilder` (taken by `HTMLParser`).

@@ -134,6 +134,8 @@ public struct CSSTokenizer: Sendable {
 
   /// "Consume as much whitespace as possible."
   mutating func consumeWhitespace() {
+    // Space, tab, and line feed need no preprocessing. CR and FF do.
+    input.consumeBytes { $0 == 0x20 || $0 == 0x09 || $0 == 0x0A }
     while input.peek().isWhitespace {
       input.consume()
     }

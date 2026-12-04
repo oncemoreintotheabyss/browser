@@ -40,36 +40,34 @@ extension CSSTokenizer {
   /// This does not check that the input starts a number; the caller does.
   private mutating func consumeNumber() -> CSSNumericValue {
     // The specification keeps a number part and an exponent part and
-    // combines them arithmetically. Parsing the whole representation at once
-    // gives the correctly rounded value instead of accumulating error.
-    var representation = ""
+    // combines them arithmetically. The text of a number in the source is
+    // already its representation, so parsing that text at once gives the
+    // correctly rounded value instead of accumulating error.
+    let start = input.offset
     var isInteger = true
     var sign: CSSNumericValue.Sign?
 
     if let scalar = input.peek(), scalar == "+" || scalar == "-" {
       input.consume()
-      representation.unicodeScalars.append(scalar)
       sign = scalar == "+" ? .plus : .minus
     }
-    consumeDigits(into: &representation)
+    consumeDigits()
 
     if input.peek() == ".", input.peekSecond().isDigit {
       input.consume()
-      representation.unicodeScalars.append(".")
-      consumeDigits(into: &representation)
+      consumeDigits()
       isInteger = false
     }
 
     if let exponentLength = exponentIndicatorLength() {
       for _ in 0..<exponentLength {
-        if let scalar = input.consume() {
-          representation.unicodeScalars.append(scalar)
-        }
+        input.consume()
       }
-      consumeDigits(into: &representation)
+      consumeDigits()
       isInteger = false
     }
 
+    let representation = input.text(in: start..<input.offset)
     return CSSNumericValue(value: Double(representation) ?? 0, isInteger: isInteger, sign: sign)
   }
 
@@ -83,10 +81,7 @@ extension CSSTokenizer {
     return nil
   }
 
-  private mutating func consumeDigits(into representation: inout String) {
-    while let scalar = input.peek(), scalar.isDigit {
-      input.consume()
-      representation.unicodeScalars.append(scalar)
-    }
+  private mutating func consumeDigits() {
+    input.consumeBytes { $0 >= 0x30 && $0 <= 0x39 }
   }
 }

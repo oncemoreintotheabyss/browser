@@ -66,6 +66,33 @@ struct CSSInputStream: Sendable {
     return codePoint(at: codePoint(at: second).end).scalar
   }
 
+  /// The next byte of the input, or `nil` at its end. Unlike ``peek()`` this
+  /// does no decoding and no preprocessing.
+  func peekByte() -> UInt8? {
+    offset < bytes.count ? bytes[offset] : nil
+  }
+
+  /// Consumes bytes for as long as `isIncluded` accepts them: the fast path
+  /// over a run of input that needs no decoding and no preprocessing.
+  ///
+  /// `isIncluded` must refuse the bytes that preprocessing changes (0x00,
+  /// 0x0C, and 0x0D), and must refuse bytes of 0x80 and above unless every
+  /// code point is acceptable where it is used.
+  mutating func consumeBytes(while isIncluded: (UInt8) -> Bool) {
+    var index = offset
+    while index < bytes.count, isIncluded(bytes[index]) {
+      index += 1
+    }
+    offset = index
+  }
+
+  /// The original text between two offsets, without preprocessing.
+  func text(in range: Range<Int>) -> String {
+    String(unsafeUninitializedCapacity: range.count) { buffer in
+      buffer.initialize(fromContentsOf: bytes[range])
+    }
+  }
+
   /// Consumes the next input code point and returns it.
   @discardableResult
   mutating func consume() -> Unicode.Scalar? {

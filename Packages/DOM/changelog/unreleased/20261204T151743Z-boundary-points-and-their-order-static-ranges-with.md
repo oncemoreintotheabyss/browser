@@ -1,0 +1,1 @@
+- Boundary points and their order, static ranges with the text in them, and a Selection value with an anchor, a focus, a range, and a direction.

@@ -29,18 +29,74 @@ final class BrowserTabViewModel: Identifiable {
   private(set) var isAddressBarFocusRequested = false
 
   /// Where address bar text that is not an address is sent.
-  private let searchProvider: SearchProvider
+  var searchProvider: SearchProvider
 
-  convenience init(engine: any Engine, searchProvider: SearchProvider) {
-    self.init(engine: engine, page: engine.makePage(), searchProvider: searchProvider)
+  /// Watches the page and records its visits, while there is a history to
+  /// record them in.
+  @ObservationIgnored private var historyWatcher: Task<Void, Never>?
+
+  convenience init(
+    engine: any Engine,
+    searchProvider: SearchProvider,
+    history: (any HistoryStore)? = nil,
+    restoredURL: URL? = nil
+  ) {
+    self.init(
+      engine: engine,
+      page: engine.makePage(),
+      searchProvider: searchProvider,
+      history: history,
+      restoredURL: restoredURL
+    )
   }
 
-  /// - Parameter page: A page made by `engine`. Passed in so a test can keep
-  ///   hold of the page its tab is showing.
-  init(engine: any Engine, page: any Page, searchProvider: SearchProvider) {
+  /// - Parameters:
+  ///   - page: A page made by `engine`. Passed in so a test can keep hold of
+  ///     the page its tab is showing.
+  ///   - history: Where the tab records the pages it shows, or `nil` to
+  ///     record nothing, as a private window will.
+  ///   - restoredURL: The address a restored tab is about to load again,
+  ///     which is not recorded as a new visit when it does.
+  init(
+    engine: any Engine,
+    page: any Page,
+    searchProvider: SearchProvider,
+    history: (any HistoryStore)? = nil,
+    restoredURL: URL? = nil
+  ) {
     self.engine = engine
     self.page = page
     self.searchProvider = searchProvider
+    if let history {
+      watchVisits(recordingIn: history, restoredURL: restoredURL)
+    }
+  }
+
+  isolated deinit {
+    historyWatcher?.cancel()
+  }
+
+  /// Follows the page's state, whichever engine's page it is, and tells
+  /// `history` about each visit and title the ``VisitRecorder`` picks out.
+  /// Changes are written one at a time, in order. A store that fails to
+  /// record is ignored: losing a visit must not disturb browsing.
+  private func watchVisits(recordingIn history: any HistoryStore, restoredURL: URL?) {
+    historyWatcher = Task { [weak self] in
+      var recorder = VisitRecorder(restoredURL: restoredURL)
+      let snapshots = Observations { [weak self] in
+        self.map { PageSnapshot(of: $0.page) }
+      }
+      for await snapshot in snapshots {
+        guard let snapshot, let change = recorder.change(for: snapshot) else { continue }
+
+        switch change {
+        case .visit(let url, let title):
+          _ = try? await history.recordVisit(url: url, title: title, at: .now)
+        case .title(let title, let url):
+          try? await history.updateTitle(title, for: url)
+        }
+      }
+    }
   }
 
   /// The name of the engine rendering this tab.

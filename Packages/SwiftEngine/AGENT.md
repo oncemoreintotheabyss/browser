@@ -1,0 +1,67 @@
+# SwiftEngine
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+
+## Scope
+
+The repo's own engine behind `EngineInterface` (plan component A5, milestones E-5 and E-6): a page that loads a URL with `DocumentLoader`, styles it with `Style`, lays it out with `Layout` and Typesetting's real `TextMeasurer`, paints it with `Paint`, and shows the display list with Raster's `DisplayListView`; follows clicked links; keeps a session history for back and forward.
+
+Not here: any stage's own logic (each stage is its package's), scripts (none run), subresources (style sheets, images, fonts), forms, selection, find, zoom, and the browser's UI.
+
+## Contract
+
+Exposed: `SwiftEngine`, an `Engine` named "Swift" with the identifier `io.github.oncemoreintotheabyss.SwiftEngine`, which saved sessions store and so must never change. `SwiftEngine(transport:)` takes the `HTTPTransport` that fetches `http` and `https` (`URLSessionTransport` by default; tests pass a fake). Its pages are `any Page`; the concrete type is internal.
+
+Consumed: `Engine`, `Page`, `NavigationFailure` from EngineInterface; `DocumentLoader`, `HTTPTransport`, `TransportResponse`, `LoadedDocument`, `LoadingError` from DocumentLoader; `DOMTree` reads from DOM; `StyleResolver`, `StyledDocument`, `MediaEnvironment` from Style; `DocumentLayout`, `FragmentTree`, `Fragment` from Layout; `DocumentPainter` from Paint; `DisplayListView` from Raster; `TextMeasurer` from Typesetting; `WebURL`.
+
+## How a page works
+
+- `SwiftPage` (`@MainActor`, `@Observable`) holds the state the contract asks for, the current `LoadedDocument`, its `RenderedPage`, and a `SessionHistory`.
+- A navigation (`navigate(to:kind:)`): `DocumentFetcher` fetches and parses off the main actor; `PagePreparation` reads the title and renders off the main actor; the result is committed to the history (push, reload, or traverse to an index) only if no newer navigation or stop came in between. A failure leaves the previous page and history alone.
+- `RenderedPage` is one rendering for one `Viewport` (size and display scale): the styled document, the fragment tree, the display list, the content size, and `link(at:)` (`HitTester`, then `StyledDocument.node(for:)`, then `LinkResolver`).
+- `PageContentView` is a vertical `ScrollView` whose size is the viewport. It holds `PageCanvas`, which draws the display list in 1024-pixel bands (`PageBands`), one `DisplayListView` each, in a `LazyVStack`. Taps go to `activateLink(at:)`, hovering to `hover(at:)`, which sets the pointer.
+- A new viewport renders again with the kept document, at most one render at a time, the latest viewport winning (`SwiftPage+Viewport`).
+- Timings go to the unified log, subsystem `io.github.oncemoreintotheabyss.SwiftEngine`, category `Timing`: fetch and parse, parse, and style plus layout plus paint per render.
+
+## Conformance
+
+No upstream suite. Tests drive the page through fixture pages in `Tests/Fixtures/pages/`, served at `https://example.test/` by `FixtureTransport` (never the network), measured with Typesetting's `FixedWidthTextMeasurer` so click points are exact; hit testing runs against Layout's fixture fragment trees; the engine is also used only through `any Engine` and `any Page`.
+
+## Seen in the running app
+
+Checked on macOS 27.2 with a debug build (times are debug; release is about three to five times faster):
+
+- `welcome.html` (this package's fixture, served from a local HTTP server): headings, a bordered paragraph, emphasis, monospace, page colors all drawn; the `script` did not run. Fetch and parse 5 ms, style, layout, and paint 23 to 44 ms at 900 wide; again at 520 wide on resize, 25 ms, lines rewrapped.
+- `https://example.com/`: rendered, except its `light-dark()` background (Style does not read it).
+- Links: from `welcome.html` to `first.html` and to `https://example.com/`; back, forward, and back again with the buttons' enabled states right; the pointing hand over followable links and the arrow over `mailto:`, which did nothing when clicked.
+- `https://danluu.com/` (23 KB): parse 33 ms, style, layout, and paint 404 ms; scrolled to 60%, bands below the first drew; a link clicked there followed a redirect to Patreon (parse 1.45 s, render 0.3 s), whose final URL the address bar showed; back returned to the list (at the top, see the scrolling decision).
+- `http://info.cern.ch/`: refused by App Transport Security, shown as the app's failure view (see Next).
+
+## Next
+
+What this engine most needs, roughly in order:
+
+1. Plain `http`: URLSession refuses it under App Transport Security unless the app's Info.plist allows arbitrary loads, and the app has no Info.plist file (it is generated from build settings, which cannot express the ATS dictionary). Either the app adds one, or the transport that replaces `URLSessionTransport` (#223) avoids ATS (Network.framework is not subject to it).
+2. Scrolling: restore the scroll position on back and forward (store it in the history entry), scroll to a fragment (`#id`) without fetching again (today a fragment link refetches the page), keyboard scrolling, and horizontal overflow (the scroll view is vertical only). Proper scrolling also wants Paint's display list split by scroll container and a compositor, so a scroll does not draw again.
+3. Faster rendering: style, layout, and paint all run again on every width change. Restyle only when a media query's result changes, and lay out incrementally.
+4. Drawing off the main actor: each band is drawn in `DisplayListView`'s `body` on the main actor (5 to 15 ms per band of 900 by 1024 at 2x). Fine for now; a view that rasterizes bands in a task and caches them comes next.
+
+## Decisions
+
+Newest first. What was chosen, what was rejected, and why.
+
+- Empty viewports are ignored. A scroll view first reports a size of zero, and a page laid out at zero wide was seen in the running app (one word per line, 32 ms wasted).
+- Stage timings go to the unified log (`os.Logger`, `notice` level) so they can be read from the running app without a debugger. Rejected: `print` (lost in a GUI app) and signposts (need Instruments to read).
+- The display list is drawn in bands of 1024 CSS pixels, each a `DisplayListView` of the list moved up by a transform, in a `LazyVStack`. Measured: a band of `welcome.html` at 900 by 1024 and 2x draws in 15 ms in a debug build, 5 ms in release. One `DisplayListView` of the whole page was rejected: Raster refuses surfaces over 16,384 device pixels, which a page passes at 8,192 CSS pixels at 2x, and it draws the whole page whenever its body runs. `PageCanvas` is `Equatable` on a counter of renderings, so moving the pointer (which changes the hovered link) does not draw the page again.
+- The canvas covers the whole content: the fragment tree handed to Paint has the content's size as its viewport, since Paint fills the larger of the viewport and the root's border box, and a scrolling page is taller than its viewport. Paint should learn about the scrollable area itself.
+- The content's height is the lowest edge of any fragment or of the root's margin box, at least the viewport's height. A real scrollable overflow rectangle is Layout's to give.
+- Hit testing walks the fragment tree from the root, later children first (they are painted later), searching children even outside their parents, and gives the deepest fragment with a styled node; a line box or anonymous box gives its nearest ancestor with one. Paint draws floats and positioned boxes in another order, so a point over overlapping floats or positioned boxes may find the wrong one.
+- Links are the nearest `a` or `area` with an `href` that is the hit node or an ancestor, resolved with `WebURL` against the document's base URL (the first `base` with an `href`, as the HTML standard says). `http` and `https` are followed from any page; `file` only from a `file` page, as browsers keep network pages away from local files; every other scheme (`mailto:`, `javascript:`, `data:`) is ignored and gets no pointing hand.
+- The pointer is SwiftUI's `pointerStyle(.link)` while over a followable link, from `onContinuousHover`. It is macOS-only in SwiftUI, so on iPadOS the pointer does not change.
+- Session history is this package's `SessionHistory`: URLs only, an entry pushed when a navigation commits (not when it starts), the forward entries dropped on push, back and forward loading the neighbor's URL again and recording where it ended up after redirects. A failed or stopped navigation changes nothing. Rejected: keeping each entry's document for an instant back (memory; and pages are refetched by every browser without a cache, as `URLSessionTransport` is).
+- A navigation is numbered; a result that arrives after a newer navigation or a stop is dropped. Stopping reports `cancelled` with the stopped URL, as the contract asks.
+- Failures: `http` and `https` are fetched through the transport directly so a `URLError`'s code can be sorted into the contract's reasons (host not found, cannot connect, no network, timed out, TLS, cancelled); the loader's own errors (unreadable file, not HTML, unsupported scheme) are `other` with the loader's message. `DocumentLoader.load` would have reduced the transport's error to a string. DocumentLoader's `transportFailed` should carry the error's kind (#223).
+- Style runs again with every new viewport, not only layout: media queries and viewport units depend on the size. The document is kept so parsing is not repeated.
+- The title is the first HTML `title` element's child text, stripped and collapsed, read off the main actor once per document.
+- The pipeline is called directly rather than through RenderPage's `PagePipeline`: the page needs the styled document and fragment tree, not a PNG, and depending on a command-line tool's package for that would be backwards.
+- Named `SwiftEngine` with the display name "Swift": the engine is this repo's Swift code, beside "WebKit". The identifier follows WebKitEngine's pattern.

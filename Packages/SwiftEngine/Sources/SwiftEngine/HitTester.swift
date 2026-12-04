@@ -1,0 +1,66 @@
+import DisplayList
+import Layout
+import StyleOutput
+
+/// Finds what is under a point of a laid-out page, and how far down the page
+/// reaches.
+///
+/// Points are in the page's coordinates: CSS pixels from the top left of the
+/// initial containing block, with nothing scrolled.
+struct HitTester: Sendable {
+  let fragmentTree: FragmentTree
+
+  /// The styled node of the deepest fragment under `point` that came from a
+  /// node, or nil when the point is outside every fragment.
+  ///
+  /// Later children are tried first, since they are painted later and so on
+  /// top: right for fragments in normal flow, an approximation for floats
+  /// and positioned boxes, which Paint draws in another order. Children are
+  /// searched even outside their parent, since fragments may overflow it.
+  /// A line box, or an anonymous box, under the point gives the node of its
+  /// nearest ancestor that has one.
+  func node(at point: Point) -> StyledNodeID? {
+    guard let root = fragmentTree.root else { return nil }
+    return Self.node(at: point, in: .box(root), parentOrigin: .zero)
+  }
+
+  /// The lowest bottom edge of any fragment, or of the root's margin box:
+  /// the height of the page's content, for scrolling.
+  var contentHeight: Double {
+    guard let root = fragmentTree.root else { return 0 }
+    let rootMarginBottom = root.borderBox.origin.y + root.borderBox.size.height + root.margin.bottom
+    return max(rootMarginBottom, Self.lowestEdge(of: .box(root), parentOrigin: .zero))
+  }
+
+  private static func node(
+    at point: Point,
+    in fragment: Fragment,
+    parentOrigin: Point
+  ) -> StyledNodeID? {
+    let rectangle = absolute(fragment.rectangle, from: parentOrigin)
+    for child in fragment.children.reversed() {
+      if let found = node(at: point, in: child, parentOrigin: rectangle.origin) {
+        return found
+      }
+    }
+    return contains(rectangle, point) ? fragment.node : nil
+  }
+
+  private static func lowestEdge(of fragment: Fragment, parentOrigin: Point) -> Double {
+    let rectangle = absolute(fragment.rectangle, from: parentOrigin)
+    return fragment.children.reduce(rectangle.origin.y + rectangle.size.height) { lowest, child in
+      max(lowest, lowestEdge(of: child, parentOrigin: rectangle.origin))
+    }
+  }
+
+  private static func absolute(_ rectangle: Rectangle, from parentOrigin: Point) -> Rectangle {
+    let origin = Point(
+      x: parentOrigin.x + rectangle.origin.x, y: parentOrigin.y + rectangle.origin.y)
+    return Rectangle(origin: origin, size: rectangle.size)
+  }
+
+  private static func contains(_ rectangle: Rectangle, _ point: Point) -> Bool {
+    point.x >= rectangle.origin.x && point.x < rectangle.origin.x + rectangle.size.width
+      && point.y >= rectangle.origin.y && point.y < rectangle.origin.y + rectangle.size.height
+  }
+}

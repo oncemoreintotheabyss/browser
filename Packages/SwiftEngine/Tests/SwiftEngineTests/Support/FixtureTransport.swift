@@ -1,0 +1,29 @@
+import DocumentLoader
+import Foundation
+import WebURL
+
+/// Serves `Tests/Fixtures/pages/` at `https://example.test/`, so no test
+/// touches the network. A file's MIME type comes from its extension; a name
+/// with no file behind it fails the way a host that cannot be found does.
+struct FixtureTransport: HTTPTransport {
+  static let host = "example.test"
+
+  func fetch(_ url: WebURL) async throws -> TransportResponse {
+    guard url.host?.serialized == Self.host, case .segments(let segments) = url.path,
+      let name = segments.last,
+      let body = FileManager.default.contents(atPath: Fixtures.page(name).path())
+    else { throw URLError(.cannotFindHost) }
+    let contentType = name.hasSuffix(".html") ? "text/html; charset=utf-8" : "text/plain"
+    return TransportResponse(url: url, contentType: contentType, body: Array(body))
+  }
+
+  /// The address the transport serves a fixture page at.
+  static func url(_ name: String) -> WebURL {
+    WebURL("https://\(host)/\(name)")!
+  }
+
+  /// A fixture page as a loaded document, as if served from `url(name)`.
+  static func document(_ name: String) async throws -> LoadedDocument {
+    try await DocumentLoader(transport: Self()).load(url(name))
+  }
+}

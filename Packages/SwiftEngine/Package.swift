@@ -1,0 +1,53 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+  name: "SwiftEngine",
+  platforms: [
+    .iOS(.v27),
+    .macOS(.v27),
+  ],
+  products: [
+    .library(
+      name: "SwiftEngine",
+      targets: ["SwiftEngine"]
+    )
+  ],
+  dependencies: [
+    .package(path: "../DisplayList"),
+    .package(path: "../DocumentLoader"),
+    .package(path: "../DocumentParser"),
+    .package(path: "../DOM"),
+    .package(path: "../EngineInterface"),
+    .package(path: "../Layout"),
+    .package(path: "../Paint"),
+    .package(path: "../Raster"),
+    .package(path: "../Style"),
+    .package(path: "../StyleOutput"),
+    .package(path: "../Typesetting"),
+    .package(path: "../WebURL"),
+  ],
+  targets: [
+    .target(
+      name: "SwiftEngine",
+      dependencies: [
+        "DisplayList", "DocumentLoader", "DocumentParser", "DOM", "EngineInterface", "Layout",
+        "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebURL",
+      ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    .testTarget(
+      name: "SwiftEngineTests",
+      dependencies: [
+        "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Layout", "StyleOutput",
+        "SwiftEngine", "WebURL",
+      ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+  ]
+)

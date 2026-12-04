@@ -1,0 +1,74 @@
+/// Which internal methods an object has. Exotic kinds override some of the
+/// ordinary ones; proxies, functions, and the rest join this list as they are
+/// built.
+enum ObjectKind: UInt8 {
+  case ordinary
+  /// An Array exotic object (10.4.2): its own [[DefineOwnProperty]] and a
+  /// `length` kept in its element store.
+  case array
+}
+
+/// An object cell: its internal slots and its first slots of named
+/// properties, inline. Everything larger lives in side tables named from
+/// here, so the row stays fixed-size and plain bits.
+struct ObjectRow {
+  static let inlineSlotCount = 4
+
+  var kind: ObjectKind
+  /// [[Extensible]].
+  var extensible = true
+  /// [[Prototype]]: an object or null.
+  var prototype: JSValue
+  /// The shape of the named properties, unless `dictionary` is set.
+  var shape = ShapeTree.emptyShape
+  /// The named properties in dictionary mode, or `SideTable.none`.
+  var dictionary = SideTable<PropertyDictionary>.none
+  /// Slots past the inline ones, or `SideTable.none`.
+  var overflow = SideTable<[JSValue]>.none
+  /// The element store, or `SideTable.none` until the first index property.
+  var elements = SideTable<ElementStore>.none
+  var slots = InlineArray<4, JSValue>(repeating: .undefined)
+
+  var isDictionaryMode: Bool { dictionary != SideTable<PropertyDictionary>.none }
+
+  static let dead = Self(kind: .ordinary, prototype: .null)
+}
+
+extension JSHeap {
+  /// OrdinaryObjectCreate ( proto ): a new ordinary, extensible object with
+  /// no properties.
+  ///
+  /// ECMA-262 section 10.1.12: <https://tc39.es/ecma262/#sec-ordinaryobjectcreate>
+  public mutating func makeObject(prototype: JSObject?) -> JSObject {
+    makeObject(kind: .ordinary, prototype: prototype)
+  }
+
+  mutating func makeObject(kind: ObjectKind, prototype: JSObject?) -> JSObject {
+    noteAllocation()
+    let row = ObjectRow(kind: kind, prototype: prototype.map(JSValue.object) ?? .null)
+    return JSObject(index: objects.allocate(row))
+  }
+
+  /// Whether the object is an Array exotic object.
+  public func isArray(_ object: JSObject) -> Bool {
+    objects[object.index].kind == .array
+  }
+
+  /// Data the embedder attaches to an object, such as the `NodeID` a DOM
+  /// wrapper stands for. The collector shows it to the embedder's tracer.
+  public func hostData(of object: JSObject) -> UInt64? {
+    hostData[object.index]
+  }
+
+  public mutating func setHostData(_ data: UInt64?, of object: JSObject) {
+    precondition(objects.isLive(object.index), "Host data for a dead object")
+    hostData[object.index] = data
+  }
+
+  /// The one place every store of a reference into an object passes. Empty
+  /// while the collector is a stop-the-world mark-sweep; a generational
+  /// collector records old-to-young stores here, and an incremental one
+  /// shades the stored value.
+  @inline(__always)
+  mutating func writeBarrier(_ object: JSObject, storing value: JSValue) {}
+}

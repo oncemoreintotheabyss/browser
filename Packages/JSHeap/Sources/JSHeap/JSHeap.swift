@@ -11,7 +11,16 @@
 public struct JSHeap: ~Copyable {
   var strings = CellArena<StringRow>()
   var symbols = CellArena<SymbolRow>()
+  var objects = CellArena<ObjectRow>()
   var atoms: [ContiguousArray<UInt16>: UInt32] = [:]
+  var shapes = ShapeTree()
+  var overflowSlots = SideTable<[JSValue]>()
+  var dictionaries = SideTable<PropertyDictionary>()
+  var elementStores = SideTable<ElementStore>()
+  var hostData: [UInt32: UInt64] = [:]
+  /// The key `"length"`, made when the first array is, and kept alive from
+  /// then on.
+  var lengthKey: PropertyKey?
   var rootStack: [JSValue] = []
   var persistentRoots = SlotTable()
   var weakReferences = SlotTable()
@@ -25,6 +34,7 @@ public struct JSHeap: ~Copyable {
     let reusesRows = !policy.collectsAtEverySafepoint
     strings.reusesRows = reusesRows
     symbols.reusesRows = reusesRows
+    objects.reusesRows = reusesRows
   }
 
   /// Counts a new cell toward the next collection.

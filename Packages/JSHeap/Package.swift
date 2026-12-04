@@ -14,9 +14,13 @@ let package = Package(
       targets: ["JSHeap"]
     )
   ],
+  dependencies: [
+    .package(path: "../JSNumerics")
+  ],
   targets: [
     .target(
       name: "JSHeap",
+      dependencies: ["JSNumerics"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- Changelog entries are one file each under changelog/unreleased/, added with script/changelog-add and moved into CHANGELOG.md by script/changelog-collect, so pull requests no longer conflict on changelogs.

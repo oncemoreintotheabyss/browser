@@ -109,6 +109,8 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  kramdown
+  kramdown-parser-gfm
   mdl
   rspec
   rubocop

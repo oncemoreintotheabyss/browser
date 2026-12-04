@@ -1,0 +1,7 @@
+viewport 800x600
+block node=0 (0,0) 800x122
+  block node=1 (8,8) 784x106 margin=[8 8 8 8]
+    block node=2 (8,8) 202x106 margin=[0 582 0 0] border=[5 5 5 5]
+      line (109,13) 96x99.2 baseline=96
+        atomicInline node=4 (109,13) 96x96
+      block node=6 (13,13) 96x96

@@ -1,0 +1,34 @@
+{
+  "description": "A left float after an inline-block on the same line goes to the left inner edge of the container, and the inline-block moves right beside it: the float fits once the line's collapsible spaces are left out. The paragraph that states the pass condition is left out.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/floats-clear/floats-001.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "border-bottom-style": "solid", "border-bottom-width": 5, "border-left-style": "solid", "border-left-width": 5,
+                "border-right-style": "solid", "border-right-width": 5, "border-top-style": "solid", "border-top-width": 5,
+                "display": "block", "height": 96, "width": 192
+              },
+              "children": [
+                { "node": 4, "text": "\n   " },
+                { "node": 5, "style": { "display": "inline-block", "height": 96, "width": 96 } },
+                { "node": 6, "text": "\n   " },
+                { "node": 7, "style": { "display": "block", "float": "left", "height": 96, "width": 96 } },
+                { "node": 8, "text": "\n" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

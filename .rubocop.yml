@@ -4,6 +4,10 @@ plugins:
 # Lints the repo's Ruby: Brewfile, Gemfile, the Ruby scripts in script/, and their specs in spec/.
 AllCops:
   NewCops: enable
+  # Agent worktrees are whole copies of the repo; scanning them multiplies the
+  # work and lints other branches' files.
+  Exclude:
+    - .claude/**/*
 
 Layout/HashAlignment:
   EnforcedHashRocketStyle: table

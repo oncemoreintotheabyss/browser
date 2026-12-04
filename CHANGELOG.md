@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- SwiftLint's `closure_parameter_position` is off (it contradicts `swift format`); `AGENT.md` explains rebasing after a squash merge; RuboCop skips agent worktrees under `.claude/`.
 - Plan: more optional feature ideas (native media players, ZIM export, an outbox, one feed for everything, a local-first agent panel, desktop widgets, Sherlock-style channels).
 - Plan and docs: the renderer and the JavaScript engine are swappable on their own (JavaScriptCore behind our renderer, WebKit behind the app); the JavaScript engine is standalone with an embedding API that grows, then freezes; iOS is built assuming third-party engines will be allowed, and nothing rules out a JIT.
 - `docs/`: a system map, a page per area (app, HTML, CSS, layout and paint, text, JavaScript, networking), and a journal of how the project was built.

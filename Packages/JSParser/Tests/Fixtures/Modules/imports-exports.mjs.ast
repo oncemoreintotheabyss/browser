@@ -1,0 +1,92 @@
+program [0..<339] sourceType=module isStrict=true
+  body:
+    importDeclaration [0..<11]
+      specifiers: []
+      source: stringLiteral [7..<10] value="a"
+      attributes: []
+    importDeclaration [12..<38]
+      specifiers:
+        importDefaultSpecifier [19..<20]
+          local: identifier [19..<20] name=b
+        importNamespaceSpecifier [22..<28]
+          local: identifier [27..<28] name=c
+      source: stringLiteral [34..<37] value="b"
+      attributes: []
+    importDeclaration [39..<106]
+      specifiers:
+        importDefaultSpecifier [46..<47]
+          local: identifier [46..<47] name=d
+        importSpecifier [51..<52]
+          imported: identifier [51..<52] name=e
+          local: identifier [51..<52] name=e
+        importSpecifier [54..<60]
+          imported: identifier [54..<55] name=f
+          local: identifier [59..<60] name=g
+        importSpecifier [62..<72]
+          imported: stringLiteral [62..<67] value="h i"
+          local: identifier [71..<72] name=j
+      source: stringLiteral [80..<83] value="c"
+      attributes:
+        importAttribute [91..<103]
+          key: identifier [91..<95] name=type
+          value: stringLiteral [97..<103] value="json"
+    exportAllDeclaration [107..<125]
+      source: stringLiteral [121..<124] value="d"
+      attributes: []
+    exportAllDeclaration [126..<149]
+      exported: identifier [138..<139] name=k
+      source: stringLiteral [145..<148] value="e"
+      attributes: []
+    exportNamedDeclaration [150..<183]
+      specifiers:
+        exportSpecifier [159..<160]
+          local: identifier [159..<160] name=b
+          exported: identifier [159..<160] name=b
+        exportSpecifier [162..<168]
+          local: identifier [162..<163] name=c
+          exported: identifier [167..<168] name=l
+        exportSpecifier [170..<180]
+          local: identifier [170..<171] name=d
+          exported: stringLiteral [175..<180] value="m n"
+      attributes: []
+    exportNamedDeclaration [184..<223]
+      specifiers:
+        exportSpecifier [193..<199]
+          local: identifier [193..<194] name=o
+          exported: identifier [198..<199] name=p
+        exportSpecifier [201..<211]
+          local: identifier [201..<203] name=if
+          exported: identifier [207..<211] name=else
+      source: stringLiteral [219..<222] value="f"
+      attributes: []
+    exportDeclaration [224..<251]
+      declaration: variableDeclaration [231..<251] kind=var
+        declarations:
+          variableDeclarator [235..<240]
+            target: identifier [235..<236] name=q
+            initializer: numberLiteral [239..<240] value=1.0
+          variableDeclarator [242..<250]
+            target: arrayPattern [242..<245]
+              elements:
+                identifier [243..<244] name=r
+            initializer: arrayExpression [248..<250]
+              elements: []
+    exportDeclaration [252..<274]
+      declaration: functionDeclaration [259..<274] flags=[simpleParameters, strict]
+        name: identifier [268..<269] name=s
+        parameters: []
+        body: blockStatement [272..<274]
+          body: []
+    exportDefaultDeclaration [275..<298]
+      declaration: classDeclaration [290..<298]
+        body: []
+    expressionStatement [299..<321] isDirective=false
+      expression: awaitExpression [299..<320]
+        argument: importExpression [305..<320]
+          source: stringLiteral [312..<315] value="g"
+          options: objectExpression [317..<319]
+            properties: []
+    expressionStatement [322..<338] isDirective=false
+      expression: memberExpression [322..<337] isComputed=false isOptional=false
+        object: metaProperty [322..<333] value=import.meta
+        property: identifier [334..<337] name=url

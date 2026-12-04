@@ -1,0 +1,30 @@
+import Foundation
+import Testing
+
+/// Conformance against test262. See "Conformance" in the package's `AGENT.md`.
+@Suite struct Test262Tests {
+  private static let isRecording =
+    ProcessInfo.processInfo.environment["JSPARSER_RECORD_EXPECTED_FAILURES"] != nil
+
+  @Test func suiteIsFetched() {
+    #expect(!Test262.directories().isEmpty, "Run script/bootstrap to fetch test262.")
+  }
+
+  /// Every negative syntax test must be rejected, and every other test must parse, in each mode its
+  /// flags call for. The whole suite is parsed once and scored under both ratchets.
+  @Test func testsParseOrAreRejected() throws {
+    let results = Test262.scoreDirectories()
+    try check(results.mapValues(\.parse), against: ExpectedFailures(list: "Parse"))
+    try check(results.mapValues(\.reject), against: ExpectedFailures(list: "Reject"))
+  }
+
+  private func check(
+    _ results: [String: Test262.Tally], against expected: ExpectedFailures
+  ) throws {
+    if Self.isRecording {
+      try expected.record(results)
+    }
+    let (runCount, passCount) = expected.check(results)
+    print("test262 \(expected.list): \(passCount) / \(runCount) passing")
+  }
+}

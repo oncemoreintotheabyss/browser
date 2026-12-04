@@ -1,0 +1,69 @@
+program [0..<134] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<20] isDirective=false
+      expression: binaryExpression [0..<19] operator=+
+        left: identifier [0..<1] name=a
+        right: binaryExpression [4..<19] operator=*
+          left: identifier [4..<5] name=b
+          right: binaryExpression [8..<19] operator=**
+            left: identifier [8..<9] name=c
+            right: binaryExpression [13..<19] operator=**
+              left: identifier [13..<14] name=d
+              right: identifier [18..<19] name=e
+    expressionStatement [21..<38] isDirective=false
+      expression: sequenceExpression [21..<37]
+        expressions:
+          assignmentExpression [21..<34] operator==
+            left: identifier [21..<22] name=a
+            right: conditionalExpression [25..<34]
+              test: identifier [25..<26] name=b
+              consequent: identifier [29..<30] name=c
+              alternate: identifier [33..<34] name=d
+          identifier [36..<37] name=e
+    expressionStatement [39..<58] isDirective=false
+      expression: assignmentExpression [39..<57] operator=??=
+        left: identifier [39..<40] name=x
+        right: logicalExpression [45..<57] operator=||
+          left: identifier [45..<46] name=y
+          right: logicalExpression [50..<57] operator=&&
+            left: identifier [50..<51] name=z
+            right: unaryExpression [55..<57] operator=!
+              argument: identifier [56..<57] name=w
+    expressionStatement [59..<79] isDirective=false
+      expression: unaryExpression [59..<78] operator=-
+        argument: chainExpression [60..<78]
+          expression: memberExpression [60..<78] isComputed=false isOptional=true
+            object: callExpression [60..<75] isOptional=false
+              callee: memberExpression [60..<66] isComputed=true isOptional=false
+                object: memberExpression [60..<63] isComputed=false isOptional=false
+                  object: identifier [60..<61] name=a
+                  property: identifier [62..<63] name=b
+                property: identifier [64..<65] name=c
+              arguments:
+                identifier [67..<68] name=d
+                spreadElement [70..<74]
+                  argument: identifier [73..<74] name=e
+            property: identifier [77..<78] name=f
+    expressionStatement [80..<94] isDirective=false
+      expression: callExpression [80..<93] isOptional=false
+        callee: newExpression [80..<90]
+          callee: memberExpression [84..<87] isComputed=false isOptional=false
+            object: identifier [84..<85] name=A
+            property: identifier [86..<87] name=B
+          arguments:
+            numberLiteral [88..<89] value=1.0
+        arguments:
+          numberLiteral [91..<92] value=2.0
+    expressionStatement [95..<122] isDirective=false
+      expression: binaryExpression [95..<121] operator=instanceof
+        left: binaryExpression [95..<108] operator=in
+          left: unaryExpression [95..<103] operator=typeof
+            argument: identifier [102..<103] name=a
+          right: identifier [107..<108] name=b
+        right: identifier [120..<121] name=c
+    expressionStatement [123..<133] isDirective=false
+      expression: binaryExpression [123..<132] operator=+
+        left: updateExpression [123..<126] operator=++ isPrefix=false
+          argument: identifier [123..<124] name=i
+        right: updateExpression [129..<132] operator=++ isPrefix=true
+          argument: identifier [131..<132] name=j

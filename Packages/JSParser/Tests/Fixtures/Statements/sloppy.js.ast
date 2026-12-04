@@ -1,0 +1,53 @@
+program [0..<177] sourceType=script isStrict=false
+  body:
+    withStatement [0..<10]
+      object: identifier [6..<7] name=a
+      body: expressionStatement [9..<10] isDirective=false
+        expression: identifier [9..<10] name=b
+    variableDeclaration [11..<24] kind=let
+      declarations:
+        variableDeclarator [15..<24]
+          target: identifier [15..<20] name=yield
+          initializer: numberLiteral [23..<24] value=1.0
+    labeledStatement [25..<47]
+      label: identifier [25..<30] name=label
+      body: functionDeclaration [32..<47] flags=[simpleParameters]
+        name: identifier [41..<42] name=f
+        parameters: []
+        body: blockStatement [45..<47]
+          body: []
+    ifStatement [48..<70]
+      test: identifier [52..<53] name=a
+      consequent: functionDeclaration [55..<70] flags=[simpleParameters]
+        name: identifier [64..<65] name=g
+        parameters: []
+        body: blockStatement [68..<70]
+          body: []
+    forInStatement [71..<94]
+      left: variableDeclaration [76..<85] kind=var
+        declarations:
+          variableDeclarator [80..<85]
+            target: identifier [80..<81] name=i
+            initializer: numberLiteral [84..<85] value=0.0
+      right: objectExpression [89..<91]
+        properties: []
+      body: emptyStatement [93..<94]
+    forInStatement [95..<111]
+      left: identifier [100..<103] name=let
+      right: identifier [107..<108] name=o
+      body: emptyStatement [110..<111]
+    functionDeclaration [112..<176] flags=[async, simpleParameters]
+      name: identifier [127..<128] name=h
+      parameters: []
+      body: blockStatement [131..<176]
+        body:
+          forOfStatement [133..<174] isAwait=true
+            left: identifier [144..<145] name=x
+            right: identifier [149..<150] name=y
+            body: blockStatement [152..<174]
+              body:
+                variableDeclaration [154..<172] kind=await using
+                  declarations:
+                    variableDeclarator [166..<171]
+                      target: identifier [166..<167] name=z
+                      initializer: identifier [170..<171] name=w

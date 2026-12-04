@@ -1,0 +1,81 @@
+program [0..<280] sourceType=script isStrict=true
+  body:
+    expressionStatement [0..<13] isDirective=true
+      expression: stringLiteral [0..<12] value="use strict"
+    ifStatement [14..<34]
+      test: identifier [18..<19] name=a
+      consequent: expressionStatement [21..<23] isDirective=false
+        expression: identifier [21..<22] name=b
+      alternate: blockStatement [29..<34]
+        body:
+          expressionStatement [31..<32] isDirective=false
+            expression: identifier [31..<32] name=c
+    labeledStatement [35..<88]
+      label: identifier [35..<40] name=outer
+      body: forStatement [42..<88]
+        initializer: variableDeclaration [47..<59] kind=var
+          declarations:
+            variableDeclarator [51..<56]
+              target: identifier [51..<52] name=i
+              initializer: numberLiteral [55..<56] value=0.0
+            variableDeclarator [58..<59]
+              target: identifier [58..<59] name=j
+        test: binaryExpression [61..<66] operator=<
+          left: identifier [61..<62] name=i
+          right: numberLiteral [65..<66] value=1.0
+        update: updateExpression [68..<71] operator=++ isPrefix=false
+          argument: identifier [68..<69] name=i
+        body: continueStatement [73..<88]
+          label: identifier [82..<87] name=outer
+    forOfStatement [89..<119] isAwait=false
+      left: variableDeclaration [94..<106] kind=const
+        declarations:
+          variableDeclarator [100..<106]
+            target: arrayPattern [100..<106]
+              elements:
+                identifier [101..<102] name=k
+                identifier [104..<105] name=v
+      right: identifier [110..<111] name=m
+      body: breakStatement [113..<119]
+    forInStatement [120..<134]
+      left: identifier [125..<126] name=x
+      right: identifier [130..<131] name=o
+      body: emptyStatement [133..<134]
+    doWhileStatement [135..<151]
+      body: expressionStatement [138..<141] isDirective=false
+        expression: updateExpression [138..<141] operator=++ isPrefix=false
+          argument: identifier [138..<139] name=x
+      test: identifier [149..<150] name=x
+    debuggerStatement [152..<160]
+    switchStatement [161..<199]
+      discriminant: identifier [169..<170] name=x
+      cases:
+        switchCase [174..<188]
+          test: numberLiteral [179..<180] value=1.0
+          consequent:
+            breakStatement [182..<188]
+        switchCase [189..<197]
+          consequent: []
+    tryStatement [200..<251]
+      block: blockStatement [204..<215]
+        body:
+          throwStatement [206..<213]
+            argument: identifier [212..<213] name=e
+      handler: catchClause [216..<239]
+        parameter: objectPattern [223..<234]
+          properties:
+            property [225..<232] kind=initializer flags=[shorthand]
+              key: identifier [225..<232] name=message
+              value: identifier [225..<232] name=message
+        body: blockStatement [236..<239]
+          body: []
+      finalizer: blockStatement [248..<251]
+        body: []
+    functionDeclaration [252..<279] flags=[simpleParameters, strict]
+      name: identifier [261..<262] name=f
+      parameters: []
+      body: blockStatement [265..<279]
+        body:
+          returnStatement [267..<273]
+          expressionStatement [276..<277] isDirective=false
+            expression: numberLiteral [276..<277] value=1.0

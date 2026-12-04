@@ -1,0 +1,71 @@
+program [0..<128] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<25] isDirective=false
+      expression: assignmentExpression [0..<24] operator==
+        left: arrayPattern [0..<20]
+          elements:
+            identifier [1..<2] name=a
+            elision [4..<5]
+            assignmentPattern [6..<11]
+              left: identifier [6..<7] name=b
+              right: numberLiteral [10..<11] value=1.0
+            restElement [13..<19]
+              argument: arrayPattern [16..<19]
+                elements:
+                  identifier [17..<18] name=c
+        right: identifier [23..<24] name=d
+    expressionStatement [26..<69] isDirective=false
+      expression: parenthesizedExpression [26..<68]
+        expression: assignmentExpression [27..<67] operator==
+          left: objectPattern [27..<63]
+            properties:
+              property [29..<30] kind=initializer flags=[shorthand]
+                key: identifier [29..<30] name=e
+                value: identifier [29..<30] name=e
+              property [32..<38] kind=initializer flags=[]
+                key: identifier [32..<33] name=f
+                value: memberExpression [35..<38] isComputed=false isOptional=false
+                  object: identifier [35..<36] name=g
+                  property: identifier [37..<38] name=h
+              property [40..<45] kind=initializer flags=[shorthand]
+                key: identifier [40..<41] name=i
+                value: assignmentPattern [40..<45]
+                  left: identifier [40..<41] name=i
+                  right: numberLiteral [44..<45] value=2.0
+              property [47..<55] kind=initializer flags=[computed]
+                key: identifier [48..<49] name=j
+                value: parenthesizedExpression [52..<55]
+                  expression: identifier [53..<54] name=k
+              restElement [57..<61]
+                argument: identifier [60..<61] name=l
+          right: identifier [66..<67] name=m
+    forOfStatement [70..<93] isAwait=false
+      left: arrayPattern [75..<85]
+        elements:
+          identifier [76..<77] name=n
+          objectPattern [79..<84]
+            properties:
+              property [81..<82] kind=initializer flags=[shorthand]
+                key: identifier [81..<82] name=o
+                value: identifier [81..<82] name=o
+      right: identifier [89..<90] name=p
+      body: emptyStatement [92..<93]
+    variableDeclaration [94..<127] kind=var
+      declarations:
+        variableDeclarator [98..<126]
+          target: objectPattern [98..<122]
+            properties:
+              property [100..<101] kind=initializer flags=[shorthand]
+                key: identifier [100..<101] name=q
+                value: identifier [100..<101] name=q
+              property [103..<114] kind=initializer flags=[]
+                key: identifier [103..<104] name=r
+                value: assignmentPattern [106..<114]
+                  left: arrayPattern [106..<109]
+                    elements:
+                      identifier [107..<108] name=s
+                  right: arrayExpression [112..<114]
+                    elements: []
+              restElement [116..<120]
+                argument: identifier [119..<120] name=t
+          initializer: identifier [125..<126] name=u

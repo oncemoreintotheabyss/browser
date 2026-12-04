@@ -1,0 +1,1 @@
+import-defer-of-syntax-error-fails.js module

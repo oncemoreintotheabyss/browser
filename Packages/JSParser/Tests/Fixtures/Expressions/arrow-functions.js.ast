@@ -1,0 +1,52 @@
+program [0..<108] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<7] isDirective=false
+      expression: arrowFunctionExpression [0..<6] flags=[expressionBody, simpleParameters]
+        parameters:
+          identifier [0..<1] name=a
+        body: identifier [5..<6] name=a
+    expressionStatement [8..<43] isDirective=false
+      expression: arrowFunctionExpression [8..<42] flags=[]
+        parameters:
+          identifier [9..<10] name=a
+          assignmentPattern [12..<17]
+            left: identifier [12..<13] name=b
+            right: numberLiteral [16..<17] value=1.0
+          objectPattern [19..<24]
+            properties:
+              property [21..<22] kind=initializer flags=[shorthand]
+                key: identifier [21..<22] name=c
+                value: identifier [21..<22] name=c
+          arrayPattern [26..<29]
+            elements:
+              identifier [27..<28] name=d
+          restElement [31..<35]
+            argument: identifier [34..<35] name=e
+        body: blockStatement [40..<42]
+          body: []
+    expressionStatement [44..<63] isDirective=false
+      expression: arrowFunctionExpression [44..<62] flags=[async, expressionBody, simpleParameters]
+        parameters:
+          identifier [50..<51] name=x
+        body: awaitExpression [55..<62]
+          argument: identifier [61..<62] name=x
+    expressionStatement [64..<86] isDirective=false
+      expression: arrowFunctionExpression [64..<85] flags=[async, expressionBody, simpleParameters]
+        parameters:
+          identifier [71..<72] name=x
+          identifier [74..<75] name=y
+        body: binaryExpression [80..<85] operator=/
+          left: identifier [80..<81] name=x
+          right: identifier [84..<85] name=y
+    expressionStatement [87..<99] isDirective=false
+      expression: callExpression [87..<98] isOptional=false
+        callee: identifier [87..<92] name=async
+        arguments:
+          identifier [93..<94] name=x
+          identifier [96..<97] name=y
+    expressionStatement [100..<107] isDirective=false
+      expression: parenthesizedExpression [100..<106]
+        expression: sequenceExpression [101..<105]
+          expressions:
+            identifier [101..<102] name=a
+            identifier [104..<105] name=b

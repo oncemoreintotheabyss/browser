@@ -1,0 +1,2 @@
+import-defer-does-not-evaluate.js module
+module-imported-defer-and-eager.js module

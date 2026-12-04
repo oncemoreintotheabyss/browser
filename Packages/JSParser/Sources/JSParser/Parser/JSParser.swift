@@ -1,0 +1,115 @@
+import JSLexer
+
+/// Parses the source text of a Script or a Module into a `JSSyntaxTree`.
+///
+/// It implements the syntactic grammar of ECMA-262 and its early errors, driving a `JSLexer` with
+/// the goal symbol each position calls for.
+public struct JSParser {
+  /// Whether the source is a Script or a Module.
+  public let sourceType: JSSourceType
+
+  /// The lexer, positioned just after `token`.
+  var lexer: JSLexer
+
+  /// The lexer as it was before `token` was scanned, to scan it again under another goal symbol.
+  var lexerBeforeToken: JSLexer
+
+  /// The token the parser is looking at.
+  var token = JSToken(
+    kind: .endOfFile,
+    start: JSSourcePosition(utf8Offset: 0, line: 1, utf8Column: 0),
+    endOffset: 0,
+    isPrecededByLineTerminator: false
+  )
+
+  /// Where the token before `token` ended: the end of a node that was just completed.
+  var previousEndOffset = 0
+
+  var tree = JSSyntaxTree()
+
+  var nameIDs: [String: JSNameID] = [:]
+
+  /// Children of the lists being built, innermost last. A list takes its items off the end.
+  var scratch: [JSNodeID] = []
+
+  var context: JSParserContext = []
+
+  var cover = JSCoverState()
+
+  /// The offset at which an AssignmentExpression starts: the one place an arrow function may start.
+  var arrowAllowedOffset = -1
+
+  /// Where the last `yield` expression of the current function started.
+  var lastYieldOffset = -1
+
+  /// Where the last `await` expression of the current function started.
+  var lastAwaitOffset = -1
+
+  /// Where the last identifier named `await` of the current function was.
+  var lastAwaitIdentifierOffset = -1
+
+  var scopes: [JSParserScope] = []
+
+  var labels: [JSParserLabel] = []
+
+  /// How many enclosing statements of the current function `break` can leave.
+  var breakableDepth = 0
+
+  /// How many enclosing statements of the current function `continue` can continue.
+  var iterationDepth = 0
+
+  var classes: [JSParserClassState] = []
+
+  var module = JSParserModuleState()
+
+  let wellKnownNames: JSWellKnownNames
+
+  /// The lowest stack address the parser may reach: see `checkStackDepth()`.
+  var stackLimitAddress: UInt = 0
+
+  /// Creates a parser for `source`.
+  public init(source: String, sourceType: JSSourceType) {
+    self.sourceType = sourceType
+    lexer = JSLexer(source: source, sourceType: sourceType)
+    lexerBeforeToken = lexer
+    var tree = JSSyntaxTree()
+    var nameIDs: [String: JSNameID] = [:]
+    wellKnownNames = JSWellKnownNames { name in
+      let nameID = tree.appendName(name)
+      nameIDs[name] = nameID
+      return nameID
+    }
+    self.tree = tree
+    self.nameIDs = nameIDs
+  }
+
+  /// Parses the whole source.
+  ///
+  /// - Throws: `JSSyntaxError` for the first error found, lexical errors and early errors included.
+  public func parse() throws(JSSyntaxError) -> JSSyntaxTree {
+    var parser = self
+    parser.stackLimitAddress = Self.stackLimitAddress()
+    return try parser.parseProgram()
+  }
+}
+
+/// Names the early errors ask about, interned once.
+struct JSWellKnownNames {
+  let arguments: JSNameID
+  let await: JSNameID
+  let constructor: JSNameID
+  let defaultExport: JSNameID
+  let eval: JSNameID
+  let proto: JSNameID
+  let prototype: JSNameID
+
+  init(intern: (String) -> JSNameID) {
+    arguments = intern("arguments")
+    self.await = intern("await")
+    constructor = intern("constructor")
+    defaultExport = intern("default")
+    eval = intern("eval")
+    proto = intern("__proto__")
+    prototype = intern("prototype")
+  }
+}

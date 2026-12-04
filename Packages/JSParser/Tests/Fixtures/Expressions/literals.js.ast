@@ -1,0 +1,76 @@
+program [0..<165] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<73] isDirective=false
+      expression: arrayExpression [0..<72]
+        elements:
+          numberLiteral [1..<2] value=1.0
+          elision [4..<5]
+          numberLiteral [6..<10] value=16.0
+          bigIntLiteral [12..<15] digits=10
+          stringLiteral [17..<22] value="s\u000A"
+          nullLiteral [24..<28]
+          booleanLiteral [30..<34] value=true
+          regularExpressionLiteral [36..<45] pattern=re[/] flags=gi
+          templateLiteral [47..<61]
+            quasis:
+              templateElement [47..<51] cooked="a" raw="a" isTail=false
+              templateElement [52..<56] cooked="c" raw="c" isTail=false
+              templateElement [59..<61] cooked="" raw="" isTail=true
+            expressions:
+              identifier [51..<52] name=b
+              templateLiteral [56..<59]
+                quasis:
+                  templateElement [56..<59] cooked="d" raw="d" isTail=true
+                expressions: []
+          taggedTemplateExpression [63..<71]
+            tag: identifier [63..<66] name=tag
+            quasi: templateLiteral [66..<71]
+              quasis:
+                templateElement [66..<71] cooked=nil raw="\\u{" isTail=true
+              expressions: []
+    expressionStatement [74..<164] isDirective=false
+      expression: parenthesizedExpression [74..<163]
+        expression: objectExpression [75..<162]
+          properties:
+            property [77..<78] kind=initializer flags=[shorthand]
+              key: identifier [77..<78] name=a
+              value: identifier [77..<78] name=a
+            property [80..<84] kind=initializer flags=[]
+              key: identifier [80..<81] name=b
+              value: numberLiteral [83..<84] value=1.0
+            property [86..<92] kind=initializer flags=[computed]
+              key: identifier [87..<88] name=c
+              value: numberLiteral [91..<92] value=2.0
+            property [94..<100] kind=initializer flags=[]
+              key: stringLiteral [94..<97] value="d"
+              value: numberLiteral [99..<100] value=3.0
+            property [102..<106] kind=initializer flags=[]
+              key: numberLiteral [102..<103] value=4.0
+              value: numberLiteral [105..<106] value=5.0
+            property [108..<118] kind=getter flags=[]
+              key: identifier [112..<113] name=e
+              value: functionExpression [113..<118] flags=[simpleParameters]
+                parameters: []
+                body: blockStatement [116..<118]
+                  body: []
+            property [120..<131] kind=setter flags=[]
+              key: identifier [124..<125] name=e
+              value: functionExpression [125..<131] flags=[simpleParameters]
+                parameters:
+                  identifier [126..<127] name=v
+                body: blockStatement [129..<131]
+                  body: []
+            property [133..<139] kind=initializer flags=[method]
+              key: identifier [133..<134] name=f
+              value: functionExpression [134..<139] flags=[simpleParameters]
+                parameters: []
+                body: blockStatement [137..<139]
+                  body: []
+            property [141..<154] kind=initializer flags=[method]
+              key: identifier [148..<149] name=g
+              value: functionExpression [149..<154] flags=[async, generator, simpleParameters]
+                parameters: []
+                body: blockStatement [152..<154]
+                  body: []
+            spreadElement [156..<160]
+              argument: identifier [159..<160] name=h

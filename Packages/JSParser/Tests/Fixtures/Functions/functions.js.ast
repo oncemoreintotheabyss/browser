@@ -1,0 +1,54 @@
+program [0..<175] sourceType=script isStrict=false
+  body:
+    functionDeclaration [0..<19] flags=[simpleParameters]
+      name: identifier [9..<10] name=a
+      parameters:
+        identifier [11..<12] name=b
+        identifier [14..<15] name=b
+      body: blockStatement [17..<19]
+        body: []
+    functionDeclaration [20..<69] flags=[generator]
+      name: identifier [30..<31] name=c
+      parameters:
+        assignmentPattern [32..<37]
+          left: identifier [32..<33] name=d
+          right: numberLiteral [36..<37] value=1.0
+        arrayPattern [39..<42]
+          elements:
+            identifier [40..<41] name=e
+        restElement [44..<48]
+          argument: identifier [47..<48] name=f
+      body: blockStatement [50..<69]
+        body:
+          expressionStatement [52..<61] isDirective=false
+            expression: yieldExpression [52..<60] isDelegate=true
+              argument: identifier [59..<60] name=d
+          expressionStatement [62..<67] isDirective=false
+            expression: yieldExpression [62..<67] isDelegate=false
+    functionDeclaration [70..<100] flags=[async, simpleParameters]
+      name: identifier [85..<86] name=g
+      parameters: []
+      body: blockStatement [89..<100]
+        body:
+          expressionStatement [91..<98] isDirective=false
+            expression: awaitExpression [91..<98]
+              argument: numberLiteral [97..<98] value=1.0
+    expressionStatement [101..<150] isDirective=false
+      expression: parenthesizedExpression [101..<150]
+        expression: functionExpression [102..<149] flags=[async, generator, simpleParameters, strict]
+          parameters: []
+          body: blockStatement [121..<149]
+            body:
+              expressionStatement [123..<136] isDirective=true
+                expression: stringLiteral [123..<135] value="use strict"
+              expressionStatement [137..<147] isDirective=false
+                expression: metaProperty [137..<147] value=new.target
+    variableDeclaration [151..<174] kind=var
+      declarations:
+        variableDeclarator [155..<174]
+          target: identifier [155..<156] name=h
+          initializer: functionExpression [159..<174] flags=[simpleParameters]
+            name: identifier [168..<169] name=i
+            parameters: []
+            body: blockStatement [172..<174]
+              body: []

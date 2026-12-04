@@ -1,0 +1,80 @@
+/// Which declaration a `variableDeclaration` is.
+public enum JSVariableKind: String, Sendable, CaseIterable {
+  case awaitUsing = "await using"
+  case const
+  case `let`
+  case using
+  case `var`
+
+  /// Whether the bindings are block scoped (everything but `var`).
+  public var isLexical: Bool { self != .var }
+}
+
+/// What a `property` of an object literal defines.
+public enum JSPropertyKind: String, Sendable, CaseIterable {
+  case getter
+  case initializer
+  case setter
+}
+
+/// How a `property` was written.
+public struct JSPropertyFlags: OptionSet, Sendable, Hashable, CustomStringConvertible {
+  public let rawValue: UInt8
+
+  public init(rawValue: UInt8) {
+    self.rawValue = rawValue
+  }
+
+  /// The key is an expression in brackets: `{ [key]: value }`.
+  public static let computed = JSPropertyFlags(rawValue: 1 << 0)
+
+  /// The value is a method: `{ key() {} }`.
+  public static let method = JSPropertyFlags(rawValue: 1 << 1)
+
+  /// The key stands for the value too: `{ key }` or, in a pattern, `{ key = initializer }`.
+  public static let shorthand = JSPropertyFlags(rawValue: 1 << 2)
+
+  public var description: String {
+    var names: [String] = []
+    if contains(.computed) { names.append("computed") }
+    if contains(.method) { names.append("method") }
+    if contains(.shorthand) { names.append("shorthand") }
+    return "[" + names.joined(separator: ", ") + "]"
+  }
+}
+
+/// What a `methodDefinition` of a class defines.
+public enum JSMethodKind: String, Sendable, CaseIterable {
+  case constructor
+  case getter
+  case method
+  case setter
+}
+
+/// How a class element was written.
+public struct JSClassElementFlags: OptionSet, Sendable, Hashable, CustomStringConvertible {
+  public let rawValue: UInt8
+
+  public init(rawValue: UInt8) {
+    self.rawValue = rawValue
+  }
+
+  /// The key is an expression in brackets.
+  public static let computed = JSClassElementFlags(rawValue: 1 << 0)
+
+  /// The element is `static`.
+  public static let isStatic = JSClassElementFlags(rawValue: 1 << 1)
+
+  public var description: String {
+    var names: [String] = []
+    if contains(.computed) { names.append("computed") }
+    if contains(.isStatic) { names.append("static") }
+    return "[" + names.joined(separator: ", ") + "]"
+  }
+}
+
+/// Which `metaProperty` this is.
+public enum JSMetaPropertyKind: String, Sendable, CaseIterable {
+  case importMeta = "import.meta"
+  case newTarget = "new.target"
+}

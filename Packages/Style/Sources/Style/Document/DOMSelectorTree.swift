@@ -155,6 +155,8 @@ public struct DOMSelectorTree: SelectorTree {
       let name = tree.localName(of: element)
       return (name == "a" || name == "area")
         && tree.attribute(localName: "href", namespace: nil, of: element) != nil
+    case .checked:
+      return isChecked(element)
     case .defined:
       return !(tree.localName(of: element) ?? "").contains("-")
         || tree.namespaceURI(of: element) != Namespace.html
@@ -195,6 +197,25 @@ public struct DOMSelectorTree: SelectorTree {
       }
     }
     return .leftToRight
+  }
+
+  /// `:checked` (HTML, section 4.16.3) from the content attributes alone:
+  /// a checkbox or radio button's checkedness starts as whether it has a
+  /// `checked` attribute, and an option's selectedness as whether it has
+  /// `selected`. The embedder passes `.checked` in `states` once a user
+  /// has changed one.
+  private func isChecked(_ element: NodeID) -> Bool {
+    guard tree.namespaceURI(of: element) == Namespace.html else { return false }
+    switch tree.localName(of: element) {
+    case "input":
+      let type = tree.attribute(localName: "type", namespace: nil, of: element)?.lowercased()
+      return (type == "checkbox" || type == "radio")
+        && tree.attribute(localName: "checked", namespace: nil, of: element) != nil
+    case "option":
+      return tree.attribute(localName: "selected", namespace: nil, of: element) != nil
+    default:
+      return false
+    }
   }
 
   private func declaredLanguage(of element: NodeID) -> String? {

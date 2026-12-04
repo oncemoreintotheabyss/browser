@@ -1,0 +1,1 @@
+Invalid pseudo-element selector :selection should be ignored

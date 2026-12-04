@@ -73,6 +73,23 @@ import Testing
     #expect(Self.marked("キャット", analysis: loose) == "キ|ャ|ッ|ト")
   }
 
+  @Test func wordBreakBreakAllBreaksBetweenLettersAndDigits() {
+    var breakAll = LineBreakAnalysis()
+    breakAll.unitBuilder.wordBreak = .breakAll
+
+    #expect(Self.marked("ab 12", analysis: breakAll) == "a|b |1|2")
+    #expect(Self.marked("\u{05D0}\u{05D1}", analysis: breakAll) == "\u{05D0}|\u{05D1}")
+  }
+
+  @Test func wordBreakKeepAllKeepsIdeographsAndHangulTogether() {
+    var keepAll = LineBreakAnalysis()
+    keepAll.unitBuilder.wordBreak = .keepAll
+
+    #expect(Self.marked("한국어 문장") == "한|국|어 |문|장")
+    #expect(Self.marked("한국어 문장", analysis: keepAll) == "한국어 |문장")
+    #expect(Self.marked("日本語。テスト", analysis: keepAll) == "日本語。|テスト")
+  }
+
   @Test func combiningMarksAndEmojiSequencesStayWhole() {
     #expect(Self.marked("e\u{301}e\u{301} a") == "e\u{301}e\u{301} |a")
     #expect(Self.marked("👩‍👧👍🏽🇯🇵🇫🇷") == "👩‍👧|👍🏽|🇯🇵|🇫🇷")

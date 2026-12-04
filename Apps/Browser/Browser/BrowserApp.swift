@@ -1,12 +1,12 @@
 import BrowserUI
 import SwiftUI
-import WebKitEngine
 
-/// The app is a thin shell: it picks the engine and shows the browser window.
-/// Everything else lives in packages.
+/// The app is a thin shell: it lists the engines and shows a browser window
+/// per scene. Everything else lives in packages.
 @main
 struct BrowserApp: App {
-  private let engine = WebKitEngine()
+  private let engineRegistry = EngineRegistry()
+  private let searchProvider = SearchProvider.duckDuckGo
 
   /// The `HomeURL` user default when it holds a URL, which a launch argument
   /// can set (`-HomeURL https://example.org/`), otherwise example.com.
@@ -16,7 +16,11 @@ struct BrowserApp: App {
 
   var body: some Scene {
     WindowGroup {
-      BrowserWindow(engine: engine, homeURL: homeURL)
+      BrowserWindow(
+        engines: engineRegistry.engines,
+        homeURL: homeURL,
+        searchProvider: searchProvider
+      )
     }
     .commands {
       BrowserCommands()

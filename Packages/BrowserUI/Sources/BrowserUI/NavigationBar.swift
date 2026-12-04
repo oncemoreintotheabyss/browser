@@ -1,15 +1,22 @@
+import EngineInterface
 import SwiftUI
 
 /// The row of controls above the page: back and forward, the address bar,
-/// and reload or stop.
+/// reload or stop, and the engine picker when there are engines to pick from.
 struct NavigationBar: View {
   let viewModel: BrowserTabViewModel
+
+  /// The engines the tab can switch between. Empty when there is no choice.
+  let engineChoices: [any Engine]
 
   var body: some View {
     HStack(spacing: 12) {
       HistoryButtons(viewModel: viewModel)
       AddressBar(viewModel: viewModel)
       ReloadButton(viewModel: viewModel)
+      if !engineChoices.isEmpty {
+        EnginePicker(tab: viewModel, engines: engineChoices)
+      }
     }
     .labelStyle(.iconOnly)
     .buttonStyle(.borderless)

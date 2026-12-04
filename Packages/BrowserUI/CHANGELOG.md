@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The engine is chosen per tab: `BrowserWindow` takes a list of engines, and with more than one the tab bar names each tab's engine, the New Tab button offers a tab per engine, and a picker switches the selected tab to another engine.
+- Tabs: a window has a tab bar, each tab with its own page. New Tab (Command-T), Close Tab (Command-W), Close Window (Shift-Command-W), Select Next Tab and Select Previous Tab (Shift-Command-] and Shift-Command-[). Closing the last tab closes the window.
+- `BrowserWindow(engine:homeURL:searchProvider:)` became `BrowserWindow(engines:homeURL:searchProvider:)`.
 - The navigation controls and the address bar moved from the window toolbar to a bar above the page, where the address bar can be given the keyboard focus.
 - `BrowserCommands`: menu bar commands for Open Location (Command-L, focuses the address bar and selects its text), Reload Page (Command-R), Stop (Command-.), Back (Command-[), and Forward (Command-]). The shortcuts moved from the buttons to these commands.
 - Address bar text that is not an address becomes a web search. `SearchProvider` (a name and a URL template) says where; `BrowserWindow` takes one and defaults to DuckDuckGo's HTML search. A single word such as `swift` is now a search, not `https://swift`.

@@ -4,7 +4,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this a
 
 ## Scope
 
-The app is a thin shell: it picks an engine and shows `BrowserWindow` from the `BrowserUI` package.
+The app is a thin shell: it lists the engines (`EngineRegistry`) and shows a `BrowserWindow` from the `BrowserUI` package in each window, with `BrowserCommands` in the menu bar.
 All views, view models, and logic live in packages under `Packages/`; if a change here is more than wiring, it belongs in a package.
 This is the only place that imports an engine package (`WebKitEngine`) next to `BrowserUI`.
 
@@ -31,6 +31,9 @@ xcodebuild -project Browser.xcodeproj -scheme Browser -destination 'generic/plat
 
 Newest first.
 
+- The search provider is named in the app (`SearchProvider.duckDuckGo` in `BrowserApp`) and passed to each window, so it is the app's to turn into a setting later.
+- The engines are a list in `EngineRegistry`, an app-side value, and every window gets the whole list. The first entry is the default for a new tab. Adding an engine is adding its package to the project and one line to the list; `BrowserUI` shows the per-tab engine choice by itself once the list has two entries. `EngineRegistry` imports `EngineInterface` for `any Engine`; the project does not list that package itself, it arrives through `BrowserUI` and `WebKitEngine`.
+- Windows are a plain `WindowGroup`, which gives New Window (Command-N) on macOS and iPadOS. Tabs are `BrowserUI`'s, inside each window.
 - The home page is the `HomeURL` user default when set, else `https://example.com/`. There is no settings UI (plan milestone A-7); the default exists so the app can be launched at a chosen page (`open Browser.app --args -HomeURL <url>`), which is how a change is checked in the running app without typing into it. Rejected: a custom launch argument parser; the arguments domain of `UserDefaults` already does this.
 - The app is sandboxed with only the outgoing network entitlement, and uses the hardened runtime, set through build settings (`ENABLE_APP_SANDBOX`, `ENABLE_OUTGOING_NETWORK_CONNECTIONS`, `ENABLE_HARDENED_RUNTIME`) so there is no entitlements file. A browser should start from the least privilege that works.
 - The bundle identifier is `io.github.oncemoreintotheabyss.Browser`, derived from the repo's GitHub organization. It is a placeholder for the owner to replace; no signing team is set, so macOS builds are signed to run locally.

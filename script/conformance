@@ -1,0 +1,97 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Collect the conformance results the packages' tests write and print them as
+# a table: one row per result, then the totals by area and overall.
+#
+#   script/conformance                  # results already in each package's .build/conformance
+#   script/conformance --run            # bootstrap and test every opted-in package first
+#   script/conformance --results DIR    # read results from DIR instead (CI artifacts)
+#   script/conformance --write          # also regenerate project/CONFORMANCE.md and conformance.json
+#   script/conformance --list           # print the opted-in packages as a JSON array
+#
+# Needs only Ruby's standard library. A package opts in by copying
+# Templates/Conformance/ConformanceResult.swift into its tests; see
+# "Conformance results" in AGENT.md.
+
+require 'fileutils'
+require 'json'
+require 'open3'
+require 'optparse'
+require_relative 'lib/conformance/data_file'
+require_relative 'lib/conformance/opted_in_packages'
+require_relative 'lib/conformance/report'
+require_relative 'lib/conformance/summary'
+require_relative 'lib/conformance/text_table'
+
+ROOT = File.expand_path('..', __dir__)
+
+def options
+  options = { results: [] }
+  OptionParser.new do |parser|
+    parser.on('--list', 'Print the opted-in packages as a JSON array')
+    parser.on('--results DIR', 'Read results from DIR instead of the packages') { options[:results] << it }
+    parser.on('--run', 'Bootstrap and test every opted-in package first')
+    parser.on('--write', 'Regenerate project/CONFORMANCE.md and project/conformance.json')
+  end.parse!(into: options)
+  options
+end
+
+# Runs a package's tests after removing its old results, so that a result
+# the tests no longer write does not linger. Returns whether the tests passed.
+def tests_pass?(package)
+  directory = File.join(ROOT, 'Packages', package)
+  FileUtils.rm_f(Dir.glob(File.join(directory, '.build', 'conformance', '*.json')))
+  puts "==> #{package}"
+  system('script/bootstrap', chdir: directory, exception: true)
+  system('script/test', chdir: directory)
+end
+
+def every_package_passes?(packages)
+  failed = packages.names.reject { tests_pass?(it) }
+  warn "Tests failed in #{failed.join(', ')}; their results are still collected." if failed.any?
+  failed.empty?
+end
+
+def short_commit
+  output, status = Open3.capture2('git', 'rev-parse', '--short', 'HEAD', chdir: ROOT)
+  abort 'git rev-parse failed' unless status.success?
+
+  output.strip
+end
+
+def check_complete(summary, packages)
+  missing = packages.names - summary.rows.map(&:package)
+  abort "No conformance results from #{missing.join(', ')}: run their tests first." if missing.any?
+end
+
+def write(summary, packages)
+  check_complete(summary, packages)
+  data_file = Conformance::DataFile.new(File.join(ROOT, 'project', 'conformance.json'))
+  date = Time.now.utc.strftime('%Y-%m-%d')
+  history = data_file.history.record(commit: short_commit, count: summary.total, date:)
+  File.write(data_file.path, data_file.generate(history:, summary:))
+  write_report(Conformance::Report.new(history:, summary:))
+end
+
+def write_report(report)
+  File.write(File.join(ROOT, 'project', 'CONFORMANCE.md'), report.to_s)
+  puts 'Wrote project/CONFORMANCE.md and project/conformance.json.'
+end
+
+options = options()
+packages = Conformance::OptedInPackages.new(root: ROOT)
+
+if options[:list]
+  puts JSON.generate(packages.names)
+  exit
+end
+
+passed = options[:run] ? every_package_passes?(packages) : true
+folders = options[:results].empty? ? packages.results_folders : options[:results]
+summary = Conformance::Summary.load(folders)
+abort 'No conformance results found. Run the tests first, or pass --run.' if summary.rows.empty?
+
+puts Conformance::TextTable.new(summary)
+write(summary, packages) if options[:write]
+exit passed

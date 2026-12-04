@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/missing-right-token.html: document.querySelector() becomes a first-match case on the document, container.querySelectorAll() a case within container. The page is written as XHTML without the testharness script elements and the script's text; the two spans, which have no IDs upstream, are given the IDs s1 and s2 so that the one span counted by the test can be named.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "meta[charset=\"utf-8\"", "first": "expected" },
+    { "selector": "meta[charset=\"utf-8", "first": "expected" },
+    { "selector": "span:not([class]", "within": "container", "matches": ["s1"] },
+    { "selector": "span:not([class", "within": "container", "matches": ["s1"] }
+  ]
+}

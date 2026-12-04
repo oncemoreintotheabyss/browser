@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/nth-last-child-invalid.html: the selector of its red rule, which must be dropped as invalid for the target to stay green.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": "#target:nth-last-child()",
+      "invalid": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/attribute-selectors/attribute-case/xhtml-mixed-case-attribute-ancestor.xhtml: the selectors of its four style rules, each listed with the spans it applies to. The tree is the document's body without the script, in an XML document.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "document": "xml",
+  "cases": [
+    { "selector": ".target", "matches": ["descendant", "child", "deep", "lowercase"] },
+    { "selector": "[fooBar] .descendant", "matches": ["descendant", "deep"] },
+    { "selector": "[dataItem] > .child", "matches": ["child"] },
+    { "selector": "[foobar] .lowercase-descendant", "matches": [] }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source": "css/selectors/is-where-error-recovery.html: the document.querySelector() calls, for :is() and :where(); the style rule given each mixed list as selectorText, observed as test-div turning blue, matches the same element. The selectorText round trips are in Parsing/is-where-error-recovery.json. The page is written as XHTML without the style sheet's and script's text.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":is(:total-nonsense)", "matches": [] },
+    { "selector": ":is(:total-nonsense, #test-div)", "first": "test-div" },
+    { "selector": ":is(:total-nonsense and-more-stuff, #test-div)", "first": "test-div" },
+    { "selector": ":is(weird-token || and-more-stuff, #test-div)", "first": "test-div" },
+    { "selector": ":where(:total-nonsense)", "matches": [] },
+    { "selector": ":where(:total-nonsense, #test-div)", "first": "test-div" },
+    { "selector": ":where(:total-nonsense and-more-stuff, #test-div)", "first": "test-div" },
+    { "selector": ":where(weird-token || and-more-stuff, #test-div)", "first": "test-div" }
+  ]
+}

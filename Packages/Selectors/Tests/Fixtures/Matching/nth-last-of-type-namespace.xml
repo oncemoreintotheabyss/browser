@@ -1,0 +1,6 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:foreign="urn:example:foreign" xmlns:a="urn:example:a" xmlns:b="urn:example:b">
+<body>
+<div id="html-vs-foreign"><foreign:DIV id="foreign1"/><foreign:DIV id="foreign2"/><foreign:DIV id="foreign3"/><div id="html-div"/></div>
+<div id="foreign-vs-foreign"><a:item id="item-a1"/><a:item id="item-a2"/><a:item id="item-a3"/><b:item id="item-b"/></div>
+</body>
+</html>

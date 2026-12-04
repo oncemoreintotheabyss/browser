@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/only-of-type.html: each target's matches(':only-of-type'), and target5's before the dynamic test changes the tree. The page's body is the tree as it is, without the script and the data-expected attribute (target4's says false, but the script asserts a match for every value other than true). Left out: the rest of 'Dynamic addition and removal', which appends and removes elements.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":only-of-type", "element": "target1", "matches": ["target1"] },
+    { "selector": ":only-of-type", "element": "target2", "matches": ["target2"] },
+    { "selector": ":only-of-type", "element": "target3", "matches": ["target3"] },
+    { "selector": ":only-of-type", "element": "target4", "matches": ["target4"] },
+    { "selector": ":only-of-type", "element": "target5", "matches": ["target5"] }
+  ]
+}

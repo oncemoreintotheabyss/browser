@@ -1,0 +1,10 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>CSS Selectors: :is() and :where() error recovery</title>
+  <style id="test-sheet"></style>
+</head>
+<body>
+  <div id="test-div"></div>
+  <script></script>
+</body>
+</html>

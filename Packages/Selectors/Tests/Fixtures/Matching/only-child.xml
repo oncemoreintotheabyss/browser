@@ -1,0 +1,28 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+
+<div>
+  <div id="target1">Whitespace nodes should be ignored.</div>
+</div>
+
+<div>
+  <div id="target2">A comment node should be ignored.</div>
+  <!-- -->
+</div>
+
+<div>
+  <div id="target3">Non-whitespace text node should be ignored.</div>
+  .
+</div>
+
+<div>
+  <blockquote></blockquote>
+  <div id="target4">There is another child element.</div>
+</div>
+
+<div>
+  <div id="target5"></div>
+</div>
+
+</body>
+</html>

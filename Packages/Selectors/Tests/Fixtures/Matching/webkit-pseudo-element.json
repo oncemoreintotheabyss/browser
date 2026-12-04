@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/webkit-pseudo-element.html: the first two style rules are cases listing the elements they apply to; the test observes through getComputedStyle() that the second applies to #test, and its selectors with a -webkit- pseudo-element match no element. The third rule is invalid and in Parsing/webkit-pseudo-element.json; the selectorText and querySelector() validity tests are in Parsing/pseudo-elements.json. The page is written as XHTML without the style sheet's and script's text.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "#test", "matches": ["test"] },
+    {
+      "selector": "span::-webkit-something-invalid, #test, ::-WeBkIt-sOmEtHiNg-NoNeXiSt123, ::-webkit-\\ escaped",
+      "matches": ["test"]
+    }
+  ]
+}

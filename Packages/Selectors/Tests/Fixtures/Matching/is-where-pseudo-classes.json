@@ -1,0 +1,15 @@
+{
+  "source": "css/selectors/is-where-pseudo-classes.html: each style rule is a case listing the buttons it applies to, which the test observes through getComputedStyle(); a button that turns green or blue is matched by that rule, and e stays black. The page is written as XHTML without the style sheet's and script's text; whether a button is enabled or disabled is the host's to say, so the test-states attributes follow the disabled attributes.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "button", "matches": ["a", "b", "c", "d", "e", "f"] },
+    {
+      "selector": ":is(main :where(main #a), #c:nth-child(odd), #d):is(:enabled)",
+      "matches": ["a", "c"]
+    },
+    {
+      "selector": "button:is(:nth-child(even), span #e):is(:enabled, :where(:disabled))",
+      "matches": ["b", "d", "f"]
+    }
+  ]
+}

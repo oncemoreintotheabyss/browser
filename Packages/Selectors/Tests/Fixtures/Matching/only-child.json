@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/only-child.html: each target's matches(':only-child'), and target5's before the dynamic test changes the tree. The page's body is the tree as it is, without the script and the data-expected attribute. Left out: the rest of 'Dynamic addition and removal', which appends and removes an element.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":only-child", "element": "target1", "matches": ["target1"] },
+    { "selector": ":only-child", "element": "target2", "matches": ["target2"] },
+    { "selector": ":only-child", "element": "target3", "matches": ["target3"] },
+    { "selector": ":only-child", "element": "target4", "matches": [] },
+    { "selector": ":only-child", "element": "target5", "matches": ["target5"] }
+  ]
+}

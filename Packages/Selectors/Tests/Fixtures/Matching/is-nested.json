@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/is-nested.html: each style rule is a case listing the elements it applies to, which the test observes through getComputedStyle() on d1 and e1. The page is written as XHTML without the script's text; the first .e element, which has no ID upstream, is given the ID e0 so it can be listed, and the duplicate ID c2 is kept. Which rule wins is a matter of specificity: see Specificity/is-nested.json.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".a+.b+.c>.e+.d", "matches": ["d1"] },
+    { "selector": ".e:is(.b+.f, .e:is(*, .c>.e, .g, *))+.d", "matches": ["d1"] },
+    { "selector": ".a+.c>.e", "matches": ["e1"] },
+    { "selector": ".e:is(.b+.f, :is(.c>.e, .g))", "matches": ["e0", "e1"] },
+    { "selector": ".c>.e", "matches": ["e0", "e1"] }
+  ]
+}

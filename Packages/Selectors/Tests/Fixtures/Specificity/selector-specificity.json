@@ -1,0 +1,11 @@
+{
+  "source": "wpt css/selectors/selector-specificity.html: the selectors of its style rules. The test observes specificity through the cascade (.foo.bar beats the later .foo, :is(.qux), and :where(.foo.bar.qux); :is(.qux) beats the later :where(.foo.bar.qux)), which nothing here can run; each selector carries the specificity that Selectors Level 4, section 15, gives it, worked out by hand. The !important test is about the cascade, not specificity, and is left out.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".baz", "specificity": [0, 1, 0] },
+    { "selector": ".foo.bar", "specificity": [0, 2, 0] },
+    { "selector": ".foo", "specificity": [0, 1, 0] },
+    { "selector": ":is(.qux)", "specificity": [0, 1, 0] },
+    { "selector": ":where(.foo.bar.qux)", "specificity": [0, 0, 0] }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "css/selectors/has-where-computed.html: the style rule is a case listing the elements it applies to, which the test observes through getComputedStyle() on .baz. The page is written as XHTML without the style sheet's and script's text; the divs, which have no IDs upstream, are given IDs so they can be listed.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "div.foo:has(div:where(.bar)) div:where(.baz)", "matches": ["baz"] }
+  ]
+}

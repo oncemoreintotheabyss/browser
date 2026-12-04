@@ -1,0 +1,26 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>CSS Selectors: :is()</title>
+</head>
+<body>
+  <div class="a">
+  </div>
+  <div class="b" id="b2">
+  </div>
+  <div class="c" id="c2">
+    <div class="e" id="e0">
+    </div>
+    <div class="d" id="d1">
+      Yellow
+    </div>
+  </div>
+  <div class="a">
+  </div>
+  <div class="c" id="c2">
+    <div class="e" id="e1">
+      Red
+    </div>
+  </div>
+  <script></script>
+</body>
+</html>

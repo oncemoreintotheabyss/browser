@@ -1,0 +1,55 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+
+<div>
+  <div id="target1">Whitespace nodes should be ignored.</div>
+</div>
+
+<div>
+  <div></div>
+  <div id="target2">Thre is another child element of the same type.</div>
+</div>
+
+<div>
+  <div id="target3">There is a posterior child element of another type.</div>
+  <blockquote></blockquote>
+</div>
+
+<div>
+  <blockquote>
+    <div id="target4">A next element of the parent should not affect.</div>
+  </blockquote>
+  <div></div>
+</div>
+
+<div>
+  <div>
+    <div id="target5">The parent element of the same type should not affect.</div>
+  </div>
+</div>
+
+<div>
+  <div id="target6">A child of the next element should not affect.</div>
+  <blockquote>
+    <div></div>
+  </blockquote>
+</div>
+
+<div>
+  <div id="target7">The first child element of the same
+type should not match.</div>
+  <div></div>
+</div>
+
+<div>
+  <div id="target8">The first child element of the same
+type should not match, the last child has a case-different tag name.</div>
+  <div></div>
+</div>
+
+<div>
+  <div id="insertAfter1"></div>
+</div>
+
+</body>
+</html>

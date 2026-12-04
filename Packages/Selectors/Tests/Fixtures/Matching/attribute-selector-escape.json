@@ -1,0 +1,7 @@
+{
+  "source": "css/selectors/attribute-selector-escape.html: its querySelector() for a style attribute of 30 spaces, written as an identifier of 30 escaped spaces. The test parses its div with DOMParser into a new HTML document; the tree here is that div in an HTML document.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "[style=\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ ]", "first": "div" }
+  ]
+}

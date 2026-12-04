@@ -1,0 +1,18 @@
+{
+  "source": "css/selectors/hash-collision.html: the selectors of its twelve style rules, each of which must apply to #d. The tree is the page's body without the script.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".abetfx", "matches": ["d"] },
+    { "selector": ".adqcne", "matches": ["d"] },
+    { "selector": ".anztgy", "matches": ["d"] },
+    { "selector": ".jkeyea", "matches": ["d"] },
+    { "selector": ".ltjjvc", "matches": ["d"] },
+    { "selector": ".osniry", "matches": ["d"] },
+    { "selector": ".otgvil", "matches": ["d"] },
+    { "selector": ".ppvdzg", "matches": ["d"] },
+    { "selector": ".pwkbxn", "matches": ["d"] },
+    { "selector": ".rkefup", "matches": ["d"] },
+    { "selector": ".wsqwrf", "matches": ["d"] },
+    { "selector": ".zzpnvg", "matches": ["d"] }
+  ]
+}

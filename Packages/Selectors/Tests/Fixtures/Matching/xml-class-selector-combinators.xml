@@ -1,0 +1,10 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+  <x:root xmlns:x="http://foo">
+    <x:wrap class="outer"><x:box id="descendant"/></x:wrap>
+    <x:wrap class="parent"><x:box id="child"/></x:wrap>
+    <x:item class="sibling"/><x:box id="next-sibling"/>
+    <x:wrap id="wrap"><x:box id="dynamic"/></x:wrap>
+  </x:root>
+</body>
+</html>

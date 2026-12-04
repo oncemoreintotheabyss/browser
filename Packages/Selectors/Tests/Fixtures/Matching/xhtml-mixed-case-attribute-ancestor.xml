@@ -1,0 +1,9 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<div id="log"></div>
+<div fooBar="1"><span id="descendant" class="target descendant"></span></div>
+<div dataItem="1"><span id="child" class="target child"></span></div>
+<div fooBar="1"><section><span id="deep" class="target descendant"></span></section></div>
+<div fooBar="1"><span id="lowercase" class="target lowercase-descendant"></span></div>
+</body>
+</html>

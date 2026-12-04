@@ -1,0 +1,38 @@
+{
+  "source": "css/selectors/is-where-error-recovery.html: the selectorText round trips, for :is() and :where(). Each list is expected to parse and serialize as it was written. The querySelector() calls are in Matching/is-where-error-recovery.json.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":is(:total-nonsense)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":is(:total-nonsense, #test-div)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":is(:total-nonsense and-more-stuff, #test-div)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":is(weird-token || and-more-stuff, #test-div)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(:total-nonsense)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(:total-nonsense, #test-div)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(:total-nonsense and-more-stuff, #test-div)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    },
+    {
+      "selector": ":where(weird-token || and-more-stuff, #test-div)",
+      "deviation": "wpt expects an invalid item of a forgiving selector list to be kept for serialization; it is dropped, as Selectors Level 4 section 16.1 says"
+    }
+  ]
+}

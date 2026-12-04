@@ -1,0 +1,16 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<div id="container">
+<button id="button_enabled" test-states="enabled"></button>
+<button id="button_disabled" disabled="" test-states="disabled"></button>
+<input id="input_enabled" test-states="enabled"/>
+<input id="input_disabled" disabled="" test-states="disabled"/>
+<select id="select_enabled" test-states="enabled"></select>
+<select id="select_disabled" disabled="" test-states="disabled"></select>
+<textarea id="textarea_enabled" test-states="enabled"></textarea>
+<textarea id="textarea_disabled" disabled="" test-states="disabled"></textarea>
+<span id="incapable"></span>
+</div>
+<script></script>
+</body>
+</html>

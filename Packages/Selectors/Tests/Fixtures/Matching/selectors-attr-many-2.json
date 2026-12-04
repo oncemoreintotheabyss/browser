@@ -1,0 +1,7 @@
+{
+  "source": "css/selectors/selectors-attr-many-2.html: the selector list of its one style rule, 56 copies of [x=\"y\"] and then [a=\"b\"][x], which must apply to the target. The tree is the page's div.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "[x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [x=\"y\"], [a=\"b\"][x]", "matches": ["target"] }
+  ]
+}

@@ -16,7 +16,16 @@ extension DOMTree {
   public mutating func setData(_ data: String, of node: NodeID) {
     let row = rows[Int(node.row)]
     guard row.kind.isCharacterData else { return }
+    characterDataChanged(node)
     characterData[Int(row.payload)] = data
+  }
+
+  /// Records that the data of `node` is about to change. Every change to
+  /// character data calls it first.
+  mutating func characterDataChanged(_ node: NodeID) {
+    guard recordsChanges else { return }
+    let oldValue = characterData[Int(rows[Int(node.row)].payload)]
+    changes.append(.characterDataChanged(node, oldValue: oldValue))
   }
 
   /// Adds a row for a new node that holds character data.

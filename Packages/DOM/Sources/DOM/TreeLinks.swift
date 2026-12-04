@@ -74,6 +74,16 @@ extension DOMTree {
     } else {
       rows[Int(next)].previousSibling = node.row
     }
+    if recordsChanges {
+      changes.append(
+        .inserted(
+          node,
+          parent: parent,
+          previousSibling: NodeID(link: previous),
+          nextSibling: child
+        )
+      )
+    }
   }
 
   /// Takes `node` out of its parent's children. Does nothing when it has no
@@ -95,5 +105,15 @@ extension DOMTree {
     rows[nodeRow].parent = NodeID.noRow
     rows[nodeRow].previousSibling = NodeID.noRow
     rows[nodeRow].nextSibling = NodeID.noRow
+    if recordsChanges {
+      changes.append(
+        .removed(
+          node,
+          oldParent: NodeID(row: row.parent),
+          oldPreviousSibling: NodeID(link: row.previousSibling),
+          oldNextSibling: NodeID(link: row.nextSibling)
+        )
+      )
+    }
   }
 }

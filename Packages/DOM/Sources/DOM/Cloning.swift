@@ -137,6 +137,7 @@ extension DOMTree {
       elements.append(elements[Int(row.payload)])
       let copy = addNode(kind: .element, document: document, payload: elements.count - 1)
       if row.hasTemplateContents { establishTemplateContents(of: copy) }
+      indexID(ofCopy: copy)
       return copy
     case .processingInstruction:
       return addProcessingInstruction(

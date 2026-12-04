@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- `element(withID:in:)` reads an index of IDs instead of walking the tree.
+- Added a change log: `startRecordingChanges()`, `stopRecordingChanges()`, `isRecordingChanges`, and `takeChanges()`, which returns `DOMChange` records of insertions, removals, attribute changes, and character data changes. Off by default. `script/benchmark <count> public recording` builds with it on.
 - `script/benchmark <count> public` measures `DOMTree` alone.
 - Added `createProcessingInstruction(uncheckedTarget:data:in:)`, the parser's entry point, which checks nothing.
 - Fixed `adopt(_:into:)` given a node that is not a document: it adopts into that node's node document, as the creation methods do.

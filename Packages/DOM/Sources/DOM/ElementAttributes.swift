@@ -55,11 +55,11 @@ extension DOMTree {
     guard NameValidation.isValidAttributeLocalName(qualifiedName) else { throw .invalidCharacter }
     guard let payload = elementPayload(of: element) else { return }
     if let index = attributeIndex(qualifiedName: qualifiedName, of: element) {
-      elements[payload].attributes[index].value = value
+      changeAttribute(at: index, of: element, payload: payload, to: value)
     } else {
       let localName =
         isHTMLElementInHTMLDocument(element) ? qualifiedName.asciiLowercased() : qualifiedName
-      elements[payload].attributes.append(Attribute(localName: localName, value: value))
+      appendAttribute(Attribute(localName: localName, value: value), to: element, payload: payload)
     }
   }
 
@@ -106,9 +106,9 @@ extension DOMTree {
       of: element
     )
     if let existing {
-      elements[payload].attributes[existing].value = attribute.value
+      changeAttribute(at: existing, of: element, payload: payload, to: attribute.value)
     } else {
-      elements[payload].attributes.append(attribute)
+      appendAttribute(attribute, to: element, payload: payload)
     }
   }
 
@@ -124,7 +124,7 @@ extension DOMTree {
     guard let payload = elementPayload(of: element),
       let index = attributeIndex(qualifiedName: qualifiedName, of: element)
     else { return nil }
-    return elements[payload].attributes.remove(at: index)
+    return removeAttribute(at: index, of: element, payload: payload)
   }
 
   /// Removes the attribute with this namespace and local name, as
@@ -140,7 +140,7 @@ extension DOMTree {
     guard let payload = elementPayload(of: element),
       let index = attributeIndex(localName: localName, namespace: namespace, of: element)
     else { return nil }
-    return elements[payload].attributes.remove(at: index)
+    return removeAttribute(at: index, of: element, payload: payload)
   }
 
   /// https://dom.spec.whatwg.org/#concept-element-attributes-get-by-name

@@ -21,6 +21,9 @@ extension DOMTree {
         unlink(current)
         continue
       }
+      if let next = nextSibling(of: current), kind(of: next) == .text {
+        characterDataChanged(current)
+      }
       while let sibling = nextSibling(of: current), kind(of: sibling) == .text {
         characterData[payload] += characterData[Int(rows[Int(sibling.row)].payload)]
         unlink(sibling)

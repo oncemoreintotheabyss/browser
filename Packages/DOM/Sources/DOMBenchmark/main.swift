@@ -11,10 +11,12 @@ let textName = UInt32.max
 let arguments = CommandLine.arguments.dropFirst()
 let nodeCount = arguments.first.flatMap { Int($0) } ?? 1_000_000
 /// With `public`, only `DOMTree` itself is measured: quicker when comparing two
-/// versions of it on a busy machine.
+/// versions of it on a busy machine. With `recording` as well, it records its
+/// changes while building.
 let onlyPublicAPI = arguments.dropFirst().first == "public"
 let rounds = 7
-let workload = Workload(nodeCount: nodeCount)
+var workload = Workload(nodeCount: nodeCount)
+workload.recordsChanges = onlyPublicAPI && arguments.dropFirst(2).first == "recording"
 
 let measurements =
   onlyPublicAPI

@@ -28,6 +28,12 @@ public struct DOMTree: Sendable {
   var templateContentsByTemplate: [UInt32: UInt32] = [:]
   /// The inverse: each template contents' host, keyed by the fragment's row.
   var hostsByFragment: [UInt32: UInt32] = [:]
+  /// The rows of the elements that have each ID. See `IDIndex.swift`.
+  var elementsByID: [String: [UInt32]] = [:]
+  /// Whether mutations are appended to `changes`. Off until the owner asks.
+  var recordsChanges = false
+  /// The change log, oldest first. See `ChangeLog.swift`.
+  var changes: [DOMChange] = []
 
   /// Creates a tree with no nodes.
   public init() {}

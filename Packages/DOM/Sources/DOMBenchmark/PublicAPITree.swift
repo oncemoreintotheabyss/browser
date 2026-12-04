@@ -20,6 +20,8 @@ struct PublicAPITree: Candidate {
   }
 
   mutating func build(_ workload: Workload) {
+    if workload.recordsChanges { tree.startRecordingChanges() }
+    defer { _ = tree.takeChanges() }
     let fragment = tree.createDocumentFragment(in: document)
     var current = fragment
     for step in workload.steps {

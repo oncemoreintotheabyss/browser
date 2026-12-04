@@ -14,7 +14,8 @@ Consumed: `FragmentTree`, `Fragment`, `BoxFragment`, `LineFragment`, `TextFragme
 
 Exposed:
 
-- `DocumentPainter`: `DocumentPainter(styledTree:textShaper:canvasColor:scale:).displayList(for: FragmentTree) -> DisplayList`. `textShaper` defaults to `SystemGlyphRunShaper()`, `canvasColor` to white, `scale` (device pixels per CSS pixel) to 1. `Sendable`.
+- `DocumentPainter`: `DocumentPainter(styledTree:textShaper:canvasColor:scale:selection:).displayList(for: FragmentTree) -> DisplayList`. `textShaper` defaults to `SystemGlyphRunShaper()`, `canvasColor` to white, `scale` (device pixels per CSS pixel) to 1, `selection` to none. `Sendable`.
+- `TextSelectionHighlight`: selected text to highlight, `ranges` (for each styled text node, a range of UTF-16 offsets into its text) and `color`.
 - `GlyphRunShaping`: the protocol for turning a text fragment's text into glyph runs, `glyphRuns(of:style:origin:color:)`.
 - `SystemGlyphRunShaper`: the conformer that uses the system's fonts through Typesetting.
 
@@ -32,6 +33,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - Backgrounds: `background-color` over the border box.
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style. `none` and `hidden` are a width of 0. A border none of whose sides draws is left out.
 - Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top. Fragments of only spaces and tabs are skipped. Runs from fallback fonts follow each other by their advances.
+- Selected text: with a `TextSelectionHighlight`, a `fillRectangle` in its color right before each text fragment that holds selected text, spanning the selected characters (from the fragment's caret positions, so right-to-left text is right) and the line box's height, snapped like a background. Selected spaces are highlighted too.
 - `visibility: hidden` and `collapse`: the box paints nothing of its own; its descendants still paint if they are visible.
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
 - Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1. A positioned box with `z-index: auto` is painted in step 8 and leaves its positioned descendants to the parent stacking context.
@@ -58,6 +60,10 @@ Painting is defined by web-platform-tests reference tests (`css/CSS2/zindex`, `c
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The selection highlight is painted with each text fragment, as tall as its line
+
+A highlight is a `fillRectangle` right before the selected text fragment's glyphs, so it is over the backgrounds of the boxes the text is in and under the text, and it is clipped and made transparent with the text. It is as tall as the line box, so a selection over several lines is one block of color, as in browsers; its width comes from Layout's caret positions, so Paint shapes nothing to find it. The selection is named in styled text nodes and offsets into their text, which Paint already reads; the caller turns a DOM range into that. Rejected: a separate list of highlight rectangles drawn under the whole page (the backgrounds would hide it), or over it with a blending mode (CSS Pseudo 4 paints `::selection` backgrounds under the text, and Raster has no blending modes). Not done: `::selection` styles (the computed style has none), so the color is the caller's and the text keeps its own color. A highlight painted before a fragment can sit over the overhang of the glyphs before it on the line.
 
 ### Floats are painted in their own step before Layout places them
 

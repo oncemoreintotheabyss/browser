@@ -29,17 +29,22 @@ public struct DocumentPainter: Sendable {
   /// What turns the text of text fragments into glyphs.
   public var textShaper: any GlyphRunShaping
 
+  /// Selected text, highlighted behind the text, or nil for none.
+  public var selection: TextSelectionHighlight?
+
   /// Creates a painter for the fragment trees of one styled tree.
   public init(
     styledTree: StyledTree,
     textShaper: any GlyphRunShaping = SystemGlyphRunShaper(),
     canvasColor: Color = .white,
-    scale: Double = 1
+    scale: Double = 1,
+    selection: TextSelectionHighlight? = nil
   ) {
     self.styledTree = styledTree
     self.textShaper = textShaper
     self.canvasColor = canvasColor
     self.scale = scale
+    self.selection = selection
   }
 
   /// The display list that draws a fragment tree.
@@ -60,7 +65,8 @@ public struct DocumentPainter: Sendable {
       styledTree: styledTree,
       snapping: snapping,
       textShaper: textShaper,
-      propagatedBackgrounds: canvas.propagatedFrom
+      propagatedBackgrounds: canvas.propagatedFrom,
+      selection: selection
     )
     painter.paint(rootLayer)
     displayList.append(contentsOf: painter.commands)

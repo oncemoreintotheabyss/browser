@@ -1,0 +1,1 @@
+- Selected text is highlighted behind the text, per line, in a color the caller gives (TextSelectionHighlight).

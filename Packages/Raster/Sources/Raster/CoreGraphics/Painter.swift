@@ -23,6 +23,11 @@ final class Painter {
   var openScopes: [Scope] = []
   var resolvedFonts: [Font: CTFont?] = [:]
 
+  /// What is left of the surface after the open transforms and clips, in
+  /// the current coordinates, once asked for; forgotten when a scope opens
+  /// or closes.
+  private var visibleRectangle: CGRect?
+
   init(context: CGContext, resources: RasterResources) {
     self.context = context
     self.resources = resources
@@ -38,7 +43,13 @@ final class Painter {
     }
   }
 
+  /// Draws one command, unless it is a drawing command wholly outside what
+  /// the transforms and clips leave of the surface: a page drawn in bands
+  /// skips everything off its band.
   private func draw(_ command: Command) {
+    if let bounds = CommandBounds.bounds(of: command), !isVisible(bounds) {
+      return
+    }
     switch command {
     case .drawBorder(let border): draw(border)
     case .drawGlyphRun(let glyphRun): draw(glyphRun)
@@ -47,7 +58,18 @@ final class Painter {
     case .fillRectangle(let rectangle, let color): fill(rectangle, color: color)
     case .fillRoundedRectangle(let roundedRectangle, let color):
       fill(roundedRectangle, color: color)
-    default: changeScope(command)
+    default:
+      visibleRectangle = nil
+      changeScope(command)
     }
+  }
+
+  /// Whether `bounds`, in the current coordinates, meets what the open
+  /// transforms and clips leave of the surface. That rectangle is asked of
+  /// CoreGraphics once per scope, not once per command.
+  private func isVisible(_ bounds: CGRect) -> Bool {
+    let visible = visibleRectangle ?? context.boundingBoxOfClipPath
+    visibleRectangle = visible
+    return visible.intersects(bounds)
   }
 }

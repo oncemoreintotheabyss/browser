@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- An ancestor Bloom filter rejects selectors whose ancestors cannot be there before matching them, and `script/benchmark` times styling a large page: 11.7 µs per element before the filter, 7.6 after.
 - web-platform-tests' CSS3 Selectors suite (`css3-modsel-*`) runs through the cascade under a ratchet: 190 of 222 cases pass. `:checked` matches from content attributes.
 - The cascade and computed values: a `StyleResolver` matches bucketed rules against a `DOMTree` through `DOMSelectorTree`, cascades by origin, importance, `style` attribute, layers, specificity, and order with every CSS-wide keyword, substitutes `var()`, computes every `StyleOutput` property, and builds a `StyledDocument` with `::before` and `::after`. The HTML user-agent stylesheet, `style` elements, and a readable dump.
 - Stylesheets read into flattened style rules: selectors through `Selectors` with CSS Nesting resolved, `@media` kept as conditions and evaluated against a `MediaEnvironment`, `@supports` evaluated, `@layer` blocks and statements, `@namespace`, and `@import` kept for a loader.

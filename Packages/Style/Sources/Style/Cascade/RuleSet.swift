@@ -29,6 +29,8 @@ public struct RuleSet: Sendable {
     /// The pseudo-element the selector styles, if any; only `::before` and
     /// `::after` are kept.
     var pseudoElement: PseudoElement?
+    /// What the subject's ancestors must have, for the `AncestorFilter`.
+    var ancestorHashes: [UInt32]
   }
 
   private(set) var rules: [Rule] = []
@@ -118,7 +120,8 @@ public struct RuleSet: Sendable {
       selector: selector,
       specificity: selector.specificity,
       rule: rule,
-      pseudoElement: pseudoElement
+      pseudoElement: pseudoElement,
+      ancestorHashes: AncestorFilter.ancestorHashes(of: selector)
     )
     let key = selector.bucketKey
     if let id = key.id {

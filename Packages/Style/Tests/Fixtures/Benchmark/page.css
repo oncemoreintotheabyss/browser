@@ -1,0 +1,60 @@
+/* The benchmark's stylesheet. Rules whose selector contains {n} are
+   repeated once for every class of the benchmark page (c0 to c39), with
+   {n} replaced by the class's number. */
+.c{n} { color: rgb(1 2 3); }
+p.c{n} { margin-top: 1em; }
+section .c{n} { padding-left: 2px; }
+article > p.c{n} { font-weight: bold; }
+main section article .c{n} span { text-decoration: none; background-color: #eee; }
+.c{n} li a { color: navy; }
+
+* { box-sizing: border-box; }
+html { font-family: Helvetica Neue, Arial, sans-serif; }
+body { margin: 0; line-height: 1.5; }
+a { color: blue; }
+a:hover { color: red; }
+p a { font-style: italic; }
+body a { text-align: left; }
+html body main section article p a { font-weight: 600; }
+main > section > article > p > span { vertical-align: super; }
+nav li a { padding: 0 4px; }
+header h1 { font-size: 2em; }
+footer a { color: gray; }
+section > h2 + article { margin-top: 0; }
+article ~ article { border-top: 1px solid #ccc; }
+h3 + p { margin-top: 0; }
+ul > li:first-child { font-weight: bold; }
+ul > li:last-child { font-style: italic; }
+li:nth-child(2n+1) { background-color: #fafafa; }
+p:first-of-type { font-size: 1.1em; }
+:is(h1, h2, h3) + p { margin-top: 0.5em; }
+:where(.c1, .c2) > p { color: green; }
+p:not(.c3) { word-break: normal; }
+.sidebar .widget h3 { font-size: 1.2em; }
+.sidebar .widget ul li { list-style: none; }
+.content .post .meta span { color: #999; }
+.content .post .body p { margin-bottom: 1em; }
+.nav .menu .item a { display: block; }
+.footer .links a { margin-right: 1em; }
+.card .card-header .title { font-weight: bold; }
+.card .card-body p { line-height: 1.4; }
+.btn.primary { background-color: blue; color: white; }
+.btn.secondary { background-color: gray; }
+#id17 { color: purple; }
+#id4000 { color: orange; }
+[data-kind] { border-left: 2px solid; }
+[data-kind=note] { border-color: blue; }
+a[href^="https"] { color: green; }
+div div div div p { margin: 0; }
+section article ul li span { font-size: 0.9em; }
+article p span em { font-weight: normal; }
+@media (min-width: 600px) {
+  .c{n} p { max-width: 40em; }
+  main section { padding: 1em 2em; }
+}
+@layer base {
+  p { margin-block: 1em; }
+  ul { padding-inline-start: 2em; }
+}
+:root { --accent: teal; --gap: 4px; }
+.accent { color: var(--accent); margin: var(--gap); }

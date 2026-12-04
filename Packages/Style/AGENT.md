@@ -43,9 +43,27 @@ Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtur
 
 The expected failures are listed per upstream file in `Tests/ExpectedFailures/wpt/css/selectors/old-tests/<file>.txt`, by case name. A case that fails without being listed fails the test, and so does a listed case that passes; `STYLE_TIGHTEN_RATCHET=1 script/test` drops cases that now pass. `STYLE_WPT_VERBOSE=1` prints why each case fails. The remaining failures are `::first-line` and `::first-letter`, interaction (`:hover`, `:focus`, `:target` through `test_driver`), DOM mutation, and the CSSOM.
 
+## Benchmark
+
+`script/benchmark` runs `StyleBenchmark` in a release build; it is skipped unless `STYLE_BENCHMARK` is set, which the script does. Pass an element count to change the page size: `script/benchmark 100000`. It styles a generated, page-shaped document (sections of articles with headings, paragraphs of links, spans, and emphasis, and lists, with classes from a fixed pseudo-random sequence) against the user-agent stylesheet and `Tests/Fixtures/Benchmark/page.css` (534 selectors once expanded, many with descendant combinators), best of five runs, parsing excluded.
+
+Apple Silicon laptop, Swift 6.4.2, release build, 17,276 elements (37,175 styled nodes with text), measured while another agent's benchmark kept one core busy:
+
+| Version | Time (ms) | ns per element |
+|---|---:|---:|
+| bucketed, no ancestor filter, no style cache | 235.7 | 13,641 |
+| bucketed, no ancestor filter | 202.7 | 11,736 |
+| bucketed, with the ancestor Bloom filter | 132.1 | 7,644 |
+
+With matching cut short (every element taking its parent's style), the same page took 135.8 ms before the filter: matching was most of the time, and most of matching was selectors like `.c3 li a` walking up from every `a`. Re-run before changing anything on the matching or cascade path.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### An ancestor Bloom filter, because it measured a third faster
+
+Each filed selector keeps up to four hashes of the IDs, classes, and local names its compound selectors to the left of a child or descendant combinator require (`AncestorFilter.ancestorHashes`); the tree walk keeps a counting Bloom filter of its ancestors' hashes, pushing on entering an element and popping after its `::after`. A selector whose required hash is certainly absent is skipped before the matcher runs. On the benchmark page this took styling from 202.7 ms to 132.1 ms. Counters are 32-bit, so no document is deep enough to wrap one into a false "absent". Names are hashed in ASCII lowercase, so the filter stays a necessary condition in case-sensitive and case-insensitive documents alike. Rejected for now: nth-index caches and `:has()` filters, which nothing measured yet asks for.
 
 ### The CSS3 Selectors suite runs from the pinned checkout, scripts and all
 

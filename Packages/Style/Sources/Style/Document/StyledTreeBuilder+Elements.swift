@@ -11,7 +11,8 @@ extension StyledTreeBuilder {
     isRoot: Bool
   ) -> ComputedElement {
     let ruleSet = resolver.ruleSet
-    let matches = ruleSet.matches(element, pseudoElement: nil, matcher: matcher)
+    let matches = ruleSet.matches(
+      element, pseudoElement: nil, matcher: matcher, filter: ancestorFilter)
     let styleAttribute = styleAttributeDeclarations(of: element)
     let key = CacheKey(
       parent: parent, containerDisplay: container, matches: matches, pseudoElement: nil)
@@ -60,7 +61,8 @@ extension StyledTreeBuilder {
   ) {
     let selected: Selectors.PseudoElement = kind == .before ? .before : .after
     let ruleSet = resolver.ruleSet
-    let matches = ruleSet.matches(element, pseudoElement: selected, matcher: matcher)
+    let matches = ruleSet.matches(
+      element, pseudoElement: selected, matcher: matcher, filter: ancestorFilter)
     guard !matches.entries.isEmpty else { return }
     let key = CacheKey(
       parent: style, containerDisplay: container, matches: matches, pseudoElement: kind)

@@ -1,0 +1,131 @@
+import DOM
+import DocumentParser
+import Foundation
+import Testing
+import TextEncoding
+import WebURL
+
+@testable import DocumentLoader
+
+/// Loading from `file` URLs (real files in `Tests/Fixtures/Responses/`) and from `https` URLs
+/// (the same files through `FixtureTransport`).
+@Suite struct DocumentLoaderTests {
+  static let loader = DocumentLoader(transport: FixtureTransport())
+
+  static func web(_ name: String) throws -> WebURL {
+    try #require(WebURL("https://example.test/\(name)"))
+  }
+
+  static func file(_ name: String) throws -> WebURL {
+    let path = FixtureTransport.folder.appending(path: name).absoluteString
+    return try #require(WebURL(path))
+  }
+
+  static func title(of loaded: LoadedDocument) -> String? {
+    let dom = loaded.tree.dom
+    let title = dom.elements(withTagName: "title", in: loaded.document).first
+    return title.map { dom.textContent(of: $0) ?? "" }
+  }
+
+  @Test func loadsAFileAndSniffsItsMeta() async throws {
+    let url = try Self.file("koi8-r.html")
+    let loaded = try await Self.loader.load(url)
+
+    #expect(loaded.url == url)
+    #expect(loaded.mimeType.essence == "text/html")
+    #expect(loaded.encoding == .koi8R)
+    // The prescan's guess is tentative; the parser meeting the same `meta` makes it certain.
+    #expect(loaded.confidence == .certain)
+    #expect(Self.title(of: loaded) == "Привет")
+  }
+
+  @Test func followsARedirectAndTakesTheFinalURL() async throws {
+    let loaded = try await Self.loader.load(Self.web("redirect"))
+
+    #expect(loaded.url == (try Self.web("koi8-r.html")))
+    #expect(Self.title(of: loaded) == "Привет")
+  }
+
+  @Test func theContentTypeCharsetIsCertain() async throws {
+    let loaded = try await Self.loader.load(Self.web("charset-header.html"))
+
+    #expect(loaded.mimeType.serialized == "text/html;charset=windows-1251")
+    #expect(loaded.encoding == .windows1251)
+    #expect(loaded.confidence == .certain)
+    #expect(Self.title(of: loaded) == "Привет")
+  }
+
+  @Test func aMetaPastThePrescanChangesTheEncoding() async throws {
+    let loaded = try await Self.loader.load(Self.web("late-meta.html"))
+
+    #expect(loaded.encoding == .windows1251)
+    #expect(loaded.confidence == .certain)
+    #expect(Self.title(of: loaded) == "Привет")
+  }
+
+  @Test func aByteOrderMarkDecidesAndIsCertain() async throws {
+    let loaded = try await Self.loader.load(Self.web("utf-16le-bom.html"))
+
+    #expect(loaded.encoding == .utf16LE)
+    #expect(loaded.confidence == .certain)
+    #expect(Self.title(of: loaded) == "Привет")
+  }
+
+  @Test func localFilesAreCheckedForUTF8() async throws {
+    let local = try await Self.loader.load(Self.file("utf-8.html"))
+    let remote = try await Self.loader.load(Self.web("utf-8.html"))
+
+    #expect(local.encoding == .utf8)
+    #expect(local.confidence == .tentative)
+    #expect(Self.title(of: local) == "café")
+    #expect(remote.encoding == .windows1252)
+    #expect(remote.confidence == .tentative)
+    #expect(Self.title(of: remote) == "cafÃ©")
+  }
+
+  @Test func aFileWithoutAnExtensionIsTakenAsHTML() async throws {
+    let loaded = try await Self.loader.load(Self.file("no-extension"))
+
+    #expect(loaded.mimeType.essence == "text/html")
+  }
+
+  @Test func refusesAResponseThatIsNotHTML() async throws {
+    let plain = MIMEType(type: "text", subtype: "plain")
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.web("plain.txt"))
+    }
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.file("plain.txt"))
+    }
+  }
+
+  @Test func refusesOtherSchemes() async throws {
+    let url = try #require(WebURL("data:text/html,hi"))
+    await #expect(throws: LoadingError.unsupportedScheme("data")) {
+      try await Self.loader.load(url)
+    }
+  }
+
+  @Test func reportsAFileThatCannotBeRead() async throws {
+    let url = try Self.file("missing.html")
+    let path = FixtureTransport.folder.appending(path: "missing.html").path(percentEncoded: false)
+    await #expect(throws: LoadingError.unreadableFile(path: path)) {
+      try await Self.loader.load(url)
+    }
+  }
+
+  @Test func reportsATransportFailure() async throws {
+    await #expect(throws: LoadingError.self) {
+      try await Self.loader.load(Self.web("missing.html"))
+    }
+  }
+
+  @Test func passesTheScriptingFlagToTheParser() throws {
+    let url = try #require(WebURL("https://example.test/"))
+    let body = Array("<noscript><p>x</p></noscript>".utf8)
+    let response = TransportResponse(url: url, contentType: "text/html", body: body)
+    let loaded = try DocumentLoader(isScriptingEnabled: true).document(from: response)
+
+    #expect(loaded.tree.dom.elements(withTagName: "p", in: loaded.document).isEmpty)
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "upstream": "html/syntax/charset/meta-commented-out.html",
+  "cases": [
+    {
+      "name": "document.characterSet must not be determined by commented meta charset",
+      "resource": "html/syntax/charset/meta-commented-out.html",
+      "notEncoding": "ISO-8859-8"
+    }
+  ]
+}

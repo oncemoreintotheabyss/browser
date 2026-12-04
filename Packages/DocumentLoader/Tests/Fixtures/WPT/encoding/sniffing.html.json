@@ -1,0 +1,12 @@
+{
+  "upstream": "encoding/sniffing.html",
+  "cases": [
+    {
+      "name": "No (UTF-8) sniffing allowed",
+      "resource": "encoding/sniffing.html",
+      "encoding": "windows-1252",
+      "element": "content",
+      "value": "\u00c2\u20ac\u00c2\u20ac Hello World! \u00c2\u20ac\u00c2\u20ac"
+    }
+  ]
+}

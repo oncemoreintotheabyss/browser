@@ -1,0 +1,66 @@
+import Foundation
+import Testing
+
+/// The conformance ratchet: each upstream test file has a list of the cases expected to fail in
+/// `Tests/ExpectedFailures/`, at the file's path in its suite plus `.txt`. A missing list means
+/// no expected failures. A failure not on the list fails the run, and so does a listed case
+/// that passes, so the lists only shrink.
+///
+/// Set `DOCUMENTLOADER_UPDATE_EXPECTED_FAILURES` to rewrite the lists instead of checking them;
+/// check that the diff only removes lines.
+struct Ratchet {
+  static let packageFolder = URL(filePath: #filePath)
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+
+  static let suites = packageFolder.appending(path: "Suites")
+  static let fixtures = packageFolder.appending(path: "Tests/Fixtures")
+  static let expectedFailures = packageFolder.appending(path: "Tests/ExpectedFailures")
+
+  static let isUpdating =
+    ProcessInfo.processInfo.environment["DOCUMENTLOADER_UPDATE_EXPECTED_FAILURES"] != nil
+
+  /// The upstream file, relative to `Suites/`: `html5lib-tests/encoding/tests1.dat`.
+  let upstreamPath: String
+
+  var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
+
+  /// Checks the outcome of every case of the upstream file, in order, and prints the
+  /// conformance line.
+  func check(_ outcomes: [(name: String, passed: Bool)]) throws {
+    let failures = outcomes.filter { !$0.passed }.map(\.name)
+    print(
+      "CONFORMANCE \(upstreamPath): \(outcomes.count - failures.count)/\(outcomes.count) passing")
+    if Self.isUpdating {
+      try write(failures)
+      return
+    }
+    let expected = read()
+    for name in failures where !expected.contains(name) {
+      Issue.record("\(upstreamPath): unexpected failure: \(name)")
+    }
+    let passing = Set(outcomes.filter(\.passed).map(\.name))
+    for name in expected.sorted() where passing.contains(name) {
+      Issue.record("\(upstreamPath): unexpected pass, remove it from the list: \(name)")
+    }
+  }
+
+  private func read() -> Set<String> {
+    guard let text = try? String(contentsOf: listURL, encoding: .utf8) else { return [] }
+    return Set(text.split(separator: "\n").map(String.init))
+  }
+
+  private func write(_ failures: [String]) throws {
+    if failures.isEmpty {
+      try? FileManager.default.removeItem(at: listURL)
+      return
+    }
+    try FileManager.default.createDirectory(
+      at: listURL.deletingLastPathComponent(),
+      withIntermediateDirectories: true
+    )
+    try (failures.joined(separator: "\n") + "\n").write(
+      to: listURL, atomically: true, encoding: .utf8)
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "upstream": "encoding/utf-32-from-win1252.html",
+  "cases": [
+    {
+      "name": "Expect resources/utf-32-big-endian-bom.html to parse as windows-1252",
+      "resource": "encoding/resources/utf-32-big-endian-bom.html",
+      "defaultEncoding": "windows-1252",
+      "encoding": "windows-1252"
+    },
+    {
+      "name": "Expect resources/utf-32-big-endian-nobom.html to parse as windows-1252",
+      "resource": "encoding/resources/utf-32-big-endian-nobom.html",
+      "defaultEncoding": "windows-1252",
+      "encoding": "windows-1252"
+    },
+    {
+      "name": "Expect resources/utf-32-little-endian-bom.html to parse as UTF-16LE",
+      "resource": "encoding/resources/utf-32-little-endian-bom.html",
+      "defaultEncoding": "windows-1252",
+      "encoding": "UTF-16LE"
+    },
+    {
+      "name": "Expect resources/utf-32-little-endian-nobom.html to parse as windows-1252",
+      "resource": "encoding/resources/utf-32-little-endian-nobom.html",
+      "defaultEncoding": "windows-1252",
+      "encoding": "windows-1252"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "upstream": "encoding/utf-32.html",
+  "cases": [
+    {
+      "name": "Expect resources/utf-32-big-endian-bom.html to parse as UTF-8",
+      "resource": "encoding/resources/utf-32-big-endian-bom.html",
+      "defaultEncoding": "UTF-8",
+      "encoding": "UTF-8"
+    },
+    {
+      "name": "Expect resources/utf-32-big-endian-nobom.html to parse as UTF-8",
+      "resource": "encoding/resources/utf-32-big-endian-nobom.html",
+      "defaultEncoding": "UTF-8",
+      "encoding": "UTF-8"
+    },
+    {
+      "name": "Expect resources/utf-32-little-endian-bom.html to parse as UTF-16LE",
+      "resource": "encoding/resources/utf-32-little-endian-bom.html",
+      "defaultEncoding": "UTF-8",
+      "encoding": "UTF-16LE"
+    },
+    {
+      "name": "Expect resources/utf-32-little-endian-nobom.html to parse as UTF-8",
+      "resource": "encoding/resources/utf-32-little-endian-nobom.html",
+      "defaultEncoding": "UTF-8",
+      "encoding": "UTF-8"
+    }
+  ]
+}

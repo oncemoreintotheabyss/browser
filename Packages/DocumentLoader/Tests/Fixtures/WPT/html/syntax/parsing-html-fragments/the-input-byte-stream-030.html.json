@@ -1,0 +1,13 @@
+{
+  "upstream": "html/syntax/parsing-html-fragments/the-input-byte-stream-030.html",
+  "cases": [
+    {
+      "name": "An encoding declaration in a meta charset attribute has a higher precedence than a following encoding declaration in a meta charset attribute.",
+      "resource": "html/syntax/parsing-html-fragments/the-input-byte-stream-030.html",
+      "encoding": "ISO-8859-15",
+      "element": "box",
+      "attribute": "class",
+      "value": "\u00c3\u0153\u00c3\u20ac\u00c3\u0161"
+    }
+  ]
+}

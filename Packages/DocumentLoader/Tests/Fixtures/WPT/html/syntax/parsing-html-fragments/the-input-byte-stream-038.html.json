@@ -1,0 +1,13 @@
+{
+  "upstream": "html/syntax/parsing-html-fragments/the-input-byte-stream-038.html",
+  "cases": [
+    {
+      "name": "A page with a UTF-8 BOM will be recognized as UTF-8 even if the meta charset attribute declares a different encoding.",
+      "resource": "html/syntax/parsing-html-fragments/the-input-byte-stream-038.html",
+      "encoding": "UTF-8",
+      "element": "box",
+      "attribute": "class",
+      "value": "\u00fd\u00e4\u00e8"
+    }
+  ]
+}

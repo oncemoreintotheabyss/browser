@@ -1,0 +1,13 @@
+{
+  "upstream": "html/syntax/parsing-html-fragments/the-input-byte-stream-007.html",
+  "cases": [
+    {
+      "name": "The character encoding of the page can be set by a meta element with http-equiv and content attributes.",
+      "resource": "html/syntax/parsing-html-fragments/the-input-byte-stream-007.html",
+      "encoding": "ISO-8859-15",
+      "element": "box",
+      "attribute": "class",
+      "value": "\u00c3\u0153\u00c3\u20ac\u00c3\u0161"
+    }
+  ]
+}

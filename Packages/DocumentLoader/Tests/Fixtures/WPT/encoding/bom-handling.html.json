@@ -1,0 +1,10 @@
+{
+  "upstream": "encoding/bom-handling.html",
+  "cases": [
+    {
+      "name": "document.characterSet should match the BOM",
+      "resource": "encoding/bom-handling.html",
+      "encoding": "UTF-8"
+    }
+  ]
+}

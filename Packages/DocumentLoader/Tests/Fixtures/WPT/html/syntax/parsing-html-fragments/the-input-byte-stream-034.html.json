@@ -1,0 +1,13 @@
+{
+  "upstream": "html/syntax/parsing-html-fragments/the-input-byte-stream-034.html",
+  "cases": [
+    {
+      "name": "A character encoding set in the HTTP header has lower precedence than the UTF-8 signature.",
+      "resource": "html/syntax/parsing-html-fragments/the-input-byte-stream-034.html",
+      "encoding": "UTF-8",
+      "element": "box",
+      "attribute": "class",
+      "value": "\u00fd\u00e4\u00e8"
+    }
+  ]
+}

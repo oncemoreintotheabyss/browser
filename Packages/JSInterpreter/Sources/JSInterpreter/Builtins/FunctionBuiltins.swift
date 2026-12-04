@@ -2,8 +2,7 @@ import JSHeap
 import JSNumerics
 
 /// %Function.prototype%'s methods, the Function constructor, and
-/// %ThrowTypeError% (ECMA-262 section 20.2), as far as the language tests
-/// need them.
+/// %ThrowTypeError% (ECMA-262 section 20.2).
 extension JSRuntime {
   mutating func installFunctionBuiltins(_ context: inout RealmContext) {
     let prototype = context.realm.functionPrototype
@@ -11,12 +10,37 @@ extension JSRuntime {
     defineMethod(prototype, "apply", 2, context, Self.functionApply)
     defineMethod(prototype, "bind", 1, context, Self.functionBind)
     defineMethod(prototype, "toString", 0, context, Self.functionToString)
+    let hasInstance = defineMethod(
+      prototype, symbol: symbols.hasInstance, 1, context, Self.functionHasInstance)
+    _ = try? heap.defineOwnProperty(
+      prototype, .symbol(symbols.hasInstance),
+      .data(.object(hasInstance), writable: false, enumerable: false, configurable: false))
     let thrower = makeBuiltin(
       "", length: 0, realm: context.index, prototype: prototype, Self.throwTypeError)
+    _ = try? heap.defineOwnProperty(
+      thrower, keys.length, PropertyDescriptor(configurable: false))
+    _ = try? heap.defineOwnProperty(thrower, keys.name, PropertyDescriptor(configurable: false))
     _ = heap.preventExtensions(thrower)
     _ = heap.makePersistentRoot(.object(thrower))
     context.realm.throwTypeError = thrower
+    // AddRestrictedFunctionProperties ( F, realm ) (10.2.4).
+    for name in ["caller", "arguments"] {
+      _ = try? heap.defineOwnProperty(
+        prototype, heap.propertyKey(name),
+        PropertyDescriptor(
+          getter: .object(thrower), setter: .object(thrower), enumerable: false,
+          configurable: true))
+    }
     defineConstructor("Function", 1, prototype: prototype, context, Self.functionConstructor)
+  }
+
+  /// Function.prototype [ @@hasInstance ] ( V ).
+  ///
+  /// ECMA-262 section 20.2.3.6: <https://tc39.es/ecma262/#sec-function.prototype-@@hasinstance>
+  static func functionHasInstance(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    .boolean(try runtime.ordinaryHasInstance(call.this, runtime.argument(call, 0)))
   }
 
   /// Function.prototype.call ( thisArg, ...args ).
@@ -48,14 +72,6 @@ extension JSRuntime {
     -> JSValue
   {
     throw runtime.makeError(.typeError, "'caller', 'callee', and 'arguments' may not be accessed")
-  }
-
-  /// Function ( ...parameterArgs, bodyArg ): CreateDynamicFunction needs a
-  /// parse mode for function bodies the parser does not have yet.
-  static func functionConstructor(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
-    -> JSValue
-  {
-    throw runtime.makeError(.syntaxError, "Making functions from strings is not supported yet")
   }
 
   /// Function.prototype.bind ( thisArg, ...args ).

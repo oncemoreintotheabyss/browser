@@ -133,7 +133,12 @@ extension JSRuntime {
 
   /// The realm of the running code, or the main realm outside any code.
   var currentRealm: Realm {
-    guard let frame = frames.last else { return realms[0] }
-    return realms[Int(codes[frame.codeID].realm)]
+    realms[currentRealmIndex]
+  }
+
+  /// The number of the running code's realm, or the main realm's.
+  var currentRealmIndex: Int {
+    guard let frame = frames.last else { return 0 }
+    return Int(codes[frame.codeID].realm)
   }
 }

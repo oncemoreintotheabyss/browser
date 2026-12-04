@@ -87,6 +87,12 @@ public struct JSRuntime: ~Copyable {
   public mutating func run(_ code: CodeBlock, realm: Int = 0) throws(JSThrow) -> JSValue {
     stepsTaken = 0
     isInterrupted = false
+    return try runNested(code, realm: realm)
+  }
+
+  /// Runs a compiled Script from code that is already running (the
+  /// Function constructor, indirect eval), keeping the step count.
+  mutating func runNested(_ code: CodeBlock, realm: Int) throws(JSThrow) -> JSValue {
     let codeID = load(code, realm: UInt32(realm))
     let global = JSValue.object(realms[realm].globalObject)
     // A Script's `this` is the global object, already bound: it is strict

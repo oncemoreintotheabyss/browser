@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `reclaim(keeping:)`, which frees every node not reachable from the given nodes and reuses their rows, and `isValid(_:)`. `NodeID` carries a generation, so reading through the `NodeID` of a reclaimed node stops the program instead of reading whatever replaced it.
 - `element(withID:in:)` reads an index of IDs instead of walking the tree.
 - Added a change log: `startRecordingChanges()`, `stopRecordingChanges()`, `isRecordingChanges`, and `takeChanges()`, which returns `DOMChange` records of insertions, removals, attribute changes, and character data changes. Off by default. `script/benchmark <count> public recording` builds with it on.
 - `script/benchmark <count> public` measures `DOMTree` alone.

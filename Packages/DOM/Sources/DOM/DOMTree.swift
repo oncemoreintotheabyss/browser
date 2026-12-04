@@ -28,6 +28,11 @@ public struct DOMTree: Sendable {
   var templateContentsByTemplate: [UInt32: UInt32] = [:]
   /// The inverse: each template contents' host, keyed by the fragment's row.
   var hostsByFragment: [UInt32: UInt32] = [:]
+  /// Rows that `reclaim(keeping:)` freed, one list per side array (see
+  /// `NodeKind.storage`), for new nodes to reuse.
+  var freeRows = [[UInt32]](repeating: [], count: NodeKind.storageCount)
+  /// How many rows `freeRows` holds in all.
+  var freeRowCount = 0
   /// The rows of the elements that have each ID. See `IDIndex.swift`.
   var elementsByID: [String: [UInt32]] = [:]
   /// Whether mutations are appended to `changes`. Off until the owner asks.
@@ -38,10 +43,52 @@ public struct DOMTree: Sendable {
   /// Creates a tree with no nodes.
   public init() {}
 
+  /// The stored row of `node`. Every read of a node a caller named goes
+  /// through here, and stops the program when `node` was reclaimed.
+  @inlinable
+  func row(of node: NodeID) -> NodeRow {
+    let row = rows[Int(node.row)]
+    precondition(row.generation == node.generation, "a NodeID of a reclaimed node was used")
+    return row
+  }
+
+  /// The row number of `node`, for walks that start from a node a caller
+  /// named and then follow stored links. Checked like ``row(of:)``.
+  @inlinable
+  func checkedRow(of node: NodeID) -> UInt32 {
+    precondition(
+      rows[Int(node.row)].generation == node.generation,
+      "a NodeID of a reclaimed node was used"
+    )
+    return node.row
+  }
+
+  /// The node stored in `row`. Every `NodeID` made from a stored row number
+  /// goes through here.
+  @inlinable
+  func node(atRow row: UInt32) -> NodeID {
+    NodeID(row: row, generation: rows[Int(row)].generation)
+  }
+
+  /// Whether `node` names a node of this tree that has not been reclaimed.
+  /// The JavaScript bindings and anything else that keeps `NodeID`s across a
+  /// call to ``reclaim(keeping:)`` can ask this before reading.
+  public func isValid(_ node: NodeID) -> Bool {
+    guard Int(node.row) < rows.count else { return false }
+    let row = rows[Int(node.row)]
+    return row.generation == node.generation && row.document != NodeID.noRow
+  }
+
+  /// The node a stored link names, or nil when the link is empty.
+  @inlinable
+  func node(atLink link: UInt32) -> NodeID? {
+    link == NodeID.noRow ? nil : node(atRow: link)
+  }
+
   /// What kind of node `node` is.
   @inlinable
   public func kind(of node: NodeID) -> NodeKind {
-    rows[Int(node.row)].kind
+    row(of: node).kind
   }
 
   /// The node document of `node`: the document it was created for or was last
@@ -50,7 +97,7 @@ public struct DOMTree: Sendable {
   /// https://dom.spec.whatwg.org/#concept-node-document
   @inlinable
   public func nodeDocument(of node: NodeID) -> NodeID {
-    NodeID(row: rows[Int(node.row)].document)
+    self.node(atRow: row(of: node).document)
   }
 
   /// The `nodeName` of `node`: an element's qualified name (in uppercase for an
@@ -80,8 +127,8 @@ public struct DOMTree: Sendable {
   mutating func addNode(kind: NodeKind, document: NodeID?, payload: Int = 0) -> NodeID {
     precondition(rows.count < Int(NodeID.noRow), "a DOMTree holds at most 2^32 - 1 nodes")
     let row = UInt32(rows.count)
-    let documentRow = document.map { rows[Int($0.row)].document } ?? row
+    let documentRow = document.map { self.row(of: $0).document } ?? row
     rows.append(NodeRow(document: documentRow, payload: UInt32(payload), kind: kind))
-    return NodeID(row: row)
+    return node(atRow: row)
   }
 }

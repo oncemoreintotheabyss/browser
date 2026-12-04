@@ -23,4 +23,8 @@ struct NodeRow: Sendable {
   /// It fits in the row's padding, and spares the hierarchy check a
   /// dictionary lookup on every insertion.
   @usableFromInline var hasTemplateContents = false
+  /// Which use of this row the node in it is. Every `NodeID` of the node
+  /// carries the same number, so one that outlived its node is caught. It
+  /// fits in the row's padding too: the row is still 32 bytes.
+  @usableFromInline var generation: UInt16 = 0
 }

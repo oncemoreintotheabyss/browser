@@ -19,7 +19,8 @@ extension DOMTree {
   /// ```
   @inlinable
   public func following(_ node: NodeID, within root: NodeID? = nil) -> NodeID? {
-    NodeID(link: followingLink(node.row, within: root?.row ?? NodeID.noRow))
+    let rootLink = root.map(checkedRow(of:)) ?? NodeID.noRow
+    return self.node(atLink: followingLink(checkedRow(of: node), within: rootLink))
   }
 
   /// The node after `node` and all of its descendants in tree order: its next
@@ -30,11 +31,11 @@ extension DOMTree {
     _ node: NodeID,
     within root: NodeID? = nil
   ) -> NodeID? {
-    let rootLink = root?.row ?? NodeID.noRow
-    var current = node.row
+    let rootLink = root.map(checkedRow(of:)) ?? NodeID.noRow
+    var current = checkedRow(of: node)
     while current != rootLink, current != NodeID.noRow {
       let sibling = rows[Int(current)].nextSibling
-      if sibling != NodeID.noRow { return NodeID(row: sibling) }
+      if sibling != NodeID.noRow { return self.node(atRow: sibling) }
       current = rows[Int(current)].parent
     }
     return nil
@@ -45,10 +46,11 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-tree-descendant
   public func descendants(of node: NodeID) -> [NodeID] {
     var descendants: [NodeID] = []
-    var link = followingLink(node.row, within: node.row)
+    let root = checkedRow(of: node)
+    var link = followingLink(root, within: root)
     while link != NodeID.noRow {
-      descendants.append(NodeID(row: link))
-      link = followingLink(link, within: node.row)
+      descendants.append(self.node(atRow: link))
+      link = followingLink(link, within: root)
     }
     return descendants
   }
@@ -59,9 +61,9 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-tree-ancestor
   public func ancestors(of node: NodeID) -> [NodeID] {
     var ancestors: [NodeID] = []
-    var link = rows[Int(node.row)].parent
+    var link = row(of: node).parent
     while link != NodeID.noRow {
-      ancestors.append(NodeID(row: link))
+      ancestors.append(self.node(atRow: link))
       link = rows[Int(link)].parent
     }
     return ancestors
@@ -73,11 +75,11 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-tree-root
   @inlinable
   public func root(of node: NodeID) -> NodeID {
-    var link = node.row
+    var link = checkedRow(of: node)
     while rows[Int(link)].parent != NodeID.noRow {
       link = rows[Int(link)].parent
     }
-    return NodeID(row: link)
+    return self.node(atRow: link)
   }
 
   /// Whether `node` is connected: its root is a document.
@@ -93,9 +95,10 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#dom-node-contains
   @inlinable
   public func contains(_ other: NodeID, within node: NodeID) -> Bool {
-    var link = other.row
+    let target = checkedRow(of: node)
+    var link = checkedRow(of: other)
     while link != NodeID.noRow {
-      if link == node.row { return true }
+      if link == target { return true }
       link = rows[Int(link)].parent
     }
     return false

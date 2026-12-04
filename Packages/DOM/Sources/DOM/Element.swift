@@ -22,8 +22,20 @@ extension DOMTree {
     prefix: String? = nil,
     in document: NodeID
   ) -> NodeID {
-    elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
-    let element = addNode(kind: .element, document: document, payload: elements.count - 1)
+    let element: NodeID
+    if let reused = reuseRow(kind: .element, document: document) {
+      elements[Int(rows[Int(reused.row)].payload)] = ElementRecord(
+        namespace: namespace,
+        prefix: prefix,
+        localName: localName
+      )
+      element = reused
+    } else {
+      // Built in place rather than through `addElement`: passing the record
+      // through a call made building every element measurably slower.
+      elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
+      element = addNode(kind: .element, document: document, payload: elements.count - 1)
+    }
     // Counting first is cheaper than comparing strings, and rules out nearly
     // every element.
     if localName.utf8.count == 8, localName == "template", namespace == Namespace.html {
@@ -77,7 +89,7 @@ extension DOMTree {
   public func localName(of node: NodeID) -> String? {
     // Read the one field in place: copying the whole record out first would
     // retain and release every string and the attribute list in it.
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)].localName
   }
@@ -85,7 +97,7 @@ extension DOMTree {
   /// The namespace of the element `node`. Nil when it has none or when `node`
   /// is not an element.
   public func namespaceURI(of node: NodeID) -> String? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)].namespace
   }
@@ -93,7 +105,7 @@ extension DOMTree {
   /// The namespace prefix of the element `node`. Nil when it has none or when
   /// `node` is not an element.
   public func prefix(of node: NodeID) -> String? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)].prefix
   }
@@ -115,7 +127,7 @@ extension DOMTree {
   }
 
   func elementRecord(of node: NodeID) -> ElementRecord? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)]
   }

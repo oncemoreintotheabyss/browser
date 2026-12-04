@@ -62,15 +62,16 @@ extension DOMTree {
     let ignoresCase = mode(of: nodeDocument(of: root)) == .quirks
     if ignoresCase { wanted = wanted.map { $0.asciiLowercased() } }
     var matches: [NodeID] = []
-    var link = followingLink(root.row, within: root.row)
+    let rootRow = checkedRow(of: root)
+    var link = followingLink(rootRow, within: rootRow)
     while link != NodeID.noRow {
-      let node = NodeID(row: link)
+      let node = self.node(atRow: link)
       if rows[Int(link)].kind == .element {
         var classes = self.classNames(of: node)
         if ignoresCase { classes = classes.map { $0.asciiLowercased() } }
         if wanted.allSatisfy(classes.contains) { matches.append(node) }
       }
-      link = followingLink(link, within: root.row)
+      link = followingLink(link, within: rootRow)
     }
     return matches
   }
@@ -80,13 +81,14 @@ extension DOMTree {
     where matches: (ElementRecord) -> Bool
   ) -> [NodeID] {
     var elements: [NodeID] = []
-    var link = followingLink(root.row, within: root.row)
+    let rootRow = checkedRow(of: root)
+    var link = followingLink(rootRow, within: rootRow)
     while link != NodeID.noRow {
       let row = rows[Int(link)]
       if row.kind == .element, matches(self.elements[Int(row.payload)]) {
-        elements.append(NodeID(row: link))
+        elements.append(node(atRow: link))
       }
-      link = followingLink(link, within: root.row)
+      link = followingLink(link, within: rootRow)
     }
     return elements
   }

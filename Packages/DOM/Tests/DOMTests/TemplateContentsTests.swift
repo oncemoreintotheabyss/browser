@@ -46,7 +46,8 @@ import Testing
     #expect(tree.templateContents(of: div) == nil)
     #expect(tree.templateContents(of: svgTemplate) == nil)
     #expect(tree.templateContents(of: document) == nil)
-    #expect(tree.host(of: tree.createDocumentFragment(in: document)) == nil)
+    let fragment = tree.createDocumentFragment(in: document)
+    #expect(tree.host(of: fragment) == nil)
   }
 
   // definitions/template-contents-owner-test-002.html, "The template contents

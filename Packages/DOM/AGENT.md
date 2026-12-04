@@ -24,7 +24,7 @@ What each consumer is expected to use:
 - Selector matching and style: `following(_:within:)`, `parent(of:)`, the sibling reads, `kind(of:)`, `localName(of:)`, `namespaceURI(of:)`, `id(of:)`, `hasClass(_:of:ignoringASCIICase:)`, `attribute(localName:namespace:of:)`. These allocate nothing.
 - Layout: `firstChild(of:)`, `nextSibling(of:)`, `parent(of:)`, `kind(of:)`, `data(of:)`.
 - Whoever owns the tree and must react to its changes (style and layout invalidation, a document layer running `<script>` and `<style>`): `startRecordingChanges()`, then `takeChanges()` whenever it wants the `DOMChange`s since the last call. There is one log per tree, so one owner drains it and hands the records to the others.
-- Bindings: everything; each method names the member of the standard it implements.
+- Bindings: everything; each method names the member of the standard it implements. Freeing nodes goes through `reclaim(keeping:)` and `isValid(_:)`, under the protocol in "How the JavaScript engine holds nodes".
 
 How the API is shaped, so additions stay consistent:
 
@@ -61,7 +61,6 @@ Its last row is not a candidate but `DOMTree` itself, driven through its public 
 
 In rough order of who is waiting for it:
 
-- Reclaiming removed nodes: the sweep and the generation count described under "How the JavaScript engine is expected to hold nodes".
 - The standard's mutation records, built on the change log (see "A change log the owner drains").
 - Attributes in one array owned by the tree (see "The reads that traversal is made of are inlinable").
 - `Attr` nodes, `isEqualNode`, `CharacterData` offsets (`substringData`, `insertData`, `splitText`), shadow trees, events, ranges, `NodeIterator` and `TreeWalker`.
@@ -149,9 +148,9 @@ The standard's insert, remove, and adopt algorithms also update live ranges and 
 
 When the Document package needs to react to tree changes (a `<script>` being connected, a `<style>` changing), it reads the change log (see "A change log the owner drains"); `DOMTree` does not call back into other packages.
 
-### Removed nodes are not freed
+### Removing a node does not free it
 
-`removeChild` and `remove` unlink a node and leave it, with its subtree, in storage, where it can be inserted again. Nothing reclaims a node that is never inserted again until the whole `DOMTree` is dropped. See "How the JavaScript engine is expected to hold nodes" for the sweep that will.
+`removeChild` and `remove` unlink a node and leave it, with its subtree, in storage, where it can be inserted again. Only `reclaim(keeping:)` frees nodes, when whoever knows which nodes are still referenced asks it to (see "How the JavaScript engine holds nodes"). Without scripts nobody needs to: a removed node stays allocated until its `DOMTree` is dropped.
 
 ### Processing instructions have no attribute map yet
 
@@ -191,15 +190,45 @@ Chosen: a `DOMTree` holds every document that can exchange nodes with the others
 
 Rejected: one arena per document. Adoption would have to copy the subtree into the other document's arena, which changes every handle and breaks the identity scripts rely on (`adoptNode` returns the same object).
 
-### How the JavaScript engine is expected to hold nodes
+### How the JavaScript engine holds nodes
 
-Not built yet; this is the plan the storage was chosen against.
+The mechanism is built (`reclaim(keeping:)`, `isValid(_:)`, the generation in `NodeID`); the bindings that use it are not. The protocol they must follow:
 
 - Reference: a wrapper object on the JavaScript heap holds a `NodeID` and reaches the `DOMTree` through its realm. The tree never holds a reference to a JavaScript object, so there is no cycle between ARC and the garbage collector.
-- Identity: the Bindings package keeps one table per tree from `NodeID` to wrapper, weak in the collector's sense, so the same node always yields the same object. `NodeID` is `Hashable` for this.
-- Lifetime: a node's row is never moved, and never reused while anything can name it. A node is alive while its tree's root is a document the embedder keeps, or while any node in its tree has a live wrapper (every node in a tree can reach every other through `parentNode` and `childNodes`). While marking, the collector asks for the root of each marked wrapper's node and treats all wrappers in that tree as reachable. After marking, it hands `DOMTree` the set of live roots, and `DOMTree` sweeps the rest onto a free list. When that sweep is added, `NodeID` gains a generation count so a stale handle is caught instead of naming a recycled row; `NodeID` is opaque so this is not a contract change.
-- Until that sweep exists, a removed node stays allocated until its `DOMTree` is dropped. That is correct, and enough for parsing and rendering pages without scripts.
-- Mutation during traversal: handles are row numbers, not pointers, and rows do not move, so a handle held across a mutation stays valid and simply reports the node's new position. Live collections (`NodeList`, `HTMLCollection`) are the Bindings package's to compute; if they need caching, `DOMTree` can expose a mutation counter to invalidate against.
+- Identity: the bindings keep one table per tree from `NodeID` to wrapper, weak in the collector's sense, so the same node always yields the same object. `NodeID` is `Hashable` for this, and a reclaimed node's `NodeID` never equals a later node's, so a stale table entry cannot answer for a new node.
+- What is reachable: from a node, script can reach every node of its tree (through `parentNode` and `childNodes`), its node document (`ownerDocument`), a `template`'s contents (`content`), and through those, their trees in turn. `reclaim(keeping:)` keeps exactly that closure, plus each kept document's inert template document and each kept template contents' host (which scripts cannot reach, but which the hierarchy checks follow).
+- Marking: when the collector marks a wrapper, it must treat every wrapper whose node is in that closure as reachable too, because script can navigate to it and may have put properties on it. `root(of:)`, `nodeDocument(of:)`, `templateContents(of:)`, and `host(of:)` give the edges.
+- Sweeping: after marking, the bindings call `tree.reclaim(keeping:)` with the `NodeID` of every marked wrapper and every document the embedder keeps (each document shown in a browsing context, and any it holds for other reasons). Documents are not kept for being documents. The call frees everything else and returns how many nodes it freed. Then the bindings drop the table entries of wrappers the collector finalized; every remaining entry's `NodeID` is still valid.
+- Everyone else who holds `NodeID`s across a reclaim (style and layout caches, change records not yet taken) must drop them or check `isValid(_:)` before reading. Reading through a reclaimed `NodeID` stops the program. The simplest order for the owner is: take the change log, reclaim, then let the other holders drop what `isValid` rejects.
+- Mutation during traversal: handles are row numbers, not pointers, and rows do not move, so a handle held across a mutation stays valid and simply reports the node's new position. Live collections (`NodeList`, `HTMLCollection`) are the bindings' to compute; they can invalidate from the change log.
+
+### Reclaimed rows are reused, and stale `NodeID`s are caught
+
+Chosen:
+
+- `reclaim(keeping:)` marks the closure described above with one flag per row, then frees every unmarked row that is not already free. Freeing empties the node's side data (so strings and attribute lists are released), takes it out of the ID index and the template, host, and processing instruction tables, and puts the row on a free list. There is one free list per side array (character data, documents, fragments, doctypes, elements), so a reused row reuses its slot in that array too and nothing grows while a page churns nodes. A freed row is marked by having no node document.
+- `NodeID` carries a 16-bit generation, and each row stores its current one in what was padding: the row is still 32 bytes. Freeing a row increments its generation, so every old `NodeID` of it is stale at once, not only after reuse. A row whose generation would reach 65,535 is retired instead of reused, so no generation repeats; that leaks one row per 65,535 reuses of it.
+- Every read of a node a caller names checks the generation and stops the program on a mismatch, as passing a `NodeID` from another tree already did. It goes through two accessors (`row(of:)` and `checkedRow(of:)`); walks that follow stored links read rows directly, because a stored link always names a live node.
+- Reuse is tested first by one counter, so building a tree that never had nodes reclaimed does not look at the free lists.
+
+Cost, interleaved runs of `script/benchmark 1000000 public` on a loaded machine, nanoseconds per node:
+
+| `DOMTree` through its public API | Build | Match name | Match class | Walk to root | Rotate | Teardown |
+|----------------------------------|------:|-----------:|------------:|-------------:|-------:|---------:|
+| before                           |  75.2 |       12.8 |        29.5 |         15.4 |   14.9 |     21.6 |
+| generation checked on reads      |  78.7 |       14.2 |        31.9 |         15.5 |   16.5 |     21.9 |
+| and free lists                   |  81.7 |       14.3 |        31.9 |         14.7 |   16.4 |     21.9 |
+
+Element creation builds its record in place: routing it through a helper that takes the record as an argument, as the other kinds do, measured about 13 nanoseconds more per node built.
+
+Rejected:
+
+- 32-bit generations: `NodeID` takes 8 bytes in an array either way, but the row would grow from 32 to 36 bytes.
+- Checking generations only in debug builds: a stale `NodeID` in a release build would silently read whatever node took its row, which is the bug this exists to catch. The measured cost is a few percent.
+- Returning nil or doing nothing for a stale `NodeID` instead of stopping: most reads are not optional, and a stale handle means the holder broke the protocol above, unlike asking an element question of a text node, which is an ordinary confusion.
+- Keeping every document implicitly: a document a script made and dropped (`createHTMLDocument()`) would never be freed.
+- A reclaim that takes the dead nodes instead of the live ones: only the collector knows which wrappers died, but nodes without any wrapper (most of a parsed page) would need listing too.
+- Reusing any free row for any kind: the side array slot of the old kind would leak, so a page that churns text and elements would grow without bound.
 
 ### Storage: an arena of rows with 32-bit links
 

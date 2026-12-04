@@ -15,8 +15,10 @@ extension DOMTree {
     systemID: String = "",
     in document: NodeID
   ) -> NodeID {
-    documentTypes.append(DocumentTypeRecord(name: name, publicID: publicID, systemID: systemID))
-    return addNode(kind: .documentType, document: document, payload: documentTypes.count - 1)
+    addDocumentType(
+      DocumentTypeRecord(name: name, publicID: publicID, systemID: systemID),
+      document: document
+    )
   }
 
   /// Creates a doctype, as `DOMImplementation.createDocumentType()` does.
@@ -51,7 +53,7 @@ extension DOMTree {
   }
 
   func documentTypeRecord(of node: NodeID) -> DocumentTypeRecord? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .documentType else { return nil }
     return documentTypes[Int(row.payload)]
   }

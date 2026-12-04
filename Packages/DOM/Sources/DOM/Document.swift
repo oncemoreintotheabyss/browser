@@ -52,10 +52,9 @@ extension DOMTree {
     contentType: String? = nil
   ) -> NodeID {
     let defaultContentType = language == .html ? "text/html" : "application/xml"
-    documents.append(
+    return addDocument(
       DocumentRecord(language: language, contentType: contentType ?? defaultContentType)
     )
-    return addNode(kind: .document, document: nil, payload: documents.count - 1)
   }
 
   /// Whether `document` is an HTML document, as opposed to an XML document.
@@ -83,13 +82,13 @@ extension DOMTree {
 
   /// Sets the mode of `document`. Does nothing when it is not a document.
   public mutating func setMode(_ mode: DocumentMode, of document: NodeID) {
-    let row = rows[Int(document.row)]
+    let row = self.row(of: document)
     guard row.kind == .document else { return }
     documents[Int(row.payload)].mode = mode
   }
 
   func documentRecord(of node: NodeID) -> DocumentRecord? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .document else { return nil }
     return documents[Int(row.payload)]
   }

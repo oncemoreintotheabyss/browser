@@ -1,0 +1,12 @@
+returns-async-arrow-returns-arguments-from-parent-function.js sloppy
+returns-async-arrow-returns-arguments-from-parent-function.js strict
+returns-async-arrow-returns-newtarget.js sloppy
+returns-async-arrow-returns-newtarget.js strict
+returns-async-arrow.js sloppy
+returns-async-arrow.js strict
+returns-async-function-returns-arguments-from-own-function.js sloppy
+returns-async-function-returns-arguments-from-own-function.js strict
+returns-async-function-returns-newtarget.js sloppy
+returns-async-function-returns-newtarget.js strict
+returns-async-function.js sloppy
+returns-async-function.js strict

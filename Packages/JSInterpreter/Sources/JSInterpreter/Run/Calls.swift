@@ -1,0 +1,158 @@
+import JSBytecode
+import JSHeap
+
+/// Calls between frames of the run loop. An ECMAScript function called from
+/// the run loop gets a frame in the same loop, with no native recursion; a
+/// host function is called directly; a bound function goes through
+/// `callFunction`.
+extension JSRuntime {
+  /// `call`: the callee, `this`, and the arguments are in registers from
+  /// `first`.
+  mutating func call(
+    _ destination: Register,
+    _ first: Register,
+    _ count: Int,
+    _ state: inout ExecutionState
+  ) throws(JSThrow) {
+    let base = state.base + Int(first.index)
+    let callee = heap[register: base]
+    guard let slots = heap.callableSlots(of: callee) else {
+      throw makeError(.typeError, "\(describeForError(callee)) is not a function")
+    }
+    let returnRegister = state.base + Int(destination.index)
+    switch slots {
+    case .function(let function):
+      if function.flags.contains(.classConstructor) {
+        throw makeError(.typeError, "A class constructor cannot be called without new")
+      }
+      try safepoint()
+      frames[frames.count - 1].next = state.next
+      try pushFrame(
+        function, base: base, argumentCount: count, returnRegister: returnRegister,
+        newTarget: .undefined)
+      state = loadState()
+    case .host(let host):
+      let call = HostCall(
+        callee: callee, this: heap[register: base + 1], argumentsBase: base + 2,
+        argumentCount: count, newTarget: .undefined, data: host.data)
+      heap[register: returnRegister] = try callHost(host, call)
+    case .bound:
+      let arguments = (0..<count).map { heap[register: base + 2 + $0] }
+      heap[register: returnRegister] = try callFunction(
+        callee, this: heap[register: base + 1], arguments: arguments)
+    }
+  }
+
+  /// Starts a frame for an ECMAScript function whose callee, `this`, and
+  /// arguments are already in registers from `base`: PrepareForOrdinaryCall,
+  /// OrdinaryCallBindThis, and the parts of FunctionDeclarationInstantiation
+  /// the compiler leaves to the interpreter (the arguments object and the
+  /// rest parameter). A frame with a `new.target` is a [[Construct]].
+  ///
+  /// ECMA-262 section 10.2.1:
+  /// <https://tc39.es/ecma262/#sec-ecmascript-function-objects-call-thisargument-argumentslist>
+  mutating func pushFrame(
+    _ function: FunctionSlots,
+    base: Int,
+    argumentCount: Int,
+    returnRegister: Int?,
+    newTarget: JSValue
+  ) throws(JSThrow) {
+    let isConstruct = !newTarget.isUndefined
+    if frames.count >= maximumCallDepth {
+      throw makeError(.rangeError, "Maximum call stack size exceeded")
+    }
+    let code = codes[Int(function.code)]
+    let restoreHeight = heap.registerCount
+    let needed = base + max(code.registerCount, 2 + argumentCount)
+    if heap.registerCount < needed { heap.pushRegisters(needed - heap.registerCount) }
+    let hasExtras = code.block.restRegister != nil || code.block.argumentsRegister != nil
+    let extras =
+      hasExtras
+      ? try extraArguments(code, base: base, argumentCount: argumentCount)
+      : (rest: JSValue.undefined, arguments: JSValue.undefined)
+    let firstCleared = base + 2 + min(argumentCount, code.parameterCount)
+    for position in firstCleared..<(base + code.registerCount) {
+      heap[register: position] = .undefined
+    }
+    if let rest = code.block.restRegister { heap[register: base + Int(rest.index)] = extras.rest }
+    if let arguments = code.block.argumentsRegister {
+      heap[register: base + Int(arguments.index)] = extras.arguments
+    }
+    var frameNewTarget = newTarget
+    if function.flags.contains(.lexicalThis) {
+      heap[register: base + 1] = function.lexicalThis
+      frameNewTarget = function.lexicalNewTarget
+    } else if !function.flags.contains(.strict), code.usesThis {
+      heap[register: base + 1] = try sloppyThis(heap[register: base + 1], realm: code.realm)
+    }
+    frames.append(
+      Frame(
+        codeID: Int(function.code), next: 0, base: base, returnRegister: returnRegister,
+        restoreHeight: restoreHeight, argumentCount: argumentCount, newTarget: frameNewTarget,
+        isConstruct: isConstruct))
+  }
+
+  /// The rest array and the arguments object, made before the registers
+  /// they read are cleared.
+  private mutating func extraArguments(_ code: LoadedCode, base: Int, argumentCount: Int)
+    throws(JSThrow) -> (rest: JSValue, arguments: JSValue)
+  {
+    var rest = JSValue.undefined
+    var arguments = JSValue.undefined
+    let realm = realms[Int(code.realm)]
+    if code.block.restRegister != nil {
+      let values = (code.parameterCount..<max(argumentCount, code.parameterCount)).map {
+        heap[register: base + 2 + $0]
+      }
+      rest = .object(try makeArray(values, prototype: realm.arrayPrototype))
+    }
+    if code.block.argumentsRegister != nil {
+      let values = (0..<argumentCount).map { heap[register: base + 2 + $0] }
+      arguments = .object(
+        try makeArgumentsObject(
+          values, callee: heap[register: base], isStrict: code.isStrict, realm: realm))
+    }
+    return (rest, arguments)
+  }
+
+  /// OrdinaryCallBindThis for sloppy mode code: undefined and null become
+  /// the global object, primitives their wrapper objects.
+  private mutating func sloppyThis(_ thisArgument: JSValue, realm: UInt32) throws(JSThrow)
+    -> JSValue
+  {
+    if thisArgument.isNullish { return .object(realms[Int(realm)].globalObject) }
+    if thisArgument.isObject { return thisArgument }
+    return .object(try toObject(thisArgument))
+  }
+
+  /// `return`: ends the frame. Returns the result if the frame was the one
+  /// its run loop started with; otherwise resumes the caller.
+  mutating func returnFromFrame(_ result: JSValue, _ state: inout ExecutionState) throws(JSThrow)
+    -> JSValue?
+  {
+    let frame = frames.removeLast()
+    var value = result
+    if frame.isConstruct, !value.isObject { value = heap[register: frame.base + 1] }
+    heap.truncateRegisters(to: frame.restoreHeight)
+    guard let returnRegister = frame.returnRegister else { return value }
+    heap[register: returnRegister] = value
+    state = loadState()
+    try safepoint()
+    return nil
+  }
+
+  mutating func callHost(_ host: HostFunctionSlots, _ call: HostCall) throws(JSThrow) -> JSValue {
+    if frames.count >= maximumCallDepth {
+      throw makeError(.rangeError, "Maximum call stack size exceeded")
+    }
+    let function = hostFunctions[Int(host.function)]
+    return try function(&self, call)
+  }
+
+  /// The [[Environment]] of a function, or undefined.
+  func closureEnvironment(of callee: JSValue) -> JSValue {
+    guard case .function(let slots) = heap.callableSlots(of: callee) else { return .undefined }
+    return slots.environment
+  }
+}

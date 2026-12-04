@@ -1,0 +1,4 @@
+import-source.js sloppy
+import-source.js strict
+reexport-source-binding-named-import.js module
+reexport-source-binding-namespace-get.js module

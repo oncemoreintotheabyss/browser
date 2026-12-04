@@ -1,0 +1,3 @@
+import-attributes.js module
+valid-default-binding-named-defer.js module
+valid-defer-namespace.js module

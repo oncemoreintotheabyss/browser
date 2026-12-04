@@ -1,0 +1,6 @@
+direct-importcall-defer.js module
+direct-importcall-source.js module
+direct-importcall.js module
+parenthesized-importcall-defer.js module
+parenthesized-importcall-source.js module
+parenthesized-importcall.js module

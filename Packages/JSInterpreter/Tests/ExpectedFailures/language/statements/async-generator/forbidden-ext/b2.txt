@@ -1,0 +1,3 @@
+async-gen-func-decl-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
+async-gen-func-decl-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
+async-gen-func-decl-forbidden-ext-indirect-access-prop-caller.js sloppy

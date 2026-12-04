@@ -1,0 +1,3 @@
+S12.9_A4.js sloppy
+S12.9_A4.js strict
+tco.js strict

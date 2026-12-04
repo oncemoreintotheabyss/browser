@@ -1,0 +1,6 @@
+generator.js sloppy
+generator.js strict
+super.js sloppy
+super.js strict
+symbol.js sloppy
+symbol.js strict

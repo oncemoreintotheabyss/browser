@@ -1,0 +1,6 @@
+S11.4.8_A1.js sloppy
+S11.4.8_A1.js strict
+bigint-non-primitive.js sloppy
+bigint-non-primitive.js strict
+bigint.js sloppy
+bigint.js strict

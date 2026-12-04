@@ -1,0 +1,2 @@
+tco-pos-null.js strict
+tco-pos-undefined.js strict

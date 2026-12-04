@@ -1,0 +1,2 @@
+S12.7_A7.js sloppy
+S12.7_A7.js strict

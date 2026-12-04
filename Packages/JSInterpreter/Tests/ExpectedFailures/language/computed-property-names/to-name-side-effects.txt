@@ -1,0 +1,4 @@
+class.js sloppy
+class.js strict
+numbers-class.js sloppy
+numbers-class.js strict

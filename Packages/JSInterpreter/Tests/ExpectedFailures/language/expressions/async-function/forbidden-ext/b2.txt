@@ -1,0 +1,6 @@
+async-func-expr-named-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
+async-func-expr-named-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
+async-func-expr-named-forbidden-ext-indirect-access-prop-caller.js sloppy
+async-func-expr-nameless-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
+async-func-expr-nameless-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
+async-func-expr-nameless-forbidden-ext-indirect-access-prop-caller.js sloppy

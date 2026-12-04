@@ -1,0 +1,12 @@
+unary-expr.js sloppy
+unary-expr.js strict
+value-via-reflect-apply.js sloppy
+value-via-reflect-apply.js strict
+value-via-reflect-construct.js sloppy
+value-via-reflect-construct.js strict
+value-via-super-call.js sloppy
+value-via-super-call.js strict
+value-via-super-property.js sloppy
+value-via-super-property.js strict
+value-via-tagged-template.js sloppy
+value-via-tagged-template.js strict

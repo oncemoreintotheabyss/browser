@@ -1,0 +1,6 @@
+binding-tests-1.js sloppy
+binding-tests-2.js sloppy
+binding-tests-3.js sloppy
+capturing-closure-variables-1.js sloppy
+capturing-closure-variables-1.js strict
+capturing-closure-variables-2.js sloppy

@@ -1,0 +1,7 @@
+S11.1.1_A3.1.js sloppy
+S11.1.1_A3.2.js sloppy
+S11.1.1_A3.2.js strict
+S11.1.1_A4.1.js sloppy
+S11.1.1_A4.1.js strict
+S11.1.1_A4.2.js sloppy
+S11.1.1_A4.2.js strict

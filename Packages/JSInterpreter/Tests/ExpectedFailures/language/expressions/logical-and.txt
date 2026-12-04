@@ -1,0 +1,9 @@
+S11.11.1_A1.js sloppy
+S11.11.1_A1.js strict
+S11.11.1_A3_T2.js sloppy
+S11.11.1_A3_T2.js strict
+S11.11.1_A4_T1.js sloppy
+S11.11.1_A4_T1.js strict
+S11.11.1_A4_T2.js sloppy
+S11.11.1_A4_T2.js strict
+tco-right.js strict

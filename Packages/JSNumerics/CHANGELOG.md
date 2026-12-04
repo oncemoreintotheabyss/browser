@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `canonicalNumericIndexString`, `toAbsoluteIndex` and `toClampedIndex`.
+
 - `numberToString` writes integers below 2^53 directly in radixes other than 10, without big-number arithmetic.
 
 - Added `snapToInteger`, which Number.prototype.toString uses to read its radix.

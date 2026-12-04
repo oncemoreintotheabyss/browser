@@ -1,6 +1,6 @@
 import DOM
 
-/// The attribute mappings of the HTML Standard, section 15.3.8 ("Lists"),
+/// The attribute mappings of the HTML Standard, section 15.3.7 ("Lists"),
 /// that need parsing and so cannot be user-agent rules: `li value` as
 /// `counter-set: list-item value`, and `ol start` and `reversed` as a
 /// `counter-reset` of `list-item`.
@@ -47,7 +47,8 @@ enum PresentationalHints {
   }
 
   /// The `li` elements a list owns: its descendants that are `li`, not
-  /// inside a nested list (HTML Standard, section 4.4.8, "list owner").
+  /// inside a nested list (the HTML Standard's "list owner", under "The li
+  /// element").
   static func listItems(of list: NodeID, in dom: DOMTree) -> [NodeID] {
     var items: [NodeID] = []
     var pending = Array(dom.children(of: list).reversed())

@@ -1,0 +1,92 @@
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media true
+  color: rgba(255, 0, 0, 1)
+rule a media false
+  color: rgba(255, 0, 0, 1)
+rule b
+  color: rgba(255, 0, 0, 1)
+rule b
+  color: rgba(0, 128, 0, 1)
+rule b
+  color: rgba(0, 255, 0, 1)
+rule b
+  color: rgba(128, 128, 0, 1)
+rule b
+  color: rgba(0, 128, 128, 1)
+rule b
+  color: rgba(128, 128, 128, 1)

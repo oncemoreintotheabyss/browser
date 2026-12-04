@@ -1,0 +1,26 @@
+@layer reset
+@layer framework
+rule h1
+  color: rgba(72, 61, 139, 1)
+@layer reset.type
+rule strong layer(reset.type)
+  font-weight: 700
+@layer framework
+rule .title layer(framework)
+  font-weight: 100
+@layer framework.theme
+rule h1, h2 layer(framework.theme)
+  color: rgba(128, 0, 0, 1)
+@layer reset
+rule [hidden] layer(reset)
+  display: none
+@layer <anonymous 1>
+rule p layer(<anonymous 1>)
+  color: rgba(255, 0, 0, 1)
+@layer <anonymous 2>
+@layer <anonymous 2>.foo
+rule p layer(<anonymous 2>.foo)
+  color: rgba(0, 0, 255, 1)
+@layer layout media true
+rule .title layer(layout) media true
+  font-size: x-large

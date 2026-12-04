@@ -1,0 +1,51 @@
+/* Each rule's media conditions are evaluated at 800 by 600. */
+@media all { a { color: red; } }
+@media screen { a { color: red; } }
+@media print { a { color: red; } }
+@media not print { a { color: red; } }
+@media only screen and (min-width: 600px) { a { color: red; } }
+@media screen and (max-width: 600px) { a { color: red; } }
+@media (width >= 800px) { a { color: red; } }
+@media (width > 800px) { a { color: red; } }
+@media (400px < width < 1000px) { a { color: red; } }
+@media (1000px > width >= 800px) { a { color: red; } }
+@media (600px <= height) { a { color: red; } }
+@media (min-width: 50em) { a { color: red; } }
+@media (max-width: 49em) { a { color: red; } }
+@media (orientation: landscape) { a { color: red; } }
+@media (orientation: portrait) { a { color: red; } }
+@media (aspect-ratio: 4/3) { a { color: red; } }
+@media (min-aspect-ratio: 16/9) { a { color: red; } }
+@media (color) { a { color: red; } }
+@media (monochrome) { a { color: red; } }
+@media (hover: hover) and (pointer: fine) { a { color: red; } }
+@media (prefers-color-scheme: dark) { a { color: red; } }
+@media (prefers-reduced-motion) { a { color: red; } }
+@media (scripting) { a { color: red; } }
+@media (min-resolution: 2dppx) { a { color: red; } }
+@media (resolution: 96dpi) { a { color: red; } }
+@media (unknown-feature) { a { color: red; } }
+@media not (unknown-feature) { a { color: red; } }
+@media (unknown-feature) or (color) { a { color: red; } }
+@media (min-orientation: portrait) { a { color: red; } }
+@media (width: 800px) and (height: 600px) { a { color: red; } }
+@media (width: 800px) and (height: 600px) or (color) { a { color: red; } }
+@media speech, (min-width: 100px) { a { color: red; } }
+@media tv { a { color: red; } }
+@media not tv { a { color: red; } }
+@media unknown-type { a { color: red; } }
+@media or { a { color: red; } }
+@media (example, all,), speech { a { color: red; } }
+@media &test, screen { a { color: red; } }
+@media { a { color: red; } }
+@media screen { @media (max-width: 100px) { a { color: red; } } }
+@supports (display: flex) { b { color: red; } }
+@supports (display: wobbly) { b { color: blue; } }
+@supports not (display: wobbly) { b { color: green; } }
+@supports (color: red) and (float: left) { b { color: lime; } }
+@supports (color: nope) or (float: left) { b { color: olive; } }
+@supports selector(a > b) { b { color: teal; } }
+@supports selector(a:nope) { b { color: navy; } }
+@supports (--custom: anything) { b { color: gray; } }
+@supports unknown(x) { b { color: silver; } }
+@supports (color: red) and (float: left) or (x: y) { b { color: purple; } }

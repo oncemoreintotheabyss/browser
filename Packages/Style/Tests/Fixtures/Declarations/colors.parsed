@@ -1,0 +1,86 @@
+color: red
+  color: rgba(255, 0, 0, 1)
+color: RebeccaPurple
+  color: rgba(102, 51, 153, 1)
+color: transparent
+  color: rgba(0, 0, 0, 0)
+color: currentcolor
+  color: currentcolor
+color: CurrentColor
+  color: currentcolor
+color: #f00
+  color: rgba(255, 0, 0, 1)
+color: #F008
+  color: rgba(255, 0, 0, 0.5333)
+color: #00ff00
+  color: rgba(0, 255, 0, 1)
+color: #0000ff80
+  color: rgba(0, 0, 255, 0.502)
+color: #ff
+  invalid
+color: #gg0000
+  invalid
+color: rgb(255, 0, 0)
+  color: rgba(255, 0, 0, 1)
+color: rgb(100%, 50%, 0%)
+  color: rgba(255, 127.5, 0, 1)
+color: rgb(255, 50%, 0)
+  invalid
+color: rgba(255, 0, 0, 0.5)
+  color: rgba(255, 0, 0, 0.5)
+color: rgba(255, 0, 0, 50%)
+  color: rgba(255, 0, 0, 0.5)
+color: rgb(300, -20, 128)
+  color: rgba(255, 0, 128, 1)
+color: rgb(255 0 0)
+  color: rgba(255, 0, 0, 1)
+color: rgb(255 0 0 / 0.25)
+  color: rgba(255, 0, 0, 0.25)
+color: rgb(100% 0 50% / 10%)
+  color: rgba(255, 0, 127.5, 0.1)
+color: rgb(none 255 none)
+  color: rgba(0, 255, 0, 1)
+color: rgb(255, none, 0)
+  invalid
+color: rgb(255 0)
+  invalid
+color: rgb(255 0 0 0)
+  invalid
+color: rgba(1 2 3 / 2)
+  color: rgba(1, 2, 3, 1)
+color: rgb(calc(255 / 2) 0 0)
+  color: rgba(127.5, 0, 0, 1)
+color: hsl(120, 100%, 50%)
+  color: rgba(0, 255, 0, 1)
+color: hsl(120deg 100% 25%)
+  color: rgba(0, 127.5, 0, 1)
+color: hsla(240, 100%, 50%, 0.5)
+  color: rgba(0, 0, 255, 0.5)
+color: hsl(0.5turn 100 50)
+  color: rgba(0, 255, 255, 1)
+color: hsl(120, 100, 50)
+  invalid
+color: hsl(30 -10% 50%)
+  color: rgba(127.5, 127.5, 127.5, 1)
+color: hwb(150 20% 10%)
+  color: rgba(51, 229.5, 140.25, 1)
+color: hwb(45 40% 80%)
+  color: rgba(85, 85, 85, 1)
+color: hwb(150, 20%, 10%)
+  invalid
+color: lab(50% 40 59.5)
+  invalid
+color: oklch(60% 0.15 50)
+  invalid
+color: color(srgb 1 0 0)
+  invalid
+color: Canvas
+  color: rgba(255, 255, 255, 1)
+color: LinkText
+  color: rgba(0, 0, 238, 1)
+color: ThreeDFace
+  color: rgba(239, 239, 239, 1)
+color: notacolor
+  invalid
+background-color: lime
+  background-color: rgba(0, 255, 0, 1)

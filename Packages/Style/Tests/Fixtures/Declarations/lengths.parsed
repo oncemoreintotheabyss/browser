@@ -1,0 +1,112 @@
+width: 10px
+  width: 10px
+width: 1in
+  width: 1in
+width: 2.54cm
+  width: 2.54cm
+width: 10mm
+  width: 10mm
+width: 40Q
+  width: 40q
+width: 12pt
+  width: 12pt
+width: 1pc
+  width: 1pc
+width: 2em
+  width: 2em
+width: 2rem
+  width: 2rem
+width: 3ex
+  width: 3ex
+width: 3rex
+  width: 3rex
+width: 4ch
+  width: 4ch
+width: 4rch
+  width: 4rch
+width: 1cap
+  width: 1cap
+width: 1rcap
+  width: 1rcap
+width: 2ic
+  width: 2ic
+width: 2ric
+  width: 2ric
+width: 1.5lh
+  width: 1.5lh
+width: 1.5rlh
+  width: 1.5rlh
+width: 50vw
+  width: 50vw
+width: 50vh
+  width: 50vh
+width: 10vmin
+  width: 10vmin
+width: 10vmax
+  width: 10vmax
+width: 10vi
+  width: 10vi
+width: 10vb
+  width: 10vb
+width: 10svw
+  width: 10svw
+width: 10lvh
+  width: 10lvh
+width: 10dvmax
+  width: 10dvmax
+width: 50%
+  width: 50%
+width: 0
+  width: 0px
+width: 1
+  invalid
+width: -10px
+  invalid
+width: 10furlongs
+  invalid
+width: auto
+  width: auto
+width: fit-content
+  width: fit-content
+width: calc(100% - 20px)
+  width: calc(-20px + 100%)
+width: calc(2em + 3em - 1px)
+  width: calc(5em + -1px)
+width: calc(10px * 3)
+  width: 30px
+width: calc(3 * (10px + 5%))
+  width: calc(30px + 15%)
+width: calc(100px / 4)
+  width: 25px
+width: calc(100px/4)
+  width: 25px
+width: calc(10px -5px)
+  invalid
+width: calc(10px - 5px)
+  width: 5px
+width: calc(10px * 2px)
+  invalid
+width: calc(4 / 10px)
+  invalid
+width: CALC(1PX + 2Em)
+  width: calc(1px + 2em)
+max-width: none
+  max-width: none
+max-width: auto
+  invalid
+min-width: auto
+  min-width: auto
+min-height: 10%
+  min-height: 10%
+margin-top: -10px
+  margin-top: -10px
+margin-top: auto
+  margin-top: auto
+padding-top: -1px
+  invalid
+padding-top: calc(-1px)
+  padding-top: -1px
+top: auto
+  top: auto
+left: -5%
+  left: -5%

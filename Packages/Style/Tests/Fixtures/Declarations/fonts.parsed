@@ -1,0 +1,153 @@
+font-family: serif
+  font-family: serif
+font-family: Helvetica Neue, Arial, sans-serif
+  font-family: "Helvetica Neue", "Arial", sans-serif
+font-family: "Helvetica Neue", monospace
+  font-family: "Helvetica Neue", monospace
+font-family: ui-monospace, monospace
+  font-family: monospace
+font-family: system-ui
+  font-family: system-ui
+font-family: serif foo
+  invalid
+font-family: initial foo
+  invalid
+font-family: "initial"
+  font-family: "initial"
+font-family: default
+  invalid
+font-family: Red/Black, sans-serif
+  invalid
+font-family: 
+  invalid
+font-size: medium
+  font-size: medium
+font-size: xx-small
+  font-size: xx-small
+font-size: xxx-large
+  font-size: xxx-large
+font-size: larger
+  font-size: larger
+font-size: smaller
+  font-size: smaller
+font-size: 12pt
+  font-size: 12pt
+font-size: 150%
+  font-size: 150%
+font-size: 2em
+  font-size: 2em
+font-size: -1px
+  invalid
+font-size: math
+  invalid
+font-style: italic
+  font-style: italic
+font-style: oblique
+  font-style: oblique 14deg
+font-style: oblique 20deg
+  font-style: oblique 20deg
+font-style: oblique 100deg
+  invalid
+font-style: left
+  invalid
+font-weight: bold
+  font-weight: 700
+font-weight: normal
+  font-weight: 400
+font-weight: 350
+  font-weight: 350
+font-weight: 0
+  invalid
+font-weight: 1001
+  invalid
+font-weight: bolder
+  font-weight: bolder
+font-weight: lighter
+  font-weight: lighter
+font-stretch: condensed
+  font-stretch: number 75
+font-width: 80%
+  font-stretch: number 80
+font-stretch: -10%
+  invalid
+line-height: normal
+  line-height: normal
+line-height: 1.5
+  line-height: number 1.5
+line-height: 0
+  line-height: number 0
+line-height: 150%
+  line-height: 150%
+line-height: 24px
+  line-height: 24px
+line-height: -1
+  invalid
+font: 12pt/14pt sans-serif
+  font-style: initial
+  font-weight: initial
+  font-stretch: initial
+  font-size: 12pt
+  line-height: 14pt
+  font-family: sans-serif
+font: 80% sans-serif
+  font-style: initial
+  font-weight: initial
+  font-stretch: initial
+  font-size: 80%
+  line-height: initial
+  font-family: sans-serif
+font: x-large/110% "new century schoolbook", serif
+  font-style: initial
+  font-weight: initial
+  font-stretch: initial
+  font-size: x-large
+  line-height: 110%
+  font-family: "new century schoolbook", serif
+font: bold italic large Palatino, serif
+  font-style: italic
+  font-weight: 700
+  font-stretch: initial
+  font-size: large
+  line-height: initial
+  font-family: "Palatino", serif
+font: normal small-caps 120%/120% fantasy
+  font-style: initial
+  font-weight: initial
+  font-stretch: initial
+  font-size: 120%
+  line-height: 120%
+  font-family: fantasy
+font: condensed oblique 12pt "Helvetica Neue", serif
+  font-style: oblique 14deg
+  font-weight: initial
+  font-stretch: number 75
+  font-size: 12pt
+  line-height: initial
+  font-family: "Helvetica Neue", serif
+font: condensed oblique 25deg 753 12pt "Helvetica Neue", serif
+  font-style: oblique 25deg
+  font-weight: 753
+  font-stretch: number 75
+  font-size: 12pt
+  line-height: initial
+  font-family: "Helvetica Neue", serif
+font: menu
+  font-style: initial
+  font-weight: initial
+  font-stretch: initial
+  font-size: initial
+  line-height: initial
+  font-family: system-ui
+font: large menu
+  font-style: initial
+  font-weight: initial
+  font-stretch: initial
+  font-size: large
+  line-height: initial
+  font-family: "menu"
+font: 12px
+  invalid
+font: bold serif
+  invalid
+font: normal normal normal normal normal 12px serif
+  invalid

@@ -1,0 +1,14 @@
+@import url(base.css);
+@import "theme.css" layer(theme) screen;
+@import url("print.css") print;
+@import "anonymous.css" layer;
+@namespace svg url(http://www.w3.org/2000/svg);
+@namespace "http://www.w3.org/1999/xhtml";
+
+svg|circle { color: red; }
+p { color: blue; }
+
+/* Too late: after a style rule. */
+@import "late.css";
+@namespace late url(http://example.com/late);
+late|p { color: green; }

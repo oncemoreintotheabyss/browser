@@ -1,0 +1,38 @@
+/* Examples from CSS Cascading and Inheritance 5, sections 6.4.2 and 6.4.3. */
+@layer reset, framework;
+
+h1 { color: darkslateblue; }
+
+@layer reset.type {
+  strong { font-weight: bold; }
+}
+
+@layer framework {
+  .title { font-weight: 100; }
+
+  @layer theme {
+    h1, h2 { color: maroon; }
+  }
+}
+
+@layer reset {
+  [hidden] { display: none; }
+}
+
+@layer {
+  p { color: red; }
+}
+
+@layer {
+  @layer foo { p { color: blue; } }
+}
+
+@media (min-width: 30em) {
+  @layer layout {
+    .title { font-size: x-large; }
+  }
+}
+
+@layer initial { p { color: red; } }
+@layer a. b { p { color: red; } }
+@layer a, ;

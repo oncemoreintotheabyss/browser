@@ -1,0 +1,39 @@
+1:0 identifierName await keyword
+2:0 newline identifierName break keyword
+3:0 newline identifierName case keyword
+3:5 identifierName catch keyword
+3:11 identifierName class keyword
+3:17 identifierName const keyword
+3:23 identifierName continue keyword
+4:0 newline identifierName debugger keyword
+4:9 identifierName default keyword
+4:17 identifierName delete keyword
+4:24 identifierName do keyword
+5:0 newline identifierName else keyword
+5:5 identifierName enum keyword
+5:10 identifierName export keyword
+5:17 identifierName extends keyword
+6:0 newline identifierName false keyword
+6:6 identifierName finally keyword
+6:14 identifierName for keyword
+6:18 identifierName function keyword
+7:0 newline identifierName if keyword
+7:3 identifierName import keyword
+7:10 identifierName in keyword
+7:13 identifierName instanceof keyword
+8:0 newline identifierName new keyword
+8:4 identifierName null keyword
+9:0 newline identifierName return keyword
+10:0 newline identifierName super keyword
+10:6 identifierName switch keyword
+11:0 newline identifierName this keyword
+11:5 identifierName throw keyword
+11:11 identifierName true keyword
+11:16 identifierName try keyword
+11:20 identifierName typeof keyword
+12:0 newline identifierName var keyword
+12:4 identifierName void keyword
+13:0 newline identifierName while keyword
+13:6 identifierName with keyword
+14:0 newline identifierName yield keyword
+15:0 newline endOfFile

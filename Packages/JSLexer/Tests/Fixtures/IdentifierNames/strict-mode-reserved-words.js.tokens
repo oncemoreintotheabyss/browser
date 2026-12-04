@@ -1,0 +1,9 @@
+1:0 identifierName let keyword
+1:4 identifierName static keyword
+1:11 identifierName implements keyword
+1:22 identifierName interface keyword
+1:32 identifierName package keyword
+1:40 identifierName private keyword
+1:48 identifierName protected keyword
+1:58 identifierName public keyword
+2:0 newline endOfFile

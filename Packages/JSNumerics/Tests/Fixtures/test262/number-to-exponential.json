@@ -1,0 +1,469 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "Number.prototype.toExponential applied to a Number, with an argument that is a Number or absent.",
+  "cases": [
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/infinity.js",
+      "number": "Infinity",
+      "argument": "1000",
+      "expected": "Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/infinity.js",
+      "number": "-Infinity",
+      "argument": "1000",
+      "expected": "-Infinity"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/nan.js",
+      "number": "NaN",
+      "argument": "Infinity",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/range.js",
+      "number": "3",
+      "argument": "0",
+      "expected": "3e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/range.js",
+      "number": "3",
+      "argument": "100",
+      "expected": "3.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "0",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "1",
+      "expected": "1.2e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "2",
+      "expected": "1.23e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "3",
+      "expected": "1.235e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "4",
+      "expected": "1.2346e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "5",
+      "expected": "1.23456e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "6",
+      "expected": "1.234560e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "7",
+      "expected": "1.2345600e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "17",
+      "expected": "1.23456000000000003e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "123.456",
+      "argument": "20",
+      "expected": "1.23456000000000003070e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "0",
+      "expected": "-1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "1",
+      "expected": "-1.2e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "2",
+      "expected": "-1.23e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "3",
+      "expected": "-1.235e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "4",
+      "expected": "-1.2346e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "5",
+      "expected": "-1.23456e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "6",
+      "expected": "-1.234560e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "7",
+      "expected": "-1.2345600e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "17",
+      "expected": "-1.23456000000000003e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "-123.456",
+      "argument": "20",
+      "expected": "-1.23456000000000003070e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "0",
+      "expected": "1e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "1",
+      "expected": "1.0e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "2",
+      "expected": "1.00e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "3",
+      "expected": "1.000e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "4",
+      "expected": "1.0000e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "16",
+      "expected": "1.0000000000000000e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "17",
+      "expected": "1.00000000000000005e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "18",
+      "expected": "1.000000000000000048e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "19",
+      "expected": "1.0000000000000000479e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.0001",
+      "argument": "20",
+      "expected": "1.00000000000000004792e-4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "0",
+      "expected": "1e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "1",
+      "expected": "1.0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "2",
+      "expected": "1.00e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "3",
+      "expected": "9.999e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "4",
+      "expected": "9.9990e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "16",
+      "expected": "9.9990000000000001e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "17",
+      "expected": "9.99900000000000011e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "18",
+      "expected": "9.999000000000000110e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "19",
+      "expected": "9.9990000000000001101e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "0.9999",
+      "argument": "20",
+      "expected": "9.99900000000000011013e-1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "25",
+      "argument": "0",
+      "expected": "3e+1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/return-values.js",
+      "number": "12345",
+      "argument": "3",
+      "expected": "1.235e+4"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-0.js",
+      "number": "0",
+      "argument": "0",
+      "expected": "0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-0.js",
+      "number": "-0",
+      "argument": "0",
+      "expected": "0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-0.js",
+      "number": "0",
+      "argument": "-0",
+      "expected": "0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-0.js",
+      "number": "-0",
+      "argument": "-0",
+      "expected": "0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "0",
+      "argument": "1",
+      "expected": "0.0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "0",
+      "argument": "2",
+      "expected": "0.00e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "0",
+      "argument": "7",
+      "expected": "0.0000000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "0",
+      "argument": "20",
+      "expected": "0.00000000000000000000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "-0",
+      "argument": "1",
+      "expected": "0.0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "-0",
+      "argument": "2",
+      "expected": "0.00e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "-0",
+      "argument": "7",
+      "expected": "0.0000000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "-0",
+      "argument": "20",
+      "expected": "0.00000000000000000000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "0.0",
+      "argument": "4",
+      "expected": "0.0000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/this-is-0-fractiondigits-is-not-0.js",
+      "number": "-0.0",
+      "argument": "4",
+      "expected": "0.0000e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "123.456",
+      "argument": "0.1",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "123.456",
+      "argument": "-0.1",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "123.456",
+      "argument": "0.9",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "123.456",
+      "argument": "-0.9",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "123.456",
+      "argument": "NaN",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "0",
+      "argument": null,
+      "expected": "0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/tointeger-fractiondigits.js",
+      "number": "0",
+      "argument": null,
+      "expected": "0e+0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "123.456",
+      "argument": null,
+      "expected": "1.23456e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "123.456",
+      "argument": null,
+      "expected": "1.23456e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "123.456",
+      "argument": "0",
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "1.1e-32",
+      "argument": null,
+      "expected": "1.1e-32"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "1.1e-32",
+      "argument": null,
+      "expected": "1.1e-32"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "1.1e-32",
+      "argument": "0",
+      "expected": "1e-32"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "100",
+      "argument": null,
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "100",
+      "argument": null,
+      "expected": "1e+2"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toExponential/undefined-fractiondigits.js",
+      "number": "100",
+      "argument": "0",
+      "expected": "1e+2"
+    }
+  ]
+}

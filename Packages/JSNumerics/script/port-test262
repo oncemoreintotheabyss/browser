@@ -16,6 +16,7 @@
 
 require_relative 'port_test262/byte_conversion_values'
 require_relative 'port_test262/fixture'
+require_relative 'port_test262/number_method'
 require_relative 'port_test262/numeric_literals'
 require_relative 'port_test262/parse_float'
 require_relative 'port_test262/parse_int'
@@ -28,6 +29,9 @@ fixture_root = File.join(package_root, 'Tests', 'Fixtures', 'test262')
 
 sources = [
   ByteConversionValues.new(suite_root:),
+  NumberMethod.new(suite_root:, method: 'toExponential', fixture_name: 'number-to-exponential.json'),
+  NumberMethod.new(suite_root:, method: 'toFixed', fixture_name: 'number-to-fixed.json'),
+  NumberMethod.new(suite_root:, method: 'toPrecision', fixture_name: 'number-to-precision.json'),
   NumericLiterals.new(suite_root:),
   ParseFloat.new(suite_root:),
   ParseInt.new(suite_root:),

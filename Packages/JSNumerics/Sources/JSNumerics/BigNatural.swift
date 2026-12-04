@@ -36,6 +36,62 @@ struct BigNatural: Equatable, Sendable {
     removeLeadingZeroLimbs()
   }
 
+  /// Replaces the value with `self × base^exponent`.
+  mutating func multiply(by base: UInt32, toThePower exponent: Int) {
+    let chunk = Self.largestPower(of: base)
+    var remaining = exponent
+    while remaining >= chunk.exponent {
+      multiply(by: chunk.power)
+      remaining -= chunk.exponent
+    }
+    for _ in 0..<remaining {
+      multiply(by: base)
+    }
+  }
+
+  /// Replaces the value with the quotient of `self ÷ divisor` and returns the
+  /// remainder.
+  mutating func divide(by divisor: UInt32) -> UInt32 {
+    var remainder: UInt64 = 0
+    for index in limbs.indices.reversed() {
+      let dividend = remainder << 32 | UInt64(limbs[index])
+      limbs[index] = UInt32(dividend / UInt64(divisor))
+      remainder = dividend % UInt64(divisor)
+    }
+    removeLeadingZeroLimbs()
+    return UInt32(remainder)
+  }
+
+  /// The digits of the value in the given radix, most significant first, as
+  /// digit values. Zero has no digits.
+  func digits(radix: UInt32) -> [UInt8] {
+    let chunk = Self.largestPower(of: radix)
+    var quotient = self
+    var leastSignificantFirst: [UInt8] = []
+    while !quotient.isZero {
+      var remainder = quotient.divide(by: chunk.power)
+      // Every chunk but the most significant one stands for exactly
+      // `chunk.exponent` digits, leading zeros included.
+      for _ in 0..<chunk.exponent {
+        leastSignificantFirst.append(UInt8(remainder % radix))
+        remainder /= radix
+      }
+    }
+    while leastSignificantFirst.last == 0 { leastSignificantFirst.removeLast() }
+    return leastSignificantFirst.reversed()
+  }
+
+  /// The largest power of `base` that fits a limb, and its exponent.
+  private static func largestPower(of base: UInt32) -> (power: UInt32, exponent: Int) {
+    var power = base
+    var exponent = 1
+    while power <= UInt32.max / base {
+      power *= base
+      exponent += 1
+    }
+    return (power, exponent)
+  }
+
   /// The nearest Double, a tie going to the even significand, and infinity
   /// when the value is out of range.
   func roundedToDouble() -> Double {

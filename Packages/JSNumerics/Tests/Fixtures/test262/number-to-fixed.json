@@ -1,0 +1,103 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "Number.prototype.toFixed applied to a Number, with an argument that is a Number or absent.",
+  "cases": [
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": null,
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": "0",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": "1",
+      "expected": "1.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": "1.1",
+      "expected": "1.0"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": "0.9",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": "NaN",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.1_T02.js",
+      "number": "1",
+      "argument": "-0.1",
+      "expected": "1"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.3_T02.js",
+      "number": "NaN",
+      "argument": null,
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.3_T02.js",
+      "number": "NaN",
+      "argument": "0",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.3_T02.js",
+      "number": "NaN",
+      "argument": "1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.3_T02.js",
+      "number": "NaN",
+      "argument": "1.1",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.3_T02.js",
+      "number": "NaN",
+      "argument": "0.9",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/S15.7.4.5_A1.3_T02.js",
+      "number": "NaN",
+      "argument": "NaN",
+      "expected": "NaN"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/exactness.js",
+      "number": "1000000000000000128",
+      "argument": "0",
+      "expected": "1000000000000000128"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/range.js",
+      "number": "3",
+      "argument": "-0",
+      "expected": "3"
+    },
+    {
+      "file": "test/built-ins/Number/prototype/toFixed/range.js",
+      "number": "3",
+      "argument": "100",
+      "expected": "3.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

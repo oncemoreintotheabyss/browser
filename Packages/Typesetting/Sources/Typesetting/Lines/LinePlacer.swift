@@ -64,6 +64,12 @@ struct LinePlacer {
   private mutating func place(_ item: TextItem) {
     let text = session.text
     let spacing = text.spans[item.spanIndex].letterSpacing
+    if text.isTab(item.range.lowerBound) {
+      // A tab draws nothing, and what follows it starts at the stop.
+      position = session.tabStops(ofSpan: item.spanIndex).end(ofTabAt: position)
+      previousUnit = nil
+      return
+    }
     if let atomicInline = text.atomicInlines[item.spanIndex] {
       let unit = LetterSpacing.Unit(
         offset: text.offsets[item.range.lowerBound], spacing: spacing, isAtomicInline: true)

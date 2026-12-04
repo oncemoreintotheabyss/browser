@@ -18,6 +18,9 @@ struct ParagraphText {
   /// For each scalar, the index of the span it is from.
   let spanIndices: [Int]
 
+  /// Entry `i` is the number of tabs before scalar `i`.
+  private let tabsBefore: [Int]
+
   /// The spans, for their per-span properties.
   let spans: [TextSpan]
 
@@ -69,6 +72,21 @@ struct ParagraphText {
     self.spanStarts = spanStarts
     self.spans = spans
     atomicInlines = spans.map(\.atomicInline)
+    var tabsBefore = [0]
+    for scalar in scalars {
+      tabsBefore.append(tabsBefore[tabsBefore.count - 1] + (scalar == "\t" ? 1 : 0))
+    }
+    self.tabsBefore = tabsBefore
+  }
+
+  /// Whether the scalar at `index` is a tab.
+  func isTab(_ index: Int) -> Bool {
+    scalars[index] == "\t"
+  }
+
+  /// Whether a range of scalars holds a tab.
+  func containsTab(_ range: Range<Int>) -> Bool {
+    tabsBefore[range.upperBound] > tabsBefore[range.lowerBound]
   }
 
   /// The scalar that starts at a UTF-16 offset, or nil when the offset is

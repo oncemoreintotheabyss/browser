@@ -34,7 +34,8 @@ struct TextItemizer {
   /// The items of a range of the text, in text order.
   ///
   /// A character that forces a line break (a line feed, for one) is in no
-  /// item: it is never shaped.
+  /// item: it is never shaped. A tab is an item of its own, because its
+  /// width depends on where it lands on the line.
   ///
   /// - Parameters:
   ///   - range: The scalars to itemize.
@@ -46,7 +47,8 @@ struct TextItemizer {
       let spanIndex = text.spanIndices[index]
       let script = scripts[index]
       if let last = items.last, last.range.upperBound == index, last.level == level,
-        last.spanIndex == spanIndex, last.script == script
+        last.spanIndex == spanIndex, last.script == script,
+        !text.isTab(index), !text.isTab(index - 1)
       {
         items[items.count - 1].range = last.range.lowerBound..<(index + 1)
       } else {

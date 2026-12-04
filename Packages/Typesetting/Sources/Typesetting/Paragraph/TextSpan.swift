@@ -26,17 +26,25 @@ public struct TextSpan: Sendable, Hashable {
   /// on each side, as CSS Text 3 §7.1 says.
   public var wordSpacing: Double = 0
 
+  /// CSS `tab-size`: a tab in the span advances to the next multiple of
+  /// this from the line's left edge, or the one after when the next is
+  /// nearer than half the advance of "0" (CSS Text 3 §4.2). Zero draws
+  /// tabs as nothing.
+  public var tabSize = TabSize.spaces(8)
+
   /// Creates a span of text.
   public init(
     text: String,
     font: FontRequest,
     letterSpacing: Double = 0,
-    wordSpacing: Double = 0
+    wordSpacing: Double = 0,
+    tabSize: TabSize = .spaces(8)
   ) {
     self.text = text
     self.font = font
     self.letterSpacing = letterSpacing
     self.wordSpacing = wordSpacing
+    self.tabSize = tabSize
   }
 
   /// Creates a span that holds an atomic inline: an image, an inline

@@ -11,6 +11,7 @@ final class ShapingSession {
   private let shaper: any RunShaping
   private let fonts: [ResolvedFont?]
   private var shaped: [TextItem: [ShapedRun]] = [:]
+  private var tabStops: [Int: TabStops] = [:]
 
   init(text: ParagraphText, fonts: [ResolvedFont?], shaper: any RunShaping) {
     self.text = text
@@ -48,6 +49,28 @@ final class ShapingSession {
       }
       return WordSpacing.applied(to: moved, spacing: wordSpacing, text: text)
     }
+  }
+
+  /// The tab stops of a span's tabs.
+  func tabStops(ofSpan spanIndex: Int) -> TabStops {
+    if let known = tabStops[spanIndex] {
+      return known
+    }
+    let span = text.spans[spanIndex]
+    let space = advance(of: " ", spanIndex: spanIndex)
+    let interval =
+      switch span.tabSize {
+      case .length(let length): length
+      case .spaces(let count): count * (space + span.letterSpacing + span.wordSpacing)
+      }
+    let stops = TabStops(interval: interval, zeroAdvance: advance(of: "0", spanIndex: spanIndex))
+    tabStops[spanIndex] = stops
+    return stops
+  }
+
+  private func advance(of string: String, spanIndex: Int) -> Double {
+    guard let font = fonts[spanIndex] else { return 0 }
+    return shaper.shape(string, font: font, direction: .leftToRight).map(\.advance).reduce(0, +)
   }
 
   /// The metrics of a span's first available font.

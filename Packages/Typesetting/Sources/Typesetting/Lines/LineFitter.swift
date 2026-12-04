@@ -31,6 +31,9 @@ struct LineFitter {
 
   let advances: AdvanceTable
 
+  /// For the tab stops.
+  let session: ShapingSession
+
   /// The inline boxes, whose edges take width on the lines they are on.
   let tree: InlineBoxTree
 
@@ -75,7 +78,27 @@ struct LineFitter {
 
   private func fits(_ line: FittedLine) -> Bool {
     // A width that is not a number constrains nothing.
-    !(advances.width(of: line.content) + tree.edgeWidth(ofLine: line.range) > availableWidth)
+    !(width(of: line) > availableWidth)
+  }
+
+  /// The width of a line's content and edges. A tab ends at a stop that
+  /// depends on where it starts, so the text between tabs is measured
+  /// piece by piece; what follows a tab starts at the stop, with no letter
+  /// spacing before it.
+  private func width(of line: FittedLine) -> Double {
+    let content = line.content
+    guard text.containsTab(content) else {
+      return advances.width(of: content) + tree.edgeWidth(ofLine: line.range)
+    }
+    var position = 0.0
+    var start = content.lowerBound
+    for tab in content where text.isTab(tab) {
+      position += advances.width(of: start..<tab) + tree.edgeWidth(of: start..<(tab + 1))
+      position = session.tabStops(ofSpan: text.spanIndices[tab]).end(ofTabAt: position)
+      start = tab + 1
+    }
+    let rest = start..<line.range.upperBound
+    return position + advances.width(of: start..<content.upperBound) + tree.edgeWidth(ofLine: rest)
   }
 
   /// `overflow-wrap`: when the first unbreakable stretch of a line does

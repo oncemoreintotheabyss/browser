@@ -32,6 +32,9 @@ enum LetterSpacing {
   static func units(of item: TextItem, session: ShapingSession) -> [Unit] {
     let text = session.text
     let spacing = text.spans[item.spanIndex].letterSpacing
+    if text.isTab(item.range.lowerBound) {
+      return []
+    }
     if text.atomicInlines[item.spanIndex] != nil {
       return [
         Unit(offset: text.offsets[item.range.lowerBound], spacing: spacing, isAtomicInline: true)

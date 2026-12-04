@@ -3,13 +3,15 @@ extension DOMTree {
   /// `Document.adoptNode()` does: `node` is removed from its parent, and the
   /// node document of it and every descendant becomes `document`.
   ///
+  /// Any node can be passed as `document`, and stands for its node document.
+  ///
   /// Throws `notSupported` when `node` is a document.
   ///
   /// https://dom.spec.whatwg.org/#dom-document-adoptnode
   @discardableResult
   public mutating func adopt(_ node: NodeID, into document: NodeID) throws(DOMError) -> NodeID {
     guard kind(of: node) != .document else { throw .notSupported }
-    adoptUnchecked(node, into: document)
+    adoptUnchecked(node, into: nodeDocument(of: document))
     return node
   }
 

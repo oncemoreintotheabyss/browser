@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		B0000000000000000000A001 /* BrowserUI in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D001 /* BrowserUI */; };
 		B0000000000000000000A002 /* WebKitEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D002 /* WebKitEngine */; };
+		B0000000000000000000A003 /* BrowserData in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D003 /* BrowserData */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +31,7 @@
 			files = (
 				B0000000000000000000A001 /* BrowserUI in Frameworks */,
 				B0000000000000000000A002 /* WebKitEngine in Frameworks */,
+				B0000000000000000000A003 /* BrowserData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -74,6 +76,7 @@
 			packageProductDependencies = (
 				B0000000000000000000D001 /* BrowserUI */,
 				B0000000000000000000D002 /* WebKitEngine */,
+				B0000000000000000000D003 /* BrowserData */,
 			);
 			productName = Browser;
 			productReference = B00000000000000000001001 /* Browser.app */;
@@ -106,6 +109,7 @@
 			packageReferences = (
 				B0000000000000000000C001 /* XCLocalSwiftPackageReference "../../Packages/BrowserUI" */,
 				B0000000000000000000C002 /* XCLocalSwiftPackageReference "../../Packages/WebKitEngine" */,
+				B0000000000000000000C003 /* XCLocalSwiftPackageReference "../../Packages/BrowserData" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B00000000000000000004002 /* Products */;
@@ -264,6 +268,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../Packages/WebKitEngine;
 		};
+		B0000000000000000000C003 /* XCLocalSwiftPackageReference "../../Packages/BrowserData" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/BrowserData;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -274,6 +282,10 @@
 		B0000000000000000000D002 /* WebKitEngine */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = WebKitEngine;
+		};
+		B0000000000000000000D003 /* BrowserData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BrowserData;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

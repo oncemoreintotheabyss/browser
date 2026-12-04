@@ -15,7 +15,9 @@ This is the only place that imports an engine package (`WebKitEngine`) next to `
 - `script/build`: builds the macOS app into `DerivedData/` (ignored by git).
 - `script/run`: builds, then launches the macOS app.
 
-The project depends on `../../Packages/BrowserUI` and `../../Packages/WebKitEngine` as local packages.
+The project depends on `../../Packages/BrowserUI`, `../../Packages/WebKitEngine`, and `../../Packages/BrowserData` as local packages.
+
+The app keeps its data (history, bookmarks, the session, settings) in one SQLite file, `Browser/BrowserData.sqlite` in its Application Support folder; the sandbox puts that inside the app's container (on macOS, `~/Library/Containers/io.github.oncemoreintotheabyss.Browser/Data/Library/Application Support/`). For a manual check, launch with `-DataStoreName Scratch` to use `Browser/Scratch.sqlite` instead and leave the real store alone.
 To add another local package, add an `XCLocalSwiftPackageReference`, an `XCSwiftPackageProductDependency`, and a `PBXBuildFile` in the Frameworks phase, or use Xcode's Add Package Dependencies.
 
 ## Checks
@@ -34,6 +36,8 @@ To look at the app in a simulator without opening Simulator: `xcrun simctl boot 
 
 Newest first.
 
+- The store is `BrowserData`'s `SQLiteBrowserDataStore` at `Application Support/Browser/<name>.sqlite`, where the name is `BrowserData` unless the `-DataStoreName` launch argument gives another (letters, digits, and hyphens only, so it cannot leave the folder). A store that cannot be opened (for example, one written by a newer build) is left untouched, the failure is logged, and the app runs on an in-memory store rather than not starting. The project lists `BrowserData` as a direct package dependency, because the app now names its types; before, it only arrived through `BrowserUI`.
+- Checked in the running macOS app with a scratch store: two windows with three tabs were saved on quit and came back as two windows with the same tabs and selection; restored tabs did not add visits; turning off restore, setting a home page, and choosing Bing in Settings were saved and took effect after a relaunch.
 - On macOS the browser windows' `WindowGroup` has `restorationBehavior(.disabled)`: `BrowserUI` restores the last session from the store, and the system reopening windows as well would make extra windows. (`.disabled` is not available on iOS, hence the `#if`.) The group has the identifier `BrowserWindow.sceneID` so a window can open the others a restored session needs.
 - The settings are `BrowserUI`'s `BrowserSettingsView` in a `Settings` scene on macOS, which gives the Settings menu item and Command-Comma. The home page, the search provider, and restoring the session are settings now, kept in the store; this replaces the previous decision below that named the search provider in the app.
 - `-HomeURL <url>` (the `HomeURL` user default, read by `LaunchArguments`) still works for scripted checks: it is a home page that wins over the setting, and it stops the last session from being restored, so a check starts where it asks to. It is no longer the user-facing setting.

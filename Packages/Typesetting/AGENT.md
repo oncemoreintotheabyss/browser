@@ -34,6 +34,13 @@ Not loaded yet. Two seams are in place. `FontCatalog` (internal) is what `FontRe
 
 ## Conformance
 
+Two Unicode algorithms have Unicode's own test files, fetched by `script/bootstrap` (pinned to Unicode 17.0.0 by checksum) into `Suites/ucd`. Each conformance test holds an allowed failure count that may only go down:
+
+- `BidiCharacterConformanceTests`: `BidiCharacterTest.txt`, resolved levels and visual order. 91707 of 91707 pass.
+- `LineBreakConformanceTests`: `LineBreakTest.txt`, where a line may and may not break. 19338 of 19338 pass.
+
+When the fetched files' Unicode version is not the one the system's ICU implements, both tests only require 99% to pass: the character properties come from ICU and differ by version.
+
 There is no upstream suite for font matching against an operating system's fonts. The tests are instead:
 
 - `FontFaceMatcherTests`: the style matching step of the CSS font matching algorithm on made-up families, with exact expectations.
@@ -45,6 +52,12 @@ There is no upstream suite for font matching against an operating system's fonts
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The bidirectional and line breaking algorithms are written here, over ICU's character properties
+
+`BidiParagraph` and `BidiLineOrder` (UAX #9) and `LineBreakAnalysis` (UAX #14) are this package's own code. Only the character properties (Bidi_Class, paired brackets, Line_Break) come from the system's ICU through `u_charDirection` and `u_getIntPropertyValue` in `uchar.h`. Rejected: ICU's `ubidi` and `ubrk`, which the macOS and iOS SDKs do not ship headers for (the SDK's `unicode/` folder has `uchar.h` but not `ubidi.h` or `ubrk.h`), so using them would mean declaring private interfaces by hand. Rejected: CoreText's own bidi and `CTTypesetter`'s line breaks, which cannot be told CSS's `white-space`, `word-break`, `overflow-wrap`, or `line-break`, and which report neither levels per character nor break opportunities. Owning the algorithms also means CSS's tailorings sit on top of an untailored, conformance-tested core.
+
+Rule LB1 resolves AI, SG, and XX to AL, SA to AL (CM for a mark), and CJ to NS, the defaults the conformance file assumes. The one tailoring the core offers is CJ as ID (`LineBreakUnitBuilder.treatsConditionalStartersAsNonstarters`), which CSS's `line-break: normal` and `loose` want. Known limit: SA (Thai, Lao, Khmer, Myanmar) gets no dictionary breaks, so a Thai sentence breaks only at spaces.
 
 ### A fallback font is named by its PostScript name, even when Raster cannot find it
 

@@ -1,0 +1,93 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 2,
+        "style": { "display": "none" },
+        "children": [
+          {
+            "node": 3,
+            "style": { "display": "none" },
+            "children": [{ "node": 4, "text": "Mixed inline text" }]
+          },
+          { "node": 5, "style": { "display": "none" } }
+        ]
+      },
+      {
+        "node": 6,
+        "style": {
+          "display": "block",
+          "margin-bottom": 8,
+          "margin-left": 8,
+          "margin-right": 8,
+          "margin-top": 8
+        },
+        "children": [
+          { "node": 7, "text": "\n" },
+          {
+            "node": 8,
+            "style": { "display": "block", "margin-bottom": 16, "margin-top": 16 },
+            "children": [
+              { "node": 9, "text": "Plain text, then " },
+              {
+                "node": 10,
+                "style": { "font-style": "italic" },
+                "children": [{ "node": 11, "text": "emphasis" }]
+              },
+              { "node": 12, "text": ", then " },
+              {
+                "node": 13,
+                "style": { "font-weight": 700 },
+                "children": [{ "node": 14, "text": "strong text" }]
+              },
+              { "node": 15, "text": ", a " },
+              {
+                "node": 16,
+                "style": {
+                  "background-color": { "red": 1, "green": 1, "blue": 0, "alpha": 1 },
+                  "border-bottom-style": "solid",
+                  "border-bottom-width": 1,
+                  "border-left-style": "solid",
+                  "border-left-width": 1,
+                  "border-right-style": "solid",
+                  "border-right-width": 1,
+                  "border-top-style": "solid",
+                  "border-top-width": 1,
+                  "padding-left": 4,
+                  "padding-right": 4
+                },
+                "children": [{ "node": 17, "text": "boxed span that is long enough to wrap" }]
+              },
+              { "node": 18, "text": " and some " },
+              {
+                "node": 19,
+                "style": {
+                  "color": { "red": 0.6, "green": 0, "blue": 0, "alpha": 1 },
+                  "font-family": ["monospace"],
+                  "font-size": 13
+                },
+                "children": [{ "node": 20, "text": "code()" }]
+              },
+              { "node": 21, "text": "." }
+            ]
+          },
+          { "node": 22, "text": "\n" },
+          {
+            "node": 23,
+            "style": {
+              "color": { "red": 0, "green": 0, "blue": 1, "alpha": 1 },
+              "display": "block",
+              "margin-bottom": 16,
+              "margin-top": 16,
+              "text-align": "center"
+            },
+            "children": [{ "node": 24, "text": "A centered paragraph in blue." }]
+          },
+          { "node": 25, "text": "\n\n" }
+        ]
+      }
+    ]
+  }
+}

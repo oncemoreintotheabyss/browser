@@ -41,6 +41,9 @@ final class SwiftPage: Page {
   @ObservationIgnored var scrollPosition = 0.0
   @ObservationIgnored var scrollRequestCount = 0
 
+  /// The pictures of the shown rendering's bands, kept while scrolling.
+  @ObservationIgnored let bandImages = BandImageCache()
+
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
   @ObservationIgnored var document: LoadedDocument?

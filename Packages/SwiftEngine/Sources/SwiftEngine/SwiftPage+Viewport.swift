@@ -17,6 +17,7 @@ extension SwiftPage {
     rendered = page
     renderer.shownViewport = shownViewport
     renderer.shownCount += 1
+    bandImages.show(rendering: renderer.shownCount)
     renderAgainIfNeeded()
   }
 

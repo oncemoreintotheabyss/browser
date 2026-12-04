@@ -22,24 +22,26 @@ struct PageContentView: View {
   var body: some View {
     ScrollView(.vertical) {
       if let rendered = page.rendered {
-        PageCanvas(rendered: rendered, shownCount: page.renderer.shownCount)
-          .equatable()
-          .onTapGesture { location in
-            isFocused = true
-            page.activateLink(at: Point(x: location.x, y: location.y))
+        PageCanvas(
+          rendered: rendered, shownCount: page.renderer.shownCount, images: page.bandImages
+        )
+        .equatable()
+        .onTapGesture { location in
+          isFocused = true
+          page.activateLink(at: Point(x: location.x, y: location.y))
+        }
+        .onContinuousHover { phase in
+          switch phase {
+          case .active(let location): page.hover(at: Point(x: location.x, y: location.y))
+          case .ended: page.hover(at: nil)
           }
-          .onContinuousHover { phase in
-            switch phase {
-            case .active(let location): page.hover(at: Point(x: location.x, y: location.y))
-            case .ended: page.hover(at: nil)
-            }
-          }
-          .linkPointer(isOverLink: page.hoveredLink != nil)
-          // A new document gets a new canvas, so the lazy stack keeps no
-          // heights from the last one. The scroll view itself is kept:
-          // tearing it down wrote its old offset back into `position`
-          // after the new document's scroll request.
-          .id(page.renderer.documentCount)
+        }
+        .linkPointer(isOverLink: page.hoveredLink != nil)
+        // A new document gets a new canvas, so the lazy stack keeps no
+        // heights from the last one. The scroll view itself is kept:
+        // tearing it down wrote its old offset back into `position`
+        // after the new document's scroll request.
+        .id(page.renderer.documentCount)
       }
     }
     // The viewport is the space the page is given, never the size of what

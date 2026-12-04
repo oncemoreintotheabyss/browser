@@ -48,7 +48,8 @@ struct BandDrawingBenchmark {
     case .fillRectangle(let rectangle, _), .drawImage(_, _, let rectangle):
       rectangle.origin.y...(rectangle.origin.y + rectangle.size.height)
     case .drawBorder(let border):
-      border.outline.rectangle.origin.y...(border.outline.rectangle.origin.y
+      border.outline.rectangle.origin
+        .y...(border.outline.rectangle.origin.y
         + border.outline.rectangle.size.height)
     case .drawGlyphRun(let run):
       (run.origin.y - 3 * run.font.size)...(run.origin.y + 2 * run.font.size)

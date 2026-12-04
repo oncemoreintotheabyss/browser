@@ -1,0 +1,43 @@
+/// The three ways an element's attribute list changes. Every public attribute
+/// method goes through one of them, so what has to happen on every change
+/// (recording it) happens in one place.
+///
+/// https://dom.spec.whatwg.org/#concept-element-attributes-change
+extension DOMTree {
+  /// Gives the attribute at `index` of the element record at `payload` a new
+  /// value.
+  mutating func changeAttribute(at index: Int, of element: NodeID, payload: Int, to value: String) {
+    let attribute = elements[payload].attributes[index]
+    elements[payload].attributes[index].value = value
+    attributeSet(
+      element,
+      localName: attribute.localName,
+      namespace: attribute.namespace,
+      oldValue: attribute.value
+    )
+  }
+
+  /// Adds `attribute` at the end of the attribute list of the element record at
+  /// `payload`.
+  ///
+  /// https://dom.spec.whatwg.org/#concept-element-attributes-append
+  mutating func appendAttribute(_ attribute: Attribute, to element: NodeID, payload: Int) {
+    elements[payload].attributes.append(attribute)
+    attributeSet(
+      element,
+      localName: attribute.localName,
+      namespace: attribute.namespace,
+      oldValue: nil
+    )
+  }
+
+  /// Removes the attribute at `index` of the element record at `payload` and
+  /// returns it.
+  ///
+  /// https://dom.spec.whatwg.org/#concept-element-attributes-remove
+  mutating func removeAttribute(at index: Int, of element: NodeID, payload: Int) -> Attribute {
+    let attribute = elements[payload].attributes.remove(at: index)
+    attributeRemoved(attribute, from: element)
+    return attribute
+  }
+}

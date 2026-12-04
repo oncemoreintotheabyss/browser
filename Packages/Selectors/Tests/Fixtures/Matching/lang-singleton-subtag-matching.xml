@@ -1,0 +1,20 @@
+<html xmlns="http://www.w3.org/1999/xhtml" id="html" lang="en">
+<head id="head">
+<title id="title">CSS Selectors 4 - :lang extended filtering with singleton subtags</title>
+</head>
+<body id="body">
+
+<div id="fr-x" lang="fr-x"></div>
+<div id="fr-x-standard" lang="fr-x-standard"></div>
+<div id="fr-standard" lang="fr-standard"></div>
+<div id="fr-ninechars" lang="fr-ninechars"></div>
+<div id="cocoa-1-bar" lang="cocoa-1-bar"></div>
+<div id="cocoa-a-bar" lang="cocoa-a-bar"></div>
+<div id="en-x-private" lang="en-x-private"></div>
+<div id="zh-x" lang="zh-x"></div>
+<div id="zh-x-foobar" lang="zh-x-foobar"></div>
+
+<div id="log"></div>
+
+</body>
+</html>

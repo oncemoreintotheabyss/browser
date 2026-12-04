@@ -2,6 +2,8 @@ extension SelectorMatcher {
   @inlinable
   func matches(_ pseudoClass: PseudoClass, _ element: Element) -> Bool {
     switch pseudoClass {
+    case .customState(let name):
+      tree.hasCustomState(name, element)
     case .dir(let direction):
       hasDirectionality(direction, element)
     case .empty:

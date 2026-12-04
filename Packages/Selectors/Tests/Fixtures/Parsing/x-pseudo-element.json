@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/x-pseudo-element.html: the second style rule, which the test observes through getComputedStyle() to be dropped as a whole, so its selector list is invalid. The first rule's selector, p, is left out: it is not what the test is about.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": "::x-something-nobody-would-think-of, p",
+      "invalid": true
+    }
+  ]
+}

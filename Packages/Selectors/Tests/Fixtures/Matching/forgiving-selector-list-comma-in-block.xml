@@ -1,0 +1,11 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>CSS Selectors: forgiving selector lists only split on top-level commas</title>
+</head>
+<body>
+<div id="container">
+  <div id="target" class="b c"></div>
+</div>
+<script></script>
+</body>
+</html>

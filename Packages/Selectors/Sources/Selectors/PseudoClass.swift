@@ -47,6 +47,9 @@ public enum PseudoClass: Sendable, Hashable {
 
   // The rest.
 
+  /// `:state()` (HTML Standard, section 4.16.3): a custom element's custom
+  /// state, named as written, case-sensitively. Only the host knows it.
+  case customState(String)
   /// `:dir()` (section 7.1) with its argument in ASCII lowercase. Anything
   /// other than `ltr` and `rtl` is valid and matches nothing.
   case dir(String)

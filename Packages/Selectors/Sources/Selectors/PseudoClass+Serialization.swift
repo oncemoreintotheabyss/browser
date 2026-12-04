@@ -14,6 +14,7 @@ extension PseudoClass {
   /// The name after the colon.
   var name: String {
     switch self {
+    case .customState: "state"
     case .dir: "dir"
     case .empty: "empty"
     case .firstChild: "first-child"
@@ -41,6 +42,8 @@ extension PseudoClass {
   /// that takes no arguments.
   private var arguments: String? {
     switch self {
+    case .customState(let name):
+      CSSSerialization.identifier(name)
     case .dir(let direction):
       CSSSerialization.identifier(direction)
     case .has(let selectors):

@@ -19,14 +19,14 @@ Exposed, all `Sendable`, `Hashable` plain data:
 - `SelectorList`: complex selectors, any one of which may match. `ComplexSelector`: `compounds` in source order, the `combinators` between them, and an optional `pseudoElement`. `SelectorCombinator`. `RelativeSelector`: a leading combinator and a complex selector, for `:has()` and nested style rules.
 - `CompoundSelector`: an optional `typeSelector`, then `subclassSelectors` (`SubclassSelector`: ID, class, attribute, pseudo-class, nesting selector), and `implicitNamespace` for the default namespace.
 - `TypeSelector`, `SelectorNamespace`, `SelectorName` (a name and its ASCII lowercase form), `AttributeSelector` with its `Matcher`, `CaseSensitivity`, and `Comparison`.
-- `PseudoClass`: the tree-structural pseudo-classes, `:is()` (as `matchesAny`), `:where()`, `:not()`, `:has()`, `:lang()`, `:dir()`, `:scope`, and `state(ElementState)` for the ones only the host can answer. `ElementState` lists those; its raw value is the CSS name.
+- `PseudoClass`: the tree-structural pseudo-classes, `:is()` (as `matchesAny`), `:where()`, `:not()`, `:has()`, `:lang()`, `:dir()`, `:scope`, `state(ElementState)` for the ones only the host can answer, and `customState(String)` for HTML's `:state()`. `ElementState` lists the Selectors Level 4 and HTML Standard pseudo-classes only the host can answer; its raw value is the CSS name.
 - `PseudoElement` and `PseudoElementSelector`: `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::placeholder`, `::selection`, and unknown `::-webkit-` names.
 - `SelectorParser`: created with the `SelectorNamespaces` a stylesheet declares; `parseSelectorList` and `parseRelativeSelectorList` each take component values or text and return `nil` for an invalid selector.
 - For CSS Nesting: `SelectorParser.parseNestedSelectorList` parses a nested style rule's prelude and returns it with `&` written out (`> .a` as `& > .a`); `SelectorList.replacingNestingSelector(with:)` replaces every `&` with `:is()` of the parent rule's selectors; `containsNestingSelector` says whether there is one.
 - `serialization` on `SelectorList`, `ComplexSelector`, and `RelativeSelector`: the CSSOM's "serialize a group of selectors".
 - `SelectorSpecificity`: `identifiers`, `classes`, `types` (the specification's A, B, C), `Comparable`. `ComplexSelector.specificity` computes it; `SelectorList.maximumSpecificity` is what `:is()` uses, not what a style rule uses.
 - `SelectorBucketKey` and `ComplexSelector.bucketKey`: the ID, classes, and local name the selector's subject must have, for filing rules into buckets.
-- `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it. Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, attribute lookup (by namespace and local name, and by local name in every namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `language`, `directionality` (`Directionality`).
+- `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it. Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, attribute lookup (by namespace and local name, and by local name in every namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `hasCustomState`, `language`, `directionality` (`Directionality`).
 - `SelectorMatcher<Tree>`: created with a tree and an optional `scope` element; `matches(_:_:)` for a `SelectorList` or a `ComplexSelector`, `matchesOriginatingElement(_:_:)` for a selector with a pseudo-element, and `specificity(of:matching:)` for the most specific selector of a list that matches.
 
 Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization`. The tests also use `DOM`, to prove `SelectorTree` against the real tree; the library does not.
@@ -49,6 +49,11 @@ Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization
 - **Everything else is ported by hand into fixture files.** Each ported file names the wpt file and commit it came from, and says what was changed to turn a page and a script into a tree and a list.
 - A ported case that this package deliberately does not satisfy carries a `deviation` with the reason, and the test fails if such a case starts passing, so the list of deviations can only shrink.
 - When the Bindings package can run wpt, the ratchet for the rest of `css/selectors` belongs with whatever runs `querySelector` and `selectorText`; decide then. Look for more upstream files whose cases are plain data before porting by hand: `ScriptValue` reads any `var name = [...]` of strings and arrays.
+
+What is not ported, and why:
+
+- `old-tests/css3-modsel-*.xml`, the CSS3 Selectors suite: each observes its selectors through the cascade (`getComputedStyle()` colors after several competing rules), with a dozen different assertion helpers. Porting them means working out each winning rule by hand; running them needs a cascade, which is Style's. They are the best next source of matching cases once Style can run them.
+- Tests of dynamic changes (`*-invalidation*`, `child-indexed-during-parse`, the second half of `first-of-type` and friends), of focus, hover, and form state decided by the host (`focus-visible-*`, `user-valid`, `modal-pseudo-class`, `open-pseudo`), of shadow trees (`featureless-*`, `is-where-shadow`), reftests, and `.tentative` files.
 
 `CSSParser`'s css-parsing-tests suite has nothing for selectors: its files cover component values, declarations, rules, An+B, and colors.
 
@@ -79,6 +84,10 @@ Bucketing tries 7% of the pairs and takes a fifth of the time. A pair that survi
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **The test conformer finds an element's language by HTML's rule, without the fallbacks.** `DOMSelectorTree.language(of:)` takes the nearest `xml:lang` in the XML namespace, or `lang` in no namespace on an HTML or SVG element, and an empty value stops the walk as an unknown language; wpt's `lang-pseudo-class-empty-attribute.xhtml` needs both. The pragma-set default language (`<meta http-equiv="content-language">`) and HTTP's `Content-Language` are not known to it: they are the document's, and Style's copy of the conformer should ask the document for them.
+
+- **The host-state pseudo-classes the HTML Standard defines are supported, except `:-webkit-autofill` and `:heading`.** HTML, section 4.16.3, defines `:autofill`, `:modal`, `:open`, `:popover-open`, `:user-valid`, `:user-invalid`, `:in-range`, `:out-of-range`, the media element states, and `:state()`; they are host state like the rest, so each is an `ElementState` case, and `:state()` is `PseudoClass.customState` with its own protocol method because its argument is open-ended. Not done: `:-webkit-autofill`, a legacy alias whose serialization nothing here can check yet; and `:heading` / `:heading()`, whose heading level depends on `headingoffset` ancestors and which no browser ships unflagged. Add them when Style needs them. A custom state is not allowed after a pseudo-element, since `::part()`, the only pseudo-element that allows it, is not supported.
 
 - **The benchmark is a test suite enabled by an environment variable, not an executable.** It needs `DOMSelectorTree` and the fixture reader, which live in the test target; an executable target, as `DOM` has, would need its own copy of the conformer or a library product exposing it. The suite is skipped unless `SELECTORS_BENCHMARK` is set, so `script/test` and the merge queue never pay for it.
 

@@ -1,0 +1,15 @@
+{
+  "source": "web-platform-tests css/selectors/selectors-4/lang-singleton-subtag-matching.html. Each querySelectorAll() count is a case over the whole document with the matching elements listed; IDs (each the element's lang value) added to the divs so they can be named; meta, link, and script elements left out. The second test's check of document order is not portable (matches are unordered); its count is the first case.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":lang(fr-x)", "matches": ["fr-x", "fr-x-standard"] },
+    { "selector": ":lang(fr-standard)", "matches": ["fr-standard"] },
+    { "selector": ":lang(fr)", "matches": ["fr-x", "fr-x-standard", "fr-standard"] },
+    { "selector": ":lang(cocoa-1)", "matches": ["cocoa-1-bar"] },
+    { "selector": ":lang(cocoa-a)", "matches": ["cocoa-a-bar"] },
+    { "selector": ":lang(cocoa-bar)", "matches": [] },
+    { "selector": ":lang(en-x)", "matches": ["en-x-private"] },
+    { "selector": ":lang(zh-x)", "matches": ["zh-x", "zh-x-foobar"] },
+    { "selector": ":lang(en-private)", "matches": [] }
+  ]
+}

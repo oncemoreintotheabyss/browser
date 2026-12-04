@@ -1,0 +1,15 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8"/>
+  <title>Selector specificity rules</title>
+  <style></style>
+</head>
+<body>
+<div id="basic-foo" class="foo"></div>
+<div id="basic-foo-bar" class="foo bar"></div>
+<div id="logical-is" class="qux"></div>
+<div id="logical-where" class="foo bar qux"></div>
+<div id="important" class="foo bar baz qux"></div>
+<script></script>
+</body>
+</html>

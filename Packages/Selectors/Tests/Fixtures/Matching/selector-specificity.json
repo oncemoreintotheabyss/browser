@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/selector-specificity.html: each style rule is a case listing the elements it applies to. Upstream there is one div whose classes the tests change one after another; here each class list the tests observe through getComputedStyle() is its own div, with an ID naming the test and step (basic-foo, basic-foo-bar, logical-is, logical-where, important). Which rule wins is a matter of specificity and !important: see Specificity/selector-specificity.json.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".baz", "matches": ["important"] },
+    { "selector": ".foo.bar", "matches": ["basic-foo-bar", "logical-where", "important"] },
+    { "selector": ".foo", "matches": ["basic-foo", "basic-foo-bar", "logical-where", "important"] },
+    { "selector": ":is(.qux)", "matches": ["logical-is", "logical-where", "important"] },
+    { "selector": ":where(.foo.bar.qux)", "matches": ["logical-where", "important"] }
+  ]
+}

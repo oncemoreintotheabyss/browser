@@ -1,0 +1,20 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8"/>
+  <title>:has() pseudo-class with :where()</title>
+  <style type="text/css"></style>
+</head>
+<body>
+<div id="foo" class="foo">
+  <div id="bar-parent">
+    <div id="bar" class="bar">
+    </div>
+  </div>
+  <div id="baz-parent">
+    <div id="baz" class="baz">
+    </div>
+  </div>
+</div>
+<script></script>
+</body>
+</html>

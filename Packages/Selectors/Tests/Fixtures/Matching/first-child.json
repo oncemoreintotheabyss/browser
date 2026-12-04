@@ -1,0 +1,11 @@
+{
+  "source": "css/selectors/first-child.html: each target's matches(':first-child'). The page's body is the tree as it is, without the script and the data-expected attribute.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":first-child", "element": "target1", "matches": ["target1"] },
+    { "selector": ":first-child", "element": "target2", "matches": ["target2"] },
+    { "selector": ":first-child", "element": "target3", "matches": ["target3"] },
+    { "selector": ":first-child", "element": "target4", "matches": ["target4"] },
+    { "selector": ":first-child", "element": "target5", "matches": [] }
+  ]
+}

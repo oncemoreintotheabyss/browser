@@ -1,0 +1,15 @@
+{
+  "source": "css/selectors/query/query-where.html: each test_query_selector(document, selector, expected) call is a querySelectorAll() on the document. The page is written as XHTML without its script's text and the testharness script elements in head.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".a :where(.b, .c)", "matches": ["b1", "c1", "d", "b2", "b3"] },
+    { "selector": ".a :where(.c#d, .e)", "matches": ["d", "e1"] },
+    { "selector": ".a :where(.e+.f, .g>.b, .h)", "matches": ["f1", "b2", "h1"] },
+    { "selector": ".a+:where(.b+.f, :where(.c>.e, .g))", "matches": ["e2"] },
+    { "selector": ".a :where(:is(:is(.b ~ .c)))", "matches": ["c1", "d"] },
+    {
+      "selector": ".b + :where(.c + .c + .c, .b + .c:not(span), .b + .c + .e) ~ .h",
+      "matches": ["h1"]
+    }
+  ]
+}

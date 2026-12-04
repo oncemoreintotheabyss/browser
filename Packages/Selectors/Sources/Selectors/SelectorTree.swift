@@ -100,6 +100,10 @@ public protocol SelectorTree {
   /// show: hovered, focused, a link, checked, and so on.
   func hasState(_ state: ElementState, _ element: Element) -> Bool
 
+  /// Whether the element is a custom element whose custom states include
+  /// `name`, compared case-sensitively, for `:state()`.
+  func hasCustomState(_ name: String, _ element: Element) -> Bool
+
   /// The element's content language as a BCP 47 language tag, for
   /// `:lang()`: in HTML, from the nearest `lang` attribute. `nil` or an
   /// empty string when the language is not known.

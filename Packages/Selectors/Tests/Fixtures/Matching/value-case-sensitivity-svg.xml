@@ -1,0 +1,7 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<span id="html-el" type="FOO"></span>
+<svg xmlns="http://www.w3.org/2000/svg"><a id="svg-el" type="FOO"></a></svg>
+<unknown xmlns="" id="nons-el" type="FOO"/>
+</body>
+</html>

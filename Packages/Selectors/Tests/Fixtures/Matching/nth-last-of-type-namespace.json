@@ -1,0 +1,14 @@
+{
+  "source": "css/selectors/nth-last-of-type-namespace.html: the selectors of its four style rules, and the matches() calls on the last element of each container. The test appends 40 foreign elements and then the one under test to each container by script; the tree here has 3 foreign elements per container, each with an ID, then the one under test. Each style rule is listed with every element it applies to; the test observes only the last one.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "#html-vs-foreign > :nth-of-type(1)", "matches": ["foreign1", "html-div"] },
+    { "selector": "#html-vs-foreign > :nth-last-of-type(1)", "matches": ["foreign3", "html-div"] },
+    { "selector": ":nth-of-type(1)", "element": "html-div", "matches": ["html-div"] },
+    { "selector": ":nth-last-of-type(1)", "element": "html-div", "matches": ["html-div"] },
+    { "selector": "#foreign-vs-foreign > :nth-of-type(1)", "matches": ["item-a1", "item-b"] },
+    { "selector": "#foreign-vs-foreign > :nth-last-of-type(1)", "matches": ["item-a3", "item-b"] },
+    { "selector": ":nth-of-type(1)", "element": "item-b", "matches": ["item-b"] },
+    { "selector": ":nth-last-of-type(1)", "element": "item-b", "matches": ["item-b"] }
+  ]
+}

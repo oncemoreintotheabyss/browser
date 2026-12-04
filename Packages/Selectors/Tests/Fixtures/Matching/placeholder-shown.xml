@@ -1,0 +1,16 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>CSS Selectors Test: :placeholder-shown matching</title>
+  <style></style>
+</head>
+<body>
+<input type="text"/><span id="t1">Should be green</span>
+<input type="text" placeholder="" test-states="placeholder-shown"/><span id="t2">Should be green</span>
+<input type="text" placeholder="" test-states="placeholder-shown"/><span id="t3">Should be green</span>
+<input type="text" placeholder="placeholder" test-states="placeholder-shown"/><span id="t4">Should be green</span>
+<input type="text" placeholder="" value="value"/><span id="t5">Should be green</span>
+<input type="text" placeholder="" value="value"/><span id="t6">Should be green</span>
+<input type="text" placeholder="placeholder" value="value"/><span id="t7">Should be green</span>
+<script></script>
+</body>
+</html>

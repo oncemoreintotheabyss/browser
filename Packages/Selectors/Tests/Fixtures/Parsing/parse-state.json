@@ -1,0 +1,22 @@
+{
+  "source": "css/selectors/parsing/parse-state.html. Left out: the cases with :host() or ::part(), which this package does not support (see Scope), and the invalid ones that are invalid only because of what follows ::part() or ::slotted().",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":state(--foo)" },
+    { "selector": ":state(bar)" },
+    { "selector": ":state(--)" },
+    { "selector": ":state(--0)" },
+    { "selector": "my-input[type=\"foo\"]:state(checked)" },
+    { "selector": "my-input[type=\"foo\"]:state(--0)::before" },
+    { "selector": ":state", "invalid": true },
+    { "selector": ":state(", "invalid": true },
+    { "selector": ":state()", "invalid": true },
+    { "selector": ":state(0)", "invalid": true },
+    { "selector": ":state(0rem)", "invalid": true },
+    { "selector": ":state(url())", "invalid": true },
+    { "selector": ":state(foo(1))", "invalid": true },
+    { "selector": ":state(:host)", "invalid": true },
+    { "selector": "my-input::after:state(foo)", "invalid": true },
+    { "selector": "my-input::first-letter:state(foo)", "invalid": true }
+  ]
+}

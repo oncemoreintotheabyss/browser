@@ -1,0 +1,26 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8"/>
+  <title>Selectors Level 4: query using :where()</title>
+</head>
+<body>
+  <div id="a1" class="a">
+    <div class="b" id="b1"></div>
+    <div class="c" id="c1"></div>
+    <div class="c" id="d"></div>
+    <div class="e" id="e1"></div>
+    <div class="f" id="f1"></div>
+    <div class="g">
+      <div class="b" id="b2">
+        <div class="b" id="b3"></div>
+      </div>
+    </div>
+    <div class="h" id="h1"></div>
+  </div>
+  <div class="c" id="c2">
+    <div id="a2" class="a"></div>
+    <div class="e" id="e2"></div>
+  </div>
+  <script></script>
+</body>
+</html>

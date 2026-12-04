@@ -97,7 +97,11 @@ struct MatchingFixtureTests {
     let parsed = parser.parseSelectorList(testCase.selector)
     let selectors = try #require(parsed, "\(testCase.selector)")
     let (candidates, scope) = try candidates(of: testCase, in: fixture)
-    let tree = DOMSelectorTree(tree: fixture.tree, states: fixture.states)
+    let tree = DOMSelectorTree(
+      tree: fixture.tree,
+      states: fixture.states,
+      customStates: fixture.customStates
+    )
     let matcher = SelectorMatcher(tree: tree, scope: scope)
     var matching = candidates.filter { matcher.matches(selectors, $0) }
     if testCase.first != nil || testCase.closestFrom != nil {

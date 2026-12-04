@@ -1,0 +1,12 @@
+{
+  "source": "css/selectors/xml-class-selector-combinators.xml: the selectors of its five style rules, each listed with the boxes it applies to. The tree is the document's body without the script, in an XML document. Left out: the dynamic test's class changes on #wrap; only its first observation, before any change (.dynamic *|box applies to nothing), is here.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "document": "xml",
+  "cases": [
+    { "selector": "*|box", "matches": ["descendant", "child", "next-sibling", "dynamic"] },
+    { "selector": ".outer *|box", "matches": ["descendant"] },
+    { "selector": ".parent > *|box", "matches": ["child"] },
+    { "selector": ".sibling + *|box", "matches": ["next-sibling"] },
+    { "selector": ".dynamic *|box", "matches": [] }
+  ]
+}

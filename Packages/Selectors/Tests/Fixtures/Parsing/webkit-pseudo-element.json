@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/webkit-pseudo-element.html: the third style rule, which the test expects to be dropped (cssRules.length is 2). The selectorText and querySelector() validity tests are in Parsing/pseudo-elements.json, the cascade in Matching/webkit-pseudo-element.json.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": "::-webkitfoo, #test",
+      "invalid": true
+    }
+  ]
+}

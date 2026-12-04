@@ -1,0 +1,17 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>:is() combined with pseudo-classes</title>
+  <style></style>
+</head>
+<body>
+<main>
+  <button id="a" test-states="enabled">A</button>
+  <button id="b" test-states="enabled">B</button>
+  <button id="c" test-states="enabled">C</button>
+  <button id="d" disabled="" test-states="disabled">D</button>
+  <button id="e" disabled="" test-states="disabled">E</button>
+  <button id="f" disabled="" test-states="disabled">F</button>
+</main>
+<script></script>
+</body>
+</html>

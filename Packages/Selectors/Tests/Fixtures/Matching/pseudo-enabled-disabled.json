@@ -1,0 +1,26 @@
+{
+  "source": "css/selectors/pseudo-enabled-disabled.html: each container.querySelectorAll() is a case within container. Whether an element is enabled or disabled is the host's to decide; here the test-states attributes say it, following the disabled attributes and HTML's rule that a span is neither, so only the selector logic is tested. Upstream only checks that every matched element is allowed; the cases list exactly the elements a browser matches. The page is written as XHTML without the testharness script elements and the script's text.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":enabled",
+      "within": "container",
+      "matches": ["button_enabled", "input_enabled", "select_enabled", "textarea_enabled"]
+    },
+    {
+      "selector": ":disabled",
+      "within": "container",
+      "matches": ["button_disabled", "input_disabled", "select_disabled", "textarea_disabled"]
+    },
+    {
+      "selector": ":not(:enabled)",
+      "within": "container",
+      "matches": ["button_disabled", "input_disabled", "select_disabled", "textarea_disabled", "incapable"]
+    },
+    {
+      "selector": ":not(:disabled)",
+      "within": "container",
+      "matches": ["button_enabled", "input_enabled", "select_enabled", "textarea_enabled", "incapable"]
+    }
+  ]
+}

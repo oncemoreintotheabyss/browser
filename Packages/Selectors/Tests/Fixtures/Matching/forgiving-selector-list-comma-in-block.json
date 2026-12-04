@@ -1,0 +1,25 @@
+{
+  "source": "css/selectors/forgiving-selector-list-comma-in-block.html: target.matches() becomes a case on element target, container.querySelector() a case within container, both for :is() and :where(); the style rule of the adopted style sheet, observed as target not turning red, becomes a case on the whole document. The page is written as XHTML without the script's text.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":is(:unknown-pseudo(1, .b, .c))", "element": "target", "matches": [] },
+    { "selector": ":is(:unknown-pseudo(1, .b, .c))", "within": "container", "matches": [] },
+    { "selector": ":is(:unknown-pseudo(.b, .c, .b))", "element": "target", "matches": [] },
+    { "selector": ":is(:unknown-pseudo(.b, .c, .b))", "within": "container", "matches": [] },
+    { "selector": ":is(:unknown-pseudo(.b, .c) .b)", "element": "target", "matches": [] },
+    { "selector": ":is(:unknown-pseudo(.b, .c) .b)", "within": "container", "matches": [] },
+    { "selector": ":is(.x[a, .b, .c])", "element": "target", "matches": [] },
+    { "selector": ":is(.x[a, .b, .c])", "within": "container", "matches": [] },
+    { "selector": ":is(:unknown-pseudo(1, .x), .b)", "element": "target", "matches": ["target"] },
+    { "selector": ":where(:unknown-pseudo(1, .b, .c))", "element": "target", "matches": [] },
+    { "selector": ":where(:unknown-pseudo(1, .b, .c))", "within": "container", "matches": [] },
+    { "selector": ":where(:unknown-pseudo(.b, .c, .b))", "element": "target", "matches": [] },
+    { "selector": ":where(:unknown-pseudo(.b, .c, .b))", "within": "container", "matches": [] },
+    { "selector": ":where(:unknown-pseudo(.b, .c) .b)", "element": "target", "matches": [] },
+    { "selector": ":where(:unknown-pseudo(.b, .c) .b)", "within": "container", "matches": [] },
+    { "selector": ":where(.x[a, .b, .c])", "element": "target", "matches": [] },
+    { "selector": ":where(.x[a, .b, .c])", "within": "container", "matches": [] },
+    { "selector": ":where(:unknown-pseudo(1, .x), .b)", "element": "target", "matches": ["target"] },
+    { "selector": ":is(:unknown-pseudo(1, .b, .c))", "matches": [] }
+  ]
+}

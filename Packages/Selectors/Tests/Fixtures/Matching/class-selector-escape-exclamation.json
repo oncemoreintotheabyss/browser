@@ -1,0 +1,7 @@
+{
+  "source": "css/selectors/class-selector-escape-exclamation.html: the selector of its style rule, which must apply to the div. The tree is the page's div. Its selectorText assertion is in Parsing/class-selector-escape-exclamation.json; the stylesheet and rule counts and the declared color are left out.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".visible\\!", "matches": ["div"] }
+  ]
+}

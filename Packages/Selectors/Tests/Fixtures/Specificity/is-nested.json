@@ -1,0 +1,11 @@
+{
+  "source": "wpt css/selectors/is-nested.html: the selectors of its style rules. The test observes specificity through the cascade (d1 is yellow and 20px, so the :is() rule ties with .a+.b+.c>.e+.d; e1 is red, so the second :is() rule ties with .a+.c>.e and beats .c>.e), which nothing here can run; each selector carries the specificity that Selectors Level 4, section 15, gives it, worked out by hand.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".a+.b+.c>.e+.d", "specificity": [0, 5, 0] },
+    { "selector": ".e:is(.b+.f, .e:is(*, .c>.e, .g, *))+.d", "specificity": [0, 5, 0] },
+    { "selector": ".a+.c>.e", "specificity": [0, 3, 0] },
+    { "selector": ".e:is(.b+.f, :is(.c>.e, .g))", "specificity": [0, 3, 0] },
+    { "selector": ".c>.e", "specificity": [0, 2, 0] }
+  ]
+}

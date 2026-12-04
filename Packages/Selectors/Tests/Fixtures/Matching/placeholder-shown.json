@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/placeholder-shown.html: the style rule is a case listing the elements it applies to, which the test observes through getComputedStyle() on t1 to t7. Whether an input shows its placeholder is the host's to decide; here the test-states attributes say it, as the test expects (inputs with a placeholder attribute and no value), so only the selector logic is tested. The page is written as XHTML without the style sheet's and script's text; the placeholder attribute without a value is written as placeholder=\"\".",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":not(:placeholder-shown) + #t1, :placeholder-shown + #t2, :placeholder-shown + #t3, :placeholder-shown + #t4, :not(:placeholder-shown) + #t5, :not(:placeholder-shown) + #t6, :not(:placeholder-shown) + #t7",
+      "matches": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+    }
+  ]
+}

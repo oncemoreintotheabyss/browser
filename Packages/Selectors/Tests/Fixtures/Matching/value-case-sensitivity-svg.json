@@ -1,0 +1,7 @@
+{
+  "source": "css/selectors/attribute-selectors/attribute-case/value-case-sensitivity-svg.html: the selector of its style rule, which applies to the HTML span and not to the SVG a or the element in no namespace. The tree is the page's body in an HTML document, without the scripts; the element the script creates in no namespace is written in its place with xmlns=\"\".",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": "[type=\"foo\"]", "matches": ["html-el"] }
+  ]
+}

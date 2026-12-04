@@ -9,13 +9,16 @@ import Selectors
 /// XHTML and built as an HTML document, which is what the HTML parser would
 /// have produced for the same elements.
 ///
-/// One attribute is the fixture's own and does not reach the tree:
+/// Two attributes are the fixture's own and do not reach the tree:
 /// `test-states`, the space-separated names of the states the element is
-/// in (`hover focus`), for the pseudo-classes only a host can answer.
+/// in (`hover focus`), for the pseudo-classes only a host can answer; and
+/// `test-custom-states`, the custom states of a custom element, for
+/// `:state()`.
 struct XMLFixtureDocument {
   var tree = DOMTree()
   private(set) var document: NodeID
   var states: [NodeID: Set<ElementState>] = [:]
+  var customStates: [NodeID: Set<String>] = [:]
 
   /// Every element of the document, in tree order.
   var elements: [NodeID] {
@@ -122,6 +125,10 @@ struct XMLFixtureDocument {
       if qualifiedName == "test-states" {
         let names = value.split(separator: " ").map(String.init)
         fixture.states[element] = Set(names.compactMap(ElementState.init(rawValue:)))
+        return
+      }
+      if qualifiedName == "test-custom-states" {
+        fixture.customStates[element] = Set(value.split(separator: " ").map(String.init))
         return
       }
       guard qualifiedName != "xmlns", !qualifiedName.hasPrefix("xmlns:") else { return }

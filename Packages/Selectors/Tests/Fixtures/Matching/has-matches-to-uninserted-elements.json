@@ -1,0 +1,18 @@
+{
+  "source": "css/selectors/has-matches-to-uninserted-elements.html: each matches() call on subject or subject.firstChild is a case on that element. Upstream, subject is an element created by document.createElement() and never inserted, whose innerHTML is set three times; here subject is the document element, which like a detached element has no parent element and no siblings, and the three contents are merged into one, <child><descendant/></child><direct_sibling/><indirect_sibling/>, which gives every call the same answer as the content it was made against. The elements are given IDs named after their local names.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":has(child)", "element": "subject", "matches": ["subject"] },
+    { "selector": ":has(> child)", "element": "subject", "matches": ["subject"] },
+    { "selector": ":has(descendant)", "element": "subject", "matches": ["subject"] },
+    { "selector": ":has(> descendant)", "element": "subject", "matches": [] },
+    { "selector": ":has(~ direct_sibling)", "element": "child", "matches": ["child"] },
+    { "selector": ":has(+ direct_sibling)", "element": "child", "matches": ["child"] },
+    { "selector": ":has(~ indirect_sibling)", "element": "child", "matches": ["child"] },
+    { "selector": ":has(+ indirect_sibling)", "element": "child", "matches": [] },
+    { "selector": ":has(*)", "element": "subject", "matches": ["subject"] },
+    { "selector": ":has(> *)", "element": "subject", "matches": ["subject"] },
+    { "selector": ":has(~ *)", "element": "subject", "matches": [] },
+    { "selector": ":has(+ *)", "element": "subject", "matches": [] }
+  ]
+}

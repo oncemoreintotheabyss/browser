@@ -14,7 +14,7 @@ enum PropertyCopier {
 
   private typealias Copy = @Sendable (ComputedStyle, inout ComputedStyle) -> Void
 
-  private static func copier<Value: Equatable>(
+  private static func copier<Value: Equatable & SendableMetatype>(
     _ keyPath: WritableKeyPath<ComputedStyle, Value> & Sendable
   ) -> Copy {
     { source, target in target.update(keyPath, to: source[keyPath: keyPath]) }

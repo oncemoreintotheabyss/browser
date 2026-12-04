@@ -1,0 +1,2939 @@
+{
+  "suite": "https://github.com/tc39/test262",
+  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "description": "Calls of exec and test on a regular expression literal with a string literal, and what each test asserts: whether it matches, and the captures and index.",
+  "cases": [
+    {
+      "file": "annexB/built-ins/RegExp/RegExp-decimal-escape-class-range.js",
+      "pattern": "[\\d][\\12-\\14]{1,}[^\\d]",
+      "flags": "",
+      "input": "line1\\n\\n\\n\\n\\nline2",
+      "matches": true,
+      "captures": [
+        "1\\n\\n\\n\\n\\nl"
+      ],
+      "index": 4
+    },
+    {
+      "file": "annexB/built-ins/RegExp/incomplete_hex_unicode_escape.js",
+      "pattern": "\\x",
+      "flags": "",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/incomplete_hex_unicode_escape.js",
+      "pattern": "\\xa",
+      "flags": "",
+      "input": "xa",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/incomplete_hex_unicode_escape.js",
+      "pattern": "\\u",
+      "flags": "",
+      "input": "u",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/incomplete_hex_unicode_escape.js",
+      "pattern": "\\ua",
+      "flags": "",
+      "input": "ua",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed-lookbehind.js",
+      "pattern": "\\k<a>(?<=>)a",
+      "flags": "",
+      "input": "k<a>a",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed-lookbehind.js",
+      "pattern": "(?<=>)\\k<a>",
+      "flags": "",
+      "input": ">k<a>",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed-lookbehind.js",
+      "pattern": "\\k<a>(?<!a)a",
+      "flags": "",
+      "input": "k<a>a",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed-lookbehind.js",
+      "pattern": "(?<!a>)\\k<a>",
+      "flags": "",
+      "input": "k<a>",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\k<a>",
+      "flags": "",
+      "input": "k<a>",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\k<4>",
+      "flags": "",
+      "input": "k<4>",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\k<a",
+      "flags": "",
+      "input": "k<a",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\k",
+      "flags": "",
+      "input": "k",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "(?<a>\\a)",
+      "flags": "",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\k<a>(<a>x)",
+      "flags": "",
+      "input": "k<a><a>x",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\k<a>\\1",
+      "flags": "",
+      "input": "k<a>\\x01",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/named-groups/non-unicode-malformed.js",
+      "pattern": "\\1(b)\\k<a>",
+      "flags": "",
+      "input": "bk<a>",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T1.js",
+      "pattern": "[]a",
+      "flags": "",
+      "input": "\\0a\\0a",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T10.js",
+      "pattern": "[a-c\\d]+",
+      "flags": "",
+      "input": "\\n\\n\\abc324234\\n",
+      "matches": true,
+      "captures": [
+        "abc324234"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T11.js",
+      "pattern": "ab[.]?c",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T12.js",
+      "pattern": "a[b]c",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T13.js",
+      "pattern": "[a-z][^1-9][a-z]",
+      "flags": "",
+      "input": "a1b  b2c  c3d  def  f4g",
+      "matches": true,
+      "captures": [
+        "def"
+      ],
+      "index": 15
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T14.js",
+      "pattern": "[*&$]{3}",
+      "flags": "",
+      "input": "123*&$abc",
+      "matches": true,
+      "captures": [
+        "*&$"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T15.js",
+      "pattern": "[\\d][\\n][^\\d]",
+      "flags": "",
+      "input": "line1\\nline2",
+      "matches": true,
+      "captures": [
+        "1\\nl"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T2.js",
+      "pattern": "a[]",
+      "flags": "",
+      "input": "\\0a\\0a",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T3.js",
+      "pattern": "q[ax-zb](?=\\s+)",
+      "flags": "",
+      "input": "qYqy ",
+      "matches": true,
+      "captures": [
+        "qy"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T4.js",
+      "pattern": "q[ax-zb](?=\\s+)",
+      "flags": "",
+      "input": "tqaqy ",
+      "matches": true,
+      "captures": [
+        "qy"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T5.js",
+      "pattern": "q[ax-zb](?=\\s+)",
+      "flags": "",
+      "input": "tqa\\t  qy ",
+      "matches": true,
+      "captures": [
+        "qa"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T6.js",
+      "pattern": "ab[ercst]de",
+      "flags": "",
+      "input": "abcde",
+      "matches": true,
+      "captures": [
+        "abcde"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T7.js",
+      "pattern": "ab[erst]de",
+      "flags": "",
+      "input": "abcde",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T8.js",
+      "pattern": "[d-h]+",
+      "flags": "",
+      "input": "abcdefghijkl",
+      "matches": true,
+      "captures": [
+        "defgh"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A1_T9.js",
+      "pattern": "[1234567].{2}",
+      "flags": "",
+      "input": "abc6defghijkl",
+      "matches": true,
+      "captures": [
+        "6de"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T1.js",
+      "pattern": "[^]a",
+      "flags": "m",
+      "input": "a\\naba",
+      "matches": true,
+      "captures": [
+        "\\na"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T2.js",
+      "pattern": "a[^]",
+      "flags": "",
+      "input": "   a\\t\\n",
+      "matches": true,
+      "captures": [
+        "a\\t"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T3.js",
+      "pattern": "a[^b-z]\\s+",
+      "flags": "",
+      "input": "ab an az aY n",
+      "matches": true,
+      "captures": [
+        "aY "
+      ],
+      "index": 9
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T4.js",
+      "pattern": "[^\\b]+",
+      "flags": "g",
+      "input": "easy\\bto\\u0008ride",
+      "matches": true,
+      "captures": [
+        "easy"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T5.js",
+      "pattern": "a[^1-9]c",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T6.js",
+      "pattern": "a[^b]c",
+      "flags": "",
+      "input": "abc",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T7.js",
+      "pattern": "[^a-z]{4}",
+      "flags": "",
+      "input": "abc#$%def%&*@ghi",
+      "matches": true,
+      "captures": [
+        "%&*@"
+      ],
+      "index": 9
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A2_T8.js",
+      "pattern": "[^]",
+      "flags": "",
+      "input": "abc#$%def%&*@ghi",
+      "matches": true,
+      "captures": [
+        "a"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A3_T1.js",
+      "pattern": ".[\\b].",
+      "flags": "",
+      "input": "abc\\bdef",
+      "matches": true,
+      "captures": [
+        "c\\bd"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A3_T2.js",
+      "pattern": "c[\\b]{3}d",
+      "flags": "",
+      "input": "abc\\b\\b\\bdef",
+      "matches": true,
+      "captures": [
+        "c\\b\\b\\bd"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A3_T3.js",
+      "pattern": "[^\\[\\b\\]]+",
+      "flags": "",
+      "input": "abc\\bdef",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.13_A3_T4.js",
+      "pattern": "[^\\[\\b\\]]+",
+      "flags": "",
+      "input": "abcdef",
+      "matches": true,
+      "captures": [
+        "abcdef"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T1.js",
+      "pattern": "a|ab",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "a"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T10.js",
+      "pattern": "(?:ab|cd)+|ef",
+      "flags": "i",
+      "input": "AEKeFCDab",
+      "matches": true,
+      "captures": [
+        "eF"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T11.js",
+      "pattern": "11111|111",
+      "flags": "",
+      "input": "1111111111111111",
+      "matches": true,
+      "captures": [
+        "11111"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T12.js",
+      "pattern": "xyz|...",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T13.js",
+      "pattern": "(.)..|abc",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc",
+        "a"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T14.js",
+      "pattern": ".+: gr(a|e)y",
+      "flags": "",
+      "input": "color: grey",
+      "matches": true,
+      "captures": [
+        "color: grey",
+        "e"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T15.js",
+      "pattern": "(Rob)|(Bob)|(Robert)|(Bobby)",
+      "flags": "",
+      "input": "Hi Bob",
+      "matches": true,
+      "captures": [
+        "Bob",
+        null,
+        "Bob",
+        null,
+        null
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T16.js",
+      "pattern": "()|",
+      "flags": "",
+      "input": "",
+      "matches": true,
+      "captures": [
+        "",
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T17.js",
+      "pattern": "|()",
+      "flags": "",
+      "input": "",
+      "matches": true,
+      "captures": [
+        "",
+        null
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T2.js",
+      "pattern": "((a)|(ab))((c)|(bc))",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc",
+        "a",
+        "a",
+        null,
+        "bc",
+        null,
+        "bc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T3.js",
+      "pattern": "\\d{3}|[a-z]{4}",
+      "flags": "",
+      "input": "2, 12 and of course repeat 12",
+      "matches": true,
+      "captures": [
+        "cour"
+      ],
+      "index": 13
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T4.js",
+      "pattern": "\\d{3}|[a-z]{4}",
+      "flags": "",
+      "input": "2, 12 and 234 AND of course repeat 12",
+      "matches": true,
+      "captures": [
+        "234"
+      ],
+      "index": 10
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T5.js",
+      "pattern": "\\d{3}|[a-z]{4}",
+      "flags": "",
+      "input": "2, 12 and 23 AND 0.00.1",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T6.js",
+      "pattern": "ab|cd|ef",
+      "flags": "i",
+      "input": "AEKFCD",
+      "matches": true,
+      "captures": [
+        "CD"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T7.js",
+      "pattern": "ab|cd|ef",
+      "flags": "",
+      "input": "AEKFCD",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T8.js",
+      "pattern": "(?:ab|cd)+|ef",
+      "flags": "i",
+      "input": "AEKFCD",
+      "matches": true,
+      "captures": [
+        "CD"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.3_A1_T9.js",
+      "pattern": "(?:ab|cd)+|ef",
+      "flags": "i",
+      "input": "AEKFCDab",
+      "matches": true,
+      "captures": [
+        "CDab"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.5_A1_T1.js",
+      "pattern": "a[a-z]{2,4}",
+      "flags": "",
+      "input": "abcdefghi",
+      "matches": true,
+      "captures": [
+        "abcde"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.5_A1_T2.js",
+      "pattern": "a[a-z]{2,4}?",
+      "flags": "",
+      "input": "abcdefghi",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.5_A1_T3.js",
+      "pattern": "(aa|aabaac|ba|b|c)*",
+      "flags": "",
+      "input": "aabaac",
+      "matches": true,
+      "captures": [
+        "aaba",
+        "ba"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.5_A1_T4.js",
+      "pattern": "(z)((a+)?(b+)?(c))*",
+      "flags": "",
+      "input": "zaacbbbcac",
+      "matches": true,
+      "captures": [
+        "zaacbbbcac",
+        "z",
+        "ac",
+        "a",
+        null,
+        "c"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.5_A1_T5.js",
+      "pattern": "(a*)b\\1+",
+      "flags": "",
+      "input": "baaaac",
+      "matches": true,
+      "captures": [
+        "b",
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A1_T1.js",
+      "pattern": "s$",
+      "flags": "",
+      "input": "pairs\\nmakes\\tdouble",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A1_T2.js",
+      "pattern": "e$",
+      "flags": "",
+      "input": "pairs\\nmakes\\tdouble",
+      "matches": true,
+      "captures": [
+        "e"
+      ],
+      "index": 17
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A1_T3.js",
+      "pattern": "s$",
+      "flags": "m",
+      "input": "pairs\\nmakes\\tdouble",
+      "matches": true,
+      "captures": [
+        "s"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A1_T4.js",
+      "pattern": "[^e]$",
+      "flags": "mg",
+      "input": "pairs\\nmakes\\tdouble",
+      "matches": true,
+      "captures": [
+        "s"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A1_T5.js",
+      "pattern": "es$",
+      "flags": "mg",
+      "input": "pairs\\nmakes\\tdoubl\\u0065s",
+      "matches": true,
+      "captures": [
+        "es"
+      ],
+      "index": 17
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T1.js",
+      "pattern": "^m",
+      "flags": "",
+      "input": "pairs\\nmakes\\tdouble",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T10.js",
+      "pattern": "^\\d+",
+      "flags": "m",
+      "input": "abc\\n123xyz",
+      "matches": true,
+      "captures": [
+        "123"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T2.js",
+      "pattern": "^m",
+      "flags": "m",
+      "input": "pairs\\nmakes\\tdouble",
+      "matches": true,
+      "captures": [
+        "m"
+      ],
+      "index": 6
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T3.js",
+      "pattern": "^p[a-z]",
+      "flags": "",
+      "input": "pairs\\nmakes\\tdouble\\npesos",
+      "matches": true,
+      "captures": [
+        "pa"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T4.js",
+      "pattern": "^p[b-z]",
+      "flags": "m",
+      "input": "pairs\\nmakes\\tdouble\\npesos",
+      "matches": true,
+      "captures": [
+        "pe"
+      ],
+      "index": 19
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T5.js",
+      "pattern": "^[^p]",
+      "flags": "m",
+      "input": "pairs\\nmakes\\tdouble\\npesos",
+      "matches": true,
+      "captures": [
+        "m"
+      ],
+      "index": 6
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T6.js",
+      "pattern": "^ab",
+      "flags": "",
+      "input": "abcde",
+      "matches": true,
+      "captures": [
+        "ab"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T7.js",
+      "pattern": "^..^e",
+      "flags": "",
+      "input": "ab\\ncde",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T8.js",
+      "pattern": "^xxx",
+      "flags": "",
+      "input": "yyyyy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A2_T9.js",
+      "pattern": "^\\^+",
+      "flags": "",
+      "input": "^^^x",
+      "matches": true,
+      "captures": [
+        "^^^"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T1.js",
+      "pattern": "\\bp",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "p"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T10.js",
+      "pattern": "\\brobot\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "robot"
+      ],
+      "index": 13
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T11.js",
+      "pattern": "\\b\\w{5}\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "pilot"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T12.js",
+      "pattern": "\\bop",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "op"
+      ],
+      "index": 19
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T13.js",
+      "pattern": "op\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T14.js",
+      "pattern": "e\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffic\\u0065",
+      "matches": true,
+      "captures": [
+        "e"
+      ],
+      "index": 28
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T15.js",
+      "pattern": "\\be",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffic\\u0065",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T2.js",
+      "pattern": "ot\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "ot"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T3.js",
+      "pattern": "\\bot",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T4.js",
+      "pattern": "\\bso",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "so"
+      ],
+      "index": 6
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T5.js",
+      "pattern": "so\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T6.js",
+      "pattern": "[^o]t\\b",
+      "flags": "",
+      "input": "pilOt\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "Ot"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T7.js",
+      "pattern": "[^o]t\\b",
+      "flags": "i",
+      "input": "pilOt\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "et"
+      ],
+      "index": 10
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T8.js",
+      "pattern": "\\bro",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": true,
+      "captures": [
+        "ro"
+      ],
+      "index": 13
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A3_T9.js",
+      "pattern": "r\\b",
+      "flags": "",
+      "input": "pilot\\nsoviet robot\\topenoffice",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T1.js",
+      "pattern": "\\Bevil\\B",
+      "flags": "",
+      "input": "devils arise\\tfor\\nevil",
+      "matches": true,
+      "captures": [
+        "evil"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T2.js",
+      "pattern": "[f-z]e\\B",
+      "flags": "",
+      "input": "devils arise\\tfor\\nrevil",
+      "matches": true,
+      "captures": [
+        "re"
+      ],
+      "index": 17
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T3.js",
+      "pattern": "\\Bo\\B",
+      "flags": "i",
+      "input": "devils arise\\tfOr\\nrevil",
+      "matches": true,
+      "captures": [
+        "O"
+      ],
+      "index": 14
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T4.js",
+      "pattern": "\\B\\w\\B",
+      "flags": "",
+      "input": "devils arise\\tfor\\nrevil",
+      "matches": true,
+      "captures": [
+        "e"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T5.js",
+      "pattern": "\\w\\B",
+      "flags": "",
+      "input": "devils arise\\tfor\\nrevil",
+      "matches": true,
+      "captures": [
+        "d"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T6.js",
+      "pattern": "\\B\\w",
+      "flags": "",
+      "input": "devils arise\\tfor\\nrevil",
+      "matches": true,
+      "captures": [
+        "e"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T7.js",
+      "pattern": "\\B[^z]{4}\\B",
+      "flags": "",
+      "input": "devil arise\\tforzzx\\nevils",
+      "matches": true,
+      "captures": [
+        "il a"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A4_T8.js",
+      "pattern": "\\B\\w{4}\\B",
+      "flags": "",
+      "input": "devil arise\\tforzzx\\nevils",
+      "matches": true,
+      "captures": [
+        "orzz"
+      ],
+      "index": 13
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A5_T1.js",
+      "pattern": "^^^^^^^robot$$$$",
+      "flags": "",
+      "input": "robot",
+      "matches": true,
+      "captures": [
+        "robot"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A5_T2.js",
+      "pattern": "\\B\\B\\B\\B\\B\\Bbot\\b\\b\\b\\b\\b\\b\\b",
+      "flags": "",
+      "input": "robot wall-e",
+      "matches": true,
+      "captures": [
+        "bot"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A6_T1.js",
+      "pattern": "^.*?$",
+      "flags": "",
+      "input": "Hello World",
+      "matches": true,
+      "captures": [
+        "Hello World"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A6_T2.js",
+      "pattern": "^.*?",
+      "flags": "",
+      "input": "Hello World",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A6_T3.js",
+      "pattern": "^.*?(:|$)",
+      "flags": "",
+      "input": "Hello: World",
+      "matches": true,
+      "captures": [
+        "Hello:",
+        ":"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.6_A6_T4.js",
+      "pattern": "^.*(:|$)",
+      "flags": "",
+      "input": "Hello: World",
+      "matches": true,
+      "captures": [
+        "Hello: World",
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T1.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "the answer is 42",
+      "matches": true,
+      "captures": [
+        "42"
+      ],
+      "index": 14
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T10.js",
+      "pattern": "b{0,93}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": true,
+      "captures": [
+        "bbbbc"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T11.js",
+      "pattern": "bx{0,93}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": true,
+      "captures": [
+        "bc"
+      ],
+      "index": 6
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T12.js",
+      "pattern": ".{0,93}",
+      "flags": "",
+      "input": "weirwerdf",
+      "matches": true,
+      "captures": [
+        "weirwerdf"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T2.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "the 7 movie",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T3.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "the 20000 Leagues Under the Sea book",
+      "matches": true,
+      "captures": [
+        "2000"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T4.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "the Fahrenheit 451 book",
+      "matches": true,
+      "captures": [
+        "451"
+      ],
+      "index": 15
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T5.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "the 1984 novel",
+      "matches": true,
+      "captures": [
+        "1984"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T6.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "0a0\\u0031\\u0031b",
+      "matches": true,
+      "captures": [
+        "011"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T7.js",
+      "pattern": "\\d{2,4}",
+      "flags": "",
+      "input": "0a0\\u0031\\u003122b",
+      "matches": true,
+      "captures": [
+        "0112"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T8.js",
+      "pattern": "b{2,3}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": true,
+      "captures": [
+        "bbbc"
+      ],
+      "index": 4
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A1_T9.js",
+      "pattern": "b{42,93}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A2_T1.js",
+      "pattern": "\\w{3}\\d?",
+      "flags": "",
+      "input": "CE\\uFFFFL\\uFFDDbox127",
+      "matches": true,
+      "captures": [
+        "box1"
+      ],
+      "index": 5
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A2_T2.js",
+      "pattern": "\\w{3}\\d?",
+      "flags": "",
+      "input": "CELL\\uFFDDbox127",
+      "matches": true,
+      "captures": [
+        "CEL"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A2_T3.js",
+      "pattern": "b{2}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": true,
+      "captures": [
+        "bbc"
+      ],
+      "index": 5
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A2_T4.js",
+      "pattern": "b{8}",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T1.js",
+      "pattern": "\\s+java\\s+",
+      "flags": "",
+      "input": "language  java\\n",
+      "matches": true,
+      "captures": [
+        "  java\\n"
+      ],
+      "index": 8
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T10.js",
+      "pattern": "o+",
+      "flags": "",
+      "input": "abcdefg",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T11.js",
+      "pattern": "d+",
+      "flags": "",
+      "input": "abcdefg",
+      "matches": true,
+      "captures": [
+        "d"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T12.js",
+      "pattern": "(b+)(b+)(b+)",
+      "flags": "",
+      "input": "abbbbbbbc",
+      "matches": true,
+      "captures": [
+        "bbbbbbb",
+        "bbbbb",
+        "b",
+        "b"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T13.js",
+      "pattern": "(b+)(b*)",
+      "flags": "",
+      "input": "abbbbbbbc",
+      "matches": true,
+      "captures": [
+        "bbbbbbb",
+        "bbbbbbb",
+        ""
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T14.js",
+      "pattern": "b*b+",
+      "flags": "",
+      "input": "abbbbbbbc",
+      "matches": true,
+      "captures": [
+        "bbbbbbb"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T2.js",
+      "pattern": "\\s+java\\s+",
+      "flags": "",
+      "input": "\\t java object",
+      "matches": true,
+      "captures": [
+        "\\t java "
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T3.js",
+      "pattern": "\\s+java\\s+",
+      "flags": "",
+      "input": "\\t javax package",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T4.js",
+      "pattern": "\\s+java\\s+",
+      "flags": "",
+      "input": "java\\n\\nobject",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T5.js",
+      "pattern": "[a-z]+\\d+",
+      "flags": "",
+      "input": "x 2 ff 55 x2 as1 z12 abc12.0",
+      "matches": true,
+      "captures": [
+        "x2"
+      ],
+      "index": 10
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T6.js",
+      "pattern": "[a-z]+\\d+",
+      "flags": "",
+      "input": "__abc123.0",
+      "matches": true,
+      "captures": [
+        "abc123"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T7.js",
+      "pattern": "[a-z]+(\\d+)",
+      "flags": "",
+      "input": "x 2 ff 55 x2 as1 z12 abc12.0",
+      "matches": true,
+      "captures": [
+        "x2",
+        "2"
+      ],
+      "index": 10
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T8.js",
+      "pattern": "[a-z]+(\\d+)",
+      "flags": "",
+      "input": "__abc123.0",
+      "matches": true,
+      "captures": [
+        "abc123",
+        "123"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A3_T9.js",
+      "pattern": "d+",
+      "flags": "",
+      "input": "abcdddddefg",
+      "matches": true,
+      "captures": [
+        "ddddd"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T1.js",
+      "pattern": "[^\"]*",
+      "flags": "",
+      "input": "\"beast\"-nickname",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T10.js",
+      "pattern": "d*",
+      "flags": "",
+      "input": "abcddddefg",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T11.js",
+      "pattern": "cd*",
+      "flags": "",
+      "input": "abcddddefg",
+      "matches": true,
+      "captures": [
+        "cdddd"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T12.js",
+      "pattern": "cx*d",
+      "flags": "",
+      "input": "abcdefg",
+      "matches": true,
+      "captures": [
+        "cd"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T13.js",
+      "pattern": "(x*)(x+)",
+      "flags": "",
+      "input": "xxxxxxx",
+      "matches": true,
+      "captures": [
+        "xxxxxxx",
+        "xxxxxx",
+        "x"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T14.js",
+      "pattern": "(\\d*)(\\d+)",
+      "flags": "",
+      "input": "1234567890",
+      "matches": true,
+      "captures": [
+        "1234567890",
+        "123456789",
+        "0"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T15.js",
+      "pattern": "(\\d*)\\d(\\d+)",
+      "flags": "",
+      "input": "1234567890",
+      "matches": true,
+      "captures": [
+        "1234567890",
+        "12345678",
+        "0"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T16.js",
+      "pattern": "(x+)(x*)",
+      "flags": "",
+      "input": "xxxxxxx",
+      "matches": true,
+      "captures": [
+        "xxxxxxx",
+        "xxxxxxx",
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T17.js",
+      "pattern": "x*y+$",
+      "flags": "",
+      "input": "xxxxxxyyyyyy",
+      "matches": true,
+      "captures": [
+        "xxxxxxyyyyyy"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T18.js",
+      "pattern": "[\\d]*[\\s]*bc.",
+      "flags": "",
+      "input": "abcdef",
+      "matches": true,
+      "captures": [
+        "bcd"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T19.js",
+      "pattern": "bc..[\\d]*[\\s]*",
+      "flags": "",
+      "input": "abcdef",
+      "matches": true,
+      "captures": [
+        "bcde"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T2.js",
+      "pattern": "[^\"]*",
+      "flags": "",
+      "input": "alice said: \"don\\'t\"",
+      "matches": true,
+      "captures": [
+        "alice said: "
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T20.js",
+      "pattern": ".*",
+      "flags": "",
+      "input": "a1b2c3",
+      "matches": true,
+      "captures": [
+        "a1b2c3"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T21.js",
+      "pattern": "[xyz]*1",
+      "flags": "",
+      "input": "a0.b2.c3",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T3.js",
+      "pattern": "[^\"]*",
+      "flags": "",
+      "input": "before\\'i\\'start",
+      "matches": true,
+      "captures": [
+        "before\\'i\\'start"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T4.js",
+      "pattern": "[^\"]*",
+      "flags": "",
+      "input": "alice \\\"sweep\\\": \"don\\'t\"",
+      "matches": true,
+      "captures": [
+        "alice "
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T5.js",
+      "pattern": "[^\"]*",
+      "flags": "",
+      "input": "alice \\u0022sweep\\u0022: \"don\\'t\"",
+      "matches": true,
+      "captures": [
+        "alice "
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T6.js",
+      "pattern": "[\"'][^\"']*[\"']",
+      "flags": "",
+      "input": "alice \\u0022sweep\\u0022: \"don\\'t\"",
+      "matches": true,
+      "captures": [
+        "\\\"sweep\\\""
+      ],
+      "index": 6
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T7.js",
+      "pattern": "[\"'][^\"']*[\"']",
+      "flags": "",
+      "input": "alice cries out: \\'don\\'t\\'",
+      "matches": true,
+      "captures": [
+        "\\'don\\'"
+      ],
+      "index": 17
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T8.js",
+      "pattern": "[\"'][^\"']*[\"']",
+      "flags": "",
+      "input": "alice cries out: don\\'t",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A4_T9.js",
+      "pattern": "[\"'][^\"']*[\"']",
+      "flags": "",
+      "input": "alice cries out:\\\"\\\"",
+      "matches": true,
+      "captures": [
+        "\\\"\\\""
+      ],
+      "index": 16
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T1.js",
+      "pattern": "java(script)?",
+      "flags": "",
+      "input": "state: javascript is extension of ecma script",
+      "matches": true,
+      "captures": [
+        "javascript",
+        "script"
+      ],
+      "index": 7
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T10.js",
+      "pattern": "ab?c?d?x?y?z",
+      "flags": "",
+      "input": "123az789",
+      "matches": true,
+      "captures": [
+        "az"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T11.js",
+      "pattern": "\\??\\??\\??\\??\\??",
+      "flags": "",
+      "input": "?????",
+      "matches": true,
+      "captures": [
+        "?????"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T12.js",
+      "pattern": ".?.?.?.?.?.?.?",
+      "flags": "",
+      "input": "test",
+      "matches": true,
+      "captures": [
+        "test"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T2.js",
+      "pattern": "java(script)?",
+      "flags": "",
+      "input": "state: java and javascript are vastly different",
+      "matches": true,
+      "captures": [
+        "java",
+        null
+      ],
+      "index": 7
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T3.js",
+      "pattern": "java(script)?",
+      "flags": "",
+      "input": "state: both Java and JavaScript used in web development",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T4.js",
+      "pattern": "cd?e",
+      "flags": "",
+      "input": "abcdef",
+      "matches": true,
+      "captures": [
+        "cde"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T5.js",
+      "pattern": "cdx?e",
+      "flags": "",
+      "input": "abcdef",
+      "matches": true,
+      "captures": [
+        "cde"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T6.js",
+      "pattern": "o?pqrst",
+      "flags": "",
+      "input": "pqrstuvw",
+      "matches": true,
+      "captures": [
+        "pqrst"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T7.js",
+      "pattern": "x?y?z?",
+      "flags": "",
+      "input": "abcd",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T8.js",
+      "pattern": "x?ay?bz?c",
+      "flags": "",
+      "input": "abcd",
+      "matches": true,
+      "captures": [
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A5_T9.js",
+      "pattern": "b?b?b?b",
+      "flags": "",
+      "input": "abbbbc",
+      "matches": true,
+      "captures": [
+        "bbbb"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A6_T1.js",
+      "pattern": "b{2,}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": true,
+      "captures": [
+        "bbbbc"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A6_T2.js",
+      "pattern": "b{8,}c",
+      "flags": "",
+      "input": "aaabbbbcccddeeeefffff",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A6_T3.js",
+      "pattern": "\\d{1,}",
+      "flags": "",
+      "input": "wqe456646dsff",
+      "matches": true,
+      "captures": [
+        "456646"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A6_T4.js",
+      "pattern": "(123){1,}",
+      "flags": "",
+      "input": "123123",
+      "matches": true,
+      "captures": [
+        "123123",
+        "123"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A6_T5.js",
+      "pattern": "(123){1,}x\\1",
+      "flags": "",
+      "input": "123123x123",
+      "matches": true,
+      "captures": [
+        "123123x123",
+        "123"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.7_A6_T6.js",
+      "pattern": "x{1,2}x{1,}",
+      "flags": "",
+      "input": "xxxxxxx",
+      "matches": true,
+      "captures": [
+        "xxxxxxx"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A1_T1.js",
+      "pattern": "(?=(a+))",
+      "flags": "",
+      "input": "baaabac",
+      "matches": true,
+      "captures": [
+        "",
+        "aaa"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A1_T2.js",
+      "pattern": "(?=(a+))a*b\\1",
+      "flags": "",
+      "input": "baaabac",
+      "matches": true,
+      "captures": [
+        "aba",
+        "a"
+      ],
+      "index": 3
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A1_T3.js",
+      "pattern": "[Jj]ava([Ss]cript)?(?=\\:)",
+      "flags": "",
+      "input": "just Javascript: the way af jedi",
+      "matches": true,
+      "captures": [
+        "Javascript",
+        "script"
+      ],
+      "index": 5
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A1_T4.js",
+      "pattern": "[Jj]ava([Ss]cript)?(?=\\:)",
+      "flags": "",
+      "input": "taste of java: the cookbook ",
+      "matches": true,
+      "captures": [
+        "java",
+        null
+      ],
+      "index": 9
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A1_T5.js",
+      "pattern": "[Jj]ava([Ss]cript)?(?=\\:)",
+      "flags": "",
+      "input": "rhino is JavaScript engine",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T1.js",
+      "pattern": "(.*?)a(?!(a+)b\\2c)\\2(.*)",
+      "flags": "",
+      "input": "baaabaac",
+      "matches": true,
+      "captures": [
+        "baaabaac",
+        "ba",
+        null,
+        "abaac"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T10.js",
+      "pattern": "(?!a|b)|c",
+      "flags": "",
+      "input": "bc",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T11.js",
+      "pattern": "(?!a|b)|c",
+      "flags": "",
+      "input": "d",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T2.js",
+      "pattern": "Java(?!Script)([A-Z]\\w*)",
+      "flags": "",
+      "input": "using of JavaBeans technology",
+      "matches": true,
+      "captures": [
+        "JavaBeans",
+        "Beans"
+      ],
+      "index": 9
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T3.js",
+      "pattern": "Java(?!Script)([A-Z]\\w*)",
+      "flags": "",
+      "input": "using of Java language",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T4.js",
+      "pattern": "Java(?!Script)([A-Z]\\w*)",
+      "flags": "",
+      "input": "i'm a JavaScripter ",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T5.js",
+      "pattern": "Java(?!Script)([A-Z]\\w*)",
+      "flags": "",
+      "input": "JavaScr oops ipt ",
+      "matches": true,
+      "captures": [
+        "JavaScr",
+        "Scr"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T6.js",
+      "pattern": "(\\.(?!com|org)|\\/)",
+      "flags": "",
+      "input": "ah.info",
+      "matches": true,
+      "captures": [
+        ".",
+        "."
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T7.js",
+      "pattern": "(\\.(?!com|org)|\\/)",
+      "flags": "",
+      "input": "ah/info",
+      "matches": true,
+      "captures": [
+        "/",
+        "/"
+      ],
+      "index": 2
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T8.js",
+      "pattern": "(\\.(?!com|org)|\\/)",
+      "flags": "",
+      "input": "ah.com",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A2_T9.js",
+      "pattern": "(?!a|b)|c",
+      "flags": "",
+      "input": "",
+      "matches": true,
+      "captures": [
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T1.js",
+      "pattern": "([Jj]ava([Ss]cript)?)\\sis\\s(fun\\w*)",
+      "flags": "",
+      "input": "Learning javaScript is funny, really",
+      "matches": true,
+      "captures": [
+        "javaScript is funny",
+        "javaScript",
+        "Script",
+        "funny"
+      ],
+      "index": 9
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T10.js",
+      "pattern": "(\\d{3})(\\d{3})\\1\\2",
+      "flags": "",
+      "input": "123456123456",
+      "matches": true,
+      "captures": [
+        "123456123456",
+        "123",
+        "456"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T11.js",
+      "pattern": "a(..(..)..)",
+      "flags": "",
+      "input": "abcdefgh",
+      "matches": true,
+      "captures": [
+        "abcdefg",
+        "bcdefg",
+        "de"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T12.js",
+      "pattern": "(a(b(c)))(d(e(f)))",
+      "flags": "",
+      "input": "xabcdefg",
+      "matches": true,
+      "captures": [
+        "abcdef",
+        "abc",
+        "bc",
+        "c",
+        "def",
+        "ef",
+        "f"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T13.js",
+      "pattern": "(a(b(c)))(d(e(f)))\\2\\5",
+      "flags": "",
+      "input": "xabcdefbcefg",
+      "matches": true,
+      "captures": [
+        "abcdefbcef",
+        "abc",
+        "bc",
+        "c",
+        "def",
+        "ef",
+        "f"
+      ],
+      "index": 1
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T14.js",
+      "pattern": "a(.?)b\\1c\\1d\\1",
+      "flags": "",
+      "input": "abcd",
+      "matches": true,
+      "captures": [
+        "abcd",
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T19.js",
+      "pattern": "([\\S]+([ \\t]+[\\S]+)*)[ \\t]*=[ \\t]*[\\S]+",
+      "flags": "",
+      "input": "Course_Creator = Test",
+      "matches": true,
+      "captures": [
+        "Course_Creator = Test",
+        "Course_Creator",
+        null
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T2.js",
+      "pattern": "([Jj]ava([Ss]cript)?)\\sis\\s(fun\\w*)",
+      "flags": "",
+      "input": "Developing with Java is fun, try it",
+      "matches": true,
+      "captures": [
+        "Java is fun",
+        "Java",
+        null,
+        "fun"
+      ],
+      "index": 16
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T20.js",
+      "pattern": "^(A)?(A.*)$",
+      "flags": "",
+      "input": "AAA",
+      "matches": true,
+      "captures": [
+        "AAA",
+        "A",
+        "AA"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T21.js",
+      "pattern": "^(A)?(A.*)$",
+      "flags": "",
+      "input": "AA",
+      "matches": true,
+      "captures": [
+        "AA",
+        "A",
+        "A"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T22.js",
+      "pattern": "^(A)?(A.*)$",
+      "flags": "",
+      "input": "A",
+      "matches": true,
+      "captures": [
+        "A",
+        null,
+        "A"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T3.js",
+      "pattern": "([Jj]ava([Ss]cript)?)\\sis\\s(fun\\w*)",
+      "flags": "",
+      "input": "Developing with JavaScript is dangerous, do not try it without assistance",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T4.js",
+      "pattern": "(abc)",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc",
+        "abc"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T5.js",
+      "pattern": "a(bc)d(ef)g",
+      "flags": "",
+      "input": "abcdefg",
+      "matches": true,
+      "captures": [
+        "abcdefg",
+        "bc",
+        "ef"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T6.js",
+      "pattern": "(.{3})(.{4})",
+      "flags": "",
+      "input": "abcdefgh",
+      "matches": true,
+      "captures": [
+        "abcdefg",
+        "abc",
+        "defg"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T7.js",
+      "pattern": "(aa)bcd\\1",
+      "flags": "",
+      "input": "aabcdaabcd",
+      "matches": true,
+      "captures": [
+        "aabcdaa",
+        "aa"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T8.js",
+      "pattern": "(aa).+\\1",
+      "flags": "",
+      "input": "aabcdaabcd",
+      "matches": true,
+      "captures": [
+        "aabcdaa",
+        "aa"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.8_A3_T9.js",
+      "pattern": "(.{2}).+\\1",
+      "flags": "",
+      "input": "aabcdaabcd",
+      "matches": true,
+      "captures": [
+        "aabcdaa",
+        "aa"
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.9_A1_T1.js",
+      "pattern": "\\b(\\w+) \\1\\b",
+      "flags": "",
+      "input": "do you listen the the band",
+      "matches": true,
+      "captures": [
+        "the the",
+        "the"
+      ],
+      "index": 14
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.9_A1_T2.js",
+      "pattern": "([xu]\\d{2}([A-H]{2})?)\\1",
+      "flags": "",
+      "input": "x09x12x01x01u00FFu00FFx04x04x23",
+      "matches": true,
+      "captures": [
+        "x01x01",
+        "x01",
+        null
+      ],
+      "index": 6
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.9_A1_T3.js",
+      "pattern": "([xu]\\d{2}([A-H]{2})?)\\1",
+      "flags": "",
+      "input": "x09x12x01x05u00FFu00FFx04x04x23",
+      "matches": true,
+      "captures": [
+        "u00FFu00FF",
+        "u00FF",
+        "FF"
+      ],
+      "index": 12
+    },
+    {
+      "file": "built-ins/RegExp/S15.10.2.9_A1_T5.js",
+      "pattern": "(a*)b\\1+",
+      "flags": "",
+      "input": "baaac",
+      "matches": true,
+      "captures": [
+        "b",
+        ""
+      ],
+      "index": 0
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/misc.js",
+      "pattern": "(abc\\1)",
+      "flags": "",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc",
+        "abc"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/misc.js",
+      "pattern": "(abc\\1)",
+      "flags": "",
+      "input": "abc\\u1234",
+      "matches": true,
+      "captures": [
+        "abc",
+        "abc"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/misc.js",
+      "pattern": "(abc\\1)",
+      "flags": "i",
+      "input": "abc",
+      "matches": true,
+      "captures": [
+        "abc",
+        "abc"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/misc.js",
+      "pattern": "(abc\\1)",
+      "flags": "i",
+      "input": "abc\\u1234",
+      "matches": true,
+      "captures": [
+        "abc",
+        "abc"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/mutual-recursive.js",
+      "pattern": "(?<=a(.\\2)b(\\1)).{4}",
+      "flags": "",
+      "input": "aabcacbc",
+      "matches": true,
+      "captures": [
+        "cacb",
+        "a",
+        ""
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/mutual-recursive.js",
+      "pattern": "(?<=a(\\2)b(..\\1))b",
+      "flags": "",
+      "input": "aacbacb",
+      "matches": true,
+      "captures": [
+        "b",
+        "ac",
+        "ac"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/mutual-recursive.js",
+      "pattern": "(?<=(?:\\1b)(aa)).",
+      "flags": "",
+      "input": "aabaax",
+      "matches": true,
+      "captures": [
+        "x",
+        "aa"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/lookBehind/mutual-recursive.js",
+      "pattern": "(?<=(?:\\1|b)(aa)).",
+      "flags": "",
+      "input": "aaaax",
+      "matches": true,
+      "captures": [
+        "x",
+        "aa"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?<x>a)|(?<x>b)",
+      "flags": "",
+      "input": "bab",
+      "matches": true,
+      "captures": [
+        "b",
+        null,
+        "b"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?<x>b)|(?<x>a)",
+      "flags": "",
+      "input": "bab",
+      "matches": true,
+      "captures": [
+        "b",
+        "b",
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?:(?<x>a)|(?<x>b))\\k<x>",
+      "flags": "",
+      "input": "aa",
+      "matches": true,
+      "captures": [
+        "aa",
+        "a",
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?:(?<x>a)|(?<x>b))\\k<x>",
+      "flags": "",
+      "input": "bb",
+      "matches": true,
+      "captures": [
+        "bb",
+        null,
+        "b"
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?:(?:(?<x>a)|(?<x>b))\\k<x>){2}",
+      "flags": "",
+      "input": "abab",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?:(?<x>a)|(?<x>b))\\k<x>",
+      "flags": "",
+      "input": "abab",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?:(?<x>a)|(?<x>b))\\k<x>",
+      "flags": "",
+      "input": "cdef",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z)\\k<a>$",
+      "flags": "",
+      "input": "xx",
+      "matches": true,
+      "captures": [
+        "xx",
+        "x",
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z)\\k<a>$",
+      "flags": "",
+      "input": "z",
+      "matches": true,
+      "captures": [
+        "z",
+        null,
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z)\\k<a>$",
+      "flags": "",
+      "input": "zz",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "(?<a>x)|(?:zy\\k<a>)",
+      "flags": "",
+      "input": "zy",
+      "matches": true,
+      "captures": [
+        "zy",
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z){2}\\k<a>$",
+      "flags": "",
+      "input": "xz",
+      "matches": true,
+      "captures": [
+        "xz",
+        null,
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z){2}\\k<a>$",
+      "flags": "",
+      "input": "yz",
+      "matches": true,
+      "captures": [
+        "yz",
+        null,
+        null
+      ]
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z){2}\\k<a>$",
+      "flags": "",
+      "input": "xzx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-exec.js",
+      "pattern": "^(?:(?<a>x)|(?<a>y)|z){2}\\k<a>$",
+      "flags": "",
+      "input": "yzy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-test.js",
+      "pattern": "(?<x>a)|(?<x>b)",
+      "flags": "",
+      "input": "bab",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-test.js",
+      "pattern": "(?<x>b)|(?<x>a)",
+      "flags": "",
+      "input": "bab",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-test.js",
+      "pattern": "(?:(?<x>a)|(?<x>b))\\k<x>",
+      "flags": "",
+      "input": "aa",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/duplicate-names-test.js",
+      "pattern": "(?:(?<x>a)|(?<x>b))\\k<x>",
+      "flags": "",
+      "input": "bb",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/non-unicode-property-names.js",
+      "pattern": "(?<\\u0041>.)",
+      "flags": "",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/unicode-property-names.js",
+      "pattern": "(?<a\\uD801\\uDCA4>.)",
+      "flags": "u",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/unicode-property-names.js",
+      "pattern": "(?<\\u0041>.)",
+      "flags": "u",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/unicode-property-names.js",
+      "pattern": "(?<\\u{0041}>.)",
+      "flags": "u",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/unicode-property-names.js",
+      "pattern": "(?<a\\u{104A4}>.)",
+      "flags": "u",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/named-groups/unicode-property-names.js",
+      "pattern": "(?<a\\u{104A4}>.)",
+      "flags": "u",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/property-escapes/character-class.js",
+      "pattern": "[\\p{Hex}\\P{Hex}]",
+      "flags": "u",
+      "input": "\\u{1D306}",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/prototype/exec/u-lastindex-adv.js",
+      "pattern": "\\udf06",
+      "flags": "u",
+      "input": "\\ud834\\udf06",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/prototype/exec/y-fail-return.js",
+      "pattern": "b",
+      "flags": "y",
+      "input": "ab",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/prototype/test/y-fail-return.js",
+      "pattern": "b",
+      "flags": "y",
+      "input": "ab",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/regexp-class-chars.js",
+      "pattern": "[/]",
+      "flags": "",
+      "input": "/",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/regexp-class-chars.js",
+      "pattern": "[/]",
+      "flags": "",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/regexp-class-chars.js",
+      "pattern": "[//]",
+      "flags": "",
+      "input": "/",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/regexp-class-chars.js",
+      "pattern": "[//]",
+      "flags": "",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicode_character_class_backspace_escape.js",
+      "pattern": "[\\b]",
+      "flags": "u",
+      "input": "\\u0008",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_character_class_backspace_escape.js",
+      "pattern": "[\\b-A]",
+      "flags": "u",
+      "input": "A",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_full_case_folding.js",
+      "pattern": "[\\u0390]",
+      "flags": "ui",
+      "input": "\\u1fd3",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_full_case_folding.js",
+      "pattern": "[\\u1fd3]",
+      "flags": "ui",
+      "input": "\\u0390",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_full_case_folding.js",
+      "pattern": "[\\u03b0]",
+      "flags": "ui",
+      "input": "\\u1fe3",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_full_case_folding.js",
+      "pattern": "[\\u1fe3]",
+      "flags": "ui",
+      "input": "\\u03b0",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_full_case_folding.js",
+      "pattern": "[\\ufb05]",
+      "flags": "ui",
+      "input": "\\ufb06",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_full_case_folding.js",
+      "pattern": "[\\ufb06]",
+      "flags": "ui",
+      "input": "\\ufb05",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\^",
+      "flags": "u",
+      "input": "^",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\$",
+      "flags": "u",
+      "input": "$",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\\\",
+      "flags": "u",
+      "input": "\\\\",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\.",
+      "flags": "u",
+      "input": ".",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\*",
+      "flags": "u",
+      "input": "*",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\+",
+      "flags": "u",
+      "input": "+",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\?",
+      "flags": "u",
+      "input": "?",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\(",
+      "flags": "u",
+      "input": "(",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\)",
+      "flags": "u",
+      "input": ")",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\[",
+      "flags": "u",
+      "input": "[",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\]",
+      "flags": "u",
+      "input": "]",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\{",
+      "flags": "u",
+      "input": "{",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\}",
+      "flags": "u",
+      "input": "}",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\|",
+      "flags": "u",
+      "input": "|",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "\\/",
+      "flags": "u",
+      "input": "/",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\^]",
+      "flags": "u",
+      "input": "^",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\$]",
+      "flags": "u",
+      "input": "$",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\\\]",
+      "flags": "u",
+      "input": "\\\\",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\.]",
+      "flags": "u",
+      "input": ".",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\*]",
+      "flags": "u",
+      "input": "*",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\+]",
+      "flags": "u",
+      "input": "+",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\?]",
+      "flags": "u",
+      "input": "?",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\(]",
+      "flags": "u",
+      "input": "(",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\)]",
+      "flags": "u",
+      "input": ")",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\[]",
+      "flags": "u",
+      "input": "[",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\]]",
+      "flags": "u",
+      "input": "]",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\{]",
+      "flags": "u",
+      "input": "{",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\}]",
+      "flags": "u",
+      "input": "}",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\|]",
+      "flags": "u",
+      "input": "|",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicode_identity_escape.js",
+      "pattern": "[\\/]",
+      "flags": "u",
+      "input": "/",
+      "matches": true
+    }
+  ]
+}

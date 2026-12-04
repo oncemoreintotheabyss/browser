@@ -1,0 +1,27 @@
+{
+  "folder": "legacy-mb-tchinese/big5",
+  "characterFiles": [
+    { "upstream": "big5-decode-big5-hkscs.html", "resource": "big5_chars-big5-hkscs.html" },
+    { "upstream": "big5-decode-cn-big5.html", "resource": "big5_chars-cn-big5.html" },
+    { "upstream": "big5-decode-csbig5.html", "resource": "big5_chars-csbig5.html" },
+    { "upstream": "big5-decode-extra.html", "resource": "big5_chars_extra.html" },
+    { "upstream": "big5-decode-x-x-big5.html", "resource": "big5_chars-x-x-big5.html" },
+    { "upstream": "big5-decode.html", "resource": "big5_chars.html" }
+  ],
+  "errorFiles": [
+    {
+      "upstream": "big5-decode-errors.html",
+      "resource": "big5_errors.html",
+      "cases": [
+        { "name": "lead not 0x00 and no more bytes: AB", "expected": "FFFD" },
+        { "name": "lead not 0x00 and no more bytes: AB B5 AB", "expected": "594F FFFD" },
+        { "name": "lead not 0x00 and no more bytes: AB AB AB", "expected": "5782 FFFD" },
+        { "name": "lead byte outside 0x81-0xFE: FF", "expected": "FFFD" },
+        { "name": "lead byte outside 0x81-0xFE: AB AB FF", "expected": "594F FFFD" },
+        { "name": "trail byte outside 0x41-0xFE: AB 31", "expected": "FFFD 31" },
+        { "name": "trail byte outside 0x41-0xFE: AB FF", "expected": "FFFD" },
+        { "name": "pointer is null: C8 F2", "expected": "FFFD" }
+      ]
+    }
+  ]
+}

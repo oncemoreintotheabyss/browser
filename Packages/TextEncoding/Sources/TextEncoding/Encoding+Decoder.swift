@@ -18,7 +18,7 @@ extension Encoding {
   /// Returns a new decoder if this is one of the legacy multi-byte encodings.
   private func makeLegacyMultiByteDecoder() -> (any ByteDecoder)? {
     switch self {
-    case .big5: PendingDecoder()
+    case .big5: Big5Decoder()
     case .eucJP: PendingDecoder()
     case .eucKR: PendingDecoder()
     case .gb18030: GB18030Decoder()

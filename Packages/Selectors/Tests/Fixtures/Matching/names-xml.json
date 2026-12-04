@@ -1,0 +1,15 @@
+{
+  "source": "HTML, 'Case-sensitivity of selectors': HTML elements in an XML document are compared exactly. Written for this package; the expected matches were worked out by hand.",
+  "document": "xml",
+  "cases": [
+    { "selector": "div", "matches": ["div"] },
+    { "selector": "DIV", "matches": [] },
+    { "selector": ".Box", "matches": ["div"] },
+    { "selector": ".box", "matches": [] },
+    { "selector": "[type]", "matches": ["div"] },
+    { "selector": "[TYPE]", "matches": [] },
+    { "selector": "[type=TEXT]", "matches": ["div"] },
+    { "selector": "[type=text]", "matches": [] },
+    { "selector": "[type=text i]", "matches": ["div"] }
+  ]
+}

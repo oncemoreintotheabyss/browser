@@ -1,0 +1,319 @@
+{
+  "source": "css/selectors/has-relative-argument.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ".x:has(.a)",
+      "within": "main",
+      "matches": [
+        "d02",
+        "d06",
+        "d07",
+        "d09",
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(.a > .b)",
+      "within": "main",
+      "matches": [
+        "d09"
+      ]
+    },
+    {
+      "selector": ".x:has(.a .b)",
+      "within": "main",
+      "matches": [
+        "d09",
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(.a + .b)",
+      "within": "main",
+      "matches": [
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(.a ~ .b)",
+      "within": "main",
+      "matches": [
+        "d02",
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(> .a)",
+      "within": "main",
+      "matches": [
+        "d02",
+        "d07",
+        "d09",
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(> .a > .b)",
+      "within": "main",
+      "matches": [
+        "d09"
+      ]
+    },
+    {
+      "selector": ".x:has(> .a .b)",
+      "within": "main",
+      "matches": [
+        "d09",
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(> .a + .b)",
+      "within": "main",
+      "matches": [
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(> .a ~ .b)",
+      "within": "main",
+      "matches": [
+        "d02",
+        "d12"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .a)",
+      "within": "main",
+      "matches": [
+        "d19",
+        "d21",
+        "d24",
+        "d28",
+        "d32",
+        "d37",
+        "d40",
+        "d46"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .a > .b)",
+      "within": "main",
+      "matches": [
+        "d21"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .a .b)",
+      "within": "main",
+      "matches": [
+        "d21",
+        "d24"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .a + .b)",
+      "within": "main",
+      "matches": [
+        "d28",
+        "d32",
+        "d37"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .a ~ .b)",
+      "within": "main",
+      "matches": [
+        "d19",
+        "d21",
+        "d24",
+        "d28",
+        "d32",
+        "d37",
+        "d40"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .a)",
+      "within": "main",
+      "matches": [
+        "d18",
+        "d19",
+        "d21",
+        "d24",
+        "d28",
+        "d32",
+        "d37",
+        "d40",
+        "d46"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .a > .b)",
+      "within": "main",
+      "matches": [
+        "d18",
+        "d19",
+        "d21"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .a .b)",
+      "within": "main",
+      "matches": [
+        "d18",
+        "d19",
+        "d21",
+        "d24"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .a + .b)",
+      "within": "main",
+      "matches": [
+        "d18",
+        "d19",
+        "d21",
+        "d24",
+        "d28",
+        "d32",
+        "d37"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .a + .b > .c)",
+      "within": "main",
+      "matches": [
+        "d18",
+        "d19",
+        "d21",
+        "d24",
+        "d28"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .a + .b .c)",
+      "within": "main",
+      "matches": [
+        "d18",
+        "d19",
+        "d21",
+        "d24",
+        "d28",
+        "d32"
+      ]
+    },
+    {
+      "selector": ".x:has(.d .e)",
+      "within": "main",
+      "matches": [
+        "d48",
+        "d49",
+        "d50"
+      ]
+    },
+    {
+      "selector": ".x:has(.d .e) .f",
+      "within": "main",
+      "matches": [
+        "d54"
+      ]
+    },
+    {
+      "selector": ".x:has(> .d)",
+      "within": "main",
+      "matches": [
+        "d49",
+        "d50"
+      ]
+    },
+    {
+      "selector": ".x:has(> .d) .f",
+      "within": "main",
+      "matches": [
+        "d54"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .d ~ .e)",
+      "within": "main",
+      "matches": [
+        "d48",
+        "d55",
+        "d56"
+      ]
+    },
+    {
+      "selector": ".x:has(~ .d ~ .e) ~ .f",
+      "within": "main",
+      "matches": [
+        "d60"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .d ~ .e)",
+      "within": "main",
+      "matches": [
+        "d55",
+        "d56"
+      ]
+    },
+    {
+      "selector": ".x:has(+ .d ~ .e) ~ .f",
+      "within": "main",
+      "matches": [
+        "d60"
+      ]
+    },
+    {
+      "selector": ".y:has(> .g .h)",
+      "within": "main",
+      "matches": [
+        "d63",
+        "d71"
+      ]
+    },
+    {
+      "selector": ".y:has(.g .h)",
+      "within": "main",
+      "matches": [
+        "d63",
+        "d68",
+        "d71"
+      ]
+    },
+    {
+      "selector": ".y:has(> .g .h) .i",
+      "within": "main",
+      "matches": [
+        "d67",
+        "d75"
+      ]
+    },
+    {
+      "selector": ".y:has(.g .h) .i",
+      "within": "main",
+      "matches": [
+        "d67",
+        "d75"
+      ]
+    },
+    {
+      "selector": ".d .x:has(.e)",
+      "within": "main",
+      "matches": [
+        "d51",
+        "d52"
+      ]
+    },
+    {
+      "selector": ".d ~ .x:has(~ .e)",
+      "within": "main",
+      "matches": [
+        "d57",
+        "d58"
+      ]
+    }
+  ]
+}

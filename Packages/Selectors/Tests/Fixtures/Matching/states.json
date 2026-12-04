@@ -1,0 +1,32 @@
+{
+  "source": "Selectors Level 4, sections 8, 9, and 12: the pseudo-classes whose truth comes from the host. The tree's test-states attributes say which states each element is in. Written for this package; the expected matches were worked out by hand.",
+  "cases": [
+    { "selector": ":hover", "matches": ["link"] },
+    { "selector": "a:link:hover", "matches": ["link"] },
+    { "selector": ":any-link", "matches": ["link"] },
+    { "selector": ":visited", "matches": [] },
+    { "selector": ":active", "matches": [] },
+    { "selector": ":target", "matches": [] },
+    { "selector": ":focus", "matches": ["input"] },
+    { "selector": ":focus-visible", "matches": ["input"] },
+    { "selector": ":focus-within", "matches": ["form"] },
+    { "selector": ":checked", "matches": ["input"] },
+    { "selector": ":indeterminate", "matches": [] },
+    { "selector": ":enabled", "matches": ["input"] },
+    { "selector": ":disabled", "matches": ["other"] },
+    { "selector": ":required", "matches": ["input"] },
+    { "selector": ":optional", "matches": ["other"] },
+    { "selector": ":read-write", "matches": ["input"] },
+    { "selector": ":read-only", "matches": ["other"] },
+    { "selector": ":valid", "matches": ["form", "input"] },
+    { "selector": ":invalid", "matches": [] },
+    { "selector": ":placeholder-shown", "matches": [] },
+    { "selector": ":default", "matches": [] },
+    { "selector": ":defined", "matches": [] },
+    { "selector": "input:not(:disabled)", "matches": ["input"] },
+    { "selector": ":is(:hover, :focus)", "matches": ["link", "input"] },
+    { "selector": "form:has(:focus)", "matches": ["form"] },
+    { "selector": "form:has(:checked + :disabled)", "matches": ["form"] },
+    { "selector": ":focus ~ input", "matches": ["other"] }
+  ]
+}

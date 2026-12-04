@@ -1,0 +1,23 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>
+<main id="main">
+  <div id="a" class="ancestor">
+    <div id="b" class="parent ancestor">
+      <div id="c" class="sibling descendant">
+        <div id="d" class="descendant"></div>
+      </div>
+      <div id="e" class="target descendant"></div>
+    </div>
+    <div id="f" class="parent ancestor">
+      <div id="g" class="target descendant"></div>
+    </div>
+    <div id="h" class="parent ancestor">
+      <div id="i" class="target descendant"></div>
+      <div id="j" class="sibling descendant">
+        <div id="k" class="descendant"></div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

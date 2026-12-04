@@ -1,0 +1,25 @@
+<html xmlns="http://www.w3.org/1999/xhtml" id="html" lang="en">
+<head id="head"><title id="title">Structure</title></head>
+<body id="body">
+  <ul id="list" class="menu">
+    <li id="li1" class="item first">one</li>
+    <li id="li2" class="item">two</li>
+    <!-- a comment between siblings is not a sibling -->
+    <li id="li3" class="item important">three</li>
+    <li id="li4">four</li>
+    <li id="li5" class="item important">five</li>
+  </ul>
+  <div id="mixed">
+    <h2 id="h2a">a</h2>
+    <p id="p1">one</p>
+    <h2 id="h2b">b</h2>
+    <p id="p2">two</p>
+    <span id="span1"></span>
+    <p id="p3">three</p>
+  </div>
+  <p id="empty"></p>
+  <p id="comment-only"><!-- only a comment --></p>
+  <p id="space"> </p>
+  <div id="only-parent"><em id="only"></em></div>
+</body>
+</html>

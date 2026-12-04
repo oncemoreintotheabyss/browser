@@ -1,0 +1,8 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<body>
+<div id="div" class="Box" title="Hello World" data-x="a-b" lang="en-US">
+<svg:svg id="svg"><svg:foreignObject id="fo"/><svg:a id="link" xlink:href="#x" href="#y"/></svg:svg>
+<input id="input" type="TEXT" DISABLED="disabled"/>
+</div>
+</body>
+</html>

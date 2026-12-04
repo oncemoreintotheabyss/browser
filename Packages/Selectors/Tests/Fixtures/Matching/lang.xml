@@ -1,0 +1,11 @@
+<html xmlns="http://www.w3.org/1999/xhtml" id="html" lang="en">
+<body id="body">
+<p id="p1">inherits en</p>
+<div id="fr" lang="fr-CA"><span id="s1">inherits fr-CA</span></div>
+<div id="de" lang="de-Latn-DE-1996"></div>
+<div id="und" lang="und"></div>
+<div id="none" lang=""><span id="s2">language not known</span></div>
+<div id="zh" lang="zh-Hant-TW"></div>
+<div id="x" lang="en-x-private"></div>
+</body>
+</html>

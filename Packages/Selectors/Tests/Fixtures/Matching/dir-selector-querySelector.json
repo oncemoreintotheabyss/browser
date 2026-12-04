@@ -1,0 +1,32 @@
+{
+  "source": "css/selectors/dir-selector-querySelector.html: its document.querySelector() calls. The tree is the test's #outer in a document with only a title before it, so that no element of the test page's own head is the fourth child of anything. Directionality comes from the test conformer's stand-in: the nearest dir attribute that says rtl, and otherwise ltr.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ":dir(lol)", "matches": [] },
+    { "selector": ":dir(lol )", "matches": [] },
+    { "selector": ":dir( auto)", "matches": [] },
+    { "selector": ":dir(\nauto\t)", "matches": [] },
+    { "selector": ":dir(rtl)", "first": "div2_3" },
+    { "selector": "*:dir(rtl)", "first": "div2_3" },
+    { "selector": "div:dir(ltr)", "first": "outer" },
+    { "selector": "div:dir(ltr):dir(ltr)", "first": "outer" },
+    { "selector": ":dir(rtl)#div3_3", "first": "div3_3" },
+    { "selector": ":nth-child(2):dir(rtl)", "matches": [] },
+    { "selector": ":nth-child(3):dir(rtl)", "first": "div2_3" },
+    { "selector": ":nth-child(4):dir(ltr)", "first": "div4" },
+    { "selector": ":nth-last-child(3):dir(rtl)", "first": "div3" },
+    { "selector": "#div2 :dir(ltr)", "first": "div2_1" },
+    { "selector": ":dir(rtl) div", "first": "div3_1" },
+    { "selector": "div + :dir(ltr)", "first": "div2" },
+    { "selector": ":dir(ltr) + :dir(rtl)", "first": "div2_3" },
+    { "selector": ":dir(rtl) :dir(rtl)", "first": "div3_1" },
+    { "selector": ":dir(rtl) + :dir(ltr)", "first": "div3_2" },
+    { "selector": ":dir(rtl) ~ :dir(rtl)", "first": "div3_3" },
+    { "selector": ":dir(rtl) :dir(ltr)", "first": "div3_2" },
+    { "selector": "* :dir(rtl) *", "first": "div3_1" },
+    { "selector": "div :dir(rtl) div", "first": "div3_1" },
+    { "selector": ":dir(ltr) :dir(rtl) + :dir(ltr)", "first": "div3_2" },
+    { "selector": ":dir(ltr) + :dir(rtl) + * + *", "first": "div5" },
+    { "selector": ":dir(rtl) > * > :dir(rtl)", "first": "div3_1_1" }
+  ]
+}

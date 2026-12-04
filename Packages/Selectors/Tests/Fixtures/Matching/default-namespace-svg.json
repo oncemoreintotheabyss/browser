@@ -1,0 +1,13 @@
+{
+  "source": "css/selectors/is-default-ns-001.html, is-default-ns-002.html, not-default-ns-001.html, not-default-ns-002.html: the selectors of their style rules, under their '@namespace url(http://www.w3.org/2000/svg)'. The tree is the tests' div and disabled input in one document, with ids added. Each test passes when its rule applies, or does not, as listed here.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "defaultNamespace": "http://www.w3.org/2000/svg",
+  "cases": [
+    { "selector": "*|*:is(div)", "matches": [] },
+    { "selector": "*|*:is(:disabled)", "matches": ["input"] },
+    { "selector": "*|div", "matches": ["div"] },
+    { "selector": "*|*:not(div)", "matches": ["html", "body", "div", "input"] },
+    { "selector": "*|input", "matches": ["input"] },
+    { "selector": "*|input:not(:disabled)", "matches": [] }
+  ]
+}

@@ -1,0 +1,5 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:one="http://dummy1/" xmlns:two="http://dummy2/">
+<body>
+<div id="container"><span/><span/><span id="html" test-span=""/><one:span/><one:span/><one:span id="dummy1" test-span=""/><two:span/><two:span/><two:span id="dummy2" test-span=""/></div>
+</body>
+</html>

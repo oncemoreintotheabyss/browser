@@ -1,0 +1,147 @@
+{
+  "source": "css/selectors/has-basic.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ":has(#a)",
+      "within": "main",
+      "matches": []
+    },
+    {
+      "selector": ":has(.ancestor)",
+      "within": "main",
+      "matches": [
+        "a"
+      ]
+    },
+    {
+      "selector": ":has(.target)",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "f",
+        "h"
+      ]
+    },
+    {
+      "selector": ":has(.descendant)",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "c",
+        "f",
+        "h",
+        "j"
+      ]
+    },
+    {
+      "selector": ".parent:has(.target)",
+      "within": "main",
+      "matches": [
+        "b",
+        "f",
+        "h"
+      ]
+    },
+    {
+      "selector": ":has(.sibling ~ .target)",
+      "within": "main",
+      "matches": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "selector": ".parent:has(.sibling ~ .target)",
+      "within": "main",
+      "matches": [
+        "b"
+      ]
+    },
+    {
+      "selector": ":has(:is(.target ~ .sibling .descendant))",
+      "within": "main",
+      "matches": [
+        "a",
+        "h",
+        "j"
+      ]
+    },
+    {
+      "selector": ".parent:has(:is(.target ~ .sibling .descendant))",
+      "within": "main",
+      "matches": [
+        "h"
+      ]
+    },
+    {
+      "selector": ".sibling:has(.descendant) ~ .target",
+      "within": "main",
+      "matches": [
+        "e"
+      ]
+    },
+    {
+      "selector": ":has(> .parent)",
+      "within": "main",
+      "matches": [
+        "a"
+      ]
+    },
+    {
+      "selector": ":has(> .target)",
+      "within": "main",
+      "matches": [
+        "b",
+        "f",
+        "h"
+      ]
+    },
+    {
+      "selector": ":has(> .parent, > .target)",
+      "within": "main",
+      "matches": [
+        "a",
+        "b",
+        "f",
+        "h"
+      ]
+    },
+    {
+      "selector": ":has(+ #h)",
+      "within": "main",
+      "matches": [
+        "f"
+      ]
+    },
+    {
+      "selector": ".parent:has(~ #h)",
+      "within": "main",
+      "matches": [
+        "b",
+        "f"
+      ]
+    },
+    {
+      "selector": ".sibling:has(.descendant)",
+      "within": "main",
+      "first": "c"
+    },
+    {
+      "selector": ".ancestor:has(.descendant)",
+      "closestFrom": "k",
+      "matches": [
+        "h"
+      ]
+    },
+    {
+      "selector": ":has(.target ~ .sibling .descendant)",
+      "element": "h",
+      "matches": [
+        "h"
+      ]
+    }
+  ]
+}

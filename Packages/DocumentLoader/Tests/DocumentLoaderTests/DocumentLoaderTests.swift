@@ -120,6 +120,23 @@ import WebURL
     }
   }
 
+  @Test func decodesWithoutParsing() async throws {
+    let response = try await Self.loader.response(for: Self.web("koi8-r.html"))
+    let decoded = try Self.loader.decode(response)
+
+    #expect(decoded.text.contains("<title>Привет</title>"))
+    // No parser met the `meta`, so the prescan's guess stays tentative.
+    #expect(decoded.encoding == SniffedEncoding(encoding: .koi8R, confidence: .tentative))
+  }
+
+  @Test func decodingRefusesAResponseThatIsNotHTML() async throws {
+    let response = try await Self.loader.response(for: Self.web("plain.txt"))
+
+    #expect(throws: LoadingError.unsupportedMIMEType(MIMEType(type: "text", subtype: "plain"))) {
+      try Self.loader.decode(response)
+    }
+  }
+
   @Test func passesTheScriptingFlagToTheParser() throws {
     let url = try #require(WebURL("https://example.test/"))
     let body = Array("<noscript><p>x</p></noscript>".utf8)

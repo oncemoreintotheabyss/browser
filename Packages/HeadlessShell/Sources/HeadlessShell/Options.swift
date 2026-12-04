@@ -13,10 +13,11 @@ struct Options: Equatable {
   }
 
   static let usage = """
-    usage: HeadlessShell [options] [file]
+    usage: HeadlessShell [options] [file or URL]
 
-    Parses an HTML file (or standard input, when there is no file or it is -) into the DOM
-    and prints the tree.
+    Loads an HTML file, an http, https, or file URL, or standard input (when there is no
+    argument or it is -), parses it into the DOM, and prints the tree. The outline starts
+    with the encoding the bytes were decoded with and its confidence.
 
     options:
       --format outline|html5lib   how to print the tree (default: outline)

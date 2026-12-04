@@ -1,0 +1,13 @@
+#encoding KOI8-R (certain)
+#document (no-quirks mode)
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <meta charset="koi8-r">
+      "\n"
+      <title>
+        "Привет"
+      "\n"
+    <body>
+      <p>
+        "Мир\n"

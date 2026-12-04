@@ -33,17 +33,21 @@ public struct DocumentLoader: Sendable {
 
   /// Loads the document at `url`.
   public func load(_ url: WebURL) async throws(LoadingError) -> LoadedDocument {
+    try await document(from: response(for: url), isLocal: url.scheme == "file")
+  }
+
+  /// The bytes at `url` and what came with them, without parsing: a file read from disk, or
+  /// the transport's response.
+  public func response(for url: WebURL) async throws(LoadingError) -> TransportResponse {
     switch url.scheme {
     case "file":
-      return try document(from: Self.readFile(url), isLocal: true)
+      return try Self.readFile(url)
     case "http", "https":
-      let response: TransportResponse
       do {
-        response = try await transport.fetch(url)
+        return try await transport.fetch(url)
       } catch {
         throw .transportFailed(message: String(describing: error))
       }
-      return try document(from: response)
     default:
       throw .unsupportedScheme(url.scheme)
     }
@@ -56,16 +60,10 @@ public struct DocumentLoader: Sendable {
     from response: TransportResponse,
     isLocal: Bool = false
   ) throws(LoadingError) -> LoadedDocument {
-    let mimeType = Self.mimeType(of: response)
-    guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
-    let sniffer = EncodingSniffer(
-      transportCharset: mimeType["charset"],
-      defaultEncoding: defaultEncoding,
-      detectsUTF8: isLocal
-    )
+    let mimeType = try Self.htmlMIMEType(of: response)
     let parsed = HTMLDocumentParse(
       bytes: response.body,
-      sniffed: sniffer.sniff(response.body),
+      sniffed: sniffer(for: mimeType, isLocal: isLocal).sniff(response.body),
       isScriptingEnabled: isScriptingEnabled
     )
     return LoadedDocument(
@@ -78,11 +76,35 @@ public struct DocumentLoader: Sendable {
     )
   }
 
-  /// The response's MIME type. Without a `Content-Type` that parses, it is taken to be HTML:
-  /// the MIME Sniffing Standard's rules for unknown types are not implemented yet.
-  static func mimeType(of response: TransportResponse) -> MIMEType {
-    response.contentType.flatMap(MIMEType.extract(fromContentType:))
+  /// The text of an HTML response, decoded with the sniffing algorithm's result, without
+  /// parsing it: for markup that is parsed some other way, as a fragment, say. With no parser,
+  /// nothing changes the encoding later, and a tentative encoding stays tentative.
+  public func decode(
+    _ response: TransportResponse,
+    isLocal: Bool = false
+  ) throws(LoadingError) -> (text: String, encoding: SniffedEncoding) {
+    let mimeType = try Self.htmlMIMEType(of: response)
+    let sniffed = sniffer(for: mimeType, isLocal: isLocal).sniff(response.body)
+    return (text: sniffed.encoding.decode(response.body), encoding: sniffed)
+  }
+
+  /// The response's MIME type, which must be HTML. Without a `Content-Type` that parses, it is
+  /// taken to be HTML: the MIME Sniffing Standard's rules for unknown types are not implemented
+  /// yet.
+  static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
+    let mimeType =
+      response.contentType.flatMap(MIMEType.extract(fromContentType:))
       ?? MIMEType(type: "text", subtype: "html")
+    guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
+    return mimeType
+  }
+
+  private func sniffer(for mimeType: MIMEType, isLocal: Bool) -> EncodingSniffer {
+    EncodingSniffer(
+      transportCharset: mimeType["charset"],
+      defaultEncoding: defaultEncoding,
+      detectsUTF8: isLocal
+    )
   }
 
   /// A file's bytes, with the MIME type its extension implies as the content type.

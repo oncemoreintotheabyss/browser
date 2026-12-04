@@ -18,6 +18,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Array` with `from`, `isArray`, `of`, @@species, every method of Array.prototype in ECMA-262 section 23.1.3 (ArraySpeciesCreate where the specification uses it), @@unscopables, and Array Iterators with internal slots.
 - `Math`, every function and constant but `sumPrecise`.
 - `JSON.parse` (with a reviver) and `JSON.stringify`.
+- `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
@@ -42,11 +43,11 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 17,854 | 47,485 |
+| all | 19,622 | 47,485 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 25,679 | 44,709 |
+| all | 25,735 | 44,709 |
 | expressions | 12,444 | 21,394 |
 | statements | 9,495 | 18,119 |
 | literals | 868 | 1,041 |
@@ -78,6 +79,11 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Map and Set keep their entries in place and never compact.** `values` holds the entries in insertion order and `positions` finds a key's place; keys are canonicalized first (-0 as +0, a string as its atom), so SameValueZero is identity and a Swift dictionary does the lookup. A deleted entry becomes `.empty` where it was, and `clear` empties every entry rather than the array, so an iterator's position stays right through any change and sees entries added later. The cost is that a Map with heavy churn grows until it is collected; compacting when no iterator is live is the fix when profiles ask.
+- **Weakness is the heap's ephemerons.** A WeakMap's or WeakSet's entries, and a WeakRef's target, are `ephemerons` keyed by the object or unregistered symbol itself. A WeakRef's target is also kept by a persistent root until the job ends (AddToKeptObjects); `run` calls `clearKeptObjects()` when a Script finishes.
+- **FinalizationRegistry cleanup is the embedder's job to schedule.** A collection moves the held values of dead targets to the registry's `finalized`; `runFinalizationCleanup()` calls the callbacks, and the embedder calls it where HostEnqueueFinalizationRegistryCleanupJob's job would run, such as between tasks. It is the first host job; Promise reactions will be the next, through the same kind of seam when Promise lands.
+- **Intrinsics made by installers live in `Realm.intrinsics`.** `realm[.mapPrototype]` and the rest are a keyed table, so a new family adds an `Intrinsic` case rather than a field and an argument to CreateRealm's initializer.
 
 - **Array.prototype's methods follow the specification's generic steps, with no fast paths.** Every method works through [[Get]], [[HasProperty]], and the "OrThrow" operations on any array-like, counting each iteration toward the step limit, and roots what it holds across calls into scripts. Index ranges are walked with strides, never materialized, since an array-like's `length` may be 2^53 - 1. Dense-array fast paths wait for profiles. `sort` is a stable bottom-up merge sort whose comparisons may throw.
 - **JSON.parse reads code units straight into heap values.** `JSONParser` runs no user code, so it needs no roots until the reviver runs; nesting past 2,000 levels is a SyntaxError rather than a native stack overflow, and the reviver and `stringify` count their recursion toward `maximumNestedRuns`. The json-parse-with-source additions (`JSON.rawJSON`, the reviver's context argument) are not here yet.

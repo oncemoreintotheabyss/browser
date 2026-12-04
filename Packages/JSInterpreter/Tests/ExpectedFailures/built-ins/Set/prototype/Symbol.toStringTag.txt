@@ -1,2 +1,0 @@
-property-descriptor.js sloppy
-property-descriptor.js strict

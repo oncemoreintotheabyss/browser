@@ -7,11 +7,16 @@ import SwiftUI
 /// plus what the person is typing into the address bar.
 @MainActor
 @Observable
-final class BrowserTabViewModel {
-  /// The name of the engine rendering this tab.
-  let engineName: String
+final class BrowserTabViewModel: Identifiable {
+  /// What tells this tab apart from the others in its window. A tab keeps
+  /// its identity when it changes engines.
+  let id = UUID()
 
-  private let page: any Page
+  /// The engine rendering this tab.
+  private(set) var engine: any Engine
+
+  /// The page this tab shows, made by ``engine``.
+  private var page: any Page
 
   /// What has been typed into the address bar and not yet submitted.
   /// `nil` when the address bar is showing the page's own URL.
@@ -26,13 +31,35 @@ final class BrowserTabViewModel {
   private let searchProvider: SearchProvider
 
   convenience init(engine: any Engine, searchProvider: SearchProvider) {
-    self.init(engineName: engine.name, page: engine.makePage(), searchProvider: searchProvider)
+    self.init(engine: engine, page: engine.makePage(), searchProvider: searchProvider)
   }
 
-  init(engineName: String, page: any Page, searchProvider: SearchProvider) {
-    self.engineName = engineName
+  /// - Parameter page: A page made by `engine`. Passed in so a test can keep
+  ///   hold of the page its tab is showing.
+  init(engine: any Engine, page: any Page, searchProvider: SearchProvider) {
+    self.engine = engine
     self.page = page
     self.searchProvider = searchProvider
+  }
+
+  /// The name of the engine rendering this tab.
+  var engineName: String {
+    engine.name
+  }
+
+  /// Renders this tab with another engine: a new page from that engine takes
+  /// over, and loads what the tab was showing. The tab's history does not
+  /// carry over, because a history belongs to an engine's page. Does nothing
+  /// when the tab already uses an engine of that name.
+  func switchEngine(to newEngine: any Engine) {
+    guard newEngine.name != engine.name else { return }
+
+    let url = shownURL
+    engine = newEngine
+    page = newEngine.makePage()
+    if let url {
+      page.load(url)
+    }
   }
 
   /// The text in the address bar: what is being typed, or else the URL of

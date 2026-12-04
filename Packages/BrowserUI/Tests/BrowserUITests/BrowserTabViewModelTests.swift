@@ -10,7 +10,51 @@ struct BrowserTabViewModelTests {
   let viewModel: BrowserTabViewModel
 
   init() {
-    viewModel = BrowserTabViewModel(engineName: "Fake", page: page, searchProvider: .example)
+    viewModel = BrowserTabViewModel(engine: FakeEngine(), page: page, searchProvider: .example)
+  }
+
+  @Test
+  func `every tab has its own identity`() {
+    let other = BrowserTabViewModel(engine: FakeEngine(), searchProvider: .example)
+
+    #expect(viewModel.id != other.id)
+  }
+
+  @Test
+  func `switching engines shows the same address with a page from the new engine`() throws {
+    let id = viewModel.id
+    viewModel.load(try #require(URL(string: "https://example.com/first")))
+    viewModel.load(try #require(URL(string: "https://example.com/second")))
+    #expect(viewModel.canGoBack)
+
+    viewModel.switchEngine(to: HelloEngine())
+
+    #expect(viewModel.id == id)
+    #expect(viewModel.engineName == "Hello")
+    #expect(viewModel.addressText == "https://example.com/second")
+    #expect(viewModel.title == "hello")
+    #expect(!viewModel.canGoBack)
+    #expect(!viewModel.isLoading)
+  }
+
+  @Test
+  func `switching to the engine a tab already uses keeps its page`() throws {
+    viewModel.load(try #require(URL(string: "https://example.com/first")))
+    viewModel.load(try #require(URL(string: "https://example.com/second")))
+
+    viewModel.switchEngine(to: FakeEngine())
+
+    #expect(viewModel.canGoBack)
+    #expect(page.currentURL?.absoluteString == "https://example.com/second")
+  }
+
+  @Test
+  func `switching engines on an empty tab loads nothing`() {
+    viewModel.switchEngine(to: HelloEngine())
+
+    #expect(viewModel.engineName == "Hello")
+    #expect(viewModel.addressText.isEmpty)
+    #expect(viewModel.title == "New Tab")
   }
 
   @Test

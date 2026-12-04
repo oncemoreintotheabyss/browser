@@ -1,0 +1,38 @@
+import EngineInterface
+import Foundation
+import Observation
+import SwiftUI
+
+/// A page that shows "hello" for every URL, finishes loading at once, and
+/// has no history.
+@MainActor
+@Observable
+final class HelloPage: Page {
+  private(set) var currentURL: URL?
+
+  let isLoading = false
+  let estimatedProgress = 1.0
+  let canGoBack = false
+  let canGoForward = false
+  let lastNavigationFailure: NavigationFailure? = nil
+
+  var title: String {
+    currentURL == nil ? "" : "hello"
+  }
+
+  var contentView: AnyView {
+    AnyView(Text("hello"))
+  }
+
+  func load(_ url: URL) {
+    currentURL = url
+  }
+
+  func reload() {}
+
+  func stopLoading() {}
+
+  func goBack() {}
+
+  func goForward() {}
+}

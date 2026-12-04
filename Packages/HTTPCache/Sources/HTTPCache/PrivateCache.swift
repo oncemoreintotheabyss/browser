@@ -117,7 +117,7 @@ public struct PrivateCache: HTTPCachePartition {
       selectingHeaders: CachePolicy.selectingHeaders(names: names, request: request),
       status: response.status,
       statusMessage: response.statusMessage,
-      headers: response.headerList.map { CacheEntry.Field(name: $0.name, value: $0.value) },
+      headers: Self.storedFields(response.headerList),
       body: [],
       requestTime: now,
       responseTime: now

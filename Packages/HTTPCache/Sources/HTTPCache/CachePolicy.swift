@@ -34,7 +34,9 @@ enum CachePolicy {
   {
     let stored = CacheControl(response)
     let asked = CacheControl(request)
-    if stored.contains("no-cache") || asked.contains("no-cache") { return true }
+    // A `no-cache` that names fields only keeps those fields from being reused.
+    let isUnqualifiedNoCache = stored.contains("no-cache") && stored.argument("no-cache") == nil
+    if isUnqualifiedNoCache || asked.contains("no-cache") { return true }
     if !request.contains("Cache-Control"),
       request.getDecodeAndSplit("Pragma")?.contains(where: { $0.lowercased() == "no-cache" })
         == true

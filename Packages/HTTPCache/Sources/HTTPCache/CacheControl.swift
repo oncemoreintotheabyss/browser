@@ -13,9 +13,11 @@ struct CacheControl: Sendable {
   init(_ headerList: HeaderList) {
     for header in headerList where header.name.lowercased() == "cache-control" {
       for item in Self.items(header.value) {
-        let parts = item.split(separator: "=", maxSplits: 1).map(String.init)
-        let name = parts[0].trimmingCharacters(in: .whitespaces).lowercased()
-        guard !name.isEmpty else { continue }
+        // `token [ "=" ( token / quoted-string ) ]`: no whitespace around `=`.
+        let parts = item.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
+          .map(String.init)
+        let name = parts[0].lowercased()
+        guard !name.isEmpty, !name.contains(where: \.isWhitespace) else { continue }
         let argument = parts.count > 1 ? Self.unquoted(parts[1]) : nil
         if directives.keys.contains(name) {
           duplicated.insert(name)
@@ -32,12 +34,16 @@ struct CacheControl: Sendable {
   func argument(_ name: String) -> String? { directives[name] ?? nil }
 
   /// The delta-seconds argument of `name` (section 1.2.2): digits, or `nil` when absent or
-  /// invalid. A value too large to hold is the largest one.
+  /// invalid.
   func seconds(_ name: String) -> Int? {
-    guard let argument = argument(name), !argument.isEmpty,
-      argument.utf8.allSatisfy({ (48...57).contains($0) })
-    else { return nil }
-    return Int(argument) ?? Int(Int32.max)
+    argument(name).flatMap(Self.deltaSeconds)
+  }
+
+  /// Section 1.2.2's delta-seconds: digits, at most 2^31, which a larger value becomes.
+  static func deltaSeconds(_ text: String) -> Int? {
+    guard !text.isEmpty, text.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
+    let largest = 2_147_483_648
+    return min(Int(text) ?? largest, largest)
   }
 
   /// Splits a header value at commas outside quoted strings.
@@ -64,8 +70,7 @@ struct CacheControl: Sendable {
     return items.filter { !$0.isEmpty }
   }
 
-  private static func unquoted(_ text: String) -> String {
-    let trimmed = text.trimmingCharacters(in: .whitespaces)
+  private static func unquoted(_ trimmed: String) -> String {
     guard trimmed.count >= 2, trimmed.hasPrefix("\""), trimmed.hasSuffix("\"") else {
       return trimmed
     }

@@ -10,25 +10,39 @@ enum HTTPDate {
     "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
   ]
 
-  /// The date `text` names, or `nil`.
-  static func parse(_ text: String) -> Date? {
-    let words = text.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init)
-    if words.count == 6, words[0].hasSuffix(","), words[5] == "GMT" {
+  /// The date `text` names, or `nil`. Words are separated by exactly one space, but for
+  /// asctime's space-padded day. `GMT` and month names are matched case-insensitively, as
+  /// browsers do. `now` places RFC 850's two-digit year.
+  static func parse(_ text: String, now: Date = Date()) -> Date? {
+    let words = text.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+    if words.count == 6, words[0].hasSuffix(","), words[5].lowercased() == "gmt" {
       return date(day: words[1], month: words[2], year: words[3], time: words[4])
     }
-    if words.count == 4, words[0].hasSuffix(","), words[3] == "GMT" {
+    if words.count == 4, words[0].hasSuffix(","), words[3].lowercased() == "gmt" {
       let parts = words[1].split(separator: "-", omittingEmptySubsequences: false).map(String.init)
-      guard parts.count == 3, let twoDigits = Int(parts[2]), parts[2].count == 2 else {
+      guard parts.count == 3, parts[2].count == 2, let twoDigits = Int(parts[2]) else {
         return nil
       }
-      // RFC 850's two-digit year: one more than 50 years in the future is in the past.
-      let year = twoDigits + (twoDigits < 70 ? 2000 : 1900)
+      let year = fullYear(twoDigits, now: now)
       return date(day: parts[0], month: parts[1], year: String(year), time: words[2])
     }
-    if words.count == 5 {
-      return date(day: words[2], month: words[1], year: words[4], time: words[3])
+    // asctime: `Sun Nov  6 08:49:37 1994` or `Sun Nov 16 08:49:37 1994`.
+    let asctime = words.filter { !$0.isEmpty }
+    if asctime.count == 5, words.count == (asctime[2].count == 1 ? 6 : 5) {
+      return date(day: asctime[2], month: asctime[1], year: asctime[4], time: asctime[3])
     }
     return nil
+  }
+
+  /// RFC 9110 section 5.6.7: a two-digit year that would be more than 50 years in the future
+  /// is the most recent past year with those digits.
+  static func fullYear(_ twoDigits: Int, now: Date) -> Int {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "GMT")!
+    let thisYear = calendar.component(.year, from: now)
+    var year = thisYear - thisYear % 100 + twoDigits
+    if year > thisYear + 50 { year -= 100 }
+    return year
   }
 
   /// `date` as an IMF-fixdate, the format a sender uses.

@@ -1,0 +1,1 @@
+- Added `isEqualNode(_:to:)`, `isSameNode(_:as:)`, `lookupNamespaceURI(_:of:)`, `lookupPrefix(_:of:)`, and `isDefaultNamespace(_:of:)`, for nodes and for `Attr` nodes.

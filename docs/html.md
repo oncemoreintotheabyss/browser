@@ -1,0 +1,41 @@
+# HTML and the DOM
+
+From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLParser`, `DOM`, `DocumentParser`, `HeadlessShell`. Back to [the system map](SYSTEM.md).
+
+## What works
+
+- **Encoding.** `DocumentLoader` follows the HTML standard's encoding sniffing: byte order mark, the transport's `charset`, the `<meta charset>` prescan of the first 1024 bytes, and a reparse when a later `<meta>` contradicts a tentative guess. `TextEncoding` has a decoder for every encoding in the WHATWG Encoding standard.
+- **Tokenizing.** `HTMLParser`'s tokenizer implements every state of the standard, including character references with the full named entity table and parse errors with positions. The standard now tokenizes `<?target data?>` as a processing instruction, and so does this one.
+- **Tree building.** Every insertion mode, the adoption agency algorithm, foster parenting, templates, SVG and MathML foreign content, and fragment parsing. The tree builder emits events (create element, insert, append text, and so on) rather than building nodes, so the parser does not depend on the DOM.
+- **The DOM.** `DOMTree` holds every node as a fixed-size row in one array, addressed by a `NodeID`. It has the standard's mutation algorithms, traversal, lookup by `id` (indexed), tag name, and class, template contents, a change log that style and layout can read, and reclaiming of nodes nothing refers to.
+- **Putting it together.** `DocumentParser` applies the parser's events to a `DOMTree` and serializes HTML back out. `HeadlessShell` prints the tree of a file or URL.
+
+## Conformance
+
+| Suite | Passing | Total |
+| --- | ---: | ---: |
+| html5lib tokenizer tests | 7,026 | 7,046 |
+| Tree construction (`html/syntax/parsing`), through the real DOM | 3,898 | 3,904 |
+| html5lib encoding prescan | 82 | 82 |
+| WPT encoding-sniffing pages | 129 | 141 |
+
+The tokenizer failures need lone surrogates (which a Swift `String` cannot hold) or look like mistakes in the upstream data. The tree-construction failures need a script to run during parsing. Live numbers are in [`project/CONFORMANCE.md`](../project/CONFORMANCE.md).
+
+## What does not work yet
+
+- Scripts never run, so `document.write`, the scripted parsing tests, and anything that changes the page do not either.
+- Input is parsed whole, not as it arrives from the network.
+- No XML or plain-text documents: anything that is not HTML is refused.
+- DOM events, ranges, `Attr` nodes, shadow trees, and live collections. Some of these are in issue 267, paused.
+
+## Decisions worth knowing
+
+- **Arena storage for the DOM.** Chosen by benchmarking four designs on a million nodes: the arena was the smallest (28 bytes per node) and the fastest to build, match, and tear down. Class graphs managed by reference counting were 2 to 7 times slower.
+- **`DOMTree` is a value.** A copy is a snapshot that another thread can read. The price is two documented hazards in how callers must hold it.
+- **Stale node references stop the program.** A `NodeID` carries a generation, so reading a reclaimed node is caught instead of silently reading whatever reused its row.
+- **The default encoding is windows-1252**, the standard's default for locales without a specific one. UTF-8 is detected only for local files.
+
+## Read more
+
+- `Packages/HTMLParser/AGENT.md`, `Packages/DOM/AGENT.md`, `Packages/DocumentParser/AGENT.md`, `Packages/DocumentLoader/AGENT.md`, `Packages/TextEncoding/AGENT.md`
+- Issues 10, 140, 16, 194, 172, 14, 195

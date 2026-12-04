@@ -1,0 +1,40 @@
+# Layout and paint
+
+From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raster`, `Images`, `RenderPage`. Text measuring is in [text](text.md). Back to [the system map](SYSTEM.md).
+
+## What works
+
+- **Boxes.** `Layout` builds the box tree (block and inline boxes, anonymous boxes, `display: none` and `contents`).
+- **Block layout.** The CSS 2 visual formatting model: containing blocks, widths and margins including `auto`, percentages, `box-sizing`, min and max sizes, heights from content, and margin collapsing in all its cases.
+- **Inline layout.** White space processing for every `white-space-collapse` value, line breaking, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
+- **Floats and `clear`**, and relative positioning.
+- **Paint.** `Paint` walks the fragment tree in CSS 2's painting order (Appendix E): canvas background propagated from the root or body, backgrounds, borders in every line style, text, `visibility`, `opacity`, `overflow` clipping, floats, and stacking contexts with `z-index`.
+- **The display list.** `DisplayList` is plain-data drawing commands with its own geometry, so Paint and Raster never share objects.
+- **Raster.** `Raster` draws a display list with CoreGraphics and CoreText at any scale, skipping commands outside the visible area, and encodes PNGs. In the browser it draws 1024-pixel bands off the main actor and caches them, about 3 ms per band.
+- **Images.** `Images` sniffs and decodes the web's image formats with ImageIO, including partial and animated images. Nothing lays out or paints images yet.
+- **A tool.** `render-page` takes an HTML file (or any intermediate stage) and writes a PNG.
+
+## How it is tested
+
+Layout tests compare exact fragment geometry, using a fake font with fixed metrics, so results do not depend on installed fonts. Raster and the sample pages compare PNGs against reference images with a small tolerance, because antialiasing differs slightly between machines. About 44 layout cases are ported from WPT's CSS 2 tests. There is no ratchet over an upstream suite yet: WPT's layout tests are reference-image tests that need the whole pipeline.
+
+## What does not work yet
+
+- Absolute, fixed, and sticky positioning (absolutely positioned boxes are laid out in flow): in issue 192, paused.
+- Layout breaks lines itself at spaces and lays text out left to right only. Typesetting can now lay out whole paragraphs with proper line breaking and bidirectional text; moving Layout onto it is part of issue 192.
+- Flexbox, grid, tables, replaced elements (images), list markers outside the box, justification, `text-indent`.
+- Link underlines, rounded corners, background images, shadows, transforms.
+- Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.
+- Acid1. `Packages/RenderPage/AGENT.md` lists exactly what each stage lacks to render it.
+
+## Decisions worth knowing
+
+- **Contracts first.** `StyleOutput`, the fragment tree, and `DisplayList` were defined with hand-written fixtures before the stages on either side existed, so each stage was built in parallel against fixtures.
+- **Pixel snapping happens in Paint.** Edges of backgrounds, borders, and clips are snapped to device pixels; text baselines are snapped vertically only.
+- **Banded drawing.** A whole-page bitmap would exceed the 16,384-pixel surface limit on long pages and redraw everything on every change.
+- **Images are decoded to sRGB**, because the display list's colors are sRGB only; wide-gamut images are clipped for now.
+
+## Read more
+
+- `Packages/Layout/AGENT.md`, `Packages/Paint/AGENT.md`, `Packages/DisplayList/AGENT.md`, `Packages/Raster/AGENT.md`, `Packages/Images/AGENT.md`, `Packages/RenderPage/AGENT.md`
+- Issues 119, 153, 186, 192, 204

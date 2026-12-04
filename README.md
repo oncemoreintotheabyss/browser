@@ -50,6 +50,10 @@ Each package has the same scripts in its own `script/` folder.
 Contributors, human or otherwise: read [AGENT.md](AGENT.md) first.
 The plan is in [project/PLAN.md](project/PLAN.md).
 
+## Documentation
+
+Start with [docs/SYSTEM.md](docs/SYSTEM.md): how a page gets on screen, every package and its status, and links to a page per area. [docs/JOURNAL.md](docs/JOURNAL.md) tells how it was built. Conformance numbers are in [project/CONFORMANCE.md](project/CONFORMANCE.md).
+
 ## Disclaimer
 
 This is an absurdly big project and probably a bad idea. It is being tried anyhow.

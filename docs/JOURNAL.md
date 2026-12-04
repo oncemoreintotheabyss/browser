@@ -1,0 +1,63 @@
+# Journal
+
+How this got built, newest last within each day. Times are the owner's local time. The project is built mostly by AI agents (Claude), with the owner acting as product owner and architect and one Claude session acting as orchestrator: writing plans and briefs, launching agents, reading their reports, and closing issues. Each finished task's issue has a closing comment summarizing what landed; this journal is the thread between them.
+
+## 2026-12-03
+
+### Morning: a plan
+
+The owner started with a README stating the goal (a browser, a rendering engine, and a JavaScript engine, all in Swift and SwiftUI, for Apple platforms only) and asked for a plan built for parallel work. The plan, now [`project/PLAN.md`](../project/PLAN.md), splits the work into about fifty components across five tracks (app, rendering engine, JavaScript engine, platform services, tooling), each its own Swift package, with WebKit as the bootstrap engine behind a swappable interface.
+
+Two principles from that conversation shaped everything after:
+
+- **Contracts first.** The plain-data types between pipeline stages land early with hand-written fixtures, so the stages on both sides can be built at the same time.
+- **Conformance suites define done.** Each package keeps a ratchet over its upstream test suite: a list of expected failures that may only shrink.
+
+### Midday: a repo that many agents can share
+
+The organization and the repository were created, then a scaffold: one folder per package, repo-wide scripts that run each package's own scripts, a package generator, and CI that tests only what a change affects. The owner decided that agents may merge their own pull requests when CI is green, through a merge queue, with no human review per pull request. Several rules arrived as the owner noticed things: administrative files are always Markdown (`LICENSE.md`), agent instructions are `AGENT.md` rather than any one tool's file name, initialisms keep their capitalization (`HTTPParser`), changelogs are newest first.
+
+The plan was turned into GitHub issues, milestones, labels, and a project board.
+
+### Afternoon: the first wave
+
+Eight agents started at once, one package each: the HTML tokenizer, the CSS tokenizer, the JavaScript lexer, URL parsing, text encoding, numeric conversions, the DOM, and the app on WebKit. Within about an hour and a half all eight had landed their scope. Two early lessons:
+
+- **CI was the bottleneck.** Every change ran its macOS builds three times (on the pull request, in the queue, and on `main`), and merges took 15 to 25 minutes with eight agents queueing. CI moved to building once, in the merge queue.
+- **Agents ran into the same lint conflicts independently.** SwiftLint rules that contradict `swift format` were turned off, and the shared guidance in `AGENT.md` grew from each agent's report.
+
+The DOM agent chose the node storage by benchmarking four designs; the URL agent measured Foundation's `URL` against the standard's tests (399 of 915) before deciding to write a parser; the text encoding agent covered every encoding in the standard. As each agent finished, the next task in that area started: the HTML tree builder, the JavaScript parser, the display list and rasterizer, text on CoreText, selectors, the computed style contract and layout, and the JavaScript heap and garbage collector.
+
+### An incident: screenshots
+
+The first app agent checked its work by capturing the whole screen, which included the owner's other windows. It reported this itself and did nothing with the images. Every later brief restricted captures to the browser's own window.
+
+### Late afternoon: the usage limit
+
+Every running agent stopped at once when the session's usage limit for the model in use ran out. Their work was intact in their worktrees. Resuming a stopped agent kept it on the exhausted model, so each interrupted task was restarted as a fresh agent on another model, continuing in the stopped agent's worktree with a brief listing what had merged and what was left unpushed or uncommitted. Nothing was lost.
+
+### Evening: the pieces join
+
+- **Milestone E-1:** HTML parsed into the real DOM, with a tool that prints the tree. 3,898 of 3,904 tree-construction tests pass through the real DOM.
+- **Milestone E-3:** the cascade, with a tool that prints computed styles.
+- **Milestone J-2:** the JavaScript interpreter, with a REPL running arithmetic, functions, and closures.
+- **Milestones E-5 and E-6:** the project's own engine in a browser tab, next to WebKit. It loaded example.com, danluu.com, and `http://info.cern.ch`, followed links, and went back and forward.
+
+Fetch's own HTTP/1.1 client was written without ever running against a real server (a live test was refused by the agent's permission settings) and worked on its first real use, in the app.
+
+A conformance report, [`project/CONFORMANCE.md`](../project/CONFORMANCE.md), now collects every package's pass counts: about 566,000 cases across HTML, CSS, JavaScript, text, URL and encoding, and networking.
+
+### Night: overheating, and a change of approach
+
+With eight agents compiling Swift and running test suites at once, the owner's laptop ran hot. Two causes: real work (eight builds and test runs on eight cores, the heaviest being test262 through the interpreter), and a repo-wide RuboCop run that was scanning every agent's copy of the repository. The RuboCop scan was fixed, the work was cut to four agents, then three, and the paused tasks were left with their work committed in their worktrees.
+
+Two more lessons:
+
+- **A permission prompt can get lost.** One agent waited about two hours on a permission prompt that had scrolled out of view in a busy orchestrating thread. Its finished work had already merged; it was stopped.
+- **Driving a shared desktop is risky.** An agent checking the app sent one mouse click after a check showed another application in front, while the owner was using the machine. It may have landed in another window.
+
+The owner decided that future parallel work runs as separate agent panels, one per task, rather than as background agents under one orchestrating thread, so that each task's prompts and output stay in its own place. These docs were written the same night, so that the state of the project can be read without scrolling through that thread.
+
+## Where things stand
+
+See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: absolute and fixed positioning (issue 192), the JavaScript standard library (272), DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).

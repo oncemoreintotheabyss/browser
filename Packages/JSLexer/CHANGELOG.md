@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The test262 ratchets write their counts for the repo's conformance report.
 - Added `using` to `JSKeyword` as a contextual keyword.
 - Added test262 conformance: positive tests must tokenize, negative lexical tests must be rejected, each with expected-failures lists that can only shrink.
 - Added regular expression literals, scanned only under the goal symbols that allow them.

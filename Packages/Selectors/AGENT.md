@@ -23,6 +23,7 @@ Exposed, all `Sendable`, `Hashable` plain data:
 - `PseudoElement` and `PseudoElementSelector`: `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::placeholder`, `::selection`, and unknown `::-webkit-` names.
 - `SelectorParser`: created with the `SelectorNamespaces` a stylesheet declares; `parseSelectorList` and `parseRelativeSelectorList` each take component values or text and return `nil` for an invalid selector.
 - `serialization` on `SelectorList`, `ComplexSelector`, and `RelativeSelector`: the CSSOM's "serialize a group of selectors".
+- `SelectorSpecificity`: `identifiers`, `classes`, `types` (the specification's A, B, C), `Comparable`. `ComplexSelector.specificity` computes it; `SelectorList.maximumSpecificity` is what `:is()` uses, not what a style rule uses.
 
 Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization`.
 
@@ -40,11 +41,15 @@ Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization
 The fixtures, all under `Tests/Fixtures/`:
 
 - `Parsing/`: JSON files of selector lists that are valid, with their serialization, or invalid. The `parse-*.json` and `invalid-pseudos.json` files are ports of the files of the same name in wpt `css/selectors/parsing/`; the others are written here from the specifications, and say which sections.
+- `Specificity/`: JSON files of selectors with their specificity. `wpt.json` holds the selectors of wpt's specificity tests, which observe specificity through the cascade; the expected values there were worked out by hand from section 15.
 - `Structure/`: pairs of `<name>.css` and `<name>.parsed`, a selector list and what Swift's `dump` prints for the parsed result. `SELECTORS_RECORD_FIXTURES=1 script/test` records the `.parsed` file of a new fixture; read it before committing it.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Specificity is three unclamped `Int`s, computed on demand.** The specification allows clamping but does not ask for it, and three machine words are cheap to compare. `ComplexSelector.specificity` walks the selector each time, so Style should keep the result next to the rule. Rejected: storing it in `ComplexSelector`, which would make the plain data carry a derived value that every hand-built or edited selector has to keep right. The fields are named for what they count (`identifiers`, `classes`, `types`), because the specification's A, B, and C are too short for the lint rules and say less.
+- **The nesting selector has zero specificity until it is replaced.** CSS Nesting gives `&` the specificity of the parent rule's selector list, "or zero if no such selector list exists". This package cannot see the parent rule, so `&` counts zero as parsed.
 
 - **`:is()` is `PseudoClass.matchesAny`, and the selectors of `:nth-child(An+B of S)` are labeled `matching`.** The lint rules refuse identifiers shorter than three characters, which rules out `is` and `of`. "Matches-any" is the specification's own name for `:is()`.
 - **An invalid item of a forgiving selector list is dropped.** Selectors Level 4, section 16.1, says to remove it, so `:is(a, :unknown)` is `:is(a)` afterwards. wpt expects browsers to keep the item's text for serialization (`:is(a, :unknown)` serializes unchanged), and CSS Nesting asks for that when the item contains `&`. Keeping it needs the source text, which component values do not carry. The affected wpt cases are marked as deviations.

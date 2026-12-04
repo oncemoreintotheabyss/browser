@@ -1,0 +1,56 @@
+{
+  "source": "wpt css/selectors/is-specificity.html, has-specificity.html, not-specificity.html, nth-child-specificity-1.html to -4.html, nth-last-child-specificity-1.html: the selectors of their style rules. Those tests observe specificity through the cascade, which nothing here can run; each selector carries the specificity that Selectors Level 4, section 15, gives it, worked out by hand.",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    { "selector": ".b.c + .d + .q.r + .s + #target", "specificity": [1, 6, 0] },
+    {
+      "selector": ":is(.a, .b.c + .d, .q) + :is(* + .p, .q.r + .s, * + .t) + #target",
+      "specificity": [1, 6, 0]
+    },
+    { "selector": "main :has(.foo)", "specificity": [0, 1, 1] },
+    { "selector": "main :has(span#foo)", "specificity": [1, 0, 2] },
+    { "selector": "main :has(#foo)", "specificity": [1, 0, 1] },
+    { "selector": "main :has(.bar, #foo)", "specificity": [1, 0, 1] },
+    { "selector": "main :has(#foo, .bar)", "specificity": [1, 0, 1] },
+    { "selector": "main :has(.foo, .bar)", "specificity": [0, 1, 1] },
+    { "selector": "main :has(span + span)", "specificity": [0, 0, 3] },
+    { "selector": "main :has(span)", "specificity": [0, 0, 2] },
+    { "selector": "main :has(span, li, #foo)", "specificity": [1, 0, 1] },
+    { "selector": "main :has(span, li, p)", "specificity": [0, 0, 2] },
+    { "selector": "main div:has(.foo)", "specificity": [0, 1, 2] },
+    { "selector": "main div.baz", "specificity": [0, 1, 2] },
+    { "selector": "main :not(#foo)", "specificity": [1, 0, 1] },
+    { "selector": "main :not(.foo)", "specificity": [0, 1, 1] },
+    { "selector": "main :not(div#foo)", "specificity": [1, 0, 2] },
+    { "selector": "main :not(.bar, #foo)", "specificity": [1, 0, 1] },
+    { "selector": "main :not(#foo, .bar)", "specificity": [1, 0, 1] },
+    { "selector": "main :not(.foo, .bar)", "specificity": [0, 1, 1] },
+    { "selector": "main :not(span + span)", "specificity": [0, 0, 3] },
+    { "selector": "main :not(span)", "specificity": [0, 0, 2] },
+    { "selector": "main :not(span, li, #foo)", "specificity": [1, 0, 1] },
+    { "selector": "main :not(span, li, p)", "specificity": [0, 0, 2] },
+    { "selector": "main :not(span, :not(:not(.a#foo)), p)", "specificity": [1, 1, 1] },
+    { "selector": "main :not(span, #foo, p)", "specificity": [1, 0, 1] },
+    { "selector": "main :not(span, :where(.a#foo), p)", "specificity": [0, 0, 2] },
+    {
+      "selector": "foo:nth-child(n), bar:nth-child(n), target:nth-child(n)",
+      "specificities": [[0, 1, 1], [0, 1, 1], [0, 1, 1]]
+    },
+    { "selector": ":nth-child(3n of foo, bar, target)", "specificity": [0, 1, 1] },
+    {
+      "selector": "foo.target, bar.target, target.target",
+      "specificities": [[0, 1, 1], [0, 1, 1], [0, 1, 1]]
+    },
+    { "selector": ":nth-child(even of .foo, #bar, target)", "specificity": [1, 1, 0] },
+    { "selector": "target.foo", "specificity": [0, 1, 1] },
+    { "selector": ".foo.foo", "specificity": [0, 2, 0] },
+    { "selector": "target#bar", "specificity": [1, 0, 1] },
+    {
+      "selector": ":nth-child(even of target.foo, .foo#bar, target.foo#bar, target#bar)",
+      "specificity": [1, 2, 1]
+    },
+    { "selector": "target.foo.foo", "specificity": [0, 2, 1] },
+    { "selector": ".foo#bar", "specificity": [1, 1, 0] },
+    { "selector": ":nth-last-child(3n of foo, bar, target)", "specificity": [0, 1, 1] }
+  ]
+}

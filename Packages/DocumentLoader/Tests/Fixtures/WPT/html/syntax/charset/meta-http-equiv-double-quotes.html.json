@@ -1,0 +1,10 @@
+{
+  "upstream": "html/syntax/charset/meta-http-equiv-double-quotes.html",
+  "cases": [
+    {
+      "name": "document.characterSet must be determined by meta http-equiv",
+      "resource": "html/syntax/charset/meta-http-equiv-double-quotes.html",
+      "encoding": "ISO-8859-5"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+import DOM
+import Foundation
+import Testing
+import TextEncoding
+
+@testable import DocumentLoader
+
+/// web-platform-tests pages whose expectations are in their own markup, read with this
+/// package's loader and parser:
+///
+/// - `html/syntax/charset/*.html` reftests. Each page has a paragraph `Test: ` followed by a
+///   byte that is `ж` in windows-1251, and its `<meta charset="windows-1251">` sits somewhere
+///   interesting. A `match` reference shows `ж` (the declaration takes effect), a `mismatch`
+///   reference says it must not.
+/// - `html/syntax/xmldecl/xmldecl-1.html` and `xmldecl-2.html`. Each `div`'s class is the
+///   encoding the pages in its `iframe`s must get. Upstream also checks the first node of
+///   some of them; only the encoding is compared here. `xmldecl-3.html` needs a server that
+///   sends bytes slowly and is not run.
+@Suite struct WPTPageTests {
+  static let charsetFolder = "html/syntax/charset"
+
+  static let reftests: [String] = {
+    let folder = WPTDocument.folder.appending(path: charsetFolder)
+    let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path())) ?? []
+    return names.filter { $0.hasSuffix(".html") }.sorted()
+  }()
+
+  @Test(arguments: reftests)
+  func charsetReftest(fileName: String) throws {
+    let path = "\(Self.charsetFolder)/\(fileName)"
+    let loaded = try WPTDocument.load(path)
+    let dom = loaded.tree.dom
+    let links = dom.elements(withTagName: "link", in: loaded.document)
+    guard let relation = links.lazy.compactMap({ dom.attribute("rel", of: $0) }).first else {
+      return  // Not a reftest: the scripted tests are ported in WPTPortedTests.
+    }
+    let paragraphs = dom.elements(withTagName: "p", in: loaded.document)
+    let test = paragraphs.compactMap { dom.textContent(of: $0) }.first { $0.hasPrefix("Test: ") }
+    let tookEffect = test == "Test: ж"
+    try Ratchet(upstreamPath: "wpt/\(path)").check([
+      (name: "\(relation): \(fileName)", passed: tookEffect == (relation == "match"))
+    ])
+  }
+
+  @Test(arguments: ["xmldecl-1.html", "xmldecl-2.html"])
+  func xmlDeclarations(fileName: String) throws {
+    let path = "html/syntax/xmldecl/\(fileName)"
+    let page = try WPTDocument.load(path)
+    let dom = page.tree.dom
+    var outcomes: [(name: String, passed: Bool)] = []
+    for division in dom.elements(withTagName: "div", in: page.document) {
+      let expectation = dom.attribute("class", of: division) ?? ""
+      for frame in dom.elements(withTagName: "iframe", in: division) {
+        let source = dom.attribute("src", of: frame) ?? ""
+        let loaded = try? WPTDocument.load("html/syntax/xmldecl/\(source)")
+        let passed = loaded != nil && loaded?.encoding == Encoding(label: expectation)
+        let fileName = source.split(separator: "/").last.map(String.init) ?? source
+        outcomes.append((name: "Check encoding \(expectation), \(fileName)", passed: passed))
+      }
+    }
+    #expect(outcomes.count > 10)
+    try Ratchet(upstreamPath: "wpt/\(path)").check(outcomes)
+  }
+}

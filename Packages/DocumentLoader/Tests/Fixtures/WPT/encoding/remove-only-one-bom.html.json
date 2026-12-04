@@ -1,0 +1,26 @@
+{
+  "upstream": "encoding/remove-only-one-bom.html",
+  "cases": [
+    {
+      "name": "Should have removed only one BOM from frame 0",
+      "resource": "encoding/resources/two-boms-utf-8.html",
+      "encoding": "UTF-8",
+      "element": "body",
+      "value": "\ufeff"
+    },
+    {
+      "name": "Should have removed only one BOM from frame 1",
+      "resource": "encoding/resources/two-boms-utf-16le.html",
+      "encoding": "UTF-16LE",
+      "element": "body",
+      "value": "\ufeff"
+    },
+    {
+      "name": "Should have removed only one BOM from frame 2",
+      "resource": "encoding/resources/two-boms-utf-16be.html",
+      "encoding": "UTF-16BE",
+      "element": "body",
+      "value": "\ufeff"
+    }
+  ]
+}

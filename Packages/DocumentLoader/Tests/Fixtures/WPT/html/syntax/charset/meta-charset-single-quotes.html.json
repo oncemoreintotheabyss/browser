@@ -1,0 +1,10 @@
+{
+  "upstream": "html/syntax/charset/meta-charset-single-quotes.html",
+  "cases": [
+    {
+      "name": "document.characterSet must be determined by meta charset",
+      "resource": "html/syntax/charset/meta-charset-single-quotes.html",
+      "encoding": "ISO-8859-5"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "upstream": "html/syntax/parsing-html-fragments/the-input-byte-stream-001.html",
+  "cases": [
+    {
+      "name": "The character encoding of a page can be set using the HTTP header charset declaration.",
+      "resource": "html/syntax/parsing-html-fragments/the-input-byte-stream-001.html",
+      "encoding": "ISO-8859-15",
+      "element": "box",
+      "attribute": "class",
+      "value": "\u00c3\u0153\u00c3\u20ac\u00c3\u0161"
+    }
+  ]
+}

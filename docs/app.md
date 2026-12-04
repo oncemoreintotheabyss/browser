@@ -5,7 +5,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 ## What works
 
 - **Engines are swappable per tab.** The app talks only to `EngineInterface`: an `Engine` makes `Page`s, and a `Page` has a URL, a title, loading state, back and forward, a failure if navigation failed, and a SwiftUI content view. Two engines are registered: WebKit (the default) and "Swift", the project's own.
-- **The browser.** Windows and tabs (the engine is chosen per tab), an address bar that searches when the text is not an address (DuckDuckGo, Bing, or Brave Search), menu commands with the usual shortcuts, an error page with retry, history with suggestions as you type, bookmarks, session restore, and a Settings window. On macOS, Bookmarks and History are windows of their own whose pages open in the browser window last in front (on iOS and iPadOS they are a sheet over the window), and About Browser is a window of its own, so Command-W closes it.
+- **The browser.** Windows and tabs (the engine is chosen per tab), an address bar that searches when the text is not an address (DuckDuckGo, Bing, or Brave Search), menu commands with the usual shortcuts, an error page with retry, history with suggestions as you type, bookmarks, session restore, and a Settings window. On macOS, Bookmarks and History are windows of their own whose pages open in the browser window last in front (on iOS and iPadOS they are a sheet over the window), and About Browser is a window of its own, so Command-W closes it. An app icon: a white globe on a pink, purple, and blue gradient, an Icon Composer file for macOS and iOS/iPadOS.
 - **The Swift engine.** Loads pages through the project's own pipeline, scrolls (with keyboard scrolling), follows links, keeps back and forward history with scroll positions, and jumps to `#fragment` targets without refetching. Sends and stores cookies, kept by the app in a SQLite file; session cookies end at launch unless the last session is restored.
 - **Text selection in the Swift engine.** Click and drag, double-click for a word, triple-click for a paragraph, Shift-click to extend, Select All, and Copy as plain text with line breaks between blocks (macOS). The selection is a DOM selection; the highlight is the accent color, painted behind the text.
 - **iOS and iPadOS.** The app builds and launches in the simulators.
@@ -17,7 +17,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 - Downloads, private windows, find in page, and sync.
 - A change made less than a second before quitting is not saved; SwiftUI has no reliable hook at quit.
 - macOS's own window-tabbing menu items still appear; removing them needs AppKit, which the project does not use.
-- The bundle identifier, signing, and app icon are placeholders.
+- The bundle identifier and signing are placeholders.
 - WebKit and the Swift engine keep separate cookies.
 
 ## Decisions worth knowing
@@ -31,4 +31,4 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 ## Read more
 
 - `Apps/Browser/AGENT.md`, `Packages/EngineInterface/AGENT.md`, `Packages/BrowserUI/AGENT.md`, `Packages/BrowserData/AGENT.md`, `Packages/WebKitEngine/AGENT.md`, `Packages/SwiftEngine/AGENT.md`
-- Issues 17, 115, 163, 222, 249, 288, 289, 353
+- Issues 17, 115, 163, 222, 249, 288, 289, 290, 353

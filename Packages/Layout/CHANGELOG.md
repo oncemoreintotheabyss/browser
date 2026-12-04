@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added relative positioning of blocks, inline-blocks, and inline boxes.
 - Added fragment tree fixtures with text for Paint: `generated-content`, `headings-and-paragraphs`, and `mixed-inline`.
 - Added inline-blocks, sized by shrink-to-fit from min-content and max-content widths, and aligned by their last line's baseline.
 - Added inline layout: line boxes, white space processing, line breaking at spaces, inline boxes split across lines, `line-height` and `vertical-align`, `text-align`, measured through Typesetting's `TextMeasuring`. `DocumentLayout(viewport:textMeasurer:)` takes Typesetting's `TextMeasurer`, or `FixedWidthTextMeasurer` in tests. `Fragment` has `line` and `text` cases.

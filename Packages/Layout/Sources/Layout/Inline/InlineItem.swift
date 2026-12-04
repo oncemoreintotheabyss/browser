@@ -1,3 +1,4 @@
+import DisplayList
 import StyleOutput
 
 /// One piece of an inline formatting context's content, in order, flattened
@@ -76,6 +77,9 @@ struct InlineBoxInfo: Sendable {
   /// ``Box/hasStartEdge``).
   var hasStartEdge: Bool
   var hasEndEdge: Bool
+
+  /// How far relative positioning moves every piece of the box.
+  var relativeOffset = Point.zero
 
   /// Margin, border, and padding on the left, where the box starts.
   var startWidth: Double {

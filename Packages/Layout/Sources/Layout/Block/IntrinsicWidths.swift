@@ -89,7 +89,7 @@ struct IntrinsicWidths {
   ) -> Double {
     var builder = InlineContentBuilder(
       measurer: measurer,
-      containingBlockWidth: 0,
+      containingBlock: ContainingBlock(width: 0, height: nil, direction: box.style.direction),
       layoutAtomic: { atomic in
         let width = contribution(of: atomic)[keyPath: size]
         return LaidOutBlock(

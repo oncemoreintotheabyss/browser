@@ -51,8 +51,8 @@ struct FragmentPlacement {
       var fragment = atomic.block.fragment
       let marginTop = baselineY - AtomicBaseline(block: atomic.block, style: atomic.style).ascent
       fragment.borderBox.origin = Point(
-        x: left + offset + fragment.margin.left - parentOrigin.x,
-        y: marginTop + fragment.margin.top - parentOrigin.y
+        x: left + offset + fragment.margin.left - parentOrigin.x + atomic.block.relativeOffset.x,
+        y: marginTop + fragment.margin.top - parentOrigin.y + atomic.block.relativeOffset.y
       )
       return .box(fragment)
     }
@@ -94,9 +94,10 @@ struct FragmentPlacement {
     return BoxFragment(
       kind: .inline,
       node: info.node,
+      // Relative positioning moves every piece, and the children with it.
       borderBox: Rectangle(
-        left: origin.x - parentOrigin.x,
-        top: origin.y - parentOrigin.y,
+        left: origin.x - parentOrigin.x + info.relativeOffset.x,
+        top: origin.y - parentOrigin.y + info.relativeOffset.y,
         width: piece.width,
         height: extents.ascent + extents.descent + padding.vertical + border.vertical
       ),

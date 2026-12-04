@@ -5,9 +5,9 @@ import StyleOutput
 struct InlineContentBuilder {
   let measurer: StyledTextMeasurer
 
-  /// The width of the block container's content box, which percentages on
-  /// inline boxes' padding and margins refer to.
-  let containingBlockWidth: Double
+  /// The block container's content box, which percentages on inline boxes'
+  /// padding, margins, and offsets refer to.
+  let containingBlock: ContainingBlock
 
   /// Lays out an atomic inline.
   let layoutAtomic: (Box) -> LaidOutBlock
@@ -17,11 +17,11 @@ struct InlineContentBuilder {
 
   init(
     measurer: StyledTextMeasurer,
-    containingBlockWidth: Double,
+    containingBlock: ContainingBlock,
     layoutAtomic: @escaping (Box) -> LaidOutBlock
   ) {
     self.measurer = measurer
-    self.containingBlockWidth = containingBlockWidth
+    self.containingBlock = containingBlock
     self.layoutAtomic = layoutAtomic
   }
 
@@ -58,17 +58,19 @@ struct InlineContentBuilder {
   }
 
   private func info(for box: Box) -> InlineBoxInfo {
+    let width = containingBlock.width
     let margin = { (value: LengthPercentageOrAuto) in
-      value.lengthPercentage?.resolved(against: containingBlockWidth) ?? 0
+      value.lengthPercentage?.resolved(against: width) ?? 0
     }
     return InlineBoxInfo(
       node: box.node,
       style: box.style,
-      edges: BoxEdges(style: box.style, containingBlockWidth: containingBlockWidth),
+      edges: BoxEdges(style: box.style, containingBlockWidth: width),
       marginLeft: margin(box.style.marginLeft),
       marginRight: margin(box.style.marginRight),
       hasStartEdge: box.hasStartEdge,
-      hasEndEdge: box.hasEndEdge
+      hasEndEdge: box.hasEndEdge,
+      relativeOffset: RelativeOffset.of(box.style, in: containingBlock)
     )
   }
 }

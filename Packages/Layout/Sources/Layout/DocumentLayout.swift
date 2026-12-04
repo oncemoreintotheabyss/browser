@@ -45,6 +45,8 @@ public struct DocumentLayout: Sendable {
     // The root element's margins do not collapse with anything
     // (CSS 2, section 8.3.1), so its top margin is all there is above it.
     fragment.borderBox.origin.y = fragment.margin.top
+    fragment.borderBox.origin.x += laidOut.relativeOffset.x
+    fragment.borderBox.origin.y += laidOut.relativeOffset.y
     return FragmentTree(viewport: viewport, root: fragment)
   }
 }

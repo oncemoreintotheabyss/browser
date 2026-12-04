@@ -24,9 +24,14 @@ public struct CSSParseError: Sendable, Hashable {
     case endOfFileInURL
     /// A `\` followed by a newline, outside of a string.
     case invalidEscape
+    /// Blocks and functions nested deeper than the parser follows. The
+    /// contents of the one that went too deep are dropped.
+    case nestingTooDeep
     /// A string was cut short by a newline.
     case newlineInString
     /// A quote, a `(`, or a non-printable code point in an unquoted `url(`.
     case unexpectedCodePointInURL
+    /// A `}` with no `{` before it to match.
+    case unexpectedRightCurlyBracket
   }
 }

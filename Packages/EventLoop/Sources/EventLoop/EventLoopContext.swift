@@ -9,6 +9,10 @@ public struct EventLoopContext<Engine: ScriptEngine & ~Copyable> {
   var microtaskQueue = FIFOQueue<Microtask<Engine>>()
   var documents: [DocumentID: DocumentState<Engine>] = [:]
 
+  /// Timeouts that have not completed, in the order they started.
+  var pendingTimeouts: [PendingTimeout<Engine>] = []
+  var lastTimeoutKey: UInt64 = 0
+
   /// The loop's documents, in the order they were added. Update the rendering
   /// processes documents in this order, so a host adds a container document
   /// before the documents nested in it.

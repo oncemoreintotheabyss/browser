@@ -23,10 +23,15 @@ public struct WindowEventLoop<Engine: ScriptEngine & ~Copyable>: ~Copyable {
   /// microtask checkpoint. Returns false, and does nothing else, if no task
   /// was runnable.
   ///
+  /// First, timeouts due by now complete, which queues their tasks: the
+  /// standard waits for them in parallel, and this is where the loop catches
+  /// up with that waiting.
+  ///
   /// Step 4 (reporting long tasks and recording task timing) and step 5's
   /// idle periods for `requestIdleCallback` are not modelled.
   @discardableResult
   public mutating func runNextTask() -> Bool {
+    context.completeDueTimeouts()
     let documents = context.documents
     let task = context.taskQueues.removeOldestRunnableTask { document in
       guard let document else { return true }

@@ -28,6 +28,10 @@ struct FakeEngine: ScriptEngine, ~Copyable {
   var promises: [FakePromise] = []
   var checkpointsFinished = 0
 
+  /// The DOM's "mutation observer microtask queued" flag, for scripts that
+  /// stand in for a mutation observer.
+  var mutationObserverMicrotaskQueued = false
+
   mutating func invoke(
     _ callback: FakeCallback,
     arguments: CallbackArguments,

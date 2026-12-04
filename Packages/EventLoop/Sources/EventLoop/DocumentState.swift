@@ -12,6 +12,11 @@ struct DocumentState<Engine: ScriptEngine & ~Copyable> {
   private var activeTimeAtLastChange: Duration = .zero
   private var lastChange: Duration
 
+  /// The window's map of setTimeout and setInterval IDs, and the last ID it
+  /// handed out.
+  var timers: [Int32: TimerRecord<Engine.Callback>] = [:]
+  var lastTimerID: Int32 = 0
+
   init(timeOrigin: Duration, isFullyActive: Bool) {
     self.timeOrigin = timeOrigin
     self.isFullyActive = isFullyActive

@@ -15,6 +15,8 @@ struct BreakOpportunityFinder {
     var analysis = LineBreakAnalysis()
     analysis.unitBuilder.treatsConditionalStartersAsNonstarters = style.lineBreak == .strict
     analysis.unitBuilder.wordBreak = style.wordBreak
+    analysis.unitBuilder.atomicInlines = Set(
+      text.scalars.indices.filter { text.atomicInline(at: $0) != nil })
     var opportunities = analysis.opportunities(in: text.scalars)
 
     for index in opportunities.indices where opportunities[index] != .mandatory {

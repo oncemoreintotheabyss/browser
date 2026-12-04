@@ -61,6 +61,42 @@ import Typesetting
     #expect(lines.allSatisfy { $0.width <= 80 })
   }
 
+  @Test func anAtomicInlineAddsExactlyItsWidthAndIsNotShaped() throws {
+    let words = TextMeasurer().lines(
+      of: Paragraph(spans: [
+        TextSpan(text: "ab ", font: Self.font), TextSpan(text: "cd", font: Self.font),
+      ]),
+      availableWidth: .infinity)
+    let spans = [
+      TextSpan(text: "ab ", font: Self.font),
+      TextSpan(atomicInline: AtomicInline(width: 30, ascent: 20, descent: 0), font: Self.font),
+      TextSpan(text: "cd", font: Self.font),
+    ]
+    let line = try #require(
+      TextMeasurer().lines(of: Paragraph(spans: spans), availableWidth: .infinity).only)
+    let wordsWidth = try #require(words.only).width
+
+    #expect(abs(line.width - wordsWidth - 30) < 0.001)
+    #expect(line.runs.map(\.spanIndex) == [0, 2])
+    #expect(line.atomicInlines.map(\.spanIndex) == [1])
+  }
+
+  @Test func inlineBoxEdgesAddExactlyTheirWidths() throws {
+    let spans = [TextSpan(text: "ab ", font: Self.font), TextSpan(text: "cd", font: Self.font)]
+    let plain = try #require(
+      TextMeasurer().lines(of: Paragraph(spans: spans), availableWidth: .infinity).only)
+    let box = InlineBox(spans: 1..<2, startEdge: 6, endEdge: 9)
+    let boxed = try #require(
+      TextMeasurer().lines(
+        of: Paragraph(spans: spans, inlineBoxes: [box]), availableWidth: .infinity
+      ).only)
+    let fragment = try #require(boxed.inlineBoxFragments.only)
+
+    #expect(abs(boxed.width - plain.width - 15) < 0.001)
+    #expect(abs(fragment.offset + fragment.width - boxed.width) < 0.001)
+    #expect(abs(boxed.runs[1].offset - fragment.offset - 6) < 0.001)
+  }
+
   @Test func mixedDirectionTextIsInFontsARasterizerCanFind() throws {
     let line = try #require(
       Self.lines("Hello \u{05E9}\u{05DC}\u{05D5}\u{05DD} world", width: .infinity).only)

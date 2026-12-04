@@ -15,7 +15,7 @@ struct ParagraphTypesetter {
   /// paragraph with no text.
   func lines(of paragraph: Paragraph, availableWidth: Double) -> [TextLine] {
     let text = ParagraphText(spans: paragraph.spans)
-    guard !text.scalars.isEmpty else { return [] }
+    guard !text.scalars.isEmpty || !paragraph.inlineBoxes.isEmpty else { return [] }
 
     let fonts = paragraph.spans.map { fontResolver.resolve($0.font) }
     let session = ShapingSession(text: text, fonts: fonts, shaper: shaper)
@@ -23,15 +23,24 @@ struct ParagraphTypesetter {
     let itemizer = TextItemizer(text: text)
     let items = itemizer.items(in: text.scalars.indices, levels: bidi.levels)
     let advances = AdvanceTable(session: session, items: items)
+    let tree = InlineBoxTree(boxes: paragraph.inlineBoxes, text: text)
 
     let fitter = LineFitter(
       text: text,
       style: paragraph.style,
       opportunities: BreakOpportunityFinder(style: paragraph.style).opportunities(in: text),
       advances: advances,
+      tree: tree,
       availableWidth: availableWidth
     )
-    let builder = LineBuilder(session: session, itemizer: itemizer, bidi: bidi, advances: advances)
+    let builder = LineBuilder(
+      session: session,
+      itemizer: itemizer,
+      bidi: bidi,
+      advances: advances,
+      tree: tree,
+      baseLevel: paragraph.style.direction == .rightToLeft ? 1 : 0
+    )
     return fitter.lines().map { builder.line(for: $0) }
   }
 }

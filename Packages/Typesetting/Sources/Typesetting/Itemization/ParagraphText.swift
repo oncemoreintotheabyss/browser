@@ -18,6 +18,13 @@ struct ParagraphText {
   /// For each scalar, the index of the span it is from.
   let spanIndices: [Int]
 
+  /// For each span, the atomic inline it holds instead of text, if any.
+  let atomicInlines: [AtomicInline?]
+
+  /// For each span, the index of its first scalar, and one more entry: the
+  /// number of scalars. A span of empty text starts where the next does.
+  let spanStarts: [Int]
+
   /// For each scalar, whether a user-perceived character (an extended
   /// grapheme cluster) starts there, and one more entry, true, for the end
   /// of the text.
@@ -28,8 +35,10 @@ struct ParagraphText {
     var scalars: [Unicode.Scalar] = []
     var offsets: [Int] = []
     var spanIndices: [Int] = []
+    var spanStarts: [Int] = []
     for (spanIndex, span) in spans.enumerated() {
-      for scalar in span.text.unicodeScalars {
+      spanStarts.append(scalars.count)
+      for scalar in span.paragraphText.unicodeScalars {
         offsets.append(codeUnits.count)
         scalars.append(scalar)
         spanIndices.append(spanIndex)
@@ -37,12 +46,13 @@ struct ParagraphText {
       }
     }
     offsets.append(codeUnits.count)
+    spanStarts.append(scalars.count)
 
     // A character may straddle two spans (a combining mark that starts a
     // span), so characters are counted in the joined text.
     var startsCharacter = [Bool](repeating: false, count: scalars.count + 1)
     var index = 0
-    for character in spans.map(\.text).joined() {
+    for character in spans.map(\.paragraphText).joined() {
       startsCharacter[index] = true
       index += character.unicodeScalars.count
     }
@@ -53,6 +63,13 @@ struct ParagraphText {
     self.offsets = offsets
     self.spanIndices = spanIndices
     self.startsCharacter = startsCharacter
+    self.spanStarts = spanStarts
+    atomicInlines = spans.map(\.atomicInline)
+  }
+
+  /// The atomic inline the scalar at `index` stands for, if it is one.
+  func atomicInline(at index: Int) -> AtomicInline? {
+    atomicInlines[spanIndices[index]]
   }
 
   /// The text of a range of scalars.

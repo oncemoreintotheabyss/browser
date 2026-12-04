@@ -27,6 +27,22 @@ struct LineBreakUnit: Sendable {
   /// Whether the unit's last character is a zero width joiner.
   var endsWithJoiner = false
 
+  /// Whether combining marks or a zero width joiner attached to the unit
+  /// (rule LB9).
+  var endsWithMark = false
+
+  /// Whether the unit is a combining mark or zero width joiner that had
+  /// nothing to attach to, which rule LB10 treats as a letter.
+  var isDetachedMark = false
+
+  /// Whether the unit stands for an atomic inline, which CSS Text breaks
+  /// around by its own rule (``LineBreakRules/atomicInlineRule(_:)``).
+  var isAtomicInline = false
+
+  /// U+00A0 NO-BREAK SPACE, the one glue character that CSS lets a line
+  /// break between and an atomic inline.
+  var isNoBreakSpace = false
+
   /// AK, AS, or the dotted circle: what rule LB28a writes as
   /// `(AK | [◌] | AS)`.
   var isAksaraBase: Bool {
@@ -50,24 +66,37 @@ struct LineBreakUnitBuilder {
   /// CSS `word-break`. `normal` is the untailored algorithm.
   var wordBreak = WordBreak.normal
 
+  /// The indices of the characters that stand for atomic inlines. Marks
+  /// do not attach to them: CSS keeps an atomic inline whole and breaks
+  /// around it by its own rules.
+  var atomicInlines: Set<Int> = []
+
   func units(of scalars: [Unicode.Scalar]) -> [LineBreakUnit] {
     var units: [LineBreakUnit] = []
     for (index, scalar) in scalars.enumerated() {
       let breakClass = resolvedClass(of: scalar)
       let isMark = breakClass == .combiningMark || breakClass == .zeroWidthJoiner
-      if isMark, let last = units.last, !last.breakClass.rejectsCombiningMarks {
+      if isMark, let last = units.last, acceptsMarks(last) {
         units[units.count - 1].endsWithJoiner = breakClass == .zeroWidthJoiner
+        units[units.count - 1].endsWithMark = true
         continue
       }
       guard !isMark else {
         var unit = LineBreakUnit(index: index, breakClass: .alphabetic)
         unit.endsWithJoiner = breakClass == .zeroWidthJoiner
+        unit.isDetachedMark = true
         units.append(unit)
         continue
       }
-      units.append(unit(for: scalar, at: index, breakClass: tailoredClass(breakClass)))
+      var unit = unit(for: scalar, at: index, breakClass: tailoredClass(breakClass))
+      unit.isAtomicInline = atomicInlines.contains(index)
+      units.append(unit)
     }
     return units
+  }
+
+  private func acceptsMarks(_ unit: LineBreakUnit) -> Bool {
+    !unit.breakClass.rejectsCombiningMarks && !unit.isAtomicInline
   }
 
   /// CSS `word-break`, as CSS Text defines it in terms of this algorithm's
@@ -101,6 +130,7 @@ struct LineBreakUnitBuilder {
     var unit = LineBreakUnit(index: index, breakClass: breakClass)
     unit.isEastAsian = scalar.isEastAsian
     unit.isDottedCircle = scalar.value == 0x25CC
+    unit.isNoBreakSpace = scalar.value == 0xA0
     unit.isUnassignedPictographic = scalar.isUnassignedPictographic
     if breakClass == .quotation {
       unit.isInitialQuotation = scalar.isInitialPunctuation

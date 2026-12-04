@@ -4,7 +4,8 @@
 /// Each cluster's advance is charged to the cluster's first code unit, so
 /// the width of a range is exact when the range starts and ends between
 /// clusters, which is where lines break. A range that ends inside a
-/// ligature is given all of the ligature or none of it. The width of a
+/// ligature is given all of the ligature or none of it. An atomic inline's
+/// width is charged to its one character. The width of a
 /// line that is actually built comes from shaping that line, not from
 /// here; this is the estimate that decides where lines end.
 struct AdvanceTable {
@@ -17,6 +18,10 @@ struct AdvanceTable {
   init(session: ShapingSession, items: [TextItem]) {
     var advances = [Double](repeating: 0, count: session.text.codeUnits.count)
     for item in items {
+      if let atomicInline = session.text.atomicInlines[item.spanIndex] {
+        advances[session.text.offsets[item.range.lowerBound]] += atomicInline.width
+        continue
+      }
       for glyph in session.runs(of: item).flatMap(\.glyphs)
       where advances.indices.contains(glyph.cluster) {
         advances[glyph.cluster] += glyph.advance

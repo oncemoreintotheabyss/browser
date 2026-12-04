@@ -14,6 +14,7 @@ struct LineBreakRules {
     let boundary = Boundary(units: units, position: position)
     return hardBreakRule(boundary)
       ?? spaceRule(boundary)
+      ?? atomicInlineRule(boundary)
       ?? joiningRule(boundary)
       ?? punctuationRule(boundary)
       ?? quotationRule(boundary)

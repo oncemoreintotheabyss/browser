@@ -17,10 +17,6 @@
 13.1-39-s.js sloppy
 13.1-4-s.js strict
 13.1-41-s.js sloppy
-S13.2.1_A5_T1.js sloppy
-S13.2.1_A5_T1.js strict
-S13.2.1_A5_T2.js sloppy
-S13.2.1_A5_T2.js strict
 S13.2.2_A13.js sloppy
 S13.2.2_A14.js sloppy
 S13.2.2_A17_T2.js sloppy
@@ -36,8 +32,6 @@ S13.2.2_A19_T6.js sloppy
 S13.2.2_A19_T7.js sloppy
 S13.2.2_A19_T8.js sloppy
 S13_A14_T1.js sloppy
-S13_A18.js sloppy
-S13_A18.js strict
 cptn-decl.js sloppy
 cptn-decl.js strict
 eval-var-scope-syntax-err.js sloppy

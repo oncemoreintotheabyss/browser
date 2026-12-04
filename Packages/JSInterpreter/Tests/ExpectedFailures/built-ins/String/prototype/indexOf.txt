@@ -1,5 +1,3 @@
-S15.5.4.7_A1_T12.js sloppy
-S15.5.4.7_A1_T12.js strict
 S15.5.4.7_A3_T2.js sloppy
 S15.5.4.7_A3_T2.js strict
 position-tointeger-bigint.js sloppy

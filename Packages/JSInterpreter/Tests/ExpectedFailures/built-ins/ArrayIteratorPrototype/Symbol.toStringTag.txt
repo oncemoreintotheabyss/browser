@@ -1,6 +1,0 @@
-property-descriptor.js sloppy
-property-descriptor.js strict
-value-direct.js sloppy
-value-direct.js strict
-value-from-to-string.js sloppy
-value-from-to-string.js strict

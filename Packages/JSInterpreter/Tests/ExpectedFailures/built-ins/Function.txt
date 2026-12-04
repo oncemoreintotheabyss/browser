@@ -26,8 +26,6 @@ call-bind-this-realm-undef.js sloppy
 call-bind-this-realm-undef.js strict
 call-bind-this-realm-value.js sloppy
 call-bind-this-realm-value.js strict
-property-order.js sloppy
-property-order.js strict
 proto-from-ctor-realm-prototype.js sloppy
 proto-from-ctor-realm-prototype.js strict
 proto-from-ctor-realm.js sloppy

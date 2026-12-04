@@ -12,8 +12,6 @@ invoked-as-function-no-arguments.js sloppy
 invoked-as-function-no-arguments.js strict
 invoked-as-function-single-argument.js sloppy
 invoked-as-function-single-argument.js strict
-is-a-constructor.js sloppy
-is-a-constructor.js strict
 name.js sloppy
 name.js strict
 proto-from-ctor-realm-prototype.js sloppy

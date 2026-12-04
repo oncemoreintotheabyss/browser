@@ -22,8 +22,6 @@ getter-this-not-object.js sloppy
 getter-this-not-object.js strict
 instance-no-own-stack.js sloppy
 instance-no-own-stack.js strict
-instance-not-enumerable.js sloppy
-instance-not-enumerable.js strict
 prop-desc.js sloppy
 prop-desc.js strict
 setter-creates-own-property.js sloppy

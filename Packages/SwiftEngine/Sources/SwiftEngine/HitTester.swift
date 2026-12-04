@@ -32,6 +32,27 @@ struct HitTester: Sendable {
     return max(rootMarginBottom, Self.lowestEdge(of: .box(root), parentOrigin: .zero))
   }
 
+  /// The highest top edge of any fragment that came from one of `nodes`, or
+  /// nil when none of them has a fragment: where an element and what is
+  /// inside it start on the page, for scrolling it into view.
+  func top(ofAny nodes: Set<StyledNodeID>) -> Double? {
+    guard let root = fragmentTree.root else { return nil }
+    return Self.top(ofAny: nodes, in: .box(root), parentOrigin: .zero)
+  }
+
+  private static func top(
+    ofAny nodes: Set<StyledNodeID>,
+    in fragment: Fragment,
+    parentOrigin: Point
+  ) -> Double? {
+    let rectangle = absolute(fragment.rectangle, from: parentOrigin)
+    let own = fragment.node.flatMap { nodes.contains($0) ? rectangle.origin.y : nil }
+    let tops = fragment.children.compactMap { child in
+      top(ofAny: nodes, in: child, parentOrigin: rectangle.origin)
+    }
+    return (tops + [own].compactMap(\.self)).min()
+  }
+
   private static func node(
     at point: Point,
     in fragment: Fragment,

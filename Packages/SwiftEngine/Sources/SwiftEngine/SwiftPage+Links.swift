@@ -26,7 +26,7 @@ extension SwiftPage {
     guard let link = rendered?.link(at: point) else { return nil }
     switch link.scheme {
     case "http", "https": return link
-    case "file": return history.current?.scheme == "file" ? link : nil
+    case "file": return history.current?.url.scheme == "file" ? link : nil
     default: return nil
     }
   }

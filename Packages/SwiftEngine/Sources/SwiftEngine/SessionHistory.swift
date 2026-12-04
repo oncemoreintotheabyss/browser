@@ -1,17 +1,18 @@
 import WebURL
 
-/// The addresses a page has shown, oldest first, and which one it shows now:
+/// The entries a page has shown, oldest first, and which one it shows now:
 /// a much smaller session history than the HTML standard's, with one entry
-/// per committed navigation and no state but the URL.
+/// per committed navigation or fragment navigation, and no state but the
+/// address, the document, and the scroll position.
 ///
 /// https://html.spec.whatwg.org/multipage/document-sequences.html#tn-session-history-entries
 struct SessionHistory: Equatable {
-  private(set) var entries: [WebURL] = []
+  private(set) var entries: [SessionHistoryEntry] = []
 
   /// The entry being shown, or nil before anything has loaded.
   private(set) var currentIndex: Int?
 
-  var current: WebURL? {
+  var current: SessionHistoryEntry? {
     currentIndex.map { entries[$0] }
   }
 
@@ -31,26 +32,44 @@ struct SessionHistory: Equatable {
 
   var canGoForward: Bool { nextIndex != nil }
 
-  /// Adds an entry after the current one, dropping any entries that were
-  /// after it, and makes it current.
-  mutating func push(_ url: WebURL) {
+  /// Adds an entry for `url` shown by `document` after the current one,
+  /// dropping any entries that were after it, and makes it current.
+  mutating func push(_ url: WebURL, document: Int) {
     let kept = currentIndex.map { $0 + 1 } ?? 0
     entries.removeSubrange(kept...)
-    entries.append(url)
+    entries.append(SessionHistoryEntry(url: url, document: document))
     currentIndex = entries.count - 1
   }
 
   /// Makes the entry at `index` current, recording `url` as where it ended
-  /// up (a redirect may have changed it).
-  mutating func move(to index: Int, url: WebURL) {
-    entries[index] = url
+  /// up (a redirect may have changed it) and `document` as what shows it.
+  mutating func move(to index: Int, url: WebURL, document: Int) {
+    entries[index].url = url
+    replaceDocument(of: index, with: document)
     currentIndex = index
   }
 
-  /// Records `url` as the current entry's address, after a reload. Pushes it
-  /// when there is no current entry.
-  mutating func replaceCurrent(with url: WebURL) {
-    guard let currentIndex else { return push(url) }
-    entries[currentIndex] = url
+  /// Records `url` and `document` for the current entry, after a reload.
+  /// Pushes them when there is no current entry.
+  mutating func replaceCurrent(with url: WebURL, document: Int) {
+    guard let currentIndex else { return push(url, document: document) }
+    entries[currentIndex].url = url
+    replaceDocument(of: currentIndex, with: document)
+  }
+
+  /// Records where the current entry's document is scrolled, as it is left.
+  mutating func saveScrollPosition(_ position: Double) {
+    guard let currentIndex else { return }
+    entries[currentIndex].scrollPosition = position
+  }
+
+  /// Gives `document` to the entry at `index` and to every entry that
+  /// shared its old document, as the standard's entries share a document
+  /// state.
+  private mutating func replaceDocument(of index: Int, with document: Int) {
+    let old = entries[index].document
+    for position in entries.indices where entries[position].document == old {
+      entries[position].document = document
+    }
   }
 }

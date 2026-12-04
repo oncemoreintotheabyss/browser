@@ -29,7 +29,17 @@ final class SwiftPage: Page {
   /// would follow. Set through `hover(at:)`.
   var hoveredLink: WebURL?
 
-  private(set) var history = SessionHistory()
+  /// Changed by navigations, fragment navigations, and traversals, in this
+  /// file and in `SwiftPage+Scrolling`.
+  var history = SessionHistory()
+
+  /// Where the content view should scroll next. Set through `scroll(to:)`.
+  var scrollRequest: ScrollRequest?
+
+  /// Where the content view is scrolled, as it last said through
+  /// `scrollPositionDidChange(to:)` or as last requested.
+  @ObservationIgnored var scrollPosition = 0.0
+  @ObservationIgnored var scrollRequestCount = 0
 
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
@@ -67,7 +77,7 @@ final class SwiftPage: Page {
 
   func reload() {
     guard let current = history.current else { return }
-    navigate(to: current, kind: .reload)
+    navigate(to: current.url, kind: .reload)
   }
 
   func stopLoading() {
@@ -81,18 +91,32 @@ final class SwiftPage: Page {
 
   func goBack() {
     guard let index = history.previousIndex else { return }
-    navigate(to: history.entries[index], kind: .traverse(index: index))
+    traverse(to: index)
   }
 
   func goForward() {
     guard let index = history.nextIndex else { return }
-    navigate(to: history.entries[index], kind: .traverse(index: index))
+    traverse(to: index)
+  }
+
+  /// Goes to the entry at `index`: only scrolls when it shows the current
+  /// document, and fetches its address again otherwise.
+  private func traverse(to index: Int) {
+    let entry = history.entries[index]
+    guard entry.document != history.current?.document else {
+      return traverseWithinDocument(to: index)
+    }
+    navigate(to: entry.url, kind: .traverse(index: index))
   }
 
   /// Starts a navigation, replacing any under way: fetch, parse, title,
   /// render, then commit to the history. A navigation that is no longer the
-  /// latest when a step ends is dropped.
+  /// latest when a step ends is dropped. A new entry for a fragment of the
+  /// shown document only scrolls.
   func navigate(to url: WebURL, kind: NavigationKind) {
+    if kind == .push, isFragmentNavigation(to: url) {
+      return navigateToFragment(url)
+    }
     navigation?.task.cancel()
     navigationCount += 1
     let number = navigationCount
@@ -132,16 +156,34 @@ final class SwiftPage: Page {
   ) {
     navigation = nil
     self.document = document
+    history.saveScrollPosition(scrollPosition)
     renderer.documentCount += 1
     switch kind {
-    case .push: history.push(document.url)
-    case .reload: history.replaceCurrent(with: document.url)
-    case .traverse(let index): history.move(to: index, url: document.url)
+    case .push: history.push(document.url, document: renderer.documentCount)
+    case .reload: history.replaceCurrent(with: document.url, document: renderer.documentCount)
+    case .traverse(let index):
+      history.move(to: index, url: document.url, document: renderer.documentCount)
     }
     currentURL = URL(string: document.url.serialized)
     self.title = title
     hoveredLink = nil
     show(rendered.page, for: rendered.viewport)
+    scrollShownDocument(restoring: kind != .push)
+    finishLoading(progress: 1)
+  }
+
+  /// Shows the current entry's address, after a fragment navigation or a
+  /// traversal within the document.
+  func showCurrentEntryAddress() {
+    currentURL = history.current.flatMap { URL(string: $0.url.serialized) }
+  }
+
+  /// Drops the navigation under way, if there is one, without reporting a
+  /// failure: a traversal within the document replaced it.
+  func cancelNavigation() {
+    guard let navigation else { return }
+    navigation.task.cancel()
+    self.navigation = nil
     finishLoading(progress: 1)
   }
 

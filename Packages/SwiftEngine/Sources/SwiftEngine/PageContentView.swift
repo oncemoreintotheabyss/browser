@@ -5,11 +5,19 @@ import SwiftUI
 /// clicks on links followed and the pointer showing where links are.
 ///
 /// The scroll view's size is the page's viewport; when it or the display's
-/// scale changes, the page lays itself out again.
+/// scale changes, the page lays itself out again. It tells the page where it
+/// is scrolled and scrolls where the page asks.
 struct PageContentView: View {
   let page: SwiftPage
 
   @Environment(\.displayScale) private var displayScale
+
+  /// Where the scroll view is scrolled; moved when the page asks.
+  @State private var position = ScrollPosition(edge: .top)
+
+  /// Whether the page has the keyboard focus, which a click gives it: the
+  /// scrolling keys work only then, so they never reach the address bar.
+  @FocusState private var isFocused: Bool
 
   var body: some View {
     ScrollView(.vertical) {
@@ -17,6 +25,7 @@ struct PageContentView: View {
         PageCanvas(rendered: rendered, shownCount: page.renderer.shownCount)
           .equatable()
           .onTapGesture { location in
+            isFocused = true
             page.activateLink(at: Point(x: location.x, y: location.y))
           }
           .onContinuousHover { phase in
@@ -29,6 +38,26 @@ struct PageContentView: View {
       }
     }
     .id(page.renderer.documentCount)
+    .focusable()
+    .focusEffectDisabled()
+    .focused($isFocused)
+    .onKeyPress(keys: KeyboardScroll.keys) { press in
+      guard let scroll = KeyboardScroll(key: press.key, modifiers: press.modifiers) else {
+        return .ignored
+      }
+      page.scroll(scroll)
+      return .handled
+    }
+    .scrollPosition($position)
+    .onScrollGeometryChange(for: Double.self) { geometry in
+      geometry.contentOffset.y + geometry.contentInsets.top
+    } action: { _, offset in
+      page.scrollPositionDidChange(to: offset)
+    }
+    .onChange(of: page.scrollRequest) { _, request in
+      guard let request else { return }
+      position.scrollTo(y: request.position)
+    }
     .onGeometryChange(for: CGSize.self) { proxy in
       proxy.size
     } action: { size in

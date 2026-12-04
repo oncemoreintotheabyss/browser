@@ -1,3 +1,4 @@
+import DOM
 import DisplayList
 import DocumentLoader
 import Layout
@@ -23,6 +24,7 @@ struct RenderedPage: Sendable {
 
   private let hitTester: HitTester
   private let linkResolver: LinkResolver
+  private let indicatedPartFinder: IndicatedPartFinder
 
   init(
     document: LoadedDocument,
@@ -57,6 +59,26 @@ struct RenderedPage: Sendable {
       document: document.document,
       documentURL: document.url
     )
+    indicatedPartFinder = IndicatedPartFinder(tree: document.tree.dom, document: document.document)
+  }
+
+  /// Where to scroll for `fragment` (percent-encoded, without the `#`): the
+  /// top of its indicated part, or nil when it indicates nothing or an
+  /// element without a box. The top is not limited to how far the page can
+  /// scroll.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment-identifier
+  func scrollPosition(forFragment fragment: String) -> Double? {
+    switch indicatedPartFinder.indicatedPart(for: fragment) {
+    case nil: return nil
+    case .topOfTheDocument: return 0
+    case .element(let element):
+      let tree = indicatedPartFinder.tree
+      let styledNodes = ([element] + tree.descendants(of: element)).compactMap {
+        styledDocument.styledNode(for: $0)
+      }
+      return hitTester.top(ofAny: Set(styledNodes))
+    }
   }
 
   /// The address of the link under `point`, in the page's coordinates, or

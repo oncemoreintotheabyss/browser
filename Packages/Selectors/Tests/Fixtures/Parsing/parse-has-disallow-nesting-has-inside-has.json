@@ -1,0 +1,10 @@
+{
+  "source": "css/selectors/parsing/parse-has-disallow-nesting-has-inside-has.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": ".a:has(.b:has(.c))",
+      "invalid": true
+    }
+  ]
+}

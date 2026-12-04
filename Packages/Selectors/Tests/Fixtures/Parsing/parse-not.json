@@ -1,0 +1,99 @@
+{
+  "source": "css/selectors/parsing/parse-not.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": "button:not([disabled])"
+    },
+    {
+      "selector": "*:not(foo)",
+      "serialization": ":not(foo)"
+    },
+    {
+      "selector": ":not(:link):not(:visited)"
+    },
+    {
+      "selector": "*|*:not(*)",
+      "serialization": ":not(*)"
+    },
+    {
+      "selector": ":not(:hover)"
+    },
+    {
+      "selector": ":not(*|*)",
+      "serialization": ":not(*)"
+    },
+    {
+      "selector": "foo:not(bar)"
+    },
+    {
+      "selector": ":not(:not(foo))"
+    },
+    {
+      "selector": ":not(.a .b)"
+    },
+    {
+      "selector": ":not(.a + .b)"
+    },
+    {
+      "selector": ":not(.a .b ~ c)"
+    },
+    {
+      "selector": ":not(span.a, div.b)"
+    },
+    {
+      "selector": ":not(.a .b ~ c, .d .e)"
+    },
+    {
+      "selector": ":not(:host)",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":not(:host(.a))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":host(:not(.a))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":not(:host(:not(.a)))",
+      "deviation": "`:host` is not supported: there are no shadow trees yet"
+    },
+    {
+      "selector": ":not([disabled][selected])"
+    },
+    {
+      "selector": ":not([disabled],[selected])",
+      "serialization": ":not([disabled], [selected])"
+    },
+    {
+      "selector": ":not()",
+      "invalid": true
+    },
+    {
+      "selector": ":not(:not())",
+      "invalid": true
+    },
+    {
+      "selector": ":not(::before)",
+      "invalid": true
+    },
+    {
+      "selector": ":not(:unknownpseudo)",
+      "invalid": true
+    },
+    {
+      "selector": ":not(.a, :unknownpseudo)",
+      "invalid": true
+    },
+    {
+      "selector": ":not(:unknownpseudo, .a)",
+      "invalid": true
+    },
+    {
+      "selector": ":host(:not(.a .b))",
+      "invalid": true
+    }
+  ]
+}

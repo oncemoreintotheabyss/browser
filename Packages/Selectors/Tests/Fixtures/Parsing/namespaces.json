@@ -1,0 +1,148 @@
+{
+  "source": "Selectors Level 4, sections 5.3 and 6.4, with a default namespace and the prefix `svg` declared",
+  "defaultNamespace": "http://www.w3.org/1999/xhtml",
+  "namespacePrefixes": {
+    "svg": "http://www.w3.org/2000/svg"
+  },
+  "cases": [
+    {
+      "selector": "a"
+    },
+    {
+      "selector": "*"
+    },
+    {
+      "selector": "svg|a"
+    },
+    {
+      "selector": "svg|*"
+    },
+    {
+      "selector": "*|a"
+    },
+    {
+      "selector": "*|*"
+    },
+    {
+      "selector": "|a"
+    },
+    {
+      "selector": "|*"
+    },
+    {
+      "selector": "svg|a.b"
+    },
+    {
+      "selector": "svg|*.b"
+    },
+    {
+      "selector": "*|*.b"
+    },
+    {
+      "selector": "|*.b"
+    },
+    {
+      "selector": "*.b",
+      "serialization": ".b"
+    },
+    {
+      "selector": "svg |a"
+    },
+    {
+      "selector": "svg|a > svg|b"
+    },
+    {
+      "selector": "svg| a",
+      "invalid": true
+    },
+    {
+      "selector": "svg|",
+      "invalid": true
+    },
+    {
+      "selector": "|",
+      "invalid": true
+    },
+    {
+      "selector": "*|",
+      "invalid": true
+    },
+    {
+      "selector": "foo|a",
+      "invalid": true
+    },
+    {
+      "selector": "foo|*",
+      "invalid": true
+    },
+    {
+      "selector": "SVG|a",
+      "invalid": true
+    },
+    {
+      "selector": "svg|a|b",
+      "invalid": true
+    },
+    {
+      "selector": "svg||a",
+      "invalid": true
+    },
+    {
+      "selector": "svg|.a",
+      "invalid": true
+    },
+    {
+      "selector": "a.svg|b",
+      "invalid": true
+    },
+    {
+      "selector": "[svg|href]"
+    },
+    {
+      "selector": "[svg|href=\"x\"]"
+    },
+    {
+      "selector": "[*|href]"
+    },
+    {
+      "selector": "[|href]",
+      "serialization": "[href]"
+    },
+    {
+      "selector": "[href]"
+    },
+    {
+      "selector": "[foo|href]",
+      "invalid": true
+    },
+    {
+      "selector": "[svg|*]",
+      "invalid": true
+    },
+    {
+      "selector": "[svg| href]",
+      "invalid": true
+    },
+    {
+      "selector": "[svg |href]",
+      "invalid": true
+    },
+    {
+      "selector": ":is(svg|a, *|b, |c)"
+    },
+    {
+      "selector": ":not(svg|*)"
+    },
+    {
+      "selector": ":not(*|*)"
+    },
+    {
+      "selector": ":not(foo|a)",
+      "invalid": true
+    },
+    {
+      "selector": ":is(foo|a, b)",
+      "serialization": ":is(b)"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "source": "Selectors Level 4, sections 3.7, 5, 6.6, 6.7, and 16; CSS Nesting, section 4",
+  "cases": [
+    {
+      "selector": "DIV"
+    },
+    {
+      "selector": "a-b"
+    },
+    {
+      "selector": "--a"
+    },
+    {
+      "selector": "\\31 a"
+    },
+    {
+      "selector": "a\\:b"
+    },
+    {
+      "selector": "#a"
+    },
+    {
+      "selector": "#-a"
+    },
+    {
+      "selector": "#--a"
+    },
+    {
+      "selector": "#\\31 23"
+    },
+    {
+      "selector": "#a#b"
+    },
+    {
+      "selector": "#1",
+      "invalid": true
+    },
+    {
+      "selector": "#",
+      "invalid": true
+    },
+    {
+      "selector": "# a",
+      "invalid": true
+    },
+    {
+      "selector": "a#",
+      "invalid": true
+    },
+    {
+      "selector": ".a"
+    },
+    {
+      "selector": ".A"
+    },
+    {
+      "selector": ".\\.dot"
+    },
+    {
+      "selector": ".a.a"
+    },
+    {
+      "selector": ".1",
+      "invalid": true
+    },
+    {
+      "selector": ". a",
+      "invalid": true
+    },
+    {
+      "selector": "a.",
+      "invalid": true
+    },
+    {
+      "selector": "..",
+      "invalid": true
+    },
+    {
+      "selector": "a..b",
+      "invalid": true
+    },
+    {
+      "selector": ".#a",
+      "invalid": true
+    },
+    {
+      "selector": "a b.#c",
+      "invalid": true
+    },
+    {
+      "selector": "a.b#c[d]:hover"
+    },
+    {
+      "selector": "a:hover:focus"
+    },
+    {
+      "selector": ":HOVER",
+      "serialization": ":hover"
+    },
+    {
+      "selector": ":Root",
+      "serialization": ":root"
+    },
+    {
+      "selector": ":root"
+    },
+    {
+      "selector": ":empty"
+    },
+    {
+      "selector": ":first-child"
+    },
+    {
+      "selector": ":last-child"
+    },
+    {
+      "selector": ":only-child"
+    },
+    {
+      "selector": ":first-of-type"
+    },
+    {
+      "selector": ":last-of-type"
+    },
+    {
+      "selector": ":only-of-type"
+    },
+    {
+      "selector": ":scope"
+    },
+    {
+      "selector": ":active"
+    },
+    {
+      "selector": ":any-link"
+    },
+    {
+      "selector": ":checked"
+    },
+    {
+      "selector": ":default"
+    },
+    {
+      "selector": ":defined"
+    },
+    {
+      "selector": ":disabled"
+    },
+    {
+      "selector": ":enabled"
+    },
+    {
+      "selector": ":focus"
+    },
+    {
+      "selector": ":focus-visible"
+    },
+    {
+      "selector": ":focus-within"
+    },
+    {
+      "selector": ":hover"
+    },
+    {
+      "selector": ":indeterminate"
+    },
+    {
+      "selector": ":invalid"
+    },
+    {
+      "selector": ":link"
+    },
+    {
+      "selector": ":optional"
+    },
+    {
+      "selector": ":placeholder-shown"
+    },
+    {
+      "selector": ":read-only"
+    },
+    {
+      "selector": ":read-write"
+    },
+    {
+      "selector": ":required"
+    },
+    {
+      "selector": ":target"
+    },
+    {
+      "selector": ":valid"
+    },
+    {
+      "selector": ":visited"
+    },
+    {
+      "selector": ":unknown",
+      "invalid": true
+    },
+    {
+      "selector": ":hover()",
+      "invalid": true
+    },
+    {
+      "selector": ":root()",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child",
+      "invalid": true
+    },
+    {
+      "selector": ":not",
+      "invalid": true
+    },
+    {
+      "selector": ":is",
+      "invalid": true
+    },
+    {
+      "selector": ":lang",
+      "invalid": true
+    },
+    {
+      "selector": "a:",
+      "invalid": true
+    },
+    {
+      "selector": ": hover",
+      "invalid": true
+    },
+    {
+      "selector": ":",
+      "invalid": true
+    },
+    {
+      "selector": ":1",
+      "invalid": true
+    },
+    {
+      "selector": "a b::",
+      "invalid": true
+    },
+    {
+      "selector": "a.b div"
+    },
+    {
+      "selector": "a.b*",
+      "invalid": true
+    },
+    {
+      "selector": "a*",
+      "invalid": true
+    },
+    {
+      "selector": "ab.c d*",
+      "invalid": true
+    },
+    {
+      "selector": "&"
+    },
+    {
+      "selector": "&.a"
+    },
+    {
+      "selector": ".a&"
+    },
+    {
+      "selector": "& > b"
+    },
+    {
+      "selector": "a &"
+    },
+    {
+      "selector": "&&"
+    },
+    {
+      "selector": "div&"
+    },
+    {
+      "selector": "&div",
+      "invalid": true
+    },
+    {
+      "selector": "&*",
+      "invalid": true
+    },
+    {
+      "selector": ":is(&)"
+    },
+    {
+      "selector": ":not(&, a)"
+    },
+    {
+      "selector": ":has(> &)"
+    }
+  ]
+}

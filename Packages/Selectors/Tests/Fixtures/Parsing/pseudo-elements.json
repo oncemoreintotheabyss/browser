@@ -1,0 +1,220 @@
+{
+  "source": "Selectors Level 4, section 3.6 and appendix B; the -webkit- cases are from wpt css/selectors/webkit-pseudo-element.html",
+  "commit": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "cases": [
+    {
+      "selector": "::before"
+    },
+    {
+      "selector": ":before",
+      "serialization": "::before"
+    },
+    {
+      "selector": ":AFTER",
+      "serialization": "::after"
+    },
+    {
+      "selector": "a::first-line"
+    },
+    {
+      "selector": ":first-letter",
+      "serialization": "::first-letter"
+    },
+    {
+      "selector": ":first-line",
+      "serialization": "::first-line"
+    },
+    {
+      "selector": "::marker"
+    },
+    {
+      "selector": ":marker",
+      "invalid": true
+    },
+    {
+      "selector": "::placeholder"
+    },
+    {
+      "selector": ":placeholder",
+      "invalid": true
+    },
+    {
+      "selector": "::selection"
+    },
+    {
+      "selector": ":selection",
+      "invalid": true
+    },
+    {
+      "selector": "::BeFoRe",
+      "serialization": "::before"
+    },
+    {
+      "selector": "*::before"
+    },
+    {
+      "selector": "a ::before"
+    },
+    {
+      "selector": "a > ::before"
+    },
+    {
+      "selector": "a::before, b"
+    },
+    {
+      "selector": "a::before:hover"
+    },
+    {
+      "selector": "a::before:focus-within"
+    },
+    {
+      "selector": "a:hover::before"
+    },
+    {
+      "selector": "::selection:is(:hover, :active)"
+    },
+    {
+      "selector": "::selection:not(:hover)"
+    },
+    {
+      "selector": "::selection:where(:focus)"
+    },
+    {
+      "selector": "::before:is(a)",
+      "serialization": "::before:is()"
+    },
+    {
+      "selector": "::before:not(a)",
+      "invalid": true
+    },
+    {
+      "selector": "::before:not(:hover a)",
+      "invalid": true
+    },
+    {
+      "selector": "::before:has(a)",
+      "invalid": true
+    },
+    {
+      "selector": "::before:first-child",
+      "invalid": true
+    },
+    {
+      "selector": "::before:nth-child(1)",
+      "invalid": true
+    },
+    {
+      "selector": "::before.a",
+      "invalid": true
+    },
+    {
+      "selector": "::before#a",
+      "invalid": true
+    },
+    {
+      "selector": "::before[a]",
+      "invalid": true
+    },
+    {
+      "selector": "::before&",
+      "invalid": true
+    },
+    {
+      "selector": "::before a",
+      "invalid": true
+    },
+    {
+      "selector": "::before > a",
+      "invalid": true
+    },
+    {
+      "selector": "a::before b",
+      "invalid": true
+    },
+    {
+      "selector": "::before::after",
+      "invalid": true
+    },
+    {
+      "selector": "::before::marker",
+      "invalid": true
+    },
+    {
+      "selector": ": :before",
+      "invalid": true
+    },
+    {
+      "selector": ":: before",
+      "invalid": true
+    },
+    {
+      "selector": "::",
+      "invalid": true
+    },
+    {
+      "selector": "::before()",
+      "invalid": true
+    },
+    {
+      "selector": "::unknown",
+      "invalid": true
+    },
+    {
+      "selector": ":is(::before)",
+      "serialization": ":is()"
+    },
+    {
+      "selector": ":where(a, ::before)",
+      "serialization": ":where(a)"
+    },
+    {
+      "selector": ":not(::before)",
+      "invalid": true
+    },
+    {
+      "selector": ":has(::before)",
+      "invalid": true
+    },
+    {
+      "selector": ":nth-child(1 of ::before)",
+      "invalid": true
+    },
+    {
+      "selector": "::-webkit-foo"
+    },
+    {
+      "selector": "span::-webkit-something-invalid, #test, ::-WeBkIt-sOmEtHiNg-NoNeXiSt123, ::-webkit-\\ escaped",
+      "serialization": "span::-webkit-something-invalid, #test, ::-webkit-something-nonexist123, ::-webkit-\\ escaped"
+    },
+    {
+      "selector": "span::-webkit-something-invalid:active"
+    },
+    {
+      "selector": "span::-webkit-something-invalid:hover"
+    },
+    {
+      "selector": "span::-webkit-something-invalid::before",
+      "invalid": true
+    },
+    {
+      "selector": "span::-webkitfoo",
+      "invalid": true
+    },
+    {
+      "selector": "::-webkit-jkl()",
+      "invalid": true
+    },
+    {
+      "selector": ":-webkit-foo",
+      "invalid": true
+    },
+    {
+      "selector": "::-moz-foo",
+      "invalid": true
+    },
+    {
+      "selector": "::x-something",
+      "invalid": true
+    }
+  ]
+}

@@ -41,15 +41,15 @@ struct Ratchet {
     }
   }
 
-  /// The row for the repo's conformance report: "wpt fetch" or "wpt referrer-policy", under
-  /// "URL and encoding", the template's nearest area (see the package's Decisions).
+  /// The row for the repo's conformance report: "wpt fetch" or "wpt referrer-policy",
+  /// under "Networking".
   private func reportResult(passing: Int, total: Int, expected: Set<String>) throws {
     let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
     let path = components.count > 1 ? components[1] : upstreamPath
     let directory = path.split(separator: "/").first.map(String.init) ?? path
     try ConformanceResult(
       name: "\(components[0]) \(directory)",
-      area: .urlAndEncoding,
+      area: .networking,
       suite: components[0],
       path: path,
       passing: passing,

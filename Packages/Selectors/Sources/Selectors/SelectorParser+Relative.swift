@@ -28,16 +28,25 @@ extension SelectorParser {
   }
 
   /// Parses a `<relative-selector>`: an optional combinator and a complex
-  /// selector.
+  /// selector. Without a combinator it is the descendant combinator.
   private func parseRelativeSelector(
     _ values: ArraySlice<CSSComponentValue>,
     context: SelectorContext
   ) -> RelativeSelector? {
+    parseRelativeSelectorParts(values, context: context).map {
+      RelativeSelector(combinator: $0.combinator ?? .descendant, selector: $0.selector)
+    }
+  }
+
+  /// Parses a `<relative-selector>`, keeping whether a combinator was
+  /// written.
+  func parseRelativeSelectorParts(
+    _ values: ArraySlice<CSSComponentValue>,
+    context: SelectorContext
+  ) -> (combinator: SelectorCombinator?, selector: ComplexSelector)? {
     var cursor = SelectorCursor(values)
     cursor.skipWhitespace()
-    let combinator = Self.parseCombinator(&cursor, afterWhitespace: true) ?? .descendant
-    return parseComplexSelector(&cursor, context: context).map {
-      RelativeSelector(combinator: combinator, selector: $0)
-    }
+    let combinator = Self.parseCombinator(&cursor, afterWhitespace: false)
+    return parseComplexSelector(&cursor, context: context).map { (combinator, $0) }
   }
 }

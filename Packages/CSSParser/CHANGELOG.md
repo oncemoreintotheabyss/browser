@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The tokenizer and parser ratchets write their counts, per upstream folder or file, for the repo's conformance report.
 - Changed `CSSAnPlusB(_:)` to clamp A and B to the 32-bit signed integer range instead of rejecting integers out of range.
 - Added `CSSSerialization.anPlusB(_:)`, "serialize an `<an+b>` value".
 - Made `CSSComponentValue.tokenKind` and `isWhitespace` public, for grammars matched against component values.

@@ -14,6 +14,7 @@ func tokenizerCorpusMatchesExpectedFailures(folder: String) throws {
   let isTightening = ProcessInfo.processInfo.environment["CSS_PARSER_TIGHTEN_RATCHET"] != nil
   var passingCount = 0
   var totalCount = 0
+  var expectedFailureCount = 0
 
   for category in try corpus.categories() {
     let cases = try corpus.cases(in: category)
@@ -21,6 +22,7 @@ func tokenizerCorpusMatchesExpectedFailures(folder: String) throws {
     let expectedFailures = corpus.expectedFailures(in: category)
     passingCount += cases.count - failing.count
     totalCount += cases.count
+    expectedFailureCount += expectedFailures.count
 
     let unexpectedFailures = failing.subtracting(expectedFailures).sorted()
     let unexpectedPasses = expectedFailures.subtracting(failing).sorted()
@@ -35,4 +37,13 @@ func tokenizerCorpusMatchesExpectedFailures(folder: String) throws {
   }
 
   print("css-tokenizer-tests/\(folder): \(passingCount) / \(totalCount) passing")
+  try ConformanceResult(
+    name: "css-tokenizer-tests",
+    area: .css,
+    suite: "css-tokenizer-tests",
+    path: folder,
+    passing: passingCount,
+    total: totalCount,
+    expectedFailures: expectedFailureCount
+  ).write()
 }

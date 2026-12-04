@@ -21,7 +21,16 @@ import WebIDL
       }
     }
     print("wpt/interfaces: \(files.count) files, \(definitionCount) definitions parsed")
-    try Ratchet(name: "wpt-interfaces-parse.txt")
-      .expectHolds(failing: failing, all: files.map(\.lastPathComponent))
+    let ratchet = Ratchet(name: "wpt-interfaces-parse.txt")
+    try ConformanceResult(
+      name: "wpt interfaces parse",
+      area: .javaScript,
+      suite: "wpt",
+      path: "interfaces",
+      passing: files.count - failing.count,
+      total: files.count,
+      expectedFailures: try ratchet.expectedFailures().count
+    ).write()
+    try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))
   }
 }

@@ -317,6 +317,7 @@ DOM wrappers, as `Packages/DOM/AGENT.md` and `Packages/JSHeap/AGENT.md` describe
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **The conformance report gets the three ratchets that count files**: "wpt interfaces parse", "webidl2.js syntax", and "webidl2.js invalid", under "JavaScript", the area of the language Web IDL binds to. The validation ratchet lists errors, not files, and has no total to report: its 166 errors are departures in upstream's IDL, not failures here.
 - Validation errors in WPT's `interfaces/` are ratcheted one error per line, not one file per line, because `html.idl` and others have a known error that would otherwise hide every new one.
 - Rules are applied as the specification's text says, even where upstream IDL departs from it (`[SameObject]` on `FrozenArray`, `{}` defaulting a `record`, `WindowProxy` as a type). Rejected: loosening rules to match common practice, because the point of the validator is to say where IDL and the specification disagree; the listed errors say what the binding generator must work around.
 - A setter's or deleter's matching getter may be inherited: `HTMLOptionsCollection` has an indexed setter and inherits its indexed getter from `HTMLCollection`, and an object implementing it has both.

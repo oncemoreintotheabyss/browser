@@ -27,6 +27,10 @@ Exposed:
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
 - `FontMetrics`: the font metrics font-relative units use (fallbacks for now).
 
+### `print-styles`
+
+The command-line tool of milestone E-3: an HTML file in, every element with its computed style out. `script/run page.html` prints the readable form (`StyledDocument.dump(dom:)`: each element with the properties that are not at their initial values, then its children indented, text in quotes); `--json` prints `StyleOutput`'s JSON of the whole styled tree, which `render-page --styled-tree` reads; `--width` and `--height` set the viewport (800 by 600), and `--user-stylesheet FILE` adds user stylesheets. The executable is a thin shell around the `StyleTool` library (`StyleToolOptions`, `StylePrinter`), which parses with `DocumentParser`; the `Style` library itself does not depend on `DocumentParser`.
+
 ### What Layout and Paint get
 
 Everything `StyleOutput`'s "What computed means here" promises: lengths in pixels with percentages kept, `line-height` numbers kept, `color` never `currentcolor` (border and background colors may be), border widths 0 under `none` and `hidden` and snapped otherwise, `display` blockified for the root, floats, absolutely positioned boxes, and flex and grid items, physical longhands only. `::before` and `::after` are element nodes with their text as a child text node; markers are not generated yet (`StyleOutput` has no `list-style` properties).

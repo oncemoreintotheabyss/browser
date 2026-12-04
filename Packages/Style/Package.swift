@@ -9,15 +9,20 @@ let package = Package(
     .macOS(.v27),
   ],
   products: [
+    .executable(
+      name: "print-styles",
+      targets: ["print-styles"]
+    ),
     .library(
       name: "Style",
       targets: ["Style"]
-    )
+    ),
   ],
   dependencies: [
     .package(path: "../CSSParser"),
     .package(path: "../DOM"),
-    // For the tests only: documents are read from HTML fixture files.
+    // For the command-line tool and the tests: documents are read from
+    // HTML. The library takes a DOMTree and does not depend on it.
     .package(path: "../DocumentParser"),
     .package(path: "../Selectors"),
     .package(path: "../StyleOutput"),
@@ -30,9 +35,25 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    .target(
+      name: "StyleTool",
+      dependencies: ["DOM", "DocumentParser", "Style", "StyleOutput"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    .executableTarget(
+      name: "print-styles",
+      dependencies: ["StyleTool"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
     .testTarget(
       name: "StyleTests",
-      dependencies: ["CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput"],
+      dependencies: [
+        "CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput", "StyleTool",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

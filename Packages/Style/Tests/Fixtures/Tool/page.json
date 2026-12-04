@@ -1,0 +1,192 @@
+{
+  "root" : {
+    "children" : [
+      {
+        "children" : [
+          {
+            "node" : 2,
+            "text" : "\n"
+          },
+          {
+            "children" : [
+              {
+                "node" : 4,
+                "text" : "A small page"
+              }
+            ],
+            "node" : 3,
+            "style" : {
+              "display" : "none"
+            }
+          },
+          {
+            "node" : 5,
+            "text" : "\n"
+          },
+          {
+            "children" : [
+              {
+                "node" : 7,
+                "text" : "\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 40em; }\nh1 { color: #333; }\n.note { border-left: 4px solid teal; padding: 0 1em; }\n.note::before { content: \"Note: \"; font-weight: bold; }\n"
+              }
+            ],
+            "node" : 6,
+            "style" : {
+              "display" : "none"
+            }
+          },
+          {
+            "node" : 8,
+            "text" : "\n"
+          }
+        ],
+        "node" : 1,
+        "style" : {
+          "display" : "none"
+        }
+      },
+      {
+        "node" : 9,
+        "text" : "\n"
+      },
+      {
+        "children" : [
+          {
+            "node" : 11,
+            "text" : "\n"
+          },
+          {
+            "children" : [
+              {
+                "node" : 13,
+                "text" : "Hello"
+              }
+            ],
+            "node" : 12,
+            "style" : {
+              "color" : {
+                "alpha" : 1,
+                "blue" : 0.2,
+                "green" : 0.2,
+                "red" : 0.2
+              },
+              "display" : "block",
+              "font-family" : [
+                "system-ui",
+                "sans-serif"
+              ],
+              "font-size" : 32,
+              "font-weight" : 700,
+              "line-height" : {
+                "number" : 1.5
+              },
+              "margin-bottom" : 21.44,
+              "margin-top" : 21.44
+            }
+          },
+          {
+            "node" : 14,
+            "text" : "\n"
+          },
+          {
+            "children" : [
+              {
+                "children" : [
+                  {
+                    "node" : 15,
+                    "pseudoElement" : "before",
+                    "text" : "Note: "
+                  }
+                ],
+                "node" : 15,
+                "pseudoElement" : "before",
+                "style" : {
+                  "font-family" : [
+                    "system-ui",
+                    "sans-serif"
+                  ],
+                  "font-weight" : 700,
+                  "line-height" : {
+                    "number" : 1.5
+                  }
+                }
+              },
+              {
+                "node" : 16,
+                "text" : "Styled by "
+              },
+              {
+                "children" : [
+                  {
+                    "node" : 18,
+                    "text" : "Style"
+                  }
+                ],
+                "node" : 17,
+                "style" : {
+                  "font-family" : [
+                    "system-ui",
+                    "sans-serif"
+                  ],
+                  "font-style" : "italic",
+                  "line-height" : {
+                    "number" : 1.5
+                  }
+                }
+              },
+              {
+                "node" : 19,
+                "text" : "."
+              }
+            ],
+            "node" : 15,
+            "style" : {
+              "border-left-color" : {
+                "alpha" : 1,
+                "blue" : 0.5019607843137255,
+                "green" : 0.5019607843137255,
+                "red" : 0
+              },
+              "border-left-style" : "solid",
+              "border-left-width" : 4,
+              "display" : "block",
+              "font-family" : [
+                "system-ui",
+                "sans-serif"
+              ],
+              "line-height" : {
+                "number" : 1.5
+              },
+              "margin-bottom" : 16,
+              "margin-top" : 16,
+              "padding-left" : 16,
+              "padding-right" : 16
+            }
+          },
+          {
+            "node" : 20,
+            "text" : "\n\n\n"
+          }
+        ],
+        "node" : 10,
+        "style" : {
+          "display" : "block",
+          "font-family" : [
+            "system-ui",
+            "sans-serif"
+          ],
+          "line-height" : {
+            "number" : 1.5
+          },
+          "margin-left" : "auto",
+          "margin-right" : "auto",
+          "max-width" : 640
+        }
+      }
+    ],
+    "node" : 0,
+    "style" : {
+      "display" : "block"
+    }
+  }
+}

@@ -7,7 +7,12 @@ import WebKitEngine
 @main
 struct BrowserApp: App {
   private let engine = WebKitEngine()
-  private let homeURL = URL(string: "https://example.com/")
+
+  /// The `HomeURL` user default when it holds a URL, which a launch argument
+  /// can set (`-HomeURL https://example.org/`), otherwise example.com.
+  private let homeURL =
+    UserDefaults.standard.string(forKey: "HomeURL").flatMap(URL.init(string:))
+    ?? URL(string: "https://example.com/")
 
   var body: some Scene {
     WindowGroup {

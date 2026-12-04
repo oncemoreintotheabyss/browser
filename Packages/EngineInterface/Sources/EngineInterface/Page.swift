@@ -27,6 +27,14 @@ public protocol Page: AnyObject, Observable {
   /// Whether there is a later entry in this page's history to go forward to.
   var canGoForward: Bool { get }
 
+  /// Why the most recent navigation failed, or `nil` when it has not failed.
+  ///
+  /// Set when a navigation fails for any reason, including ones the page
+  /// started itself, such as a followed link. Reset to `nil` when the next
+  /// navigation starts. A navigation that was stopped is reported with the
+  /// reason ``NavigationFailure/Reason/cancelled``.
+  var lastNavigationFailure: NavigationFailure? { get }
+
   /// A view that renders the page's content. The same page may be asked for
   /// its view more than once; each view shows the same live content.
   var contentView: AnyView { get }

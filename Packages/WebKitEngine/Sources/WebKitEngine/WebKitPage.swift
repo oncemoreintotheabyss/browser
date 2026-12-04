@@ -5,11 +5,30 @@ import WebKit
 
 /// A page backed by WebKit's `WebPage`.
 ///
-/// Every state property forwards to the `WebPage`, which is itself observable,
-/// so observers of this page are tracking the `WebPage` underneath.
+/// Every state property but one forwards to the `WebPage`, which is itself
+/// observable, so observers of this page are tracking the `WebPage`
+/// underneath. The exception is ``lastNavigationFailure``: `WebPage` reports
+/// failures only as errors thrown by its navigation sequences, so this page
+/// watches `WebPage.navigations` and keeps the latest failure itself.
 @MainActor
+@Observable
 final class WebKitPage: Page {
-  private let webPage = WebPage()
+  @ObservationIgnored private let webPage = WebPage()
+  @ObservationIgnored private var navigationWatcher: Task<Void, Never>?
+
+  private(set) var lastNavigationFailure: NavigationFailure?
+
+  init() {
+    navigationWatcher = Task { [weak self, webPage] in
+      await Self.watchNavigations(of: webPage) { failure in
+        self?.lastNavigationFailure = failure
+      }
+    }
+  }
+
+  isolated deinit {
+    navigationWatcher?.cancel()
+  }
 
   var currentURL: URL? {
     webPage.url
@@ -40,10 +59,12 @@ final class WebKitPage: Page {
   }
 
   func load(_ url: URL) {
+    lastNavigationFailure = nil
     webPage.load(url)
   }
 
   func reload() {
+    lastNavigationFailure = nil
     webPage.reload()
   }
 
@@ -54,12 +75,36 @@ final class WebKitPage: Page {
   func goBack() {
     guard let previous = webPage.backForwardList.backList.last else { return }
 
+    lastNavigationFailure = nil
     webPage.load(previous)
   }
 
   func goForward() {
     guard let next = webPage.backForwardList.forwardList.first else { return }
 
+    lastNavigationFailure = nil
     webPage.load(next)
+  }
+
+  /// Follows every navigation of `webPage`, whoever started it, and reports
+  /// `nil` when one starts and a failure when one fails.
+  ///
+  /// `WebPage.navigations` ends by throwing when a navigation fails, so each
+  /// failure is followed by subscribing again. It ends without throwing when
+  /// the task is cancelled, which is what stops the loop.
+  private static func watchNavigations(
+    of webPage: WebPage,
+    report: @MainActor (NavigationFailure?) -> Void
+  ) async {
+    while !Task.isCancelled {
+      do {
+        for try await event in webPage.navigations where event == .startedProvisionalNavigation {
+          report(nil)
+        }
+        return
+      } catch {
+        report(WebKitNavigationFailure(error: error).navigationFailure)
+      }
+    }
   }
 }

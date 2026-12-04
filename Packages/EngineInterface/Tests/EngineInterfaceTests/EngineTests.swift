@@ -39,4 +39,29 @@ struct EngineTests {
     #expect(changes.count == 1)
     #expect(page.title == "example.com")
   }
+
+  @Test
+  func `a failed navigation is observable state until the next navigation starts`() throws {
+    let recordingPage = RecordingPage()
+    let page: any Page = recordingPage
+    let url = try #require(URL(string: "https://example.invalid/"))
+    let failure = NavigationFailure(reason: .cannotFindHost, url: url, description: "No such host")
+    let changes = ChangeCounter()
+    #expect(page.lastNavigationFailure == nil)
+
+    withObservationTracking {
+      _ = page.lastNavigationFailure
+    } onChange: {
+      changes.increment()
+    }
+    page.load(url)
+    recordingPage.fail(with: failure)
+
+    #expect(changes.count == 1)
+    #expect(page.lastNavigationFailure == failure)
+    #expect(page.lastNavigationFailure?.reason == .cannotFindHost)
+
+    page.load(url)
+    #expect(page.lastNavigationFailure == nil)
+  }
 }

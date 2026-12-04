@@ -5,7 +5,7 @@ struct BrowserTab: View {
   let viewModel: BrowserTabViewModel
 
   var body: some View {
-    viewModel.content
+    content
       .overlay(alignment: .top) {
         LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
       }
@@ -21,5 +21,14 @@ struct BrowserTab: View {
           ReloadButton(viewModel: viewModel)
         }
       }
+  }
+
+  /// The page, or the reason there is no page to show.
+  @ViewBuilder private var content: some View {
+    if let failure = viewModel.navigationFailure {
+      NavigationFailureView(failure: failure, retry: viewModel.retryFailedNavigation)
+    } else {
+      viewModel.content
+    }
   }
 }

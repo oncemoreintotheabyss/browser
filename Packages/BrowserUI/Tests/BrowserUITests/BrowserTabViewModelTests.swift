@@ -116,6 +116,70 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
+  func `a failed navigation shows its URL as the address and its host as the title`() throws {
+    let url = try #require(URL(string: "https://example.invalid/page"))
+    let failure = NavigationFailure(reason: .cannotFindHost, url: url, description: "No such host")
+    #expect(viewModel.navigationFailure == nil)
+
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    page.finishLoading(title: "Example Domain")
+    page.failLoading(with: failure)
+
+    #expect(viewModel.navigationFailure == failure)
+    #expect(viewModel.addressText == "https://example.invalid/page")
+    #expect(viewModel.title == "example.invalid")
+  }
+
+  @Test
+  func `a stopped navigation is not shown as a failure`() throws {
+    let url = try #require(URL(string: "https://example.com/"))
+    viewModel.load(url)
+
+    page.failLoading(with: NavigationFailure(reason: .cancelled, url: url, description: ""))
+
+    #expect(viewModel.navigationFailure == nil)
+    #expect(viewModel.addressText == "https://example.com/")
+  }
+
+  @Test
+  func `retrying a failed navigation loads the URL that failed`() throws {
+    let url = try #require(URL(string: "https://example.invalid/page"))
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    page.failLoading(with: NavigationFailure(reason: .timedOut, url: url, description: ""))
+    viewModel.addressText = "exam"
+
+    viewModel.retryFailedNavigation()
+
+    #expect(viewModel.navigationFailure == nil)
+    #expect(viewModel.isLoading)
+    #expect(page.currentURL == url)
+    #expect(viewModel.addressText == "https://example.invalid/page")
+  }
+
+  @Test
+  func `retrying a failure with no URL reloads the page`() throws {
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    page.failLoading(with: NavigationFailure(reason: .other, url: nil, description: "Stopped"))
+
+    viewModel.retryFailedNavigation()
+
+    #expect(viewModel.navigationFailure == nil)
+    #expect(page.reloadCount == 1)
+  }
+
+  @Test
+  func `the reload button retries a failed navigation`() throws {
+    let url = try #require(URL(string: "https://example.invalid/page"))
+    viewModel.load(try #require(URL(string: "https://example.com/")))
+    page.failLoading(with: NavigationFailure(reason: .timedOut, url: url, description: ""))
+
+    viewModel.reloadOrStop()
+
+    #expect(page.currentURL == url)
+    #expect(page.reloadCount == 0)
+  }
+
+  @Test
   func `progress follows the page`() throws {
     #expect(viewModel.progress == 0.0)
 

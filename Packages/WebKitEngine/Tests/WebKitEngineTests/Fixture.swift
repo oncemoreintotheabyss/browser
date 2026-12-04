@@ -12,10 +12,20 @@ enum Fixture: String {
     }
   }
 
-  var url: URL {
+  /// A file URL in `Tests/Fixtures/` with no file behind it, for navigations
+  /// that must fail without touching the network.
+  static var missingURL: URL {
+    fixturesFolder.appending(component: "missing.html")
+  }
+
+  private static var fixturesFolder: URL {
     URL(filePath: #filePath)
       .deletingLastPathComponent()
       .deletingLastPathComponent()
-      .appending(components: "Fixtures", "\(rawValue).html")
+      .appending(component: "Fixtures")
+  }
+
+  var url: URL {
+    Self.fixturesFolder.appending(component: "\(rawValue).html")
   }
 }

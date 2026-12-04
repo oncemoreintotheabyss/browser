@@ -1,0 +1,53 @@
+{
+  "description": "An outside marker sits before the start edge of the list item's first line box, on its baseline, even when that line is in a block two levels down: the bullet, 40 wide in Ahem at 20, ends where the line with the x starts. It changes no line and takes no room. Ported from the test's reference page, which is what the test must render; its instruction paragraph is left out.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-lists/outside-marker-container-changed-in-nested-block-ref.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "padding-left": 40 },
+              "children": [
+                {
+                  "node": 4,
+                  "style": { "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "pixels": 20 } },
+                  "children": [
+                    {
+                      "node": 4,
+                      "pseudoElement": "marker",
+                      "style": { "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "pixels": 20 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" },
+                      "children": [{ "node": 4, "pseudoElement": "marker", "text": "• " }]
+                    },
+                    {
+                      "node": 5,
+                      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "pixels": 20 } },
+                      "children": [
+                        {
+                          "node": 6,
+                          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "pixels": 20 } },
+                          "children": [{ "node": 7, "text": "x" }]
+                        }
+                      ]
+                    },
+                    {
+                      "node": 8,
+                      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "pixels": 20 } },
+                      "children": [{ "node": 9, "text": "y" }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

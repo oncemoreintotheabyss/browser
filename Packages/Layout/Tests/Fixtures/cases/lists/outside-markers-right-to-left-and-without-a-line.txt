@@ -1,0 +1,13 @@
+viewport 800x600
+block node=0 (0,0) 800x10
+  block node=1 (0,0) 800x10 padding=[0 40 0 40]
+    block node=2 (40,0) 720x10
+      block node=3 (760,0) 20x10
+        line (760,0) 20x10 baseline=8
+          text node=4 (760,0) 20x10 baseline=8 "**"
+      line (40,0) 720x10 baseline=8
+        text node=5 (740,0) 20x10 baseline=8 "ab"
+    block node=6 (40,10) 720x0
+      block node=7 (20,10) 20x10
+        line (20,10) 20x10 baseline=8
+          text node=8 (20,10) 20x10 baseline=8 "**"

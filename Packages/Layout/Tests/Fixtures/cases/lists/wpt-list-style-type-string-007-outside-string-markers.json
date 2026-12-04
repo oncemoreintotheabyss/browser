@@ -1,0 +1,55 @@
+{
+  "description": "Outside markers made from strings, with their white space kept (::marker has white-space: pre), each ending where its list item's line starts, 100 pixels into a floated list's padding: XXX is 30 wide, and \" XXX ppp \" and \"XXX   ppp\" are 90 wide, wider than the item's 50, and stick out. Only the second, fourth, and fifth items of the left-to-right list are ported.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-lists/list-style-type-string-007.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "overflow-x": "auto", "overflow-y": "auto", "padding-bottom": 10, "padding-top": 10, "width": 300 },
+              "children": [
+                {
+                  "node": 4,
+                  "style": { "display": "block", "float": "left", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "padding-left": 100, "width": 50 },
+                  "children": [
+                    {
+                      "node": 5,
+                      "style": { "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 } },
+                      "children": [
+                        { "node": 5, "pseudoElement": "marker", "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" }, "children": [{ "node": 5, "pseudoElement": "marker", "text": "XXX" }] },
+                        { "node": 6, "text": "É2" }
+                      ]
+                    },
+                    {
+                      "node": 7,
+                      "style": { "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 } },
+                      "children": [
+                        { "node": 7, "pseudoElement": "marker", "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" }, "children": [{ "node": 7, "pseudoElement": "marker", "text": " XXX ppp " }] },
+                        { "node": 8, "text": "É4" }
+                      ]
+                    },
+                    {
+                      "node": 9,
+                      "style": { "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 } },
+                      "children": [
+                        { "node": 9, "pseudoElement": "marker", "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" }, "children": [{ "node": 9, "pseudoElement": "marker", "text": "XXX   ppp" }] },
+                        { "node": 10, "text": "É5" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

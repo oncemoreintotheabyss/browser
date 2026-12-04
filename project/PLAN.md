@@ -107,7 +107,7 @@ Its embedding API grows from what the bindings and the event loop need, and is f
 
 ## Components
 
-Tracks: **A** app, **E** rendering engine, **J** JavaScript engine, **P** platform services, **T** tooling.
+Tracks: **A** app, **E** rendering engine, **J** JavaScript engine, **N** networking, **P** platform services, **T** tooling.
 
 "Leaf" means no dependency on our other components, so it can start today, in parallel with everything else.
 
@@ -169,17 +169,27 @@ E3/E4, E6/E4, and E8/E9 are decoupled by protocols so each side can be developed
 
 Until J-track is usable, SwiftEngine can run scripts on system JavaScriptCore behind a small script-engine protocol, the same bootstrap trick as WebKit for the app.
 
+### N: Networking
+
+Split out of platform services on 2026-12-04, once it was clear most of that track was networking. Old numbers: N1 was P1, N2 was P2, N3 was P3, N4 was P5.
+
+| #   | Component    | Does                                                                                        | Depends on | Leaf |
+| --- | ------------ | ------------------------------------------------------------------------------------------- | ---------- | ---- |
+| N1  | Fetch        | The Fetch standard on its own HTTP over Network.framework: requests, redirects, CORS, referrer policy | E1         |      |
+| N2  | HTTPCache    | HTTP caching semantics                                                                      | none       | yes  |
+| N3  | Cookies      | Cookie parsing, storage, partitioning                                                       | E1         |      |
+| N4  | Security     | Origins, CSP, mixed content, HSTS, permissions policy, sandbox flags (package `WebSecurity`) | E1         |      |
+| N5  | MIMESniffing | MIME types and the MIME Sniffing standard                                                   | none       | yes  |
+
 ### P: Platform services
 
-| #   | Component | Does                                                                         | Depends on       | Leaf |
-| --- | --------- | ---------------------------------------------------------------------------- | ---------------- | ---- |
-| P1  | Fetch     | Fetch spec on URLSession/Network: requests, redirects, CORS, referrer policy | E1               |      |
-| P2  | HTTPCache | HTTP caching semantics                                                       | none             | yes  |
-| P3  | Cookies   | Cookie parsing, storage, partitioning                                        | E1               |      |
-| P4  | Storage   | localStorage, sessionStorage, IndexedDB, Cache API on SQLite                 | none             | yes  |
-| P5  | Security  | Origins, CSP, mixed content, HSTS, permissions, sandbox flags                | E1               |      |
-| P6  | Processes | Multi-process split and sandboxing (XPC on macOS; iOS options TBD)           | everything       |      |
-| P7  | Workers   | Web workers, service workers                                                 | J-track, E15, P1 |      |
+Old numbers: P1 was P4, P2 was P6, P3 was P7.
+
+| #   | Component | Does                                                               | Depends on       | Leaf |
+| --- | --------- | ------------------------------------------------------------------ | ---------------- | ---- |
+| P1  | Storage   | localStorage, sessionStorage, IndexedDB, Cache API on SQLite       | none             | yes  |
+| P2  | Processes | Multi-process split and sandboxing (XPC on macOS; iOS options TBD) | everything       |      |
+| P3  | Workers   | Web workers, service workers                                       | J-track, E15, N1 |      |
 
 ### T: Tooling
 
@@ -195,7 +205,7 @@ Until J-track is usable, SwiftEngine can run scripts on system JavaScriptCore be
 
 ```txt
 Leaves (start any time, in parallel):
-  A1 A4 E1 E2 E3 E4 E5 E9 E11 E13 E15 J1 J5 J7 J8 J11 P2 P4 T1 T5
+  A1 A4 E1 E2 E3 E4 E5 E9 E11 E13 E15 J1 J5 J7 J8 J11 N2 N5 P1 T1 T5
 
 First joins:
   A1 ─> A2 ─> A3                         (browser that works, on WebKit)
@@ -211,7 +221,7 @@ Late joins:
 
 ## Milestones
 
-Each milestone is a demo, not a layer. Tracks A, E, and J advance independently.
+Each milestone is a demo, not a layer. The tracks advance independently.
 
 ### Track A: app
 
@@ -263,6 +273,25 @@ Each milestone is a demo, not a layer. Tracks A, E, and J advance independently.
 | J-8 | Embedding API + WebIDL bindings                       | Replaces JavaScriptCore in SwiftEngine                  |
 | J-9 | Onward: Intl, Temporal, performance, WebAssembly, JIT |                                                         |
 
+### Track N: networking
+
+|   # | Milestone | Demo |
+| --: | --- | --- |
+| N-0 | Fetch, MIME sniffing, cookies | Simple static sites load over HTTP/1.1, with cookies (done in large part) |
+| N-1 | Real-world loading | Compressed and streamed responses and connection reuse: everyday sites load correctly and quickly |
+| N-2 | HTTP/2 | Pages from HTTP/2-only servers load; many requests share one connection |
+| N-3 | HTTP cache | Revisits are served from cache, with correct revalidation |
+| N-4 | Web security | CSP, mixed content, and HSTS are enforced on loads |
+| N-5 | HTTP/3 | Over QUIC, when a server offers it |
+
+### Track P: platform services
+
+|   # | Milestone | Demo |
+| --: | --- | --- |
+| P-1 | Storage | `localStorage` and IndexedDB persist across launches |
+| P-2 | Processes | Each site's content runs in its own sandboxed process (macOS first) |
+| P-3 | Workers | Web workers and service workers run scripts off the page |
+
 ## Measuring progress: test suites
 
 Three suites are the real yardsticks. The Acid tests are demo milestones. The rest are narrower suites for single components.
@@ -298,7 +327,7 @@ Pass/fail pictures: good milestone demos, poor progress meters.
 | PNG              | PngSuite                                                                              | Mostly ImageIO's  |
 | SVG              | W3C SVG 1.1 test suite; resvg's test collection                                       | E14 SVG           |
 | MathML           | WPT `mathml/`; Mozilla's MathML torture test as a visual check                        | E20 MathML        |
-| HTTP caching     | cache-tests.fyi                                                                       | P2 HTTPCache      |
+| HTTP caching     | cache-tests.fyi                                                                       | N2 HTTPCache      |
 | HTTP/2           | h2spec                                                                                | URLSession's      |
 | JSON             | JSONTestSuite                                                                         | J6 JSBuiltins     |
 
@@ -319,28 +348,28 @@ An unordered collection of web and internet related things that may or may not m
 
 | Idea                | What it could be                                                     | Leans on                                      |
 | ------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
-| RSS/Atom            | Feed parsing, discovery from a page, a built-in feed reader          | XML parsing, P1 Fetch                         |
+| RSS/Atom            | Feed parsing, discovery from a page, a built-in feed reader          | XML parsing, N1 Fetch                         |
 | Podcasts            | Podcast feeds on top of RSS/Atom: subscriptions, playback, downloads | RSS/Atom, E18 Media                           |
 | PDF viewer          | Viewing PDFs in a tab                                                | PDFKit to start; our own later, on E11 Raster |
 | LaTeX to HTML/PDF   | Rendering LaTeX documents or fragments                               | E20 MathML, HTML to PDF                       |
 | Markdown to HTML    | Rendering `.md` files and URLs as pages                              | E3 HTMLParser output types                    |
 | HTML to PDF         | Print and save-as-PDF; paged layout                                  | E8 Layout (pagination), E10 Paint             |
 | Reader mode         | Extracting the article from a page and restyling it                  | E4 DOM, E7 Style                              |
-| Built-in ad blocker | Blocking requests and hiding elements from filter lists              | P1 Fetch, E6 Selectors                        |
+| Built-in ad blocker | Blocking requests and hiding elements from filter lists              | N1 Fetch, E6 Selectors                        |
 
 Others in the same spirit, to keep or strike:
 
 | Idea                               | What it could be                                                                                                                                                  | Leans on                                      |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Tracker and cookie-banner blocking | Same machinery as the ad blocker, different lists                                                                                                                 | Ad blocker, P3 Cookies                        |
-| Page archiving                     | Saving a page as a single self-contained file                                                                                                                     | P1 Fetch, E16 Document                        |
+| Tracker and cookie-banner blocking | Same machinery as the ad blocker, different lists                                                                                                                 | Ad blocker, N3 Cookies                        |
+| Page archiving                     | Saving a page as a single self-contained file                                                                                                                     | N1 Fetch, E16 Document                        |
 | Translation                        | Translating a page in place                                                                                                                                       | Apple's Translation framework                 |
 | Text to speech                     | Reading a page or reader-mode article aloud                                                                                                                       | Reader mode, AVFoundation                     |
 | Gemini and Gopher                  | Other small-internet protocols behind the same tab UI                                                                                                             | A1 EngineInterface                            |
 | JSON, XML, and plain-text viewers  | Readable rendering of non-HTML responses                                                                                                                          | E16 Document                                  |
 | User styles and user scripts       | Per-site CSS and JavaScript supplied by the user                                                                                                                  | E7 Style, J-track                             |
 | Agent/LLM chat panel               | A side panel that can read the current page and answer, summarize, or act on it; model is the user's choice, local or remote                                      | A3 BrowserApp, E4 DOM, reader mode            |
-| Features built as extensions       | An extension system the browser's own optional features are built on (ad blocker, reader mode, feed reader), so they prove the API and can be removed or replaced | WebExtensions-style API, J-track, P5 Security |
+| Features built as extensions       | An extension system the browser's own optional features are built on (ad blocker, reader mode, feed reader), so they prove the API and can be removed or replaced | WebExtensions-style API, J-track, N4 Security |
 
 ### Optional features, built in or as extensions
 
@@ -350,12 +379,12 @@ Further ideas, each a candidate for an optional built-in feature or an extension
 | --- | --- | --- |
 | Native media players | Replace the audio and video players on sites such as YouTube, Vimeo, Bandcamp, and Spotify with simpler native ones | E18 Media, AVFoundation, the extension system |
 | A player for every format | An audio and video player for far more than AVFoundation plays, closer to VLC: a small built-in player plus format extensions. Opening a file or stream the browser cannot play offers to install the extension for it in one click, the way a code editor offers the extension for a language it does not know yet. See "Media formats and licenses" below | E18 Media, AVFoundation, the extension system |
-| ZIM export | Export saved pages and sites as `.zim` archives, as part of page archiving; port the owner's existing Ruby ZIM tooling to Swift | Page archiving, P1 Fetch |
-| Outbox | Persistent social posting in the app: write once, publish to many places | P1 Fetch, P3 Cookies, the extension system |
-| One feed for everything | A reader for all of a person's feeds and social timelines in one place, with duplicates removed | RSS/Atom, P1 Fetch |
-| Agent panel, local first | The agent/LLM panel above with a local-only option (Apple's on-device Foundation Models, or models a person runs themselves, such as through Ollama), or bring your own key or account for remote providers. Needs very strict security, privacy, and sandboxing: what the agent can read, what it can do, and where data goes | Agent/LLM chat panel, P5 Security, P6 Processes |
+| ZIM export | Export saved pages and sites as `.zim` archives, as part of page archiving; port the owner's existing Ruby ZIM tooling to Swift | Page archiving, N1 Fetch |
+| Outbox | Persistent social posting in the app: write once, publish to many places | N1 Fetch, N3 Cookies, the extension system |
+| One feed for everything | A reader for all of a person's feeds and social timelines in one place, with duplicates removed | RSS/Atom, N1 Fetch |
+| Agent panel, local first | The agent/LLM panel above with a local-only option (Apple's on-device Foundation Models, or models a person runs themselves, such as through Ollama), or bring your own key or account for remote providers. Needs very strict security, privacy, and sandboxing: what the agent can read, what it can do, and where data goes | Agent/LLM chat panel, N4 Security, P2 Processes |
 | Desktop widgets | A web page or a clipping of one as a desktop or home screen widget | WidgetKit, E11 Raster or WebKit snapshots |
-| Sherlock and Watson, again | Channels that query web services and show structured results natively (search, dictionary, flights, stocks, shipping), in the spirit of Apple's Sherlock and Karelia's Watson, rebuilt for today, probably as extensions | P1 Fetch, the extension system |
+| Sherlock and Watson, again | Channels that query web services and show structured results natively (search, dictionary, flights, stocks, shipping), in the spirit of Apple's Sherlock and Karelia's Watson, rebuilt for today, probably as extensions | N1 Fetch, the extension system |
 
 #### Media formats and licenses
 
@@ -396,7 +425,7 @@ Use these only where they are not the thing being built. An XML parser for feeds
 
 - **iOS engine policy.** Today Apple restricts non-WebKit engines on iOS by region and entitlement (BrowserEngineKit). The project's working assumption is that Apple will allow, or be required by regulators to allow, third-party rendering and JavaScript engines, as other browser makers have pushed for. So nothing is designed around today's restriction. Until it changes, the two seams above keep the iOS app shippable with WebKit and JavaScriptCore.
 - **JIT on iOS.** Writable-executable memory needs entitlements a third party may not get today. The interpreter comes first and must be fast on its own, but nothing may rule out a JIT where a platform allows one.
-- **Sandboxing on iOS.** Multi-process isolation outside BrowserEngineKit is limited. P6 may be macOS-first.
+- **Sandboxing on iOS.** Multi-process isolation outside BrowserEngineKit is limited. P2 (processes) may be macOS-first.
 - **Scope.** The web platform is enormous. Milestones are ordered so that every stop along the way is still a working thing.
 - **Swift performance traps.** ARC traffic and existential overhead in hot paths (DOM, GC heap, interpreter loop) need deliberate data-structure choices early: indices into arenas rather than class graphs, noncopyable types where they help.
 - **GC design in Swift.** A tracing collector alongside ARC is the hardest single design problem in J-track. Prototype J5 early and alone.

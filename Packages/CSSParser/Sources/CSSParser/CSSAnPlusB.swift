@@ -31,7 +31,14 @@ public struct CSSAnPlusB: Sendable, Hashable {
     }
     var matcher = CSSAnPlusBMatcher(kinds: kinds[...])
     guard let match = matcher.match() else { return nil }
-    self = match
+    self.init(step: Self.clamped(match.step), offset: Self.clamped(match.offset))
+  }
+
+  /// The value closest to `value` in the range of a 32-bit signed integer,
+  /// which is what browsers keep A and B in. CSS Values Level 4, section 4,
+  /// asks for a value out of range to be clamped rather than rejected.
+  private static func clamped(_ value: Int) -> Int {
+    min(max(value, Int(Int32.min)), Int(Int32.max))
   }
 }
 
@@ -114,9 +121,10 @@ private struct CSSAnPlusBMatcher {
     }
     guard name.hasPrefix("n-") else { return nil }
     let digits = name.dropFirst(2)
-    guard digits.utf8.allSatisfy({ $0 >= 0x30 && $0 <= 0x39 }), let offset = Int(digits) else {
+    guard !digits.isEmpty, digits.utf8.allSatisfy({ $0 >= 0x30 && $0 <= 0x39 }) else {
       return nil
     }
+    let offset = Int(digits) ?? Int(Int32.max) + 1
     return .complete(CSSAnPlusB(step: step, offset: -offset))
   }
 
@@ -146,8 +154,12 @@ private struct CSSAnPlusBMatcher {
     }
   }
 
-  /// The value of a number whose type flag is "integer".
+  /// The value of a number whose type flag is "integer", brought into a
+  /// range wider than the one ``CSSAnPlusB`` clamps to, so that a huge
+  /// value still clamps to the right end.
   private static func integer(_ number: CSSNumericValue) -> Int? {
-    number.isInteger ? Int(exactly: number.value) : nil
+    guard number.isInteger else { return nil }
+    let limit = Double(1 << 40)
+    return Int(min(max(number.value, -limit), limit))
   }
 }

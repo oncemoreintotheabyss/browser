@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Changed `CSSAnPlusB(_:)` to clamp A and B to the 32-bit signed integer range instead of rejecting integers out of range.
 - Added `CSSSerialization.anPlusB(_:)`, "serialize an `<an+b>` value".
 - Made `CSSComponentValue.tokenKind` and `isWhitespace` public, for grammars matched against component values.
 - Added `CSSSerialization`, the CSSOM's "serialize an identifier" and "serialize a string".

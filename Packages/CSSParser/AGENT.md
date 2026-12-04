@@ -19,7 +19,7 @@ Exposed, all `Sendable` plain data:
 - `CSSTokenizer`: created with a `String`; `nextToken(unicodeRangesAllowed:)` is the specification's "consume a token" with its "unicode ranges allowed" flag, and `remainingTokens()` is every token up to the end of the input.
 
 - `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
-- `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
+- `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. `CSSComponentValue.tokenKind` is the kind of a preserved token, for matching a grammar without unwrapping each value. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
 - `CSSAnPlusB`: the step and offset of an An+B, matched from component values with `CSSAnPlusB(_:)`.
 - `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", for every package that writes CSS back out.
 
@@ -59,6 +59,8 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Selectors did not need the parser to take component values, so it still takes text only.** The Selectors package was the first caller that starts from component values (a qualified rule's prelude, the arguments of `:is()`). It matches its grammar against them directly, as `CSSAnPlusB(_:)` does, and wanted two things: `CSSComponentValue.tokenKind` and `isWhitespace` made public, and identifier and string serialization. None of the parser's entry points is useful to it on component values: "parse a comma-separated list of component values" drops the empty group after a trailing comma, which a selector list must reject, so Selectors splits at commas itself. Add component value input when a caller needs rules or declarations out of component values, which CSS Nesting and Style may.
 
 - **Identifier and string serialization live here, as `CSSSerialization`.** The CSSOM defines them, not CSS Syntax, but they are the tokenizer's rules for names and strings run backwards, and Selectors and Style both need them to serialize what they parsed. Rejected: a copy in each of those packages, and a CSSOM package of its own for two functions.
 

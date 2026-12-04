@@ -199,10 +199,10 @@ extension CSSComponentValue {
   /// The kind of the token when this is a preserved token, and `nil` when
   /// it is a function or a block. For matching a grammar against component
   /// values without unwrapping each one.
-  var tokenKind: CSSToken.Kind? {
+  public var tokenKind: CSSToken.Kind? {
     if case .token(let token) = self { token.kind } else { nil }
   }
 
   /// Whether this is a whitespace token.
-  var isWhitespace: Bool { tokenKind == .whitespace }
+  public var isWhitespace: Bool { tokenKind == .whitespace }
 }

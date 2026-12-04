@@ -1,5 +1,3 @@
-S15.4.5.2_A3_T2.js sloppy
-S15.4.5.2_A3_T2.js strict
 is-a-constructor.js sloppy
 is-a-constructor.js strict
 proto-from-ctor-realm-one.js sloppy

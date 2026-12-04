@@ -89,9 +89,30 @@ struct TestScriptTokenizer {
         position += 1
       } else if scalar == "/", position + 1 < scalars.count, scalars[position + 1] == "/" {
         while position < scalars.count, scalars[position] != "\n" { position += 1 }
+      } else if scalar == "/", position + 1 < scalars.count, scalars[position + 1] == "*" {
+        position += 2
+        while position + 1 < scalars.count,
+          !(scalars[position] == "*" && scalars[position + 1] == "/")
+        {
+          position += 1
+        }
+        position = min(position + 2, scalars.count)
       } else {
         return
       }
+    }
+  }
+
+  /// The character a single-character escape stands for: `\n`, `\t`,
+  /// `\r`, `\f`, `\v`, or the character itself.
+  private static func escaped(_ scalar: Unicode.Scalar) -> Unicode.Scalar {
+    switch scalar {
+    case "n": "\n"
+    case "t": "\t"
+    case "r": "\r"
+    case "f": "\u{0C}"
+    case "v": "\u{0B}"
+    default: scalar
     }
   }
 
@@ -99,8 +120,12 @@ struct TestScriptTokenizer {
     position += 1
     var text = ""
     while position < scalars.count, scalars[position] != quote {
-      if scalars[position] == "\\", position + 1 < scalars.count { position += 1 }
-      text.unicodeScalars.append(scalars[position])
+      if scalars[position] == "\\", position + 1 < scalars.count {
+        position += 1
+        text.unicodeScalars.append(Self.escaped(scalars[position]))
+      } else {
+        text.unicodeScalars.append(scalars[position])
+      }
       position += 1
     }
     guard position < scalars.count else { throw Failure(message: "unterminated string") }

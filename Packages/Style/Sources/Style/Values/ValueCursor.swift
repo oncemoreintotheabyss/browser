@@ -39,7 +39,7 @@ struct ValueCursor {
   /// The identifier that comes next, in ASCII lowercase, without consuming
   /// it.
   var nextKeyword: String? {
-    if case .identifier(let name) = next?.tokenKind { name.lowercased() } else { nil }
+    if case .identifier(let name) = next?.tokenKind { name.asciiLowercased() } else { nil }
   }
 
   /// Consumes the next component value if it is the identifier `keyword`,

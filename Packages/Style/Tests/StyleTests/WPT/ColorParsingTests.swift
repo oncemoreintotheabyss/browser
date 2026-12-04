@@ -1,0 +1,111 @@
+import DOM
+import Foundation
+import Style
+import StyleOutput
+import Testing
+
+/// web-platform-tests' `css/css-color/parsing` files for `<color>`, run
+/// from the pinned checkout under the ratchet. `ColorTestReader` reads each
+/// file's cases; each value is set on `#target` of the file's own page as
+/// its `style` attribute, and:
+///
+/// - a computed case passes when the value and the expected value compute
+///   to the same sRGB color, within 0.006 per component (about 1.5 in
+///   255): `StyleOutput` holds every color as gamut-mapped sRGB, so an
+///   expected `lab(...)` is compared by what it maps to;
+/// - a valid case passes when the declaration is kept (and, given an
+///   expected serialization, computes like it);
+/// - an invalid case passes when the declaration is dropped.
+///
+/// Only the color properties `StyleOutput` has are checked.
+struct ColorParsingTests {
+  static let folder = "css/css-color/parsing"
+
+  static let files = [
+    "color-computed-color-function.html", "color-computed-color-mix-function.html",
+    "color-computed-hex-color.html", "color-computed-hsl.html", "color-computed-hwb.html",
+    "color-computed-lab.html", "color-computed-named-color.html", "color-computed-none.html",
+    "color-computed-relative-color.html", "color-computed-rgb.html", "color-computed.html",
+    "color-invalid-color-function.html", "color-invalid-color-mix-function.html",
+    "color-invalid-hex-color.html", "color-invalid-hsl.html", "color-invalid-hwb.html",
+    "color-invalid-lab.html", "color-invalid-named-color.html",
+    "color-invalid-relative-color.html", "color-invalid-rgb.html", "color-invalid.html",
+    "color-valid-color-function.html", "color-valid-color-mix-function.html",
+    "color-valid-hsl.html", "color-valid-hwb.html", "color-valid-lab.html",
+    "color-valid-relative-color.html", "color-valid-rgb.html", "color-valid.html",
+  ]
+
+  static let properties: [String: StyleProperty] = [
+    "background-color": .backgroundColor, "border-bottom-color": .borderBottomColor,
+    "border-left-color": .borderLeftColor, "border-right-color": .borderRightColor,
+    "border-top-color": .borderTopColor, "color": .color,
+  ]
+
+  @Test
+  func colorParsingFilesMatchExpectedFailures() throws {
+    var results: [String: [(name: String, failed: Bool)]] = [:]
+    var total = 0
+    var passing = 0
+    for file in Self.files {
+      let page = try MathTestPage(file: "\(Self.folder)/\(file)")
+      let cases = try ColorTestReader.cases(in: page.script).compactMap { testCase in
+        page.passes(testCase.check).map { (name: testCase.name, failed: !$0) }
+      }
+      total += cases.count
+      passing += cases.count { !$0.failed }
+      results["\(Self.folder)/\(file)"] = cases
+    }
+    print("wpt/\(Self.folder): \(passing) / \(total) passing")
+    try ConformanceRatchet.check(results)
+  }
+}
+
+extension MathTestPage {
+  /// Whether the case passes; nil when its property is not one `Style`
+  /// has.
+  func passes(_ check: ColorTestReader.Check) -> Bool? {
+    switch check {
+    case .computed(let property, let value, let expected),
+      .valid(let property, let value, let expected):
+      guard let styleProperty = ColorParsingTests.properties[property] else { return nil }
+      guard let actual = color(value, property: property, styleProperty) else { return false }
+      guard let expected else { return true }
+      guard let wanted = color(expected, property: property, styleProperty) else { return false }
+      return Self.isClose(actual, wanted)
+    case .invalid(let property, let value):
+      guard ColorParsingTests.properties[property] != nil else { return nil }
+      return Stylesheet.declarations(ofStyleAttribute: "\(property): \(value)").isEmpty
+    }
+  }
+
+  /// The computed color of `property` with `value`, or nil when the
+  /// declaration is dropped.
+  func color(_ value: String, property: String, _ styleProperty: StyleProperty) -> AbsoluteColor? {
+    let text = "\(property): \(value)"
+    guard Stylesheet.declarations(ofStyleAttribute: text).count == 1 else { return nil }
+    var styledDOM = dom
+    styledDOM.setAttribute(Attribute(localName: "style", value: text), on: target)
+    let styled = StyleResolver(
+      stylesheets: stylesheets, environment: MediaEnvironment(width: 800, height: 600)
+    ).style(styledDOM, document: document)
+    guard let style = styled.style(of: target) else { return nil }
+    let color: StyleColor
+    switch styleProperty {
+    case .backgroundColor: color = style.backgroundColor
+    case .borderBottomColor: color = style.borderBottomColor
+    case .borderLeftColor: color = style.borderLeftColor
+    case .borderRightColor: color = style.borderRightColor
+    case .borderTopColor: color = style.borderTopColor
+    default: color = .absolute(style.color)
+    }
+    return color.resolved(currentColor: style.color)
+  }
+
+  static func isClose(_ first: AbsoluteColor, _ second: AbsoluteColor) -> Bool {
+    let differences = [
+      first.red - second.red, first.green - second.green, first.blue - second.blue,
+      first.alpha - second.alpha,
+    ]
+    return differences.allSatisfy { abs($0) <= 0.006 }
+  }
+}

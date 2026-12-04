@@ -61,7 +61,7 @@ enum MathScriptScanner {
   }
 
   /// The index of the bracket that closes the one at `start`.
-  private static func closing(_ tokens: [TestScriptToken], from start: Int) -> Int {
+  static func closing(_ tokens: [TestScriptToken], from start: Int) -> Int {
     var depth = 0
     for index in start..<tokens.count {
       depth += change(tokens[index])
@@ -79,7 +79,7 @@ enum MathScriptScanner {
   }
 
   /// Arguments split at top-level commas.
-  private static func split(_ tokens: [TestScriptToken]) -> [[TestScriptToken]] {
+  static func split(_ tokens: [TestScriptToken]) -> [[TestScriptToken]] {
     var arguments: [[TestScriptToken]] = []
     var current: [TestScriptToken] = []
     var depth = 0

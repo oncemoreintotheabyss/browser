@@ -16,8 +16,15 @@ struct CalculationEvaluator {
   var pixelsPerUnit: (LengthUnit) -> Double?
   var percentages: Percentages = .unresolved
 
-  /// An evaluator that knows only the absolute units, for parse time.
-  static var parseTime: Self { Self(pixelsPerUnit: \.pixelsPerUnit) }
+  /// The relative units, while a declaration that needs them is parsed
+  /// again at computed-value time; nil while parsing a stylesheet.
+  @TaskLocal static var relativeLengths: LengthContext?
+
+  /// An evaluator for parse time: the absolute units, and the relative
+  /// ones when `relativeLengths` gives them.
+  static var parseTime: Self {
+    Self(pixelsPerUnit: { $0.pixelsPerUnit ?? relativeLengths?.pixels(per: $0) })
+  }
 
   /// The tree's value, or nil when a unit or percentage cannot be resolved.
   func evaluate(_ node: CalculationNode) -> Double? {

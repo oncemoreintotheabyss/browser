@@ -1,48 +1,80 @@
 import CSSParser
 import StyleOutput
 
-/// `<color>`, CSS Color 4, section 4.1, for the colors that resolve to
-/// sRGB: hex colors, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, named
-/// colors, `transparent`, `currentcolor`, and the system colors.
-///
-/// `lab()`, `lch()`, `oklab()`, `oklch()`, and `color()` are not parsed,
-/// so a declaration using them is invalid here; see Decisions in AGENT.md.
+/// `<color>`, CSS Color 4, section 4.1, and CSS Color 5's `color-mix()`
+/// (section 3), relative colors (section 4), and `light-dark()` (section
+/// 7). Every color is converted
+/// to sRGB and gamut mapped (CSS Color 4, section 14.2) while parsing,
+/// since `StyleOutput.AbsoluteColor` is sRGB; see Decisions in AGENT.md.
 extension ValueCursor {
   mutating func consumeColor() -> StyleColor? {
-    guard let value = next, let color = Self.color(value) else { return nil }
+    guard let value = next, let color = ColorParser.styleColor(value) else { return nil }
     position += 1
     return color
   }
 
-  private static func color(_ value: CSSComponentValue) -> StyleColor? {
+  /// Section 5.2: 3, 4, 6, or 8 hexadecimal digits.
+  static func hexColor(_ digits: String) -> AbsoluteColor? {
+    ColorParser.hexColor(digits)
+  }
+}
+
+/// Reads one `<color>` component value.
+enum ColorParser {
+  /// What `currentcolor` inside a color function stands for, while a
+  /// declaration holding one is parsed again at computed-value time; nil
+  /// while parsing a stylesheet, when it is not known.
+  @TaskLocal static var currentColor: AbsoluteColor?
+
+  /// The color, `currentcolor` included.
+  static func styleColor(_ value: CSSComponentValue) -> StyleColor? {
+    if case .identifier(let name) = value.tokenKind, name.asciiLowercased() == "currentcolor" {
+      return .currentColor
+    }
+    return Self.value(value).map { .absolute($0.absolute) }
+  }
+
+  /// The color in its own space. `currentcolor` is `currentColor`, and nil
+  /// while that is not known, and so is a color mixed with or relative to
+  /// it.
+  static func value(_ value: CSSComponentValue) -> ColorValue? {
     switch value {
     case .token(let token):
       switch token.kind {
-      case .hash(let digits, _): hexColor(digits).map(StyleColor.absolute)
-      case .identifier(let name): keywordColor(name.lowercased())
+      case .hash(let digits, _): hexColor(digits).map(ColorValue.init)
+      case .identifier(let name): keywordColor(name.asciiLowercased()).map(ColorValue.init)
       default: nil
       }
     case .function(let function):
-      ColorFunction.parse(function).map(StyleColor.absolute)
+      switch function.name.asciiLowercased() {
+      case "color-mix": ColorMix.parse(function)
+      case "light-dark": lightDark(function)
+      default: ColorFunction.parse(function)
+      }
     case .block:
       nil
     }
   }
 
-  /// Sections 6.1 to 6.4.
-  private static func keywordColor(_ name: String) -> StyleColor? {
-    switch name {
-    case "currentcolor": return .currentColor
-    case "transparent": return .transparent
-    default: break
-    }
-    if let value = NamedColors.table[name] {
-      return .absolute(AbsoluteColor(rgb: value))
-    }
-    return SystemColors.color(named: name).map(StyleColor.absolute)
+  /// `light-dark(<color>, <color>)` (CSS Color 5, section 7): the first
+  /// color, since the used color scheme is always light here (see the
+  /// media features decision).
+  private static func lightDark(_ function: CSSFunction) -> ColorValue? {
+    let items = function.value.filter { !$0.isWhitespace }
+    guard items.count == 3, items[1].tokenKind == .comma, let light = value(items[0]),
+      self.value(items[2]) != nil
+    else { return nil }
+    return light
   }
 
-  /// Section 5.2: 3, 4, 6, or 8 hexadecimal digits.
+  /// Sections 6.1 to 6.4.
+  private static func keywordColor(_ name: String) -> AbsoluteColor? {
+    if name == "currentcolor" { return currentColor }
+    if name == "transparent" { return .transparent }
+    if let value = NamedColors.table[name] { return AbsoluteColor(rgb: value) }
+    return SystemColors.color(named: name)
+  }
+
   static func hexColor(_ digits: String) -> AbsoluteColor? {
     let nibbles = digits.unicodeScalars.map(hexDigit)
     guard !nibbles.contains(nil) else { return nil }

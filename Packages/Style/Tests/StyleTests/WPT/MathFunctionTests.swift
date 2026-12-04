@@ -75,7 +75,10 @@ struct MathTestPage {
       .filter { tree.localName(of: $0) == "script" }
       .compactMap { tree.textContent(of: $0) }
       .joined(separator: "\n")
-    target = tree.element(withID: "target", in: root) ?? root
+    // Files of `parsing-testcommon.js` have no `#target`; the root element
+    // stands in.
+    let rootElement = tree.descendants(of: root).first { tree.localName(of: $0) == "html" }
+    target = tree.element(withID: "target", in: root) ?? rootElement ?? root
     stylesheets =
       [Stylesheet.userAgentHTML]
       + DocumentStylesheets.authorStylesheets(in: tree, document: root)

@@ -1,0 +1,8 @@
+color: lab(calc(50 + (sign(2cqw - 10px) * 10)) 30 50 / 0.51) computes to lab(60 30 50 / 0.51)
+color: lab(calc(50 + (sign(2cqw - 10px) * 10)) 30 50 / 0.52) computes to lab(40 30 50 / 0.52)
+color: lch(calc(50 + (sign(2cqw - 10px) * 10)) 30 50 / 0.51) computes to lch(60 30 50 / 0.51)
+color: lch(calc(50 + (sign(2cqw - 10px) * 10)) 30 50 / 0.52) computes to lch(40 30 50 / 0.52)
+color: oklab(calc(0.5 + (sign(2cqw - 10px) * 0.1)) 0.3 0.5 / 0.51) computes to oklab(0.6 0.3 0.5 / 0.51)
+color: oklab(calc(0.5 + (sign(2cqw - 10px) * 0.1)) 0.3 0.5 / 0.52) computes to oklab(0.4 0.3 0.5 / 0.52)
+color: oklch(calc(0.5 + (sign(2cqw - 10px) * 0.1)) 0.3 50 / 0.51) computes to oklch(0.6 0.3 50 / 0.51)
+color: oklch(calc(0.5 + (sign(2cqw - 10px) * 0.1)) 0.3 50 / 0.52) computes to oklch(0.4 0.3 50 / 0.52)

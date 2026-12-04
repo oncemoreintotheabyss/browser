@@ -6,7 +6,7 @@ import StyleOutput
 /// for most, the parent's for `font-size` itself (section 6.1.1, the
 /// "font-affecting properties"). The computing code builds the right
 /// context for each.
-struct LengthContext {
+struct LengthContext: Sendable {
   /// What `em` is, in CSS pixels.
   var fontSize: Double
   /// What `rem` is: the root element's font size.
@@ -56,6 +56,12 @@ struct LengthContext {
     default: return 1
     }
   }
+
+  /// Lengths for checking that a declaration whose math functions need the
+  /// element would parse once it is known: any sizes do.
+  static let placeholder = Self(
+    fontSize: 16, rootFontSize: 16, lineHeight: 19.2, rootLineHeight: 19.2, viewportWidth: 800,
+    viewportHeight: 600)
 
   /// The largest length, in CSS pixels, an infinite calculation is clamped
   /// to (CSS Values 4, section 10.12, leaves the limit to the UA): the

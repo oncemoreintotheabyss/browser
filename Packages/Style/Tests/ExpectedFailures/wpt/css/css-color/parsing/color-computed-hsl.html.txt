@@ -1,0 +1,2 @@
+color: hsla(calc(50deg + (sign(2cqw - 10px) * 10deg)), 100%, 37.5%, 51%) computes to rgba(191, 191, 0, 0.51)
+color: hsla(calc(50deg + (sign(2cqw - 10px) * 10deg)), 100%, 37.5%, 52%) computes to rgba(191, 128, 0, 0.52)

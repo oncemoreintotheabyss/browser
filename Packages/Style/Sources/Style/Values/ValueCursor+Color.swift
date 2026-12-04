@@ -1,48 +1,61 @@
 import CSSParser
 import StyleOutput
 
-/// `<color>`, CSS Color 4, section 4.1, for the colors that resolve to
-/// sRGB: hex colors, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, named
-/// colors, `transparent`, `currentcolor`, and the system colors.
-///
-/// `lab()`, `lch()`, `oklab()`, `oklch()`, and `color()` are not parsed,
-/// so a declaration using them is invalid here; see Decisions in AGENT.md.
+/// `<color>`, CSS Color 4, section 4.1, and CSS Color 5's `color-mix()`
+/// (section 2) and relative colors (section 4). Every color is converted
+/// to sRGB and gamut mapped (CSS Color 4, section 14.2) while parsing,
+/// since `StyleOutput.AbsoluteColor` is sRGB; see Decisions in AGENT.md.
 extension ValueCursor {
   mutating func consumeColor() -> StyleColor? {
-    guard let value = next, let color = Self.color(value) else { return nil }
+    guard let value = next, let color = ColorParser.styleColor(value) else { return nil }
     position += 1
     return color
   }
 
-  private static func color(_ value: CSSComponentValue) -> StyleColor? {
+  /// Section 5.2: 3, 4, 6, or 8 hexadecimal digits.
+  static func hexColor(_ digits: String) -> AbsoluteColor? {
+    ColorParser.hexColor(digits)
+  }
+}
+
+/// Reads one `<color>` component value.
+enum ColorParser {
+  /// The color, `currentcolor` included.
+  static func styleColor(_ value: CSSComponentValue) -> StyleColor? {
+    if case .identifier(let name) = value.tokenKind, name.lowercased() == "currentcolor" {
+      return .currentColor
+    }
+    return Self.value(value).map { .absolute($0.absolute) }
+  }
+
+  /// The color in its own space. Nil for `currentcolor`, which cannot be
+  /// known while parsing, and so for a color mixed with or relative to it.
+  static func value(_ value: CSSComponentValue) -> ColorValue? {
     switch value {
     case .token(let token):
       switch token.kind {
-      case .hash(let digits, _): hexColor(digits).map(StyleColor.absolute)
-      case .identifier(let name): keywordColor(name.lowercased())
+      case .hash(let digits, _): hexColor(digits).map(ColorValue.init)
+      case .identifier(let name): keywordColor(name.lowercased()).map(ColorValue.init)
       default: nil
       }
     case .function(let function):
-      ColorFunction.parse(function).map(StyleColor.absolute)
+      if function.name.lowercased() == "color-mix" {
+        ColorMix.parse(function)
+      } else {
+        ColorFunction.parse(function)
+      }
     case .block:
       nil
     }
   }
 
-  /// Sections 6.1 to 6.4.
-  private static func keywordColor(_ name: String) -> StyleColor? {
-    switch name {
-    case "currentcolor": return .currentColor
-    case "transparent": return .transparent
-    default: break
-    }
-    if let value = NamedColors.table[name] {
-      return .absolute(AbsoluteColor(rgb: value))
-    }
-    return SystemColors.color(named: name).map(StyleColor.absolute)
+  /// Sections 6.1 to 6.4, but `currentcolor`.
+  private static func keywordColor(_ name: String) -> AbsoluteColor? {
+    if name == "transparent" { return .transparent }
+    if let value = NamedColors.table[name] { return AbsoluteColor(rgb: value) }
+    return SystemColors.color(named: name)
   }
 
-  /// Section 5.2: 3, 4, 6, or 8 hexadecimal digits.
   static func hexColor(_ digits: String) -> AbsoluteColor? {
     let nibbles = digits.unicodeScalars.map(hexDigit)
     guard !nibbles.contains(nil) else { return nil }

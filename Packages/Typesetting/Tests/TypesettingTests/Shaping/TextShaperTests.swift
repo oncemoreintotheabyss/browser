@@ -128,6 +128,21 @@ import Typesetting
     #expect(hebrew.flatMap(\.glyphs).map(\.cluster) == [0, 1, 2, 3])
   }
 
+  @Test func rightToLeftTextEndingInASpaceStartsAtItsOrigin() throws {
+    // CoreText hangs trailing white space outside a right-to-left line, at
+    // a negative position; a shaped run starts at its own origin anyway.
+    for family in ["Helvetica", "Times"] {
+      let runs = try Self.shape("שלום עולם ", family: family, direction: .rightToLeft)
+      let ends = runs.reduce(into: [0.0]) { $0.append($0.last! + $1.advance) }
+
+      #expect(runs.first?.range == 9..<10)
+      for (run, start) in zip(runs, ends) {
+        let first = try #require(run.glyphs.first)
+        #expect(abs(first.position.x) < 0.001, "\(family) run \(run.range) starts at \(start)")
+      }
+    }
+  }
+
   @Test func glyphRunCarriesFontGlyphsAndPositions() throws {
     let run = try #require(try Self.shape("Hi").first)
     let glyphRun = run.glyphRun(origin: Point(x: 10, y: 30), color: .black)

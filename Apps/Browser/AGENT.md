@@ -4,7 +4,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this a
 
 ## Scope
 
-The app is a thin shell: it lists the engines (`EngineRegistry`) and shows a `BrowserWindow` from the `BrowserUI` package in each window, with `BrowserCommands` in the menu bar.
+The app is a thin shell: it lists the engines (`EngineRegistry`), picks the store, makes one `BrowserModel` from them, and shows a `BrowserWindow` from the `BrowserUI` package in each window, with `BrowserCommands` in the menu bar and `BrowserSettingsView` in the `Settings` scene on macOS.
 All views, view models, and logic live in packages under `Packages/`; if a change here is more than wiring, it belongs in a package.
 This is the only place that imports an engine package (`WebKitEngine`) next to `BrowserUI`.
 
@@ -34,10 +34,13 @@ To look at the app in a simulator without opening Simulator: `xcrun simctl boot 
 
 Newest first.
 
-- The search provider is named in the app (`SearchProvider.duckDuckGo` in `BrowserApp`) and passed to each window, so it is the app's to turn into a setting later.
+- On macOS the browser windows' `WindowGroup` has `restorationBehavior(.disabled)`: `BrowserUI` restores the last session from the store, and the system reopening windows as well would make extra windows. (`.disabled` is not available on iOS, hence the `#if`.) The group has the identifier `BrowserWindow.sceneID` so a window can open the others a restored session needs.
+- The settings are `BrowserUI`'s `BrowserSettingsView` in a `Settings` scene on macOS, which gives the Settings menu item and Command-Comma. The home page, the search provider, and restoring the session are settings now, kept in the store; this replaces the previous decision below that named the search provider in the app.
+- `-HomeURL <url>` (the `HomeURL` user default, read by `LaunchArguments`) still works for scripted checks: it is a home page that wins over the setting, and it stops the last session from being restored, so a check starts where it asks to. It is no longer the user-facing setting.
+- (Superseded: the search provider is a setting now.) The search provider is named in the app (`SearchProvider.duckDuckGo` in `BrowserApp`) and passed to each window, so it is the app's to turn into a setting later.
 - The engines are a list in `EngineRegistry`, an app-side value, and every window gets the whole list. The first entry is the default for a new tab. Adding an engine is adding its package to the project and one line to the list; `BrowserUI` shows the per-tab engine choice by itself once the list has two entries. `EngineRegistry` imports `EngineInterface` for `any Engine`; the project does not list that package itself, it arrives through `BrowserUI` and `WebKitEngine`.
 - Windows are a plain `WindowGroup`, which gives New Window (Command-N) on macOS and iPadOS. Tabs are `BrowserUI`'s, inside each window.
-- The home page is the `HomeURL` user default when set, else `https://example.com/`. There is no settings UI (plan milestone A-7); the default exists so the app can be launched at a chosen page (`open Browser.app --args -HomeURL <url>`), which is how a change is checked in the running app without typing into it. Rejected: a custom launch argument parser; the arguments domain of `UserDefaults` already does this.
+- (Superseded: the home page is a setting, and `-HomeURL` overrides it, see above.) The home page is the `HomeURL` user default when set, else `https://example.com/`. There is no settings UI (plan milestone A-7); the default exists so the app can be launched at a chosen page (`open Browser.app --args -HomeURL <url>`), which is how a change is checked in the running app without typing into it. Rejected: a custom launch argument parser; the arguments domain of `UserDefaults` already does this.
 - The app is sandboxed with only the outgoing network entitlement, and uses the hardened runtime, set through build settings (`ENABLE_APP_SANDBOX`, `ENABLE_OUTGOING_NETWORK_CONNECTIONS`, `ENABLE_HARDENED_RUNTIME`) so there is no entitlements file. A browser should start from the least privilege that works.
 - The bundle identifier is `io.github.oncemoreintotheabyss.Browser`, derived from the repo's GitHub organization. It is a placeholder for the owner to replace; no signing team is set, so macOS builds are signed to run locally.
 - No asset catalog and no app icon yet; the Info.plist is generated from build settings. Fewer files to keep valid by hand.

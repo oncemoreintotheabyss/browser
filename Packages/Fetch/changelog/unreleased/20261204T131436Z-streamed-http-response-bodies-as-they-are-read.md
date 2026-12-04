@@ -1,0 +1,1 @@
+- Streamed HTTP response bodies as they are read, reading the connection only as fast as the body is consumed, over a transport protocol the tests drive with a scripted server.

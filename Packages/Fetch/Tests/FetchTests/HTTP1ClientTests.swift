@@ -16,10 +16,11 @@ import WebURL
     -> NetworkError?
   {
     do {
-      _ = try await HTTP1Client(connector: connector).send(request)
+      let response = try await HTTP1Client(connector: connector).send(request)
+      _ = try await response.body?.allBytes()
       return nil
     } catch {
-      return error
+      return error as? NetworkError
     }
   }
 
@@ -50,5 +51,50 @@ import WebURL
 
   @Test func connectionFailuresPassThrough() async {
     #expect(await Self.failure(ScriptedConnector([]))?.kind == .cannotConnect)
+  }
+
+  @Test(arguments: [
+    ("chunked", "hello, world!!!"), ("close-delimited", "until the end"), ("interim", "ok"),
+  ])
+  func bodiesStreamWhateverTheirFraming(name: String, text: String) async throws {
+    let connector = ScriptedConnector(
+      [[.respondThenClose(try HTTP1Feed.bytes(name))]], pieceSize: 3)
+    let response = try await HTTP1Client(connector: connector).send(Self.request())
+    #expect(try await response.body?.allBytes() == Array(text.utf8))
+  }
+
+  @Test func theBodyIsReadOnlyAsFastAsItIsConsumed() async throws {
+    let connector = ScriptedConnector(
+      [[.respond(try HTTP1Feed.bytes("content-length"))]], pieceSize: 1)
+    let response = try await HTTP1Client(connector: connector).send(Self.request())
+    let transport = connector.transports[0]
+    let receivedForTheHead = transport.receiveCount
+    guard case .stream(let stream) = response.body else {
+      Issue.record("the body is not a stream")
+      return
+    }
+    var iterator = stream.makeAsyncIterator()
+    #expect(transport.receiveCount == receivedForTheHead)
+    #expect(try await iterator.next() == Array("h".utf8))
+    #expect(transport.receiveCount == receivedForTheHead + 1)
+  }
+
+  @Test func droppingTheBodyClosesTheConnection() async throws {
+    let connector = ScriptedConnector([[.respond(try HTTP1Feed.bytes("content-length"))]])
+    var response: Response? = try await HTTP1Client(connector: connector).send(Self.request())
+    #expect(response?.status == 200)
+    #expect(!connector.transports[0].isClosedByClient)
+    response = nil
+    #expect(connector.transports[0].isClosedByClient)
+  }
+
+  @Test func aBodilessResponseIsBytes() async throws {
+    let connector = ScriptedConnector([[.respond(try HTTP1Feed.bytes("not-modified"))]])
+    let response = try await HTTP1Client(connector: connector).send(Self.request())
+    guard case .bytes(let bytes) = response.body else {
+      Issue.record("the body is not bytes")
+      return
+    }
+    #expect(bytes.isEmpty)
   }
 }

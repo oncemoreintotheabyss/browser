@@ -20,13 +20,27 @@ actor DecodingBodyReader {
       source = iterator
       guard let encoded else {
         isDone = true
-        let rest = try chain.finish()
+        let rest = try decoding { () throws(ContentDecodingFailure) in try chain.finish() }
         return rest.isEmpty ? nil : rest
       }
-      let decoded = try chain.decode(encoded)
+      let decoded = try decoding { () throws(ContentDecodingFailure) in
+        try chain.decode(encoded)
+      }
       if !decoded.isEmpty { return decoded }
     }
     return nil
+  }
+
+  /// A decoding failure as the network error a body stream throws.
+  private func decoding(_ body: () throws(ContentDecodingFailure) -> [UInt8]) throws(NetworkError)
+    -> [UInt8]
+  {
+    do {
+      return try body()
+    } catch {
+      isDone = true
+      throw NetworkError(.badServerResponse, error.description)
+    }
   }
 
   /// A stream of the decoded body.

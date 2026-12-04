@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Linked and imported stylesheets (HTML's link element, CSS Cascading and Inheritance 5, section 2), loaded by the tests' loader from this folder. Each element's title says what it must compute to and why. -->
+<link rel="stylesheet" href="first.css">
+<link rel="alternate stylesheet" href="red.css" title="Alternative">
+<link rel="stylesheet" href="red.css" disabled>
+<link rel="stylesheet" href="red.css" type="text/plain">
+<link rel="stylesheet" href="missing.css">
+<link rel="stylesheet" href="print.css" media="print">
+<link rel="Stylesheet icon" href="layers.css">
+<style>
+@import url("nested/inner.css");
+#style-after-link { color: rgb(0, 0, 3); }
+</style>
+</head>
+<body>
+<p id="link" title="color rgb(0, 0, 1): first.css, linked">link</p>
+<p id="import-order" title="color rgb(0, 0, 2): first.css imports imported.css, whose rule comes first and loses to first.css's">import order</p>
+<p id="style-after-link" title="color rgb(0, 0, 3): the style element comes after the link">style</p>
+<p id="nested" title="color rgb(0, 0, 4): nested/inner.css imports sibling.css from its own folder">nested</p>
+<p id="print" title="initial color: print.css applies only to print">print</p>
+<p id="layered" title="color rgb(0, 0, 6): layers.css imports low.css into layer(low), which loses to layers.css's unlayered rule">layered</p>
+<p id="import-media" title="initial color: layers.css imports print-only.css for print">import media</p>
+<p id="supports" title="color rgb(0, 0, 7): an import with a false supports() is not loaded">supports</p>
+<p id="cycle" title="color rgb(0, 0, 8): cycle.css imports itself, which is left out">cycle</p>
+</body>
+</html>

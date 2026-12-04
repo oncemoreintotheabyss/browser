@@ -1,0 +1,100 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    link
+      display: none;
+    "\n"
+    link
+      display: none;
+    "\n"
+    link
+      display: none;
+    "\n"
+    link
+      display: none;
+    "\n"
+    link
+      display: none;
+    "\n"
+    link
+      display: none;
+    "\n"
+    link
+      display: none;
+    "\n"
+    style
+      display: none;
+      "\n@import url(\"nested/inner.css\");\n#style-after-link { color: rgb(0, 0, 3); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p#link
+      color: rgb(0, 0, 1);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "link"
+    "\n"
+    p#import-order
+      color: rgb(0, 0, 2);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "import order"
+    "\n"
+    p#style-after-link
+      color: rgb(0, 0, 3);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "style"
+    "\n"
+    p#nested
+      color: rgb(0, 0, 4);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "nested"
+    "\n"
+    p#print
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "print"
+    "\n"
+    p#layered
+      color: rgb(0, 0, 6);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "layered"
+    "\n"
+    p#import-media
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "import media"
+    "\n"
+    p#supports
+      color: rgb(0, 0, 7);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "supports"
+    "\n"
+    p#cycle
+      color: rgb(0, 0, 8);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "cycle"
+    "\n\n\n"

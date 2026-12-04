@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Linked stylesheets: `<link rel=stylesheet>` (with `media`) and `@import` (with media, `layer()`, and `supports()`) are loaded through `StylesheetLoading`, a protocol the caller implements, and take their place in the cascade.
 - Counters: `counter-reset` (with `reversed()`), `counter-increment`, `counter-set`, and `counter()` and `counters()` in `content`, with CSS Lists 3's inheritance and nesting and the implicit `list-item` counter. List items get `::marker` nodes with their marker string; HTML's `ol start`, `reversed`, `type`, and `li value` are honored.
 - `list-style-type`, `list-style-position`, and the `list-style` shorthand, computed into `StyleOutput`'s new properties, with HTML's list styles in the user-agent stylesheet.
 - `ex`, `ch`, `cap`, `ic`, their root forms, and `lh` under `line-height: normal` use the first available font's metrics from `Typesetting` when `StyleResolver` is given a `TextMeasuring`; `print-styles` measures with the system's fonts.

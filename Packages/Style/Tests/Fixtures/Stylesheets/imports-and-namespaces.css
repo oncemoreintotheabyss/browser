@@ -2,6 +2,8 @@
 @import "theme.css" layer(theme) screen;
 @import url("print.css") print;
 @import "anonymous.css" layer;
+@import "supported.css" supports(display: block);
+@import "unsupported.css" supports((display: banana) or (color: nope));
 @namespace svg url(http://www.w3.org/2000/svg);
 @namespace "http://www.w3.org/1999/xhtml";
 

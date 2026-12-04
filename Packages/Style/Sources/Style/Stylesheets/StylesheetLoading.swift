@@ -72,7 +72,8 @@ extension Stylesheet {
   /// Puts imported stylesheets' items where their `@import` rules stood.
   mutating func insert(_ imported: [(rule: ImportRule, sheet: Stylesheet)]) {
     var anonymousBase = items.map(\.largestAnonymousLayer).max() ?? 0
-    anonymousBase = max(anonymousBase, imports.compactMap(\.layer?.largestAnonymousSegment).max() ?? 0)
+    anonymousBase = max(
+      anonymousBase, imports.compactMap(\.layer?.largestAnonymousSegment).max() ?? 0)
     var result: [StylesheetItem] = []
     var next = 0
     for (rule, child) in imported {

@@ -1,7 +1,7 @@
 import DOM
 
-/// Which `link` elements bring a stylesheet: HTML Standard, section
-/// 4.6.7.20, "Link type stylesheet", with section 4.2.4's `link` element.
+/// Which `link` elements bring a stylesheet: the HTML Standard's "Link type
+/// \"stylesheet\"" and "The link element".
 enum LinkedStylesheet {
   /// The URL to fetch, as written, when `element` is an HTML `link` whose
   /// `rel` has the keyword `stylesheet` (ASCII case-insensitive, among

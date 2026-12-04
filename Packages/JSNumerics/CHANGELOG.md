@@ -4,6 +4,11 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- `numberToString` writes integers below 2^53 directly in radixes other than 10, without big-number arithmetic.
+
+- Added `snapToInteger`, which Number.prototype.toString uses to read its radix.
+- Added a `radix` parameter to `numberToString`: the shortest digits in any radix from 2 to 36, fractions included.
+
 - Added `numberToFixed`, `numberToExponential` and `numberToPrecision`, which round the exact decimal expansion of the Number.
 
 - Added `numericLiteralValue` for the lexer: decimal, binary, octal, hexadecimal and legacy literals, with numeric separators.

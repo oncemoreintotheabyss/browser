@@ -103,6 +103,33 @@ import Typesetting
     #expect(clusters.first == 0)
   }
 
+  @Test func turningLigaturesOffGivesEveryLetterItsOwnGlyph() throws {
+    let font = try Self.resolved("Times")
+    let off = [FontFeature(tag: "liga", value: 0)]
+    let runs = TextShaper().shape("office", font: font, direction: .leftToRight, features: off)
+
+    #expect(runs.flatMap(\.glyphs).count == 6)
+  }
+
+  @Test func letterSpacingTurnsOptionalLigaturesOffAndFeaturesTurnThemBackOn() throws {
+    // Times draws "ffi" as one ligature on macOS 27.2: six letters, four
+    // glyphs.
+    let font = FontRequest(families: [.named("Times")], size: 20)
+    let spaced = TextSpan(text: "office", font: font, letterSpacing: 1)
+    var ligated = spaced
+    ligated.fontFeatures = [FontFeature(tag: "liga")]
+    let measurer = TextMeasurer()
+    let spacedLine = try #require(
+      measurer.lines(of: Paragraph(spans: [spaced]), availableWidth: .infinity).only)
+    let ligatedLine = try #require(
+      measurer.lines(of: Paragraph(spans: [ligated]), availableWidth: .infinity).only)
+    let plain = try Self.shape("office", family: "Times")
+
+    #expect(plain.flatMap(\.glyphs).count < 6)
+    #expect(spacedLine.runs.flatMap(\.run.glyphs).count == 6)
+    #expect(ligatedLine.runs.flatMap(\.run.glyphs).count == plain.flatMap(\.glyphs).count)
+  }
+
   @Test func rightToLeftTextIsDrawnLeftToRightWithClustersGoingDown() throws {
     let runs = try Self.shape("שלום", direction: .rightToLeft)
     let glyphs = runs.flatMap(\.glyphs)

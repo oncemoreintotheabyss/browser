@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `TextSpan.fontFeatures` and `FontFeature` for `font-feature-settings`, and `TextShaper.shape(_:font:direction:features:)`. Letter spacing turns optional ligatures off unless the span's features turn them on.
 - Added `TextSpan.tabSize` and `TabSize`: a preserved tab advances to the next tab stop, as CSS Text 3 §4.2 says, instead of CoreText's default stops.
 - Added `TextSpan.letterSpacing` and `wordSpacing`: letter spacing goes half on each side of each character unit and not at the start or end of a line, as CSS Text 3 §7.2 says, and word spacing widens each word separator. Both count when lines are fitted.
 - Added `white-space`, `word-break`, `overflow-wrap`, and `line-break` on `InlineBox`, inherited when not set; a break is decided by the box holding the space before it, or by the nearest common ancestor of the two characters, as CSS Text 3 §5.5 says. Added `WhiteSpace.breakSpaces`.

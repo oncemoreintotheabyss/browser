@@ -14,9 +14,9 @@ Exposed to other packages, all `Sendable` plain data unless noted:
 
 - Fonts: `FontRequest` (the computed `font-family`, `font-weight`, `font-style`, `font-stretch`, `font-size`), `FontFamily`, `GenericFontFamily`, `FontStyle`, `ResolvedFont`, `FontMetrics`.
 - `FontResolver`: `resolve(_:) -> ResolvedFont?` and `metrics(of:) -> FontMetrics?`. Stateless and `Sendable`.
-- Shaping: `TextShaper` (`shape(_:font:direction:) -> [ShapedRun]`, `metrics(of:)`), `ShapedRun`, `ShapedGlyph`, `TextDirection`. `ShapedRun.glyphRun(origin:color:)` gives the display list's `GlyphRun`.
+- Shaping: `TextShaper` (`shape(_:font:direction:) -> [ShapedRun]`, `shape(_:font:direction:features:)`, `metrics(of:)`), `FontFeature`, `ShapedRun`, `ShapedGlyph`, `TextDirection`. `ShapedRun.glyphRun(origin:color:)` gives the display list's `GlyphRun`.
 - Measuring, what Layout depends on: the protocol `TextMeasuring` with `lines(of: Paragraph, availableWidth:) -> [TextLine]` and `metrics(of: FontRequest) -> FontMetrics?`. `TextMeasurer` conforms with the system's fonts; `FixedWidthTextMeasurer` is the fake for tests. Every conformer also has `minContentWidth(of:)` and `maxContentWidth(of:)`.
-- Paragraphs: `Paragraph` (`spans: [TextSpan]`, `inlineBoxes: [InlineBox]`, `style: ParagraphStyle`), `InlineBox` (`spans`, `startEdge`, `endEdge`, `direction`, and optional `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak` that inherit when nil), `TextSpan` (text and `FontRequest`, or an `AtomicInline` in place of text; `letterSpacing`, `wordSpacing`, `tabSize`), `TabSize`, `AtomicInline` (`width`, `ascent`, `descent`), `ParagraphStyle` (`direction`, `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak`), `WhiteSpace`, `WordBreak`, `OverflowWrap`, `LineBreak`. Lines: `TextLine` (`range`, `runs`, `width`, `trailingWhitespaceWidth`, `ascent`, `descent`, `lineGap`, `endsWithForcedBreak`, `atomicInlines`, `inlineBoxFragments`), `LineRun` (`run`, `offset`, `spanIndex`, `bidiLevel`), `LineAtomicInline` (`atomicInline`, `spanIndex`, `offset`, `bidiLevel`), and `InlineBoxFragment` (`boxIndex`, `offset`, `width`, `includesLeftEdge`, `includesRightEdge`).
+- Paragraphs: `Paragraph` (`spans: [TextSpan]`, `inlineBoxes: [InlineBox]`, `style: ParagraphStyle`), `InlineBox` (`spans`, `startEdge`, `endEdge`, `direction`, and optional `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak` that inherit when nil), `TextSpan` (text and `FontRequest`, or an `AtomicInline` in place of text; `letterSpacing`, `wordSpacing`, `tabSize`, `fontFeatures`), `TabSize`, `AtomicInline` (`width`, `ascent`, `descent`), `ParagraphStyle` (`direction`, `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak`), `WhiteSpace`, `WordBreak`, `OverflowWrap`, `LineBreak`. Lines: `TextLine` (`range`, `runs`, `width`, `trailingWhitespaceWidth`, `ascent`, `descent`, `lineGap`, `endsWithForcedBreak`, `atomicInlines`, `inlineBoxFragments`), `LineRun` (`run`, `offset`, `spanIndex`, `bidiLevel`), `LineAtomicInline` (`atomicInline`, `spanIndex`, `offset`, `bidiLevel`), and `InlineBoxFragment` (`boxIndex`, `offset`, `width`, `includesLeftEdge`, `includesRightEdge`).
 
 Consumed from other packages: `DisplayList` (`../DisplayList`), for `Font`, `FontSource`, `FontVariation`, `FontIdentifier`, `Point`, `Color`, `Glyph`, and `GlyphRun`. A font is named here exactly as a display list names it.
 
@@ -69,13 +69,19 @@ There is no upstream suite for font matching against an operating system's fonts
 
 What inline layout will ask for, most needed first:
 
-1. `letter-spacing`, `word-spacing`, `tab-size`, and `font-feature-settings` while shaping.
+1. `unicode-bidi` on inline boxes (`embed`, `isolate`, `bidi-override`, `isolate-override`, `plaintext`): bidi controls around a box's text, CSS Writing Modes 3 §2.4.2. Boxes are transparent to bidi now.
 2. Dictionary breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA).
-3. The system UI fonts, once `DisplayList.FontSource` can name them (see the generic families decision).
+3. A line start offset for tab stops (`text-indent`, floats), `pre-wrap`'s conditional hanging before a forced break, and no letter spacing inside cursive scripts.
+4. `font-kerning`, the language tag (`lang`) while shaping, and `box-decoration-break: clone`.
+5. The system UI fonts, once `DisplayList.FontSource` can name them (see the generic families decision).
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `font-feature-settings` goes on the span and onto a copy of the font
+
+`TextSpan.fontFeatures` is a list of `FontFeature`s (OpenType tag and value). `TextShaper.shape(_:font:direction:features:)` makes a copy of the cached `CTFont` with `kCTFontFeatureSettingsAttribute` in the simplified tag-and-value form the header documents (`CTFontDescriptor.h`: "An OpenType setting can be either an array pair of tag string and value number"), where "the last setting in the list will take precedence". A span with letter spacing gets `liga`, `clig`, `dlig`, and `hlig` off first, then its own settings, so `font-feature-settings` wins as CSS Text 3 §7.2 says. Fallback fonts take their defaults. Rejected: features on `FontRequest` (they do not change which face is chosen, and every request is a cache key for resolution); caching feature copies of fonts (the copy is cheap next to shaping, and only spans with settings pay it). The fake has no features, so settings change nothing there; that is the one item it does not model, because nothing about its glyphs could change.
 
 ### A tab is an item of its own, measured where it lands
 
@@ -141,7 +147,7 @@ A run in a font the request named gets the request's own `Font` value back, matc
 
 `TextShaper.shape` makes an attributed string with two attributes, the font and `kCTWritingDirectionAttributeName` set to an override of the requested direction, and reads the glyph runs of the `CTLine` made from it. The override is what makes "one direction" true: without it CoreText runs the bidirectional algorithm itself, and its answer and this package's own (which Layout needs as levels, per character) would have to agree by luck. Rejected: `CTTypesetter` over the whole paragraph, which also breaks lines, but by CoreText's rules and not CSS's. Rejected: `CTFontGetGlyphsForCharacters` plus advances, as the display list's fixture was made: no ligatures, kerning, mark positioning, or complex scripts.
 
-Known limits: a run is shaped without its neighbors, so Arabic joining does not carry across a run boundary that falls inside a word (it does not in practice: runs split at direction and script changes); no `letter-spacing`, `word-spacing`, `font-feature-settings`, `font-kerning`, or language tag yet (each is one more attribute on the string); a tab gets CoreText's default tab stops, not CSS's `tab-size`.
+Known limits: a run is shaped without its neighbors, so Arabic joining does not carry across a run boundary that falls inside a word (it does not in practice: runs split at direction and script changes); no `font-kerning` or language tag yet (each is one more attribute on the string). Letter spacing, word spacing, and tab stops are applied after shaping (see their decisions); feature settings go on the font (see the `font-feature-settings` decision).
 
 Found the hard way: the glyph runs of a `CTLine` come in drawing order, but the line does not always start at zero. CoreText hangs the trailing white space of a right-to-left line to the left of it, at a negative position, so `CoreTextRunReader` starts its pen at the first glyph's position, not at zero. `TextShaperTests.rightToLeftTextEndingInASpaceStartsAtItsOrigin` holds that line. Seen on macOS 27.2, with Helvetica and with Times falling back to a Hebrew font.
 

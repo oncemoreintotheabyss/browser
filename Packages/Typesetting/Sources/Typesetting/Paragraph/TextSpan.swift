@@ -32,19 +32,27 @@ public struct TextSpan: Sendable, Hashable {
   /// tabs as nothing.
   public var tabSize = TabSize.spaces(8)
 
+  /// CSS `font-feature-settings`: OpenType features turned on or off while
+  /// the span is shaped, a later setting of a tag winning. Non-zero
+  /// ``letterSpacing`` also turns optional ligatures off, unless these
+  /// turn them on again.
+  public var fontFeatures: [FontFeature] = []
+
   /// Creates a span of text.
   public init(
     text: String,
     font: FontRequest,
     letterSpacing: Double = 0,
     wordSpacing: Double = 0,
-    tabSize: TabSize = .spaces(8)
+    tabSize: TabSize = .spaces(8),
+    fontFeatures: [FontFeature] = []
   ) {
     self.text = text
     self.font = font
     self.letterSpacing = letterSpacing
     self.wordSpacing = wordSpacing
     self.tabSize = tabSize
+    self.fontFeatures = fontFeatures
   }
 
   /// Creates a span that holds an atomic inline: an image, an inline

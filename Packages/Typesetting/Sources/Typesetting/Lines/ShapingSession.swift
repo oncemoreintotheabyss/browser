@@ -37,8 +37,14 @@ final class ShapingSession {
     }
 
     let start = text.offsets[item.range.lowerBound]
-    let runs = shaper.shape(text.string(in: item.range), font: font, direction: item.direction)
-    let wordSpacing = text.spans[item.spanIndex].wordSpacing
+    let span = text.spans[item.spanIndex]
+    // CSS Text 3 §7.2: no optional ligatures across letter spacing, unless
+    // `font-feature-settings` asks for them, which comes later and wins.
+    let features =
+      (span.letterSpacing == 0 ? [] : FontFeature.optionalLigaturesOff) + span.fontFeatures
+    let runs = shaper.shape(
+      text.string(in: item.range), font: font, direction: item.direction, features: features)
+    let wordSpacing = span.wordSpacing
     return runs.map { run in
       var moved = run
       moved.range = (run.range.lowerBound + start)..<(run.range.upperBound + start)

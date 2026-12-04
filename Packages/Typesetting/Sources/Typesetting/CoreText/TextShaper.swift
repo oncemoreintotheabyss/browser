@@ -29,7 +29,27 @@ public struct TextShaper: Sendable, RunShaping {
   ///   than one run when the text needed more than one font. Empty when
   ///   the text is empty or the font cannot be found.
   public func shape(_ text: String, font: ResolvedFont, direction: TextDirection) -> [ShapedRun] {
-    guard !text.isEmpty, let coreTextFont = CoreTextFontCache.font(for: font) else { return [] }
+    shape(text, font: font, direction: direction, features: [])
+  }
+
+  /// Shapes a string that reads in one direction throughout, with OpenType
+  /// feature settings (CSS `font-feature-settings`).
+  ///
+  /// The settings go on the first font, as `kCTFontFeatureSettingsAttribute`
+  /// in its simplified form, a tag and a value; a later setting of a tag
+  /// wins over an earlier one. Fallback fonts take their defaults.
+  ///
+  /// - Parameters:
+  ///   - text: The text. Offsets in the result are UTF-16 offsets into it.
+  ///   - font: The font to shape with, and its fallbacks.
+  ///   - direction: The direction the text reads in.
+  ///   - features: The feature settings.
+  /// - Returns: As ``shape(_:font:direction:)``.
+  public func shape(
+    _ text: String, font: ResolvedFont, direction: TextDirection, features: [FontFeature]
+  ) -> [ShapedRun] {
+    guard !text.isEmpty, let cachedFont = CoreTextFontCache.font(for: font) else { return [] }
+    let coreTextFont = features.isEmpty ? cachedFont : Self.font(cachedFont, with: features)
 
     let attributes: [CFString: Any] = [
       kCTFontAttributeName: coreTextFont,
@@ -46,6 +66,13 @@ public struct TextShaper: Sendable, RunShaping {
   /// it cannot be found.
   public func metrics(of font: ResolvedFont) -> FontMetrics? {
     CoreTextFontCache.font(for: font).map { FontMetrics(coreTextFont: $0) }
+  }
+
+  private static func font(_ font: CTFont, with features: [FontFeature]) -> CTFont {
+    let settings = features.map { [$0.tag as CFString, NSNumber(value: $0.value)] as CFArray }
+    let attributes = [kCTFontFeatureSettingsAttribute: settings] as CFDictionary
+    let descriptor = CTFontDescriptorCreateWithAttributes(attributes)
+    return CTFontCreateCopyWithAttributes(font, 0, nil, descriptor)
   }
 
   /// The `kCTWritingDirectionAttributeName` value that forces a direction.

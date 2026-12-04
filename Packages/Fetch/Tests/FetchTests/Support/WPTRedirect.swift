@@ -1,0 +1,61 @@
+import Foundation
+import WebURL
+
+@testable import Fetch
+
+/// A port of web-platform-tests' `fetch/api/resources/redirect.py` (commit
+/// 81d7e265a21b36ca4e752e6359d2024d8fffba78), the server side of the redirect tests: it answers
+/// with `redirect_status` (302 by default) and a `Location` built from `location`, carrying its
+/// own query parameters along unless `simple` is given. With `max_count`, once it has been
+/// asked more than that many times it answers 200 with the number of redirects as its body.
+/// The stash of the original is the request count the network passes in.
+enum WPTRedirect {
+  static func response(to url: WebURL, count: Int) -> Response {
+    let parameters = queryParameters(url.query ?? "")
+    let value = { (name: String) in parameters.first { $0.name == name }?.value }
+    var headerList: HeaderList = [
+      ("Content-Type", "text/plain"), ("Cache-Control", "no-cache"), ("Pragma", "no-cache"),
+    ]
+    if let maxCount = value("max_count").flatMap(Int.init), count > maxCount {
+      return Response(status: 200, headerList: headerList, body: .bytes(Array("\(count - 1)".utf8)))
+    }
+    if var location = value("location") {
+      let scheme = location.prefix { $0 != ":" }
+      let isHTTP = !location.contains(":") || scheme == "http" || scheme == "https"
+      if value("simple") == nil, isHTTP {
+        location += location.contains("?") ? "&" : "?"
+        location += parameters.map { "\(encoded($0.name))=\(encoded($0.value))" }
+          .joined(separator: "&")
+        location += "&count=\(count)"
+      }
+      headerList.append(name: "Location", value: location)
+    }
+    if let policy = value("redirect_referrerpolicy") {
+      headerList.append(name: "Referrer-Policy", value: policy)
+    }
+    let status = value("redirect_status").flatMap(Int.init) ?? 302
+    return Response(status: status, headerList: headerList, body: .bytes([]))
+  }
+
+  /// `application/x-www-form-urlencoded` pairs, `+` as space, the last of a repeated name
+  /// winning as Python's dictionary does.
+  static func queryParameters(_ query: String) -> [(name: String, value: String)] {
+    var parameters: [(name: String, value: String)] = []
+    for pair in query.split(separator: "&") {
+      let parts = pair.split(separator: "=", maxSplits: 1).map(String.init)
+      let name = decoded(parts[0])
+      let value = parts.count > 1 ? decoded(parts[1]) : ""
+      parameters.removeAll { $0.name == name }
+      parameters.append((name, value))
+    }
+    return parameters
+  }
+
+  private static func decoded(_ text: String) -> String {
+    text.replacingOccurrences(of: "+", with: " ").removingPercentEncoding ?? text
+  }
+
+  private static func encoded(_ text: String) -> String {
+    text.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? text
+  }
+}

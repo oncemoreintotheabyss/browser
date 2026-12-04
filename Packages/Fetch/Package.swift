@@ -14,16 +14,21 @@ let package = Package(
       targets: ["Fetch"]
     )
   ],
+  dependencies: [
+    .package(path: "../MIMESniffing"),
+    .package(path: "../WebURL"),
+  ],
   targets: [
     .target(
       name: "Fetch",
+      dependencies: ["MIMESniffing", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "FetchTests",
-      dependencies: ["Fetch"],
+      dependencies: ["Fetch", "MIMESniffing", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

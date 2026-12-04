@@ -1,0 +1,116 @@
+import WebURL
+
+extension Fetcher {
+  /// "HTTP-network-or-cache fetch", without a cache: the request headers the standard adds,
+  /// then the network. Cookies, authentication entries and prompts, Fetch metadata headers,
+  /// keepalive quotas, and the HTTP cache are seams; with no cache, step 25 makes the cache
+  /// mode "no-store" for every request.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
+  func httpNetworkOrCacheFetch(_ request: Request) async -> Response {
+    var httpRequest = request
+    Self.appendContentLength(&httpRequest)
+    if case .url(let referrer) = httpRequest.referrer {
+      httpRequest.headerList.append(name: "Referer", value: referrer.serialized)
+    }
+    Self.appendOrigin(&httpRequest)
+    if !httpRequest.headerList.contains("User-Agent") {
+      httpRequest.headerList.append(name: "User-Agent", value: userAgent)
+    }
+    Self.appendCacheHeaders(&httpRequest)
+    if httpRequest.headerList.contains("Range") {
+      httpRequest.headerList.append(name: "Accept-Encoding", value: "identity")
+    }
+    var response: Response
+    do {
+      response = try await network.send(httpRequest)
+    } catch let error as NetworkError {
+      return .networkError(error)
+    } catch {
+      return .networkError(NetworkError(.other, String(describing: error)))
+    }
+    response.urlList = httpRequest.urlList
+    return response
+  }
+
+  /// Steps 5 to 9: `Content-Length` for a body, and `0` for a `POST` or `PUT` without one.
+  static func appendContentLength(_ request: inout Request) {
+    var value: String?
+    let emptyBodyMethods: Set<Method> = ["POST", "PUT"]
+    if request.body == nil, emptyBodyMethods.contains(request.method) {
+      value = "0"
+    }
+    if let body = request.body { value = String(body.count) }
+    if let value { request.headerList.append(name: "Content-Length", value: value) }
+  }
+
+  /// "Append a request `Origin` header".
+  ///
+  /// https://fetch.spec.whatwg.org/#append-a-request-origin-header
+  static func appendOrigin(_ request: inout Request) {
+    guard case .origin(let origin) = request.origin else { return }
+    // "Serializing a request origin": "null" when the redirect-taint is not "same-origin".
+    var serialized = isRedirectTainted(request) ? "null" : origin.serialized
+    let originModes: Set<RequestMode> = [.webSocket, .webTransport]
+    if request.responseTainting == .cors || originModes.contains(request.mode) {
+      request.headerList.append(name: "Origin", value: serialized)
+      return
+    }
+    guard request.method != .get, request.method != .head else { return }
+    if request.mode != .cors {
+      switch request.referrerPolicy {
+      case .noReferrer:
+        serialized = "null"
+      case .noReferrerWhenDowngrade, .strictOrigin, .strictOriginWhenCrossOrigin:
+        if case .tuple(let scheme, _, _) = origin, scheme == "https",
+          request.currentURL.scheme != "https"
+        {
+          serialized = "null"
+        }
+      case .sameOrigin:
+        if !SameOrigin.check(origin, request.currentURL.origin) { serialized = "null" }
+      default:
+        break
+      }
+    }
+    request.headerList.append(name: "Origin", value: serialized)
+  }
+
+  /// Whether the request's redirect-taint is not "same-origin": some URL in its URL list is of
+  /// another origin than the one before it, and the request's origin is not the same as that
+  /// earlier one either.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-tainted-origin
+  static func isRedirectTainted(_ request: Request) -> Bool {
+    for (lastURL, url) in zip(request.urlList, request.urlList.dropFirst())
+    where !SameOrigin.check(url.origin, lastURL.origin)
+      && !SameOrigin.check(request.origin, lastURL)
+    {
+      return true
+    }
+    return false
+  }
+
+  /// Steps 16 to 18 and 25, the cache mode's request headers. With no HTTP cache, only the
+  /// modes a caller chose add them.
+  static func appendCacheHeaders(_ request: inout Request) {
+    let conditionalNames = [
+      "If-Modified-Since", "If-None-Match", "If-Unmodified-Since", "If-Match", "If-Range",
+    ]
+    if request.cacheMode == .default, conditionalNames.contains(where: request.headerList.contains)
+    {
+      request.cacheMode = .noStore
+    }
+    if request.cacheMode == .noCache, !request.headerList.contains("Cache-Control") {
+      request.headerList.append(name: "Cache-Control", value: "max-age=0")
+    }
+    if request.cacheMode == .noStore || request.cacheMode == .reload {
+      if !request.headerList.contains("Pragma") {
+        request.headerList.append(name: "Pragma", value: "no-cache")
+      }
+      if !request.headerList.contains("Cache-Control") {
+        request.headerList.append(name: "Cache-Control", value: "no-cache")
+      }
+    }
+  }
+}

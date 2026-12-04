@@ -53,10 +53,23 @@ module Conformance
 
     def numbers(count) = [Conformance.thousands(count.passing), Conformance.thousands(count.total), count.percent]
 
-    # Text columns are aligned left and number columns right.
+    # Text columns are aligned left and number columns right, and every column
+    # is padded to its widest cell so the table lines up in plain text too.
     def table(header, rows, text_columns:)
-      alignments = header.each_index.map { it < text_columns ? ':---' : '---:' }
-      [header, alignments, *rows].map { "| #{it.join(' | ')} |\n" }.join
+      widths = column_widths([header, *rows])
+      alignments = widths.each_with_index.map { |width, index| separator(width, text: index < text_columns) }
+      lines = [header, *rows].map { pad(it, widths:, text_columns:) }
+      [lines.first, alignments, *lines.drop(1)].map { "| #{it.join(' | ')} |\n" }.join
+    end
+
+    def column_widths(lines) = lines.first.each_index.map { |index| lines.map { it[index].length }.max }
+
+    def separator(width, text:) = text ? ":#{'-' * (width - 1)}" : "#{'-' * (width - 1)}:"
+
+    def pad(cells, widths:, text_columns:)
+      cells.each_with_index.map do |cell, index|
+        index < text_columns ? cell.ljust(widths[index]) : cell.rjust(widths[index])
+      end
     end
   end
 end

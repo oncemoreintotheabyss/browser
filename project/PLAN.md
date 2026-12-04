@@ -86,6 +86,25 @@ What the interface covers, grown only as the app needs it:
 
 Engine choice is per tab, switchable at runtime. That makes side-by-side comparison a feature of the app, not just of the test rig.
 
+### Two seams, not one
+
+Swapping whole engines per tab is the outer seam. There is an inner one too: the renderer and the JavaScript engine must be swappable independently. Any of these combinations should be a configuration, not a rewrite:
+
+| Renderer | JavaScript engine | Why it matters |
+| --- | --- | --- |
+| WebKit | JavaScriptCore | What ships on iOS under today's rules |
+| Our renderer | JavaScriptCore | Our renderer runs real pages before our JavaScript engine is ready |
+| Our renderer | Our JavaScript engine | The goal |
+| WebKit | Our JavaScript engine | Not possible through WebKit's API; listed so nobody assumes it |
+
+So the renderer reaches script only through a protocol that JavaScriptCore could also implement: running scripts and callbacks, the event loop's `ScriptEngine` seam, and the bindings layer between the DOM and a script engine. Nothing in the renderer may import our JavaScript engine's packages directly.
+
+### The JavaScript engine is standalone
+
+Like V8 or JavaScriptCore, the JavaScript engine depends on nothing from the browser: no DOM, no style, no layout. `JSShell` runs it alone. The browser embeds it through generated bindings.
+
+Its embedding API grows from what the bindings and the event loop need, and is frozen and extracted to its own repository once it settles. While it grows, avoid choices that would make freezing it hard later: no browser types in its public API, no assumption that it is the only engine in the process, no global state, and nothing that rules out a JIT on platforms that allow one.
+
 ## Components
 
 Tracks: **A** app, **E** rendering engine, **J** JavaScript engine, **P** platform services, **T** tooling.
@@ -350,8 +369,8 @@ Use these only where they are not the thing being built. An XML parser for feeds
 
 ## Risks and open questions
 
-- **iOS engine policy.** Shipping a non-WebKit engine on iOS is restricted by Apple by region and entitlement (BrowserEngineKit). Fine for development and sideloading; a real blocker for App Store distribution. Needs a current read of Apple's rules before A-3 gets serious.
-- **JIT on iOS.** Writable-executable memory needs entitlements a third party may not get. Plan for an interpreter-only engine being the permanent state on iOS.
+- **iOS engine policy.** Today Apple restricts non-WebKit engines on iOS by region and entitlement (BrowserEngineKit). The project's working assumption is that Apple will allow, or be required by regulators to allow, third-party rendering and JavaScript engines, as other browser makers have pushed for. So nothing is designed around today's restriction. Until it changes, the two seams above keep the iOS app shippable with WebKit and JavaScriptCore.
+- **JIT on iOS.** Writable-executable memory needs entitlements a third party may not get today. The interpreter comes first and must be fast on its own, but nothing may rule out a JIT where a platform allows one.
 - **Sandboxing on iOS.** Multi-process isolation outside BrowserEngineKit is limited. P6 may be macOS-first.
 - **Scope.** The web platform is enormous. Milestones are ordered so that every stop along the way is still a working thing.
 - **Swift performance traps.** ARC traffic and existential overhead in hot paths (DOM, GC heap, interpreter loop) need deliberate data-structure choices early: indices into arenas rather than class graphs, noncopyable types where they help.

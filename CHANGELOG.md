@@ -7,6 +7,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Plan and docs: the renderer and the JavaScript engine are swappable on their own (JavaScriptCore behind our renderer, WebKit behind the app); the JavaScript engine is standalone with an embedding API that grows, then freezes; iOS is built assuming third-party engines will be allowed, and nothing rules out a JIT.
 - `docs/`: a system map, a page per area (app, HTML, CSS, layout and paint, text, JavaScript, networking), and a journal of how the project was built.
 - The conformance result template has a "Networking" area; every package's copy is recopied.
 - CI uploads each package job's conformance results, and a failed job's reference image failures, as artifacts, and runs the repo's RSpec specs. A weekly (and manually triggered) Conformance workflow tests every opted-in package and opens or updates one pull request refreshing `project/CONFORMANCE.md`.

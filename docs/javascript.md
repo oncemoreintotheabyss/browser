@@ -27,10 +27,11 @@ The parse failures are all proposals not in ECMA-262 (decorators, `import defer`
 - **Most of the standard library.** String, Number, and Boolean have empty prototypes; Promise, JSON, Reflect, Proxy, Map, Set, RegExp objects, and most of Object, Array, and Function are missing. In issue 272, paused with work in progress.
 - **Language features:** async functions and `await`, private names, `yield*`, modules, `with`, tagged templates, and direct `eval`.
 - **Pages.** The engine is not connected to the DOM. `WebIDL` parses the web platform's interface definitions (1,173 interfaces) for a binding generator that does not exist yet, and `EventLoop` models the HTML event loop with a seam for the interpreter that is not wired yet.
-- **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT, and there will never be one on iOS.
+- **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT. The interpreter has to be fast on its own, since iOS does not allow third-party JITs today, but nothing in the design rules one out.
 
 ## Decisions worth knowing
 
+- **A standalone engine, like V8.** No JavaScript package depends on the DOM or rendering; the browser embeds the engine through generated bindings, and the renderer could use JavaScriptCore instead through the same seams. The embedding API grows from what the bindings need and is frozen and extracted later; see "Two seams, not one" in [the plan](../project/PLAN.md).
 - **Register bytecode,** chosen by measuring a prototype: the same loop took about 14 ns per iteration against about 26 for a stack machine.
 - **Collection only at safepoints.** Allocation never collects, so built-in functions do not have to protect their temporaries, the usual source of collector bugs.
 - **The heap is a noncopyable value passed `inout`.** Swift proves single ownership at compile time at no run-time cost.

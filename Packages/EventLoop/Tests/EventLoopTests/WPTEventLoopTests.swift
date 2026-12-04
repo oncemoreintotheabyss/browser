@@ -118,6 +118,50 @@ import Testing
     #expect(host.loop.engine.log == ["promise 1", "promise 2", "promise 1 child", "timeout"])
   }
 
+  /// microtask_after_raf.html: the same, from an animation frame callback.
+  @Test func microtasksRunRightAfterAnAnimationFrameCallback() {
+    var host = makeHost()
+    let document = host.loop.context.addDocument()
+    let frame = callback("frame", Self.promiseChainScript(document: document))
+    _ = host.loop.context.requestAnimationFrame(frame, document: document)
+    host.renderFrame()
+    #expect(host.loop.engine.log == ["promise 1", "promise 2", "promise 1 child", "timeout"])
+  }
+
+  /// worker_microtask_after_raf.html, for a window instead of a worker: a
+  /// microtask the first of two animation frame callbacks in one frame queues
+  /// runs before the second.
+  @Test func aMicrotaskRunsBetweenAnimationFrameCallbacks() {
+    var host = makeHost()
+    let document = host.loop.context.addDocument()
+    let first = callback("first") { engine, context, _ throws(FakeException) in
+      Self.logInPromise("microtask of first", &engine, &context)
+    }
+    _ = host.loop.context.requestAnimationFrame(first, document: document)
+    _ = host.loop.context.requestAnimationFrame(logging("second"), document: document)
+    host.renderFrame()
+    #expect(host.loop.engine.log == ["microtask of first", "second"])
+  }
+
+  /// raf-from-animation-event-serviced-in-same-rendering-update.html: an
+  /// animation finishing in "update animations and send events" requests an
+  /// animation frame and sets a timeout; the frame callback runs in the same
+  /// update, before the timeout.
+  @Test func anAnimationFrameRequestedByAnAnimationEventRunsInTheSameUpdate() {
+    var steps = RenderingSteps<FakeEngine>()
+    let finished = callback("finished") { engine, context, _ throws(FakeException) in
+      engine.log.append("finish")
+      let document = context.documentsInOrder[0]
+      _ = context.setTimeout(logging("timeout"), timeout: 0, document: document)
+      _ = context.requestAnimationFrame(logging("raf"), document: document)
+    }
+    steps.updateAnimations = { _, _, loop in loop.invoke(finished) }
+    var host = DeterministicHost(engine: FakeEngine(), renderingSteps: steps)
+    _ = host.loop.context.addDocument()
+    host.renderFrame()
+    #expect(host.loop.engine.log == ["finish", "raf", "timeout"])
+  }
+
   /// The script of microtask_after_script.html and microtask_after_raf.html.
   static func promiseChainScript(document: DocumentID) -> FakeScript {
     { engine, context, _ throws(FakeException) in

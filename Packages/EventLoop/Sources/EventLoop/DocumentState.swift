@@ -17,6 +17,8 @@ struct DocumentState<Engine: ScriptEngine & ~Copyable> {
   var timers: [Int32: TimerRecord<Engine.Callback>] = [:]
   var lastTimerID: Int32 = 0
 
+  var animationFrameCallbacks = AnimationFrameCallbacks<Engine.Callback>()
+
   init(timeOrigin: Duration, isFullyActive: Bool) {
     self.timeOrigin = timeOrigin
     self.isFullyActive = isFullyActive

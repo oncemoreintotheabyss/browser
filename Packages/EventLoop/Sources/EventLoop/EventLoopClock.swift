@@ -38,4 +38,9 @@ public struct ContinuousEventLoopClock: EventLoopClock, Sendable {
   }
 
   public var now: Duration { origin.duration(to: .now) }
+
+  /// The instant on the `ContinuousClock` that is `time` on this clock.
+  public func instant(at time: Duration) -> ContinuousClock.Instant {
+    origin.advanced(by: time)
+  }
 }

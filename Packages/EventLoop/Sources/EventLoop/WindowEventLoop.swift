@@ -12,9 +12,17 @@ public struct WindowEventLoop<Engine: ScriptEngine & ~Copyable>: ~Copyable {
   /// The loop's queues, documents, timers, and animation frame callbacks.
   public var context: EventLoopContext<Engine>
 
-  public init(engine: consuming Engine, clock: any EventLoopClock) {
+  /// What "update the rendering" calls into.
+  public var renderingSteps: RenderingSteps<Engine>
+
+  public init(
+    engine: consuming Engine,
+    clock: any EventLoopClock,
+    renderingSteps: RenderingSteps<Engine> = RenderingSteps()
+  ) {
     self.engine = engine
     context = EventLoopContext(clock: clock)
+    self.renderingSteps = renderingSteps
   }
 
   /// One run through the processing model's steps 1, 2, and 5
@@ -25,13 +33,19 @@ public struct WindowEventLoop<Engine: ScriptEngine & ~Copyable>: ~Copyable {
   ///
   /// First, timeouts due by now complete, which queues their tasks: the
   /// standard waits for them in parallel, and this is where the loop catches
-  /// up with that waiting.
+  /// up with that waiting. So do spinning tasks whose goals are met. While a
+  /// task is paused, this only checks whether the pause is over.
   ///
   /// Step 4 (reporting long tasks and recording task timing) and step 5's
   /// idle periods for `requestIdleCallback` are not modelled.
   @discardableResult
   public mutating func runNextTask() -> Bool {
     context.completeDueTimeouts()
+    if context.isPaused {
+      // No task runs while paused; ending the pause finishes the paused task.
+      return !resumePausedTask()
+    }
+    resumeSpinningTasks()
     let documents = context.documents
     let task = context.taskQueues.removeOldestRunnableTask { document in
       guard let document else { return true }

@@ -2,7 +2,7 @@ import WebURL
 
 extension Fetcher {
   /// "HTTP-network-or-cache fetch", without a cache: the request headers the standard adds,
-  /// then the network. Cookies, authentication entries and prompts, Fetch metadata headers,
+  /// cookies, then the network. Authentication entries and prompts, Fetch metadata headers,
   /// keepalive quotas, and the HTTP cache are seams; with no cache, step 25 makes the cache
   /// mode "no-store" for every request.
   ///
@@ -21,6 +21,8 @@ extension Fetcher {
     if httpRequest.headerList.contains("Range") {
       httpRequest.headerList.append(name: "Accept-Encoding", value: "identity")
     }
+    let includeCredentials = Self.includesCredentials(httpRequest)
+    if includeCredentials { await appendCookie(&httpRequest) }
     var response: Response
     do {
       response = try await network.send(httpRequest)
@@ -29,6 +31,8 @@ extension Fetcher {
     } catch {
       return .networkError(NetworkError(.other, String(describing: error)))
     }
+    // HTTP-network fetch: store the response's cookies, on every redirect hop.
+    if includeCredentials { await storeSetCookies(of: response, for: httpRequest) }
     response.urlList = httpRequest.urlList
     return response
   }

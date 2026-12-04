@@ -15,20 +15,21 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../Cookies"),
     .package(path: "../MIMESniffing"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "Fetch",
-      dependencies: ["MIMESniffing", "WebURL"],
+      dependencies: ["Cookies", "MIMESniffing", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "FetchTests",
-      dependencies: ["Fetch", "MIMESniffing", "WebURL"],
+      dependencies: ["Cookies", "Fetch", "MIMESniffing", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

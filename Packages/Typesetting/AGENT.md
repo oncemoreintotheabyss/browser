@@ -6,7 +6,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 Text, between style and paint: which installed font a CSS font request means, what that font measures, which glyphs a string becomes and where they go, where a paragraph may break, and how it falls into lines for a given width. This is the one package that talks to CoreText for shaping and metrics. The plan calls the component "Text" (E9); see Decisions for the name.
 
-Not here: drawing glyphs (Raster), deciding what text a box contains or where a line box goes (Layout), CSS parsing or the cascade (Style), loading web fonts from data (the seam is described below), hyphenation, justification, vertical writing, ruby, text decoration painting, selection, and editing.
+Not here: drawing glyphs (Raster), deciding what text a box contains or where a line box goes (Layout), CSS parsing or the cascade (Style), loading web fonts from data (the seam is described below), hyphenation, justification, vertical writing, ruby, text decoration painting, selection (but the word boundaries it selects by are here), and editing.
 
 ## Contract
 
@@ -15,6 +15,7 @@ Exposed to other packages, all `Sendable` plain data unless noted:
 - Fonts: `FontRequest` (the computed `font-family`, `font-weight`, `font-style`, `font-stretch`, `font-size`), `FontFamily`, `GenericFontFamily`, `FontStyle`, `ResolvedFont`, `FontMetrics`.
 - `FontResolver`: `resolve(_:) -> ResolvedFont?` and `metrics(of:) -> FontMetrics?`. Stateless and `Sendable`.
 - Shaping: `TextShaper` (`shape(_:font:direction:) -> [ShapedRun]`, `shape(_:font:direction:features:)`, `metrics(of:)`), `FontFeature`, `ShapedRun`, `ShapedGlyph`, `TextDirection`. `ShapedRun.glyphRun(origin:color:)` gives the display list's `GlyphRun`.
+- Words, for selecting one: `WordBoundaries.word(at:in:)`, the UTF-16 range of the word at an offset (or the white space, or the one character, when there is no word there).
 - Measuring, what Layout depends on: the protocol `TextMeasuring` with `lines(of: Paragraph, availableWidth:) -> [TextLine]` and `metrics(of: FontRequest) -> FontMetrics?`. `TextMeasurer` conforms with the system's fonts; `FixedWidthTextMeasurer` is the fake for tests. Every conformer also has `minContentWidth(of:)` and `maxContentWidth(of:)`.
 - Paragraphs: `Paragraph` (`spans: [TextSpan]`, `inlineBoxes: [InlineBox]`, `style: ParagraphStyle`), `InlineBox` (`spans`, `startEdge`, `endEdge`, `direction`, and optional `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak` that inherit when nil), `TextSpan` (text and `FontRequest`, or an `AtomicInline` in place of text; `letterSpacing`, `wordSpacing`, `tabSize`, `fontFeatures`), `TabSize`, `AtomicInline` (`width`, `ascent`, `descent`), `ParagraphStyle` (`direction`, `whiteSpace`, `wordBreak`, `overflowWrap`, `lineBreak`), `WhiteSpace`, `WordBreak`, `OverflowWrap`, `LineBreak`. Lines: `TextLine` (`range`, `runs`, `width`, `trailingWhitespaceWidth`, `ascent`, `descent`, `lineGap`, `endsWithForcedBreak`, `atomicInlines`, `inlineBoxFragments`), `LineRun` (`run`, `offset`, `spanIndex`, `bidiLevel`), `LineAtomicInline` (`atomicInline`, `spanIndex`, `offset`, `bidiLevel`), and `InlineBoxFragment` (`boxIndex`, `offset`, `width`, `includesLeftEdge`, `includesRightEdge`).
 
@@ -80,6 +81,10 @@ What inline layout will ask for, most needed first:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Words for selection come from CoreFoundation's tokenizer
+
+`WordBoundaries.word(at:in:)` asks `CFStringTokenizer` (`kCFStringTokenizerUnitWord`) for the token at the offset, or at the one before it so that a point at a word's end still finds the word; it follows UAX #29 and uses the system's dictionaries for scripts without spaces, the same tokenizer `DictionaryWordBreaks` uses. Outside words it gives the run of white space, or one grapheme cluster (punctuation), which is what double-clicking does in browsers. Rejected: a UAX #29 implementation of our own (Unicode's `WordBreakTest.txt` would be its suite, but dictionary scripts would still need the system) and Foundation's `enumerateSubstrings(options: .byWords)` (the same tokenizer behind an `NSString` API, without a way to ask for one offset). Selection itself is not here: the caller maps the range back to the DOM.
 
 ### Thai, Lao, Khmer, and Myanmar break at words from CoreFoundation's tokenizer
 

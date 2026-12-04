@@ -1,0 +1,7 @@
+#!/bin/sh
+# Write the image fixtures in Tests/Fixtures again with ImageIO. Look at every
+# one of them, and run the tests, before committing.
+set -e
+cd "$(dirname "$0")/.."
+
+swift Tests/make-fixtures.swift Tests/Fixtures

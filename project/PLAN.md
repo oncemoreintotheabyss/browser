@@ -349,12 +349,23 @@ Further ideas, each a candidate for an optional built-in feature or an extension
 | Idea | What it could be | Leans on |
 | --- | --- | --- |
 | Native media players | Replace the audio and video players on sites such as YouTube, Vimeo, Bandcamp, and Spotify with simpler native ones | E18 Media, AVFoundation, the extension system |
+| A player for every format | An audio and video player for far more than AVFoundation plays, closer to VLC: a small built-in player plus format extensions. Opening a file or stream the browser cannot play offers to install the extension for it in one click, the way a code editor offers the extension for a language it does not know yet. See "Media formats and licenses" below | E18 Media, AVFoundation, the extension system |
 | ZIM export | Export saved pages and sites as `.zim` archives, as part of page archiving; port the owner's existing Ruby ZIM tooling to Swift | Page archiving, P1 Fetch |
 | Outbox | Persistent social posting in the app: write once, publish to many places | P1 Fetch, P3 Cookies, the extension system |
 | One feed for everything | A reader for all of a person's feeds and social timelines in one place, with duplicates removed | RSS/Atom, P1 Fetch |
 | Agent panel, local first | The agent/LLM panel above with a local-only option (Apple's on-device Foundation Models, or models a person runs themselves, such as through Ollama), or bring your own key or account for remote providers. Needs very strict security, privacy, and sandboxing: what the agent can read, what it can do, and where data goes | Agent/LLM chat panel, P5 Security, P6 Processes |
 | Desktop widgets | A web page or a clipping of one as a desktop or home screen widget | WidgetKit, E11 Raster or WebKit snapshots |
 | Sherlock and Watson, again | Channels that query web services and show structured results natively (search, dictionary, flights, stocks, shipping), in the spirit of Apple's Sherlock and Karelia's Watson, rebuilt for today, probably as extensions | P1 Fetch, the extension system |
+
+#### Media formats and licenses
+
+The point of making formats extensions is licensing, not just size. The project itself is public domain (CC0), and what ships inside the app must not change that or block distribution:
+
+- **Built in, through Apple's frameworks:** everything AVFoundation and VideoToolbox already decode (H.264, HEVC, AAC, MP3, ALAC, ProRes, and on recent hardware AV1). Apple carries the codec patent licenses.
+- **Built in, if needed, from permissively licensed decoders:** formats whose reference decoders are BSD-style and royalty-free, such as AV1 (dav1d), VP8 and VP9 (libvpx), Opus, Vorbis, and FLAC.
+- **Extensions only, separately downloaded and installed by the person:** anything under the GPL or LGPL (FFmpeg in most useful builds, libVLC) or covered by codec patents that need a license (some MPEG-2, AC-3 and E-AC-3, and others). Keeping these out of the app keeps its license and its App Store distribution clean. LGPL code cannot be statically linked into an iOS app in practice, and GPL code is incompatible with App Store terms.
+- **Each extension declares** the formats and containers it handles (by MIME type and file signature, through `MIMESniffing`), its license, and its source, so the "install the extension for this format" prompt can say exactly what is being installed and under what terms.
+- **Open questions:** how extensions are sandboxed (decoders parse untrusted input and are a classic attack surface), whether iOS allows installing them at all, and who hosts them. Get real legal advice before shipping any of this.
 
 ## Platform notes
 

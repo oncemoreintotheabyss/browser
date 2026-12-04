@@ -1,4 +1,0 @@
-S15.4.4.7_A2_T2.js sloppy
-S15.4.4.7_A2_T2.js strict
-throws-if-integer-limit-exceeded.js sloppy
-throws-if-integer-limit-exceeded.js strict

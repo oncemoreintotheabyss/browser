@@ -1,14 +1,4 @@
-Array.prototype.entries.js sloppy
-Array.prototype.entries.js strict
-Array.prototype.keys.js sloppy
-Array.prototype.keys.js strict
 arguments-mapped-aliasing.js sloppy
-array-contract-expand.js sloppy
-array-contract-expand.js strict
-array-contract.js sloppy
-array-contract.js strict
-array-expand-contract.js sloppy
-array-expand-contract.js strict
 cptn-decl-abrupt-empty.js sloppy
 cptn-decl-abrupt-empty.js strict
 cptn-decl-itr.js sloppy

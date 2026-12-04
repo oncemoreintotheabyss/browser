@@ -15,7 +15,10 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
 - `Reflect`, all thirteen functions.
 - `Function` (CreateDynamicFunction for normal functions) and `Function.prototype` (`apply`, `bind`, `call`, `toString`, @@hasInstance, and the restricted `caller` and `arguments`).
-- `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Math` (`abs`, `ceil`, `floor`, `max`, `min`, `pow`, `round`, `sqrt`, `trunc`, and four constants), `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
+- `Array` with `from`, `isArray`, `of`, @@species, every method of Array.prototype in ECMA-262 section 23.1.3 (ArraySpeciesCreate where the specification uses it), @@unscopables, and Array Iterators with internal slots.
+- `Math`, every function and constant but `sumPrecise`.
+- `JSON.parse` (with a reviver) and `JSON.stringify`.
+- `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
 
@@ -39,11 +42,11 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 12,448 | 47,485 |
+| all | 17,854 | 47,485 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 25,641 | 44,709 |
+| all | 25,679 | 44,709 |
 | expressions | 12,444 | 21,394 |
 | statements | 9,495 | 18,119 |
 | literals | 868 | 1,041 |
@@ -76,12 +79,15 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Array.prototype's methods follow the specification's generic steps, with no fast paths.** Every method works through [[Get]], [[HasProperty]], and the "OrThrow" operations on any array-like, counting each iteration toward the step limit, and roots what it holds across calls into scripts. Index ranges are walked with strides, never materialized, since an array-like's `length` may be 2^53 - 1. Dense-array fast paths wait for profiles. `sort` is a stable bottom-up merge sort whose comparisons may throw.
+- **JSON.parse reads code units straight into heap values.** `JSONParser` runs no user code, so it needs no roots until the reviver runs; nesting past 2,000 levels is a SyntaxError rather than a native stack overflow, and the reviver and `stringify` count their recursion toward `maximumNestedRuns`. The json-parse-with-source additions (`JSON.rawJSON`, the reviver's context argument) are not here yet.
+
 - **The Function constructor checks its pieces with JSParser, then compiles a Script.** CreateDynamicFunction builds the specification's source text, then parses `(function (params\n) {})` and `(function () {\nbody\n})` on their own: each must be exactly one parenthesized function expression, so neither piece can close the function early or open a comment the other closes. The whole text is then compiled as `(source)` and run with `runNested`, which keeps the step count, in the running realm's global scope. Rejected: a parse mode for bare parameter lists and function bodies in JSParser (a change to another package for what two extra parses settle). Generator functions made from strings wait for %GeneratorFunction%.
 - **`caller` and `arguments` are only the restricted accessors.** %Function.prototype% gets the %ThrowTypeError% accessors (AddRestrictedFunctionProperties), and sloppy functions get no own `caller` or `arguments`, an implementation extension the specification allows but does not require. test262's tests of that extension (feature `caller`) fail; they used to pass only because `Function.prototype.caller` was missing.
 - **`JSRuntime.addRealm()` makes another realm for an embedder.** test262's `$262.createRealm` uses it, so the cross-realm tests (`proto-from-ctor-realm` and the rest) run. GetPrototypeFromConstructor still falls back to the running realm, not the constructor's.
 - **Object operations that call user code live in `ObjectOperations.swift`.** `defineOwnProperty`, `definePropertyOrThrow`, `createDataPropertyOrThrow`, `set` (calling setters), `setOrThrow`, `deletePropertyOrThrow`, and the integrity levels turn the heap's answers into language errors; `forEachValue` iterates from Swift and closes the iterator when its body throws. Built-ins use these rather than the heap's internal methods directly, so a Proxy later needs one place changed.
 
-- **Built-ins keep their internal slots in JSHeap's `InternalSlots`.** `InternalSlotKind` numbers the kinds ([[BooleanData]], [[ErrorData]], a String Iterator's state, and the rest as they come), and `makeObject(prototype:slots:values:)`, `hasSlots`, and `slotValue` read and make them. ToObject makes real wrappers, and the engine's own errors have [[ErrorData]], so `Object.prototype.toString` and `Error.isError` see them. Rejected: hidden symbol-keyed properties, which `Reflect.ownKeys` would show; array iterators, generators, and class fields still use them, and move over as their families are done.
+- **Built-ins keep their internal slots in JSHeap's `InternalSlots`.** `InternalSlotKind` numbers the kinds ([[BooleanData]], [[ErrorData]], a String Iterator's state, and the rest as they come), and `makeObject(prototype:slots:values:)`, `hasSlots`, and `slotValue` read and make them. ToObject makes real wrappers, and the engine's own errors have [[ErrorData]], so `Object.prototype.toString` and `Error.isError` see them. Rejected: hidden symbol-keyed properties, which `Reflect.ownKeys` would show; generators and class fields still use them, and move over when they are next changed.
 - **String objects make their index properties up front.** StringCreate defines each code unit as a non-writable, enumerable, non-configurable property and `length` beside it, instead of a String exotic kind in the heap whose [[GetOwnProperty]] computes them. Every observable answer is the same; the cost is a property per code unit, paid only by `new String` and ToObject of a string, never by a method call on a primitive. Revisit if profiles show long String objects.
 - **GetSubstitution takes a `SubstitutionMatch`.** The matched text, the string, the position, the captures, and the named captures travel together, so RegExp's @@replace can reuse it.
 - **The global symbol registry is the runtime's, keyed by code units.** Its symbols are persistent roots: a registered symbol never dies, as the specification's CanBeHeldWeakly assumes.

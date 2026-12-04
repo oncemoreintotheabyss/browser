@@ -18,7 +18,3 @@ Uint8ClampedArray.js sloppy
 Uint8ClampedArray.js strict
 detach-typedarray-in-progress.js sloppy
 detach-typedarray-in-progress.js strict
-next-reads-index-before-length.js sloppy
-next-reads-index-before-length.js strict
-non-own-slots.js sloppy
-non-own-slots.js strict

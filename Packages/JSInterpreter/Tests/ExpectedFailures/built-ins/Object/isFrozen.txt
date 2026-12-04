@@ -6,7 +6,5 @@
 15.2.3.12-3-17.js strict
 15.2.3.12-3-18.js sloppy
 15.2.3.12-3-18.js strict
-15.2.3.12-3-27.js sloppy
-15.2.3.12-3-27.js strict
 proxy-no-ownkeys-returned-keys-order.js sloppy
 proxy-no-ownkeys-returned-keys-order.js strict

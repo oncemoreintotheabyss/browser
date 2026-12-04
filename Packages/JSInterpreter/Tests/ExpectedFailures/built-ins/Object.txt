@@ -2,7 +2,5 @@ S15.2.2.1_A2_T5.js sloppy
 S15.2.2.1_A2_T5.js strict
 bigint.js sloppy
 bigint.js strict
-property-order.js sloppy
-property-order.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict

@@ -1,2 +1,0 @@
-property-order.js sloppy
-property-order.js strict

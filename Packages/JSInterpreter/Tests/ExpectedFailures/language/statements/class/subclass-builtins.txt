@@ -1,5 +1,3 @@
-subclass-Array.js sloppy
-subclass-Array.js strict
 subclass-ArrayBuffer.js sloppy
 subclass-ArrayBuffer.js strict
 subclass-BigInt64Array.js sloppy

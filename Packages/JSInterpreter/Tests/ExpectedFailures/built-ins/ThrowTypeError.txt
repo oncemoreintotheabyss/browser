@@ -1,5 +1,3 @@
 distinct-cross-realm.js sloppy
 distinct-cross-realm.js strict
-property-order.js sloppy
-property-order.js strict
 unique-per-realm-non-simple.js sloppy

@@ -14,8 +14,6 @@ struct CommonKeys {
   let toString: PropertyKey
   let value: PropertyKey
   let valueOf: PropertyKey
-  let iteratedObject: PropertyKey
-  let iteratorIndex: PropertyKey
   /// A class constructor's [[Fields]].
   let classFields: PropertyKey
   /// A generator's [[GeneratorState]], its saved registers, the code and
@@ -45,13 +43,6 @@ struct CommonKeys {
     value = key("value")
     valueOf = key("valueOf")
     returnKey = key("return")
-    // Internal slots of array iterators, as keys no script can name.
-    let iterated = heap.makeSymbol(description: heap.makeString("[[IteratedObject]]"))
-    _ = heap.makePersistentRoot(.symbol(iterated))
-    iteratedObject = .symbol(iterated)
-    let index = heap.makeSymbol(description: heap.makeString("[[ArrayIteratorNextIndex]]"))
-    _ = heap.makePersistentRoot(.symbol(index))
-    iteratorIndex = .symbol(index)
     let fields = heap.makeSymbol(description: heap.makeString("[[Fields]]"))
     _ = heap.makePersistentRoot(.symbol(fields))
     classFields = .symbol(fields)

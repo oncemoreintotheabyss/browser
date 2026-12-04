@@ -22,8 +22,6 @@ symbol-tag-map-builtin.js sloppy
 symbol-tag-map-builtin.js strict
 symbol-tag-non-str-bigint.js sloppy
 symbol-tag-non-str-bigint.js strict
-symbol-tag-non-str-builtin.js sloppy
-symbol-tag-non-str-builtin.js strict
 symbol-tag-non-str-proxy-function.js sloppy
 symbol-tag-non-str-proxy-function.js strict
 symbol-tag-override-bigint.js sloppy

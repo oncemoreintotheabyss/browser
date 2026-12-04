@@ -71,3 +71,11 @@ Issue 262 resumed from the two commits the overheated agent left and finished in
 ## Where things stand
 
 See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: the JavaScript standard library (272), DOM operations (267), and web security (269).
+
+### The JavaScript standard library (J-4)
+
+Issue 272 resumed from uncommitted work and finished in seven pull requests. test262's `test/built-ins` joined the interpreter's ratchet first, at 6,550 passing runs, with a way to run one folder at a time on four threads so the laptop stays cool. Then JSHeap gained internal slots for built-in objects, including ephemerons and finalization cells the collector treats weakly, and the families landed one per pull request: wrappers with real internal slots, Boolean, Number, Symbol, String, and the errors; Object, Reflect, and the Function constructor; Array, Math, and JSON; the keyed collections and weak references; and RegExp on the engine's own matcher. Built-ins passing went from 6,550 to 22,314 and the language tests from 25,130 to 25,876, since the language tests lean on the library too. Promise, Proxy, Date, BigInt, and typed arrays are next.
+
+## Where things stand
+
+See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).

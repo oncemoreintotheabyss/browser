@@ -1,7 +1,5 @@
 15.2.3.9-2-d-6.js sloppy
 15.2.3.9-2-d-6.js strict
-15.2.3.9-2-d-7.js sloppy
-15.2.3.9-2-d-7.js strict
 abrupt-completion.js sloppy
 abrupt-completion.js strict
 proxy-no-ownkeys-returned-keys-order.js sloppy

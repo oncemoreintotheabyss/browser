@@ -1,19 +1,20 @@
 import Foundation
 import JSHeap
 
-/// The Math functions and the global number predicates the language tests
-/// and the harness use (ECMA-262 sections 21.3 and 19.2.2, 19.2.3).
+/// The Math object (ECMA-262 section 21.3) and the global number predicates
+/// (19.2.2, 19.2.3).
 extension JSRuntime {
   mutating func installMathBuiltins(_ context: inout RealmContext) {
     let math = heap.makeObject(prototype: context.realm.objectPrototype)
     defineBuiltinProperty(context.realm.globalObject, heap.propertyKey("Math"), .object(math))
-    _ = try? heap.defineOwnProperty(
-      math, .symbol(symbols.toStringTag),
-      .data(
-        .string(heap.makeString("Math")), writable: false, enumerable: false, configurable: true))
-    for (name, value) in [("E", M_E), ("LN10", M_LN10), ("LN2", M_LN2), ("PI", Double.pi)] {
+    defineToStringTag(math, "Math")
+    for (name, value) in [
+      ("E", M_E), ("LN10", M_LN10), ("LN2", M_LN2), ("LOG10E", M_LOG10E), ("LOG2E", M_LOG2E),
+      ("PI", Double.pi), ("SQRT1_2", 0.5.squareRoot()), ("SQRT2", 2.0.squareRoot()),
+    ] {
       defineConstant(math, name, .number(value))
     }
+    installMathFunctions(math, context)
     defineMethod(math, "abs", 1, context, Self.unary { abs($0) })
     defineMethod(math, "ceil", 1, context, Self.unary { $0.rounded(.up) })
     defineMethod(math, "floor", 1, context, Self.unary { $0.rounded(.down) })
@@ -58,7 +59,8 @@ extension JSRuntime {
   static func round(_ number: Double) -> Double {
     if !number.isFinite || number == number.rounded(.towardZero) { return number }
     if number < 0, number >= -0.5 { return -0.0 }
-    return (number + 0.5).rounded(.down)
+    let floor = number.rounded(.down)
+    return number - floor >= 0.5 ? floor + 1 : floor
   }
 
   /// Math.max and Math.min: every argument is converted, then NaN wins, and

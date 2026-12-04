@@ -1,10 +1,4 @@
-15.2.3.2-2-10.js sloppy
-15.2.3.2-2-10.js strict
-15.2.3.2-2-18.js sloppy
-15.2.3.2-2-18.js strict
 15.2.3.2-2-25.js sloppy
 15.2.3.2-2-25.js strict
-15.2.3.2-2-26.js sloppy
-15.2.3.2-2-26.js strict
 15.2.3.2-2-9.js sloppy
 15.2.3.2-2-9.js strict

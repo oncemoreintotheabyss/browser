@@ -1,7 +1,5 @@
 observable-operations.js sloppy
 observable-operations.js strict
-order-after-define-property.js sloppy
-order-after-define-property.js strict
 proxy-no-ownkeys-returned-keys-order.js sloppy
 proxy-no-ownkeys-returned-keys-order.js strict
 proxy-undefined-descriptor.js sloppy

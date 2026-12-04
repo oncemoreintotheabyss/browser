@@ -18,9 +18,27 @@ extension Test262 {
   /// Whether only some directories run, so the totals are partial.
   static var isPartial: Bool { !selection.isEmpty }
 
+  /// Directories that only run when named in the selection: each loops
+  /// over every code point through the matcher, which takes minutes in a
+  /// debug build. JSRegExp runs the generated property escape tests itself,
+  /// in a release build.
+  static let slowDirectories = [
+    "built-ins/RegExp/CharacterClassEscapes",
+    "built-ins/RegExp/property-escapes",
+  ]
+
   /// Whether `directory` is in the selection.
   static func isSelected(_ directory: String) -> Bool {
-    selection.isEmpty || selection.contains { directory == $0 || directory.hasPrefix($0 + "/") }
+    let named = selection.filter { isPath(directory, below: $0) }
+    guard let slow = slowDirectories.first(where: { isPath(directory, below: $0) }) else {
+      return selection.isEmpty || !named.isEmpty
+    }
+    return named.contains { isPath($0, below: slow) }
+  }
+
+  /// Whether `path` is `prefix` or inside it.
+  private static func isPath(_ path: String, below prefix: String) -> Bool {
+    path == prefix || path.hasPrefix(prefix + "/")
   }
 
   /// How many threads score directories at once: `JSINTERPRETER_TEST262_THREADS`,

@@ -35,6 +35,8 @@ final class ScriptedTransport: HTTP1Transport {
     case respondThenClose([UInt8])
     /// Closes without answering, as a server does with a connection it timed out.
     case close
+    /// Fails the write of the request with this kind of error.
+    case failSend(NetworkError.Kind)
   }
 
   private struct State {
@@ -73,6 +75,7 @@ final class ScriptedTransport: HTTP1Transport {
         state.pending += response
         state.isClosedByServer = true
       case .close: state.isClosedByServer = true
+      case .failSend(let kind): throw NetworkError(kind, "the scripted write failed")
       }
     }
   }

@@ -2,8 +2,6 @@ Object.prototype.toString.call-bigint.js sloppy
 Object.prototype.toString.call-bigint.js strict
 Object.prototype.toString.call-date.js sloppy
 Object.prototype.toString.call-date.js strict
-Object.prototype.toString.call-regexp.js sloppy
-Object.prototype.toString.call-regexp.js strict
 proxy-array.js sloppy
 proxy-array.js strict
 proxy-function-async.js sloppy
@@ -22,8 +20,6 @@ symbol-tag-map-builtin.js sloppy
 symbol-tag-map-builtin.js strict
 symbol-tag-non-str-bigint.js sloppy
 symbol-tag-non-str-bigint.js strict
-symbol-tag-non-str-builtin.js sloppy
-symbol-tag-non-str-builtin.js strict
 symbol-tag-non-str-proxy-function.js sloppy
 symbol-tag-non-str-proxy-function.js strict
 symbol-tag-override-bigint.js sloppy
@@ -36,7 +32,3 @@ symbol-tag-set-builtin.js sloppy
 symbol-tag-set-builtin.js strict
 symbol-tag-string-builtin.js sloppy
 symbol-tag-string-builtin.js strict
-symbol-tag-weakmap-builtin.js sloppy
-symbol-tag-weakmap-builtin.js strict
-symbol-tag-weakset-builtin.js sloppy
-symbol-tag-weakset-builtin.js strict

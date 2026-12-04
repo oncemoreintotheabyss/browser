@@ -33,6 +33,16 @@ extension JSRuntime {
     }
   }
 
+  /// CreateIteratorResultObject ( value, done ).
+  ///
+  /// ECMA-262 section 7.4.14: <https://tc39.es/ecma262/#sec-createiterresultobject>
+  mutating func iteratorResult(_ value: JSValue, done: Bool) -> JSObject {
+    let result = heap.makeObject(prototype: currentRealm.objectPrototype)
+    _ = try? heap.createDataProperty(result, keys.value, value)
+    _ = try? heap.createDataProperty(result, keys.done, .boolean(done))
+    return result
+  }
+
   /// IteratorClose ( iteratorRecord, completion ) for a throw completion:
   /// calls `return` if there is one and ignores what it does.
   ///

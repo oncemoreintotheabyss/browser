@@ -1,4 +1,0 @@
-consistent-value-regexp-dollar1.js sloppy
-consistent-value-regexp-dollar1.js strict
-consistent-writable-regexp-dollar1.js sloppy
-consistent-writable-regexp-dollar1.js strict

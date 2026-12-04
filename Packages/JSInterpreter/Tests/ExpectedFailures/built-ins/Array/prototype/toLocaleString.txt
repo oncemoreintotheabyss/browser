@@ -1,13 +1,3 @@
-S15.4.4.3_A1_T1.js sloppy
-S15.4.4.3_A1_T1.js strict
-S15.4.4.3_A3_T1.js sloppy
-S15.4.4.3_A3_T1.js strict
-invoke-element-tolocalestring.js sloppy
-invoke-element-tolocalestring.js strict
-primitive_this_value.js strict
-primitive_this_value_getter.js strict
-prop-desc.js sloppy
-prop-desc.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict
 user-provided-tolocalestring-grow.js sloppy

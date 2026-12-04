@@ -4,6 +4,10 @@ import JSHeap
 /// `InternalSlots.kind` numbers them. Alphabetized; the raw values are not
 /// stored anywhere but the heap of a running agent, so they may change.
 enum InternalSlotKind: UInt8 {
+  /// An Array Iterator: [[IteratedArrayLike]] in `values[0]` (`undefined`
+  /// once done), [[ArrayLikeNextIndex]] in `values[1]`, and its kind in
+  /// `values[2]` (0 keys, 1 values, 2 entries).
+  case arrayIterator
   /// [[BooleanData]] in `values[0]`.
   case booleanData
   /// [[ErrorData]]: no values.
@@ -14,11 +18,24 @@ enum InternalSlotKind: UInt8 {
   /// [[MapData]]: keys and values alternating in `values`, `.empty` for a
   /// deleted entry, and each live key's position in `positions`.
   case map
+  /// A Map Iterator: the Map in `values[0]` (`undefined` once done), the
+  /// next position in its entries in `values[1]`, and its kind in
+  /// `values[2]` (0 keys, 1 values, 2 entries).
+  case mapIterator
   /// [[NumberData]] in `values[0]`.
   case numberData
+  /// [[OriginalSource]] in `values[0]`, [[OriginalFlags]] in `values[1]`,
+  /// and [[RegExpMatcher]] as a position in the runtime's matcher table in
+  /// `values[2]`.
+  case regExp
+  /// A RegExp String Iterator: [[IteratingRegExp]], [[IteratedString]],
+  /// [[Global]], [[Unicode]], and [[Done]] in `values[0...4]`.
+  case regExpStringIterator
   /// [[SetData]]: keys in `values`, `.empty` for a deleted one, and each
   /// live key's position in `positions`.
   case set
+  /// A Set Iterator: as a Map Iterator, over a Set.
+  case setIterator
   /// [[StringData]] in `values[0]`.
   case stringData
   /// A String Iterator: the string in `values[0]` (`undefined` once done)

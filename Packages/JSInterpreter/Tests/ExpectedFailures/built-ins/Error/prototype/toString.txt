@@ -1,4 +1,0 @@
-called-as-function.js sloppy
-called-as-function.js strict
-invalid-receiver.js sloppy
-invalid-receiver.js strict

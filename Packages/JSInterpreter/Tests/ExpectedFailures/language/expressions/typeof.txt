@@ -2,12 +2,8 @@ bigint.js sloppy
 bigint.js strict
 built-in-exotic-objects-no-call.js sloppy
 built-in-exotic-objects-no-call.js strict
-built-in-functions.js sloppy
-built-in-functions.js strict
 native-call.js sloppy
 native-call.js strict
-null.js sloppy
-null.js strict
 proxy.js sloppy
 proxy.js strict
 string.js sloppy

@@ -1,0 +1,11 @@
+qualified-rule 21..<82 prelude: token‹h1› token‹,› whitespace token‹h2› whitespace token‹>› whitespace token‹p› token‹:› token‹hover› whitespace
+  declaration 40..<50 color value: token‹red›
+  declaration 52..<78 margin important value: token‹0› whitespace token‹auto›
+qualified-rule 83..<155 prelude: token‹a› block‹[href^="http"]› token‹:› token‹:› token‹before›
+  declaration 107..<122 content value: token‹"\201C"›
+  declaration 123..<154 background value: token‹url(x.png)› whitespace token‹no-repeat›
+qualified-rule 156..<165 prelude: token‹.› token‹empty› whitespace
+qualified-rule 166..<198 prelude: token‹.› token‹semicolons› whitespace
+  declaration 183..<194 color value: token‹blue›
+qualified-rule 203..<243 prelude: token‹.› token‹last› whitespace
+  declaration 211..<241 width value: function‹calc(100% - (2 * 10px))›

@@ -1,0 +1,23 @@
+qualified-rule 0..<261 prelude: token‹.› token‹card› whitespace
+  declaration 10..<22 color value: token‹black›
+  qualified-rule 26..<49 prelude: token‹&› token‹:› token‹hover› whitespace
+    declaration 36..<47 color value: token‹blue›
+  nested-declarations
+    declaration 52..<64 padding value: token‹1px›
+  qualified-rule 68..<121 prelude: token‹a› token‹:› token‹hover› whitespace
+    declaration 78..<104 text-decoration value: token‹underline›
+    qualified-rule 106..<119 prelude: token‹span› whitespace
+      declaration 113..<117 x value: token‹y›
+  qualified-rule 124..<148 prelude: token‹.› token‹child› whitespace token‹+› whitespace token‹&› whitespace
+    declaration 137..<146 margin value: token‹0›
+  at-rule 151..<219 media prelude: whitespace block‹(width > 100px)› whitespace
+    nested-declarations
+      declaration 176..<188 color value: token‹green›
+    qualified-rule 190..<210 prelude: token‹.› token‹deep› whitespace
+      declaration 198..<208 color value: token‹red›
+    nested-declarations
+      declaration 211..<217 gap value: token‹0›
+  nested-declarations
+    declaration 222..<234 border value: token‹none›
+    declaration 238..<249 input value: token‹focus›
+    declaration 253..<259 top value: token‹0›

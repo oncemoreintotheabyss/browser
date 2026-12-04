@@ -27,6 +27,66 @@ public struct CSSSyntaxParser: Sendable {
   /// order they were met.
   public var parseErrors: [CSSParseError] { tokens.parseErrors }
 
+  /// "Parse a stylesheet" (section 5.4.3) and "parse a stylesheet's
+  /// contents" (section 5.4.4), for text that is already decoded.
+  ///
+  /// - Returns: The stylesheet's rules.
+  public mutating func parseStylesheet() -> [CSSRule] {
+    consumeStylesheetContents()
+  }
+
+  /// "Parse a list of declarations" (section 5.4.5), as for the `style`
+  /// attribute. At-rules in the list are dropped, as are declarations that
+  /// are not well formed.
+  public mutating func parseDeclarationList() -> [CSSDeclaration] {
+    var declarations: [CSSDeclaration] = []
+    while !tokens.isEmpty {
+      tokens.discardWhitespace()
+      switch tokens.next.kind {
+      case .semicolon:
+        tokens.consume()
+      case .atKeyword:
+        _ = consumeAtRule()
+      default:
+        if let declaration = consumeDeclaration() {
+          declarations.append(declaration)
+        }
+      }
+    }
+    return declarations
+  }
+
+  /// "Parse a rule" (section 5.4.6).
+  ///
+  /// - Returns: The rule, or `nil` for the specification's syntax error: the
+  ///   text is not exactly one rule.
+  public mutating func parseRule() -> CSSRule? {
+    tokens.discardWhitespace()
+    let rule: CSSRule
+    switch tokens.next.kind {
+    case .endOfFile:
+      return nil
+    case .atKeyword:
+      rule = .atRule(consumeAtRule())
+    default:
+      guard let qualifiedRule = consumeQualifiedRule() else { return nil }
+      rule = .qualifiedRule(qualifiedRule)
+    }
+    tokens.discardWhitespace()
+    return tokens.isEmpty ? rule : nil
+  }
+
+  /// "Parse a declaration" (section 5.4.7).
+  ///
+  /// - Returns: The declaration, or `nil` for the specification's syntax
+  ///   error: the text is not exactly one declaration.
+  public mutating func parseDeclaration() -> CSSDeclaration? {
+    tokens.discardWhitespace()
+    guard !tokens.isEmpty, let declaration = consumeDeclaration() else { return nil }
+    tokens.discardWhitespace()
+    return tokens.isEmpty ? declaration : nil
+  }
+
   /// "Parse a component value" (section 5.4.8).
   ///
   /// - Returns: The component value, or `nil` for the specification's syntax

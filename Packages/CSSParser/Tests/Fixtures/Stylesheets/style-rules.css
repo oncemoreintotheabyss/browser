@@ -1,0 +1,7 @@
+<!-- /* a comment */
+h1, h2 > p:hover { color: red; margin : 0 auto !important ; }
+a[href^="http"]::before{content:"\201C";background:url(x.png) no-repeat}
+.empty {}
+.semicolons { ;; color: blue;; }
+-->
+.last { width: calc(100% - (2 * 10px)) }

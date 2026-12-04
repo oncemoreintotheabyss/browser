@@ -6,6 +6,7 @@ public import SwiftUI
 /// The app adds these to its scene with `.commands { BrowserCommands(model:) }`.
 public struct BrowserCommands: Commands {
   @FocusedValue(BrowserWindowViewModel.self) private var window
+  @Environment(\.openWindow) private var openWindow
 
   private let model: BrowserModel
 
@@ -14,6 +15,13 @@ public struct BrowserCommands: Commands {
   }
 
   public var body: some Commands {
+    #if os(macOS)
+      CommandGroup(replacing: .appInfo) {
+        Button("About \(AboutInfo.main.name)") {
+          openWindow(id: AboutWindow.sceneID)
+        }
+      }
+    #endif
     CommandGroup(after: .newItem) {
       Button("New Tab", action: openTab)
         .keyboardShortcut("t", modifiers: .command)
@@ -23,7 +31,8 @@ public struct BrowserCommands: Commands {
         .disabled(tab == nil)
     }
     // Only while a browser window has the focus, so that in any other
-    // window (Settings) the system's own Close still answers Command-W.
+    // window (Settings, About) the system's own Close still answers
+    // Command-W.
     if window != nil {
       CommandGroup(replacing: .saveItem) {
         Button("Close Tab", action: closeTab)

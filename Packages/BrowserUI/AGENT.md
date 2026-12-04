@@ -18,6 +18,7 @@ Exposed:
 - `BrowserWindow(model:)`: the root view, one per window, in a `WindowGroup` whose identifier is `BrowserWindow.sceneID`.
 - `BrowserCommands(model:)`: the menu bar commands.
 - `BrowserSettingsView(model:)`: the settings form, for the app's `Settings` scene on macOS.
+- `AboutWindow()`: the About window scene, macOS only, which `BrowserCommands` opens from the app menu.
 
 Everything else is internal.
 
@@ -33,6 +34,7 @@ No upstream suite. View models and models are tested with Swift Testing against 
 
 Newest first.
 
+- About Browser opens `AboutWindow`, a SwiftUI `Window` scene, in place of the system's About panel (`CommandGroup(replacing: .appInfo)`, macOS only). The system panel is not a SwiftUI scene, so while it was in front the focused scene value stayed the browser window behind it, Close Tab stayed in the menu, and Command-W closed a tab (issue 288). A SwiftUI window clears the focused value, as the Settings window already does, so the system's Close answers Command-W there. The window shows the app's symbol, name, and version (`AboutInfo`, from the bundle), is not restored at launch, and is left out of the Window menu (`commandsRemoved()`).
 - The Close Tab and Close Window commands replace the system's Close only while a browser window has the focus (`if window != nil` in `BrowserCommands`). Seen in the running app: with them always in place, Command-W did nothing in the Settings window, because the replacement was disabled there and the system's Close was gone.
 - Setting `addressText` to the text it already shows is not typing. Seen in the running app: after Return, the macOS text field writes its text back once the load has started, which brought up suggestions for the page's own address.
 - Settings: on macOS, `BrowserSettingsView` in the app's `Settings` scene, which brings Command-Comma; on iOS, a sheet from the menu at the end of the tab bar. Each change is saved at once through `BrowserModel.updateSettings(_:)`; the search provider reaches every open tab. The home page is applied as soon as the typed text is an address (by `TypedAddress`'s rules), and empty text means windows start empty. The choice of providers is `SearchProvider.builtIn`; a custom template is not offered yet.

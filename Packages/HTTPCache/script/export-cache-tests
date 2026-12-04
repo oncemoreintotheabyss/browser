@@ -1,0 +1,36 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Regenerate Tests/Fixtures/cache-tests/ from http-tests/cache-tests at the
+# pinned commit: the suite's tests as JSON, which is what its own
+# test-engine/export.mjs prints, and its license. Run it by hand after changing
+# COMMIT; it needs Node, which the tests and CI do not.
+#
+#   script/export-cache-tests
+
+require 'English'
+require 'fileutils'
+
+COMMIT = '3942fbfe1f6d23406e55b4120cde61da98080539'
+URL = 'https://github.com/http-tests/cache-tests'
+
+package = File.expand_path('..', __dir__)
+destination = File.join(package, 'Tests', 'Fixtures', 'cache-tests')
+
+Dir.chdir(package) do
+  system('../../script/fetch-suite', 'cache-tests', URL, COMMIT, exception: true)
+end
+suite = File.join(package, 'Suites', 'cache-tests')
+
+script = "import tests from './tests/index.mjs'; " \
+         'process.stdout.write(JSON.stringify(tests, null, 2) + "\n")'
+json = IO.popen(['node', '--input-type=module', '-e', script], chdir: suite, &:read)
+abort 'node failed to export the tests' unless $CHILD_STATUS.success?
+
+FileUtils.mkdir_p(destination)
+File.write(File.join(destination, 'tests.json'), json)
+license = File.read(File.join(suite, 'LICENSE'))
+File.write(File.join(destination, 'LICENSE.md'), "# cache-tests license\n\n```text\n#{license.strip}\n```\n")
+File.write(File.join(destination, 'SOURCE.md'),
+           "# Source\n\n<#{URL}> at `#{COMMIT}`, exported by `script/export-cache-tests`.\n")
+puts "Exported #{URL} at #{COMMIT} to #{destination.delete_prefix("#{package}/")}"

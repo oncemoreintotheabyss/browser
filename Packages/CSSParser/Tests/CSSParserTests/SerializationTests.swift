@@ -37,6 +37,15 @@ struct SerializationTests {
     }
   }
 
+  @Test
+  func anPlusBSerializes() throws {
+    for pair in try Self.pairs(in: "an-plus-b") {
+      var parser = CSSSyntaxParser(pair.value)
+      let anPlusB = try #require(CSSAnPlusB(parser.parseComponentValueList()), "\(pair.value)")
+      #expect(CSSSerialization.anPlusB(anPlusB) == pair.serialization, "\(pair.value)")
+    }
+  }
+
   private struct Pair {
     var value: String
     var serialization: String

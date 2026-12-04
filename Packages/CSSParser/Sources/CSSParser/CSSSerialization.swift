@@ -52,6 +52,25 @@ public enum CSSSerialization {
     return result + "\""
   }
 
+  /// "Serialize an `<an+b>` value" (CSS Syntax Level 3, section 9.1): the
+  /// offset alone when the step is zero, and otherwise the step, `n`, and
+  /// the offset when it is not zero.
+  public static func anPlusB(_ value: CSSAnPlusB) -> String {
+    guard value.step != 0 else { return String(value.offset) }
+    var result: String
+    switch value.step {
+    case 1: result = "n"
+    case -1: result = "-n"
+    default: result = "\(value.step)n"
+    }
+    if value.offset > 0 {
+      result += "+\(value.offset)"
+    } else if value.offset < 0 {
+      result += String(value.offset)
+    }
+    return result
+  }
+
   /// "Escape a character as code point": a backslash, the code point in
   /// lowercase hexadecimal, and a space.
   private static func escapedAsCodePoint(_ scalar: Unicode.Scalar) -> String {

@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added `CSSSerialization.anPlusB(_:)`, "serialize an `<an+b>` value".
 - Made `CSSComponentValue.tokenKind` and `isWhitespace` public, for grammars matched against component values.
 - Added `CSSSerialization`, the CSSOM's "serialize an identifier" and "serialize a string".
 - Added `CSSAnPlusB`, the An+B notation of `:nth-child()`, matched from component values.

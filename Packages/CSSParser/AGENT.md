@@ -21,7 +21,7 @@ Exposed, all `Sendable` plain data:
 - `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
 - `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. `CSSComponentValue.tokenKind` is the kind of a preserved token, for matching a grammar without unwrapping each value. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
 - `CSSAnPlusB`: the step and offset of an An+B, matched from component values with `CSSAnPlusB(_:)`.
-- `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", for every package that writes CSS back out.
+- `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", and CSS Syntax's "serialize an `<an+b>` value", for every package that writes CSS back out.
 
 Consumed: nothing. This package depends on no other package.
 

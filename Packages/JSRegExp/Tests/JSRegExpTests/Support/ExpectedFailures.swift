@@ -18,6 +18,12 @@ enum ExpectedFailures {
     packageRoot.appending(path: "Tests/ExpectedFailures").appending(path: directory + ".txt")
   }
 
+  /// How many tests the list for `directory` names.
+  static func count(in directory: String) -> Int {
+    let text = (try? String(contentsOf: url(for: directory), encoding: .utf8)) ?? ""
+    return text.split(separator: "\n").count
+  }
+
   /// Checks `failures` (file name to reason) for `directory` against its list, and records an
   /// issue for every difference. Returns the number of failures.
   @discardableResult

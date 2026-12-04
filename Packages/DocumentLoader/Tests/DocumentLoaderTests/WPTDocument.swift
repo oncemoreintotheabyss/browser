@@ -23,7 +23,7 @@ enum WPTDocument {
     else { throw CocoaError(.fileReadNoSuchFile) }
     let response = TransportResponse(
       url: url,
-      contentType: HeadersFile.contentType(for: file),
+      contentType: HeadersFile.contentType(for: file) ?? "text/html",
       body: Array(body)
     )
     return try DocumentLoader(defaultEncoding: defaultEncoding).document(from: response)

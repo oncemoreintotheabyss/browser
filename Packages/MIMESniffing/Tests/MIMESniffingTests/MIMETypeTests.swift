@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import TextEncoding
 
-@testable import DocumentLoader
+@testable import MIMESniffing
 
 /// web-platform-tests' MIME type data files, used as they are: `mime-types.json` and
 /// `generated-mime-types.json` for "parse a MIME type" and "serialize a MIME type", and

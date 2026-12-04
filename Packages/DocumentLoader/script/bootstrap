@@ -11,5 +11,5 @@ cd "$(dirname "$0")/.."
 # web-platform-tests at the commit DocumentParser pins. The sniffing tests are
 # HTML pages that report through JavaScript or by reference rendering: the pages
 # are loaded from here, and their expectations are ported by hand to
-# Tests/Fixtures/WPT/. The MIME type tests are data files used as they are.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 encoding fetch/content-type/resources html/syntax/charset html/syntax/parsing-html-fragments html/syntax/xmldecl mimesniff/mime-types/resources
+# Tests/Fixtures/WPT/. The MIME type data files are MIMESniffing's now.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 encoding html/syntax/charset html/syntax/parsing-html-fragments html/syntax/xmldecl

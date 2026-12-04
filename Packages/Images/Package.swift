@@ -15,12 +15,13 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../DisplayList")
+    .package(path: "../DisplayList"),
+    .package(path: "../MIMESniffing"),
   ],
   targets: [
     .target(
       name: "Images",
-      dependencies: ["DisplayList"],
+      dependencies: ["DisplayList", "MIMESniffing"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

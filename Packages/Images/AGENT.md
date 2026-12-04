@@ -12,8 +12,8 @@ Not here: fetching (the loader), `<img>` element behavior, `srcset` selection, l
 
 Exposed to other packages:
 
-- `MIMEType`: a MIME type's essence (`type`, `subtype`, `essence`), parsed by `init?(parsing:)`; `isImage`, `isXML`.
-- `ImageSniffer`: `matchImageTypePattern(_:)`, `computedMIMEType(of:supplied:)` (the standard's "rules for sniffing images specifically"), and `imageMIMEType(of:supplied:)`, which is `nil` for "not an image". `resourceHeaderLength` is 1445.
+- `MIMEType`: an alias of `MIMESniffing.MIMEType`, the MIME Sniffing standard's full record (type, subtype, parameters, groups such as `isImage` and `isXML`).
+- `ImageSniffer`: `matchImageTypePattern(_:)`, `computedMIMEType(of:supplied:)` (the standard's "rules for sniffing images specifically"), and `imageMIMEType(of:supplied:)`, which is `nil` for "not an image". `resourceHeaderLength` is 1445. It forwards to `MIMESniffing.MIMETypeSniffer`, which holds the image table.
 - `ImageDecoder`: `decode(_:mimeType:orientation:) throws(ImageDecodingError) -> DecodedImage`, the primary image of whole data. `supportedTypeIdentifiers`, `maximumPixelCount`.
 - `IncrementalImageDecoder`: `update(_:isFinal:)` with all the bytes so far, `status`, `metadata`, `currentImage()`. Not `Sendable`.
 - `DecodedImage`: `image` (a `CGImage`: RGBA, 8 bits per channel, premultiplied, sRGB, oriented), `metadata`, `orientation`, `naturalDimensions`, `byteCount`.
@@ -23,7 +23,7 @@ Exposed to other packages:
 - `AnimationTimeline`: `frameDurations` (`Duration`s, after the minimum-delay rule), `repetition` (`forever` or `times(n)`, the number of plays), `cycleDuration`, `frameIndex(at:)`, `isFinished(at:)`, `shortDelayReplacement`.
 - `ImageCache`: decoded images by `ImageIdentifier` within `byteBudget`, least recently used dropped first. `insert(_:for:)`, `image(for:)`, `remove(_:)`, `byteCount`, `count`, and `rasterImages(for:)`, given a `DisplayList` or identifiers, which is the `images` table of Raster's `RasterResources`. `Sendable`.
 
-Consumed from other packages: `ImageIdentifier` and `DisplayList` from `DisplayList` (`../DisplayList`). Not Raster: `rasterImages(for:)` returns the dictionary `RasterResources(images:)` takes, so Images does not depend on a rasterizer.
+Consumed from other packages: `ImageIdentifier` and `DisplayList` from `DisplayList` (`../DisplayList`); `MIMEType` and `MIMETypeSniffer` from `MIMESniffing` (`../MIMESniffing`). Not Raster: `rasterImages(for:)` returns the dictionary `RasterResources(images:)` takes, so Images does not depend on a rasterizer.
 
 Supported formats, decoded through ImageIO and tested on macOS 27.2: PNG, JPEG, GIF, WebP, AVIF, HEIC, BMP, ICO; animated GIF, APNG, animated WebP, and AVIF sequences. Also allowed, untested because macOS cannot write them: CUR, HEIF, and HEIC sequences. SVG is `unsupportedType`. ImageIO on macOS 27.2 reads more (`CGImageSourceCopyTypeIdentifiers()`: TIFF, JPEG 2000, JPEG XL, camera raw formats, PSD, OpenEXR, DICOM, KTX, ASTC, DDS, ICNS, TGA, SGI, PBM, PICT, and others); they are refused (see Decisions).
 
@@ -31,7 +31,7 @@ Supported formats, decoded through ImageIO and tested on macOS 27.2: PNG, JPEG, 
 
 `script/bootstrap` fetches web-platform-tests at the commit the other packages use, folders `mimesniff`, `images`, and `density-size-correction`.
 
-- `WPTMIMETypeTests`: `mimesniff/mime-types/resources/mime-types.json` and `generated-mime-types.json`, comparing the essence of each expected serialization; `mime-groups.json` for the image and XML groups. Expected failures, if any, go in `Tests/ExpectedFailures/<upstream path>.txt`.
+- The MIME type data (`mimesniff/mime-types/resources/*.json`) is run by `MIMESniffing`, which parses and serializes whole records.
 - WPT has no image sniffing data: `mimesniff/media/` is audio and video, loaded by script into `<audio>`. What applies is `mimesniff/sniffing/resources/png-image.png`, served as `text/plain`, which `ImageSnifferTests.signatureBeatsSuppliedType` sniffs as an image the way an image context must.
 - `ImageSnifferTests`: the signature of every fixture.
 - `WPTDensityCorrectionTests`: the cases of `density-size-correction/density-corrected-natural-size.html` (which writes EXIF tags with piexif in script) as `EXIFResolution` values, and the natural sizes of the JPEGs in `density-size-correction/resources/` that `density-corrected-size-img.html` and `density-corrected-image-svg.html` and their references imply.
@@ -57,6 +57,10 @@ What macOS cannot write comes from web-platform-tests through `Suites/wpt`: `ima
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `MIMEType` and the image table come from `MIMESniffing`
+
+The loader and this package each had a `MIMEType`; both now use `MIMESniffing`'s, so a type the loader extracts from `Content-Type` is the type `ImageDecoder` takes. `Images.MIMEType` stays as a type alias so callers that name it keep compiling. The image type pattern table, with the AVIF and HEIC rows described below, and the byte pattern matcher moved there too: the browsing-context rules for unknown types run the same table, and one user agent should sniff images one way. `ImageSniffer` keeps its API and forwards. The MIME type conformance data moved with the parser (its counts now cover whole serializations, not only essences). This supersedes "`MIMEType` holds an essence, not a full record" below.
 
 ### The cache is a class behind a `Mutex`, with a linear search for the least recently used
 

@@ -5,7 +5,8 @@ struct BytePattern: Sendable {
   let pattern: [UInt8]
   /// 0xFF: the byte must match; 0xDF: it matches ignoring ASCII case; 0x00: any byte.
   let mask: [UInt8]
-  /// Leading bytes skipped before matching. No image pattern has any.
+  /// Leading bytes skipped before matching: whitespace bytes for the scriptable rows of the
+  /// unknown type table, none for every other row.
   let ignored: Set<UInt8>
 
   init(pattern: [UInt8], mask: [UInt8], ignored: Set<UInt8> = []) {

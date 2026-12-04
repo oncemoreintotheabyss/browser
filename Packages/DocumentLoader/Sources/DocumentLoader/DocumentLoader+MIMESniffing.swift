@@ -1,0 +1,32 @@
+import MIMESniffing
+
+/// The MIME Sniffing Standard's algorithm for a browsing context, which decides whether a
+/// response is an HTML document.
+///
+/// https://mimesniff.spec.whatwg.org/#sniffing-in-a-browsing-context
+extension DocumentLoader {
+  /// `response` with `contentType` set to the computed MIME type when its own does not say
+  /// what the bytes are (missing, unparsable, or `unknown/unknown` and the like): the rules
+  /// for identifying an unknown MIME type, scriptable types included. Otherwise unchanged.
+  static func sniffingUnknownType(of response: TransportResponse) -> TransportResponse {
+    let metadata = ResourceMetadata(contentType: response.contentType)
+    if let supplied = metadata.suppliedMIMEType, !MIMETypeSniffer.isUnknown(supplied) {
+      return response
+    }
+    var sniffed = response
+    sniffed.contentType =
+      MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata).serialized
+    return sniffed
+  }
+
+  /// The response's computed MIME type, which must be HTML: the MIME type sniffing algorithm,
+  /// with the supplied type extracted from `Content-Type`. A response with no `Content-Type`
+  /// at all is one the caller built from bytes it knows are HTML (`response(for:)` always says
+  /// what its bytes are), and is taken as `text/html`.
+  static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
+    let metadata = ResourceMetadata(contentType: response.contentType ?? "text/html")
+    let mimeType = MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata)
+    guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
+    return mimeType
+  }
+}

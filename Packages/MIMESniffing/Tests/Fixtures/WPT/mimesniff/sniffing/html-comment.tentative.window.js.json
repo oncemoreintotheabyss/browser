@@ -1,0 +1,11 @@
+{
+  "upstream": "mimesniff/sniffing/html-comment.tentative.window.js",
+  "cases": [
+    {
+      "name": "Content starting with <!-- without space or > is sniffed as HTML",
+      "resource": "mimesniff/sniffing/support/html-comment",
+      "contentType": null,
+      "computed": "text/html"
+    }
+  ]
+}

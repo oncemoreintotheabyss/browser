@@ -37,8 +37,14 @@ public struct DocumentLoader: Sendable {
   }
 
   /// The bytes at `url` and what came with them, without parsing: a file read from disk, or
-  /// the transport's response.
+  /// the transport's response. When neither says what type the bytes are, `contentType` is
+  /// the type MIME sniffing computes from them.
   public func response(for url: WebURL) async throws(LoadingError) -> TransportResponse {
+    Self.sniffingUnknownType(of: try await suppliedResponse(for: url))
+  }
+
+  /// The file or the transport's response, as it came.
+  private func suppliedResponse(for url: WebURL) async throws(LoadingError) -> TransportResponse {
     switch url.scheme {
     case "file":
       return try Self.readFile(url)
@@ -86,17 +92,6 @@ public struct DocumentLoader: Sendable {
     let mimeType = try Self.htmlMIMEType(of: response)
     let sniffed = sniffer(for: mimeType, isLocal: isLocal).sniff(response.body)
     return (text: sniffed.encoding.decode(response.body), encoding: sniffed)
-  }
-
-  /// The response's MIME type, which must be HTML. Without a `Content-Type` that parses, it is
-  /// taken to be HTML: the MIME Sniffing Standard's rules for unknown types are not implemented
-  /// yet.
-  static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
-    let mimeType =
-      response.contentType.flatMap(MIMEType.extract(fromContentType:))
-      ?? MIMEType(type: "text", subtype: "html")
-    guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
-    return mimeType
   }
 
   private func sniffer(for mimeType: MIMEType, isLocal: Bool) -> EncodingSniffer {

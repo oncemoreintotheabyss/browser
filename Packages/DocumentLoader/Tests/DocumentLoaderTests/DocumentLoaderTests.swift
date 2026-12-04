@@ -83,10 +83,23 @@ import WebURL
     #expect(Self.title(of: remote) == "cafÃ©")
   }
 
-  @Test func aFileWithoutAnExtensionIsTakenAsHTML() async throws {
+  @Test func aFileWithoutAnExtensionIsSniffedAsHTML() async throws {
     let loaded = try await Self.loader.load(Self.file("no-extension"))
 
     #expect(loaded.mimeType.essence == "text/html")
+  }
+
+  @Test func aResponseWithoutAContentTypeIsSniffed() async throws {
+    let html = try await Self.loader.load(Self.web("no-extension"))
+    #expect(html.mimeType.essence == "text/html")
+
+    let plain = MIMEType(type: "text", subtype: "plain")
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.web("no-extension-plain"))
+    }
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.file("no-extension-plain"))
+    }
   }
 
   @Test func refusesAResponseThatIsNotHTML() async throws {
@@ -135,6 +148,24 @@ import WebURL
     #expect(throws: LoadingError.unsupportedMIMEType(MIMEType(type: "text", subtype: "plain"))) {
       try Self.loader.decode(response)
     }
+  }
+
+  @Test func bytesHandedOverWithoutAContentTypeAreHTML() throws {
+    let url = try #require(WebURL("about:blank"))
+    let body = Array("Plain words, then <b>bold</b>".utf8)
+    let loaded = try Self.loader.document(
+      from: TransportResponse(url: url, contentType: nil, body: body))
+    #expect(loaded.mimeType.essence == "text/html")
+
+    let unknown = TransportResponse(url: url, contentType: "unknown/unknown", body: body)
+    #expect(throws: LoadingError.unsupportedMIMEType(MIMEType(type: "text", subtype: "plain"))) {
+      try Self.loader.document(from: unknown)
+    }
+  }
+
+  @Test func responsesSayWhatSniffingFound() async throws {
+    let response = try await Self.loader.response(for: Self.web("no-extension-plain"))
+    #expect(response.contentType == "text/plain")
   }
 
   @Test func passesTheScriptingFlagToTheParser() throws {

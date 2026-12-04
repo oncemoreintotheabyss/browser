@@ -1,6 +1,6 @@
 import Testing
 
-@testable import Images
+@testable import MIMESniffing
 
 @Suite struct BytePatternTests {
   @Test func maskedBytesMatchAnything() {

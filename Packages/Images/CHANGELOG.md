@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Changed `MIMEType` to an alias of `MIMESniffing.MIMEType`, and `ImageSniffer` to forward to `MIMESniffing.MIMETypeSniffer`; removed this package's own MIME type parser, byte patterns, and image table.
 - Added `ImageCache`, decoded images by `ImageIdentifier` within a memory budget, handing Raster the images a display list names.
 - Added `AnimationDecoder` and `AnimationTimeline`: frames, delays with the 100 ms minimum-delay rule, and loop counts of GIF, APNG, WebP, and AVIF sequences.
 

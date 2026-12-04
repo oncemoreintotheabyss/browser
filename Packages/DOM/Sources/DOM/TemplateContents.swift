@@ -27,7 +27,7 @@ extension DOMTree {
   /// https://html.spec.whatwg.org/multipage/scripting.html#template-contents
   mutating func establishTemplateContents(of element: NodeID) {
     let owner = appropriateTemplateContentsOwnerDocument(of: nodeDocument(of: element))
-    let contents = addNode(kind: .documentFragment, document: owner)
+    let contents = addDocumentFragment(document: owner)
     templateContentsByTemplate[element.row] = contents.row
     hostsByFragment[contents.row] = element.row
     rows[Int(element.row)].hasTemplateContents = true

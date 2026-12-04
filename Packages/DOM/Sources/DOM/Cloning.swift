@@ -122,8 +122,7 @@ extension DOMTree {
         document: document
       )
     case .document:
-      documents.append(documents[Int(row.payload)].copied)
-      return addNode(kind: .document, document: nil, payload: documents.count - 1)
+      return addDocument(documents[Int(row.payload)].copied)
     case .documentFragment:
       return createDocumentFragment(in: document)
     case .documentType:
@@ -135,8 +134,7 @@ extension DOMTree {
         in: document
       )
     case .element:
-      elements.append(elements[Int(row.payload)])
-      let copy = addNode(kind: .element, document: document, payload: elements.count - 1)
+      let copy = addElement(elements[Int(row.payload)], document: document)
       if row.hasTemplateContents { establishTemplateContents(of: copy) }
       indexID(ofCopy: copy)
       return copy

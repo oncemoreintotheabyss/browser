@@ -22,8 +22,20 @@ extension DOMTree {
     prefix: String? = nil,
     in document: NodeID
   ) -> NodeID {
-    elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
-    let element = addNode(kind: .element, document: document, payload: elements.count - 1)
+    let element: NodeID
+    if let reused = reuseRow(kind: .element, document: document) {
+      elements[Int(rows[Int(reused.row)].payload)] = ElementRecord(
+        namespace: namespace,
+        prefix: prefix,
+        localName: localName
+      )
+      element = reused
+    } else {
+      // Built in place rather than through `addElement`: passing the record
+      // through a call made building every element measurably slower.
+      elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
+      element = addNode(kind: .element, document: document, payload: elements.count - 1)
+    }
     // Counting first is cheaper than comparing strings, and rules out nearly
     // every element.
     if localName.utf8.count == 8, localName == "template", namespace == Namespace.html {

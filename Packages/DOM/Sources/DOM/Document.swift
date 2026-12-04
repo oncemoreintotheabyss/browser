@@ -52,10 +52,9 @@ extension DOMTree {
     contentType: String? = nil
   ) -> NodeID {
     let defaultContentType = language == .html ? "text/html" : "application/xml"
-    documents.append(
+    return addDocument(
       DocumentRecord(language: language, contentType: contentType ?? defaultContentType)
     )
-    return addNode(kind: .document, document: nil, payload: documents.count - 1)
   }
 
   /// Whether `document` is an HTML document, as opposed to an XML document.

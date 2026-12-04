@@ -27,10 +27,4 @@ extension DOMTree {
     let oldValue = characterData[Int(row(of: node).payload)]
     changes.append(.characterDataChanged(node, oldValue: oldValue))
   }
-
-  /// Adds a row for a new node that holds character data.
-  mutating func addCharacterData(kind: NodeKind, data: String, document: NodeID) -> NodeID {
-    characterData.append(data)
-    return addNode(kind: kind, document: document, payload: characterData.count - 1)
-  }
 }

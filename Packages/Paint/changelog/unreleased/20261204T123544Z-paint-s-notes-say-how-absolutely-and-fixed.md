@@ -1,0 +1,1 @@
+- Paint's notes say how absolutely and fixed positioned boxes reach it from Layout, and that right-to-left runs now need a direction on text fragments.

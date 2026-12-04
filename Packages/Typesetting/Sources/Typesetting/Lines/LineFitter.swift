@@ -24,7 +24,7 @@ struct FittedLine: Hashable {
 /// break opportunity before the text that does not.
 struct LineFitter {
   let text: ParagraphText
-  let style: ParagraphStyle
+  let styles: BreakingStyles
 
   /// What may happen before each scalar and at the end of the text.
   let opportunities: [LineBreakOpportunity]
@@ -80,12 +80,14 @@ struct LineFitter {
 
   /// `overflow-wrap`: when the first unbreakable stretch of a line does
   /// not fit, break it after the last character that does, and after the
-  /// first character if none does. Nil when the style does not allow it or
-  /// there is only one character to break after.
+  /// first character if none does. Only places whose style allows it
+  /// count; nil when there are none.
   private func emergencyLine(from start: Int, before end: Int) -> FittedLine? {
-    guard style.overflowWrap != .normal, style.whiteSpace.wraps else { return nil }
-
-    let breaks = ((start + 1)..<end).filter { text.startsCharacter[$0] }
+    let breaks = ((start + 1)..<end).filter { index in
+      let style = styles.style(before: index)
+      return text.startsCharacter[index] && style.overflowWrap != .normal
+        && style.whiteSpace.wraps
+    }
     guard let first = breaks.first else { return nil }
 
     let fitting = breaks.last { fits(line(from: start, to: $0, isForced: false)) }
@@ -100,10 +102,8 @@ struct LineFitter {
       hangingEnd -= 1
     }
     var contentEnd = hangingEnd
-    if style.whiteSpace.hangsTrailingSpaces {
-      while contentEnd > start, Self.hangs(text.scalars[contentEnd - 1]) {
-        contentEnd -= 1
-      }
+    while contentEnd > start, hangs(contentEnd - 1) {
+      contentEnd -= 1
     }
     return FittedLine(
       range: start..<end, contentEnd: contentEnd, hangingEnd: hangingEnd, isForced: isForced)
@@ -113,8 +113,10 @@ struct LineFitter {
     text.scalars[end - 1].lineBreakClass.isHardBreak
   }
 
-  /// The white space CSS lets hang at the end of a line: spaces and tabs.
-  private static func hangs(_ scalar: Unicode.Scalar) -> Bool {
-    scalar == " " || scalar == "\t"
+  /// Whether the scalar at `index` may hang at the end of a line: a space
+  /// or tab whose own `white-space` lets it.
+  private func hangs(_ index: Int) -> Bool {
+    text.scalars[index].isSpaceOrTab
+      && styles.style(ofScalar: index).whiteSpace.hangsTrailingSpaces
   }
 }

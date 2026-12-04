@@ -1,8 +1,9 @@
 /// The CSS properties that apply to a paragraph as a whole when it is
 /// broken into lines.
 ///
-/// CSS lets most of these differ from one inline box to the next. Here
-/// they are the containing block's values, applied to all of its text.
+/// These are the containing block's values. CSS lets all but `direction`
+/// differ from one inline box to the next: an ``InlineBox`` may set its
+/// own, and text in no box takes these.
 public struct ParagraphStyle: Sendable, Hashable {
   /// The paragraph's base direction: CSS `direction`. Nil takes the
   /// direction from the first strongly directional character, which is

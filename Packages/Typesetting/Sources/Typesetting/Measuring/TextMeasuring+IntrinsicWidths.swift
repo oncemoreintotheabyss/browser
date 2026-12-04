@@ -16,6 +16,10 @@ extension TextMeasuring {
     if measured.style.overflowWrap == .breakWord {
       measured.style.overflowWrap = .normal
     }
+    for index in measured.inlineBoxes.indices
+    where measured.inlineBoxes[index].overflowWrap == .breakWord {
+      measured.inlineBoxes[index].overflowWrap = .normal
+    }
     return widestLine(of: measured, availableWidth: 0)
   }
 

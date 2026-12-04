@@ -8,10 +8,21 @@ public enum DocumentLanguage: Hashable, Sendable {
   case xml
 }
 
+/// A document's rendering mode, which the HTML parser sets from the doctype.
+/// Within this package it only changes how class names are compared.
+///
+/// https://dom.spec.whatwg.org/#concept-document-mode
+public enum DocumentMode: Hashable, Sendable {
+  case limitedQuirks
+  case noQuirks
+  case quirks
+}
+
 /// The data only document nodes have.
 struct DocumentRecord: Sendable {
   var language: DocumentLanguage
   var contentType: String
+  var mode = DocumentMode.noQuirks
 }
 
 extension DOMTree {
@@ -45,6 +56,21 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-document-content-type
   public func contentType(of document: NodeID) -> String? {
     documentRecord(of: document)?.contentType
+  }
+
+  /// The mode of `document`, or nil when it is not a document. A new
+  /// document's mode is `noQuirks`.
+  ///
+  /// https://dom.spec.whatwg.org/#concept-document-mode
+  public func mode(of document: NodeID) -> DocumentMode? {
+    documentRecord(of: document)?.mode
+  }
+
+  /// Sets the mode of `document`. Does nothing when it is not a document.
+  public mutating func setMode(_ mode: DocumentMode, of document: NodeID) {
+    let row = rows[Int(document.row)]
+    guard row.kind == .document else { return }
+    documents[Int(row.payload)].mode = mode
   }
 
   func documentRecord(of node: NodeID) -> DocumentRecord? {

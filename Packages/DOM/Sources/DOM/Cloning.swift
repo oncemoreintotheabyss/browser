@@ -68,8 +68,8 @@ extension DOMTree {
         document: document
       )
     case .document:
-      let record = documents[Int(row.payload)]
-      return createDocument(language: record.language, contentType: record.contentType)
+      documents.append(documents[Int(row.payload)])
+      return addNode(kind: .document, document: nil, payload: documents.count - 1)
     case .documentFragment:
       return createDocumentFragment(in: document)
     case .documentType:

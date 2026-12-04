@@ -23,6 +23,7 @@ let package = Package(
     ),
     .executableTarget(
       name: "DOMBenchmark",
+      dependencies: ["DOM"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

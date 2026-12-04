@@ -28,6 +28,7 @@ extension DOMTree {
   /// `root`, or `NodeID.noRow` when `link` is the last of them.
   ///
   /// https://dom.spec.whatwg.org/#concept-tree-order
+  @inlinable
   func followingLink(_ link: UInt32, within root: UInt32) -> UInt32 {
     let child = rows[Int(link)].firstChild
     if child != NodeID.noRow { return child }

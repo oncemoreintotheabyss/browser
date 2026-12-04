@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Made the reads traversal is built from inlinable across packages; walking and matching through the public API is 2 to 3 times faster.
+- Added `hasClass(_:of:ignoringASCIICase:)`, which tests one class without building the class list.
 - Added `DOMTree` itself to `script/benchmark`, driven through its public API.
 - Added `DocumentMode` with `mode(of:)` and `setMode(_:of:)`.
 - Added lookup: `id(of:)`, `classNames(of:)`, `element(withID:in:)`, `elements(withTagName:in:)`, `elements(withLocalName:namespace:in:)`, `elements(withClassNames:in:)`.

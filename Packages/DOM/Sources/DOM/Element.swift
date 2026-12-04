@@ -68,19 +68,27 @@ extension DOMTree {
 
   /// The local name of the element `node`, or nil when it is not an element.
   public func localName(of node: NodeID) -> String? {
-    elementRecord(of: node)?.localName
+    // Read the one field in place: copying the whole record out first would
+    // retain and release every string and the attribute list in it.
+    let row = rows[Int(node.row)]
+    guard row.kind == .element else { return nil }
+    return elements[Int(row.payload)].localName
   }
 
   /// The namespace of the element `node`. Nil when it has none or when `node`
   /// is not an element.
   public func namespaceURI(of node: NodeID) -> String? {
-    elementRecord(of: node)?.namespace
+    let row = rows[Int(node.row)]
+    guard row.kind == .element else { return nil }
+    return elements[Int(row.payload)].namespace
   }
 
   /// The namespace prefix of the element `node`. Nil when it has none or when
   /// `node` is not an element.
   public func prefix(of node: NodeID) -> String? {
-    elementRecord(of: node)?.prefix
+    let row = rows[Int(node.row)]
+    guard row.kind == .element else { return nil }
+    return elements[Int(row.payload)].prefix
   }
 
   /// The qualified name of the element `node`, uppercased when it is an HTML

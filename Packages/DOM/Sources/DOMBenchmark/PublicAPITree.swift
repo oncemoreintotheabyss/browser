@@ -61,7 +61,7 @@ struct PublicAPITree: Candidate {
     var count = 0
     var next = tree.following(document, within: document)
     while let node = next {
-      if tree.kind(of: node) == .element, tree.classNames(of: node).contains(wanted) { count += 1 }
+      if tree.hasClass(wanted, of: node) { count += 1 }
       next = tree.following(node, within: document)
     }
     return count

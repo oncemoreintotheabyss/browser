@@ -17,6 +17,7 @@ extension DOMTree {
   ///   next = tree.following(node, within: root)
   /// }
   /// ```
+  @inlinable
   public func following(_ node: NodeID, within root: NodeID? = nil) -> NodeID? {
     NodeID(link: followingLink(node.row, within: root?.row ?? NodeID.noRow))
   }
@@ -24,6 +25,7 @@ extension DOMTree {
   /// The node after `node` and all of its descendants in tree order: its next
   /// sibling, or the next sibling of its nearest ancestor that has one. Use it
   /// to skip a subtree during a walk. See ``following(_:within:)``.
+  @inlinable
   public func followingSkippingDescendants(
     _ node: NodeID,
     within root: NodeID? = nil
@@ -69,6 +71,7 @@ extension DOMTree {
   /// it has no parent.
   ///
   /// https://dom.spec.whatwg.org/#concept-tree-root
+  @inlinable
   public func root(of node: NodeID) -> NodeID {
     var link = node.row
     while rows[Int(link)].parent != NodeID.noRow {
@@ -88,6 +91,7 @@ extension DOMTree {
   /// reports it.
   ///
   /// https://dom.spec.whatwg.org/#dom-node-contains
+  @inlinable
   public func contains(_ other: NodeID, within node: NodeID) -> Bool {
     var link = other.row
     while link != NodeID.noRow {

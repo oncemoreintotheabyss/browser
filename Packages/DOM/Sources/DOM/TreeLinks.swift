@@ -3,33 +3,39 @@
 /// https://dom.spec.whatwg.org/#trees
 extension DOMTree {
   /// The parent of `node`, or nil when it has none.
+  @inlinable
   public func parent(of node: NodeID) -> NodeID? {
     NodeID(link: rows[Int(node.row)].parent)
   }
 
   /// The first child of `node`, or nil when it has no children.
+  @inlinable
   public func firstChild(of node: NodeID) -> NodeID? {
     NodeID(link: rows[Int(node.row)].firstChild)
   }
 
   /// The last child of `node`, or nil when it has no children.
+  @inlinable
   public func lastChild(of node: NodeID) -> NodeID? {
     NodeID(link: rows[Int(node.row)].lastChild)
   }
 
   /// The sibling just before `node`, or nil when it is a first child or has no
   /// parent.
+  @inlinable
   public func previousSibling(of node: NodeID) -> NodeID? {
     NodeID(link: rows[Int(node.row)].previousSibling)
   }
 
   /// The sibling just after `node`, or nil when it is a last child or has no
   /// parent.
+  @inlinable
   public func nextSibling(of node: NodeID) -> NodeID? {
     NodeID(link: rows[Int(node.row)].nextSibling)
   }
 
   /// Whether `node` has any children.
+  @inlinable
   public func hasChildren(_ node: NodeID) -> Bool {
     rows[Int(node.row)].firstChild != NodeID.noRow
   }

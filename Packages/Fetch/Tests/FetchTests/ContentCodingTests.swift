@@ -104,7 +104,7 @@ import WebURL
     #expect(try await ResponseBody.stream(reader.stream).allBytes() == Self.bytes("plain.txt"))
     let truncated = try DecodingBodyReader(
       Self.stream([try Self.bytes("truncated.gz")]), codings: [.gzip])
-    await #expect(throws: ContentDecodingFailure.self) {
+    await #expect(throws: NetworkError.self) {
       try await ResponseBody.stream(truncated.stream).allBytes()
     }
   }

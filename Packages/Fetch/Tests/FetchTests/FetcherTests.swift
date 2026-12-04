@@ -90,7 +90,7 @@ import WebURL
     request.headerList.append(name: "Accept", value: "*/*")
     let text = String(decoding: HTTP1Request.bytes(for: request), as: UTF8.self)
     let expected = [
-      "GET /a/b?c=d HTTP/1.1", "Host: example.test:8080", "Accept: */*", "Connection: close",
+      "GET /a/b?c=d HTTP/1.1", "Host: example.test:8080", "Accept: */*",
       "Accept-Encoding: identity", "", "",
     ]
     #expect(text == expected.joined(separator: "\r\n"))

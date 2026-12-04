@@ -8,10 +8,12 @@ public struct SwiftEngine: Engine {
   public let identifier = "io.github.oncemoreintotheabyss.SwiftEngine"
   public let name = "Swift"
 
-  /// How `http` and `https` addresses are fetched.
+  /// How `http` and `https` addresses are fetched: by default the Fetch
+  /// standard's fetch over Network.framework, which App Transport Security
+  /// does not stop from loading plain `http`.
   private let transport: any HTTPTransport
 
-  public init(transport: any HTTPTransport = URLSessionTransport()) {
+  public init(transport: any HTTPTransport = FetchTransport()) {
     self.transport = transport
   }
 

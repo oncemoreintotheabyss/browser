@@ -20,6 +20,7 @@ let package = Package(
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../EngineInterface"),
+    .package(path: "../Fetch"),
     .package(path: "../Layout"),
     .package(path: "../Paint"),
     .package(path: "../Raster"),
@@ -32,8 +33,8 @@ let package = Package(
     .target(
       name: "SwiftEngine",
       dependencies: [
-        "DisplayList", "DocumentLoader", "DocumentParser", "DOM", "EngineInterface", "Layout",
-        "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebURL",
+        "DisplayList", "DocumentLoader", "DocumentParser", "DOM", "EngineInterface", "Fetch",
+        "Layout", "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
@@ -42,8 +43,8 @@ let package = Package(
     .testTarget(
       name: "SwiftEngineTests",
       dependencies: [
-        "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Layout", "StyleOutput",
-        "SwiftEngine", "WebURL",
+        "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Fetch", "Layout",
+        "StyleOutput", "SwiftEngine", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

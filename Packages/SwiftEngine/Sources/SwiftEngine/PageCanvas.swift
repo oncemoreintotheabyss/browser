@@ -24,5 +24,8 @@ struct PageCanvas: View, Equatable {
         DisplayListView(bands.displayList(ofBand: index), size: bands.size(ofBand: index))
       }
     }
+    // The whole content's height, so the scroll view never works from the
+    // lazy stack's estimate of the bands it has not made yet.
+    .frame(height: rendered.contentSize.height, alignment: .top)
   }
 }

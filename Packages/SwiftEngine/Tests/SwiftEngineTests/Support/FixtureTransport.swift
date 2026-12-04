@@ -1,4 +1,5 @@
 import DocumentLoader
+import Fetch
 import Foundation
 import WebURL
 
@@ -12,7 +13,7 @@ struct FixtureTransport: HTTPTransport {
     guard url.host?.serialized == Self.host, case .segments(let segments) = url.path,
       let name = segments.last,
       let body = FileManager.default.contents(atPath: Fixtures.page(name).path())
-    else { throw URLError(.cannotFindHost) }
+    else { throw NetworkError(.cannotFindHost, "\(url.serialized) has no fixture") }
     let contentType = name.hasSuffix(".html") ? "text/html; charset=utf-8" : "text/plain"
     return TransportResponse(url: url, contentType: contentType, body: Array(body))
   }

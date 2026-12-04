@@ -1,5 +1,6 @@
 import DOM
 import DocumentParser
+import Fetch
 import Foundation
 import Testing
 import TextEncoding
@@ -8,16 +9,16 @@ import WebURL
 @testable import DocumentLoader
 
 /// Loading from `file` URLs (real files in `Tests/Fixtures/Responses/`) and from `https` URLs
-/// (the same files through `FixtureTransport`).
+/// (the same files through Fetch over `FixtureNetwork`).
 @Suite struct DocumentLoaderTests {
-  static let loader = DocumentLoader(transport: FixtureTransport())
+  static let loader = DocumentLoader(transport: FixtureNetwork.transport)
 
   static func web(_ name: String) throws -> WebURL {
     try #require(WebURL("https://example.test/\(name)"))
   }
 
   static func file(_ name: String) throws -> WebURL {
-    let path = FixtureTransport.folder.appending(path: name).absoluteString
+    let path = FixtureNetwork.folder.appending(path: name).absoluteString
     return try #require(WebURL(path))
   }
 
@@ -113,15 +114,38 @@ import WebURL
   }
 
   @Test func refusesOtherSchemes() async throws {
-    let url = try #require(WebURL("data:text/html,hi"))
-    await #expect(throws: LoadingError.unsupportedScheme("data")) {
+    let url = try #require(WebURL("ftp://example.test/page.html"))
+    await #expect(throws: LoadingError.unsupportedScheme("ftp")) {
       try await Self.loader.load(url)
+    }
+  }
+
+  @Test func loadsDataAndAboutBlankThroughFetch() async throws {
+    let data = try await Self.loader.load(try #require(WebURL("data:text/html,<title>hi</title>")))
+    #expect(Self.title(of: data) == "hi")
+    let blank = try await Self.loader.load(try #require(WebURL("about:blank")))
+    #expect(blank.mimeType.serialized == "text/html;charset=utf-8")
+    #expect(blank.encoding == .utf8)
+  }
+
+  @Test func noSniffKeepsAnUntypedResponseFromBeingHTML() async throws {
+    let plain = MIMEType(type: "text", subtype: "plain")
+    await #expect(throws: LoadingError.unsupportedMIMEType(plain)) {
+      try await Self.loader.load(Self.web("nosniff-untyped"))
+    }
+  }
+
+  @Test func aNetworkFailureKeepsItsKind() async throws {
+    await #expect {
+      try await FixtureNetwork.transport.fetch(Self.web("missing.html"))
+    } throws: { error in
+      (error as? NetworkError)?.kind == .other
     }
   }
 
   @Test func reportsAFileThatCannotBeRead() async throws {
     let url = try Self.file("missing.html")
-    let path = FixtureTransport.folder.appending(path: "missing.html").path(percentEncoded: false)
+    let path = FixtureNetwork.folder.appending(path: "missing.html").path(percentEncoded: false)
     await #expect(throws: LoadingError.unreadableFile(path: path)) {
       try await Self.loader.load(url)
     }

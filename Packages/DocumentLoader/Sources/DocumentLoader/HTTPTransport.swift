@@ -12,15 +12,20 @@ public struct TransportResponse: Sendable, Equatable {
 
   public var body: [UInt8]
 
-  public init(url: WebURL, contentType: String?, body: [UInt8]) {
+  /// Fetch's "determine nosniff": the response had `X-Content-Type-Options: nosniff`, so MIME
+  /// sniffing must not find a scriptable type in it.
+  public var isNoSniff: Bool
+
+  public init(url: WebURL, contentType: String?, body: [UInt8], isNoSniff: Bool = false) {
     self.url = url
     self.contentType = contentType
     self.body = body
+    self.isNoSniff = isNoSniff
   }
 }
 
-/// Fetches `http` and `https` URLs. `URLSessionTransport` is the real one; a Fetch package
-/// will replace it, and tests use a fake that serves fixture files.
+/// Fetches `http` and `https` URLs. `FetchTransport`, the Fetch standard's fetch, is the real
+/// one; `URLSessionTransport` is the one it replaced; tests use fakes.
 public protocol HTTPTransport: Sendable {
   /// Fetches `url` with a `GET`, following redirects. Throws when there is no response at all;
   /// an HTTP error status is still a response.

@@ -1,12 +1,13 @@
+import Fetch
 import Foundation
 import TextEncoding
-import UniformTypeIdentifiers
 import WebURL
 
 /// Turns a URL, or bytes that came from one, into a parsed HTML document: the first step of
 /// the HTML standard's loading pipeline.
 ///
-/// `file` URLs are read from disk; `http` and `https` URLs go through the transport. The bytes
+/// `file`, `about`, and `data` URLs go to Fetch's scheme fetch; `http` and `https` URLs go
+/// through the transport, Fetch by default. The bytes
 /// are decoded with the encoding sniffing algorithm's result and parsed. When the encoding was
 /// only tentative and the parser meets a `meta` that declares another one, the bytes are
 /// parsed again with that encoding, as "change the encoding" says.
@@ -22,7 +23,7 @@ public struct DocumentLoader: Sendable {
   public var isScriptingEnabled: Bool
 
   public init(
-    transport: any HTTPTransport = URLSessionTransport(),
+    transport: any HTTPTransport = FetchTransport(),
     defaultEncoding: Encoding = .windows1252,
     isScriptingEnabled: Bool = false
   ) {
@@ -46,8 +47,8 @@ public struct DocumentLoader: Sendable {
   /// The file or the transport's response, as it came.
   private func suppliedResponse(for url: WebURL) async throws(LoadingError) -> TransportResponse {
     switch url.scheme {
-    case "file":
-      return try Self.readFile(url)
+    case "about", "data", "file":
+      return try await Self.localResponse(for: url)
     case "http", "https":
       do {
         return try await transport.fetch(url)
@@ -102,16 +103,17 @@ public struct DocumentLoader: Sendable {
     )
   }
 
-  /// A file's bytes, with the MIME type its extension implies as the content type.
-  static func readFile(_ url: WebURL) throws(LoadingError) -> TransportResponse {
-    guard let fileURL = URL(string: url.serialized), fileURL.isFileURL else {
-      throw .unreadableFile(path: url.serialized)
-    }
-    let path = fileURL.path(percentEncoded: false)
-    guard let data = FileManager.default.contents(atPath: path) else {
+  /// A `file`, `about`, or `data` URL's response from Fetch's scheme fetch, which never
+  /// touches the network: a file's type comes from its extension.
+  static func localResponse(for url: WebURL) async throws(LoadingError) -> TransportResponse {
+    do {
+      return try await FetchTransport.transportResponse(
+        Fetcher().fetch(.navigation(to: url)), for: url)
+    } catch let error as NetworkError where error.kind == .fileNotFound {
+      let path = URL(string: url.serialized)?.path(percentEncoded: false) ?? url.serialized
       throw .unreadableFile(path: path)
+    } catch {
+      throw .transportFailed(message: String(describing: error))
     }
-    let contentType = UTType(filenameExtension: fileURL.pathExtension)?.preferredMIMEType
-    return TransportResponse(url: url, contentType: contentType, body: Array(data))
   }
 }

@@ -6,9 +6,12 @@ import DisplayList
 /// (a zero width space, a joiner), which has no glyph at all.
 ///
 /// A glyph's identifier is the low 16 bits of its character's first
-/// scalar, so a test can tell glyphs apart and see their order.
+/// scalar, so a test can tell glyphs apart and see their order. The fake
+/// font has no features, so feature settings change nothing.
 struct FixedWidthShaper: RunShaping {
-  func shape(_ text: String, font: ResolvedFont, direction: TextDirection) -> [ShapedRun] {
+  func shape(
+    _ text: String, font: ResolvedFont, direction: TextDirection, features: [FontFeature]
+  ) -> [ShapedRun] {
     guard !text.isEmpty else { return [] }
 
     var glyphs: [ShapedGlyph] = []

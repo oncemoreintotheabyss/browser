@@ -22,6 +22,11 @@ struct BreakOpportunityFinder {
     analysis.unitBuilder.atomicInlines = Set(
       text.scalars.indices.filter { text.atomicInline(at: $0) != nil })
     var opportunities = analysis.opportunities(in: text.scalars)
+    let words = DictionaryWordBreaks.boundaries(
+      in: text.scalars, offsets: text.offsets, codeUnits: text.codeUnits)
+    for index in words where opportunities[index] == .prohibited && text.startsCharacter[index] {
+      opportunities[index] = .allowed
+    }
 
     for index in text.scalars.indices.dropFirst() where opportunities[index] != .mandatory {
       opportunities[index] = tailored(opportunities[index], before: index, in: text)

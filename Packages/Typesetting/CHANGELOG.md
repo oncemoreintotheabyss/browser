@@ -4,6 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Added dictionary word breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA), from CoreFoundation's word tokenizer.
+- Added `TextSpan.fontFeatures` and `FontFeature` for `font-feature-settings`, and `TextShaper.shape(_:font:direction:features:)`. Letter spacing turns optional ligatures off unless the span's features turn them on.
+- Added `TextSpan.tabSize` and `TabSize`: a preserved tab advances to the next tab stop, as CSS Text 3 §4.2 says, instead of CoreText's default stops.
+- Added `TextSpan.letterSpacing` and `wordSpacing`: letter spacing goes half on each side of each character unit and not at the start or end of a line, as CSS Text 3 §7.2 says, and word spacing widens each word separator. Both count when lines are fitted.
 - Added `white-space`, `word-break`, `overflow-wrap`, and `line-break` on `InlineBox`, inherited when not set; a break is decided by the box holding the space before it, or by the nearest common ancestor of the two characters, as CSS Text 3 §5.5 says. Added `WhiteSpace.breakSpaces`.
 - Added inline boxes to paragraphs: `Paragraph.inlineBoxes` holds `InlineBox`es (a range of spans, start and end edge widths, and a direction) whose edges take width on the lines where the boxes start and end, and `TextLine.inlineBoxFragments` reports each box's `InlineBoxFragment`s on the line, with their edges assigned in visual order as CSS Writing Modes 3 §2.4.5 says, so Layout can draw backgrounds and borders.
 - Added atomic inlines to paragraphs: `TextSpan(atomicInline:font:)` holds an `AtomicInline` (width, ascent, descent) that stands in the text as U+FFFC, is a neutral for the bidirectional algorithm, breaks by CSS Text's rule for atomic inlines, and comes back on `TextLine.atomicInlines` as `LineAtomicInline`s with their offsets and levels. `script/bootstrap` also fetches web-platform-tests `css/css-text` folders to port cases from.

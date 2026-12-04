@@ -81,6 +81,12 @@ struct InlineBoxTree {
     return edgeTotals[end] - edgeTotals[line.lowerBound]
   }
 
+  /// The width of the edges that go with a range of scalars, without those
+  /// at the paragraph's end.
+  func edgeWidth(of range: Range<Int>) -> Double {
+    edgeTotals[range.upperBound] - edgeTotals[range.lowerBound]
+  }
+
   private func isOnLine(_ position: Int, line: Range<Int>) -> Bool {
     line.contains(position) || (position == scalarCount && line.upperBound == scalarCount)
   }

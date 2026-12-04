@@ -31,6 +31,7 @@ struct ParagraphTypesetter {
       styles: styles,
       opportunities: BreakOpportunityFinder(styles: styles).opportunities(in: text),
       advances: advances,
+      session: session,
       tree: tree,
       availableWidth: availableWidth
     )

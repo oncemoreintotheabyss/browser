@@ -1,0 +1,102 @@
+# Raster
+
+Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+
+## Scope
+
+Turns a display list into pixels. Draws every command the DisplayList package defines with CoreGraphics and CoreText into a bitmap of a given size and scale factor, and encodes bitmaps as PNG with ImageIO.
+
+Not here: deciding what to draw (Paint), shaping or measuring text (Text), decoding images (Images), layers, scrolling, and animation (Compositor). No AppKit, no UIKit.
+
+## Contract
+
+Exposed to other packages:
+
+- `Rasterizer`: the protocol callers hold. One requirement, `render(_:size:scale:resources:) throws -> Bitmap`, and a convenience without resources.
+- `CoreGraphicsRasterizer`: the CPU backend. Stateless and `Sendable`.
+- `RasterResources`: what the list names but does not hold. `images: [ImageIdentifier: CGImage]`, `fonts: [FontIdentifier: Data]`.
+- `Bitmap` and `Pixel`: the result as plain data. RGBA, 8 bits per channel, sRGB, premultiplied, rows top to bottom, no row padding. `makeImage()` gives a `CGImage`.
+- `PNGEncoder`: `encode(_: Bitmap) throws -> Data`.
+- `RasterError`.
+- `DisplayListView`: a SwiftUI view that shows a display list at the display's scale, for the engine adapter to embed.
+
+Consumed from other packages: every public type of `DisplayList` (`../DisplayList`).
+
+What the CoreGraphics backend does with each command:
+
+- Surface: starts transparent. `size * scale` pixels, rounded up; 1 to 16384 pixels on a side, otherwise `RasterError.invalidSurface`.
+- `fillRectangle`, `fillRoundedRectangle`: antialiased fills. On whole device pixels they are exact. Corners are quarter ellipses; radii are clamped to the rectangle but not otherwise corrected (the producer resolves overlapping radii).
+- `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths. Sides join on the line from the outer corner to the inner corner. All styles are drawn solid (see Decisions).
+- `drawGlyphRun`: glyph outlines filled with CoreText, gray antialiasing, fractional positions kept. A run whose font cannot be found draws nothing.
+- `drawImage`: the source part scaled to the destination with CoreGraphics' default interpolation. An image missing from the resources draws nothing.
+- `pushClip`, `pushRoundedClip`, `pushTransform`, `pushOpacity` and their pops: one stack. A pop closes the innermost push whatever its kind, a pop with nothing open is ignored, and pushes left open are closed at the end.
+
+## Conformance
+
+There is no upstream suite for a rasterizer. The tests are instead:
+
+- Exact tests (`FillTests`, `ScopeTests`, `BorderTests`, `ImageTests`): geometry on whole pixels, compared without tolerance.
+- `GlyphRunTests`: where ink lands and how fonts are resolved, without comparing pixel values.
+- `ReferenceImageTests`: each fixture in `../DisplayList/Tests/Fixtures/` drawn at 1x and 2x on a 400 by 200 surface and compared with a PNG in `Tests/Fixtures/ReferenceImages/`.
+
+### Reference images
+
+A comparison allows each channel to be off by a tolerance and a share of the pixels to be off by more, since antialiasing and font rendering differ slightly between OS versions and between a developer's machine and CI. Geometry fixtures: 8 per channel, 0.1% of pixels. The text fixture: 48 per channel, 1% of pixels. Loosen these only with evidence from a failing run's difference image, and say why here.
+
+To write the reference images again after an intended change, then look at every one of them before committing:
+
+```sh
+RASTER_RECORD_REFERENCE_IMAGES=1 script/test
+```
+
+When a comparison fails, the test message gives the number of differing pixels and the largest channel difference, and two files are written to `.build/reference-image-failures/`: `<name>.actual.png`, what was drawn, and `<name>.difference.png`, white where the two agree, yellow where they differ within the tolerance, and red where they differ by more. That folder is not committed. CI does not upload it (that would be a change to the shared workflow), so for a failure that only happens on CI, read the numbers in the log.
+
+Only fonts that ship with every macOS and iOS are used: Helvetica, Courier, Times New Roman, and in one test Geneva.
+
+## Decisions
+
+Newest first. What was chosen, what was rejected, and why.
+
+### The SwiftUI view lives in this package and draws synchronously
+
+`DisplayListView` is one small file here, not a third package. It needs nothing but a `Rasterizer` and SwiftUI, which is a system framework every consumer of the view already links; a package of its own would add a manifest, scripts, and a CI job for forty lines. Move it out if it grows a scroll view, tiling, or input handling: that is Compositor territory. It draws the whole list in `body`, on the main actor, each time its inputs or the display scale change. Rejected for now: drawing in a task and showing the previous image meanwhile. That is the right design for a real page, and it needs the tiling and invalidation that do not exist yet. A list that cannot be drawn leaves the view empty at its size; it does not throw or trap.
+
+A file that imports both SwiftUI and DisplayList sees two `Color`s, `Font`s, `Rectangle`s, and `RoundedRectangle`s, and `DisplayList.Color` does not help, because `DisplayList` there means the type, not the module. Write the module selector: `DisplayList::Color`.
+
+### Border sides of different colors are painted in a group, then cut to the band
+
+When the sides differ in color, each side's part of the box is filled, without antialiasing and replacing what is under it, inside a transparency layer that is clipped to the band. The band's antialiased edge is therefore applied once. Rejected: clipping to each side's part and filling the band four times. Where two sides both touch a pixel on the band's curved edge, that pixel is blended twice and comes out heavier than the same border in one color; `BorderTests.roundedSidesTogetherCoverWhatOneColorCovers` caught it. Rejected: antialiasing the joins. Two half-covered fills leave the background showing through as a faint diagonal line. The cost is a jagged join at 1x and one layer per multi-colored border; a border of one color, the usual case, takes neither path and is a single fill.
+
+A side's part of the box is a six-cornered polygon: the two outer corners, the two corners of the padding box, and, where the padding box's corner is itself rounded, the far corner of that curve's bounding box. Rejected: half planes through the outer and inner corners. They are unbounded, and reach the band on the far side of the box.
+
+### Every border style is drawn solid for now
+
+`dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, and `outset` are accepted and drawn as `solid`. A wrong style still puts a line of the correct width and color in the correct place, which is what layout debugging needs first. Next: `double` (two bands, each a third of the width), then the four shaded styles (colors derived from the side's color), then dashes and dots, which need CSS's rules for fitting whole dashes to a side.
+
+### Text: gray antialiasing, subpixel positions, no LCD smoothing
+
+Font smoothing is off, so glyph edges are gray, never colored: colored fringes depend on the display and are wrong on a transparent surface, and they would make reference images depend on a system setting. Subpixel positioning is on and quantization off, so a glyph lands where the display list says, which keeps Layout's advances and the picture in agreement.
+
+### Fonts are resolved once per render, by exact PostScript name or from data
+
+`FontSource.installed` goes through `CTFontCreateWithName`, and the result is used only if its PostScript name is the one asked for: CoreText answers an unknown name with a fallback font, in which every glyph identifier would be wrong, so the run is skipped instead. `FontSource.loaded` goes through `CTFontManagerCreateFontDescriptorFromData`, which does not register the font with the system. Variation axes are applied with `kCTFontVariationAttribute`. Resolved fonts are remembered for one render. Limits: font data is parsed again on every render (a cache that outlives a render belongs with whoever owns the resources); a collection file gives its first face; the variation path has no test because no font that ships everywhere is known to expose stable axes.
+
+### Images: crop on whole pixels, default interpolation
+
+When `source` is on whole image pixels, the image is cropped first, so that scaling samples nothing outside the source (no bleeding from a neighboring sprite). A fractional `source` draws the whole image under a clip, which can bleed by a fraction of a pixel at the edges. Interpolation is CoreGraphics' default until `image-rendering` exists in the display list. Rejected: forcing nearest-neighbor, which is exact but wrong for photographs.
+
+### The result is a plain-data `Bitmap`, not a `CGImage`
+
+`render` returns bytes in a fixed layout. Tests read pixels directly, the value is `Sendable` and `Hashable` without ceremony, and nothing about it says CoreGraphics. The cost is one copy of the pixels per render. `makeImage()` converts when a `CGImage` is wanted.
+
+### The backend boundary is a one-method protocol
+
+`Rasterizer` has one requirement, and `CoreGraphicsRasterizer` is one conformance. A Metal backend is a second conformance, and callers that hold `any Rasterizer` do not change. Resources are `CGImage` and font `Data`, which a Metal backend can also consume (it uploads one and builds glyph atlases from the other). Rejected: a single free function, which leaves nowhere for a backend to keep a device, pipelines, or a glyph cache between renders. Rejected: a drawing-primitive protocol (`fill`, `clip`, `drawGlyphs`) that backends implement beneath shared command handling; a GPU backend wants to batch and reorder whole lists, not be called once per primitive. Known limit: the protocol returns pixels in memory. A Metal backend that presents straight to a layer will want a second entry point that takes a drawable; that is an addition, not a change.
+
+### Malformed lists are drawn, not rejected
+
+One stack serves clips, transforms, and opacity groups, as the DisplayList contract allows. Any pop closes the innermost push. Nothing traps, and nothing is thrown for an unbalanced list: a browser should draw what it can.
+
+### No pixel snapping
+
+Rectangles are drawn where the list says. A fill on fractional device pixels gets antialiased edges. Snapping boxes to device pixels is a layout and paint decision (it must agree for backgrounds, borders, and clips of the same box), so it is not made here.

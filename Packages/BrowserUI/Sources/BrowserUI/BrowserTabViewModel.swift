@@ -1,3 +1,4 @@
+import BrowserData
 import EngineInterface
 import Foundation
 import Observation

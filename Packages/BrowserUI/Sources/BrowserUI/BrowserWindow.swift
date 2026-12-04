@@ -1,3 +1,4 @@
+public import BrowserData
 public import EngineInterface
 public import Foundation
 public import SwiftUI

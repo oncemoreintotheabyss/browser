@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `SearchProvider` moved to `BrowserData`, which `BrowserUI` now depends on.
 - Engines are matched by their stable `identifier` rather than their display name.
 - iOS and iPadOS: the empty navigation bar above the tab bar is gone, the page reaches the bottom edge of the screen, and the address bar no longer capitalizes what is typed and has a Go key.
 - The engine is chosen per tab: `BrowserWindow` takes a list of engines, and with more than one the tab bar names each tab's engine, the New Tab button offers a tab per engine, and a picker switches the selected tab to another engine.

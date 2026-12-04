@@ -1,4 +1,4 @@
-import BrowserUI
+import BrowserData
 
 extension SearchProvider {
   /// A provider that is not the default, so tests show the one they pass in

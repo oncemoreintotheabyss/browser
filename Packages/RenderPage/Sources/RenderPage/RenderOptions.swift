@@ -4,6 +4,10 @@ import Foundation
 public struct RenderOptions: Sendable, Hashable {
   /// Which stage's output the page starts from.
   public enum Input: Sendable, Hashable {
+    /// An HTML file: parsed, styled with the user agent style sheet and
+    /// the page's own, laid out, painted, and rasterized.
+    case html(URL)
+
     /// A styled tree as JSON (StyleOutput's form): laid out, painted, and
     /// rasterized.
     case styledTree(URL)
@@ -31,12 +35,14 @@ public struct RenderOptions: Sendable, Hashable {
 
   /// How to call the tool.
   public static let usage = """
-    usage: render-page --styled-tree FILE [--fragment-tree FILE] --output FILE
+    usage: render-page --html FILE --output FILE [--width 800] [--height 600] [--scale 1]
+           render-page --styled-tree FILE [--fragment-tree FILE] --output FILE
                        [--width 800] [--height 600] [--scale 1]
            render-page --display-list FILE --output FILE [--width 800] [--height 600] [--scale 1]
 
-    Reads a page as the output of one stage of the rendering pipeline and runs
-    the stages after it, writing a PNG of the viewport:
+    Reads a page, or the output of one stage of the rendering pipeline, and
+    runs the stages after it, writing a PNG of the viewport:
+      --html            an HTML file: parse, style, layout, paint, raster
       --styled-tree     a styled tree (JSON): layout, paint, raster
       --fragment-tree   with --styled-tree, its fragment tree (JSON): paint, raster
       --display-list    a display list (JSON): raster
@@ -69,16 +75,21 @@ public struct RenderOptions: Sendable, Hashable {
   }
 
   private static let names: Set<String> = [
-    "--display-list", "--fragment-tree", "--height", "--output", "--scale", "--styled-tree",
-    "--width",
+    "--display-list", "--fragment-tree", "--height", "--html", "--output", "--scale",
+    "--styled-tree", "--width",
   ]
 
   private static func input(from values: [String: String]) throws -> Input {
+    if let html = values["--html"] {
+      let others = ["--display-list", "--fragment-tree", "--styled-tree"]
+      guard others.allSatisfy({ values[$0] == nil }) else { throw RenderError.ambiguousInput }
+      return .html(URL(filePath: html))
+    }
     switch (values["--styled-tree"], values["--fragment-tree"], values["--display-list"]) {
-    case (let styled?, nil, nil): .styledTree(URL(filePath: styled))
+    case (let styled?, nil, nil): return .styledTree(URL(filePath: styled))
     case (let styled?, let fragments?, nil):
-      .fragmentTree(URL(filePath: fragments), styledTree: URL(filePath: styled))
-    case (nil, nil, let list?): .displayList(URL(filePath: list))
+      return .fragmentTree(URL(filePath: fragments), styledTree: URL(filePath: styled))
+    case (nil, nil, let list?): return .displayList(URL(filePath: list))
     default: throw RenderError.ambiguousInput
     }
   }
@@ -99,15 +110,17 @@ public enum RenderError: Error, Hashable, CustomStringConvertible {
   case missingValue(String)
   case notAPositiveNumber(String, String)
   case unknownArgument(String)
+  case unreadableFile(String)
 
   public var description: String {
     switch self {
     case .ambiguousInput:
-      "give --styled-tree (and maybe --fragment-tree) or --display-list\n\n\(RenderOptions.usage)"
+      "give --html, --styled-tree (and maybe --fragment-tree), or --display-list\n\n\(RenderOptions.usage)"
     case .missingArgument(let name): "\(name) is required\n\n\(RenderOptions.usage)"
     case .missingValue(let name): "\(name) needs a value"
     case .notAPositiveNumber(let name, let text): "\(name) must be a positive number, not \(text)"
     case .unknownArgument(let name): "unknown argument \(name)\n\n\(RenderOptions.usage)"
+    case .unreadableFile(let path): "cannot read \(path)"
     }
   }
 }

@@ -20,6 +20,30 @@ import Testing
     #expect(bitmap.pixel(column: 140, row: 70) == Pixel(red: 0, green: 0, blue: 255))
   }
 
+  @Test func htmlIsParsedStyledAndDrawn() throws {
+    let input = RenderOptions.Input.html(
+      ReferenceImage.fixtures.appending(path: "samples/boxes.html")
+    )
+    let png = try PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
+    // The body's background, from the page's own style sheet, on the canvas.
+    #expect(bitmap.pixel(column: 2, row: 290) == Pixel(red: 244, green: 244, blue: 255))
+  }
+
+  @Test func styledTreeIsLaidOutPaintedAndRasterized() throws {
+    let input = RenderOptions.Input.styledTree(
+      packages.appending(path: "StyleOutput/Tests/Fixtures/nested-blocks.json")
+    )
+    let png = try PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
+    #expect(bitmap.pixel(column: 140, row: 70) == Pixel(red: 0, green: 0, blue: 255))
+  }
+
+  @Test func readsHTML() throws {
+    let options = try RenderOptions(arguments: ["--html", "page.html", "--output", "page.png"])
+    #expect(options.input == .html(URL(filePath: "page.html")))
+  }
+
   @Test func displayListIsRasterized() throws {
     let input = RenderOptions.Input.displayList(
       packages.appending(path: "DisplayList/Tests/Fixtures/boxes.json")
@@ -70,8 +94,13 @@ import Testing
         "--display-list", "a.json", "--output", "c.png", "--scale", "zero",
       ])
     }
-    #expect(throws: RenderError.unknownArgument("--html")) {
-      try RenderOptions(arguments: ["--html", "a.html"])
+    #expect(throws: RenderError.unknownArgument("--xml")) {
+      try RenderOptions(arguments: ["--xml", "a.xml"])
+    }
+    #expect(throws: RenderError.ambiguousInput) {
+      try RenderOptions(arguments: [
+        "--html", "a.html", "--styled-tree", "b.json", "--output", "c.png",
+      ])
     }
     #expect(throws: RenderError.missingValue("--output")) {
       try RenderOptions(arguments: ["--display-list", "a.json", "--output"])

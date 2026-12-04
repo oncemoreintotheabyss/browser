@@ -1,10 +1,13 @@
 import DisplayList
+import DocumentLoader
 import Foundation
 import Layout
 import Paint
 import Raster
+import Style
 import StyleOutput
 import Typesetting
+import WebURL
 
 /// The stages of the rendering pipeline after style, run one after another
 /// for one viewport: layout with the system's fonts, paint, raster.
@@ -18,6 +21,27 @@ public struct PagePipeline: Sendable {
   public init(viewport: Size, scale: Double = 1) {
     self.viewport = viewport
     self.scale = scale
+  }
+
+  /// Parses an HTML file, sniffing its encoding as a local file's, and
+  /// styles it for the viewport with the user agent style sheet and the
+  /// page's own `style` elements.
+  public func styledTree(ofHTMLFile url: URL) throws -> StyledTree {
+    guard let webURL = WebURL(url.absoluteURL.absoluteString) else {
+      throw RenderError.unreadableFile(url.path(percentEncoded: false))
+    }
+    let response = TransportResponse(
+      url: webURL,
+      contentType: nil,
+      body: Array(try Data(contentsOf: url))
+    )
+    let loaded = try DocumentLoader().document(from: response, isLocal: true)
+    let environment = MediaEnvironment(width: viewport.width, height: viewport.height)
+    return StyleResolver.styleDocument(
+      loaded.tree.dom,
+      document: loaded.document,
+      environment: environment
+    ).tree
   }
 
   /// Lays out a styled tree in the viewport, measuring text with the
@@ -49,6 +73,9 @@ public struct PagePipeline: Sendable {
 
   private func displayList(of input: RenderOptions.Input) throws -> DisplayList {
     switch input {
+    case .html(let url):
+      let styledTree = try styledTree(ofHTMLFile: url)
+      return displayList(for: fragmentTree(for: styledTree), styledTree: styledTree)
     case .displayList(let url):
       return try Self.decode(DisplayList.self, from: url)
     case .fragmentTree(let url, let styledTreeURL):

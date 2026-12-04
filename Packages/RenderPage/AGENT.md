@@ -14,13 +14,14 @@ Exposed:
 
 - The executable `render-page`. `script/run` builds and runs it, passing every argument through; paths are relative to where it is run from.
 - `RenderOptions`: the arguments, read with `RenderOptions(arguments:)`, and `RenderOptions.usage`. `RenderError` for arguments it cannot read.
-- `PagePipeline(viewport:scale:)`: `fragmentTree(for:)` (Layout with Typesetting's `TextMeasurer`), `displayList(for:styledTree:)` (Paint with the system's fonts), `bitmap(of:)` (Raster's `CoreGraphicsRasterizer`), and `png(of: RenderOptions.Input)`.
+- `PagePipeline(viewport:scale:)`: `styledTree(ofHTMLFile:)` (DocumentLoader's encoding sniffing and parse, then Style's `StyleResolver.styleDocument` for the viewport), `fragmentTree(for:)` (Layout with Typesetting's `TextMeasurer`), `displayList(for:styledTree:)` (Paint with the system's fonts), `bitmap(of:)` (Raster's `CoreGraphicsRasterizer`), and `png(of: RenderOptions.Input)`.
 
-Consumed: `DocumentLayout` from Layout, `DocumentPainter` from Paint, `CoreGraphicsRasterizer` and `PNGEncoder` from Raster, `TextMeasurer` from Typesetting, and the JSON forms of `StyledTree`, `FragmentTree`, and `DisplayList`.
+Consumed: `DocumentLoader` and `TransportResponse` from DocumentLoader, `StyleResolver` and `MediaEnvironment` from Style, `WebURL`, `DocumentLayout` from Layout, `DocumentPainter` from Paint, `CoreGraphicsRasterizer` and `PNGEncoder` from Raster, `TextMeasurer` from Typesetting, and the JSON forms of `StyledTree`, `FragmentTree`, and `DisplayList`.
 
 ## Entry points
 
 ```sh
+script/run --html page.html --output page.png [--width 800] [--height 600] [--scale 1]
 script/run --styled-tree page.json --output page.png [--width 800] [--height 600] [--scale 1]
 script/run --styled-tree page.json --fragment-tree fragments.json --output page.png
 script/run --display-list list.json --output list.png
@@ -28,23 +29,24 @@ script/run --display-list list.json --output list.png
 
 | Starts from | Stages it runs |
 |---|---|
+| `--html` (an HTML file) | parse, style, layout, paint, raster |
 | `--styled-tree` (StyleOutput's JSON) | layout, paint, raster |
 | `--styled-tree` with `--fragment-tree` (Layout's JSON) | paint, raster |
 | `--display-list` (DisplayList's JSON) | raster |
 
 The viewport is the picture: `--width` by `--height` CSS pixels, drawn at `--scale` device pixels per CSS pixel. A fragment tree keeps the viewport it was laid out for; the picture is still the size the arguments give.
 
-Missing: HTML in. `DocumentParser` (HTML into a `DOMTree`) is on main; Style (issue 182, the cascade from a `DOMTree` to a `StyledTree`) is not. When it lands, add `--html FILE` as the first row of the table: parse, style (with the user agent style sheet), then the styled tree path. The samples already have their HTML beside them for that.
+`--html` reads the file as a local file (UTF-8 detection on, no `Content-Type`), styles it for a viewport of `--width` by `--height` with the user agent style sheet and the page's `style` elements, and goes on as `--styled-tree` does. Scripts are not run; linked style sheets and images are not fetched.
 
 ## Samples
 
-`Tests/Fixtures/samples/<name>.html` is a page; `<name>.json` is the styled tree a browser's cascade gives it, written by hand with the default style sheet's values (`body` margin 8, `h1` 32 pixels bold with margins of 21.44, `h2` 24 pixels with 19.92, `p` margins of 16, `code` 13 pixel monospace), inherited values spelled out; `<name>@<scale>x.png` is what the tool draws for it in a 400 by 300 viewport.
+`Tests/Fixtures/samples/<name>.html` is a page; `<name>.json` is the styled tree a browser's cascade gives it (Style's output, `print-styles --json --width 400 --height 300`, corrected by hand where Style differs from browsers: see Decisions); `<name>@<scale>x.png` is what the tool draws from the styled tree in a 400 by 300 viewport.
 
 - `boxes`: a bordered card with a dashed and a centered double-bordered box inside, an `overflow: hidden` box clipping a taller child, a box at half opacity, and the body's background on the canvas.
 - `headings-and-paragraphs`: two headings and two paragraphs, one wrapping; also at 2x.
 - `mixed-inline-text`: italic, bold, a bordered and padded span that breaks across two lines, monospace code in another color and size, and a centered blue paragraph.
 
-`SampleTests` draws each and compares it with its PNG with Raster's tolerances: 8 per channel and 0.1% of pixels for `boxes`, 48 per channel and 1% of pixels for pages with text. A failure writes what was drawn to `.build/reference-image-failures/`. To write the reference images again, then look at each before committing:
+`SampleTests` draws each twice, from its styled tree and from its HTML, and compares both with its PNG; it also checks that Style gives each page its styled tree (`mixed-inline-text` is a known issue until Style sizes monospace text as browsers do). The tolerances are Raster's: 8 per channel and 0.1% of pixels for `boxes`, 48 per channel and 1% of pixels for pages with text. A failure writes what was drawn to `.build/reference-image-failures/`. To write the reference images again, then look at each before committing:
 
 ```sh
 RECORD_REFERENCE_IMAGES=1 script/test
@@ -72,6 +74,23 @@ None of its own: the stages carry theirs. The samples are this package's tests; 
 
 Newest first. What was chosen, what was rejected, and why.
 
+### The samples' styled trees were checked against Style and replaced by its output
+
+When Style landed, each sample's HTML was styled with `print-styles --json --width 400 --height 300` and compared with the hand-written tree. Every difference but one was Style being right, so the trees are now Style's output:
+
+- The `head` holds its `style` element and the white space text around it, and the white space between `head` and `body` is a text node of `html` (the parser's "after head" rules). The hand-written trees had left them out.
+- The white space after `</body>` and `</html>` is all in the body's last text node, three line feeds, not two ("after body" processes white space with "in body" rules).
+- `border: 2px dashed black` sets the border colors to black; the hand-written trees had left them at `currentcolor`, which drew the same.
+- Named colors have their exact components (`tomato`'s green is 99/255, not 0.388), and `h2`'s margins are 0.83 × 24 as a double.
+
+The one difference that is Style being wrong: `code` is `font-family: monospace` at the initial `medium`, which Style computes to 16 pixels. Every browser gives `medium` monospace text 13 pixels (the default fixed-width font size). `mixed-inline-text.json` keeps 13 by hand, the reference image shows 13, and the test that compares Style's output with the tree is a known issue until Style does the same. Drawn from HTML, the sample is still within the text tolerance: only the six characters of `code()` and the period after them move.
+
+The trees are kept rather than deleted, as the earlier decision planned: they test layout, paint, and raster apart from Style, and they are what the reference images are recorded from.
+
+### `--html` reads the file through DocumentLoader, without a transport
+
+`DocumentLoader.document(from:isLocal:)` with the file's bytes, no `Content-Type`, and `isLocal: true`: the same encoding sniffing a browser applies to a local file, synchronously, so `PagePipeline` stays a set of plain functions. Rejected: `DocumentParser` with the bytes decoded as UTF-8 (skips sniffing, so a `windows-1252` page would read wrongly), and `DocumentLoader.load` (async, for one file read).
+
 ### The tool is named `render-page`, in a package named `RenderPage`
 
 It renders a page, and the name says so without claiming to be the browser. The executable is lowercase with a hyphen, as command-line tools are; the package and library follow the repo's UpperCamelCase package names. Rejected: `Browser` and `browser` (the app is that), `Render` (a verb that every stage could claim), `PNG` (what it writes, not what it does).
@@ -86,4 +105,4 @@ Tests cannot import an executable target, and the pipeline is what needs testing
 
 ### The samples' styled trees are written by hand
 
-Style is not on main, so the styled trees stand in for its output. When Style lands, the test should go through the HTML files, and the hand-written trees should be compared with what Style produces before they are deleted.
+(Superseded: they are Style's output now, see above.) Style is not on main, so the styled trees stand in for its output. When Style lands, the test should go through the HTML files, and the hand-written trees should be compared with what Style produces before they are deleted.

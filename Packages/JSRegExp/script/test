@@ -2,4 +2,6 @@
 set -e
 cd "$(dirname "$0")/.."
 
-swift test
+# Release, with testing enabled for @testable imports: test262's property escape tests match
+# every code point many times over, which takes minutes in a debug build and seconds here.
+swift test -c release -Xswiftc -enable-testing

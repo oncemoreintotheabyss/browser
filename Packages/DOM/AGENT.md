@@ -63,7 +63,8 @@ Its last row is not a candidate but `DOMTree` itself, driven through its public 
 In rough order of who is waiting for it:
 
 - The standard's mutation records, built on the change log (see "A change log the owner drains").
-- `Attr` nodes, `isEqualNode`, `CharacterData` offsets (`substringData`, `insertData`, `splitText`), shadow trees, events, ranges, `NodeIterator` and `TreeWalker`.
+- Freeing `Attr` nodes in `reclaim` (see "Attr nodes are a side table").
+- Shadow trees, events, ranges, live collections, `NodeIterator` and `TreeWalker`.
 
 ## Decisions
 

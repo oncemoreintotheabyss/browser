@@ -9,7 +9,9 @@ import Testing
 /// lays out to in a viewport 800 wide and 600 tall, as JSON
 /// (`Tests/Fixtures/fragment-trees/<name>.json`) and as text beside it.
 @Suite struct FragmentTreeFixtureTests {
-  static let names = ["nested-blocks"]
+  static let names = [
+    "generated-content", "headings-and-paragraphs", "mixed-inline", "nested-blocks",
+  ]
 
   private static let viewport = Size(width: 800, height: 600)
 

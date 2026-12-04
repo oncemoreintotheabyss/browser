@@ -1,0 +1,638 @@
+{
+  "root" : {
+    "border" : {
+      "bottom" : 0,
+      "left" : 0,
+      "right" : 0,
+      "top" : 0
+    },
+    "borderBox" : {
+      "origin" : {
+        "x" : 0,
+        "y" : 0
+      },
+      "size" : {
+        "height" : 96,
+        "width" : 800
+      }
+    },
+    "children" : [
+      {
+        "box" : {
+          "border" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          },
+          "borderBox" : {
+            "origin" : {
+              "x" : 0,
+              "y" : 16
+            },
+            "size" : {
+              "height" : 32,
+              "width" : 800
+            }
+          },
+          "children" : [
+            {
+              "box" : {
+                "border" : {
+                  "bottom" : 0,
+                  "left" : 0,
+                  "right" : 0,
+                  "top" : 0
+                },
+                "borderBox" : {
+                  "origin" : {
+                    "x" : 40,
+                    "y" : 0
+                  },
+                  "size" : {
+                    "height" : 16,
+                    "width" : 760
+                  }
+                },
+                "children" : [
+                  {
+                    "line" : {
+                      "baseline" : 12.8,
+                      "children" : [
+                        {
+                          "box" : {
+                            "border" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "borderBox" : {
+                              "origin" : {
+                                "x" : 0,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 32
+                              }
+                            },
+                            "children" : [
+                              {
+                                "text" : {
+                                  "baseline" : 12.8,
+                                  "node" : 4,
+                                  "rectangle" : {
+                                    "origin" : {
+                                      "x" : 0,
+                                      "y" : 0
+                                    },
+                                    "size" : {
+                                      "height" : 16,
+                                      "width" : 32
+                                    }
+                                  },
+                                  "text" : "• "
+                                }
+                              }
+                            ],
+                            "kind" : "inline",
+                            "margin" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "node" : 3,
+                            "padding" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            }
+                          }
+                        },
+                        {
+                          "text" : {
+                            "baseline" : 12.8,
+                            "node" : 5,
+                            "rectangle" : {
+                              "origin" : {
+                                "x" : 32,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 160
+                              }
+                            },
+                            "text" : "First item"
+                          }
+                        }
+                      ],
+                      "rectangle" : {
+                        "origin" : {
+                          "x" : 0,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 760
+                        }
+                      }
+                    }
+                  }
+                ],
+                "kind" : "block",
+                "margin" : {
+                  "bottom" : 0,
+                  "left" : 0,
+                  "right" : 0,
+                  "top" : 0
+                },
+                "node" : 2,
+                "padding" : {
+                  "bottom" : 0,
+                  "left" : 0,
+                  "right" : 0,
+                  "top" : 0
+                }
+              }
+            },
+            {
+              "box" : {
+                "border" : {
+                  "bottom" : 0,
+                  "left" : 0,
+                  "right" : 0,
+                  "top" : 0
+                },
+                "borderBox" : {
+                  "origin" : {
+                    "x" : 40,
+                    "y" : 16
+                  },
+                  "size" : {
+                    "height" : 16,
+                    "width" : 760
+                  }
+                },
+                "children" : [
+                  {
+                    "line" : {
+                      "baseline" : 12.8,
+                      "children" : [
+                        {
+                          "box" : {
+                            "border" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "borderBox" : {
+                              "origin" : {
+                                "x" : 0,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 32
+                              }
+                            },
+                            "children" : [
+                              {
+                                "text" : {
+                                  "baseline" : 12.8,
+                                  "node" : 8,
+                                  "rectangle" : {
+                                    "origin" : {
+                                      "x" : 0,
+                                      "y" : 0
+                                    },
+                                    "size" : {
+                                      "height" : 16,
+                                      "width" : 32
+                                    }
+                                  },
+                                  "text" : "• "
+                                }
+                              }
+                            ],
+                            "kind" : "inline",
+                            "margin" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "node" : 7,
+                            "padding" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            }
+                          }
+                        },
+                        {
+                          "text" : {
+                            "baseline" : 12.8,
+                            "node" : 9,
+                            "rectangle" : {
+                              "origin" : {
+                                "x" : 32,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 176
+                              }
+                            },
+                            "text" : "Second item"
+                          }
+                        }
+                      ],
+                      "rectangle" : {
+                        "origin" : {
+                          "x" : 0,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 760
+                        }
+                      }
+                    }
+                  }
+                ],
+                "kind" : "block",
+                "margin" : {
+                  "bottom" : 0,
+                  "left" : 0,
+                  "right" : 0,
+                  "top" : 0
+                },
+                "node" : 6,
+                "padding" : {
+                  "bottom" : 0,
+                  "left" : 0,
+                  "right" : 0,
+                  "top" : 0
+                }
+              }
+            }
+          ],
+          "kind" : "block",
+          "margin" : {
+            "bottom" : 16,
+            "left" : 0,
+            "right" : 0,
+            "top" : 16
+          },
+          "node" : 1,
+          "padding" : {
+            "bottom" : 0,
+            "left" : 40,
+            "right" : 0,
+            "top" : 0
+          }
+        }
+      },
+      {
+        "box" : {
+          "border" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          },
+          "borderBox" : {
+            "origin" : {
+              "x" : 0,
+              "y" : 64
+            },
+            "size" : {
+              "height" : 16,
+              "width" : 800
+            }
+          },
+          "children" : [
+            {
+              "line" : {
+                "baseline" : 12.8,
+                "children" : [
+                  {
+                    "text" : {
+                      "baseline" : 12.8,
+                      "node" : 11,
+                      "rectangle" : {
+                        "origin" : {
+                          "x" : 0,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 144
+                        }
+                      },
+                      "text" : "She said "
+                    }
+                  },
+                  {
+                    "box" : {
+                      "border" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      },
+                      "borderBox" : {
+                        "origin" : {
+                          "x" : 144,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 112
+                        }
+                      },
+                      "children" : [
+                        {
+                          "box" : {
+                            "border" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "borderBox" : {
+                              "origin" : {
+                                "x" : 0,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 16
+                              }
+                            },
+                            "children" : [
+                              {
+                                "text" : {
+                                  "baseline" : 12.8,
+                                  "node" : 14,
+                                  "rectangle" : {
+                                    "origin" : {
+                                      "x" : 0,
+                                      "y" : 0
+                                    },
+                                    "size" : {
+                                      "height" : 16,
+                                      "width" : 16
+                                    }
+                                  },
+                                  "text" : "“"
+                                }
+                              }
+                            ],
+                            "kind" : "inline",
+                            "margin" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "node" : 13,
+                            "padding" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            }
+                          }
+                        },
+                        {
+                          "text" : {
+                            "baseline" : 12.8,
+                            "node" : 15,
+                            "rectangle" : {
+                              "origin" : {
+                                "x" : 16,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 80
+                              }
+                            },
+                            "text" : "hello"
+                          }
+                        },
+                        {
+                          "box" : {
+                            "border" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "borderBox" : {
+                              "origin" : {
+                                "x" : 96,
+                                "y" : 0
+                              },
+                              "size" : {
+                                "height" : 16,
+                                "width" : 16
+                              }
+                            },
+                            "children" : [
+                              {
+                                "text" : {
+                                  "baseline" : 12.8,
+                                  "node" : 17,
+                                  "rectangle" : {
+                                    "origin" : {
+                                      "x" : 0,
+                                      "y" : 0
+                                    },
+                                    "size" : {
+                                      "height" : 16,
+                                      "width" : 16
+                                    }
+                                  },
+                                  "text" : "”"
+                                }
+                              }
+                            ],
+                            "kind" : "inline",
+                            "margin" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            },
+                            "node" : 16,
+                            "padding" : {
+                              "bottom" : 0,
+                              "left" : 0,
+                              "right" : 0,
+                              "top" : 0
+                            }
+                          }
+                        }
+                      ],
+                      "kind" : "inline",
+                      "margin" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      },
+                      "node" : 12,
+                      "padding" : {
+                        "bottom" : 0,
+                        "left" : 0,
+                        "right" : 0,
+                        "top" : 0
+                      }
+                    }
+                  },
+                  {
+                    "text" : {
+                      "baseline" : 12.8,
+                      "node" : 18,
+                      "rectangle" : {
+                        "origin" : {
+                          "x" : 256,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 160
+                        }
+                      },
+                      "text" : " and left."
+                    }
+                  }
+                ],
+                "rectangle" : {
+                  "origin" : {
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "size" : {
+                    "height" : 16,
+                    "width" : 800
+                  }
+                }
+              }
+            }
+          ],
+          "kind" : "block",
+          "margin" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          },
+          "node" : 10,
+          "padding" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          }
+        }
+      },
+      {
+        "box" : {
+          "border" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          },
+          "borderBox" : {
+            "origin" : {
+              "x" : 0,
+              "y" : 80
+            },
+            "size" : {
+              "height" : 16,
+              "width" : 800
+            }
+          },
+          "children" : [
+            {
+              "line" : {
+                "baseline" : 12.8,
+                "children" : [
+                  {
+                    "text" : {
+                      "baseline" : 12.8,
+                      "node" : 21,
+                      "rectangle" : {
+                        "origin" : {
+                          "x" : 0,
+                          "y" : 0
+                        },
+                        "size" : {
+                          "height" : 16,
+                          "width" : 624
+                        }
+                      },
+                      "text" : "A child of a display: contents element."
+                    }
+                  }
+                ],
+                "rectangle" : {
+                  "origin" : {
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "size" : {
+                    "height" : 16,
+                    "width" : 800
+                  }
+                }
+              }
+            }
+          ],
+          "kind" : "block",
+          "margin" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          },
+          "node" : 20,
+          "padding" : {
+            "bottom" : 0,
+            "left" : 0,
+            "right" : 0,
+            "top" : 0
+          }
+        }
+      }
+    ],
+    "kind" : "block",
+    "margin" : {
+      "bottom" : 0,
+      "left" : 0,
+      "right" : 0,
+      "top" : 0
+    },
+    "node" : 0,
+    "padding" : {
+      "bottom" : 0,
+      "left" : 0,
+      "right" : 0,
+      "top" : 0
+    }
+  },
+  "viewport" : {
+    "height" : 600,
+    "width" : 800
+  }
+}

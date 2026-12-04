@@ -1,0 +1,20 @@
+viewport 800x600
+block node=0 (0,0) 800x234.72
+  block node=5 (8,21.44) 784x197.28 margin=[8 8 8 8]
+    block node=7 (8,21.44) 784x32 margin=[21.44 0 21.44 0]
+      line (8,21.44) 784x32 baseline=25.6
+        text node=8 (8,21.44) 608x32 baseline=25.6 "The quick brown fox"
+    block node=10 (8,74.88) 784x32 margin=[16 0 16 0]
+      line (8,74.88) 784x16 baseline=12.8
+        text node=11 (8,74.88) 784x16 baseline=12.8 "The quick brown fox jumps over the lazy dog. Pack"
+      line (8,90.88) 784x16 baseline=12.8
+        text node=11 (8,90.88) 560x16 baseline=12.8 "my box with five dozen liquor jugs."
+    block node=13 (8,126.8) 784x24 margin=[19.92 0 19.92 0]
+      line (8,126.8) 784x24 baseline=19.2
+        text node=14 (8,126.8) 240x24 baseline=19.2 "Jumps over"
+    block node=16 (8,170.72) 784x16 margin=[16 0 16 0]
+      line (8,170.72) 784x16 baseline=12.8
+        text node=17 (8,170.72) 576x16 baseline=12.8 "How vexingly quick daft zebras jump."
+    block node=19 (8,202.72) 784x16 margin=[16 0 16 0]
+      line (8,202.72) 784x16 baseline=12.8
+        text node=20 (336,202.72) 128x16 baseline=12.8 "The end."

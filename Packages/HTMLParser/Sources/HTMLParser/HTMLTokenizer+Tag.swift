@@ -30,6 +30,7 @@ extension HTMLTokenizer {
       state = .processingInstruction(.processingInstructionOpen)
     case let scalar? where scalar.isASCIIAlpha:
       tag = TagBuilder()
+      startTagOffset = input.currentOffset - 1
       reconsume(in: .tag(.tagName))
     case nil:
       report("eof-before-tag-name")

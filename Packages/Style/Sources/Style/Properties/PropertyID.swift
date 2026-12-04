@@ -1,0 +1,80 @@
+import StyleOutput
+
+/// A longhand property a declaration can set.
+///
+/// The cascade runs over these. Most are the physical longhands of
+/// `StyleOutput`; the flow-relative ones are mapped onto those once the
+/// element's `writing-mode` and `direction` are known; `content` is read
+/// by Style itself to generate `::before` and `::after`; custom properties
+/// carry their names.
+public enum PropertyID: Sendable, Hashable {
+  case content
+  case custom(String)
+  case logical(LogicalProperty)
+  case physical(StyleProperty)
+
+  /// The property's CSS name.
+  public var name: String {
+    switch self {
+    case .content: "content"
+    case .custom(let name): name
+    case .logical(let property): property.name
+    case .physical(let property): property.rawValue
+    }
+  }
+
+  /// Whether the property inherits when nothing sets it. Custom properties
+  /// do (CSS Variables 1, section 2: "Inherited: yes"); `content` does not.
+  var isInherited: Bool {
+    switch self {
+    case .content: false
+    case .custom: true
+    case .logical: false
+    case .physical(let property): property.isInherited
+    }
+  }
+}
+
+/// A side of the box named relative to the flow of text: CSS Writing
+/// Modes 4, section 6.2.
+public enum LogicalSide: String, Sendable, Hashable, CaseIterable {
+  case blockEnd = "block-end"
+  case blockStart = "block-start"
+  case inlineEnd = "inline-end"
+  case inlineStart = "inline-start"
+}
+
+/// A flow-relative longhand of CSS Logical Properties 1: one that names a
+/// side or axis by the flow of text instead of physically.
+public enum LogicalProperty: Sendable, Hashable {
+  case blockSize
+  case borderColor(LogicalSide)
+  case borderStyle(LogicalSide)
+  case borderWidth(LogicalSide)
+  case inlineSize
+  case inset(LogicalSide)
+  case margin(LogicalSide)
+  case maximumBlockSize
+  case maximumInlineSize
+  case minimumBlockSize
+  case minimumInlineSize
+  case padding(LogicalSide)
+
+  /// The property's CSS name.
+  public var name: String {
+    switch self {
+    case .blockSize: "block-size"
+    case .borderColor(let side): "border-\(side.rawValue)-color"
+    case .borderStyle(let side): "border-\(side.rawValue)-style"
+    case .borderWidth(let side): "border-\(side.rawValue)-width"
+    case .inlineSize: "inline-size"
+    case .inset(let side): "inset-\(side.rawValue)"
+    case .margin(let side): "margin-\(side.rawValue)"
+    case .maximumBlockSize: "max-block-size"
+    case .maximumInlineSize: "max-inline-size"
+    case .minimumBlockSize: "min-block-size"
+    case .minimumInlineSize: "min-inline-size"
+    case .padding(let side): "padding-\(side.rawValue)"
+    }
+  }
+}

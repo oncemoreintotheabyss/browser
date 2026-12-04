@@ -1,0 +1,149 @@
+display: block
+  display: block
+display: inline-block
+  display: inline-block
+display: list-item
+  display: list-item
+display: inline list-item
+  display: inline list-item
+display: block flow-root
+  display: flow-root
+display: flex
+  display: flex
+display: inline-table
+  display: inline-table
+display: table-cell
+  display: table-cell
+display: contents
+  display: contents
+display: none
+  display: none
+display: grid list-item
+  invalid
+display: ruby
+  invalid
+display: block block
+  invalid
+DISPLAY: BLOCK
+  display: block
+position: absolute
+  position: absolute
+position: sticky
+  position: sticky
+float: left
+  float: left
+clear: both
+  clear: both
+box-sizing: border-box
+  box-sizing: border-box
+visibility: collapse
+  visibility: collapse
+z-index: auto
+  z-index: auto
+z-index: 10
+  z-index: integer 10
+z-index: -2
+  z-index: integer -2
+z-index: 1.5
+  invalid
+opacity: 0.5
+  opacity: number 0.5
+opacity: 50%
+  opacity: number 0.5
+opacity: 2
+  opacity: number 2
+vertical-align: super
+  vertical-align: super
+vertical-align: 10%
+  vertical-align: 10%
+vertical-align: -2px
+  vertical-align: -2px
+text-align: center
+  text-align: center
+text-align: match-parent
+  text-align: match-parent
+text-align: justify-all
+  text-align: justify
+direction: rtl
+  direction: rtl
+writing-mode: vertical-rl
+  writing-mode: vertical-rl
+word-break: break-all
+  word-break: break-all
+word-break: break-word
+  word-break: normal
+overflow-wrap: anywhere
+  overflow-wrap: anywhere
+word-wrap: break-word
+  overflow-wrap: break-word
+white-space-collapse: preserve-breaks
+  white-space-collapse: preserve-breaks
+text-wrap-mode: nowrap
+  text-wrap-mode: nowrap
+display: inherit
+  display: inherit
+color: initial
+  color: initial
+margin: unset
+  margin-top: unset
+  margin-right: unset
+  margin-bottom: unset
+  margin-left: unset
+border: revert
+  border-top-width: revert
+  border-top-style: revert
+  border-top-color: revert
+  border-right-width: revert
+  border-right-style: revert
+  border-right-color: revert
+  border-bottom-width: revert
+  border-bottom-style: revert
+  border-bottom-color: revert
+  border-left-width: revert
+  border-left-style: revert
+  border-left-color: revert
+padding: revert-layer
+  padding-top: revert-layer
+  padding-right: revert-layer
+  padding-bottom: revert-layer
+  padding-left: revert-layer
+font: revert-rule
+  font-style: revert-rule
+  font-weight: revert-rule
+  font-stretch: revert-rule
+  font-size: revert-rule
+  line-height: revert-rule
+  font-family: revert-rule
+display: inherit block
+  invalid
+unknown-property: 1px
+  invalid
+content: none
+  content: none
+content: normal
+  content: normal
+content: "a" attr(title) open-quote close-quote no-open-quote no-close-quote
+  content: "a" attr(title) open-quote close-quote no-open-quote no-close-quote
+content: "x" / "alt"
+  content: "x"
+content: counter(item)
+  invalid
+content: url(a.png)
+  invalid
+--Brand-color: #f00
+  --Brand-color: tokens(1)
+--empty: 
+  --empty: tokens(0)
+--spaced:   1px   2px
+  --spaced: tokens(3)
+--keyword: inherit
+  --keyword: inherit
+color: var(--brand)
+  color: unparsed(color)
+margin: 1px var(--side)
+  margin-top: unparsed(margin)
+  margin-right: unparsed(margin)
+  margin-bottom: unparsed(margin)
+  margin-left: unparsed(margin)
+margin-top: calc(var(--a) + 1px)
+  margin-top: unparsed(margin-top)

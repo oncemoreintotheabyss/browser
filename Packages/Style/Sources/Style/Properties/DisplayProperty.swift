@@ -1,0 +1,59 @@
+import StyleOutput
+
+/// `display`: CSS Display 3, section 2.
+///
+/// `ruby`, the ruby internal types, and `run-in` are not supported, so a
+/// declaration using them is invalid here and the element keeps whatever
+/// the cascade gives it otherwise.
+enum DisplayProperty {
+  static let definition = PropertyDefinition.longhand(.display) { cursor in
+    parse(&cursor).map(SpecifiedValue.display)
+  }
+
+  static func parse(_ cursor: inout ValueCursor) -> Display? {
+    guard let first = cursor.consumeKeyword() else { return nil }
+    if let single = singleKeyword(first) { return single }
+    var keywords = [first]
+    while let keyword = cursor.attempt({ $0.consumeKeyword() }) {
+      keywords.append(keyword)
+    }
+    return multipleKeywords(keywords)
+  }
+
+  /// `<display-internal>`, `<display-box>`, and `<display-legacy>`, which
+  /// stand alone.
+  private static func singleKeyword(_ keyword: String) -> Display? {
+    switch keyword {
+    case "contents": .contents
+    case "inline-block": .inlineBlock
+    case "inline-flex": .box(outside: .inline, inside: .flex, isListItem: false)
+    case "inline-grid": .box(outside: .inline, inside: .grid, isListItem: false)
+    case "inline-table": .box(outside: .inline, inside: .table, isListItem: false)
+    case "none": Display.none
+    default: DisplayInternal(rawValue: keyword).map(Display.layoutInternal)
+    }
+  }
+
+  /// `[ <display-outside> || <display-inside> ] | <display-listitem>`. An
+  /// omitted outside type is `block` and an omitted inside type `flow`
+  /// (section 2.1 and 2.2).
+  private static func multipleKeywords(_ keywords: [String]) -> Display? {
+    var outside: DisplayOutside?
+    var inside: DisplayInside?
+    var isListItem = false
+    for keyword in keywords {
+      if keyword == "list-item", !isListItem {
+        isListItem = true
+      } else if let value = DisplayOutside(rawValue: keyword), outside == nil {
+        outside = value
+      } else if let value = DisplayInside(rawValue: keyword), inside == nil {
+        inside = value
+      } else {
+        return nil
+      }
+    }
+    let resolvedInside = inside ?? .flow
+    if isListItem, resolvedInside != .flow, resolvedInside != .flowRoot { return nil }
+    return .box(outside: outside ?? .block, inside: resolvedInside, isListItem: isListItem)
+  }
+}

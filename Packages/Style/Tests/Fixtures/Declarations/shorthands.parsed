@@ -1,0 +1,237 @@
+margin: 1px
+  margin-top: 1px
+  margin-right: 1px
+  margin-bottom: 1px
+  margin-left: 1px
+margin: 1px 2px
+  margin-top: 1px
+  margin-right: 2px
+  margin-bottom: 1px
+  margin-left: 2px
+margin: 1px 2px 3px
+  margin-top: 1px
+  margin-right: 2px
+  margin-bottom: 3px
+  margin-left: 2px
+margin: 1px 2px 3px 4px
+  margin-top: 1px
+  margin-right: 2px
+  margin-bottom: 3px
+  margin-left: 4px
+margin: 1px 2px 3px 4px 5px
+  invalid
+margin: auto 10%
+  margin-top: auto
+  margin-right: 10%
+  margin-bottom: auto
+  margin-left: 10%
+padding: 1px -2px
+  invalid
+padding: 1em 2em
+  padding-top: 1em
+  padding-right: 2em
+  padding-bottom: 1em
+  padding-left: 2em
+inset: 0
+  top: 0px
+  right: 0px
+  bottom: 0px
+  left: 0px
+margin-block: 1em
+  margin-block-start: 1em
+  margin-block-end: 1em
+margin-inline: 0 auto
+  margin-inline-start: 0px
+  margin-inline-end: auto
+padding-inline-start: 40px
+  padding-inline-start: 40px
+inset-inline: 1px 2px
+  inset-inline-start: 1px
+  inset-inline-end: 2px
+overflow: hidden
+  overflow-x: hidden
+  overflow-y: hidden
+overflow: hidden scroll
+  overflow-x: hidden
+  overflow-y: scroll
+overflow: overlay
+  overflow-x: auto
+  overflow-y: auto
+border: 1px solid red
+  border-top-width: 1px
+  border-top-style: solid
+  border-top-color: rgba(255, 0, 0, 1)
+  border-right-width: 1px
+  border-right-style: solid
+  border-right-color: rgba(255, 0, 0, 1)
+  border-bottom-width: 1px
+  border-bottom-style: solid
+  border-bottom-color: rgba(255, 0, 0, 1)
+  border-left-width: 1px
+  border-left-style: solid
+  border-left-color: rgba(255, 0, 0, 1)
+border: solid
+  border-top-width: initial
+  border-top-style: solid
+  border-top-color: initial
+  border-right-width: initial
+  border-right-style: solid
+  border-right-color: initial
+  border-bottom-width: initial
+  border-bottom-style: solid
+  border-bottom-color: initial
+  border-left-width: initial
+  border-left-style: solid
+  border-left-color: initial
+border: red thick
+  border-top-width: thick
+  border-top-style: initial
+  border-top-color: rgba(255, 0, 0, 1)
+  border-right-width: thick
+  border-right-style: initial
+  border-right-color: rgba(255, 0, 0, 1)
+  border-bottom-width: thick
+  border-bottom-style: initial
+  border-bottom-color: rgba(255, 0, 0, 1)
+  border-left-width: thick
+  border-left-style: initial
+  border-left-color: rgba(255, 0, 0, 1)
+border: 1px 2px solid
+  invalid
+border: dotted dashed
+  invalid
+border-top: 2px dashed
+  border-top-width: 2px
+  border-top-style: dashed
+  border-top-color: initial
+border-width: thin medium thick 4px
+  border-top-width: thin
+  border-right-width: medium
+  border-bottom-width: thick
+  border-left-width: 4px
+border-style: none hidden
+  border-top-style: none
+  border-right-style: hidden
+  border-bottom-style: none
+  border-left-style: hidden
+border-color: red green blue
+  border-top-color: rgba(255, 0, 0, 1)
+  border-right-color: rgba(0, 128, 0, 1)
+  border-bottom-color: rgba(0, 0, 255, 1)
+  border-left-color: rgba(0, 128, 0, 1)
+border-block: 1px solid
+  border-block-start-width: 1px
+  border-block-start-style: solid
+  border-block-start-color: initial
+  border-block-end-width: 1px
+  border-block-end-style: solid
+  border-block-end-color: initial
+border-inline-start: groove 2px ThreeDFace
+  border-inline-start-width: 2px
+  border-inline-start-style: groove
+  border-inline-start-color: rgba(239, 239, 239, 1)
+border-block-width: 1px 2px
+  border-block-start-width: 1px
+  border-block-end-width: 2px
+background: red
+  background-color: rgba(255, 0, 0, 1)
+background: url(image.png) no-repeat center / cover #00f
+  background-color: rgba(0, 0, 255, 1)
+background: url(a.png), url(b.png) white
+  background-color: rgba(255, 255, 255, 1)
+background: red, url(b.png)
+  invalid
+background: none
+  background-color: initial
+background: top left / 100% auto repeat-x fixed padding-box content-box gray
+  background-color: rgba(128, 128, 128, 1)
+background: 12
+  invalid
+white-space: pre
+  white-space-collapse: preserve
+  text-wrap-mode: nowrap
+white-space: pre-wrap
+  white-space-collapse: preserve
+  text-wrap-mode: wrap
+white-space: pre-line
+  white-space-collapse: preserve-breaks
+  text-wrap-mode: wrap
+white-space: normal
+  white-space-collapse: collapse
+  text-wrap-mode: wrap
+white-space: nowrap
+  white-space-collapse: initial
+  text-wrap-mode: nowrap
+white-space: preserve nowrap
+  white-space-collapse: preserve
+  text-wrap-mode: nowrap
+white-space: break-spaces
+  white-space-collapse: break-spaces
+  text-wrap-mode: initial
+white-space: pre pre
+  invalid
+text-wrap: nowrap
+  text-wrap-mode: nowrap
+text-wrap: balance
+  text-wrap-mode: initial
+text-wrap: wrap pretty
+  text-wrap-mode: wrap
+all: initial
+  background-color: initial
+  border-bottom-color: initial
+  border-bottom-style: initial
+  border-bottom-width: initial
+  border-left-color: initial
+  border-left-style: initial
+  border-left-width: initial
+  border-right-color: initial
+  border-right-style: initial
+  border-right-width: initial
+  border-top-color: initial
+  border-top-style: initial
+  border-top-width: initial
+  bottom: initial
+  box-sizing: initial
+  clear: initial
+  color: initial
+  display: initial
+  float: initial
+  font-family: initial
+  font-size: initial
+  font-stretch: initial
+  font-style: initial
+  font-weight: initial
+  height: initial
+  left: initial
+  line-height: initial
+  margin-bottom: initial
+  margin-left: initial
+  margin-right: initial
+  margin-top: initial
+  max-height: initial
+  max-width: initial
+  min-height: initial
+  min-width: initial
+  opacity: initial
+  overflow-wrap: initial
+  overflow-x: initial
+  overflow-y: initial
+  padding-bottom: initial
+  padding-left: initial
+  padding-right: initial
+  padding-top: initial
+  position: initial
+  right: initial
+  text-align: initial
+  text-wrap-mode: initial
+  top: initial
+  vertical-align: initial
+  visibility: initial
+  white-space-collapse: initial
+  width: initial
+  word-break: initial
+  writing-mode: initial
+  z-index: initial
+  content: initial
+all: red
+  invalid

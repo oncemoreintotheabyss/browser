@@ -1,11 +1,7 @@
 15.4.4.15-1-11.js sloppy
 15.4.4.15-1-11.js strict
-15.4.4.15-1-12.js sloppy
-15.4.4.15-1-12.js strict
 15.4.4.15-2-8.js sloppy
 15.4.4.15-2-8.js strict
-15.4.4.15-5-21.js sloppy
-15.4.4.15-5-21.js strict
 calls-only-has-on-prototype-after-length-zeroed.js sloppy
 calls-only-has-on-prototype-after-length-zeroed.js strict
 coerced-position-grow.js sloppy

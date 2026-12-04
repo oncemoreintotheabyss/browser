@@ -1,11 +1,7 @@
 15.2.3.10-3-18.js sloppy
 15.2.3.10-3-18.js strict
-15.2.3.10-3-19.js sloppy
-15.2.3.10-3-19.js strict
 15.2.3.10-3-8.js sloppy
 15.2.3.10-3-8.js strict
-15.2.3.10-3-9.js sloppy
-15.2.3.10-3-9.js strict
 abrupt-completion.js sloppy
 abrupt-completion.js strict
 throws-when-false.js sloppy

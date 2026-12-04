@@ -1,8 +1,0 @@
-with-dotall-unicode.js sloppy
-with-dotall-unicode.js strict
-with-dotall.js sloppy
-with-dotall.js strict
-without-dotall-unicode.js sloppy
-without-dotall-unicode.js strict
-without-dotall.js sloppy
-without-dotall.js strict

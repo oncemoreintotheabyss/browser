@@ -2,8 +2,6 @@ Array.prototype.concat_large-typed-array.js sloppy
 Array.prototype.concat_large-typed-array.js strict
 Array.prototype.concat_small-typed-array.js sloppy
 Array.prototype.concat_small-typed-array.js strict
-Array.prototype.concat_spreadable-reg-exp.js sloppy
-Array.prototype.concat_spreadable-reg-exp.js strict
 arg-length-exceeding-integer-limit.js sloppy
 arg-length-exceeding-integer-limit.js strict
 create-proxy.js sloppy

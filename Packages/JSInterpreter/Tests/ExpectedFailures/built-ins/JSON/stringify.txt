@@ -30,5 +30,3 @@ value-object-proxy-revoked.js sloppy
 value-object-proxy-revoked.js strict
 value-object-proxy.js sloppy
 value-object-proxy.js strict
-value-tojson-not-function.js sloppy
-value-tojson-not-function.js strict

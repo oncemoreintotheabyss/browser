@@ -64,6 +64,10 @@ The owner decided that future parallel work runs as separate agent panels, one p
 
 Issue 192 resumed and finished in three pull requests. Absolutely and fixed positioned boxes now leave normal flow: normal flow leaves a placeholder where each would have been, and a pass after layout puts each box in its containing block's fragment, which also gives Paint the right clips for free. Inline layout stopped breaking lines itself: each paragraph goes to Typesetting whole, so lines break by the Unicode rules, bidirectional text is reordered, and words keep their kerning; Layout keeps white space collapsing, line boxes, and vertical alignment. Outside list markers sit before the first line of their item. Every earlier layout case still passes with exact numbers; one changed only the order of two fragments.
 
+### The JavaScript standard library (J-4)
+
+Issue 272 resumed from uncommitted work and finished in seven pull requests. test262's `test/built-ins` joined the interpreter's ratchet first, at 6,550 passing runs, with a way to run one folder at a time on four threads so the laptop stays cool. Then JSHeap gained internal slots for built-in objects, including ephemerons and finalization cells the collector treats weakly, and the families landed one per pull request: wrappers with real internal slots, Boolean, Number, Symbol, String, and the errors; Object, Reflect, and the Function constructor; Array, Math, and JSON; the keyed collections and weak references; and RegExp on the engine's own matcher. Built-ins passing went from 6,550 to 22,314 and the language tests from 25,130 to 25,876, since the language tests lean on the library too. Promise, Proxy, Date, BigInt, and typed arrays are next.
+
 ## Where things stand
 
-See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: the JavaScript standard library (272), DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).
+See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).

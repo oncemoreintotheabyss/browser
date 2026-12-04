@@ -10,7 +10,8 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 
 - `Boolean`, `Number` (every constant, `isFinite`, `isInteger`, `isNaN`, `isSafeInteger`, and the prototype's `toExponential`, `toFixed`, `toLocaleString`, `toPrecision`, `toString`, `valueOf` through JSNumerics), `parseFloat`, `parseInt`.
 - `Symbol` with all thirteen well-known symbols, `Symbol.for` and `keyFor`, and the prototype's `description`, `toString`, `valueOf`, and @@toPrimitive.
-- `String` (`fromCharCode`, `fromCodePoint`, `raw`) and String objects; the prototype's `at`, `charAt`, `charCodeAt`, `codePointAt`, `concat`, `endsWith`, `includes`, `indexOf`, `isWellFormed`, `lastIndexOf`, `localeCompare`, `normalize`, `padEnd`, `padStart`, `repeat`, `replace`, `replaceAll`, `slice`, `split`, `startsWith`, `substring`, the four case conversions, `toString`, `toWellFormed`, `trim`, `trimEnd`, `trimStart` (and Annex B's `trimLeft` and `trimRight`), `valueOf`, and @@iterator with String Iterators. `match`, `matchAll`, and `search` defer to the argument's @@match, @@matchAll, and @@search; without one they need RegExp objects, which `regExpCreate` stands in for.
+- `String` (`fromCharCode`, `fromCodePoint`, `raw`) and String objects; the prototype's `at`, `charAt`, `charCodeAt`, `codePointAt`, `concat`, `endsWith`, `includes`, `indexOf`, `isWellFormed`, `lastIndexOf`, `localeCompare`, `normalize`, `padEnd`, `padStart`, `repeat`, `replace`, `replaceAll`, `slice`, `split`, `startsWith`, `substring`, the four case conversions, `toString`, `toWellFormed`, `trim`, `trimEnd`, `trimStart` (and Annex B's `trimLeft` and `trimRight`), `valueOf`, and @@iterator with String Iterators. `match`, `matchAll`, `replace`, `replaceAll`, `search`, and `split` defer to a pattern's symbol methods.
+- `RegExp` on JSRegExp's matcher: the constructor, `RegExp.escape`, @@species, regular expression literals, every accessor and method of RegExp.prototype (`exec`, `test`, `toString`, the flags, `source`, @@match, @@matchAll, @@replace, @@search, @@split), match indices (`d`), named groups, and RegExp String Iterators. Annex B's `compile` and legacy static properties are not here.
 - `Error`, the six NativeErrors, and `AggregateError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
 - `Reflect`, all thirteen functions.
@@ -39,15 +40,16 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
 - The expected failures are in `Tests/ExpectedFailures/<directory>.txt`, one run per line (`file.js mode`). An unlisted failure fails the test, and so does a listed run that passes, so the lists only shrink. After a fix, `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites them; read the diff before committing.
 - The two folders are two tests, run one after the other. Each scores directories on at most four threads outside CI and on every core in CI (`JSINTERPRETER_TEST262_THREADS` overrides). The whole run takes under two minutes on an 8-core Apple M1 in a debug build at four threads (language about 40 seconds, built-ins about 65), so all of it is part of `script/test` and CI runs all of it. Each prints its totals per top-level folder and reports to `project/CONFORMANCE.md`.
-- While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them with `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1`. A partial run reports no conformance numbers.
+- While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them with `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1`. A partial run reports no conformance numbers. `JSINTERPRETER_TEST262_VERBOSE=1` prints why each failing run failed.
+- `built-ins/RegExp/CharacterClassEscapes` and `built-ins/RegExp/property-escapes` run only when named (`Test262.slowDirectories`): they match every code point through the interpreter, minutes in a debug build. JSRegExp runs the generated property escape tests itself in a release build.
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 19,622 | 47,485 |
+| all | 22,314 | 46,235 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 25,735 | 44,709 |
+| all | 25,876 | 44,709 |
 | expressions | 12,444 | 21,394 |
 | statements | 9,495 | 18,119 |
 | literals | 868 | 1,041 |
@@ -79,6 +81,10 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **A RegExp object names its matcher in the runtime's `RegExpMatcherTable`.** A compiled `JSRegExpMatcher` is Swift data the heap cannot hold, so [[RegExpMatcher]] is a position in a table keyed by source and flags; RegExp objects made from one literal, or the same pattern, share a matcher, and evaluating a literal compiles nothing after the first time. Matchers are never freed, so a program that builds endless distinct patterns grows the table; a table weak in its objects is the fix if that matters.
+- **A search that runs past 50,000,000 matcher steps throws a RangeError.** The specification says nothing about catastrophic backtracking; a RangeError (as for too-deep recursion) is catchable and names the cause, and the limit is far above what any test262 pattern needs. Rejected: tying it to `stepLimit`, which counts loop iterations and calls, a different unit.
+- **test262's code-point sweeps of RegExp run only when named.** `CharacterClassEscapes` and `property-escapes` take minutes through a debug interpreter, so `script/test` skips them unless a selection names them; their runs leave the totals, which drop by 1,250 runs and lose no pass. JSRegExp checks the generated property escape tests in release mode.
 
 - **Map and Set keep their entries in place and never compact.** `values` holds the entries in insertion order and `positions` finds a key's place; keys are canonicalized first (-0 as +0, a string as its atom), so SameValueZero is identity and a Swift dictionary does the lookup. A deleted entry becomes `.empty` where it was, and `clear` empties every entry rather than the array, so an iterator's position stays right through any change and sees entries added later. The cost is that a Map with heavy churn grows until it is collected; compacting when no iterator is live is the fix when profiles ask.
 - **Weakness is the heap's ephemerons.** A WeakMap's or WeakSet's entries, and a WeakRef's target, are `ephemerons` keyed by the object or unregistered symbol itself. A WeakRef's target is also kept by a persistent root until the job ends (AddToKeptObjects); `run` calls `clearKeptObjects()` when a Script finishes.

@@ -1,17 +1,11 @@
 15.4.4.16-1-11.js sloppy
 15.4.4.16-1-11.js strict
-15.4.4.16-1-12.js sloppy
-15.4.4.16-1-12.js strict
 15.4.4.16-5-15.js sloppy
 15.4.4.16-5-15.js strict
-15.4.4.16-5-16.js sloppy
-15.4.4.16-5-16.js strict
 15.4.4.16-5-7.js sloppy
 15.4.4.16-5-7.js strict
 15.4.4.16-7-c-iii-21.js sloppy
 15.4.4.16-7-c-iii-21.js strict
-15.4.4.16-7-c-iii-22.js sloppy
-15.4.4.16-7-c-iii-22.js strict
 callbackfn-resize-arraybuffer.js sloppy
 callbackfn-resize-arraybuffer.js strict
 resizable-buffer-grow-mid-iteration.js sloppy

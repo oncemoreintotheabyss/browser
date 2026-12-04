@@ -1,4 +1,0 @@
-return-abrupt-from-searchstring-regexp-test.js sloppy
-return-abrupt-from-searchstring-regexp-test.js strict
-searchstring-is-regexp-throws.js sloppy
-searchstring-is-regexp-throws.js strict

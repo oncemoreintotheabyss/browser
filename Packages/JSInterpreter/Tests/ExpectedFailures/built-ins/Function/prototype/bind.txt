@@ -1,7 +1,5 @@
 15.3.4.5-2-9.js sloppy
 15.3.4.5-2-9.js strict
-S15.3.4.5_A16.js sloppy
-S15.3.4.5_A16.js strict
 S15.3.4.5_A5.js sloppy
 S15.3.4.5_A5.js strict
 get-fn-realm-recursive.js sloppy

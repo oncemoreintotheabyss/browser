@@ -1,15 +1,3 @@
-block-regexp-literal-flags.js sloppy
-block-regexp-literal-flags.js strict
-block-regexp-literal.js sloppy
-block-regexp-literal.js strict
-block-with-statment-regexp-literal-flags.js sloppy
-block-with-statment-regexp-literal-flags.js strict
-block-with-statment-regexp-literal.js sloppy
-block-with-statment-regexp-literal.js strict
-class-regexp-literal-flags.js sloppy
-class-regexp-literal-flags.js strict
-class-regexp-literal.js sloppy
-class-regexp-literal.js strict
 eval-block-array-literal-with-item.js sloppy
 eval-block-array-literal-with-item.js strict
 eval-block-array-literal.js sloppy
@@ -90,7 +78,3 @@ eval-fn-regexp-literal-flags.js sloppy
 eval-fn-regexp-literal-flags.js strict
 eval-fn-regexp-literal.js sloppy
 eval-fn-regexp-literal.js strict
-fn-regexp-literal-flags.js sloppy
-fn-regexp-literal-flags.js strict
-fn-regexp-literal.js sloppy
-fn-regexp-literal.js strict

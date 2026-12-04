@@ -4,8 +4,6 @@ built-in-exotic-objects-no-call.js sloppy
 built-in-exotic-objects-no-call.js strict
 native-call.js sloppy
 native-call.js strict
-null.js sloppy
-null.js strict
 proxy.js sloppy
 proxy.js strict
 string.js sloppy

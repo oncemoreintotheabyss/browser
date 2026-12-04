@@ -1,16 +1,4 @@
 cross-realm.js sloppy
 cross-realm.js strict
-length.js sloppy
-length.js strict
-name.js sloppy
-name.js strict
-prop-desc.js sloppy
-prop-desc.js strict
-this-val-invalid-obj.js sloppy
-this-val-invalid-obj.js strict
 this-val-non-obj.js sloppy
 this-val-non-obj.js strict
-this-val-regexp-prototype.js sloppy
-this-val-regexp-prototype.js strict
-this-val-regexp.js sloppy
-this-val-regexp.js strict

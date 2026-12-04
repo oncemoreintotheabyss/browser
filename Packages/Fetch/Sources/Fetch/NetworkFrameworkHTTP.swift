@@ -122,12 +122,15 @@ final class HTTPExchange: Sendable {
       finish(.failure(NetworkErrorMapping.map(error)))
       return
     }
-    let result: Result<Response, any Error>? = state.withLock { state in
+    let result = state.withLock { state -> Result<Response, any Error>? in
       if let data { state.parser.append(data) }
-      do {
-        return try state.parser.response(isEndOfStream: isComplete).map(Result.success)
+      do throws(HTTP1Failure) {
+        guard let response = try state.parser.response(isEndOfStream: isComplete) else {
+          return nil
+        }
+        return .success(response)
       } catch {
-        return .failure(NetworkError(.badServerResponse, String(describing: error)))
+        return .failure(error.networkError)
       }
     }
     if let result {

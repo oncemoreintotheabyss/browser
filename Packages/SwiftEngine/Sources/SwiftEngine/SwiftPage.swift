@@ -67,7 +67,7 @@ final class SwiftPage: Page {
 
   func reload() {
     guard let current = history.current else { return }
-    navigate(to: current, kind: .reload)
+    navigate(to: current.url, kind: .reload)
   }
 
   func stopLoading() {
@@ -81,12 +81,12 @@ final class SwiftPage: Page {
 
   func goBack() {
     guard let index = history.previousIndex else { return }
-    navigate(to: history.entries[index], kind: .traverse(index: index))
+    navigate(to: history.entries[index].url, kind: .traverse(index: index))
   }
 
   func goForward() {
     guard let index = history.nextIndex else { return }
-    navigate(to: history.entries[index], kind: .traverse(index: index))
+    navigate(to: history.entries[index].url, kind: .traverse(index: index))
   }
 
   /// Starts a navigation, replacing any under way: fetch, parse, title,
@@ -134,9 +134,10 @@ final class SwiftPage: Page {
     self.document = document
     renderer.documentCount += 1
     switch kind {
-    case .push: history.push(document.url)
-    case .reload: history.replaceCurrent(with: document.url)
-    case .traverse(let index): history.move(to: index, url: document.url)
+    case .push: history.push(document.url, document: renderer.documentCount)
+    case .reload: history.replaceCurrent(with: document.url, document: renderer.documentCount)
+    case .traverse(let index):
+      history.move(to: index, url: document.url, document: renderer.documentCount)
     }
     currentURL = URL(string: document.url.serialized)
     self.title = title

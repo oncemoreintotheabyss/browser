@@ -16,6 +16,7 @@ Exposed:
 
 - `DeclarationParser.parse(_:)`: a `CSSDeclaration` to the longhands it sets (`PropertyDeclaration`: a `PropertyID` and a `DeclaredValue`), empty when the declaration is invalid.
 - `PropertyID`, `LogicalProperty`, `LogicalSide`, `SpecifiedValue`, `SpecifiedLength`, `LengthUnit`, `GeneratedContent`, `CSSWideKeyword`, `UnparsedValue`: the specified values, as plain data.
+- `CalculationNode`: a math function's calculation tree, as plain data, for the parts of a `SpecifiedLength` (`calculations`) that are resolved when computed.
 
 - `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`) for a future loader. `Stylesheet.declarations(ofStyleAttribute:)`.
 - `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
@@ -49,6 +50,8 @@ The expected failures are listed per upstream file in `Tests/ExpectedFailures/wp
 
 **web-platform-tests' cascade layer files that keep their cases as data are run too.** `CascadeLayerTests` reads the `testCases` array of `css/css-cascade/layer-basic.html`, `layer-important.html`, and `layer-vs-inline-style.html` (`ScriptObjectList`, a reader of arrays of string-valued objects), adds each case's stylesheet (and `style` attribute) to the page, and checks the color the file checks; same ratchet. All 47 cases pass. The other files of the folder are reftests, use the CSSOM, or need `@import`; `revert-layer-001`, `002`, `003`, `005`, and `006.html` are ported by hand into `Tests/Fixtures/Documents/wpt-revert-layer.html` (citing the commit), and the specification's examples into `cascade.html`.
 
+**web-platform-tests' math function files are run through the cascade.** `MathFunctionTests` reads the `-computed` and `-invalid` files of `css/css-values` for `min()` to `sign()` (listed in the test) with `MathTestReader`: the top-level calls with literal arguments of `numeric-testcommon.js` and `parsing-testcommon.js` helpers and of each file's one-line wrappers around them. Each case is checked on the file's own page with its declaration as `#target`'s `style` attribute: a length as `margin-left` (percentages resolved against the nearest ancestor width in pixels, as layout would), a number or other dimension as `margin-left: calc((value) / 1unit * 1px)`, an integer as `z-index`; equal to six significant digits, as a browser serializes. Invalid cases use the property itself when `Style` has it, or one with the same grammar. 1178 of 1303 cases pass. The failures are percentages inside `min()` and the like (see Decisions), `sibling-index()`, numbers that depend on a relative length, a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions). `script/bootstrap` also fetches `css/css-values`, `css/css-color`, and `css/support`.
+
 ## Benchmark
 
 `script/benchmark` runs `StyleBenchmark` in a release build; it is skipped unless `STYLE_BENCHMARK` is set, which the script does. Pass an element count to change the page size: `script/benchmark 100000`. It styles a generated, page-shaped document (sections of articles with headings, paragraphs of links, spans, and emphasis, and lists, with classes from a fixed pseudo-random sequence) against the user-agent stylesheet and `Tests/Fixtures/Benchmark/page.css` (534 selectors once expanded, many with descendant combinators), best of five runs, parsing excluded.
@@ -66,6 +69,18 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Math functions are typed calculation trees, linear parts folded into `SpecifiedLength`
+
+Every math function of CSS Values 4, section 10 (`calc()`, `min()`, `max()`, `clamp()`, `round()`, `mod()`, `rem()`, the trigonometric and exponential functions, `abs()`, `sign()`, and the constants) parses into a `CalculationNode` tree typed with CSS Typed OM 1's type algebra (`CalculationType`: exponents per base type and a percent hint, "add two types", "multiply two types", "invert a type", "make a type consistent"), so `calc(1px * 2px / 1px)` is a length and `calc(.25 + 25%)` in `opacity` is invalid, as section 10.9 says. Percentages take the type of what they resolve against in the context (`<length>` in `margin-left`, themselves in `opacity`). A tree of a length type then becomes a `SpecifiedLength`: sums and products by numbers fold into its terms and percentage; any other part is evaluated now when it holds only absolute units, and otherwise kept in `SpecifiedLength.calculations` and evaluated with the element's font and viewport when computed. Angles are carried in degrees and the trigonometric functions get explicit factors of π/180, so the evaluator is plain arithmetic. NaN, infinities, and signed zeros follow section 10.9.2 inside a tree and are censored at the top: NaN and 0⁻ become 0, and an infinite length is clamped to 33,554,428 pixels (Chromium's largest layout unit; the spec leaves the limit to the UA), an infinite `<integer>` to the range of `Int32`.
+
+Not supported, each making its declaration invalid:
+
+- A percentage inside a part that is not linear, such as `width: min(50%, 20px)` or `round(10%, 1px)`. It can only be resolved at layout, and `StyleOutput.LengthPercentage` holds only `pixels + percent`. To carry it, `StyleOutput` would need a case like `LengthPercentage.expression(Expression)`, where `Expression` is a tree of pixel leaves, percentage leaves, and the operators and functions of `CalculationNode`, with `resolved(against:)` evaluating it; Layout and Paint would then resolve it wherever they resolve percentages today. Not added: it is a contract change every consumer must handle, for a rare form. `font-size`, `line-height`, and `vertical-align`, whose percentages are resolved when computed, could take such parts already; they do not yet.
+- A `<number>` that depends on a relative length (`calc(1em / 1px)`, `sign(1em - 1px)`): numbers are resolved while parsing.
+- `round(line-width, ...)`, which needs the device pixel ratio while parsing.
+
+`-0` is read as 0⁺. Section 10.9.2 says "''0'', ''+0'' and ''-0'' all produce the standard "unsigned" zero", while five web-platform-tests cases (`pow(-0, -1)`, `calc(1 / sqrt(-0))`) expect 0⁻, as browsers do; the spec's text wins here, and the cases stay listed as failures. Rejected: keeping only `calc()` and adding `min()` and `max()` by hand, which repeats the type checking for each function.
 
 ### An ancestor Bloom filter, because it measured a third faster
 
@@ -145,7 +160,7 @@ Every shorthand's definition says omitted longhands are reset to their initial v
 
 ### Values are kept unresolved until computed
 
-`SpecifiedLength` is a sum of amounts per unit plus a percentage, so `2em`, `50%`, and `calc(100% - 2em)` are one type, and `em` resolves against the element the value ends up on. `calc()` is evaluated while parsing as far as it is linear (sums, and products and quotients by numbers); `min()`, `max()`, `clamp()`, and the other math functions are not supported and make a declaration invalid.
+`SpecifiedLength` is a sum of amounts per unit plus a percentage, so `2em`, `50%`, and `calc(100% - 2em)` are one type, and `em` resolves against the element the value ends up on. `calc()` is evaluated while parsing as far as it is linear (sums, and products and quotients by numbers); the other math functions are kept as calculation trees until computed (see the math functions decision).
 
 ### Logical properties are their own longhands until the element's writing mode is known
 

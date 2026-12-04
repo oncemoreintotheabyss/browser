@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- CSS Values 4's math functions: `min()`, `max()`, `clamp()`, `round()`, `mod()`, `rem()`, `abs()`, `sign()`, the trigonometric and exponential functions, and the numeric constants, type-checked as the spec says, evaluated while parsing where they can be and with the element's font and viewport otherwise. web-platform-tests' math function files run under the ratchet: 1178 of 1303 cases pass.
 - web-platform-tests' `css/css-cascade` layer files (`layer-basic`, `layer-important`, `layer-vs-inline-style`) run from the pinned checkout: 47 of 47 cases pass.
 - `print-styles`, the command-line tool of milestone E-3: an HTML file in, each element with its computed style out, readable or as `StyleOutput` JSON.
 - An ancestor Bloom filter rejects selectors whose ancestors cannot be there before matching them, and `script/benchmark` times styling a large page: 11.7 µs per element before the filter, 7.6 after.

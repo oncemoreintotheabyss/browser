@@ -181,7 +181,9 @@ module TableGenerator
     INDEXES = {
       'big5' => 'big5',
       'euc-kr' => 'eucKR',
-      'gb18030' => 'gb18030'
+      'gb18030' => 'gb18030',
+      'jis0208' => 'jis0208',
+      'jis0212' => 'jis0212'
     }.freeze
 
     def initialize(name:)

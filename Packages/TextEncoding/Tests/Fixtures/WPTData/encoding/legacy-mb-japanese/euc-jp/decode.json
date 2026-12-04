@@ -1,0 +1,28 @@
+{
+  "folder": "legacy-mb-japanese/euc-jp",
+  "characterFiles": [
+    { "upstream": "eucjp-decode-cseucpkdfmtjapanese.html", "resource": "eucjp_chars-cseucpkdfmtjapanese.html" },
+    { "upstream": "eucjp-decode-x-euc-jp.html", "resource": "eucjp_chars-x-euc-jp.html" },
+    { "upstream": "eucjp-decode.html", "resource": "eucjp_chars.html" }
+  ],
+  "encoderMappings": { "A5": "5C", "203E": "7E", "2212": "FF0D" },
+  "errorFiles": [
+    {
+      "upstream": "eucjp-decode-errors.html",
+      "resource": "eucjp_errors.html",
+      "cases": [
+        { "name": "lead not 0x00 and no more bytes: B0", "expected": "FFFD" },
+        { "name": "lead not 0x00 and no more bytes: B0 B5 B0", "expected": "5727 FFFD" },
+        { "name": "lead not 0x00 and no more bytes: B0 B0 B0", "expected": "65ED FFFD" },
+        { "name": "lead byte outside 0x8E, 0x8F, or the range 0xA1 to 0xFE: FF", "expected": "FFFD" },
+        { "name": "lead byte outside 0x8E, 0x8F, or the range 0xA1 to 0xFE: B0 B5 FF", "expected": "5727 FFFD" },
+        { "name": "lead byte outside 0x8E, 0x8F, or the range 0xA1 to 0xFE: 91", "expected": "FFFD" },
+        { "name": "lead byte outside 0x8E, 0x8F, or the range 0xA1 to 0xFE: B0 B5 91", "expected": "5727 FFFD" },
+        { "name": "trail byte outside 0xA1-0xFE: B0 31", "expected": "FFFD 31" },
+        { "name": "trail byte outside 0xA1-0xFE: B0 FF", "expected": "FFFD" },
+        { "name": "trail byte outside 0xA1-0xFE: B0 A0", "expected": "FFFD" },
+        { "name": "pointer is null: A2 B9", "expected": "FFFD" }
+      ]
+    }
+  ]
+}

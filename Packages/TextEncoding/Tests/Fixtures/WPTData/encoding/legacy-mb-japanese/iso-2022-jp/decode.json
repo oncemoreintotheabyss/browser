@@ -1,0 +1,37 @@
+{
+  "folder": "legacy-mb-japanese/iso-2022-jp",
+  "characterFiles": [
+    { "upstream": "iso2022jp-decode-csiso2022jp.html", "resource": "iso2022jp_chars-csiso2022jp.html" },
+    { "upstream": "iso2022jp-decode.html", "resource": "iso2022jp_chars.html" }
+  ],
+  "encoderMappings": {
+    "2212": "FF0D",
+    "FF61": "3002", "FF62": "300C", "FF63": "300D", "FF64": "3001", "FF65": "30FB", "FF66": "30F2",
+    "FF67": "30A1", "FF68": "30A3", "FF69": "30A5", "FF6A": "30A7", "FF6B": "30A9", "FF6C": "30E3",
+    "FF6D": "30E5", "FF6E": "30E7", "FF6F": "30C3", "FF70": "30FC", "FF71": "30A2", "FF72": "30A4",
+    "FF73": "30A6", "FF74": "30A8", "FF75": "30AA", "FF76": "30AB", "FF77": "30AD", "FF78": "30AF",
+    "FF79": "30B1", "FF7A": "30B3", "FF7B": "30B5", "FF7C": "30B7", "FF7D": "30B9", "FF7E": "30BB",
+    "FF7F": "30BD", "FF80": "30BF", "FF81": "30C1", "FF82": "30C4", "FF83": "30C6", "FF84": "30C8",
+    "FF85": "30CA", "FF86": "30CB", "FF87": "30CC", "FF88": "30CD", "FF89": "30CE", "FF8A": "30CF",
+    "FF8B": "30D2", "FF8C": "30D5", "FF8D": "30D8", "FF8E": "30DB", "FF8F": "30DE", "FF90": "30DF",
+    "FF91": "30E0", "FF92": "30E1", "FF93": "30E2", "FF94": "30E4", "FF95": "30E6", "FF96": "30E8",
+    "FF97": "30E9", "FF98": "30EA", "FF99": "30EB", "FF9A": "30EC", "FF9B": "30ED", "FF9C": "30EF",
+    "FF9D": "30F3", "FF9E": "309B", "FF9F": "309C"
+  },
+  "errorFiles": [
+    {
+      "upstream": "iso2022jp-decode-errors.html",
+      "resource": "iso2022jp_errors.html",
+      "cases": [
+        { "name": "ascii: 0E 24 42 79 56 1B 28 42", "expected": "FFFD 24 42 79 56" },
+        { "name": "roman: 1B 28 4A 0F 1B 28 42", "expected": "FFFD" },
+        { "name": "katakana: 1B 28 49 65 1B 28 42", "expected": "FFFD" },
+        { "name": "lead byte and trail byte 1B: 1B 24 42 7F 56 1B 28 42", "expected": "FFFD FFFD" },
+        { "name": "trail byte null index code point: 1B 24 42 24 74", "expected": "FFFD" },
+        { "name": "trail byte out of range: 1B 24 42 79 7F 1B 28 42", "expected": "FFFD" },
+        { "name": "escape start: 1B 65 79 56 1B 28 42", "expected": "FFFD 65 79 56" },
+        { "name": "escape: 1B 24 65 79 56 1B 28 42", "expected": "FFFD 24 65 79 56" }
+      ]
+    }
+  ]
+}

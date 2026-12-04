@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.."
 ../../script/fetch-suite structured-field-tests https://github.com/httpwg/structured-field-tests d2631437ac370a3a231be9f1d71aa8bfbf91a007
 
 # web-platform-tests at the commit the other packages pin, so the cache is
-# shared. Their cases are scripted; the data-shaped ones are ported by hand to
-# Tests/Fixtures/, citing the upstream file.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 content-security-policy mixed-content permissions-policy secure-contexts
+# shared. Most cases are scripted; the data-shaped ones are ported by hand to
+# Tests/Fixtures/, citing the upstream file. mixed-content/spec.src.json and
+# upgrade-insecure-requests/spec.src.json are read as they are, with the
+# dimensions common/security-features defines.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common/security-features content-security-policy mixed-content permissions-policy secure-contexts upgrade-insecure-requests

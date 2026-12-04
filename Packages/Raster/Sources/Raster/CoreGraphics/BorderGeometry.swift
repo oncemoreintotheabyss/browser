@@ -17,24 +17,51 @@ struct BorderGeometry {
   init(_ border: Border) {
     self.border = border
     outer = RoundedRectanglePath(border.outline)
+    inner = Self.edge(of: border, outer: outer, inset: 1)
+  }
+
+  /// The outline moved inward by a share of each side's width: 0 is the
+  /// outer edge, 1 the inner edge, and 0.5 the line down the middle of the
+  /// band.
+  func edge(inset share: Double) -> RoundedRectanglePath {
+    Self.edge(of: border, outer: outer, inset: share)
+  }
+
+  private static func edge(of border: Border, outer: RoundedRectanglePath, inset share: Double)
+    -> RoundedRectanglePath
+  {
     let bounds = outer.bounds
-    let (left, right) = Self.fitted(border.left.width, border.right.width, into: bounds.width)
-    let (top, bottom) = Self.fitted(border.top.width, border.bottom.width, into: bounds.height)
+    let (fullLeft, fullRight) = fitted(border.left.width, border.right.width, into: bounds.width)
+    let (fullTop, fullBottom) = fitted(border.top.width, border.bottom.width, into: bounds.height)
+    let (left, right) = (fullLeft * share, fullRight * share)
+    let (top, bottom) = (fullTop * share, fullBottom * share)
     let hole = Rectangle(
       left: bounds.minX + left,
       top: bounds.minY + top,
       width: bounds.width - left - right,
       height: bounds.height - top - bottom
     )
-    inner = RoundedRectanglePath(
+    return RoundedRectanglePath(
       RoundedRectangle(
         rectangle: hole,
-        topLeft: Self.shrunk(outer.topLeft, horizontally: left, vertically: top),
-        topRight: Self.shrunk(outer.topRight, horizontally: right, vertically: top),
-        bottomRight: Self.shrunk(outer.bottomRight, horizontally: right, vertically: bottom),
-        bottomLeft: Self.shrunk(outer.bottomLeft, horizontally: left, vertically: bottom)
+        topLeft: shrunk(outer.topLeft, horizontally: left, vertically: top),
+        topRight: shrunk(outer.topRight, horizontally: right, vertically: top),
+        bottomRight: shrunk(outer.bottomRight, horizontally: right, vertically: bottom),
+        bottomLeft: shrunk(outer.bottomLeft, horizontally: left, vertically: bottom)
       )
     )
+  }
+
+  /// The ring between two insets of the outline (see ``edge(inset:)``).
+  /// Fill it, or clip to it, with the even-odd rule.
+  func ring(from outerShare: Double, to innerShare: Double) -> CGPath {
+    let path = CGMutablePath()
+    path.addPath(edge(inset: outerShare).path)
+    let hole = edge(inset: innerShare)
+    if !hole.bounds.isEmpty {
+      path.addPath(hole.path)
+    }
+    return path
   }
 
   /// Two opposite widths, never negative, scaled down together when they
@@ -57,12 +84,7 @@ struct BorderGeometry {
   /// The band between the border box and the padding box. Fill it with the
   /// even-odd rule.
   var band: CGPath {
-    let path = CGMutablePath()
-    path.addPath(outer.path)
-    if !inner.bounds.isEmpty {
-      path.addPath(inner.path)
-    }
-    return path
+    ring(from: 0, to: 1)
   }
 
   /// The part of the box a side owns: a polygon that holds all of the

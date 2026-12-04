@@ -109,6 +109,13 @@ final class BrowserTabViewModel: Identifiable {
     engine.identifier
   }
 
+  /// What a saved session keeps of this tab: the address it is showing (the
+  /// one that failed, when it is showing a failure), the page's title, and
+  /// the engine.
+  var savedTab: SavedTab {
+    SavedTab(url: shownURL, title: page.title, engineIdentifier: engine.identifier)
+  }
+
   /// Renders this tab with another engine: a new page from that engine takes
   /// over, and loads what the tab was showing. The tab's history does not
   /// carry over, because a history belongs to an engine's page. Does nothing

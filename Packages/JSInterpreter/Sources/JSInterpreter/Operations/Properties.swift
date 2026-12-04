@@ -113,6 +113,13 @@ extension JSRuntime {
     let result: SetResult
     do {
       result = try heap.set(object, key, value, receiver: base)
+    } catch .needsPrimitive where value.isObject {
+      let number = try arrayLengthNumber(value)
+      do {
+        result = try heap.set(object, key, .number(number), receiver: base)
+      } catch {
+        throw objectOperationError(error)
+      }
     } catch {
       throw objectOperationError(error)
     }
@@ -126,6 +133,16 @@ extension JSRuntime {
     case .callSetter(let setter, let receiver):
       _ = try callFunction(setter, this: receiver, arguments: [value])
     }
+  }
+
+  /// The conversions ArraySetLength makes of an object it is given as a
+  /// new length, which the heap leaves to the interpreter: ToUint32, then
+  /// ToNumber, each running ToPrimitive. The heap then checks the Number.
+  ///
+  /// ECMA-262 section 10.4.2.4: <https://tc39.es/ecma262/#sec-arraysetlength>
+  mutating func arrayLengthNumber(_ value: JSValue) throws(JSThrow) -> Double {
+    _ = try toNumber(value)
+    return try toNumber(value)
   }
 
   func isStrict(_ state: ExecutionState) -> Bool {

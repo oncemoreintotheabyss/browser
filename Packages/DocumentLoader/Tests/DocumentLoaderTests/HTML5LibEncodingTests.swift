@@ -1,11 +1,13 @@
 import Foundation
 import Testing
 import TextEncoding
+import WebURL
 
 @testable import DocumentLoader
 
-/// html5lib-tests' encoding tests: each document's bytes go through the encoding sniffing
-/// algorithm with no transport information and the windows-1252 default, as the files assume.
+/// html5lib-tests' encoding tests: each document is parsed from its bytes with no transport
+/// information and the windows-1252 default, as the files assume, and the encoding it ends up
+/// with is compared: the sniffing algorithm's, or the one a `meta` past the prescan changed to.
 ///
 /// `encoding/scripted/tests1.dat` is not run: it needs `document.write()`.
 @Suite struct HTML5LibEncodingTests {
@@ -21,10 +23,12 @@ import TextEncoding
     )
     let cases = try HTML5LibEncodingCase.cases(in: file)
     #expect(!cases.isEmpty)
-    let outcomes = cases.map { testCase in
+    let url = try #require(WebURL("https://html5lib.test/"))
+    let outcomes = try cases.map { testCase in
       let expected = Encoding(label: testCase.expectedLabel)
-      let sniffed = EncodingSniffer().sniff(testCase.data)
-      return (name: testCase.name, passed: expected != nil && sniffed.encoding == expected)
+      let response = TransportResponse(url: url, contentType: nil, body: testCase.data)
+      let loaded = try DocumentLoader().document(from: response)
+      return (name: testCase.name, passed: expected != nil && loaded.encoding == expected)
     }
     try Ratchet(upstreamPath: upstreamPath).check(outcomes)
   }

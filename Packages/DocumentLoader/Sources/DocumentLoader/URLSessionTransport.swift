@@ -1,0 +1,28 @@
+import Foundation
+import WebURL
+
+/// Fetches over the network with an ephemeral `URLSession`: no cookies, no cache, and
+/// redirects followed the way `URLSession` follows them. Deliberately small, until the Fetch
+/// package replaces it with the standard's fetch (CORS, referrer policy, the HTTP cache).
+public struct URLSessionTransport: HTTPTransport {
+  /// The request failed before any response arrived, or its URL could not be used.
+  public struct Failure: Error, Equatable {
+    public var message: String
+  }
+
+  public init() {}
+
+  public func fetch(_ url: WebURL) async throws -> TransportResponse {
+    guard let requestURL = URL(string: url.serialized) else {
+      throw Failure(message: "URLSession cannot represent \(url.serialized)")
+    }
+    let session = URLSession(configuration: .ephemeral)
+    defer { session.finishTasksAndInvalidate() }
+    let (data, response) = try await session.data(from: requestURL)
+    guard let responseURL = response.url, let finalURL = WebURL(responseURL.absoluteString) else {
+      throw Failure(message: "the response to \(url.serialized) has no usable URL")
+    }
+    let contentType = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type")
+    return TransportResponse(url: finalURL, contentType: contentType, body: Array(data))
+  }
+}

@@ -1,7 +1,0 @@
-48: <!-- 2048 characters xxxxxxxxxxxxxxxxxxxxxxxxxxx
-49: <!-- 2049 characters xxxxxxxxxxxxxxxxxxxxxxxxxxx
-50: <!-- 4096 characters xxxxxxxxxxxxxxxxxxxxxxxxxxx
-51: <!-- 4097 characters xxxxxxxxxxxxxxxxxxxxxxxxxxx
-52: <!-- 8192 characters xxxxxxxxxxxxxxxxxxxxxxxxxxx
-53: <!-- 8193 characters xxxxxxxxxxxxxxxxxxxxxxxxxxx
-54: <!-- multi-script test -->

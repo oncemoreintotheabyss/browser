@@ -129,7 +129,7 @@ extension DOMTree {
     // freshly created node, which is what a parser does, from walking up the
     // whole tree.
     guard hasChildren(ancestor) else { return false }
-    var link = rows[Int(node.row)].parent
+    var link = row(of: node).parent
     while link != NodeID.noRow {
       if link == ancestor.row { return true }
       link = rows[Int(link)].parent

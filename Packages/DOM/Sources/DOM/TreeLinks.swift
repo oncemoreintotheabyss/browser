@@ -5,39 +5,39 @@ extension DOMTree {
   /// The parent of `node`, or nil when it has none.
   @inlinable
   public func parent(of node: NodeID) -> NodeID? {
-    NodeID(link: rows[Int(node.row)].parent)
+    self.node(atLink: row(of: node).parent)
   }
 
   /// The first child of `node`, or nil when it has no children.
   @inlinable
   public func firstChild(of node: NodeID) -> NodeID? {
-    NodeID(link: rows[Int(node.row)].firstChild)
+    self.node(atLink: row(of: node).firstChild)
   }
 
   /// The last child of `node`, or nil when it has no children.
   @inlinable
   public func lastChild(of node: NodeID) -> NodeID? {
-    NodeID(link: rows[Int(node.row)].lastChild)
+    self.node(atLink: row(of: node).lastChild)
   }
 
   /// The sibling just before `node`, or nil when it is a first child or has no
   /// parent.
   @inlinable
   public func previousSibling(of node: NodeID) -> NodeID? {
-    NodeID(link: rows[Int(node.row)].previousSibling)
+    self.node(atLink: row(of: node).previousSibling)
   }
 
   /// The sibling just after `node`, or nil when it is a last child or has no
   /// parent.
   @inlinable
   public func nextSibling(of node: NodeID) -> NodeID? {
-    NodeID(link: rows[Int(node.row)].nextSibling)
+    self.node(atLink: row(of: node).nextSibling)
   }
 
   /// Whether `node` has any children.
   @inlinable
   public func hasChildren(_ node: NodeID) -> Bool {
-    rows[Int(node.row)].firstChild != NodeID.noRow
+    row(of: node).firstChild != NodeID.noRow
   }
 
   /// The children of `node`, in order, as they are right now. The list does not
@@ -46,9 +46,9 @@ extension DOMTree {
   /// ``nextSibling(of:)``.
   public func children(of node: NodeID) -> [NodeID] {
     var children: [NodeID] = []
-    var link = rows[Int(node.row)].firstChild
+    var link = row(of: node).firstChild
     while link != NodeID.noRow {
-      children.append(NodeID(row: link))
+      children.append(self.node(atRow: link))
       link = rows[Int(link)].nextSibling
     }
     return children
@@ -60,7 +60,7 @@ extension DOMTree {
     let nodeRow = Int(node.row)
     let parentRow = Int(parent.row)
     let next = child?.row ?? NodeID.noRow
-    let previous = child.map { rows[Int($0.row)].previousSibling } ?? rows[parentRow].lastChild
+    let previous = child.map { row(of: $0).previousSibling } ?? rows[parentRow].lastChild
     rows[nodeRow].parent = parent.row
     rows[nodeRow].previousSibling = previous
     rows[nodeRow].nextSibling = next
@@ -79,7 +79,7 @@ extension DOMTree {
         .inserted(
           node,
           parent: parent,
-          previousSibling: NodeID(link: previous),
+          previousSibling: self.node(atLink: previous),
           nextSibling: child
         )
       )
@@ -90,7 +90,7 @@ extension DOMTree {
   /// parent. Checks nothing.
   mutating func unlink(_ node: NodeID) {
     let nodeRow = Int(node.row)
-    let row = rows[nodeRow]
+    let row = self.row(of: node)
     guard row.parent != NodeID.noRow else { return }
     if row.previousSibling == NodeID.noRow {
       rows[Int(row.parent)].firstChild = row.nextSibling
@@ -109,9 +109,9 @@ extension DOMTree {
       changes.append(
         .removed(
           node,
-          oldParent: NodeID(row: row.parent),
-          oldPreviousSibling: NodeID(link: row.previousSibling),
-          oldNextSibling: NodeID(link: row.nextSibling)
+          oldParent: self.node(atRow: row.parent),
+          oldPreviousSibling: self.node(atLink: row.previousSibling),
+          oldNextSibling: self.node(atLink: row.nextSibling)
         )
       )
     }

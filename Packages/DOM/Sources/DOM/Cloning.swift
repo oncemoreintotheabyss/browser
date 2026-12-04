@@ -79,11 +79,12 @@ extension DOMTree {
     guard subtree else { return copy }
     noteTemplate(node, copiedAs: copy, in: &templates)
     let document = kind(of: node) == .document ? copy : document
-    var link = rows[Int(node.row)].firstChild
+    var link = row(of: node).firstChild
     var parentCopy = copy
     while link != NodeID.noRow {
-      let childCopy = cloneSingleNode(NodeID(row: link), into: document)
-      noteTemplate(NodeID(row: link), copiedAs: childCopy, in: &templates)
+      let original = self.node(atRow: link)
+      let childCopy = cloneSingleNode(original, into: document)
+      noteTemplate(original, copiedAs: childCopy, in: &templates)
       // The copy of a valid tree is a valid tree, so "append" cannot fail here.
       self.link(childCopy, into: parentCopy, before: nil)
       let firstChild = rows[Int(link)].firstChild
@@ -106,13 +107,13 @@ extension DOMTree {
     copiedAs copy: NodeID,
     in templates: inout [TemplateCopy]
   ) {
-    guard rows[Int(original.row)].hasTemplateContents else { return }
+    guard row(of: original).hasTemplateContents else { return }
     templates.append(TemplateCopy(original: original, copy: copy))
   }
 
   /// https://dom.spec.whatwg.org/#clone-a-single-node
   private mutating func cloneSingleNode(_ node: NodeID, into document: NodeID) -> NodeID {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     switch row.kind {
     case .cdataSection, .comment, .text:
       return addCharacterData(

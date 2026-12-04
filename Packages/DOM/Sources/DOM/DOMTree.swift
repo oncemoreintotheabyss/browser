@@ -38,10 +38,37 @@ public struct DOMTree: Sendable {
   /// Creates a tree with no nodes.
   public init() {}
 
+  /// The stored row of `node`. Every read of a node a caller named goes
+  /// through here.
+  @inlinable
+  func row(of node: NodeID) -> NodeRow {
+    rows[Int(node.row)]
+  }
+
+  /// The row number of `node`, for walks that start from a node a caller
+  /// named and then follow stored links.
+  @inlinable
+  func checkedRow(of node: NodeID) -> UInt32 {
+    node.row
+  }
+
+  /// The node stored in `row`. Every `NodeID` made from a stored row number
+  /// goes through here.
+  @inlinable
+  func node(atRow row: UInt32) -> NodeID {
+    NodeID(row: row)
+  }
+
+  /// The node a stored link names, or nil when the link is empty.
+  @inlinable
+  func node(atLink link: UInt32) -> NodeID? {
+    link == NodeID.noRow ? nil : node(atRow: link)
+  }
+
   /// What kind of node `node` is.
   @inlinable
   public func kind(of node: NodeID) -> NodeKind {
-    rows[Int(node.row)].kind
+    row(of: node).kind
   }
 
   /// The node document of `node`: the document it was created for or was last
@@ -50,7 +77,7 @@ public struct DOMTree: Sendable {
   /// https://dom.spec.whatwg.org/#concept-node-document
   @inlinable
   public func nodeDocument(of node: NodeID) -> NodeID {
-    NodeID(row: rows[Int(node.row)].document)
+    self.node(atRow: row(of: node).document)
   }
 
   /// The `nodeName` of `node`: an element's qualified name (in uppercase for an
@@ -80,8 +107,8 @@ public struct DOMTree: Sendable {
   mutating func addNode(kind: NodeKind, document: NodeID?, payload: Int = 0) -> NodeID {
     precondition(rows.count < Int(NodeID.noRow), "a DOMTree holds at most 2^32 - 1 nodes")
     let row = UInt32(rows.count)
-    let documentRow = document.map { rows[Int($0.row)].document } ?? row
+    let documentRow = document.map { self.row(of: $0).document } ?? row
     rows.append(NodeRow(document: documentRow, payload: UInt32(payload), kind: kind))
-    return NodeID(row: row)
+    return node(atRow: row)
   }
 }

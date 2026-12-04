@@ -42,7 +42,7 @@ extension DOMTree {
     guard let candidates = elementsByID[id] else { return nil }
     var first: NodeID?
     for row in candidates {
-      let candidate = NodeID(row: row)
+      let candidate = node(atRow: row)
       guard candidate != root, contains(candidate, within: root) else { continue }
       guard let current = first else {
         first = candidate

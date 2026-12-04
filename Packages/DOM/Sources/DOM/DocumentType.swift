@@ -51,7 +51,7 @@ extension DOMTree {
   }
 
   func documentTypeRecord(of node: NodeID) -> DocumentTypeRecord? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .documentType else { return nil }
     return documentTypes[Int(row.payload)]
   }

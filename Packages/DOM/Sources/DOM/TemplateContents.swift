@@ -10,7 +10,7 @@ extension DOMTree {
   ///
   /// https://html.spec.whatwg.org/multipage/scripting.html#template-contents
   public func templateContents(of template: NodeID) -> NodeID? {
-    templateContentsByTemplate[template.row].map { NodeID(row: $0) }
+    templateContentsByTemplate[checkedRow(of: template)].map(node(atRow:))
   }
 
   /// The host of the document fragment `fragment`: the `template` whose
@@ -18,7 +18,7 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-documentfragment-host
   public func host(of fragment: NodeID) -> NodeID? {
-    hostsByFragment[fragment.row].map { NodeID(row: $0) }
+    hostsByFragment[checkedRow(of: fragment)].map(node(atRow:))
   }
 
   /// Gives a new HTML `template` element its template contents. Every way of
@@ -26,8 +26,7 @@ extension DOMTree {
   ///
   /// https://html.spec.whatwg.org/multipage/scripting.html#template-contents
   mutating func establishTemplateContents(of element: NodeID) {
-    let row = rows[Int(element.row)]
-    let owner = appropriateTemplateContentsOwnerDocument(of: NodeID(row: row.document))
+    let owner = appropriateTemplateContentsOwnerDocument(of: nodeDocument(of: element))
     let contents = addNode(kind: .documentFragment, document: owner)
     templateContentsByTemplate[element.row] = contents.row
     hostsByFragment[contents.row] = element.row
@@ -40,12 +39,12 @@ extension DOMTree {
   ///
   /// https://html.spec.whatwg.org/multipage/scripting.html#appropriate-template-contents-owner-document
   mutating func appropriateTemplateContentsOwnerDocument(of document: NodeID) -> NodeID {
-    let payload = Int(rows[Int(document.row)].payload)
+    let payload = Int(row(of: document).payload)
     let record = documents[payload]
     if record.isInertTemplateDocument { return document }
-    if let inert = NodeID(link: record.inertTemplateDocument) { return inert }
+    if let inert = node(atLink: record.inertTemplateDocument) { return inert }
     let inert = createDocument(language: record.language)
-    documents[Int(rows[Int(inert.row)].payload)].isInertTemplateDocument = true
+    documents[Int(row(of: inert).payload)].isInertTemplateDocument = true
     documents[payload].inertTemplateDocument = inert.row
     return inert
   }
@@ -58,7 +57,7 @@ extension DOMTree {
     if isInclusiveAncestor(ancestor, of: node) { return true }
     // A node with neither children nor template contents can only be its own
     // inclusive ancestor, which the line above has ruled out.
-    let row = rows[Int(ancestor.row)]
+    let row = self.row(of: ancestor)
     guard row.firstChild != NodeID.noRow || row.hasTemplateContents, !hostsByFragment.isEmpty
     else { return false }
     var current = node

@@ -33,7 +33,7 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-pi-target
   public func target(of node: NodeID) -> String? {
-    processingInstructionTargets[node.row]
+    processingInstructionTargets[checkedRow(of: node)]
   }
 
   /// Adds a row for a new processing instruction without checking anything.

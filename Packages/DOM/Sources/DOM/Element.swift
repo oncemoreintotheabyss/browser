@@ -77,7 +77,7 @@ extension DOMTree {
   public func localName(of node: NodeID) -> String? {
     // Read the one field in place: copying the whole record out first would
     // retain and release every string and the attribute list in it.
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)].localName
   }
@@ -85,7 +85,7 @@ extension DOMTree {
   /// The namespace of the element `node`. Nil when it has none or when `node`
   /// is not an element.
   public func namespaceURI(of node: NodeID) -> String? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)].namespace
   }
@@ -93,7 +93,7 @@ extension DOMTree {
   /// The namespace prefix of the element `node`. Nil when it has none or when
   /// `node` is not an element.
   public func prefix(of node: NodeID) -> String? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)].prefix
   }
@@ -115,7 +115,7 @@ extension DOMTree {
   }
 
   func elementRecord(of node: NodeID) -> ElementRecord? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .element else { return nil }
     return elements[Int(row.payload)]
   }

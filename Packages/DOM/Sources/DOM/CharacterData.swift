@@ -4,7 +4,7 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-cd-data
   public func data(of node: NodeID) -> String? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind.isCharacterData else { return nil }
     return characterData[Int(row.payload)]
   }
@@ -14,7 +14,7 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-cd-replace
   public mutating func setData(_ data: String, of node: NodeID) {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind.isCharacterData else { return }
     characterDataChanged(node)
     characterData[Int(row.payload)] = data
@@ -24,7 +24,7 @@ extension DOMTree {
   /// character data calls it first.
   mutating func characterDataChanged(_ node: NodeID) {
     guard recordsChanges else { return }
-    let oldValue = characterData[Int(rows[Int(node.row)].payload)]
+    let oldValue = characterData[Int(row(of: node).payload)]
     changes.append(.characterDataChanged(node, oldValue: oldValue))
   }
 

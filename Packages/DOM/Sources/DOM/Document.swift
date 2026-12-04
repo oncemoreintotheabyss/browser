@@ -83,13 +83,13 @@ extension DOMTree {
 
   /// Sets the mode of `document`. Does nothing when it is not a document.
   public mutating func setMode(_ mode: DocumentMode, of document: NodeID) {
-    let row = rows[Int(document.row)]
+    let row = self.row(of: document)
     guard row.kind == .document else { return }
     documents[Int(row.payload)].mode = mode
   }
 
   func documentRecord(of node: NodeID) -> DocumentRecord? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     guard row.kind == .document else { return nil }
     return documents[Int(row.payload)]
   }

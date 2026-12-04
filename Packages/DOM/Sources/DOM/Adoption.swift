@@ -18,10 +18,10 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-node-adopt
   mutating func adoptUnchecked(_ node: NodeID, into document: NodeID) {
     unlink(node)
-    guard rows[Int(node.row)].document != document.row else { return }
+    guard row(of: node).document != document.row else { return }
     var pending = setNodeDocument(of: node, to: document)
     while let (contents, document) = pending.popLast() {
-      guard rows[Int(contents.row)].document != document.row else { continue }
+      guard row(of: contents).document != document.row else { continue }
       pending += setNodeDocument(of: contents, to: document)
     }
   }
@@ -42,7 +42,7 @@ extension DOMTree {
       rows[Int(link)].document = document.row
       if rows[Int(link)].hasTemplateContents, let contents = templateContentsByTemplate[link] {
         let owner = appropriateTemplateContentsOwnerDocument(of: document)
-        templateContents.append((NodeID(row: contents), owner))
+        templateContents.append((self.node(atRow: contents), owner))
       }
       link = followingLink(link, within: node.row)
     }

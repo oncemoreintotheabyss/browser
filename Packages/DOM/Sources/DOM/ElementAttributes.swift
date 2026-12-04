@@ -167,7 +167,7 @@ extension DOMTree {
   /// Where in `elements` the record of the element `node` is, or nil when
   /// `node` is not an element.
   func elementPayload(of node: NodeID) -> Int? {
-    let row = rows[Int(node.row)]
+    let row = self.row(of: node)
     return row.kind == .element ? Int(row.payload) : nil
   }
 }

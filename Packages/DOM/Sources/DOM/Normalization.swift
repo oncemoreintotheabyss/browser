@@ -6,18 +6,19 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#dom-node-normalize
   public mutating func normalize(_ node: NodeID) {
-    var link = followingLink(node.row, within: node.row)
+    let root = checkedRow(of: node)
+    var link = followingLink(root, within: root)
     while link != NodeID.noRow {
-      let current = NodeID(row: link)
+      let current = self.node(atRow: link)
       guard rows[Int(link)].kind == .text else {
-        link = followingLink(link, within: node.row)
+        link = followingLink(link, within: root)
         continue
       }
       let payload = Int(rows[Int(link)].payload)
       if characterData[payload].isEmpty {
         // A text node has no children, so the node after it in tree order is
         // still the right one once it is gone.
-        link = followingLink(link, within: node.row)
+        link = followingLink(link, within: root)
         unlink(current)
         continue
       }
@@ -25,10 +26,10 @@ extension DOMTree {
         characterDataChanged(current)
       }
       while let sibling = nextSibling(of: current), kind(of: sibling) == .text {
-        characterData[payload] += characterData[Int(rows[Int(sibling.row)].payload)]
+        characterData[payload] += characterData[Int(row(of: sibling).payload)]
         unlink(sibling)
       }
-      link = followingLink(link, within: node.row)
+      link = followingLink(link, within: root)
     }
   }
 }

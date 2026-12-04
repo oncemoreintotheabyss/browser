@@ -16,7 +16,7 @@ public struct EventLoopContext<Engine: ScriptEngine & ~Copyable> {
   /// The loop's documents, in the order they were added. Update the rendering
   /// processes documents in this order, so a host adds a container document
   /// before the documents nested in it.
-  public private(set) var documentsInOrder: [DocumentID] = []
+  public internal(set) var documentsInOrder: [DocumentID] = []
   private var nextDocumentNumber = 0
 
   /// The currently running task, or nil
@@ -31,6 +31,25 @@ public struct EventLoopContext<Engine: ScriptEngine & ~Copyable> {
   /// stack: callbacks and jobs it called that have not returned. Calls script
   /// makes within the engine are the engine's own business.
   public internal(set) var scriptDepth = 0
+
+  /// The last render opportunity time, on the loop's clock.
+  public internal(set) var lastRenderOpportunityTime: Duration = .zero
+
+  /// The documents whose navigables had the last rendering opportunity; nil
+  /// for all of them.
+  var documentsWithRenderingOpportunity: Set<DocumentID>?
+
+  /// Whether a task to update the rendering is queued and has not run.
+  var isRenderingUpdateQueued = false
+
+  /// Tasks that spun the event loop and wait for their goals.
+  var spinningTasks: [SuspendedTask<Engine>] = []
+
+  /// The task that paused, if one did; no other task runs until it resumes.
+  var pausedTask: SuspendedTask<Engine>?
+
+  /// Whether a task has paused the loop.
+  public var isPaused: Bool { pausedTask != nil }
 
   init(clock: any EventLoopClock) {
     self.clock = clock

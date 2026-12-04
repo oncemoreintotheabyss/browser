@@ -21,6 +21,11 @@ extension Fetcher {
     if httpRequest.headerList.contains("Range") {
       httpRequest.headerList.append(name: "Accept-Encoding", value: "identity")
     }
+    // "Modify httpRequest's header list per HTTP": the codings decoded here.
+    if !httpRequest.headerList.contains("Accept-Encoding") {
+      httpRequest.headerList.append(
+        name: "Accept-Encoding", value: ContentCoding.acceptEncodingValue)
+    }
     let includeCredentials = Self.includesCredentials(httpRequest)
     if includeCredentials { await appendCookie(&httpRequest) }
     var response = await httpNetworkFetch(httpRequest, includeCredentials: includeCredentials)

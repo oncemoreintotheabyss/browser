@@ -2,8 +2,9 @@ import WebURL
 
 /// An HTTP/1.1 request message (RFC 9112), as bytes: the request line with the origin-form
 /// target, `Host`, the request's header list, and its body. `Connection: close` asks for one
-/// request per connection, so the end of the response is unambiguous; `Accept-Encoding:
-/// identity` asks for no content coding, since nothing here decodes one yet.
+/// request per connection, so the end of the response is unambiguous. Without an
+/// `Accept-Encoding`, `identity` asks for no content coding: decoding is Fetch's, which sends
+/// the codings it decodes.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9112#section-3
 enum HTTP1Request {

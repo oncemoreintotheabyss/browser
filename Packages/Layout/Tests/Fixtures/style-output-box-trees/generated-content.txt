@@ -1,11 +1,11 @@
 block node=0
   block node=1
     block node=2
-      inline node=3
+      atomic-inline node=3 outside-marker
         text node=4 "• "
       text node=5 "First item"
     block node=6
-      inline node=7
+      atomic-inline node=7 outside-marker
         text node=8 "• "
       text node=9 "Second item"
   block node=10

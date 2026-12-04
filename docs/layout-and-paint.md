@@ -8,6 +8,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 - **Block layout.** The CSS 2 visual formatting model: containing blocks, widths and margins including `auto`, percentages, `box-sizing`, min and max sizes, heights from content, and margin collapsing in all its cases.
 - **Inline layout.** Each paragraph is handed to Typesetting, which breaks lines by the Unicode line breaking algorithm (with `word-break` and `overflow-wrap`), reorders bidirectional text, and shapes whole runs. Layout does white space processing for every `white-space-collapse` value, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
 - **Floats and `clear`**, and relative positioning.
+- **List markers.** Outside markers sit before the list item's first line, on its baseline, without moving it; inside markers are the first thing on the line.
 - **Absolute and fixed positioning.** Boxes leave normal flow and are placed in their containing block (the nearest positioned ancestor's padding box, or the viewport) by CSS 2's width and height equations, from their static position when their insets are `auto`.
 - **Paint.** `Paint` walks the fragment tree in CSS 2's painting order (Appendix E): canvas background propagated from the root or body, backgrounds, borders in every line style, text, `visibility`, `opacity`, `overflow` clipping, floats, and stacking contexts with `z-index`.
 - **The display list.** `DisplayList` is plain-data drawing commands with its own geometry, so Paint and Raster never share objects.
@@ -23,7 +24,7 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 
 - Sticky positioning (laid out as static).
 - `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
-- Flexbox, grid, tables, replaced elements (images), list markers outside the box, justification, `text-indent`.
+- Flexbox, grid, tables, replaced elements (images, and image list markers), justification, `text-indent`.
 - Link underlines, rounded corners, background images, shadows, transforms.
 - Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.
 - Acid1. `Packages/RenderPage/AGENT.md` lists exactly what each stage lacks to render it.

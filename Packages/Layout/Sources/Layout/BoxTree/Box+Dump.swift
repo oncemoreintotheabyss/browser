@@ -23,6 +23,12 @@ extension Box {
     if !hasStartEdge { line += " no-start-edge" }
     if !hasEndEdge { line += " no-end-edge" }
     lines.append(line)
+    for marker in outsideMarkers {
+      var markerLines: [String] = []
+      marker.appendDump(depth: depth + 1, to: &markerLines)
+      markerLines[0] += " outside-marker"
+      lines += markerLines
+    }
     for child in children {
       child.appendDump(depth: depth + 1, to: &lines)
     }

@@ -1,0 +1,23 @@
+viewport 800x600
+block node=0 (0,0) 800x66
+  block node=1 (8,8) 784x50 margin=[8 8 8 8]
+    block node=2 (8,8) 300x50 margin=[0 484 0 0] padding=[10 0 10 0]
+      block node=3 (8,18) 150x30 padding=[0 0 0 100]
+        block node=4 (108,18) 50x10
+          block node=5 (78,18) 30x10
+            line (78,18) 30x10 baseline=8
+              text node=6 (78,18) 30x10 baseline=8 "XXX"
+          line (108,18) 50x10 baseline=8
+            text node=7 (108,18) 20x10 baseline=8 "É2"
+        block node=8 (108,28) 50x10
+          block node=9 (18,28) 90x10
+            line (18,28) 90x10 baseline=8
+              text node=10 (18,28) 90x10 baseline=8 " XXX ppp "
+          line (108,28) 50x10 baseline=8
+            text node=11 (108,28) 20x10 baseline=8 "É4"
+        block node=12 (108,38) 50x10
+          block node=13 (18,38) 90x10
+            line (18,38) 90x10 baseline=8
+              text node=14 (18,38) 90x10 baseline=8 "XXX   ppp"
+          line (108,38) 50x10 baseline=8
+            text node=15 (108,38) 20x10 baseline=8 "É5"

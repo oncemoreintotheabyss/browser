@@ -2,15 +2,17 @@ viewport 800x600
 block node=0 (0,0) 800x96
   block node=1 (0,16) 800x32 margin=[16 0 16 0] padding=[0 0 0 40]
     block node=2 (40,16) 760x16
+      block node=3 (8,16) 32x16
+        line (8,16) 32x16 baseline=12.8
+          text node=4 (8,16) 32x16 baseline=12.8 "• "
       line (40,16) 760x16 baseline=12.8
-        inline node=3 (40,16) 32x16
-          text node=4 (40,16) 32x16 baseline=12.8 "• "
-        text node=5 (72,16) 160x16 baseline=12.8 "First item"
+        text node=5 (40,16) 160x16 baseline=12.8 "First item"
     block node=6 (40,32) 760x16
+      block node=7 (8,32) 32x16
+        line (8,32) 32x16 baseline=12.8
+          text node=8 (8,32) 32x16 baseline=12.8 "• "
       line (40,32) 760x16 baseline=12.8
-        inline node=7 (40,32) 32x16
-          text node=8 (40,32) 32x16 baseline=12.8 "• "
-        text node=9 (72,32) 176x16 baseline=12.8 "Second item"
+        text node=9 (40,32) 176x16 baseline=12.8 "Second item"
   block node=10 (0,64) 800x16
     line (0,64) 800x16 baseline=12.8
       text node=11 (0,64) 144x16 baseline=12.8 "She said "

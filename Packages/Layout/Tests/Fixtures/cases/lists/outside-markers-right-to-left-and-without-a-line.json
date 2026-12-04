@@ -1,0 +1,34 @@
+{
+  "description": "Outside markers (CSS Lists 3, section 3.5): in a right-to-left list item the marker goes after the right edge of the first line box, the line's start edge; in a list item with no line box it goes at the top of the content box, before its start edge, and the item stays 0 tall.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 } },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "padding-left": 40, "padding-right": 40 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "direction": "rtl", "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 } },
+              "children": [
+                { "node": 3, "pseudoElement": "marker", "style": { "direction": "rtl", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" }, "children": [{ "node": 3, "pseudoElement": "marker", "text": "**" }] },
+                { "node": 4, "text": "ab" }
+              ]
+            },
+            {
+              "node": 5,
+              "style": { "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 } },
+              "children": [
+                { "node": 5, "pseudoElement": "marker", "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-height": { "number": 1 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" }, "children": [{ "node": 5, "pseudoElement": "marker", "text": "**" }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

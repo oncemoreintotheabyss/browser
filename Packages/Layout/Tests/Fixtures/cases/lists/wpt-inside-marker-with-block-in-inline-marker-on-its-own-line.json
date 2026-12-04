@@ -1,0 +1,48 @@
+{
+  "description": "An inside marker is the list item's first inline box: with a span around a block, the span is split around the block, so the marker and the empty first piece of the span are a line of their own above the block, and the empty last piece makes no line. Only the first list of the test is ported.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-lists/inside-marker-with-block-in-inline.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 } },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 } },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 }, "list-style-position": "inside", "padding-left": 40 },
+              "children": [
+                {
+                  "node": 4,
+                  "style": { "display": "list-item", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 }, "list-style-position": "inside" },
+                  "children": [
+                    {
+                      "node": 4,
+                      "pseudoElement": "marker",
+                      "style": { "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 }, "list-style-position": "inside", "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" },
+                      "children": [{ "node": 4, "pseudoElement": "marker", "text": "• " }]
+                    },
+                    {
+                      "node": 5,
+                      "style": { "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 }, "list-style-position": "inside" },
+                      "children": [
+                        {
+                          "node": 6,
+                          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "number": 1 }, "list-style-position": "inside" },
+                          "children": [{ "node": 7, "text": "xx" }]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -58,6 +58,12 @@ Two more lessons:
 
 The owner decided that future parallel work runs as separate agent panels, one per task, rather than as background agents under one orchestrating thread, so that each task's prompts and output stay in its own place. These docs were written the same night, so that the state of the project can be read without scrolling through that thread.
 
+## 2026-12-04
+
+### Layout: positioning, whole paragraphs, and list markers
+
+Issue 192 resumed and finished in three pull requests. Absolutely and fixed positioned boxes now leave normal flow: normal flow leaves a placeholder where each would have been, and a pass after layout puts each box in its containing block's fragment, which also gives Paint the right clips for free. Inline layout stopped breaking lines itself: each paragraph goes to Typesetting whole, so lines break by the Unicode rules, bidirectional text is reordered, and words keep their kerning; Layout keeps white space collapsing, line boxes, and vertical alignment. Outside list markers sit before the first line of their item. Every earlier layout case still passes with exact numbers; one changed only the order of two fragments.
+
 ## Where things stand
 
-See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: absolute and fixed positioning (issue 192), the JavaScript standard library (272), DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).
+See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: the JavaScript standard library (272), DOM operations (267), the HTTP cache and cookies in Fetch (262), and web security (269).

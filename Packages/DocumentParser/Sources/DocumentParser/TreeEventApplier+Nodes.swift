@@ -25,8 +25,7 @@ extension TreeEventApplier {
     }
   }
 
-  /// The template contents are owned by the template's own document: a parsed document has
-  /// no browsing context, so it is its own "appropriate template contents owner document".
+  /// The DOM made the template contents when it created the `template`; this names them.
   ///
   /// https://html.spec.whatwg.org/multipage/scripting.html#template-contents
   mutating func createTemplateContents(
@@ -34,8 +33,9 @@ extension TreeEventApplier {
     template: NodeID,
     in tree: inout DocumentTree
   ) {
-    let contents = tree.dom.createDocumentFragment(in: document)
-    tree.templateContentsByTemplate[template] = contents
+    guard let contents = tree.dom.templateContents(of: template) else {
+      preconditionFailure("HTMLTreeBuilder asked for the contents of a non-template")
+    }
     remember(contents, as: id)
   }
 
@@ -94,24 +94,19 @@ extension TreeEventApplier {
     insertNew(textNode, at: point, in: &tree)
   }
 
-  /// The DOM has no parser entry point for processing instructions yet, so this goes through
-  /// the script-facing one, whose checks (an XML `Name` target, no `?>` in the data) the
-  /// tokenizer's output already meets. A node it refuses is dropped.
+  /// Creates the processing instruction through the DOM's parser entry point, which takes the
+  /// tokenizer's target and data as given.
   func insertProcessingInstruction(
     target: String,
     data: String,
     at point: HTMLInsertionPoint,
     in tree: inout DocumentTree
   ) {
-    let instruction = try? tree.dom.createProcessingInstruction(
-      target: target,
+    let instruction = tree.dom.createProcessingInstruction(
+      uncheckedTarget: target,
       data: data,
       in: document
     )
-    guard let instruction else {
-      assertionFailure("The DOM refused a processing instruction the parser made: \(target)")
-      return
-    }
     insertNew(instruction, at: point, in: &tree)
   }
 

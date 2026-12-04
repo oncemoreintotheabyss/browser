@@ -1,0 +1,120 @@
+#data
+<?xml version="1.0" encoding="ISO-8859-5"?>
+<html>
+#encoding
+ISO-8859-5
+
+#data
+<?xml version="1.0" encoding = 'koi8-r' ?><p>
+#encoding
+KOI8-R
+
+#data
+<?xml version="1.0" encoding="UTF-16"?><p>
+#encoding
+UTF-8
+
+#data
+<?xml version="1.0" encoding="koi8-r "?><p>
+#encoding
+windows-1252
+
+#data
+<?xml version="1.0"?><p encoding="koi8-r">
+#encoding
+windows-1252
+
+#data
+ <?xml version="1.0" encoding="koi8-r"?><p>
+#encoding
+windows-1252
+
+#data
+<?xml version="1.0" encoding="koi8-r"?><meta charset="gbk">
+#encoding
+GBK
+
+#data
+<meta charset="x-user-defined">
+#encoding
+windows-1252
+
+#data
+<meta charset="iso-2022-kr">
+#encoding
+replacement
+
+#data
+<meta content="text/html; charset=koi8-r">
+#encoding
+windows-1252
+
+#data
+<meta http-equiv="refresh" content="text/html; charset=koi8-r">
+#encoding
+windows-1252
+
+#data
+<meta charset="bogus" http-equiv="content-type" content="text/html; charset=koi8-r">
+#encoding
+windows-1252
+
+#data
+<meta charset="koi8-r" charset="gbk">
+#encoding
+KOI8-R
+
+#data
+<meta http-equiv="Content-Type" content="text/html; charset=gbk" charset="koi8-r">
+#encoding
+KOI8-R
+
+#data
+<meta http-equiv="Content-Type" content="text/html; charset=bogus" content="charset=gbk">
+#encoding
+windows-1252
+
+#data
+<a title="<meta charset=koi8-r>">
+#encoding
+windows-1252
+
+#data
+<!--><meta charset="koi8-r">
+#encoding
+KOI8-R
+
+#data
+<!---><meta charset="gbk">--><meta charset="koi8-r">
+#encoding
+GBK
+
+#data
+</meta charset="koi8-r">
+#encoding
+windows-1252
+
+#data
+<?php <meta charset="koi8-r"> ?>
+#encoding
+windows-1252
+
+#data
+<meta/charset=koi8-r>
+#encoding
+KOI8-R
+
+#data
+<META HTTP-EQUIV=CONTENT-TYPE CONTENT="TEXT/HTML; CHARSET=KOI8-R">
+#encoding
+KOI8-R
+
+#data
+<meta charset=koi8-r/>
+#encoding
+windows-1252
+
+#data
+<meta name=charset charset=koi8-r>
+#encoding
+KOI8-R

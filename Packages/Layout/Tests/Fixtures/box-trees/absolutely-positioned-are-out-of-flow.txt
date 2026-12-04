@@ -1,0 +1,8 @@
+block node=0
+  block anonymous
+    text node=1 "a"
+    block node=2 position=absolute
+  block node=3
+  block node=5 position=fixed
+    text node=6 "b"
+  block node=8

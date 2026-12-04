@@ -12,6 +12,9 @@ struct Fixture: Sendable, CustomTestStringConvertible {
   enum Listing: String, Sendable {
     /// The dump of the syntax tree, in `name.js.ast`.
     case syntaxTree = "ast"
+
+    /// The dump of the scope analysis, in `name.js.scopes`.
+    case scopes
   }
 
   static let root = URL(filePath: #filePath)
@@ -57,6 +60,7 @@ struct Fixture: Sendable, CustomTestStringConvertible {
     do throws(JSSyntaxError) {
       let tree = try parser.parse()
       switch listing {
+      case .scopes: return JSScopeAnalysis(tree: tree).dump(tree: tree)
       case .syntaxTree: return tree.dump()
       }
     } catch {

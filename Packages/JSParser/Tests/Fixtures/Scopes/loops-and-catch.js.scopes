@@ -1,0 +1,30 @@
+script [0..<174] []
+  - var b @29 [written]
+  - var f @95 []
+  block [0..<19] []
+    - let a @9 [read]
+    block [17..<19] []
+  block [37..<39] []
+  block [40..<71] []
+    - const d @52 [read]
+    - const e @55 []
+    block [69..<71] []
+  block [76..<78] []
+  catchClause [79..<103] []
+    - catchParameter f @86 [written]
+    block [89..<103] []
+  block [108..<110] []
+  catchClause [111..<131] []
+    - catchParameter g @120 [read]
+    block [125..<131] []
+  block [132..<173] []
+    - let i @157 [read]
+references:
+  a @14 read -> let @9
+  b @29 write -> var @29
+  c @34 read -> free
+  d @59 read -> const @52
+  f @95 write -> catchParameter @86
+  g @127 read -> catchParameter @120
+  h @140 read -> free
+  i @169 read -> let @157

@@ -9,7 +9,7 @@ It turns the source text of a Script or a Module into a syntax tree, and reports
 
 It does not evaluate anything, and it does not validate regular expression patterns (it checks only their flags): that is JSRegExp (J7), and `Parser/JSParser+RegularExpressions.swift` is the seam where it will plug in.
 It does not implement proposals that are not in ECMA-262 (decorators, `import defer`, `import source`).
-Scope analysis for the compiler is not done yet: see "What the compiler will need".
+It resolves names for the compiler (`JSScopeAnalysis`): see "Scope analysis".
 
 ## Contract
 
@@ -25,6 +25,7 @@ JSBytecode (J3) is the consumer. JSParser consumes JSLexer (J1).
 - Functions of every kind share `JSFunction` (name, parameters, body, `JSFunctionFlags`); classes share `JSClass`.
 - `JSSyntaxTree.dump()` is a deterministic text form, for tests and for reading.
 - `JSSyntaxError` is a message, a UTF-8 offset, and `isResourceLimit` (true when the source is nested too deeply for the stack).
+- `JSScopeAnalysis(tree:)` gives the scopes, bindings, and resolved references of a tree: see "Scope analysis".
 
 ### The shape of the tree
 
@@ -41,17 +42,22 @@ The node kinds follow [ESTree](https://github.com/estree/estree), so the tree ca
 - **`superExpression`** and **`thisExpression`** are named as expressions; `metaProperty` carries which of the two it is.
 - **Patterns**: a pattern that was parsed as an expression (the left of `=`, arrow parameters, the head of `for-in` and `for-of`) is rewritten in place to `arrayPattern`, `objectPattern`, `assignmentPattern`, and `restElement`. In an assignment pattern a target may still be a `memberExpression` or a `parenthesizedExpression` around a simple target.
 
-### What the compiler will need
+### Scope analysis
 
-Not done here yet, and the tree does not carry it:
+`JSScopeAnalysis(tree:)` is a separate pass over a finished tree, in `Sources/JSParser/Scopes/`. It is a side table keyed by `JSNodeID`, plain data like the tree:
 
-- Per scope (function, block, `catch`, `for` head, class, module): the names it declares, by kind (`var`, `let`, `const`, function, class, parameter, import), and whether each is captured by an inner function.
-- Per function: whether it uses `arguments`, `this`, `super`, `new.target`, or a direct `eval`, since those change how the function and its arrow functions are compiled.
-- For each `identifier` that is a reference: which declaration it resolves to, or that it is free.
-- Annex B function hoisting: which block-level function declarations also create a `var`.
+- `scopes`: one `JSScope` per environment the specification creates, with its `JSScopeKind`, the node that opens it, its parent, its `functionScope` (the nearest function boundary), its bindings, and `JSScopeFlags`. `scopes(openedBy:)` finds them from the tree; a named function expression opens two (`functionName`, then `function`).
+- `bindings`: one `JSBinding` per name per scope, with its `JSBindingKind`, declaring node, `JSBindingFlags` (`read`, `written`, `captured`), and for a sloppy mode block-level function the `var` that Annex B.3.2 also assigns (`annexBVariable`). `binding(declaredBy:)` finds one from its identifier.
+- `references`: one `JSReference` per identifier evaluated as a reference (and per `privateName` in `a.#b` or `#b in a`), with its access (`read`, `write`, `readWrite`), the binding it resolves to or nil for a global, and `isDynamic` when a `with` or a sloppy direct `eval` may intercept it. `reference(at:)` finds one from its node.
+- Function boundaries carry what changes how a function is compiled: `usesThis`, `usesSuperProperty`, `usesSuperCall`, `usesNewTarget`, `directEval`, `needsArgumentsObject`, and `parameterExpressions` (the body then has a `functionBody` scope of its own). Arrow functions pass the first five on to the function they take `this` from.
+- `dump(tree:)` is a deterministic text form. Fixtures are in `Tests/Fixtures/Scopes/`, with the listing in `.scopes` files; every tree test262 parses is also analyzed, so the analysis cannot trap on anything the parser accepts.
+
+### What the compiler will still need
+
 - Line and column for a node: `JSSourceRange` has only offsets. A line table built from the source is enough.
-
-The parser already tracks declared names per scope to find redeclarations (`Parser/JSParserScope.swift`), and throws that away. Keeping it, indexed by the node that opens the scope, is the natural next step.
+- Which references to a lexical binding may run before its declaration (temporal dead zone checks). The analysis does not try to prove a check unnecessary.
+- A way to parse eval code and `new Function` bodies: a Script whose scope chain continues into the caller's, where `new.target`, `super`, and `arguments` may be allowed. Neither parser nor analysis has such a mode yet.
+- The name `*default*` for `export default function () {}` and `export default` expressions: the analysis makes no binding for an anonymous default export.
 
 ## Conformance
 
@@ -85,6 +91,12 @@ Recording never overwrites an existing dump.
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Annex B.3.2 is followed to the letter for a function declared twice in one block.** `{ function f() {} function f() {} }` gets no `var f`, since replacing either with `var f` would be an early error. Engines hoist it anyway. Rejected: copying engine behavior without a test262 test that settles it; revisit when the runtime tests run.
+- **A `var` with an initializer, or in a `for-in` or `for-of` head, is also a write reference.** The initializer assigns by name, so it lands on whatever the name resolves to there: a `catch` parameter (`catch (e) { var e = 1 }`) or a `with` object's property. `let`, `const`, and parameters initialize their own binding and are not references.
+- **The implicit `arguments` binding exists only if the source uses the identifier `arguments`.** A binding needs a `JSNameID`, and the analysis does not add names to the tree. `needsArgumentsObject` is still set for a function with a direct `eval`, so nothing is lost.
+- **A binding is `captured` if a reference from another function boundary uses it, or a direct `eval` can see it.** That is the compiler's question (register or environment); the analysis does not distinguish the two causes. Rejected: a separate `visibleToEval` flag no consumer has asked for.
+- **Scopes follow the specification's environments, not one per function.** A named function expression's name, a class's inner name, a `catch` parameter, a `for` head, and the body of a function with parameter expressions each get their own scope, because each can hold a binding that shadows or is shadowed differently (`function f(a = x) { var x }` reads the outer `x`). Blocks always get a scope, even an empty one, so the mapping from node to scope needs no rules.
+- **Scope analysis is a pass over the finished tree, not part of the parser.** References can only be resolved once every declaration is known, and arrow parameters are only known to be parameters at the `=>`; a pass over the tree sees both for free and leaves the parser's contract alone. It costs one more walk. Rejected: keeping the parser's own redeclaration scopes (`JSParserScope`), which see declarations but not references, and are torn down as the parse moves on.
 - **Regular expression flags are checked in the parser; patterns wait for JSRegExp.** A flag that is not one of `dgimsuvy`, a repeated flag, or `u` with `v` is a `SyntaxError` (IsValidRegularExpressionLiteral and ParsePattern), and checking that needs no pattern grammar. Rejected: leaving flags to JSRegExp too (two test262 tests stay failing for a check of ten lines). When JSRegExp exists it may take the check over; the seam is the one place that calls it.
 - **The parser checks the stack it has left instead of counting nesting levels.** `checkStackDepth()` compares the address of a local with the thread's stack bounds (`pthread_get_stackaddr_np`) wherever the grammar recurses, and throws a `JSSyntaxError` with `isResourceLimit`. Rejected: a fixed maximum depth (a debug build on a 512 KB secondary thread overflows at about twenty levels, while the main thread could take hundreds; no one number fits). The test262 run uses its own threads with large stacks for the same reason.
 - **Early errors about names are found with a scope stack that is thrown away.** Each scope keeps three sets (lexical, `var`, repeatable functions), following the rules of VarDeclaredNames and LexicallyDeclaredNames. It is not the scope analysis the compiler needs; see "What the compiler will need".

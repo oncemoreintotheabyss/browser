@@ -8,7 +8,9 @@ import Testing
 /// `JSPARSER_RECORD_FIXTURES=1` to write `name.js.ast`, then read the listing and check it against
 /// the specification before committing it.
 @Suite struct FixtureTests {
+  /// Every fixture but the scope analysis ones, which `ScopeAnalysisTests` runs.
   static let fixtures = Fixture.all(in: "", listing: .syntaxTree)
+    .filter { !$0.path.hasPrefix("Scopes/") }
 
   @Test func fixturesExist() {
     #expect(!Self.fixtures.isEmpty)

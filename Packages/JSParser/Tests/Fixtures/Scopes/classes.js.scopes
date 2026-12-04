@@ -1,0 +1,28 @@
+script [0..<210] []
+  - class A @6 []
+  - var g @175 [written]
+  class [0..<170] [strict]
+    - className A @6 [read, captured]
+    - privateName #a @22 [read]
+    - privateName #c @99 []
+    classField [22..<32] [strict, usesThis]
+    classField [35..<60] [strict, usesThis]
+      function [46..<59] [strict, arrow, usesThis]
+    function [74..<92] [strict, usesThis, usesSuperCall, usesNewTarget]
+    function [101..<123] [strict, usesThis, usesSuperProperty]
+    function [132..<138] [strict]
+      - parameter e @133 []
+    staticBlock [141..<168] [strict]
+      - var f @154 [written]
+  class [179..<208] [strict]
+    - className C @185 [read, captured]
+    function [190..<206] [strict]
+references:
+  B @16 read -> free
+  #a @57 read -> privateName @22
+  A @88 read -> className @6
+  f @154 write -> var @154
+  #a @158 read -> privateName @22
+  A @164 read -> className @6
+  g @175 write -> var @175
+  C @202 read -> className @185

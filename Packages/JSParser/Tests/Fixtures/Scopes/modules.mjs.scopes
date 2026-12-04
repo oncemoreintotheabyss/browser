@@ -1,0 +1,11 @@
+module [0..<152] [strict]
+  - import a @7 [read]
+  - import c @17 [read]
+  - import e @43 [read, captured]
+  - let h @81 [read]
+  function [103..<128] [strict]
+references:
+  c @64 read -> import @17
+  h @72 read -> let @81
+  a @85 read -> import @7
+  e @124 read -> import @43

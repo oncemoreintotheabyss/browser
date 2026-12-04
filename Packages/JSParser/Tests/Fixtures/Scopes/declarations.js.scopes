@@ -1,0 +1,17 @@
+script [0..<85] []
+  - var a @4 [written]
+  - let b @15 [read, captured]
+  - function c @27 []
+  function [18..<84] []
+    - parameter d @29 [read]
+    - var e @40 [written]
+    block [49..<70] []
+      - let a @55 [read]
+references:
+  a @4 write -> var @4
+  e @40 write -> var @40
+  d @44 read -> parameter @29
+  b @59 read -> let @15
+  e @62 write -> var @40
+  a @66 read -> let @55
+  f @80 read -> free

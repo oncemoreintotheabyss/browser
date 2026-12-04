@@ -1,0 +1,8 @@
+0 [script-off] FOO&#x000D;ZOO
+0 [script-on] FOO&#x000D;ZOO
+9 [script-off] <plaintext>?filler?text?
+9 [script-on] <plaintext>?filler?text?
+28 [script-off] <!DOCTYPE html><pre>????A</pre>
+28 [script-on] <!DOCTYPE html><pre>????A</pre>
+29 [script-off] <!DOCTYPE html><pre>??A</pre>
+29 [script-on] <!DOCTYPE html><pre>??A</pre>

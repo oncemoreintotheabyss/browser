@@ -1,0 +1,6 @@
+6 [script-off] <!DOCTYPE html><html><head></head><body><pre>
+6 [script-on] <!DOCTYPE html><html><head></head><body><pre>
+11 [script-off] <!DOCTYPE html><pre>&#x0a;&#x0a;A</pre>
+11 [script-on] <!DOCTYPE html><pre>&#x0a;&#x0a;A</pre>
+18 [script-off] <!DOCTYPE html><textarea>
+18 [script-on] <!DOCTYPE html><textarea>

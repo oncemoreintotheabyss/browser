@@ -1,0 +1,8 @@
+30 [script-off] <a><table><td><a><table></table><a></tr><a></table><b>X</b>C
+30 [script-on] <a><table><td><a><table></table><a></tr><a></table><b>X</b>C
+77 [script-off] <a href="blah">aba<table><a href="foo">br<tr><td></td></tr>x
+77 [script-on] <a href="blah">aba<table><a href="foo">br<tr><td></td></tr>x
+90 [script-off] <a><table><a></table><p><a><div><a>
+90 [script-on] <a><table><a></table><p><a><div><a>
+101 [script-off] <a><table><td><a><table></table><a></tr><a></table><a>
+101 [script-on] <a><table><td><a><table></table><a></tr><a></table><a>

@@ -1,0 +1,2 @@
+46 [script-off] <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"><html></ht
+46 [script-on] <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"><html></ht

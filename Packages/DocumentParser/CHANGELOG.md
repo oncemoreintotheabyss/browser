@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Serialized HTML fragments from the DOM, tested by round-tripping the tree-construction suite.
+
 - Ran the html5lib tree-construction tests through the real DOM, with an expected-failure ratchet.
 - Wrote trees in the html5lib tree-construction format.
 - Parsed fragments into an element, as setting `innerHTML` does.

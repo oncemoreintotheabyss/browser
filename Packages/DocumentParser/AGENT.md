@@ -4,9 +4,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-The join between the HTML parser and the DOM (plan components E3 and E4, milestone E-1). It pulls tree-construction events from `HTMLParser`'s `HTMLTreeBuilder` and applies them to a `DOMTree` from the `DOM` package: whole documents, and fragments parsed into an element as setting `innerHTML` does. It also does the work the HTML standard assigns to element creation, insertion, and popping that the tree builder leaves to its consumer: template contents, form owner association, and the `selectedcontent` copy.
+The join between the HTML parser and the DOM (plan components E3 and E4, milestone E-1). It pulls tree-construction events from `HTMLParser`'s `HTMLTreeBuilder` and applies them to a `DOMTree` from the `DOM` package: whole documents, and fragments parsed into an element as setting `innerHTML` does. It also does the work the HTML standard assigns to element creation, insertion, and popping that the tree builder leaves to its consumer: template contents, form owner association, and the `selectedcontent` copy. And the way back: the HTML fragment serialization algorithm, which is what `innerHTML` returns.
 
-Not here: decoding bytes, running scripts, `document.write()`, custom elements, form control state (values, checkedness, the reset algorithm), and serializing back to HTML.
+Not here: decoding bytes, running scripts, `document.write()`, custom elements, form control state (values, checkedness, the reset algorithm), shadow roots, and XML serialization.
 
 Where the rest attaches:
 
@@ -22,6 +22,7 @@ Exposed: `DocumentTree`, a `Sendable` struct holding `dom: DOMTree` plus what th
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
 - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment.
 - `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.
+- `serializeHTMLFragment(of:isScriptingEnabled:) -> String`: the HTML fragment serialization algorithm, which writes the children of an element, document, or document fragment (a `template`'s contents for a `template`).
 - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
 Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `DOMTree`, `NodeID`, `Namespace`, `Attribute`, and `DocumentMode` from `DOM`.
@@ -38,10 +39,14 @@ The html5lib tree-construction tests, `html/syntax/parsing/resources/*.dat` in w
 - `fragmentsApplyInEveryContext` parses every input of the suite as a fragment in eleven contexts inside a `form` and a `select`. It has no expected trees; a debug build stops if the DOM refuses an insertion.
 - Status: 3,898 of 3,904 runs pass. The six that do not are the four `scripted_*.dat` files, which need a script to run during parsing, the same as in `HTMLParser`. The four `selectedcontent` tests in `webkit02.dat` that `HTMLParser`'s own recorder cannot pass pass here. No test passes in `HTMLParser`'s recorder and fails through the DOM.
 
+Serialization is checked by round trips. `HTMLSerializationRoundTripTests` parses every document input of the same suite, serializes it, parses the result, and compares the two trees. `Tests/ExpectedFailures/round-trip/<file>.txt` lists the inputs that do not survive, with the same ratchet. Every one is a case the standard says does not round-trip: a doctype's public and system identifiers are not serialized (so the mode changes), `plaintext` has no end tag, a leading newline in `pre`, `textarea`, and `listing` is dropped, a carriage return becomes a newline, text that looks like markup in `script` or a comment, and trees the parser builds but would not build from their own markup (nested `a` through a `table`, a `p` around a `table` in quirks mode). Status: 3,319 of 3,492 document runs round-trip.
+
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **HTML serialization lives here, next to parsing.** It needs the template contents side table, and it is the inverse of what this package does. It walks with an explicit stack, not the standard's recursion. Elements that serialize as void and the raw text parents are HTML-namespace checks: the standard's element types are HTML elements. Scripting is a parameter, false by default, because no document has a browsing context yet; a document parsed with scripting on must be serialized with it on to round-trip its `noscript`. Rejected: a separate serializer package (one more package for one file, and it would need the side table too).
+- **Serialization is tested by round-tripping the parser's own suite**, with a ratchet of the inputs the standard says do not survive. Rejected: comparing with a browser's `innerHTML` output (nothing in the repo runs one), and hand-written expected strings for the whole suite.
 - **The package is named `DocumentParser`.** It collides with nothing in Foundation, SwiftUI, or WebKit (checked against the SDK's headers and Swift interfaces). Rejected: `HTMLDocument` (the DOM interface of that name will want it in the Bindings or Document package), `DOMParser` (a web API a binding will expose), and `HTMLTreeBuilder` (taken by `HTMLParser`).
 - **The tree and its side tables travel together as `DocumentTree`.** The DOM package does not model template contents or form owners, so they live in dictionaries next to the `DOMTree`, in one value. Rejected: extending `DOMTree` from here (stored state cannot be added in an extension), and two `inout` arguments on every call.
 - **Template contents are side-table document fragments owned by the template's own document.** The standard's "appropriate template contents owner document" is an inert document, created once per document that has a browsing context. A parsed document has none here, so it is its own owner. A `template` created through the DOM directly gets its contents the first time a fragment is parsed into it. When the DOM models template contents, the side table goes away.

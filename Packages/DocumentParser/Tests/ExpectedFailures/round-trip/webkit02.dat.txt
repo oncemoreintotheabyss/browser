@@ -1,0 +1,4 @@
+19 [script-off] <svg><foreignObject><div>foo</div><plaintext></foreignObject
+19 [script-on] <svg><foreignObject><div>foo</div><plaintext></foreignObject
+21 [script-off] </foreignObject><plaintext><div>foo</div>
+21 [script-on] </foreignObject><plaintext><div>foo</div>

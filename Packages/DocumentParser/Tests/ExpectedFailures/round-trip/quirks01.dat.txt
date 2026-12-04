@@ -1,0 +1,8 @@
+0 [script-off] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN"
+0 [script-on] <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN"
+1 [script-off] <!DOCTYPE html SYSTEM "http://www.ibm.com/data/dtd/v11/ibmxh
+1 [script-on] <!DOCTYPE html SYSTEM "http://www.ibm.com/data/dtd/v11/ibmxh
+2 [script-off] <!DOCTYPE html PUBLIC "html"><p><table>
+2 [script-on] <!DOCTYPE html PUBLIC "html"><p><table>
+3 [script-off] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"
+3 [script-on] <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"

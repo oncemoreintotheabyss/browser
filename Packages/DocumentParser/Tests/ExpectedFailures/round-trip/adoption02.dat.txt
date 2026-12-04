@@ -1,0 +1,2 @@
+3 [script-off] <a><table><marquee></table><a>
+3 [script-on] <a><table><marquee></table><a>

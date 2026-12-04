@@ -19,3 +19,7 @@ identifier_name:
   max_length:
     warning: 70
     error: 70
+
+# Comments cite spec sections by URL, and a URL cannot be wrapped.
+line_length:
+  ignores_urls: true

@@ -15,15 +15,14 @@ Where the rest attaches:
 
 ## Contract
 
-Exposed, all `Sendable`:
+Exposed: `DocumentTree`, a `Sendable` struct holding `dom: DOMTree` plus what the DOM package does not model yet. Its members:
 
-- `DocumentTree`: a struct holding `dom: DOMTree` plus what the DOM package does not model yet.
-  - `init(dom:)`: wrap an existing tree, or start with an empty one.
-  - `parseDocument(_:isScriptingEnabled:) -> NodeID`: parse a whole document into a new HTML document in `dom` and return it. The scripting flag only changes how `<noscript>` is parsed.
-  - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
-  - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment.
-  - `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.
-  - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
+- `init(dom:)`: wrap an existing tree, or start with an empty one.
+- `parseDocument(_:isScriptingEnabled:) -> NodeID`: parse a whole document into a new HTML document in `dom` and return it. The scripting flag only changes how `<noscript>` is parsed.
+- `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
+- `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment.
+- `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.
+- `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
 Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `DOMTree`, `NodeID`, `Namespace`, `Attribute`, and `DocumentMode` from `DOM`.
 

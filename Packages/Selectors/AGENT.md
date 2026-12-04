@@ -25,6 +25,7 @@ Exposed, all `Sendable`, `Hashable` plain data:
 - For CSS Nesting: `SelectorParser.parseNestedSelectorList` parses a nested style rule's prelude and returns it with `&` written out (`> .a` as `& > .a`); `SelectorList.replacingNestingSelector(with:)` replaces every `&` with `:is()` of the parent rule's selectors; `containsNestingSelector` says whether there is one.
 - `serialization` on `SelectorList`, `ComplexSelector`, and `RelativeSelector`: the CSSOM's "serialize a group of selectors".
 - `SelectorSpecificity`: `identifiers`, `classes`, `types` (the specification's A, B, C), `Comparable`. `ComplexSelector.specificity` computes it; `SelectorList.maximumSpecificity` is what `:is()` uses, not what a style rule uses.
+- `SelectorBucketKey` and `ComplexSelector.bucketKey`: the ID, classes, and local name the selector's subject must have, for filing rules into buckets.
 - `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it. Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, attribute lookup (by namespace and local name, and by local name in every namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `language`, `directionality` (`Directionality`).
 - `SelectorMatcher<Tree>`: created with a tree and an optional `scope` element; `matches(_:_:)` for a `SelectorList` or a `ComplexSelector`, `matchesOriginatingElement(_:_:)` for a selector with a pseudo-element, and `specificity(of:matching:)` for the most specific selector of a list that matches.
 
@@ -37,6 +38,7 @@ Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization
 - `matches` is false for a selector with a pseudo-element. For `::before` rules ask `matchesOriginatingElement` and read `ComplexSelector.pseudoElement`. The pseudo-classes after a pseudo-element (`::selection:hover`) are data for Style; the matcher does not look at them. An unknown `::-webkit-` pseudo-element must match nothing.
 - A style rule's specificity for an element is `specificity(of:matching:)`, or `ComplexSelector.specificity` of each selector kept next to the rule. Specificity is computed on every call.
 - For a nested style rule: `parseNestedSelectorList` on its prelude, then `replacingNestingSelector(with:)` with the parent rule's already resolved selectors, outermost rule first. Keep the unresolved list for serialization and the resolved one for matching and specificity.
+- File each rule under its `ComplexSelector.bucketKey` (ID, else a class, else local name, else a catch-all) and match an element only against the buckets it can be in. The key's documentation says how case affects the keys.
 - Nothing is cached: `:nth-child()` counts siblings each time and `:has()` walks the subtree for each anchor. Bloom filters, nth-index caches, and invalidation sets are Style's to add on top.
 
 ## Conformance
@@ -54,6 +56,7 @@ The fixtures, all under `Tests/Fixtures/`:
 
 - `Parsing/`: JSON files of selector lists that are valid, with their serialization, or invalid. The `parse-*.json` and `invalid-pseudos.json` files are ports of the files of the same name in wpt `css/selectors/parsing/`; the others are written here from the specifications, and say which sections.
 - `Matching/`: pairs of `<name>.json`, selectors with the IDs of the elements they match, and `<name>.xml`, the tree. The tree is read by Foundation's `XMLParser` into a real `DOMTree` and matched through `DOMSelectorTree`. A case stands for a `querySelectorAll()`, `querySelector()`, `matches()`, or `closest()` call, or for a style rule. Each file's `source` says which wpt files it ports and what was changed to make them a tree and a list; files without a `commit` are written here.
+- `BucketKeys/`: JSON files of selectors with their bucket key.
 - `Nesting/`: JSON files of a parent rule's selectors and a nested rule's prelude, with what the prelude serializes to once absolute and once resolved, and the resolved specificities.
 - `Specificity/`: JSON files of selectors with their specificity. `wpt.json` holds the selectors of wpt's specificity tests, which observe specificity through the cascade; the expected values there were worked out by hand from section 15.
 - `Structure/`: pairs of `<name>.css` and `<name>.parsed`, a selector list and what Swift's `dump` prints for the parsed result. `SELECTORS_RECORD_FIXTURES=1 script/test` records the `.parsed` file of a new fixture; read it before committing it.
@@ -61,6 +64,8 @@ The fixtures, all under `Tests/Fixtures/`:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **The fast-reject data is the subject's own ID, classes, and local name, and no more.** `ComplexSelector.bucketKey` reads the rightmost compound selector and does not look inside `:is()` or `:where()`. That is what a rule hash needs, and it is always a necessary condition. Rejected for now: ancestor hashes for a bloom filter, which only pay once Style has a filter to test them against and a way to keep it current; they can be computed from the same data when it does.
 
 - **The nesting selector is resolved by rewriting, not by the matcher.** `replacingNestingSelector(with:)` puts `:is()` of the parent rule's selectors where each `&` was, which is how CSS Nesting defines `&`. Matching and specificity then need no parent rule: `:is()` already takes its most specific argument. Rejected: giving the matcher a parent selector list to consult at every `&`, a second input that every caller would have to thread through for something that is fixed once the stylesheet is parsed. The parent's selectors with a pseudo-element are left out, as the specification says. "Contains the nesting selector" is decided from the parsed data, so an `&` inside a dropped item of a forgiving list does not count, where the specification counts the token.
 

@@ -1,10 +1,9 @@
 import WebURL
 
 extension Fetcher {
-  /// "HTTP-network-or-cache fetch", without a cache: the request headers the standard adds,
-  /// cookies, then the network. Authentication entries and prompts, Fetch metadata headers,
-  /// keepalive quotas, and the HTTP cache are seams; with no cache, step 25 makes the cache
-  /// mode "no-store" for every request.
+  /// "HTTP-network-or-cache fetch": the request headers the standard adds, cookies, then the
+  /// HTTP cache or the network. Authentication entries and prompts, Fetch metadata headers,
+  /// and keepalive quotas are seams.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
   func httpNetworkOrCacheFetch(_ request: Request) async -> Response {
@@ -28,7 +27,7 @@ extension Fetcher {
     }
     let includeCredentials = Self.includesCredentials(httpRequest)
     if includeCredentials { await appendCookie(&httpRequest) }
-    var response = await httpNetworkFetch(httpRequest, includeCredentials: includeCredentials)
+    var response = await cacheOrNetworkFetch(&httpRequest, includeCredentials: includeCredentials)
     if response.isNetworkError { return response }
     response.urlList = httpRequest.urlList
     return response

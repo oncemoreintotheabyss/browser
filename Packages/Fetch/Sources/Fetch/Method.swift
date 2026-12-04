@@ -37,6 +37,14 @@ public struct Method: Sendable, Hashable, ExpressibleByStringLiteral, CustomStri
   /// https://fetch.spec.whatwg.org/#cors-safelisted-method
   public var isCORSSafelisted: Bool { [Self.get, Self.head, Self.post].contains(self) }
 
+  /// Whether the method is only a read, with no effect the client asked for: `GET`, `HEAD`,
+  /// `OPTIONS`, and `TRACE`. An unsafe method invalidates stored responses.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1
+  public var isSafe: Bool {
+    ["GET", "HEAD", "OPTIONS", "TRACE"].contains(rawValue)
+  }
+
   /// Whether sending the request twice has the same effect as sending it once: the safe
   /// methods `GET`, `HEAD`, `OPTIONS`, and `TRACE`, and `PUT` and `DELETE`. Methods are
   /// case-sensitive.

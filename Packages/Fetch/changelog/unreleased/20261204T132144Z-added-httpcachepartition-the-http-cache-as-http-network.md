@@ -1,0 +1,1 @@
+- Added `HTTPCachePartition`, the HTTP cache as HTTP-network-or-cache fetch uses it, and `Fetcher(httpCache:)`: stored responses per cache mode, conditional requests for stale ones, 304s freshening them, and invalidation after unsafe methods.

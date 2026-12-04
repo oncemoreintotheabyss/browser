@@ -10,15 +10,15 @@ RSpec.describe Conformance::Result do
       file = File.join(fixtures, 'results/HTMLParser/html5lib-tests-tokenizer-tokenizer-test1-test.json')
 
       expect(described_class.read(file)).to have_attributes(
-        area: 'HTML',
+        area:              'HTML',
         expected_failures: 10,
-        name: 'html5lib-tests tokenizer',
-        package: 'HTMLParser',
-        passing: 5000,
-        path: 'tokenizer/test1.test',
-        revision: 'c5495c539ca8a79c3c5107f5f14010bcff9a35d5',
-        suite: 'html5lib-tests',
-        total: 5010
+        name:              'html5lib-tests tokenizer',
+        package:           'HTMLParser',
+        passing:           5000,
+        path:              'tokenizer/test1.test',
+        revision:          'c5495c539ca8a79c3c5107f5f14010bcff9a35d5',
+        suite:             'html5lib-tests',
+        total:             5010
       )
     end
 

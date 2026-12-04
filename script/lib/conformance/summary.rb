@@ -42,10 +42,10 @@ module Conformance
     def row(results)
       results.first.with(
         expected_failures: results.sum(&:expected_failures),
-        passing: results.sum(&:passing),
-        path: common_path(results.map(&:path)),
-        revision: results.map(&:revision).uniq.join(' '),
-        total: results.sum(&:total)
+        passing:           results.sum(&:passing),
+        path:              common_path(results.map(&:path)),
+        revision:          results.map(&:revision).uniq.join(' '),
+        total:             results.sum(&:total)
       )
     end
 

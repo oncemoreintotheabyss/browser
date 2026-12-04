@@ -1,0 +1,1 @@
+- Added Content Security Policy Level 3: parsing from headers and <meta>, source lists, the request, response, inline, navigation, frame-ancestors, base-uri, and eval checks, and violations as data.

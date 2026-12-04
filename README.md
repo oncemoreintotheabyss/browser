@@ -43,6 +43,8 @@ script/test HTMLParser    # test one package
 script/lint
 script/format
 script/generate Name      # generate a new package
+script/changelog-add "…"  # add a changelog entry for your change
+script/changelog-collect  # move pending entries into CHANGELOG.md
 ```
 
 Each package has the same scripts in its own `script/` folder.

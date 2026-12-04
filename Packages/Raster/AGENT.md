@@ -26,7 +26,7 @@ What the CoreGraphics backend does with each command:
 
 - Surface: starts transparent. `size * scale` pixels, rounded up; 1 to 16384 pixels on a side, otherwise `RasterError.invalidSurface`.
 - `fillRectangle`, `fillRoundedRectangle`: antialiased fills. On whole device pixels they are exact. Corners are quarter ellipses; radii are clamped to the rectangle but not otherwise corrected (the producer resolves overlapping radii).
-- `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths. Sides join on the line from the outer corner to the inner corner. `solid`, `double`, `groove`, `ridge`, `inset`, and `outset` are drawn; `dashed` and `dotted` are drawn solid (see Decisions).
+- `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths. Sides join on the line from the outer corner to the inner corner. Every style is drawn (see Decisions for the proportions and their limits).
 - `drawGlyphRun`: glyph outlines filled with CoreText, gray antialiasing, fractional positions kept. A run whose font cannot be found draws nothing.
 - `drawImage`: the source part scaled to the destination with CoreGraphics' default interpolation. An image missing from the resources draws nothing.
 - `pushClip`, `pushRoundedClip`, `pushTransform`, `pushOpacity` and their pops: one stack. A pop closes the innermost push whatever its kind, a pop with nothing open is ignored, and pushes left open are closed at the end.
@@ -69,16 +69,19 @@ When the sides differ in color, or any has a style other than a solid line, each
 
 A side's part of the box is a six-cornered polygon: the two outer corners, the two corners of the padding box, and, where the padding box's corner is itself rounded, the far corner of that curve's bounding box. Rejected: half planes through the outer and inner corners. They are unbounded, and reach the band on the far side of the box.
 
-### Border styles: double and the four 3D styles are drawn; dashed and dotted are solid for now
+### Every border style is drawn; dash patterns are centered, not fitted
 
 Each side is painted in its own style inside the group described below, so styles can differ per side and all of them follow rounded corners.
 
 - `double`: the side's color, with the middle third of the width cleared. A side thinner than 3 CSS pixels is solid, since it has no room for a gap.
 - `inset`, `outset`: the top and left sides in one shade and the bottom and right in the other. The dark shade is two thirds of each color component; the light shade is the color itself.
 - `groove`, `ridge`: the outer half of the width as `inset` and the inner half as `outset`, or the reverse.
-- `dashed`, `dotted`: drawn as `solid`. A wrong style still puts a line of the correct width and color in the correct place.
+- `dashed`: a stroke along the middle of the band, dashes and gaps three times the side's width, a dash centered on the middle of the side.
+- `dotted`: the same stroke with round dots as wide as the side and as far apart, a dot centered on the middle of the side.
 
-Limits: CSS leaves the shades of the 3D styles to the browser, and browsers lighten very dark colors so that a black groove is still visible; here black stays black and the two halves look the same. Dashes and dots are the next thing to add. The design that fits the rest: for each side, stroke the middle line of the band (`edge(inset: 0.5)`) with a dash pattern and a line wide enough to cover the band, inside the same group, so the band clip and the side's region trim it. The work is in the pattern: CSS wants whole dashes at both ends of a side, so the gap must be fitted to the length of each side's stretch of that line, corners included.
+A side's stroke is two paths that start at the middle of the side and run outward through the whole corner at each end (`BorderSideLine`); the side's region trims them at the joins. Starting in the middle makes the pattern symmetric without measuring the length of a curve.
+
+Limits: CSS leaves all of these proportions to the browser. The pattern is not fitted to the side, so a side can end in part of a dash or in a gap, and a corner can be empty; browsers adjust the gap so that sides end in whole dashes. Where a rounded corner joins sides of different widths, dots (which are as wide as their own side) do not fill the band. Browsers lighten very dark colors so that a black groove is still visible; here black stays black and the two halves look the same.
 
 ### Text: gray antialiasing, subpixel positions, no LCD smoothing
 

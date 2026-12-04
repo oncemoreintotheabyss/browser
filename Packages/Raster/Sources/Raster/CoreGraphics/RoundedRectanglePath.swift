@@ -62,7 +62,7 @@ struct RoundedRectanglePath {
 
   /// Adds a quarter ellipse from the path's current point to `end`, bulging
   /// toward `corner`. When the two points are the same, adds nothing.
-  private static func addCorner(to path: CGMutablePath, around corner: CGPoint, end: CGPoint) {
+  static func addCorner(to path: CGMutablePath, around corner: CGPoint, end: CGPoint) {
     let start = path.currentPoint
     let distance = controlPointDistance
     let control1 = CGPoint(

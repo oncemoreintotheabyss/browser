@@ -10,7 +10,7 @@ extension Painter {
     let visible = BorderSide.allCases.map { border.edge($0) }.filter { $0.width > 0 }
     guard let first = visible.first else { return }
 
-    let plain = visible.allSatisfy { $0.color == first.color && $0.style.isDrawnSolid }
+    let plain = visible.allSatisfy { $0.color == first.color && $0.style == .solid }
     if plain {
       // One color all round and nothing but solid lines: no joins to cut,
       // so the band is filled whole.
@@ -54,13 +54,5 @@ extension Border {
     case .right: right
     case .top: top
     }
-  }
-}
-
-extension BorderStyle {
-  /// Whether the style is, today, painted as one unbroken line in the
-  /// side's own color.
-  var isDrawnSolid: Bool {
-    self == .solid || self == .dashed || self == .dotted
   }
 }

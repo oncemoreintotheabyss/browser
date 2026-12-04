@@ -70,12 +70,75 @@ import Testing
     #expect(bitmap.isFilled(with: Self.darkRed, columns: 6..<14, rows: 18..<20))
   }
 
-  /// Until dashes and dots are drawn, they are a solid line: the width and
-  /// color are still correct.
-  @Test(arguments: [BorderStyle.dashed, .dotted])
-  func dashesAndDotsAreSolidForNow(style: BorderStyle) throws {
-    let bitmap = try Self.bitmap(style: style, width: 2)
+  /// A 40 by 40 box whose top side alone is drawn, 2 pixels wide.
+  static func topSide(style: BorderStyle) throws -> Bitmap {
+    let outline = RoundedRectangle(rectangle: Rectangle(left: 0, top: 0, width: 40, height: 40))
+    let border = Border(
+      outline: outline,
+      top: BorderEdge(width: 2, color: .red, style: style),
+      right: .none,
+      bottom: .none,
+      left: .none
+    )
+    return try render([.drawBorder(border: border)], width: 40, height: 40)
+  }
 
-    #expect(bitmap.count(of: .red) == 400 - 256)
+  /// Dashes and gaps are three times the width, with a dash centered on
+  /// the middle of the side.
+  @Test func dashesAreCenteredOnTheSide() throws {
+    let bitmap = try Self.topSide(style: .dashed)
+
+    #expect(bitmap.isFilled(with: .red, columns: 17..<23, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .clear, columns: 23..<29, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .red, columns: 29..<35, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .clear, columns: 11..<17, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .red, columns: 5..<11, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .clear, columns: 0..<40, rows: 2..<40))
+  }
+
+  /// Dots are as wide as the side and as far apart, with a dot centered on
+  /// the middle of the side.
+  @Test func dotsAreCenteredOnTheSide() throws {
+    let bitmap = try Self.topSide(style: .dotted)
+
+    for center in [12, 16, 20, 24, 28] {
+      #expect(bitmap.pixel(column: center - 1, row: 0).alpha > 100)
+      #expect(bitmap.pixel(column: center, row: 1).alpha > 100)
+      #expect(bitmap.isFilled(with: .clear, columns: (center + 1)..<(center + 3), rows: 0..<2))
+    }
+    #expect(bitmap.isFilled(with: .clear, columns: 0..<40, rows: 2..<40))
+  }
+
+  /// Dashes follow a rounded corner instead of stopping at it.
+  @Test func dashesFollowRoundedCorners() throws {
+    let outline = RoundedRectangle(
+      rectangle: Rectangle(left: 0, top: 0, width: 80, height: 80),
+      radius: 40
+    )
+    let edge = BorderEdge(width: 4, color: .red, style: .dashed)
+
+    let dashed = try render(
+      [.drawBorder(border: Border(outline: outline, edge: edge))], width: 80, height: 80)
+    let solid = try Self.circle(width: 4)
+
+    // The dashed ring covers roughly half of what the solid ring covers
+    // (more than half here: each side's stretch of the ring starts and ends
+    // inside a dash), and nothing the solid ring does not.
+    let dashedInk = dashed.bytes.count { $0 != 0 }
+    let solidInk = solid.bytes.count { $0 != 0 }
+    #expect(dashedInk > solidInk * 4 / 10)
+    #expect(dashedInk < solidInk * 7 / 10)
+    #expect(zip(dashed.bytes, solid.bytes).allSatisfy { $0 <= $1 })
+  }
+
+  /// A solid red ring 80 pixels across.
+  static func circle(width: Double) throws -> Bitmap {
+    let outline = RoundedRectangle(
+      rectangle: Rectangle(left: 0, top: 0, width: 80, height: 80),
+      radius: 40
+    )
+    let edge = BorderEdge(width: width, color: .red)
+    return try render(
+      [.drawBorder(border: Border(outline: outline, edge: edge))], width: 80, height: 80)
   }
 }

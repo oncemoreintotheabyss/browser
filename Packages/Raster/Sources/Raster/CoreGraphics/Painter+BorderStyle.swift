@@ -17,7 +17,9 @@ extension Painter {
     let raised = side.facesTheLight ? light : dark
 
     switch edge.style {
-    case .dashed, .dotted, .solid: fill(region, color: light)
+    case .dashed: paintDashes(side, of: geometry)
+    case .dotted: paintDots(side, of: geometry)
+    case .solid: fill(region, color: light)
     case .double: paintDouble(region, of: geometry, edge: edge)
     case .groove: paintHalves(region, of: geometry, outer: sunken, inner: raised)
     case .inset: fill(region, color: sunken)

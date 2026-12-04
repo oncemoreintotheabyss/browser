@@ -1,0 +1,28 @@
+{
+  "description": "A block with clear: left whose hypothetical position (its top margin collapsed with the bottom margin above) is not past the float gets clearance, which puts its top border edge at the float's bottom outer edge. The paragraph that states the pass condition is left out.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/floats-clear/clear-clearance-calculation-002.xht",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "line-height": { "pixels": 20 }, "min-height": 160, "width": 100 },
+              "children": [
+                { "node": 4, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "height": 20, "line-height": { "pixels": 20 }, "margin-bottom": 80, "width": 100 } },
+                { "node": 5, "style": { "display": "block", "float": "left", "font-family": [{ "name": "Ahem" }], "font-size": 20, "height": 40, "line-height": { "pixels": 20 }, "width": 100 } },
+                { "node": 6, "style": { "clear": "left", "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 20, "height": 20, "line-height": { "pixels": 20 }, "margin-top": 60, "width": 100 } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

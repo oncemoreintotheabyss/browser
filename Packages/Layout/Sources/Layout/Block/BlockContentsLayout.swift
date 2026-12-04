@@ -21,32 +21,13 @@ extension BlockLayout {
       y: edges.border.top + edges.padding.top
     )
     var contents: BlockContents
-    if box.children.contains(where: \.isInFlowBlockLevel) {
+    if Self.holdsBlocks(box) {
       var flow = BlockFlow(
         topAdjoinsFirstChild: adjacency.topAdjoinsFirstChild,
         contentOrigin: contentOrigin,
         frame: frame
       )
-      if !adjacency.topAdjoinsFirstChild {
-        // A top border or padding, or a new formatting context, settles
-        // where the margins above end.
-        floats.placeQueued(at: frame.top)
-      }
-      for child in box.children {
-        layoutChild(child, in: containingBlock, flow: &flow, floats: &floats)
-      }
-      if !floats.queue.isEmpty {
-        floats.placeQueued(at: flow.endPosition)
-      }
-      flow.finish(floatContext: floats)
-      contents = BlockContents(
-        fragments: flow.fragments,
-        height: flow.cursor,
-        escapedTop: flow.escapedTop,
-        trailing: flow.trailing,
-        hasInFlowChildren: true,
-        hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
-      )
+      contents = layoutBlocks(of: box, in: containingBlock, flow: &flow, floats: &floats)
     } else {
       if !box.children.isEmpty {
         // Inline content goes in line boxes, which margins do not collapse
@@ -66,6 +47,50 @@ extension BlockLayout {
     return contents
   }
 
+  /// Whether a block container's children are laid out one under the other
+  /// rather than in lines: when one of them is a block in normal flow, or
+  /// when they are all floats (and white space that collapses away), which
+  /// makes no line boxes.
+  private static func holdsBlocks(_ box: Box) -> Bool {
+    if box.children.contains(where: \.isInFlowBlockLevel) { return true }
+    return box.children.contains(where: \.isOutOfFlow)
+      && box.children.allSatisfy(\.isCollapsibleWhiteSpaceOrOutOfFlow)
+  }
+
+  /// Lays out the children of a block container that holds blocks, in
+  /// `flow`.
+  private func layoutBlocks(
+    of box: Box,
+    in containingBlock: ContainingBlock,
+    flow: inout BlockFlow,
+    floats: inout FloatContext
+  ) -> BlockContents {
+    if !flow.topAdjoinsFirstChild {
+      // A top border or padding, or a new formatting context, settles
+      // where the margins above end.
+      floats.placeQueued(at: flow.frame.top)
+    }
+    for child in box.children where !child.isCollapsibleWhiteSpace {
+      layoutChild(child, in: containingBlock, flow: &flow, floats: &floats)
+    }
+    // Floats still waiting go where the margins gathered so far end, unless
+    // those margins collapse with the container's own top margin and that
+    // with its parent's, when they wait on: the container is placed at its
+    // parent's top, and whatever settles that settles them.
+    if !floats.queue.isEmpty, !(flow.isAtUnsettledTop && flow.frame.joinsContainerTop) {
+      floats.placeQueued(at: flow.endPosition)
+    }
+    flow.finish(floatContext: floats)
+    return BlockContents(
+      fragments: flow.fragments,
+      height: flow.cursor,
+      escapedTop: flow.escapedTop,
+      trailing: flow.trailing,
+      hasInFlowChildren: box.children.contains(where: \.isInFlowBlockLevel),
+      hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
+    )
+  }
+
   /// Lays out one child of a block container whose children are block-level
   /// boxes, and places it in `flow`.
   private func layoutChild(
@@ -77,12 +102,31 @@ extension BlockLayout {
     let containingBlockLeft = flow.frame.left + flow.contentOrigin.x
     if child.isFloat {
       let float = layoutFloat(child, in: containingBlock, containingBlockLeft: containingBlockLeft)
-      floats.queue.append(float.placement)
+      if flow.isAtUnsettledTop || !floats.queue.isEmpty {
+        floats.queue.append(float.placement)
+      } else {
+        _ = floats.place(float.placement, minimumTop: flow.endPosition)
+      }
       flow.add(float)
+      return
+    }
+    if child.style.clear != .none,
+      layoutWithClearance(child, in: containingBlock, flow: &flow, floats: &floats)
+    {
       return
     }
     let position = flow.nextPosition(containingBlockLeft: containingBlockLeft)
     let laidOut = layout(child, in: containingBlock, at: position, floats: &floats)
+    place(laidOut, at: position, in: &flow, floats: &floats)
+  }
+
+  /// Places a block laid out at `position` in `flow`.
+  func place(
+    _ laidOut: LaidOutBlock,
+    at position: FlowPosition,
+    in flow: inout BlockFlow,
+    floats: inout FloatContext
+  ) {
     flow.place(laidOut)
     if !laidOut.collapsesThrough, !floats.queue.isEmpty {
       // A box with nothing inside that settles its position (an empty box

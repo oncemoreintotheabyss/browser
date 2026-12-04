@@ -19,6 +19,11 @@ struct FlowPosition: Hashable, Sendable {
   /// those of its children.
   var adjoining = CollapsingMargin()
 
+  /// Whether the box's top margin collapses with its container's top
+  /// margin, so that where its top border edge goes is not settled by
+  /// anything above it in the container.
+  var joinsContainerTop = false
+
   /// The position of the root of a block formatting context in its own
   /// coordinates.
   static let origin = Self(containingBlockLeft: 0, above: 0)
@@ -36,7 +41,12 @@ struct FlowPosition: Hashable, Sendable {
   func frame(marginTop: Double, marginLeft: Double) -> BlockFrame {
     var margins = adjoining
     margins.include(marginTop)
-    return BlockFrame(left: containingBlockLeft + marginLeft, above: above, adjoining: margins)
+    return BlockFrame(
+      left: containingBlockLeft + marginLeft,
+      above: above,
+      adjoining: margins,
+      joinsContainerTop: joinsContainerTop
+    )
   }
 }
 
@@ -51,6 +61,10 @@ struct BlockFrame: Hashable, Sendable {
 
   /// The margins adjoining the box's top margin, its own included.
   var adjoining: CollapsingMargin
+
+  /// Whether the box's top margin collapses with its container's top
+  /// margin (see ``FlowPosition/joinsContainerTop``).
+  var joinsContainerTop = false
 
   /// The top border edge if no child's margin collapses with the box's top
   /// margin.

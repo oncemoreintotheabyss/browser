@@ -47,9 +47,20 @@ struct LaidOutFloat: Sendable {
   /// positioning moves it after that, as it does any box (CSS 2, section
   /// 9.4.3: "Once a box has been laid out according to the normal flow or
   /// floated, it may be shifted relative to this position").
+  ///
+  /// A float still waiting to be placed when its container is done (see
+  /// ``FloatQueue``) is put where it goes if nothing is in its way: at the
+  /// container's top, which the margins collapsing through the container
+  /// settle at the same place as the float.
   func fragment(in context: FloatContext, containerOrigin: Point) -> BoxFragment {
     var fragment = block.fragment
-    let marginBox = context.placements[node] ?? .zero
+    let marginBox =
+      context.placements[node]
+      ?? Point(
+        x: placement.side == .right
+          ? placement.containingBlockRight - placement.size.width : placement.containingBlockLeft,
+        y: containerOrigin.y
+      )
     fragment.borderBox.origin = Point(
       x: marginBox.x + fragment.margin.left - containerOrigin.x + block.relativeOffset.x,
       y: marginBox.y + fragment.margin.top - containerOrigin.y + block.relativeOffset.y

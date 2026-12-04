@@ -1,19 +1,22 @@
 import StyleOutput
 
-/// Floats met while the margins above them are still collapsing, waiting to
-/// be placed where those margins end.
+/// Floats met while the margins above them are still collapsing with their
+/// container's top margin, waiting to be placed where those margins end.
 ///
-/// A float among block-level boxes goes, at the highest, where the next
-/// in-flow content's top border edge goes. When margins are still
-/// collapsing that is not known until that content is reached: in
+/// A float goes, at the highest, at the top of its containing block. When
+/// the container's top margin collapses with margins inside it, where that
+/// top is is not known until something settles it: in
 /// `<body><div style="float: left"></div><p>`, the body's top margin
 /// collapses with the paragraph's, and the float goes at the top of the
-/// body, wherever that ends up. So a float met while margins are pending is
-/// queued, and placed when the next thing that margins cannot collapse
-/// through settles where it is: a block with a top border or padding, a line
-/// box, a box that establishes a block formatting context, or clearance.
-/// CSS 2 leaves this open (its rules only say how high a float may go);
-/// this is what browsers do.
+/// body, wherever that ends up. So such a float is queued, and placed when
+/// the next thing that margins cannot collapse through settles where it
+/// is: a block with a top border or padding, a line box, a box that
+/// establishes a block formatting context, or clearance. A float met once
+/// something in its container has settled goes right away, below the
+/// margins gathered so far. CSS 2 leaves this open (its rules only say how
+/// high a float may go); this is what browsers do, and what the
+/// web-platform-tests `clear-clearance-calculation` and
+/// `adjoining-float-before-clearance` show.
 struct FloatQueue: Sendable {
   private(set) var floats: [FloatToPlace] = []
 

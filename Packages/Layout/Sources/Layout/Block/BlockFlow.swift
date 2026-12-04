@@ -89,6 +89,11 @@ struct BlockFlow {
     hasOnlyCollapsedThroughChildren && topAdjoinsFirstChild
   }
 
+  /// Whether where the next content goes is still unsettled because the
+  /// margins gathered so far collapse with the container's top margin, and
+  /// so may still grow with margins further down.
+  var isAtUnsettledTop: Bool { pendingJoinsContainerTop }
+
   /// The margins that collapse with the container's top margin: those of
   /// its first child, and of everything they are adjoining in turn.
   private(set) var escapedTop = CollapsingMargin()
@@ -120,7 +125,8 @@ struct BlockFlow {
     return FlowPosition(
       containingBlockLeft: containingBlockLeft,
       above: frame.above,
-      adjoining: adjoining
+      adjoining: adjoining,
+      joinsContainerTop: true
     )
   }
 

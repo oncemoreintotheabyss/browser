@@ -31,6 +31,15 @@ import Testing
       }
       return failures
     }
+    try ConformanceResult(
+      name: "test262 generated RegExp",
+      area: .javaScript,
+      suite: "test262",
+      path: "test/\(directory)",
+      passing: files.count - failures.count,
+      total: files.count,
+      expectedFailures: ExpectedFailures.count(in: directory)
+    ).write()
     try ExpectedFailures.check(failures, in: directory)
     print("test262 \(directory): \(files.count - failures.count) / \(files.count) passing")
   }

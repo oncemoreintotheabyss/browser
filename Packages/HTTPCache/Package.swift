@@ -14,16 +14,21 @@ let package = Package(
       targets: ["HTTPCache"]
     )
   ],
+  dependencies: [
+    .package(path: "../Fetch"),
+    .package(path: "../WebURL"),
+  ],
   targets: [
     .target(
       name: "HTTPCache",
+      dependencies: ["Fetch", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "HTTPCacheTests",
-      dependencies: ["HTTPCache"],
+      dependencies: ["Fetch", "HTTPCache", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

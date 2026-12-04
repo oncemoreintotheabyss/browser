@@ -1,0 +1,80 @@
+import Fetch
+
+/// RFC 9111's rules for what a private cache may store, what a request may be given, and
+/// when a stored response must be validated first.
+///
+/// https://www.rfc-editor.org/rfc/rfc9111
+enum CachePolicy {
+  /// Section 3: a `GET` response with a final status other than 206 and 304, without
+  /// `no-store` in the request or the response, and with something that makes it reusable:
+  /// `public`, `private`, `max-age`, `Expires`, or a status that allows a heuristic
+  /// freshness lifetime. `Vary: *` never matches, so it is not stored.
+  static func mayStore(_ response: Response, for request: Request) -> Bool {
+    guard request.method == .get, (200...599).contains(response.status),
+      response.status != 206, response.status != 304
+    else { return false }
+    let responseDirectives = CacheControl(response.headerList)
+    if responseDirectives.contains("no-store")
+      || CacheControl(request.headerList).contains("no-store")
+    {
+      return false
+    }
+    if varyNames(response.headerList).contains("*") { return false }
+    return responseDirectives.contains("public") || responseDirectives.contains("private")
+      || responseDirectives.contains("max-age") || response.headerList.contains("Expires")
+      || Freshness.heuristicallyCacheable.contains(response.status)
+  }
+
+  /// Sections 4.2 and 5.2: whether a stored response must be validated before it is used for
+  /// `request`: it is stale and the request's `max-stale` does not cover it; it is older than
+  /// the request's `max-age` or not fresh enough for its `min-fresh`; or `no-cache` in either
+  /// (`Pragma: no-cache` in a request without `Cache-Control`, section 5.4).
+  static func needsValidation(_ freshness: Freshness, response: HeaderList, request: HeaderList)
+    -> Bool
+  {
+    let stored = CacheControl(response)
+    let asked = CacheControl(request)
+    if stored.contains("no-cache") || asked.contains("no-cache") { return true }
+    if !request.contains("Cache-Control"),
+      request.getDecodeAndSplit("Pragma")?.contains(where: { $0.lowercased() == "no-cache" })
+        == true
+    {
+      return true
+    }
+    if let maxAge = asked.seconds("max-age"), freshness.currentAge > maxAge { return true }
+    if let minFresh = asked.seconds("min-fresh"),
+      freshness.lifetime - freshness.currentAge < minFresh
+    {
+      return true
+    }
+    guard !freshness.isFresh else { return false }
+    guard asked.contains("max-stale"), !stored.contains("must-revalidate") else { return true }
+    guard let maxStale = asked.seconds("max-stale") else {
+      return asked.argument("max-stale") != nil
+    }
+    return freshness.currentAge - freshness.lifetime > maxStale
+  }
+
+  /// The field names a response's `Vary` lists, lowercased (section 4.1).
+  static func varyNames(_ headerList: HeaderList) -> [String] {
+    (headerList.getDecodeAndSplit("Vary") ?? []).map { $0.lowercased() }.filter { !$0.isEmpty }
+  }
+
+  /// Section 4.1: whether `request` has the header fields the stored response was selected
+  /// with, each the same, or absent in both.
+  static func matches(_ entry: CacheEntry, _ request: Request) -> Bool {
+    let names = varyNames(entry.headerList)
+    if names.contains("*") { return false }
+    let stored = selectingHeaders(names: names, request: request)
+    return stored == entry.selectingHeaders
+  }
+
+  /// The request's values of the fields `names` lists, combined and with whitespace around
+  /// commas removed, for the ones it has.
+  static func selectingHeaders(names: [String], request: Request) -> [CacheEntry.Field] {
+    names.sorted().compactMap { name in
+      guard let values = request.headerList.getDecodeAndSplit(name) else { return nil }
+      return CacheEntry.Field(name: name, value: values.joined(separator: ","))
+    }
+  }
+}

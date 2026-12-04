@@ -12,7 +12,7 @@ It grows only when the app needs something from an engine that it cannot get tod
 
 Exposed:
 
-- `Engine`: a `Sendable` value with a `name` and `makePage()`. The app holds several and picks one per tab.
+- `Engine`: a `Sendable` value with an `identifier`, a `name`, and `makePage()`. The app holds several and picks one per tab. The identifier is a reverse-DNS-style string that never changes once an engine ships; the app matches and stores engines by it. The name is for display only.
 - `Page`: a `@MainActor`, observable object made by an engine. State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`, `lastNavigationFailure`. Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`. Content: `contentView`.
 - `NavigationFailure`: a `Sendable`, `Equatable` value an engine translates its own errors into: a `reason` (`cancelled`, `cannotConnectToHost`, `cannotFindHost`, `noNetwork`, `other`, `timedOut`, `tlsFailure`), the `url` that failed, and the engine's `description`.
 
@@ -21,7 +21,7 @@ Consumed: nothing from this repo. Foundation (`URL`), Observation, and SwiftUI (
 Who builds against it: engine adapters (`WebKitEngine`, later `SwiftEngine`) conform; the UI package and the app consume.
 A change here that breaks a dependent updates that dependent in the same PR.
 
-Deliberately left out until the app needs them: HTTP status of the loaded content, favicon, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, engine configuration (user agent, private browsing), and a stable engine identifier for persistence.
+Deliberately left out until the app needs them: HTTP status of the loaded content, favicon, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, and engine configuration (user agent, private browsing).
 
 ## Conformance
 
@@ -31,6 +31,7 @@ No upstream suite. The tests conform a minimal engine to the protocols and use i
 
 Newest first.
 
+- `Engine.identifier` is a `String` in reverse-DNS style (`io.github.oncemoreintotheabyss.WebKitEngine`), named `identifier`, not `id`. Saved sessions store it, so it must outlive renames of the display `name` and of the Swift type. Rejected: `Identifiable` (an `any Engine` existential still does not conform, so `ForEach` gains nothing, and `id` reads as a per-instance identity rather than a per-engine one), a UUID (unreadable in a stored session and easy to paste wrong), and an enum of known engines (the contract cannot list engines that do not exist yet). Two values of the same engine type share an identifier, so it identifies the engine, not the value.
 - `NavigationFailure.Reason` has `cannotConnectToHost` beyond the cases the task asked for (cannot find host, no network, timed out, TLS failure, cancelled, other). A server that is down is one of the commonest failures and reads differently from a name that does not resolve. Everything rarer is `other`, told apart only by `description`; add a case when the app needs to act on it differently, not before.
 - A stopped navigation is reported, as `Reason.cancelled`, rather than hidden by the engine. The engine cannot know whether the app wants to react to a stop; the app decides not to show it as an error. Rejected: leaving `lastNavigationFailure` `nil` on cancel.
 - `NavigationFailure` carries the URL that failed. After a failed navigation an engine's `currentURL` is still the previous content's (or `nil`), so `reload()` would not retry the failure; the app retries by loading `failure.url`. Rejected: a `retry()` command on `Page`, which every engine would implement the same way.

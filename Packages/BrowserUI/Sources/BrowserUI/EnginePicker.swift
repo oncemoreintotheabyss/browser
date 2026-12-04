@@ -8,7 +8,7 @@ struct EnginePicker: View {
 
   var body: some View {
     Menu {
-      ForEach(engines, id: \.name) { engine in
+      ForEach(engines, id: \.identifier) { engine in
         Toggle(engine.name, isOn: isUsing(engine))
       }
     } label: {
@@ -24,7 +24,7 @@ struct EnginePicker: View {
   /// turning the current one off does nothing, since a tab always has one.
   private func isUsing(_ engine: any Engine) -> Binding<Bool> {
     Binding {
-      tab.engineName == engine.name
+      tab.engineIdentifier == engine.identifier
     } set: { isOn in
       if isOn {
         tab.switchEngine(to: engine)

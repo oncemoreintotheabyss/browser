@@ -13,6 +13,14 @@ struct EngineTests {
   }
 
   @Test
+  func `an engine has a stable identifier apart from its display name`() {
+    let engine: any Engine = RecordingEngine()
+
+    #expect(engine.identifier == "test.EngineInterface.RecordingEngine")
+    #expect(engine.identifier != engine.name)
+  }
+
+  @Test
   func `each page an engine makes is independent`() throws {
     let engine: any Engine = RecordingEngine()
     let first = engine.makePage()

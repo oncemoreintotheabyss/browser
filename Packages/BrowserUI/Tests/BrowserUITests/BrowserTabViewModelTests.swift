@@ -49,6 +49,17 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
+  func `engines are told apart by identifier, not by name`() throws {
+    viewModel.load(try #require(URL(string: "https://example.com/first")))
+    viewModel.load(try #require(URL(string: "https://example.com/second")))
+
+    viewModel.switchEngine(to: FakeEngine(identifier: "test.BrowserUI.OtherFakeEngine"))
+
+    #expect(viewModel.engineIdentifier == "test.BrowserUI.OtherFakeEngine")
+    #expect(!viewModel.canGoBack)
+  }
+
+  @Test
   func `switching engines on an empty tab loads nothing`() {
     viewModel.switchEngine(to: HelloEngine())
 

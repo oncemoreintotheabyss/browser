@@ -105,10 +105,11 @@ extension DOMTree {
     case .documentType:
       documentTypes[payload] = DocumentTypeRecord(name: "", publicID: "", systemID: "")
     case .element:
-      let id = elements[payload].attributes.first {
+      let id = attributeSlots(ofElementAt: payload).first {
         $0.localName == "id" && $0.namespace == nil
       }
       indexIDChange(of: node(atRow: row), localName: "id", namespace: nil, from: id?.value, to: nil)
+      removeAttributeSlots(ofElementAt: payload)
       elements[payload] = ElementRecord(namespace: nil, prefix: nil, localName: "")
       templateContentsByTemplate[row] = nil
     case .processingInstruction:

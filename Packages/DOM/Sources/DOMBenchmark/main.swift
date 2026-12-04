@@ -14,20 +14,43 @@ let nodeCount = arguments.first.flatMap { Int($0) } ?? 1_000_000
 /// versions of it on a busy machine. With `recording` as well, it records its
 /// changes while building.
 let onlyPublicAPI = arguments.dropFirst().first == "public"
+/// With `attributes`, only the attribute storage candidates and `DOMTree`.
+let onlyAttributes = arguments.dropFirst().first == "attributes"
 let rounds = 7
 var workload = Workload(nodeCount: nodeCount)
 workload.recordsChanges = onlyPublicAPI && arguments.dropFirst(2).first == "recording"
 
-let measurements =
-  onlyPublicAPI
-  ? [Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds)]
-  : [
-    Measurement.measure(ChildArrayClassGraph.self, workload: workload, rounds: rounds),
-    Measurement.measure(LinkedClassGraph.self, workload: workload, rounds: rounds),
-    Measurement.measure(RowArena.self, workload: workload, rounds: rounds),
-    Measurement.measure(ColumnArena.self, workload: workload, rounds: rounds),
-    Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds),
+@MainActor
+func attributeMeasurements() -> [Measurement] {
+  [
+    Measurement.measure(
+      NamedRowArena<AttributeListPerElement>.self,
+      workload: workload,
+      rounds: rounds
+    ),
+    Measurement.measure(
+      NamedRowArena<AttributesInOneArray>.self,
+      workload: workload,
+      rounds: rounds
+    ),
   ]
+}
+
+let measurements =
+  if onlyPublicAPI {
+    [Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds)]
+  } else if onlyAttributes {
+    attributeMeasurements()
+      + [Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds)]
+  } else {
+    [
+      Measurement.measure(ChildArrayClassGraph.self, workload: workload, rounds: rounds),
+      Measurement.measure(LinkedClassGraph.self, workload: workload, rounds: rounds),
+      Measurement.measure(RowArena.self, workload: workload, rounds: rounds),
+      Measurement.measure(ColumnArena.self, workload: workload, rounds: rounds),
+    ] + attributeMeasurements()
+      + [Measurement.measure(PublicAPITree.self, workload: workload, rounds: rounds)]
+  }
 
 for measurement in measurements where measurement.answers != measurements[0].answers {
   fatalError("\(measurement.title) disagrees with \(measurements[0].title)")

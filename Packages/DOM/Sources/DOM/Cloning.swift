@@ -134,7 +134,22 @@ extension DOMTree {
         in: document
       )
     case .element:
-      let copy = addElement(elements[Int(row.payload)], document: document)
+      let original = elements[Int(row.payload)]
+      let copy = addElement(
+        ElementRecord(
+          namespace: original.namespace,
+          prefix: original.prefix,
+          localName: original.localName
+        ),
+        document: document
+      )
+      let copyPayload = Int(rows[Int(copy.row)].payload)
+      // By index: holding a slice of the slots while appending to them would
+      // copy the whole array.
+      for index in 0..<Int(original.attributeCount) {
+        let attribute = attributeSlot(index, ofElementAt: Int(row.payload))
+        appendAttributeSlot(attribute, toElementAt: copyPayload)
+      }
       if row.hasTemplateContents { establishTemplateContents(of: copy) }
       indexID(ofCopy: copy)
       return copy

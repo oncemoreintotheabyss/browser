@@ -4,7 +4,8 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-element-attribute
   public func attributes(of node: NodeID) -> [Attribute] {
-    elementRecord(of: node)?.attributes ?? []
+    guard let payload = elementPayload(of: node) else { return [] }
+    return Array(attributeSlots(ofElementAt: payload))
   }
 
   /// The value of the first attribute whose qualified name is `qualifiedName`,
@@ -13,8 +14,10 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#dom-element-getattribute
   public func attribute(_ qualifiedName: String, of element: NodeID) -> String? {
-    guard let index = attributeIndex(qualifiedName: qualifiedName, of: element) else { return nil }
-    return attributes(of: element)[index].value
+    guard let payload = elementPayload(of: element),
+      let index = attributeIndex(qualifiedName: qualifiedName, of: element)
+    else { return nil }
+    return attributeSlot(index, ofElementAt: payload).value
   }
 
   /// The value of the attribute with this namespace and local name, as
@@ -26,9 +29,10 @@ extension DOMTree {
     namespace: String?,
     of element: NodeID
   ) -> String? {
-    guard let index = attributeIndex(localName: localName, namespace: namespace, of: element)
+    guard let payload = elementPayload(of: element),
+      let index = attributeIndex(localName: localName, namespace: namespace, of: element)
     else { return nil }
-    return attributes(of: element)[index].value
+    return attributeSlot(index, ofElementAt: payload).value
   }
 
   /// Whether `element` has an attribute whose qualified name is
@@ -148,7 +152,9 @@ extension DOMTree {
     guard let payload = elementPayload(of: element) else { return nil }
     let name =
       isHTMLElementInHTMLDocument(element) ? qualifiedName.asciiLowercased() : qualifiedName
-    return elements[payload].attributes.firstIndex { $0.qualifiedName == name }
+    let attributes = attributeSlots(ofElementAt: payload)
+    let index = attributes.firstIndex { $0.qualifiedName == name }
+    return index.map { $0 - attributes.startIndex }
   }
 
   /// https://dom.spec.whatwg.org/#concept-element-attributes-get-by-namespace
@@ -159,9 +165,9 @@ extension DOMTree {
   ) -> Int? {
     guard let payload = elementPayload(of: element) else { return nil }
     let namespace = namespace == "" ? nil : namespace
-    return elements[payload].attributes.firstIndex {
-      $0.localName == localName && $0.namespace == namespace
-    }
+    let attributes = attributeSlots(ofElementAt: payload)
+    let index = attributes.firstIndex { $0.localName == localName && $0.namespace == namespace }
+    return index.map { $0 - attributes.startIndex }
   }
 
   /// Where in `elements` the record of the element `node` is, or nil when

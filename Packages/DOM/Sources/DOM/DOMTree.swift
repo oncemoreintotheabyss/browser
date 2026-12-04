@@ -19,6 +19,11 @@ public struct DOMTree: Sendable {
   var documents: ContiguousArray<DocumentRecord> = []
   var documentTypes: ContiguousArray<DocumentTypeRecord> = []
   var elements: ContiguousArray<ElementRecord> = []
+  /// The attributes of every element, each element's together, in order.
+  /// See `AttributeSlots.swift`.
+  var attributeSlots: ContiguousArray<Attribute> = []
+  /// How many of `attributeSlots` belong to no element.
+  var unusedAttributeSlotCount = 0
   var characterData: ContiguousArray<String> = []
   /// Keyed by the processing instruction's row. Processing instructions are
   /// rare, so their targets do not earn a column of their own.

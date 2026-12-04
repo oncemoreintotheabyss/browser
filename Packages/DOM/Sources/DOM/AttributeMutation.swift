@@ -7,8 +7,8 @@ extension DOMTree {
   /// Gives the attribute at `index` of the element record at `payload` a new
   /// value.
   mutating func changeAttribute(at index: Int, of element: NodeID, payload: Int, to value: String) {
-    let attribute = elements[payload].attributes[index]
-    elements[payload].attributes[index].value = value
+    let attribute = attributeSlot(index, ofElementAt: payload)
+    attributeSlots[Int(elements[payload].attributeStart) + index].value = value
     indexIDChange(
       of: element,
       localName: attribute.localName,
@@ -29,7 +29,7 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-element-attributes-append
   mutating func appendAttribute(_ attribute: Attribute, to element: NodeID, payload: Int) {
-    elements[payload].attributes.append(attribute)
+    appendAttributeSlot(attribute, toElementAt: payload)
     indexIDChange(
       of: element,
       localName: attribute.localName,
@@ -50,7 +50,7 @@ extension DOMTree {
   ///
   /// https://dom.spec.whatwg.org/#concept-element-attributes-remove
   mutating func removeAttribute(at index: Int, of element: NodeID, payload: Int) -> Attribute {
-    let attribute = elements[payload].attributes.remove(at: index)
+    let attribute = removeAttributeSlot(at: index, ofElementAt: payload)
     indexIDChange(
       of: element,
       localName: attribute.localName,

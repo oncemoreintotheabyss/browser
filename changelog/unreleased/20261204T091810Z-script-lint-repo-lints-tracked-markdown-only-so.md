@@ -1,1 +1,0 @@
-- script/lint-repo lints tracked Markdown only, so gems installed under vendor/ on CI are not linted.

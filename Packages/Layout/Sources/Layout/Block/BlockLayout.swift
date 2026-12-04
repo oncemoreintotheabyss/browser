@@ -38,8 +38,12 @@ struct BlockLayout {
   /// Sizes a block-level box and places everything inside it.
   func layout(_ box: Box, in containingBlock: ContainingBlock) -> LaidOutBlock {
     let edges = BoxEdges(style: box.style, containingBlockWidth: containingBlock.width)
-    let width = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
-      .resolved()
+    let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
+    let width =
+      box.kind == .atomicInline
+      ? rules.resolvedShrinkingToFit(
+        contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box))
+      : rules.resolved()
     let height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
     let adjacency = MarginAdjacency(box: box, edges: edges, height: height)
     let inside = ContainingBlock(
@@ -56,7 +60,7 @@ struct BlockLayout {
       .resolved(against: containingBlock.width)
     var result = LaidOutBlock(
       fragment: BoxFragment(
-        kind: .block,
+        kind: box.kind == .atomicInline ? .atomicInline : .block,
         node: box.node,
         borderBox: Rectangle(left: width.marginLeft, top: 0, width: width.content, height: 0),
         margin: EdgeSizes(
@@ -156,7 +160,7 @@ struct BlockLayout {
     var builder = InlineContentBuilder(
       measurer: measurer,
       containingBlockWidth: containingBlock.width,
-      layoutAtomic: { layoutAtomicInline($0, in: containingBlock) }
+      layoutAtomic: { layout($0, in: containingBlock) }
     )
     let content = builder.build(box.children)
     let lines = InlineLayout(measurer: measurer).layout(
@@ -170,12 +174,5 @@ struct BlockLayout {
       height: lines.height,
       hasLineBoxes: !lines.lines.isEmpty
     )
-  }
-
-  /// Lays out an atomic inline, to be placed on a line.
-  private func layoutAtomicInline(_ box: Box, in containingBlock: ContainingBlock) -> LaidOutBlock {
-    var block = layout(box, in: containingBlock)
-    block.fragment.kind = .atomicInline
-    return block
   }
 }

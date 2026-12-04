@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- web-platform-tests' `css/css-cascade` layer files (`layer-basic`, `layer-important`, `layer-vs-inline-style`) run from the pinned checkout: 47 of 47 cases pass.
 - `print-styles`, the command-line tool of milestone E-3: an HTML file in, each element with its computed style out, readable or as `StyleOutput` JSON.
 - An ancestor Bloom filter rejects selectors whose ancestors cannot be there before matching them, and `script/benchmark` times styling a large page: 11.7 µs per element before the filter, 7.6 after.
 - web-platform-tests' CSS3 Selectors suite (`css3-modsel-*`) runs through the cascade under a ratchet: 190 of 222 cases pass. `:checked` matches from content attributes.

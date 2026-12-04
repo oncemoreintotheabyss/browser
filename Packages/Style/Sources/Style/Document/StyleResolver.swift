@@ -1,6 +1,7 @@
 import DOM
 import Selectors
 import StyleOutput
+import Typesetting
 
 /// Styles documents: the rules of a set of stylesheets, matched and
 /// cascaded for each element of a `DOMTree`, and computed into a
@@ -11,10 +12,21 @@ import StyleOutput
 public struct StyleResolver: Sendable {
   public let ruleSet: RuleSet
   public let environment: MediaEnvironment
+  /// The fonts' metrics for `ex`, `ch`, `cap`, `ic`, and `lh`; nil uses
+  /// the fallbacks of `FontMetrics.fallback`.
+  let fontMetrics: FontMetricsTable?
 
-  public init(stylesheets: [Stylesheet], environment: MediaEnvironment) {
+  /// - Parameter textMeasurer: What measures fonts for the font-relative
+  ///   units: `TextMeasurer` for the system's fonts, `FixedWidthTextMeasurer`
+  ///   in tests, or nil for CSS Values 4's fallback ratios.
+  public init(
+    stylesheets: [Stylesheet],
+    environment: MediaEnvironment,
+    textMeasurer: (any TextMeasuring)? = nil
+  ) {
     ruleSet = RuleSet(stylesheets: stylesheets, environment: environment)
     self.environment = environment
+    fontMetrics = textMeasurer.map(FontMetricsTable.init)
   }
 
   /// The styled tree of a document.
@@ -42,12 +54,13 @@ public struct StyleResolver: Sendable {
     _ tree: DOMTree,
     document: NodeID,
     environment: MediaEnvironment,
-    stylesheets: [Stylesheet] = []
+    stylesheets: [Stylesheet] = [],
+    textMeasurer: (any TextMeasuring)? = nil
   ) -> StyledDocument {
     let sheets =
       [Stylesheet.userAgentHTML] + stylesheets
       + DocumentStylesheets.authorStylesheets(in: tree, document: document)
-    return StyleResolver(stylesheets: sheets, environment: environment)
+    return StyleResolver(stylesheets: sheets, environment: environment, textMeasurer: textMeasurer)
       .style(tree, document: document)
   }
 

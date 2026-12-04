@@ -2,6 +2,7 @@ import DOM
 import DocumentParser
 import Foundation
 import Style
+import Typesetting
 
 /// What `print-styles` does: an HTML file in, its computed styles out.
 public enum StylePrinter {
@@ -15,6 +16,7 @@ public enum StylePrinter {
   }
 
   /// The output for an HTML document already read.
+  /// Font-relative units are measured with the system's fonts.
   public static func output(
     html: String,
     options: StyleToolOptions,
@@ -26,7 +28,8 @@ public enum StylePrinter {
       document.dom,
       document: root,
       environment: MediaEnvironment(width: options.width, height: options.height),
-      stylesheets: userStylesheets
+      stylesheets: userStylesheets,
+      textMeasurer: TextMeasurer()
     )
     switch options.format {
     case .readable:

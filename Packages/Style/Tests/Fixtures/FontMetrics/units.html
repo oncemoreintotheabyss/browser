@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html style="font-size: 20px">
+<head>
+<!-- Font-relative units (CSS Values 4, section 6.1.1) with Typesetting's FixedWidthTextMeasurer, whose font has the Ahem metrics: x-height and cap height 0.8em, every character 1em wide, ascent 0.8em and descent 0.2em with no line gap, so `line-height: normal` is 1em. Each element's title says what it computes to. -->
+<style>
+#units { font-size: 10px; width: 2ex; height: 3ch; min-width: 4cap; min-height: 5ic; }
+#line-height { font-size: 10px; margin-left: 2lh; }
+#root-units { font-size: 10px; width: 1rex; height: 1rch; min-width: 1rcap; min-height: 1ric; margin-left: 1rlh; }
+#calc { font-size: 10px; width: min(1ex, 1cap); height: calc(1ch + 1ic); }
+</style>
+</head>
+<body>
+<div id="units" title="width 16px, height 30px, min-width 32px, min-height 50px"></div>
+<div id="line-height" title="margin-left 20px: normal is ascent plus descent, 10px"></div>
+<div id="root-units" title="against the root's 20px: width 16px, height 20px, min-width 16px, min-height 20px, margin-left 20px"></div>
+<div id="calc" title="width 8px, height 20px"></div>
+</body>
+</html>

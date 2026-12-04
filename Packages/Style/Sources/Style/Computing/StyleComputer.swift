@@ -7,24 +7,36 @@ import StyleOutput
 struct StyleComputer {
   /// The parent's computed values; for the root element, the initial ones.
   var parent: ComputedElement
-  /// The root element's font size and line height, for `rem` and `rlh`;
+  /// The root element's font, for `rem`, `rlh`, and the other root units;
   /// nil while computing the root element itself.
-  var root: (fontSize: Double, lineHeight: Double)?
+  var root: RootFont?
   var environment: MediaEnvironment
   var isRoot: Bool
   /// The display of the nearest ancestor that makes a box (skipping
   /// `display: contents`), for blockifying flex and grid items.
   var containerDisplay: Display?
+  /// Where real font metrics come from; nil for the fallbacks.
+  var fontMetrics: FontMetricsTable?
+  /// The metrics of the element's own font, once its font properties are
+  /// computed.
+  var metrics = FontMetrics.fallback
 
-  /// The order properties are computed in: those others depend on first.
-  /// `font-size` is what `em` means everywhere else, `line-height` is what
-  /// `lh` means, and `color` is what `currentcolor` means.
+  /// The root element's font size, line height, and font metrics.
+  struct RootFont {
+    var fontSize: Double
+    var lineHeight: Double
+    var metrics: FontMetrics
+  }
+
   /// The properties whose relative lengths are the parent's font's
   /// (CSS Values 4, section 6.1.1).
   static let fontProperties: Set<StyleProperty> = [
     .fontFamily, .fontSize, .fontStretch, .fontStyle, .fontWeight,
   ]
 
+  /// The order properties are computed in: those others depend on first.
+  /// `font-size` is what `em` means everywhere else, `line-height` is what
+  /// `lh` means, and `color` is what `currentcolor` means.
   static let order: [StyleProperty] =
     [.fontSize, .fontFamily, .fontStretch, .fontStyle, .fontWeight, .lineHeight, .color]
     + StyleProperty.allCases.filter {
@@ -44,20 +56,26 @@ struct StyleComputer {
       }
     }
     var style = ComputedStyle(inheritingFrom: parent.style)
+    var computer = self
     for property in Self.order {
+      // The font properties come first; from `line-height` on, the font
+      // is known.
+      if property == .lineHeight { computer.metrics = computer.metrics(of: style) }
       guard let declared = values[property] else { continue }
       // Substituted in order, so that `currentcolor` inside a color
       // function is the element's computed `color` (its parent's in
       // `color` itself), and relative lengths are the element's font's.
-      let value = substituted(
+      let lengths =
+        Self.fontProperties.contains(property)
+        ? computer.parentLengths : computer.lengths(of: style)
+      let value = computer.substituted(
         declared, customProperties,
         element: ElementContext(
-          currentColor: property == .color ? parent.style.color : style.color,
-          lengths: Self.fontProperties.contains(property) ? parentLengths : lengths(of: style)))
+          currentColor: property == .color ? parent.style.color : style.color, lengths: lengths))
       values[property] = value
-      apply(value, to: property, in: &style)
+      computer.apply(value, to: property, in: &style)
     }
-    adjust(&style, cascaded: values)
+    computer.adjust(&style, cascaded: values)
     return ComputedElement(style: style, customProperties: customProperties, content: content)
   }
 
@@ -105,21 +123,26 @@ struct StyleComputer {
   /// Lengths in `font-size` and the other font properties, which resolve
   /// against the parent's font (CSS Values 4, section 6.1.1).
   var parentLengths: LengthContext {
-    let fontSize = parent.style.fontSize
+    let parentMetrics = metrics(of: parent.style)
+    let initialMetrics = metrics(of: .initial)
     return LengthContext(
-      fontSize: fontSize,
+      fontSize: parent.style.fontSize,
       rootFontSize: root?.fontSize ?? ComputedStyle.initial.fontSize,
-      lineHeight: Self.lineHeightPixels(parent.style),
-      rootLineHeight: root?.lineHeight ?? Self.lineHeightPixels(.initial),
+      lineHeight: Self.lineHeightPixels(parent.style, metrics: parentMetrics),
+      rootLineHeight: root?.lineHeight
+        ?? Self.lineHeightPixels(.initial, metrics: initialMetrics),
       viewportWidth: environment.width,
-      viewportHeight: environment.height
+      viewportHeight: environment.height,
+      metrics: parentMetrics,
+      rootMetrics: root?.metrics ?? initialMetrics
     )
   }
 
-  /// Lengths everywhere else: against the element's own font size and
-  /// line height, and the root element's for `rem` and `rlh`.
+  /// Lengths everywhere else: against the element's own font and line
+  /// height, and the root element's for `rem`, `rlh`, and the other root
+  /// units.
   func lengths(of style: ComputedStyle) -> LengthContext {
-    let lineHeight = Self.lineHeightPixels(style)
+    let lineHeight = Self.lineHeightPixels(style, metrics: metrics)
     return LengthContext(
       fontSize: style.fontSize,
       rootFontSize: root?.fontSize ?? style.fontSize,
@@ -127,13 +150,21 @@ struct StyleComputer {
       rootLineHeight: root?.lineHeight ?? lineHeight,
       viewportWidth: environment.width,
       viewportHeight: environment.height,
-      isHorizontal: style.writingMode == .horizontalTopToBottom
+      isHorizontal: style.writingMode == .horizontalTopToBottom,
+      metrics: metrics,
+      rootMetrics: root?.metrics ?? metrics
     )
   }
 
-  /// `line-height` as a length; `normal` uses the fallback font metrics.
-  static func lineHeightPixels(_ style: ComputedStyle) -> Double {
+  /// The metrics of a style's first available font.
+  func metrics(of style: ComputedStyle) -> FontMetrics {
+    fontMetrics?.metrics(of: style) ?? .fallback
+  }
+
+  /// `line-height` as a length; `normal` is the font's (CSS Inline 3,
+  /// section 5.1).
+  static func lineHeightPixels(_ style: ComputedStyle, metrics: FontMetrics) -> Double {
     style.lineHeight.resolved(fontSize: style.fontSize)
-      ?? style.fontSize * FontMetrics.fallback.normalLineHeight
+      ?? style.fontSize * metrics.normalLineHeight
   }
 }

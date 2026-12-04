@@ -27,7 +27,7 @@ struct StyledTreeBuilder {
   /// The ancestors of the element being styled, for rejecting selectors
   /// early.
   var ancestorFilter = AncestorFilter()
-  private(set) var root: (fontSize: Double, lineHeight: Double)?
+  private(set) var root: StyleComputer.RootFont?
 
   struct CacheKey: Hashable {
     var parent: ComputedElement
@@ -60,7 +60,11 @@ struct StyledTreeBuilder {
       return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
     }
     let rootStyle = computeElement(rootElement, parent: .initial, container: nil, isRoot: true)
-    root = (rootStyle.style.fontSize, StyleComputer.lineHeightPixels(rootStyle.style))
+    let rootMetrics = resolver.fontMetrics?.metrics(of: rootStyle.style) ?? .fallback
+    root = StyleComputer.RootFont(
+      fontSize: rootStyle.style.fontSize,
+      lineHeight: StyleComputer.lineHeightPixels(rootStyle.style, metrics: rootMetrics),
+      metrics: rootMetrics)
     let rootNode = tree.setRoot(style: rootStyle.style, origin: origin(of: rootElement))
     styledNodes[rootElement] = rootNode
     var steps: [Step] = []

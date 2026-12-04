@@ -25,7 +25,8 @@ extension StyledTreeBuilder {
       root: isRoot ? nil : root,
       environment: resolver.environment,
       isRoot: isRoot,
-      containerDisplay: container
+      containerDisplay: container,
+      fontMetrics: resolver.fontMetrics
     )
     let computed = resolver.compute(matched, computer: computer)
     if isCacheable { cache[key] = computed }
@@ -75,7 +76,8 @@ extension StyledTreeBuilder {
         root: root,
         environment: resolver.environment,
         isRoot: false,
-        containerDisplay: container
+        containerDisplay: container,
+        fontMetrics: resolver.fontMetrics
       )
       computed = resolver.compute(ruleSet.declarations(of: matches), computer: computer)
       cache[key] = computed

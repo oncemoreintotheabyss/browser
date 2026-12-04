@@ -19,7 +19,10 @@ struct LengthContext: Sendable {
   var viewportHeight: Double
   /// Whether the inline axis is horizontal, for `vi` and `vb`.
   var isHorizontal = true
+  /// The element's font's metrics, for `ex`, `ch`, `cap`, and `ic`.
   var metrics = FontMetrics.fallback
+  /// The root element's, for `rex`, `rch`, `rcap`, and `ric`.
+  var rootMetrics = FontMetrics.fallback
 
   /// CSS pixels in one `unit`.
   func pixels(per unit: LengthUnit) -> Double {
@@ -32,12 +35,12 @@ struct LengthContext: Sendable {
     case .fontSize: return fontSize
     case .ideographAdvance: return fontSize * metrics.ideographAdvance
     case .lineHeight: return lineHeight
-    case .rootCapHeight: return rootFontSize * metrics.capHeight
-    case .rootCharacterAdvance: return rootFontSize * metrics.zeroAdvance
+    case .rootCapHeight: return rootFontSize * rootMetrics.capHeight
+    case .rootCharacterAdvance: return rootFontSize * rootMetrics.zeroAdvance
     case .rootFontSize: return rootFontSize
-    case .rootIdeographAdvance: return rootFontSize * metrics.ideographAdvance
+    case .rootIdeographAdvance: return rootFontSize * rootMetrics.ideographAdvance
     case .rootLineHeight: return rootLineHeight
-    case .rootXHeight: return rootFontSize * metrics.xHeight
+    case .rootXHeight: return rootFontSize * rootMetrics.xHeight
     case .xHeight: return fontSize * metrics.xHeight
     case .viewportWidth, .dynamicViewportWidth, .largeViewportWidth, .smallViewportWidth:
       return viewportWidth / 100

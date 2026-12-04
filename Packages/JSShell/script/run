@@ -1,0 +1,14 @@
+#!/bin/sh
+# Build JSShell and run it, passing every argument through:
+#
+#   Packages/JSShell/script/run            a REPL
+#   Packages/JSShell/script/run file.js    run a script
+#
+# It does not change directory, so relative file paths mean what they say.
+set -e
+
+package="$(cd "$(dirname "$0")/.." && pwd)"
+
+swift build --package-path "$package" --product JSShell --quiet
+binaries="$(swift build --package-path "$package" --show-bin-path)"
+exec "$binaries/JSShell" "$@"

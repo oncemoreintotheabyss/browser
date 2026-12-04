@@ -2,6 +2,8 @@ public import EngineInterface
 
 /// The engine that renders with the system's WebKit.
 public struct WebKitEngine: Engine {
+  /// Stored by the app with every saved tab: never change it.
+  public let identifier = "io.github.oncemoreintotheabyss.WebKitEngine"
   public let name = "WebKit"
 
   public init() {}

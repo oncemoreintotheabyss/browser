@@ -10,7 +10,7 @@ It holds no browser UI and no logic beyond translating the contract to WebKit; n
 
 ## Contract
 
-Exposed: `WebKitEngine`, an `Engine` named "WebKit". Its pages are `any Page`; the concrete page type is internal.
+Exposed: `WebKitEngine`, an `Engine` named "WebKit" with the identifier `io.github.oncemoreintotheabyss.WebKitEngine`, which saved sessions store and so must never change. Its pages are `any Page`; the concrete page type is internal.
 
 Consumed: `Engine` and `Page` from `EngineInterface`; `WebPage` from WebKit and `WebView` from its SwiftUI overlay.
 
@@ -27,6 +27,7 @@ No upstream suite. The tests drive a real `WebPage` through `any Page` only, loa
 
 Newest first.
 
+- The engine identifier is the repo's reverse-DNS prefix (the same as the app's bundle identifier's) plus the package name, `io.github.oncemoreintotheabyss.WebKitEngine`. It names this adapter, not WebKit itself: a different WebKit adapter would be a different engine. Rejected: `com.apple.WebKit` (not ours to claim).
 - Errors are classified by `URLError.Code` when the underlying error is a `URLError`, and are `other` with WebKit's `localizedDescription` otherwise (for example `WebKitErrorDomain` 103, a restricted port). The failing URL is read from the error's `NSURLErrorFailingURLErrorKey` user info, which both domains fill in. Observed in the macOS 27.2 SDK by loading unreachable URLs: a failed load throws `WebPage.NavigationError.failedProvisionalNavigation` wrapping an `NSError`; a missing file is `NSURLErrorDomain` -1100, a stop is -999, a bad certificate is -1202. `WebPage.NavigationError`'s other cases (`invalidURL`, `pageClosed`, `webContentProcessTerminated`) become `other` with a description written here, since they carry none.
 - `lastNavigationFailure` is also cleared synchronously in `load`, `reload`, `goBack`, and `goForward`, not only when the watcher sees `startedProvisionalNavigation`, so a retry never shows the old failure for a moment.
 - `WebKitPage` watches `WebPage.navigations` in one long-lived task to learn of failures, and is now `@Observable` with one stored property, `lastNavigationFailure`; every other property still forwards to `WebPage`. `navigations` covers every navigation, including followed links; it ends by throwing when one fails, and can be subscribed to again, so the watcher loops. It ends without throwing when its task is cancelled, which the page does in an `isolated deinit`; the task holds the `WebPage` and only a weak reference to the page. Rejected: consuming the sequence each `load` and `reload` returns, which never sees a failed link click.

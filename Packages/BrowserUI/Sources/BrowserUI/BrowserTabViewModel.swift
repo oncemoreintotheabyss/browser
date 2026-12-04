@@ -47,12 +47,17 @@ final class BrowserTabViewModel: Identifiable {
     engine.name
   }
 
+  /// The stable identifier of the engine rendering this tab.
+  var engineIdentifier: String {
+    engine.identifier
+  }
+
   /// Renders this tab with another engine: a new page from that engine takes
   /// over, and loads what the tab was showing. The tab's history does not
   /// carry over, because a history belongs to an engine's page. Does nothing
-  /// when the tab already uses an engine of that name.
+  /// when the tab already uses that engine.
   func switchEngine(to newEngine: any Engine) {
-    guard newEngine.name != engine.name else { return }
+    guard newEngine.identifier != engine.identifier else { return }
 
     let url = shownURL
     engine = newEngine

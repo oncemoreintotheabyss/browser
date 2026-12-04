@@ -4,6 +4,7 @@ import EngineInterface
 /// to load. It is here to prove that a window can hold tabs from more than
 /// one engine and that a tab can change engines.
 struct HelloEngine: Engine {
+  let identifier = "test.BrowserUI.HelloEngine"
   let name = "Hello"
 
   func makePage() -> any Page {

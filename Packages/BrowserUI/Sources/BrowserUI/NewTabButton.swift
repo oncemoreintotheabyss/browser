@@ -8,7 +8,7 @@ struct NewTabButton: View {
   var body: some View {
     if viewModel.offersEngineChoice {
       Menu {
-        ForEach(viewModel.engines, id: \.name) { engine in
+        ForEach(viewModel.engines, id: \.identifier) { engine in
           Button("New \(engine.name) Tab") {
             viewModel.openTab(engine: engine)
           }

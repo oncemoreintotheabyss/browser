@@ -15,6 +15,13 @@ struct WebKitEngineTests {
   }
 
   @Test
+  func `the engine's identifier is fixed, because saved tabs refer to it`() {
+    let engine: any Engine = WebKitEngine()
+
+    #expect(engine.identifier == "io.github.oncemoreintotheabyss.WebKitEngine")
+  }
+
+  @Test
   func `a new page is empty`() {
     #expect(page.currentURL == nil)
     #expect(page.title.isEmpty)

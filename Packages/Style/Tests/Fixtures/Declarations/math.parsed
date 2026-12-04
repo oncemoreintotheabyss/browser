@@ -1,0 +1,104 @@
+width: min(10px, 20px)
+  width: 10px
+width: max(1in, 90px)
+  width: 96px
+width: min(1em, 20px)
+  width: min(1em, 20px)
+width: max(10vw, 2em, 30px)
+  width: max(10vw, 2em, 30px)
+width: clamp(10px, 1em, 30px)
+  width: clamp(10px, 1em, 30px)
+width: clamp(none, 1em, 30px)
+  width: clamp(none, 1em, 30px)
+width: clamp(10px, 50px, none)
+  width: 50px
+width: calc(10% + min(1em, 20px) * 2)
+  width: calc(10% + (min(1em, 20px) * 2))
+width: min(10%, 20px)
+  invalid
+width: min(10px, 2s)
+  invalid
+width: min(10px, 2)
+  invalid
+width: min()
+  invalid
+width: min(10px,)
+  invalid
+width: calc(1px * 2px / 1px)
+  width: 2px
+width: calc(2em * 3px / 1px)
+  width: (2em * 3px * 1/1px)
+width: calc(20px * sign(-3))
+  width: -20px
+width: abs(-20px)
+  width: 20px
+width: round(17px, 5px)
+  width: 15px
+width: round(up, 17px, 5px)
+  width: 20px
+width: round(down, -17px, 5px)
+  width: -20px
+width: round(to-zero, -17px, 5px)
+  width: -15px
+width: round(17px)
+  invalid
+width: round(line-width, 17px, 5px)
+  invalid
+width: mod(18px, 5px)
+  width: 3px
+width: mod(-18px, 5px)
+  width: 2px
+width: rem(-18px, 5px)
+  width: -3px
+width: hypot(30px, 40px)
+  width: 50px
+width: hypot(3em, 4em)
+  width: hypot(3em, 4em)
+width: calc(100px * sin(30deg))
+  width: 50px
+width: calc(100px * cos(0.5turn))
+  width: -100px
+width: calc(1px * atan2(1, 1) / 1deg)
+  width: 45px
+width: calc(1px * acos(0) / 1deg)
+  width: 90px
+width: calc(1px * pow(2, 10))
+  width: 1024px
+width: calc(1px * sqrt(16))
+  width: 4px
+width: calc(1px * log(8, 2))
+  width: 3px
+width: calc(1px * exp(0))
+  width: 1px
+width: calc(1px * pi)
+  width: 3.1416px
+width: calc(infinity * 1px)
+  width: infpx
+width: calc(1px * NaN)
+  width: nanpx
+width: sin(30deg)
+  invalid
+width: pow(2px, 2)
+  invalid
+opacity: calc(100% / 4)
+  opacity: number 0.25
+opacity: min(0.5, 0.25)
+  opacity: number 0.25
+opacity: calc(sin(90deg) / 2)
+  opacity: number 0.5
+opacity: calc(.25 + 25%)
+  invalid
+z-index: round(2.5)
+  z-index: integer 3
+z-index: calc(infinity)
+  z-index: integer 2147483647
+font-weight: max(100, 500)
+  font-weight: 500
+font-style: oblique calc(10deg + 0.1rad)
+  font-style: oblique 15.7296deg
+font-style: oblique max(5deg, 10deg)
+  font-style: oblique 10deg
+line-height: clamp(1, 2.5, 2)
+  line-height: number 2
+font-size: min(10px, 2rem)
+  font-size: min(10px, 2rem)

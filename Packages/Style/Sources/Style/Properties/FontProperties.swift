@@ -52,24 +52,13 @@ enum FontProperties {
       return .fontStyle(.normal)
     case "oblique":
       _ = cursor.consume()
-      guard case .dimension(let number, let unit) = cursor.next?.tokenKind,
-        let degrees = degrees(number.value, unit: unit)
-      else { return .fontStyle(.oblique(degrees: 14)) }
+      var angle = cursor
+      guard let degrees = angle.consumeAngle() else { return .fontStyle(.oblique(degrees: 14)) }
       guard (-90...90).contains(degrees) else { return nil }
-      _ = cursor.consume()
+      cursor = angle
       return .fontStyle(.oblique(degrees: degrees))
     default:
       return nil
-    }
-  }
-
-  private static func degrees(_ value: Double, unit: String) -> Double? {
-    switch unit.lowercased() {
-    case "deg": value
-    case "grad": value * 0.9
-    case "rad": value * 180 / .pi
-    case "turn": value * 360
-    default: nil
     }
   }
 

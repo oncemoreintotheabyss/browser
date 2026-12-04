@@ -1,0 +1,17 @@
+calc(1 / pow(-0, 1)) is calc(-infinity) as <number>
+calc(1 / pow(-0, 3)) is calc(-infinity) as <number>
+calc(1 / sqrt(-0)) is calc(-infinity) as <number>
+calc(1px * sqrt(sibling-index())) is 2px as <length>
+calc(pow(tan(atan2(round(up,1px,100%),round(up,1px,100%))),2)*1px) is calc(pow(tan(atan2(round(up,1px,100%),round(up,1px,100%))),2)*1px) as <length>
+hypot(0% + 3px, 0% + 4px) is 5px as <length>
+hypot(0% + 600px, 0% + 800px) is 1000px as <length>
+hypot(0% + 772.333px) is calc(0% + 772.333px) as <length>
+hypot(0% + 772.35px) is calc(0% + 772.35px) as <length>
+hypot(3, 4 * sign(1em - 1px)) is 5 as <integer>
+hypot(3, sibling-index()) is 5 as <integer>
+pow(-0, -1) is calc(-infinity) as <number>
+pow(-0, -3) is calc(-infinity) as <number>
+sqrt(4 * sign(1em - 1px)) is 2 as <integer>
+sqrt(pow(4 * sign(1em - 1px), 2)) is 4 as <integer>
+sqrt(pow(sibling-index(), 2)) is 4 as <integer>
+sqrt(sibling-index()) is 2 as <integer>

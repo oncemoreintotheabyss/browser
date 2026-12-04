@@ -1,0 +1,18 @@
+calc(mod(3px + 0%, 2px + 0%)) is 1px as <length>
+calc(rem(3px + 0%, 2px + 0%)) is 1px as <length>
+calc(round(1px + 0%, 1px + 0%)) is 1px as <length>
+mod(-18px,100% / 10) is 4.5px as <length>
+mod(-19%,5%) is 1% as <length>
+mod(10%,1px) is 0.5px as <length>
+mod(10%,5px) is 2.5px as <length>
+mod(18%,5%) is 3% as <length>
+mod(18px,100% / 15) is 3px as <length>
+mod(3px + 0%, 2px) is 1px as <length>
+rem(-18px,100% / 15) is -3px as <length>
+rem(10%,1px) is 0.5px as <length>
+rem(10%,5px) is 2.5px as <length>
+rem(18px,100% / 15) is 3px as <length>
+rem(3px + 0%, 2px) is 1px as <length>
+round(10%,1px) is 8px as <length>
+round(10%,5px) is 10px as <length>
+round(1px + 0%, 1px) is 1px as <length>

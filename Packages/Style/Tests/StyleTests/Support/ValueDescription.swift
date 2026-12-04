@@ -8,6 +8,7 @@ enum ValueDescription {
     if value == value.rounded(), abs(value) < 1e15 { return String(Int(value)) }
     var text = String(format: "%.4f", value)
     while text.hasSuffix("0") { text.removeLast() }
+    if text.hasSuffix(".") { text.removeLast() }
     return text
   }
 
@@ -39,6 +40,7 @@ enum ValueDescription {
   static func length(_ length: SpecifiedLength) -> String {
     var parts = length.terms.map { number($0.value) + $0.unit.rawValue }
     if let percentage = length.percentage { parts.append(number(percentage) + "%") }
+    parts += length.calculations.map(CalculationDescription.text)
     return parts.count == 1 ? parts[0] : "calc(" + parts.joined(separator: " + ") + ")"
   }
 

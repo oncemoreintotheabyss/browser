@@ -57,13 +57,8 @@ extension ColorFunction {
     }
 
     private static func component(_ value: CSSComponentValue) -> Component? {
-      if case .function(let function) = value, Calculation.isCalculation(function.name) {
-        switch Calculation.evaluate(function.value) {
-        case .number(let number): return .number(number)
-        case .length(let length) where length.terms.isEmpty:
-          return length.percentage.map(Component.percentage)
-        default: return nil
-        }
+      if case .function(let function) = value {
+        return Calculation.component(function)
       }
       switch value.tokenKind {
       case .number(let number): return .number(number.value)

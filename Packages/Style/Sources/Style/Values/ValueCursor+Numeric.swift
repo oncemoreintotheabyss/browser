@@ -34,10 +34,10 @@ extension ValueCursor {
     case .number(let number) where number.value == 0:
       length = .zero
     default:
-      guard case .length(let calculated) = consumeCalculationValue(peek: value) else {
-        return nil
-      }
-      guard allowsPercentage || calculated.percentage == nil else { return nil }
+      guard case .function(let function) = value,
+        let calculated = Calculation.length(function, allowsPercentage: allowsPercentage)
+      else { return nil }
+      position += 1
       return calculated
     }
     position += 1
@@ -52,14 +52,13 @@ extension ValueCursor {
       position += 1
       return number.value
     }
-    guard case .number(let calculated) = consumeCalculationValue(peek: value) else {
-      return nil
-    }
+    guard let calculated = consumeCalculatedNumber(peek: value) else { return nil }
     return range.allowsNegative ? calculated : max(calculated, 0)
   }
 
-  /// `<integer>`: a number token with the integer flag, or a `calc()`
-  /// rounded to the nearest integer (section 10.9.1).
+  /// `<integer>`: a number token with the integer flag, or a math function
+  /// of type `<number>` rounded to the nearest integer (section 10.9), and
+  /// clamped to what an `Int32` holds.
   mutating func consumeInteger() -> Int? {
     guard let value = next else { return nil }
     if case .number(let number) = value.tokenKind {
@@ -67,25 +66,49 @@ extension ValueCursor {
       position += 1
       return integer
     }
-    guard case .number(let calculated) = consumeCalculationValue(peek: value),
-      calculated.isFinite
-    else { return nil }
-    return Int(calculated.rounded())
+    guard let calculated = consumeCalculatedNumber(peek: value) else { return nil }
+    let limit = Double(Int32.max)
+    return Int(min(max(calculated.rounded(), -limit), limit))
+  }
+
+  /// `<angle>` in degrees, or a math function of that type (CSS Values 4,
+  /// section 7.1).
+  mutating func consumeAngle() -> Double? {
+    guard let value = next else { return nil }
+    let degrees: Double?
+    switch value {
+    case .token(let token):
+      guard case .dimension(let number, let unit) = token.kind,
+        let (type, factor) = DimensionUnit.canonical(unit), type == .angle
+      else { return nil }
+      degrees = number.value * factor
+    case .function(let function):
+      degrees = Calculation.angle(function)
+    case .block:
+      degrees = nil
+    }
+    guard let degrees else { return nil }
+    position += 1
+    return degrees
   }
 
   /// `<percentage>`, as the number before the `%`.
   mutating func consumePercentage() -> Double? {
-    guard case .percentage(let number) = next?.tokenKind else { return nil }
+    if case .percentage(let number) = next?.tokenKind {
+      position += 1
+      return number.value
+    }
+    guard case .function(let function) = next,
+      case .percentage(let percent) = Calculation.component(function)
+    else { return nil }
     position += 1
-    return number.value
+    return percent
   }
 
-  /// Evaluates `value` when it is a `calc()`, consuming it on success.
-  private mutating func consumeCalculationValue(peek value: CSSComponentValue)
-    -> Calculation.Value?
-  {
-    guard case .function(let function) = value, Calculation.isCalculation(function.name),
-      let calculated = Calculation.evaluate(function.value)
+  /// Evaluates `value` when it is a math function of type `<number>`,
+  /// consuming it on success.
+  private mutating func consumeCalculatedNumber(peek value: CSSComponentValue) -> Double? {
+    guard case .function(let function) = value, let calculated = Calculation.number(function)
     else { return nil }
     position += 1
     return calculated

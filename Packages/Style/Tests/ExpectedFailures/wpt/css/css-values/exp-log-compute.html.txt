@@ -1,0 +1,2 @@
+calc(e - exp(sibling-index())) is 0 as <number>
+calc(log(exp(2 * sibling-index()))) is 2 as <number>

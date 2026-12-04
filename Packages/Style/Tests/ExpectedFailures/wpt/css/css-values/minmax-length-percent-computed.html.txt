@@ -1,0 +1,50 @@
+calc(max(1em, 15%) * 2) is 120px as <length>
+calc(max(1em, 15%) + 10px) is 70px as <length>
+calc(max(1em, 15%) - 10px) is 50px as <length>
+calc(max(1em, 15%) / 2) is 30px as <length>
+calc(min(1.5em, 10%) * 2) is 60px as <length>
+calc(min(1.5em, 10%) + 10px) is 40px as <length>
+calc(min(1.5em, 10%) + max(1em, 15%)) is 90px as <length>
+calc(min(1.5em, 10%) - 10px) is 20px as <length>
+calc(min(1.5em, 10%) - max(1em, 15%)) is -30px as <length>
+calc(min(1.5em, 10%) / 2) is 15px as <length>
+max(1Q + 1%) is calc(1Q + 1%) as <length>
+max(1ch + 1%) is calc(1ch + 1%) as <length>
+max(1cm + 1%) is calc(1cm + 1%) as <length>
+max(1em + 1%) is calc(1em + 1%) as <length>
+max(1em, 10%) is 20px as <length>
+max(1em, 10%) is 40px as <length>
+max(1ex + 1%) is calc(1ex + 1%) as <length>
+max(1in + 1%) is calc(1in + 1%) as <length>
+max(1mm + 1%) is calc(1mm + 1%) as <length>
+max(1pc + 1%) is calc(1pc + 1%) as <length>
+max(1pt + 1%) is calc(1pt + 1%) as <length>
+max(1px + 1%) is calc(1px + 1%) as <length>
+max(1rem + 1%) is calc(1rem + 1%) as <length>
+max(1vh + 1%) is calc(1vh + 1%) as <length>
+max(1vmax + 1%) is calc(1vmax + 1%) as <length>
+max(1vmin + 1%) is calc(1vmin + 1%) as <length>
+max(1vw + 1%) is calc(1vw + 1%) as <length>
+max(20px, 10%) is 20px as <length>
+max(20px, 10%) is 40px as <length>
+max(2em + 10%, 1em + 20%) is 100px as <length>
+min(1Q + 1%) is calc(1Q + 1%) as <length>
+min(1ch + 1%) is calc(1ch + 1%) as <length>
+min(1cm + 1%) is calc(1cm + 1%) as <length>
+min(1em + 1%) is calc(1em + 1%) as <length>
+min(1em, 10%) is 10px as <length>
+min(1em, 10%) is 20px as <length>
+min(1ex + 1%) is calc(1ex + 1%) as <length>
+min(1in + 1%) is calc(1in + 1%) as <length>
+min(1mm + 1%) is calc(1mm + 1%) as <length>
+min(1pc + 1%) is calc(1pc + 1%) as <length>
+min(1pt + 1%) is calc(1pt + 1%) as <length>
+min(1px + 1%) is calc(1px + 1%) as <length>
+min(1rem + 1%) is calc(1rem + 1%) as <length>
+min(1vh + 1%) is calc(1vh + 1%) as <length>
+min(1vmax + 1%) is calc(1vmax + 1%) as <length>
+min(1vmin + 1%) is calc(1vmin + 1%) as <length>
+min(1vw + 1%) is calc(1vw + 1%) as <length>
+min(20px, 10%) is 10px as <length>
+min(20px, 10%) is 20px as <length>
+min(30px + 10%, 60px + 5%) is 70px as <length>

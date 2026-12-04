@@ -1,0 +1,6 @@
+calc(1px * pow(tan(atan2(50%, 1px)), 1)) is calc(1px * pow(tan(atan2(50%, 1px)), 1)) as <length>
+calc(acos(cos(180deg * sibling-index()))) is 180deg as <angle>
+calc(asin(sin(180deg * sibling-index()))) is 0deg as <angle>
+calc(atan(tan(180deg * sibling-index()))) is 0deg as <angle>
+calc(atan2(1, sibling-index())) is 45deg as <angle>
+calc(tan(atan2(round(up,1px,100%),round(up,1px,100%)))*1px) is calc(tan(atan2(round(up,1px,100%),round(up,1px,100%)))*1px) as <length>

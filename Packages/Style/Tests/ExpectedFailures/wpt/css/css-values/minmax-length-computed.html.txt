@@ -1,0 +1,2 @@
+max(15px, 2em) is 20px as <length>
+min(15px, 1em) is 10px as <length>

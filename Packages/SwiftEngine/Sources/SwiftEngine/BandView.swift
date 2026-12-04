@@ -1,0 +1,23 @@
+import DisplayList
+import SwiftUI
+
+/// One band of a page: its kept picture, or nothing at the band's size
+/// while the picture is drawn off the main actor.
+struct BandView: View {
+  let key: BandKey
+  let displayList: DisplayList
+  let size: DisplayList::Size
+  let images: BandImageCache
+
+  var body: some View {
+    ZStack {
+      if let image = images.images[key] {
+        Image(decorative: image, scale: key.scale)
+      }
+    }
+    .frame(width: size.width, height: size.height)
+    .task(id: key) {
+      await images.draw(key, displayList: displayList, size: size)
+    }
+  }
+}

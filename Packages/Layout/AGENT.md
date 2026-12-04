@@ -46,7 +46,8 @@ The compiler's `Codable`, as in `DisplayList`: a struct is an object keyed by pr
 - Block layout: the viewport as initial containing block; width and horizontal margins (`auto`, percentages, over-constrained, both directions); `box-sizing`; `min-width` and `max-width`; `height`, `min-height`, `max-height` including percentages against definite and indefinite heights; height from content; margin collapsing.
 - Inline layout: inline formatting contexts in line boxes; white space processing phases I and II for every `white-space-collapse` value, with `text-wrap-mode`; soft wrap opportunities after spaces and U+200B only; greedy line breaking; preserved tabs at tab stops of 8 spaces; hanging and conditionally hanging spaces; inline boxes split across lines; `line-height` with the strut, half-leading, and every `vertical-align` value; `text-align` (`justify` as `start`); lines that do not exist (section 9.4.2); inline-blocks with shrink-to-fit widths from min-content and max-content widths, aligned by their last line's baseline.
 - Not yet in inline layout: the Unicode line breaking algorithm (breaks after punctuation, in scripts without spaces), `word-break` and `overflow-wrap`, justification, bidirectional reordering (everything is laid out left to right; `direction` only picks the side for `start` and `end`), `text-indent`, `letter-spacing`, `word-spacing`, `tab-size` (not in the computed style yet), `::first-line`, East Asian segment break removal, replaced elements, kerning or shaping across the edges of text segments.
-- Not yet: floats and `clear` (a float is laid out as if `float: none`), positioning (`relative` offsets are ignored; `absolute` and `fixed` boxes stay in flow), flex, grid, and table layout (their containers are laid out as block containers that start a block formatting context, table parts as blocks), `min-content`, `max-content`, and `fit-content` sizes (treated as `auto`), list markers outside the principal box, writing modes other than `horizontal-tb`, fragmentation.
+- Relative positioning (CSS 2, section 9.4.3) of blocks, inline-blocks, and inline boxes: the fragment moves after layout, nothing else does.
+- Not yet: floats and `clear` (a float is laid out as if `float: none`), absolute, fixed, and sticky positioning (`absolute` and `fixed` boxes stay in flow; `sticky` is `static`), flex, grid, and table layout (their containers are laid out as block containers that start a block formatting context, table parts as blocks), `min-content`, `max-content`, and `fit-content` sizes (treated as `auto`), list markers outside the principal box, writing modes other than `horizontal-tb`, fragmentation.
 
 ## How the code is arranged
 
@@ -91,12 +92,16 @@ In the order the milestones need them:
 
 1. Hand whole inline formatting contexts to Typesetting's paragraph layout (see "Layout measures words through Typesetting"): UAX #14 breaks, bidi, `overflow-wrap`, `word-break`, and shaping across segment edges. Needs Typesetting to reserve widths for inline box edges and atomic inlines and to take white space per span: a Typesetting task first.
 2. Floats and `clear`. Blocks must then know their position in the block formatting context while they are laid out. The usual way: lay a block out at the position its margins would give it if nothing more collapsed, and lay it out again if that turns out wrong. Line boxes then get shorter beside a float, so `LineBreaker` needs a width per line.
-3. Relative positioning (an offset applied after layout), then absolute and fixed.
+3. Absolute and fixed positioning (CSS 2, sections 10.3.7 and 10.6.4): out of flow, laid out against the padding box of the nearest positioned ancestor once that is sized.
 4. Bidirectional reordering, `overflow-wrap`, `word-break`, and justification, most of which come with Typesetting's line breaking.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Relative positioning moves the fragment, and percentages of an `auto` height are `auto`
+
+A relatively positioned box is laid out as if it were not, and its fragment's origin moves by the offset when its parent places it (`LaidOutBlock.relativeOffset`, `InlineBoxInfo.relativeOffset`). Its children are relative to it, so they move with it and nothing else changes, as section 9.4.3 asks. Every piece of a split inline box moves by the same offset. A percentage `top` or `bottom` against a containing block whose height depends on its contents is treated as `auto`: CSS 2 does not say, CSS Position 3 only says percentages refer to the containing block's height, and browsers treat it as `auto`, as section 10.5 does for percentage heights. The offset does not move the baseline an inline-block exports to its line. Rejected: applying the offset in a pass over the finished tree (it would need each fragment's style and containing block again).
 
 ### Layout measures words through Typesetting
 

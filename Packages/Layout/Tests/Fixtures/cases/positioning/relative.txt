@@ -1,0 +1,13 @@
+viewport 800x600
+block node=0 (0,0) 800x200
+  block node=1 (10,5) 800x20
+  block node=2 (0,20) 800x20
+  block node=3 (-30,36) 800x20
+  block node=4 (7,63) 800x10
+  block node=5 (80,170) 800x10
+  block node=6 (0,80) 800x10
+    line (0,80) 800x10 baseline=8
+      text node=7 (0,80) 10x10 baseline=8 "a"
+      inline node=8 (13,78) 10x10
+        text node=9 (13,78) 10x10 baseline=8 "b"
+      text node=10 (20,80) 10x10 baseline=8 "c"

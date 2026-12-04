@@ -17,6 +17,9 @@ struct LaidOutBlock: Sendable {
   /// Whether the box's top and bottom margins are adjoining, so that margins
   /// collapse through it.
   var collapsesThrough: Bool
+
+  /// How far relative positioning moves the fragment once it is placed.
+  var relativeOffset = Point.zero
 }
 
 /// Stacks the block-level children of one block container, collapsing their
@@ -82,8 +85,8 @@ struct BlockFlow {
   mutating func place(_ child: LaidOutBlock) {
     let top = child.collapsesThrough ? placeCollapsedThrough(child) : placeSolid(child)
     var fragment = child.fragment
-    fragment.borderBox.origin.x += contentOrigin.x
-    fragment.borderBox.origin.y = contentOrigin.y + top
+    fragment.borderBox.origin.x += contentOrigin.x + child.relativeOffset.x
+    fragment.borderBox.origin.y = contentOrigin.y + top + child.relativeOffset.y
     fragments.append(.box(fragment))
   }
 

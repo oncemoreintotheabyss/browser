@@ -1,0 +1,27 @@
+{
+  "description": "Relatively positioned boxes move after layout without moving anything else (CSS 2, section 9.4.3): left and top; right and bottom alone, which move the other way; left and right with top and bottom together, where left and top win; percentages of a containing block 800 wide and 200 tall; and a span inside a line, which moves with its text.",
+  "source": "CSS 2, section 9.4.3",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 200 },
+      "children": [
+        { "node": 2, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 20, "left": 10, "position": "relative", "top": 5 } },
+        { "node": 3, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 20 } },
+        { "node": 4, "style": { "bottom": 4, "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 20, "position": "relative", "right": 30 } },
+        { "node": 5, "style": { "bottom": 100, "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "left": 7, "position": "relative", "right": 100, "top": 3 } },
+        { "node": 6, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "left": { "percent": 10 }, "position": "relative", "top": { "percent": 50 } } },
+        {
+          "node": 7,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "children": [
+            { "node": 8, "text": "a" },
+            { "node": 9, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "left": 3, "position": "relative", "top": -2 }, "children": [{ "node": 10, "text": "b" }] },
+            { "node": 11, "text": "c" }
+          ]
+        }
+      ]
+    }
+  }
+}

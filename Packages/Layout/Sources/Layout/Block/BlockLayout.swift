@@ -75,7 +75,8 @@ struct BlockLayout {
       ),
       marginTop: CollapsingMargin(marginTop ?? 0),
       marginBottom: CollapsingMargin(marginBottom ?? 0),
-      collapsesThrough: adjacency.ownMarginsAdjoin(contents: contents)
+      collapsesThrough: adjacency.ownMarginsAdjoin(contents: contents),
+      relativeOffset: RelativeOffset.of(box.style, in: containingBlock)
     )
     let contentHeight = settleVertically(&result, contents: contents, adjacency: adjacency)
     result.fragment.borderBox.size.width += edges.horizontal
@@ -159,7 +160,7 @@ struct BlockLayout {
     guard !box.children.isEmpty else { return BlockContents() }
     var builder = InlineContentBuilder(
       measurer: measurer,
-      containingBlockWidth: containingBlock.width,
+      containingBlock: containingBlock,
       layoutAtomic: { layout($0, in: containingBlock) }
     )
     let content = builder.build(box.children)

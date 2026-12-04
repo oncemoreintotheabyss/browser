@@ -36,13 +36,14 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
 - Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1. A positioned box with `z-index: auto` is painted in step 8 and leaves its positioned descendants to the parent stacking context.
 - `overflow` other than `visible` on a block container or inline-block: its descendants are clipped to its padding box. With `clip` on one axis and `visible` on the other, only one axis is clipped. A positioned descendant painted later gets the clips of the boxes between it and its stacking context pushed again.
+- Absolute and fixed positioning: Layout places each such box as a child of its containing block's fragment (the root's for a fixed box, which is then at its place in the viewport, since nothing scrolls), so the boxes between it and its stacking context are its containing block chain, and those are the clips it gets.
 
 Not painted yet, and what is missing for it:
 
-- Text in a right-to-left direction: Layout lays everything out left to right, and Paint shapes every fragment left to right. When Layout reorders bidirectional text, `TextFragment` needs to say its direction (or its bidi level).
+- Text in a right-to-left direction: Layout now reorders bidirectional text (through Typesetting), and a right-to-left run is a text fragment of its own with its text in logical order, but Paint shapes every fragment left to right, so such a run is drawn backwards. `TextFragment` needs to say its direction (or its bidi level): a contract change to both packages and their fixtures.
 - `border-radius`, background images, `background-clip`, `box-shadow`, outlines, `text-decoration`, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
 - Replaced elements (images): no fragment or style carries an image.
-- Positioning: Layout offsets relatively positioned boxes but leaves absolute and fixed boxes in flow, so those are painted at their static position, in their stacking order. When Layout positions them, an absolutely positioned box should only be clipped by ancestors in its containing block chain; today it gets every clipping ancestor between it and its stacking context, which is right for relative positioning only. Fixed boxes should be painted relative to the viewport.
+- Sticky positioning: Layout lays sticky boxes out as static, since nothing scrolls.
 - The root's and the body's `overflow` propagate to the viewport (CSS Overflow 3, section 3.3); the viewport is the surface, so the root clips nothing and the body's `overflow` clips the body as if it were any box.
 - Scroll containers (`overflow: scroll` and `auto`) are clipped but not scrollable, and draw no scroll bars.
 

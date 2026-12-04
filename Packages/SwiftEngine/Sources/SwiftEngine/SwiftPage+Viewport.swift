@@ -18,6 +18,9 @@ extension SwiftPage {
     renderer.shownViewport = shownViewport
     renderer.shownCount += 1
     bandImages.show(rendering: renderer.shownCount)
+    // A new rendering is painted without the selection.
+    selectionPainter.shownHighlight = nil
+    paintSelection()
     renderAgainIfNeeded()
   }
 

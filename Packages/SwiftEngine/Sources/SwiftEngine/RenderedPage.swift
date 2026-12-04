@@ -16,11 +16,20 @@ import WebURL
 struct RenderedPage: Sendable {
   let styledDocument: StyledDocument
   let fragmentTree: FragmentTree
-  let displayList: DisplayList
+
+  /// What is drawn: the page, with the selection highlighted when it was
+  /// painted with one (`painted(highlighting:)`).
+  private(set) var displayList: DisplayList
 
   /// The size of the content in CSS pixels: the viewport's width, and the
   /// larger of the viewport's height and the content's.
   let contentSize: Size
+
+  /// The page's text, for hit testing to a text position, selecting, and
+  /// copying.
+  let text: PageText
+
+  let scale: Double
 
   private let hitTester: HitTester
   private let linkResolver: LinkResolver
@@ -49,17 +58,34 @@ struct RenderedPage: Sendable {
       width: viewport.width,
       height: max(viewport.height, hitTester.contentHeight)
     )
-    // Paint fills the canvas over the larger of the viewport and the root's
-    // border box; the page scrolls, so the canvas is the whole content.
-    let canvas = FragmentTree(viewport: contentSize, root: fragmentTree.root)
-    let painter = DocumentPainter(styledTree: styledDocument.tree, scale: scale)
-    displayList = painter.displayList(for: canvas)
+    self.scale = scale
+    displayList = DisplayList()
+    text = PageText(
+      dom: document.tree.dom, styledDocument: styledDocument, fragmentTree: fragmentTree)
     linkResolver = LinkResolver(
       tree: document.tree.dom,
       document: document.document,
       documentURL: document.url
     )
     indicatedPartFinder = IndicatedPartFinder(tree: document.tree.dom, document: document.document)
+    displayList = paint(highlighting: nil)
+  }
+
+  /// The page painted again with `selection` highlighted (or with nothing
+  /// highlighted, for nil).
+  func painted(highlighting selection: TextSelectionHighlight?) -> RenderedPage {
+    var page = self
+    page.displayList = paint(highlighting: selection)
+    return page
+  }
+
+  private func paint(highlighting selection: TextSelectionHighlight?) -> DisplayList {
+    // Paint fills the canvas over the larger of the viewport and the root's
+    // border box; the page scrolls, so the canvas is the whole content.
+    let canvas = FragmentTree(viewport: contentSize, root: fragmentTree.root)
+    let painter = DocumentPainter(
+      styledTree: styledDocument.tree, scale: scale, selection: selection)
+    return painter.displayList(for: canvas)
   }
 
   /// Where to scroll for `fragment` (percent-encoded, without the `#`): the

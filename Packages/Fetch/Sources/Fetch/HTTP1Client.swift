@@ -3,42 +3,74 @@
 /// stream that reads the connection only as fast as it is read. A response that is not HTTP is
 /// a `badServerResponse`, and one cut short a `connectionLost`.
 ///
+/// Persistent connections go back to the pool once their response has been read, and an
+/// idempotent request takes one from there. A server may close an idle connection just as a
+/// request is sent on it, so a request that gets no response at all on a reused connection is
+/// sent once more on a new one (RFC 9112 section 9.3.1). A request that is not idempotent
+/// always gets a new connection, since it must not be sent twice.
+///
 /// https://www.rfc-editor.org/rfc/rfc9112
 struct HTTP1Client: Sendable {
   let connector: any HTTP1Connector
+  let pool: HTTP1ConnectionPool
+
+  init(connector: any HTTP1Connector, pool: HTTP1ConnectionPool = HTTP1ConnectionPool()) {
+    self.connector = connector
+    self.pool = pool
+  }
 
   func send(_ request: Request) async throws(NetworkError) -> Response {
     let endpoint = try HTTP1Endpoint(url: request.currentURL)
+    if request.method.isIdempotent, let reused = pool.take(endpoint) {
+      do {
+        return try await exchange(request, on: reused, endpoint)
+      } catch {
+        guard error.isBeforeResponse, error.error.kind == .connectionLost else { throw error.error }
+      }
+    }
     let transport = try await connector.connect(to: endpoint)
     do {
-      return try await exchange(request, on: transport)
+      return try await exchange(request, on: transport, endpoint)
     } catch {
-      transport.close()
-      throw error
+      throw error.error
     }
   }
 
+  /// A failed exchange, and whether it failed before any byte of a response arrived.
+  struct ExchangeFailure: Error {
+    var error: NetworkError
+    var isBeforeResponse: Bool
+  }
+
   /// Writes the request and reads the response's head; the body follows as it is read.
-  private func exchange(_ request: Request, on transport: any HTTP1Transport)
-    async throws(NetworkError) -> Response
-  {
-    try await transport.send(HTTP1Request.bytes(for: request))
+  /// Closes the connection when it fails.
+  private func exchange(
+    _ request: Request,
+    on transport: any HTTP1Transport,
+    _ endpoint: HTTP1Endpoint
+  ) async throws(ExchangeFailure) -> Response {
     var reading = HeadReading(
       parser: HTTP1ResponseParser(isHeadRequest: request.method == .head))
-    var response = try await reading.head(from: transport)
-    let release: @Sendable (any HTTP1Transport, Bool) -> Void = { transport, _ in
+    do {
+      try await transport.send(HTTP1Request.bytes(for: request))
+      var response = try await reading.head(from: transport)
+      let release: @Sendable (any HTTP1Transport, Bool) -> Void = { [pool] transport, isReusable in
+        if isReusable { pool.put(transport, for: endpoint) } else { transport.close() }
+      }
+      switch try reading.nextEvent() {
+      case .end, .head:
+        release(transport, reading.parser.isPersistent && reading.parser.unreadByteCount == 0)
+        response.body = .bytes([])
+      case .body(let bytes):
+        response.body = .stream(reading.bodyReader(transport, pending: bytes, release).stream)
+      case nil:
+        response.body = .stream(reading.bodyReader(transport, pending: nil, release).stream)
+      }
+      return response
+    } catch {
       transport.close()
+      throw ExchangeFailure(error: error, isBeforeResponse: !reading.hasReceived)
     }
-    switch try reading.nextEvent() {
-    case .end, .head:
-      release(transport, reading.parser.isPersistent && reading.parser.unreadByteCount == 0)
-      response.body = .bytes([])
-    case .body(let bytes):
-      response.body = .stream(reading.bodyReader(transport, pending: bytes, release).stream)
-    case nil:
-      response.body = .stream(reading.bodyReader(transport, pending: nil, release).stream)
-    }
-    return response
   }
 }
 
@@ -46,6 +78,8 @@ struct HTTP1Client: Sendable {
 private struct HeadReading {
   var parser: HTTP1ResponseParser
   var isEndOfStream = false
+  /// Whether any byte of the response has arrived.
+  var hasReceived = false
 
   mutating func nextEvent() throws(NetworkError) -> HTTP1ResponseParser.Event? {
     do {
@@ -61,6 +95,7 @@ private struct HeadReading {
       if case .head(let response) = try nextEvent() { return response }
       if isEndOfStream { throw NetworkError(.connectionLost, "the connection closed early") }
       if let bytes = try await transport.receive() {
+        hasReceived = true
         parser.append(bytes)
       } else {
         isEndOfStream = true

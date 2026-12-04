@@ -4,17 +4,22 @@ import Network
 /// for `https`. It never follows redirects, keeps no cookies, and has no cache; Fetch does what
 /// the standard says about each. App Transport Security applies to `URLSession`, not to
 /// Network.framework, so plain `http` works in a sandboxed app.
+///
+/// Persistent connections are kept and reused per scheme, host, and port; copies of one value
+/// share them.
 public struct NetworkFrameworkHTTP: HTTPNetwork {
   /// How long to wait for a connection, and for each piece of a response.
   public var timeout: Duration
+
+  private let pool = HTTP1ConnectionPool()
 
   public init(timeout: Duration = .seconds(60)) {
     self.timeout = timeout
   }
 
   public func send(_ request: Request) async throws -> Response {
-    let client = HTTP1Client(connector: NetworkFrameworkConnector(timeout: timeout))
-    return try await client.send(request)
+    let connector = NetworkFrameworkConnector(timeout: timeout)
+    return try await HTTP1Client(connector: connector, pool: pool).send(request)
   }
 }
 

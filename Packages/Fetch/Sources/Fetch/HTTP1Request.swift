@@ -1,10 +1,10 @@
 import WebURL
 
 /// An HTTP/1.1 request message (RFC 9112), as bytes: the request line with the origin-form
-/// target, `Host`, the request's header list, and its body. `Connection: close` asks for one
-/// request per connection, so the end of the response is unambiguous. Without an
-/// `Accept-Encoding`, `identity` asks for no content coding: decoding is Fetch's, which sends
-/// the codings it decodes.
+/// target, `Host`, the request's header list, and its body. There is no `Connection` header:
+/// an HTTP/1.1 connection persists unless one side says `close` (RFC 9112 section 9.3).
+/// Without an `Accept-Encoding`, `identity` asks for no content coding: decoding is Fetch's,
+/// which sends the codings it decodes.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9112#section-3
 enum HTTP1Request {
@@ -18,9 +18,6 @@ enum HTTP1Request {
     }
     for header in request.headerList {
       headerList.append(header)
-    }
-    if !headerList.contains("Connection") {
-      headerList.append(name: "Connection", value: "close")
     }
     if !headerList.contains("Accept-Encoding") {
       headerList.append(name: "Accept-Encoding", value: "identity")

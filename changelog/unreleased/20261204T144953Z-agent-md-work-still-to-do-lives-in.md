@@ -1,0 +1,1 @@
+- AGENT.md: work still to do lives in issues. Closing an issue means filing successor issues for what remains and linking them; reports and closing comments no longer carry "still owed" lists.

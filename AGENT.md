@@ -13,7 +13,18 @@ Packages may add their own `AGENT.md`. Read it before working in that package. W
 - One task, one package, one worktree, one branch, one PR.
 - Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
 - Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
-- A task issue has the `task` label and its track's label, sits under its component's tracking issue as a sub-issue, and carries the milestone it serves. When the task is done, close it with a comment summarizing what landed, what was decided, and what is still owed.
+- A task issue has the `task` label and its track's label, sits under its component's tracking issue as a sub-issue, and carries the milestone it serves.
+
+## Work still to do lives in issues
+
+Every piece of work that is not done is an open issue. Not a line in a closing comment, not a "Still owed" list in a report, not a note in an `AGENT.md`, a thread, or an agent's memory: those are read once and lost.
+
+- **Before you close an issue,** turn everything left from its scope into successor issues: one issue per coherent piece of work, labelled (`task` and the track label), placed under the same component's tracking issue as a sub-issue, with the milestone it serves. An issue may be closed when it is mostly done, as long as what remains has been extracted this way.
+- **The closing comment** summarizes what landed and what was decided, and links the successor issues ("Continued in #123, #124"). It does not list remaining work itself.
+- **Work you discover along the way** that is outside your scope (a bug in another package, a missing feature something needs) becomes a new issue when you find it, with a sentence on why it matters. Do not fix it in your pull request, and do not leave it only in your report.
+- **Your final report** to whoever started you lists the issue numbers you created, not the work itself.
+- **Search before you create** (`gh issue list --search "<words>" --state all`), so the same work is not filed twice; add to an existing open issue instead.
+- **Design notes, decisions, and known limits** still belong in the package `AGENT.md`. A known limit that someone should fix is also an issue.
 - Shared files (root `script/`, `.github/`, `Templates/`, lint and format config, this file) change in their own PRs, never bundled with package work.
 - Do not add files that every feature must edit. No central registries, no root manifest listing packages.
 - Inside a package, put each spec unit in its own file (one CSS property, one JS builtin, one layout mode). Keep registration tables one entry per line, alphabetized.

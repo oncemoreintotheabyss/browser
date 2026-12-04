@@ -16,13 +16,17 @@ struct HTTPStateParserTests {
   /// stay in the future and its 2007 and 1980 ones in the past.
   private static let now = Date(timeIntervalSince1970: 1_502_290_942)
 
-  @Test func parser() async throws {
+  /// Run against both stores: the cases exercise every table operation the algorithms use.
+  @Test(arguments: StoreKind.allCases)
+  func parser(kind: StoreKind) async throws {
     let names = try FileManager.default.contentsOfDirectory(
       atPath: Self.folder.path(percentEncoded: false))
     let identifiers = names.filter { $0.hasSuffix("-test") }.map { String($0.dropLast(5)) }.sorted()
     var outcomes: [Outcome] = []
     for identifier in identifiers {
-      let actual = try await run(identifier)
+      let directory = try TemporaryDirectory()
+      let store = try kind.makeStore(clock: FixedClock(date: Self.now), directory: directory)
+      let actual = try await run(identifier, in: store)
       let expected = try expectedCookie(identifier)
       outcomes.append(Outcome(name: identifier, passed: actual == expected))
       if actual != expected {
@@ -36,8 +40,7 @@ struct HTTPStateParserTests {
   }
 
   /// The `Cookie` header of the second request, or nil when it has none.
-  private func run(_ identifier: String) async throws -> String? {
-    let store = InMemoryCookieStore(clock: FixedClock(date: Self.now))
+  private func run(_ identifier: String, in store: any CookieStore) async throws -> String? {
     let url = WebURL("http://home.example.org:8888/cookie-parser?\(identifier)")!
     var location = "/cookie-parser-result?\(identifier)"
     for (name, value) in try headers(identifier) {

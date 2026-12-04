@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- `SQLiteCookieStore`: a persistent cookie store on the system SQLite.
 - `Site` and `SameSiteStatus(url:siteForCookies:)`, for callers working out a request's same-site status.
 - Port web-platform-tests' cookie name, value, invalid attribute, path, and prefix tests.
 - Run the http-state parser and date tests under the ratchet.

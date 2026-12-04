@@ -16,6 +16,7 @@ Exposed, all `Sendable`:
 
 - `CookieStore`, the protocol every store implements; every method is `async throws`. `receive(setCookie:for:) -> Cookie?` parses one `Set-Cookie` value (5.6) and runs the storage model (5.7), returning the stored cookie, or nil when ignored. `cookieString(for:) -> String` is the `Cookie` header value for a request (5.8.3), empty when no cookie applies, and updates last-access-times. Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
 - `InMemoryCookieStore(clock:publicSuffixList:limits:)`, an actor, for private browsing and other packages' tests.
+- `SQLiteCookieStore(url:clock:publicSuffixList:limits:)`, an actor over one SQLite database file, the persistent store; it throws `SQLiteError` when the file cannot be opened or comes from a newer schema. It keeps session cookies until `endSession()`, which the app calls when it decides the session is over (at launch, unless it restores the last session).
 - `CookieRequest(url:sameSiteStatus:api:method:isTopLevelNavigation:)`: the request a cookie arrives with or is retrieved for. `api` is `CookieAPI.http` (default) or `.nonHTTP` (`document.cookie`); `method` defaults to `GET`.
 - `SameSiteStatus` (`.sameSite`, `.crossSite`), with `init(url:siteForCookies:publicSuffixList:)` for 5.2 step 2 (nil site for cookies: no client, same-site).
 - `Site(_ origin:publicSuffixList:)`: HTML's "obtain a site" for a tuple origin (scheme and registrable domain).
@@ -25,7 +26,7 @@ Exposed, all `Sendable`:
 
 Cookie names, values, paths, and `Set-Cookie` and `Cookie` header values are byte strings carried as `String`s whose code points are the bytes, the isomorphic form `Fetch` uses for header values.
 
-Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules). Foundation from the system.
+Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules). Foundation and the SDK's `SQLite3` module from the system.
 
 ### For Fetch
 
@@ -72,6 +73,10 @@ Not ported from those files: the two 4096-octet cases of `value.html` (built wit
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- The persistent store is the system SQLite through the SDK's `SQLite3` module, following `BrowserData`'s choice and its reasons (no third-party code, ships with macOS and iOS, one file, numbered `user_version` migrations, a newer database refused). One table keyed by name, domain, host-only flag, and path (`WITHOUT ROWID`), indexed by domain (retrieval looks up a host and its parent domains) and by expiry-time (expired cookies are removed by range). WAL journaling; every call is one transaction.
+- `BrowserData`'s SQLite wrapper (`SQLiteConnection`, `SQLiteValue`, `SQLiteRow`, `SQLiteError`) is copied, trimmed to text, integer, and real columns, not shared. It is internal to `BrowserData`, so sharing means changing that package's contract in a separate PR, and depending on `BrowserData` would tie the network stack to the browser's history and bookmarks package. The copy is about 200 lines that rarely change. Rejected: making `BrowserData`'s wrapper public (another package's contract), and a new shared `SQLite` package now (a separate task; worth doing when Storage, P4, needs SQLite too, at which point both copies should move into it).
+- The store-specific tests run against both stores (`StoreKind`): `StoreKindTests` covers each table operation through the public API, and the whole http-state parser corpus runs on both and must give the same results. The algorithm tests run on the in-memory store only, since the algorithms are the same code for both.
 
 - The algorithms are written once, in `CookieJar`, against an internal synchronous protocol, `CookieTable`. Each store is an actor that owns a table and calls the jar without suspending, so a `Set-Cookie` is checked against the store and applied in one step even when requests run concurrently; the SQLite table also wraps each call in a transaction. Rejected: an actor running the algorithms over an `async` store protocol (each `await` lets another call in between reading and writing, the reentrancy race), and putting the algorithms in each store (two copies to keep in step).
 - Creation-times are made unique: a new cookie created no later than the latest one the store has seen gets that time plus a microsecond, as Chrome's cookie store does. The retrieval order (5.8.3 step 4) sorts by creation-time, and a response that sets several cookies sets them in one instant (always, under a test clock); without this their order would be arbitrary. A replaced cookie keeps its old creation-time (5.7 step 23).

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!--
+  The cascade of CSS Cascading and Inheritance 5, section 6. Each element's
+  expected result is in its title; the element with id "user-example" is
+  the example of section 6.3, with the user stylesheet in cascade.user.css.
+-->
+<style>
+/* Specificity, then order of appearance. */
+#specific { color: green; }
+p#specific { color: lime; }
+.order { color: red; }
+.order { color: green; }
+
+/* Importance beats specificity; the style attribute beats rules. */
+#important { color: green !important; }
+html body #important { color: red; }
+.attribute { color: red; }
+.attribute-important { color: green !important; }
+
+/* Section 6.3's example, author half. */
+#user-example { text-indent: 1.5em !important; font: normal 12pt sans-serif !important; font-size: 24pt; }
+
+/* Section 6.4: unlayered beats layered regardless of specificity, later
+   layers beat earlier ones, and for !important the order flips. */
+@layer reset, theme;
+@layer theme { #layered { color: green; } #layered-important { color: red !important; } }
+@layer reset { html body #layered { color: red; } #layered-important { color: green !important; } }
+#unlayered-wins { color: green; }
+@layer theme { html body #unlayered-wins { color: red; } }
+
+/* Section 6.4.2's example: nested layers. */
+@layer framework {
+  @layer base { #nested { margin-top: 1px; } }
+  @layer theme { #nested { margin-top: 2px; } }
+}
+@layer framework.base { #nested { margin-bottom: 3px; } }
+
+/* Section 7.3: CSS-wide keywords. */
+#keywords { color: green; border: 1px solid; margin: 4px; }
+#keywords > .inherit { margin: inherit; color: red; color: inherit; }
+#keywords > .initial { color: initial; border-width: initial; }
+#keywords > .unset { color: unset; margin: unset; }
+
+/* Section 7.3.4: revert rolls back to the user-agent stylesheet. */
+h1.revert { font-size: 10px; margin: 0; }
+h1.revert { font-size: revert; }
+div.revert { display: inline; }
+div.revert { display: revert; }
+
+/* Section 7.3.5: revert-layer rolls back to the previous layer, the
+   section's example with height. */
+@layer one, two;
+@layer one { #revert-layer { height: 100px; } }
+@layer two { #revert-layer { height: 200px; height: revert-layer; } }
+#revert-layer-unlayered { width: 50px; }
+#revert-layer-unlayered { width: revert-layer; }
+
+/* Section 7.3.6: revert-rule rolls back to the previous rule. */
+#revert-rule { width: 10px; }
+#revert-rule { width: 20px; width: revert-rule; }
+
+/* !important in the user-agent stylesheet wins over author rules:
+   input[type=hidden] { display: none !important } */
+input[type=hidden] { display: block !important; }
+
+/* Custom properties and var(). */
+:root { --accent: green; --gap: 2px; --loop-a: var(--loop-b); --loop-b: var(--loop-a); }
+#variables { color: var(--accent); margin: var(--gap) calc(var(--gap) * 2); padding-top: var(--missing, 7px); }
+#variables > .inherited { color: red; color: var(--accent); --gap: 9px; margin-top: var(--gap); }
+#variables > .invalid { color: blue; color: var(--loop-a); background-color: var(--loop-b, lime); }
+</style>
+</head>
+<body>
+<p id="specific" title="lime">specificity</p>
+<p class="order" title="green">order</p>
+<p id="important" title="green">important</p>
+<p class="attribute" style="color: green" title="green">style attribute</p>
+<p class="attribute-important" style="color: red" title="green">important rule over style attribute</p>
+<p id="user-example" title="text-indent 1em (not supported), font-style italic, font-size 12pt, font-family sans-serif">user example</p>
+<p id="layered" title="green">layers</p>
+<p id="layered-important" title="green">important layers</p>
+<p id="unlayered-wins" title="green">unlayered</p>
+<p id="nested" title="margin-top 2px, margin-bottom 3px">nested layers</p>
+<div id="keywords" title="green, border 1px, margin 4px">
+  <p class="inherit" title="green, margin 4px">inherit</p>
+  <p class="initial" title="black, border-width 0 (style none)">initial</p>
+  <p class="unset" title="green (inherited), margin 0">unset</p>
+</div>
+<h1 class="revert" title="font-size 32px, margin 0">revert</h1>
+<div class="revert" title="block">revert</div>
+<div id="revert-layer" title="height 100px">revert-layer</div>
+<div id="revert-layer-unlayered" title="width auto">revert-layer unlayered</div>
+<div id="revert-rule" title="width 10px">revert-rule</div>
+<input type="hidden" title="display none">
+<div id="variables" title="green, margin 2px 4px, padding-top 7px">
+  <p class="inherited" title="green, margin-top 9px">inherited</p>
+  <p class="invalid" title="green (unset inherits), background lime">invalid</p>
+</div>
+</body>
+</html>

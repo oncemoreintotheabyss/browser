@@ -1,0 +1,73 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    style
+      display: none;
+      "\n#every {\n  background-color: red;\n  border-top: 1px solid rgb(0 0 1);\n  border-right: 2px dashed rgb(0 0 2);\n  border-bottom: 3px dotted rgb(0 0 3);\n  border-left: 4px double rgb(0 0 4);\n  bottom: 1px;\n  box-sizing: border-box;\n  clear: both;\n  color: blue;\n  direction: rtl;\n  display: inline-block;\n  float: none;\n  font-family: \"Helvetica Neue\", sans-serif;\n  font-size: 20px;\n  font-stretch: condensed;\n  font-style: oblique 10deg;\n  font-weight: 600;\n  height: 50%;\n  left: 2px;\n  line-height: 1.5;\n  margin: 1px 2px 3px 4px;\n  max-height: 100px;\n  max-width: 200px;\n  min-height: 10px;\n  min-width: 20px;\n  opacity: 0.5;\n  overflow-wrap: anywhere;\n  overflow: hidden scroll;\n  padding: 5px 6px 7px 8px;\n  position: relative;\n  right: 3px;\n  text-align: center;\n  top: 4px;\n  vertical-align: top;\n  visibility: hidden;\n  white-space: pre;\n  width: calc(50% + 10px);\n  word-break: break-all;\n  writing-mode: vertical-rl;\n  z-index: 3;\n}\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div#every
+      background-color: rgb(255, 0, 0);
+      border-bottom-color: rgb(0, 0, 3);
+      border-bottom-style: dotted;
+      border-bottom-width: 3px;
+      border-left-color: rgb(0, 0, 4);
+      border-left-style: double;
+      border-left-width: 4px;
+      border-right-color: rgb(0, 0, 2);
+      border-right-style: dashed;
+      border-right-width: 2px;
+      border-top-color: rgb(0, 0, 1);
+      border-top-style: solid;
+      border-top-width: 1px;
+      bottom: 1px;
+      box-sizing: border-box;
+      clear: both;
+      color: rgb(0, 0, 255);
+      direction: rtl;
+      display: inline-block;
+      font-family: "Helvetica Neue", sans-serif;
+      font-size: 20px;
+      font-stretch: 75%;
+      font-style: oblique 10deg;
+      font-weight: 600;
+      height: 50%;
+      left: 2px;
+      line-height: 1.5;
+      margin-bottom: 3px;
+      margin-left: 4px;
+      margin-right: 2px;
+      margin-top: 1px;
+      max-height: 100px;
+      max-width: 200px;
+      min-height: 10px;
+      min-width: 20px;
+      opacity: 0.5;
+      overflow-wrap: anywhere;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      padding-bottom: 7px;
+      padding-left: 8px;
+      padding-right: 6px;
+      padding-top: 5px;
+      position: relative;
+      right: 3px;
+      text-align: center;
+      text-wrap-mode: nowrap;
+      top: 4px;
+      vertical-align: top;
+      visibility: hidden;
+      white-space-collapse: preserve;
+      width: calc(50% + 10px);
+      word-break: break-all;
+      writing-mode: vertical-rl;
+      z-index: 3;
+    "\n\n"

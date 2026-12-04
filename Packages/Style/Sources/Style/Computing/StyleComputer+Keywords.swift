@@ -1,0 +1,97 @@
+import StyleOutput
+
+extension StyleComputer {
+  /// The keyword properties, `display`, `opacity`, `vertical-align`, and
+  /// `z-index`: mostly "as specified".
+  func computeKeyword(
+    _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
+  ) {
+    if case .keyword(let keyword) = value {
+      computeKeyword(keyword, for: property, in: &style)
+      return
+    }
+    switch (property, value) {
+    case (.display, .display(let display)):
+      style.update(\.display, to: display)
+    case (.opacity, .number(let number)):
+      // CSS Color 4, section 3.3: clamped to [0, 1] when computed.
+      style.update(\.opacity, to: min(max(number, 0), 1))
+    case (.verticalAlign, .length(let length)):
+      // CSS 2, section 10.8.1: a percentage refers to the element's own
+      // line height; `StyleOutput` wants it as a length.
+      let lineHeight = Self.lineHeightPixels(style)
+      let percent = length.percentage.map { lineHeight * $0 / 100 } ?? 0
+      style.update(
+        \.verticalAlign, to: .length(pixels: lengths(of: style).pixels(length) + percent))
+    case (.zIndex, .integer(let integer)):
+      style.update(\.zIndex, to: .integer(integer))
+    default:
+      break
+    }
+  }
+
+  private func computeKeyword(
+    _ keyword: String, for property: StyleProperty, in style: inout ComputedStyle
+  ) {
+    switch property {
+    case .borderBottomStyle: set(\.borderBottomStyle, keyword, &style)
+    case .borderLeftStyle: set(\.borderLeftStyle, keyword, &style)
+    case .borderRightStyle: set(\.borderRightStyle, keyword, &style)
+    case .borderTopStyle: set(\.borderTopStyle, keyword, &style)
+    case .boxSizing: set(\.boxSizing, keyword, &style)
+    case .clear: set(\.clear, keyword, &style)
+    case .direction: set(\.direction, keyword, &style)
+    case .float: set(\.float, keyword, &style)
+    case .overflowWrap: set(\.overflowWrap, keyword, &style)
+    case .overflowX: set(\.overflowX, keyword, &style)
+    case .overflowY: set(\.overflowY, keyword, &style)
+    case .position: set(\.position, keyword, &style)
+    case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
+    case .textWrapMode: set(\.textWrapMode, keyword, &style)
+    case .verticalAlign: style.update(\.verticalAlign, to: Self.verticalAlign(keyword))
+    case .visibility: set(\.visibility, keyword, &style)
+    case .whiteSpaceCollapse: set(\.whiteSpaceCollapse, keyword, &style)
+    case .wordBreak: set(\.wordBreak, keyword, &style)
+    case .writingMode: set(\.writingMode, keyword, &style)
+    case .zIndex: style.update(\.zIndex, to: .auto)
+    default: break
+    }
+  }
+
+  private func set<Value: RawRepresentable & Equatable>(
+    _ keyPath: WritableKeyPath<ComputedStyle, Value>,
+    _ keyword: String,
+    _ style: inout ComputedStyle
+  ) where Value.RawValue == String {
+    if let value = Value(rawValue: keyword) { style.update(keyPath, to: value) }
+  }
+
+  /// `match-parent` "behaves the same as inherit (computes to its parent’s
+  /// computed value) except that an inherited value of start or end is
+  /// interpreted against the parent’s direction value and results in a
+  /// computed value of either left or right. Computes to start when
+  /// specified on the root element." (CSS Text 4, section 7.1.)
+  private func textAlign(_ keyword: String) -> TextAlign {
+    guard keyword == "match-parent" else { return TextAlign(rawValue: keyword) ?? .start }
+    if isRoot { return .start }
+    let isLeftToRight = parent.style.direction == .leftToRight
+    switch parent.style.textAlign {
+    case .start: return isLeftToRight ? .left : .right
+    case .end: return isLeftToRight ? .right : .left
+    case let other: return other
+    }
+  }
+
+  private static func verticalAlign(_ keyword: String) -> VerticalAlign {
+    switch keyword {
+    case "bottom": .bottom
+    case "middle": .middle
+    case "sub": .sub
+    case "super": .super
+    case "text-bottom": .textBottom
+    case "text-top": .textTop
+    case "top": .top
+    default: .baseline
+    }
+  }
+}

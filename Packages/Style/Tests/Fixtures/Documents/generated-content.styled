@@ -1,0 +1,100 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n.note::before { content: \"Note: \"; font-weight: bold; }\n.note::after { content: \" (\" attr(data-source) \")\"; color: gray; }\n.none::before { content: none; }\n.normal::before { content: normal; }\n.hidden::before { content: \"x\"; display: none; }\n.empty::after { content: \"\"; display: block; height: 1px; }\n.inherits { color: green; font-size: 20px; }\n.inherits::before { content: \"*\"; font-size: 50%; }\n.only-color::before { color: red; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p.note
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      p.note::before
+        font-weight: 700;
+        "Note: "
+      "text"
+      p.note::after
+        color: rgb(128, 128, 128);
+        " (spec)"
+    "\n"
+    p.none
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "none"
+    "\n"
+    p.normal
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "normal"
+    "\n"
+    p.hidden
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "hidden"
+    "\n"
+    p.empty
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "empty"
+      p.empty::after
+        display: block;
+        height: 1px;
+    "\n"
+    p.inherits
+      color: rgb(0, 128, 0);
+      display: block;
+      font-size: 20px;
+      margin-bottom: 20px;
+      margin-top: 20px;
+      p.inherits::before
+        color: rgb(0, 128, 0);
+        font-size: 10px;
+        "*"
+      "inherits"
+    "\n"
+    p.only-color
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "only color"
+    "\n"
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      q
+        q::before
+          "“"
+        "outer "
+        q
+          q::before
+            "‘"
+          "inner"
+          q::after
+            "’"
+        " outer"
+        q::after
+          "”"
+      " "
+      q
+        q::before
+          "“"
+        "again"
+        q::after
+          "”"
+    "\n\n\n"

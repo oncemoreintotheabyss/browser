@@ -23,8 +23,9 @@ public enum DeclarationParser {
     if let keyword = CSSWideKeyword(declaration.value) {
       values = Array(repeating: .cssWide(keyword), count: definition.longhands.count)
     } else if containsVariableReference(declaration.value) {
-      let unparsed = UnparsedValue(declaredName: name, values: declaration.value)
-      values = Array(repeating: .unparsed(unparsed), count: definition.longhands.count)
+      values = definition.longhands.map {
+        .unparsed(UnparsedValue(declaredName: name, longhand: $0, values: declaration.value))
+      }
     } else {
       guard let parsed = parseValue(declaration.value, as: definition) else { return [] }
       values = parsed

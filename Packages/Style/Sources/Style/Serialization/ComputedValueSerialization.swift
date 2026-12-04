@@ -1,0 +1,85 @@
+import StyleOutput
+
+/// Computed values as CSS text, the way `getComputedStyle()` writes them
+/// (CSSOM, "serialize a CSS component value"): lengths in `px`, colors as
+/// `rgb()` or `rgba()`, keywords as CSS spells them.
+public enum ComputedValueSerialization {
+  /// The value of one property.
+  public static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
+    switch property {
+    case .backgroundColor: color(style.backgroundColor)
+    case .borderBottomColor: color(style.borderBottomColor)
+    case .borderLeftColor: color(style.borderLeftColor)
+    case .borderRightColor: color(style.borderRightColor)
+    case .borderTopColor: color(style.borderTopColor)
+    case .color: color(style.color)
+    case .borderBottomStyle: style.borderBottomStyle.rawValue
+    case .borderLeftStyle: style.borderLeftStyle.rawValue
+    case .borderRightStyle: style.borderRightStyle.rawValue
+    case .borderTopStyle: style.borderTopStyle.rawValue
+    case .borderBottomWidth: pixels(style.borderBottomWidth)
+    case .borderLeftWidth: pixels(style.borderLeftWidth)
+    case .borderRightWidth: pixels(style.borderRightWidth)
+    case .borderTopWidth: pixels(style.borderTopWidth)
+    case .bottom, .left, .marginBottom, .marginLeft, .marginRight, .marginTop, .right, .top,
+      .paddingBottom, .paddingLeft, .paddingRight, .paddingTop, .height, .maxHeight,
+      .maxWidth, .minHeight, .minWidth, .width:
+      SizeSerialization.value(of: property, in: style)
+    default:
+      KeywordSerialization.value(of: property, in: style)
+    }
+  }
+
+  /// Every property whose value differs from its initial value, in
+  /// alphabetical order, as `name: value` pairs.
+  public static func changedProperties(of style: ComputedStyle) -> [(name: String, value: String)] {
+    StyleProperty.allCases.compactMap { property in
+      let text = value(of: property, in: style)
+      guard text != value(of: property, in: .initial) else { return nil }
+      return (property.rawValue, text)
+    }
+  }
+
+  /// A number with no more digits than it needs: `8`, `21.44`, `0.5`.
+  static func number(_ value: Double) -> String {
+    if value == value.rounded(), abs(value) < 1e15 { return String(Int(value)) }
+    let rounded = (value * 10_000).rounded() / 10_000
+    var text = String(rounded)
+    if text.hasSuffix(".0") { text.removeLast(2) }
+    return text
+  }
+
+  static func pixels(_ value: Double) -> String {
+    number(value) + "px"
+  }
+
+  static func lengthPercentage(_ value: LengthPercentage) -> String {
+    switch value {
+    case .calculation(let pixels, let percent):
+      pixels < 0
+        ? "calc(\(number(percent))% - \(self.pixels(-pixels)))"
+        : "calc(\(number(percent))% + \(self.pixels(pixels)))"
+    case .length(let pixels): self.pixels(pixels)
+    case .percentage(let percent): number(percent) + "%"
+    }
+  }
+
+  /// CSSOM, "serialize a <color>": `rgb(r, g, b)` for an opaque sRGB
+  /// color and `rgba(r, g, b, a)` otherwise, with each channel rounded to
+  /// an integer from 0 to 255.
+  static func color(_ color: StyleColor) -> String {
+    switch color {
+    case .currentColor: "currentcolor"
+    case .absolute(let absolute): self.color(absolute)
+    }
+  }
+
+  static func color(_ color: AbsoluteColor) -> String {
+    let channels = [color.red, color.green, color.blue].map {
+      String(Int((min(max($0, 0), 1) * 255).rounded()))
+    }
+    let rgb = channels.joined(separator: ", ")
+    guard color.alpha < 1 else { return "rgb(\(rgb))" }
+    return "rgba(\(rgb), \(number((color.alpha * 1000).rounded() / 1000)))"
+  }
+}

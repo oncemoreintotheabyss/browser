@@ -1,0 +1,79 @@
+import StyleOutput
+
+/// Keyword properties, fonts, and the other properties that are not
+/// colors or sizes, as CSS text.
+enum KeywordSerialization {
+  static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
+    switch property {
+    case .boxSizing: style.boxSizing.rawValue
+    case .clear: style.clear.rawValue
+    case .direction: style.direction.rawValue
+    case .display: style.display.keyword ?? "\(style.display)"
+    case .float: style.float.rawValue
+    case .fontFamily: style.fontFamily.map(family).joined(separator: ", ")
+    case .fontSize: ComputedValueSerialization.pixels(style.fontSize)
+    case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
+    case .fontStyle: fontStyle(style.fontStyle)
+    case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
+    case .lineHeight: lineHeight(style.lineHeight)
+    case .opacity: ComputedValueSerialization.number(style.opacity)
+    case .overflowWrap: style.overflowWrap.rawValue
+    case .overflowX: style.overflowX.rawValue
+    case .overflowY: style.overflowY.rawValue
+    case .position: style.position.rawValue
+    case .textAlign: style.textAlign.rawValue
+    case .textWrapMode: style.textWrapMode.rawValue
+    case .verticalAlign: verticalAlign(style.verticalAlign)
+    case .visibility: style.visibility.rawValue
+    case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
+    case .wordBreak: style.wordBreak.rawValue
+    case .writingMode: style.writingMode.rawValue
+    case .zIndex: zIndex(style.zIndex)
+    default: ""
+    }
+  }
+
+  private static func family(_ family: FontFamily) -> String {
+    switch family {
+    case .generic(let generic): generic.rawValue
+    case .named(let name): "\"\(name)\""
+    }
+  }
+
+  private static func fontStyle(_ style: FontStyle) -> String {
+    switch style {
+    case .italic: "italic"
+    case .normal: "normal"
+    case .oblique(let degrees): "oblique \(ComputedValueSerialization.number(degrees))deg"
+    }
+  }
+
+  private static func lineHeight(_ lineHeight: LineHeight) -> String {
+    switch lineHeight {
+    case .length(let pixels): ComputedValueSerialization.pixels(pixels)
+    case .normal: "normal"
+    case .number(let number): ComputedValueSerialization.number(number)
+    }
+  }
+
+  private static func verticalAlign(_ value: VerticalAlign) -> String {
+    switch value {
+    case .baseline: "baseline"
+    case .bottom: "bottom"
+    case .length(let pixels): ComputedValueSerialization.pixels(pixels)
+    case .middle: "middle"
+    case .sub: "sub"
+    case .super: "super"
+    case .textBottom: "text-bottom"
+    case .textTop: "text-top"
+    case .top: "top"
+    }
+  }
+
+  private static func zIndex(_ value: ZIndex) -> String {
+    switch value {
+    case .auto: "auto"
+    case .integer(let integer): String(integer)
+    }
+  }
+}

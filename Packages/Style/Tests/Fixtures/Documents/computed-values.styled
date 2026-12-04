@@ -1,0 +1,225 @@
+html
+  display: block;
+  font-size: 20px;
+  head
+    display: none;
+    font-size: 20px;
+    "\n"
+    "\n"
+    style
+      display: none;
+      font-size: 20px;
+      "\n#fonts { font-size: 10px; line-height: 2; }\n#fonts > .em { font-size: 2em; padding-left: 1em; line-height: 150%; }\n#fonts > .rem { font-size: 1.5rem; margin-left: 1rem; }\n#fonts > .percent { font-size: 50%; line-height: 1lh; }\n#fonts > .keyword { font-size: x-large; }\n#fonts > .larger { font-size: larger; }\n#fonts > .units { width: 1in; height: 2ex; min-width: 3ch; margin-left: 10vw; margin-right: 10vh; padding-top: 1cm; padding-right: 12pt; }\n#fonts > .lighter { font-weight: lighter; }\n\n#borders { border-style: solid none; border-width: 0.5px 2px 7.8px 3px; border-color: currentcolor; color: red; }\n#colors { color: hsl(120 100% 25%); border: 1px solid currentcolor; background-color: rgb(0 0 255 / 50%); }\n#colors > .current { color: currentcolor; }\n\n#floated { float: left; display: inline; }\n#absolute { position: absolute; float: right; display: inline-table; }\n#flex { display: flex; }\n#flex > span { display: inline; }\n#flex > .contents { display: contents; }\n#flex > .contents > span { display: inline-block; }\n\n#logical { direction: rtl; margin-inline-start: 1px; margin-inline-end: 2px; padding-block: 3px 4px; inline-size: 100px; }\n#vertical { writing-mode: vertical-rl; margin-inline-start: 5px; block-size: 50px; }\n#physical-after-logical { margin-inline-start: 1px; margin-left: 9px; }\n#logical-after-physical { margin-left: 9px; margin-inline-start: 1px; }\n\n#overflow { overflow-x: visible; overflow-y: hidden; }\n#opacity { opacity: 1.5; z-index: -1; vertical-align: 50%; line-height: 20px; }\n#text-align { text-align: end; direction: rtl; }\n#text-align > p { text-align: match-parent; }\n#calc { width: calc(100% - 2em); margin-left: calc(10px + 5px); padding-left: calc(10px - 20px); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    font-size: 20px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#fonts
+      display: block;
+      font-size: 10px;
+      line-height: 2;
+      "\n  "
+      p.em
+        display: block;
+        font-size: 20px;
+        line-height: 30px;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        padding-left: 20px;
+        "em"
+      "\n  "
+      p.rem
+        display: block;
+        font-size: 30px;
+        line-height: 2;
+        margin-bottom: 30px;
+        margin-left: 20px;
+        margin-top: 30px;
+        "rem"
+      "\n  "
+      p.percent
+        display: block;
+        font-size: 5px;
+        line-height: 20px;
+        margin-bottom: 5px;
+        margin-top: 5px;
+        "percent"
+      "\n  "
+      p.keyword
+        display: block;
+        font-size: 24px;
+        line-height: 2;
+        margin-bottom: 24px;
+        margin-top: 24px;
+        "keyword"
+      "\n  "
+      p.larger
+        display: block;
+        font-size: 12px;
+        line-height: 2;
+        margin-bottom: 12px;
+        margin-top: 12px;
+        "larger"
+      "\n  "
+      p.units
+        display: block;
+        font-size: 10px;
+        height: 10px;
+        line-height: 2;
+        margin-bottom: 10px;
+        margin-left: 80px;
+        margin-right: 60px;
+        margin-top: 10px;
+        min-width: 15px;
+        padding-right: 16px;
+        padding-top: 37.7953px;
+        width: 96px;
+        "units"
+      "\n  "
+      p.lighter
+        display: block;
+        font-size: 10px;
+        font-weight: 100;
+        line-height: 2;
+        margin-bottom: 10px;
+        margin-top: 10px;
+        "lighter"
+      "\n"
+    "\n"
+    div#borders
+      border-bottom-style: solid;
+      border-bottom-width: 7px;
+      border-top-style: solid;
+      border-top-width: 1px;
+      color: rgb(255, 0, 0);
+      display: block;
+      font-size: 20px;
+      "borders"
+    "\n"
+    div#colors
+      background-color: rgba(0, 0, 255, 0.5);
+      border-bottom-style: solid;
+      border-bottom-width: 1px;
+      border-left-style: solid;
+      border-left-width: 1px;
+      border-right-style: solid;
+      border-right-width: 1px;
+      border-top-style: solid;
+      border-top-width: 1px;
+      color: rgb(0, 128, 0);
+      display: block;
+      font-size: 20px;
+      "\n  "
+      span.current
+        color: rgb(0, 128, 0);
+        font-size: 20px;
+        "current"
+      "\n"
+    "\n"
+    span#floated
+      display: block;
+      float: left;
+      font-size: 20px;
+      "floated"
+    "\n"
+    span#absolute
+      display: table;
+      font-size: 20px;
+      position: absolute;
+      "absolute"
+    "\n"
+    div#flex
+      display: flex;
+      font-size: 20px;
+      "\n  "
+      span
+        display: block;
+        font-size: 20px;
+        "flex item"
+      "\n  "
+      div.contents
+        display: contents;
+        font-size: 20px;
+        "\n    "
+        span
+          display: block;
+          font-size: 20px;
+          "flex item through contents"
+        "\n  "
+      "\n"
+    "\n"
+    div#logical
+      direction: rtl;
+      display: block;
+      font-size: 20px;
+      margin-left: 2px;
+      margin-right: 1px;
+      padding-bottom: 4px;
+      padding-top: 3px;
+      width: 100px;
+      "logical"
+    "\n"
+    div#vertical
+      display: block;
+      font-size: 20px;
+      margin-top: 5px;
+      width: 50px;
+      writing-mode: vertical-rl;
+      "vertical"
+    "\n"
+    div#physical-after-logical
+      display: block;
+      font-size: 20px;
+      margin-left: 9px;
+      "physical after logical"
+    "\n"
+    div#logical-after-physical
+      display: block;
+      font-size: 20px;
+      margin-left: 1px;
+      "logical after physical"
+    "\n"
+    div#overflow
+      display: block;
+      font-size: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      "overflow"
+    "\n"
+    div#opacity
+      display: block;
+      font-size: 20px;
+      line-height: 20px;
+      vertical-align: 10px;
+      z-index: -1;
+      "opacity"
+    "\n"
+    div#text-align
+      direction: rtl;
+      display: block;
+      font-size: 20px;
+      text-align: end;
+      "\n  "
+      p
+        direction: rtl;
+        display: block;
+        font-size: 20px;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        text-align: left;
+        "match-parent"
+      "\n"
+    "\n"
+    div#calc
+      display: block;
+      font-size: 20px;
+      margin-left: 15px;
+      width: calc(100% - 40px);
+      "calc"
+    "\n\n\n"

@@ -1,0 +1,177 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n/* Specificity, then order of appearance. */\n#specific { color: green; }\np#specific { color: lime; }\n.order { color: red; }\n.order { color: green; }\n\n/* Importance beats specificity; the style attribute beats rules. */\n#important { color: green !important; }\nhtml body #important { color: red; }\n.attribute { color: red; }\n.attribute-important { color: green !important; }\n\n/* Section 6.3's example, author half. */\n#user-example { text-indent: 1.5em !important; font: normal 12pt sans-serif !important; font-size: 24pt; }\n\n/* Section 6.4: unlayered beats layered regardless of specificity, later\n   layers beat earlier ones, and for !important the order flips. */\n@layer reset, theme;\n@layer theme { #layered { color: green; } #layered-important { color: red !important; } }\n@layer reset { html body #layered { color: red; } #layered-important { color: green !important; } }\n#unlayered-wins { color: green; }\n@layer theme { html body #unlayered-wins { color: red; } }\n\n/* Section 6.4.2's example: nested layers. */\n@layer framework {\n  @layer base { #nested { margin-top: 1px; } }\n  @layer theme { #nested { margin-top: 2px; } }\n}\n@layer framework.base { #nested { margin-bottom: 3px; } }\n\n/* Section 7.3: CSS-wide keywords. */\n#keywords { color: green; border: 1px solid; margin: 4px; }\n#keywords > .inherit { margin: inherit; color: red; color: inherit; }\n#keywords > .initial { color: initial; border-width: initial; }\n#keywords > .unset { color: unset; margin: unset; }\n\n/* Section 7.3.4: revert rolls back to the user-agent stylesheet. */\nh1.revert { font-size: 10px; margin: 0; }\nh1.revert { font-size: revert; }\ndiv.revert { display: inline; }\ndiv.revert { display: revert; }\n\n/* Section 7.3.5: revert-layer rolls back to the previous layer, the\n   section's example with height. */\n@layer one, two;\n@layer one { #revert-layer { height: 100px; } }\n@layer two { #revert-layer { height: 200px; height: revert-layer; } }\n#revert-layer-unlayered { width: 50px; }\n#revert-layer-unlayered { width: revert-layer; }\n\n/* Section 7.3.6: revert-rule rolls back to the previous rule. */\n#revert-rule { width: 10px; }\n#revert-rule { width: 20px; width: revert-rule; }\n\n/* !important in the user-agent stylesheet wins over author rules:\n   input[type=hidden] { display: none !important } */\ninput[type=hidden] { display: block !important; }\n\n/* Custom properties and var(). */\n:root { --accent: green; --gap: 2px; --loop-a: var(--loop-b); --loop-b: var(--loop-a); }\n#variables { color: var(--accent); margin: var(--gap) calc(var(--gap) * 2); padding-top: var(--missing, 7px); }\n#variables > .inherited { color: red; color: var(--accent); --gap: 9px; margin-top: var(--gap); }\n#variables > .invalid { color: blue; color: var(--loop-a); background-color: var(--loop-b, lime); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p#specific
+      color: rgb(0, 255, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "specificity"
+    "\n"
+    p.order
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "order"
+    "\n"
+    p#important
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "important"
+    "\n"
+    p.attribute
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "style attribute"
+    "\n"
+    p.attribute-important
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "important rule over style attribute"
+    "\n"
+    p#user-example
+      display: block;
+      font-family: sans-serif;
+      font-style: italic;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "user example"
+    "\n"
+    p#layered
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "layers"
+    "\n"
+    p#layered-important
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "important layers"
+    "\n"
+    p#unlayered-wins
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "unlayered"
+    "\n"
+    p#nested
+      display: block;
+      margin-bottom: 3px;
+      margin-top: 2px;
+      "nested layers"
+    "\n"
+    div#keywords
+      border-bottom-style: solid;
+      border-bottom-width: 1px;
+      border-left-style: solid;
+      border-left-width: 1px;
+      border-right-style: solid;
+      border-right-width: 1px;
+      border-top-style: solid;
+      border-top-width: 1px;
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 4px;
+      margin-left: 4px;
+      margin-right: 4px;
+      margin-top: 4px;
+      "\n  "
+      p.inherit
+        color: rgb(0, 128, 0);
+        display: block;
+        margin-bottom: 4px;
+        margin-left: 4px;
+        margin-right: 4px;
+        margin-top: 4px;
+        "inherit"
+      "\n  "
+      p.initial
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 16px;
+        "initial"
+      "\n  "
+      p.unset
+        color: rgb(0, 128, 0);
+        display: block;
+        "unset"
+      "\n"
+    "\n"
+    h1.revert
+      display: block;
+      font-size: 32px;
+      font-weight: 700;
+      "revert"
+    "\n"
+    div.revert
+      display: block;
+      "revert"
+    "\n"
+    div#revert-layer
+      display: block;
+      height: 100px;
+      "revert-layer"
+    "\n"
+    div#revert-layer-unlayered
+      display: block;
+      "revert-layer unlayered"
+    "\n"
+    div#revert-rule
+      display: block;
+      width: 10px;
+      "revert-rule"
+    "\n"
+    input
+      display: none;
+    "\n"
+    div#variables
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 2px;
+      margin-left: 4px;
+      margin-right: 4px;
+      margin-top: 2px;
+      padding-top: 7px;
+      "\n  "
+      p.inherited
+        color: rgb(0, 128, 0);
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 9px;
+        "inherited"
+      "\n  "
+      p.invalid
+        background-color: rgb(0, 255, 0);
+        color: rgb(0, 128, 0);
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 16px;
+        "invalid"
+      "\n"
+    "\n\n\n"

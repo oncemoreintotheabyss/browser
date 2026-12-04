@@ -1,0 +1,134 @@
+import Selectors
+
+/// The style rules that apply to a document, ready to match: every rule
+/// whose media conditions hold, with its place in the cascade, and each of
+/// its selectors filed under its `bucketKey`.
+///
+/// Built once per set of stylesheets and media environment; matching an
+/// element looks only in the buckets of its ID, classes, and local name,
+/// and the catch-all. The `Selectors` benchmark measured matching every
+/// rule against every element at five times the cost of bucketing.
+public struct RuleSet: Sendable {
+  /// A style rule with where it sits in the cascade.
+  struct Rule: Sendable {
+    var declarations: [CascadeDeclaration]
+    var origin: CascadeOrigin
+    /// The rule's layer in its origin's layer order, from 0; unlayered
+    /// rules are at `layerCount`.
+    var layer: Int
+    var layerCount: Int
+    /// Order of appearance across all stylesheets.
+    var order: Int
+  }
+
+  /// One complex selector of a rule.
+  struct Entry: Sendable {
+    var selector: ComplexSelector
+    var specificity: SelectorSpecificity
+    var rule: Int
+    /// The pseudo-element the selector styles, if any; only `::before` and
+    /// `::after` are kept.
+    var pseudoElement: PseudoElement?
+  }
+
+  private(set) var rules: [Rule] = []
+  private(set) var byID: [String: [Entry]] = [:]
+  private(set) var byClass: [String: [Entry]] = [:]
+  private(set) var byLocalName: [String: [Entry]] = [:]
+  private(set) var universal: [Entry] = []
+  /// How many cascade layers the author origin has, which places the
+  /// `style` attribute above them.
+  private(set) var authorLayerCount = 0
+
+  /// The number of selectors filed.
+  public var selectorCount: Int {
+    byID.values.reduce(0) { $0 + $1.count } + byClass.values.reduce(0) { $0 + $1.count }
+      + byLocalName.values.reduce(0) { $0 + $1.count } + universal.count
+  }
+
+  /// The rules of `stylesheets`, in the order given, that apply in
+  /// `environment`. Within an origin, earlier stylesheets come first in
+  /// order of appearance.
+  public init(stylesheets: [Stylesheet], environment: MediaEnvironment) {
+    for origin in [CascadeOrigin.userAgent, .user, .author] {
+      let sheets = stylesheets.enumerated().filter { $0.element.origin == origin }
+      add(sheets.map { (index: $0.offset, sheet: $0.element) }, origin: origin, environment)
+    }
+  }
+
+  private mutating func add(
+    _ sheets: [(index: Int, sheet: Stylesheet)],
+    origin: CascadeOrigin,
+    _ environment: MediaEnvironment
+  ) {
+    let layers = LayerOrder()
+    var applicable: [(rule: StyleRule, layer: [LayerOrder.Key]?)] = []
+    for (index, sheet) in sheets {
+      for item in sheet.items {
+        switch item {
+        case .layer(let name, let conditions):
+          guard conditions.allSatisfy({ $0.matches(environment) }) else { continue }
+          layers.register(Self.key(name, stylesheet: index))
+        case .styleRule(let rule):
+          guard rule.conditions.allSatisfy({ $0.matches(environment) }) else { continue }
+          let layer = rule.layer.map { Self.key($0, stylesheet: index) }
+          if let layer { layers.register(layer) }
+          applicable.append((rule, layer))
+        }
+      }
+    }
+    let (ranks, count) = layers.ranks()
+    if origin == .author { authorLayerCount = count }
+    for (rule, layer) in applicable {
+      let ruleIndex = rules.count
+      rules.append(
+        Rule(
+          declarations: rule.declarations,
+          origin: origin,
+          layer: layer.flatMap { ranks[$0] } ?? count,
+          layerCount: count,
+          order: ruleIndex
+        ))
+      for selector in rule.selectors.selectors {
+        file(selector, rule: ruleIndex)
+      }
+    }
+  }
+
+  private static func key(_ name: LayerName, stylesheet: Int) -> [LayerOrder.Key] {
+    name.segments.map { segment in
+      switch segment {
+      case .anonymous(let number): .anonymous(stylesheet: stylesheet, number: number)
+      case .named(let name): .named(name)
+      }
+    }
+  }
+
+  /// Files a selector under its bucket key: its ID, else its first class,
+  /// else its local name, else the catch-all. Keys are ASCII lowercase, so
+  /// that one bucket serves both case-sensitive and case-insensitive
+  /// matching; the matcher still decides.
+  private mutating func file(_ selector: ComplexSelector, rule: Int) {
+    var pseudoElement: PseudoElement?
+    if let selected = selector.pseudoElement?.pseudoElement {
+      guard selected == .before || selected == .after else { return }
+      pseudoElement = selected
+    }
+    let entry = Entry(
+      selector: selector,
+      specificity: selector.specificity,
+      rule: rule,
+      pseudoElement: pseudoElement
+    )
+    let key = selector.bucketKey
+    if let id = key.id {
+      byID[id.lowercased(), default: []].append(entry)
+    } else if let name = key.classes.first {
+      byClass[name.lowercased(), default: []].append(entry)
+    } else if let name = key.localName {
+      byLocalName[name.asciiLowercaseName, default: []].append(entry)
+    } else {
+      universal.append(entry)
+    }
+  }
+}

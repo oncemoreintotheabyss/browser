@@ -17,6 +17,8 @@ let package = Package(
   dependencies: [
     .package(path: "../CSSParser"),
     .package(path: "../DOM"),
+    // For the tests only: documents are read from HTML fixture files.
+    .package(path: "../DocumentParser"),
     .package(path: "../Selectors"),
     .package(path: "../StyleOutput"),
   ],
@@ -30,7 +32,7 @@ let package = Package(
     ),
     .testTarget(
       name: "StyleTests",
-      dependencies: ["CSSParser", "DOM", "Selectors", "Style", "StyleOutput"],
+      dependencies: ["CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

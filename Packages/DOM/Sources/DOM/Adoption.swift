@@ -40,7 +40,7 @@ extension DOMTree {
     var link = node.row
     while link != NodeID.noRow {
       rows[Int(link)].document = document.row
-      if let contents = templateContentsByTemplate[link] {
+      if rows[Int(link)].hasTemplateContents, let contents = templateContentsByTemplate[link] {
         let owner = appropriateTemplateContentsOwnerDocument(of: document)
         templateContents.append((NodeID(row: contents), owner))
       }

@@ -19,4 +19,8 @@ struct NodeRow: Sendable {
   /// An index into the side array for this node's kind.
   @usableFromInline var payload: UInt32
   @usableFromInline var kind: NodeKind
+  /// Whether this node is an HTML `template`, which has template contents.
+  /// It fits in the row's padding, and spares the hierarchy check a
+  /// dictionary lookup on every insertion.
+  @usableFromInline var hasTemplateContents = false
 }

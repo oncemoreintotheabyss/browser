@@ -22,18 +22,13 @@ extension DOMTree {
     prefix: String? = nil,
     in document: NodeID
   ) -> NodeID {
-    addElement(
-      ElementRecord(namespace: namespace, prefix: prefix, localName: localName),
-      document: document
-    )
-  }
-
-  /// Adds a row for a new element, and its template contents when it is an
-  /// HTML `template`.
-  mutating func addElement(_ record: ElementRecord, document: NodeID) -> NodeID {
-    elements.append(record)
+    elements.append(ElementRecord(namespace: namespace, prefix: prefix, localName: localName))
     let element = addNode(kind: .element, document: document, payload: elements.count - 1)
-    establishTemplateContents(of: element)
+    // Counting first is cheaper than comparing strings, and rules out nearly
+    // every element.
+    if localName.utf8.count == 8, localName == "template", namespace == Namespace.html {
+      establishTemplateContents(of: element)
+    }
     return element
   }
 

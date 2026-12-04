@@ -106,7 +106,7 @@ extension DOMTree {
     copiedAs copy: NodeID,
     in templates: inout [TemplateCopy]
   ) {
-    guard templateContentsByTemplate[original.row] != nil else { return }
+    guard rows[Int(original.row)].hasTemplateContents else { return }
     templates.append(TemplateCopy(original: original, copy: copy))
   }
 
@@ -134,7 +134,10 @@ extension DOMTree {
         in: document
       )
     case .element:
-      return addElement(elements[Int(row.payload)], document: document)
+      elements.append(elements[Int(row.payload)])
+      let copy = addNode(kind: .element, document: document, payload: elements.count - 1)
+      if row.hasTemplateContents { establishTemplateContents(of: copy) }
+      return copy
     case .processingInstruction:
       return addProcessingInstruction(
         target: processingInstructionTargets[node.row] ?? "",

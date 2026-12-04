@@ -21,18 +21,17 @@ extension DOMTree {
     hostsByFragment[fragment.row].map { NodeID(row: $0) }
   }
 
-  /// Gives a new element its template contents when it is an HTML `template`.
-  /// Every way of creating an element ends here.
+  /// Gives a new HTML `template` element its template contents. Every way of
+  /// creating an element checks for a template and ends here.
   ///
   /// https://html.spec.whatwg.org/multipage/scripting.html#template-contents
   mutating func establishTemplateContents(of element: NodeID) {
     let row = rows[Int(element.row)]
-    let record = elements[Int(row.payload)]
-    guard record.localName == "template", record.namespace == Namespace.html else { return }
     let owner = appropriateTemplateContentsOwnerDocument(of: NodeID(row: row.document))
     let contents = addNode(kind: .documentFragment, document: owner)
     templateContentsByTemplate[element.row] = contents.row
     hostsByFragment[contents.row] = element.row
+    rows[Int(element.row)].hasTemplateContents = true
   }
 
   /// The document that owns the template contents of the templates in
@@ -59,9 +58,9 @@ extension DOMTree {
     if isInclusiveAncestor(ancestor, of: node) { return true }
     // A node with neither children nor template contents can only be its own
     // inclusive ancestor, which the line above has ruled out.
-    guard hasChildren(ancestor) || templateContentsByTemplate[ancestor.row] != nil else {
-      return false
-    }
+    let row = rows[Int(ancestor.row)]
+    guard row.firstChild != NodeID.noRow || row.hasTemplateContents, !hostsByFragment.isEmpty
+    else { return false }
     var current = node
     while let host = host(of: root(of: current)) {
       if isInclusiveAncestor(ancestor, of: host) { return true }

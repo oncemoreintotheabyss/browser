@@ -22,5 +22,9 @@ Filled in as the conformance tests land.
 
 Newest first. What was chosen, what was rejected, and why.
 
+- `Partitioned` is not parsed. Revision 22 of the draft does not define it (it mentions partitioning only as something some user agents do, in 7.1); it lives in the separate CHIPS draft. An unknown attribute is ignored (5.6 step 7), which is what this package does with it until partitioning is taken on.
+- Cookie text is bytes, and the public API carries it as `String`s whose code points are the bytes (U+0000 to U+00FF), the same isomorphic form `Fetch` uses for header values. Every length in the draft is in octets, every comparison is bytewise, and a `Cookie` header must give back exactly the bytes a server sent, including bytes that are not UTF-8. A `Set-Cookie` string holding a code point above U+00FF is not a byte string and is ignored. Callers with UTF-8 text (`document.cookie`) encode it to UTF-8 and isomorphic-decode it first, as HTML says. Rejected: `[UInt8]` in the API (every caller converting), and UTF-8 `String`s (lossy for non-UTF-8 bytes, and the octet counts would need re-encoding).
+- The lifetime limit is the recommended 400 days (5.5), applied to `Expires` and `Max-Age` as they are parsed. A non-positive `Max-Age` and anything "earliest representable" is `Date.distantPast`; a session cookie's expiry-time is `Date.distantFuture`.
+
 - The spec is draft-ietf-httpbis-rfc6265bis-22, the latest revision on the IETF datatracker on 2026-12-03, which has not yet been published as an RFC. Moving to a later revision or the RFC means re-reading sections 5.1 to 5.8 against the code, which cites them.
 - Dates are computed with integer civil-date arithmetic in UTC (`CivilDate`), not `Calendar`: the algorithm needs exact rejection of days a month does not have and years before 1601, and integer arithmetic has no locale or time zone to get wrong.

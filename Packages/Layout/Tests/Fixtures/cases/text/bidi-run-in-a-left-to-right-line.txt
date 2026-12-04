@@ -1,0 +1,6 @@
+viewport 800x600
+block node=0 (0,0) 800x10
+  line (0,0) 800x10 baseline=8
+    text node=1 (0,0) 30x10 baseline=8 "ab "
+    text node=1 (30,0) 20x10 baseline=8 "אב"
+    text node=1 (50,0) 30x10 baseline=8 " cd"

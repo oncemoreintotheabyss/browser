@@ -1,0 +1,27 @@
+{
+  "description": "overflow-wrap: break-word breaks a word of five no-break spaces and an X, 150 wide in Ahem at 25, where the 100 wide block runs out: four on the first line, the rest on the second. The absolutely positioned ::after covers the block's padding box. The test's instruction paragraph is left out.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-text/overflow-wrap/overflow-wrap-break-word-001.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 25, "height": 100, "line-height": { "pixels": 27 }, "overflow-wrap": "break-word", "position": "relative", "width": 100 },
+              "children": [
+                { "node": 4, "text": "     X" },
+                { "node": 3, "pseudoElement": "after", "style": { "bottom": 0, "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 25, "left": 0, "line-height": { "pixels": 27 }, "overflow-wrap": "break-word", "position": "absolute", "right": 0, "top": 0 } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

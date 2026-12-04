@@ -1,0 +1,27 @@
+{
+  "description": "overflow-wrap: anywhere on a span lets a word break inside the span and not before it: 1234567890 in a block 8ch wide, with 67890 in the span, breaks after the 8. Measured with Typesetting's fake font, as every case is: the test's own font is the default.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-text/overflow-wrap/overflow-wrap-anywhere-span-001.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-size": 10, "line-height": { "number": 1 }, "width": 80 },
+              "children": [
+                { "node": 4, "text": "12345" },
+                { "node": 5, "style": { "font-size": 10, "line-height": { "number": 1 }, "overflow-wrap": "anywhere" }, "children": [{ "node": 6, "text": "67890" }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

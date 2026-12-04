@@ -1,0 +1,27 @@
+{
+  "description": "A line may break between a no-break space and an inline-block (CSS Text 3, section 5.1: there is a soft wrap opportunity before and after each atomic inline), so AB and its no-break space fill the first line of a block 100 wide and the inline-block CD goes on the second. The no-break space does not hang: it overflows. The test's instruction paragraph is left out.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-text/line-breaking/line-breaking-atomic-001.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "margin-bottom": 8, "margin-left": 8, "margin-right": 8, "margin-top": 8 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 50, "height": 100, "line-height": { "number": 1 }, "width": 100 },
+              "children": [
+                { "node": 4, "text": "AB " },
+                { "node": 5, "style": { "display": "inline-block", "font-family": [{ "name": "Ahem" }], "font-size": 50, "line-height": { "number": 1 } }, "children": [{ "node": 6, "text": "CD" }] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

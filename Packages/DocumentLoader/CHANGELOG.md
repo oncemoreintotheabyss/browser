@@ -4,7 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
-- Sniffed responses as the MIME Sniffing Standard says for a browsing context, so one without a usable `Content-Type` is HTML only when its bytes look like HTML, and an old Apache `text/plain` is never HTML.
+- Sniffed responses as the MIME Sniffing Standard says for a browsing context: a loaded file or response without a usable type is HTML only when its bytes look like HTML (`response(for:)` reports the computed type), and an old Apache `text/plain` is never HTML. A response built by a caller with no `Content-Type` at all is still HTML.
 - Moved `MIMEType` to the new `MIMESniffing` package; `DocumentLoader.MIMEType` is an alias of it, so callers keep compiling.
 - Added `response(for:)` to fetch or read a URL's bytes without parsing them, and `decode(_:isLocal:)` to decode an HTML response without parsing it.
 - Ran web-platform-tests' encoding sniffing pages: the `html/syntax/charset` reftests, the `html/syntax/xmldecl` pages, and hand-ported scripted tests from `encoding/`, `html/syntax/charset/`, and `html/syntax/parsing-html-fragments/`.

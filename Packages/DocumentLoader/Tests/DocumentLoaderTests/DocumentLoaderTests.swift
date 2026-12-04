@@ -150,6 +150,24 @@ import WebURL
     }
   }
 
+  @Test func bytesHandedOverWithoutAContentTypeAreHTML() throws {
+    let url = try #require(WebURL("about:blank"))
+    let body = Array("Plain words, then <b>bold</b>".utf8)
+    let loaded = try Self.loader.document(
+      from: TransportResponse(url: url, contentType: nil, body: body))
+    #expect(loaded.mimeType.essence == "text/html")
+
+    let unknown = TransportResponse(url: url, contentType: "unknown/unknown", body: body)
+    #expect(throws: LoadingError.unsupportedMIMEType(MIMEType(type: "text", subtype: "plain"))) {
+      try Self.loader.document(from: unknown)
+    }
+  }
+
+  @Test func responsesSayWhatSniffingFound() async throws {
+    let response = try await Self.loader.response(for: Self.web("no-extension-plain"))
+    #expect(response.contentType == "text/plain")
+  }
+
   @Test func passesTheScriptingFlagToTheParser() throws {
     let url = try #require(WebURL("https://example.test/"))
     let body = Array("<noscript><p>x</p></noscript>".utf8)

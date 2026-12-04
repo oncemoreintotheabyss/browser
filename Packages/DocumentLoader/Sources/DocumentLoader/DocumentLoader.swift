@@ -1,5 +1,4 @@
 import Foundation
-import MIMESniffing
 import TextEncoding
 import UniformTypeIdentifiers
 import WebURL
@@ -38,8 +37,14 @@ public struct DocumentLoader: Sendable {
   }
 
   /// The bytes at `url` and what came with them, without parsing: a file read from disk, or
-  /// the transport's response.
+  /// the transport's response. When neither says what type the bytes are, `contentType` is
+  /// the type MIME sniffing computes from them.
   public func response(for url: WebURL) async throws(LoadingError) -> TransportResponse {
+    Self.sniffingUnknownType(of: try await suppliedResponse(for: url))
+  }
+
+  /// The file or the transport's response, as it came.
+  private func suppliedResponse(for url: WebURL) async throws(LoadingError) -> TransportResponse {
     switch url.scheme {
     case "file":
       return try Self.readFile(url)
@@ -87,18 +92,6 @@ public struct DocumentLoader: Sendable {
     let mimeType = try Self.htmlMIMEType(of: response)
     let sniffed = sniffer(for: mimeType, isLocal: isLocal).sniff(response.body)
     return (text: sniffed.encoding.decode(response.body), encoding: sniffed)
-  }
-
-  /// The response's computed MIME type, which must be HTML: the MIME Sniffing Standard's
-  /// algorithm for a browsing context, with the supplied type extracted from `Content-Type`.
-  /// A response without a usable one is sniffed, scriptable types included.
-  ///
-  /// https://mimesniff.spec.whatwg.org/#sniffing-in-a-browsing-context
-  static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
-    let metadata = ResourceMetadata(contentType: response.contentType)
-    let mimeType = MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata)
-    guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
-    return mimeType
   }
 
   private func sniffer(for mimeType: MIMEType, isLocal: Bool) -> EncodingSniffer {

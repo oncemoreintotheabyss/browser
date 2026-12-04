@@ -87,9 +87,9 @@ public struct MIMETypeSniffer: Sendable {
     Array(bytes.prefix(resourceHeaderLength))
   }
 
-  /// A supplied type the algorithm treats as undefined: `unknown/unknown`,
+  /// A supplied type the algorithm treats as undefined (step 2): `unknown/unknown`,
   /// `application/unknown`, or `*/*`.
-  static func isUnknown(_ mimeType: MIMEType) -> Bool {
+  public static func isUnknown(_ mimeType: MIMEType) -> Bool {
     ["unknown/unknown", "application/unknown", "*/*"].contains(mimeType.essence)
   }
 

@@ -1,0 +1,4 @@
+ary-ptrn-elem-id-static-init-await-valid.js sloppy
+ary-ptrn-elem-id-static-init-await-valid.js strict
+obj-ptrn-elem-id-static-init-await-valid.js sloppy
+obj-ptrn-elem-id-static-init-await-valid.js strict

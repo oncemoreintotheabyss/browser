@@ -1,0 +1,2 @@
+identifier-shorthand-static-init-await-valid.js sloppy
+identifier-shorthand-static-init-await-valid.js strict

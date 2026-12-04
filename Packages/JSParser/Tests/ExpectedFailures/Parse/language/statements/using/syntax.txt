@@ -1,0 +1,2 @@
+using-for-statement.js sloppy
+using-for-statement.js strict

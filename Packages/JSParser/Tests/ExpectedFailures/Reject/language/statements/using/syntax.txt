@@ -1,0 +1,8 @@
+using-invalid-switchstatement-caseclause.js sloppy
+using-invalid-switchstatement-caseclause.js strict
+using-invalid-switchstatement-defaultclause.js sloppy
+using-invalid-switchstatement-defaultclause.js strict
+with-initializer-case-expression-statement-list.js sloppy
+with-initializer-case-expression-statement-list.js strict
+with-initializer-default-statement-list.js sloppy
+with-initializer-default-statement-list.js strict

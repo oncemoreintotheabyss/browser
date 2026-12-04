@@ -1,0 +1,65 @@
+program [0..<205] sourceType=script isStrict=false
+  body:
+    classDeclaration [0..<193]
+      name: identifier [6..<7] name=A
+      superclass: identifier [16..<17] name=B
+      body:
+        propertyDefinition [22..<29] flags=[]
+          key: privateName [22..<24] name=p
+          value: numberLiteral [27..<28] value=1.0
+        propertyDefinition [32..<41] flags=[static]
+          key: identifier [39..<40] name=q
+        propertyDefinition [44..<57] flags=[]
+          key: stringLiteral [44..<47] value="r"
+          value: memberExpression [50..<57] isComputed=false isOptional=false
+            object: thisExpression [50..<54]
+            property: privateName [55..<57] name=p
+        methodDefinition [60..<94] kind=constructor flags=[]
+          key: identifier [60..<71] name=constructor
+          value: functionExpression [71..<94] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [74..<94]
+              body:
+                expressionStatement [76..<84] isDirective=false
+                  expression: callExpression [76..<83] isOptional=false
+                    callee: superExpression [76..<81]
+                    arguments: []
+                expressionStatement [85..<92] isDirective=false
+                  expression: memberExpression [85..<92] isComputed=false isOptional=false
+                    object: superExpression [85..<90]
+                    property: identifier [91..<92] name=m
+        methodDefinition [97..<127] kind=getter flags=[]
+          key: privateName [101..<103] name=s
+          value: functionExpression [103..<127] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [106..<127]
+              body:
+                returnStatement [108..<125]
+                  argument: binaryExpression [115..<125] operator=in
+                    left: privateName [115..<117] name=p
+                    right: thisExpression [121..<125]
+        methodDefinition [130..<142] kind=setter flags=[]
+          key: privateName [134..<136] name=s
+          value: functionExpression [136..<142] flags=[simpleParameters, strict]
+            parameters:
+              identifier [137..<138] name=v
+            body: blockStatement [140..<142]
+              body: []
+        methodDefinition [145..<167] kind=method flags=[computed, static]
+          key: identifier [160..<161] name=k
+          value: functionExpression [162..<167] flags=[async, generator, simpleParameters, strict]
+            parameters: []
+            body: blockStatement [165..<167]
+              body: []
+        staticBlock [170..<191]
+          body:
+            expressionStatement [179..<189] isDirective=false
+              expression: assignmentExpression [179..<189] operator==
+                left: memberExpression [179..<185] isComputed=false isOptional=false
+                  object: thisExpression [179..<183]
+                  property: identifier [184..<185] name=q
+                right: numberLiteral [188..<189] value=1.0
+    expressionStatement [194..<204] isDirective=false
+      expression: parenthesizedExpression [194..<204]
+        expression: classExpression [195..<203]
+          body: []

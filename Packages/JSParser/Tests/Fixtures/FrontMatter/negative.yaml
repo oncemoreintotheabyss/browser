@@ -1,0 +1,16 @@
+
+esid: sec-example
+description: A key: inside a plain scalar,
+  continued on the next line
+info: |
+  flags: [not, these]
+
+  negative: nor this
+negative:
+  phase: parse
+  type: SyntaxError
+features: [class, "arrow-function",
+  generators]
+flags:
+  - onlyStrict
+  - async # a comment

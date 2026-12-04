@@ -1,0 +1,2 @@
+static-init-await-binding-valid.js sloppy
+static-init-await-binding-valid.js strict

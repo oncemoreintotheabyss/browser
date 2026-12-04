@@ -6,8 +6,17 @@ import Testing
 /// A source file in `Tests/Fixtures/` and the listing expected for it.
 ///
 /// `name.js` is parsed as a Script and `name.mjs` as a Module. The expected listing is the file next
-/// to it with `.ast` appended to the name: the dump of the syntax tree, or the syntax error.
+/// to it with the listing's extension appended to the name, or the syntax error.
 struct Fixture: Sendable, CustomTestStringConvertible {
+  /// What a fixture's listing shows.
+  enum Listing: String, Sendable {
+    /// The dump of the syntax tree, in `name.js.ast`.
+    case syntaxTree = "ast"
+
+    /// The dump of the scope analysis, in `name.js.scopes`.
+    case scopes
+  }
+
   static let root = URL(filePath: #filePath)
     .deletingLastPathComponent()
     .deletingLastPathComponent()
@@ -17,21 +26,23 @@ struct Fixture: Sendable, CustomTestStringConvertible {
   /// Path below `Tests/Fixtures/`, such as `Expressions/binary.js`.
   let path: String
 
+  let listing: Listing
+
   var testDescription: String { path }
 
   private var sourceURL: URL { Self.root.appending(path: path) }
 
-  private var expectedURL: URL { sourceURL.appendingPathExtension("ast") }
+  private var expectedURL: URL { sourceURL.appendingPathExtension(listing.rawValue) }
 
   private var sourceType: JSSourceType { path.hasSuffix(".mjs") ? .module : .script }
 
-  /// Every fixture below `folder`, in a stable order.
-  static func all(in folder: String) -> [Fixture] {
+  /// Every fixture below `folder` with a `listing`, in a stable order.
+  static func all(in folder: String, listing: Listing) -> [Fixture] {
     let folderURL = root.appending(path: folder)
     let names = (try? FileManager.default.subpathsOfDirectory(atPath: folderURL.path)) ?? []
     return names.sorted()
       .filter { $0.hasSuffix(".js") || $0.hasSuffix(".mjs") }
-      .map { Fixture(path: folder.isEmpty ? $0 : "\(folder)/\($0)") }
+      .map { Fixture(path: folder.isEmpty ? $0 : "\(folder)/\($0)", listing: listing) }
   }
 
   /// The source text, byte for byte.
@@ -47,7 +58,11 @@ struct Fixture: Sendable, CustomTestStringConvertible {
   func actualListing() throws -> String {
     let parser = JSParser(source: try source(), sourceType: sourceType)
     do throws(JSSyntaxError) {
-      return try parser.parse().dump()
+      let tree = try parser.parse()
+      switch listing {
+      case .scopes: return JSScopeAnalysis(tree: tree).dump(tree: tree)
+      case .syntaxTree: return tree.dump()
+      }
     } catch {
       return "SyntaxError at \(error.utf8Offset): \(error.message)\n"
     }

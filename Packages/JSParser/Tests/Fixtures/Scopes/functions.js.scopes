@@ -1,0 +1,27 @@
+script [0..<202] []
+  - function a @9 []
+  - var d @54 [written]
+  - function f @120 []
+  - function g @161 []
+  function [0..<49] [parameterExpressions, needsArgumentsObject]
+    - parameter b @11 [read]
+    - parameter c @14 []
+    - arguments arguments implicit [read]
+    functionBody [21..<49] []
+      - var b @27 []
+  functionName [58..<109] []
+    - functionName e @67 [read, captured]
+    function [58..<109] [usesThis, needsArgumentsObject]
+      - arguments arguments implicit [read, captured]
+      function [80..<106] [arrow, usesThis]
+  function [111..<151] []
+    - parameter arguments @122 []
+  function [152..<201] [needsArgumentsObject]
+    - arguments arguments @171 [read]
+references:
+  b @18 read -> parameter @11
+  arguments @37 read -> arguments implicit
+  d @54 write -> var @54
+  arguments @93 read -> arguments implicit
+  e @104 read -> functionName @67
+  arguments @189 read -> arguments @171

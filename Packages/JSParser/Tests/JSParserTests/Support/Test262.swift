@@ -62,12 +62,14 @@ enum Test262 {
     path.hasSuffix(".js") && !path.contains("_FIXTURE")
   }
 
-  /// The error from parsing `source` in `mode`, or nil if it parses.
+  /// The error from parsing `source` in `mode`, or nil if it parses. A tree that parses is also
+  /// given to the scope analysis, which must not trap on anything the parser accepts.
   static func syntaxError(in source: String, mode: Test262Metadata.Mode) -> JSSyntaxError? {
     let text = mode == .strict ? "\"use strict\";\n" + source : source
     let parser = JSParser(source: text, sourceType: mode == .module ? .module : .script)
     do throws(JSSyntaxError) {
-      _ = try parser.parse()
+      let tree = try parser.parse()
+      _ = JSScopeAnalysis(tree: tree)
       return nil
     } catch {
       return error

@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The test262 ratchets write their counts for the repo's conformance report.
 - Added the early errors for regular expression patterns, through JSRegExp, which now also checks the flags. Every negative syntax test under test262's `test/language` and `test/annexB/language` is rejected.
 - Added scope analysis: `JSScopeAnalysis` gives every scope, the bindings each declares, what each reference resolves to, which bindings are captured, Annex B function hoisting, and what each function uses (`this`, `arguments`, `super`, `new.target`, direct `eval`).
 - Added the early errors for regular expression flags: an unknown flag, a repeated flag, or `u` with `v`.

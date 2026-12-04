@@ -185,8 +185,6 @@ async-super-call-body.js strict
 async-super-call-param.js sloppy
 async-super-call-param.js strict
 computed-property-name-yield-expression.js sloppy
-fn-name-fn.js sloppy
-fn-name-fn.js strict
 fn-name-gen.js sloppy
 fn-name-gen.js strict
 gen-meth-dflt-params-abrupt.js sloppy
@@ -249,17 +247,7 @@ generator-super-prop-body.js strict
 generator-super-prop-param.js sloppy
 generator-super-prop-param.js strict
 meth-eval-var-scope-syntax-err.js sloppy
-name-length-dflt.js sloppy
-name-length-dflt.js strict
-name-length.js sloppy
-name-length.js strict
-name-name-prop-string.js sloppy
-name-name-prop-string.js strict
-name-name-prop-symbol.js sloppy
-name-name-prop-symbol.js strict
 name-prop-name-yield-expr.js sloppy
-name-property-desc.js sloppy
-name-property-desc.js strict
 object-method-returns-promise.js sloppy
 object-method-returns-promise.js strict
 params-dflt-gen-meth-args-unmapped.js sloppy

@@ -3,12 +3,9 @@
 11.4.1-4.a-5.js sloppy
 11.4.1-4.a-6.js sloppy
 11.4.1-4.a-7.js sloppy
-11.4.1-4.a-9-s.js strict
-11.4.1-4.a-9.js sloppy
 11.4.1-5-a-28-s.js sloppy
 11.4.1-5-a-28-s.js strict
 S11.4.1_A5.js strict
-S8.12.7_A1.js sloppy
 super-property-method.js sloppy
 super-property-method.js strict
 super-property-null-base.js sloppy

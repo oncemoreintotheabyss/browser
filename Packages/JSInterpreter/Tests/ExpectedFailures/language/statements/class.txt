@@ -36,10 +36,6 @@ cptn-decl.js sloppy
 cptn-decl.js strict
 gen-method-length-dflt.js sloppy
 gen-method-length-dflt.js strict
-method-length-dflt.js sloppy
-method-length-dflt.js strict
-name.js sloppy
-name.js strict
 params-dflt-gen-meth-args-unmapped.js sloppy
 params-dflt-gen-meth-args-unmapped.js strict
 params-dflt-gen-meth-ref-arguments.js sloppy
@@ -58,8 +54,6 @@ scope-static-gen-meth-paramsbody-var-close.js sloppy
 scope-static-gen-meth-paramsbody-var-close.js strict
 scope-static-gen-meth-paramsbody-var-open.js sloppy
 scope-static-gen-meth-paramsbody-var-open.js strict
-setter-length-dflt.js sloppy
-setter-length-dflt.js strict
 static-init-arguments-functions.js sloppy
 static-init-arguments-functions.js strict
 static-init-arguments-methods.js sloppy
@@ -68,5 +62,3 @@ static-init-scope-private.js sloppy
 static-init-scope-private.js strict
 static-method-gen-non-configurable-err.js sloppy
 static-method-gen-non-configurable-err.js strict
-static-method-length-dflt.js sloppy
-static-method-length-dflt.js strict

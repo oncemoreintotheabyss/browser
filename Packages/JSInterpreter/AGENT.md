@@ -6,7 +6,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 JSInterpreter runs `JSBytecode` code over a `JSHeap`: the run loop, frames and calls, exceptions and unwinding, safepoints, inline caches, realms with a minimal set of intrinsics, the global environment, and the abstract operations the bytecode needs (ToPrimitive, ToNumber, ToString through JSNumerics, ToPropertyKey, ToObject, the comparison and equality algorithms, OrdinaryHasInstance, GetValue and PutValue, Call and Construct, GetIterator and its relatives).
 
-The built-in library is not here yet beyond what the language tests and the test262 harness need; that is J-4. What exists: `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString`, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Error` and the six NativeErrors with `message`, `cause`, and `Error.prototype.toString`, `String`, `Number`, and `Boolean` as conversion functions with empty prototypes, `Symbol` with the four well-known symbols the engine uses, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
+The built-in library is not here yet beyond what the language tests and the test262 harness need; that is J-4. What exists: `Object` (and `create`, `defineProperty`, `freeze`, `getOwnPropertyDescriptor`, `getOwnPropertyNames`, `getPrototypeOf`, `isExtensible`, `keys`, `preventExtensions`, `setPrototypeOf`), `Object.prototype` (`hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toString`, `valueOf`), `Function.prototype` (`apply`, `bind`, `call`, `toString`), a `Function` constructor that throws, `Array` (and `isArray`; `join`, `map`, `push`, `toString`, `values` and @@iterator on the prototype, with array iterators), `Error` and the six NativeErrors with `message`, `cause`, and `Error.prototype.toString`, `String`, `Number`, and `Boolean` as conversion functions with empty prototypes, `Symbol` with the four well-known symbols the engine uses, `Math` (`abs`, `ceil`, `floor`, `max`, `min`, `pow`, `round`, `sqrt`, `trunc`, and four constants), `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
 
@@ -29,16 +29,16 @@ test262's `test/language`, pinned to JSParser's commit, is fetched by `script/bo
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 19,970 | 44,709 |
-| expressions | 9,697 | 21,394 |
-| statements | 7,207 | 18,119 |
+| all | 20,995 | 44,709 |
+| expressions | 10,304 | 21,394 |
+| statements | 7,580 | 18,119 |
 | literals | 868 | 1,041 |
 | identifiers | 415 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 235 | 281 |
 | asi | 204 | 204 |
-| types | 178 | 211 |
-| arguments-object | 142 | 460 |
+| types | 187 | 211 |
+| arguments-object | 164 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 

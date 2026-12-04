@@ -14,16 +14,12 @@ grammar-privatename-no-initializer-with-method.js sloppy
 grammar-privatename-no-initializer-with-method.js strict
 grammar-privatenames-multi-line.js sloppy
 grammar-privatenames-multi-line.js strict
-grammar-special-prototype-accessor-meth-valid.js sloppy
-grammar-special-prototype-accessor-meth-valid.js strict
 grammar-special-prototype-async-gen-meth-valid.js sloppy
 grammar-special-prototype-async-gen-meth-valid.js strict
 grammar-special-prototype-async-meth-valid.js sloppy
 grammar-special-prototype-async-meth-valid.js strict
 grammar-special-prototype-gen-meth-valid.js sloppy
 grammar-special-prototype-gen-meth-valid.js strict
-grammar-special-prototype-meth-valid.js sloppy
-grammar-special-prototype-meth-valid.js strict
 grammar-static-ctor-async-gen-meth-valid.js sloppy
 grammar-static-ctor-async-gen-meth-valid.js strict
 grammar-static-ctor-async-meth-valid.js sloppy

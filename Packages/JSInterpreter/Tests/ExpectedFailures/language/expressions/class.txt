@@ -38,10 +38,6 @@ gen-method-length-dflt.js sloppy
 gen-method-length-dflt.js strict
 heritage-async-arrow-function.js sloppy
 heritage-async-arrow-function.js strict
-method-length-dflt.js sloppy
-method-length-dflt.js strict
-name.js sloppy
-name.js strict
 params-dflt-gen-meth-args-unmapped.js sloppy
 params-dflt-gen-meth-args-unmapped.js strict
 params-dflt-gen-meth-ref-arguments.js sloppy
@@ -115,7 +111,3 @@ scope-static-gen-meth-paramsbody-var-close.js sloppy
 scope-static-gen-meth-paramsbody-var-close.js strict
 scope-static-gen-meth-paramsbody-var-open.js sloppy
 scope-static-gen-meth-paramsbody-var-open.js strict
-setter-length-dflt.js sloppy
-setter-length-dflt.js strict
-static-method-length-dflt.js sloppy
-static-method-length-dflt.js strict

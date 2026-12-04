@@ -1,2 +1,0 @@
-message-property-assignment.js sloppy
-message-property-assignment.js strict

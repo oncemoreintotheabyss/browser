@@ -1,15 +1,3 @@
-applying-the-exp-operator_A10.js sloppy
-applying-the-exp-operator_A10.js strict
-applying-the-exp-operator_A14.js sloppy
-applying-the-exp-operator_A14.js strict
-applying-the-exp-operator_A16.js sloppy
-applying-the-exp-operator_A16.js strict
-applying-the-exp-operator_A20.js sloppy
-applying-the-exp-operator_A20.js strict
-applying-the-exp-operator_A22.js sloppy
-applying-the-exp-operator_A22.js strict
-applying-the-exp-operator_A23.js sloppy
-applying-the-exp-operator_A23.js strict
 bigint-and-number.js sloppy
 bigint-and-number.js strict
 bigint-arithmetic.js sloppy
@@ -24,5 +12,3 @@ bigint-wrapped-values.js sloppy
 bigint-wrapped-values.js strict
 bigint-zero-base-zero-exponent.js sloppy
 bigint-zero-base-zero-exponent.js strict
-exp-operator-precedence-update-expression-semantics.js sloppy
-exp-operator-precedence-update-expression-semantics.js strict

@@ -26,9 +26,3 @@ ary-ptrn-rest-id-iter-step-err.js sloppy
 ary-ptrn-rest-id-iter-step-err.js strict
 obj-ptrn-id-init-fn-name-gen.js sloppy
 obj-ptrn-id-init-fn-name-gen.js strict
-obj-ptrn-rest-getter.js sloppy
-obj-ptrn-rest-getter.js strict
-obj-ptrn-rest-skip-non-enumerable.js sloppy
-obj-ptrn-rest-skip-non-enumerable.js strict
-obj-ptrn-rest-val-obj.js sloppy
-obj-ptrn-rest-val-obj.js strict

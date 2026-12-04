@@ -6,16 +6,8 @@ call-spread-err-mult-err-expr-throws.js sloppy
 call-spread-err-mult-err-expr-throws.js strict
 call-spread-err-sngl-err-expr-throws.js sloppy
 call-spread-err-sngl-err-expr-throws.js strict
-call-spread-mult-obj-ident.js sloppy
-call-spread-mult-obj-ident.js strict
-call-spread-obj-getter-descriptor.js sloppy
-call-spread-obj-getter-descriptor.js strict
-call-spread-obj-override-immutable.js sloppy
-call-spread-obj-override-immutable.js strict
 call-spread-obj-with-overrides.js sloppy
 call-spread-obj-with-overrides.js strict
-call-spread-sngl-obj-ident.js sloppy
-call-spread-sngl-obj-ident.js strict
 prop-dot-cls-val-from-eval.js sloppy
 prop-dot-cls-val-from-eval.js strict
 prop-dot-obj-ref-non-strict.js sloppy

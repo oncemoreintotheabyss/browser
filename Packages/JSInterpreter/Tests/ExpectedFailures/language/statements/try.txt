@@ -1,6 +1,4 @@
 S12.14_A14.js sloppy
-S12.14_A17.js sloppy
-S12.14_A17.js strict
 S12.14_A18_T7.js sloppy
 S12.14_A18_T7.js strict
 catch-parameter-boundnames-restriction-arguments-eval-throws.js strict

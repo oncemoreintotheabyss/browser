@@ -3,14 +3,10 @@ ArrowFunction_restricted-properties.js strict
 cannot-override-this-with-thisArg.js sloppy
 cannot-override-this-with-thisArg.js strict
 eval-var-scope-syntax-err.js sloppy
-length-dflt.js sloppy
-length-dflt.js strict
 lexical-super-call-from-within-constructor.js sloppy
 lexical-super-call-from-within-constructor.js strict
 lexical-supercall-from-immediately-invoked-arrow.js sloppy
 lexical-supercall-from-immediately-invoked-arrow.js strict
-name.js sloppy
-name.js strict
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy
 scope-param-elem-var-open.js sloppy

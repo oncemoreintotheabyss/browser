@@ -44,7 +44,7 @@ import Testing
     ("let x, y; [x, y] = [1, 2]; [x, y] = [y, x]; x * 10 + y", "21"),
     ("(function f(n) { return n ? f(n - 1) + 1 : 0 })(5)", "5"),
     ("var f = function () {}; f.name", "f"),
-    ("Math", "Uncaught ReferenceError: Math is not defined"),
+    ("Math.max(1, 3, 2) + Math.floor(-0.5) + Math.round(2.5)", "5"),
     ("function f(a, b) {} f.length", "2"),
     ("(() => this)() === globalThis", "true"),
     ("Function.prototype.call.call(function () { return this.v }, { v: 9 })", "9"),

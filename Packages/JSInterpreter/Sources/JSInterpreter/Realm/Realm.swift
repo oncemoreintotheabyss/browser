@@ -66,6 +66,7 @@ extension JSRuntime {
     installErrorBuiltins(&context)
     installArrayBuiltins(&context)
     installGlobalBuiltins(&context)
+    installMathBuiltins(&context)
     return context.realm
   }
 

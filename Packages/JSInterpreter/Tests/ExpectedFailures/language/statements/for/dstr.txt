@@ -30,12 +30,6 @@ const-ary-ptrn-rest-id-iter-step-err.js sloppy
 const-ary-ptrn-rest-id-iter-step-err.js strict
 const-obj-ptrn-id-init-fn-name-gen.js sloppy
 const-obj-ptrn-id-init-fn-name-gen.js strict
-const-obj-ptrn-rest-getter.js sloppy
-const-obj-ptrn-rest-getter.js strict
-const-obj-ptrn-rest-skip-non-enumerable.js sloppy
-const-obj-ptrn-rest-skip-non-enumerable.js strict
-const-obj-ptrn-rest-val-obj.js sloppy
-const-obj-ptrn-rest-val-obj.js strict
 let-ary-ptrn-elem-ary-elision-init.js sloppy
 let-ary-ptrn-elem-ary-elision-init.js strict
 let-ary-ptrn-elem-ary-elision-iter.js sloppy
@@ -68,12 +62,6 @@ let-ary-ptrn-rest-id-iter-step-err.js sloppy
 let-ary-ptrn-rest-id-iter-step-err.js strict
 let-obj-ptrn-id-init-fn-name-gen.js sloppy
 let-obj-ptrn-id-init-fn-name-gen.js strict
-let-obj-ptrn-rest-getter.js sloppy
-let-obj-ptrn-rest-getter.js strict
-let-obj-ptrn-rest-skip-non-enumerable.js sloppy
-let-obj-ptrn-rest-skip-non-enumerable.js strict
-let-obj-ptrn-rest-val-obj.js sloppy
-let-obj-ptrn-rest-val-obj.js strict
 var-ary-ptrn-elem-ary-elision-init.js sloppy
 var-ary-ptrn-elem-ary-elision-init.js strict
 var-ary-ptrn-elem-ary-elision-iter.js sloppy
@@ -106,9 +94,3 @@ var-ary-ptrn-rest-id-iter-step-err.js sloppy
 var-ary-ptrn-rest-id-iter-step-err.js strict
 var-obj-ptrn-id-init-fn-name-gen.js sloppy
 var-obj-ptrn-id-init-fn-name-gen.js strict
-var-obj-ptrn-rest-getter.js sloppy
-var-obj-ptrn-rest-getter.js strict
-var-obj-ptrn-rest-skip-non-enumerable.js sloppy
-var-obj-ptrn-rest-skip-non-enumerable.js strict
-var-obj-ptrn-rest-val-obj.js sloppy
-var-obj-ptrn-rest-val-obj.js strict

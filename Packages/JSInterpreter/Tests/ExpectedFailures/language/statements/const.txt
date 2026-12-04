@@ -1,12 +1,4 @@
 cptn-value.js sloppy
 cptn-value.js strict
-fn-name-arrow.js sloppy
-fn-name-arrow.js strict
-fn-name-class.js sloppy
-fn-name-class.js strict
-fn-name-cover.js sloppy
-fn-name-cover.js strict
-fn-name-fn.js sloppy
-fn-name-fn.js strict
 fn-name-gen.js sloppy
 fn-name-gen.js strict

@@ -2,13 +2,5 @@ spread-err-mult-err-expr-throws.js sloppy
 spread-err-mult-err-expr-throws.js strict
 spread-err-sngl-err-expr-throws.js sloppy
 spread-err-sngl-err-expr-throws.js strict
-spread-mult-obj-ident.js sloppy
-spread-mult-obj-ident.js strict
-spread-obj-getter-descriptor.js sloppy
-spread-obj-getter-descriptor.js strict
-spread-obj-override-immutable.js sloppy
-spread-obj-override-immutable.js strict
 spread-obj-with-overrides.js sloppy
 spread-obj-with-overrides.js strict
-spread-sngl-obj-ident.js sloppy
-spread-sngl-obj-ident.js strict

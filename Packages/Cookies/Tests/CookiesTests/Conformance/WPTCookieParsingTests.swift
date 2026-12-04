@@ -27,6 +27,7 @@ struct WPTCookieParsingTests {
     "cookies/name/name.html",
     "cookies/value/value.html",
     "cookies/attributes/invalid.html",
+    "cookies/attributes/max-age.html",
     "cookies/attributes/path.html",
   ])
   func parsing(upstreamFile: String) async throws {

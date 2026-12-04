@@ -18,14 +18,10 @@ subclass-Int32Array.js sloppy
 subclass-Int32Array.js strict
 subclass-Int8Array.js sloppy
 subclass-Int8Array.js strict
-subclass-Map.js sloppy
-subclass-Map.js strict
 subclass-Promise.js sloppy
 subclass-Promise.js strict
 subclass-RegExp.js sloppy
 subclass-RegExp.js strict
-subclass-Set.js sloppy
-subclass-Set.js strict
 subclass-SharedArrayBuffer.js sloppy
 subclass-SharedArrayBuffer.js strict
 subclass-Uint16Array.js sloppy
@@ -36,9 +32,3 @@ subclass-Uint8Array.js sloppy
 subclass-Uint8Array.js strict
 subclass-Uint8ClampedArray.js sloppy
 subclass-Uint8ClampedArray.js strict
-subclass-WeakMap.js sloppy
-subclass-WeakMap.js strict
-subclass-WeakRef.js sloppy
-subclass-WeakRef.js strict
-subclass-WeakSet.js sloppy
-subclass-WeakSet.js strict

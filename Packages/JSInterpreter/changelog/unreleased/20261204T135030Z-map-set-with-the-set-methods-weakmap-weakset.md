@@ -1,0 +1,1 @@
+- Map, Set with the set methods, WeakMap, WeakSet, WeakRef, and FinalizationRegistry, with runFinalizationCleanup for embedders.

@@ -31,6 +31,25 @@ struct Realm {
   var lexicals: JSObject
   /// [[VarNames]]: names `var` and function declarations of scripts bound.
   var varNames: Set<PropertyKey> = []
+  /// The intrinsics the built-ins' installers make, rather than CreateRealm.
+  var intrinsics: [Intrinsic: JSObject] = [:]
+
+  /// An intrinsic an installer made; %Object.prototype% until it has.
+  subscript(intrinsic: Intrinsic) -> JSObject {
+    intrinsics[intrinsic] ?? objectPrototype
+  }
+}
+
+/// The intrinsics in `Realm.intrinsics`, alphabetized.
+enum Intrinsic: Hashable {
+  case finalizationRegistryPrototype
+  case mapIteratorPrototype
+  case mapPrototype
+  case setIteratorPrototype
+  case setPrototype
+  case weakMapPrototype
+  case weakRefPrototype
+  case weakSetPrototype
 }
 
 extension JSRuntime {
@@ -71,6 +90,13 @@ extension JSRuntime {
     }
     defineFunctionProperties(functionPrototype, length: 0, name: .string(heap.makeString("")))
     var context = RealmContext(realm: realm, index: index)
+    installBuiltins(&context)
+    return context.realm
+  }
+
+  /// Installs every built-in into the realm being made. Function and
+  /// Object come first: the others' functions and prototypes need them.
+  private mutating func installBuiltins(_ context: inout RealmContext) {
     installFunctionBuiltins(&context)
     installObjectBuiltins(&context)
     installErrorBuiltins(&context)
@@ -82,9 +108,12 @@ extension JSRuntime {
     installSymbolBuiltins(&context)
     installReflectBuiltins(&context)
     installJSONBuiltins(&context)
+    installMapBuiltins(&context)
+    installSetBuiltins(&context)
+    installWeakCollections(&context)
+    installWeakRefBuiltins(&context)
     installMathBuiltins(&context)
     installGeneratorBuiltins(&context)
-    return context.realm
   }
 
   /// Adds a host function to the table and returns its number.

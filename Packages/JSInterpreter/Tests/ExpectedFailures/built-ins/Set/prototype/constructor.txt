@@ -1,4 +1,0 @@
-set-prototype-constructor-intrinsic.js sloppy
-set-prototype-constructor-intrinsic.js strict
-set-prototype-constructor.js sloppy
-set-prototype-constructor.js strict

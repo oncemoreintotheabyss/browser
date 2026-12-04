@@ -34,7 +34,3 @@ symbol-tag-set-builtin.js sloppy
 symbol-tag-set-builtin.js strict
 symbol-tag-string-builtin.js sloppy
 symbol-tag-string-builtin.js strict
-symbol-tag-weakmap-builtin.js sloppy
-symbol-tag-weakmap-builtin.js strict
-symbol-tag-weakset-builtin.js sloppy
-symbol-tag-weakset-builtin.js strict

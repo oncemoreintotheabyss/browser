@@ -40,6 +40,11 @@ public struct JSRuntime: ~Copyable {
   /// The GlobalSymbolRegistry of `Symbol.for`, keyed by code units, shared
   /// by every realm. Its symbols are persistent roots: they never die.
   var symbolRegistry: [[UInt16]: JSSymbol] = [:]
+  /// [[KeptAlive]]: what WeakRefs made or dereferenced during the running
+  /// job, until ClearKeptObjects.
+  var keptObjects: [PersistentRoot] = []
+  /// Every FinalizationRegistry, weakly, for `runFinalizationCleanup`.
+  var finalizationRegistries: [WeakReference] = []
 
   public init(policy: CollectionPolicy = .standard) {
     var heap = JSHeap(policy: policy)
@@ -87,6 +92,7 @@ public struct JSRuntime: ~Copyable {
   public mutating func run(_ code: CodeBlock, realm: Int = 0) throws(JSThrow) -> JSValue {
     stepsTaken = 0
     isInterrupted = false
+    defer { clearKeptObjects() }
     return try runNested(code, realm: realm)
   }
 

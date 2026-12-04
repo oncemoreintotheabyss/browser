@@ -22,13 +22,16 @@ public struct BrowserCommands: Commands {
         .keyboardShortcut("l", modifiers: .command)
         .disabled(tab == nil)
     }
-    CommandGroup(replacing: .saveItem) {
-      Button("Close Tab", action: closeTab)
-        .keyboardShortcut("w", modifiers: .command)
-        .disabled(tab == nil)
-      Button("Close Window", action: closeWindow)
-        .keyboardShortcut("w", modifiers: [.command, .shift])
-        .disabled(window == nil)
+    // Only while a browser window has the focus, so that in any other
+    // window (Settings) the system's own Close still answers Command-W.
+    if window != nil {
+      CommandGroup(replacing: .saveItem) {
+        Button("Close Tab", action: closeTab)
+          .keyboardShortcut("w", modifiers: .command)
+          .disabled(tab == nil)
+        Button("Close Window", action: closeWindow)
+          .keyboardShortcut("w", modifiers: [.command, .shift])
+      }
     }
     CommandGroup(before: .toolbar) {
       Button("Reload Page", action: reload)

@@ -61,6 +61,16 @@ struct TabSuggestionTests {
   }
 
   @Test
+  func `the text field writing back the address it shows is not typing`() async {
+    tab.load(swift)
+
+    tab.addressText = swift.absoluteString
+
+    #expect(tab.typedAddress == nil)
+    #expect(tab.visibleSuggestions.isEmpty)
+  }
+
+  @Test
   func `the arrow keys are left to the text field when there are no suggestions`() {
     #expect(!tab.highlightNextSuggestion())
     #expect(!tab.highlightPreviousSuggestion())

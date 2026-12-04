@@ -35,7 +35,11 @@ struct HistoryList: View {
     }
     .overlay {
       if viewModel.visits.isEmpty {
-        ContentUnavailableView("No History", systemImage: "clock")
+        if viewModel.searchText.isEmpty {
+          ContentUnavailableView("No History", systemImage: "clock")
+        } else {
+          ContentUnavailableView.search(text: viewModel.searchText)
+        }
       }
     }
     .searchable(text: $viewModel.searchText, prompt: "Search History")

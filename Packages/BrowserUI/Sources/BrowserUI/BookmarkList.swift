@@ -27,6 +27,8 @@ struct BookmarkList: View {
     .overlay {
       if library.tree.isEmpty {
         ContentUnavailableView("No Bookmarks", systemImage: "bookmark")
+      } else if !searchText.isEmpty, library.bookmarks(matching: searchText).isEmpty {
+        ContentUnavailableView.search(text: searchText)
       }
     }
     .searchable(text: $searchText, prompt: "Search Bookmarks")

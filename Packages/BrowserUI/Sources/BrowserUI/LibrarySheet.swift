@@ -2,7 +2,8 @@ import Foundation
 import SwiftUI
 
 /// The sheet with the bookmarks and the history, one at a time, switched by
-/// a picker. Opening a page from it shows the page and closes the sheet.
+/// a picker above the list. Opening a page from it shows the page and
+/// closes the sheet.
 struct LibrarySheet: View {
   /// The two lists the sheet can show.
   enum Section: String, CaseIterable, Identifiable {
@@ -29,22 +30,24 @@ struct LibrarySheet: View {
         case .history: HistoryList(store: model.store, open: open)
         }
       }
-      .toolbar {
-        ToolbarItem(placement: .principal) {
-          Picker("Show", selection: $section) {
-            ForEach(Section.allCases) { section in
-              Text(section.rawValue).tag(section)
-            }
+      .safeAreaInset(edge: .top) {
+        Picker("Show", selection: $section) {
+          ForEach(Section.allCases) { section in
+            Text(section.rawValue).tag(section)
           }
-          .pickerStyle(.segmented)
-          .fixedSize()
         }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize()
+        .padding(.top, 8)
+      }
+      .toolbar {
         ToolbarItem(placement: .confirmationAction) {
           Button("Done") { dismiss() }
         }
       }
     }
-    .frame(minWidth: 480, minHeight: 420)
+    .frame(minWidth: 480, idealWidth: 560, minHeight: 320, idealHeight: 440)
   }
 
   private func open(_ url: URL) {

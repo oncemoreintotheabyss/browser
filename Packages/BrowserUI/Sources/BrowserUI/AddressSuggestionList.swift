@@ -20,7 +20,8 @@ struct AddressSuggestionList: View {
       }
     }
     .padding(6)
-    .background(.regularMaterial, in: .rect(cornerRadius: 10))
+    .background(.windowBackground, in: .rect(cornerRadius: 10))
+    .overlay(.separator, in: .rect(cornerRadius: 10).stroke())
     .shadow(radius: 8, y: 4)
     .padding(.horizontal, 12)
     .accessibilityElement(children: .contain)

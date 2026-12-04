@@ -149,9 +149,18 @@ final class BrowserTabViewModel: Identifiable {
 
   /// The text in the address bar: what is being typed, or else the URL of
   /// what the tab is showing.
+  ///
+  /// Setting the text it already shows is not typing. A macOS text field
+  /// writes its text back when it ends editing, after a submitted address
+  /// has started loading; taken as typing, that would bring up suggestions
+  /// for the page's own address.
   var addressText: String {
     get { typedAddress ?? shownURL?.absoluteString ?? "" }
-    set { typedAddress = newValue }
+    set {
+      guard typedAddress != nil || newValue != addressText else { return }
+
+      typedAddress = newValue
+    }
   }
 
   /// The tab's title: the page's title, or its host while it has none.

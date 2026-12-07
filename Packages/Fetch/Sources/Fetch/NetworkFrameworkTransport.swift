@@ -13,9 +13,13 @@ final class NetworkFrameworkTransport: HTTP1Transport {
   /// Set once the server has closed its side; later receives end at once.
   private let isReceiveComplete = Atomic(false)
 
-  private init(connection: NWConnection, timeout: Duration) {
+  /// Whether the connection goes to an HTTP proxy that forwards requests.
+  let isForwardProxy: Bool
+
+  private init(connection: NWConnection, timeout: Duration, isForwardProxy: Bool) {
     self.connection = connection
     self.timeout = timeout
+    self.isForwardProxy = isForwardProxy
   }
 
   /// A connection to `endpoint`, once it is ready. For `https`, `applicationProtocols` are
@@ -24,19 +28,56 @@ final class NetworkFrameworkTransport: HTTP1Transport {
   static func connect(
     to endpoint: HTTP1Endpoint,
     timeout: Duration,
-    applicationProtocols: [String] = []
+    applicationProtocols: [String] = [],
+    route: ProxyRoute = .direct
   ) async throws(NetworkError) -> NetworkFrameworkTransport {
+    if case .forward(let proxy) = route {
+      return try await connect(to: proxy, timeout: timeout)
+    }
     guard let port = NWEndpoint.Port(rawValue: endpoint.port) else {
       throw NetworkError(.blocked, "port \(endpoint.port) is not usable")
     }
+    let parameters = endpoint.isSecure ? tlsParameters(applicationProtocols) : NWParameters.tcp
+    if let proxy = proxyConfiguration(route) {
+      let context = NWParameters.PrivacyContext(description: "Fetch proxy")
+      context.proxyConfigurations = [proxy]
+      parameters.setPrivacyContext(context)
+    }
     let connection = NWConnection(
-      host: NWEndpoint.Host(endpointHost(endpoint.host)),
-      port: port,
-      using: endpoint.isSecure ? tlsParameters(applicationProtocols) : .tcp
-    )
-    let transport = NetworkFrameworkTransport(connection: connection, timeout: timeout)
+      host: NWEndpoint.Host(endpointHost(endpoint.host)), port: port, using: parameters)
+    let transport = NetworkFrameworkTransport(
+      connection: connection, timeout: timeout, isForwardProxy: false)
     try await transport.start()
     return transport
+  }
+
+  /// A TCP connection to an HTTP proxy that forwards `http` requests.
+  private static func connect(to proxy: ProxyServer, timeout: Duration) async throws(NetworkError)
+    -> NetworkFrameworkTransport
+  {
+    guard let port = NWEndpoint.Port(rawValue: proxy.port) else {
+      throw NetworkError(.blocked, "proxy port \(proxy.port) is not usable")
+    }
+    let connection = NWConnection(host: NWEndpoint.Host(proxy.host), port: port, using: .tcp)
+    let transport = NetworkFrameworkTransport(
+      connection: connection, timeout: timeout, isForwardProxy: true)
+    try await transport.start()
+    return transport
+  }
+
+  /// Network.framework's proxy for a CONNECT tunnel or SOCKS; nil for a direct connection.
+  private static func proxyConfiguration(_ route: ProxyRoute) -> ProxyConfiguration? {
+    switch route {
+    case .direct, .forward: return nil
+    case .tunnel(let proxy):
+      return ProxyConfiguration(
+        httpCONNECTProxy: .hostPort(
+          host: NWEndpoint.Host(proxy.host), port: NWEndpoint.Port(rawValue: proxy.port) ?? 80))
+    case .socks(let proxy):
+      return ProxyConfiguration(
+        socksv5Proxy: .hostPort(
+          host: NWEndpoint.Host(proxy.host), port: NWEndpoint.Port(rawValue: proxy.port) ?? 1080))
+    }
   }
 
   private static func tlsParameters(_ applicationProtocols: [String]) -> NWParameters {

@@ -12,15 +12,20 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   /// How long to wait for a connection, and for each piece of a response.
   public var timeout: Duration
 
+  /// Which proxies connections go through; nil reads the system's settings for each new
+  /// connection, so a change in System Settings applies without a relaunch.
+  public var proxySettings: ProxySettings?
+
   private let pool = HTTP1ConnectionPool()
   private let sessions = HTTP2Sessions()
 
-  public init(timeout: Duration = .seconds(60)) {
+  public init(timeout: Duration = .seconds(60), proxySettings: ProxySettings? = nil) {
     self.timeout = timeout
+    self.proxySettings = proxySettings
   }
 
   public func send(_ request: Request) async throws -> Response {
-    let connector = NetworkFrameworkConnector(timeout: timeout)
+    let connector = NetworkFrameworkConnector(timeout: timeout, proxySettings: proxySettings)
     let client = HTTPClient(
       http1: HTTP1Client(connector: connector, pool: pool),
       alpnConnector: connector,
@@ -34,16 +39,24 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
 /// then `http/1.1` to learn what an `https` server speaks.
 struct NetworkFrameworkConnector: HTTP1Connector, ALPNConnector {
   var timeout: Duration
+  /// nil for the system's settings, read for each connection.
+  var proxySettings: ProxySettings?
+
+  private func route(for endpoint: HTTP1Endpoint) -> ProxyRoute {
+    (proxySettings ?? .system).route(for: endpoint)
+  }
 
   func connect(to endpoint: HTTP1Endpoint) async throws(NetworkError) -> any HTTP1Transport {
-    try await NetworkFrameworkTransport.connect(to: endpoint, timeout: timeout)
+    try await NetworkFrameworkTransport.connect(
+      to: endpoint, timeout: timeout, route: route(for: endpoint))
   }
 
   func connect(offeringHTTP2To endpoint: HTTP1Endpoint) async throws(NetworkError)
     -> NegotiatedTransport
   {
     let transport = try await NetworkFrameworkTransport.connect(
-      to: endpoint, timeout: timeout, applicationProtocols: ["h2", "http/1.1"])
+      to: endpoint, timeout: timeout, applicationProtocols: ["h2", "http/1.1"],
+      route: route(for: endpoint))
     return NegotiatedTransport(transport: transport, isHTTP2: transport.negotiatedProtocol == "h2")
   }
 }

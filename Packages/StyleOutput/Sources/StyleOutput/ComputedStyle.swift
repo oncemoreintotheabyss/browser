@@ -24,6 +24,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialBackground = Shared(BackgroundGroup())
   private static let initialBorder = Shared(BorderGroup())
   private static let initialBox = Shared(BoxGroup())
+  private static let initialFlex = Shared(FlexGroup())
   private static let initialFont = Shared(FontGroup())
   private static let initialSize = Shared(SizeGroup())
   private static let initialSpacing = Shared(SpacingGroup())
@@ -32,6 +33,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var background: Shared<BackgroundGroup>
   var border: Shared<BorderGroup>
   var box: Shared<BoxGroup>
+  var flex: Shared<FlexGroup>
   var font: Shared<FontGroup>
   var size: Shared<SizeGroup>
   var spacing: Shared<SpacingGroup>
@@ -42,6 +44,7 @@ public struct ComputedStyle: Sendable, Hashable {
     background = Self.initialBackground
     border = Self.initialBorder
     box = Self.initialBox
+    flex = Self.initialFlex
     font = Self.initialFont
     size = Self.initialSize
     spacing = Self.initialSpacing
@@ -80,6 +83,7 @@ extension ComputedStyle: Codable {
       try BackgroundGroup(from: container), orInitial: Self.initialBackground)
     border = Self.shared(try BorderGroup(from: container), orInitial: Self.initialBorder)
     box = Self.shared(try BoxGroup(from: container), orInitial: Self.initialBox)
+    flex = Self.shared(try FlexGroup(from: container), orInitial: Self.initialFlex)
     font = Self.shared(try FontGroup(from: container), orInitial: Self.initialFont)
     size = Self.shared(try SizeGroup(from: container), orInitial: Self.initialSize)
     spacing = Self.shared(try SpacingGroup(from: container), orInitial: Self.initialSpacing)
@@ -93,6 +97,7 @@ extension ComputedStyle: Codable {
     try background.value.encode(to: &container)
     try border.value.encode(to: &container)
     try box.value.encode(to: &container)
+    try flex.value.encode(to: &container)
     try font.value.encode(to: &container)
     try size.value.encode(to: &container)
     try spacing.value.encode(to: &container)

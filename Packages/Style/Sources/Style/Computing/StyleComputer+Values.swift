@@ -21,6 +21,9 @@ extension StyleComputer {
       computeSize(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)
+    case .alignContent, .alignItems, .alignSelf, .columnGap, .flexBasis, .flexDirection,
+      .flexGrow, .flexShrink, .flexWrap, .justifyContent, .order, .rowGap:
+      computeFlex(value, for: property, in: &style)
     default:
       computeKeyword(value, for: property, in: &style)
     }

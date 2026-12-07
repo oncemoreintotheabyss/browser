@@ -24,6 +24,9 @@ public final class BrowserModel {
   /// Site icons for tabs, bookmarks, and history, shared by every window.
   let siteIcons: SiteIcons
 
+  /// The downloads started since launch, for the Downloads window.
+  let downloads = DownloadList()
+
   /// Whether the settings and the saved session have been read.
   private(set) var isLoaded = false
 
@@ -115,7 +118,8 @@ public final class BrowserModel {
       engines: engines,
       searchProvider: settings.searchProvider,
       store: store,
-      siteIcons: siteIcons
+      siteIcons: siteIcons,
+      downloads: downloads
     )
     if let url = urlForNextWindow {
       window.openTab(loading: url)

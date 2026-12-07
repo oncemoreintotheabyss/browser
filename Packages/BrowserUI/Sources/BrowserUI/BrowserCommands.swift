@@ -79,6 +79,11 @@ public struct BrowserCommands: Commands {
       BookmarkMenuItems(nodes: model.bookmarks.tree, open: open)
     }
     CommandGroup(before: .windowArrangement) {
+      #if os(macOS)
+        Button("Downloads", action: showDownloads)
+          .keyboardShortcut("l", modifiers: [.command, .option])
+        Divider()
+      #endif
       Button("Select Previous Tab", action: selectPreviousTab)
         .keyboardShortcut("[", modifiers: [.command, .shift])
         .disabled(hasOneTabAtMost)
@@ -150,6 +155,12 @@ public struct BrowserCommands: Commands {
       window?.presentedSheet = .history
     #endif
   }
+
+  #if os(macOS)
+    private func showDownloads() {
+      openWindow(id: DownloadsWindow.sceneID)
+    }
+  #endif
 
   private func showBookmarks() {
     #if os(macOS)

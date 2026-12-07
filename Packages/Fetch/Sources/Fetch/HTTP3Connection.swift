@@ -1,5 +1,6 @@
 import HPACK
 import QPACK
+import os
 
 /// An HTTP/3 connection (RFC 9114) from the client side, over a QUIC connection that agreed on
 /// `h3`: a request per bidirectional stream, this end's control stream with its SETTINGS and
@@ -9,6 +10,9 @@ import QPACK
 ///
 /// https://www.rfc-editor.org/rfc/rfc9114
 actor HTTP3Connection {
+  /// What the connection does, at debug level, for finding out where a connection stops.
+  static let logger = Logger(subsystem: "io.github.oncemoreintotheabyss.Fetch", category: "HTTP3")
+
   /// The dynamic table and blocked streams this end lets the server's QPACK encoder use.
   static let tableCapacity = 4_096
   static let blockedStreams = 16
@@ -44,6 +48,7 @@ actor HTTP3Connection {
     let decoderStream = try await session.openUnidirectionalStream()
     try await decoderStream.send(QUICVarint.encode(HTTP3StreamType.qpackDecoder), isFinal: false)
     self.decoderStream = decoderStream
+    Self.logger.debug("started: control stream \(control.id), decoder stream \(decoderStream.id)")
     Task { await self.acceptStreams() }
   }
 
@@ -65,6 +70,7 @@ actor HTTP3Connection {
         bytes += HTTP3Frame.data(body, isFrameEnd: true).bytes
       }
       try await stream.send(bytes, isFinal: true)
+      Self.logger.debug("stream \(stream.id): request sent, \(bytes.count) octets")
     } catch {
       throw HTTP2StreamFailure(error: error, isRefused: !isUsable)
     }
@@ -86,6 +92,9 @@ actor HTTP3Connection {
     let fields: [HPACKHeaderField]?
     do {
       fields = try decoder.decode(block, streamID: streamID)
+      Self.logger.debug(
+        "stream \(streamID): field section of \(block.count) octets \(fields == nil ? "blocked" : "decoded")"
+      )
     } catch {
       fail(.connection(error.code, "QPACK: \(error)"))
       throw NetworkError(.badServerResponse, "HTTP/3 QPACK: \(error)")
@@ -106,6 +115,7 @@ actor HTTP3Connection {
   /// A connection error: the connection closes with its code, and everything waiting fails.
   func fail(_ error: HTTP3Error) {
     guard failure == nil else { return }
+    Self.logger.debug("connection error 0x\(String(error.code, radix: 16)): \(error.message)")
     failure = NetworkError(.badServerResponse, "HTTP/3: \(error.message)")
     for waiter in waitingSections.values {
       waiter.resume(throwing: failure ?? NetworkError(.other, ""))

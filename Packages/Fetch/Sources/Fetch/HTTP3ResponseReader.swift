@@ -71,17 +71,25 @@ actor HTTP3ResponseReader {
   private func nextFrame() async throws -> HTTP3Frame? {
     while true {
       do {
-        if let frame = try parser.next() { return frame }
+        if let frame = try parser.next() {
+          HTTP3Connection.logger.debug(
+            "stream \(self.stream.id): frame \(String(describing: frame).prefix(60), privacy: .public)"
+          )
+          return frame
+        }
       } catch {
         await connection.fail(error)
         throw NetworkError(.badServerResponse, "HTTP/3: \(error.message)")
       }
+      HTTP3Connection.logger.debug("stream \(self.stream.id): waiting for bytes")
       guard let bytes = try await stream.receive() else {
+        HTTP3Connection.logger.debug("stream \(self.stream.id): ended")
         guard parser.isAtFrameBoundary else {
           throw streamError(HTTP3Error.frameError, "a frame cut short")
         }
         return nil
       }
+      HTTP3Connection.logger.debug("stream \(self.stream.id): \(bytes.count) octets")
       parser.append(bytes)
     }
   }

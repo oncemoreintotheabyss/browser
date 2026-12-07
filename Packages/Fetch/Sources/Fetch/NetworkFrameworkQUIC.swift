@@ -124,12 +124,9 @@ final class NetworkFrameworkQUICSession: HTTP3Session {
     }
   }
 
+  /// Cancels the connection, without the error code, as `NetworkFrameworkQUICStream.reset`
+  /// does and for the same reason.
   func close(code: UInt64) {
-    if let metadata = group.metadata(definition: NWProtocolQUIC.definition)
-      as? NWProtocolQUIC.Metadata
-    {
-      metadata.applicationError = NWProtocolQUIC.ApplicationError(code: code)
-    }
     group.cancel()
   }
 }
@@ -137,11 +134,13 @@ final class NetworkFrameworkQUICSession: HTTP3Session {
 /// One QUIC stream on Network.framework.
 final class NetworkFrameworkQUICStream: HTTP3Stream {
   private let connection: NWConnection
+  private let queue: DispatchQueue
   let id: UInt64
   private let isReceiveComplete = Atomic(false)
 
-  private init(connection: NWConnection, id: UInt64) {
+  private init(connection: NWConnection, queue: DispatchQueue, id: UInt64) {
     self.connection = connection
+    self.queue = queue
     self.id = id
   }
 
@@ -167,7 +166,8 @@ final class NetworkFrameworkQUICStream: HTTP3Stream {
       onCancel: { connection.cancel() })
     let metadata =
       connection.metadata(definition: NWProtocolQUIC.definition) as? NWProtocolQUIC.Metadata
-    return NetworkFrameworkQUICStream(connection: connection, id: metadata?.streamIdentifier ?? 0)
+    return NetworkFrameworkQUICStream(
+      connection: connection, queue: queue, id: metadata?.streamIdentifier ?? 0)
   }
 
   func send(_ bytes: [UInt8], isFinal: Bool) async throws(NetworkError) {
@@ -205,12 +205,11 @@ final class NetworkFrameworkQUICStream: HTTP3Stream {
       onCancel: { [connection] in connection.cancel() })
   }
 
+  /// Cancels the stream, without its error code: reading the stream's metadata to set the
+  /// code blocks, the connection actor when called from there and every stream when called
+  /// on the connection's queue (seen with cloudflare-quic.com, which opens a stream of an
+  /// unknown type that is reset; #552).
   func reset(code: UInt64) {
-    if let metadata = connection.metadata(definition: NWProtocolQUIC.definition)
-      as? NWProtocolQUIC.Metadata
-    {
-      metadata.applicationError = NWProtocolQUIC.ApplicationError(code: code)
-    }
     connection.cancel()
   }
 }

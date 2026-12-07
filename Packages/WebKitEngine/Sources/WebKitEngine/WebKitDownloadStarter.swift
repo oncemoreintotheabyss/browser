@@ -9,17 +9,19 @@ import Foundation
 final class WebKitDownloadStarter {
   var folder = URL.downloadsDirectory
   var started: ((any Download) -> Void)?
-  private let session = URLSession(configuration: .default)
 
   /// The address of the last download started, whose cancelled navigation
   /// is not a failure.
   private(set) var lastSourceURL: URL?
 
-  func start(_ url: URL, contentDisposition: String?) {
+  /// Starts a download of what `request` answers. A GET of the address
+  /// when the page's request is not known (a response WebKit cannot show).
+  func start(_ request: URLRequest, contentDisposition: String?) {
+    guard let url = request.url else { return }
     let name = DownloadFilename(contentDisposition: contentDisposition, url: url)
     let fileURL = name.uniqueFileURL(in: folder)
     FileManager.default.createFile(atPath: fileURL.path(percentEncoded: false), contents: nil)
     lastSourceURL = url
-    started?(WebKitDownload(sourceURL: url, fileURL: fileURL, session: session))
+    started?(WebKitDownload(request: request, sourceURL: url, fileURL: fileURL))
   }
 }

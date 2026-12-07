@@ -60,7 +60,7 @@ final class SwiftPage: Page {
 
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
-  @ObservationIgnored var document: LoadedDocument?
+  @ObservationIgnored var document: PreparedDocument?
   @ObservationIgnored var viewport = Viewport.initial
   var renderer = PageRenderingState()
   @ObservationIgnored private var navigation: PendingNavigation?
@@ -69,7 +69,8 @@ final class SwiftPage: Page {
 
   init(fetcher: DocumentFetcher, textMeasurer: any TextMeasuring = TextMeasurer()) {
     self.fetcher = fetcher
-    preparation = PagePreparation(textMeasurer: textMeasurer)
+    preparation = PagePreparation(
+      textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher)
   }
 
   isolated deinit {
@@ -144,10 +145,12 @@ final class SwiftPage: Page {
     estimatedProgress = 0.1
     let task = Task { [weak self, fetcher, preparation] in
       do {
-        let document = try await fetcher.document(at: url)
+        let loaded = try await fetcher.document(at: url)
         guard let self, self.isCurrentNavigation(number) else { return }
         estimatedProgress = 0.5
-        let title = await preparation.title(of: document)
+        let title = await preparation.title(of: loaded)
+        let document = await preparation.prepare(loaded)
+        guard isCurrentNavigation(number) else { return }
         let target = viewport
         let rendered = await preparation.render(document, for: target)
         guard isCurrentNavigation(number) else { return }
@@ -168,7 +171,7 @@ final class SwiftPage: Page {
   }
 
   private func commit(
-    _ document: LoadedDocument,
+    _ document: PreparedDocument,
     title: String,
     rendered: (page: RenderedPage, viewport: Viewport),
     kind: NavigationKind
@@ -177,13 +180,14 @@ final class SwiftPage: Page {
     self.document = document
     history.saveScrollPosition(scrollPosition)
     renderer.documentCount += 1
+    let url = document.loaded.url
     switch kind {
-    case .push: history.push(document.url, document: renderer.documentCount)
-    case .reload: history.replaceCurrent(with: document.url, document: renderer.documentCount)
+    case .push: history.push(url, document: renderer.documentCount)
+    case .reload: history.replaceCurrent(with: url, document: renderer.documentCount)
     case .traverse(let index):
-      history.move(to: index, url: document.url, document: renderer.documentCount)
+      history.move(to: index, url: url, document: renderer.documentCount)
     }
-    currentURL = URL(string: document.url.serialized)
+    currentURL = URL(string: url.serialized)
     self.title = title
     hoveredLink = nil
     selection = nil

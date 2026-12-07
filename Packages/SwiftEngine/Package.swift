@@ -16,6 +16,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../Cookies"),
+    .package(path: "../CSSParser"),
     .package(path: "../DisplayList"),
     .package(path: "../DocumentLoader"),
     .package(path: "../DocumentParser"),
@@ -27,6 +28,7 @@ let package = Package(
     .package(path: "../Raster"),
     .package(path: "../Style"),
     .package(path: "../StyleOutput"),
+    .package(path: "../TextEncoding"),
     .package(path: "../Typesetting"),
     .package(path: "../WebURL"),
   ],
@@ -34,8 +36,9 @@ let package = Package(
     .target(
       name: "SwiftEngine",
       dependencies: [
-        "Cookies", "DisplayList", "DocumentLoader", "DocumentParser", "DOM", "EngineInterface",
-        "Fetch", "Layout", "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebURL",
+        "Cookies", "CSSParser", "DisplayList", "DocumentLoader", "DocumentParser", "DOM",
+        "EngineInterface", "Fetch", "Layout", "Paint", "Raster", "Style", "StyleOutput",
+        "TextEncoding", "Typesetting", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

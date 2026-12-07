@@ -5,7 +5,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 ## Scope
 
 This package implements [CSS Syntax Module Level 3](https://drafts.csswg.org/css-syntax-3/): turning the text of a stylesheet into tokens, and tokens into rules, declarations, and component values.
-It takes text that is already decoded; finding a stylesheet's encoding and decoding its bytes is not done here.
+It takes text that is already decoded; `CSSStylesheetDecoding` decodes a fetched stylesheet's bytes first (section 3.2), with TextEncoding.
 It does not know what any property, selector, or at-rule means: that belongs to the packages that build on its output (Selectors, Style).
 
 ## Contract
@@ -21,9 +21,10 @@ Exposed, all `Sendable` plain data:
 - `CSSSyntaxParser`: created with a `String`; its `parse...` methods are the specification's parser entry points, and `parseErrors` lists the tokenizer's and the parser's errors.
 - `CSSRule`, `CSSAtRule`, `CSSQualifiedRule`, `CSSDeclaration`, `CSSComponentValue`, `CSSFunction`, `CSSSimpleBlock`: what the parser produces, each with a `sourceRange`. `CSSComponentValue.tokenKind` is the kind of a preserved token, for matching a grammar without unwrapping each value. A stylesheet is `[CSSRule]`. Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
 - `CSSAnPlusB`: the step and offset of an An+B, matched from component values with `CSSAnPlusB(_:)`.
+- `CSSStylesheetDecoding.decode(_:protocolEncodingLabel:environmentEncoding:)`: CSS Syntax's "decode" of a stylesheet's bytes, with the fallback encoding of "determine the fallback encoding": a byte order mark, else the `Content-Type` `charset`, else a `@charset "…";` at the start (UTF-16 meaning UTF-8), else the referring document's encoding, else UTF-8.
 - `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", and CSS Syntax's "serialize an `<an+b>` value", for every package that writes CSS back out.
 
-Consumed: nothing. This package depends on no other package.
+Consumed: `Encoding` from TextEncoding, for decoding. It is the only package this one depends on.
 
 ## Conformance
 
@@ -61,6 +62,8 @@ The fixtures in `Tests/Fixtures/TokenizerEndOfFile/` are tokenized without the f
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Decoding a stylesheet's bytes lives here, on TextEncoding.** Section 3.2 is CSS Syntax's own algorithm, and both the Swift engine (over Fetch) and RenderPage (from files) need it. Rejected: a copy in each loader, and Style, whose loader protocol already takes decoded text. A `@charset` rule must use double quotes and end within the first 1024 bytes, byte for byte, as the specification says.
 
 - **An+B clamps A and B to the range of a 32-bit signed integer.** CSS Values Level 4, section 4, says a value the implementation cannot represent is clamped to the closest one it can, not rejected; wpt's `css/selectors/nth-child-large-anplusb-clamp.html` expects `:nth-child(99999999999999999999)` to serialize as `:nth-child(2147483647)`, which is the range browsers keep. Rejected: clamping to Swift's `Int`, which is spec-conforming but serializes differently from every browser and from wpt; and rejecting the value, as before, which drops the whole selector.
 

@@ -18,13 +18,14 @@ let package = Package(
     .package(path: "../Cookies"),
     .package(path: "../HPACK"),
     .package(path: "../MIMESniffing"),
+    .package(path: "../QPACK"),
     .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "Fetch",
-      dependencies: ["Cookies", "HPACK", "MIMESniffing", "WebSecurity", "WebURL"],
+      dependencies: ["Cookies", "HPACK", "MIMESniffing", "QPACK", "WebSecurity", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

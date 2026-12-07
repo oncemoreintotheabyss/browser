@@ -18,6 +18,8 @@ final class FakePage: Page {
   private(set) var reloadCount = 0
   private(set) var lastNavigationFailure: NavigationFailure?
   var icon: PageIcon?
+  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   var currentURL: URL? {
     history.isEmpty ? nil : history[historyIndex]

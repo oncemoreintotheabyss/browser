@@ -16,6 +16,8 @@ final class HelloPage: Page {
   let canGoForward = false
   let lastNavigationFailure: NavigationFailure? = nil
   let icon: PageIcon? = nil
+  var downloadsFolder = URL.downloadsDirectory
+  var downloadStarted: ((any Download) -> Void)?
 
   var title: String {
     currentURL == nil ? "" : "hello"

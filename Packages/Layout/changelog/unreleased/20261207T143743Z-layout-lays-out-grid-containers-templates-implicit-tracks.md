@@ -1,0 +1,1 @@
+- Layout lays out grid containers: templates, implicit tracks, placement and auto-placement, track sizing with fr, minmax, and fit-content, gaps, and item alignment.

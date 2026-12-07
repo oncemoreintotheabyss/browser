@@ -30,6 +30,7 @@ struct IntrinsicWidths {
   /// The widths of a block container's content box.
   func contentSizes(of box: Box) -> IntrinsicSizes {
     if box.isFlexContainer { return flexContentSizes(of: box) }
+    if box.isGridContainer { return gridContentSizes(of: box) }
     if box.isTable { return TableColumns(table: box, widths: self).tableSizes }
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest

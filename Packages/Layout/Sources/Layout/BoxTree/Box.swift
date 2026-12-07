@@ -51,6 +51,16 @@ struct Box: Hashable, Sendable {
     return false
   }
 
+  /// Whether the box is a grid item: an in-flow child of a grid container,
+  /// which lays out its contents in a formatting context of its own.
+  var isGridItem = false
+
+  /// Whether the box lays out its in-flow children as grid items.
+  var isGridContainer: Bool {
+    if case .box(_, .grid, _) = style.display { return true }
+    return false
+  }
+
   /// Whether the box is a table (`table` or `inline-table`).
   var isTable: Bool {
     if case .box(_, .table, _) = style.display { return true }
@@ -136,7 +146,7 @@ struct Box: Hashable, Sendable {
     // 'visible' (except when that value has been propagated to the
     // viewport) establish new block formatting contexts for their
     // contents."
-    if isRoot || isFlexItem || kind == .atomicInline || isOutOfFlow { return true }
+    if isRoot || isFlexItem || isGridItem || kind == .atomicInline || isOutOfFlow { return true }
     // A table cell or caption is a block container of its own (CSS 2,
     // section 17.4 and 17.5).
     if tablePart == .tableCell || tablePart == .tableCaption { return true }

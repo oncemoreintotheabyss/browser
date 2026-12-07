@@ -28,6 +28,10 @@ extension BlockLayout {
       return FlexLayout(blockLayout: self, container: box, inside: containingBlock)
         .layout(contentOrigin: contentOrigin)
     }
+    if box.isGridContainer {
+      return GridLayout(blockLayout: self, container: box, inside: containingBlock)
+        .layout(contentOrigin: contentOrigin)
+    }
     var contents: BlockContents
     if Self.holdsBlocks(box) {
       var flow = BlockFlow(

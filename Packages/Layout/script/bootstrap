@@ -5,7 +5,9 @@
 # web-platform-tests css/CSS2 is reading material only: its tests compare
 # rendered pages, which needs the whole pipeline. Cases are ported by hand
 # into Tests/Fixtures/cases/, each naming this commit and the file it came
-# from. Only the folders ported from are fetched.
+# from. Only the folders ported from are fetched. css/css-flexbox's
+# check-layout pages run under a ratchet (FlexboxConformanceTests), with
+# the stylesheets of css/support they link to.
 set -e
 cd "$(dirname "$0")/.."
 
@@ -14,4 +16,4 @@ cd "$(dirname "$0")/.."
   css/CSS2/linebox css/CSS2/text css/CSS2/floats css/CSS2/floats-clear \
   css/CSS2/abspos css/CSS2/positioning \
   css/css-text/line-breaking css/css-text/overflow-wrap css/css-text/word-break \
-  css/css-text/white-space css/css-lists
+  css/css-text/white-space css/css-lists css/css-flexbox css/support

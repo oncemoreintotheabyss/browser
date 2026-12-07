@@ -1,0 +1,9 @@
+block node=0
+  block node=1
+    block node=2
+      text node=3 "Before "
+      atomic-inline node=4 replaced
+      text node=5 " between "
+      atomic-inline node=6 replaced
+      text node=7 " after."
+    block node=8 replaced

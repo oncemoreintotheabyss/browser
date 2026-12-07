@@ -1,0 +1,31 @@
+viewport 400x600
+block node=0 (0,0) 400x295
+  block node=1 (0,0) 400x20
+    block node=2 (0,0) 100x20
+    block node=3 (100,0) 100x20
+    block node=4 (200,0) 200x20
+  block node=5 (0,20) 400x40
+    block node=6 (0,20) 100x20
+    block node=7 (100,20) 100x20
+    block node=8 (0,40) 100x20
+  block node=9 (0,60) 400x40
+    block node=10 (100,80) 100x20
+    block node=11 (0,60) 100x20
+  block node=12 (0,100) 400x45
+    block node=13 (0,100) 100x20
+    block node=14 (110,100) 100x20
+    block node=15 (0,125) 100x20
+    block node=16 (110,125) 100x20
+  block node=17 (0,145) 400x20
+    block node=18 (0,145) 200x20
+  block node=19 (0,165) 400x10
+    block node=20 (0,165) 190x10
+      line (0,165) 190x10 baseline=8
+        text node=21 (0,165) 20x10 baseline=8 "aa"
+    block node=22 (190,165) 210x10
+      line (190,165) 210x10 baseline=8
+        text node=23 (190,165) 40x10 baseline=8 "bbbb"
+  block node=24 (0,175) 400x100
+    block node=25 (0,175) 400x100
+  block node=26 (0,275) 400x20
+    block node=27 (25,275) 50x20

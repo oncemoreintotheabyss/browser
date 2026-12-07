@@ -1,0 +1,270 @@
+{
+  "description": "Grid layout in a 400-wide viewport, 20-tall items. Columns 100, 1fr, 2fr share 300 as 100 and 200. Two 100 columns put a third item on a second row. An item placed at column line 2 to 3, row 2 goes to (100, 20) and the next item fills (0, 0). Gaps of 10 and 5 put four items at (0,0), (110,0), (0,25), (110,25). A span of 2 over two 100 columns is 200 wide. Two auto columns around \"aa\" and \"bbbb\" in Ahem at 10 take 20 and 40, then stretch over the 340 left: 190 and 210. One 1fr row in a 100-tall grid stretches its auto-height item to 100. justify-self: center puts a 50-wide item 25 in.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 5,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              100,
+              {
+                "fr": 1
+              },
+              {
+                "fr": 2
+              }
+            ]
+          },
+          "children": [
+            {
+              "node": 2,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 4,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              100,
+              100
+            ]
+          },
+          "children": [
+            {
+              "node": 6,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 7,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            }
+          ]
+        },
+        {
+          "node": 12,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              100,
+              100
+            ]
+          },
+          "children": [
+            {
+              "node": 10,
+              "style": {
+                "display": "block",
+                "height": 20,
+                "grid-column-start": 2,
+                "grid-column-end": 3,
+                "grid-row-start": 2
+              }
+            },
+            {
+              "node": 11,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            }
+          ]
+        },
+        {
+          "node": 17,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              100,
+              100
+            ],
+            "column-gap": 10,
+            "row-gap": 5
+          },
+          "children": [
+            {
+              "node": 13,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 14,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 15,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            },
+            {
+              "node": 16,
+              "style": {
+                "display": "block",
+                "height": 20
+              }
+            }
+          ]
+        },
+        {
+          "node": 19,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              100,
+              100
+            ]
+          },
+          "children": [
+            {
+              "node": 18,
+              "style": {
+                "display": "block",
+                "height": 20,
+                "grid-column-start": {
+                  "span": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "node": 24,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              "auto",
+              "auto"
+            ]
+          },
+          "children": [
+            {
+              "node": 21,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 20,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 23,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 22,
+                  "text": "bbbb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 26,
+          "style": {
+            "display": "grid",
+            "grid-template-rows": [
+              {
+                "fr": 1
+              }
+            ],
+            "height": 100
+          },
+          "children": [
+            {
+              "node": 25,
+              "style": {
+                "display": "block"
+              }
+            }
+          ]
+        },
+        {
+          "node": 28,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [
+              100
+            ]
+          },
+          "children": [
+            {
+              "node": 27,
+              "style": {
+                "display": "block",
+                "height": 20,
+                "width": 50,
+                "justify-self": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

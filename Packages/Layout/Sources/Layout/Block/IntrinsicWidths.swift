@@ -37,6 +37,7 @@ struct IntrinsicWidths {
       return IntrinsicSizes(minimum: width, maximum: width)
     }
     if box.isFlexContainer { return flexContentSizes(of: box) }
+    if box.isGridContainer { return gridContentSizes(of: box) }
     if box.isTable { return TableColumns(table: box, widths: self).tableSizes }
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest

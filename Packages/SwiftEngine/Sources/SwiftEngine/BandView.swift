@@ -9,6 +9,9 @@ struct BandView: View {
   let size: DisplayList::Size
   let images: BandImageCache
 
+  /// Draws the bands ahead of this one once its own picture is drawn.
+  var drawAhead: () async -> Void = {}
+
   var body: some View {
     ZStack {
       if let image = images.images[key] {
@@ -18,6 +21,7 @@ struct BandView: View {
     .frame(width: size.width, height: size.height)
     .task(id: key) {
       await images.draw(key, displayList: displayList, size: size)
+      await drawAhead()
     }
   }
 }

@@ -22,6 +22,10 @@ final class BandImageCache {
   @ObservationIgnored private var drawing: Set<BandKey> = []
   @ObservationIgnored private var recentlyUsed: [BandKey] = []
 
+  /// Which bands to draw before they scroll into view. See
+  /// `BandImageCache+Ahead`.
+  @ObservationIgnored var bandsAhead = BandsAhead(count: 2)
+
   /// How many pictures have been drawn, for tests.
   @ObservationIgnored private(set) var drawCount = 0
 

@@ -17,6 +17,7 @@ final class FakePage: Page {
   private(set) var estimatedProgress = 0.0
   private(set) var reloadCount = 0
   private(set) var lastNavigationFailure: NavigationFailure?
+  var icon: PageIcon?
 
   var currentURL: URL? {
     history.isEmpty ? nil : history[historyIndex]

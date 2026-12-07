@@ -9,6 +9,7 @@ final class FakeCachePartition: HTTPCachePartition {
   private struct State {
     var responses: [String: Response] = [:]
     var stale: Set<String> = []
+    var staleWhileRevalidate: Set<String> = []
     var calls: [String] = []
   }
 
@@ -17,10 +18,14 @@ final class FakeCachePartition: HTTPCachePartition {
   /// What it was asked, in order: `lookup`, `store`, `freshen`, `invalidate`.
   var calls: [String] { state.withLock { $0.calls } }
 
-  func preload(_ response: Response, at url: String, needsValidation: Bool = false) {
+  func preload(
+    _ response: Response, at url: String, needsValidation: Bool = false,
+    isStaleWhileRevalidate: Bool = false
+  ) {
     state.withLock { state in
       state.responses[url] = response
       if needsValidation { state.stale.insert(url) }
+      if isStaleWhileRevalidate { state.staleWhileRevalidate.insert(url) }
     }
   }
 
@@ -30,7 +35,8 @@ final class FakeCachePartition: HTTPCachePartition {
       state.calls.append("lookup")
       guard request.method == .get, let response = state.responses[key] else { return nil }
       return StoredResponse(
-        response: response, needsValidation: state.stale.contains(key), key: key)
+        response: response, needsValidation: state.stale.contains(key), key: key,
+        isStaleWhileRevalidate: state.staleWhileRevalidate.contains(key))
     }
   }
 

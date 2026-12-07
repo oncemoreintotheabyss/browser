@@ -3,9 +3,9 @@ extension Fetcher {
   /// cache partition" to storing the response: a stored response if it may be used as it is,
   /// else the network, with a conditional request when a stored response needs validation.
   ///
-  /// There is no client, so a stale-while-revalidate response is validated like any stale
-  /// one (the standard serves it at once only for a request with a client). A network error
-  /// is not stored.
+  /// A stale-while-revalidate response is served at once to a request with a client in the
+  /// default cache mode, and validated in the background; without a client it is validated
+  /// like any stale one, as the standard says. A network error is not stored.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
   func cacheOrNetworkFetch(_ httpRequest: inout Request, includeCredentials: Bool) async
@@ -20,6 +20,12 @@ extension Fetcher {
     if mode != .noStore, mode != .reload {
       storedResponse = await httpCache.storedResponse(for: httpRequest)
       if let stored = storedResponse {
+        if stored.needsValidation, stored.isStaleWhileRevalidate, mode == .default,
+          httpRequest.client != nil
+        {
+          revalidateInBackground(httpRequest, stored, includeCredentials: includeCredentials)
+          return stored.response
+        }
         let revalidates = stored.needsValidation && mode != .forceCache && mode != .onlyIfCached
         guard revalidates else { return stored.response }
         Self.appendValidators(of: stored.response, to: &httpRequest)
@@ -40,6 +46,31 @@ extension Fetcher {
     }
     if mode == .noStore { return forwardResponse }
     return await httpCache.store(forwardResponse, for: httpRequest)
+  }
+
+  /// Validates a stale-while-revalidate response after it has been served: a conditional
+  /// request whose 304 freshens it, or whose new response is stored, its body read to the end
+  /// so it is.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
+  private func revalidateInBackground(
+    _ httpRequest: Request,
+    _ stored: StoredResponse,
+    includeCredentials: Bool
+  ) {
+    guard let httpCache else { return }
+    var request = httpRequest
+    Self.appendValidators(of: stored.response, to: &request)
+    Task.detached { [self, request] in
+      let response = await httpNetworkFetch(request, includeCredentials: includeCredentials)
+      if response.isNetworkError { return }
+      if response.status == 304 {
+        _ = await httpCache.freshen(stored, with: response, for: request)
+        return
+      }
+      let passedOn = await httpCache.store(response, for: request)
+      _ = try? await passedOn.body?.allBytes()
+    }
   }
 
   /// The conditional request headers for a stored response that needs validation: its

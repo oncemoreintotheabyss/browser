@@ -1,0 +1,44 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 3,
+        "style": {
+          "display": "block",
+          "margin-bottom": 8,
+          "margin-left": 8,
+          "margin-right": 8,
+          "margin-top": 8
+        },
+        "children": [
+          {
+            "node": 4,
+            "style": { "display": "block", "margin-bottom": 16, "margin-top": 16 },
+            "children": [
+              { "node": 5, "text": "Before " },
+              {
+                "node": 6,
+                "style": { "height": 20, "width": 40 },
+                "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }
+              },
+              { "node": 7, "text": " between " },
+              {
+                "node": 8,
+                "style": { "height": 10, "width": 20 },
+                "replaced": {}
+              },
+              { "node": 9, "text": " after." }
+            ]
+          },
+          {
+            "node": 10,
+            "style": { "display": "block" },
+            "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }
+          }
+        ]
+      }
+    ]
+  }
+}

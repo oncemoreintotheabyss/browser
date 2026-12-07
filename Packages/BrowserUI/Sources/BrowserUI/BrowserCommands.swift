@@ -42,6 +42,17 @@ public struct BrowserCommands: Commands {
           .keyboardShortcut("w", modifiers: [.command, .shift])
       }
     }
+    CommandGroup(after: .textEditing) {
+      Button("Find…", action: showFindBar)
+        .keyboardShortcut("f", modifiers: .command)
+        .disabled(tab == nil)
+      Button("Find Next", action: findNext)
+        .keyboardShortcut("g", modifiers: .command)
+        .disabled(tab?.findBar.text.isEmpty != false)
+      Button("Find Previous", action: findPrevious)
+        .keyboardShortcut("g", modifiers: [.command, .shift])
+        .disabled(tab?.findBar.text.isEmpty != false)
+    }
     CommandGroup(before: .toolbar) {
       Button("Reload Page", action: reload)
         .keyboardShortcut("r", modifiers: .command)
@@ -115,6 +126,20 @@ public struct BrowserCommands: Commands {
 
   private func reload() {
     tab?.reload()
+  }
+
+  private func showFindBar() {
+    tab?.showFindBar()
+  }
+
+  private func findNext() {
+    guard let tab else { return }
+    Task { await tab.findNext() }
+  }
+
+  private func findPrevious() {
+    guard let tab else { return }
+    Task { await tab.findPrevious() }
   }
 
   private func stopLoading() {

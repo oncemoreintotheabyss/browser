@@ -9,6 +9,9 @@ import SwiftUI
 @MainActor
 @Observable
 final class BrowserTabViewModel: Identifiable {
+  /// The tab's find bar.
+  let findBar = FindBar()
+
   /// What tells this tab apart from the others in its window. A tab keeps
   /// its identity when it changes engines.
   let id = UUID()
@@ -163,6 +166,7 @@ final class BrowserTabViewModel: Identifiable {
 
     let url = shownURL
     engine = newEngine
+    findBar.hide()
     page = newEngine.makePage()
     downloads?.connect(page)
     if let url {

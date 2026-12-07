@@ -1,0 +1,1 @@
+- Downloads are saved to the Downloads folder, and a Downloads window lists them.

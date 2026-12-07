@@ -1,0 +1,1 @@
+- Fetch sends SameSite cookies by the request client's site for cookies, so cross-site requests and frames with cross-site ancestors no longer get them.

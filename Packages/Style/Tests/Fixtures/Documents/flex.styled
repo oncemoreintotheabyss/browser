@@ -1,0 +1,47 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    title
+      display: none;
+      "Flex properties"
+    "\n"
+    style
+      display: none;
+      "\n#container { display: flex; flex-flow: column wrap-reverse; gap: 1em 5%; justify-content: center; align-items: baseline; align-content: space-around; }\n#item { flex: 2 0 50%; order: 3; align-self: flex-end; }\n#basis { flex: auto; flex-basis: content; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#container
+      align-content: space-around;
+      align-items: baseline;
+      column-gap: 5%;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap-reverse;
+      justify-content: center;
+      row-gap: 16px;
+      "\n"
+      div#item
+        align-self: flex-end;
+        display: block;
+        flex-basis: 50%;
+        flex-grow: 2;
+        flex-shrink: 0;
+        order: 3;
+        "a"
+      "\n"
+      div#basis
+        display: block;
+        flex-basis: content;
+        flex-grow: 1;
+        "b"
+      "\n"
+    "\n\n\n"

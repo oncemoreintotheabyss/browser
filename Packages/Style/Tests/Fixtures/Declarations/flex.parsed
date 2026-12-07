@@ -1,0 +1,90 @@
+flex: none
+  flex-grow: number 0
+  flex-shrink: number 0
+  flex-basis: auto
+flex: auto
+  flex-grow: number 1
+  flex-shrink: number 1
+  flex-basis: auto
+flex: 2
+  flex-grow: number 2
+  flex-shrink: number 1
+  flex-basis: 0px
+flex: 2 3
+  flex-grow: number 2
+  flex-shrink: number 3
+  flex-basis: 0px
+flex: 2 3 10px
+  flex-grow: number 2
+  flex-shrink: number 3
+  flex-basis: 10px
+flex: 10px
+  flex-grow: number 1
+  flex-shrink: number 1
+  flex-basis: 10px
+flex: content
+  flex-grow: number 1
+  flex-shrink: number 1
+  flex-basis: content
+flex: 0
+  flex-grow: number 0
+  flex-shrink: number 1
+  flex-basis: 0px
+flex: 1 0 50%
+  flex-grow: number 1
+  flex-shrink: number 0
+  flex-basis: 50%
+flex: 1 auto 2
+  invalid
+flex-flow: column wrap
+  flex-direction: column
+  flex-wrap: wrap
+flex-flow: wrap-reverse
+  flex-direction: initial
+  flex-wrap: wrap-reverse
+flex-flow: row row
+  invalid
+flex-basis: content
+  flex-basis: content
+flex-basis: min-content
+  flex-basis: min-content
+flex-basis: -1px
+  invalid
+flex-grow: -1
+  invalid
+flex-shrink: 0.5
+  flex-shrink: number 0.5
+order: -2
+  order: integer -2
+order: 1.5
+  invalid
+gap: 10px
+  row-gap: 10px
+  column-gap: 10px
+gap: normal 5%
+  row-gap: normal
+  column-gap: 5%
+gap: 1px 2px 3px
+  invalid
+row-gap: -1px
+  invalid
+justify-content: space-between
+  justify-content: space-between
+justify-content: safe center
+  justify-content: center
+justify-content: safe space-between
+  invalid
+justify-content: baseline
+  invalid
+align-content: left
+  invalid
+align-content: stretch
+  align-content: stretch
+align-items: first baseline
+  align-items: baseline
+align-items: auto
+  invalid
+align-self: auto
+  align-self: auto
+align-self: unsafe self-end
+  align-self: self-end

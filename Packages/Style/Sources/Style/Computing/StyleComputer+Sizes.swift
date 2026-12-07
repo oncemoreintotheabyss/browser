@@ -56,7 +56,7 @@ extension StyleComputer {
     nonNegative(value, context)
   }
 
-  private func preferred(_ value: SpecifiedValue, _ context: LengthContext) -> PreferredSize {
+  func preferred(_ value: SpecifiedValue, _ context: LengthContext) -> PreferredSize {
     switch value {
     case .keyword("auto"): .auto
     case .keyword("fit-content"): .fitContent

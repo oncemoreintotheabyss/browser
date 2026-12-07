@@ -18,6 +18,23 @@ import Testing
     return Set(object.keys)
   }
 
+  @Test func decodesFlexProperties() throws {
+    let style = try style()
+
+    #expect(style.alignContent == .spaceBetween)
+    #expect(style.alignItems == .center)
+    #expect(style.alignSelf == .flexEnd)
+    #expect(style.columnGap == .lengthPercentage(.length(pixels: 12)))
+    #expect(style.flexBasis == .content)
+    #expect(style.flexDirection == .columnReverse)
+    #expect(style.flexGrow == 2)
+    #expect(style.flexShrink == 0.5)
+    #expect(style.flexWrap == .wrap)
+    #expect(style.justifyContent == .spaceEvenly)
+    #expect(style.order == -1)
+    #expect(style.rowGap == .lengthPercentage(.percentage(percent: 5)))
+  }
+
   @Test func decodesBoxProperties() throws {
     let style = try style()
 

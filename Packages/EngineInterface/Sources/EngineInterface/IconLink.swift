@@ -58,7 +58,8 @@ public struct IconLink: Equatable, Sendable {
     rel.lowercased().contains("apple-touch-icon")
   }
 
-  var isVector: Bool {
+  /// Whether the icon is an SVG file, by its URL's extension.
+  public var isVector: Bool {
     url.pathExtension.lowercased() == "svg"
   }
 }

@@ -1,0 +1,1 @@
+- Added downloads to the engine contract: Download, DownloadState, DownloadFilename, and Page.downloadStarted.

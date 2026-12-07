@@ -20,6 +20,8 @@ final class WebKitPage: Page {
 
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
+  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   init() {
     navigationWatcher = Task { [weak self, webPage] in

@@ -15,6 +15,8 @@ final class RecordingPage: Page {
   private(set) var canGoForward = false
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
+  var downloadsFolder = URL.downloadsDirectory
+  var downloadStarted: ((any Download) -> Void)?
 
   var contentView: AnyView {
     AnyView(Text(title))
@@ -34,6 +36,16 @@ final class RecordingPage: Page {
   /// Takes an icon the way an engine does once it has fetched one.
   func show(_ icon: PageIcon) {
     self.icon = icon
+  }
+
+  /// Starts a download the way an engine does when a response is one.
+  @discardableResult
+  func download(_ url: URL) -> RecordingDownload {
+    let name = DownloadFilename(contentDisposition: nil, url: url)
+    let download = RecordingDownload(
+      sourceURL: url, fileURL: name.uniqueFileURL(in: downloadsFolder))
+    downloadStarted?(download)
+    return download
   }
 
   func reload() {}

@@ -27,6 +27,8 @@ final class SwiftPage: Page {
 
   /// The site icon, set through `loadIcon(of:)` in `SwiftPage+Icon`.
   var icon: PageIcon?
+  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   /// What the content view draws: the current document for the current
   /// viewport, or nil before anything has loaded. Set through `show`.

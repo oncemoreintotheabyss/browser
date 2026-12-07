@@ -1,6 +1,6 @@
 extension Fetcher {
-  /// "HTTP-network fetch": the network, then the response's cookies, then its content codings
-  /// decoded. The connection, its timing info, and the request body's transmission are the
+  /// "HTTP-network fetch": the network, then the response's cookies and HSTS policy, then its
+  /// content codings decoded. The connection, its timing info, and the request body's transmission are the
   /// `HTTPNetwork`'s.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-fetch
@@ -15,6 +15,7 @@ extension Fetcher {
     }
     // Store the response's cookies, on every redirect hop.
     if includeCredentials { await storeSetCookies(of: response, for: request) }
+    await storeStrictTransportSecurity(of: response, for: request)
     return Self.handlingContentCodings(of: response)
   }
 

@@ -2,7 +2,7 @@ import MIMESniffing
 import WebURL
 
 extension Fetcher {
-  /// "Main fetch". HSTS and integrity metadata are not here yet (see the package's Seams).
+  /// "Main fetch". Integrity metadata is not here yet (see the package's Seams).
   /// The filtering of step 14 is applied last, after the steps that change the internal
   /// response.
   ///
@@ -12,7 +12,7 @@ extension Fetcher {
     if request.isLocalURLsOnly, !Self.isLocal(request.currentURL) {
       response = .networkError("only local URLs may be fetched")
     }
-    await Self.applySecurityUpgrades(&request)
+    await applySecurityUpgrades(&request)
     if BadPort.isBlocked(request.currentURL) {
       response = .networkError("port \(request.currentURL.port ?? 0) is blocked")
     } else if let reason = await Self.securityBlockedReason(request) {
@@ -24,6 +24,7 @@ extension Fetcher {
     if request.referrer != .noReferrer {
       request.referrer = Self.determineReferrer(request)
     }
+    await upgradeKnownHSTSHost(&request)
     let fetched: Response
     if let response {
       fetched = response

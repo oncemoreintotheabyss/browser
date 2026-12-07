@@ -1,10 +1,5 @@
 partial-store-partial-reuse-partial
-partial-store-complete-reuse-partial
-partial-store-complete-reuse-partial-no-last
-partial-store-complete-reuse-partial-suffix
 partial-store-partial-reuse-partial-byterange
 partial-store-partial-reuse-partial-absent
 partial-store-partial-reuse-partial-suffix
 partial-store-partial-complete
-partial-use-headers
-partial-use-stored-headers

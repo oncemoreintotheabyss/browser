@@ -21,6 +21,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case integer(Int)
   case keyword(String)
   case length(SpecifiedLength)
+  /// Two lengths, horizontal then vertical: an elliptical corner's radii.
+  case lengthPair(SpecifiedLength, SpecifiedLength)
   case listStyleType(ListStyleType)
   case number(Double)
   /// The value of a custom property: its component values as written,

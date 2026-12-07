@@ -12,6 +12,9 @@ extension StyleComputer {
     case .backgroundColor, .borderBottomColor, .borderLeftColor, .borderRightColor,
       .borderTopColor, .color:
       computeColor(value, for: property, in: &style)
+    case .borderBottomLeftRadius, .borderBottomRightRadius, .borderTopLeftRadius,
+      .borderTopRightRadius:
+      computeRadius(value, for: property, in: &style)
     case .borderBottomWidth, .borderLeftWidth, .borderRightWidth, .borderTopWidth:
       guard let side = BorderWidths.sides.first(where: { $0.width == property }) else { return }
       style.update(side.keyPath, to: borderWidth(value, in: style))

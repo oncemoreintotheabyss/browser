@@ -179,6 +179,8 @@ text-wrap: wrap pretty
 all: initial
   background-color: initial
   border-bottom-color: initial
+  border-bottom-left-radius: initial
+  border-bottom-right-radius: initial
   border-bottom-style: initial
   border-bottom-width: initial
   border-left-color: initial
@@ -188,6 +190,8 @@ all: initial
   border-right-style: initial
   border-right-width: initial
   border-top-color: initial
+  border-top-left-radius: initial
+  border-top-right-radius: initial
   border-top-style: initial
   border-top-width: initial
   bottom: initial

@@ -1,0 +1,67 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  .shorthand { text-decoration: overline wavy blue 2px; font-size: 20px; }\n  .percent { text-decoration-thickness: 10%; text-underline-offset: 25%; font-size: 20px; }\n  .reset { text-decoration: none; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "\n  "
+      a
+        color: rgb(0, 0, 238);
+        text-decoration-line: underline;
+        "link"
+      "\n  "
+      a
+        "no link"
+      "\n  "
+      u
+        text-decoration-line: underline;
+        "u"
+      " "
+      ins
+        text-decoration-line: underline;
+        "ins"
+      "\n  "
+      s
+        text-decoration-line: line-through;
+        "s"
+      " "
+      del
+        text-decoration-line: line-through;
+        "del"
+      "\n  "
+      abbr
+        text-decoration-line: underline;
+        text-decoration-style: dotted;
+        "abbr"
+      "\n  "
+      span.shorthand
+        font-size: 20px;
+        text-decoration-color: rgb(0, 0, 255);
+        text-decoration-line: overline;
+        text-decoration-style: wavy;
+        text-decoration-thickness: 2px;
+        "shorthand"
+      "\n  "
+      span.percent
+        font-size: 20px;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+        "percent"
+      "\n  "
+      a.reset
+        color: rgb(0, 0, 238);
+        "reset"
+      "\n"
+    "\n"

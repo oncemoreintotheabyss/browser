@@ -15,6 +15,7 @@ public enum ComputedValueSerialization {
     case .color: color(style.color)
     case .boxShadow: shadows(style.boxShadow)
     case .textShadow: shadows(style.textShadow)
+    case .textDecorationColor: color(style.textDecorationColor)
     case .borderBottomStyle: style.borderBottomStyle.rawValue
     case .borderLeftStyle: style.borderLeftStyle.rawValue
     case .borderRightStyle: style.borderRightStyle.rawValue

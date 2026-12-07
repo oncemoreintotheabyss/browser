@@ -47,6 +47,7 @@ enum ValueDescription {
             + [shadow.blur.map(length), shadow.spread.map(length)])
             .compactMap(\.self).joined(separator: " ")
         }.joined(separator: ", ")
+    case .textDecorationLine(let line): textDecorationLine(line)
     case .tokens(let tokens): "tokens(\(tokens.count))"
     }
   }
@@ -61,6 +62,13 @@ enum ValueDescription {
   static func colorScheme(_ value: ColorSchemeValue) -> String {
     guard !value.schemes.isEmpty else { return "normal" }
     return "schemes(\(value.schemes.joined(separator: " ")))" + (value.isOnly ? " only" : "")
+  }
+
+  static func textDecorationLine(_ line: TextDecorationLine) -> String {
+    [
+      line.underline ? "underline" : nil, line.overline ? "overline" : nil,
+      line.lineThrough ? "line-through" : nil, line.blink ? "blink" : nil,
+    ].compactMap(\.self).joined(separator: " ")
   }
 
   static func counterChanges(_ changes: [CounterChange]) -> String {

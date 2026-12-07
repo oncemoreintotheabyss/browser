@@ -3,8 +3,9 @@ extension SpecifiedLength {
   /// sum of units and a percentage as far as it is linear (CSS Values 4,
   /// section 10.10.1, simplifies sums and products the same way). Each
   /// remaining part is resolved to pixels now when it holds only absolute
-  /// units, and kept in `calculations` otherwise. Nil when a percentage is
-  /// inside a part that is not linear, which only layout could resolve.
+  /// units, and kept in `calculations` otherwise; a part with a percentage
+  /// is kept for layout. Nil when a percentage is under a function that
+  /// `StyleOutput.CalculationExpression` cannot carry (`sin(50%)`).
   init?(calculation node: CalculationNode) {
     guard let linear = Self.linear(node) else { return nil }
     self = linear
@@ -55,10 +56,12 @@ extension SpecifiedLength {
     if case .invert = node { true } else { false }
   }
 
-  /// A part that is not linear: pixels now, or kept for computed-value time.
+  /// A part that is not linear: pixels now, or kept for computed-value time;
+  /// one with a percentage is kept for layout, when an expression can
+  /// carry it.
   private static func opaque(_ node: CalculationNode) -> Self? {
-    guard !node.containsPercentage else { return nil }
-    if let pixels = CalculationEvaluator.parseTime.evaluate(node) {
+    guard node.canCarryPercentages else { return nil }
+    if !node.containsPercentage, let pixels = CalculationEvaluator.parseTime.evaluate(node) {
       return Self(pixels, .pixels)
     }
     var length = Self()

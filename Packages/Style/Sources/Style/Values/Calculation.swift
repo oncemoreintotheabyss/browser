@@ -17,7 +17,8 @@ enum Calculation {
   static func length(_ function: CSSFunction, allowsPercentage: Bool) -> SpecifiedLength? {
     let parser = CalculationParser(percentagesResolveAgainst: allowsPercentage ? .length : nil)
     guard let parsed = parser.parseFunction(function),
-      parsed.type.category == .dimension(.length)
+      parsed.type.category == .dimension(.length),
+      allowsPercentage || !parsed.node.containsPercentage
     else { return nil }
     return SpecifiedLength(calculation: parsed.node)
   }

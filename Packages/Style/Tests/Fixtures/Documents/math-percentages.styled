@@ -1,0 +1,66 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    title
+      display: none;
+      "Percentages inside math functions"
+    "\n"
+    style
+      display: none;
+      "\n#width { width: min(50%, 300px); }\n#padding { padding-left: clamp(10px, 5%, 2em); }\n#margin { margin-top: calc(min(10%, 20px) * 2 + 1em); }\n#stepped { max-width: round(up, 33%, 10px); }\n#font-size { font-size: min(150%, 30px); }\n#line-height { line-height: max(100%, 2em); font-size: 10px; }\n#vertical-align { vertical-align: max(50%, 3px); line-height: 20px; }\n#sign { margin-left: calc(sign(50% - 100px) * 7px); }\n#invalid { width: sin(50%); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#width
+      display: block;
+      width: min(50%, 300px);
+      "a"
+    "\n"
+    div#padding
+      display: block;
+      padding-left: clamp(10px, 5%, 32px);
+      "b"
+    "\n"
+    div#margin
+      display: block;
+      margin-top: calc(16px + (min(10%, 20px) * 2));
+      "c"
+    "\n"
+    div#stepped
+      display: block;
+      max-width: round(up, 33%, 10px);
+      "d"
+    "\n"
+    div#font-size
+      display: block;
+      font-size: 24px;
+      "e"
+    "\n"
+    div#line-height
+      display: block;
+      font-size: 10px;
+      line-height: 20px;
+      "f"
+    "\n"
+    span#vertical-align
+      line-height: 20px;
+      vertical-align: 10px;
+      "g"
+    "\n"
+    div#sign
+      display: block;
+      margin-left: calc(sign((50% + -100px)) * 7px);
+      "h"
+    "\n"
+    div#invalid
+      display: block;
+      "i"
+    "\n\n\n"

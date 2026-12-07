@@ -1,0 +1,1 @@
+- Percentages inside min(), max(), clamp(), round(), mod(), rem(), hypot(), abs(), and sign() compute to a LengthPercentage.expression that layout resolves, instead of making the declaration invalid.

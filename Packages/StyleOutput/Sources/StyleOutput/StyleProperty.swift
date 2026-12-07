@@ -5,7 +5,13 @@
 /// The raw value is the CSS property name, which is also the property's key
 /// in a computed style's JSON. One case per line, in alphabetical order.
 public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, CodingKey {
+  case backgroundClip = "background-clip"
   case backgroundColor = "background-color"
+  case backgroundImage = "background-image"
+  case backgroundOrigin = "background-origin"
+  case backgroundPosition = "background-position"
+  case backgroundRepeat = "background-repeat"
+  case backgroundSize = "background-size"
   case borderBottomColor = "border-bottom-color"
   case borderBottomStyle = "border-bottom-style"
   case borderBottomWidth = "border-bottom-width"
@@ -89,7 +95,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .wordBreak,
       .writingMode:
       true
-    case .backgroundColor,
+    case .backgroundClip, .backgroundColor, .backgroundImage, .backgroundOrigin,
+      .backgroundPosition, .backgroundRepeat, .backgroundSize,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
       .borderLeftColor, .borderLeftStyle, .borderLeftWidth,
       .borderRightColor, .borderRightStyle, .borderRightWidth,

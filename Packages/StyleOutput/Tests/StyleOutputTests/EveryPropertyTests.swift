@@ -108,6 +108,31 @@ import Testing
     #expect(style.writingMode == .verticalRightToLeft)
   }
 
+  @Test func decodesBackgroundLayers() throws {
+    let style = try style()
+
+    #expect(style.backgroundClip == [.paddingBox, .contentBox])
+    #expect(
+      style.backgroundImage == [
+        .url(ImageReference(url: "dots.png", baseURL: "https://example.test/style.css")), .none,
+      ])
+    #expect(style.backgroundOrigin == [.borderBox])
+    #expect(
+      style.backgroundPosition == [
+        BackgroundPosition(
+          horizontal: .percentage(percent: 50), vertical: .calculation(pixels: -10, percent: 100))
+      ])
+    #expect(
+      style.backgroundRepeat == [
+        BackgroundRepeat(horizontal: .repeat, vertical: .noRepeat),
+        BackgroundRepeat(horizontal: .space, vertical: .round),
+      ])
+    #expect(
+      style.backgroundSize == [
+        .cover, .explicit(width: .auto, height: .lengthPercentage(.percentage(percent: 25))),
+      ])
+  }
+
   @Test func coversEveryProperty() throws {
     let keys = try encodedKeys(of: try style())
 

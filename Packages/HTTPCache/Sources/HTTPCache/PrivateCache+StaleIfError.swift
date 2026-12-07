@@ -14,7 +14,7 @@ extension PrivateCache {
     guard Self.errorStatuses.contains(response.status),
       request.method == .get || request.method == .head
     else { return nil }
-    let entries = await store.entries(for: Self.primaryKey(request.currentURL))
+    let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
     guard let entry = entries.last(where: { CachePolicy.matches($0, request) }) else { return nil }
     let stored = CacheControl(entry.headerList)
     guard !stored.contains("must-revalidate"), !stored.contains("no-cache") else { return nil }

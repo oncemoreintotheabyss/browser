@@ -12,7 +12,7 @@ extension PrivateCache {
       let value = request.headerList.get("Range"),
       let range = RangeHeaderValue(parsing: value, allowingWhitespace: true)
     else { return nil }
-    let entries = await store.entries(for: Self.primaryKey(request.currentURL))
+    let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
     let now = clock.now()
     for entry in entries.reversed() where CachePolicy.matches(entry, request) {
       guard

@@ -1,2 +1,0 @@
-y2038-stale-while-revalidate-2147483648
-y2038-stale-while-revalidate-4294967296

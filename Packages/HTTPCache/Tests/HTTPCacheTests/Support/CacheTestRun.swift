@@ -62,6 +62,9 @@ struct CacheTestRun {
         body: String(decoding: body, as: UTF8.self))
       responses.append(received)
       try check(received, config: config, number: index + 1)
+      // A stale-while-revalidate response is validated in the background: let that finish,
+      // as the time between a browser runner's requests does.
+      for _ in 0..<1_000 { await Task.yield() }
       if config.flag("pause_after") { clock.advance(seconds: Self.pauseSeconds) }
     }
     try checkServerRequests(responses)
@@ -73,6 +76,8 @@ struct CacheTestRun {
     if let filename = config["filename"]?.string { url += "/\(filename)" }
     if let query = config["query_arg"]?.string { url += "?\(query)" }
     var request = Request.navigation(to: WebURL(url)!)
+    // The browser runner fetches from a test page, its client.
+    request.client = RequestClient(creationURL: WebURL("\(Self.origin)/test/")!)
     request.method = Method(config.method)
     if let body = config["request_body"]?.string { request.body = Array(body.utf8) }
     if let mode = config["cache"]?.string, let cacheMode = CacheMode(rawValue: mode) {

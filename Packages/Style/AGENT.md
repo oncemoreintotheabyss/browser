@@ -20,10 +20,10 @@ Exposed:
 
 - `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList`, `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`, with its `position` among the items) when not loaded. `Stylesheet.declarations(ofStyleAttribute:)`.
 - `StylesheetLoading` (the loader protocol callers implement: `loadStylesheet(url:baseURL:) async -> FetchedStylesheet?`), `FetchedStylesheet`, `Stylesheet.load(parsing:origin:url:loader:) async` (a stylesheet with its `@import`s loaded in place), `DocumentStylesheets.authorStylesheets(in:document:loader:) async` (`style` and `link rel=stylesheet` in tree order), and `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:loader:) async`.
-- `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
+- `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against. `MediaEnvironment.preferredColorScheme` (`ColorScheme`, `.light` by default) is the user's preferred color scheme. `ColorSchemeValue`: a computed `color-scheme`.
 - `CascadeOrigin`: user agent, user, author.
 - `StyleResolver(stylesheets:environment:textMeasurer:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:)` does it all with the user-agent stylesheet and the document's `style` elements. `textMeasurer` (any `Typesetting.TextMeasuring`, default nil) gives the font-relative units real metrics: pass `TextMeasurer()` in the browser, `FixedWidthTextMeasurer()` in tests.
-- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form.
+- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, `colorScheme` (the root's used color scheme), `canvasColor` (`Canvas` in that scheme, for Paint), and `dump(dom:)`, the readable form.
 - `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
@@ -80,6 +80,10 @@ With matching cut short (every element taking its parent's style), the same page
 
 Newest first. What was chosen, what was rejected, and why.
 
+### Colors that depend on the color scheme are resolved per element
+
+`color-scheme` is Style's own inherited property (`PropertyID.colorScheme`, `ColorSchemeValue`), like the counter properties: `StyleOutput` does not carry it. An element's used color scheme is CSS Color Adjust 1, section 2.1's: the user's preference (`MediaEnvironment.preferredColorScheme`, which the engine takes from the system's appearance) when the element supports it, else the first of `light` and `dark` it names, else light; `normal` supports the page's supported color schemes, the first HTML `meta name=color-scheme` whose `content` parses as `color-scheme` (HTML, section 4.2.5.4). `light-dark()` and the system colors need that scheme, so like `currentcolor` inside a color function they fail while a stylesheet is read and the declaration is parsed again when computed (`ColorParser.colorScheme`, a task-local), after `color-scheme`. `color`'s initial value is `CanvasText` in the used scheme, which the root takes when nothing sets its color. `StyledDocument.colorScheme` is the root's used scheme and `canvasColor` its `Canvas`, for Paint's `canvasColor`. A dark scheme's system colors are Chromium's (`Canvas` #121212, `CanvasText` white, `LinkText` #9e9eff, `VisitedText` #d0adf0, and so on), with `Mark`, `MarkText`, and `GrayText` as in light. Known limit: a system color is resolved where it is declared and inherited as a color, so a child with another scheme keeps its parent's `CanvasText`; browsers keep the keyword until used, which needs `StyleOutput` to carry system colors. Rejected: a `StyleOutput` property for the scheme and a dark canvas in Paint (Paint already takes the canvas color, and nothing else downstream needs the scheme); resolving system colors once per document from the root's scheme (wrong inside an element with its own `color-scheme`, which is what sites use to theme parts of a page).
+
 ### Class lists are split on bytes, and a cache key hashes its parent once
 
 The `class` attribute was split twice per element (rule buckets and the ancestor filter) into `Character`-split, Unicode-lowercased strings. Now it is split on its UTF-8 bytes at ASCII white space; bucket keys are ASCII-lowercased (`asciiLowercased()` returns the string itself when it has no uppercase ASCII), on both the rule and the element side, so a class or ID with non-ASCII uppercase letters goes in a bucket by its own spelling and the matcher still decides; the ancestor filter hashes each class straight from the bytes. The style cache's key used to hash the whole parent `ComputedElement` for every child; `CacheKey` now carries the parent's hash, computed once and remembered while the next element has the same parent (comparing a parent with itself is a few pointer comparisons, since copies share their groups). Together about 18% faster on the benchmark page (see Benchmark). Rejected: interning parents by identity, which `ComputedElement` (a value) does not have.
@@ -108,7 +112,7 @@ Counter styles: `decimal`, `decimal-leading-zero`, the numeric scripts of CSS Co
 
 `color-mix()` follows CSS Color 5, section 3, with CSS Values 5's "normalize mix percentages" (section 6.1, forced): one or more colors, interpolated pairwise in the given space (Oklab when none is given) as CSS Color 4, section 13, says: missing components carried forward to their analogous components, then taken from the other color, hues fixed up by `shorter`, `longer`, `increasing`, or `decreasing`, and components premultiplied by alpha. Relative colors convert the origin the same way, so a missing origin component stays `none`. A math function's percentage in `color-mix()` is clamped to [0%, 100%]; a literal one outside it is invalid.
 
-`light-dark()` is its first color: the used color scheme is always light (see the media features decision).
+`light-dark()` is the color for the element's used color scheme (see the color scheme decision).
 
 ### `currentcolor` and relative lengths inside functions are resolved when computed
 
@@ -177,17 +181,17 @@ Nesting, `@supports`, and `@namespace` do not depend on the document, so reading
 
 `@font-face`, `@keyframes`, `@page`, `@property`, `@counter-style`, `@container`, `@scope`, `@starting-style`, and unknown at-rules are dropped with their contents. `@container` and `@scope` hold style rules, but applying them needs layout and scoping roots; dropping them is what a browser that does not support them does. `@import` and `<link rel=stylesheet>` are loaded through `StylesheetLoading` (see the loading decision).
 
-### Media features have fixed answers but the viewport
+### Media features have fixed answers but the viewport and the color scheme
 
-`MediaEnvironment` carries the viewport size and resolution; every other feature answers for a color screen with a fine pointer that can hover, a light color scheme, no user preferences, and `scripting: none` (there is no script engine in the pipeline yet, so `<noscript>` content is shown, as HTML's UA stylesheet implies).
+`MediaEnvironment` carries the viewport size, resolution, and the preferred color scheme (`prefers-color-scheme`); every other feature answers for a color screen with a fine pointer that can hover, no other user preferences, and `scripting: none` (there is no script engine in the pipeline yet, so `<noscript>` content is shown, as HTML's UA stylesheet implies).
 
 ### The package is `Style`, and no type in it is named `Style`
 
 Neither Foundation nor SwiftUI declares a type named `Style` (checked by compiling a reference to one against both), so `import Style` next to them is unambiguous. No type here takes the module's name either, for the reason `StyleOutput` gives: a type named like its module makes `Style.X` mean a member of the type.
 
-### System colors are fixed light-scheme colors, resolved at parse time
+### System colors are fixed colors per color scheme
 
-Section 6.2 allows fixed values "which do not reflect customisation or theming choices made by the user", and there is no dark scheme yet. The values are the ones Chromium and WebKit use in a light scheme where they agree; the deprecated keywords of Appendix A map to the system color it names.
+Section 6.2 allows fixed values "which do not reflect customisation or theming choices made by the user". In a light scheme the values are the ones Chromium and WebKit use where they agree, in a dark one Chromium's; the deprecated keywords of Appendix A map to the system color it names. They were resolved at parse time while there was only a light scheme; now they wait for the element's used color scheme (see the color scheme decision).
 
 ### Shorthands set every longhand; the ones a value leaves out are `initial`
 

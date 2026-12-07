@@ -1,0 +1,80 @@
+background-image: url(a.png)
+  background-image: url(a.png)
+background-image: url("b.png"), none
+  background-image: url(b.png), none
+background-image: linear-gradient(red, blue)
+  background-image: none
+background-image: url(a.png) url(b.png)
+  invalid
+background-position: center
+  background-position: 50% 50%
+background-position: top
+  background-position: 50% 0%
+background-position: 10px
+  background-position: 10px 50%
+background-position: left 20%
+  background-position: 0% 20%
+background-position: top right
+  background-position: 100% 0%
+background-position: right 10px bottom 5%
+  background-position: far 10px far 5%
+background-position: center bottom 3px
+  background-position: 50% far 3px
+background-position: left top left
+  invalid
+background-position: 10px top
+  background-position: 10px 0%
+background-position: 1px 2px, right
+  background-position: 1px 2px, 100% 50%
+background-size: cover
+  background-size: cover
+background-size: 10px
+  background-size: 10px auto
+background-size: auto 50%
+  background-size: auto 50%
+background-size: -1px
+  invalid
+background-repeat: repeat-x
+  background-repeat: repeat no-repeat
+background-repeat: space round
+  background-repeat: space round
+background-repeat: no-repeat
+  background-repeat: no-repeat no-repeat
+background-origin: content-box, border-box
+  background-origin: content-box, border-box
+background-clip: padding-box
+  background-clip: padding-box
+background: url(a.png) no-repeat right 10px top / 50% auto content-box red
+  background-color: rgba(255, 0, 0, 1)
+  background-image: url(a.png)
+  background-position: far 10px 0%
+  background-size: 50% auto
+  background-repeat: no-repeat no-repeat
+  background-origin: content-box
+  background-clip: content-box
+background: url(a.png), url(b.png) blue
+  background-color: rgba(0, 0, 255, 1)
+  background-image: url(a.png), url(b.png)
+  background-position: 0% 0%, 0% 0%
+  background-size: auto auto, auto auto
+  background-repeat: repeat repeat, repeat repeat
+  background-origin: padding-box, padding-box
+  background-clip: border-box, border-box
+background: red, url(b.png)
+  invalid
+background: url(a.png) padding-box content-box
+  background-color: initial
+  background-image: url(a.png)
+  background-position: 0% 0%
+  background-size: auto auto
+  background-repeat: repeat repeat
+  background-origin: padding-box
+  background-clip: content-box
+background: none
+  background-color: initial
+  background-image: none
+  background-position: 0% 0%
+  background-size: auto auto
+  background-repeat: repeat repeat
+  background-origin: padding-box
+  background-clip: border-box

@@ -22,6 +22,7 @@ enum ValueDescription {
 
   static func specified(_ value: SpecifiedValue) -> String {
     switch value {
+    case .backgroundLayers(let values): values.map(layer).joined(separator: ", ")
     case .color(let color): self.color(color)
     case .content(let content): self.content(content)
     case .counterChanges(let changes): counterChanges(changes)
@@ -37,6 +38,24 @@ enum ValueDescription {
     case .number(let number): "number \(self.number(number))"
     case .tokens(let tokens): "tokens(\(tokens.count))"
     }
+  }
+
+  static func layer(_ value: BackgroundLayerValue) -> String {
+    switch value {
+    case .box(let box): box.rawValue
+    case .image(.none): "none"
+    case .image(.url(let reference)): "url(\(reference.url))"
+    case .position(let horizontal, let vertical): offset(horizontal) + " " + offset(vertical)
+    case .repeatStyle(let style): style.horizontal.rawValue + " " + style.vertical.rawValue
+    case .size(.contain): "contain"
+    case .size(.cover): "cover"
+    case .size(.explicit(let width, let height)):
+      (width.map(length) ?? "auto") + " " + (height.map(length) ?? "auto")
+    }
+  }
+
+  static func offset(_ offset: PositionOffset) -> String {
+    (offset.isFromFarEdge ? "far " : "") + length(offset.offset)
   }
 
   static func length(_ length: SpecifiedLength) -> String {

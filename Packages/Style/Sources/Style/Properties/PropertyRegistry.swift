@@ -11,7 +11,13 @@ enum PropertyRegistry {
 
   private static let definitions: [String: PropertyDefinition] = [
     "background": BackgroundProperties.background,
+    "background-clip": BackgroundProperties.backgroundClip,
     "background-color": BackgroundProperties.backgroundColor,
+    "background-image": BackgroundProperties.backgroundImage,
+    "background-origin": BackgroundProperties.backgroundOrigin,
+    "background-position": BackgroundProperties.backgroundPosition,
+    "background-repeat": BackgroundProperties.backgroundRepeat,
+    "background-size": BackgroundProperties.backgroundSize,
     "block-size": SizeProperties.blockSize,
     "border": BorderProperties.border,
     "border-block": BorderProperties.axis(.blockStart, .blockEnd),

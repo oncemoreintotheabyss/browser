@@ -7,6 +7,9 @@ extension StyleComputer {
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
   ) {
     switch property {
+    case .backgroundClip, .backgroundImage, .backgroundOrigin, .backgroundPosition,
+      .backgroundRepeat, .backgroundSize:
+      computeBackground(value, for: property, in: &style)
     case .fontFamily, .fontSize, .fontStretch, .fontStyle, .fontWeight, .lineHeight:
       computeFont(value, for: property, in: &style)
     case .backgroundColor, .borderBottomColor, .borderLeftColor, .borderRightColor,

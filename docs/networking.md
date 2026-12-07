@@ -29,9 +29,9 @@ The mixed content and upgrade-insecure-requests numbers hold both for `WebSecuri
 | WPT mixed content               |     468 |   468 |
 | WPT upgrade-insecure-requests   |     492 |   492 |
 | http-state cookie parser corpus |     195 |   222 |
-| HTTP caching tests (browser)    |     344 |   387 |
+| HTTP caching tests (browser)    |     345 |   387 |
 
-The URL failures come from the system's ICU; the redirect-mode failures need CORS; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 43 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
+The URL failures come from the system's ICU; the redirect-mode failures need CORS; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 42 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 
 ## What does not work yet
 

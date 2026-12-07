@@ -10,11 +10,11 @@ struct BrowserApp: App {
   init() {
     let launchArguments = LaunchArguments()
     let dataStore = DataStoreLocation(name: launchArguments.dataStoreName).makeStore()
-    let cookieStore = CookieStoreLocation(name: launchArguments.dataStoreName).makeStore()
+    let storedCookies = CookieStoreLocation(name: launchArguments.dataStoreName).makeStore()
     let hstsStore = HSTSStoreLocation(name: launchArguments.dataStoreName).makeStore()
     let httpCache = HTTPCacheLocation(name: launchArguments.dataStoreName).makeCache()
-    CookieSessionStart(
-      cookieStore: cookieStore,
+    let cookieStore = CookieSessionStart(
+      cookieStore: storedCookies,
       dataStore: dataStore,
       homeURLOverride: launchArguments.homeURL
     ).run()

@@ -17,6 +17,7 @@ final class HelloPage: Page {
   let lastNavigationFailure: NavigationFailure? = nil
   let icon: PageIcon? = nil
   var downloadsFolder = URL.downloadsDirectory
+  var zoom = 1.0
   var downloadStarted: ((any Download) -> Void)?
 
   var title: String {

@@ -120,8 +120,9 @@ extension Fetcher {
     ["about", "blob", "data"].contains(url.scheme)
   }
 
-  /// Step 9, "determine request's referrer". "client" is the client's URL, or no referrer
-  /// when there is no client.
+  /// Step 9, "determine request's referrer". "client" is the client's URL (for a srcdoc
+  /// document, its nearest other ancestor's), or no referrer when there is no client or it is
+  /// a document with an opaque origin.
   ///
   /// https://w3c.github.io/webappsec-referrer-policy/#determine-requests-referrer
   static func determineReferrer(_ request: Request) -> Referrer {
@@ -130,7 +131,10 @@ extension Fetcher {
     case .noReferrer: return .noReferrer
     case .client:
       guard let client = request.client else { return .noReferrer }
-      source = client.creationURL
+      // A document with an opaque origin sends none; a srcdoc document, its nearest other
+      // ancestor's URL.
+      if client.isWindow, case .opaque = client.origin { return .noReferrer }
+      source = (client.isWindow ? client.srcdocAncestorURL : nil) ?? client.creationURL
     case .url(let url): source = url
     }
     let referrer = request.referrerPolicy.referrer(source: source, currentURL: request.currentURL)

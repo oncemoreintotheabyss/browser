@@ -48,3 +48,43 @@ import WebURL
     #expect(await Self.sent(request)?.headerList.contains("Referer") == false)
   }
 }
+
+/// "Determine request's referrer" for a referrer "client" beyond a plain document: srcdoc
+/// documents, opaque origins, workers, and local schemes.
+///
+/// https://w3c.github.io/webappsec-referrer-policy/#determine-requests-referrer
+@Suite struct ClientReferrerTests {
+  static func referer(_ client: RequestClient) async -> String? {
+    var request = Request(url: WebURL("https://fixture.test/chunked")!)
+    request.client = client
+    request.referrerPolicy = .unsafeURL
+    return await RequestClientTests.sent(request)?.headerList.get("Referer")
+  }
+
+  @Test func aSrcdocDocumentSendsItsNearestOtherAncestorsURL() async {
+    var client = RequestClient(
+      creationURL: WebURL("about:srcdoc")!, origin: WebURL("https://fixture.test/")!.origin)
+    client.srcdocAncestorURL = WebURL("https://fixture.test/parent?x=1")!
+    #expect(await Self.referer(client) == "https://fixture.test/parent?x=1")
+  }
+
+  @Test func aDocumentWithAnOpaqueOriginSendsNone() async {
+    let client = RequestClient(
+      creationURL: WebURL("https://fixture.test/sandboxed")!, origin: .opaque)
+    #expect(await Self.referer(client) == nil)
+  }
+
+  @Test func aWorkerWithAnOpaqueOriginSendsItsCreationURL() async {
+    var client = RequestClient(
+      creationURL: WebURL("https://fixture.test/worker.js")!, origin: .opaque)
+    client.isWindow = false
+    #expect(await Self.referer(client) == "https://fixture.test/worker.js")
+  }
+
+  @Test func aBlobURLIsNoReferrer() async {
+    let client = RequestClient(
+      creationURL: WebURL("blob:https://fixture.test/0b8e4a")!,
+      origin: WebURL("https://fixture.test/")!.origin)
+    #expect(await Self.referer(client) == nil)
+  }
+}

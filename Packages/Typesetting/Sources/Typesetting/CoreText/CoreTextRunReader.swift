@@ -14,8 +14,18 @@ struct CoreTextRunReader {
   init(resolved: ResolvedFont) {
     var requestedFonts: [String: Font] = [:]
     for font in [resolved.font] + resolved.fallbacks {
-      guard case .installed(let postScriptName) = font.source else { continue }
-
+      let postScriptName: String
+      switch font.source {
+      case .installed(let name):
+        postScriptName = name
+      case .systemUI:
+        // Its name is private, but it is what CoreText reports for runs in
+        // it.
+        guard let made = CoreTextFontFactory().makeFont(font) else { continue }
+        postScriptName = CTFontCopyPostScriptName(made) as String
+      case .loaded:
+        continue
+      }
       requestedFonts[postScriptName] = requestedFonts[postScriptName] ?? font
     }
     self.requestedFonts = requestedFonts
@@ -92,8 +102,14 @@ struct CoreTextRunReader {
     if let requested = requestedFonts[postScriptName] {
       return requested
     }
+    // CoreText may fall back to the system UI font, whose private name no
+    // consumer can make a font from; name it by its source instead.
+    let isSystemUI = postScriptName.hasPrefix(".SF")
+    let traits = CTFontGetSymbolicTraits(coreTextFont)
     return Font(
-      source: .installed(postScriptName: postScriptName),
+      source: isSystemUI
+        ? .systemUI(isItalic: traits.contains(.traitItalic))
+        : .installed(postScriptName: postScriptName),
       size: Double(CTFontGetSize(coreTextFont)),
       variations: variations(of: coreTextFont)
     )

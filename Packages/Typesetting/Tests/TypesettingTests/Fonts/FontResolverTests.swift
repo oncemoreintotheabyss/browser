@@ -36,6 +36,26 @@ import Typesetting
     #expect(Self.resolvedName([.named(family)], weight: weight, style: style) == expected)
   }
 
+  @Test(arguments: [GenericFontFamily.systemUI, .uiSansSerif])
+  func systemFamiliesAreTheSystemUIFont(family: GenericFontFamily) throws {
+    let request = FontRequest(families: [.generic(family)], weight: 700, style: .italic, size: 13)
+    let font = try #require(FontResolver().resolve(request)).font
+
+    #expect(font.source == .systemUI(isItalic: true))
+    #expect(font.variations == [FontVariation(axis: 0x7767_6874, value: 700)])
+  }
+
+  @Test func textShapedInTheSystemFontKeepsItsSource() throws {
+    let request = FontRequest(
+      families: [.generic(.systemUI)], weight: 400, style: .normal, size: 13)
+    let resolved = try #require(FontResolver().resolve(request))
+    let runs = TextShaper().shape("Hello", font: resolved, direction: .leftToRight)
+
+    #expect(runs.count == 1)
+    #expect(runs.first?.font == resolved.font)
+    #expect((TextShaper().metrics(of: resolved)?.ascent ?? 0) > 0)
+  }
+
   @Test func familyNamesIgnoreCase() {
     #expect(Self.resolvedName([.named("times NEW roman")]) == "TimesNewRomanPSMT")
   }
@@ -77,7 +97,9 @@ import Typesetting
     #expect(Self.resolvedName([]) != nil)
   }
 
-  @Test(arguments: GenericFontFamily.allCases)
+  /// Every generic family but the two that are the system UI font
+  /// (`systemFamiliesAreTheSystemUIFont`) is an installed face.
+  @Test(arguments: GenericFontFamily.allCases.filter { $0 != .systemUI && $0 != .uiSansSerif })
   func everyGenericFamilyResolvesToAFontARasterizerCanFind(generic: GenericFontFamily) throws {
     let name = try #require(Self.resolvedName([.generic(generic)]))
 

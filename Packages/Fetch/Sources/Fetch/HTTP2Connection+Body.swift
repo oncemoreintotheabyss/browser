@@ -45,14 +45,14 @@ extension HTTP2Connection {
   func acknowledge(_ count: Int, on streamID: UInt32?) {
     guard count > 0 else { return }
     connectionUnacknowledged += count
-    if connectionUnacknowledged >= Self.localConnectionWindow / 4 {
+    if connectionUnacknowledged >= localConnectionWindow / 4 {
       enqueue(
         HTTP2Frame.windowUpdate(streamID: 0, increment: UInt32(connectionUnacknowledged)).bytes)
       connectionUnacknowledged = 0
     }
     guard let streamID, var stream = streams[streamID] else { return }
     stream.unacknowledged += count
-    if stream.unacknowledged >= Self.localStreamWindow / 4 {
+    if stream.unacknowledged >= localStreamWindow / 4 {
       enqueue(
         HTTP2Frame.windowUpdate(streamID: streamID, increment: UInt32(stream.unacknowledged)).bytes)
       stream.unacknowledged = 0

@@ -21,7 +21,7 @@ struct HTTP1Client: Sendable {
   }
 
   func send(_ request: Request) async throws(NetworkError) -> Response {
-    let endpoint = try HTTP1Endpoint(url: request.currentURL)
+    let endpoint = try HTTP1Endpoint(request: request)
     if request.method.isIdempotent, let reused = pool.take(endpoint) {
       do {
         return try await exchange(request, on: reused, endpoint)

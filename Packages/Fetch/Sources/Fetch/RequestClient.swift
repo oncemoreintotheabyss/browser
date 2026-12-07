@@ -19,6 +19,12 @@ public struct RequestClient: Sendable {
   /// https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin
   public var origin: WebURL.Origin
 
+  /// The origin of the top-level document the client is in: its own origin for a top-level
+  /// document. Connections are partitioned by its site.
+  ///
+  /// https://html.spec.whatwg.org/multipage/webappapis.html#concept-environment-top-level-origin
+  public var topLevelOrigin: WebURL.Origin
+
   /// The policy container's referrer policy, which main fetch uses when a request has none.
   /// Empty is the default policy.
   public var referrerPolicy: ReferrerPolicy
@@ -37,11 +43,13 @@ public struct RequestClient: Sendable {
   /// Receives the CSP violations main fetch finds; `nil` drops them.
   public var violationReporter: (any CSPViolationReporter)?
 
-  /// A client at `creationURL`. Its origin defaults to the URL's, its CSP list to none, and
-  /// its mixed content state to that of a top-level client of its origin.
+  /// A client at `creationURL`. Its origin defaults to the URL's, its top-level origin to its
+  /// origin, its CSP list to none, and its mixed content state to that of a top-level client of
+  /// its origin.
   public init(
     creationURL: WebURL,
     origin: WebURL.Origin? = nil,
+    topLevelOrigin: WebURL.Origin? = nil,
     referrerPolicy: ReferrerPolicy = .none,
     cspList: CSPList? = nil,
     insecureRequestsPolicy: InsecureRequestsPolicy = InsecureRequestsPolicy(),
@@ -51,6 +59,7 @@ public struct RequestClient: Sendable {
     let origin = origin ?? creationURL.origin
     self.creationURL = creationURL
     self.origin = origin
+    self.topLevelOrigin = topLevelOrigin ?? origin
     self.referrerPolicy = referrerPolicy
     self.cspList = cspList ?? CSPList(selfOrigin: origin)
     self.insecureRequestsPolicy = insecureRequestsPolicy

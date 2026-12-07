@@ -25,23 +25,16 @@ extension FlexLayout {
     return item
   }
 
-  /// A column item's width before lines are known: the container's
-  /// content width less margins, padding, and border when it stretches
-  /// (section 9.4, step 11), else its `width`, else fit-content.
+  /// A column item's hypothetical cross size, before lines are known: its
+  /// `width`, else fit-content (section 9.4, step 7). One that stretches
+  /// takes its line's cross size later (step 11), once lines have theirs.
   private func columnItemWidth(_ item: FlexItem) -> Double {
     let style = item.box.style
     let available = max(0, inside.width - item.crossMarginSum - item.edges.horizontal)
     let sizes = ItemWidths(layout: self, item: item)
-    var width: Double
-    if let specified = sizes.width(style.width) {
-      width = specified
-    } else if item.alignment(container: container.style) == .stretch,
-      item.crossMargins.start != nil, item.crossMargins.end != nil
-    {
-      width = available
-    } else {
-      width = min(max(sizes.contents.minimum, available), sizes.contents.maximum)
-    }
+    var width =
+      sizes.width(style.width)
+      ?? min(max(sizes.contents.minimum, available), sizes.contents.maximum)
     if let maximum = sizes.width(Self.size(style.maxWidth)) { width = min(width, maximum) }
     if let minimum = sizes.width(style.minWidth) { width = max(width, minimum) }
     return width
@@ -70,9 +63,16 @@ extension FlexLayout {
     return (fragment, block.relativeOffset)
   }
 
-  /// The content height an item comes to at a content width.
+  /// The height an item's contents come to at a content width: laid out
+  /// with `height`, `min-height`, and `max-height` as if `auto` and
+  /// `none`, since its own sizes are not its content size.
   func contentHeight(of item: FlexItem, width: Double) -> Double {
-    laidOut(item, width: width, height: nil).0.borderBox.size.height - item.edges.vertical
+    var contents = item
+    contents.box.style.height = .auto
+    contents.box.style.minHeight = .auto
+    contents.box.style.maxHeight = .none
+    return laidOut(contents, width: width, height: nil).0.borderBox.size.height
+      - item.edges.vertical
   }
 }
 

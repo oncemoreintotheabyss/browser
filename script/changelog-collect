@@ -12,6 +12,7 @@
 require 'bundler/setup'
 require 'optparse'
 require_relative 'lib/changelog/collection'
+require_relative 'lib/changelog/repo'
 
 root = File.expand_path('..', __dir__)
 mode = :collect
@@ -21,15 +22,15 @@ OptionParser.new do |options|
   options.on('--check', 'Only check that every fragment is well formed') { mode = :check }
 end.parse!
 
-directories = [root, *Dir.glob(File.join(root, 'Packages', '*'))]
-collections = directories.map { Changelog::Collection.new(it) }.select { File.exist?(it.changelog_path) }
+repo = Changelog::Repo.new(root)
+collections = repo.directories.map { Changelog::Collection.new(it) }
 
 begin
   collections.each do |collection|
     entries = collection.entries
     next if entries.empty?
 
-    name = collection.directory == root ? 'repo' : File.basename(collection.directory)
+    name = repo.name(collection.directory)
     case mode
     when :list then puts("#{name}:", entries.map { "  #{it}" })
     when :check then nil

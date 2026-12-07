@@ -14,24 +14,22 @@
 
 require 'optparse'
 require_relative 'lib/changelog/entry'
+require_relative 'lib/changelog/repo'
 
 root = File.expand_path('..', __dir__)
+repo = Changelog::Repo.new(root)
 target = nil
 
 parser = OptionParser.new do |options|
   options.banner = 'usage: script/changelog-add [--package Name | --repo] "Entry text."'
-  options.on('--package NAME', 'Add to a package\'s changelog') { target = File.join(root, 'Packages', it) }
+  options.on('--package NAME', 'Add to a package\'s changelog') { target = repo.package(it) }
   options.on('--repo', 'Add to the repo-wide changelog') { target = root }
 end
 text = parser.parse(ARGV).join(' ')
 abort parser.banner if text.strip.empty?
 
 # Without a flag: the package whose folder you are in, otherwise the repo.
-if target.nil?
-  relative = File.expand_path(Dir.pwd).delete_prefix("#{root}/")
-  package = relative.start_with?('Packages/') ? relative.split('/')[1] : nil
-  target = package ? File.join(root, 'Packages', package) : root
-end
+target ||= repo.directory_for(Dir.pwd)
 abort "no CHANGELOG.md in #{target}" unless File.exist?(File.join(target, 'CHANGELOG.md'))
 
 begin

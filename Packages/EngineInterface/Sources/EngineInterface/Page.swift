@@ -45,6 +45,15 @@ public protocol Page: AnyObject, Observable {
   /// navigation to the same site is under way.
   var icon: PageIcon? { get }
 
+  /// The folder downloads are saved in. The app sets it; until then it is
+  /// the user's Downloads folder.
+  var downloadsFolder: URL { get set }
+
+  /// Called with each download the page starts, whoever started it: the
+  /// app keeps the ones it is told about. A page with no handler still
+  /// downloads, and nobody is told.
+  var downloadStarted: ((any Download) -> Void)? { get set }
+
   /// A view that renders the page's content. The same page may be asked for
   /// its view more than once; each view shows the same live content.
   var contentView: AnyView { get }

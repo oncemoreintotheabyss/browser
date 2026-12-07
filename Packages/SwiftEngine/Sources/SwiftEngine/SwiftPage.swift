@@ -22,6 +22,8 @@ final class SwiftPage: Page {
   private(set) var estimatedProgress = 0.0
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
+  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   /// What the content view draws: the current document for the current
   /// viewport, or nil before anything has loaded. Set through `show`.

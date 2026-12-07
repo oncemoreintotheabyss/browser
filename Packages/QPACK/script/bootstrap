@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# qpackers/qifs (MIT): header lists, and the encoded streams several QPACK
+# encoders wrote for them, decoded as they are.
+../../script/fetch-suite qifs https://github.com/qpackers/qifs da52cd936b3e34dac7ac12aa8066fc57676af106

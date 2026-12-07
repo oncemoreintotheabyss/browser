@@ -10,7 +10,7 @@ extension PrivateCache {
   /// https://www.rfc-editor.org/rfc/rfc9111#section-4.3.5
   func freshen(withHead response: Response, for request: Request) async -> Response? {
     guard request.method == .head, response.status == 200 else { return nil }
-    let primaryKey = Self.primaryKey(request.currentURL)
+    let primaryKey = Self.primaryKey(request.currentURL, for: request)
     let entries = await store.entries(for: primaryKey)
     guard var entry = entries.last(where: { CachePolicy.matches($0, request) }) else { return nil }
     guard Self.describesSameContent(response.headerList, entry) else {

@@ -25,8 +25,17 @@ final class WebKitPage: Page {
 
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
-  /// Kept, not applied yet.
-  var zoom = 1.0
+  private var storedZoom = 1.0
+
+  /// Applied as CSS `zoom` on the root element, now and after each
+  /// navigation finishes, since a new document starts at its own size.
+  var zoom: Double {
+    get { storedZoom }
+    set {
+      storedZoom = PageZoom.limited(newValue)
+      applyZoom()
+    }
+  }
 
   var downloadsFolder: URL {
     get { downloads.folder }
@@ -44,7 +53,10 @@ final class WebKitPage: Page {
       await Self.watchNavigations(
         of: webPage,
         report: { failure in self?.lastNavigationFailure = failure },
-        finished: { self?.loadIcon() }
+        finished: {
+          self?.applyZoom()
+          self?.loadIcon()
+        }
       )
     }
   }
@@ -128,6 +140,22 @@ final class WebKitPage: Page {
   /// scripts' reach. A page that cannot run it answers `nil`.
   func callFindScript(_ script: String, _ arguments: [String: Any]) async -> Any? {
     try? await webPage.callJavaScript(script, arguments: arguments, contentWorld: .defaultClient)
+  }
+
+  /// Sets the document's zoom to ``zoom``, from the client content world.
+  private func applyZoom() {
+    let zoom = storedZoom
+    Task { [webPage] in
+      _ = try? await webPage.callJavaScript(
+        "document.documentElement.style.zoom = String(zoom);",
+        arguments: ["zoom": zoom], contentWorld: .defaultClient)
+    }
+  }
+
+  /// The zoom the document has, for tests.
+  func appliedZoom() async -> String? {
+    try? await webPage.callJavaScript(
+      "return document.documentElement.style.zoom;", contentWorld: .defaultClient) as? String
   }
 
   /// Follows every navigation of `webPage`, whoever started it, and reports

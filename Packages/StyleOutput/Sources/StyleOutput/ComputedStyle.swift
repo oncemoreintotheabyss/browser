@@ -15,7 +15,7 @@
 ///
 /// The members live in the files of `Groups/`, one file per group of
 /// properties that are stored together. Copies of a style share each group
-/// until one of them changes it, so a style is seven pointers however many
+/// until one of them changes it, so a style is eight pointers however many
 /// properties it grows to have. The grouping is not part of the contract.
 public struct ComputedStyle: Sendable, Hashable {
   /// The style with every property at its initial value.
@@ -25,6 +25,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialBorder = Shared(BorderGroup())
   private static let initialBox = Shared(BoxGroup())
   private static let initialFlex = Shared(FlexGroup())
+  private static let initialDecoration = Shared(DecorationGroup())
   private static let initialFont = Shared(FontGroup())
   private static let initialSize = Shared(SizeGroup())
   private static let initialSpacing = Shared(SpacingGroup())
@@ -34,6 +35,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var border: Shared<BorderGroup>
   var box: Shared<BoxGroup>
   var flex: Shared<FlexGroup>
+  var decoration: Shared<DecorationGroup>
   var font: Shared<FontGroup>
   var size: Shared<SizeGroup>
   var spacing: Shared<SpacingGroup>
@@ -45,6 +47,7 @@ public struct ComputedStyle: Sendable, Hashable {
     border = Self.initialBorder
     box = Self.initialBox
     flex = Self.initialFlex
+    decoration = Self.initialDecoration
     font = Self.initialFont
     size = Self.initialSize
     spacing = Self.initialSpacing
@@ -84,6 +87,8 @@ extension ComputedStyle: Codable {
     border = Self.shared(try BorderGroup(from: container), orInitial: Self.initialBorder)
     box = Self.shared(try BoxGroup(from: container), orInitial: Self.initialBox)
     flex = Self.shared(try FlexGroup(from: container), orInitial: Self.initialFlex)
+    decoration = Self.shared(
+      try DecorationGroup(from: container), orInitial: Self.initialDecoration)
     font = Self.shared(try FontGroup(from: container), orInitial: Self.initialFont)
     size = Self.shared(try SizeGroup(from: container), orInitial: Self.initialSize)
     spacing = Self.shared(try SpacingGroup(from: container), orInitial: Self.initialSpacing)
@@ -98,6 +103,7 @@ extension ComputedStyle: Codable {
     try border.value.encode(to: &container)
     try box.value.encode(to: &container)
     try flex.value.encode(to: &container)
+    try decoration.value.encode(to: &container)
     try font.value.encode(to: &container)
     try size.value.encode(to: &container)
     try spacing.value.encode(to: &container)

@@ -14,7 +14,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 
 - `ComputedStyle`: one typed member per CSS longhand, named after the property in lowerCamelCase (`margin-top` is `marginTop`). `ComputedStyle()` and `ComputedStyle.initial` have every property at its initial value. `ComputedStyle(inheritingFrom:)` is what an element starts from before declarations apply: inherited properties from the parent, the rest initial. It is also the style of an anonymous box.
 - `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
-- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `CornerRadius`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `Shadow`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`, `TabSize`, `LineBreak`, and for flex layout `FlexDirection`, `FlexWrap`, `FlexBasis` (`content` or a `PreferredSize`), `ContentDistribution` (`justify-content`, `align-content`), `ItemAlignment` (`align-items`, `align-self`), and `Gap`. `flexGrow` and `flexShrink` are numbers and `order` an integer. `letterSpacing` and `wordSpacing` are plain CSS pixels.
+- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `CornerRadius`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `TextDecorationLine`, `TextDecorationStyle`, `TextDecorationThickness`, `TextUnderlineOffset`, `Shadow`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`, `TabSize`, `LineBreak`, and for flex layout `FlexDirection`, `FlexWrap`, `FlexBasis` (`content` or a `PreferredSize`), `ContentDistribution` (`justify-content`, `align-content`), `ItemAlignment` (`align-items`, `align-self`), and `Gap`. `flexGrow` and `flexShrink` are numbers and `order` an integer. `letterSpacing` and `wordSpacing` are plain CSS pixels.
 - `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
 - `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `pixelWidth`, `pixelHeight`, `naturalAspectRatio`. Set with `StyledTree.setReplacedContent(_:of:)`, read with `replacedContent(of:)`.
 - `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
@@ -63,6 +63,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.
 - `box-shadow` and `text-shadow` are lists of `Shadow`, the first on top, empty for `none`: `[{ "offsetX": 2, "offsetY": 3, "blur": 4, "spread": 1, "color": …, "isInset": true }]`, where `blur`, `spread`, `color` (`currentcolor`), and `isInset` may be left out.
 - A `border-*-radius` is one length-percentage for a circular corner (`8`, `{ "percent": 50 }`), or `[horizontal, vertical]` for an elliptical one. Its percentages stay percentages: Paint resolves them against the border box.
+- `text-decoration-line` is `"none"` or a list of its keywords, each once: `["underline", "line-through"]`. `text-decoration-thickness` is `"auto"`, `"from-font"`, or pixels; `text-underline-offset` is `"auto"` or pixels (their percentages are of 1em and already lengths).
 
 A styled tree is nested the way the document is:
 
@@ -118,6 +119,10 @@ Initial values and "Inherited" come from each property's definition table in its
 
 Newest first. What was chosen, what was rejected, and why.
 
+### Text decorations are the element's own, and in a group of their own
+
+`text-decoration-line` and its partners are not inherited; CSS Text Decoration 3 instead has a box's decorations drawn across the text of its in-flow inline descendants, by the box's own color, style, and thickness. The computed style carries each element's own values, as the cascade gives them, and Paint does the propagation, since it depends on which boxes are atomic inlines, floats, or out of flow. Rejected: an "applied decorations" list computed by Style, which is not a computed value and would duplicate the layout facts Paint already reads. They are a group of their own (`DecorationGroup`), not inherited and rarely set, so most elements share the initial group. `text-underline-position` and `text-decoration-skip-ink` are not here yet.
+
 ### Percentages inside math functions are an expression tree
 
 `LengthPercentage.expression(CalculationExpression)` carries what `pixels + percent` cannot: a percentage inside `min()`, `max()`, `clamp()`, `round()`, `mod()`, `rem()`, `hypot()`, `abs()`, or `sign()`, or a product of such parts. Every relative unit is already pixels, and every part without a percentage is already a number or a length; only the functions that need nothing but arithmetic are cases, so evaluating needs no Foundation (`CalculationArithmetic` repeats Style's rules for them). Its value is censored as a top-level calculation: NaN is 0 and an infinity is 33,554,428 pixels. Rejected: Style's `CalculationNode` itself (this package may not depend on Style, and its trigonometric functions need Foundation); resolving such values in Style against a guessed reference (wrong for every percentage that layout resolves).
@@ -136,7 +141,7 @@ The working name was `ComputedStyle`, which is also the name of the main type. `
 
 ### Grouped, shared, copy-on-write storage behind flat members
 
-A `ComputedStyle` is eight references to groups of properties (`BoxGroup`, `SizeGroup`, `SpacingGroup`, `BorderGroup`, `BackgroundGroup`, `FlexGroup`, `FontGroup`, `TextGroup`), each behind `Shared`, a small copy-on-write box. The public members are flat (`style.marginTop`) and say nothing about the groups.
+A `ComputedStyle` is nine references to groups of properties (`BoxGroup`, `SizeGroup`, `SpacingGroup`, `BorderGroup`, `BackgroundGroup`, `DecorationGroup`, `FlexGroup`, `FontGroup`, `TextGroup`), each behind `Shared`, a small copy-on-write box. The public members are flat (`style.marginTop`) and say nothing about the groups.
 
 Evaluated against a flat struct with one stored field per property:
 

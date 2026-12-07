@@ -56,7 +56,28 @@ public struct PrivateCache: HTTPCachePartition {
     let needsValidation = CachePolicy.needsValidation(
       freshness, response: entry.headerList, request: request.headerList)
     let response = Self.response(entry, age: freshness.currentAge, for: request)
-    return StoredResponse(response: response, needsValidation: needsValidation, key: entry.id)
+    return StoredResponse(
+      response: response, needsValidation: needsValidation, key: entry.id,
+      isStaleWhileRevalidate: needsValidation
+        && Self.isWithinStaleWhileRevalidate(entry, freshness, request))
+  }
+
+  /// Whether a stored response that needs validation may be used while it is validated (RFC
+  /// 5861 section 3): it would not need validation if its freshness lifetime were longer by
+  /// its `stale-while-revalidate` window, and `must-revalidate` does not forbid serving it
+  /// stale.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc5861#section-3
+  static func isWithinStaleWhileRevalidate(
+    _ entry: CacheEntry, _ freshness: Freshness, _ request: Request
+  ) -> Bool {
+    let stored = CacheControl(entry.headerList)
+    guard let window = stored.seconds("stale-while-revalidate"), !stored.contains("must-revalidate")
+    else { return false }
+    let extended = Freshness(
+      lifetime: freshness.lifetime + window, currentAge: freshness.currentAge)
+    return !CachePolicy.needsValidation(
+      extended, response: entry.headerList, request: request.headerList)
   }
 
   public func store(_ response: Response, for request: Request) async -> Response {

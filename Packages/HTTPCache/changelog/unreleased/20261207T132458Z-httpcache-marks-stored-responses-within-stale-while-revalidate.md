@@ -1,0 +1,1 @@
+- HTTPCache marks stored responses within stale-while-revalidate, which Fetch serves while revalidating them. cache-tests 344 of 387.

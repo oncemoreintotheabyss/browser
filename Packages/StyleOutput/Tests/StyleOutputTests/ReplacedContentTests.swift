@@ -46,7 +46,8 @@ import Testing
       replaced == [
         loaded,
         ReplacedContent(),
-        loaded,
+        ReplacedContent(
+          image: 1, naturalWidth: 2, naturalHeight: 1, pixelWidth: 4, pixelHeight: 2),
       ])
   }
 

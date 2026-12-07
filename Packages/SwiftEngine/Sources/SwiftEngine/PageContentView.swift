@@ -26,10 +26,7 @@ struct PageContentView: View {
           rendered: rendered, shownCount: page.renderer.shownCount, images: page.bandImages
         )
         .equatable()
-        .onTapGesture { location in
-          isFocused = true
-          page.activateLink(at: Point(x: location.x, y: location.y))
-        }
+        .modifier(SelectionPointer(page: page) { isFocused = true })
         .onContinuousHover { phase in
           switch phase {
           case .active(let location): page.hover(at: Point(x: location.x, y: location.y))
@@ -50,6 +47,7 @@ struct PageContentView: View {
     .focusable()
     .focusEffectDisabled()
     .focused($isFocused)
+    .modifier(SelectionCommands(page: page))
     .onKeyPress(keys: KeyboardScroll.keys) { press in
       guard let scroll = KeyboardScroll(key: press.key, modifiers: press.modifiers) else {
         return .ignored

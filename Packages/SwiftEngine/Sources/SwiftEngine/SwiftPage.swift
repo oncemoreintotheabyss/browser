@@ -1,3 +1,4 @@
+import DOM
 import DisplayList
 import DocumentLoader
 import EngineInterface
@@ -40,6 +41,16 @@ final class SwiftPage: Page {
   /// `scrollPositionDidChange(to:)` or as last requested.
   @ObservationIgnored var scrollPosition = 0.0
   @ObservationIgnored var scrollRequestCount = 0
+
+  /// The selected text, in the DOM, or nil. Changed through
+  /// `SwiftPage+Selection`.
+  @ObservationIgnored var selection: DOM.Selection?
+  @ObservationIgnored var selectionAnchor: SelectionAnchor?
+  @ObservationIgnored var selectionPainter = SelectionPaintingState()
+
+  /// The color selected text is highlighted in: the system's, which the
+  /// content view resolves and sets.
+  @ObservationIgnored var selectionColor = DisplayListColor(red: 0.7, green: 0.84, blue: 1)
 
   /// The pictures of the shown rendering's bands, kept while scrolling.
   @ObservationIgnored let bandImages = BandImageCache()
@@ -170,6 +181,8 @@ final class SwiftPage: Page {
     currentURL = URL(string: document.url.serialized)
     self.title = title
     hoveredLink = nil
+    selection = nil
+    selectionAnchor = nil
     show(rendered.page, for: rendered.viewport)
     scrollShownDocument(restoring: kind != .push)
     finishLoading(progress: 1)

@@ -1,0 +1,1 @@
+- Text in the Swift engine can be selected: click and drag, double-click for a word, triple-click for a paragraph, Shift-click to extend, Select All, and Copy as plain text.

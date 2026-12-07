@@ -72,6 +72,10 @@ Issue 262 resumed from the two commits the overheated agent left and finished in
 
 Issue 272 resumed from uncommitted work and finished in seven pull requests. test262's `test/built-ins` joined the interpreter's ratchet first, at 6,550 passing runs, with a way to run one folder at a time on four threads so the laptop stays cool. Then JSHeap gained internal slots for built-in objects, including ephemerons and finalization cells the collector treats weakly, and the families landed one per pull request: wrappers with real internal slots, Boolean, Number, Symbol, String, and the errors; Object, Reflect, and the Function constructor; Array, Math, and JSON; the keyed collections and weak references; and RegExp on the engine's own matcher. Built-ins passing went from 6,550 to 22,314 and the language tests from 25,130 to 25,876, since the language tests lean on the library too. Promise, Proxy, Date, BigInt, and typed arrays are next.
 
+### Text selection in the Swift engine (E-8)
+
+Issue 291 landed in five pull requests, one per package. Layout's text fragments now say which offsets of their DOM text node they show and where the caret goes between their characters, taken from the shaped runs Typesetting already gives it, so nothing has to shape text a second time to hit test or highlight. The DOM gained boundary points, static ranges, and a selection value; Typesetting a public word finder; Paint a highlight behind selected text, as tall as each line. The Swift engine ties them together: click and drag, double- and triple-click, Shift, Select All, and Copy. The highlight is painted into the page itself, so each change paints the whole page again; incremental painting is a follow-up.
+
 ## Where things stand
 
 See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267) and web security (269).

@@ -209,10 +209,17 @@ struct LayerPainter {
       y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)
     )
     let runs = textShaper.glyphRuns(
-      of: text.text, style: style, origin: origin, color: Color(style.color))
-    for run in runs where !run.glyphs.isEmpty {
-      commands.append(.drawGlyphRun(glyphRun: run))
+      of: text.text, style: style, origin: origin, color: Color(style.color)
+    ).filter { !$0.glyphs.isEmpty }
+    // CSS Text Decoration 3, section 4: text shadows are painted under the
+    // text, "the first specified shadow is on top".
+    for shadow in style.textShadow.reversed() {
+      let textShadow = TextShadow(
+        offset: Point(x: shadow.offsetX, y: shadow.offsetY), blur: shadow.blur,
+        color: Color(shadow.color.resolved(currentColor: style.color)))
+      commands += runs.map { .drawTextShadow(glyphRun: $0, shadow: textShadow) }
     }
+    commands += runs.map { .drawGlyphRun(glyphRun: $0) }
   }
 
   /// A box's background and border, unless it is not visible.

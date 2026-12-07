@@ -18,19 +18,45 @@ struct BoxDecorations {
   let style: ComputedStyle
   let snapping: PixelSnapping
 
-  /// The commands, in painting order: the background color, then the
-  /// border.
+  /// The commands, in painting order: the outer box shadows, the
+  /// background color, the inner box shadows, then the border.
+  ///
+  /// [CSS Backgrounds 3, section 6.1](https://drafts.csswg.org/css-backgrounds-3/#shadow-layers):
+  /// "The box-shadow property attaches one or more drop-shadows to the box
+  /// [...] each layer is painted beneath the one after it, so the first
+  /// shadow is on top"; outer shadows are drawn "below the background" and
+  /// inner ones "above the background (both background color and image)
+  /// but below the border".
   func commands(paintsBackground: Bool) -> [Command] {
     var commands: [Command] = []
     let borderBox = snapping.snap(placed.borderBox)
+    let shadows = style.boxShadow.reversed()
+    commands += shadows.filter { !$0.isInset }.map { boxShadow($0, box: borderBox) }
     let background = style.backgroundColor.resolved(currentColor: style.color)
     if paintsBackground, background.alpha > 0, borderBox.size.width > 0, borderBox.size.height > 0 {
       commands.append(.fillRectangle(rectangle: borderBox, color: Color(background)))
     }
+    let paddingBox = snapping.snap(placed.paddingBox)
+    commands += shadows.filter(\.isInset).map { boxShadow($0, box: paddingBox) }
     if let border = border(outside: borderBox) {
       commands.append(.drawBorder(border: border))
     }
     return commands
+  }
+
+  /// One box shadow of this box, its color's `currentcolor` the box's
+  /// `color`. The box's corners are square until `border-radius` reaches
+  /// Paint.
+  private func boxShadow(_ shadow: Shadow, box: Rectangle) -> Command {
+    .drawBoxShadow(
+      boxShadow: BoxShadow(
+        box: RoundedRectangle(rectangle: box),
+        offset: Point(x: shadow.offsetX, y: shadow.offsetY),
+        blur: shadow.blur,
+        spread: shadow.spread,
+        color: Color(shadow.color.resolved(currentColor: style.color)),
+        isInset: shadow.isInset
+      ))
   }
 
   /// The border, with each side as wide as the distance between the

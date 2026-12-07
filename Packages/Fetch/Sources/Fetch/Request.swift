@@ -1,3 +1,4 @@
+import WebSecurity
 import WebURL
 
 /// A request, the input to fetch: the fields a document loader needs now, each with the
@@ -33,6 +34,28 @@ public struct Request: Sendable {
   /// when `referrerPolicy` is empty. There is no client or policy container yet, so the
   /// caller says it; empty means the default policy.
   public var policyContainerReferrerPolicy: ReferrerPolicy = .none
+
+  /// The client's security state, which main fetch's Content Security Policy, mixed content,
+  /// and upgrade-insecure-requests steps read. `nil` (a request with no client, such as one
+  /// from the address bar) skips them.
+  public var client: RequestClient?
+
+  /// The nonce of the element that started the request, for CSP's nonce sources.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-nonce-metadata
+  public var cryptographicNonceMetadata = ""
+
+  /// The element's `integrity` attribute, for CSP's hash sources. It is not checked yet.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-integrity-metadata
+  public var integrityMetadata = ""
+
+  /// https://fetch.spec.whatwg.org/#concept-request-parser-metadata
+  public var parserMetadata: ParserMetadata = .none
+
+  /// A navigation that submits a form, which upgrade-insecure-requests upgrades even at the
+  /// top level. HTML sets it.
+  public var isFormSubmission = false
 
   /// Only `about`, `blob`, and `data` URLs may be fetched.
   public var isLocalURLsOnly = false

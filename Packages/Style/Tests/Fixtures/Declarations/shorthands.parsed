@@ -215,8 +215,19 @@ all: initial
   font-stretch: initial
   font-style: initial
   font-weight: initial
+  grid-auto-columns: initial
+  grid-auto-flow: initial
+  grid-auto-rows: initial
+  grid-column-end: initial
+  grid-column-start: initial
+  grid-row-end: initial
+  grid-row-start: initial
+  grid-template-columns: initial
+  grid-template-rows: initial
   height: initial
   justify-content: initial
+  justify-items: initial
+  justify-self: initial
   left: initial
   letter-spacing: initial
   line-break: initial

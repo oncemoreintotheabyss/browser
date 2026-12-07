@@ -34,6 +34,7 @@ public enum ComputedValueSerialization {
       SizeSerialization.value(of: property, in: style)
     default:
       FlexSerialization.value(of: property, in: style)
+        ?? GridSerialization.value(of: property, in: style)
         ?? KeywordSerialization.value(of: property, in: style)
     }
   }

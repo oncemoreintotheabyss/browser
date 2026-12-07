@@ -52,6 +52,24 @@ import Testing
     #expect(page.paint(root) == [whiteCanvas, run("Hi", 5.5, 25, blue)])
   }
 
+  @Test func rightToLeftTextIsShapedRightToLeft() {
+    var page = TestPage()
+    let paragraph = page.element(style { $0.color = AbsoluteColor(blue) })
+    let words = page.text("Hi", in: paragraph)
+    let fragment = TextFragment(
+      node: words,
+      rectangle: Rectangle(left: 1.5, top: 2, width: 32, height: 16),
+      baseline: 12.8,
+      text: "Hi",
+      bidiLevel: 1
+    )
+    let root = block(
+      page.root, 0, 0, 100, 40,
+      children: [.box(block(paragraph, 4, 10, 92, 20, children: [line(0, [.text(fragment)])]))]
+    )
+    #expect(page.paint(root) == [whiteCanvas, run("iH", 5.5, 25, blue)])
+  }
+
   @Test func inlineBoxPaintsItsBackgroundBeforeItsText() {
     var page = TestPage()
     let paragraph = page.element()

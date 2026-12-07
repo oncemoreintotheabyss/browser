@@ -16,13 +16,14 @@ module Conformance
       How a package reports its results is in the root [AGENT.md](../AGENT.md).
     MARKDOWN
 
-    def initialize(history:, summary:)
-      @history = history
+    # The snapshots are oldest first, as HistoryFolder reads them.
+    def initialize(snapshots:, summary:)
+      @snapshots = snapshots
       @summary = summary
     end
 
     def to_s
-      latest = @history.entries.first
+      latest = @snapshots.last
       [
         INTRODUCTION,
         "Updated #{latest.date} at commit `#{latest.commit}`.\n",
@@ -49,7 +50,7 @@ module Conformance
     end
 
     def history
-      rows = @history.entries.map { [it.date, "`#{it.commit}`", *numbers(it)] }
+      rows = @snapshots.reverse.map { [it.date, "`#{it.commit}`", *numbers(it.total)] }
       MarkdownTable.new(%w[Date Commit Passing Total Percent], rows, numbers: 2..4).to_s
     end
 

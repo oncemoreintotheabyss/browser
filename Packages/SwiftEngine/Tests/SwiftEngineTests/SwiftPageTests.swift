@@ -159,6 +159,17 @@ import WebURL
     try await wait { page.rendered?.contentSize.width == 300 }
   }
 
+  @Test func resizesWhileRenderingAreCoalescedIntoTheLatest() async throws {
+    try await load("first.html")
+    let shown = page.renderer.shownCount
+    page.viewportDidChange(to: Size(width: 300, height: 200), scale: 1)
+    page.viewportDidChange(to: Size(width: 310, height: 200), scale: 1)
+    page.viewportDidChange(to: Size(width: 320, height: 200), scale: 1)
+    try await wait { page.rendered?.contentSize.width == 320 && !page.renderer.isRendering }
+    // The first width, already under way, then only the latest.
+    #expect(page.renderer.shownCount == shown + 2)
+  }
+
   @Test func anEmptyViewIsNotLaidOutFor() async throws {
     page.viewportDidChange(to: Size(width: 0, height: 0), scale: 2)
     try await load("first.html")

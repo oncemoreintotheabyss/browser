@@ -39,8 +39,19 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case fontStretch = "font-stretch"
   case fontStyle = "font-style"
   case fontWeight = "font-weight"
+  case gridAutoColumns = "grid-auto-columns"
+  case gridAutoFlow = "grid-auto-flow"
+  case gridAutoRows = "grid-auto-rows"
+  case gridColumnEnd = "grid-column-end"
+  case gridColumnStart = "grid-column-start"
+  case gridRowEnd = "grid-row-end"
+  case gridRowStart = "grid-row-start"
+  case gridTemplateColumns = "grid-template-columns"
+  case gridTemplateRows = "grid-template-rows"
   case height
   case justifyContent = "justify-content"
+  case justifyItems = "justify-items"
+  case justifySelf = "justify-self"
   case left
   case letterSpacing = "letter-spacing"
   case lineBreak = "line-break"
@@ -122,8 +133,11 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .display,
       .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
       .float,
+      .gridAutoColumns, .gridAutoFlow, .gridAutoRows,
+      .gridColumnEnd, .gridColumnStart, .gridRowEnd, .gridRowStart,
+      .gridTemplateColumns, .gridTemplateRows,
       .height,
-      .justifyContent,
+      .justifyContent, .justifyItems, .justifySelf,
       .left,
       .marginBottom, .marginLeft, .marginRight, .marginTop,
       .maxHeight, .maxWidth, .minHeight, .minWidth,

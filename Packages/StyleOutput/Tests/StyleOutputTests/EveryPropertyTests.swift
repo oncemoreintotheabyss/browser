@@ -18,6 +18,26 @@ import Testing
     return Set(object.keys)
   }
 
+  @Test func decodesGridProperties() throws {
+    let style = try style()
+
+    #expect(style.gridAutoColumns == [.breadth(.flex(1))])
+    #expect(style.gridAutoFlow == .columnDense)
+    #expect(style.gridAutoRows == [.breadth(.minContent), .breadth(.length(.length(pixels: 20)))])
+    #expect(style.gridColumnEnd == .span(2))
+    #expect(style.gridColumnStart == .line(-1))
+    #expect(style.gridRowEnd == .line(3))
+    #expect(style.gridRowStart == .span(1))
+    #expect(
+      style.gridTemplateColumns == [
+        .breadth(.length(.length(pixels: 100))), .breadth(.flex(2)),
+        .minmax(minimum: .auto, maximum: .length(.percentage(percent: 30))),
+      ])
+    #expect(style.gridTemplateRows == [.fitContent(.length(pixels: 50)), .breadth(.maxContent)])
+    #expect(style.justifyItems == .center)
+    #expect(style.justifySelf == .end)
+  }
+
   @Test func decodesFlexProperties() throws {
     let style = try style()
 

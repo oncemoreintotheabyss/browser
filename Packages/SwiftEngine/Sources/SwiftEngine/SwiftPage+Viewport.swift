@@ -2,11 +2,15 @@ import DisplayList
 
 extension SwiftPage {
   /// The content view's size and display scale changed: style, lay out, and
-  /// paint the document again for them. An empty size, which a view has
+  /// paint the document again for them, at the page's zoom. An empty size, which a view has
   /// before it is laid out, is ignored.
   func viewportDidChange(to size: Size, scale: Double) {
-    let changed = Viewport(size: size, scale: scale)
-    guard size.width > 0, size.height > 0, scale > 0, changed != viewport else { return }
+    guard size.width > 0, size.height > 0, scale > 0 else { return }
+    viewSize = size
+    displayScale = scale
+    let changed = Viewport(
+      size: Size(width: size.width / zoom, height: size.height / zoom), scale: scale * zoom)
+    guard changed != viewport else { return }
     viewport = changed
     renderAgainIfNeeded()
   }

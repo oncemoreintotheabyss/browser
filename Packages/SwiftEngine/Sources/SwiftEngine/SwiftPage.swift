@@ -28,8 +28,23 @@ final class SwiftPage: Page {
   /// The site icon, set through `loadIcon(of:)` in `SwiftPage+Icon`.
   var icon: PageIcon?
   @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
-  /// Kept, not applied yet: this engine draws every page at its own size.
-  var zoom = 1.0
+  private var storedZoom = 1.0
+
+  /// The page is laid out for the view's size divided by the zoom, drawn
+  /// at the display's scale times the zoom, and shown that much larger.
+  var zoom: Double {
+    get { storedZoom }
+    set {
+      storedZoom = PageZoom.limited(newValue)
+      guard let viewSize else { return }
+      viewportDidChange(to: viewSize, scale: displayScale)
+    }
+  }
+
+  /// The content view's own size and display scale, before zoom: none
+  /// until the view is laid out.
+  @ObservationIgnored var viewSize: Size?
+  @ObservationIgnored var displayScale = 1.0
   @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   /// What the content view draws: the current document for the current

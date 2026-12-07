@@ -2,9 +2,10 @@ import WebURL
 
 extension SwiftPage {
   /// The content view scrolled, by the user or by a request: notes where,
-  /// to save in the history entry when it is left.
+  /// in page units (the view's offset over the zoom), to save in the history
+  /// entry when it is left.
   func scrollPositionDidChange(to position: Double) {
-    scrollPosition = position
+    scrollPosition = position / zoom
   }
 
   /// Asks the content view to scroll to `position`, limited to how far the
@@ -14,7 +15,7 @@ extension SwiftPage {
     let limited = min(max(0, position), max(0, contentHeight - shownViewportHeight))
     scrollPosition = limited
     scrollRequestCount += 1
-    scrollRequest = ScrollRequest(position: limited, number: scrollRequestCount)
+    scrollRequest = ScrollRequest(position: limited * zoom, number: scrollRequestCount)
   }
 
   /// Scrolls as a key asks, from where the view is scrolled.

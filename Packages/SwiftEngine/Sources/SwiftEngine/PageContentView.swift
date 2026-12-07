@@ -38,6 +38,15 @@ struct PageContentView: View {
           }
         }
         .linkPointer(isOverLink: page.hoveredLink != nil)
+        // Zoom: the canvas is laid out in page units and shown larger.
+        // Pointer locations above are read before the scale, so they stay
+        // in page units.
+        .scaleEffect(page.zoom, anchor: .topLeading)
+        .frame(
+          width: rendered.contentSize.width * page.zoom,
+          height: rendered.contentSize.height * page.zoom,
+          alignment: .topLeading
+        )
         // Until a resize's new rendering is ready, the old one stays where
         // it was, from the top left, clipped by the scroll view or with
         // space beside it, rather than centered by the scroll view.

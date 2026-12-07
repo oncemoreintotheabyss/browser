@@ -18,6 +18,11 @@ enum Fixture: String {
     fixturesFolder.appending(component: "missing.html")
   }
 
+  /// A file in `Tests/Fixtures/` other than a page, such as an icon.
+  static func file(named name: String) -> URL {
+    fixturesFolder.appending(component: name)
+  }
+
   private static var fixturesFolder: URL {
     URL(filePath: #filePath)
       .deletingLastPathComponent()

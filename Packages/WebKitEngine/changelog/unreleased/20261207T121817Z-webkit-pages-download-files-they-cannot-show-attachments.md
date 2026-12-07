@@ -1,0 +1,1 @@
+- WebKit pages download files they cannot show, attachments, and download links.

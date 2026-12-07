@@ -3,9 +3,13 @@ import WebURL
 
 extension SwiftPage {
   /// Follows the link at `point`, in the page's coordinates, if there is one
-  /// this page follows.
+  /// this page follows, or saves its target when it has a `download`
+  /// attribute.
   func activateLink(at point: Point) {
     guard let link = followableLink(at: point) else { return }
+    if let name = rendered?.downloadName(at: point) {
+      return downloadLink(link, suggestedName: name)
+    }
     navigate(to: link, kind: .push)
   }
 

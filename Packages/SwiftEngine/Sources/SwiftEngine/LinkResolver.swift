@@ -48,6 +48,24 @@ struct LinkResolver: Sendable {
     return nil
   }
 
+  /// The `download` attribute of the link `node` is part of (empty when
+  /// it has no value), or nil when that link has none or there is no link.
+  ///
+  /// https://html.spec.whatwg.org/multipage/links.html#attr-hyperlink-download
+  func downloadName(from node: NodeID) -> String? {
+    var current: NodeID? = node
+    while let candidate = current {
+      let isAnchor =
+        Self.isHTMLElement(candidate, named: "a", in: tree)
+        || Self.isHTMLElement(candidate, named: "area", in: tree)
+      if isAnchor, tree.attribute("href", of: candidate) != nil {
+        return tree.attribute("download", of: candidate)
+      }
+      current = tree.parent(of: candidate)
+    }
+    return nil
+  }
+
   private static func isHTMLElement(_ node: NodeID, named name: String, in tree: DOMTree) -> Bool {
     tree.localName(of: node) == name && tree.namespaceURI(of: node) == Namespace.html
   }

@@ -115,6 +115,12 @@ struct RenderedPage: Sendable {
 
   /// The address of the link under `point`, in the page's coordinates, or
   /// nil when there is no link there.
+  /// The `download` attribute of the link at `point`, if it has one.
+  func downloadName(at point: Point) -> String? {
+    guard let styledNode = hitTester.node(at: point) else { return nil }
+    return linkResolver.downloadName(from: styledDocument.node(for: styledNode))
+  }
+
   func link(at point: Point) -> WebURL? {
     guard let styledNode = hitTester.node(at: point) else { return nil }
     return linkResolver.link(from: styledDocument.node(for: styledNode))

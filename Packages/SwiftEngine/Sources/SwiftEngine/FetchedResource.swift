@@ -1,9 +1,17 @@
 import DocumentLoader
 
-/// What a navigation fetched: a document to show, or a response of a type
-/// this engine cannot show, which it saves as a download, with the
-/// loader's reason for not showing it.
+/// What a navigation fetched: a document to show, or a response this
+/// engine saves as a download instead, and why.
 enum FetchedResource: Sendable {
+  /// Why a response is saved rather than shown.
+  enum Reason: Sendable {
+    /// The loader cannot show it (it is not HTML).
+    case unsupported(LoadingError)
+
+    /// The server marked it as an attachment.
+    case attachment
+  }
+
   case document(FetchedDocument)
-  case file(TransportResponse, notShownBecause: LoadingError)
+  case file(TransportResponse, notShownBecause: Reason)
 }

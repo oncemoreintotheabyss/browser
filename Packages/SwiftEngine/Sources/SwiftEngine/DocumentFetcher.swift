@@ -1,4 +1,5 @@
 import DocumentLoader
+import EngineInterface
 import WebURL
 
 /// Fetches and parses a document, off the main actor.
@@ -30,8 +31,10 @@ struct DocumentFetcher: Sendable {
     switch try await resource(at: url) {
     case .document(let fetched):
       return fetched
-    case .file(_, let reason):
+    case .file(_, .unsupported(let reason)):
       throw LoadFailure(loadingError: reason)
+    case .file(_, .attachment):
+      throw LoadFailure(reason: .other, description: "the server asks to save it, not show it")
     }
   }
 
@@ -57,6 +60,9 @@ struct DocumentFetcher: Sendable {
         throw LoadFailure(loadingError: error)
       }
     }
+    if DownloadFilename.isAttachment(contentDisposition: response.contentDisposition) {
+      return .file(response, notShownBecause: .attachment)
+    }
     do {
       let document = try TimingLog.measure("Parse of \(url.serialized)") {
         () throws(LoadingError) -> LoadedDocument in
@@ -64,7 +70,7 @@ struct DocumentFetcher: Sendable {
       }
       return .document(FetchedDocument(document: document, body: response.body))
     } catch .unsupportedMIMEType(let type) {
-      return .file(response, notShownBecause: .unsupportedMIMEType(type))
+      return .file(response, notShownBecause: .unsupported(.unsupportedMIMEType(type)))
     } catch {
       throw LoadFailure(loadingError: error)
     }

@@ -1,0 +1,35 @@
+{
+  "images": [
+    {
+      "reference": { "url": "tile.png", "baseURL": "https://example.test/style.css" },
+      "content": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }
+    }
+  ],
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 2,
+        "style": {
+          "background-color": { "red": 1, "green": 1, "blue": 1, "alpha": 1 },
+          "background-image": [{ "url": "tile.png", "baseURL": "https://example.test/style.css" }],
+          "background-repeat": [["repeat", "no-repeat"]],
+          "display": "block",
+          "height": 40,
+          "width": 100
+        }
+      },
+      {
+        "node": 3,
+        "style": {
+          "background-image": [{ "url": "missing.png" }],
+          "background-position": [[{ "percent": 50 }, { "percent": 50 }]],
+          "background-size": ["contain"],
+          "display": "block",
+          "height": 40
+        }
+      }
+    ]
+  }
+}

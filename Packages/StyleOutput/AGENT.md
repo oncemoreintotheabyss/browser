@@ -64,6 +64,8 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - `box-shadow` and `text-shadow` are lists of `Shadow`, the first on top, empty for `none`: `[{ "offsetX": 2, "offsetY": 3, "blur": 4, "spread": 1, "color": …, "isInset": true }]`, where `blur`, `spread`, `color` (`currentcolor`), and `isInset` may be left out.
 - A `border-*-radius` is one length-percentage for a circular corner (`8`, `{ "percent": 50 }`), or `[horizontal, vertical]` for an elliptical one. Its percentages stay percentages: Paint resolves them against the border box.
 - `text-decoration-line` is `"none"` or a list of its keywords, each once: `["underline", "line-through"]`. `text-decoration-thickness` is `"auto"`, `"from-font"`, or pixels; `text-underline-offset` is `"auto"` or pixels (their percentages are of 1em and already lengths).
+- The background layer properties are lists, one value per layer, the top layer first: `background-image` is `["none"]` or holds `{ "url": "a.png", "baseURL": "https://…/style.css" }`; `background-position` pairs (`[[{ "percent": 50 }, 10]]`); `background-size` `"cover"`, `"contain"`, or `["auto", 10]` pairs; `background-repeat` keyword pairs (`[["repeat", "no-repeat"]]`); `background-origin` and `background-clip` box keywords.
+- A tree may list the images its styles name, as loaded: `"images": [{ "reference": { "url": … }, "content": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } }]`, next to `"root"`.
 
 A styled tree is nested the way the document is:
 
@@ -118,6 +120,10 @@ Initial values and "Inherited" come from each property's definition table in its
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Background images are URLs in the style and loaded images on the tree
+
+A `background-image` is an `ImageReference`: the URL as written and the URL of the stylesheet it came from, unresolved, since Style does not know the document's URL and resolving belongs with loading. Whoever builds the tree loads each reference and records it with `StyledTree.setImage(_:for:)` as a `ReplacedContent` (the image's number and natural size, the same facts an `<img>` carries), and Paint looks backgrounds up there. Rejected: resolving URLs in Style (it would need the document's base URL and a URL parser, for no gain to Layout or Paint); image numbers in the computed style (styles are shared between elements and computed before anything loads). The layer properties are lists as the cascade gives them, not padded to the number of images: CSS repeats or drops values at used-value time, which is Paint's. `background-attachment` is not here yet.
 
 ### Text decorations are the element's own, and in a group of their own
 

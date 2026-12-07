@@ -91,7 +91,7 @@ A glyph run must name its font without holding a `CTFont`, because the list is `
 Limits, all known:
 
 - Glyph identifiers only mean something in one exact font file. Producer and consumer must be on the same OS install, or the same font data. A display list with glyph runs is not portable between machines the way one with only rectangles is.
-- The system UI font has a private PostScript name (it starts with a dot) that `CTFontCreateWithName` resolves only with a warning. When Text needs it, expect a third `FontSource` case for it.
+- The system UI font has a private PostScript name (it starts with a dot) that `CTFontCreateWithName` resolves only with a warning, so it is its own case, `FontSource.systemUI(isItalic:)`, made by its UI font type; its weight is the `wght` variation. Only the default design: CoreText has no public way to the serif, rounded, and monospaced designs (New York, SF Pro Rounded, SF Mono), which AppKit, UIKit, and SwiftUI reach through descriptor designs.
 - No synthetic bold or oblique, no font matrix, no per-run font smoothing or hinting choice, no color-glyph palette selection, no vertical text flag. Add fields to `Font` or `GlyphRun` when Text needs them.
 - No text content: the run cannot be searched, selected, or read aloud. That belongs to other trees (layout, accessibility), not to drawing.
 - Rejected: a font descriptor dictionary (family, weight, traits). Matching it again in the rasterizer could pick a different face than shaping did, and then every glyph identifier is wrong.

@@ -29,7 +29,18 @@ struct FontResolver {
     switch source {
     case .installed(let postScriptName): installedDescriptor(postScriptName: postScriptName)
     case .loaded(let identifier): loadedDescriptor(identifier: identifier)
+    case .systemUI(let isItalic): Self.systemUIDescriptor(isItalic: isItalic)
     }
+  }
+
+  /// The system UI font, made the only public way there is: by its UI
+  /// font type, not by name. Italic through its symbolic traits.
+  static func systemUIDescriptor(isItalic: Bool) -> CTFontDescriptor? {
+    guard let upright = CTFontCreateUIFontForLanguage(.system, 0, nil) else { return nil }
+    guard isItalic else { return CTFontCopyFontDescriptor(upright) }
+    let italic = CTFontCreateCopyWithSymbolicTraits(
+      upright, 0, nil, .traitItalic, .traitItalic)
+    return italic.map(CTFontCopyFontDescriptor)
   }
 
   /// The descriptor of an installed face. `CTFontCreateWithName` answers an

@@ -19,6 +19,7 @@ final class FakePage: Page {
   private(set) var lastNavigationFailure: NavigationFailure?
   var icon: PageIcon?
   @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  var zoom = 1.0
   @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   var currentURL: URL? {

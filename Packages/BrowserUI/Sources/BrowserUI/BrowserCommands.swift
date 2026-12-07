@@ -164,8 +164,8 @@ public struct BrowserCommands: Commands {
   private func open(_ url: URL) {
     if let window {
       window.show(url)
-    } else if !model.openInFrontmostWindow(url) {
-      openWindow(id: BrowserWindow.sceneID)
+    } else {
+      openWindow.openInFrontmostBrowserWindow(url, model: model)
     }
   }
 

@@ -1,0 +1,1 @@
+- A page opened from the Bookmarks or History window brings its browser window forward, once the app presents each window by its identity.

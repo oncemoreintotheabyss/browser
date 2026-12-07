@@ -7,7 +7,17 @@ import Observation
 /// selected, and the engines a tab can be rendered with.
 @MainActor
 @Observable
-final class BrowserWindowViewModel {
+final class BrowserWindowViewModel: Identifiable {
+  /// What tells this window apart from the others. The app's window scene
+  /// presents it as the window's value, so the window can be brought
+  /// forward by opening that value.
+  let id = UUID()
+
+  /// Whether the window's scene presents ``id`` as its value, so that
+  /// opening the value brings this window forward. False where the app's
+  /// window scene takes no value.
+  var isPresentedByID = false
+
   /// The engines a tab in this window can use. The first is the one a new
   /// tab gets when none is asked for.
   let engines: [any Engine]

@@ -4,12 +4,16 @@ public import SwiftUI
 ///
 /// This is the package's root view. The app shows one per window, in a
 /// `WindowGroup` whose identifier is ``sceneID``, so that a window can open
-/// the others a restored session needs.
+/// the others a restored session needs. When that group presents a `UUID`
+/// per window (`WindowGroup(id:for:)`), pass its binding as `windowID`: the
+/// window sets it to its own identity, and the Bookmarks and History windows
+/// can then bring it forward.
 public struct BrowserWindow: View {
   /// The identifier the app gives the `WindowGroup` of browser windows.
   public static let sceneID = "browser-window"
 
   private let model: BrowserModel
+  private let windowID: Binding<UUID?>?
 
   /// Made when the window first appears rather than in `init`, so that
   /// SwiftUI re-creating this view's value never makes a second set of tabs.
@@ -22,6 +26,14 @@ public struct BrowserWindow: View {
 
   public init(model: BrowserModel) {
     self.model = model
+    windowID = nil
+  }
+
+  /// - Parameter windowID: The value the window's scene presents, which
+  ///   this window sets to its own identity once it opens.
+  public init(model: BrowserModel, windowID: Binding<UUID?>) {
+    self.model = model
+    self.windowID = windowID
   }
 
   public var body: some View {
@@ -84,7 +96,12 @@ public struct BrowserWindow: View {
     await model.load()
     guard viewModel == nil else { return }
 
-    viewModel = model.openWindow()
+    let window = model.openWindow()
+    viewModel = window
+    if let windowID {
+      windowID.wrappedValue = window.id
+      window.isPresentedByID = true
+    }
     guard supportsMultipleWindows else { return }
 
     for _ in 0..<model.takeWindowsToOpen() {

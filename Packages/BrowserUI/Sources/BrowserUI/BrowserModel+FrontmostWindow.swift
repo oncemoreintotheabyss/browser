@@ -11,16 +11,17 @@ extension BrowserModel {
   /// Shows `url` in a new tab of the browser window last in front, or,
   /// when none has been in front since it opened, of the newest one.
   ///
-  /// - Returns: `false` when no browser window is open. The page is then
+  /// - Returns: The window the page opened in, for the caller to bring
+  ///   forward, or `nil` when no browser window is open. The page is then
   ///   kept for the next window to open, and the caller opens one.
   @discardableResult
-  func openInFrontmostWindow(_ url: URL) -> Bool {
+  func openInFrontmostWindow(_ url: URL) -> BrowserWindowViewModel? {
     guard let window = frontmostWindow ?? windows.last else {
       urlForNextWindow = url
-      return false
+      return nil
     }
 
     window.openTab(loading: url)
-    return true
+    return window
   }
 }

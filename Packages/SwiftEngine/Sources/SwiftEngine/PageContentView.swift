@@ -34,6 +34,10 @@ struct PageContentView: View {
           }
         }
         .linkPointer(isOverLink: page.hoveredLink != nil)
+        // Until a resize's new rendering is ready, the old one stays where
+        // it was, from the top left, clipped by the scroll view or with
+        // space beside it, rather than centered by the scroll view.
+        .frame(maxWidth: .infinity, alignment: .topLeading)
         // A new document gets a new canvas, so the lazy stack keeps no
         // heights from the last one. The scroll view itself is kept:
         // tearing it down wrote its old offset back into `position`

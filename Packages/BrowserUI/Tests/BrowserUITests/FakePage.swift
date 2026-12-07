@@ -43,6 +43,29 @@ final class FakePage: Page {
     startLoading()
   }
 
+  /// How many matches any text has in this page, as the test sets it.
+  var matchCount = 0
+
+  /// The searches asked for, in order.
+  private(set) var searches: [(text: String, direction: FindDirection)] = []
+  private(set) var hasEndedFind = false
+  private var findResult = FindResult.none
+
+  func find(_ text: String, direction: FindDirection) async -> FindResult {
+    let isSameSearch = !hasEndedFind && searches.last?.text == text
+    let current = isSameSearch ? findResult.currentMatch : nil
+    searches.append((text, direction))
+    hasEndedFind = false
+    findResult = FindResult.moving(
+      from: current, matchCount: text.isEmpty ? 0 : matchCount, direction: direction)
+    return findResult
+  }
+
+  func endFind() {
+    hasEndedFind = true
+    findResult = .none
+  }
+
   func reload() {
     reloadCount += 1
     startLoading()

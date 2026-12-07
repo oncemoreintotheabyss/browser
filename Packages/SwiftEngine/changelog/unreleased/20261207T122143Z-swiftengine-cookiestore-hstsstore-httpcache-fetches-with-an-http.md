@@ -1,0 +1,1 @@
+- SwiftEngine(cookieStore:hstsStore:httpCache:) fetches with an HTTP cache the engine keeps for its lifetime.

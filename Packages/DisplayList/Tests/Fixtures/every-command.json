@@ -124,6 +124,39 @@
         }
       }
     },
+    {
+      "drawBoxShadow": {
+        "boxShadow": {
+          "box": {
+            "rectangle": { "origin": { "x": 1, "y": 2 }, "size": { "width": 30, "height": 40 } },
+            "topLeft": { "width": 5, "height": 5 },
+            "topRight": { "width": 0, "height": 0 },
+            "bottomRight": { "width": 0, "height": 0 },
+            "bottomLeft": { "width": 0, "height": 0 }
+          },
+          "offset": { "x": 2, "y": 3 },
+          "blur": 4,
+          "spread": 1,
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 0.5, "colorSpace": "srgb" },
+          "isInset": true
+        }
+      }
+    },
+    {
+      "drawTextShadow": {
+        "glyphRun": {
+          "font": { "source": { "installed": { "postScriptName": "Helvetica" } }, "size": 16, "variations": [] },
+          "origin": { "x": 10, "y": 20 },
+          "glyphs": [{ "identifier": 43, "position": { "x": 0, "y": 0 } }],
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+        },
+        "shadow": {
+          "offset": { "x": 1, "y": 1 },
+          "blur": 2,
+          "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+        }
+      }
+    },
     { "popOpacity": {} },
     { "popClip": {} },
     { "popClip": {} },

@@ -29,7 +29,7 @@ import Testing
     #expect(commands[1] == .pushClip(rectangle: small))
     #expect(commands[2] == .pushRoundedClip(roundedRectangle: rounded))
     #expect(commands[3] == .pushOpacity(opacity: 0.25))
-    #expect(commands[13...] == [.popOpacity, .popClip, .popClip, .popTransform])
+    #expect(commands[15...] == [.popOpacity, .popClip, .popClip, .popTransform])
   }
 
   @Test func decodesFills() throws {
@@ -102,6 +102,28 @@ import Testing
         == .fillGradient(
           rectangle: large,
           gradient: .conic(center: Point(x: 16, y: 22), startAngle: 45, stops: [])))
+  }
+
+  @Test func decodesShadows() throws {
+    let commands = try Fixture.everyCommand.displayList().commands
+    let box = RoundedRectangle(
+      rectangle: large, topLeft: Size(width: 5, height: 5), topRight: .zero, bottomRight: .zero,
+      bottomLeft: .zero)
+    let shadow = BoxShadow(
+      box: box, offset: Point(x: 2, y: 3), blur: 4, spread: 1,
+      color: Color(red: 0, green: 0, blue: 0, alpha: 0.5), isInset: true)
+    let run = GlyphRun(
+      font: Font(source: .installed(postScriptName: "Helvetica"), size: 16),
+      origin: Point(x: 10, y: 20),
+      glyphs: [Glyph(identifier: 43, position: .zero)],
+      color: .black
+    )
+
+    #expect(commands[13] == .drawBoxShadow(boxShadow: shadow))
+    #expect(
+      commands[14]
+        == .drawTextShadow(
+          glyphRun: run, shadow: TextShadow(offset: Point(x: 1, y: 1), blur: 2, color: .white)))
   }
 
   @Test func decodesImage() throws {

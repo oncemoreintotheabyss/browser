@@ -16,6 +16,13 @@ enum CommandBounds {
   static func bounds(of command: Command) -> CGRect? {
     switch command {
     case .drawBorder(let border): CGRect(border.outline.rectangle)
+    case .drawBoxShadow(let shadow): bounds(of: shadow)
+    case .drawTextShadow(let glyphRun, let shadow):
+      bounds(of: glyphRun).map { bounds in
+        let reach = shadow.blur * 2
+        return bounds.offsetBy(dx: shadow.offset.x, dy: shadow.offset.y)
+          .insetBy(dx: -reach, dy: -reach)
+      }
     case .drawGlyphRun(let glyphRun): bounds(of: glyphRun)
     case .drawImage(_, _, let destination): CGRect(destination)
     case .fillGradient(let rectangle, _): CGRect(rectangle)
@@ -23,6 +30,16 @@ enum CommandBounds {
     case .fillRoundedRectangle(let roundedRectangle, _): CGRect(roundedRectangle.rectangle)
     default: nil
     }
+  }
+
+  /// An inner shadow stays inside its box; an outer one reaches as far as
+  /// its spread, offset, and blur take it.
+  private static func bounds(of shadow: BoxShadow) -> CGRect {
+    let box = CGRect(shadow.box.rectangle)
+    guard !shadow.isInset else { return box }
+    let reach = shadow.blur * 2 + max(0, shadow.spread)
+    return box.union(
+      box.offsetBy(dx: shadow.offset.x, dy: shadow.offset.y).insetBy(dx: -reach, dy: -reach))
   }
 
   private static func bounds(of glyphRun: GlyphRun) -> CGRect? {

@@ -1,0 +1,78 @@
+{
+  "commands": [
+    { "fillRectangle": { "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } }, "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" } } },
+    {
+      "drawBoxShadow": {
+        "boxShadow": {
+          "box": {
+            "rectangle": { "origin": { "x": 30, "y": 30 }, "size": { "width": 100, "height": 60 } },
+            "topLeft": { "width": 0, "height": 0 }, "topRight": { "width": 0, "height": 0 },
+            "bottomRight": { "width": 0, "height": 0 }, "bottomLeft": { "width": 0, "height": 0 }
+          },
+          "offset": { "x": 8, "y": 8 }, "blur": 10, "spread": 0,
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 0.6, "colorSpace": "srgb" },
+          "isInset": false
+        }
+      }
+    },
+    { "fillRectangle": { "rectangle": { "origin": { "x": 30, "y": 30 }, "size": { "width": 100, "height": 60 } }, "color": { "red": 0.9, "green": 0.9, "blue": 1, "alpha": 1, "colorSpace": "srgb" } } },
+    {
+      "drawBoxShadow": {
+        "boxShadow": {
+          "box": {
+            "rectangle": { "origin": { "x": 170, "y": 30 }, "size": { "width": 100, "height": 60 } },
+            "topLeft": { "width": 20, "height": 20 }, "topRight": { "width": 20, "height": 20 },
+            "bottomRight": { "width": 20, "height": 20 }, "bottomLeft": { "width": 20, "height": 20 }
+          },
+          "offset": { "x": 0, "y": 0 }, "blur": 0, "spread": 6,
+          "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+          "isInset": false
+        }
+      }
+    },
+    {
+      "drawBoxShadow": {
+        "boxShadow": {
+          "box": {
+            "rectangle": { "origin": { "x": 290, "y": 30 }, "size": { "width": 100, "height": 60 } },
+            "topLeft": { "width": 0, "height": 0 }, "topRight": { "width": 0, "height": 0 },
+            "bottomRight": { "width": 0, "height": 0 }, "bottomLeft": { "width": 0, "height": 0 }
+          },
+          "offset": { "x": 4, "y": 4 }, "blur": 8, "spread": 2,
+          "color": { "red": 0, "green": 0, "blue": 0.5, "alpha": 0.8, "colorSpace": "srgb" },
+          "isInset": true
+        }
+      }
+    },
+    {
+      "drawTextShadow": {
+        "glyphRun": {
+          "font": { "source": { "installed": { "postScriptName": "Helvetica-Bold" } }, "size": 40, "variations": [] },
+          "origin": { "x": 40, "y": 160 },
+          "glyphs": [
+            { "identifier": 43, "position": { "x": 0, "y": 0 } },
+            { "identifier": 72, "position": { "x": 29, "y": 0 } }
+          ],
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+        },
+        "shadow": {
+          "offset": { "x": 3, "y": 3 }, "blur": 4,
+          "color": { "red": 0.2, "green": 0.6, "blue": 0.2, "alpha": 1, "colorSpace": "srgb" }
+        }
+      }
+    },
+    {
+      "drawGlyphRun": {
+        "glyphRun": {
+          "font": { "source": { "installed": { "postScriptName": "Helvetica-Bold" } }, "size": 40, "variations": [] },
+          "origin": { "x": 40, "y": 160 },
+          "glyphs": [
+            { "identifier": 43, "position": { "x": 0, "y": 0 } },
+            { "identifier": 72, "position": { "x": 29, "y": 0 } }
+          ],
+          "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+        }
+      }
+    }
+  ]
+}

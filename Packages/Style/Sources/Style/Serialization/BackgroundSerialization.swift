@@ -23,6 +23,7 @@ enum BackgroundSerialization {
     case .none: "none"
     case .url(let reference):
       "url(\"\(reference.url)\")" + (reference.baseURL.map { " from \($0)" } ?? "")
+    case .gradient(let gradient): GradientSerialization.gradient(gradient)
     }
   }
 

@@ -5,9 +5,10 @@ import WebURL
 /// Runs the Fetch standard's "fetch" for a request and returns the response once its headers
 /// are in; an HTTP response's body may still be arriving as a stream.
 ///
-/// There is no client (environment settings object) yet: a request's origin "client" becomes
-/// an opaque origin, its referrer "client" becomes no referrer, and its policy container's
-/// referrer policy is `Request.policyContainerReferrerPolicy`.
+/// A request's client is a `RequestClient`, not an environment settings object. Without one, a
+/// request's origin "client" becomes an opaque origin, its referrer "client" becomes no
+/// referrer, and its policy container's referrer policy is
+/// `Request.policyContainerReferrerPolicy`.
 ///
 /// https://fetch.spec.whatwg.org/#fetching
 public struct Fetcher: Sendable {
@@ -61,11 +62,12 @@ public struct Fetcher: Sendable {
     return await mainFetch(&request, isRecursive: false)
   }
 
-  /// "Populate request from client", with no client: an opaque origin.
+  /// "Populate request from client": an origin "client" becomes the client's origin, or an
+  /// opaque origin when there is no client.
   ///
   /// https://fetch.spec.whatwg.org/#populate-request-from-client
   static func populateFromClient(_ request: inout Request) {
-    if case .client = request.origin { request.origin = .origin(.opaque) }
+    if case .client = request.origin { request.origin = .origin(request.client?.origin ?? .opaque) }
   }
 
   /// Fetch step 12's `Accept` value for the request's initiator and destination.

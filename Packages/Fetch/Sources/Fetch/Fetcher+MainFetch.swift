@@ -19,7 +19,8 @@ extension Fetcher {
       response = .networkError(reason)
     }
     if request.referrerPolicy == .none {
-      request.referrerPolicy = request.policyContainerReferrerPolicy
+      request.referrerPolicy =
+        request.client?.referrerPolicy ?? request.policyContainerReferrerPolicy
     }
     if request.referrer != .noReferrer {
       request.referrer = Self.determineReferrer(request)
@@ -119,11 +120,19 @@ extension Fetcher {
     ["about", "blob", "data"].contains(url.scheme)
   }
 
-  /// Step 9, "determine request's referrer". With no client, "client" is no referrer.
+  /// Step 9, "determine request's referrer". "client" is the client's URL, or no referrer
+  /// when there is no client.
   ///
   /// https://w3c.github.io/webappsec-referrer-policy/#determine-requests-referrer
   static func determineReferrer(_ request: Request) -> Referrer {
-    guard case .url(let source) = request.referrer else { return .noReferrer }
+    let source: WebURL
+    switch request.referrer {
+    case .noReferrer: return .noReferrer
+    case .client:
+      guard let client = request.client else { return .noReferrer }
+      source = client.creationURL
+    case .url(let url): source = url
+    }
     let referrer = request.referrerPolicy.referrer(source: source, currentURL: request.currentURL)
     return referrer.map(Referrer.url) ?? .noReferrer
   }

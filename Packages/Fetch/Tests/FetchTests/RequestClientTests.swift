@@ -1,0 +1,50 @@
+import Testing
+import WebURL
+
+@testable import Fetch
+
+/// A request's origin, referrer, and referrer policy "client" come from its client: "populate
+/// request from client", main fetch step 8, and "determine request's referrer".
+@Suite struct RequestClientTests {
+  static let page = WebURL("https://fixture.test/page?q=1")!
+
+  static func sent(_ request: Request) async -> Request? {
+    let network = FixtureNetwork()
+    _ = await Fetcher(network: network).fetch(request)
+    return network.requests.first
+  }
+
+  static func request(_ url: String, client: RequestClient?) -> Request {
+    var request = Request(url: WebURL(url)!)
+    request.client = client
+    return request
+  }
+
+  @Test func theOriginIsTheClients() async throws {
+    let request = Self.request(
+      "https://fixture.test/chunked", client: RequestClient(creationURL: Self.page))
+    let sent = try #require(await Self.sent(request))
+    guard case .origin(let origin) = sent.origin else {
+      Issue.record("the origin is still \"client\"")
+      return
+    }
+    #expect(origin.serialized == "https://fixture.test")
+  }
+
+  @Test func theReferrerIsTheClientsURL() async {
+    let request = Self.request(
+      "https://fixture.test/chunked", client: RequestClient(creationURL: Self.page))
+    #expect(await Self.sent(request)?.headerList.get("Referer") == Self.page.serialized)
+  }
+
+  @Test func theReferrerPolicyIsTheClients() async {
+    let client = RequestClient(creationURL: Self.page, referrerPolicy: .origin)
+    let request = Self.request("https://fixture.test/chunked", client: client)
+    #expect(await Self.sent(request)?.headerList.get("Referer") == "https://fixture.test/")
+  }
+
+  @Test func withoutAClientThereIsNoReferrer() async {
+    let request = Self.request("https://fixture.test/chunked", client: nil)
+    #expect(await Self.sent(request)?.headerList.contains("Referer") == false)
+  }
+}

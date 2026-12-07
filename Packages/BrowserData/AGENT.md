@@ -4,7 +4,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-What the browser remembers between launches: history, bookmarks, the last session's windows and tabs, settings, site icons, and zoom levels, as plain `Sendable` values, and a store that keeps them.
+What the browser remembers between launches: history, bookmarks, the last session's windows and tabs, settings, site icons, zoom levels, and ended downloads, as plain `Sendable` values, and a store that keeps them.
 It knows nothing of the UI or of any engine: it depends on no package in this repo, and a saved tab names its engine only by an identifier string.
 It does not decide when to record or save anything; that is the UI's job.
 
@@ -12,8 +12,8 @@ It does not decide when to record or save anything; that is the UI's job.
 
 Exposed:
 
-- Models: `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `BrowserSettings`, `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
-- Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, `ZoomStore`, and `BrowserDataStore`, which is all six. Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
+- Models: `DownloadRecord`, `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `BrowserSettings`, `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
+- Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, `ZoomStore`, `DownloadStore`, and `BrowserDataStore`, which is all seven. Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
 - Stores: `SQLiteBrowserDataStore(url:)`, the real one, one database file; `InMemoryBrowserDataStore()`, which behaves the same and forgets everything when released, for other packages' tests.
 - Errors: `BrowserDataError` for requests that do not fit what is stored (a missing bookmark item, a bookmark used as a folder, a folder moved into itself); `SQLiteError` for the database.
 
@@ -27,6 +27,7 @@ No upstream suite. Every store test is parameterized over both stores (`StoreKin
 
 Newest first.
 
+- Ended downloads (issue 507) are kept as `DownloadRecord`s (source, file, size, failure, when it ended) in one JSON document, like the session: at most a hundred, newest first, read and written whole, never queried. A download in progress is not kept; one that a relaunch interrupted is lost.
 - Clearing history (`deleteVisits(in:)` and `deleteAllVisits()`) also deletes the icons of sites that no remaining page and no bookmark is on (issue 487), in the same transaction, so the icon table does not list the sites someone cleared. Deleting a single visit does not prune: it would read every page's URL for one row. The hosts are compared in Swift with `SiteKey`, because the stored addresses are not split by host. Zoom levels are kept: a zoom is a preference someone set, not a record of a visit.
 - Page zoom (issue 509) is remembered per host (`ZoomStore`, a `zoom_levels` table added by a new migration), like site icons; saving a zoom of 1 deletes the row, so only sites someone zoomed are kept. `IconKey` became `SiteKey`, the key both use.
 - Site icons (issue 364) are kept one per host (`IconStore`, an `icons` table added by a new migration), as the image file's bytes, replaced whole when a newer one is saved. Per host, not per page: every page of a site shows the same icon in history and bookmarks, and a page never visited (a bookmark) still finds its site's. The host is lowercased; an address without one (`file:`) has no icon. The bytes are not decoded or resized here: this package knows nothing of images, and the UI decodes them at the size it shows. Rejected: per-page icons (one row per history page for the same bytes) and keeping the icon's own URL (nothing needs it yet). (Icons are now deleted when history is cleared, see above.)

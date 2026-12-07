@@ -20,7 +20,8 @@ extension SQLiteBrowserDataStore: SessionStore, SettingsStore {
     try load(BrowserSettings.self, from: Self.settingsDocument) ?? BrowserSettings()
   }
 
-  private func save(_ value: some Encodable, as name: String) throws {
+  /// Replaces the JSON document `name` with `value`.
+  func save(_ value: some Encodable, as name: String) throws {
     let json = try JSONEncoder().encode(value)
     try connection.execute(
       "INSERT OR REPLACE INTO documents (name, json) VALUES (?, ?)",
@@ -28,7 +29,8 @@ extension SQLiteBrowserDataStore: SessionStore, SettingsStore {
     )
   }
 
-  private func load<Value: Decodable>(_ type: Value.Type, from name: String) throws -> Value? {
+  /// The JSON document `name`, or `nil` when there is none.
+  func load<Value: Decodable>(_ type: Value.Type, from name: String) throws -> Value? {
     let rows = try connection.query("SELECT json FROM documents WHERE name = ?", [.text(name)])
     guard let row = rows.first else { return nil }
 

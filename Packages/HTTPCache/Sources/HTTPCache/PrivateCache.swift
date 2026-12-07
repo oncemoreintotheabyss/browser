@@ -7,7 +7,7 @@ import WebURL
 /// a `CacheStore` in memory or on disk, with a clock passed in.
 ///
 /// Only `GET` responses are stored, whole; a `HEAD` request may be answered from a stored
-/// `GET`. A request with `Range` is not answered from the cache.
+/// `GET`, and a 200 response to one freshens it. A request with `Range` is not answered from the cache.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111
 public struct PrivateCache: HTTPCachePartition {
@@ -54,6 +54,7 @@ public struct PrivateCache: HTTPCachePartition {
 
   public func store(_ response: Response, for request: Request) async -> Response {
     if let stale = await staleResponse(forError: response, to: request) { return stale }
+    if let freshened = await freshen(withHead: response, for: request) { return freshened }
     guard CachePolicy.mayStore(response, for: request) else { return response }
     let entry = newEntry(response, for: request)
     switch response.body {

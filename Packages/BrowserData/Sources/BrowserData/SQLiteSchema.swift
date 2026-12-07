@@ -10,7 +10,16 @@ enum SQLiteSchema {
     bookmarks,
     documents,
     icons,
+    zoomLevels,
   ]
+
+  /// Page zoom, one level per host. A site at zoom 1 has no row.
+  private static let zoomLevels = """
+    CREATE TABLE zoom_levels (
+      host TEXT PRIMARY KEY,
+      zoom REAL NOT NULL
+    );
+    """
 
   /// Site icons, one per host, as the image file's bytes.
   private static let icons = """

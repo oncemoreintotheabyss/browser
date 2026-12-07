@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>HTTPEnable</key>
+	<integer>0</integer>
+	<key>HTTPPort</key>
+	<integer>3128</integer>
+	<key>HTTPProxy</key>
+	<string>disabled.test</string>
+	<key>SOCKSEnable</key>
+	<integer>1</integer>
+	<key>SOCKSPort</key>
+	<integer>1080</integer>
+	<key>SOCKSProxy</key>
+	<string>socks.test</string>
+</dict>
+</plist>

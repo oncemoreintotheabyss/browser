@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ExceptionsList</key>
+	<array>
+		<string>*.local</string>
+		<string>169.254/16</string>
+		<string>intranet.test</string>
+	</array>
+	<key>ExcludeSimpleHostnames</key>
+	<integer>1</integer>
+	<key>HTTPEnable</key>
+	<integer>1</integer>
+	<key>HTTPPort</key>
+	<integer>3128</integer>
+	<key>HTTPProxy</key>
+	<string>proxy.test</string>
+	<key>HTTPSEnable</key>
+	<integer>1</integer>
+	<key>HTTPSPort</key>
+	<integer>3129</integer>
+	<key>HTTPSProxy</key>
+	<string>secure-proxy.test</string>
+	<key>SOCKSEnable</key>
+	<integer>1</integer>
+	<key>SOCKSPort</key>
+	<integer>1080</integer>
+	<key>SOCKSProxy</key>
+	<string>socks.test</string>
+</dict>
+</plist>

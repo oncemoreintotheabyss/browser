@@ -29,20 +29,26 @@ struct LayerPainter {
 
   /// Elements whose background is on the canvas instead of their own box.
   let propagatedBackgrounds: Set<StyledNodeID>
+  let selection: TextSelectionHighlight?
 
   /// What has been painted so far.
   private(set) var commands: [Command] = []
+
+  /// The line box being painted, absolute, for selection highlights.
+  private var line: Rectangle?
 
   init(
     styledTree: StyledTree,
     snapping: PixelSnapping,
     textShaper: any GlyphRunShaping,
-    propagatedBackgrounds: Set<StyledNodeID>
+    propagatedBackgrounds: Set<StyledNodeID>,
+    selection: TextSelectionHighlight? = nil
   ) {
     self.styledTree = styledTree
     self.snapping = snapping
     self.textShaper = textShaper
     self.propagatedBackgrounds = propagatedBackgrounds
+    self.selection = selection
   }
 
   /// Paints a layer and the layers inside it.
@@ -146,9 +152,11 @@ struct LayerPainter {
     for child in placed.box.children {
       guard case .box(let box) = child else {
         let lineOrigin = placed.origin.offset(by: child.rectangle.origin)
+        line = Rectangle(origin: lineOrigin, size: child.rectangle.size)
         for item in child.children {
           paintInlineLevel(item, parentOrigin: lineOrigin)
         }
+        line = nil
         continue
       }
       guard isInFlowBlock(box) else { continue }
@@ -185,13 +193,17 @@ struct LayerPainter {
   /// gives a preserved tab a fragment of its own whose `text` is a tab, and
   /// says it draws nothing. The baseline is snapped to a device pixel, the
   /// horizontal position is not (Raster keeps glyphs at fractional
-  /// positions, so they stay where Layout measured them).
+  /// positions, so they stay where Layout measured them). Selected text has
+  /// its highlight painted first, behind it, spaces included.
   private mutating func paintText(_ text: TextFragment, parentOrigin: Point) {
     let style = styledTree.style(of: text.node)
-    guard style.visibility == .visible, text.text.contains(where: { $0 != " " && $0 != "\t" })
-    else {
-      return
+    guard style.visibility == .visible else { return }
+    if let highlight = selection?.rectangle(for: text, parentOrigin: parentOrigin, line: line),
+      let color = selection?.color
+    {
+      commands.append(.fillRectangle(rectangle: snapping.snap(highlight), color: color))
     }
+    guard text.text.contains(where: { $0 != " " && $0 != "\t" }) else { return }
     let origin = Point(
       x: parentOrigin.x + text.rectangle.origin.x,
       y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)

@@ -37,8 +37,17 @@ struct TestPage {
   }
 
   /// The display list for a fragment tree whose root is `root`.
-  func paint(_ root: BoxFragment?, scale: Double = 1) -> [Command] {
-    let painter = DocumentPainter(styledTree: tree, textShaper: FakeGlyphRunShaper(), scale: scale)
+  func paint(
+    _ root: BoxFragment?,
+    scale: Double = 1,
+    selection: TextSelectionHighlight? = nil
+  ) -> [Command] {
+    let painter = DocumentPainter(
+      styledTree: tree,
+      textShaper: FakeGlyphRunShaper(),
+      scale: scale,
+      selection: selection
+    )
     return painter.displayList(for: FragmentTree(viewport: viewport, root: root)).commands
   }
 }

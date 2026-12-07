@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+cd "$(dirname "$0")/.."
+
+# Release: qifs decodes about 200,000 field sections, which takes most of a minute in a debug
+# build and two seconds here. The tests use only the public API, so testing need not be
+# enabled.
+swift test -c release

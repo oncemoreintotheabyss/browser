@@ -49,7 +49,8 @@ struct RenderedPage: Sendable {
     styledDocument = StyleResolver.styleDocument(
       document.tree.dom,
       document: document.document,
-      environment: environment
+      environment: environment,
+      textMeasurer: textMeasurer
     )
     let layout = DocumentLayout(viewport: viewport, textMeasurer: textMeasurer)
     fragmentTree = layout.fragmentTree(for: styledDocument.tree)

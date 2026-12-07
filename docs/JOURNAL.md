@@ -76,6 +76,12 @@ Issue 272 resumed from uncommitted work and finished in seven pull requests. tes
 
 Issue 291 landed in five pull requests, one per package. Layout's text fragments now say which offsets of their DOM text node they show and where the caret goes between their characters, taken from the shaped runs Typesetting already gives it, so nothing has to shape text a second time to hit test or highlight. The DOM gained boundary points, static ranges, and a selection value; Typesetting a public word finder; Paint a highlight behind selected text, as tall as each line. The Swift engine ties them together: click and drag, double- and triple-click, Shift, Select All, and Copy. The highlight is painted into the page itself, so each change paints the whole page again; incremental painting is a follow-up.
 
+## 2026-12-07
+
+### The Swift engine: linked stylesheets, font metrics, and resizing (292)
+
+The Swift engine now fetches `<link rel=stylesheet>` and `@import` through Fetch, with the page as the referrer, and gives Style its text measurer, so `ex`, `ch`, and `line-height: normal` use real fonts; `render-page` reads linked stylesheets from beside the HTML file. CSSParser learned to decode a stylesheet's bytes. For slow resizing, measuring came first: on a 137 KB page, style took 5 ms and layout 158 ms, almost all of it shaping text in Typesetting, so skipping a restyle was not worth doing yet. Typesetting now keeps each paragraph's width-independent analysis, which brings a render at a new width from 194 ms to 125 ms. A restored tab renders once instead of twice, and the old layout stays put at the top left while a new one is made.
+
 ## Where things stand
 
 See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267) and web security (269).

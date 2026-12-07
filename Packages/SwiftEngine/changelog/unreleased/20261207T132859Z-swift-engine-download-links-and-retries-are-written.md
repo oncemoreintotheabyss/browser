@@ -1,0 +1,1 @@
+- Swift engine download links and retries are written as they arrive, with progress and Cancel.

@@ -13,7 +13,8 @@ extension SwiftPage {
     cancelNavigation()
     guard let sourceURL = URL(string: url.serialized) else { return }
 
-    let name = Self.filename(for: response, from: sourceURL, suggestedName: suggestedName)
+    let name = Self.filename(
+      disposition: response.contentDisposition, from: sourceURL, suggestedName: suggestedName)
     let download = SwiftDownload(
       response: response,
       sourceURL: sourceURL,
@@ -23,23 +24,28 @@ extension SwiftPage {
   }
 
   /// Saves what `url` answers, whatever its type, as a link with a
-  /// `download` attribute asks. The page does not navigate. A fetch that
-  /// fails starts no download.
+  /// `download` attribute asks, writing it as it arrives. The page does not
+  /// navigate. A fetch that fails starts no download.
   func downloadLink(_ url: WebURL, suggestedName: String) {
     Task { [weak self, fetcher] in
-      let loader = DocumentLoader(transport: fetcher.transport)
-      guard let response = try? await loader.response(for: url) else { return }
+      guard let stream = try? await fetcher.stream(url), let self,
+        let sourceURL = URL(string: url.serialized)
+      else { return }
 
-      self?.download(response, from: url, suggestedName: suggestedName)
+      let name = Self.filename(
+        disposition: stream.contentDisposition, from: sourceURL, suggestedName: suggestedName)
+      let download = SwiftDownload(
+        stream: stream, sourceURL: sourceURL,
+        fileURL: name.uniqueFileURL(in: downloadsFolder), fetcher: fetcher)
+      downloadStarted?(download)
     }
   }
 
   /// The response's own filename when it gives one, else the suggested
   /// name, else the URL's, as HTML's download algorithm orders them.
   private static func filename(
-    for response: TransportResponse, from sourceURL: URL, suggestedName: String?
+    disposition: String?, from sourceURL: URL, suggestedName: String?
   ) -> DownloadFilename {
-    let disposition = response.contentDisposition
     let namesItself = disposition?.lowercased().contains("filename") == true
     guard !namesItself, let suggestedName, !suggestedName.isEmpty,
       let encoded = suggestedName.addingPercentEncoding(withAllowedCharacters: .alphanumerics)

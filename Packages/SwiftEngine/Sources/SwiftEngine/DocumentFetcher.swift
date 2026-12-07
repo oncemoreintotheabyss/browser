@@ -38,6 +38,26 @@ struct DocumentFetcher: Sendable {
     }
   }
 
+  /// What `url` answers, the body handed over as it arrives, for a
+  /// download: `http` and `https` stream through the transport; other
+  /// schemes are read whole by the loader and handed over at once.
+  func stream(_ url: WebURL) async throws -> TransportStream {
+    switch url.scheme {
+    case "http", "https":
+      return try await transport.fetchStreaming(url)
+    default:
+      let response = try await DocumentLoader(transport: transport).response(for: url)
+      return TransportStream(
+        url: response.url, contentType: response.contentType,
+        contentDisposition: response.contentDisposition,
+        expectedLength: Int64(response.body.count),
+        body: AsyncThrowingStream {
+          $0.yield(response.body)
+          $0.finish()
+        })
+    }
+  }
+
   /// The document at `url`, or the response itself when it is of a type
   /// that is not shown.
   @concurrent

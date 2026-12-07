@@ -1,0 +1,1 @@
+- Find in page works in Swift engine pages, highlighting the current match.

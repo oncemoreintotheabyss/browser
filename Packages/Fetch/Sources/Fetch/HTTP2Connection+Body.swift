@@ -48,6 +48,7 @@ extension HTTP2Connection {
     if connectionUnacknowledged >= localConnectionWindow / 4 {
       enqueue(
         HTTP2Frame.windowUpdate(streamID: 0, increment: UInt32(connectionUnacknowledged)).bytes)
+      connectionReceiveWindow += connectionUnacknowledged
       connectionUnacknowledged = 0
     }
     guard let streamID, var stream = streams[streamID] else { return }
@@ -55,6 +56,7 @@ extension HTTP2Connection {
     if stream.unacknowledged >= localStreamWindow / 4 {
       enqueue(
         HTTP2Frame.windowUpdate(streamID: streamID, increment: UInt32(stream.unacknowledged)).bytes)
+      stream.receiveWindow += stream.unacknowledged
       stream.unacknowledged = 0
     }
     streams[streamID] = stream

@@ -18,6 +18,30 @@ public struct FetchTransport: HTTPTransport {
     try await Self.transportResponse(fetcher.fetch(.navigation(to: url)), for: url)
   }
 
+  /// The body as Fetch reads it, chunk by chunk when it is a stream.
+  public func fetchStreaming(_ url: WebURL) async throws -> TransportStream {
+    let response = try await fetcher.fetch(.navigation(to: url))
+    if response.isNetworkError {
+      throw response.networkError ?? NetworkError(.other, "\(url.serialized) could not be fetched")
+    }
+    let body: AsyncThrowingStream<[UInt8], any Error>
+    switch response.body {
+    case .stream(let stream): body = stream
+    case .bytes(let bytes):
+      body = AsyncThrowingStream {
+        $0.yield(bytes)
+        $0.finish()
+      }
+    case nil: body = AsyncThrowingStream { $0.finish() }
+    }
+    return TransportStream(
+      url: response.url ?? url,
+      contentType: response.contentType,
+      contentDisposition: response.headerList.get("Content-Disposition"),
+      expectedLength: response.headerList.get("Content-Length").flatMap { Int64($0) },
+      body: body)
+  }
+
   /// The parts of a response the loader reads; a network error, or a body that fails while
   /// it is read, is thrown as a `NetworkError`.
   static func transportResponse(_ response: Response, for url: WebURL) async throws

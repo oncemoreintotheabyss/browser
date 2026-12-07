@@ -48,7 +48,7 @@ let package = Package(
       name: "SwiftEngineTests",
       dependencies: [
         "Cookies", "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Fetch", "Layout",
-        "Raster", "StyleOutput", "SwiftEngine", "WebURL",
+        "Paint", "Raster", "Style", "StyleOutput", "SwiftEngine", "Typesetting", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

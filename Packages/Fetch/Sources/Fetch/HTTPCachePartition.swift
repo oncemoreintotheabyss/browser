@@ -43,9 +43,19 @@ public struct StoredResponse: Sendable {
   /// The partition's name for it, so `freshen` updates this one and no other.
   public var key: String
 
-  public init(response: Response, needsValidation: Bool, key: String) {
+  /// Whether, though it needs validation, it may be used while it is validated in the
+  /// background: Fetch's "stale-while-revalidate response" (RFC 5861 section 3).
+  public var isStaleWhileRevalidate: Bool
+
+  public init(
+    response: Response,
+    needsValidation: Bool,
+    key: String,
+    isStaleWhileRevalidate: Bool = false
+  ) {
     self.response = response
     self.needsValidation = needsValidation
     self.key = key
+    self.isStaleWhileRevalidate = isStaleWhileRevalidate
   }
 }

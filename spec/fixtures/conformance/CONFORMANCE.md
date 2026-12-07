@@ -6,6 +6,8 @@ How a package reports its results is in the root [AGENT.md](../AGENT.md).
 
 Updated 2026-12-03 at commit `abc1234`.
 
+![Tests passing in total over time](conformance/charts/total.svg)
+
 ## By area
 
 | Area             | Passing |  Total | Percent | Progress             |
@@ -13,6 +15,10 @@ Updated 2026-12-03 at commit `abc1234`.
 | HTML             |  10,916 | 10,950 |   99.6% | ███████████████████▉ |
 | URL and encoding |     897 |    900 |   99.6% | ███████████████████▉ |
 | Total            |  11,813 | 11,850 |   99.6% | ███████████████████▉ |
+
+![Tests passing in HTML over time](conformance/charts/html.svg)
+
+![Tests passing in URL and encoding over time](conformance/charts/url-and-encoding.svg)
 
 ## By package
 

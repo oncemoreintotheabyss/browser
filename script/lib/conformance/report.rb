@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
+require_relative 'chart_set'
 require_relative 'count'
 require_relative 'markdown_table'
 require_relative 'progress_bar'
 
 module Conformance
-  # The committed report, project/CONFORMANCE.md: the totals by area, one row
-  # per result, and the history of the overall counts.
+  # The committed report, project/CONFORMANCE.md: a chart in total, the totals
+  # and a chart by area, one row per result, and the history of the overall counts.
   class Report
     INTRODUCTION = <<~MARKDOWN
       # Conformance
@@ -27,13 +28,17 @@ module Conformance
       [
         INTRODUCTION,
         "Updated #{latest.date} at commit `#{latest.commit}`.\n",
+        chart('in total', ChartSet::TOTAL),
         "## By area\n\n#{areas}",
+        *@summary.areas.map { chart("in #{it.name}", ChartSet.file_name(it.name)) },
         "## By package\n\n#{results}",
         "## History\n\nOne row per update, newest first.\n\n#{history}"
       ].join("\n")
     end
 
     private
+
+    def chart(subject, file_name) = "![Tests passing #{subject} over time](conformance/charts/#{file_name})\n"
 
     def areas
       rows = [*@summary.areas, @summary.total].map { [it.name, *numbers(it), ProgressBar.new(it).to_s] }

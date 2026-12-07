@@ -1,0 +1,1 @@
+- Browser windows present their identity, so a page opened from Bookmarks or History brings its window forward.

@@ -41,7 +41,9 @@ struct BrowserApp: App {
   }
 
   /// The browser windows. On macOS the system does not reopen them itself:
-  /// `BrowserUI` restores the last session from the store instead.
+  /// `BrowserUI` restores the last session from the store instead. Each
+  /// window presents its own identity as its value, so the Bookmarks and
+  /// History windows can bring it forward.
   private var browserWindows: some Scene {
     #if os(macOS)
       windowGroup.restorationBehavior(.disabled)
@@ -51,8 +53,8 @@ struct BrowserApp: App {
   }
 
   private var windowGroup: some Scene {
-    WindowGroup(id: BrowserWindow.sceneID) {
-      BrowserWindow(model: model)
+    WindowGroup(id: BrowserWindow.sceneID, for: UUID.self) { $windowID in
+      BrowserWindow(model: model, windowID: $windowID)
     }
     .commands {
       BrowserCommands(model: model)

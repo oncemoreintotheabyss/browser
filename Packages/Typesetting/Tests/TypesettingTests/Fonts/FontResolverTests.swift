@@ -56,6 +56,26 @@ import Typesetting
     #expect((TextShaper().metrics(of: resolved)?.ascent ?? 0) > 0)
   }
 
+  @Test func synthesizesBoldAndObliqueWhenTheFamilyHasNoSuchFace() throws {
+    // Zapfino ships with macOS as a single regular face.
+    let request = FontRequest(
+      families: [.named("Zapfino")], weight: 700, style: .italic, size: 16)
+    let font = try #require(FontResolver().resolve(request)).font
+
+    #expect(font.syntheticBold)
+    #expect(font.syntheticOblique)
+  }
+
+  @Test(arguments: [(700.0, FontStyle.normal), (400, .italic), (400, .normal), (500, .normal)])
+  func synthesizesNothingWhenTheFaceHasIt(weight: Double, style: FontStyle) throws {
+    let request = FontRequest(
+      families: [.named("Helvetica")], weight: weight, style: style, size: 16)
+    let font = try #require(FontResolver().resolve(request)).font
+
+    #expect(!font.syntheticBold)
+    #expect(!font.syntheticOblique)
+  }
+
   @Test func familyNamesIgnoreCase() {
     #expect(Self.resolvedName([.named("times NEW roman")]) == "TimesNewRomanPSMT")
   }

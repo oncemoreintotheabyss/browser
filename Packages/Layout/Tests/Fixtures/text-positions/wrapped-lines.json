@@ -1,0 +1,12 @@
+{
+  "description": "Two lines, broken after a collapsible space, which is gone from the end of the first. Ahem at 10 pixels in a box 40 wide.",
+  "source": "own",
+  "viewport": { "width": 40, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [{ "node": 2, "text": "abc def" }]
+    }
+  }
+}

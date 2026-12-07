@@ -1,0 +1,12 @@
+{
+  "description": "Hebrew in a left-to-right block: a fragment at an odd bidi level, its caret positions going down from its right edge. Ahem at 10 pixels.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [{ "node": 2, "text": "ab אבג" }]
+    }
+  }
+}

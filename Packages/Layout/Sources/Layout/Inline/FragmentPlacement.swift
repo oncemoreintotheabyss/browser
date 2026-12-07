@@ -41,7 +41,10 @@ struct FragmentPlacement {
             height: extents.ascent + extents.descent
           ),
           baseline: extents.ascent,
-          text: text.text
+          text: text.text,
+          bidiLevel: text.level,
+          sourceOffsets: content.sourceOffsets(of: text.range),
+          caretPositions: text.caretPositions
         )
       )
     case .inline(let piece):

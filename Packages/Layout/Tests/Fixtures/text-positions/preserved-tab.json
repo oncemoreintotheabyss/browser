@@ -1,0 +1,12 @@
+{
+  "description": "A preserved tab is a fragment of its own, one code unit from its text node, as wide as the tab stop makes it. Ahem at 10 pixels.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "white-space-collapse": "preserve" },
+      "children": [{ "node": 2, "text": "ab\tc" }]
+    }
+  }
+}

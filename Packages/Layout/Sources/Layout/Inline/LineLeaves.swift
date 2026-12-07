@@ -58,15 +58,21 @@ struct LineLeaves {
         last.level == run.bidiLevel, last.range.upperBound == range.lowerBound,
         abs(previous.left + previous.width - run.offset) < 0.001
       {
+        // The run starts where the one before ends, so its first position
+        // is that one's last.
+        let shift = run.offset - previous.left
+        previous.caretPositions += CaretPositions.of(run.run).dropFirst().map { $0 + shift }
         previous.text += string(range)
         previous.width += run.run.advance
+        previous.range = previous.range.lowerBound..<range.upperBound
         last.item = .text(previous)
         last.range = last.range.lowerBound..<range.upperBound
         leaves[leaves.count - 1] = last
         continue
       }
       let placed = PlacedText(
-        node: node, style: style, text: string(range), left: run.offset, width: run.run.advance)
+        node: node, style: style, text: string(range), left: run.offset, width: run.run.advance,
+        range: range, level: run.bidiLevel, caretPositions: CaretPositions.of(run.run))
       leaves.append(
         LineLeaf(
           item: .text(placed),
@@ -91,7 +97,9 @@ struct LineLeaves {
       let before = (texts + tabs).last { $0.range.upperBound == offset }
       let left = before.map { $0.item.left + width(of: $0.item) } ?? 0
       let width = tabWidth(at: left, style: style)
-      let placed = PlacedText(node: node, style: style, text: "\t", left: left, width: width)
+      let placed = PlacedText(
+        node: node, style: style, text: "\t", left: left, width: width,
+        range: offset..<(offset + 1), caretPositions: [0, width])
       tabs.append(
         LineLeaf(
           item: .text(placed), box: content.box(holdingSpan: span), offset: offset,
@@ -114,15 +122,22 @@ struct LineLeaves {
     else { return 0 }
     let spaces = String(repeating: " ", count: hanging.count)
     let width = line.trailingWhitespaceWidth
+    let positions = CaretPositions.evenlySpaced(count: hanging.count, width: width)
+    let range = first..<(first + hanging.count)
     if let index = leaves.lastIndex(where: { $0.range.upperBound == first }),
       case .text(var previous) = leaves[index].item
     {
+      let shift = previous.width
+      previous.caretPositions += positions.dropFirst().map { $0 + shift }
       previous.text += spaces
       previous.width += width
+      previous.range = previous.range.lowerBound..<range.upperBound
       leaves[index].item = .text(previous)
       return width
     }
-    let placed = PlacedText(node: node, style: style, text: spaces, left: line.width, width: width)
+    let placed = PlacedText(
+      node: node, style: style, text: spaces, left: line.width, width: width, range: range,
+      caretPositions: positions)
     leaves.append(
       LineLeaf(
         item: .text(placed), box: content.box(holdingSpan: span), offset: first,

@@ -25,6 +25,10 @@ public protocol GlyphRunShaping: Sendable {
     color: Color,
     direction: TextDirection
   ) -> [GlyphRun]
+
+  /// The metrics of the first available font of `style`, which place and
+  /// size text decorations.
+  func fontMetrics(of style: ComputedStyle) -> FontMetrics
 }
 
 extension GlyphRunShaping {
@@ -38,5 +42,22 @@ extension GlyphRunShaping {
     direction: TextDirection
   ) -> [GlyphRun] {
     glyphRuns(of: text, style: style, origin: origin, color: color)
+  }
+
+  /// The metrics of the Ahem test font at `style`'s size, for shapers that
+  /// know no real font: ascent 0.8em, descent 0.2em, x-height 0.8em, an
+  /// underline 0.1em below the baseline and 1/16em thick.
+  public func fontMetrics(of style: ComputedStyle) -> FontMetrics {
+    let size = style.fontSize
+    return FontMetrics(
+      ascent: size * 0.8,
+      descent: size * 0.2,
+      lineGap: 0,
+      xHeight: size * 0.8,
+      capHeight: size * 0.8,
+      underlinePosition: size * 0.1,
+      underlineThickness: size / 16,
+      unitsPerEm: 1000
+    )
   }
 }

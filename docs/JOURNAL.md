@@ -82,6 +82,12 @@ Issue 291 landed in five pull requests, one per package. Layout's text fragments
 
 The Swift engine now fetches `<link rel=stylesheet>` and `@import` through Fetch, with the page as the referrer, and gives Style its text measurer, so `ex`, `ch`, and `line-height: normal` use real fonts; `render-page` reads linked stylesheets from beside the HTML file. CSSParser learned to decode a stylesheet's bytes. For slow resizing, measuring came first: on a 137 KB page, style took 5 ms and layout 158 ms, almost all of it shaping text in Typesetting, so skipping a restyle was not worth doing yet. Typesetting now keeps each paragraph's width-independent analysis, which brings a render at a new width from 194 ms to 125 ms. A restored tab renders once instead of twice, and the old layout stays put at the top left while a new one is made.
 
+### The rendering engine's backlog, and images on the page (371)
+
+The rendering track had almost no open tasks, though its gaps were large. Every "does not work yet" in these pages, every package's notes, and the closing comments of the finished tasks were turned into issues, about seventy, each under its component with the milestone it serves: flexbox, tables, grid, the decorations and effects CSS draws, web fonts, scripts through JavaScriptCore with their bindings and events, forms, and first steps for SVG, canvas, media, MathML, and accessibility.
+
+Then images, in one pull request per package. The styled tree gained replaced content, an image's number and natural size, so Layout and Paint read everything from the tree and the decoded images go to Raster beside the display list. Layout sizes replaced elements by CSS 2's rules, Paint draws them into their content boxes, Style turns an `img`'s `width` and `height` into hints and marks it replaced, `render-page` reads images from files, and the Swift engine fetches them through Fetch before it shows the page. Showing the page before its images arrive is next.
+
 ## Where things stand
 
 See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267) and web security (269).

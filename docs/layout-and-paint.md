@@ -14,7 +14,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 - **Text positions and selection.** Each text fragment says which offsets of its DOM text node it shows (through white space collapsing), where the caret goes between its characters (right-to-left included), and its bidi level, so the Swift engine hit tests a point to a DOM position and Paint highlights a selection behind the text, line by line.
 - **The display list.** `DisplayList` is plain-data drawing commands with its own geometry, so Paint and Raster never share objects.
 - **Raster.** `Raster` draws a display list with CoreGraphics and CoreText at any scale, skipping commands outside the visible area, and encodes PNGs. In the browser it draws 1024-pixel bands off the main actor and caches them, about 3 ms per band.
-- **Images.** `Images` sniffs and decodes the web's image formats with ImageIO, including partial and animated images. Nothing lays out or paints images yet.
+- **Images.** `Images` sniffs and decodes the web's image formats with ImageIO, including partial and animated images. An `<img>` is a replaced element: its `width` and `height` attributes are presentational hints, Layout sizes it from them, its CSS sizes, and its natural size and ratio (CSS 2's rules, `min-*` and `max-*` included), inline, block-level, or floating, and Paint draws it into its content box. The Swift engine fetches every image through Fetch before showing the page; `render-page` reads them from files beside the HTML. An image that fails is an empty box sized by its attributes.
 - **A tool.** `render-page` takes an HTML file (or any intermediate stage) and writes a PNG.
 
 ## How it is tested
@@ -25,7 +25,8 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 
 - Sticky positioning (laid out as static).
 - `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
-- Flexbox, grid, tables, replaced elements (images, and image list markers), justification, `text-indent`.
+- Flexbox, grid, tables, justification, `text-indent`.
+- For images: `object-fit` and `aspect-ratio`, `alt` text for a broken image, `srcset` and `<picture>`, image list markers, animation, absolutely positioned images placed by `right` or `bottom`, and showing a page before its images arrive. Other replaced elements (video, canvas, form controls) are not replaced yet.
 - Link underlines, rounded corners, background images, shadows, transforms.
 - Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.
 - Acid1. `Packages/RenderPage/AGENT.md` lists exactly what each stage lacks to render it.
@@ -35,9 +36,10 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 - **Contracts first.** `StyleOutput`, the fragment tree, and `DisplayList` were defined with hand-written fixtures before the stages on either side existed, so each stage was built in parallel against fixtures.
 - **Pixel snapping happens in Paint.** Edges of backgrounds, borders, and clips are snapped to device pixels; text baselines are snapped vertically only.
 - **Banded drawing.** A whole-page bitmap would exceed the 16,384-pixel surface limit on long pages and redraw everything on every change.
+- **An image is part of the styled tree.** Whoever builds the tree loads and decodes the images first; each replaced element carries its image's number and natural size (`StyleOutput.ReplacedContent`), so Layout and Paint read everything from the tree and fixtures stay plain data. The decoded images travel beside the display list to Raster under those numbers.
 - **Images are decoded to sRGB**, because the display list's colors are sRGB only; wide-gamut images are clipped for now.
 
 ## Read more
 
 - `Packages/Layout/AGENT.md`, `Packages/Paint/AGENT.md`, `Packages/DisplayList/AGENT.md`, `Packages/Raster/AGENT.md`, `Packages/Images/AGENT.md`, `Packages/RenderPage/AGENT.md`
-- Issues 119, 153, 186, 192, 204
+- Issues 119, 153, 186, 192, 204, 371

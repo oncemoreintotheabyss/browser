@@ -83,7 +83,7 @@ Every component is its own Swift package under `Packages/`. Status: **works** me
 | `Paint`           | Layout and paint | Fragment tree to display list                                  | partial                      |
 | `DisplayList`     | Layout and paint | The contract from Paint to Raster                              | works                        |
 | `Raster`          | Layout and paint | Display list to pixels                                         | works                        |
-| `Images`          | Layout and paint | Image sniffing and decoding with ImageIO                       | groundwork                   |
+| `Images`          | Layout and paint | Image sniffing and decoding with ImageIO                       | works                        |
 | `RenderPage`      | Layout and paint | Command-line tool: HTML in, PNG out                            | works                        |
 | `JSLexer`         | JavaScript       | The lexical grammar                                            | works                        |
 | `JSParser`        | JavaScript       | Syntax tree, early errors, scope analysis                      | works                        |

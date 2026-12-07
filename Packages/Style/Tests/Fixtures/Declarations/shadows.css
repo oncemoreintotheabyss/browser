@@ -1,0 +1,13 @@
+box-shadow: none;
+box-shadow: 2px 3px;
+box-shadow: 2px 3px 4px 5px red;
+box-shadow: inset blue 1px 1px;
+box-shadow: 1px 1px inset, 2px 2px 3px;
+box-shadow: 1px;
+box-shadow: 1px 1px -2px;
+box-shadow: 1px 1px 2px 3px 4px;
+box-shadow: inset inset 1px 1px;
+text-shadow: 1px 1px;
+text-shadow: red 1px 2px 3px, 0 0 1em blue;
+text-shadow: 1px 1px 1px 1px;
+text-shadow: inset 1px 1px;

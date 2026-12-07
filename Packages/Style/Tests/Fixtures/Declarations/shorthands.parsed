@@ -194,6 +194,7 @@ all: initial
   border-top-style: initial
   border-top-width: initial
   bottom: initial
+  box-shadow: initial
   box-sizing: initial
   clear: initial
   color: initial
@@ -240,6 +241,7 @@ all: initial
   row-gap: initial
   tab-size: initial
   text-align: initial
+  text-shadow: initial
   text-wrap-mode: initial
   top: initial
   vertical-align: initial

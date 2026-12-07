@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'count'
+require_relative 'markdown_table'
 
 module Conformance
   # The committed report, project/CONFORMANCE.md: the totals by area, one row
@@ -34,7 +35,7 @@ module Conformance
 
     def areas
       rows = [*@summary.areas, @summary.total].map { [it.name, *numbers(it)] }
-      table(%w[Area Passing Total Percent], rows, text_columns: 1)
+      MarkdownTable.new(%w[Area Passing Total Percent], rows, numbers: 1..3).to_s
     end
 
     def results
@@ -43,33 +44,14 @@ module Conformance
         revision = "`#{result.revision[0, 7]}`"
         [result.package, result.name, upstream, revision, *numbers(result)]
       end
-      table(%w[Package Suite Upstream Revision Passing Total Percent], rows, text_columns: 4)
+      MarkdownTable.new(%w[Package Suite Upstream Revision Passing Total Percent], rows, numbers: 4..6).to_s
     end
 
     def history
       rows = @history.entries.map { [it.date, "`#{it.commit}`", *numbers(it)] }
-      table(%w[Date Commit Passing Total Percent], rows, text_columns: 2)
+      MarkdownTable.new(%w[Date Commit Passing Total Percent], rows, numbers: 2..4).to_s
     end
 
     def numbers(count) = [Conformance.thousands(count.passing), Conformance.thousands(count.total), count.percent]
-
-    # Text columns are aligned left and number columns right, and every column
-    # is padded to its widest cell so the table lines up in plain text too.
-    def table(header, rows, text_columns:)
-      widths = column_widths([header, *rows])
-      alignments = widths.each_with_index.map { |width, index| separator(width, text: index < text_columns) }
-      lines = [header, *rows].map { pad(it, widths:, text_columns:) }
-      [lines.first, alignments, *lines.drop(1)].map { "| #{it.join(' | ')} |\n" }.join
-    end
-
-    def column_widths(lines) = lines.first.each_index.map { |index| lines.map { it[index].length }.max }
-
-    def separator(width, text:) = text ? ":#{'-' * (width - 1)}" : "#{'-' * (width - 1)}:"
-
-    def pad(cells, widths:, text_columns:)
-      cells.each_with_index.map do |cell, index|
-        index < text_columns ? cell.ljust(widths[index]) : cell.rjust(widths[index])
-      end
-    end
   end
 end

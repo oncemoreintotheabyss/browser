@@ -26,7 +26,7 @@ Consumed from other packages: nothing.
 Rules Style must keep and Layout relies on:
 
 - Lengths are CSS pixels. Font-relative and viewport-relative units are already resolved.
-- Percentages stay percentages and `auto` stays `auto`. `calc()` mixing both is `LengthPercentage.calculation`.
+- Percentages stay percentages and `auto` stays `auto`. `calc()` mixing both is `LengthPercentage.calculation`. A math function with a percentage inside a part that is not linear (`min(50%, 300px)`, `clamp(10px, 5%, 40px)`) is `LengthPercentage.expression`, a `CalculationExpression` of pixels, percentages, and numbers that `resolved(against:)` evaluates; consumers that call `resolved(against:)` and `hasPercentage` need nothing else.
 - `line-height` given as a number stays a number; given as a percentage it is already a length.
 - `font-weight` is a number (`bolder` and `lighter` resolved), `font-size` is pixels, `font-stretch` is a percentage.
 - A border width is 0 when that border's style is `none` or `hidden`.
@@ -55,7 +55,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - A key that is not a property is an error, so a misspelled name cannot pass unseen. So is a keyword the property does not have.
 - Keywords are strings spelled as CSS spells them: `"border-box"`, `"horizontal-tb"`, `"inline-block"`.
 - A bare number is CSS pixels for a length (`"margin-top": 8`), and the plain number for `opacity`, `font-weight`, `font-stretch`, and `z-index`. Never a string with a unit.
-- A percentage is `{ "percent": 50 }`; a `calc()` sum is `{ "pixels": 10, "percent": 50 }`.
+- A percentage is `{ "percent": 50 }`; a `calc()` sum is `{ "pixels": 10, "percent": 50 }`; an expression is `{ "calc": { "min": [{ "percent": 50 }, 300] } }`, each function an object of one key, as `CalculationExpression`'s documentation lists. `math-functions.json` shows each.
 - `line-height` is `"normal"`, `{ "number": 1.5 }`, or `{ "pixels": 24 }`; a bare number is refused because it could mean either.
 - A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
 - `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
@@ -87,6 +87,7 @@ A node with `text` is a text run. Any other node is an element and must have `st
 - `headings-and-paragraphs.json`: `html`, a `display: none` `head`, and a `body` with two headings and three paragraphs, with the white space text nodes a real document has between them. One paragraph has a line break in its source text, one is centered.
 - `images.json`: a paragraph with text around two `img` elements, one showing image 1 (natural size 4 by 2, the size of `DisplayList`'s `images.json` image 1 and `Images`' `rgba-4x2.png`) at a `width` of 40 and a `height` of 20, one not loaded at 20 by 10; then a block-level `img` showing image 1 at its natural size.
 - `mixed-inline.json`: a paragraph with plain text, emphasis, nested emphasis in bold, a span with border, padding, margin, and background that is long enough to wrap, and monospace text in another size and color; a block that holds text, an inline, a block, and more text (so anonymous block boxes are needed); a block with preserved white space.
+- `math-functions.json`: two blocks whose sizes, margins, and paddings are each a math function with a percentage inside (`min`, `max`, `clamp`, `round`, `mod`, `rem`, `hypot`, `abs`, `sign`, products, and sums), for `CalculationExpressionTests`.
 - `nested-blocks.json`: blocks without text. A fixed-width box with margin, border, and padding holding a `border-box` child with percentage width and padding and `auto` side margins, then a sibling whose margins collapse with it and whose `max-width` applies; then three nested blocks whose top margins collapse through each other.
 
 `Tests/Fixtures/invalid/*.json` are files that must fail to decode, one mistake each.
@@ -113,6 +114,10 @@ Initial values and "Inherited" come from each property's definition table in its
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Percentages inside math functions are an expression tree
+
+`LengthPercentage.expression(CalculationExpression)` carries what `pixels + percent` cannot: a percentage inside `min()`, `max()`, `clamp()`, `round()`, `mod()`, `rem()`, `hypot()`, `abs()`, or `sign()`, or a product of such parts. Every relative unit is already pixels, and every part without a percentage is already a number or a length; only the functions that need nothing but arithmetic are cases, so evaluating needs no Foundation (`CalculationArithmetic` repeats Style's rules for them). Its value is censored as a top-level calculation: NaN is 0 and an infinity is 33,554,428 pixels. Rejected: Style's `CalculationNode` itself (this package may not depend on Style, and its trigonometric functions need Foundation); resolving such values in Style against a guessed reference (wrong for every percentage that layout resolves).
 
 ### Replaced content is on the node, with an image number and natural size
 

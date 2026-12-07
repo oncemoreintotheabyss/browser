@@ -35,7 +35,7 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 
 ## What does not work yet
 
-- HTTP/3, a limit on connections per host, proxy auto-configuration and authentication, and `zstd` (the system has no decoder).
+- HTTP/3 on by default (it is behind a switch, #552), a limit on connections per host, proxy auto-configuration and authentication, and `zstd` (the system has no decoder).
 - The app does not give Fetch an HTTP cache yet. The cache has no `stale-while-revalidate`, partial content, or partitioning by top-level site.
 - CORS: cross-origin CORS requests fail closed.
 - HSTS in Fetch, an HSTS preload list, authentication, service workers.

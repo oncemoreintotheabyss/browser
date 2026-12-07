@@ -1,4 +1,5 @@
-/// HTTP/1.1 and HTTP/2 under one `send`: an `https` request goes over the endpoint's HTTP/2
+/// HTTP/1.1, HTTP/2, and HTTP/3 under one `send`: an `https` request goes over HTTP/3 when
+/// the endpoint offered it and QUIC works (`http3`), else over the endpoint's HTTP/2
 /// connection when the server speaks `h2`, and everything else through `HTTP1Client`. A request
 /// the server refused (REFUSED_STREAM, or left out by GOAWAY), and an idempotent request whose
 /// connection failed, is sent once more on a new connection (RFC 9113
@@ -7,10 +8,23 @@ struct HTTPClient: Sendable {
   let http1: HTTP1Client
   let alpnConnector: any ALPNConnector
   let sessions: HTTP2Sessions
+  /// HTTP/3, and where it was offered; nil for none.
+  var http3: HTTP3Route?
 
   func send(_ request: Request) async throws(NetworkError) -> Response {
     let endpoint = try HTTP1Endpoint(url: request.currentURL)
     guard endpoint.isSecure else { return try await http1.send(request) }
+    if let http3, let response = try await http3.send(request, to: endpoint) { return response }
+    let response = try await sendOverTCP(request, to: endpoint)
+    http3?.altServices.record(response.headerList.get("Alt-Svc"), for: endpoint)
+    return response
+  }
+
+  /// HTTP/2 when the server speaks it, else HTTP/1.1.
+  private func sendOverTCP(_ request: Request, to endpoint: HTTP1Endpoint)
+    async throws(NetworkError)
+    -> Response
+  {
     var isRetry = false
     while true {
       guard

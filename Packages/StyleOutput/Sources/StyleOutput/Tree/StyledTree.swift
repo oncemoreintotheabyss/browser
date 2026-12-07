@@ -53,6 +53,14 @@ public struct StyledTree: Sendable, Hashable {
     add(.text(text), origin: origin, parent: parent)
   }
 
+  /// Makes an element a replaced element showing `content`, or, with nil,
+  /// an ordinary element again. A replaced element's children are not
+  /// laid out.
+  public mutating func setReplacedContent(_ content: ReplacedContent?, of element: StyledNodeID) {
+    precondition(kind(of: element) == .element, "only an element is replaced")
+    nodes[element.index].replacedContent = content
+  }
+
   private mutating func add(
     _ content: StyledNode.Content,
     origin: StyledNodeOrigin,
@@ -96,6 +104,12 @@ public struct StyledTree: Sendable, Hashable {
   public func text(of node: StyledNodeID) -> String? {
     guard case .text(let text) = nodes[node.index].content else { return nil }
     return text
+  }
+
+  /// What a replaced element shows, or nil for an element that is not
+  /// replaced and for text.
+  public func replacedContent(of node: StyledNodeID) -> ReplacedContent? {
+    nodes[node.index].replacedContent
   }
 
   /// Where the node came from.

@@ -18,6 +18,7 @@ struct StyledNode: Sendable, Hashable {
 
   var content: Content
   var origin: StyledNodeOrigin
+  var replacedContent: ReplacedContent?
   var parent: StyledNodeID?
   var firstChild: StyledNodeID?
   var lastChild: StyledNodeID?

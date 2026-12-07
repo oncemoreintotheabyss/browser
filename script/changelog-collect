@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # Move pending changelog entries (changelog/unreleased/*.md, in the repo root
-# and in every package) into the top of each CHANGELOG.md's Unreleased
+# and in every package and app) into the top of each CHANGELOG.md's Unreleased
 # section, newest first, and delete the fragments.
 #
 #   script/changelog-collect           # collect everything, then commit the result as its own pull request

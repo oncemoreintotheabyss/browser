@@ -4,12 +4,13 @@
 # Add a changelog entry for your pull request. Run it once per change worth
 # noting; commit the file it prints.
 #
-#   script/changelog-add "Added the thing."                  # the package you are in, else the repo
+#   script/changelog-add "Added the thing."                  # the package or app you are in, else the repo
 #   script/changelog-add --package DOM "Added the thing."    # a package by name
+#   script/changelog-add --app Browser "Added the thing."    # an app by name
 #   script/changelog-add --repo "Changed CI."                 # the repo-wide changelog
 #
-# Each entry is its own file under changelog/unreleased/ (in the repo root or
-# the package), so two pull requests never edit the same file and never
+# Each entry is its own file under changelog/unreleased/ (in the repo root,
+# the package, or the app), so two pull requests never edit the same file and never
 # conflict. script/changelog-collect later moves them into CHANGELOG.md.
 
 require 'optparse'
@@ -21,14 +22,15 @@ repo = Changelog::Repo.new(root)
 target = nil
 
 parser = OptionParser.new do |options|
-  options.banner = 'usage: script/changelog-add [--package Name | --repo] "Entry text."'
+  options.banner = 'usage: script/changelog-add [--package Name | --app Name | --repo] "Entry text."'
+  options.on('--app NAME', 'Add to an app\'s changelog') { target = repo.app(it) }
   options.on('--package NAME', 'Add to a package\'s changelog') { target = repo.package(it) }
   options.on('--repo', 'Add to the repo-wide changelog') { target = root }
 end
 text = parser.parse(ARGV).join(' ')
 abort parser.banner if text.strip.empty?
 
-# Without a flag: the package whose folder you are in, otherwise the repo.
+# Without a flag: the package or app whose folder you are in, otherwise the repo.
 target ||= repo.directory_for(Dir.pwd)
 abort "no CHANGELOG.md in #{target}" unless File.exist?(File.join(target, 'CHANGELOG.md'))
 

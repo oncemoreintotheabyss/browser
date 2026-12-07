@@ -7,6 +7,20 @@ import WebKit
 struct WebKitNavigationFailure {
   let error: any Error
 
+  /// Whether the navigation was stopped by its own policy decision, as when
+  /// a response is downloaded instead of shown: `WebKitErrorDomain` 102,
+  /// "Frame load interrupted", which the SDK names in no Swift type.
+  var isInterruptedByPolicy: Bool {
+    let underlying: any Error
+    if case WebPage.NavigationError.failedProvisionalNavigation(let loadingError) = error {
+      underlying = loadingError
+    } else {
+      underlying = error
+    }
+    let bridged = underlying as NSError
+    return bridged.domain == "WebKitErrorDomain" && bridged.code == 102
+  }
+
   var navigationFailure: NavigationFailure {
     switch error {
     case WebPage.NavigationError.failedProvisionalNavigation(let underlyingError):

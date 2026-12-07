@@ -93,7 +93,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --create conformance-report
-          git add project/CONFORMANCE.md project/conformance.json
+          git add project/CONFORMANCE.md project/conformance.json project/conformance
           if git diff --cached --quiet; then
             echo "The report has not changed."
             exit 0

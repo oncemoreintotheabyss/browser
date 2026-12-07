@@ -93,6 +93,10 @@ Which elements are replaced is HTML's rendering section, so it is here; whether 
 
 `box-shadow` and `text-shadow` parse to `SpecifiedValue.shadows` and compute to `StyleOutput.Shadow` lists with lengths in pixels, a missing blur or spread as 0, and a missing color as `currentcolor` (resolved by Paint, against the element whose shadow it is; `text-shadow` inherits, and CSS Text Decoration resolves its `currentcolor` against the element whose text casts it).
 
+### Corner radii keep their percentages
+
+`border-radius` and its four corners compute to `StyleOutput.CornerRadius`, a pair of length-percentages: percentages of the border box's width and height are Paint's to resolve, and so is scaling overlapping radii down (CSS Backgrounds 3, section 5.5). An elliptical corner is a new `SpecifiedValue` case, `lengthPair`. Not yet: the flow-relative corners (`border-start-start-radius` and the rest), which need new `LogicalProperty` cases mapped by writing mode.
+
 ### Class lists are split on bytes, and a cache key hashes its parent once
 
 The `class` attribute was split twice per element (rule buckets and the ancestor filter) into `Character`-split, Unicode-lowercased strings. Now it is split on its UTF-8 bytes at ASCII white space; bucket keys are ASCII-lowercased (`asciiLowercased()` returns the string itself when it has no uppercase ASCII), on both the rule and the element side, so a class or ID with non-ASCII uppercase letters goes in a bucket by its own spelling and the matcher still decides; the ancestor filter hashes each class straight from the bytes. The style cache's key used to hash the whole parent `ComputedElement` for every child; `CacheKey` now carries the parent's hash, computed once and remembered while the next element has the same parent (comparing a parent with itself is a few pointer comparisons, since copies share their groups). Together about 18% faster on the benchmark page (see Benchmark). Rejected: interning parents by identity, which `ComputedElement` (a value) does not have.

@@ -34,6 +34,8 @@ enum ValueDescription {
     case .integer(let integer): "integer \(integer)"
     case .keyword(let keyword): keyword
     case .length(let length): self.length(length)
+    case .lengthPair(let horizontal, let vertical):
+      self.length(horizontal) + " " + self.length(vertical)
     case .listStyleType(let type): listStyleType(type)
     case .number(let number): "number \(self.number(number))"
     case .shadows(let shadows):

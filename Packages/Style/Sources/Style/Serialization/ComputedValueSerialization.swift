@@ -19,6 +19,10 @@ public enum ComputedValueSerialization {
     case .borderLeftStyle: style.borderLeftStyle.rawValue
     case .borderRightStyle: style.borderRightStyle.rawValue
     case .borderTopStyle: style.borderTopStyle.rawValue
+    case .borderBottomLeftRadius: radius(style.borderBottomLeftRadius)
+    case .borderBottomRightRadius: radius(style.borderBottomRightRadius)
+    case .borderTopLeftRadius: radius(style.borderTopLeftRadius)
+    case .borderTopRightRadius: radius(style.borderTopRightRadius)
     case .borderBottomWidth: pixels(style.borderBottomWidth)
     case .borderLeftWidth: pixels(style.borderLeftWidth)
     case .borderRightWidth: pixels(style.borderRightWidth)
@@ -52,6 +56,13 @@ public enum ComputedValueSerialization {
         + [shadow.offsetX, shadow.offsetY, shadow.blur, shadow.spread].map(pixels)
         .joined(separator: " ")
     }.joined(separator: ", ")
+  }
+
+  /// One value for a circular corner, two for an elliptical one.
+  static func radius(_ radius: CornerRadius) -> String {
+    let horizontal = lengthPercentage(radius.horizontal)
+    guard radius.horizontal != radius.vertical else { return horizontal }
+    return horizontal + " " + lengthPercentage(radius.vertical)
   }
 
   static func number(_ value: Double) -> String {

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<!-- Border radii: CSS Backgrounds 3, sections 5.1 and 5.2. Each element's title says what its corners must compute to, top-left, top-right, bottom-right, bottom-left. -->
+<style>
+  .one { border-radius: 8px; }
+  .elliptical { border-radius: 10px 20% / 5px; }
+  .em { font-size: 20px; border-top-left-radius: 0.5em 1em; }
+</style>
+<div class="one" title="8px each"></div>
+<div class="elliptical" title="10px 5px, 20% 5px, 10px 5px, 20% 5px"></div>
+<div class="em" title="top-left 10px 20px, the rest 0"></div>

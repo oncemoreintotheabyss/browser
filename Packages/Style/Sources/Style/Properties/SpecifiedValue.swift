@@ -22,6 +22,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case integer(Int)
   case keyword(String)
   case length(SpecifiedLength)
+  /// Two lengths, horizontal then vertical: an elliptical corner's radii.
+  case lengthPair(SpecifiedLength, SpecifiedLength)
   case listStyleType(ListStyleType)
   case number(Double)
   /// `box-shadow` or `text-shadow`: the shadows, the first on top; empty

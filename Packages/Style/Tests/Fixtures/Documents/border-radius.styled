@@ -1,0 +1,33 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  .one { border-radius: 8px; }\n  .elliptical { border-radius: 10px 20% / 5px; }\n  .em { font-size: 20px; border-top-left-radius: 0.5em 1em; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div.one
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      display: block;
+    "\n"
+    div.elliptical
+      border-bottom-left-radius: 20% 5px;
+      border-bottom-right-radius: 10px 5px;
+      border-top-left-radius: 10px 5px;
+      border-top-right-radius: 20% 5px;
+      display: block;
+    "\n"
+    div.em
+      border-top-left-radius: 10px 20px;
+      display: block;
+      font-size: 20px;
+    "\n"

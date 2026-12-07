@@ -24,6 +24,8 @@ enum PropertyCopier {
   private static let table: [StyleProperty: Copy] = [
     .backgroundColor: copier(\.backgroundColor),
     .borderBottomColor: copier(\.borderBottomColor),
+    .borderBottomLeftRadius: copier(\.borderBottomLeftRadius),
+    .borderBottomRightRadius: copier(\.borderBottomRightRadius),
     .borderBottomStyle: copier(\.borderBottomStyle),
     .borderBottomWidth: copier(\.borderBottomWidth),
     .borderLeftColor: copier(\.borderLeftColor),
@@ -33,6 +35,8 @@ enum PropertyCopier {
     .borderRightStyle: copier(\.borderRightStyle),
     .borderRightWidth: copier(\.borderRightWidth),
     .borderTopColor: copier(\.borderTopColor),
+    .borderTopLeftRadius: copier(\.borderTopLeftRadius),
+    .borderTopRightRadius: copier(\.borderTopRightRadius),
     .borderTopStyle: copier(\.borderTopStyle),
     .borderTopWidth: copier(\.borderTopWidth),
     .bottom: copier(\.bottom),

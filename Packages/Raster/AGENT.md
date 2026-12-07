@@ -72,23 +72,27 @@ A file that imports both SwiftUI and DisplayList sees two `Color`s, `Font`s, `Re
 
 ### Border sides that differ are painted in a group, then cut to the band
 
-When the sides differ in color, or any has a style other than a solid line, each side's part of the box is filled, without antialiasing and replacing what is under it, inside a transparency layer that is clipped to the band. The band's antialiased edge is therefore applied once. Rejected: clipping to each side's part and filling the band four times. Where two sides both touch a pixel on the band's curved edge, that pixel is blended twice and comes out heavier than the same border in one color; `BorderTests.roundedSidesTogetherCoverWhatOneColorCovers` caught it. Rejected: antialiasing the joins. Two half-covered fills leave the background showing through as a faint diagonal line. The cost is a jagged join at 1x and one layer per multi-colored border; a border of one color, the usual case, takes neither path and is a single fill.
+When the sides differ in color, or any has a style other than a solid line, each side's part of the box is filled, without antialiasing and replacing what is under it, inside a transparency layer that is clipped to the band. The band's antialiased edge is therefore applied once. Rejected: clipping to each side's part and filling the band four times. Where two sides both touch a pixel on the band's curved edge, that pixel is blended twice and comes out heavier than the same border in one color; `BorderTests.roundedSidesTogetherCoverWhatOneColorCovers` caught it. Rejected: antialiasing the joins by filling each side's part antialiased: two half-covered fills leave the background showing through as a faint diagonal line.
+
+When every side is one fill (`solid`, `inset`, `outset`: the usual multi-colored border), the joins are antialiased anyway, without that line: inside the same clipped layer the first side's color fills the whole band (not antialiased, since the clip does that once), and each later side's part is filled over it with antialiasing. A pixel on a join is then a blend of the two sides' colors, as in browsers, and the band is always wholly covered underneath. Sides with patterns or lines of their own (`dashed`, `dotted`, `double`, `groove`, `ridge`) keep the cut joins, since a base color would show through their gaps; their joins are jagged at 1x. A border of one color takes neither path and is a single fill.
 
 A side's part of the box is a six-cornered polygon: the two outer corners, the two corners of the padding box, and, where the padding box's corner is itself rounded, the far corner of that curve's bounding box. Rejected: half planes through the outer and inner corners. They are unbounded, and reach the band on the far side of the box.
 
-### Every border style is drawn; dash patterns are centered, not fitted
+### Every border style is drawn; dash patterns are fitted to their side
 
 Each side is painted in its own style inside the group described below, so styles can differ per side and all of them follow rounded corners.
 
 - `double`: the side's color, with the middle third of the width cleared. A side thinner than 3 CSS pixels is solid, since it has no room for a gap.
 - `inset`, `outset`: the top and left sides in one shade and the bottom and right in the other. The dark shade is two thirds of each color component; the light shade is the color itself.
 - `groove`, `ridge`: the outer half of the width as `inset` and the inner half as `outset`, or the reverse.
-- `dashed`: a stroke along the middle of the band, dashes and gaps three times the side's width, a dash centered on the middle of the side.
-- `dotted`: the same stroke with round dots as wide as the side and as far apart, a dot centered on the middle of the side.
+- `dashed`: a stroke along the middle of the band, dashes three times the side's width, a whole dash at each end and the gaps (about as long as a dash) stretched to fit; a side too short for two dashes is one (`BorderPattern`).
+- `dotted`: the same stroke with round dots as wide as the side, a whole dot at each end, spread evenly about a dot apart.
+
+A side's length for fitting is along the middle of its band, its straight part and half of each corner's curve (Ramanujan's approximation of a quarter ellipse), since the joins cut the corners about in half; the pattern still starts from the middle of the side, so `phase` puts a dash, a dot, or the middle of a gap there.
 
 A side's stroke is two paths that start at the middle of the side and run outward through the whole corner at each end (`BorderSideLine`); the side's region trims them at the joins. Starting in the middle makes the pattern symmetric without measuring the length of a curve.
 
-Limits: CSS leaves all of these proportions to the browser. The pattern is not fitted to the side, so a side can end in part of a dash or in a gap, and a corner can be empty; browsers adjust the gap so that sides end in whole dashes. Where a rounded corner joins sides of different widths, dots (which are as wide as their own side) do not fill the band. Browsers lighten very dark colors so that a black groove is still visible; here black stays black and the two halves look the same.
+Limits: CSS leaves all of these proportions to the browser. On a rounded corner the half-arc length is an approximation, so a dash there can end a little short of or past the join. Where a rounded corner joins sides of different widths, dots (which are as wide as their own side) do not fill the band. Browsers lighten very dark colors so that a black groove is still visible; here black stays black and the two halves look the same.
 
 ### Text: gray antialiasing, subpixel positions, no LCD smoothing
 

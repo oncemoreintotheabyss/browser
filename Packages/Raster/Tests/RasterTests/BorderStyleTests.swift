@@ -83,30 +83,43 @@ import Testing
     return try render([.drawBorder(border: border)], width: 40, height: 40)
   }
 
-  /// Dashes and gaps are three times the width, with a dash centered on
-  /// the middle of the side.
-  @Test func dashesAreCenteredOnTheSide() throws {
+  /// Dashes are three times the width, a whole dash at each end, the gaps
+  /// stretched to fit: on a 40 pixel side 2 wide, four dashes of 6 and
+  /// three gaps of 5⅓.
+  @Test func dashesStartAndEndWhole() throws {
     let bitmap = try Self.topSide(style: .dashed)
 
-    #expect(bitmap.isFilled(with: .red, columns: 17..<23, rows: 0..<2))
-    #expect(bitmap.isFilled(with: .clear, columns: 23..<29, rows: 0..<2))
-    #expect(bitmap.isFilled(with: .red, columns: 29..<35, rows: 0..<2))
-    #expect(bitmap.isFilled(with: .clear, columns: 11..<17, rows: 0..<2))
-    #expect(bitmap.isFilled(with: .red, columns: 5..<11, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .red, columns: 0..<6, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .clear, columns: 7..<11, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .red, columns: 12..<17, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .clear, columns: 18..<22, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .red, columns: 23..<28, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .clear, columns: 29..<34, rows: 0..<2))
+    #expect(bitmap.isFilled(with: .red, columns: 34..<40, rows: 0..<2))
     #expect(bitmap.isFilled(with: .clear, columns: 0..<40, rows: 2..<40))
   }
 
-  /// Dots are as wide as the side and as far apart, with a dot centered on
-  /// the middle of the side.
-  @Test func dotsAreCenteredOnTheSide() throws {
+  /// Dots are as wide as the side, a whole dot at each end, spread evenly:
+  /// on a 40 pixel side 2 wide, eleven dots 3.8 apart, one in the middle.
+  @Test func dotsStartAndEndWhole() throws {
     let bitmap = try Self.topSide(style: .dotted)
 
-    for center in [12, 16, 20, 24, 28] {
-      #expect(bitmap.pixel(column: center - 1, row: 0).alpha > 100)
-      #expect(bitmap.pixel(column: center, row: 1).alpha > 100)
-      #expect(bitmap.isFilled(with: .clear, columns: (center + 1)..<(center + 3), rows: 0..<2))
+    for column in [0, 19, 39] {
+      #expect(bitmap.pixel(column: column, row: 0).alpha > 100)
     }
+    #expect(bitmap.pixel(column: 2, row: 1).alpha < 100)
     #expect(bitmap.isFilled(with: .clear, columns: 0..<40, rows: 2..<40))
+  }
+
+  /// A side too short for two dashes and a gap is one dash.
+  @Test func aShortDashedSideIsOneDash() throws {
+    let outline = RoundedRectangle(rectangle: Rectangle(left: 0, top: 0, width: 10, height: 10))
+    let border = Border(
+      outline: outline, top: BorderEdge(width: 2, color: .red, style: .dashed),
+      right: .none, bottom: .none, left: .none)
+    let bitmap = try render([.drawBorder(border: border)], width: 10, height: 10)
+
+    #expect(bitmap.isFilled(with: .red, columns: 0..<10, rows: 0..<2))
   }
 
   /// Dashes follow a rounded corner instead of stopping at it.

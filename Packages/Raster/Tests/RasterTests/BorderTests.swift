@@ -50,10 +50,30 @@ import Testing
     // it the left side.
     #expect(bitmap.pixel(column: 3, row: 1) == .red)
     #expect(bitmap.pixel(column: 1, row: 3) == .black)
-    // Every pixel of the band belongs to exactly one side.
-    let painted = [Pixel.red, .green, .blue, .black].map { bitmap.count(of: $0) }.reduce(0, +)
-    #expect(painted == 400 - 100)
+    // The band is wholly covered, joins included: nothing shows through.
+    let band = (0..<20).flatMap { row in (0..<20).map { (row, $0) } }
+      .filter { row, column in !(5..<15).contains(row) || !(5..<15).contains(column) }
+    #expect(band.allSatisfy { bitmap.pixel(column: $1, row: $0).alpha == 255 })
     #expect(bitmap.count(of: .clear) == 100)
+  }
+
+  /// A pixel the diagonal crosses is a blend of the two sides' colors, as
+  /// browsers antialias joins, not wholly one of them.
+  @Test func joinsAreAntialiased() throws {
+    let border = Border(
+      outline: outline,
+      top: BorderEdge(width: 5, color: .red),
+      right: BorderEdge(width: 5, color: .red),
+      bottom: BorderEdge(width: 5, color: .red),
+      left: BorderEdge(width: 5, color: Color(red: 0, green: 0, blue: 1))
+    )
+
+    let bitmap = try render([.drawBorder(border: border)], width: 20, height: 20)
+
+    let onTheDiagonal = bitmap.pixel(column: 2, row: 2)
+    #expect(onTheDiagonal != .red)
+    #expect(onTheDiagonal != .blue)
+    #expect(onTheDiagonal.alpha == 255)
   }
 
   @Test func sideWithoutWidthDrawsNothing() throws {

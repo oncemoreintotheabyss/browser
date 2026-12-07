@@ -30,6 +30,11 @@ struct CanvasBackground {
   /// propagated.
   var propagatedFrom: Set<StyledNodeID> = []
 
+  /// The element whose background images are the canvas's, and its box:
+  /// their positioning area is that element's, and they paint over the
+  /// whole canvas (section 2.11.1).
+  var imageSource: (node: StyledNodeID, placed: PlacedBox)?
+
   /// The bottom-right corner of the root's border box.
   private var documentExtent = Point(x: 0, y: 0)
 
@@ -40,17 +45,34 @@ struct CanvasBackground {
       y: root.borderBox.origin.y + root.borderBox.size.height
     )
     propagatedFrom = [rootNode]
-    let rootColor = Self.backgroundColor(of: rootNode, in: styledTree)
-    if rootColor.alpha > 0 {
-      color = Color(rootColor)
+    let rootPlaced = PlacedBox(box: root, parentOrigin: .zero)
+    if Self.hasBackground(rootNode, in: styledTree) {
+      take(rootNode, placed: rootPlaced, in: styledTree)
       return
     }
     guard let body = Self.body(of: root, rootNode: rootNode, in: styledTree) else { return }
-    propagatedFrom.insert(body)
-    let bodyColor = Self.backgroundColor(of: body, in: styledTree)
-    if bodyColor.alpha > 0 {
-      color = Color(bodyColor)
+    propagatedFrom.insert(body.node)
+    take(
+      body.node, placed: PlacedBox(box: body.box, parentOrigin: rootPlaced.origin), in: styledTree)
+  }
+
+  /// Makes `node`'s background the canvas's.
+  private mutating func take(_ node: StyledNodeID, placed: PlacedBox, in tree: StyledTree) {
+    let backgroundColor = Self.backgroundColor(of: node, in: tree)
+    if backgroundColor.alpha > 0 {
+      color = Color(backgroundColor)
     }
+    if tree.style(of: node).backgroundImage.contains(where: { $0 != .none }) {
+      imageSource = (node, placed)
+    }
+  }
+
+  /// Whether an element has a background to give: a color that is not
+  /// transparent, or an image ("the computed value of background-image on
+  /// the root element is none and its background-color is transparent").
+  private static func hasBackground(_ node: StyledNodeID, in tree: StyledTree) -> Bool {
+    backgroundColor(of: node, in: tree).alpha > 0
+      || tree.style(of: node).backgroundImage.contains { $0 != .none }
   }
 
   /// The part of the canvas a display list fills: the viewport, and more
@@ -75,11 +97,11 @@ struct CanvasBackground {
     of root: BoxFragment,
     rootNode: StyledNodeID,
     in tree: StyledTree
-  ) -> StyledNodeID? {
+  ) -> (node: StyledNodeID, box: BoxFragment)? {
     for child in root.children {
       guard case .box(let box) = child, let node = box.node else { continue }
       if tree.parent(of: node) == rootNode, tree.kind(of: node) == .element {
-        return node
+        return (node, box)
       }
     }
     return nil

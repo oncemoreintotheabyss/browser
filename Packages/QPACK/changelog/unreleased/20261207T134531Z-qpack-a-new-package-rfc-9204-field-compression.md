@@ -1,0 +1,1 @@
+- QPACK, a new package: RFC 9204 field compression for HTTP/3, decoding all of qifs' QPACK-06 interop files.

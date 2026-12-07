@@ -35,6 +35,7 @@ enum ValueDescription {
     case .length(let length): self.length(length)
     case .listStyleType(let type): listStyleType(type)
     case .number(let number): "number \(self.number(number))"
+    case .textDecorationLine(let line): textDecorationLine(line)
     case .tokens(let tokens): "tokens(\(tokens.count))"
     }
   }
@@ -44,6 +45,13 @@ enum ValueDescription {
     if let percentage = length.percentage { parts.append(number(percentage) + "%") }
     parts += length.calculations.map(CalculationDescription.text)
     return parts.count == 1 ? parts[0] : "calc(" + parts.joined(separator: " + ") + ")"
+  }
+
+  static func textDecorationLine(_ line: TextDecorationLine) -> String {
+    [
+      line.underline ? "underline" : nil, line.overline ? "overline" : nil,
+      line.lineThrough ? "line-through" : nil, line.blink ? "blink" : nil,
+    ].compactMap(\.self).joined(separator: " ")
   }
 
   static func counterChanges(_ changes: [CounterChange]) -> String {

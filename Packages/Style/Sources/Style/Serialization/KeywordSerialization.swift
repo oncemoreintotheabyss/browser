@@ -24,6 +24,10 @@ enum KeywordSerialization {
     case .overflowY: style.overflowY.rawValue
     case .position: style.position.rawValue
     case .textAlign: style.textAlign.rawValue
+    case .textDecorationLine: decorationLine(style.textDecorationLine)
+    case .textDecorationStyle: style.textDecorationStyle.rawValue
+    case .textDecorationThickness: decorationThickness(style.textDecorationThickness)
+    case .textUnderlineOffset: underlineOffset(style.textUnderlineOffset)
     case .textWrapMode: style.textWrapMode.rawValue
     case .verticalAlign: verticalAlign(style.verticalAlign)
     case .visibility: style.visibility.rawValue
@@ -32,6 +36,29 @@ enum KeywordSerialization {
     case .writingMode: style.writingMode.rawValue
     case .zIndex: zIndex(style.zIndex)
     default: ""
+    }
+  }
+
+  private static func decorationLine(_ line: TextDecorationLine) -> String {
+    let keywords = [
+      line.underline ? "underline" : nil, line.overline ? "overline" : nil,
+      line.lineThrough ? "line-through" : nil, line.blink ? "blink" : nil,
+    ].compactMap(\.self)
+    return keywords.isEmpty ? "none" : keywords.joined(separator: " ")
+  }
+
+  private static func decorationThickness(_ thickness: TextDecorationThickness) -> String {
+    switch thickness {
+    case .auto: "auto"
+    case .fromFont: "from-font"
+    case .length(let pixels): ComputedValueSerialization.pixels(pixels)
+    }
+  }
+
+  private static func underlineOffset(_ offset: TextUnderlineOffset) -> String {
+    switch offset {
+    case .auto: "auto"
+    case .length(let pixels): ComputedValueSerialization.pixels(pixels)
     }
   }
 

@@ -225,6 +225,11 @@ all: initial
   position: initial
   right: initial
   text-align: initial
+  text-decoration-color: initial
+  text-decoration-line: initial
+  text-decoration-style: initial
+  text-decoration-thickness: initial
+  text-underline-offset: initial
   text-wrap-mode: initial
   top: initial
   vertical-align: initial

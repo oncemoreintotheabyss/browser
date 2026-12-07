@@ -13,6 +13,7 @@ public enum ComputedValueSerialization {
     case .borderRightColor: color(style.borderRightColor)
     case .borderTopColor: color(style.borderTopColor)
     case .color: color(style.color)
+    case .textDecorationColor: color(style.textDecorationColor)
     case .borderBottomStyle: style.borderBottomStyle.rawValue
     case .borderLeftStyle: style.borderLeftStyle.rawValue
     case .borderRightStyle: style.borderRightStyle.rawValue

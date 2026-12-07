@@ -107,7 +107,11 @@ enum UserAgentStylesheet {
     sub, sup { line-height: normal; font-size: smaller; }
     :link { color: LinkText; }
     :visited { color: VisitedText; }
+    :link, :visited { text-decoration: underline; }
     :any-link:active { color: ActiveText; }
+    abbr[title], acronym[title] { text-decoration: dotted underline; }
+    ins, u { text-decoration: underline; }
+    del, s, strike { text-decoration: line-through; }
     mark { background: yellow; color: black; }
     q::before { content: open-quote; }
     q::after { content: close-quote; }

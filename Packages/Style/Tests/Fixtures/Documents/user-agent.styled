@@ -89,6 +89,7 @@ html
       " "
       a
         color: rgb(0, 0, 238);
+        text-decoration-line: underline;
         "link"
       " "
       a

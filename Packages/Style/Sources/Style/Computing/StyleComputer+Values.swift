@@ -10,8 +10,11 @@ extension StyleComputer {
     case .fontFamily, .fontSize, .fontStretch, .fontStyle, .fontWeight, .lineHeight:
       computeFont(value, for: property, in: &style)
     case .backgroundColor, .borderBottomColor, .borderLeftColor, .borderRightColor,
-      .borderTopColor, .color:
+      .borderTopColor, .color, .textDecorationColor:
       computeColor(value, for: property, in: &style)
+    case .textDecorationLine, .textDecorationStyle, .textDecorationThickness,
+      .textUnderlineOffset:
+      computeDecoration(value, for: property, in: &style)
     case .borderBottomWidth, .borderLeftWidth, .borderRightWidth, .borderTopWidth:
       guard let side = BorderWidths.sides.first(where: { $0.width == property }) else { return }
       style.update(side.keyPath, to: borderWidth(value, in: style))
@@ -62,6 +65,7 @@ extension StyleComputer {
     case .borderRightColor: style.update(\.borderRightColor, to: color)
     case .borderTopColor: style.update(\.borderTopColor, to: color)
     case .color: style.update(\.color, to: color.resolved(currentColor: parent.style.color))
+    case .textDecorationColor: style.update(\.textDecorationColor, to: color)
     default: break
     }
   }

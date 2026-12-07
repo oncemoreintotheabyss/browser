@@ -1,0 +1,107 @@
+{
+  "description": "flex-direction: column. In a 300-tall column, an item that grows 1 beside a 50-tall one takes the other 250, and both stretch to the 400 width. In an auto-height column, items keep their heights (30 and 40, stacked at 0 and 30) and the container is 70 tall; align-items: center centers a 100-wide item at 150. column-reverse in a 300-tall column puts the first item at the bottom.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 4,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "height": 300
+          },
+          "children": [
+            {
+              "node": 2,
+              "style": {
+                "display": "block",
+                "flex-grow": 1
+              }
+            },
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "height": 50
+              }
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column"
+          },
+          "children": [
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "height": 30
+              }
+            },
+            {
+              "node": 6,
+              "style": {
+                "display": "block",
+                "height": 40
+              }
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "align-items": "center"
+          },
+          "children": [
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "height": 30,
+                "width": 100
+              }
+            }
+          ]
+        },
+        {
+          "node": 12,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column-reverse",
+            "height": 300
+          },
+          "children": [
+            {
+              "node": 10,
+              "style": {
+                "display": "block",
+                "height": 30
+              }
+            },
+            {
+              "node": 11,
+              "style": {
+                "display": "block",
+                "height": 40
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

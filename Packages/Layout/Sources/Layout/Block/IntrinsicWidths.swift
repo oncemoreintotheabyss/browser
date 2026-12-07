@@ -36,6 +36,7 @@ struct IntrinsicWidths {
       let width = ReplacedSize(of: box, content: content, edges: edges, in: nil).width
       return IntrinsicSizes(minimum: width, maximum: width)
     }
+    if box.isFlexContainer { return flexContentSizes(of: box) }
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest
       // min-content contribution of its in-flow or floated children"; and

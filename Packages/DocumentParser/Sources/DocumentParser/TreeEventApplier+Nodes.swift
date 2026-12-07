@@ -23,6 +23,9 @@ extension TreeEventApplier {
     if description.namespace == .html, description.localName == "selectedcontent" {
       hasCreatedSelectedContent = true
     }
+    if description.localName == "script", let position = description.position {
+      scriptStartLines[id.rawValue] = position.line
+    }
   }
 
   /// The DOM made the template contents when it created the `template`; this names them.

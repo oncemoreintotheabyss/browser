@@ -25,6 +25,9 @@ struct TreeEventApplier {
   /// nothing for an `option` or `select` to copy into, and the search is skipped.
   var hasCreatedSelectedContent = false
 
+  /// The start tag line of each `script` element this parse created, by parser identifier.
+  var scriptStartLines: [Int: Int] = [:]
+
   init(document: NodeID, root: NodeID) {
     self.document = document
     self.root = root
@@ -74,17 +77,14 @@ struct TreeEventApplier {
       moveChildren(from: node(source), into: node(destination), in: &tree)
     case .remove(let id):
       tree.dom.remove(node(id))
-    case .runScript(let id):
-      runScript(node(id))
+    case .runScript:
+      // The caller hands the script to its ScriptElementHandling after this event.
+      break
     case .setDocumentMode(let mode):
       tree.dom.setMode(NamespaceMapping.documentMode(mode), of: document)
     }
   }
 
-  /// The seam for running scripts. A `</script>` end tag closed `script`; a consumer that
-  /// runs scripts prepares and runs it here, before the next event is pulled. Scripts do not
-  /// run yet, so this does nothing.
-  ///
-  /// https://html.spec.whatwg.org/multipage/parsing.html#scriptEndTag
-  private func runScript(_ script: NodeID) {}
+  /// The line of a `script` element's start tag, for the script's error messages.
+  func startLine(of script: HTMLNodeID) -> Int? { scriptStartLines[script.rawValue] }
 }

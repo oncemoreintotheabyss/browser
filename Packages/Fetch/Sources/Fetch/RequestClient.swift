@@ -25,6 +25,18 @@ public struct RequestClient: Sendable {
   /// https://html.spec.whatwg.org/multipage/webappapis.html#concept-environment-top-level-origin
   public var topLevelOrigin: WebURL.Origin
 
+  /// Whether the client is in a frame with an ancestor not same-site with the top-level
+  /// origin; then its site for cookies is opaque and every request it makes is cross-site.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsers.html#concept-document-has-cross-site-ancestor
+  public var hasCrossSiteAncestor = false
+
+  /// HTML's "site for cookies": the top-level origin, or an opaque origin when an ancestor is
+  /// cross-site.
+  ///
+  /// https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-site-for-cookies
+  public var siteForCookies: WebURL.Origin { hasCrossSiteAncestor ? .opaque : topLevelOrigin }
+
   /// The policy container's referrer policy, which main fetch uses when a request has none.
   /// Empty is the default policy.
   public var referrerPolicy: ReferrerPolicy

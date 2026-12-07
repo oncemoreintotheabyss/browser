@@ -1,0 +1,2 @@
+@charset "no-such-encoding";
+p::after { content: "é" }

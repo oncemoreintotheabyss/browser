@@ -1,0 +1,1 @@
+- Site icons show in tabs and in the Bookmarks and History lists.

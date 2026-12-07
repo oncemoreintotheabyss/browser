@@ -49,6 +49,7 @@ public struct BrowserWindow: View {
       }
     }
     .task(openFirstTabs)
+    .environment(model.siteIcons)
   }
 
   /// The selected tab. Each tab is a distinct view, so that one tab's focus

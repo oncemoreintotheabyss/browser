@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One tab in the tab bar: its title, which engine renders it when there is
+/// One tab in the tab bar: its site's icon, its title, which engine renders it when there is
 /// a choice, and a button to close it. Pressing the title selects the tab.
 struct TabBarItem: View {
   let tab: BrowserTabViewModel
@@ -13,6 +13,7 @@ struct TabBarItem: View {
     HStack(spacing: 4) {
       Button(action: select) {
         HStack(spacing: 6) {
+          SiteIconView(url: tab.pageURL)
           Text(tab.title)
             .lineLimit(1)
             .truncationMode(.tail)

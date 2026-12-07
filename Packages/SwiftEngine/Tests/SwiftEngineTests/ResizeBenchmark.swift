@@ -38,12 +38,7 @@ struct ResizeBenchmark {
         stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
       ).style(tree, document: document.document)
     }
-    report("Layout") { _ = layout.fragmentTree(for: styled.tree) }
-    let timing = TimingMeasurer()
-    report("Layout, timed") {
-      _ = DocumentLayout(viewport: size, textMeasurer: timing).fragmentTree(for: styled.tree)
-    }
-    print("Line breaking: \(timing.calls / 5) calls, \(timing.milliseconds / 5) ms a layout")
+    reportLayout(of: styled, size: size)
     report("Text index") {
       _ = PageText(dom: tree, styledDocument: styled, fragmentTree: fragments)
     }
@@ -51,10 +46,39 @@ struct ResizeBenchmark {
     report("Paint") {
       _ = DocumentPainter(styledTree: styled.tree, scale: scale).displayList(for: fragments)
     }
-    report("Whole render") {
+    report("Whole render, new measurer") {
       _ = RenderedPage(
-        document: document, viewport: size, scale: scale, textMeasurer: textMeasurer)
+        document: document, viewport: size, scale: scale, textMeasurer: TextMeasurer())
     }
+    var width = size.width
+    report("Whole render at a new width, same measurer") {
+      width -= 10
+      _ = RenderedPage(
+        document: document, viewport: Size(width: width, height: size.height), scale: scale,
+        textMeasurer: textMeasurer)
+    }
+  }
+
+  /// Layout alone: with a new measurer, at a new width with a warm one,
+  /// and how much of it is breaking lines.
+  private func reportLayout(of styled: StyledDocument, size: Size) {
+    report("Layout, new measurer") {
+      _ = DocumentLayout(viewport: size, textMeasurer: TextMeasurer()).fragmentTree(
+        for: styled.tree)
+    }
+    var width = size.width
+    report("Layout at a new width, same measurer") {
+      width -= 10
+      _ = DocumentLayout(
+        viewport: Size(width: width, height: size.height), textMeasurer: textMeasurer
+      )
+      .fragmentTree(for: styled.tree)
+    }
+    let timing = TimingMeasurer()
+    report("Layout, timed") {
+      _ = DocumentLayout(viewport: size, textMeasurer: timing).fragmentTree(for: styled.tree)
+    }
+    print("Line breaking: \(timing.calls / 5) calls, \(timing.milliseconds / 5) ms a layout")
   }
 
   /// The best of five runs, so a stray stall does not count.

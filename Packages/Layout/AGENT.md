@@ -78,7 +78,9 @@ With floats, a block's contents depend on where it is (a line beside a float is 
 
 "Done" is defined by web-platform-tests, `css/CSS2/` and the `css/css-*` folders for the newer modules. They are reference tests: a page and a second page that must render the same. Running them needs parsing, Style, Paint, and Raster, so they cannot run yet and there is no ratchet yet. When the whole pipeline exists, the ratchet (expected failures per upstream file) belongs in whichever package runs it.
 
-Until then:
+One part already runs: **web-platform-tests `css/css-flexbox` pages that check their own layout** with `check-layout-th.js` (151 of them at the pinned commit). `FlexboxConformanceTests` parses each with DocumentParser, styles it with Style (its `style` elements and the stylesheets it links to, read from the checkout by `SuiteStylesheetLoader`), lays it out at 800 by 600 with `FixedWidthTextMeasurer`, and checks every element's `data-expected-width`, `-height`, `-client-width`, `-client-height`, `-bounding-client-rect-width` and `-height`, `data-offset-x`, and `data-offset-y` as the script does (`PlacedBoxes`: `offsetLeft` and `offsetTop` from the offset parent's padding edge, or the document's origin under `body`), rounded to whole pixels. A page passes when every check holds; any other `data-expected-*` attribute fails it. The pages expected to fail are listed in `Tests/ExpectedFailures/wpt/css/css-flexbox.txt`; `LAYOUT_TIGHTEN_RATCHET=1 script/test` drops the ones that pass, `LAYOUT_WPT_VERBOSE=1` prints each failure's mismatches. 52 of 151 pass; most failures are vertical writing modes, baseline alignment, images, and scripts that change the page. Results go to the conformance report as "wpt css-flexbox" under CSS. DocumentParser, DOM, and Style are dependencies of the test target only.
+
+For everything else, until then:
 
 - `script/bootstrap` fetches nine folders of `css/CSS2`, four of `css/css-text`, and `css/css-lists` at a pinned commit to `Suites/wpt`, for reading.
 - There is no ratchet: nothing runs wpt, so there is no pass count to hold.

@@ -100,6 +100,7 @@ final class BrowserWindowViewModel {
       suggestionStore: store,
       siteIcons: siteIcons,
       downloads: downloads,
+      zoomStore: store,
       restoredURL: restoredURL
     )
   }

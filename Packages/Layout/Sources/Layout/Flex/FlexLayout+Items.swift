@@ -1,0 +1,90 @@
+import DisplayList
+import StyleOutput
+
+extension FlexLayout {
+  /// An item with its flex base size, hypothetical main size, and main
+  /// size limits (section 9.2, step 3, and section 4.5), and for a column
+  /// its width, which its height depends on.
+  func prepared(_ item: FlexItem) -> FlexItem {
+    var item = item
+    let style = item.box.style
+    if axes.isRow {
+      let sizes = ItemWidths(layout: self, item: item)
+      item.flexBaseSize = sizes.flexBaseSize
+      item.maximumMainSize = sizes.width(Self.size(style.maxWidth)) ?? .infinity
+      item.minimumMainSize = sizes.minimum
+    } else {
+      item.crossSize = columnItemWidth(item)
+      let sizes = ItemHeights(layout: self, item: item)
+      item.flexBaseSize = sizes.flexBaseSize
+      item.maximumMainSize = sizes.height(Self.size(style.maxHeight)) ?? .infinity
+      item.minimumMainSize = sizes.minimum
+    }
+    item.hypotheticalMainSize = item.clamped(item.flexBaseSize)
+    item.targetMainSize = item.hypotheticalMainSize
+    return item
+  }
+
+  /// A column item's width before lines are known: the container's
+  /// content width less margins, padding, and border when it stretches
+  /// (section 9.4, step 11), else its `width`, else fit-content.
+  private func columnItemWidth(_ item: FlexItem) -> Double {
+    let style = item.box.style
+    let available = max(0, inside.width - item.crossMarginSum - item.edges.horizontal)
+    let sizes = ItemWidths(layout: self, item: item)
+    var width: Double
+    if let specified = sizes.width(style.width) {
+      width = specified
+    } else if item.alignment(container: container.style) == .stretch,
+      item.crossMargins.start != nil, item.crossMargins.end != nil
+    {
+      width = available
+    } else {
+      width = min(max(sizes.contents.minimum, available), sizes.contents.maximum)
+    }
+    if let maximum = sizes.width(Self.size(style.maxWidth)) { width = min(width, maximum) }
+    if let minimum = sizes.width(style.minWidth) { width = max(width, minimum) }
+    return width
+  }
+
+  /// Lays an item out as a block at a content width, and at a content
+  /// height when one is given (`min-height` and `max-height` still
+  /// apply); the fragment's border box is at the origin.
+  func laidOut(_ item: FlexItem, width: Double, height: Double?) -> (BoxFragment, Point) {
+    var unused = FloatContext()
+    let block = blockLayout.layout(
+      item.box,
+      in: inside,
+      at: .origin,
+      floats: &unused,
+      width: BlockWidth.Solution(
+        content: width,
+        marginLeft: item.box.style.marginLeft.lengthPercentage?.resolved(against: inside.width)
+          ?? 0,
+        marginRight: item.box.style.marginRight.lengthPercentage?.resolved(against: inside.width)
+          ?? 0),
+      height: height
+    )
+    var fragment = block.fragment
+    fragment.borderBox.origin = .zero
+    return (fragment, block.relativeOffset)
+  }
+
+  /// The content height an item comes to at a content width.
+  func contentHeight(of item: FlexItem, width: Double) -> Double {
+    laidOut(item, width: width, height: nil).0.borderBox.size.height - item.edges.vertical
+  }
+}
+
+extension FlexLayout {
+  /// A `max-width` or `max-height` read as a size; `none` is `auto`.
+  static func size(_ maximum: MaximumSize) -> PreferredSize {
+    switch maximum {
+    case .fitContent: .fitContent
+    case .lengthPercentage(let value): .lengthPercentage(value)
+    case .maxContent: .maxContent
+    case .minContent: .minContent
+    case .none: .auto
+    }
+  }
+}

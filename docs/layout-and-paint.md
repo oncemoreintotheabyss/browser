@@ -9,6 +9,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 - **Inline layout.** Each paragraph is handed to Typesetting, which breaks lines by the Unicode line breaking algorithm (with `word-break` and `overflow-wrap`), reorders bidirectional text, and shapes whole runs. Layout does white space processing for every `white-space-collapse` value, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
 - **Floats and `clear`**, and relative positioning.
 - **List markers.** Outside markers sit before the list item's first line, on its baseline, without moving it; inside markers are the first thing on the line.
+- **Flexbox.** Rows and columns, reversed or not, on one line or wrapping; growing and shrinking with min and max sizes; `order`; gaps; `justify-content`, `align-items`, `align-self`, and `align-content`; auto margins; text in a flex container as an anonymous item. Not yet: baseline alignment and absolutely positioned children.
 - **Absolute and fixed positioning.** Boxes leave normal flow and are placed in their containing block (the nearest positioned ancestor's padding box, or the viewport) by CSS 2's width and height equations, from their static position when their insets are `auto`.
 - **Paint.** `Paint` walks the fragment tree in CSS 2's painting order (Appendix E): canvas background propagated from the root or body, backgrounds, borders in every line style, text, `visibility`, `opacity`, `overflow` clipping, floats, and stacking contexts with `z-index`.
 - **Text positions and selection.** Each text fragment says which offsets of its DOM text node it shows (through white space collapsing), where the caret goes between its characters (right-to-left included), and its bidi level, so the Swift engine hit tests a point to a DOM position and Paint highlights a selection behind the text, line by line.
@@ -25,7 +26,7 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 
 - Sticky positioning (laid out as static).
 - `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
-- Flexbox, grid, tables, replaced elements (images, and image list markers), justification, `text-indent`.
+- Grid, tables, replaced elements (images, and image list markers), justification, `text-indent`.
 - Link underlines, rounded corners, background images, shadows, transforms.
 - Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.
 - Acid1. `Packages/RenderPage/AGENT.md` lists exactly what each stage lacks to render it.

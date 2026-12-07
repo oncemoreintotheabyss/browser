@@ -1,0 +1,44 @@
+{
+  "description": "A flex row inside a float, which shrinks to fit it: the row's max-content width is the sum of its items' widths and the 10 gap between them, 50 + 10 + 30 = 90, so the float is 90 wide and the items sit side by side.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "flex",
+            "float": "left",
+            "column-gap": 10
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "width": 50,
+                "height": 20
+              }
+            },
+            {
+              "node": 4,
+              "style": {
+                "display": "block",
+                "width": 30,
+                "height": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

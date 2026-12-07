@@ -35,8 +35,12 @@ struct RenderedPage: Sendable {
   private let linkResolver: LinkResolver
   private let indicatedPartFinder: IndicatedPartFinder
 
+  /// - Parameter authorStylesheets: The document's author stylesheets, as
+  ///   `PagePreparation` loaded them; nil reads its `style` elements and
+  ///   fetches nothing.
   init(
     document: LoadedDocument,
+    authorStylesheets: [Stylesheet]? = nil,
     viewport: Size,
     scale: Double,
     textMeasurer: any TextMeasuring = TextMeasurer()
@@ -46,12 +50,13 @@ struct RenderedPage: Sendable {
       height: viewport.height,
       resolution: scale
     )
-    styledDocument = StyleResolver.styleDocument(
-      document.tree.dom,
-      document: document.document,
-      environment: environment,
-      textMeasurer: textMeasurer
-    )
+    let stylesheets =
+      [Stylesheet.userAgentHTML]
+      + (authorStylesheets
+        ?? DocumentStylesheets.authorStylesheets(in: document.tree.dom, document: document.document))
+    styledDocument = StyleResolver(
+      stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
+    ).style(document.tree.dom, document: document.document)
     let layout = DocumentLayout(viewport: viewport, textMeasurer: textMeasurer)
     fragmentTree = layout.fragmentTree(for: styledDocument.tree)
     hitTester = HitTester(fragmentTree: fragmentTree)

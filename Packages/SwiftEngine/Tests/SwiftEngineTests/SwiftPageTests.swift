@@ -44,6 +44,14 @@ import WebURL
     #expect(!page.canGoBack)
   }
 
+  @Test func linkedAndImportedStylesheetsAreLoadedBeforeThePageIsShown() async throws {
+    try await load("linked.html")
+    // imported.css makes the div 2000 pixels tall and linked.css takes the
+    // body's margin away; wrong-type.txt, served as text/plain, would make
+    // it 5000.
+    #expect(page.rendered?.contentSize.height == 2000)
+  }
+
   @Test func clickingALinkLoadsItsAddress() async throws {
     try await load("first.html")
     page.activateLink(at: Point(x: 5, y: 10))

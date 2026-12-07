@@ -55,6 +55,7 @@ final class Painter {
     case .drawGlyphRun(let glyphRun): draw(glyphRun)
     case .drawImage(let image, let source, let destination):
       draw(image, source: source, destination: destination)
+    case .fillGradient(let rectangle, let gradient): fill(rectangle, gradient: gradient)
     case .fillRectangle(let rectangle, let color): fill(rectangle, color: color)
     case .fillRoundedRectangle(let roundedRectangle, let color):
       fill(roundedRectangle, color: color)

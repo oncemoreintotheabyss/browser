@@ -1,0 +1,1 @@
+- Fetch uses HTTP/3 by default where a server offers it, now that a stall with servers that open GREASE streams is fixed.

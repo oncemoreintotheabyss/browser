@@ -1,3 +1,4 @@
+import CoreGraphics
 import DOM
 import DisplayList
 import DocumentLoader
@@ -31,6 +32,10 @@ struct RenderedPage: Sendable {
 
   let scale: Double
 
+  /// The decoded images the display list's `drawImage` commands name, for
+  /// Raster.
+  let images: [ImageIdentifier: CGImage]
+
   private let hitTester: HitTester
   private let linkResolver: LinkResolver
   private let indicatedPartFinder: IndicatedPartFinder
@@ -38,9 +43,13 @@ struct RenderedPage: Sendable {
   /// - Parameter authorStylesheets: The document's author stylesheets, as
   ///   `PagePreparation` loaded them; nil reads its `style` elements and
   ///   fetches nothing.
+  /// - Parameter images: What the document's `img` elements show, as
+  ///   `PagePreparation` loaded them; none by default, so each is an empty
+  ///   box sized by its attributes.
   init(
     document: LoadedDocument,
     authorStylesheets: [Stylesheet]? = nil,
+    images: PageImages = PageImages(),
     viewport: Size,
     scale: Double,
     textMeasurer: any TextMeasuring = TextMeasurer()
@@ -54,9 +63,12 @@ struct RenderedPage: Sendable {
       [Stylesheet.userAgentHTML]
       + (authorStylesheets
         ?? DocumentStylesheets.authorStylesheets(in: document.tree.dom, document: document.document))
-    styledDocument = StyleResolver(
+    var styled = StyleResolver(
       stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
     ).style(document.tree.dom, document: document.document)
+    styled.markImages(in: document.tree.dom) { images.content(of: $0) }
+    styledDocument = styled
+    self.images = images.decoded
     let layout = DocumentLayout(viewport: viewport, textMeasurer: textMeasurer)
     fragmentTree = layout.fragmentTree(for: styledDocument.tree)
     hitTester = HitTester(fragmentTree: fragmentTree)

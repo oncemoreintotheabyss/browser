@@ -29,6 +29,7 @@ struct PageCanvas: View, Equatable {
           key: BandKey(rendering: shownCount, band: index, scale: displayScale),
           displayList: bands.displayList(ofBand: index),
           size: bands.size(ofBand: index),
+          decodedImages: rendered.images,
           images: images
         )
       }

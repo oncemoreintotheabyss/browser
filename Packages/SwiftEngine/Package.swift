@@ -23,6 +23,7 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../EngineInterface"),
     .package(path: "../Fetch"),
+    .package(path: "../Images"),
     .package(path: "../Layout"),
     .package(path: "../Paint"),
     .package(path: "../Raster"),
@@ -37,8 +38,8 @@ let package = Package(
       name: "SwiftEngine",
       dependencies: [
         "Cookies", "CSSParser", "DisplayList", "DocumentLoader", "DocumentParser", "DOM",
-        "EngineInterface", "Fetch", "Layout", "Paint", "Raster", "Style", "StyleOutput",
-        "TextEncoding", "Typesetting", "WebURL",
+        "EngineInterface", "Fetch", "Images", "Layout", "Paint", "Raster", "Style",
+        "StyleOutput", "TextEncoding", "Typesetting", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

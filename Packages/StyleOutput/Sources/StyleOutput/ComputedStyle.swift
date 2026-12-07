@@ -27,6 +27,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialFlex = Shared(FlexGroup())
   private static let initialDecoration = Shared(DecorationGroup())
   private static let initialFont = Shared(FontGroup())
+  private static let initialGrid = Shared(GridGroup())
   private static let initialSize = Shared(SizeGroup())
   private static let initialSpacing = Shared(SpacingGroup())
   private static let initialText = Shared(TextGroup())
@@ -37,6 +38,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var flex: Shared<FlexGroup>
   var decoration: Shared<DecorationGroup>
   var font: Shared<FontGroup>
+  var grid: Shared<GridGroup>
   var size: Shared<SizeGroup>
   var spacing: Shared<SpacingGroup>
   var text: Shared<TextGroup>
@@ -49,6 +51,7 @@ public struct ComputedStyle: Sendable, Hashable {
     flex = Self.initialFlex
     decoration = Self.initialDecoration
     font = Self.initialFont
+    grid = Self.initialGrid
     size = Self.initialSize
     spacing = Self.initialSpacing
     text = Self.initialText
@@ -90,6 +93,7 @@ extension ComputedStyle: Codable {
     decoration = Self.shared(
       try DecorationGroup(from: container), orInitial: Self.initialDecoration)
     font = Self.shared(try FontGroup(from: container), orInitial: Self.initialFont)
+    grid = Self.shared(try GridGroup(from: container), orInitial: Self.initialGrid)
     size = Self.shared(try SizeGroup(from: container), orInitial: Self.initialSize)
     spacing = Self.shared(try SpacingGroup(from: container), orInitial: Self.initialSpacing)
     text = Self.shared(try TextGroup(from: container), orInitial: Self.initialText)
@@ -105,6 +109,7 @@ extension ComputedStyle: Codable {
     try flex.value.encode(to: &container)
     try decoration.value.encode(to: &container)
     try font.value.encode(to: &container)
+    try grid.value.encode(to: &container)
     try size.value.encode(to: &container)
     try spacing.value.encode(to: &container)
     try text.value.encode(to: &container)

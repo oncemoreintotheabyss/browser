@@ -26,7 +26,11 @@ struct PageContentView: View {
           rendered: rendered, shownCount: page.renderer.shownCount, images: page.bandImages
         )
         .equatable()
-        .modifier(SelectionPointer(page: page) { isFocused = true })
+        #if os(iOS)
+          .modifier(TouchSelection(page: page))
+        #else
+          .modifier(SelectionPointer(page: page) { isFocused = true })
+        #endif
         .onContinuousHover { phase in
           switch phase {
           case .active(let location): page.hover(at: Point(x: location.x, y: location.y))

@@ -40,6 +40,12 @@ extension SwiftPage {
     setSelection(all)
   }
 
+  /// Selects `selection`, as find in page does with its current match.
+  func select(_ selection: Selection) {
+    selectionAnchor = nil
+    setSelection(selection)
+  }
+
   /// Drops the selection, as a new document does.
   func clearSelection() {
     selectionAnchor = nil

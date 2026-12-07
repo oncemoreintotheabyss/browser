@@ -23,7 +23,7 @@ Consumed: `HPACK` (`HPACKHeaderField`, `HPACKInteger`, `HPACKHuffman`: QPACK's i
 
 Run `script/bootstrap` once, then `script/test` (in release: see Decisions).
 
-- [qpackers/qifs](https://github.com/qpackers/qifs) at `da52cd936b3e34dac7ac12aa8066fc57676af106` (MIT), the head of `master`: every file five encoders (f5, ls-qpack, nghttp3, proxygen, qthingey, quinn) wrote for the QPACK-06 offline interop, decoded with the table capacity and blocked-stream limit its name gives, each stream's header list compared with its QIF's. 528 of 528 files, reported as "qifs" under "Networking", one result per encoder. The interop starts with the table at its full capacity without an instruction saying so, so the harness sends one first. `examples` is left out: its QIF does not hold what its streams encode.
+- [qpackers/qifs](https://github.com/qpackers/qifs) at `da52cd936b3e34dac7ac12aa8066fc57676af106` (MIT), the head of `master`: every file six encoders (f5, ls-qpack, nghttp3, proxygen, qthingey, quinn) wrote for the QPACK-06 offline interop, decoded with the table capacity and blocked-stream limit its name gives, each stream's header list compared with its QIF's. 528 of 528 files, reported as "qifs" under "Networking", one result per encoder. The interop starts with the table at its full capacity without an instruction saying so, so the harness sends one first. `examples` is left out: its QIF does not hold what its streams encode.
 - Every QIF header list encoded by this encoder and decoded back.
 - `QPACKDecoderStreamTests`: acknowledgments, insert count increments, blocking, cancellation, and the limits.
 

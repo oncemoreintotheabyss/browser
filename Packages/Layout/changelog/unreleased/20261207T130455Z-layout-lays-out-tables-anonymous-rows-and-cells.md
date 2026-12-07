@@ -1,0 +1,1 @@
+- Layout lays out tables: anonymous rows and cells, auto column widths, row heights, header and footer groups, captions, and vertical-align in cells.

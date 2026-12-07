@@ -88,6 +88,11 @@ struct BlockLayout {
     in containingBlock: ContainingBlock
   ) -> BlockWidth.Solution {
     let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
+    if box.isTable {
+      return rules.resolvedTable(
+        contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box),
+        isShrinkToFit: box.kind == .atomicInline || box.isFloat)
+    }
     guard box.kind == .atomicInline || box.isFloat else { return rules.resolved() }
     return rules.resolvedShrinkingToFit(
       contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box))

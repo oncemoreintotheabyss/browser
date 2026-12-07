@@ -7,7 +7,7 @@ import WebKit
 /// The links are read from the document with JavaScript, in a content world
 /// of their own so the page's scripts cannot see or alter the call. The icon
 /// is fetched with `URLSession`, since `WebPage` has no way to fetch a
-/// resource for the app.
+/// resource for the app, with a copy of WebKit's cookies.
 @MainActor
 struct WebKitIconLoader {
   /// Returns each `<link>` with an `href` as `[href, rel, sizes]`, the

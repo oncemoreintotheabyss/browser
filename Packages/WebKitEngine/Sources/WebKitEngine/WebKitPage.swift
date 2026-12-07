@@ -16,7 +16,6 @@ final class WebKitPage: Page {
   @ObservationIgnored private let webPage = WebPage()
   @ObservationIgnored private var navigationWatcher: Task<Void, Never>?
   @ObservationIgnored private var iconLoad: Task<Void, Never>?
-  @ObservationIgnored private let iconSession = URLSession(configuration: .ephemeral)
 
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
@@ -96,8 +95,10 @@ final class WebKitPage: Page {
   /// replacing any fetch still under way for an earlier one.
   private func loadIcon() {
     iconLoad?.cancel()
-    iconLoad = Task { [weak self, webPage, iconSession] in
-      let icon = await WebKitIconLoader(webPage: webPage, session: iconSession).load()
+    iconLoad = Task { [weak self, webPage] in
+      let session = await WebKitCookieSession.session()
+      defer { session.finishTasksAndInvalidate() }
+      let icon = await WebKitIconLoader(webPage: webPage, session: session).load()
       guard !Task.isCancelled else { return }
 
       self?.icon = icon

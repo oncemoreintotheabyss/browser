@@ -1,0 +1,79 @@
+import StyleOutput
+
+extension StyleComputer {
+  /// The background layer properties: each layer's value computed, the
+  /// list kept as long as it was declared.
+  ///
+  /// `background-position` computes each axis to a `<length-percentage>`
+  /// from the near edge: an offset from the far edge `o` is `100% - o`.
+  /// `background-size` lengths compute to pixels.
+  func computeBackground(
+    _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
+  ) {
+    guard case .backgroundLayers(let values) = value else { return }
+    let context = lengths(of: style)
+    switch property {
+    case .backgroundClip: style.update(\.backgroundClip, to: values.compactMap(Self.box))
+    case .backgroundImage: style.update(\.backgroundImage, to: values.compactMap(Self.image))
+    case .backgroundOrigin: style.update(\.backgroundOrigin, to: values.compactMap(Self.box))
+    case .backgroundPosition:
+      style.update(\.backgroundPosition, to: values.compactMap { Self.position($0, context) })
+    case .backgroundRepeat:
+      style.update(\.backgroundRepeat, to: values.compactMap(Self.repeatStyle))
+    case .backgroundSize:
+      style.update(\.backgroundSize, to: values.compactMap { Self.size($0, context) })
+    default: break
+    }
+  }
+
+  private static func box(_ value: BackgroundLayerValue) -> BackgroundBox? {
+    guard case .box(let box) = value else { return nil }
+    return box
+  }
+
+  private static func image(_ value: BackgroundLayerValue) -> BackgroundImage? {
+    guard case .image(let image) = value else { return nil }
+    return image
+  }
+
+  private static func repeatStyle(_ value: BackgroundLayerValue) -> BackgroundRepeat? {
+    guard case .repeatStyle(let repeatStyle) = value else { return nil }
+    return repeatStyle
+  }
+
+  private static func position(_ value: BackgroundLayerValue, _ context: LengthContext)
+    -> BackgroundPosition?
+  {
+    guard case .position(let horizontal, let vertical) = value else { return nil }
+    return BackgroundPosition(
+      horizontal: offset(horizontal, context), vertical: offset(vertical, context))
+  }
+
+  private static func offset(_ offset: PositionOffset, _ context: LengthContext)
+    -> LengthPercentage
+  {
+    let fromNear = context.lengthPercentage(offset.offset)
+    guard offset.isFromFarEdge else { return fromNear }
+    switch fromNear {
+    case .length(let pixels): return .calculation(pixels: -pixels, percent: 100)
+    case .percentage(let percent): return .percentage(percent: 100 - percent)
+    case .calculation(let pixels, let percent):
+      return .calculation(pixels: -pixels, percent: 100 - percent)
+    }
+  }
+
+  private static func size(_ value: BackgroundLayerValue, _ context: LengthContext)
+    -> BackgroundSize?
+  {
+    guard case .size(let size) = value else { return nil }
+    switch size {
+    case .contain: return .contain
+    case .cover: return .cover
+    case .explicit(let width, let height):
+      func computed(_ length: SpecifiedLength?) -> LengthPercentageOrAuto {
+        length.map { .lengthPercentage(context.lengthPercentage($0)) } ?? .auto
+      }
+      return .explicit(width: computed(width), height: computed(height))
+    }
+  }
+}

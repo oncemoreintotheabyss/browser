@@ -59,6 +59,7 @@ html
       "style"
     "\n"
     p#nested
+      background-image: url("dots.png") from nested/inner.css;
       color: rgb(0, 0, 4);
       display: block;
       margin-bottom: 16px;

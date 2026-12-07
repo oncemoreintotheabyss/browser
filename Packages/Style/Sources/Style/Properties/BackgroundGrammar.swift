@@ -1,0 +1,109 @@
+import CSSParser
+import StyleOutput
+
+/// The grammars of one background layer's values: CSS Backgrounds 3,
+/// sections 2.3 to 2.9.
+enum BackgroundGrammar {
+  /// `<bg-image> = <image> | none`. A URL is kept as written; its
+  /// stylesheet's URL is added once the stylesheet is read
+  /// (`Stylesheet.relativeImages(to:)`). Gradients and the other image
+  /// functions match, so the declaration is kept, but draw nothing yet.
+  static func image(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    switch cursor.next {
+    case .token(let token):
+      switch token.kind {
+      case .url(let url):
+        _ = cursor.consume()
+        return .image(.url(ImageReference(url: url)))
+      case .identifier(let name) where name.lowercased() == "none":
+        _ = cursor.consume()
+        return .image(.none)
+      default:
+        return nil
+      }
+    case .function(let function):
+      let name = function.name.lowercased()
+      if name == "url" || name == "src" {
+        guard case .string(let url) = ValueCursor(function.value).next?.tokenKind else {
+          return nil
+        }
+        _ = cursor.consume()
+        return .image(.url(ImageReference(url: url)))
+      }
+      guard
+        name == "image" || name == "image-set" || name == "cross-fade"
+          || name.hasSuffix("gradient")
+      else { return nil }
+      _ = cursor.consume()
+      return .image(.none)
+    default:
+      return nil
+    }
+  }
+
+  /// `<visual-box> = border-box | padding-box | content-box`.
+  static func box(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    guard let keyword = cursor.nextKeyword, let box = BackgroundBox(rawValue: keyword) else {
+      return nil
+    }
+    _ = cursor.consume()
+    return .box(box)
+  }
+
+  /// `<repeat-style> = repeat-x | repeat-y | <repetition>{1,2}`.
+  static func repeatStyle(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    if cursor.consumeKeyword("repeat-x") {
+      return .repeatStyle(BackgroundRepeat(horizontal: .repeat, vertical: .noRepeat))
+    }
+    if cursor.consumeKeyword("repeat-y") {
+      return .repeatStyle(BackgroundRepeat(horizontal: .noRepeat, vertical: .repeat))
+    }
+    guard let first = repetition(&cursor) else { return nil }
+    let second = repetition(&cursor) ?? first
+    return .repeatStyle(BackgroundRepeat(horizontal: first, vertical: second))
+  }
+
+  private static func repetition(_ cursor: inout ValueCursor) -> BackgroundRepeat.Style? {
+    guard let keyword = cursor.nextKeyword, let style = BackgroundRepeat.Style(rawValue: keyword)
+    else { return nil }
+    _ = cursor.consume()
+    return style
+  }
+
+  /// `<bg-size> = [ <length-percentage [0,∞]> | auto ]{1,2} | cover |
+  /// contain`. "If only one value is given the second is assumed to be
+  /// auto."
+  static func size(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    if cursor.consumeKeyword("cover") { return .size(.cover) }
+    if cursor.consumeKeyword("contain") { return .size(.contain) }
+    guard let width = sizeComponent(&cursor) else { return nil }
+    let height: SpecifiedLength? = sizeComponent(&cursor) ?? nil
+    return .size(.explicit(width: width, height: height))
+  }
+
+  /// A length, or `.some(nil)` for `auto`, or nil when neither is next.
+  private static func sizeComponent(_ cursor: inout ValueCursor) -> SpecifiedLength?? {
+    if cursor.consumeKeyword("auto") { return .some(nil) }
+    guard let length = cursor.consumeLength(allowsPercentage: true, range: .nonNegative) else {
+      return nil
+    }
+    return .some(length)
+  }
+
+  /// `<bg-position>`, CSS Backgrounds 3, section 2.6.
+  /// The longest run of up to four parts that is a position wins, since a
+  /// position may be followed by other values of the layer.
+  static func position(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    for count in stride(from: 4, through: 1, by: -1) {
+      var trial = cursor
+      var parts: [PositionPart] = []
+      while parts.count < count, let part = trial.attempt(PositionPart.parse) {
+        parts.append(part)
+      }
+      guard parts.count == count, let axes = PositionPart.axes(of: parts) else { continue }
+      cursor = trial
+      return .position(horizontal: axes.horizontal, vertical: axes.vertical)
+    }
+    return nil
+  }
+}

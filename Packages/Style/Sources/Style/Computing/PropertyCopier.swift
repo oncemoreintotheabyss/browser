@@ -22,7 +22,13 @@ enum PropertyCopier {
 
   /// One entry per property, in alphabetical order.
   private static let table: [StyleProperty: Copy] = [
+    .backgroundClip: copier(\.backgroundClip),
     .backgroundColor: copier(\.backgroundColor),
+    .backgroundImage: copier(\.backgroundImage),
+    .backgroundOrigin: copier(\.backgroundOrigin),
+    .backgroundPosition: copier(\.backgroundPosition),
+    .backgroundRepeat: copier(\.backgroundRepeat),
+    .backgroundSize: copier(\.backgroundSize),
     .borderBottomColor: copier(\.borderBottomColor),
     .borderBottomLeftRadius: copier(\.borderBottomLeftRadius),
     .borderBottomRightRadius: copier(\.borderBottomRightRadius),

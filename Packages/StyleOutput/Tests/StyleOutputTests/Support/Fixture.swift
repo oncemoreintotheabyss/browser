@@ -3,6 +3,7 @@ import StyleOutput
 
 /// A styled tree file in `Tests/Fixtures/`.
 enum Fixture: String, CaseIterable {
+  case backgrounds
   case everyProperty = "every-property"
   case generatedContent = "generated-content"
   case headingsAndParagraphs = "headings-and-paragraphs"

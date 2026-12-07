@@ -56,6 +56,31 @@ import Testing
     try expectMatch(png, sample: sample, path: "html")
   }
 
+  /// Images are read from files beside the HTML, so this page is drawn from
+  /// its HTML only; a styled tree names images by number and carries none.
+  @Test(arguments: [1.0, 2.0])
+  func imagesMatchTheirReferenceImage(scale: Double) throws {
+    let sample = Sample(name: "images", scale: scale, hasText: true)
+    let png = try sample.pipeline.png(of: .html(sample.html))
+    if ReferenceImage.isRecording {
+      try png.write(to: sample.reference)
+    }
+    try expectMatch(png, sample: sample, path: "html")
+  }
+
+  @Test func imagesAreReadOnceAndNumberedInTreeOrder() throws {
+    let sample = Sample(name: "images", scale: 1, hasText: true)
+    let page = try sample.pipeline.styledPage(ofHTMLFile: sample.html)
+    let replaced = (0..<page.tree.count).map(StyledNodeID.init(index:))
+      .compactMap { page.tree.replacedContent(of: $0) }
+    let colors = ReplacedContent(
+      image: 1, naturalWidth: 4, naturalHeight: 2, pixelWidth: 4, pixelHeight: 2)
+
+    #expect(replaced == [colors, colors, colors, ReplacedContent()])
+    #expect(page.images.count == 1)
+    #expect(page.images[ImageIdentifier(rawValue: 1)]?.width == 4)
+  }
+
   /// Style's output for each page is its styled tree, except where Style
   /// still differs from browsers (see the package's Decisions).
   @Test(arguments: ["boxes", "headings-and-paragraphs"])

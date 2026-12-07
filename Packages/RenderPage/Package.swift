@@ -21,6 +21,8 @@ let package = Package(
   dependencies: [
     .package(path: "../DisplayList"),
     .package(path: "../DocumentLoader"),
+    .package(path: "../DOM"),
+    .package(path: "../Images"),
     .package(path: "../Layout"),
     .package(path: "../Paint"),
     .package(path: "../Raster"),
@@ -40,8 +42,8 @@ let package = Package(
     .target(
       name: "RenderPage",
       dependencies: [
-        "DisplayList", "DocumentLoader", "Layout", "Paint", "Raster", "Style", "StyleOutput",
-        "Typesetting", "WebURL",
+        "DisplayList", "DocumentLoader", "DOM", "Images", "Layout", "Paint", "Raster", "Style",
+        "StyleOutput", "Typesetting", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

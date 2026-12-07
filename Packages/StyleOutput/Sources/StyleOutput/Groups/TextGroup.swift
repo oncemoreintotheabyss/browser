@@ -12,6 +12,7 @@ struct TextGroup: Hashable, Sendable {
   var overflowWrap = OverflowWrap.normal
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
+  var textShadow: [Shadow] = []
   var textWrapMode = TextWrapMode.wrap
   var visibility = Visibility.visible
   var whiteSpaceCollapse = WhiteSpaceCollapse.collapse
@@ -32,6 +33,7 @@ struct TextGroup: Hashable, Sendable {
     overflowWrap = try container.value(of: .overflowWrap, default: overflowWrap)
     tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
+    textShadow = try container.value(of: .textShadow, default: textShadow)
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
     visibility = try container.value(of: .visibility, default: visibility)
     whiteSpaceCollapse = try container.value(of: .whiteSpaceCollapse, default: whiteSpaceCollapse)
@@ -56,6 +58,7 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(overflowWrap, as: .overflowWrap, unless: initial.overflowWrap)
     try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
+    try container.encode(textShadow, as: .textShadow, unless: initial.textShadow)
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
     try container.encode(visibility, as: .visibility, unless: initial.visibility)
     try container.encode(
@@ -132,6 +135,13 @@ extension ComputedStyle {
   public var textAlign: TextAlign {
     get { text.value.textAlign }
     set { text.value.textAlign = newValue }
+  }
+
+  /// `text-shadow`, the first shadow on top. Initial value: `none`, an
+  /// empty list. Inherited.
+  public var textShadow: [Shadow] {
+    get { text.value.textShadow }
+    set { text.value.textShadow = newValue }
   }
 
   /// `text-wrap-mode`, half of `white-space`. Initial value: `wrap`.

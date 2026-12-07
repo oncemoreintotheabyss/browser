@@ -1,6 +1,7 @@
 /// The properties that say what kind of box an element makes and how it is
 /// taken out of, or kept in, normal flow. None of them inherit.
 struct BoxGroup: Hashable, Sendable {
+  var boxShadow: [Shadow] = []
   var boxSizing = BoxSizing.contentBox
   var clear = Clear.none
   var display = Display.inline
@@ -15,6 +16,7 @@ struct BoxGroup: Hashable, Sendable {
   init() {}
 
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
+    boxShadow = try container.value(of: .boxShadow, default: boxShadow)
     boxSizing = try container.value(of: .boxSizing, default: boxSizing)
     clear = try container.value(of: .clear, default: clear)
     display = try container.value(of: .display, default: display)
@@ -29,6 +31,7 @@ struct BoxGroup: Hashable, Sendable {
 
   func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
     let initial = Self()
+    try container.encode(boxShadow, as: .boxShadow, unless: initial.boxShadow)
     try container.encode(boxSizing, as: .boxSizing, unless: initial.boxSizing)
     try container.encode(clear, as: .clear, unless: initial.clear)
     try container.encode(display, as: .display, unless: initial.display)
@@ -43,6 +46,13 @@ struct BoxGroup: Hashable, Sendable {
 }
 
 extension ComputedStyle {
+  /// `box-shadow`, the first shadow on top. Initial value: `none`, an
+  /// empty list.
+  public var boxShadow: [Shadow] {
+    get { box.value.boxShadow }
+    set { box.value.boxShadow = newValue }
+  }
+
   /// `box-sizing`. Initial value: `content-box`.
   public var boxSizing: BoxSizing {
     get { box.value.boxSizing }

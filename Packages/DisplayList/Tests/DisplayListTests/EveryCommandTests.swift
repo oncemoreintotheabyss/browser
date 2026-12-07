@@ -29,7 +29,7 @@ import Testing
     #expect(commands[1] == .pushClip(rectangle: small))
     #expect(commands[2] == .pushRoundedClip(roundedRectangle: rounded))
     #expect(commands[3] == .pushOpacity(opacity: 0.25))
-    #expect(commands[10...] == [.popOpacity, .popClip, .popClip, .popTransform])
+    #expect(commands[13...] == [.popOpacity, .popClip, .popClip, .popTransform])
   }
 
   @Test func decodesFills() throws {
@@ -76,6 +76,32 @@ import Testing
 
     #expect(commands[7] == .drawGlyphRun(glyphRun: installed))
     #expect(commands[8] == .drawGlyphRun(glyphRun: loaded))
+  }
+
+  @Test func decodesGradients() throws {
+    let commands = try Fixture.everyCommand.displayList().commands
+    let black = GradientStop(offset: 0, color: .black)
+    let white = GradientStop(offset: 1, color: .white)
+
+    #expect(
+      commands[10]
+        == .fillGradient(
+          rectangle: large,
+          gradient: .linear(
+            start: Point(x: 1, y: 2), end: Point(x: 31, y: 2), stops: [black, white])
+        ))
+    #expect(
+      commands[11]
+        == .fillGradient(
+          rectangle: large,
+          gradient: .radial(
+            center: Point(x: 16, y: 22), radii: Size(width: 15, height: 20),
+            stops: [GradientStop(offset: 0.5, color: .white)])))
+    #expect(
+      commands[12]
+        == .fillGradient(
+          rectangle: large,
+          gradient: .conic(center: Point(x: 16, y: 22), startAngle: 45, stops: [])))
   }
 
   @Test func decodesImage() throws {

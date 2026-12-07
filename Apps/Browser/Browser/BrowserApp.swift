@@ -18,6 +18,8 @@ struct BrowserApp: App {
         BrowserSettingsView(model: model)
       }
       AboutWindow()
+      BookmarksWindow(model: model)
+      HistoryWindow(model: model)
     #endif
   }
 

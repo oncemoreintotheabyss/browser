@@ -14,7 +14,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 
 - `ComputedStyle`: one typed member per CSS longhand, named after the property in lowerCamelCase (`margin-top` is `marginTop`). `ComputedStyle()` and `ComputedStyle.initial` have every property at its initial value. `ComputedStyle(inheritingFrom:)` is what an element starts from before declarations apply: inherited properties from the parent, the rest initial. It is also the style of an anonymous box.
 - `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
-- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`.
+- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `Shadow`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`.
 - `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
 - `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `naturalAspectRatio`. Set with `StyledTree.setReplacedContent(_:of:)`, read with `replacedContent(of:)`.
 - `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
@@ -60,6 +60,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
 - `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
 - `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.
+- `box-shadow` and `text-shadow` are lists of `Shadow`, the first on top, empty for `none`: `[{ "offsetX": 2, "offsetY": 3, "blur": 4, "spread": 1, "color": …, "isInset": true }]`, where `blur`, `spread`, `color` (`currentcolor`), and `isInset` may be left out.
 
 A styled tree is nested the way the document is:
 

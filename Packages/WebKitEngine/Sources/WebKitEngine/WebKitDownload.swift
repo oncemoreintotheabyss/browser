@@ -3,7 +3,8 @@ import Foundation
 import Observation
 
 /// A file a WebKit page saves instead of showing, fetched with `URLSession`
-/// because `WebPage` hands no download to its owner.
+/// because `WebPage` hands no download to its owner, with WebKit's cookies
+/// (`WebKitCookieSession`) and the request the page made when it is known.
 @MainActor
 @Observable
 final class WebKitDownload: Download {
@@ -13,13 +14,13 @@ final class WebKitDownload: Download {
   private(set) var expectedBytes: Int64?
   private(set) var state = DownloadState.inProgress
 
-  @ObservationIgnored private let session: URLSession
+  @ObservationIgnored private let request: URLRequest
   @ObservationIgnored private var task: URLSessionDownloadTask?
 
-  init(sourceURL: URL, fileURL: URL, session: URLSession) {
+  init(request: URLRequest, sourceURL: URL, fileURL: URL) {
+    self.request = request
     self.sourceURL = sourceURL
     self.fileURL = fileURL
-    self.session = session
     start()
   }
 
@@ -45,10 +46,16 @@ final class WebKitDownload: Download {
     let delegate = WebKitDownloadDelegate(fileURL: fileURL) { [weak self] event in
       Task { @MainActor in self?.handle(event) }
     }
-    let task = session.downloadTask(with: sourceURL)
-    task.delegate = delegate
-    self.task = task
-    task.resume()
+    Task { [request] in
+      let session = await WebKitCookieSession.session()
+      guard state == .inProgress, task == nil else { return }
+
+      let task = session.downloadTask(with: request)
+      task.delegate = delegate
+      self.task = task
+      task.resume()
+      session.finishTasksAndInvalidate()
+    }
   }
 
   private func handle(_ event: WebKitDownloadDelegate.Event) {

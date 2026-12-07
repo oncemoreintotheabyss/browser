@@ -14,9 +14,9 @@ struct WebKitNavigationDecider: WebPage.NavigationDeciding {
     for action: WebPage.NavigationAction,
     preferences: inout WebPage.NavigationPreferences
   ) async -> WKNavigationActionPolicy {
-    guard action.shouldPerformDownload, let url = action.request.url else { return .allow }
+    guard action.shouldPerformDownload else { return .allow }
 
-    downloads.start(url, contentDisposition: nil)
+    downloads.start(action.request, contentDisposition: nil)
     return .cancel
   }
 
@@ -27,7 +27,7 @@ struct WebKitNavigationDecider: WebPage.NavigationDeciding {
       !response.canShowMimeType || DownloadFilename.isAttachment(contentDisposition: disposition)
     guard isDownload, let url = response.response.url else { return .allow }
 
-    downloads.start(url, contentDisposition: disposition)
+    downloads.start(URLRequest(url: url), contentDisposition: disposition)
     return .cancel
   }
 }

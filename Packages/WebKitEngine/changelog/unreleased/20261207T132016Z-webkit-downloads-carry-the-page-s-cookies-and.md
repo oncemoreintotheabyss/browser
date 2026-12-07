@@ -1,0 +1,1 @@
+- WebKit downloads carry the page's cookies, and download links keep their request.

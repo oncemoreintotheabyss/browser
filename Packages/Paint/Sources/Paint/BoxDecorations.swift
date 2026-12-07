@@ -18,19 +18,36 @@ struct BoxDecorations {
   let style: ComputedStyle
   let snapping: PixelSnapping
 
-  /// The commands, in painting order: the background color, then the
-  /// border.
+  /// Where the background images the style names were loaded.
+  let styledTree: StyledTree
+
+  /// The commands, in painting order: the background color, the background
+  /// images from the bottom layer up, then the border.
+  ///
+  /// The color is painted within the bottom layer's `background-clip` box
+  /// (CSS Backgrounds 3, section 2.2: "the background color is clipped
+  /// according to the background-clip value associated with the bottom-most
+  /// background image layer").
   func commands(paintsBackground: Bool) -> [Command] {
     var commands: [Command] = []
     let borderBox = snapping.snap(placed.borderBox)
     let radii = CornerRadii(style: style, borderBox: borderBox)
-    let background = style.backgroundColor.resolved(currentColor: style.color)
-    if paintsBackground, background.alpha > 0, borderBox.size.width > 0, borderBox.size.height > 0 {
-      commands.append(
-        radii.isZero
-          ? .fillRectangle(rectangle: borderBox, color: Color(background))
-          : .fillRoundedRectangle(
-            roundedRectangle: radii.rounding(borderBox), color: Color(background)))
+    let boxes = BackgroundBoxes(placed: placed, snapping: snapping)
+    if paintsBackground {
+      let colorBox = boxes.rectangle(of: style.backgroundClip.last ?? .borderBox)
+      let background = style.backgroundColor.resolved(currentColor: style.color)
+      if background.alpha > 0, colorBox.size.width > 0, colorBox.size.height > 0 {
+        // Rounded only when clipped to the border box: the inner corners of
+        // a padding or content box are not worked out yet.
+        commands.append(
+          radii.isZero || colorBox != borderBox
+            ? .fillRectangle(rectangle: colorBox, color: Color(background))
+            : .fillRoundedRectangle(
+              roundedRectangle: radii.rounding(borderBox), color: Color(background)))
+      }
+      commands += BackgroundImagePainter(
+        styledTree: styledTree, style: style, snapping: snapping, boxes: boxes
+      ).commands()
     }
     if let border = border(outside: borderBox, radii: radii) {
       commands.append(.drawBorder(border: border))

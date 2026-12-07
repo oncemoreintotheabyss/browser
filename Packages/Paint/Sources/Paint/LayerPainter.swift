@@ -239,7 +239,8 @@ struct LayerPainter {
     guard let node = placed.box.node else { return }
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
-    let decorations = BoxDecorations(placed: placed, style: style, snapping: snapping)
+    let decorations = BoxDecorations(
+      placed: placed, style: style, snapping: snapping, styledTree: styledTree)
     commands.append(
       contentsOf: decorations.commands(paintsBackground: !propagatedBackgrounds.contains(node))
     )

@@ -24,6 +24,22 @@ public struct SystemGlyphRunShaper: GlyphRunShaping {
     }
     return runs
   }
+
+  /// The first available font's metrics, read with CoreText; the Ahem
+  /// stand-in when no font resolves.
+  public func fontMetrics(of style: ComputedStyle) -> FontMetrics {
+    guard let font = resolver.resolve(FontRequest(style)),
+      let metrics = resolver.metrics(of: font.font)
+    else { return AhemMetrics().fontMetrics(of: style) }
+    return metrics
+  }
+}
+
+/// A shaper used only for its default metrics.
+private struct AhemMetrics: GlyphRunShaping {
+  func glyphRuns(of text: String, style: ComputedStyle, origin: Point, color: Color) -> [GlyphRun] {
+    []
+  }
 }
 
 extension FontRequest {

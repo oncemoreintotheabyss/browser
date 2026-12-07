@@ -33,6 +33,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - Backgrounds: `background-color` over the border box.
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style. `none` and `hidden` are a width of 0. A border none of whose sides draws is left out.
 - Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top. Fragments of only spaces and tabs are skipped. Runs from fallback fonts follow each other by their advances.
+- Text decorations (CSS Text Decoration 3 and 4): each text fragment takes the decorations of its element and of the ancestors they propagate from, stopping after an atomic inline, a float, or an absolutely positioned box (`TextDecorationPainter`). Each decorating box draws in its own `text-decoration-color` (`currentcolor` its own `color`), style, and thickness (`auto` and `from-font` the font's underline thickness, at least one device pixel), from its own font's metrics (`GlyphRunShaping.fontMetrics(of:)`): underlines at the font's underline position moved by `text-underline-offset`, overlines at the ascent, line-throughs at half the x-height, across the whole fragment, spaces included. Underlines and overlines are painted before the text, line-throughs after, outer boxes' first. `solid` is a `fillRectangle`, `double` two, `dotted` and `dashed` a `drawBorder` with only its top side.
 - Selected text: with a `TextSelectionHighlight`, a `fillRectangle` in its color right before each text fragment that holds selected text, spanning the selected characters (from the fragment's caret positions, so right-to-left text is right) and the line box's height, snapped like a background. Selected spaces are highlighted too.
 - `visibility: hidden` and `collapse`: the box paints nothing of its own; its descendants still paint if they are visible.
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
@@ -43,7 +44,8 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 Not painted yet, and what is missing for it:
 
 - Text in a right-to-left direction: Layout now reorders bidirectional text (through Typesetting), and a right-to-left run is a text fragment of its own with its text in logical order, but Paint shapes every fragment left to right, so such a run is drawn backwards. `TextFragment` needs to say its direction (or its bidi level): a contract change to both packages and their fixtures.
-- `border-radius`, background images, `background-clip`, `box-shadow`, outlines, `text-decoration`, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
+- `border-radius`, background images, `background-clip`, `box-shadow`, outlines, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
+- Text decorations: a `wavy` line is drawn straight; hanging spaces at the end of a line are decorated with the rest of its fragment; `text-underline-position` and skipping ink are not done.
 - Replaced elements (images): no fragment or style carries an image.
 - Sticky positioning: Layout lays sticky boxes out as static, since nothing scrolls.
 - The root's and the body's `overflow` propagate to the viewport (CSS Overflow 3, section 3.3); the viewport is the surface, so the root clips nothing and the body's `overflow` clips the body as if it were any box.
@@ -60,6 +62,10 @@ Painting is defined by web-platform-tests reference tests (`css/CSS2/zindex`, `c
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Decorations are found by walking up from the text, and drawn per fragment
+
+A text fragment's decorations come from walking its text node's ancestors in the styled tree, which is where the decorating boxes are, stopping where CSS stops propagation; the computed style carries only each element's own decorations (StyleOutput's decision). Each fragment draws its own pieces of the lines, so a decorated inline box broken across lines is decorated on every line without a pass of its own. Positions come from the decorating box's font, through `GlyphRunShaping.fontMetrics(of:)`, a new requirement with a default (Ahem's proportions) so other conformers keep compiling and tests stay independent of installed fonts. Rejected: lines spanning a whole inline box piece (one command per box, but a piece's rectangle is its border box, not the text's extent, and text inside it can be in other fonts); a new `DisplayList` command for decorations (a contract change for what fills and border sides already draw). Known costs: metrics are read for every decorated fragment, and a wave is drawn straight.
 
 ### The selection highlight is painted with each text fragment, as tall as its line
 

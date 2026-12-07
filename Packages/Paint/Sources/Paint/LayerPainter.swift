@@ -194,7 +194,9 @@ struct LayerPainter {
   /// says it draws nothing. The baseline is snapped to a device pixel, the
   /// horizontal position is not (Raster keeps glyphs at fractional
   /// positions, so they stay where Layout measured them). Selected text has
-  /// its highlight painted first, behind it, spaces included.
+  /// its highlight painted first, behind it, spaces included. Underlines
+  /// and overlines go between the highlight and the text, line-throughs
+  /// over the text, spaces included (`TextDecorationPainter`).
   private mutating func paintText(_ text: TextFragment, parentOrigin: Point) {
     let style = styledTree.style(of: text.node)
     guard style.visibility == .visible else { return }
@@ -203,16 +205,25 @@ struct LayerPainter {
     {
       commands.append(.fillRectangle(rectangle: snapping.snap(highlight), color: color))
     }
-    guard text.text.contains(where: { $0 != " " && $0 != "\t" }) else { return }
     let origin = Point(
       x: parentOrigin.x + text.rectangle.origin.x,
       y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)
     )
-    let runs = textShaper.glyphRuns(
-      of: text.text, style: style, origin: origin, color: Color(style.color))
-    for run in runs where !run.glyphs.isEmpty {
-      commands.append(.drawGlyphRun(glyphRun: run))
+    let decorations = TextDecorationPainter(
+      styledTree: styledTree, textShaper: textShaper, snapping: snapping)
+    let decorating = decorations.decoratingStyles(of: text.node)
+    let rectangle = Rectangle(origin: origin, size: text.rectangle.size)
+    commands += decorations.commands(
+      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
+    if text.text.contains(where: { $0 != " " && $0 != "\t" }) {
+      let runs = textShaper.glyphRuns(
+        of: text.text, style: style, origin: origin, color: Color(style.color))
+      for run in runs where !run.glyphs.isEmpty {
+        commands.append(.drawGlyphRun(glyphRun: run))
+      }
     }
+    commands += decorations.commands(
+      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .overText)
   }
 
   /// A box's background and border, unless it is not visible.

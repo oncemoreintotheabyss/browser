@@ -1,0 +1,133 @@
+import Fetch
+import Foundation
+import WebURL
+
+/// A private HTTP cache (RFC 9111): one user's, so `private` responses and responses to
+/// requests with `Authorization` may be stored. It is an `HTTPCachePartition` for Fetch, over
+/// a `CacheStore` in memory or on disk, with a clock passed in.
+///
+/// Only `GET` responses are stored, whole; a `HEAD` request may be answered from a stored
+/// `GET`. A request with `Range` is not answered from the cache.
+///
+/// https://www.rfc-editor.org/rfc/rfc9111
+public struct PrivateCache: HTTPCachePartition {
+  public let store: any CacheStore
+  public let clock: any CacheClock
+  /// The largest body stored, in bytes.
+  public var maximumBodySize: Int
+
+  public init(
+    store: any CacheStore = MemoryCacheStore(),
+    clock: any CacheClock = SystemCacheClock(),
+    maximumBodySize: Int = 16 * 1024 * 1024
+  ) {
+    self.store = store
+    self.clock = clock
+    self.maximumBodySize = maximumBodySize
+  }
+
+  /// The cache key (section 2): the URL without its fragment. Only `GET` is stored, so the
+  /// method is left out.
+  static func primaryKey(_ url: WebURL) -> String {
+    // A serialized URL's first `#` starts its fragment: earlier ones are percent-encoded.
+    String(url.serialized.prefix { $0 != "#" })
+  }
+
+  /// Whether `first` and `second` have the same tuple origin.
+  static func isSameOrigin(_ first: WebURL, _ second: WebURL) -> Bool {
+    guard case .tuple = first.origin, case .tuple = second.origin else { return false }
+    return first.origin.serialized == second.origin.serialized
+  }
+
+  public func storedResponse(for request: Request) async -> StoredResponse? {
+    guard request.method == .get || request.method == .head,
+      !request.headerList.contains("Range")
+    else { return nil }
+    let entries = await store.entries(for: Self.primaryKey(request.currentURL))
+    guard let entry = entries.last(where: { CachePolicy.matches($0, request) }) else { return nil }
+    let freshness = Freshness(entry, now: clock.now())
+    let needsValidation = CachePolicy.needsValidation(
+      freshness, response: entry.headerList, request: request.headerList)
+    let response = Self.response(entry, age: freshness.currentAge, for: request)
+    return StoredResponse(response: response, needsValidation: needsValidation, key: entry.id)
+  }
+
+  public func store(_ response: Response, for request: Request) async -> Response {
+    guard CachePolicy.mayStore(response, for: request) else { return response }
+    let entry = newEntry(response, for: request)
+    switch response.body {
+    case .stream(let stream):
+      var passedOn = response
+      let reader = StoringBodyReader(stream, limit: maximumBodySize) { [self] body in
+        var complete = entry
+        complete.body = body
+        await put(complete, for: request)
+      }
+      passedOn.body = .stream(reader.stream)
+      return passedOn
+    case .bytes(let bytes):
+      guard bytes.count <= maximumBodySize else { return response }
+      var complete = entry
+      complete.body = bytes
+      await put(complete, for: request)
+      return response
+    case nil:
+      await put(entry, for: request)
+      return response
+    }
+  }
+
+  public func freshen(
+    _ storedResponse: StoredResponse,
+    with notModified: Response,
+    for request: Request
+  ) async -> Response {
+    let primaryKey = Self.primaryKey(request.currentURL)
+    let entries = await store.entries(for: primaryKey)
+    guard var entry = entries.first(where: { $0.id == storedResponse.key }) else {
+      return storedResponse.response
+    }
+    entry.headers = Self.freshenedHeaders(entry.headers, with: notModified.headerList)
+    let now = clock.now()
+    entry.requestTime = now
+    entry.responseTime = now
+    await store.put(entry, replacing: [])
+    return Self.response(entry, age: Freshness(entry, now: now).currentAge, for: request)
+  }
+
+  public func invalidate(for request: Request, response: Response) async {
+    await store.removeAll(for: Self.primaryKey(request.currentURL))
+    // Section 4.4: and the URLs in `Location` and `Content-Location`, when same-origin.
+    for name in ["Location", "Content-Location"] {
+      guard let value = response.headerList.get(name),
+        let url = WebURL(value, base: request.currentURL),
+        Self.isSameOrigin(url, request.currentURL)
+      else { continue }
+      await store.removeAll(for: Self.primaryKey(url))
+    }
+  }
+
+  /// An entry for `response` to `request`, without its body, received now.
+  private func newEntry(_ response: Response, for request: Request) -> CacheEntry {
+    let names = CachePolicy.varyNames(response.headerList)
+    let now = clock.now()
+    return CacheEntry(
+      id: UUID().uuidString,
+      primaryKey: Self.primaryKey(request.currentURL),
+      selectingHeaders: CachePolicy.selectingHeaders(names: names, request: request),
+      status: response.status,
+      statusMessage: response.statusMessage,
+      headers: Self.storedFields(response.headerList),
+      body: [],
+      requestTime: now,
+      responseTime: now
+    )
+  }
+
+  /// Stores `entry`, replacing the entries the same request would have selected.
+  private func put(_ entry: CacheEntry, for request: Request) async {
+    let existing = await store.entries(for: entry.primaryKey)
+    let replaced = existing.filter { CachePolicy.matches($0, request) }.map(\.id)
+    await store.put(entry, replacing: Set(replaced))
+  }
+}

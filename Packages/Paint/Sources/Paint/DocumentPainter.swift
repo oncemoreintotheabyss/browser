@@ -51,12 +51,18 @@ public struct DocumentPainter: Sendable {
   public func displayList(for fragmentTree: FragmentTree) -> DisplayList {
     let canvas = CanvasBackground(styledTree: styledTree, root: fragmentTree.root)
     var displayList = DisplayList()
-    displayList.append(
-      .fillRectangle(
-        rectangle: canvas.area(viewport: fragmentTree.viewport),
-        color: canvas.color ?? canvasColor
+    let canvasArea = canvas.area(viewport: fragmentTree.viewport)
+    displayList.append(.fillRectangle(rectangle: canvasArea, color: canvas.color ?? canvasColor))
+    if let source = canvas.imageSource {
+      let images = BackgroundImagePainter(
+        styledTree: styledTree,
+        style: styledTree.style(of: source.node),
+        snapping: snapping,
+        boxes: BackgroundBoxes(placed: source.placed, snapping: snapping),
+        paintingArea: canvasArea
       )
-    )
+      displayList.append(contentsOf: images.commands())
+    }
     guard let root = fragmentTree.root else { return displayList }
 
     let rootLayer = StackingContextBuilder(styledTree: styledTree, snapping: snapping)

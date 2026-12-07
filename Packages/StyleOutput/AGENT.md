@@ -60,7 +60,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
 - `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
 - `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.
-- The background layer properties are lists, one value per layer, the top layer first: `background-image` is `["none"]` or holds `{ "url": "a.png", "baseURL": "https://…/style.css" }`; `background-position` pairs (`[[{ "percent": 50 }, 10]]`); `background-size` `"cover"`, `"contain"`, or `["auto", 10]` pairs; `background-repeat` keyword pairs (`[["repeat", "no-repeat"]]`); `background-origin` and `background-clip` box keywords.
+- The background layer properties are lists, one value per layer, the top layer first: `background-image` is `["none"]` or holds `{ "url": "a.png", "baseURL": "https://…/style.css" }` or a gradient, `{ "linear": … }`, `{ "radial": … }`, or `{ "conic": … }`, each with its members keyed by name (`ImageGradient`); `background-position` pairs (`[[{ "percent": 50 }, 10]]`); `background-size` `"cover"`, `"contain"`, or `["auto", 10]` pairs; `background-repeat` keyword pairs (`[["repeat", "no-repeat"]]`); `background-origin` and `background-clip` box keywords.
 - A tree may list the images its styles name, as loaded: `"images": [{ "reference": { "url": … }, "content": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } }]`, next to `"root"`.
 
 A styled tree is nested the way the document is:

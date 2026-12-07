@@ -1,13 +1,14 @@
 /// One layer's computed `background-image`.
 ///
 /// [CSS Backgrounds 3, section 2.3](https://drafts.csswg.org/css-backgrounds-3/#background-image):
-/// `<image> | none`. Only URLs are images so far; gradients (CSS Images 3)
-/// will be a case of their own.
+/// `<image> | none`: an image by URL, or a gradient.
 ///
-/// In JSON: `"none"`, or an ``ImageReference`` object.
+/// In JSON: `"none"`, an ``ImageReference`` object (`{ "url": … }`), or an
+/// ``ImageGradient`` object (`{ "linear": … }`).
 public enum BackgroundImage: Sendable, Hashable {
   case none
   case url(ImageReference)
+  case gradient(ImageGradient)
 }
 
 extension BackgroundImage: Codable {
@@ -19,6 +20,10 @@ extension BackgroundImage: Codable {
       self = .none
       return
     }
+    if let gradient = try? ImageGradient(from: decoder) {
+      self = .gradient(gradient)
+      return
+    }
     self = .url(try ImageReference(from: decoder))
   }
 
@@ -26,6 +31,7 @@ extension BackgroundImage: Codable {
     switch self {
     case .none: try KeywordCoding.encode(keyword: "none", to: encoder)
     case .url(let reference): try reference.encode(to: encoder)
+    case .gradient(let gradient): try gradient.encode(to: encoder)
     }
   }
 }

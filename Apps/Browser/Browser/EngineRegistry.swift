@@ -1,3 +1,4 @@
+import Cookies
 import EngineInterface
 import SwiftEngine
 import WebKitEngine
@@ -6,9 +7,15 @@ import WebKitEngine
 ///
 /// To add an engine, add its package to the project and one line here.
 struct EngineRegistry {
+  /// The app's cookies, for the engines that fetch through the project's
+  /// own Fetch. WebKit keeps its own.
+  let cookieStore: any CookieStore
+
   /// The first engine is the one a new tab uses unless another is chosen.
-  let engines: [any Engine] = [
-    WebKitEngine(),
-    SwiftEngine(),
-  ]
+  var engines: [any Engine] {
+    [
+      WebKitEngine(),
+      SwiftEngine(cookieStore: cookieStore),
+    ]
+  }
 }

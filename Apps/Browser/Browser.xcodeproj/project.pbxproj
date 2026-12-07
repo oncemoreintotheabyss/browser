@@ -11,6 +11,7 @@
 		B0000000000000000000A002 /* WebKitEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D002 /* WebKitEngine */; };
 		B0000000000000000000A003 /* BrowserData in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D003 /* BrowserData */; };
 		B0000000000000000000A004 /* SwiftEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D004 /* SwiftEngine */; };
+		B0000000000000000000A005 /* Cookies in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D005 /* Cookies */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +35,7 @@
 				B0000000000000000000A002 /* WebKitEngine in Frameworks */,
 				B0000000000000000000A003 /* BrowserData in Frameworks */,
 				B0000000000000000000A004 /* SwiftEngine in Frameworks */,
+				B0000000000000000000A005 /* Cookies in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,6 +82,7 @@
 				B0000000000000000000D002 /* WebKitEngine */,
 				B0000000000000000000D003 /* BrowserData */,
 				B0000000000000000000D004 /* SwiftEngine */,
+				B0000000000000000000D005 /* Cookies */,
 			);
 			productName = Browser;
 			productReference = B00000000000000000001001 /* Browser.app */;
@@ -114,6 +117,7 @@
 				B0000000000000000000C002 /* XCLocalSwiftPackageReference "../../Packages/WebKitEngine" */,
 				B0000000000000000000C003 /* XCLocalSwiftPackageReference "../../Packages/BrowserData" */,
 				B0000000000000000000C004 /* XCLocalSwiftPackageReference "../../Packages/SwiftEngine" */,
+				B0000000000000000000C005 /* XCLocalSwiftPackageReference "../../Packages/Cookies" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B00000000000000000004002 /* Products */;
@@ -280,6 +284,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../Packages/SwiftEngine;
 		};
+		B0000000000000000000C005 /* XCLocalSwiftPackageReference "../../Packages/Cookies" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/Cookies;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -298,6 +306,10 @@
 		B0000000000000000000D004 /* SwiftEngine */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SwiftEngine;
+		};
+		B0000000000000000000D005 /* Cookies */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Cookies;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

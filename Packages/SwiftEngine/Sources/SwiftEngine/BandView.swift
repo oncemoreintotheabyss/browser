@@ -1,3 +1,4 @@
+import CoreGraphics
 import DisplayList
 import SwiftUI
 
@@ -7,6 +8,10 @@ struct BandView: View {
   let key: BandKey
   let displayList: DisplayList
   let size: DisplayList::Size
+
+  /// The page's decoded images, which the band's `drawImage` commands name.
+  let decodedImages: [ImageIdentifier: CGImage]
+
   let images: BandImageCache
 
   /// Draws the bands ahead of this one once its own picture is drawn.
@@ -20,7 +25,7 @@ struct BandView: View {
     }
     .frame(width: size.width, height: size.height)
     .task(id: key) {
-      await images.draw(key, displayList: displayList, size: size)
+      await images.draw(key, displayList: displayList, size: size, decodedImages: decodedImages)
       await drawAhead()
     }
   }

@@ -23,6 +23,7 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../EngineInterface"),
     .package(path: "../Fetch"),
+    .package(path: "../Images"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../Layout"),
     .package(path: "../MIMESniffing"),
@@ -42,9 +43,9 @@ let package = Package(
       name: "SwiftEngine",
       dependencies: [
         "Cookies", "CSSParser", "DisplayList", "DocumentLoader", "DocumentParser", "DOM",
-        "EngineInterface", "Fetch", "JavaScriptCoreEngine", "Layout", "MIMESniffing", "PageScripts",
-        "Paint", "Raster", "ScriptEngineInterface", "Style", "StyleOutput", "TextEncoding",
-        "Typesetting", "WebSecurity", "WebURL",
+        "EngineInterface", "Fetch", "Images", "JavaScriptCoreEngine", "Layout", "MIMESniffing",
+        "PageScripts", "Paint", "Raster", "ScriptEngineInterface", "Style", "StyleOutput",
+        "TextEncoding", "Typesetting", "WebSecurity", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

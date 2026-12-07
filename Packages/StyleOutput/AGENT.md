@@ -14,7 +14,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 
 - `ComputedStyle`: one typed member per CSS longhand, named after the property in lowerCamelCase (`margin-top` is `marginTop`). `ComputedStyle()` and `ComputedStyle.initial` have every property at its initial value. `ComputedStyle(inheritingFrom:)` is what an element starts from before declarations apply: inherited properties from the parent, the rest initial. It is also the style of an anonymous box.
 - `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
-- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`.
+- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `TextDecorationLine`, `TextDecorationStyle`, `TextDecorationThickness`, `TextUnderlineOffset`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`.
 - `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
 - `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `naturalAspectRatio`. Set with `StyledTree.setReplacedContent(_:of:)`, read with `replacedContent(of:)`.
 - `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
@@ -60,6 +60,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
 - `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
 - `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.
+- `text-decoration-line` is `"none"` or a list of its keywords, each once: `["underline", "line-through"]`. `text-decoration-thickness` is `"auto"`, `"from-font"`, or pixels; `text-underline-offset` is `"auto"` or pixels (their percentages are of 1em and already lengths).
 
 A styled tree is nested the way the document is:
 
@@ -114,6 +115,10 @@ Initial values and "Inherited" come from each property's definition table in its
 
 Newest first. What was chosen, what was rejected, and why.
 
+### Text decorations are the element's own, and in a group of their own
+
+`text-decoration-line` and its partners are not inherited; CSS Text Decoration 3 instead has a box's decorations drawn across the text of its in-flow inline descendants, by the box's own color, style, and thickness. The computed style carries each element's own values, as the cascade gives them, and Paint does the propagation, since it depends on which boxes are atomic inlines, floats, or out of flow. Rejected: an "applied decorations" list computed by Style, which is not a computed value and would duplicate the layout facts Paint already reads. They are a group of their own (`DecorationGroup`), not inherited and rarely set, so most elements share the initial group. `text-underline-position` and `text-decoration-skip-ink` are not here yet.
+
 ### Replaced content is on the node, with an image number and natural size
 
 A replaced element (an `<img>` today) carries a `ReplacedContent`: the number of the image to draw and its natural width and height, all optional because an image that has not loaded, or failed, is still a replaced element (HTML sizes it from its attributes). Whoever builds the tree has decoded the image already and chooses the number, as it chooses `StyledNodeOrigin.node`; Paint passes it on as `DisplayList.ImageIdentifier(rawValue:)`, and the one who rasters is given the image under it. So Layout and Paint read everything from the tree, and fixtures stay plain data. It is a field on the node, not a property of `ComputedStyle`: the cascade does not produce it, and `object-fit` and the like, which it does produce, belong in the style. `setReplacedContent(_:of:)` exists apart from `appendElement` so a builder can mark an element after the fact, and so the many callers of `appendElement` do not change.
@@ -126,7 +131,7 @@ The working name was `ComputedStyle`, which is also the name of the main type. `
 
 ### Grouped, shared, copy-on-write storage behind flat members
 
-A `ComputedStyle` is seven references to groups of properties (`BoxGroup`, `SizeGroup`, `SpacingGroup`, `BorderGroup`, `BackgroundGroup`, `FontGroup`, `TextGroup`), each behind `Shared`, a small copy-on-write box. The public members are flat (`style.marginTop`) and say nothing about the groups.
+A `ComputedStyle` is eight references to groups of properties (`BoxGroup`, `SizeGroup`, `SpacingGroup`, `BorderGroup`, `BackgroundGroup`, `DecorationGroup`, `FontGroup`, `TextGroup`), each behind `Shared`, a small copy-on-write box. The public members are flat (`style.marginTop`) and say nothing about the groups.
 
 Evaluated against a flat struct with one stored field per property:
 

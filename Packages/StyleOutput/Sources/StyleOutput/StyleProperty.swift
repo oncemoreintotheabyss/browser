@@ -54,6 +54,11 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case position
   case right
   case textAlign = "text-align"
+  case textDecorationColor = "text-decoration-color"
+  case textDecorationLine = "text-decoration-line"
+  case textDecorationStyle = "text-decoration-style"
+  case textDecorationThickness = "text-decoration-thickness"
+  case textUnderlineOffset = "text-underline-offset"
   case textWrapMode = "text-wrap-mode"
   case top
   case verticalAlign = "vertical-align"
@@ -108,6 +113,9 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,
       .position,
       .right,
+      .textDecorationColor, .textDecorationLine, .textDecorationStyle,
+      .textDecorationThickness,
+      .textUnderlineOffset,
       .top,
       .verticalAlign,
       .width,

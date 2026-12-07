@@ -4,9 +4,10 @@ import Foundation
 import Observation
 import WebURL
 
-/// A response a Swift page saves instead of showing. The transport hands
-/// over a whole body at once, so a download has no progress: it is saved,
-/// or it failed.
+/// A response a Swift page saves instead of showing: one the page already
+/// fetched whole (a navigation to something it cannot show), saved at once,
+/// or one fetched for the purpose (a download link, a retry), written to
+/// the file chunk by chunk as it arrives, with progress.
 @MainActor
 @Observable
 final class SwiftDownload: Download {
@@ -27,6 +28,14 @@ final class SwiftDownload: Download {
     save(response.body)
   }
 
+  /// A download of a body still arriving, written as it does.
+  init(stream: TransportStream, sourceURL: URL, fileURL: URL, fetcher: DocumentFetcher) {
+    self.sourceURL = sourceURL
+    self.fileURL = fileURL
+    self.fetcher = fetcher
+    receive(stream)
+  }
+
   func cancel() {
     guard state == .inProgress else { return }
 
@@ -36,7 +45,8 @@ final class SwiftDownload: Download {
     try? FileManager.default.removeItem(at: fileURL)
   }
 
-  /// Fetches the address again and saves what comes back, whatever its type.
+  /// Fetches the address again, streaming, and saves what comes back,
+  /// whatever its type.
   func retry() {
     guard state != .inProgress, state != .finished, let url = WebURL(sourceURL.absoluteString)
     else { return }
@@ -44,23 +54,52 @@ final class SwiftDownload: Download {
     state = .inProgress
     bytesReceived = 0
     fetch = Task { [weak self, fetcher] in
-      let result = await Result { () async throws(LoadFailure) -> FetchedResource in
-        try await fetcher.resource(at: url)
-      }
-      guard let self, !Task.isCancelled else { return }
+      do {
+        let stream = try await fetcher.stream(url)
+        guard let self, !Task.isCancelled else { return }
 
-      self.finishRetry(with: result)
+        self.receive(stream)
+      } catch {
+        self?.fail(LoadFailure(transportError: error).description)
+      }
     }
   }
 
-  private func finishRetry(with result: Result<FetchedResource, LoadFailure>) {
-    fetch = nil
-    switch result {
-    case .success(.file(let response, _)): save(response.body)
-    case .success(.document(let document)):
-      state = .failed("\(document.url.serialized) is a page now")
-    case .failure(let failure): state = .failed(failure.description)
+  /// Writes `stream`'s body to the file as it arrives.
+  private func receive(_ stream: TransportStream) {
+    state = .inProgress
+    bytesReceived = 0
+    expectedBytes = stream.expectedLength
+    fetch = Task { [weak self, fileURL] in
+      do {
+        let file = try DownloadFile(url: fileURL)
+        for try await chunk in stream.body {
+          try Task.checkCancellation()
+          try file.write(chunk)
+          self?.bytesReceived += Int64(chunk.count)
+        }
+        try file.close()
+        self?.finish()
+      } catch is CancellationError {
+        return
+      } catch {
+        self?.fail(error.localizedDescription)
+      }
     }
+  }
+
+  private func finish() {
+    guard state == .inProgress else { return }
+
+    fetch = nil
+    state = .finished
+  }
+
+  private func fail(_ description: String) {
+    guard state == .inProgress else { return }
+
+    fetch = nil
+    state = .failed(description)
   }
 
   private func save(_ body: [UInt8]) {

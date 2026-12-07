@@ -22,7 +22,12 @@ public struct URLSessionTransport: HTTPTransport {
     guard let responseURL = response.url, let finalURL = WebURL(responseURL.absoluteString) else {
       throw Failure(message: "the response to \(url.serialized) has no usable URL")
     }
-    let contentType = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Type")
-    return TransportResponse(url: finalURL, contentType: contentType, body: Array(data))
+    let httpResponse = response as? HTTPURLResponse
+    return TransportResponse(
+      url: finalURL,
+      contentType: httpResponse?.value(forHTTPHeaderField: "Content-Type"),
+      body: Array(data),
+      contentDisposition: httpResponse?.value(forHTTPHeaderField: "Content-Disposition")
+    )
   }
 }

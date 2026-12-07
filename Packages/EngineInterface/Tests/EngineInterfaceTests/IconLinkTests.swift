@@ -61,6 +61,8 @@ struct IconLinkTests {
     #expect(ranked.map { $0.path() } == ["/icon.svg", "/64.png", "/favicon.ico"])
     #expect(link("/icon.svg").isVector)
     #expect(!link("/64.png").isVector)
+    #expect(
+      IconLink(url: URL(string: "data:image/svg+xml,%3Csvg%3E")!, rel: "icon", sizes: nil).isVector)
   }
 
   @Test

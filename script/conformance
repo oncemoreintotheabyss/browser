@@ -70,12 +70,17 @@ end
 
 def write(summary, packages)
   check_complete(summary, packages)
-  history = Conformance::HistoryFolder.new(File.join(ROOT, 'project', 'conformance', 'history'))
-  time = Time.now.utc.strftime('%Y-%m-%dT%H:%M:%SZ')
-  history.record(Conformance::Snapshot.take(commit: short_commit, summary:, time:))
+  history = record_snapshot(summary)
   File.write(File.join(ROOT, 'project', 'conformance.json'), Conformance::DataFile.new(summary).to_s)
   write_charts(Conformance::ChartSet.new(history.snapshots))
   write_report(Conformance::Report.new(snapshots: history.snapshots, summary:))
+end
+
+def record_snapshot(summary)
+  history = Conformance::HistoryFolder.new(File.join(ROOT, 'project', 'conformance', 'history'))
+  time = Time.now.utc.strftime('%Y-%m-%dT%H:%M:%SZ')
+  history.record(Conformance::Snapshot.take(commit: short_commit, summary:, time:))
+  history
 end
 
 # Removes the old charts first, so that a chart for an area that is gone does not linger.

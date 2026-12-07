@@ -22,9 +22,23 @@ struct DocumentFetcher: Sendable {
     try await fetchedDocument(at: url).document
   }
 
-  /// The document with the bytes it was parsed from.
+  /// The document with the bytes it was parsed from. A response that is
+  /// not a document is a failure here; a navigation uses ``resource(at:)``
+  /// to download it.
   @concurrent
   func fetchedDocument(at url: WebURL) async throws(LoadFailure) -> FetchedDocument {
+    switch try await resource(at: url) {
+    case .document(let fetched):
+      return fetched
+    case .file(_, let reason):
+      throw LoadFailure(loadingError: reason)
+    }
+  }
+
+  /// The document at `url`, or the response itself when it is of a type
+  /// that is not shown.
+  @concurrent
+  func resource(at url: WebURL) async throws(LoadFailure) -> FetchedResource {
     let loader = DocumentLoader(transport: transport)
     let start = ContinuousClock.now
     defer { TimingLog.log("Fetch and parse of \(url.serialized)", since: start) }
@@ -48,7 +62,9 @@ struct DocumentFetcher: Sendable {
         () throws(LoadingError) -> LoadedDocument in
         try loader.document(from: response, isLocal: url.scheme == "file")
       }
-      return FetchedDocument(document: document, body: response.body)
+      return .document(FetchedDocument(document: document, body: response.body))
+    } catch .unsupportedMIMEType(let type) {
+      return .file(response, notShownBecause: .unsupportedMIMEType(type))
     } catch {
       throw LoadFailure(loadingError: error)
     }

@@ -98,7 +98,7 @@ Changing a fixture in StyleOutput changes files here: do both in one PR.
 
 In the order the milestones need them:
 
-1. `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`, which Typesetting takes already, once Style computes them.
+1. `unicode-bidi`, which Typesetting takes already, once Style computes it. (`letter-spacing`, `word-spacing`, `tab-size`, and `line-break` go to Typesetting through `TextSpacing`; a preserved tab's fragment takes its width from `tab-size` too.)
 2. Justification.
 3. Sticky positioning, once there is scrolling.
 

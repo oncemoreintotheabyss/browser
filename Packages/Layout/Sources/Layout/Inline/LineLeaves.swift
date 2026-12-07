@@ -163,10 +163,15 @@ struct LineLeaves {
   /// "each preserved tab is rendered as a horizontal shift that lines up the
   /// start edge of the next glyph with the next tab stop. If this distance
   /// is less than 0.5ch, then the subsequent tab stop is used instead." The
-  /// tab size is `tab-size`'s initial value, 8 spaces: the computed style
-  /// has no `tab-size` yet.
+  /// interval is Typesetting's: `tab-size` as a length, or that many spaces
+  /// with their letter and word spacing.
   private func tabWidth(at start: Double, style: ComputedStyle) -> Double {
-    let size = 8 * measurer.width(of: " ", in: style)
+    let size =
+      switch style.tabSize {
+      case .length(let pixels): pixels
+      case .number(let spaces):
+        spaces * (measurer.width(of: " ", in: style) + style.letterSpacing + style.wordSpacing)
+      }
     guard size > 0 else { return 0 }
     let halfCharacter = measurer.width(of: "0", in: style) / 2
     var stop = ((start / size).rounded(.down) + 1) * size

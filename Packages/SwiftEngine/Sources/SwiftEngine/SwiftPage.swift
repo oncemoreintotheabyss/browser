@@ -160,8 +160,12 @@ final class SwiftPage: Page {
     estimatedProgress = 0.1
     let task = Task { [weak self, fetcher, preparation, scripting] in
       do {
-        let fetched = try await fetcher.fetchedDocument(at: url)
+        let resource = try await fetcher.resource(at: url)
         guard let self, self.isCurrentNavigation(number) else { return }
+        guard case .document(let fetched) = resource else {
+          if case .file(let response, _) = resource { download(response, from: url) }
+          return
+        }
         let scripted = await scripting.run(fetched)
         guard isCurrentNavigation(number) else { return }
         let loaded = scripted.document

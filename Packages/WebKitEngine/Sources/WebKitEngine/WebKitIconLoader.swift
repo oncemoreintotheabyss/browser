@@ -26,10 +26,13 @@ struct WebKitIconLoader {
 
     let links = await iconLinks()
     let candidates = IconLink.ranked(
-      links, pixelSize: IconLink.preferredPixelSize, pageURL: pageURL)
+      links, pixelSize: IconLink.preferredPixelSize, pageURL: pageURL, includesVector: true)
     for url in candidates {
       guard !Task.isCancelled else { return nil }
-      if let icon = await fetch(url) { return icon }
+      let isVector = IconLink(url: url, rel: "icon", sizes: nil).isVector
+      let icon =
+        isVector ? await WebKitVectorIcon(webPage: webPage).icon(at: url) : await fetch(url)
+      if let icon { return icon }
     }
     return nil
   }
@@ -38,11 +41,18 @@ struct WebKitIconLoader {
     let result = try? await webPage.callJavaScript(Self.linkScript, contentWorld: .defaultClient)
     let rows = result as? [[String]] ?? []
     return rows.compactMap { row in
-      guard row.count == 3, let url = URL(string: row[0]), IconLink.isIconRel(row[1]) else {
+      guard row.count == 3, let url = Self.url(fromHref: row[0]), IconLink.isIconRel(row[1]) else {
         return nil
       }
       return IconLink(url: url, rel: row[1], sizes: row[2].isEmpty ? nil : row[2])
     }
+  }
+
+  /// A URL for an `href` the document already resolved. Spaces (allowed in
+  /// a `data:` URL) are encoded alone: `URL(string:)` would encode the
+  /// `%` signs of the escapes already there again.
+  nonisolated static func url(fromHref href: String) -> URL? {
+    URL(string: href.replacing(" ", with: "%20"), encodingInvalidCharacters: false)
   }
 
   /// The image at `url`, or `nil` when it cannot be fetched or is not an

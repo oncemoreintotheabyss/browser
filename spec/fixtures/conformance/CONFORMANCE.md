@@ -8,19 +8,19 @@ Updated 2026-12-03 at commit `abc1234`.
 
 ## By area
 
-| Area             | Passing |  Total | Percent |
-| :--------------- | ------: | -----: | ------: |
-| HTML             |  10,916 | 10,950 |   99.6% |
-| URL and encoding |     897 |    900 |   99.6% |
-| Total            |  11,813 | 11,850 |   99.6% |
+| Area             | Passing |  Total | Percent | Progress             |
+| :--------------- | ------: | -----: | ------: | :------------------- |
+| HTML             |  10,916 | 10,950 |   99.6% | ███████████████████▉ |
+| URL and encoding |     897 |    900 |   99.6% | ███████████████████▉ |
+| Total            |  11,813 | 11,850 |   99.6% | ███████████████████▉ |
 
 ## By package
 
-| Package    | Suite                    | Upstream                             | Revision  | Passing | Total | Percent |
-| :--------- | :----------------------- | :----------------------------------- | :-------- | ------: | ----: | ------: |
-| HTMLParser | html5lib-tests tokenizer | `html5lib-tests/tokenizer`           | `c5495c5` |   7,026 | 7,046 |   99.7% |
-| HTMLParser | wpt tree construction    | `wpt/html/syntax/parsing/resources`  | `81d7e26` |   3,890 | 3,904 |   99.6% |
-| WebURL     | wpt urltestdata          | `wpt/url/resources/urltestdata.json` | `81d7e26` |     897 |   900 |   99.6% |
+| Package    | Suite                    | Upstream                             | Revision  | Passing | Total | Percent | Progress             |
+| :--------- | :----------------------- | :----------------------------------- | :-------- | ------: | ----: | ------: | :------------------- |
+| HTMLParser | html5lib-tests tokenizer | `html5lib-tests/tokenizer`           | `c5495c5` |   7,026 | 7,046 |   99.7% | ███████████████████▉ |
+| HTMLParser | wpt tree construction    | `wpt/html/syntax/parsing/resources`  | `81d7e26` |   3,890 | 3,904 |   99.6% | ███████████████████▉ |
+| WebURL     | wpt urltestdata          | `wpt/url/resources/urltestdata.json` | `81d7e26` |     897 |   900 |   99.6% | ███████████████████▉ |
 
 ## History
 

@@ -2,6 +2,7 @@
 
 require_relative 'count'
 require_relative 'markdown_table'
+require_relative 'progress_bar'
 
 module Conformance
   # The committed report, project/CONFORMANCE.md: the totals by area, one row
@@ -34,17 +35,17 @@ module Conformance
     private
 
     def areas
-      rows = [*@summary.areas, @summary.total].map { [it.name, *numbers(it)] }
-      MarkdownTable.new(%w[Area Passing Total Percent], rows, numbers: 1..3).to_s
+      rows = [*@summary.areas, @summary.total].map { [it.name, *numbers(it), ProgressBar.new(it).to_s] }
+      MarkdownTable.new(%w[Area Passing Total Percent Progress], rows, numbers: 1..3).to_s
     end
 
     def results
       rows = @summary.rows.map do |result|
         upstream = "`#{[result.suite, result.path].reject(&:empty?).join('/')}`"
         revision = "`#{result.revision[0, 7]}`"
-        [result.package, result.name, upstream, revision, *numbers(result)]
+        [result.package, result.name, upstream, revision, *numbers(result), ProgressBar.new(result).to_s]
       end
-      MarkdownTable.new(%w[Package Suite Upstream Revision Passing Total Percent], rows, numbers: 4..6).to_s
+      MarkdownTable.new(%w[Package Suite Upstream Revision Passing Total Percent Progress], rows, numbers: 4..6).to_s
     end
 
     def history

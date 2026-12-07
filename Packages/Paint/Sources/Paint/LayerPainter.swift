@@ -212,18 +212,19 @@ struct LayerPainter {
       styledTree: styledTree, textShaper: textShaper, snapping: snapping)
     let decorating = decorations.decoratingStyles(of: text.node)
     let rectangle = Rectangle(origin: origin, size: text.rectangle.size)
-    commands += decorations.commands(
-      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
+    var runs: [GlyphRun] = []
     if text.text.contains(where: { $0 != " " && $0 != "\t" }) {
       // A right-to-left fragment's text is in logical order (Layout's
       // contract): shaping it right to left puts its glyphs in visual order.
-      let runs = textShaper.glyphRuns(
+      runs = textShaper.glyphRuns(
         of: text.text, style: style, origin: origin, color: Color(style.color),
-        direction: text.isRightToLeft ? .rightToLeft : .leftToRight)
-      for run in runs where !run.glyphs.isEmpty {
-        commands.append(.drawGlyphRun(glyphRun: run))
-      }
+        direction: text.isRightToLeft ? .rightToLeft : .leftToRight
+      ).filter { !$0.glyphs.isEmpty }
     }
+    commands += textShadows(of: runs, style: style)
+    commands += decorations.commands(
+      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
+    commands += runs.map { .drawGlyphRun(glyphRun: $0) }
     commands += decorations.commands(
       for: decorating, rectangle: rectangle, baseline: origin.y, layer: .overText)
   }

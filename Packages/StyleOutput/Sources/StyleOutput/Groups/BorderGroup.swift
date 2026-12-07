@@ -5,6 +5,8 @@
 /// `none`; so the widths here start at 0.
 struct BorderGroup: Hashable, Sendable {
   var bottomColor = StyleColor.currentColor
+  var bottomLeftRadius = CornerRadius.zero
+  var bottomRightRadius = CornerRadius.zero
   var bottomStyle = LineStyle.none
   var bottomWidth = 0.0
   var leftColor = StyleColor.currentColor
@@ -14,6 +16,8 @@ struct BorderGroup: Hashable, Sendable {
   var rightStyle = LineStyle.none
   var rightWidth = 0.0
   var topColor = StyleColor.currentColor
+  var topLeftRadius = CornerRadius.zero
+  var topRightRadius = CornerRadius.zero
   var topStyle = LineStyle.none
   var topWidth = 0.0
 
@@ -21,6 +25,9 @@ struct BorderGroup: Hashable, Sendable {
 
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     bottomColor = try container.value(of: .borderBottomColor, default: bottomColor)
+    bottomLeftRadius = try container.value(of: .borderBottomLeftRadius, default: bottomLeftRadius)
+    bottomRightRadius = try container.value(
+      of: .borderBottomRightRadius, default: bottomRightRadius)
     bottomStyle = try container.value(of: .borderBottomStyle, default: bottomStyle)
     bottomWidth = try container.value(of: .borderBottomWidth, default: bottomWidth)
     leftColor = try container.value(of: .borderLeftColor, default: leftColor)
@@ -30,6 +37,8 @@ struct BorderGroup: Hashable, Sendable {
     rightStyle = try container.value(of: .borderRightStyle, default: rightStyle)
     rightWidth = try container.value(of: .borderRightWidth, default: rightWidth)
     topColor = try container.value(of: .borderTopColor, default: topColor)
+    topLeftRadius = try container.value(of: .borderTopLeftRadius, default: topLeftRadius)
+    topRightRadius = try container.value(of: .borderTopRightRadius, default: topRightRadius)
     topStyle = try container.value(of: .borderTopStyle, default: topStyle)
     topWidth = try container.value(of: .borderTopWidth, default: topWidth)
   }
@@ -37,6 +46,10 @@ struct BorderGroup: Hashable, Sendable {
   func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
     let initial = Self()
     try container.encode(bottomColor, as: .borderBottomColor, unless: initial.bottomColor)
+    try container.encode(
+      bottomLeftRadius, as: .borderBottomLeftRadius, unless: initial.bottomLeftRadius)
+    try container.encode(
+      bottomRightRadius, as: .borderBottomRightRadius, unless: initial.bottomRightRadius)
     try container.encode(bottomStyle, as: .borderBottomStyle, unless: initial.bottomStyle)
     try container.encode(bottomWidth, as: .borderBottomWidth, unless: initial.bottomWidth)
     try container.encode(leftColor, as: .borderLeftColor, unless: initial.leftColor)
@@ -46,6 +59,9 @@ struct BorderGroup: Hashable, Sendable {
     try container.encode(rightStyle, as: .borderRightStyle, unless: initial.rightStyle)
     try container.encode(rightWidth, as: .borderRightWidth, unless: initial.rightWidth)
     try container.encode(topColor, as: .borderTopColor, unless: initial.topColor)
+    try container.encode(topLeftRadius, as: .borderTopLeftRadius, unless: initial.topLeftRadius)
+    try container.encode(
+      topRightRadius, as: .borderTopRightRadius, unless: initial.topRightRadius)
     try container.encode(topStyle, as: .borderTopStyle, unless: initial.topStyle)
     try container.encode(topWidth, as: .borderTopWidth, unless: initial.topWidth)
   }

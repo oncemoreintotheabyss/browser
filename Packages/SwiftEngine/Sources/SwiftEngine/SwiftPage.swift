@@ -58,7 +58,9 @@ final class SwiftPage: Page {
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
   @ObservationIgnored var document: PreparedDocument?
-  @ObservationIgnored var viewport = Viewport.initial
+  /// Where the page is shown, or nil until its content view has said; a
+  /// document that arrives before then is rendered when it does.
+  @ObservationIgnored var viewport: Viewport?
   var renderer = PageRenderingState()
   @ObservationIgnored private var navigation: PendingNavigation?
   @ObservationIgnored private var navigationCount = 0
@@ -146,10 +148,12 @@ final class SwiftPage: Page {
         let title = await preparation.title(of: loaded)
         let document = await preparation.prepare(loaded)
         guard isCurrentNavigation(number) else { return }
-        let target = viewport
-        let rendered = await preparation.render(document, for: target)
-        guard isCurrentNavigation(number) else { return }
-        commit(document, title: title, rendered: (rendered, target), kind: kind)
+        var rendering: (page: RenderedPage, viewport: Viewport)?
+        if let target = viewport {
+          rendering = (await preparation.render(document, for: target), target)
+          guard isCurrentNavigation(number) else { return }
+        }
+        commit(document, title: title, rendered: rendering, kind: kind)
       } catch {
         guard let self, self.isCurrentNavigation(number) else { return }
         navigation = nil
@@ -168,7 +172,7 @@ final class SwiftPage: Page {
   private func commit(
     _ document: PreparedDocument,
     title: String,
-    rendered: (page: RenderedPage, viewport: Viewport),
+    rendered: (page: RenderedPage, viewport: Viewport)?,
     kind: NavigationKind
   ) {
     navigation = nil
@@ -187,8 +191,13 @@ final class SwiftPage: Page {
     hoveredLink = nil
     selection = nil
     selectionAnchor = nil
-    show(rendered.page, for: rendered.viewport)
-    scrollShownDocument(restoring: kind != .push)
+    if let rendered {
+      show(rendered.page, for: rendered.viewport)
+      scrollShownDocument(restoring: kind != .push)
+    } else {
+      // Rendered, then scrolled, once the content view gives a size.
+      renderer.deferredScrollRestores = kind != .push
+    }
     finishLoading(progress: 1)
   }
 

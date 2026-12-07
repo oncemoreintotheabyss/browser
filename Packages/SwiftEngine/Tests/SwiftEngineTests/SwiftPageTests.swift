@@ -16,6 +16,11 @@ import WebURL
     textMeasurer: FixedWidthTextMeasurer()
   )
 
+  /// Sized as the content view sizes it, before anything loads.
+  init() {
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
+  }
+
   private func url(_ name: String) -> URL {
     URL(string: FixtureTransport.url(name).serialized)!
   }
@@ -160,7 +165,7 @@ import WebURL
     #expect(page.rendered?.contentSize == Size(width: 800, height: 600))
   }
 
-  @Test func aPageLoadedBeforeItsViewIsSizedIsLaidOutAgain() async throws {
+  @Test func aViewResizedWhileLoadingIsLaidOutAgain() async throws {
     page.load(url("first.html"))
     page.viewportDidChange(to: Size(width: 320, height: 200), scale: 1)
     try await wait { page.rendered?.contentSize.width == 320 && !page.isLoading }

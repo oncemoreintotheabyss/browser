@@ -25,7 +25,7 @@ extension SwiftPage {
 
   /// The height of the viewport the shown rendering was made for.
   private var shownViewportHeight: Double {
-    renderer.shownViewport?.size.height ?? viewport.size.height
+    renderer.shownViewport?.size.height ?? viewport?.size.height ?? 0
   }
 
   /// Scrolls a document that has just been shown: to the position saved in

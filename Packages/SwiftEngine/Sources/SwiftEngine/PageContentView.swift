@@ -71,7 +71,8 @@ struct PageContentView: View {
       page.viewportDidChange(to: Size(width: size.width, height: size.height), scale: displayScale)
     }
     .onChange(of: displayScale) {
-      page.viewportDidChange(to: page.viewport.size, scale: displayScale)
+      guard let size = page.viewport?.size else { return }
+      page.viewportDidChange(to: size, scale: displayScale)
     }
   }
 }

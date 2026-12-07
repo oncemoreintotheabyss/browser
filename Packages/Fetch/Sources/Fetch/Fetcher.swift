@@ -1,4 +1,5 @@
 import Cookies
+import WebSecurity
 import WebURL
 
 /// Runs the Fetch standard's "fetch" for a request and returns the response once its headers
@@ -22,6 +23,10 @@ public struct Fetcher: Sendable {
   /// `Set-Cookie` response headers. `nil` is a user agent configured to disable cookies.
   public var cookieStore: (any CookieStore)?
 
+  /// The Known HSTS Hosts (RFC 6797): `http` requests to them go out as `https`, and
+  /// `Strict-Transport-Security` response headers update them. `nil` keeps no HSTS state.
+  public var hstsStore: (any HSTSStore)?
+
   /// The HTTP cache. There is no client to determine a network partition key from, so every
   /// request uses this one partition. `nil` is no cache: every request's cache mode becomes
   /// "no-store".
@@ -35,11 +40,13 @@ public struct Fetcher: Sendable {
     network: any HTTPNetwork = NetworkFrameworkHTTP(),
     userAgent: String = defaultUserAgent,
     cookieStore: (any CookieStore)? = nil,
+    hstsStore: (any HSTSStore)? = nil,
     httpCache: (any HTTPCachePartition)? = nil
   ) {
     self.network = network
     self.userAgent = userAgent
     self.cookieStore = cookieStore
+    self.hstsStore = hstsStore
     self.httpCache = httpCache
   }
 

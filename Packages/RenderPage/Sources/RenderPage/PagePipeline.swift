@@ -1,3 +1,4 @@
+import CoreGraphics
 import DisplayList
 import DocumentLoader
 import Foundation
@@ -29,6 +30,14 @@ public struct PagePipeline: Sendable {
   /// imports, read from the file system; font-relative units use the
   /// system's font metrics.
   public func styledTree(ofHTMLFile url: URL) async throws -> StyledTree {
+    try await styledPage(ofHTMLFile: url).tree
+  }
+
+  /// ``styledTree(ofHTMLFile:)`` with the page's images: each `img`
+  /// element's `src` read from the file it names, relative to the page
+  /// (see `LocalImages`), and the decoded images by the numbers the tree
+  /// gives them.
+  public func styledPage(ofHTMLFile url: URL) async throws -> StyledPage {
     guard let webURL = WebURL(url.absoluteURL.absoluteString) else {
       throw RenderError.unreadableFile(url.path(percentEncoded: false))
     }
@@ -40,13 +49,15 @@ public struct PagePipeline: Sendable {
     let loaded = try DocumentLoader().document(from: response, isLocal: true)
     let environment = MediaEnvironment(width: viewport.width, height: viewport.height)
     let loader = FileStylesheetLoader(documentURL: webURL, documentEncoding: loaded.encoding)
-    return await StyleResolver.styleDocument(
+    var styled = await StyleResolver.styleDocument(
       loaded.tree.dom,
       document: loaded.document,
       environment: environment,
       textMeasurer: TextMeasurer(),
       loader: loader
-    ).tree
+    )
+    let images = LocalImages(base: webURL).load(into: &styled, dom: loaded.tree.dom)
+    return StyledPage(tree: styled.tree, images: images)
   }
 
   /// Lays out a styled tree in the viewport, measuring text with the
@@ -60,9 +71,14 @@ public struct PagePipeline: Sendable {
     DocumentPainter(styledTree: styledTree, scale: scale).displayList(for: fragmentTree)
   }
 
-  /// Draws a display list into a bitmap of the viewport.
-  public func bitmap(of displayList: DisplayList) throws -> Bitmap {
-    try CoreGraphicsRasterizer().render(displayList, size: viewport, scale: scale)
+  /// Draws a display list into a bitmap of the viewport, with the images
+  /// its `drawImage` commands name.
+  public func bitmap(
+    of displayList: DisplayList,
+    images: [ImageIdentifier: CGImage] = [:]
+  ) throws -> Bitmap {
+    try CoreGraphicsRasterizer().render(
+      displayList, size: viewport, scale: scale, resources: RasterResources(images: images))
   }
 
   /// Every stage from a styled tree to a bitmap.
@@ -73,9 +89,16 @@ public struct PagePipeline: Sendable {
   /// The PNG of the page read from `input`, running the stages after the
   /// one the input came from.
   public func png(of input: RenderOptions.Input) async throws -> Data {
-    try PNGEncoder().encode(bitmap(of: await displayList(of: input)))
+    if case .html(let url) = input {
+      let page = try await styledPage(ofHTMLFile: url)
+      let list = displayList(for: fragmentTree(for: page.tree), styledTree: page.tree)
+      return try PNGEncoder().encode(bitmap(of: list, images: page.images))
+    }
+    return try PNGEncoder().encode(bitmap(of: await displayList(of: input)))
   }
 
+  /// The display list of an input: a file holds it, or the trees it is
+  /// painted from. Only HTML carries images; `png(of:)` draws those itself.
   private func displayList(of input: RenderOptions.Input) async throws -> DisplayList {
     switch input {
     case .html(let url):

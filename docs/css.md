@@ -30,7 +30,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed.
 - `light-dark()` and `color-scheme`, so some real sites show the wrong background.
 - Real font metrics for `ex` and `ch`; fixed ratios stand in.
 - `::first-line`, `::first-letter`, and anything that depends on user interaction (`:hover`, `:focus`), since nothing feeds the selector state yet.
-- `text-decoration`, `border-radius`, backgrounds beyond a color, transforms, and other properties `StyleOutput` does not carry yet.
+- `text-decoration`, backgrounds beyond a color, the flow-relative corner radii (`border-start-start-radius` and the rest), transforms, and other properties `StyleOutput` does not carry yet.
 
 ## Decisions worth knowing
 

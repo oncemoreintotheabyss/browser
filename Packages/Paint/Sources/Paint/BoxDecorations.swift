@@ -11,8 +11,8 @@ import StyleOutput
 /// `background-clip`, which the computed style does not have yet. Border
 /// widths come from the fragment (they are used values, and a piece of a
 /// broken inline box has none on its broken side); colors and line styles
-/// from the style. There is no `border-radius` in the computed style yet,
-/// so every corner is square.
+/// from the style. Corners are rounded by `border-radius` (``CornerRadii``):
+/// the background is a rounded fill and the border's outline is rounded.
 struct BoxDecorations {
   let placed: PlacedBox
   let style: ComputedStyle
@@ -23,11 +23,16 @@ struct BoxDecorations {
   func commands(paintsBackground: Bool) -> [Command] {
     var commands: [Command] = []
     let borderBox = snapping.snap(placed.borderBox)
+    let radii = CornerRadii(style: style, borderBox: borderBox)
     let background = style.backgroundColor.resolved(currentColor: style.color)
     if paintsBackground, background.alpha > 0, borderBox.size.width > 0, borderBox.size.height > 0 {
-      commands.append(.fillRectangle(rectangle: borderBox, color: Color(background)))
+      commands.append(
+        radii.isZero
+          ? .fillRectangle(rectangle: borderBox, color: Color(background))
+          : .fillRoundedRectangle(
+            roundedRectangle: radii.rounding(borderBox), color: Color(background)))
     }
-    if let border = border(outside: borderBox) {
+    if let border = border(outside: borderBox, radii: radii) {
       commands.append(.drawBorder(border: border))
     }
     return commands
@@ -36,7 +41,7 @@ struct BoxDecorations {
   /// The border, with each side as wide as the distance between the
   /// snapped edges of the border box and the padding box, or nil when no
   /// side draws anything.
-  private func border(outside borderBox: Rectangle) -> Border? {
+  private func border(outside borderBox: Rectangle, radii: CornerRadii) -> Border? {
     let paddingBox = snapping.snap(placed.paddingBox)
     let top = edge(
       width: paddingBox.origin.y - borderBox.origin.y,
@@ -61,7 +66,7 @@ struct BoxDecorations {
     let edges = [top, right, bottom, left]
     guard edges.contains(where: { $0.width > 0 && $0.color.alpha > 0 }) else { return nil }
     return Border(
-      outline: RoundedRectangle(rectangle: borderBox),
+      outline: radii.rounding(borderBox),
       top: top,
       right: right,
       bottom: bottom,

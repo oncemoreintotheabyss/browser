@@ -30,7 +30,8 @@ What Raster can rely on:
 In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-order), for each stacking context: its background and border; child stacking contexts with negative `z-index`; backgrounds and borders of in-flow, non-positioned block-level descendants in tree order; non-positioned floats in tree order, each whole, as if it were a stacking context; inline content line by line (each inline box piece's background and border, then what is inside it; an inline-block whole, as if it were a stacking context); positioned descendants and level-0 stacking contexts in tree order; child stacking contexts with positive `z-index`.
 
 - Canvas: the root's background color, or the body's when the root's is transparent (CSS Backgrounds 3, section 2.11). That element's own box then paints no background.
-- Backgrounds: `background-color` over the border box.
+- Backgrounds: `background-color` over the border box, a `fillRoundedRectangle` when the box has rounded corners.
+- Rounded corners (CSS Backgrounds 3, section 5): `CornerRadii` resolves each corner's percentages against the snapped border box and scales all of them down when adjacent ones overlap (section 5.5). The background and the border's outline use them; an `overflow` clip on both axes is a `pushRoundedClip` of the padding box with the radii less the border widths (section 5.2), and the clips pushed again for a positioned descendant are the same commands.
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style. `none` and `hidden` are a width of 0. A border none of whose sides draws is left out.
 - Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top. Fragments of only spaces and tabs are skipped. Runs from fallback fonts follow each other by their advances.
 - Selected text: with a `TextSelectionHighlight`, a `fillRectangle` in its color right before each text fragment that holds selected text, spanning the selected characters (from the fragment's caret positions, so right-to-left text is right) and the line box's height, snapped like a background. Selected spaces are highlighted too.
@@ -43,7 +44,8 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 Not painted yet, and what is missing for it:
 
 - Text in a right-to-left direction: Layout now reorders bidirectional text (through Typesetting), and a right-to-left run is a text fragment of its own with its text in logical order, but Paint shapes every fragment left to right, so such a run is drawn backwards. `TextFragment` needs to say its direction (or its bidi level): a contract change to both packages and their fixtures.
-- `border-radius`, background images, `background-clip`, `box-shadow`, outlines, `text-decoration`, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
+- Rounded corners on a piece of a broken inline box: each piece is rounded as if it were the whole box (`box-decoration-break: slice` would round only the ends).
+- Background images, `background-clip`, `box-shadow`, outlines, `text-decoration`, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
 - Replaced elements (images): no fragment or style carries an image.
 - Sticky positioning: Layout lays sticky boxes out as static, since nothing scrolls.
 - The root's and the body's `overflow` propagate to the viewport (CSS Overflow 3, section 3.3); the viewport is the surface, so the root clips nothing and the body's `overflow` clips the body as if it were any box.

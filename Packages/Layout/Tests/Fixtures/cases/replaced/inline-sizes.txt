@@ -1,0 +1,11 @@
+viewport 800x600
+block node=0 (0,0) 400x32 margin=[0 400 0 0]
+  line (0,0) 400x32 baseline=30
+    text node=1 (0,22) 10x10 baseline=8 "a"
+    atomicInline node=2 (10,28) 4x2
+    atomicInline node=3 (14,10) 40x20
+    atomicInline node=4 (54,20) 20x10
+    atomicInline node=5 (74,0) 30x30
+    atomicInline node=6 (104,30) 0x0
+    atomicInline node=7 (104,20) 20x10
+    text node=8 (124,22) 10x10 baseline=8 "b"

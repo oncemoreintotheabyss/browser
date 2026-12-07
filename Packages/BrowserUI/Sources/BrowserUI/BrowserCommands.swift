@@ -66,6 +66,16 @@ public struct BrowserCommands: Commands {
           .disabled(window?.nextEngine == nil)
       }
       Divider()
+      Button("Actual Size", action: resetZoom)
+        .keyboardShortcut("0", modifiers: .command)
+        .disabled(tab == nil || tab?.zoom == 1)
+      Button("Zoom In", action: zoomIn)
+        .keyboardShortcut("+", modifiers: .command)
+        .disabled(tab == nil)
+      Button("Zoom Out", action: zoomOut)
+        .keyboardShortcut("-", modifiers: .command)
+        .disabled(tab == nil)
+      Divider()
     }
     CommandMenu("History") {
       Button("Back", action: goBack)
@@ -145,6 +155,18 @@ public struct BrowserCommands: Commands {
   private func findPrevious() {
     guard let tab else { return }
     Task { await tab.findPrevious() }
+  }
+
+  private func resetZoom() {
+    tab?.resetZoom()
+  }
+
+  private func zoomIn() {
+    tab?.zoomIn()
+  }
+
+  private func zoomOut() {
+    tab?.zoomOut()
   }
 
   private func stopLoading() {

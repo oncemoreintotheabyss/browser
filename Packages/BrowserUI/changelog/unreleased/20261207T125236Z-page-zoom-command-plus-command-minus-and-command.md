@@ -1,0 +1,1 @@
+- Page zoom: Command-plus, Command-minus, and Command-0, remembered per site.

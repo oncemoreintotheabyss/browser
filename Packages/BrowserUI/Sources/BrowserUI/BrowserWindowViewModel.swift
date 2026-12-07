@@ -110,6 +110,7 @@ final class BrowserWindowViewModel: Identifiable {
       suggestionStore: store,
       siteIcons: siteIcons,
       downloads: downloads,
+      zoomStore: store,
       restoredURL: restoredURL
     )
   }

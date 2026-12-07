@@ -53,6 +53,12 @@ final class BrowserTabViewModel: Identifiable {
   /// Where the page's downloads are listed.
   @ObservationIgnored private let downloads: DownloadList?
 
+  /// Where zoom is remembered per site, whether this tab saves to it, and
+  /// the task applying it. Used in `BrowserTabViewModel+Zoom`.
+  @ObservationIgnored let zoomStore: (any ZoomStore)?
+  @ObservationIgnored let savesZoom: Bool
+  @ObservationIgnored var zoomWatcher: Task<Void, Never>?
+
   convenience init(
     engine: any Engine,
     searchProvider: SearchProvider,
@@ -60,6 +66,7 @@ final class BrowserTabViewModel: Identifiable {
     suggestionStore: (any BrowserDataStore)? = nil,
     siteIcons: SiteIcons? = nil,
     downloads: DownloadList? = nil,
+    zoomStore: (any ZoomStore)? = nil,
     restoredURL: URL? = nil
   ) {
     self.init(
@@ -70,6 +77,7 @@ final class BrowserTabViewModel: Identifiable {
       suggestionStore: suggestionStore,
       siteIcons: siteIcons,
       downloads: downloads,
+      zoomStore: zoomStore,
       restoredURL: restoredURL
     )
   }
@@ -85,6 +93,9 @@ final class BrowserTabViewModel: Identifiable {
   ///     the tab records history, or `nil` to show none.
   ///   - downloads: Where the page's downloads are listed, or `nil` to
   ///     list none.
+  ///   - zoomStore: Where zoom is remembered per site, or `nil` to keep
+  ///     every page at its own size until zoomed. Zoom is saved only when
+  ///     the tab records history.
   ///   - restoredURL: The address a restored tab is about to load again,
   ///     which is not recorded as a new visit when it does.
   init(
@@ -95,9 +106,12 @@ final class BrowserTabViewModel: Identifiable {
     suggestionStore: (any BrowserDataStore)? = nil,
     siteIcons: SiteIcons? = nil,
     downloads: DownloadList? = nil,
+    zoomStore: (any ZoomStore)? = nil,
     restoredURL: URL? = nil
   ) {
     self.engine = engine
+    self.zoomStore = zoomStore
+    savesZoom = history != nil
     self.downloads = downloads
     downloads?.connect(page)
     self.page = page
@@ -105,6 +119,9 @@ final class BrowserTabViewModel: Identifiable {
     suggestions = suggestionStore.map(AddressSuggestions.init(store:))
     if let history {
       watchVisits(recordingIn: history, restoredURL: restoredURL)
+    }
+    if let zoomStore {
+      watchZoom(in: zoomStore)
     }
     if let siteIcons {
       watchIcons(keepingIn: siteIcons, saving: history != nil)
@@ -114,6 +131,7 @@ final class BrowserTabViewModel: Identifiable {
   isolated deinit {
     historyWatcher?.cancel()
     iconWatcher?.cancel()
+    zoomWatcher?.cancel()
     suggestionUpdate?.cancel()
   }
 
@@ -167,7 +185,9 @@ final class BrowserTabViewModel: Identifiable {
     let url = shownURL
     engine = newEngine
     findBar.hide()
+    let zoom = page.zoom
     page = newEngine.makePage()
+    page.zoom = zoom
     downloads?.connect(page)
     if let url {
       page.load(url)

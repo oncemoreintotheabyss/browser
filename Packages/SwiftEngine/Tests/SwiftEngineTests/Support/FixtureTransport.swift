@@ -6,6 +6,8 @@ import WebURL
 /// Serves `Tests/Fixtures/pages/` at `https://example.test/`, so no test
 /// touches the network. A file's MIME type comes from its extension; a name
 /// with no file behind it fails the way a host that cannot be found does.
+/// A name ending in `.attachment.html` is served as an attachment named
+/// `saved.html`.
 struct FixtureTransport: HTTPTransport {
   static let host = "example.test"
 
@@ -15,7 +17,10 @@ struct FixtureTransport: HTTPTransport {
       let body = FileManager.default.contents(atPath: Fixtures.page(name).path())
     else { throw NetworkError(.cannotFindHost, "\(url.serialized) has no fixture") }
     let contentType = name.hasSuffix(".html") ? "text/html; charset=utf-8" : "text/plain"
-    return TransportResponse(url: url, contentType: contentType, body: Array(body))
+    let disposition =
+      name.hasSuffix(".attachment.html") ? "attachment; filename=\"saved.html\"" : nil
+    return TransportResponse(
+      url: url, contentType: contentType, body: Array(body), contentDisposition: disposition)
   }
 
   /// The address the transport serves a fixture page at.

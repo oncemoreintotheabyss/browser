@@ -36,9 +36,12 @@ struct DownloadRow: View {
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
     case .failed, .cancelled:
-      Button("Retry", systemImage: "arrow.clockwise.circle", action: download.retry)
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
+      // A download from an earlier launch has no page left to retry it.
+      if !(download is SavedDownload) {
+        Button("Retry", systemImage: "arrow.clockwise.circle", action: download.retry)
+          .labelStyle(.iconOnly)
+          .buttonStyle(.borderless)
+      }
     case .finished:
       Button("Show in Finder", systemImage: "magnifyingglass.circle", action: showFolder)
         .labelStyle(.iconOnly)

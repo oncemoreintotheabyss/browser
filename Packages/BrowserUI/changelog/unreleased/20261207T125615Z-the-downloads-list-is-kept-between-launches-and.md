@@ -1,0 +1,1 @@
+- The Downloads list is kept between launches, and opens as a sheet on iOS and iPadOS.

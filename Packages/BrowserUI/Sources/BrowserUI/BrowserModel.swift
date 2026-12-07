@@ -25,7 +25,7 @@ public final class BrowserModel {
   let siteIcons: SiteIcons
 
   /// The downloads started since launch, for the Downloads window.
-  let downloads = DownloadList()
+  let downloads: DownloadList
 
   /// Whether the settings and the saved session have been read.
   private(set) var isLoaded = false
@@ -77,6 +77,7 @@ public final class BrowserModel {
     self.sessionSaveDelay = sessionSaveDelay
     bookmarks = BookmarkLibrary(store: store)
     siteIcons = SiteIcons(store: store)
+    downloads = DownloadList(store: store)
   }
 
   isolated deinit {
@@ -107,6 +108,7 @@ public final class BrowserModel {
       windowsToRestore = session?.windows.filter { !$0.tabs.isEmpty } ?? []
     }
     await bookmarks.refresh()
+    await downloads.load()
     isLoaded = true
     watchSession()
   }

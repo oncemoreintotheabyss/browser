@@ -3,6 +3,9 @@ enum BrowserSheet: String, Identifiable {
   /// The bookmarks, to search, open, rename, and delete.
   case bookmarks
 
+  /// The downloads, where there is no Downloads window (iOS).
+  case downloads
+
   /// The history, to search, open, and delete.
   case history
 

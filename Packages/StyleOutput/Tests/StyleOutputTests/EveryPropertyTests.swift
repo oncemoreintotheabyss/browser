@@ -108,6 +108,25 @@ import Testing
     #expect(style.writingMode == .verticalRightToLeft)
   }
 
+  @Test func decodesBorderRadii() throws {
+    let style = try style()
+
+    #expect(style.borderTopLeftRadius == CornerRadius(.length(pixels: 8)))
+    #expect(
+      style.borderTopRightRadius
+        == CornerRadius(horizontal: .length(pixels: 6), vertical: .length(pixels: 3)))
+    #expect(style.borderBottomRightRadius == CornerRadius(.percentage(percent: 10)))
+    #expect(
+      style.borderBottomLeftRadius
+        == CornerRadius(horizontal: .percentage(percent: 50), vertical: .length(pixels: 4)))
+  }
+
+  @Test func writesACircularCornerAsOneValue() throws {
+    let json = String(
+      decoding: try JSONEncoder().encode(CornerRadius(.length(pixels: 5))), as: UTF8.self)
+    #expect(json == "5")
+  }
+
   @Test func coversEveryProperty() throws {
     let keys = try encodedKeys(of: try style())
 

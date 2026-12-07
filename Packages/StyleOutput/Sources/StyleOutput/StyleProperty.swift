@@ -7,6 +7,8 @@
 public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, CodingKey {
   case backgroundColor = "background-color"
   case borderBottomColor = "border-bottom-color"
+  case borderBottomLeftRadius = "border-bottom-left-radius"
+  case borderBottomRightRadius = "border-bottom-right-radius"
   case borderBottomStyle = "border-bottom-style"
   case borderBottomWidth = "border-bottom-width"
   case borderLeftColor = "border-left-color"
@@ -16,6 +18,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case borderRightStyle = "border-right-style"
   case borderRightWidth = "border-right-width"
   case borderTopColor = "border-top-color"
+  case borderTopLeftRadius = "border-top-left-radius"
+  case borderTopRightRadius = "border-top-right-radius"
   case borderTopStyle = "border-top-style"
   case borderTopWidth = "border-top-width"
   case bottom
@@ -91,9 +95,11 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       true
     case .backgroundColor,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
+      .borderBottomLeftRadius, .borderBottomRightRadius,
       .borderLeftColor, .borderLeftStyle, .borderLeftWidth,
       .borderRightColor, .borderRightStyle, .borderRightWidth,
       .borderTopColor, .borderTopStyle, .borderTopWidth,
+      .borderTopLeftRadius, .borderTopRightRadius,
       .bottom,
       .boxSizing,
       .clear,

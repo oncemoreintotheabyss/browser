@@ -6,7 +6,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The node tree of the [DOM Standard](https://dom.spec.whatwg.org/): documents, doctypes, document fragments, elements, text, comments, processing instructions, CDATA sections, and attributes; the tree mutation algorithms with their validity checks; traversal and lookup; namespaces and name validation.
 
-Not here: events, ranges, mutation observers, shadow trees, custom elements, anything HTML-specific except the `template` element's template contents, which change what the tree algorithms do (the rest is the Document package), and anything about JavaScript bindings (that is the Bindings package). Parsing is the HTMLParser package's job; it emits tree-construction events and something else applies them to this tree.
+Also here: boundary points, static ranges, and the Selection API's model of a selection, as values (see "Ranges and selections are values").
+
+Not here: events, live ranges, mutation observers, shadow trees, custom elements, anything HTML-specific except the `template` element's template contents, which change what the tree algorithms do (the rest is the Document package), and anything about JavaScript bindings (that is the Bindings package). Parsing is the HTMLParser package's job; it emits tree-construction events and something else applies them to this tree.
 
 ## Contract
 
@@ -16,6 +18,7 @@ Exposed to other packages:
 - `NodeID`: a small `Sendable`, `Hashable` handle naming one node of a `DOMTree`. It says nothing about how nodes are stored.
 - `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `Namespace`, `DOMError`, `DOMChange`: plain values.
 - `AttributeNodeID`: a handle naming one `Attr` node, which is not a node of the tree (see "Attr nodes are a side table").
+- Ranges and selection, plain values: `BoundaryPoint`, `BoundaryPointPosition`, `StaticRange`, `TextPart`, `Selection`, `SelectionDirection`; on the tree, `index(of:)`, `length(of:)`, `position(of:relativeTo:)`, `precedes(_:_:)`, `isValid(_: StaticRange)`, `isContained(_:in:)`, `textParts(in:)`, and `string(of:)`.
 
 Consumed from other packages: nothing.
 
@@ -64,11 +67,15 @@ In rough order of who is waiting for it:
 
 - The standard's mutation records, built on the change log (see "A change log the owner drains").
 - Freeing `Attr` nodes in `reclaim` (see "Attr nodes are a side table").
-- Shadow trees, events, ranges, live collections, `NodeIterator` and `TreeWalker`.
+- Shadow trees, events, live ranges (`Range`, updated by the mutation algorithms), live collections, `NodeIterator` and `TreeWalker`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Ranges and selections are values
+
+Text selection in the Swift engine needs places in the DOM and the text between them, so this package has boundary points, their order (the standard's "position of a boundary point", step for step), `StaticRange` with its validity check, "contained", and the `Range` stringifier as `string(of:)` and `textParts(in:)` (which text nodes, which code units). A `Selection` is the Selection API's anchor and focus, with its range and direction worked out against a tree. All are plain values, like `NodeID`: they do not follow changes to the tree. Rejected for now: live `Range` objects, which the insert, remove, split, and normalize algorithms must update (the standard's "live range" steps in each); nothing changes a page's tree yet while a selection is shown, and the selection's owner can drop it on any recorded change. When scripts run, live ranges go in the tree as a side table the mutation algorithms walk, and `Selection` holds one. Range tests are written from the standard's algorithms: web-platform-tests' `dom/ranges` need a script engine.
 
 ### Selectors reach the tree through a protocol
 

@@ -28,6 +28,7 @@ let package = Package(
     .package(path: "../Style"),
     .package(path: "../StyleOutput"),
     .package(path: "../Typesetting"),
+    .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
   ],
   targets: [
@@ -35,7 +36,8 @@ let package = Package(
       name: "SwiftEngine",
       dependencies: [
         "Cookies", "DisplayList", "DocumentLoader", "DocumentParser", "DOM", "EngineInterface",
-        "Fetch", "Layout", "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebURL",
+        "Fetch", "Layout", "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebSecurity",
+        "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
@@ -45,7 +47,7 @@ let package = Package(
       name: "SwiftEngineTests",
       dependencies: [
         "Cookies", "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Fetch", "Layout",
-        "Raster", "StyleOutput", "SwiftEngine", "WebURL",
+        "Raster", "StyleOutput", "SwiftEngine", "WebSecurity", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

@@ -1,0 +1,28 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  .box { box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.5), inset 0 0 0 1em red; font-size: 10px; }\n  .text { text-shadow: 1px 1px; color: green; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div.box
+      box-shadow: rgba(0, 0, 0, 0.5) 2px 3px 4px 0px, inset rgb(255, 0, 0) 0px 0px 0px 10px;
+      display: block;
+      font-size: 10px;
+    "\n"
+    div.text
+      color: rgb(0, 128, 0);
+      display: block;
+      text-shadow: currentcolor 1px 1px 0px 0px;
+      span
+        color: rgb(0, 128, 0);
+        text-shadow: currentcolor 1px 1px 0px 0px;
+        "inner"
+    "\n"

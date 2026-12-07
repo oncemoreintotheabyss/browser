@@ -1,0 +1,26 @@
+box-shadow: none
+  box-shadow: none
+box-shadow: 2px 3px
+  box-shadow: 2px 3px
+box-shadow: 2px 3px 4px 5px red
+  box-shadow: rgba(255, 0, 0, 1) 2px 3px 4px 5px
+box-shadow: inset blue 1px 1px
+  box-shadow: inset rgba(0, 0, 255, 1) 1px 1px
+box-shadow: 1px 1px inset, 2px 2px 3px
+  box-shadow: inset 1px 1px, 2px 2px 3px
+box-shadow: 1px
+  invalid
+box-shadow: 1px 1px -2px
+  invalid
+box-shadow: 1px 1px 2px 3px 4px
+  invalid
+box-shadow: inset inset 1px 1px
+  invalid
+text-shadow: 1px 1px
+  text-shadow: 1px 1px
+text-shadow: red 1px 2px 3px, 0 0 1em blue
+  text-shadow: rgba(255, 0, 0, 1) 1px 2px 3px, rgba(0, 0, 255, 1) 0px 0px 1em
+text-shadow: 1px 1px 1px 1px
+  invalid
+text-shadow: inset 1px 1px
+  invalid

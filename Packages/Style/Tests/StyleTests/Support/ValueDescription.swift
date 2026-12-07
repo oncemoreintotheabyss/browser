@@ -35,6 +35,15 @@ enum ValueDescription {
     case .length(let length): self.length(length)
     case .listStyleType(let type): listStyleType(type)
     case .number(let number): "number \(self.number(number))"
+    case .shadows(let shadows):
+      shadows.isEmpty
+        ? "none"
+        : shadows.map { shadow in
+          ([shadow.isInset ? "inset" : nil, shadow.color.map(color)]
+            + [shadow.offsetX, shadow.offsetY].map(length)
+            + [shadow.blur.map(length), shadow.spread.map(length)])
+            .compactMap(\.self).joined(separator: " ")
+        }.joined(separator: ", ")
     case .tokens(let tokens): "tokens(\(tokens.count))"
     }
   }

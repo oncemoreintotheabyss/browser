@@ -8,8 +8,12 @@ struct BookmarkRow: View {
   var body: some View {
     if let url = item.url {
       VStack(alignment: .leading, spacing: 2) {
-        Label(item.title, systemImage: "bookmark")
-          .lineLimit(1)
+        Label {
+          Text(item.title)
+        } icon: {
+          SiteIconView(url: url)
+        }
+        .lineLimit(1)
         Text(url.absoluteString)
           .font(.caption)
           .foregroundStyle(.secondary)

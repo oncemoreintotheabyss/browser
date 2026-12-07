@@ -17,7 +17,7 @@ final class BrowserTabViewModel: Identifiable {
   private(set) var engine: any Engine
 
   /// The page this tab shows, made by ``engine``.
-  private var page: any Page
+  private(set) var page: any Page
 
   /// What has been typed into the address bar and not yet submitted.
   /// `nil` when the address bar is showing the page's own URL. Suggestions
@@ -44,11 +44,15 @@ final class BrowserTabViewModel: Identifiable {
   /// record them in.
   @ObservationIgnored private var historyWatcher: Task<Void, Never>?
 
+  /// Hands the page's icons to the shared site icons.
+  @ObservationIgnored var iconWatcher: Task<Void, Never>?
+
   convenience init(
     engine: any Engine,
     searchProvider: SearchProvider,
     history: (any HistoryStore)? = nil,
     suggestionStore: (any BrowserDataStore)? = nil,
+    siteIcons: SiteIcons? = nil,
     restoredURL: URL? = nil
   ) {
     self.init(
@@ -57,6 +61,7 @@ final class BrowserTabViewModel: Identifiable {
       searchProvider: searchProvider,
       history: history,
       suggestionStore: suggestionStore,
+      siteIcons: siteIcons,
       restoredURL: restoredURL
     )
   }
@@ -68,6 +73,8 @@ final class BrowserTabViewModel: Identifiable {
   ///     record nothing, as a private window will.
   ///   - suggestionStore: Where the address bar finds pages to suggest, or
   ///     `nil` to suggest nothing.
+  ///   - siteIcons: Where the page's icons go to be shown, and saved when
+  ///     the tab records history, or `nil` to show none.
   ///   - restoredURL: The address a restored tab is about to load again,
   ///     which is not recorded as a new visit when it does.
   init(
@@ -76,6 +83,7 @@ final class BrowserTabViewModel: Identifiable {
     searchProvider: SearchProvider,
     history: (any HistoryStore)? = nil,
     suggestionStore: (any BrowserDataStore)? = nil,
+    siteIcons: SiteIcons? = nil,
     restoredURL: URL? = nil
   ) {
     self.engine = engine
@@ -85,10 +93,14 @@ final class BrowserTabViewModel: Identifiable {
     if let history {
       watchVisits(recordingIn: history, restoredURL: restoredURL)
     }
+    if let siteIcons {
+      watchIcons(keepingIn: siteIcons, saving: history != nil)
+    }
   }
 
   isolated deinit {
     historyWatcher?.cancel()
+    iconWatcher?.cancel()
     suggestionUpdate?.cancel()
   }
 

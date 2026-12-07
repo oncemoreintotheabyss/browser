@@ -12,6 +12,7 @@ struct LibraryWindowView<List: View>: View {
 
   var body: some View {
     list(open)
+      .environment(model.siteIcons)
       .frame(minWidth: 360, idealWidth: 480, minHeight: 320, idealHeight: 560)
   }
 

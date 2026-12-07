@@ -15,6 +15,7 @@ Exposed, all `Sendable` values:
 - `HPACKHeaderField`: `name` and `value` as octets (`[UInt8]`), `isSensitive` (sent never indexed, section 7.1.3), `init(name:value:isSensitive:)` from octets or from strings (their UTF-8), `tableSize` (section 4.1).
 - `HPACKDecoder`: `init(maximumTableSize:maximumHeaderListSize:)`, `maximumTableSizeLimit` (the SETTINGS_HEADER_TABLE_SIZE this end sent), `maximumHeaderListSize` (SETTINGS_MAX_HEADER_LIST_SIZE), `tableSize`, `mutating decode(_ block:) throws(HPACKError) -> [HPACKHeaderField]`. A decoded never-indexed field comes back with `isSensitive` set.
 - `HPACKEncoder`: `init(maximumTableSize:)`, `maximumTableSize`, `setMaximumTableSize(_:)` (at most the peer's SETTINGS_HEADER_TABLE_SIZE; the next block signals it), `mutating encode(_ fields:) -> [UInt8]`.
+- `HPACKInteger` (`encode(_:prefixBits:flags:into:)`, `decode(_:at:prefixBits:)`, `maximum`) and `HPACKHuffman` (`encodedLength(of:)`, `encode(_:into:)`, `decode(_:)`): the primitives, public for QPACK, which shares them.
 - `HPACKError`: `truncated`, `integerOverflow`, `invalidIndex(Int)`, `invalidHuffmanCode`, `tableSizeUpdateTooLarge(Int)`, `tableSizeUpdateNotAtStart`, `headerListTooLarge`. Every one is an HTTP/2 COMPRESSION_ERROR.
 
 Consumed: nothing but the standard library.

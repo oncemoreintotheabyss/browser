@@ -126,3 +126,31 @@ import WebURL
     await #expect(throws: NetworkError.self) { _ = try await response.body?.allBytes() }
   }
 }
+
+/// Streams and frames of types this end does not know, which servers send on purpose (GREASE,
+/// RFC 9114 section 9): the stream is refused, the frames skipped, and requests go on.
+@Suite(.timeLimit(.minutes(1))) struct HTTP3GreaseTests {
+  @Test func anUnknownStreamTypeIsResetAndTheRequestCompletes() async throws {
+    let session = HTTP3ConnectionTests.echoSession()
+    let connection = try await HTTP3ConnectionTests.connection(session)
+    let grease = session.openServerStream(QUICVarint.encode(0x3E75_A716_06B0_CB57) + [1, 2, 3])
+    let response = try await connection.send(HTTP3ConnectionTests.request("/after"))
+    #expect(try await HTTP3ConnectionTests.text(response) == "/after")
+    for _ in 0..<1_000 where grease.resetCode == nil { await Task.yield() }
+    #expect(grease.resetCode == HTTP3Error.streamCreationError)
+  }
+
+  @Test func unknownFramesOnARequestStreamAreSkipped() async throws {
+    let session = HTTP3TestSession { _, stream in
+      let reserved =
+        HTTP3Frame.unknown(type: 0x21).bytes + QUICVarint.encode(0x1F * 7 + 0x21) + [
+          0x02, 0xAB, 0xCD,
+        ]
+      stream.deliver(
+        reserved + HTTP3TestSession.response([(":status", "200")], body: "ok"), isFinal: true)
+    }
+    let connection = try await HTTP3ConnectionTests.connection(session)
+    let response = try await connection.send(HTTP3ConnectionTests.request())
+    #expect(try await HTTP3ConnectionTests.text(response) == "ok")
+  }
+}

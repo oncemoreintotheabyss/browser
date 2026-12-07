@@ -29,6 +29,8 @@ extension HTTP3Connection {
       type = QUICVarint.decode(buffer, at: &index)
     }
     let rest = Array(buffer[index...])
+    Self.logger.debug(
+      "server stream \(stream.id): type 0x\(String(type ?? 0, radix: 16), privacy: .public)")
     switch type {
     case HTTP3StreamType.control: await serveControl(stream, rest)
     case HTTP3StreamType.qpackEncoder: await serveEncoder(stream, rest)
@@ -51,6 +53,7 @@ extension HTTP3Connection {
     while failure == nil {
       do {
         while let frame = try parser.next() {
+          Self.logger.debug("control: \(String(describing: frame), privacy: .public)")
           try handleControl(frame, hasSettings: &hasSettings)
         }
         guard let bytes = try await stream.receive() else {
@@ -89,6 +92,7 @@ extension HTTP3Connection {
   private func serveEncoder(_ stream: any HTTP3Stream, _ first: [UInt8]) async {
     var bytes: [UInt8]? = first
     while let received = bytes, failure == nil {
+      Self.logger.debug("encoder stream: \(received.count) octets")
       do {
         for section in try decoder.receiveEncoderStream(received) {
           if let waiter = waitingSections.removeValue(forKey: section.streamID) {

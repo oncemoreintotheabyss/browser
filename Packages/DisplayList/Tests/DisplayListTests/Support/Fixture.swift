@@ -7,6 +7,7 @@ enum Fixture: String, CaseIterable {
   case clipsAndTransforms = "clips-and-transforms"
   case everyCommand = "every-command"
   case images
+  case shadows
   case textLines = "text-lines"
 
   /// The package's `Tests/Fixtures/` folder, found from this file's path.

@@ -22,8 +22,10 @@ import Testing
     }
   }
 
-  static let text = scales.map { scale in
-    ReferenceImage(name: "text-lines", scale: scale, channelTolerance: 48, differingShare: 0.01)
+  static let text = ["shadows", "text-lines"].flatMap { name in
+    scales.map { scale in
+      ReferenceImage(name: name, scale: scale, channelTolerance: 48, differingShare: 0.01)
+    }
   }
 
   @Test(arguments: geometry + text)

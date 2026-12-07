@@ -52,6 +52,8 @@ final class Painter {
     }
     switch command {
     case .drawBorder(let border): draw(border)
+    case .drawBoxShadow(let shadow): draw(shadow)
+    case .drawTextShadow(let glyphRun, let shadow): draw(glyphRun, shadow: shadow)
     case .drawGlyphRun(let glyphRun): draw(glyphRun)
     case .drawImage(let image, let source, let destination):
       draw(image, source: source, destination: destination)

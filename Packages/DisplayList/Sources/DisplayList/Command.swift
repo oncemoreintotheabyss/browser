@@ -10,6 +10,9 @@ public enum Command: Sendable, Hashable, Codable {
   /// Draws the border of a CSS box.
   indirect case drawBorder(border: Border)
 
+  /// Draws a CSS box's shadow, without the box.
+  indirect case drawBoxShadow(boxShadow: BoxShadow)
+
   /// Fills the outlines of positioned glyphs.
   indirect case drawGlyphRun(glyphRun: GlyphRun)
 
@@ -17,6 +20,9 @@ public enum Command: Sendable, Hashable, Codable {
   /// `destination`. `source` is in the image's own pixels, with its origin
   /// at the image's top-left corner.
   case drawImage(image: ImageIdentifier, source: Rectangle, destination: Rectangle)
+
+  /// Draws the shadow a run of glyphs casts, without the glyphs.
+  indirect case drawTextShadow(glyphRun: GlyphRun, shadow: TextShadow)
 
   /// Fills a rectangle with a color.
   case fillRectangle(rectangle: Rectangle, color: Color)

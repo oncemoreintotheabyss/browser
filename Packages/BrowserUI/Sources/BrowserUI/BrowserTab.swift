@@ -1,7 +1,8 @@
 import EngineInterface
 import SwiftUI
 
-/// One tab: the engine's content view under a bar of navigation controls.
+/// One tab: the engine's content view under a bar of navigation controls,
+/// and the find bar while it shows.
 struct BrowserTab: View {
   let viewModel: BrowserTabViewModel
 
@@ -19,7 +20,12 @@ struct BrowserTab: View {
         }
       }
       .safeAreaBar(edge: .top) {
-        NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
+        VStack(spacing: 0) {
+          NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
+          if viewModel.findBar.isShown {
+            FindBarView(viewModel: viewModel)
+          }
+        }
       }
       .navigationTitle(viewModel.title)
   }

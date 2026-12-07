@@ -102,7 +102,7 @@ struct BlockWidth {
   ///     margin-left + border-left-width + padding-left + width +
   ///     padding-right + border-right-width + margin-right
   ///     = width of containing block
-  private func solved(width: Double?) -> Solution {
+  func solved(width: Double?) -> Solution {
     var marginLeft = margin(style.marginLeft)
     var marginRight = margin(style.marginRight)
     let available = containingBlock.width - edges.horizontal

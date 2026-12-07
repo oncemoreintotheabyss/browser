@@ -96,4 +96,3 @@ stretched-child-shrink-on-relayout.html
 svg-root-as-flex-item-006.html
 svg-root-as-flex-item-007.html
 table-as-item-cross-size.html
-table-with-percent-intrinsic-width.html

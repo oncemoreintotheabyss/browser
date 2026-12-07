@@ -8,7 +8,7 @@ Every package also has an `AGENT.md` with its contract, its decisions, and its g
 
 ## Status in one paragraph
 
-The app is a working browser with tabs, windows, history, bookmarks, and settings, and it can show a page with either WebKit or the project's own engine, chosen per tab. The project's own engine loads simple static pages over HTTP and HTTPS, styles them, lays them out, paints them, scrolls, and follows links. It runs no JavaScript yet: the JavaScript engine exists and runs most of the language, but has only a sliver of the standard library and is not connected to the page. See [the app](app.md), [HTML](html.md), [CSS](css.md), [layout and paint](layout-and-paint.md), [text](text.md), [JavaScript](javascript.md), and [networking](networking.md).
+The app is a working browser with tabs, windows, history, bookmarks, and settings, and it can show a page with either WebKit or the project's own engine, chosen per tab. The project's own engine loads simple static pages over HTTP and HTTPS, styles them, lays them out, paints them, scrolls, and follows links. It runs no JavaScript yet: the JavaScript engine exists and runs most of the language, and much of the standard library (Promise, Proxy, Date, BigInt, and typed arrays are still missing), but is not connected to the page. See [the app](app.md), [HTML](html.md), [CSS](css.md), [layout and paint](layout-and-paint.md), [text](text.md), [JavaScript](javascript.md), and [networking](networking.md).
 
 ## How a page gets on screen
 
@@ -68,7 +68,7 @@ Every component is its own Swift package under `Packages/`. Status: **works** me
 | `Fetch`           | Networking       | Requests, responses, redirects, its own HTTP/1.1               | partial                      |
 | `Cookies`         | Networking       | The cookie draft, with SQLite storage                          | works                        |
 | `HTTPCache`       | Networking       | A private HTTP cache (RFC 9111) for Fetch, memory or disk      | groundwork                   |
-| `WebSecurity`     | Networking       | Structured fields so far; CSP, mixed content, HSTS to come     | partial                      |
+| `WebSecurity`     | Networking       | CSP, mixed content, HSTS, permissions, structured fields       | groundwork                   |
 | `DocumentLoader`  | HTML             | Bytes to a parsed document, with encoding sniffing             | works                        |
 | `HTMLParser`      | HTML             | Tokenizer and tree builder                                     | works                        |
 | `DOM`             | HTML             | The node tree                                                  | works                        |

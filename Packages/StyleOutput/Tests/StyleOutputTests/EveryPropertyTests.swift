@@ -108,6 +108,19 @@ import Testing
     #expect(style.writingMode == .verticalRightToLeft)
   }
 
+  @Test func decodesShadows() throws {
+    let style = try style()
+
+    #expect(
+      style.boxShadow == [
+        Shadow(
+          offsetX: 2, offsetY: 3, blur: 4, spread: 1,
+          color: .absolute(AbsoluteColor(red: 0, green: 0, blue: 0, alpha: 0.5))),
+        Shadow(offsetX: 0, offsetY: 0, isInset: true),
+      ])
+    #expect(style.textShadow == [Shadow(offsetX: 1, offsetY: 2, blur: 3)])
+  }
+
   @Test func coversEveryProperty() throws {
     let keys = try encodedKeys(of: try style())
 

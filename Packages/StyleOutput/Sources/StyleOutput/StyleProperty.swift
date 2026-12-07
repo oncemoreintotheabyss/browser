@@ -19,6 +19,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case borderTopStyle = "border-top-style"
   case borderTopWidth = "border-top-width"
   case bottom
+  case boxShadow = "box-shadow"
   case boxSizing = "box-sizing"
   case clear
   case color
@@ -54,6 +55,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case position
   case right
   case textAlign = "text-align"
+  case textShadow = "text-shadow"
   case textWrapMode = "text-wrap-mode"
   case top
   case verticalAlign = "vertical-align"
@@ -83,6 +85,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .listStyleType,
       .overflowWrap,
       .textAlign,
+      .textShadow,
       .textWrapMode,
       .visibility,
       .whiteSpaceCollapse,
@@ -95,6 +98,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .borderRightColor, .borderRightStyle, .borderRightWidth,
       .borderTopColor, .borderTopStyle, .borderTopWidth,
       .bottom,
+      .boxShadow,
       .boxSizing,
       .clear,
       .display,

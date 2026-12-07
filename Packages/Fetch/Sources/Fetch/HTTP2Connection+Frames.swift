@@ -77,6 +77,7 @@ extension HTTP2Connection {
     _ streamID: UInt32, _ data: [UInt8], isEndStream: Bool, flowControlledLength: Int
   ) throws(HTTP2Error) {
     try requireOpened(streamID)
+    try consumeReceiveWindows(streamID, flowControlledLength)
     // Padding and frames for streams already gone count against the windows but are never
     // read, so they are acknowledged at once.
     let unread = flowControlledLength - data.count
@@ -94,6 +95,21 @@ extension HTTP2Connection {
     deliverBody(streamID)
     // An ended stream no longer counts against the limit on streams.
     if isEndStream { wakeWaiters() }
+  }
+
+  /// Takes a DATA frame's length from the windows this end offered (RFC 9113 section 6.9.1):
+  /// past the connection's is a connection error, past a stream's an error of the stream.
+  private func consumeReceiveWindows(_ streamID: UInt32, _ length: Int) throws(HTTP2Error) {
+    connectionReceiveWindow -= length
+    guard connectionReceiveWindow >= 0 else {
+      throw .connection(.flowControlError, "DATA past the connection window")
+    }
+    guard var stream = streams[streamID] else { return }
+    stream.receiveWindow -= length
+    streams[streamID] = stream
+    guard stream.receiveWindow >= 0 else {
+      throw .stream(streamID, .flowControlError, "DATA past the stream window")
+    }
   }
 
   /// A whole header block: a response head, an interim response, or trailers.

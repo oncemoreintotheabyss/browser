@@ -8,33 +8,45 @@ import Testing
 @Suite struct EntryPointTests {
   private let packages = ReferenceImage.packages
 
-  @Test func fragmentTreeIsPaintedAndRasterized() throws {
+  @Test func fragmentTreeIsPaintedAndRasterized() async throws {
     let input = RenderOptions.Input.fragmentTree(
       packages.appending(path: "Layout/Tests/Fixtures/fragment-trees/nested-blocks.json"),
       styledTree: packages.appending(path: "StyleOutput/Tests/Fixtures/nested-blocks.json")
     )
-    let png = try PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let png = try await PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
     let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
     #expect(bitmap.width == 400 && bitmap.height == 300)
     // The blue box at (134, 61) in nested-blocks' fragment tree.
     #expect(bitmap.pixel(column: 140, row: 70) == Pixel(red: 0, green: 0, blue: 255))
   }
 
-  @Test func htmlIsParsedStyledAndDrawn() throws {
+  @Test func htmlIsParsedStyledAndDrawn() async throws {
     let input = RenderOptions.Input.html(
       ReferenceImage.fixtures.appending(path: "samples/boxes.html")
     )
-    let png = try PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let png = try await PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
     let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
     // The body's background, from the page's own style sheet, on the canvas.
     #expect(bitmap.pixel(column: 2, row: 290) == Pixel(red: 244, green: 244, blue: 255))
   }
 
-  @Test func styledTreeIsLaidOutPaintedAndRasterized() throws {
+  @Test func linkedAndImportedStylesheetsAreReadFromBesideTheFile() async throws {
+    let input = RenderOptions.Input.html(
+      ReferenceImage.fixtures.appending(path: "linked/page.html")
+    )
+    let png = try await PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
+    // The body's background from styles/linked.css, and the box's from the
+    // stylesheet it imports, styles/imported.css.
+    #expect(bitmap.pixel(column: 2, row: 290) == Pixel(red: 244, green: 244, blue: 255))
+    #expect(bitmap.pixel(column: 2, row: 50) == Pixel(red: 0, green: 128, blue: 0))
+  }
+
+  @Test func styledTreeIsLaidOutPaintedAndRasterized() async throws {
     let input = RenderOptions.Input.styledTree(
       packages.appending(path: "StyleOutput/Tests/Fixtures/nested-blocks.json")
     )
-    let png = try PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let png = try await PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
     let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
     #expect(bitmap.pixel(column: 140, row: 70) == Pixel(red: 0, green: 0, blue: 255))
   }
@@ -44,11 +56,12 @@ import Testing
     #expect(options.input == .html(URL(filePath: "page.html")))
   }
 
-  @Test func displayListIsRasterized() throws {
+  @Test func displayListIsRasterized() async throws {
     let input = RenderOptions.Input.displayList(
       packages.appending(path: "DisplayList/Tests/Fixtures/boxes.json")
     )
-    let png = try PagePipeline(viewport: Size(width: 400, height: 200), scale: 2).png(of: input)
+    let png = try await PagePipeline(viewport: Size(width: 400, height: 200), scale: 2).png(
+      of: input)
     let bitmap = try ReferenceImage.bitmap(png: png, scale: 2)
     #expect(bitmap.width == 800 && bitmap.height == 400)
   }

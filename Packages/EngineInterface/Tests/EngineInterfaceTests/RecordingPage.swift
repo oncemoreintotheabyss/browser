@@ -16,6 +16,12 @@ final class RecordingPage: Page {
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
   var downloadsFolder = URL.downloadsDirectory
+  private var storedZoom = 1.0
+
+  var zoom: Double {
+    get { storedZoom }
+    set { storedZoom = PageZoom.limited(newValue) }
+  }
   var downloadStarted: ((any Download) -> Void)?
 
   var contentView: AnyView {

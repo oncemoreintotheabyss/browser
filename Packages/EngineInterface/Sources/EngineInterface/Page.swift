@@ -45,6 +45,12 @@ public protocol Page: AnyObject, Observable {
   /// navigation to the same site is under way.
   var icon: PageIcon? { get }
 
+  /// How large the page is drawn: 1 is its own size, 2 twice as large.
+  /// The page is laid out again for the width it then has, as CSS `zoom`
+  /// on the root element does, and keeps it across navigations until
+  /// changed. The app sets it; engines limit it to ``PageZoom/range``.
+  var zoom: Double { get set }
+
   /// The folder downloads are saved in. The app sets it; until then it is
   /// the user's Downloads folder.
   var downloadsFolder: URL { get set }

@@ -21,6 +21,8 @@ final class WebKitPage: Page {
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
   @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  /// Kept, not applied yet.
+  var zoom = 1.0
   @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   init() {

@@ -53,6 +53,7 @@ public struct PrivateCache: HTTPCachePartition {
   }
 
   public func store(_ response: Response, for request: Request) async -> Response {
+    if let stale = await staleResponse(forError: response, to: request) { return stale }
     guard CachePolicy.mayStore(response, for: request) else { return response }
     let entry = newEntry(response, for: request)
     switch response.body {

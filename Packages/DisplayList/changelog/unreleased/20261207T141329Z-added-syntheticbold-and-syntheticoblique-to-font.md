@@ -1,0 +1,1 @@
+- Added syntheticBold and syntheticOblique to Font.

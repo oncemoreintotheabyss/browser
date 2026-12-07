@@ -49,6 +49,7 @@ Every type uses the `Codable` conformance the compiler synthesizes, so the JSON 
 - `every-command.json`: one of each command, values chosen to be told apart, not to look like anything.
 - `gradients.json`: a linear gradient left to right, a hard stop across a diagonal, a fade from red to transparent over white, an elliptical radial gradient, and a conic gradient around four colors starting at the top.
 - `shadows.json`: an outer blurred shadow under a box, an unblurred spread around a rounded box, an inner shadow, and a text shadow under bold text.
+- `synthetic-styles.json`: the first line of `text-lines.json` at 24 pixels, plain, with synthetic bold, with synthetic oblique, and with both.
 - `images.json`: image 1 is 4 pixels wide and 2 tall, drawn whole and then cropped to its right half. Image 2 is deliberately one the consumer has not been given.
 - `text-lines.json`: six lines of text in Helvetica, Helvetica Bold, Courier, and Times New Roman Italic, fonts that ship with every macOS and iOS.
 
@@ -104,7 +105,7 @@ Limits, all known:
 
 - Glyph identifiers only mean something in one exact font file. Producer and consumer must be on the same OS install, or the same font data. A display list with glyph runs is not portable between machines the way one with only rectangles is.
 - The system UI font has a private PostScript name (it starts with a dot) that `CTFontCreateWithName` resolves only with a warning, so it is its own case, `FontSource.systemUI(isItalic:)`, made by its UI font type; its weight is the `wght` variation. Only the default design: CoreText has no public way to the serif, rounded, and monospaced designs (New York, SF Pro Rounded, SF Mono), which AppKit, UIKit, and SwiftUI reach through descriptor designs.
-- No synthetic bold or oblique, no font matrix, no per-run font smoothing or hinting choice, no color-glyph palette selection, no vertical text flag. Add fields to `Font` or `GlyphRun` when Text needs them.
+- Synthetic bold and oblique are two flags on `Font` (`syntheticBold`, `syntheticOblique`), set by whoever matched the font when the family has no such face; how much bolder and how slanted is the rasterizer's choice. They are optional in JSON, written only when true, so fonts from before them still read: an exception to "every key is required", for a pair of flags that are almost always off. No font matrix, no per-run font smoothing or hinting choice, no color-glyph palette selection, no vertical text flag. Add fields to `Font` or `GlyphRun` when Text needs them.
 - No text content: the run cannot be searched, selected, or read aloud. That belongs to other trees (layout, accessibility), not to drawing.
 - Rejected: a font descriptor dictionary (family, weight, traits). Matching it again in the rasterizer could pick a different face than shaping did, and then every glyph identifier is wrong.
 

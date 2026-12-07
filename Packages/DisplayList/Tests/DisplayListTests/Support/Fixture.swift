@@ -9,6 +9,7 @@ enum Fixture: String, CaseIterable {
   case gradients
   case images
   case shadows
+  case syntheticStyles = "synthetic-styles"
   case textLines = "text-lines"
 
   /// The package's `Tests/Fixtures/` folder, found from this file's path.

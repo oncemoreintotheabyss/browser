@@ -22,7 +22,7 @@ import Testing
     }
   }
 
-  static let text = ["shadows", "text-lines"].flatMap { name in
+  static let text = ["shadows", "synthetic-styles", "text-lines"].flatMap { name in
     scales.map { scale in
       ReferenceImage(name: name, scale: scale, channelTolerance: 48, differingShare: 0.01)
     }

@@ -60,7 +60,8 @@ struct HTTP1Client: Sendable {
     var reading = HeadReading(
       parser: HTTP1ResponseParser(isHeadRequest: request.method == .head))
     do {
-      try await transport.send(HTTP1Request.bytes(for: request))
+      try await transport.send(
+        HTTP1Request.bytes(for: request, isAbsoluteForm: transport.isForwardProxy))
       var response = try await reading.head(from: transport)
       let release: @Sendable (any HTTP1Transport, Bool) -> Void = { [pool] transport, isReusable in
         if isReusable { pool.put(transport, for: endpoint) } else { transport.close() }

@@ -8,10 +8,13 @@ import WebURL
 ///
 /// https://www.rfc-editor.org/rfc/rfc9112#section-3
 enum HTTP1Request {
-  static func bytes(for request: Request) -> [UInt8] {
+  /// The message; with the target in absolute form, the whole URL without its fragment, for
+  /// an HTTP proxy that forwards it (section 3.2.2).
+  static func bytes(for request: Request, isAbsoluteForm: Bool = false) -> [UInt8] {
     let url = request.currentURL
     var target = url.path.serialized
     if let query = url.query { target += "?" + query }
+    if isAbsoluteForm { target = String(url.serialized.prefix { $0 != "#" }) }
     var headerList = HeaderList()
     if !request.headerList.contains("Host") {
       headerList.append(name: "Host", value: hostValue(of: url))

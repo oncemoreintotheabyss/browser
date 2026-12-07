@@ -1,0 +1,1 @@
+- Style parses and computes the grid properties, with repeat(), minmax(), fit-content(), and the grid-row, grid-column, and grid-area shorthands.

@@ -85,4 +85,13 @@ final class FakePage: Page {
     estimatedProgress = 0.1
     isLoading = true
   }
+
+  /// Starts a download the way an engine does when a response is one.
+  @discardableResult
+  func startDownload(_ url: URL) -> FakeDownload {
+    let download = FakeDownload(
+      sourceURL: url, fileURL: downloadsFolder.appending(path: url.lastPathComponent))
+    downloadStarted?(download)
+    return download
+  }
 }

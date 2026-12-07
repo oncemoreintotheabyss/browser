@@ -1,17 +1,17 @@
-/// The static Huffman code of string literals (Appendix B): encoding, and decoding by walking
-/// a tree built once from the code.
+/// The static Huffman code of string literals (Appendix B), which QPACK uses too (RFC 9204
+/// section 4.1.2): encoding, and decoding by walking a tree built once from the code.
 ///
 /// https://www.rfc-editor.org/rfc/rfc7541#section-5.2
-enum HPACKHuffman {
+public enum HPACKHuffman {
   /// The number of octets `string` takes Huffman-coded, padding included.
-  static func encodedLength(of string: [UInt8]) -> Int {
+  public static func encodedLength(of string: [UInt8]) -> Int {
     let bits = string.reduce(0) { $0 + codes[Int($1)].length }
     return (bits + 7) / 8
   }
 
   /// Appends `string` Huffman-coded, padded to an octet with the most significant bits of EOS
   /// (all ones).
-  static func encode(_ string: [UInt8], into output: inout [UInt8]) {
+  public static func encode(_ string: [UInt8], into output: inout [UInt8]) {
     var buffer: UInt64 = 0
     var bitCount = 0
     for octet in string {
@@ -31,7 +31,7 @@ enum HPACKHuffman {
 
   /// Decodes a Huffman-coded string. Fails on EOS, and on padding longer than seven bits or
   /// not all ones (section 5.2).
-  static func decode(_ octets: ArraySlice<UInt8>) throws(HPACKError) -> [UInt8] {
+  public static func decode(_ octets: ArraySlice<UInt8>) throws(HPACKError) -> [UInt8] {
     let tree = Self.tree
     var output: [UInt8] = []
     var node = 0

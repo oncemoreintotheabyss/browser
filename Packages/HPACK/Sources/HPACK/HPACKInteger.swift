@@ -1,14 +1,16 @@
-/// HPACK's integers: a value that fits in an N-bit prefix of one octet, or the prefix all ones
-/// followed by the rest, seven bits to an octet, least significant first.
+/// HPACK's integers, which QPACK uses too (RFC 9204 section 4.1.1): a value that fits in an
+/// N-bit prefix of one octet, or the prefix all ones followed by the rest, seven bits to an
+/// octet, least significant first.
 ///
 /// https://www.rfc-editor.org/rfc/rfc7541#section-5.1
-enum HPACKInteger {
+public enum HPACKInteger {
   /// The largest integer decoded: more than any length, index, or table size needs, and far
   /// from overflowing.
-  static let maximum = 1 << 30
+  public static let maximum = 1 << 30
 
   /// Appends `value` with an N-bit prefix, the octet's other bits set to `flags`.
-  static func encode(_ value: Int, prefixBits: Int, flags: UInt8, into output: inout [UInt8]) {
+  public static func encode(_ value: Int, prefixBits: Int, flags: UInt8, into output: inout [UInt8])
+  {
     let prefixMaximum = (1 << prefixBits) - 1
     guard value >= prefixMaximum else {
       output.append(flags | UInt8(value))
@@ -24,7 +26,8 @@ enum HPACKInteger {
   }
 
   /// Reads an integer with an N-bit prefix at `index`, moving past it.
-  static func decode(_ bytes: [UInt8], at index: inout Int, prefixBits: Int) throws(HPACKError)
+  public static func decode(_ bytes: [UInt8], at index: inout Int, prefixBits: Int)
+    throws(HPACKError)
     -> Int
   {
     guard index < bytes.count else { throw .truncated }

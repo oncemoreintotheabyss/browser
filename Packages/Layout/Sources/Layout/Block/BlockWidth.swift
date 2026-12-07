@@ -20,6 +20,11 @@ struct BlockWidth {
   let edges: BoxEdges
   let containingBlock: ContainingBlock
 
+  /// The box's min-content and max-content content widths, for the sizing
+  /// keywords; asked for only when `width`, `min-width`, or `max-width` is
+  /// one, since working them out lays out the box's text.
+  var contents: () -> IntrinsicSizes = { .zero }
+
   /// Section 10.4: "The tentative used width is calculated (without
   /// 'min-width' and 'max-width') [...]. If the tentative used width is
   /// greater than 'max-width', the rules above are applied again, but this
@@ -28,13 +33,14 @@ struct BlockWidth {
   /// above are applied again, but this time using the value of 'min-width'
   /// as the computed value for 'width'."
   func resolved() -> Solution {
-    var solution = solved(width: style.width.lengthPercentage.map(contentWidth))
-    if let maximum = style.maxWidth.lengthPercentage.map(contentWidth), solution.content > maximum {
+    let available = fitContentAvailable
+    var solution = solved(width: preferred(style.width, available: available))
+    if let maximum = maximum(available: available), solution.content > maximum {
       solution = solved(width: maximum)
     }
     // `min-width: auto` is 0 for a block in normal flow
     // (CSS Box Sizing 3, section 3.2.1).
-    let minimum = style.minWidth.lengthPercentage.map(contentWidth) ?? 0
+    let minimum = minimum(available: available) ?? 0
     if solution.content < minimum {
       solution = solved(width: minimum)
     }
@@ -54,19 +60,11 @@ struct BlockWidth {
   /// 'border-left-width', 'padding-left', 'padding-right',
   /// 'border-right-width', 'margin-right'". Section 10.4 then applies
   /// `min-width` and `max-width` as for a block.
-  func resolvedShrinkingToFit(contents: IntrinsicSizes) -> Solution {
+  func resolvedShrinkingToFit() -> Solution {
     let marginLeft = margin(style.marginLeft) ?? 0
     let marginRight = margin(style.marginRight) ?? 0
-    let available = containingBlock.width - marginLeft - marginRight - edges.horizontal
-    var width =
-      style.width.lengthPercentage.map(contentWidth)
-      ?? min(max(contents.minimum, available), contents.maximum)
-    if let maximum = style.maxWidth.lengthPercentage.map(contentWidth), width > maximum {
-      width = maximum
-    }
-    if let minimum = style.minWidth.lengthPercentage.map(contentWidth), width < minimum {
-      width = minimum
-    }
+    let available = fitContentAvailable
+    let width = limited(preferred(style.width, available: available) ?? fitContent(available))
     return Solution(content: width, marginLeft: marginLeft, marginRight: marginRight)
   }
 

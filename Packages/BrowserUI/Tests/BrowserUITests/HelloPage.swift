@@ -31,6 +31,12 @@ final class HelloPage: Page {
     currentURL = url
   }
 
+  func find(_ text: String, direction: FindDirection) async -> FindResult {
+    .none
+  }
+
+  func endFind() {}
+
   func reload() {}
 
   func stopLoading() {}

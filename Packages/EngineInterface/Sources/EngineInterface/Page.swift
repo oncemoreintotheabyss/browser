@@ -74,4 +74,15 @@ public protocol Page: AnyObject, Observable {
   /// Goes to the next entry in this page's history. Does nothing when
   /// ``canGoForward`` is `false`.
   func goForward()
+
+  /// Finds `text` in the page, ignoring case: highlights every match, makes
+  /// one current, and scrolls it into view. The same text again moves the
+  /// current match one step in `direction`, wrapping at the ends, as
+  /// ``FindResult/moving(from:matchCount:direction:)`` says; new text starts
+  /// over. Empty text finds nothing and removes the highlights.
+  func find(_ text: String, direction: FindDirection) async -> FindResult
+
+  /// Removes find's highlights and forgets the text, as closing the find
+  /// bar does. A selection or scroll position it left stays.
+  func endFind()
 }

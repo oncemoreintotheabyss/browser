@@ -48,6 +48,23 @@ final class RecordingPage: Page {
     return download
   }
 
+  private var findText = ""
+  private var findResult = FindResult.none
+
+  /// Finds `text` in the title, the only text this page has.
+  func find(_ text: String, direction: FindDirection) async -> FindResult {
+    let count = text.isEmpty ? 0 : title.lowercased().ranges(of: text.lowercased()).count
+    let current = text == findText ? findResult.currentMatch : nil
+    findText = text
+    findResult = FindResult.moving(from: current, matchCount: count, direction: direction)
+    return findResult
+  }
+
+  func endFind() {
+    findText = ""
+    findResult = .none
+  }
+
   func reload() {}
 
   func stopLoading() {}

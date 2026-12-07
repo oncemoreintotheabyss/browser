@@ -10,6 +10,7 @@ final class FakeCachePartition: HTTPCachePartition {
     var responses: [String: Response] = [:]
     var stale: Set<String> = []
     var staleWhileRevalidate: Set<String> = []
+    var ranges: [String: String] = [:]
     var calls: [String] = []
   }
 
@@ -20,12 +21,14 @@ final class FakeCachePartition: HTTPCachePartition {
 
   func preload(
     _ response: Response, at url: String, needsValidation: Bool = false,
-    isStaleWhileRevalidate: Bool = false
+    isStaleWhileRevalidate: Bool = false,
+    rangeToRequest: String? = nil
   ) {
     state.withLock { state in
       state.responses[url] = response
       if needsValidation { state.stale.insert(url) }
       if isStaleWhileRevalidate { state.staleWhileRevalidate.insert(url) }
+      state.ranges[url] = rangeToRequest
     }
   }
 
@@ -36,7 +39,8 @@ final class FakeCachePartition: HTTPCachePartition {
       guard request.method == .get, let response = state.responses[key] else { return nil }
       return StoredResponse(
         response: response, needsValidation: state.stale.contains(key), key: key,
-        isStaleWhileRevalidate: state.staleWhileRevalidate.contains(key))
+        isStaleWhileRevalidate: state.staleWhileRevalidate.contains(key),
+        rangeToRequest: state.ranges[key])
     }
   }
 
@@ -70,6 +74,18 @@ final class FakeCachePartition: HTTPCachePartition {
     state.withLock { state in
       state.calls.append("invalidate")
       state.responses[request.currentURL.serialized] = nil
+    }
+  }
+
+  /// Appends the 206's body to the stored part, as a 200.
+  func complete(_ storedResponse: StoredResponse, with partial: Response, for request: Request)
+    async -> Response?
+  {
+    let stored = (try? await storedResponse.response.body?.allBytes()) ?? []
+    let rest = (try? await partial.body?.allBytes()) ?? []
+    return state.withLock { state in
+      state.calls.append("complete")
+      return Response(status: 200, body: .bytes(stored + rest))
     }
   }
 }

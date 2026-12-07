@@ -53,16 +53,14 @@ struct LayerPainter {
 
   /// Paints a layer and the layers inside it.
   mutating func paint(_ layer: Layer) {
-    for clip in layer.clips {
-      commands.append(.pushClip(rectangle: clip))
-    }
+    commands += layer.clips
     if let opacity = layer.role.opacity {
       commands.append(.pushOpacity(opacity: opacity))
     }
     paintDecorations(of: layer.placed)
     let clip = ownClip(of: layer.placed, isRoot: layer.isRoot)
     if let clip {
-      commands.append(.pushClip(rectangle: clip))
+      commands.append(clip)
     }
     for child in layer.negativeLayers {
       paint(child)
@@ -86,7 +84,7 @@ struct LayerPainter {
   /// removes that push instead: an empty clip or group draws nothing.
   private mutating func close(_ pop: Command) {
     switch (commands.last, pop) {
-    case (.pushClip?, .popClip), (.pushOpacity?, .popOpacity):
+    case (.pushClip?, .popClip), (.pushRoundedClip?, .popClip), (.pushOpacity?, .popOpacity):
       commands.removeLast()
     default:
       commands.append(pop)
@@ -267,7 +265,7 @@ struct LayerPainter {
   private mutating func clipped(_ placed: PlacedBox, _ paint: (inout Self) -> Void) {
     let clip = ownClip(of: placed, isRoot: false)
     if let clip {
-      commands.append(.pushClip(rectangle: clip))
+      commands.append(clip)
     }
     paint(&self)
     if clip != nil {
@@ -275,9 +273,10 @@ struct LayerPainter {
     }
   }
 
-  private func ownClip(of placed: PlacedBox, isRoot: Bool) -> Rectangle? {
+  /// The command pushing the box's own overflow clip, if it has one.
+  private func ownClip(of placed: PlacedBox, isRoot: Bool) -> Command? {
     guard let node = placed.box.node else { return nil }
-    return OverflowClip.rectangle(
+    return OverflowClip.push(
       for: placed,
       style: styledTree.style(of: node),
       isRoot: isRoot,

@@ -22,7 +22,7 @@ struct StackingContextBuilder {
   private func collect(
     _ fragments: [Fragment],
     parentOrigin: Point,
-    clips: [Rectangle],
+    clips: [Command],
     into context: inout Layer
   ) {
     for fragment in fragments {
@@ -54,10 +54,10 @@ struct StackingContextBuilder {
     return PaintRole(style: styledTree.style(of: node), isRoot: isRoot)
   }
 
-  private func clip(of placed: PlacedBox) -> [Rectangle] {
+  private func clip(of placed: PlacedBox) -> [Command] {
     guard let node = placed.box.node else { return [] }
     let style = styledTree.style(of: node)
-    let clip = OverflowClip.rectangle(for: placed, style: style, isRoot: false, snapping: snapping)
+    let clip = OverflowClip.push(for: placed, style: style, isRoot: false, snapping: snapping)
     return clip.map { [$0] } ?? []
   }
 }

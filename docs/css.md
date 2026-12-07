@@ -31,7 +31,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed.
 - A percentage inside a trigonometric or exponential function (`sin(50%)`).
 - Colors are mapped into sRGB, because the display list is sRGB only; nothing is shown in a wider gamut.
 - `::first-line`, `::first-letter`, and anything that depends on user interaction (`:hover`, `:focus`), since nothing feeds the selector state yet.
-- `border-radius`, backgrounds beyond a color, transforms, and other properties `StyleOutput` does not carry yet.
+- Backgrounds beyond a color, the flow-relative corner radii (`border-start-start-radius` and the rest), transforms, and other properties `StyleOutput` does not carry yet.
 
 ## Decisions worth knowing
 

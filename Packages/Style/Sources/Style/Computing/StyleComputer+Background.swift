@@ -14,7 +14,8 @@ extension StyleComputer {
     let context = lengths(of: style)
     switch property {
     case .backgroundClip: style.update(\.backgroundClip, to: values.compactMap(Self.box))
-    case .backgroundImage: style.update(\.backgroundImage, to: values.compactMap(Self.image))
+    case .backgroundImage:
+      style.update(\.backgroundImage, to: values.compactMap { Self.image($0, context) })
     case .backgroundOrigin: style.update(\.backgroundOrigin, to: values.compactMap(Self.box))
     case .backgroundPosition:
       style.update(\.backgroundPosition, to: values.compactMap { Self.position($0, context) })
@@ -31,9 +32,14 @@ extension StyleComputer {
     return box
   }
 
-  private static func image(_ value: BackgroundLayerValue) -> BackgroundImage? {
-    guard case .image(let image) = value else { return nil }
-    return image
+  private static func image(_ value: BackgroundLayerValue, _ context: LengthContext)
+    -> BackgroundImage?
+  {
+    switch value {
+    case .image(let image): image
+    case .gradient(let gradient): .gradient(computed(gradient, context))
+    default: nil
+    }
   }
 
   private static func repeatStyle(_ value: BackgroundLayerValue) -> BackgroundRepeat? {
@@ -49,7 +55,7 @@ extension StyleComputer {
       horizontal: offset(horizontal, context), vertical: offset(vertical, context))
   }
 
-  private static func offset(_ offset: PositionOffset, _ context: LengthContext)
+  static func offset(_ offset: PositionOffset, _ context: LengthContext)
     -> LengthPercentage
   {
     let fromNear = context.lengthPercentage(offset.offset)

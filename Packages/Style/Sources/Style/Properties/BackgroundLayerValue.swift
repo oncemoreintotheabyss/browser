@@ -6,6 +6,9 @@ import StyleOutput
 /// kind (`SpecifiedValue.backgroundLayers`).
 public enum BackgroundLayerValue: Sendable, Hashable {
   case box(BackgroundBox)
+  /// A gradient, whose lengths are computed later.
+  case gradient(SpecifiedGradient)
+  /// `none` or an image by URL.
   case image(BackgroundImage)
   case position(horizontal: PositionOffset, vertical: PositionOffset)
   case repeatStyle(BackgroundRepeat)

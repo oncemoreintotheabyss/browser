@@ -1,0 +1,1 @@
+- Added linear, radial, and conic gradients, repeating or not, as background images.

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Gradients as background images: CSS Images 3, section 3, and CSS Images 4, section 3.3. Each element's title says what its background-image must compute to; a declaration that does not match leaves the initial none. -->
+<style>
+  .a { background-image: linear-gradient(red, blue); }
+  .b { background-image: linear-gradient(45deg, red 10%, blue 20px); }
+  .c { background-image: linear-gradient(to top right, red, green 30% 40%, blue); }
+  .d { background-image: linear-gradient(to left, red, 30%, blue); }
+  .e { background-image: repeating-linear-gradient(0.25turn, red 0 10px, blue 10px 20px); }
+  .f { background-image: radial-gradient(red, blue); }
+  .g { background-image: radial-gradient(circle 20px at left 10px top, red, blue); }
+  .h { background-image: radial-gradient(10px 50%, red, blue); }
+  .i { background-image: radial-gradient(circle 50%, red, blue); }
+  .j { background-image: conic-gradient(from 90deg at 25% 75%, red, blue 50%, green 270deg); }
+  .k { background-image: linear-gradient(red); }
+  .l { background: linear-gradient(white, black) no-repeat, red; }
+  .m { font-size: 10px; background-image: radial-gradient(ellipse 2em 3em, red, blue 1em); }
+</style>
+<div class="a" title="linear-gradient(180deg, red, blue)"></div>
+<div class="b" title="linear-gradient(45deg, red 10%, blue 20px)"></div>
+<div class="c" title="linear-gradient(to top right, red, green 30%, green 40%, blue)"></div>
+<div class="d" title="linear-gradient(270deg, red, blue): the hint is dropped"></div>
+<div class="e" title="repeating-linear-gradient(90deg, red 0px, red 10px, blue 10px, blue 20px)"></div>
+<div class="f" title="radial-gradient(ellipse farthest-corner at 50% 50%, red, blue)"></div>
+<div class="g" title="radial-gradient(circle 20px at 10px 0%, red, blue)"></div>
+<div class="h" title="radial-gradient(ellipse 10px 50% at 50% 50%, red, blue)"></div>
+<div class="i" title="none: a circle's radius cannot be a percentage"></div>
+<div class="j" title="conic-gradient(from 90deg at 25% 75%, red, blue 180deg, green 270deg)"></div>
+<div class="k" title="none: one stop is not enough"></div>
+<div class="l" title="a gradient, with red as the color"></div>
+<div class="m" title="radial-gradient(ellipse 20px 30px at 50% 50%, red, blue 10px)"></div>

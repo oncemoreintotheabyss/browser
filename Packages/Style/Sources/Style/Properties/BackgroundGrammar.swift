@@ -6,8 +6,9 @@ import StyleOutput
 enum BackgroundGrammar {
   /// `<bg-image> = <image> | none`. A URL is kept as written; its
   /// stylesheet's URL is added once the stylesheet is read
-  /// (`Stylesheet.relativeImages(to:)`). Gradients and the other image
-  /// functions match, so the declaration is kept, but draw nothing yet.
+  /// (`Stylesheet.relativeImages(to:)`). Gradients are `GradientGrammar`'s;
+  /// `image()`, `image-set()`, and `cross-fade()` match, so the declaration
+  /// is kept, but draw nothing yet.
   static func image(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
     switch cursor.next {
     case .token(let token):
@@ -30,10 +31,12 @@ enum BackgroundGrammar {
         _ = cursor.consume()
         return .image(.url(ImageReference(url: url)))
       }
-      guard
-        name == "image" || name == "image-set" || name == "cross-fade"
-          || name.hasSuffix("gradient")
-      else { return nil }
+      if name.hasSuffix("gradient") {
+        guard let gradient = GradientGrammar.gradient(function) else { return nil }
+        _ = cursor.consume()
+        return .gradient(gradient)
+      }
+      guard name == "image" || name == "image-set" || name == "cross-fade" else { return nil }
       _ = cursor.consume()
       return .image(.none)
     default:

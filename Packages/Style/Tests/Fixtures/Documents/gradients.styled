@@ -1,0 +1,71 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  .a { background-image: linear-gradient(red, blue); }\n  .b { background-image: linear-gradient(45deg, red 10%, blue 20px); }\n  .c { background-image: linear-gradient(to top right, red, green 30% 40%, blue); }\n  .d { background-image: linear-gradient(to left, red, 30%, blue); }\n  .e { background-image: repeating-linear-gradient(0.25turn, red 0 10px, blue 10px 20px); }\n  .f { background-image: radial-gradient(red, blue); }\n  .g { background-image: radial-gradient(circle 20px at left 10px top, red, blue); }\n  .h { background-image: radial-gradient(10px 50%, red, blue); }\n  .i { background-image: radial-gradient(circle 50%, red, blue); }\n  .j { background-image: conic-gradient(from 90deg at 25% 75%, red, blue 50%, green 270deg); }\n  .k { background-image: linear-gradient(red); }\n  .l { background: linear-gradient(white, black) no-repeat, red; }\n  .m { font-size: 10px; background-image: radial-gradient(ellipse 2em 3em, red, blue 1em); }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div.a
+      background-image: linear-gradient(180deg, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.b
+      background-image: linear-gradient(45deg, rgb(255, 0, 0) 10%, rgb(0, 0, 255) 20px);
+      display: block;
+    "\n"
+    div.c
+      background-image: linear-gradient(to top right, rgb(255, 0, 0), rgb(0, 128, 0) 30%, rgb(0, 128, 0) 40%, rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.d
+      background-image: linear-gradient(270deg, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.e
+      background-image: repeating-linear-gradient(90deg, rgb(255, 0, 0) 0px, rgb(255, 0, 0) 10px, rgb(0, 0, 255) 10px, rgb(0, 0, 255) 20px);
+      display: block;
+    "\n"
+    div.f
+      background-image: radial-gradient(ellipse farthest-corner at 50% 50%, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.g
+      background-image: radial-gradient(circle 20px at 10px 0%, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.h
+      background-image: radial-gradient(ellipse 10px 50% at 50% 50%, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.i
+      display: block;
+    "\n"
+    div.j
+      background-image: conic-gradient(from 90deg at 25% 75%, rgb(255, 0, 0), rgb(0, 0, 255) 180deg, rgb(0, 128, 0) 270deg);
+      display: block;
+    "\n"
+    div.k
+      display: block;
+    "\n"
+    div.l
+      background-clip: border-box, border-box;
+      background-color: rgb(255, 0, 0);
+      background-image: linear-gradient(180deg, rgb(255, 255, 255), rgb(0, 0, 0)), none;
+      background-origin: padding-box, padding-box;
+      background-position: 0% 0%, 0% 0%;
+      background-repeat: no-repeat no-repeat, repeat repeat;
+      background-size: auto auto, auto auto;
+      display: block;
+    "\n"
+    div.m
+      background-image: radial-gradient(ellipse 20px 30px at 50% 50%, rgb(255, 0, 0), rgb(0, 0, 255) 10px);
+      display: block;
+      font-size: 10px;
+    "\n"

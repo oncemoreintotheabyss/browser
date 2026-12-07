@@ -12,7 +12,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 
 ## What does not work yet
 
-- In the Swift engine: JavaScript, images, linked stylesheets, forms, link underlines, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Long pages take seconds to render in a debug build.
+- In the Swift engine: JavaScript, images, linked stylesheets, forms, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Long pages take seconds to render in a debug build.
 - Interaction on iOS has not been tested: the simulator tools cannot tap or type.
 - Downloads, private windows, find in page, and sync.
 - A change made less than a second before quitting is not saved; SwiftUI has no reliable hook at quit.

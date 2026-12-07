@@ -135,16 +135,46 @@ border-block-width: 1px 2px
   border-block-end-width: 2px
 background: red
   background-color: rgba(255, 0, 0, 1)
+  background-image: none
+  background-position: 0% 0%
+  background-size: auto auto
+  background-repeat: repeat repeat
+  background-origin: padding-box
+  background-clip: border-box
 background: url(image.png) no-repeat center / cover #00f
   background-color: rgba(0, 0, 255, 1)
+  background-image: url(image.png)
+  background-position: 50% 50%
+  background-size: cover
+  background-repeat: no-repeat no-repeat
+  background-origin: padding-box
+  background-clip: border-box
 background: url(a.png), url(b.png) white
   background-color: rgba(255, 255, 255, 1)
+  background-image: url(a.png), url(b.png)
+  background-position: 0% 0%, 0% 0%
+  background-size: auto auto, auto auto
+  background-repeat: repeat repeat, repeat repeat
+  background-origin: padding-box, padding-box
+  background-clip: border-box, border-box
 background: red, url(b.png)
   invalid
 background: none
   background-color: initial
+  background-image: none
+  background-position: 0% 0%
+  background-size: auto auto
+  background-repeat: repeat repeat
+  background-origin: padding-box
+  background-clip: border-box
 background: top left / 100% auto repeat-x fixed padding-box content-box gray
   background-color: rgba(128, 128, 128, 1)
+  background-image: none
+  background-position: 0% 0%
+  background-size: 100% auto
+  background-repeat: repeat no-repeat
+  background-origin: padding-box
+  background-clip: content-box
 background: 12
   invalid
 white-space: pre
@@ -180,7 +210,13 @@ all: initial
   align-content: initial
   align-items: initial
   align-self: initial
+  background-clip: initial
   background-color: initial
+  background-image: initial
+  background-origin: initial
+  background-position: initial
+  background-repeat: initial
+  background-size: initial
   border-bottom-color: initial
   border-bottom-left-radius: initial
   border-bottom-right-radius: initial

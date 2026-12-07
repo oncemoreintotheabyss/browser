@@ -8,6 +8,8 @@ import StyleOutput
 /// its computation reads only those, so the pairing is checked once, at
 /// parse time. Keywords are kept as the CSS keyword in lowercase.
 public enum SpecifiedValue: Sendable, Hashable {
+  /// A background layer property: one value per layer, the top one first.
+  case backgroundLayers([BackgroundLayerValue])
   case color(StyleColor)
   case colorScheme(ColorSchemeValue)
   case content(GeneratedContent)

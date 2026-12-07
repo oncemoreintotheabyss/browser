@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<!-- Background layers: CSS Backgrounds 3, section 2. Each element's title says what its layers must compute to. -->
+<style>
+  .shorthand { background: url(tile.png) no-repeat right 10px bottom / 2em auto padding-box #fff; font-size: 10px; }
+  .layers { background-image: url(top.png), url(bottom.png); background-position: center, 0 0; background-repeat: repeat-x; }
+</style>
+<div class="shorthand" title="image tile.png, position calc(100% - 10px) 100%, size 20px auto, no-repeat, origin and clip padding-box, white"></div>
+<div class="layers" title="two images, positions 50% 50% and 0px 0px, repeat-x as repeat no-repeat"></div>

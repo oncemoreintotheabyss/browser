@@ -1,1 +1,2 @@
 @import "sibling.css";
+#nested { background-image: url(dots.png); }

@@ -31,6 +31,13 @@ public struct RequestClient: Sendable {
   /// https://html.spec.whatwg.org/multipage/browsers.html#concept-document-has-cross-site-ancestor
   public var hasCrossSiteAncestor = false
 
+  /// Whether the client is a document's (a `Window`), rather than a worker's.
+  public var isWindow = true
+
+  /// For an `iframe srcdoc` document, the URL of its nearest ancestor document that is not
+  /// one, which its requests' referrer "client" becomes in place of `about:srcdoc`.
+  public var srcdocAncestorURL: WebURL?
+
   /// HTML's "site for cookies": the top-level origin, or an opaque origin when an ancestor is
   /// cross-site.
   ///

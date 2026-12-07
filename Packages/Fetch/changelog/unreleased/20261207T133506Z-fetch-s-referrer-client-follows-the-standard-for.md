@@ -1,0 +1,1 @@
+- Fetch's referrer "client" follows the standard for srcdoc documents, documents with opaque origins, and workers.

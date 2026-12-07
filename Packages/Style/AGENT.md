@@ -23,7 +23,7 @@ Exposed:
 - `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
 - `CascadeOrigin`: user agent, user, author.
 - `StyleResolver(stylesheets:environment:textMeasurer:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:)` does it all with the user-agent stylesheet and the document's `style` elements. `textMeasurer` (any `Typesetting.TextMeasuring`, default nil) gives the font-relative units real metrics: pass `TextMeasurer()` in the browser, `FixedWidthTextMeasurer()` in tests.
-- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form.
+- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form. `imageElements(in:)` lists the HTML `img` elements, and `markImages(in:content:)` makes them replaced elements showing what the caller loaded (`StyleOutput.ReplacedContent`); an `img`'s `width` and `height` attributes are already in its style as presentational hints.
 - `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
@@ -79,6 +79,10 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `img` elements are marked replaced after styling, by the caller's images
+
+Which elements are replaced is HTML's rendering section, so it is here; whether an image has loaded and how big it is is the caller's, who fetches and decodes. So styling stays as it was, and `StyledDocument.markImages(in:content:)` afterwards sets `StyleOutput.ReplacedContent` on every HTML `img`, with what the caller hands back for each element (`imageElements(in:)` lists them, so it can load them first). A new image arriving means marking again on a fresh copy of the styled document, not styling again. Rejected: a loader protocol passed into `styleDocument` (as stylesheets are), which would make styling wait for images or make the tree depend on timing. The `width` and `height` attributes are presentational hints like `li value` (`ImageDimensions`), parsed by HTML's rules for dimension values; the `aspect-ratio` hint waits for `aspect-ratio` in the computed style. Not yet: `alt` text in place of a broken image, `<input type=image>`, `<object>`, `<video>`, and `<canvas>`.
 
 ### Class lists are split on bytes, and a cache key hashes its parent once
 

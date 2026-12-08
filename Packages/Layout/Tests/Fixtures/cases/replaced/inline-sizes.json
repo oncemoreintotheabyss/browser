@@ -1,0 +1,21 @@
+{
+  "description": "Inline images sized by CSS 2, sections 10.3.2 and 10.6.2: natural size with both auto; the other dimension from the natural ratio when one is given; both given; an image not loaded is 0 by 0 unless sized. Each sits with its bottom margin edge on the baseline.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 400 },
+      "children": [
+        { "node": 2, "text": "a" },
+        { "node": 3, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } },
+        { "node": 4, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 40 }, "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } },
+        { "node": 5, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10 }, "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } },
+        { "node": 6, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 30, "width": 30 }, "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } },
+        { "node": 7, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "replaced": {} },
+        { "node": 8, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 10, "width": 20 }, "replaced": {} },
+        { "node": 9, "text": "b" }
+      ]
+    }
+  }
+}

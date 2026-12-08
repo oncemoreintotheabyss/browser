@@ -53,6 +53,19 @@
     "values",
   ]);
 
+  // A loop that waits for the stand-in DOM to change, such as one removing children until a
+  // given one comes first, never ends. Past this many reads every read throws, which ends it.
+  const readBudget = 1_000_000;
+  let reads = 0;
+
+  function spendRead() {
+    reads += 1;
+    if (reads > readBudget) {
+      lowerBound("read the stand-ins over a million times, likely in a loop that never ends");
+      throw new Error("the stand-ins' read budget is spent");
+    }
+  }
+
   function anything(overrides = {}) {
     const children = new Map();
     const target = function () {};
@@ -65,6 +78,7 @@
         return true;
       },
       get(_, key) {
+        spendRead();
         if (key in overrides) {
           return overrides[key];
         }

@@ -1,0 +1,1 @@
+- Run Unicode's BidiTest.txt, all 770,241 cases of bidi classes, and report both Unicode test files with their upstream totals.

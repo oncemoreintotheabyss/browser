@@ -35,6 +35,17 @@ struct FrontmostWindowTests {
   }
 
   @Test
+  func `a page opens in a new tab, which is selected`() async {
+    let model = await makeLoadedModel()
+    let window = model.openWindow()
+
+    model.openInFrontmostWindow(swift)
+
+    #expect(window.tabs.map(\.addressText) == ["https://example.com/", swift.absoluteString])
+    #expect(window.selectedTab?.addressText == swift.absoluteString)
+  }
+
+  @Test
   func `with none in front yet, a page opens in the newest window`() async {
     let model = await makeLoadedModel()
     _ = model.openWindow()

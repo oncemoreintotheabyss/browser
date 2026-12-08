@@ -11,8 +11,9 @@
 //
 // A node with `text` is a run of text and has nothing else but `node` and
 // `pseudoElement`. Any other node is an element: `style` is its computed
-// style (required; `{}` is the initial style) and `children` may be left
-// out when it has none. Reading adds nodes in document order, so node
+// style (required; `{}` is the initial style), `children` may be left
+// out when it has none, and `replaced` is its `ReplacedContent` when it is
+// a replaced element. Reading adds nodes in document order, so node
 // identifiers count up from 0 in the order the nodes appear in the file.
 
 extension StyledTree: Codable {
@@ -26,6 +27,7 @@ extension StyledTree: Codable {
     guard let root = try container.decodeIfPresent(NestedNode.self, forKey: .root) else { return }
     guard let style = root.style else { throw NestedNode.invalid("the root must be an element") }
     let identifier = setRoot(style: style, origin: root.origin)
+    if let replaced = root.replaced { setReplacedContent(replaced, of: identifier) }
     try append(root.children ?? [], to: identifier)
   }
 
@@ -41,6 +43,7 @@ extension StyledTree: Codable {
         appendText(text, origin: child.origin, to: parent)
       } else if let style = child.style {
         let identifier = appendElement(style: style, origin: child.origin, to: parent)
+        if let replaced = child.replaced { setReplacedContent(replaced, of: identifier) }
         try append(child.children ?? [], to: identifier)
       }
     }
@@ -52,6 +55,7 @@ extension StyledTree: Codable {
     switch nodes[node.index].content {
     case .element(let style):
       nested.style = style
+      nested.replaced = replacedContent(of: node)
       let children = children(of: node)
       nested.children = children.isEmpty ? nil : children.map(self.nested)
     case .text(let text):
@@ -68,6 +72,7 @@ private struct NestedNode: Codable {
     case children
     case node
     case pseudoElement
+    case replaced
     case style
     case text
   }
@@ -76,6 +81,7 @@ private struct NestedNode: Codable {
   var pseudoElement: PseudoElement?
   var text: String?
   var style: ComputedStyle?
+  var replaced: ReplacedContent?
   var children: [NestedNode]?
 
   var origin: StyledNodeOrigin { StyledNodeOrigin(node: node, pseudoElement: pseudoElement) }
@@ -92,10 +98,11 @@ private struct NestedNode: Codable {
     pseudoElement = try container.decodeIfPresent(PseudoElement.self, forKey: .pseudoElement)
     text = try container.decodeIfPresent(String.self, forKey: .text)
     style = try container.decodeIfPresent(ComputedStyle.self, forKey: .style)
+    replaced = try container.decodeIfPresent(ReplacedContent.self, forKey: .replaced)
     children = try container.decodeIfPresent([NestedNode].self, forKey: .children)
     if text == nil, style == nil { throw Self.invalid("an element needs a style") }
-    if text != nil, style != nil || children != nil {
-      throw Self.invalid("a run of text has no style and no children")
+    if text != nil, style != nil || children != nil || replaced != nil {
+      throw Self.invalid("a run of text has no style, no children, and no replaced content")
     }
   }
 

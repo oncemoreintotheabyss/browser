@@ -17,6 +17,10 @@ struct Ratchet {
   /// The upstream file, relative to `Suites/`: `wpt/fetch/data-urls/resources/data-urls.json`.
   let upstreamPath: String
 
+  /// Whether the result goes to the repo's conformance report. Files another package already
+  /// reports are checked here without being counted twice.
+  var isReported = true
+
   var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
 
   /// Checks the outcome of every case of the upstream file, in order, and prints the
@@ -26,8 +30,10 @@ struct Ratchet {
     print(
       "CONFORMANCE \(upstreamPath): \(outcomes.count - failures.count)/\(outcomes.count) passing")
     let expected = read()
-    try reportResult(
-      passing: outcomes.count - failures.count, total: outcomes.count, expected: expected)
+    if isReported {
+      try reportResult(
+        passing: outcomes.count - failures.count, total: outcomes.count, expected: expected)
+    }
     if Self.isUpdating {
       try write(failures)
       return

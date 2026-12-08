@@ -1,0 +1,1 @@
+- Added CSSStylesheetDecoding, CSS Syntax's decode of a stylesheet's bytes with its fallback encoding.

@@ -42,8 +42,8 @@ import Testing
   /// The styled tree is what a browser's cascade gives the page, so this is
   /// the picture the reference images record.
   @Test(arguments: samples)
-  func styledTreeMatchesItsReferenceImage(sample: Sample) throws {
-    let png = try sample.pipeline.png(of: .styledTree(sample.styledTree))
+  func styledTreeMatchesItsReferenceImage(sample: Sample) async throws {
+    let png = try await sample.pipeline.png(of: .styledTree(sample.styledTree))
     if ReferenceImage.isRecording {
       try png.write(to: sample.reference)
     }
@@ -51,26 +51,26 @@ import Testing
   }
 
   @Test(arguments: samples)
-  func htmlMatchesItsReferenceImage(sample: Sample) throws {
-    let png = try sample.pipeline.png(of: .html(sample.html))
+  func htmlMatchesItsReferenceImage(sample: Sample) async throws {
+    let png = try await sample.pipeline.png(of: .html(sample.html))
     try expectMatch(png, sample: sample, path: "html")
   }
 
   /// Style's output for each page is its styled tree, except where Style
   /// still differs from browsers (see the package's Decisions).
   @Test(arguments: ["boxes", "headings-and-paragraphs"])
-  func styleGivesTheSampleStyledTree(name: String) throws {
+  func styleGivesTheSampleStyledTree(name: String) async throws {
     let sample = Sample(name: name, scale: 1, hasText: true)
     let expected = try JSONDecoder().decode(
       StyledTree.self, from: Data(contentsOf: sample.styledTree))
-    #expect(try sample.pipeline.styledTree(ofHTMLFile: sample.html) == expected)
+    #expect(try await sample.pipeline.styledTree(ofHTMLFile: sample.html) == expected)
   }
 
-  @Test func styleGivesMixedInlineTextItsStyledTree() throws {
+  @Test func styleGivesMixedInlineTextItsStyledTree() async throws {
     let sample = Sample(name: "mixed-inline-text", scale: 1, hasText: true)
     let expected = try JSONDecoder().decode(
       StyledTree.self, from: Data(contentsOf: sample.styledTree))
-    let styled = try sample.pipeline.styledTree(ofHTMLFile: sample.html)
+    let styled = try await sample.pipeline.styledTree(ofHTMLFile: sample.html)
     withKnownIssue("Style has no 13 pixel default for monospace text") {
       #expect(styled == expected)
     }

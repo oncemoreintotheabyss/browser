@@ -7,7 +7,8 @@
 #   script/conformance                  # results already in each package's .build/conformance
 #   script/conformance --run            # bootstrap and test every opted-in package first
 #   script/conformance --results DIR    # read results from DIR instead (CI artifacts)
-#   script/conformance --write          # also regenerate project/CONFORMANCE.md and conformance.json
+#   script/conformance --write          # also regenerate project/CONFORMANCE.md, conformance.json, and the
+#                                       # charts, and add a snapshot to the history in project/conformance/
 #   script/conformance --list           # print the opted-in packages as a JSON array
 #
 # Needs only Ruby's standard library. A package opts in by copying
@@ -18,7 +19,9 @@ require 'fileutils'
 require 'json'
 require 'open3'
 require 'optparse'
+require_relative 'lib/conformance/chart_set'
 require_relative 'lib/conformance/data_file'
+require_relative 'lib/conformance/history_folder'
 require_relative 'lib/conformance/opted_in_packages'
 require_relative 'lib/conformance/report'
 require_relative 'lib/conformance/summary'
@@ -32,7 +35,7 @@ def options
     parser.on('--list', 'Print the opted-in packages as a JSON array')
     parser.on('--results DIR', 'Read results from DIR instead of the packages') { options[:results] << it }
     parser.on('--run', 'Bootstrap and test every opted-in package first')
-    parser.on('--write', 'Regenerate project/CONFORMANCE.md and project/conformance.json')
+    parser.on('--write', 'Regenerate the report in project/, adding a snapshot to its history')
   end.parse!(into: options)
   options
 end
@@ -67,16 +70,30 @@ end
 
 def write(summary, packages)
   check_complete(summary, packages)
-  data_file = Conformance::DataFile.new(File.join(ROOT, 'project', 'conformance.json'))
-  date = Time.now.utc.strftime('%Y-%m-%d')
-  history = data_file.history.record(commit: short_commit, count: summary.total, date:)
-  File.write(data_file.path, data_file.generate(history:, summary:))
-  write_report(Conformance::Report.new(history:, summary:))
+  history = record_snapshot(summary)
+  File.write(File.join(ROOT, 'project', 'conformance.json'), Conformance::DataFile.new(summary).to_s)
+  write_charts(Conformance::ChartSet.new(history.snapshots))
+  write_report(Conformance::Report.new(snapshots: history.snapshots, summary:))
+end
+
+def record_snapshot(summary)
+  history = Conformance::HistoryFolder.new(File.join(ROOT, 'project', 'conformance', 'history'))
+  time = Time.now.utc.strftime('%Y-%m-%dT%H:%M:%SZ')
+  history.record(Conformance::Snapshot.take(commit: short_commit, summary:, time:))
+  history
+end
+
+# Removes the old charts first, so that a chart for an area that is gone does not linger.
+def write_charts(chart_set)
+  folder = File.join(ROOT, 'project', 'conformance', 'charts')
+  FileUtils.mkdir_p(folder)
+  FileUtils.rm_f(Dir.glob(File.join(folder, '*.svg')))
+  chart_set.files.each { |name, svg| File.write(File.join(folder, name), svg) }
 end
 
 def write_report(report)
   File.write(File.join(ROOT, 'project', 'CONFORMANCE.md'), report.to_s)
-  puts 'Wrote project/CONFORMANCE.md and project/conformance.json.'
+  puts 'Wrote project/CONFORMANCE.md, project/conformance.json, and project/conformance/.'
 end
 
 options = options()

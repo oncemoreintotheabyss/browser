@@ -14,6 +14,7 @@ final class RecordingPage: Page {
   private(set) var canGoBack = false
   private(set) var canGoForward = false
   private(set) var lastNavigationFailure: NavigationFailure?
+  private(set) var icon: PageIcon?
 
   var contentView: AnyView {
     AnyView(Text(title))
@@ -28,6 +29,11 @@ final class RecordingPage: Page {
   /// Ends the navigation in progress the way an engine would when it fails.
   func fail(with failure: NavigationFailure) {
     lastNavigationFailure = failure
+  }
+
+  /// Takes an icon the way an engine does once it has fetched one.
+  func show(_ icon: PageIcon) {
+    self.icon = icon
   }
 
   func reload() {}

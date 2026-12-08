@@ -16,13 +16,15 @@ import WPTSubtests
         "example/page.html",
         "example/reftest.html",
         "example/sync.any.js",
+        "example/xml-reftest.xml",
       ])
   }
 
   @Test func countsEveryTestFileOnce() throws {
     let counts = try directory.subtestCounts()
 
-    #expect(counts.count == 8)
+    #expect(counts.count == 9)
+    #expect(counts["example/xml-reftest.xml"]?.count == 1)
     #expect(counts["example/reftest.html"]?.count == 1)
     #expect(counts["example/nested/deeper.window.js"]?.names == ["a test in a nested folder"])
   }

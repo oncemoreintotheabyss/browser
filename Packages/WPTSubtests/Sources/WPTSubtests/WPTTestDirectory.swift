@@ -24,8 +24,8 @@ public struct WPTTestDirectory: Sendable {
   /// something tests include.
   static let testScriptSuffixes = [".any.js", ".window.js", ".worker.js"]
 
-  /// The markup a test page can be in.
-  static let pageExtensions: Set<String> = ["htm", "html", "svg", "xht", "xhtml"]
+  /// The markup a test page can be in. The manifest reads `.xml` as XHTML.
+  static let pageExtensions: Set<String> = ["htm", "html", "svg", "xht", "xhtml", "xml"]
 
   /// The test files, sorted by path. A page that is neither a testharness.js
   /// test nor a reftest is something a test opens, not a test. Manual tests,

@@ -1,6 +1,6 @@
 import Foundation
 
-/// One test file of web-platform-tests: a page (`.html`, `.htm`, `.xhtml`, `.svg`) or a
+/// One test file of web-platform-tests: a page (`.html`, `.htm`, `.xhtml`, `.xml`, `.svg`) or a
 /// script that the server wraps in a page (`.any.js`, `.window.js`, `.worker.js`).
 public struct WPTTestFile: Sendable {
   /// The file, relative to the suite folder: `url/url-constructor.any.js`.

@@ -7,13 +7,14 @@ extension Fetcher {
   /// a navigation), then upgrade a mixed content request.
   ///
   /// https://fetch.spec.whatwg.org/#main-fetch
-  static func applySecurityUpgrades(_ request: inout Request) async {
+  func applySecurityUpgrades(_ request: inout Request) async {
     if request.isNavigationRequest {
-      Self.setUpgradeInsecureRequestsHeader(&request, isPreloadableHSTSHost: false)
+      let isPreloaded = await hstsStore?.isPreloaded(request.currentURL.host) ?? false
+      Self.setUpgradeInsecureRequestsHeader(&request, isPreloadableHSTSHost: isPreloaded)
     }
     guard let client = request.client else { return }
 
-    await report(client.cspList.reportViolations(for: request.cspRequest), to: client)
+    await Self.report(client.cspList.reportViolations(for: request.cspRequest), to: client)
     request.currentURL = client.insecureRequestsPolicy.upgraded(
       request.currentURL,
       isNavigation: request.isNavigationRequest,

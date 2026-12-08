@@ -1,0 +1,1 @@
+- Fixed Layout looping forever when a line that met a float does not fit beside it.

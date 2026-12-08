@@ -19,6 +19,8 @@ extension StyleComputer {
       .maxHeight, .maxWidth, .minHeight, .minWidth, .paddingBottom, .paddingLeft,
       .paddingRight, .paddingTop, .right, .top, .width:
       computeSize(value, for: property, in: &style)
+    case .letterSpacing, .tabSize, .wordSpacing:
+      computeTextSpacing(value, for: property, in: &style)
     default:
       computeKeyword(value, for: property, in: &style)
     }

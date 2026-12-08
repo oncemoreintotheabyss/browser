@@ -42,7 +42,9 @@ import TextEncoding
     ])
   }
 
-  @Test(arguments: ["xmldecl-1.html", "xmldecl-2.html"])
+  static let declarationPages = ["xmldecl-1.html", "xmldecl-2.html"]
+
+  @Test(arguments: declarationPages)
   func xmlDeclarations(fileName: String) throws {
     let path = "html/syntax/xmldecl/\(fileName)"
     let page = try WPTDocument.load(path)

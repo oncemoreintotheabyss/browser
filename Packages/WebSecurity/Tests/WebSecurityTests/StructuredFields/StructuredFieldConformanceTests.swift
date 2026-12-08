@@ -33,7 +33,9 @@ import Testing
       let testCase = try StructuredFieldTestCase(record)
       return Outcome(name: Suite.escaped(testCase.name), passed: Self.parses(testCase))
     }
-    try Ratchet(name: "structured-field-tests", suite: Self.suite, path: path).check(outcomes)
+    try Ratchet(
+      name: "structured-field-tests", suite: Self.suite, path: path, runsWholeFile: true
+    ).check(outcomes)
   }
 
   @Test(arguments: serializationFiles) func serializing(path: String) throws {
@@ -44,7 +46,9 @@ import Testing
         testCase.mustFail ? serialized == nil : serialized == testCase.expectedSerialization
       return Outcome(name: Suite.escaped(testCase.name), passed: passed)
     }
-    try Ratchet(name: "structured-field-tests", suite: Self.suite, path: path).check(outcomes)
+    try Ratchet(
+      name: "structured-field-tests", suite: Self.suite, path: path, runsWholeFile: true
+    ).check(outcomes)
   }
 
   /// A must-fail case passes when parsing fails. Any other case passes when the parsed value is

@@ -76,6 +76,12 @@ Issue 272 resumed from uncommitted work and finished in seven pull requests. tes
 
 Issue 291 landed in five pull requests, one per package. Layout's text fragments now say which offsets of their DOM text node they show and where the caret goes between their characters, taken from the shaped runs Typesetting already gives it, so nothing has to shape text a second time to hit test or highlight. The DOM gained boundary points, static ranges, and a selection value; Typesetting a public word finder; Paint a highlight behind selected text, as tall as each line. The Swift engine ties them together: click and drag, double- and triple-click, Shift, Select All, and Copy. The highlight is painted into the page itself, so each change paints the whole page again; incremental painting is a follow-up.
 
+## 2026-12-07
+
+### The merge queue is gone
+
+Overnight, five agents wrote far more than CI could merge. The merge queue's 30-minute check timeout and about two macOS runners did not mix: groups timed out before their runs started, the queue rebuilt them, and the abandoned runs kept holding the runners, so nothing merged for hours. The queue was turned off. Every check now runs on the pull request, which merges when they pass, and CI runs again on `main` after each merge to catch two changes that pass apart and fail together.
+
 ## Where things stand
 
 See [the system map](SYSTEM.md). Paused, with work committed in their worktrees or open pull requests: DOM operations (267) and web security (269).

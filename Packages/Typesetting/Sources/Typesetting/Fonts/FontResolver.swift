@@ -29,7 +29,7 @@ public struct FontResolver: Sendable {
     let matcher = FontFaceMatcher(request: request)
     var faces: [FontFace] = []
     for family in request.families {
-      guard let face = bestFace(of: family, matcher: matcher) else { continue }
+      guard let face = bestFace(of: family, matcher: matcher, request: request) else { continue }
       guard !faces.contains(face) else { continue }
 
       faces.append(face)
@@ -41,8 +41,13 @@ public struct FontResolver: Sendable {
     }
     guard let first = faces.first else { return nil }
 
-    let fonts = faces.map {
-      Font(source: .installed(postScriptName: $0.postScriptName), size: request.size)
+    let fonts = faces.map { face in
+      guard face.isSystemUI else {
+        return Font(source: .installed(postScriptName: face.postScriptName), size: request.size)
+      }
+      return Font(
+        source: .systemUI(isItalic: face.isSlanted), size: request.size,
+        variations: [FontVariation(axis: Self.weightAxis, value: face.weight)])
     }
     return ResolvedFont(
       font: fonts[0],
@@ -54,8 +59,21 @@ public struct FontResolver: Sendable {
     )
   }
 
-  private func bestFace(of family: FontFamily, matcher: FontFaceMatcher) -> FontFace? {
+  /// The `wght` axis tag, as CoreText numbers it.
+  static let weightAxis: UInt32 = 0x7767_6874
+
+  /// `system-ui` and `ui-sans-serif` are the system UI font itself (CSS
+  /// Fonts 4, section 4.1: "the default user interface font on a given
+  /// platform"). `ui-serif`, `ui-monospace`, and `ui-rounded` stay with
+  /// their stand-ins: CoreText has no public way to those designs.
+  private func bestFace(
+    of family: FontFamily,
+    matcher: FontFaceMatcher,
+    request: FontRequest
+  ) -> FontFace? {
     switch family {
+    case .generic(.systemUI), .generic(.uiSansSerif):
+      .systemUI(for: request)
     case .generic(let generic):
       firstFace(inFamilies: generic.candidateFamilyNames, matcher: matcher)
     case .named(let name): firstFace(inFamilies: [name], matcher: matcher)

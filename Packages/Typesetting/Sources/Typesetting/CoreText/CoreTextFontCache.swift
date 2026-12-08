@@ -21,7 +21,15 @@ enum CoreTextFontCache {
 
   /// The CoreText font for a resolved font, or nil when its first font
   /// cannot be found.
+  ///
+  /// The font is made outside the lock: making the system UI font can wait
+  /// on the main thread, which may itself be waiting for this lock. Two
+  /// threads may then make the same font at once; the first one stored wins.
   static func font(for resolved: ResolvedFont) -> CTFont? {
+    if let known = fonts.withLock({ $0[resolved] }) {
+      return known.font
+    }
+    let made = SharedFont(font: makeFont(for: resolved))
     let shared = fonts.withLock { fonts in
       if let known = fonts[resolved] {
         return known
@@ -29,7 +37,6 @@ enum CoreTextFontCache {
       if fonts.count >= capacity {
         fonts.removeAll(keepingCapacity: true)
       }
-      let made = SharedFont(font: makeFont(for: resolved))
       fonts[resolved] = made
       return made
     }

@@ -27,6 +27,7 @@ What the CoreGraphics backend does with each command:
 - Surface: starts transparent. `size * scale` pixels, rounded up; 1 to 16384 pixels on a side, otherwise `RasterError.invalidSurface`.
 - `fillRectangle`, `fillRoundedRectangle`: antialiased fills. On whole device pixels they are exact. Corners are quarter ellipses; radii are clamped to the rectangle but not otherwise corrected (the producer resolves overlapping radii).
 - `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths. Sides join on the line from the outer corner to the inner corner. Every style is drawn (see Decisions for the proportions and their limits).
+- Fonts: an installed face by its PostScript name (anything else found counts as not found), a loaded one from the resources' font data, and `systemUI` from `CTFontCreateUIFontForLanguage(.system)`, italic through its symbolic traits; variations, `wght` among them, are applied to the descriptor.
 - `drawGlyphRun`: glyph outlines filled with CoreText, gray antialiasing, fractional positions kept. A run whose font cannot be found draws nothing.
 - `drawImage`: the source part scaled to the destination with CoreGraphics' default interpolation. An image missing from the resources draws nothing.
 - `pushClip`, `pushRoundedClip`, `pushTransform`, `pushOpacity` and their pops: one stack. A pop closes the innermost push whatever its kind, a pop with nothing open is ignored, and pushes left open are closed at the end.

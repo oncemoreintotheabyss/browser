@@ -1,0 +1,1 @@
+- Report hpack-test-case with upstream totals: every encoder's folder is decoded.

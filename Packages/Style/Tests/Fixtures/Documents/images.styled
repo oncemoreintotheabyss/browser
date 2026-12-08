@@ -1,0 +1,43 @@
+html
+  display: block;
+  head
+    display: none;
+    title
+      display: none;
+      "Image dimension attributes"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "\n  "
+      img
+        height: 20px;
+        width: 40px;
+      "\n  "
+      img
+        height: 12.5px;
+        width: 50%;
+      "\n  "
+      img
+        width: 7px;
+      "\n  "
+      img
+        height: 3px;
+        width: 30px;
+      "\n  "
+      img
+        width: 0px;
+      "\n  "
+      img
+      "\n  "
+      span
+        "not an image: no hints"
+      "\n"
+    "\n"

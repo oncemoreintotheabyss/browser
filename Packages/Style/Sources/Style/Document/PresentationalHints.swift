@@ -8,6 +8,8 @@ enum PresentationalHints {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     guard dom.namespaceURI(of: element) == Namespace.html else { return [] }
     switch dom.localName(of: element) {
+    case "img":
+      return ImageDimensions.declarations(of: element, in: dom)
     case "li":
       guard let value = value(of: element, in: dom) else { return [] }
       return [declaration(.counterSet, CounterChange(name: "list-item", value: value))]

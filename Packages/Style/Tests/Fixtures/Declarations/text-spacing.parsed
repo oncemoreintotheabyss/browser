@@ -1,0 +1,50 @@
+letter-spacing: normal
+  letter-spacing: normal
+letter-spacing: 2px
+  letter-spacing: 2px
+letter-spacing: -0.1em
+  letter-spacing: -0.1em
+letter-spacing: 10%
+  letter-spacing: 10%
+letter-spacing: calc(1em + 2px)
+  letter-spacing: calc(1em + 2px)
+letter-spacing: auto
+  invalid
+letter-spacing: 2
+  invalid
+word-spacing: normal
+  word-spacing: normal
+word-spacing: 4px
+  word-spacing: 4px
+word-spacing: 50%
+  word-spacing: 50%
+word-spacing: 1px 2px
+  invalid
+tab-size: 4
+  tab-size: number 4
+tab-size: 0
+  tab-size: number 0
+tab-size: 2.5
+  tab-size: number 2.5
+tab-size: 20px
+  tab-size: 20px
+tab-size: 1em
+  tab-size: 1em
+tab-size: -1
+  invalid
+tab-size: -4px
+  invalid
+tab-size: 10%
+  invalid
+line-break: auto
+  line-break: auto
+line-break: loose
+  line-break: loose
+line-break: normal
+  line-break: normal
+line-break: strict
+  line-break: strict
+line-break: anywhere
+  line-break: anywhere
+line-break: none
+  invalid

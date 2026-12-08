@@ -41,6 +41,15 @@ public struct RuleSet: Sendable {
   /// How many cascade layers the author origin has, which places the
   /// `style` attribute above them.
   private(set) var authorLayerCount = 0
+  /// The host states the filed selectors mention, anywhere in them.
+  private(set) var usedStates: Set<ElementState> = []
+
+  /// Whether any rule's selector depends on `state` (`:hover`, `:focus`,
+  /// `:target`): when none does, a change to it cannot change a style, and
+  /// an embedder need not style the document again.
+  public func usesState(_ state: ElementState) -> Bool {
+    usedStates.contains(state)
+  }
 
   /// The number of selectors filed.
   public var selectorCount: Int {
@@ -116,6 +125,7 @@ public struct RuleSet: Sendable {
       guard selected == .before || selected == .after || selected == .marker else { return }
       pseudoElement = selected
     }
+    usedStates.formUnion(selector.elementStates)
     let entry = Entry(
       selector: selector,
       specificity: selector.specificity,

@@ -1,0 +1,17 @@
+viewport 800x600
+block node=0 (0,0) 800x50
+  block node=1 (0,0) 800x10
+    line (0,0) 800x10 baseline=8
+      text node=2 (0,0) 63x10 baseline=8 "ab cd"
+  block node=3 (0,10) 800x10
+    line (0,10) 800x10 baseline=8
+      text node=4 (0,10) 10x10 baseline=8 "a"
+      text node=4 (10,10) 10x10 baseline=8 "\t"
+      text node=4 (20,10) 10x10 baseline=8 "b"
+  block node=5 (0,20) 25x30 margin=[0 775 0 0]
+    line (0,20) 25x10 baseline=8
+      text node=6 (0,20) 20x10 baseline=8 "ab"
+    line (0,30) 25x10 baseline=8
+      text node=6 (0,30) 20x10 baseline=8 "cd"
+    line (0,40) 25x10 baseline=8
+      text node=6 (0,40) 20x10 baseline=8 "ef"

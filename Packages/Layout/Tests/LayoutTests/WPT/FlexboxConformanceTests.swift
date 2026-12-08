@@ -55,7 +55,8 @@ struct FlexboxConformanceTests {
         .map(String.init))
     try ConformanceResult(
       name: "wpt css-flexbox", area: .css, suite: "wpt", path: Self.path,
-      passing: total - failures.count, total: total, expectedFailures: listed.count
+      passing: total - failures.count, total: total, upstreamTotal: total,
+      expectedFailures: listed.count
     ).write()
     let unexpectedFailures = failures.subtracting(listed).sorted()
     #expect(unexpectedFailures == [], "failed without being listed")

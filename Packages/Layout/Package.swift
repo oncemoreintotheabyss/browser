@@ -21,6 +21,8 @@ let package = Package(
     .package(path: "../Style"),
     .package(path: "../StyleOutput"),
     .package(path: "../Typesetting"),
+    // Tests only: counts the subtests of the files not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -36,6 +38,7 @@ let package = Package(
       // through the pipeline; the library depends on none of them.
       dependencies: [
         "DisplayList", "DocumentParser", "DOM", "Layout", "Style", "StyleOutput", "Typesetting",
+        "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

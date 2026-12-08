@@ -35,5 +35,8 @@ public actor InMemoryBrowserDataStore: BrowserDataStore {
 
   var settings: BrowserSettings?
 
+  /// Site icons by `IconKey`.
+  var icons: [String: Data] = [:]
+
   public init() {}
 }

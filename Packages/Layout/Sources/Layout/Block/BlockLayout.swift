@@ -103,7 +103,8 @@ struct BlockLayout {
     let isShrinkToFit = box.kind == .atomicInline || box.isFloat
     let rules = BlockWidth(
       box: box, edges: edges, containingBlock: containingBlock, measurer: measurer,
-      needsContents: isShrinkToFit)
+      needsContents: isShrinkToFit || box.isTable)
+    if box.isTable { return rules.resolvedTable(isShrinkToFit: isShrinkToFit) }
     return isShrinkToFit ? rules.resolvedShrinkingToFit() : rules.resolved()
   }
 

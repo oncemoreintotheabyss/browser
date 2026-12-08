@@ -55,6 +55,18 @@ struct Box: Hashable, Sendable {
     return false
   }
 
+  /// Whether the box is a table (`table` or `inline-table`).
+  var isTable: Bool {
+    if case .box(_, .table, _) = style.display { return true }
+    return false
+  }
+
+  /// The table part the box is, or nil when it is none.
+  var tablePart: DisplayInternal? {
+    if case .layoutInternal(let part) = style.display { return part }
+    return nil
+  }
+
   /// False on every piece but the first of an inline box that was split
   /// around a block: only the first piece has the box's left margin, border,
   /// and padding.
@@ -133,6 +145,9 @@ struct Box: Hashable, Sendable {
     // one keep off floats as a box that establishes a block formatting
     // context does.
     if replaced != nil { return true }
+    // A table cell or caption is a block container of its own (CSS 2,
+    // section 17.4 and 17.5).
+    if tablePart == .tableCell || tablePart == .tableCaption { return true }
     if style.overflowX != .visible || style.overflowY != .visible { return true }
     if case .box(_, let inside, _) = style.display, inside != .flow { return true }
     return false

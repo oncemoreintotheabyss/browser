@@ -20,6 +20,10 @@ extension BlockLayout {
       x: edges.border.left + edges.padding.left,
       y: edges.border.top + edges.padding.top
     )
+    if box.isTable {
+      return TableLayout(blockLayout: self, table: box, inside: containingBlock)
+        .layout(contentOrigin: contentOrigin)
+    }
     if box.isFlexContainer {
       return FlexLayout(blockLayout: self, container: box, inside: containingBlock)
         .layout(contentOrigin: contentOrigin)

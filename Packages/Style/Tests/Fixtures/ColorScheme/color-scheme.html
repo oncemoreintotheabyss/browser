@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>color-scheme, light-dark(), system colors, and prefers-color-scheme</title>
+<style>
+html { color-scheme: light dark; background-color: light-dark(#eeeeee, #222222); }
+#inherits { border-top-color: light-dark(red, lime); }
+#light-only { color-scheme: light; color: light-dark(red, lime); }
+#unsupported { color-scheme: sepia; color: light-dark(red, lime); }
+#dark-first { color-scheme: dark light; color: light-dark(red, lime); }
+#system { color: LinkText; background-color: Canvas; }
+#variable { --pair: light-dark(red, lime); color: var(--pair); }
+#mixed { color: color-mix(in srgb, light-dark(white, black) 50%, red); }
+@media (prefers-color-scheme: dark) { #media { color: lime; } }
+#invalid { color: light-dark(red); }
+#initial { color: initial; }
+</style>
+</head>
+<body>
+<p id="inherits" title="Takes html's light dark: the preferred scheme.">a</p>
+<p id="light-only" title="light only: red under either preference.">b</p>
+<p id="unsupported" title="No scheme it can use: light, red.">c</p>
+<p id="dark-first" title="Both supported: the preferred one, whatever the order.">d</p>
+<p id="system" title="System colors follow the element's used scheme.">e</p>
+<p id="variable" title="light-dark() through var().">f</p>
+<p id="mixed" title="light-dark() inside color-mix().">g</p>
+<p id="media" title="lime only when dark is preferred.">h</p>
+<p id="invalid" title="One argument is invalid: inherits CanvasText.">i</p>
+<p id="initial" title="color: initial is CanvasText for the used scheme.">j</p>
+</body>
+</html>

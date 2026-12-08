@@ -11,6 +11,12 @@ import WebURL
 struct DocumentFetcher: Sendable {
   let transport: any HTTPTransport
 
+  /// What fetches the documents' subresources: Fetch's own fetcher (with
+  /// its cookie store) when the transport is Fetch's, else the transport.
+  var subresourceFetcher: any SubresourceFetching {
+    (transport as? FetchTransport)?.fetcher ?? TransportSubresourceFetcher(transport: transport)
+  }
+
   @concurrent
   func document(at url: WebURL) async throws(LoadFailure) -> LoadedDocument {
     try await fetchedDocument(at: url).document

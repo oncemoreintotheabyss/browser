@@ -58,7 +58,7 @@ import TextEncoding
         mimeType?.serialized == testCase.output && legacyEncoding?.name == testCase.encoding
       return (name: Self.escaped(testCase.input), passed: passed)
     }
-    try Ratchet(upstreamPath: upstreamPath).check(outcomes)
+    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
   }
 
   @Test func extraction() throws {
@@ -74,7 +74,7 @@ import TextEncoding
         passed: mimeType?.serialized == testCase.mimeType
       )
     }
-    try Ratchet(upstreamPath: upstreamPath).check(outcomes)
+    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
   }
 
   @Test func readsTheEssenceAndParameters() throws {

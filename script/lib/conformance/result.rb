@@ -41,7 +41,9 @@ module Conformance
 
     def to_h
       result = texts.merge(counts)
-      invalid('total is zero: was the suite fetched?') if result.fetch(:total).zero?
+      if result.fetch(:total).zero? && !upstream_total&.positive?
+        invalid('total is zero: was the suite fetched? A file not run yet gives its upstreamTotal.')
+      end
       invalid('passing is more than total') if result.fetch(:passing) > result.fetch(:total)
 
       result.merge(upstream_total:)

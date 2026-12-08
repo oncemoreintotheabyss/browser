@@ -1,0 +1,12 @@
+{
+  "area" : "CSS",
+  "expectedFailures" : 0,
+  "name" : "css-parsing-tests",
+  "package" : "CSSParser",
+  "passing" : 0,
+  "path" : "rule_list.json",
+  "revision" : "203ce36a1f0e94c0d4ac6a3ffb6b5ee8d0a8ae1c",
+  "suite" : "css-parsing-tests",
+  "total" : 0,
+  "upstreamTotal" : 15
+}

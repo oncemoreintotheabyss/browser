@@ -9,6 +9,31 @@ enum TextProperties {
   static let direction = PropertyDefinition.keyword(
     .direction, ValueGrammar.keywords(of: Direction.self))
 
+  /// CSS Text 4, section 8.2: `normal | <length-percentage>`.
+  static let letterSpacing = PropertyDefinition.longhand(.letterSpacing, spacing)
+
+  /// CSS Text 3, section 5.3.
+  static let lineBreak = PropertyDefinition.keyword(
+    .lineBreak, ValueGrammar.keywords(of: LineBreak.self))
+
+  /// CSS Text 3, section 4.2: `<number [0,∞]> | <length [0,∞]>`.
+  static let tabSize = PropertyDefinition.longhand(.tabSize) { cursor in
+    if let spaces = cursor.attempt({ $0.consumeNumber(range: .nonNegative) }) {
+      return .number(spaces)
+    }
+    return cursor.consumeLength(allowsPercentage: false, range: .nonNegative)
+      .map(SpecifiedValue.length)
+  }
+
+  /// CSS Text 4, section 8.1: `normal | <length-percentage>`.
+  static let wordSpacing = PropertyDefinition.longhand(.wordSpacing, spacing)
+
+  /// The grammar `letter-spacing` and `word-spacing` share.
+  private static func spacing(_ cursor: inout ValueCursor) -> SpecifiedValue? {
+    if cursor.consumeKeyword("normal") { return .keyword("normal") }
+    return ValueGrammar.lengthPercentage(&cursor)
+  }
+
   /// CSS Text 4, section 6.4. `word-wrap` is its legacy name alias.
   static let overflowWrap = PropertyDefinition.keyword(
     .overflowWrap, ValueGrammar.keywords(of: OverflowWrap.self))

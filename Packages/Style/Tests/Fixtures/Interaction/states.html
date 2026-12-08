@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interaction pseudo-classes</title>
+<style>
+#outer:hover { color: rgb(1, 0, 0); }
+#inner:hover { color: rgb(2, 0, 0); }
+#outer:active { background-color: rgb(3, 0, 0); }
+#link:focus { color: rgb(4, 0, 0); }
+#outer:focus-within { border-top-color: rgb(5, 0, 0); }
+#link:focus-visible { border-left-color: rgb(6, 0, 0); }
+#section:target { color: rgb(7, 0, 0); }
+</style>
+</head>
+<body>
+<div id="outer">
+  <p id="inner">Hover <a id="link" href="#section">a link</a>.</p>
+</div>
+<section id="section">A target.</section>
+</body>
+</html>

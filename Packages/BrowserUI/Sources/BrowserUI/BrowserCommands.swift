@@ -49,6 +49,11 @@ public struct BrowserCommands: Commands {
       Button("Stop", action: stopLoading)
         .keyboardShortcut(".", modifiers: .command)
         .disabled(tab?.isLoading != true)
+      if window?.offersEngineChoice == true {
+        Button("Switch Tab to \(window?.nextEngine?.name ?? "Next Engine")", action: switchEngine)
+          .keyboardShortcut(.tab, modifiers: .control)
+          .disabled(window?.nextEngine == nil)
+      }
       Divider()
     }
     CommandMenu("History") {
@@ -114,6 +119,10 @@ public struct BrowserCommands: Commands {
 
   private func stopLoading() {
     tab?.stopLoading()
+  }
+
+  private func switchEngine() {
+    window?.switchToNextEngine()
   }
 
   private func goBack() {

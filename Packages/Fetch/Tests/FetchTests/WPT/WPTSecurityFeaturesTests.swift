@@ -106,10 +106,9 @@ import WebURL
   static func client(upgrades: Bool) -> RequestClient {
     let navigations = upgrades ? [InsecureRequestsPolicy.HostAndPort(page)] : []
     return RequestClient(
-      cspList: CSPList(selfOrigin: page.origin),
+      creationURL: page,
       insecureRequestsPolicy: InsecureRequestsPolicy(
-        upgradesRequests: upgrades, upgradeInsecureNavigations: Set(navigations)),
-      mixedContent: MixedContent(clientOrigin: page.origin)
+        upgradesRequests: upgrades, upgradeInsecureNavigations: Set(navigations))
     )
   }
 

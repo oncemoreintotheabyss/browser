@@ -35,7 +35,13 @@
           {
             "node": 10,
             "style": { "display": "block" },
-            "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }
+            "replaced": {
+              "image": 1,
+              "naturalWidth": 2,
+              "naturalHeight": 1,
+              "pixelWidth": 4,
+              "pixelHeight": 2
+            }
           }
         ]
       }

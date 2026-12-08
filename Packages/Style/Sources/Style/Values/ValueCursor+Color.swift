@@ -26,6 +26,11 @@ enum ColorParser {
   /// while parsing a stylesheet, when it is not known.
   @TaskLocal static var currentColor: AbsoluteColor?
 
+  /// The element's used color scheme, which `light-dark()` and the system
+  /// colors depend on, while a declaration holding one is parsed again at
+  /// computed-value time; nil while parsing a stylesheet.
+  @TaskLocal static var colorScheme: ColorScheme?
+
   /// The color, `currentcolor` included.
   static func styleColor(_ value: CSSComponentValue) -> StyleColor? {
     if case .identifier(let name) = value.tokenKind, name.asciiLowercased() == "currentcolor" {
@@ -57,22 +62,23 @@ enum ColorParser {
   }
 
   /// `light-dark(<color>, <color>)` (CSS Color 5, section 7): the first
-  /// color, since the used color scheme is always light here (see the
-  /// media features decision).
+  /// color in a light used color scheme, the second in a dark one; nil
+  /// while the scheme is not known.
   private static func lightDark(_ function: CSSFunction) -> ColorValue? {
     let items = function.value.filter { !$0.isWhitespace }
-    guard items.count == 3, items[1].tokenKind == .comma, let light = value(items[0]),
-      self.value(items[2]) != nil
+    guard items.count == 3, items[1].tokenKind == .comma, let colorScheme,
+      let light = value(items[0]), let dark = value(items[2])
     else { return nil }
-    return light
+    return colorScheme == .dark ? dark : light
   }
 
-  /// Sections 6.1 to 6.4.
+  /// Sections 6.1 to 6.4. A system color needs the used color scheme.
   private static func keywordColor(_ name: String) -> AbsoluteColor? {
     if name == "currentcolor" { return currentColor }
     if name == "transparent" { return .transparent }
     if let value = NamedColors.table[name] { return AbsoluteColor(rgb: value) }
-    return SystemColors.color(named: name)
+    guard let colorScheme else { return nil }
+    return SystemColors.color(named: name, in: colorScheme)
   }
 
   static func hexColor(_ digits: String) -> AbsoluteColor? {

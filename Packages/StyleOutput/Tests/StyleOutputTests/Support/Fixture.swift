@@ -7,6 +7,7 @@ enum Fixture: String, CaseIterable {
   case generatedContent = "generated-content"
   case headingsAndParagraphs = "headings-and-paragraphs"
   case images
+  case mathFunctions = "math-functions"
   case mixedInline = "mixed-inline"
   case nestedBlocks = "nested-blocks"
 

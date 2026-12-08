@@ -2,6 +2,7 @@ import Cookies
 import EngineInterface
 import SwiftEngine
 import WebKitEngine
+import WebSecurity
 
 /// The engines this app was built with. A tab can be rendered by any of them.
 ///
@@ -11,11 +12,14 @@ struct EngineRegistry {
   /// own Fetch. WebKit keeps its own.
   let cookieStore: any CookieStore
 
+  /// The app's Known HSTS Hosts, for the same engines.
+  let hstsStore: any HSTSStore
+
   /// The first engine is the one a new tab uses unless another is chosen.
   var engines: [any Engine] {
     [
       WebKitEngine(),
-      SwiftEngine(cookieStore: cookieStore),
+      SwiftEngine(cookieStore: cookieStore, hstsStore: hstsStore),
     ]
   }
 }

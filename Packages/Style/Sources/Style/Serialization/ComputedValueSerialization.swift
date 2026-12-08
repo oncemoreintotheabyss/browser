@@ -60,6 +60,7 @@ public enum ComputedValueSerialization {
       pixels < 0
         ? "calc(\(number(percent))% - \(self.pixels(-pixels)))"
         : "calc(\(number(percent))% + \(self.pixels(pixels)))"
+    case .expression(let expression): ExpressionSerialization.text(of: expression, isTopLevel: true)
     case .length(let pixels): self.pixels(pixels)
     case .percentage(let percent): number(percent) + "%"
     }

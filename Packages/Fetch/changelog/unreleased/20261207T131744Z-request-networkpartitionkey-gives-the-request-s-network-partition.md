@@ -1,0 +1,1 @@
+- Request.networkPartitionKey gives the request's network partition key as text, for the HTTP cache to partition by.

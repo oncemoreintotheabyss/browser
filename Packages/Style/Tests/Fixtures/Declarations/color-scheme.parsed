@@ -1,0 +1,38 @@
+color-scheme: normal
+  color-scheme: normal
+color-scheme: light
+  color-scheme: schemes(light)
+color-scheme: Light DARK
+  color-scheme: schemes(light dark)
+color-scheme: dark light
+  color-scheme: schemes(dark light)
+color-scheme: only light
+  color-scheme: schemes(light) only
+color-scheme: light dark only
+  color-scheme: schemes(light dark) only
+color-scheme: light sepia
+  color-scheme: schemes(light sepia)
+color-scheme: light only dark
+  invalid
+color-scheme: only only light
+  invalid
+color-scheme: only
+  invalid
+color-scheme: normal light
+  invalid
+color-scheme: light none
+  invalid
+color-scheme: light inherit
+  invalid
+color-scheme: light 3
+  invalid
+color: light-dark(red, lime)
+  color: unparsed(color)
+color: light-dark(red)
+  invalid
+color: light-dark(red, lime, blue)
+  invalid
+color: LinkText
+  color: unparsed(color)
+color: CanvasText
+  color: unparsed(color)

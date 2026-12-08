@@ -21,6 +21,10 @@ extension SwiftPage {
     // A new rendering is painted without the selection.
     selectionPainter.shownHighlight = nil
     paintSelection()
+    if let restoring = renderer.deferredScrollRestores {
+      renderer.deferredScrollRestores = nil
+      scrollShownDocument(restoring: restoring)
+    }
     renderAgainIfNeeded()
   }
 
@@ -28,9 +32,10 @@ extension SwiftPage {
   /// what is shown or a render is already under way (whose end calls this
   /// again).
   private func renderAgainIfNeeded() {
-    guard let document, renderer.shownViewport != viewport, !renderer.isRendering else { return }
+    guard let document, let target = viewport, renderer.shownViewport != target,
+      !renderer.isRendering
+    else { return }
     renderer.isRendering = true
-    let target = viewport
     let documentCount = renderer.documentCount
     Task { [weak self, preparation] in
       let page = await preparation.render(document, for: target)

@@ -100,10 +100,11 @@ struct BlockLayout {
     edges: BoxEdges,
     in containingBlock: ContainingBlock
   ) -> BlockWidth.Solution {
-    let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
-    guard box.kind == .atomicInline || box.isFloat else { return rules.resolved() }
-    return rules.resolvedShrinkingToFit(
-      contents: IntrinsicWidths(measurer: measurer).contentSizes(of: box))
+    let isShrinkToFit = box.kind == .atomicInline || box.isFloat
+    let rules = BlockWidth(
+      box: box, edges: edges, containingBlock: containingBlock, measurer: measurer,
+      needsContents: isShrinkToFit)
+    return isShrinkToFit ? rules.resolvedShrinkingToFit() : rules.resolved()
   }
 
   /// Adds the children's margins that collapse with the box's own to

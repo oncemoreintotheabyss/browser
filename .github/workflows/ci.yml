@@ -1,13 +1,14 @@
 name: CI
 
-# The heavy jobs (packages and apps, on macOS runners) run once per change, in
-# the merge queue. macOS runners are the scarce resource: running the same
-# work on the pull request, in the queue, and again on main made every merge
-# wait three times. A pull request gets the cheap checks only, and `main` only
-# changes through the queue, so there is no run on push.
+# Every check runs on the pull request, and a pull request merges when they
+# pass. There is no merge queue: with few macOS runners its 30-minute check
+# timeout dropped pull requests before their runs started. Each pull request is
+# tested against the main it was based on, so `main` runs again on push to catch
+# two changes that pass apart and fail together.
 on:
-  merge_group:
   pull_request:
+  push:
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -24,7 +25,6 @@ jobs:
   # Work out which packages this change affects, so only those are tested.
   changes:
     name: Affected packages
-    if: github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     outputs:
       apps: ${{ steps.affected.outputs.apps }}
@@ -38,7 +38,7 @@ jobs:
           bundler-cache: true
       - id: affected
         env:
-          BASE: ${{ github.event.merge_group.base_sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           packages=$(bundle exec script/affected-packages "$BASE")
           echo "$packages"
@@ -134,8 +134,6 @@ jobs:
         run: |
           echo "$EVENT: changes: $CHANGES, package: $PACKAGE, app: $APP, repo: $REPO"
           [ "$REPO" = "success" ]
-          # On a pull request only the repo lint runs; the rest is skipped.
-          if [ "$EVENT" = "pull_request" ]; then exit 0; fi
           [ "$CHANGES" = "success" ]
           [ "$APP" = "success" ] || [ "$APP" = "skipped" ]
           [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

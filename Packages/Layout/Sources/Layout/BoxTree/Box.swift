@@ -31,6 +31,10 @@ struct Box: Hashable, Sendable {
 
   var children: [Box] = []
 
+  /// What a replaced element's box shows (an image), or nil for any other
+  /// box. A replaced box has no children: its content box is the image.
+  var replaced: ReplacedContent?
+
   /// The `::marker` box of a list item whose `list-style-position` is
   /// `outside`: none, or one. It is not among the children: it is out of
   /// flow, placed beside the item's first line box once the item is laid
@@ -115,6 +119,10 @@ struct Box: Hashable, Sendable {
     // viewport) establish new block formatting contexts for their
     // contents."
     if isRoot || kind == .atomicInline || isOutOfFlow { return true }
+    // A replaced element holds no boxes, but section 9.5 has a block-level
+    // one keep off floats as a box that establishes a block formatting
+    // context does.
+    if replaced != nil { return true }
     if style.overflowX != .visible || style.overflowY != .visible { return true }
     if case .box(_, let inside, _) = style.display, inside != .flow { return true }
     return false

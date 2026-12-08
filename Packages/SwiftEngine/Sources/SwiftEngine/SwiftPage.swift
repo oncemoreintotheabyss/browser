@@ -21,7 +21,9 @@ final class SwiftPage: Page {
   private(set) var isLoading = false
   private(set) var estimatedProgress = 0.0
   private(set) var lastNavigationFailure: NavigationFailure?
-  private(set) var icon: PageIcon?
+
+  /// The site icon, set through `loadIcon(of:)` in `SwiftPage+Icon`.
+  var icon: PageIcon?
 
   /// What the content view draws: the current document for the current
   /// viewport, or nil before anything has loaded. Set through `show`.
@@ -63,6 +65,7 @@ final class SwiftPage: Page {
   var renderer = PageRenderingState()
   @ObservationIgnored private var navigation: PendingNavigation?
   @ObservationIgnored private var navigationCount = 0
+  @ObservationIgnored var iconLoad: Task<Void, Never>?
 
   init(fetcher: DocumentFetcher, textMeasurer: any TextMeasuring = TextMeasurer()) {
     self.fetcher = fetcher
@@ -71,6 +74,7 @@ final class SwiftPage: Page {
 
   isolated deinit {
     navigation?.task.cancel()
+    iconLoad?.cancel()
   }
 
   var canGoBack: Bool { history.canGoBack }
@@ -187,6 +191,7 @@ final class SwiftPage: Page {
     show(rendered.page, for: rendered.viewport)
     scrollShownDocument(restoring: kind != .push)
     finishLoading(progress: 1)
+    loadIcon(of: document)
   }
 
   /// Shows the current entry's address, after a fragment navigation or a

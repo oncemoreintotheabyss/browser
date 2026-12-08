@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Start a journal post for a milestone or a notable decision. Commit the file
+# it prints after writing the post under its title.
+#
+#   script/journal-add "The merge queue is gone"
+#
+# Each post is its own file under docs/journal/, named by the time and the
+# title, so two pull requests never edit the same file and never conflict.
+
+require_relative 'lib/journal/post'
+
+title = ARGV.join(' ')
+abort 'usage: script/journal-add "Title of the post"' if title.strip.empty?
+
+root = File.expand_path('..', __dir__)
+begin
+  path = Journal::Post.add(directory: File.join(root, Journal::Post::FOLDER), title:)
+  puts path.delete_prefix("#{root}/")
+rescue Journal::InvalidPost => e
+  abort e.message
+end

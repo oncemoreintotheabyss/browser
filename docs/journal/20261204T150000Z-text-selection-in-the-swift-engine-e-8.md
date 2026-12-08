@@ -1,0 +1,3 @@
+# Text selection in the Swift engine (E-8)
+
+Issue 291 landed in five pull requests, one per package. Layout's text fragments now say which offsets of their DOM text node they show and where the caret goes between their characters, taken from the shaped runs Typesetting already gives it, so nothing has to shape text a second time to hit test or highlight. The DOM gained boundary points, static ranges, and a selection value; Typesetting a public word finder; Paint a highlight behind selected text, as tall as each line. The Swift engine ties them together: click and drag, double- and triple-click, Shift, Select All, and Copy. The highlight is painted into the page itself, so each change paints the whole page again; incremental painting is a follow-up.

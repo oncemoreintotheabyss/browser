@@ -1,0 +1,1 @@
+- Added InteractionState, which turns the hovered, pressed, focused, and target elements into the states :hover, :active, :focus, :focus-within, :focus-visible, and :target match, and RuleSet.usesState.

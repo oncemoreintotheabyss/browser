@@ -1,0 +1,1 @@
+- Layout passes letter-spacing, word-spacing, tab-size, and line-break to Typesetting.

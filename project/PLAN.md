@@ -39,7 +39,7 @@ browser/                  github.com/oncemoreintotheabyss/browser (public)
 - **No shared hot files.** No root `Package.swift` listing every package, no root CHANGELOG, no central registry file that every new feature has to edit. Each package has its own.
 - **Shared files change in their own PRs.** CI config, the package template, lint config: rare, small, and never bundled with feature work.
 - **Interface changes go first and alone.** A change to a contract between packages is its own PR, merged before the work that depends on it fans out. Being in one repo makes this a single atomic change across both sides.
-- **Small PRs, merged fast.** Short-lived branches are the main defense against conflicts. A merge queue keeps `main` green.
+- **Small PRs, merged fast.** Short-lived branches are the main defense against conflicts. CI on each pull request, and again on `main` after each merge, keeps `main` green.
 - **Agents merge on their own (for now).** A PR merges automatically once CI is green: tests, lint, format, and no drop in that package's conformance pass count. No human review per PR. The human role is product owner and system architect: sets direction, owns contracts and the plan, reviews demos at milestones.
 - **CI is path-filtered.** A PR touching `Packages/HTMLParser` tests that package and its dependents only, so tracks do not wait on each other.
 - **Tasks are claimed before they are started** (GitHub issues, one per task) so two agents never pick up the same work.
@@ -429,7 +429,7 @@ Use these only where they are not the thing being built. An XML parser for feeds
 - **Scope.** The web platform is enormous. Milestones are ordered so that every stop along the way is still a working thing.
 - **Swift performance traps.** ARC traffic and existential overhead in hot paths (DOM, GC heap, interpreter loop) need deliberate data-structure choices early: indices into arenas rather than class graphs, noncopyable types where they help.
 - **GC design in Swift.** A tracing collector alongside ARC is the hardest single design problem in J-track. Prototype J5 early and alone.
-- **Merge throughput.** With many agents, the bottleneck becomes merging, not writing. Needs fast per-package CI and a merge queue.
+- **Merge throughput.** With many agents, the bottleneck becomes merging, not writing. Needs fast per-package CI. A merge queue was tried and dropped: with few macOS runners its check timeout removed pull requests before their runs started.
 - **CI is the only reviewer.** With auto-merge, anything CI does not check is unchecked. Conformance ratchets (pass counts may only go up) and contract changes limited to their own PRs carry the weight a human reviewer would.
 - **Agent drift.** Many agents means many small design decisions made in isolation. Contracts, fixtures, and conformance suites are the guard rails; a short per-package `AGENT.md` states that package's scope and rules.
 - **Naming.** Browser, engine, and JS engine names are all TBD.

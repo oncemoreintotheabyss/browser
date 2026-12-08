@@ -1,0 +1,1 @@
+- Added the script engine seam: `PageScriptEngine` makes window realms, `ScriptRealm` runs classic scripts, with plain-data sources, errors, and console messages.

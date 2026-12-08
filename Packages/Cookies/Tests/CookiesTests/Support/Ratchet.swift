@@ -47,6 +47,7 @@ struct Ratchet {
         path: path,
         passing: passing,
         total: outcomes.count,
+        upstreamTotal: outcomes.count,
         expectedFailures: expected.count
       ).write()
     }

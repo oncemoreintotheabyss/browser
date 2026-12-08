@@ -31,8 +31,8 @@ import WebURL
       responseURL: page
     )
     request.client = RequestClient(
+      creationURL: page,
       cspList: cspList,
-      mixedContent: MixedContent(clientOrigin: page.origin),
       violationReporter: reporter
     )
     return request

@@ -1,0 +1,1 @@
+- Added WPTTestDirectory, which finds a web-platform-tests directory's test files as WPT's manifest does and counts each one's subtests.

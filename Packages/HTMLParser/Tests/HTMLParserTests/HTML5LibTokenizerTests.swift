@@ -27,6 +27,24 @@ import Testing
     #expect(!Self.fileNames.isEmpty, "Suites/html5lib-tests is missing: run script/bootstrap")
   }
 
+  /// An excluded file still counts toward the upstream total, so the report never marks the
+  /// suite complete while it is skipped. Each of its tests runs from one initial state.
+  @Test(arguments: excludedFileNames.sorted())
+  func notRunYet(fileName: String) throws {
+    let data = try Data(contentsOf: Self.suiteFolder.appending(path: fileName))
+    let file = try #require(try JSONSerialization.jsonObject(with: data) as? [String: [Any]])
+    try ConformanceResult(
+      name: "html5lib tokenizer",
+      area: .html,
+      suite: "html5lib-tests",
+      path: "tokenizer/\(fileName)",
+      passing: 0,
+      total: 0,
+      upstreamTotal: file.values.reduce(0) { $0 + $1.count },
+      expectedFailures: 0
+    ).write()
+  }
+
   @Test(arguments: fileNames)
   func conformance(fileName: String) throws {
     let cases = try HTML5LibTokenizerCase.load(from: Self.suiteFolder.appending(path: fileName))
@@ -57,6 +75,7 @@ import Testing
       path: "tokenizer/\(fileName)",
       passing: total - failures.count,
       total: total,
+      upstreamTotal: total,
       expectedFailures: list.read().count
     ).write()
     if ExpectedFailureList.isUpdating {

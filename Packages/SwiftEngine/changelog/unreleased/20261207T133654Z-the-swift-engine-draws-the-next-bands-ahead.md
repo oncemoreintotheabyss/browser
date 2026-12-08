@@ -1,0 +1,1 @@
+- The Swift engine draws the next bands ahead of the scroll, so a fast scroll shows no blank bands.

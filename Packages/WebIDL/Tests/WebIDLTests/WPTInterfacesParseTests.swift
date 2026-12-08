@@ -29,6 +29,7 @@ import WebIDL
       path: "interfaces",
       passing: files.count - failing.count,
       total: files.count,
+      upstreamTotal: files.count,
       expectedFailures: try ratchet.expectedFailures().count
     ).write()
     try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))

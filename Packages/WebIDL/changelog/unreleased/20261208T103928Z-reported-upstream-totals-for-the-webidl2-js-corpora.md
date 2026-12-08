@@ -1,0 +1,1 @@
+- Reported upstream totals for the webidl2.js corpora and web-platform-tests' interfaces.

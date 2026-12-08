@@ -20,6 +20,7 @@ import Typesetting
       fetcher: DocumentFetcher(transport: transport),
       textMeasurer: FixedWidthTextMeasurer()
     )
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
   }
 
   private func url(_ name: String) -> URL {

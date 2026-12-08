@@ -11,7 +11,7 @@ Not here: decoding bytes, running scripts, `document.write()`, custom elements, 
 Where the rest attaches:
 
 - Bytes in: a loader decodes with the `TextEncoding` package (BOM sniff, the `<meta charset>` prescan, which belongs to that loader, then `Encoding.decode`) and passes the resulting `String` to `parseDocument`. If the encoding has to change mid-parse, the loader starts over with a fresh `DocumentTree` or document. Nothing in this package needs to change for that until input becomes incremental.
-- Scripts: `TreeEventApplier.runScript(_:)` is the seam. The tree builder's `runScript` event is the last of its `</script>` token, so a consumer that prepares and runs the script there has paused the parser exactly where the standard says. It does nothing today.
+- Scripts: a `ScriptElementHandling` passed to `parseDocument(_:isScriptingEnabled:scripts:)` gets each `script` element right after the tree builder's `runScript` event, the last of its `</script>` token, so the parser is paused exactly where the standard says. Preparing, fetching, and running the script are the handler's.
 
 ## Contract
 
@@ -19,6 +19,8 @@ Exposed: `DocumentTree`, a `Sendable` struct holding `dom: DOMTree` plus what th
 
 - `init(dom:)`: wrap an existing tree, or start with an empty one.
 - `parseDocument(_:isScriptingEnabled:) -> NodeID`: parse a whole document into a new HTML document in `dom` and return it. The scripting flag only changes how `<noscript>` is parsed.
+- `parseDocument(_:isScriptingEnabled:scripts:) -> NodeID`: the same, pausing at each `</script>` to call `scripts.runScript(_:startLine:in:)` with the element, its start tag's line, and the tree `inout`; what the handler changes is in the tree when parsing resumes.
+- `ScriptElementHandling`: the protocol of that handler.
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
 - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment. It forwards to `dom.templateContents(of:)`.
 - `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.
@@ -58,6 +60,10 @@ Applying the events to the DOM costs 2 to 5 percent on top of the tree builder: 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Scripts run through a synchronous handler, called from the parse loop
+
+`parseDocument(_:isScriptingEnabled:scripts:)` calls its `ScriptElementHandling` after the `runScript` event, with the tree `inout`, and only then pulls the next event. The handler is synchronous: the parser is not incremental and cannot wait, so a handler that needs an external script fetches it before the parse (a preload pass over a first parse of the same text is enough) and runs it from memory at the pause. Rejected: an `async` handler, which would make the parse loop `async` with the tree held across suspensions for a gain that only incremental input can use; and keeping `runScript` inside `TreeEventApplier`, which would make the applier generic over the handler. The applier records each `script` element's start tag line, so error messages can point into the document.
 
 - **The conformance report gets the tree-construction ratchet only**, as "html5lib tree construction" under "HTML", one result per `.dat` file. The round-trip ratchet is not reported: its expected failures are mostly inputs the standard says do not round-trip, so its pass rate measures the suite's inputs, not this package's conformance.
 - **The benchmark generates its input.** A large real page cannot be committed (fixtures are small) and fetching one makes the numbers depend on the network and on the page changing. The generated page has the shape of real markup, and a file path can be given to measure a real page. Rejected: a test with a time limit, which is flaky in CI.

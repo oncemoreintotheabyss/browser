@@ -6,8 +6,10 @@ import StyleOutput
 /// `StyleOutput`; the flow-relative ones are mapped onto those once the
 /// element's `writing-mode` and `direction` are known; `content` is read
 /// by Style itself to generate `::before` and `::after`, and so are the
-/// counter properties; custom properties carry their names.
+/// counter properties, and `color-scheme` for the colors that depend on
+/// it; custom properties carry their names.
 public enum PropertyID: Sendable, Hashable {
+  case colorScheme
   case content
   case counterIncrement
   case counterReset
@@ -19,6 +21,7 @@ public enum PropertyID: Sendable, Hashable {
   /// The property's CSS name.
   public var name: String {
     switch self {
+    case .colorScheme: "color-scheme"
     case .content: "content"
     case .counterIncrement: "counter-increment"
     case .counterReset: "counter-reset"
@@ -30,9 +33,11 @@ public enum PropertyID: Sendable, Hashable {
   }
 
   /// Whether the property inherits when nothing sets it. Custom properties
-  /// do (CSS Variables 1, section 2: "Inherited: yes"); `content` does not.
+  /// do (CSS Variables 1, section 2: "Inherited: yes"), and so does
+  /// `color-scheme`; `content` does not.
   var isInherited: Bool {
     switch self {
+    case .colorScheme: true
     case .content, .counterIncrement, .counterReset, .counterSet: false
     case .custom: true
     case .logical: false

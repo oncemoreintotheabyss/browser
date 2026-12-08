@@ -42,11 +42,38 @@ extension DocumentTree {
     applier.fragmentInserted(into: target, in: &self)
   }
 
+  /// Parses `html` into a new HTML document in `dom`, pausing at each `</script>` for
+  /// `scripts` to run it, and returns the document.
+  ///
+  /// https://html.spec.whatwg.org/multipage/parsing.html#parsing
+  public mutating func parseDocument(
+    _ html: String,
+    isScriptingEnabled: Bool,
+    scripts: inout some ScriptElementHandling
+  ) -> NodeID {
+    let document = dom.createDocument(language: .html)
+    let builder = HTMLTreeBuilder(html, isScriptingEnabled: isScriptingEnabled)
+    run(builder, applier: TreeEventApplier(document: document, root: document), scripts: &scripts)
+    return document
+  }
+
   private mutating func run(_ builder: consuming HTMLTreeBuilder, applier: TreeEventApplier) {
+    var scripts = IgnoredScripts()
+    run(builder, applier: applier, scripts: &scripts)
+  }
+
+  private mutating func run(
+    _ builder: consuming HTMLTreeBuilder,
+    applier: TreeEventApplier,
+    scripts: inout some ScriptElementHandling
+  ) {
     var builder = builder
     var applier = applier
     while let event = builder.nextEvent() {
       applier.apply(event, to: &self)
+      if case .runScript(let id) = event {
+        scripts.runScript(applier.node(id), startLine: applier.startLine(of: id), in: &self)
+      }
     }
   }
 

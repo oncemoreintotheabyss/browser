@@ -4,7 +4,8 @@
 /// Range features compare numbers in a canonical unit (CSS pixels, dppx,
 /// a ratio as a number). Discrete features have one keyword (or integer)
 /// value here: a color screen (sections 5 and 6) with a fine pointer that
-/// can hover (section 7), no scripting yet, and no user preferences.
+/// can hover (section 7), no scripting yet, and no user preferences but
+/// the color scheme, which `MediaEnvironment` carries.
 enum MediaFeature: String {
   case anyHover = "any-hover"
   case anyPointer = "any-pointer"
@@ -52,7 +53,7 @@ enum MediaFeature: String {
   }
 
   /// The value of a discrete feature here: section 2 of each feature.
-  private var keyword: String? {
+  private func keyword(_ environment: MediaEnvironment) -> String? {
     switch self {
     case .anyHover, .hover: "hover"
     case .anyPointer, .pointer: "fine"
@@ -61,7 +62,7 @@ enum MediaFeature: String {
     case .dynamicRange, .videoDynamicRange: "standard"
     case .forcedColors, .invertedColors, .scripting: "none"
     case .overflowBlock, .overflowInline: "scroll"
-    case .prefersColorScheme: "light"
+    case .prefersColorScheme: environment.preferredColorScheme.rawValue
     case .prefersContrast, .prefersReducedData, .prefersReducedMotion,
       .prefersReducedTransparency:
       "no-preference"
@@ -89,7 +90,9 @@ enum MediaFeature: String {
   /// features' definitions says.
   func isTrueInBooleanContext(_ environment: MediaEnvironment) -> Bool {
     if self == .orientation { return true }
-    if let keyword { return keyword != "none" && keyword != "no-preference" }
+    if let keyword = keyword(environment) {
+      return keyword != "none" && keyword != "no-preference"
+    }
     return number(environment).map { $0 != 0 } ?? false
   }
 
@@ -104,7 +107,7 @@ enum MediaFeature: String {
       guard value == "portrait" || value == "landscape" else { return .unknown }
       return MediaTruth(value == actual)
     }
-    if let keyword {
+    if let keyword = keyword(environment) {
       guard comparison.relation == .equal, case .identifier(let value) = comparison.value else {
         return .unknown
       }

@@ -1,0 +1,1 @@
+- The MIMESniffing conformance row is the whole mimesniff directory, with the files not run yet.

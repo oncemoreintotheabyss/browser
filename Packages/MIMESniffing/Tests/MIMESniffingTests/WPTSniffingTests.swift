@@ -35,6 +35,9 @@ import Testing
       let computed = MIMETypeSniffer().computedMIMEType(of: bytes, metadata: metadata)
       return (name: testCase.name, passed: computed.essence == testCase.computed)
     }
-    try Ratchet(upstreamPath: "wpt/\(ported.upstream)").check(outcomes)
+    #expect(WPTNotRunYetTests.filesRun.contains(ported.upstream))
+    let upstreamTotal = try WPTNotRunYetTests.upstreamTotal(of: ported.upstream)
+    try Ratchet(upstreamPath: "wpt/\(ported.upstream)", upstreamTotal: upstreamTotal)
+      .check(outcomes)
   }
 }

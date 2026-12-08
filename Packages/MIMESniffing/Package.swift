@@ -16,7 +16,9 @@ let package = Package(
   ],
   dependencies: [
     // Tests only: web-platform-tests' MIME type data names the encoding a `charset` yields.
-    .package(path: "../TextEncoding")
+    .package(path: "../TextEncoding"),
+    // Tests only: counts the subtests of the files not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -27,7 +29,7 @@ let package = Package(
     ),
     .testTarget(
       name: "MIMESniffingTests",
-      dependencies: ["MIMESniffing", "TextEncoding"],
+      dependencies: ["MIMESniffing", "TextEncoding", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

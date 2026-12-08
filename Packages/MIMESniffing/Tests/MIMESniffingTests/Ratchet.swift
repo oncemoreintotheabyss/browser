@@ -28,6 +28,10 @@ struct Ratchet {
   /// upstream total. A ported file whose tests are counted by hand leaves it false.
   var runsWholeFile = false
 
+  /// How many tests the upstream file has, where they were counted some other way, such as a
+  /// ported file's subtests counted by `WPTSubtests`.
+  var upstreamTotal: Int?
+
   var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
 
   /// Checks the outcome of every case of the upstream file, in order, and prints the
@@ -39,7 +43,7 @@ struct Ratchet {
     try reportResult(
       passing: outcomes.count - failures.count,
       total: outcomes.count,
-      upstreamTotal: runsWholeFile ? outcomes.count : nil
+      upstreamTotal: upstreamTotal ?? (runsWholeFile ? outcomes.count : nil)
     )
     if Self.isUpdating {
       try write(failures)
@@ -55,15 +59,18 @@ struct Ratchet {
     }
   }
 
-  /// The row for the repo's conformance report: the suite and the upstream file's folder, such
-  /// as "wpt mimesniff/sniffing", under "Networking" (see the package's Decisions).
+  /// The row for the repo's conformance report, under "Networking" (see the package's
+  /// Decisions): "wpt mimesniff" for every file of the MIME Sniffing Standard's directory, and
+  /// the suite and folder for another spec's data, such as "wpt fetch/content-type/resources".
   private func reportResult(passing: Int, total: Int, upstreamTotal: Int?) throws {
     let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
     let suite = components[0]
     let path = components[1]
     let folder = path.split(separator: "/").dropLast().joined(separator: "/")
+    let spec = WPTNotRunYetTests.directory
+    let row = path.hasPrefix(spec + "/") ? spec : folder
     try ConformanceResult(
-      name: "\(suite) \(folder)",
+      name: "\(suite) \(row)",
       area: .networking,
       suite: suite,
       path: path,

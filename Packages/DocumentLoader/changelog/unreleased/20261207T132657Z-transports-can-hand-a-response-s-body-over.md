@@ -1,0 +1,1 @@
+- Transports can hand a response's body over as it arrives: fetchStreaming(_:) and TransportStream.

@@ -41,4 +41,8 @@ public protocol HTTPTransport: Sendable {
   /// Fetches `url` with a `GET`, following redirects. Throws when there is no response at all;
   /// an HTTP error status is still a response.
   func fetch(_ url: WebURL) async throws -> TransportResponse
+
+  /// Fetches `url` with a `GET`, following redirects, handing the body over as it arrives.
+  /// Has a default: the whole body as one chunk, after `fetch`.
+  func fetchStreaming(_ url: WebURL) async throws -> TransportStream
 }

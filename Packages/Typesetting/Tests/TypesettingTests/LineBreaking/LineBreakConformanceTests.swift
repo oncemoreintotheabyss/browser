@@ -50,6 +50,7 @@ import Testing
       path: "auxiliary/LineBreakTest.txt",
       passing: cases.count - failed.count,
       total: cases.count,
+      upstreamTotal: cases.count,
       expectedFailures: Self.allowedFailures
     ).write()
     let version = UnicodeConformanceFile.fetchedVersion

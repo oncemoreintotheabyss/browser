@@ -5,7 +5,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 ## What works
 
 - **Boxes.** `Layout` builds the box tree (block and inline boxes, anonymous boxes, `display: none` and `contents`).
-- **Block layout.** The CSS 2 visual formatting model: containing blocks, widths and margins including `auto`, percentages, `box-sizing`, min and max sizes, heights from content, and margin collapsing in all its cases.
+- **Block layout.** The CSS 2 visual formatting model: containing blocks, widths and margins including `auto`, percentages, `box-sizing`, min and max sizes, the `min-content`, `max-content`, and `fit-content` widths, heights from content, and margin collapsing in all its cases.
 - **Inline layout.** Each paragraph is handed to Typesetting, which breaks lines by the Unicode line breaking algorithm (with `word-break` and `overflow-wrap`), reorders bidirectional text, and shapes whole runs. Layout does white space processing for every `white-space-collapse` value, inline boxes split across lines, line height and every `vertical-align` value, `text-align`, and inline-blocks.
 - **Floats and `clear`**, and relative positioning.
 - **List markers.** Outside markers sit before the list item's first line, on its baseline, without moving it; inside markers are the first thing on the line.

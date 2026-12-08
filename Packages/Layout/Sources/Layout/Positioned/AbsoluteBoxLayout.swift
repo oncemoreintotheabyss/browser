@@ -76,15 +76,19 @@ struct AbsoluteBoxLayout {
     in containingBlock: ContainingBlock,
     axis: AbsoluteAxis
   ) -> Double {
-    let rules = BlockWidth(style: box.style, edges: edges, containingBlock: containingBlock)
+    let rules = BlockWidth(
+      box: box, edges: edges, containingBlock: containingBlock, measurer: blockLayout.measurer)
+    // `fit-content` here fills the space the insets leave, as shrink-to-fit
+    // does.
+    let available = axis.availableSize
     var width =
-      box.style.width.lengthPercentage.map(rules.contentWidth)
+      rules.preferred(box.style.width, available: available)
       ?? axis.sizeBetweenInsets
-      ?? shrinkToFit(box, available: axis.availableSize)
-    if let maximum = box.style.maxWidth.lengthPercentage.map(rules.contentWidth), width > maximum {
+      ?? shrinkToFit(box, available: available)
+    if let maximum = rules.maximum(available: available), width > maximum {
       width = maximum
     }
-    if let minimum = box.style.minWidth.lengthPercentage.map(rules.contentWidth), width < minimum {
+    if let minimum = rules.minimum(available: available), width < minimum {
       width = minimum
     }
     return width

@@ -6,8 +6,9 @@ import WebURL
 /// requests with `Authorization` may be stored. It is an `HTTPCachePartition` for Fetch, over
 /// a `CacheStore` in memory or on disk, with a clock passed in.
 ///
-/// Only `GET` responses are stored, whole; a `HEAD` request may be answered from a stored
-/// `GET`. A request with `Range` is not answered from the cache.
+/// Only `GET` responses are stored, whole or as the part a 206 holds; a `HEAD` request may be answered from a stored
+/// `GET`, and a 200 response to one freshens it. A request with one range is answered from a
+/// stored response that holds its bytes, complete or a stored 206.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111
 public struct PrivateCache: HTTPCachePartition {
@@ -40,11 +41,12 @@ public struct PrivateCache: HTTPCachePartition {
   }
 
   public func storedResponse(for request: Request) async -> StoredResponse? {
-    guard request.method == .get || request.method == .head,
-      !request.headerList.contains("Range")
-    else { return nil }
+    guard request.method == .get || request.method == .head else { return nil }
+    if request.headerList.contains("Range") { return await storedPartialResponse(for: request) }
     let entries = await store.entries(for: Self.primaryKey(request.currentURL))
-    guard let entry = entries.last(where: { CachePolicy.matches($0, request) }) else { return nil }
+    // A stored 206 holds only part of the resource: it answers only `Range` requests.
+    let entry = entries.last { $0.status != 206 && CachePolicy.matches($0, request) }
+    guard let entry else { return nil }
     let freshness = Freshness(entry, now: clock.now())
     let needsValidation = CachePolicy.needsValidation(
       freshness, response: entry.headerList, request: request.headerList)
@@ -53,6 +55,8 @@ public struct PrivateCache: HTTPCachePartition {
   }
 
   public func store(_ response: Response, for request: Request) async -> Response {
+    if let stale = await staleResponse(forError: response, to: request) { return stale }
+    if let freshened = await freshen(withHead: response, for: request) { return freshened }
     guard CachePolicy.mayStore(response, for: request) else { return response }
     let entry = newEntry(response, for: request)
     switch response.body {
@@ -127,7 +131,12 @@ public struct PrivateCache: HTTPCachePartition {
   /// Stores `entry`, replacing the entries the same request would have selected.
   private func put(_ entry: CacheEntry, for request: Request) async {
     let existing = await store.entries(for: entry.primaryKey)
-    let replaced = existing.filter { CachePolicy.matches($0, request) }.map(\.id)
-    await store.put(entry, replacing: Set(replaced))
+    let matching = existing.filter { CachePolicy.matches($0, request) }
+    guard entry.status == 206 else {
+      await store.put(entry, replacing: Set(matching.map(\.id)))
+      return
+    }
+    guard Self.mayStorePartial(entry, beside: matching) else { return }
+    await store.put(entry, replacing: Set(matching.map(\.id)))
   }
 }

@@ -14,7 +14,12 @@ struct FixtureTransport: HTTPTransport {
       let name = segments.last,
       let body = FileManager.default.contents(atPath: Fixtures.page(name).path())
     else { throw NetworkError(.cannotFindHost, "\(url.serialized) has no fixture") }
-    let contentType = name.hasSuffix(".html") ? "text/html; charset=utf-8" : "text/plain"
+    let contentType =
+      switch name.split(separator: ".").last {
+      case "css": "text/css"
+      case "html": "text/html; charset=utf-8"
+      default: "text/plain"
+      }
     return TransportResponse(url: url, contentType: contentType, body: Array(body))
   }
 

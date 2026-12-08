@@ -1,0 +1,1 @@
+- Font-relative units (ex, ch, cap, ic) and line-height: normal use real font metrics in the Swift engine.

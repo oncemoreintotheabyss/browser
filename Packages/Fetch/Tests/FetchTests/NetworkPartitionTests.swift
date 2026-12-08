@@ -43,3 +43,27 @@ import WebURL
     #expect(try await Self.connections(["data:text/html,a", "data:text/html,a"]) == 2)
   }
 }
+
+/// The key as other packages see it: the same text for requests in the same partition.
+@Suite struct NetworkPartitionKeyTextTests {
+  static func key(topLevel: String?) -> String? {
+    var request = Request(url: WebURL("https://cdn.test/a.js")!)
+    if let topLevel { request.client = RequestClient(creationURL: WebURL(topLevel)!) }
+    return request.networkPartitionKey
+  }
+
+  @Test func isTheSiteOfTheTopLevelOrigin() {
+    #expect(Self.key(topLevel: "https://a.example.com/page") == "https://example.com")
+    #expect(
+      Self.key(topLevel: "https://b.example.com/") == Self.key(topLevel: "https://a.example.com/"))
+    #expect(
+      Self.key(topLevel: "https://example.org/") != Self.key(topLevel: "https://example.com/"))
+  }
+
+  @Test func isNilWithoutAClientAndUniqueForAnOpaqueOrigin() {
+    #expect(Self.key(topLevel: nil) == nil)
+    let opaque = Self.key(topLevel: "data:text/html,a")
+    #expect(opaque != nil)
+    #expect(opaque != Self.key(topLevel: "data:text/html,a"))
+  }
+}

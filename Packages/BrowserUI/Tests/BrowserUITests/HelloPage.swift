@@ -15,6 +15,7 @@ final class HelloPage: Page {
   let canGoBack = false
   let canGoForward = false
   let lastNavigationFailure: NavigationFailure? = nil
+  let icon: PageIcon? = nil
 
   var title: String {
     currentURL == nil ? "" : "hello"

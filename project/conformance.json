@@ -1,24 +1,4 @@
 {
-  "history": [
-    {
-      "commit": "d91864d",
-      "date": "2026-12-04",
-      "passing": 574345,
-      "total": 575222
-    },
-    {
-      "commit": "2d10a14",
-      "date": "2026-12-04",
-      "passing": 566079,
-      "total": 566901
-    },
-    {
-      "commit": "caca7ae",
-      "date": "2026-12-04",
-      "passing": 565630,
-      "total": 566442
-    }
-  ],
   "results": [
     {
       "area": "CSS",

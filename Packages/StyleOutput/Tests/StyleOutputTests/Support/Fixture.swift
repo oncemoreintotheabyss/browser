@@ -6,6 +6,7 @@ enum Fixture: String, CaseIterable {
   case everyProperty = "every-property"
   case generatedContent = "generated-content"
   case headingsAndParagraphs = "headings-and-paragraphs"
+  case images
   case mixedInline = "mixed-inline"
   case nestedBlocks = "nested-blocks"
 
@@ -31,9 +32,11 @@ enum Fixture: String, CaseIterable {
 enum InvalidFixture: String, CaseIterable {
   case elementWithoutStyle = "element-without-style"
   case textWithChildren = "text-with-children"
+  case textWithReplacedContent = "text-with-replaced-content"
   case unknownKeyword = "unknown-keyword"
   case unknownNodeKey = "unknown-node-key"
   case unknownProperty = "unknown-property"
+  case unknownReplacedKey = "unknown-replaced-key"
 
   /// The file's bytes.
   func data() throws -> Data {

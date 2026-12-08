@@ -4,7 +4,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-What the browser remembers between launches: history, bookmarks, the last session's windows and tabs, and settings, as plain `Sendable` values, and a store that keeps them.
+What the browser remembers between launches: history, bookmarks, the last session's windows and tabs, settings, and site icons, as plain `Sendable` values, and a store that keeps them.
 It knows nothing of the UI or of any engine: it depends on no package in this repo, and a saved tab names its engine only by an identifier string.
 It does not decide when to record or save anything; that is the UI's job.
 
@@ -13,7 +13,7 @@ It does not decide when to record or save anything; that is the UI's job.
 Exposed:
 
 - Models: `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `BrowserSettings`, `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
-- Store protocols: `HistoryStore`, `BookmarkStore`, `SessionStore`, `SettingsStore`, and `BrowserDataStore`, which is all four. Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
+- Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, and `BrowserDataStore`, which is all five. Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
 - Stores: `SQLiteBrowserDataStore(url:)`, the real one, one database file; `InMemoryBrowserDataStore()`, which behaves the same and forgets everything when released, for other packages' tests.
 - Errors: `BrowserDataError` for requests that do not fit what is stored (a missing bookmark item, a bookmark used as a folder, a folder moved into itself); `SQLiteError` for the database.
 
@@ -27,6 +27,7 @@ No upstream suite. Every store test is parameterized over both stores (`StoreKin
 
 Newest first.
 
+- Site icons (issue 364) are kept one per host (`IconStore`, an `icons` table added by a new migration), as the image file's bytes, replaced whole when a newer one is saved. Per host, not per page: every page of a site shows the same icon in history and bookmarks, and a page never visited (a bookmark) still finds its site's. The host is lowercased; an address without one (`file:`) has no icon. The bytes are not decoded or resized here: this package knows nothing of images, and the UI decodes them at the size it shows. Rejected: per-page icons (one row per history page for the same bytes) and keeping the icon's own URL (nothing needs it yet). Icons are never deleted yet, not even when Clear History removes a site's pages.
 - The shipped search providers are DuckDuckGo's HTML search, Bing (`https://www.bing.com/search?q={searchTerms}`), and Brave Search (`https://search.brave.com/search?q={searchTerms}`). Each was checked on 2026-12-03 with a plain GET of the template for "swift programming language": each answered 200 with a page of results that named swift.org. Rejected after the same check: Google (answers with a script-only page that has no results without JavaScript), Ecosia (403), Startpage and Mojeek (a captcha page). A browser with JavaScript would get Google results, but the list is meant to work for a GET, as the Swift engine will do.
 - `SearchProvider` moved here from `BrowserUI`, unchanged except for `Codable` and `Hashable`, because it is now a stored setting and this package cannot depend on `BrowserUI`.
 - `BrowserSettings` decodes each missing key as its default (custom `init(from:)`), so settings saved by an older version still load when a setting is added. A `homeURL` saved as `null` stays `nil` (start empty); only a missing key takes the default. Defaults: home page `https://example.com/` (what the app used before), DuckDuckGo, and restore the last session on launch, because milestone A-5 is "survives a relaunch".

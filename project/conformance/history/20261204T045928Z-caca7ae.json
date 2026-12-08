@@ -1,0 +1,31 @@
+{
+  "areas": [
+    {
+      "name": "CSS",
+      "passing": 1234,
+      "total": 1246
+    },
+    {
+      "name": "HTML",
+      "passing": 10916,
+      "total": 10950
+    },
+    {
+      "name": "JavaScript",
+      "passing": 66123,
+      "total": 66882
+    },
+    {
+      "name": "Text",
+      "passing": 111045,
+      "total": 111045
+    },
+    {
+      "name": "URL and encoding",
+      "passing": 376312,
+      "total": 376319
+    }
+  ],
+  "commit": "caca7ae",
+  "time": "2026-12-04T04:59:28Z"
+}

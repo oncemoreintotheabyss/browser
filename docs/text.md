@@ -9,6 +9,7 @@ Fonts, shaping, bidirectional text, and line breaking. Package: `Typesetting`. B
 - **Bidirectional text.** The Unicode Bidirectional Algorithm, written in the package.
 - **Line breaking.** The Unicode Line Breaking Algorithm with CSS Text's tailorings (`word-break`, `overflow-wrap`, `line-break`, `white-space` including `break-spaces`), and dictionary-based word breaks for Thai, Lao, Khmer, and Myanmar.
 - **Paragraphs.** Breaking a whole inline formatting context into lines for a width: inline boxes with their padding, borders, and margins placed correctly in mixed-direction text, atomic inlines such as images and inline blocks, letter and word spacing, `tab-size`, and font features.
+- **Words.** The word at an offset, for double-click selection, from the system's tokenizer.
 - **A fake for tests.** `FixedWidthTextMeasurer` uses the Ahem test font's metrics, so layout tests get exact, machine-independent geometry.
 
 ## Conformance
@@ -20,7 +21,7 @@ Fonts, shaping, bidirectional text, and line breaking. Package: `Typesetting`. B
 
 ## What does not work yet
 
-- Layout does not use the paragraph interface yet (see [layout and paint](layout-and-paint.md)).
+- Letter and word spacing, `tab-size`, and `line-break` reach Typesetting from pages only once Style computes them (see [layout and paint](layout-and-paint.md)).
 - Web fonts loaded from the network, hyphenation, justification, vertical writing, ruby.
 - `unicode-bidi` on inline boxes, `font-kerning`, and language-specific shaping.
 - The system UI fonts (`system-ui`, `ui-*`) use stand-ins, because the display list cannot name them yet.

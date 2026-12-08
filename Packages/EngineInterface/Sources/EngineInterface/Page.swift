@@ -35,6 +35,16 @@ public protocol Page: AnyObject, Observable {
   /// reason ``NavigationFailure/Reason/cancelled``.
   var lastNavigationFailure: NavigationFailure? { get }
 
+  /// The site icon of the content being shown, or `nil` while there is none
+  /// or it has not been fetched yet.
+  ///
+  /// The engine tries the document's icons in the order
+  /// ``IconLink/ranked(_:pixelSize:pageURL:)`` gives for
+  /// ``IconLink/preferredPixelSize``, fetching them as it fetches the page,
+  /// and keeps the first that loads. It may keep the previous icon while a
+  /// navigation to the same site is under way.
+  var icon: PageIcon? { get }
+
   /// A view that renders the page's content. The same page may be asked for
   /// its view more than once; each view shows the same live content.
   var contentView: AnyView { get }

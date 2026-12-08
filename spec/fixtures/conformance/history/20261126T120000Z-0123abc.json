@@ -1,0 +1,16 @@
+{
+  "areas": [
+    {
+      "name": "HTML",
+      "passing": 10150,
+      "total": 10950
+    },
+    {
+      "name": "URL and encoding",
+      "passing": 850,
+      "total": 900
+    }
+  ],
+  "commit": "0123abc",
+  "time": "2026-11-26T12:00:00Z"
+}

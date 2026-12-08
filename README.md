@@ -54,7 +54,9 @@ The plan is in [project/PLAN.md](project/PLAN.md).
 
 ## Documentation
 
-Start with [docs/SYSTEM.md](docs/SYSTEM.md): how a page gets on screen, every package and its status, and links to a page per area. [docs/JOURNAL.md](docs/JOURNAL.md) tells how it was built. Conformance numbers are in [project/CONFORMANCE.md](project/CONFORMANCE.md).
+Start with [docs/SYSTEM.md](docs/SYSTEM.md): how a page gets on screen, every package and its status, and links to a page per area. [docs/JOURNAL.md](docs/JOURNAL.md) tells how it was built. Conformance numbers are in [project/CONFORMANCE.md](project/CONFORMANCE.md), with a chart of them over time:
+
+[![Tests passing over time](project/conformance/charts/total.svg)](project/CONFORMANCE.md)
 
 ## Disclaimer
 

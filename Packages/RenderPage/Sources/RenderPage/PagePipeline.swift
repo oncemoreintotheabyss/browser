@@ -24,9 +24,11 @@ public struct PagePipeline: Sendable {
   }
 
   /// Parses an HTML file, sniffing its encoding as a local file's, and
-  /// styles it for the viewport with the user agent style sheet and the
-  /// page's own `style` elements.
-  public func styledTree(ofHTMLFile url: URL) throws -> StyledTree {
+  /// styles it for the viewport with the user agent style sheet, the
+  /// page's own `style` elements, and the stylesheets it links to and
+  /// imports, read from the file system; font-relative units use the
+  /// system's font metrics.
+  public func styledTree(ofHTMLFile url: URL) async throws -> StyledTree {
     guard let webURL = WebURL(url.absoluteURL.absoluteString) else {
       throw RenderError.unreadableFile(url.path(percentEncoded: false))
     }
@@ -37,10 +39,13 @@ public struct PagePipeline: Sendable {
     )
     let loaded = try DocumentLoader().document(from: response, isLocal: true)
     let environment = MediaEnvironment(width: viewport.width, height: viewport.height)
-    return StyleResolver.styleDocument(
+    let loader = FileStylesheetLoader(documentURL: webURL, documentEncoding: loaded.encoding)
+    return await StyleResolver.styleDocument(
       loaded.tree.dom,
       document: loaded.document,
-      environment: environment
+      environment: environment,
+      textMeasurer: TextMeasurer(),
+      loader: loader
     ).tree
   }
 
@@ -67,14 +72,14 @@ public struct PagePipeline: Sendable {
 
   /// The PNG of the page read from `input`, running the stages after the
   /// one the input came from.
-  public func png(of input: RenderOptions.Input) throws -> Data {
-    try PNGEncoder().encode(bitmap(of: displayList(of: input)))
+  public func png(of input: RenderOptions.Input) async throws -> Data {
+    try PNGEncoder().encode(bitmap(of: await displayList(of: input)))
   }
 
-  private func displayList(of input: RenderOptions.Input) throws -> DisplayList {
+  private func displayList(of input: RenderOptions.Input) async throws -> DisplayList {
     switch input {
     case .html(let url):
-      let styledTree = try styledTree(ofHTMLFile: url)
+      let styledTree = try await styledTree(ofHTMLFile: url)
       return displayList(for: fragmentTree(for: styledTree), styledTree: styledTree)
     case .displayList(let url):
       return try Self.decode(DisplayList.self, from: url)

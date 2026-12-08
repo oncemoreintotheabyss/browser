@@ -2,9 +2,9 @@ import MIMESniffing
 import WebURL
 
 extension Fetcher {
-  /// "Main fetch". Content Security Policy, mixed content, upgrading to HTTPS, HSTS, and
-  /// integrity metadata are not here yet (see the package's Seams). The filtering of step 14
-  /// is applied last, after the steps that change the internal response.
+  /// "Main fetch". HSTS and integrity metadata are not here yet (see the package's Seams).
+  /// The filtering of step 14 is applied last, after the steps that change the internal
+  /// response.
   ///
   /// https://fetch.spec.whatwg.org/#concept-main-fetch
   func mainFetch(_ request: inout Request, isRecursive: Bool) async -> Response {
@@ -12,8 +12,11 @@ extension Fetcher {
     if request.isLocalURLsOnly, !Self.isLocal(request.currentURL) {
       response = .networkError("only local URLs may be fetched")
     }
+    await Self.applySecurityUpgrades(&request)
     if BadPort.isBlocked(request.currentURL) {
       response = .networkError("port \(request.currentURL.port ?? 0) is blocked")
+    } else if let reason = await Self.securityBlockedReason(request) {
+      response = .networkError(reason)
     }
     if request.referrerPolicy == .none {
       request.referrerPolicy = request.policyContainerReferrerPolicy
@@ -28,6 +31,10 @@ extension Fetcher {
       fetched = await fetchForMode(&request)
     }
     if isRecursive { return fetched }
+    if !fetched.isNetworkError, let reason = await Self.securityBlockedReason(fetched, for: request)
+    {
+      return Self.finish(.networkError(reason), for: request)
+    }
     return Self.finish(fetched, for: request)
   }
 

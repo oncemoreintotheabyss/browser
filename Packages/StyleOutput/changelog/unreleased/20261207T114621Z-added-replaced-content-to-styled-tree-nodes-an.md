@@ -1,0 +1,1 @@
+- Added replaced content to styled tree nodes: an image number and natural size, with an images fixture.

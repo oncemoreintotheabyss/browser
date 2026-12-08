@@ -53,48 +53,74 @@ JSInterpreter on JSHeap (NaN-boxed values, mark-sweep garbage collector)
 
 ## Packages
 
-Every component is its own Swift package under `Packages/`. Status: **works** means it does its job for the pages and programs tried so far; **partial** means a known large part is missing; **groundwork** means built and tested but not used by anything yet.
+Every component is its own Swift package under `Packages/`, grouped here by the tracks in [`project/PLAN.md`](../project/PLAN.md). "Depends on" lists only this repo's packages; 🍁 marks a leaf, a package that depends on none of them. "Spec" says whether the standard behind a package is finite (it can be finished), living but settled (it rarely changes), or never ending (it keeps growing), or whether the package is the project's own design.
 
-| Package           | Area             | What it does                                                   | Status                       |
-| ----------------- | ---------------- | -------------------------------------------------------------- | ---------------------------- |
-| `EngineInterface` | App              | The protocol every engine implements; the app talks only to it | works                        |
-| `WebKitEngine`    | App              | WebKit behind `EngineInterface`                                | works                        |
-| `SwiftEngine`     | App              | The project's own engine behind `EngineInterface`              | partial                      |
-| `BrowserUI`       | App              | Windows, tabs, address bar, menus, settings                    | works                        |
-| `BrowserData`     | App              | History, bookmarks, sessions, settings on SQLite               | works                        |
-| `WebURL`          | Networking       | WHATWG URL parsing                                             | works                        |
-| `TextEncoding`    | Networking       | Every WHATWG Encoding decoder                                  | works                        |
-| `MIMESniffing`    | Networking       | MIME types and the MIME Sniffing standard                      | works                        |
-| `Fetch`           | Networking       | Requests, responses, redirects, its own HTTP/1.1               | partial                      |
-| `Cookies`         | Networking       | The cookie draft, with SQLite storage                          | works                        |
-| `HTTPCache`       | Networking       | A private HTTP cache (RFC 9111) for Fetch, memory or disk      | groundwork                   |
-| `WebSecurity`     | Networking       | CSP, mixed content, HSTS, permissions, structured fields       | groundwork                   |
-| `DocumentLoader`  | HTML             | Bytes to a parsed document, with encoding sniffing             | works                        |
-| `HTMLParser`      | HTML             | Tokenizer and tree builder                                     | works                        |
-| `DOM`             | HTML             | The node tree                                                  | works                        |
-| `DocumentParser`  | HTML             | HTML into the DOM, and serialization                           | works                        |
-| `HeadlessShell`   | HTML             | Command-line tool printing the DOM of a file or URL            | works                        |
-| `CSSParser`       | CSS              | CSS Syntax: tokenizer and parser                               | works                        |
-| `Selectors`       | CSS              | Selectors Level 4: parsing, specificity, matching              | works                        |
-| `Style`           | CSS              | Cascade and computed values                                    | partial                      |
-| `StyleOutput`     | CSS              | The contract from Style to Layout                              | works                        |
-| `Typesetting`     | Text             | Fonts, shaping, bidi, line breaking on CoreText                | works                        |
-| `Layout`          | Layout and paint | Box tree, block and inline layout, floats                      | partial                      |
-| `Paint`           | Layout and paint | Fragment tree to display list                                  | partial                      |
-| `DisplayList`     | Layout and paint | The contract from Paint to Raster                              | works                        |
-| `Raster`          | Layout and paint | Display list to pixels                                         | works                        |
-| `Images`          | Layout and paint | Image sniffing and decoding with ImageIO                       | groundwork                   |
-| `RenderPage`      | Layout and paint | Command-line tool: HTML in, PNG out                            | works                        |
-| `JSLexer`         | JavaScript       | The lexical grammar                                            | works                        |
-| `JSParser`        | JavaScript       | Syntax tree, early errors, scope analysis                      | works                        |
-| `JSRegExp`        | JavaScript       | Regular expression parser and matcher                          | works                        |
-| `JSNumerics`      | JavaScript       | Numeric conversions                                            | works                        |
-| `JSHeap`          | JavaScript       | Values, objects, garbage collector                             | works                        |
-| `JSBytecode`      | JavaScript       | Bytecode and compiler                                          | partial                      |
-| `JSInterpreter`   | JavaScript       | The interpreter and its built-ins                              | partial                      |
-| `JSShell`         | JavaScript       | REPL and script runner                                         | works                        |
-| `EventLoop`       | JavaScript       | The HTML event loop                                            | groundwork                   |
-| `WebIDL`          | JavaScript       | Web IDL parser and the web platform's IDL                      | groundwork                   |
+Status: **works** means it does its job for the pages and programs tried so far; **partial** means a known large part is missing; **groundwork** means built and tested but not used by anything yet.
+
+### App
+
+| Package                  | Depends on                                                                                                                                        | Spec                          | What it does                                                   | Status     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------- | ---------- |
+| 🍁 EngineInterface       |                                                                                                                                                   | ours                          | The protocol every engine implements; the app talks only to it | works      |
+| 🍁 ScriptEngineInterface |                                                                                                                                                   | ours                          | The seam between the rendering engine and a JavaScript engine  | groundwork |
+| 🍁 BrowserData           |                                                                                                                                                   | ours                          | History, bookmarks, sessions, settings on SQLite               | works      |
+| BrowserUI                | BrowserData, EngineInterface                                                                                                                      | ours                          | Windows, tabs, address bar, menus, settings                    | works      |
+| WebKitEngine             | EngineInterface                                                                                                                                   | ours, wrapping WebKit         | WebKit behind `EngineInterface`                                | works      |
+| JavaScriptCoreEngine     | ScriptEngineInterface                                                                                                                             | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | groundwork |
+| SwiftEngine              | Cookies, DisplayList, DocumentLoader, DocumentParser, DOM, EngineInterface, Fetch, Layout, Paint, Raster, Style, StyleOutput, Typesetting, WebURL | ours, the glue                | The project's own engine behind `EngineInterface`              | partial    |
+
+### Rendering engine
+
+| Package         | Depends on                                                                                                           | Spec                                    | What it does                                       | Status     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
+| 🍁 WebURL       |                                                                                                                      | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
+| 🍁 TextEncoding |                                                                                                                      | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder                      | works      |
+| 🍁 HTMLParser   |                                                                                                                      | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
+| 🍁 DOM          |                                                                                                                      | WHATWG DOM: never ending                | The node tree                                      | works      |
+| DocumentParser  | DOM, HTMLParser                                                                                                      | HTML: never ending                      | HTML into the DOM, and serialization               | works      |
+| CSSParser       | TextEncoding                                                                                                         | CSS Syntax 3: living, settled           | CSS Syntax: tokenizer and parser                   | works      |
+| Selectors       | CSSParser, DOM                                                                                                       | Selectors 4 and 5: never ending         | Selector parsing, specificity, matching            | works      |
+| 🍁 StyleOutput  |                                                                                                                      | ours, the contract from Style to Layout | The styled tree                                    | works      |
+| Style           | CSSParser, DocumentParser, DOM, Selectors, StyleOutput, Typesetting                                                  | every CSS property: never ending        | Cascade and computed values                        | partial    |
+| Typesetting     | DisplayList                                                                                                          | ours, on CoreText                       | Fonts, shaping, bidi, line breaking                | works      |
+| Layout          | DisplayList, StyleOutput, Typesetting                                                                                | CSS layout modules: never ending        | Box tree, block and inline layout, floats          | partial    |
+| 🍁 DisplayList  |                                                                                                                      | ours, the contract from Paint to Raster | Plain-data drawing commands                        | works      |
+| Paint           | DisplayList, Layout, StyleOutput, Typesetting                                                                        | ours, following CSS painting order      | Fragment tree to display list                      | partial    |
+| Raster          | DisplayList                                                                                                          | ours, on CoreGraphics                   | Display list to pixels                             | works      |
+| Images          | DisplayList, MIMESniffing                                                                                            | image formats through ImageIO: finite   | Image sniffing and decoding                        | groundwork |
+| 🍁 EventLoop    |                                                                                                                      | HTML event loop: never ending           | The HTML event loop                                | groundwork |
+| DocumentLoader  | DocumentParser, DOM, Fetch, MIMESniffing, TextEncoding, WebURL                                                       | HTML loading: never ending              | Bytes to a parsed document, with encoding sniffing | works      |
+| RenderPage      | CSSParser, DisplayList, DocumentLoader, Layout, Paint, Raster, Style, StyleOutput, TextEncoding, Typesetting, WebURL | ours, the pipeline                      | Command-line tool: HTML in, PNG out                | works      |
+
+### JavaScript engine
+
+| Package       | Depends on                                         | Spec                                  | What it does                              | Status     |
+| ------------- | -------------------------------------------------- | ------------------------------------- | ----------------------------------------- | ---------- |
+| 🍁 JSLexer    |                                                    | ECMAScript: grows yearly, slowly here | The lexical grammar                       | works      |
+| 🍁 JSRegExp   |                                                    | ECMAScript: grows yearly              | Regular expression parser and matcher     | works      |
+| 🍁 JSNumerics |                                                    | number conversion, BigInt: finite     | Numeric conversions                       | works      |
+| JSParser      | JSLexer, JSRegExp                                  | ECMAScript: grows yearly              | Syntax tree, early errors, scope analysis | works      |
+| JSBytecode    | JSParser                                           | ours                                  | Bytecode and compiler                     | partial    |
+| JSHeap        | JSNumerics                                         | ours, shaped by ECMAScript            | Values, objects, garbage collector        | works      |
+| JSInterpreter | JSBytecode, JSHeap, JSNumerics, JSParser, JSRegExp | ECMAScript: grows yearly              | The interpreter and its built-ins         | partial    |
+| 🍁 WebIDL     |                                                    | Web IDL: living, small                | Web IDL parser and the web platform's IDL | groundwork |
+
+### Networking
+
+| Package      | Depends on                                 | Spec                                         | What it does                                             | Status     |
+| ------------ | ------------------------------------------ | -------------------------------------------- | -------------------------------------------------------- | ---------- |
+| MIMESniffing | TextEncoding                               | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works      |
+| Cookies      | WebURL                                     | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works      |
+| WebSecurity  | WebURL                                     | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works      |
+| Fetch        | Cookies, MIMESniffing, WebSecurity, WebURL | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial    |
+| HTTPCache    | Fetch, WebURL                              | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | groundwork |
+
+### Tooling
+
+| Package       | Depends on                                                | Spec | What it does                                        | Status |
+| ------------- | --------------------------------------------------------- | ---- | --------------------------------------------------- | ------ |
+| HeadlessShell | DocumentLoader, DocumentParser, DOM, TextEncoding, WebURL | ours | Command-line tool printing the DOM of a file or URL | works  |
+| JSShell       | JSHeap, JSInterpreter                                     | ours | REPL and script runner                              | works  |
 
 The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the engines.
 

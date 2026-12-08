@@ -209,8 +209,11 @@ struct LayerPainter {
       x: parentOrigin.x + text.rectangle.origin.x,
       y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)
     )
+    // A right-to-left fragment's text is in logical order (Layout's
+    // contract): shaping it right to left puts its glyphs in visual order.
     let runs = textShaper.glyphRuns(
-      of: text.text, style: style, origin: origin, color: Color(style.color))
+      of: text.text, style: style, origin: origin, color: Color(style.color),
+      direction: text.isRightToLeft ? .rightToLeft : .leftToRight)
     for run in runs where !run.glyphs.isEmpty {
       commands.append(.drawGlyphRun(glyphRun: run))
     }

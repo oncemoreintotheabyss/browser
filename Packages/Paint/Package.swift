@@ -30,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "PaintTests",
-      dependencies: ["DisplayList", "Layout", "Paint", "StyleOutput"],
+      dependencies: ["DisplayList", "Layout", "Paint", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

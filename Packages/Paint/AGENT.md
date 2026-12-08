@@ -32,7 +32,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - Canvas: the root's background color, or the body's when the root's is transparent (CSS Backgrounds 3, section 2.11). That element's own box then paints no background.
 - Backgrounds: `background-color` over the border box.
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style. `none` and `hidden` are a width of 0. A border none of whose sides draws is left out.
-- Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top. Fragments of only spaces and tabs are skipped. Runs from fallback fonts follow each other by their advances.
+- Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top. Fragments of only spaces and tabs are skipped. Runs from fallback fonts follow each other by their advances. A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`GlyphRunShaping.glyphRuns(of:style:origin:color:direction:)`, whose default for shapers without a direction is left to right).
 - Selected text: with a `TextSelectionHighlight`, a `fillRectangle` in its color right before each text fragment that holds selected text, spanning the selected characters (from the fragment's caret positions, so right-to-left text is right) and the line box's height, snapped like a background. Selected spaces are highlighted too.
 - Images: a box whose node has `replacedContent` with an image gets one `drawImage` of the whole image (its pixel size, or its natural size when the pixel size is not given) into its content box, snapped like a background, after its background and border: in step 7 for a block-level one, in its place on the line for an inline one, with its float or layer otherwise. An image not loaded draws nothing; its box still paints its background and border.
 - `visibility: hidden` and `collapse`: the box paints nothing of its own; its descendants still paint if they are visible.
@@ -43,7 +43,6 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 
 Not painted yet, and what is missing for it:
 
-- Text in a right-to-left direction: Layout now reorders bidirectional text (through Typesetting), and a right-to-left run is a text fragment of its own with its text in logical order, but Paint shapes every fragment left to right, so such a run is drawn backwards. `TextFragment` needs to say its direction (or its bidi level): a contract change to both packages and their fixtures.
 - `border-radius`, background images, `background-clip`, `box-shadow`, outlines, `text-decoration`, `transform`, `filter`, `clip-path`: none are in `StyleOutput`'s computed style.
 - `object-fit`, `object-position`, and `image-rendering`: not in the computed style, so an image fills its content box with the rasterizer's default scaling.
 - Sticky positioning: Layout lays sticky boxes out as static, since nothing scrolls.

@@ -15,10 +15,22 @@ public struct SystemGlyphRunShaper: GlyphRunShaping {
   public func glyphRuns(of text: String, style: ComputedStyle, origin: Point, color: Color)
     -> [GlyphRun]
   {
+    glyphRuns(of: text, style: style, origin: origin, color: color, direction: .leftToRight)
+  }
+
+  public func glyphRuns(
+    of text: String,
+    style: ComputedStyle,
+    origin: Point,
+    color: Color,
+    direction: TextDirection
+  ) -> [GlyphRun] {
     guard let font = resolver.resolve(FontRequest(style)) else { return [] }
     var penX = origin.x
     var runs: [GlyphRun] = []
-    for shaped in shaper.shape(text, font: font, direction: .leftToRight) {
+    // `TextShaper` gives the runs in drawing order, left to right, in
+    // either direction.
+    for shaped in shaper.shape(text, font: font, direction: direction) {
       runs.append(shaped.glyphRun(origin: Point(x: penX, y: origin.y), color: color))
       penX += shaped.advance
     }

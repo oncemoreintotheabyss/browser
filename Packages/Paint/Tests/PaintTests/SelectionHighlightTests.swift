@@ -112,8 +112,10 @@ import Testing
 
     #expect(
       page.paint(root, selection: selection) == [
+        // The first character, `a`, is drawn rightmost, under its
+        // highlight.
         whiteCanvas, fill(32, 0, 16, 20, highlight),
-        run("abc", 0, 15),
+        run("cba", 0, 15),
       ])
   }
 

@@ -10,6 +10,8 @@
 set -e
 cd "$(dirname "$0")/.."
 
-# web-platform-tests, `encoding` folder only (the whole repo is enormous).
-# It appears at Suites/wpt in this package.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 encoding
+# web-platform-tests, the `encoding` folder and the shared scripts its tests
+# include (the whole repo is enormous). It appears at Suites/wpt in this
+# package.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 encoding \
+  common resources

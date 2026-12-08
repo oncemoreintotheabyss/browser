@@ -14,6 +14,9 @@ let package = Package(
       targets: ["TextEncoding"]
     )
   ],
+  dependencies: [
+    .package(path: "../WPTSubtests")
+  ],
   targets: [
     .target(
       name: "TextEncoding",
@@ -23,7 +26,7 @@ let package = Package(
     ),
     .testTarget(
       name: "TextEncodingTests",
-      dependencies: ["TextEncoding"],
+      dependencies: ["TextEncoding", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

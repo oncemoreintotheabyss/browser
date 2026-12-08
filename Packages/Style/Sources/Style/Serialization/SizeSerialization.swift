@@ -33,7 +33,7 @@ enum SizeSerialization {
     }
   }
 
-  private static func preferred(_ value: PreferredSize) -> String {
+  static func preferred(_ value: PreferredSize) -> String {
     switch value {
     case .auto: "auto"
     case .fitContent: "fit-content"

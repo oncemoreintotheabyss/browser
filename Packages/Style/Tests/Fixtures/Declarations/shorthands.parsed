@@ -177,6 +177,9 @@ text-wrap: balance
 text-wrap: wrap pretty
   text-wrap-mode: wrap
 all: initial
+  align-content: initial
+  align-items: initial
+  align-self: initial
   background-color: initial
   border-bottom-color: initial
   border-bottom-style: initial
@@ -194,7 +197,13 @@ all: initial
   box-sizing: initial
   clear: initial
   color: initial
+  column-gap: initial
   display: initial
+  flex-basis: initial
+  flex-direction: initial
+  flex-grow: initial
+  flex-shrink: initial
+  flex-wrap: initial
   float: initial
   font-family: initial
   font-size: initial
@@ -202,6 +211,7 @@ all: initial
   font-style: initial
   font-weight: initial
   height: initial
+  justify-content: initial
   left: initial
   letter-spacing: initial
   line-break: initial
@@ -217,6 +227,7 @@ all: initial
   min-height: initial
   min-width: initial
   opacity: initial
+  order: initial
   overflow-wrap: initial
   overflow-x: initial
   overflow-y: initial
@@ -226,6 +237,7 @@ all: initial
   padding-top: initial
   position: initial
   right: initial
+  row-gap: initial
   tab-size: initial
   text-align: initial
   text-wrap-mode: initial

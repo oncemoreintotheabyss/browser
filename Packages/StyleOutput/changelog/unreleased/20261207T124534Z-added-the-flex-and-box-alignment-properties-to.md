@@ -1,0 +1,1 @@
+- Added the flex and box alignment properties to ComputedStyle: flex-direction, flex-wrap, flex-grow, flex-shrink, flex-basis, order, justify-content, align-items, align-self, align-content, row-gap, and column-gap.

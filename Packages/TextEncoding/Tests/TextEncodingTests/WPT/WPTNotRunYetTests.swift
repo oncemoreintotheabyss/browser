@@ -11,15 +11,27 @@ import WPTSubtests
     suiteFolder: Fixtures.packageRoot.appending(path: "Suites/wpt", directoryHint: .isDirectory)
   )
 
+  /// Files about decoding a document, which DocumentLoader ports and reports in its own
+  /// "wpt encoding" row; left out here so the area counts each file once.
+  static let filesDocumentLoaderRuns: Set<String> = [
+    "encoding/bom-handling.html",
+    "encoding/remove-only-one-bom.html",
+    "encoding/sniffing.html",
+    "encoding/utf-32-from-win1252.html",
+    "encoding/utf-32.html",
+  ]
+
   @Test func everyFileRunIsATestFile() throws {
     let paths = Set(try Self.directory.testFiles().map(\.path))
 
     #expect(WPTFilesRun.paths.subtracting(paths).isEmpty)
+    #expect(Self.filesDocumentLoaderRuns.subtracting(paths).isEmpty)
   }
 
   @Test func reportsEveryOtherTestFile() throws {
     let counter = WPTSubtestCounter()
-    for file in try Self.directory.testFiles() where !WPTFilesRun.paths.contains(file.path) {
+    let filesRun = WPTFilesRun.paths.union(Self.filesDocumentLoaderRuns)
+    for file in try Self.directory.testFiles() where !filesRun.contains(file.path) {
       let count = try counter.count(file)
       try ConformanceResult(
         name: "wpt encoding",

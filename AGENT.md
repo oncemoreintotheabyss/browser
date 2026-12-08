@@ -45,12 +45,13 @@ Every piece of work that is not done is an open issue. Not a line in a closing c
 - Add a changelog entry for each meaningful change with `script/changelog-add "Added the thing."`, run from your package's or app's folder (or with `--package Name`, `--app Name`, or `--repo` for a repo-wide change), and commit the file it prints. Never edit a `CHANGELOG.md` by hand: each entry is its own file under `changelog/unreleased/`, so two pull requests never conflict, and `script/changelog-collect` moves them into `CHANGELOG.md`, newest first, in a pull request of its own.
 - Small PRs, merged fast. Rebase on `main` often. A long-lived branch is a bug.
 - PRs merge automatically when CI is green. CI is the only reviewer, so do not weaken a check to get a PR through.
-- Open the PR ready, not draft, then queue it: `gh pr merge --auto --squash`. It merges through the merge queue once the `CI` check passes.
-- `main` only accepts squash merges through the merge queue. Do not push to it.
-- Packages and apps are built and tested in the merge queue, not on the pull request, because macOS runners are scarce. A pull request only gets the repo lint. So a green pull request proves little: `script/cibuild` passing locally is what keeps your change from failing in the queue.
-- If your pull request is still open well after you queued it, it may have been dropped from the queue by a failure. Find the run with `gh run list --event merge_group` (the branch name contains `pr-<number>`), read it with `gh run view <id> --log-failed`, fix it on the same branch, and queue it again.
-- The merge queue is the bottleneck. Prefer a few coherent pull requests of a few hundred lines over many tiny ones; keep the commits inside them small.
-- Pull requests are squash-merged, so after one merges, a branch stacked on it cannot be rebased plainly: its old commits conflict with the squashed one. Rebase only your own commits with `git rebase --onto origin/main <old-base-branch>`, or branch afresh from `origin/main` and cherry-pick them. Do not stack two queued pull requests that edit the same lines (a `CHANGELOG.md` entry, an `AGENT.md` section, an expected-failure list): the queue marks the second unmergeable. Wait for the first to merge.
+- Open the PR ready, not draft, then turn on auto-merge: `gh pr merge --auto --squash`. It merges once the `CI` check passes on the pull request.
+- `main` only accepts squash merges of pull requests. Do not push to it.
+- CI builds and tests the packages and apps your change affects, on the pull request. Every push to the branch starts it again and cancels the run before, so push when a change is ready, not after every commit. macOS runners are scarce: run `script/cibuild` locally first, so CI confirms rather than discovers.
+- If your pull request is still open well after you turned on auto-merge, CI probably failed on it. Read the run with `gh pr checks <number>` and `gh run view <id> --log-failed`, fix it on the same branch, and push.
+- CI runs on `main` again after each merge, because a pull request is tested against the `main` it was based on. If that run fails, two changes broke each other: fix `main` before anything else.
+- macOS runners are the bottleneck. Prefer a few coherent pull requests of a few hundred lines over many tiny ones; keep the commits inside them small.
+- Pull requests are squash-merged, so after one merges, a branch stacked on it cannot be rebased plainly: its old commits conflict with the squashed one. Rebase only your own commits with `git rebase --onto origin/main <old-base-branch>`, or branch afresh from `origin/main` and cherry-pick them. Do not open two pull requests that edit the same lines (a `CHANGELOG.md` entry, an `AGENT.md` section, an expected-failure list): the second conflicts once the first merges. Wait for the first to merge.
 - Conformance pass counts may only go up.
 
 ## Code

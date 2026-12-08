@@ -69,19 +69,39 @@ struct IntrinsicWidths {
       let width = value.resolved(against: 0)
       return max(0, style.boxSizing == .borderBox ? width - edges.horizontal : width)
     }
+    // A sizing keyword's own size under a min-content and a max-content
+    // constraint, from the box's contents, worked out once.
+    var contents: IntrinsicSizes?
+    func keyword(_ size: PreferredSize) -> IntrinsicSizes? {
+      switch size {
+      case .minContent, .maxContent, .fitContent:
+        let own = contents ?? contentSizes(of: box)
+        contents = own
+        if size == .minContent { return IntrinsicSizes(minimum: own.minimum, maximum: own.minimum) }
+        if size == .maxContent { return IntrinsicSizes(minimum: own.maximum, maximum: own.maximum) }
+        return own
+      default: return nil
+      }
+    }
     var sizes: IntrinsicSizes
     if let width = contentWidth(style.width.lengthPercentage) {
       sizes = IntrinsicSizes(minimum: width, maximum: width)
     } else {
-      sizes = contentSizes(of: box)
+      sizes = keyword(style.width) ?? contentSizes(of: box)
     }
     if let maximum = contentWidth(style.maxWidth.lengthPercentage) {
       sizes = IntrinsicSizes(
         minimum: min(sizes.minimum, maximum), maximum: min(sizes.maximum, maximum))
+    } else if let maximum = keyword(PreferredSize(style.maxWidth)) {
+      sizes = IntrinsicSizes(
+        minimum: min(sizes.minimum, maximum.minimum), maximum: min(sizes.maximum, maximum.maximum))
     }
     if let minimum = contentWidth(style.minWidth.lengthPercentage) {
       sizes = IntrinsicSizes(
         minimum: max(sizes.minimum, minimum), maximum: max(sizes.maximum, minimum))
+    } else if let minimum = keyword(style.minWidth) {
+      sizes = IntrinsicSizes(
+        minimum: max(sizes.minimum, minimum.minimum), maximum: max(sizes.maximum, minimum.maximum))
     }
     let outside = edges.horizontal + margins
     return IntrinsicSizes(minimum: sizes.minimum + outside, maximum: sizes.maximum + outside)

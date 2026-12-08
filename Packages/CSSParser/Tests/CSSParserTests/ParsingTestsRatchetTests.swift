@@ -65,6 +65,7 @@ struct ParsingTestsRatchetTests {
       path: "\(name).json",
       passing: cases.count - failing.count,
       total: cases.count,
+      upstreamTotal: cases.count,
       expectedFailures: expectedFailures.count
     ).write()
 

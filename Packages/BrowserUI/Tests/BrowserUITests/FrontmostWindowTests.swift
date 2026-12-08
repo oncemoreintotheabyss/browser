@@ -27,9 +27,9 @@ struct FrontmostWindowTests {
     let second = model.openWindow()
     model.windowCameToFront(first)
 
-    let shown = model.openInFrontmostWindow(swift)
+    let shownIn = model.openInFrontmostWindow(swift)
 
-    #expect(shown)
+    #expect(shownIn === first)
     #expect(first.selectedTab?.addressText == swift.absoluteString)
     #expect(second.selectedTab?.addressText == "https://example.com/")
   }
@@ -73,12 +73,21 @@ struct FrontmostWindowTests {
   func `with no window open, the page waits for the next window to open`() async {
     let model = await makeLoadedModel()
 
-    let shown = model.openInFrontmostWindow(swift)
+    let shownIn = model.openInFrontmostWindow(swift)
     let window = model.openWindow()
     let nextWindow = model.openWindow()
 
-    #expect(!shown)
+    #expect(shownIn == nil)
     #expect(window.tabs.map(\.addressText) == [swift.absoluteString])
     #expect(nextWindow.tabs.map(\.addressText) == ["https://example.com/"])
+  }
+
+  @Test
+  func `each window has an identity of its own, to bring it forward by`() async {
+    let model = await makeLoadedModel()
+    let first = model.openWindow()
+    let second = model.openWindow()
+
+    #expect(first.id != second.id)
   }
 }

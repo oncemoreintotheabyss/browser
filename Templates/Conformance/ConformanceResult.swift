@@ -36,6 +36,12 @@ struct ConformanceResult {
 
   var total: Int
 
+  /// How many tests the upstream suite has for the spec this row measures, whether this package
+  /// runs them or not: the tests that need JavaScript, a DOM, or a network it does not have yet
+  /// count here too. Equal to `total` when the ratchet runs everything. Leave it `nil` until
+  /// counted; the report then calls the row a subset and never marks it complete.
+  var upstreamTotal: Int? = nil
+
   /// How many tests the expected-failure lists name.
   var expectedFailures: Int
 
@@ -53,7 +59,8 @@ struct ConformanceResult {
       path: path,
       revision: try revision(in: packageFolder),
       suite: suite,
-      total: total
+      total: total,
+      upstreamTotal: upstreamTotal
     )
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
@@ -98,5 +105,6 @@ struct ConformanceResult {
     var revision: String
     var suite: String
     var total: Int
+    var upstreamTotal: Int?
   }
 }

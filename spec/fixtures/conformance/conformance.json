@@ -9,7 +9,8 @@
       "path": "tokenizer/test1.test",
       "revision": "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
       "suite": "html5lib-tests",
-      "total": 5010
+      "total": 5010,
+      "upstreamTotal": 5010
     },
     {
       "area": "HTML",
@@ -20,7 +21,8 @@
       "path": "tokenizer/test2.test",
       "revision": "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
       "suite": "html5lib-tests",
-      "total": 2036
+      "total": 2036,
+      "upstreamTotal": 2036
     },
     {
       "area": "HTML",
@@ -42,7 +44,8 @@
       "path": "url/resources/urltestdata.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
       "suite": "wpt",
-      "total": 900
+      "total": 900,
+      "upstreamTotal": 1000
     }
   ]
 }

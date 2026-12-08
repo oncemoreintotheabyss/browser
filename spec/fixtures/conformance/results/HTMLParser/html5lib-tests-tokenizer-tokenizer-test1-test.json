@@ -7,5 +7,6 @@
   "path" : "tokenizer/test1.test",
   "revision" : "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
   "suite" : "html5lib-tests",
-  "total" : 5010
+  "total" : 5010,
+  "upstreamTotal" : 5010
 }

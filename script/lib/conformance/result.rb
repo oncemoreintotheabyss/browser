@@ -8,8 +8,11 @@ module Conformance
 
   # One results file written by a package's conformance tests: how many tests
   # of one upstream suite file or directory pass. Packages write them with
-  # their copy of Templates/Conformance/ConformanceResult.swift.
-  Result = Data.define(:area, :expected_failures, :name, :package, :passing, :path, :revision, :suite, :total) do
+  # their copy of Templates/Conformance/ConformanceResult.swift. `upstream_total`
+  # is how many tests the suite has for the spec, run or not; nil when the
+  # result does not say.
+  Result = Data.define(:area, :expected_failures, :name, :package, :passing, :path, :revision, :suite, :total,
+                       :upstream_total) do
     include Percent
 
     def self.read(file)
@@ -20,7 +23,8 @@ module Conformance
     # The fields as a results file has them, keys sorted.
     def to_data
       keys = ResultFields::COUNTS.merge(ResultFields::TEXTS).sort
-      keys.to_h { |key, name| [key, public_send(name)] }
+      data = keys.to_h { |key, name| [key, public_send(name)] }
+      upstream_total ? data.merge('upstreamTotal' => upstream_total) : data
     end
   end
 
@@ -40,10 +44,20 @@ module Conformance
       invalid('total is zero: was the suite fetched?') if result.fetch(:total).zero?
       invalid('passing is more than total') if result.fetch(:passing) > result.fetch(:total)
 
-      result
+      result.merge(upstream_total:)
     end
 
     private
+
+    def upstream_total
+      return nil unless @fields.key?('upstreamTotal')
+
+      value = @fields.fetch('upstreamTotal')
+      invalid('upstreamTotal must be a non-negative integer') unless value.is_a?(Integer) && !value.negative?
+      invalid('upstreamTotal is less than total') if value < field('total')
+
+      value
+    end
 
     def texts
       TEXTS.to_h do |key, name|

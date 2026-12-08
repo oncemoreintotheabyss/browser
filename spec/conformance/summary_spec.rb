@@ -48,6 +48,20 @@ RSpec.describe Conformance::Summary do
     end
   end
 
+  describe '#rows upstream totals' do
+    it 'adds up the upstream totals of a row, or has none when a result does not say' do
+      expect(summary.rows.map(&:upstream_total)).to eq([7046, nil, 1000])
+    end
+  end
+
+  describe '#area_coverage' do
+    it 'adds up each area against its upstream totals, counting what ran where a result does not say' do
+      coverage = summary.area_coverage.map { [it.name, it.passing, it.upstream, it.known] }
+
+      expect(coverage).to eq([['HTML', 10_916, 10_950, false], ['URL and encoding', 897, 1000, true]])
+    end
+  end
+
   describe '#areas' do
     it 'adds up the passing and total counts of each area, sorted by area' do
       areas = summary.areas.map { [it.name, it.passing, it.total] }

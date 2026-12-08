@@ -14,7 +14,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 
 - `ComputedStyle`: one typed member per CSS longhand, named after the property in lowerCamelCase (`margin-top` is `marginTop`). `ComputedStyle()` and `ComputedStyle.initial` have every property at its initial value. `ComputedStyle(inheritingFrom:)` is what an element starts from before declarations apply: inherited properties from the parent, the rest initial. It is also the style of an anonymous box.
 - `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
-- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`.
+- Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`, `TabSize`, `LineBreak`. `letterSpacing` and `wordSpacing` are plain CSS pixels.
 - `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
 - `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `pixelWidth`, `pixelHeight`, `naturalAspectRatio`. Set with `StyledTree.setReplacedContent(_:of:)`, read with `replacedContent(of:)`.
 - `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
@@ -28,6 +28,7 @@ Rules Style must keep and Layout relies on:
 - Lengths are CSS pixels. Font-relative and viewport-relative units are already resolved.
 - Percentages stay percentages and `auto` stays `auto`. `calc()` mixing both is `LengthPercentage.calculation`.
 - `line-height` given as a number stays a number; given as a percentage it is already a length.
+- `letter-spacing` and `word-spacing` are lengths: `normal` is 0 and a percentage (of the font size) is already resolved. `tab-size` is a number of spaces or a length.
 - `font-weight` is a number (`bolder` and `lighter` resolved), `font-size` is pixels, `font-stretch` is a percentage.
 - A border width is 0 when that border's style is `none` or `hidden`.
 - `color` is never `currentcolor`. Other colors may be: `StyleColor.currentColor` is resolved by whoever uses it, with `resolved(currentColor:)`.
@@ -56,7 +57,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - Keywords are strings spelled as CSS spells them: `"border-box"`, `"horizontal-tb"`, `"inline-block"`.
 - A bare number is CSS pixels for a length (`"margin-top": 8`), and the plain number for `opacity`, `font-weight`, `font-stretch`, and `z-index`. Never a string with a unit.
 - A percentage is `{ "percent": 50 }`; a `calc()` sum is `{ "pixels": 10, "percent": 50 }`.
-- `line-height` is `"normal"`, `{ "number": 1.5 }`, or `{ "pixels": 24 }`; a bare number is refused because it could mean either.
+- `line-height` is `"normal"`, `{ "number": 1.5 }`, or `{ "pixels": 24 }`; a bare number is refused because it could mean either. `tab-size` is `{ "number": 8 }` or `{ "pixels": 40 }`, for the same reason.
 - A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
 - `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
 - `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.

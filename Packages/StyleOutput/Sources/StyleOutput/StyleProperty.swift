@@ -32,6 +32,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case fontWeight = "font-weight"
   case height
   case left
+  case letterSpacing = "letter-spacing"
+  case lineBreak = "line-break"
   case lineHeight = "line-height"
   case listStylePosition = "list-style-position"
   case listStyleType = "list-style-type"
@@ -53,6 +55,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case paddingTop = "padding-top"
   case position
   case right
+  case tabSize = "tab-size"
   case textAlign = "text-align"
   case textWrapMode = "text-wrap-mode"
   case top
@@ -61,6 +64,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case whiteSpaceCollapse = "white-space-collapse"
   case width
   case wordBreak = "word-break"
+  case wordSpacing = "word-spacing"
   case writingMode = "writing-mode"
   case zIndex = "z-index"
 
@@ -78,15 +82,19 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .fontStretch,
       .fontStyle,
       .fontWeight,
+      .letterSpacing,
+      .lineBreak,
       .lineHeight,
       .listStylePosition,
       .listStyleType,
       .overflowWrap,
+      .tabSize,
       .textAlign,
       .textWrapMode,
       .visibility,
       .whiteSpaceCollapse,
       .wordBreak,
+      .wordSpacing,
       .writingMode:
       true
     case .backgroundColor,

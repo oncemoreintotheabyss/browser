@@ -9,6 +9,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 - **The Swift engine.** Loads pages through the project's own pipeline, scrolls (with keyboard scrolling), follows links, keeps back and forward history with scroll positions, and jumps to `#fragment` targets without refetching. Sends and stores cookies, kept by the app in a SQLite file; session cookies end at launch unless the last session is restored.
 - **Text selection in the Swift engine.** Click and drag, double-click for a word, triple-click for a paragraph, Shift-click to extend, Select All, and Copy as plain text with line breaks between blocks (macOS). The selection is a DOM selection; the highlight is the accent color, painted behind the text.
 - **iOS and iPadOS.** The app builds and launches in the simulators.
+- **App icon.** A white globe on a pink, purple, and blue gradient, an Icon Composer file for macOS and iOS/iPadOS.
 
 ## What does not work yet
 
@@ -17,7 +18,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 - Downloads, private windows, find in page, and sync.
 - A change made less than a second before quitting is not saved; SwiftUI has no reliable hook at quit.
 - macOS's own window-tabbing menu items still appear; removing them needs AppKit, which the project does not use.
-- The bundle identifier, signing, and app icon are placeholders.
+- The bundle identifier and signing are placeholders.
 - WebKit and the Swift engine keep separate cookies.
 
 ## Decisions worth knowing
@@ -31,4 +32,4 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 ## Read more
 
 - `Apps/Browser/AGENT.md`, `Packages/EngineInterface/AGENT.md`, `Packages/BrowserUI/AGENT.md`, `Packages/BrowserData/AGENT.md`, `Packages/WebKitEngine/AGENT.md`, `Packages/SwiftEngine/AGENT.md`
-- Issues 17, 115, 163, 222, 249, 288, 289, 353
+- Issues 17, 115, 163, 222, 249, 288, 289, 290, 353

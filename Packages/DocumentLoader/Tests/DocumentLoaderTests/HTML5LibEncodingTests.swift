@@ -32,6 +32,12 @@ import WebURL
       let loaded = try DocumentLoader().document(from: response)
       return (name: testCase.name, passed: expected != nil && loaded.encoding == expected)
     }
-    try Ratchet(upstreamPath: upstreamPath).check(outcomes)
+    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
+  }
+
+  @Test func scriptedIsNotRunYet() throws {
+    let upstreamPath = "html5lib-tests/encoding/scripted/tests1.dat"
+    let cases = try HTML5LibEncodingCase.cases(in: Ratchet.suites.appending(path: upstreamPath))
+    try Ratchet(upstreamPath: upstreamPath).reportNotRunYet(upstreamTotal: cases.count)
   }
 }

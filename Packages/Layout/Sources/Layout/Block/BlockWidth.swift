@@ -41,6 +41,12 @@ struct BlockWidth {
     return solution
   }
 
+  /// The margins of a box whose width is already known, by the equation:
+  /// for a block-level replaced element (section 10.3.4).
+  func resolved(width: Double) -> Solution {
+    solved(width: width)
+  }
+
   /// The width and margins of an inline-block, whose contents have the
   /// intrinsic widths `contents`.
   ///

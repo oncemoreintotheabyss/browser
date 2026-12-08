@@ -16,11 +16,22 @@ public struct TransportResponse: Sendable, Equatable {
   /// sniffing must not find a scriptable type in it.
   public var isNoSniff: Bool
 
-  public init(url: WebURL, contentType: String?, body: [UInt8], isNoSniff: Bool = false) {
+  /// The `Content-Disposition` header's value, or `nil` when there is none: whether the
+  /// response asks to be saved rather than shown, and under what name (RFC 6266).
+  public var contentDisposition: String?
+
+  public init(
+    url: WebURL,
+    contentType: String?,
+    body: [UInt8],
+    isNoSniff: Bool = false,
+    contentDisposition: String? = nil
+  ) {
     self.url = url
     self.contentType = contentType
     self.body = body
     self.isNoSniff = isNoSniff
+    self.contentDisposition = contentDisposition
   }
 }
 

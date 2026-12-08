@@ -51,7 +51,8 @@ struct InlineContentBuilder {
       direction: container.direction == .rightToLeft ? .rightToLeft : .leftToRight,
       whiteSpace: WhiteSpace.typesetting(container),
       wordBreak: WhiteSpace.wordBreak(container),
-      overflowWrap: WhiteSpace.overflowWrap(container)
+      overflowWrap: WhiteSpace.overflowWrap(container),
+      lineBreak: TextSpacing.lineBreak(container)
     )
     for child in children {
       append(child)
@@ -99,7 +100,7 @@ struct InlineContentBuilder {
     guard !processed.isEmpty else { return }
     atStart = false
     appendSpan(
-      TextSpan(text: processed.text, font: StyledTextMeasurer.fontRequest(for: style)),
+      TextSpacing.span(processed.text, style: style),
       source: .text(node: node, style: style),
       sourceOffsets: processed.boundaries
     )

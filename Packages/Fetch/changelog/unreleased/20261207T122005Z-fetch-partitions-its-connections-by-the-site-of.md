@@ -1,0 +1,1 @@
+- Fetch partitions its connections by the site of the request client's top-level origin, a new RequestClient.topLevelOrigin.

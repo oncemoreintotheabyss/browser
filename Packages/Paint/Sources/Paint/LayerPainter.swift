@@ -53,16 +53,14 @@ struct LayerPainter {
 
   /// Paints a layer and the layers inside it.
   mutating func paint(_ layer: Layer) {
-    for clip in layer.clips {
-      commands.append(.pushClip(rectangle: clip))
-    }
+    commands += layer.clips
     if let opacity = layer.role.opacity {
       commands.append(.pushOpacity(opacity: opacity))
     }
     paintDecorations(of: layer.placed)
     let clip = ownClip(of: layer.placed, isRoot: layer.isRoot)
     if let clip {
-      commands.append(.pushClip(rectangle: clip))
+      commands.append(clip)
     }
     for child in layer.negativeLayers {
       paint(child)
@@ -86,7 +84,7 @@ struct LayerPainter {
   /// removes that push instead: an empty clip or group draws nothing.
   private mutating func close(_ pop: Command) {
     switch (commands.last, pop) {
-    case (.pushClip?, .popClip), (.pushOpacity?, .popOpacity):
+    case (.pushClip?, .popClip), (.pushRoundedClip?, .popClip), (.pushOpacity?, .popOpacity):
       commands.removeLast()
     default:
       commands.append(pop)
@@ -195,7 +193,9 @@ struct LayerPainter {
   /// says it draws nothing. The baseline is snapped to a device pixel, the
   /// horizontal position is not (Raster keeps glyphs at fractional
   /// positions, so they stay where Layout measured them). Selected text has
-  /// its highlight painted first, behind it, spaces included.
+  /// its highlight painted first, behind it, spaces included. Underlines
+  /// and overlines go between the highlight and the text, line-throughs
+  /// over the text, spaces included (`TextDecorationPainter`).
   private mutating func paintText(_ text: TextFragment, parentOrigin: Point) {
     let style = styledTree.style(of: text.node)
     guard style.visibility == .visible else { return }
@@ -204,19 +204,28 @@ struct LayerPainter {
     {
       commands.append(.fillRectangle(rectangle: snapping.snap(highlight), color: color))
     }
-    guard text.text.contains(where: { $0 != " " && $0 != "\t" }) else { return }
     let origin = Point(
       x: parentOrigin.x + text.rectangle.origin.x,
       y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)
     )
-    // A right-to-left fragment's text is in logical order (Layout's
-    // contract): shaping it right to left puts its glyphs in visual order.
-    let runs = textShaper.glyphRuns(
-      of: text.text, style: style, origin: origin, color: Color(style.color),
-      direction: text.isRightToLeft ? .rightToLeft : .leftToRight)
-    for run in runs where !run.glyphs.isEmpty {
-      commands.append(.drawGlyphRun(glyphRun: run))
+    let decorations = TextDecorationPainter(
+      styledTree: styledTree, textShaper: textShaper, snapping: snapping)
+    let decorating = decorations.decoratingStyles(of: text.node)
+    let rectangle = Rectangle(origin: origin, size: text.rectangle.size)
+    commands += decorations.commands(
+      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
+    if text.text.contains(where: { $0 != " " && $0 != "\t" }) {
+      // A right-to-left fragment's text is in logical order (Layout's
+      // contract): shaping it right to left puts its glyphs in visual order.
+      let runs = textShaper.glyphRuns(
+        of: text.text, style: style, origin: origin, color: Color(style.color),
+        direction: text.isRightToLeft ? .rightToLeft : .leftToRight)
+      for run in runs where !run.glyphs.isEmpty {
+        commands.append(.drawGlyphRun(glyphRun: run))
+      }
     }
+    commands += decorations.commands(
+      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .overText)
   }
 
   /// A box's background and border, unless it is not visible.
@@ -256,7 +265,7 @@ struct LayerPainter {
   private mutating func clipped(_ placed: PlacedBox, _ paint: (inout Self) -> Void) {
     let clip = ownClip(of: placed, isRoot: false)
     if let clip {
-      commands.append(.pushClip(rectangle: clip))
+      commands.append(clip)
     }
     paint(&self)
     if clip != nil {
@@ -264,9 +273,10 @@ struct LayerPainter {
     }
   }
 
-  private func ownClip(of placed: PlacedBox, isRoot: Bool) -> Rectangle? {
+  /// The command pushing the box's own overflow clip, if it has one.
+  private func ownClip(of placed: PlacedBox, isRoot: Bool) -> Command? {
     guard let node = placed.box.node else { return nil }
-    return OverflowClip.rectangle(
+    return OverflowClip.push(
       for: placed,
       style: styledTree.style(of: node),
       isRoot: isRoot,

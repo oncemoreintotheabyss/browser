@@ -24,10 +24,10 @@ struct Layer {
   var isRoot: Bool
 
   /// The clips of the boxes between the parent stacking context and this
-  /// box, outermost first, in absolute coordinates. Painting in tree order
-  /// would have pushed them; painting the layer apart has to push them
-  /// again.
-  var clips: [Rectangle]
+  /// box, outermost first, in absolute coordinates, as the commands that
+  /// push them (rectangular or rounded). Painting in tree order would have
+  /// pushed them; painting the layer apart has to push them again.
+  var clips: [Command]
 
   /// Child stacking contexts with negative levels, in painting order.
   var negativeLayers: [Layer] = []

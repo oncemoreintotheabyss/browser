@@ -21,6 +21,29 @@ enum OverflowClip {
   /// far past any surface Raster can make (16384 device pixels).
   static let unclippedExtent: Double = 1_000_000
 
+  /// The command that pushes a box's clip, or nil when it clips nothing.
+  ///
+  /// [CSS Backgrounds 3, section 5.3](https://drafts.csswg.org/css-backgrounds-3/#corner-clipping):
+  /// "the content of the element is clipped to the appropriate curve" when
+  /// `overflow` clips: the padding edge, rounded by the radii inside the
+  /// border. A box clipped on one axis only keeps a square clip.
+  static func push(
+    for placed: PlacedBox,
+    style: ComputedStyle,
+    isRoot: Bool,
+    snapping: PixelSnapping
+  ) -> Command? {
+    guard let clip = rectangle(for: placed, style: style, isRoot: isRoot, snapping: snapping)
+    else { return nil }
+    guard style.overflowX != .visible, style.overflowY != .visible else {
+      return .pushClip(rectangle: clip)
+    }
+    let radii = CornerRadii(style: style, borderBox: snapping.snap(placed.borderBox))
+    guard !radii.isZero else { return .pushClip(rectangle: clip) }
+    return .pushRoundedClip(
+      roundedRectangle: radii.inset(by: placed.box.border).rounding(clip))
+  }
+
   /// The absolute clip rectangle of a box, or nil when it clips nothing.
   static func rectangle(
     for placed: PlacedBox,

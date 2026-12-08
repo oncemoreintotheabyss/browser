@@ -97,6 +97,7 @@ import Testing
       path: "html/syntax/parsing/resources/\(fileName)",
       passing: total - failures.count,
       total: total,
+      upstreamTotal: total,
       expectedFailures: list.read().count
     ).write()
     if ExpectedFailureList.isUpdating {

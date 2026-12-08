@@ -108,12 +108,14 @@ extension SQLiteBrowserDataStore: HistoryStore {
         [SQLiteValue(range.lowerBound), SQLiteValue(range.upperBound)]
       )
       try recount(pageIDs: Set(pages.map { $0.integer(at: 0) }))
+      try deleteUnusedIcons()
     }
   }
 
   public func deleteAllVisits() throws {
     try connection.transaction {
       try connection.executeScript("DELETE FROM visits; DELETE FROM pages;")
+      try deleteUnusedIcons()
     }
   }
 

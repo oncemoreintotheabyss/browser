@@ -62,11 +62,13 @@ extension InMemoryBrowserDataStore: HistoryStore {
     let urls = Set(visits.filter { range.contains($0.visitedAt) }.map(\.url))
     visits.removeAll { range.contains($0.visitedAt) }
     urls.forEach(recount)
+    deleteUnusedIcons()
   }
 
   public func deleteAllVisits() {
     visits.removeAll()
     pages.removeAll()
+    deleteUnusedIcons()
   }
 
   private var allPages: [VisitedPage] {

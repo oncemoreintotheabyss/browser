@@ -1,0 +1,1 @@
+- Pages run their classic scripts on JavaScriptCore: inline and external scripts at their `</script>` while the page is parsed again, `defer` and `async` scripts after, with console output and uncaught exceptions in the unified log (category `Console`).

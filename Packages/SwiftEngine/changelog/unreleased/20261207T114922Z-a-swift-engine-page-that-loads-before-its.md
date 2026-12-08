@@ -1,0 +1,1 @@
+- A Swift engine page that loads before its view is sized, as a restored tab does, renders once at the view's size instead of twice.

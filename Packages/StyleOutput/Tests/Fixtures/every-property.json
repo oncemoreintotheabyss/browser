@@ -29,6 +29,8 @@
       "font-weight": 700,
       "height": { "percent": 50 },
       "left": { "percent": 10 },
+      "letter-spacing": 1.5,
+      "line-break": "strict",
       "line-height": { "number": 1.5 },
       "list-style-position": "inside",
       "list-style-type": { "string": "→ " },
@@ -50,6 +52,7 @@
       "padding-top": { "pixels": 8, "percent": 1 },
       "position": "relative",
       "right": { "pixels": 9, "percent": 0 },
+      "tab-size": { "number": 4 },
       "text-align": "justify",
       "text-wrap-mode": "nowrap",
       "top": -5,
@@ -58,6 +61,7 @@
       "white-space-collapse": "preserve",
       "width": "fit-content",
       "word-break": "break-all",
+      "word-spacing": -2,
       "writing-mode": "vertical-rl",
       "z-index": 3
     }

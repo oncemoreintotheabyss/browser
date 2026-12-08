@@ -7,7 +7,8 @@
 /// idempotent request takes one from there. A server may close an idle connection just as a
 /// request is sent on it, so a request that gets no response at all on a reused connection is
 /// sent once more on a new one (RFC 9112 section 9.3.1). A request that is not idempotent
-/// always gets a new connection, since it must not be sent twice.
+/// always gets a new connection, since it must not be sent twice. New connections wait their
+/// turn when the endpoint already has as many open as the pool allows.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9112
 struct HTTP1Client: Sendable {
@@ -20,7 +21,7 @@ struct HTTP1Client: Sendable {
   }
 
   func send(_ request: Request) async throws(NetworkError) -> Response {
-    let endpoint = try HTTP1Endpoint(url: request.currentURL)
+    let endpoint = try HTTP1Endpoint(request: request)
     if request.method.isIdempotent, let reused = pool.take(endpoint) {
       do {
         return try await exchange(request, on: reused, endpoint)
@@ -28,7 +29,7 @@ struct HTTP1Client: Sendable {
         guard error.isRetryable else { throw error.error }
       }
     }
-    let transport = try await connector.connect(to: endpoint)
+    let transport = try await pool.open(endpoint, with: connector)
     do {
       return try await exchange(request, on: transport, endpoint)
     } catch {

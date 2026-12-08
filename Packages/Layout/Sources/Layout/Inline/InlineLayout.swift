@@ -148,7 +148,15 @@ struct InlineLayout {
         if line.width > band.width, band.isShortened,
           let below = state.floats.context.nextBottom(below: state.top)
         {
+          // The line goes below the floats, but the floats met while
+          // filling it stay where they were placed: restoring them too
+          // would meet them again lower down, place them there, and never
+          // find room (#544).
+          let floats = state.floats
+          let metFloats = state.metFloats
           state = saved
+          state.floats = floats
+          state.metFloats = metFloats
           state.offset = below - state.frame.position.y
           continue
         }

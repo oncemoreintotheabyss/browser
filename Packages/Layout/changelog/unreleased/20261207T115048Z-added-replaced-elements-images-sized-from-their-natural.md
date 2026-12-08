@@ -1,0 +1,1 @@
+- Added replaced elements: images sized from their natural dimensions, width and height, and minimum and maximum sizes, inline, block-level, and floating.

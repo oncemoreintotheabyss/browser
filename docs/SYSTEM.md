@@ -103,4 +103,4 @@ The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the 
 - One package per component, so many contributors can work at once without touching the same files. The rules are in [`AGENT.md`](../AGENT.md).
 - Contracts first: the plain-data types between stages (`StyleOutput`, the fragment tree, `DisplayList`, the engine protocol) landed early with fixtures, so both sides could be built in parallel.
 - Conformance suites define "done": html5lib-tests, test262, web-platform-tests, Unicode's own test files, and others. Each package keeps a ratchet: a list of expected failures that may only shrink.
-- Pull requests merge automatically through a merge queue when CI is green. The owner acts as product owner and architect; AI agents wrote most of the code. See the [journal](JOURNAL.md) for how that went.
+- Pull requests merge automatically when CI is green. The owner acts as product owner and architect; AI agents wrote most of the code. See the [journal](JOURNAL.md) for how that went.

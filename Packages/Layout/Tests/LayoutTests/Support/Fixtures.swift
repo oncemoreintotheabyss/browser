@@ -10,6 +10,9 @@ enum Fixtures {
     .deletingLastPathComponent()
     .appending(path: "Fixtures")
 
+  /// This package's folder.
+  static let packageFolder = folder.deletingLastPathComponent().deletingLastPathComponent()
+
   /// The StyleOutput package's `Tests/Fixtures/` folder: the styled trees
   /// every stage builds against.
   static let styleOutputFolder =

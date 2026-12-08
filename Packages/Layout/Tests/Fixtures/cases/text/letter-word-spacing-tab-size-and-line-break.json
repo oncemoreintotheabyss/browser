@@ -1,0 +1,28 @@
+{
+  "description": "letter-spacing 2 adds 2 pixels after every character, and word-spacing 5 adds 5 to the space: 'ab cd' in Ahem at 10 is 5 characters of 10, 4 letter spacings (none at the end of the line, CSS Text 3 section 8.2), and 5: 63 wide. tab-size 2 puts tab stops 20 apart, so after 'a' the tab reaches 20. line-break: anywhere lets 'abcdef' break between any two letters in a 30-pixel-wide block: three lines of two letters.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "letter-spacing": 2, "word-spacing": 5 },
+          "children": [{ "node": 3, "text": "ab cd" }]
+        },
+        {
+          "node": 4,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "tab-size": { "number": 2 }, "text-wrap-mode": "nowrap", "white-space-collapse": "preserve" },
+          "children": [{ "node": 5, "text": "a\tb" }]
+        },
+        {
+          "node": 6,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "line-break": "anywhere", "width": 25 },
+          "children": [{ "node": 7, "text": "abcdef" }]
+        }
+      ]
+    }
+  }
+}

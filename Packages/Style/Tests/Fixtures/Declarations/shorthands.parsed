@@ -203,6 +203,8 @@ all: initial
   font-weight: initial
   height: initial
   left: initial
+  letter-spacing: initial
+  line-break: initial
   line-height: initial
   list-style-position: initial
   list-style-type: initial
@@ -224,6 +226,7 @@ all: initial
   padding-top: initial
   position: initial
   right: initial
+  tab-size: initial
   text-align: initial
   text-wrap-mode: initial
   top: initial
@@ -232,6 +235,7 @@ all: initial
   white-space-collapse: initial
   width: initial
   word-break: initial
+  word-spacing: initial
   writing-mode: initial
   z-index: initial
   content: initial

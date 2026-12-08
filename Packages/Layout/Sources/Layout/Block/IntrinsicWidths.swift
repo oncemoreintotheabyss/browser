@@ -29,6 +29,13 @@ struct IntrinsicWidths {
 
   /// The widths of a block container's content box.
   func contentSizes(of box: Box) -> IntrinsicSizes {
+    if let content = box.replaced {
+      // A replaced box's content is as wide as its used width, worked out
+      // with percentages as `auto`.
+      let edges = BoxEdges(style: box.style, containingBlockWidth: 0)
+      let width = ReplacedSize(of: box, content: content, edges: edges, in: nil).width
+      return IntrinsicSizes(minimum: width, maximum: width)
+    }
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest
       // min-content contribution of its in-flow or floated children"; and

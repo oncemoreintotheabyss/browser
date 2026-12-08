@@ -7,28 +7,31 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 - **Parsing.** `CSSParser` implements CSS Syntax Level 3: the tokenizer, component values, stylesheets, rules, and declarations, including nesting. Source positions are kept everywhere. Deeply nested input is cut off at 128 levels, so hostile CSS cannot overflow the stack.
 - **Selectors.** `Selectors` parses Selectors Level 4 (including `:is()`, `:where()`, `:not()`, `:has()`, `:nth-child(… of S)`, `:lang()`, `:dir()`, `:state()`, and CSS Nesting's `&`), computes specificity, and matches right to left against any tree through a protocol, so it does not depend on the DOM package.
 - **The cascade.** `Style` builds a styled tree from a `DOMTree`: a user-agent stylesheet written from the HTML standard's rendering section, `<style>` elements and `style` attributes, origins, importance, cascade layers, specificity, and order. `@media` (Media Queries 4), `@supports`, `@layer`, and `@namespace` work.
-- **Values.** Every property `StyleOutput` carries, plus logical properties and the common shorthands; lengths in every unit with `calc()` and every other math function, percentages inside `min()`, `max()`, `clamp()`, and the stepped functions resolved at layout; colors that resolve to sRGB; custom properties with `var()`; all six CSS-wide keywords; counters and `::marker` content.
+- **Linked and imported stylesheets.** `<link rel=stylesheet>` and `@import` (with media, `supports()`, and layers) load through a loader protocol the caller implements, so `Style` itself does no networking.
+- **Values.** Every property `StyleOutput` carries, plus logical properties and the common shorthands; lengths in every unit, with `ex`, `ch`, `cap`, and `ic` from the font's real metrics; every math function of CSS Values 4 (`calc()`, `min()`, `max()`, `clamp()`, `round()`, the trigonometric functions, and the rest), with percentages inside `min()`, `max()`, `clamp()`, and the stepped functions resolved at layout; every color syntax of CSS Color 4 and 5, including `lab()`, `oklch()`, `color()`, relative colors, `color-mix()`, and `light-dark()`, mapped into sRGB; custom properties with `var()`; all six CSS-wide keywords; counters and `::marker` content.
 - **The contract.** `StyleOutput` is the plain-data styled tree Layout reads: computed values in CSS pixels, with styles shared between elements where they are identical.
 - **A tool.** `print-styles` prints each element's computed style.
 
 ## Conformance
 
-| Suite                                      | Passing | Total |
-| ------------------------------------------ | ------: | ----: |
-| css-tokenizer-tests                        |     291 |   291 |
-| css-parsing-tests (component values, An+B) |     176 |   188 |
-| Selectors: WPT cases run or ported         |     767 |   767 |
-| WPT `css3-modsel-*`, through the cascade   |     190 |   222 |
-| WPT cascade layer tests                    |      47 |    47 |
+| Suite                                      | Passing |  Total |
+| ------------------------------------------ | ------: | -----: |
+| css-tokenizer-tests                        |     291 |    291 |
+| css-parsing-tests (component values, An+B) |     176 |    188 |
+| Selectors: WPT cases run or ported         |     767 |    767 |
+| WPT `css3-modsel-*`, through the cascade   |     190 |    222 |
+| WPT cascade layer tests                    |      47 |     47 |
+| WPT `css-values` math functions            |   1,181 |  1,303 |
+| WPT `css-color` parsing                    |  11,038 | 11,055 |
 
 The css-parsing-tests failures follow a 2021 draft that has since changed.
 
 ## What does not work yet
 
-- Linked and imported stylesheets (`<link rel=stylesheet>`, `@import`): in review in pull request 283.
+- The Swift engine does not hand `Style` a stylesheet loader yet, so pages in the browser get their `<style>` elements but not their linked stylesheets.
 - A percentage inside a trigonometric or exponential function (`sin(50%)`).
-- `light-dark()` and `color-scheme`, so some real sites show the wrong background.
-- Real font metrics for `ex` and `ch`; fixed ratios stand in.
+- `color-scheme`: the used color scheme is always light, so `light-dark()` always picks its first color and some real sites show the wrong background.
+- Colors are mapped into sRGB, because the display list is sRGB only; nothing is shown in a wider gamut.
 - `::first-line`, `::first-letter`, and anything that depends on user interaction (`:hover`, `:focus`), since nothing feeds the selector state yet.
 - `text-decoration`, `border-radius`, backgrounds beyond a color, transforms, and other properties `StyleOutput` does not carry yet.
 

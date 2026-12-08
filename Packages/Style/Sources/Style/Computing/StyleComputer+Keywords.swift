@@ -43,6 +43,7 @@ extension StyleComputer {
     case .clear: set(\.clear, keyword, &style)
     case .direction: set(\.direction, keyword, &style)
     case .float: set(\.float, keyword, &style)
+    case .lineBreak: set(\.lineBreak, keyword, &style)
     case .listStylePosition: set(\.listStylePosition, keyword, &style)
     case .overflowWrap: set(\.overflowWrap, keyword, &style)
     case .overflowX: set(\.overflowX, keyword, &style)

@@ -1,0 +1,17 @@
+{
+  "description": "CSS 2, section 10.4's table keeps the natural ratio of an image whose width and height are both auto: a minimum width scales the height up, a maximum height scales the width down. With a width given, the limits apply to each dimension alone.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "width": 300 },
+      "children": [
+        { "node": 2, "style": { "display": "block", "min-width": 80 }, "replaced": { "image": 1, "naturalWidth": 40, "naturalHeight": 20 } },
+        { "node": 3, "style": { "display": "block", "max-height": 10 }, "replaced": { "image": 1, "naturalWidth": 40, "naturalHeight": 20 } },
+        { "node": 4, "style": { "display": "block", "max-width": { "percent": 50 } }, "replaced": { "image": 1, "naturalWidth": 400, "naturalHeight": 100 } },
+        { "node": 5, "style": { "display": "block", "max-height": 10, "width": 60 }, "replaced": { "image": 1, "naturalWidth": 40, "naturalHeight": 20 } }
+      ]
+    }
+  }
+}

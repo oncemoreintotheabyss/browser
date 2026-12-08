@@ -1,0 +1,1 @@
+- TextMeasurer keeps each paragraph's width-independent analysis, so measuring it again at another width does not shape it again.

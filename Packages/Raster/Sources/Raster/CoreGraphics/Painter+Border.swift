@@ -17,9 +17,55 @@ extension Painter {
       context.setFillColor(first.color.coreGraphicsColor)
       context.addPath(geometry.band)
       context.fillPath(using: .evenOdd)
+    } else if let colors = Self.fillColors(of: border) {
+      drawFilledSides(of: geometry, colors: colors)
     } else {
       drawSides(of: geometry)
     }
+  }
+
+  /// Each visible side's one color, when every visible side is a single
+  /// fill (`solid`, `inset`, `outset`), in CSS order; nil when one has a
+  /// pattern or lines of its own.
+  private static func fillColors(of border: Border) -> [(BorderSide, Color)]? {
+    var colors: [(BorderSide, Color)] = []
+    for side in BorderSide.allCases where border.edge(side).width > 0 {
+      let edge = border.edge(side)
+      switch edge.style {
+      case .solid: colors.append((side, edge.color))
+      case .inset: colors.append((side, side.facesTheLight ? edge.color.darkened : edge.color))
+      case .outset: colors.append((side, side.facesTheLight ? edge.color : edge.color.darkened))
+      default: return nil
+      }
+    }
+    return colors
+  }
+
+  /// Draws sides that are each one fill, with antialiased joins: the first
+  /// side's color fills the whole band, then each later side's part is
+  /// filled over it, antialiased. A pixel on a join blends the two sides'
+  /// colors, as in browsers, and since the band is already covered,
+  /// nothing behind it shows through.
+  private func drawFilledSides(of geometry: BorderGeometry, colors: [(BorderSide, Color)]) {
+    guard let first = colors.first else { return }
+    context.saveGState()
+    context.addPath(geometry.band)
+    context.clip(using: .evenOdd)
+    context.beginTransparencyLayer(auxiliaryInfo: nil)
+    // The clip above antialiases the band's edges once; the base fill must
+    // not do it again, or edge pixels come out lighter than one color's.
+    context.setShouldAntialias(false)
+    context.setFillColor(first.1.coreGraphicsColor)
+    context.addPath(geometry.band)
+    context.fillPath(using: .evenOdd)
+    context.setShouldAntialias(true)
+    for (side, color) in colors.dropFirst() {
+      context.setFillColor(color.coreGraphicsColor)
+      context.addPath(geometry.region(of: side))
+      context.fillPath()
+    }
+    context.endTransparencyLayer()
+    context.restoreGState()
   }
 
   /// Draws sides that differ in color or style: paints each side's part of

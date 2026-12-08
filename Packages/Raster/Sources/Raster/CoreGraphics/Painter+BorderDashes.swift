@@ -7,33 +7,36 @@ import DisplayList
 /// up. A side is a stroke along the middle of the band, trimmed to the
 /// side's part of the box here and to the band by the group.
 extension Painter {
-  /// Dashes three times as long as the side is wide, as far apart again,
-  /// with a dash centered on the middle of the side.
+  /// Dashes three times as long as the side is wide, a whole dash at each
+  /// end, the gaps fitted between (`BorderPattern.dashed`).
   func paintDashes(_ side: BorderSide, of geometry: BorderGeometry) {
     let edge = geometry.border.edge(side)
-    let dash = 3 * edge.width
+    let middle = geometry.edge(inset: 0.5)
+    let pattern = BorderPattern.dashed(length: middle.length(of: side), width: edge.width)
     context.saveGState()
     clipWithoutAntialiasing(to: geometry.region(of: side))
     context.setLineCap(.butt)
     // Wider than the band, so that a dash spans it even where a corner
     // joins sides of different widths. The group trims what sticks out.
     context.setLineWidth(2 * geometry.widestSide)
-    context.setLineDash(phase: dash / 2, lengths: [dash, dash])
-    stroke(BorderSideLine(outline: geometry.edge(inset: 0.5), side: side).path, color: edge.color)
+    context.setLineDash(phase: pattern.phase, lengths: pattern.lengths)
+    stroke(BorderSideLine(outline: middle, side: side).path, color: edge.color)
     context.restoreGState()
   }
 
-  /// Round dots as wide as the side, as far apart again, with a dot
-  /// centered on the middle of the side.
+  /// Round dots as wide as the side, a whole dot at each end, spread
+  /// evenly between (`BorderPattern.dotted`).
   func paintDots(_ side: BorderSide, of geometry: BorderGeometry) {
     let edge = geometry.border.edge(side)
+    let middle = geometry.edge(inset: 0.5)
+    let pattern = BorderPattern.dotted(length: middle.length(of: side), width: edge.width)
     context.saveGState()
     clipWithoutAntialiasing(to: geometry.region(of: side))
     // A dash of no length with round ends is a dot as wide as the line.
     context.setLineCap(.round)
     context.setLineWidth(edge.width)
-    context.setLineDash(phase: 0, lengths: [0, 2 * edge.width])
-    stroke(BorderSideLine(outline: geometry.edge(inset: 0.5), side: side).path, color: edge.color)
+    context.setLineDash(phase: pattern.phase, lengths: pattern.lengths)
+    stroke(BorderSideLine(outline: middle, side: side).path, color: edge.color)
     context.restoreGState()
   }
 

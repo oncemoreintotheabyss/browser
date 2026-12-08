@@ -1,10 +1,2 @@
 calc(infinity * 1px - infinity * 1%) is 0px as <length>
 calc(infinity * 1px - max(infinity * 1%, 0%)) is 0px as <length>
-calc(min(50%, NaN * 1px) + 10px) is 0px as <length>
-clamp(10px, 50%, NaN * 1px) is 0px as <length>
-clamp(50%, NaN * 1px, 100px) is 0px as <length>
-clamp(NaN * 1px, 50%, 100px) is 0px as <length>
-max(50%, NaN * 1px) is 0px as <length>
-max(NaN * 1px, 50%) is 0px as <length>
-min(50%, NaN * 1px) is 0px as <length>
-min(NaN * 1px, 50%) is 0px as <length>

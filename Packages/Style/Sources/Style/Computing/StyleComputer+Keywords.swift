@@ -22,9 +22,8 @@ extension StyleComputer {
       // CSS 2, section 10.8.1: a percentage refers to the element's own
       // line height; `StyleOutput` wants it as a length.
       let lineHeight = Self.lineHeightPixels(style, metrics: metrics)
-      let percent = length.percentage.map { lineHeight * $0 / 100 } ?? 0
-      style.update(
-        \.verticalAlign, to: .length(pixels: lengths(of: style).pixels(length) + percent))
+      let pixels = lengths(of: style).lengthPercentage(length).resolved(against: lineHeight)
+      style.update(\.verticalAlign, to: .length(pixels: pixels))
     case (.zIndex, .integer(let integer)):
       style.update(\.zIndex, to: .integer(integer))
     default:

@@ -1,5 +1,6 @@
 import Cookies
 import EngineInterface
+import Fetch
 import SwiftEngine
 import WebKitEngine
 import WebSecurity
@@ -15,11 +16,14 @@ struct EngineRegistry {
   /// The app's Known HSTS Hosts, for the same engines.
   let hstsStore: any HSTSStore
 
+  /// The app's HTTP cache, for the same engines.
+  let httpCache: any HTTPCachePartition
+
   /// The first engine is the one a new tab uses unless another is chosen.
   var engines: [any Engine] {
     [
       WebKitEngine(),
-      SwiftEngine(cookieStore: cookieStore, hstsStore: hstsStore),
+      SwiftEngine(cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache),
     ]
   }
 }

@@ -3,6 +3,8 @@ import DisplayList
 import DocumentLoader
 import EngineInterface
 import Foundation
+import JavaScriptCoreEngine
+import ScriptEngineInterface
 import SwiftUI
 import Typesetting
 import WebURL
@@ -12,7 +14,8 @@ import WebURL
 /// A navigation fetches and parses off the main actor, then styles, lays out,
 /// and paints for the page's viewport, also off the main actor; only the
 /// results land here. Its document is kept, so a new viewport only runs the
-/// stages after parsing again. No scripts run.
+/// stages after parsing again. Scripts run once, on the main actor, while the
+/// document is parsed again with them (`PageScripting`).
 @MainActor
 @Observable
 final class SwiftPage: Page {
@@ -60,7 +63,11 @@ final class SwiftPage: Page {
 
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
+  @ObservationIgnored let scripting: PageScripting
   @ObservationIgnored var document: PreparedDocument?
+
+  /// The realm the shown document's scripts ran in, kept for as long as it is shown.
+  @ObservationIgnored var scriptRealm: (any ScriptRealm)?
   /// Where the page is shown, or nil until its content view has said; a
   /// document that arrives before then is rendered when it does.
   @ObservationIgnored var viewport: Viewport?
@@ -73,6 +80,8 @@ final class SwiftPage: Page {
     self.fetcher = fetcher
     preparation = PagePreparation(
       textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher)
+    scripting = PageScripting(
+      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(transport: fetcher.transport))
   }
 
   isolated deinit {
@@ -145,10 +154,13 @@ final class SwiftPage: Page {
     lastNavigationFailure = nil
     isLoading = true
     estimatedProgress = 0.1
-    let task = Task { [weak self, fetcher, preparation] in
+    let task = Task { [weak self, fetcher, preparation, scripting] in
       do {
-        let loaded = try await fetcher.document(at: url)
+        let fetched = try await fetcher.fetchedDocument(at: url)
         guard let self, self.isCurrentNavigation(number) else { return }
+        let scripted = await scripting.run(fetched)
+        guard isCurrentNavigation(number) else { return }
+        let loaded = scripted.document
         estimatedProgress = 0.5
         let title = await preparation.title(of: loaded)
         let document = await preparation.prepare(loaded)
@@ -159,6 +171,7 @@ final class SwiftPage: Page {
           guard isCurrentNavigation(number) else { return }
         }
         commit(document, title: title, rendered: rendering, kind: kind)
+        scriptRealm = scripted.realm
       } catch {
         guard let self, self.isCurrentNavigation(number) else { return }
         navigation = nil

@@ -13,6 +13,8 @@
 		B0000000000000000000A004 /* SwiftEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D004 /* SwiftEngine */; };
 		B0000000000000000000A005 /* Cookies in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D005 /* Cookies */; };
 		B0000000000000000000A006 /* WebSecurity in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D006 /* WebSecurity */; };
+		B0000000000000000000A007 /* Fetch in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D007 /* Fetch */; };
+		B0000000000000000000A008 /* HTTPCache in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D008 /* HTTPCache */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +40,8 @@
 				B0000000000000000000A004 /* SwiftEngine in Frameworks */,
 				B0000000000000000000A005 /* Cookies in Frameworks */,
 				B0000000000000000000A006 /* WebSecurity in Frameworks */,
+				B0000000000000000000A007 /* Fetch in Frameworks */,
+				B0000000000000000000A008 /* HTTPCache in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -86,6 +90,8 @@
 				B0000000000000000000D004 /* SwiftEngine */,
 				B0000000000000000000D005 /* Cookies */,
 				B0000000000000000000D006 /* WebSecurity */,
+				B0000000000000000000D007 /* Fetch */,
+				B0000000000000000000D008 /* HTTPCache */,
 			);
 			productName = Browser;
 			productReference = B00000000000000000001001 /* Browser.app */;
@@ -122,6 +128,8 @@
 				B0000000000000000000C004 /* XCLocalSwiftPackageReference "../../Packages/SwiftEngine" */,
 				B0000000000000000000C005 /* XCLocalSwiftPackageReference "../../Packages/Cookies" */,
 				B0000000000000000000C006 /* XCLocalSwiftPackageReference "../../Packages/WebSecurity" */,
+				B0000000000000000000C007 /* XCLocalSwiftPackageReference "../../Packages/Fetch" */,
+				B0000000000000000000C008 /* XCLocalSwiftPackageReference "../../Packages/HTTPCache" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B00000000000000000004002 /* Products */;
@@ -298,6 +306,14 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../Packages/WebSecurity;
 		};
+		B0000000000000000000C007 /* XCLocalSwiftPackageReference "../../Packages/Fetch" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/Fetch;
+		};
+		B0000000000000000000C008 /* XCLocalSwiftPackageReference "../../Packages/HTTPCache" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/HTTPCache;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -324,6 +340,14 @@
 		B0000000000000000000D006 /* WebSecurity */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = WebSecurity;
+		};
+		B0000000000000000000D007 /* Fetch */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Fetch;
+		};
+		B0000000000000000000D008 /* HTTPCache */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HTTPCache;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

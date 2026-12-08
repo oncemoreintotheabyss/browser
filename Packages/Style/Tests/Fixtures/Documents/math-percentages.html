@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Percentages inside math functions</title>
+<style>
+#width { width: min(50%, 300px); }
+#padding { padding-left: clamp(10px, 5%, 2em); }
+#margin { margin-top: calc(min(10%, 20px) * 2 + 1em); }
+#stepped { max-width: round(up, 33%, 10px); }
+#font-size { font-size: min(150%, 30px); }
+#line-height { line-height: max(100%, 2em); font-size: 10px; }
+#vertical-align { vertical-align: max(50%, 3px); line-height: 20px; }
+#sign { margin-left: calc(sign(50% - 100px) * 7px); }
+#invalid { width: sin(50%); }
+</style>
+</head>
+<body>
+<div id="width" title="An expression: min(50%, 300px).">a</div>
+<div id="padding" title="2em is 32px when computed: clamp(10px, 5%, 32px).">b</div>
+<div id="margin" title="The linear part folds: 16px plus min(10%, 20px) * 2.">c</div>
+<div id="stepped" title="round(up, 33%, 10px), kept.">d</div>
+<div id="font-size" title="Resolved against the parent's 16px: min(24px, 30px) is 24px.">e</div>
+<div id="line-height" title="Against its own 10px font: max(10px, 20px) is 20px.">f</div>
+<span id="vertical-align" title="Against its 20px line height: max(10px, 3px) is 10px.">g</span>
+<div id="sign" title="sign() of a percentage, kept.">h</div>
+<div id="invalid" title="A percentage inside sin() is invalid: width stays auto.">i</div>
+</body>
+</html>

@@ -28,6 +28,10 @@ struct Ratchet {
   /// The upstream file inside the suite, such as `list.json`.
   let path: String
 
+  /// Whether every case of the upstream file is run, so the report can count the file as the
+  /// whole of its upstream tests. False for a file whose cases are only part of a spec's tests.
+  var runsWholeFile = false
+
   private var listURL: URL {
     Suite.package.appending(path: "Tests/ExpectedFailures/\(suite)/\(path).txt")
   }
@@ -47,6 +51,7 @@ struct Ratchet {
         path: path,
         passing: passing,
         total: outcomes.count,
+        upstreamTotal: runsWholeFile ? outcomes.count : nil,
         expectedFailures: expected.count
       ).write()
     }

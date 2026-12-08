@@ -1,0 +1,1 @@
+- Report structured-field-tests with their upstream totals: every file of the suite is run.

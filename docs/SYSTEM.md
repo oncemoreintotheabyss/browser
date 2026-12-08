@@ -90,6 +90,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | 🍁 HTMLParser   |                                                                                                                           | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
 | 🍁 DOM          |                                                                                                                           | WHATWG DOM: never ending                | The node tree                                      | works      |
 | DocumentParser  | DOM, HTMLParser                                                                                                           | HTML: never ending                      | HTML into the DOM, and serialization               | works      |
+| 🍁 FormEncoding |                                                                                                                           | HTML form submission: finite            | A form's entry list as a request body              | works      |
 | CSSParser       | TextEncoding                                                                                                              | CSS Syntax 3: living, settled           | CSS Syntax: tokenizer and parser                   | works      |
 | Selectors       | CSSParser, DOM                                                                                                            | Selectors 4 and 5: never ending         | Selector parsing, specificity, matching            | works      |
 | 🍁 StyleOutput  |                                                                                                                           | ours, the contract from Style to Layout | The styled tree                                    | works      |
@@ -153,6 +154,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - 🍁 BrowserData
    - 🍁 EngineInterface
 - 🍁 EventLoop
+- 🍁 FormEncoding
 - HeadlessShell
    - DocumentLoader
       - DocumentParser

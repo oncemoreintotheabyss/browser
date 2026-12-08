@@ -1,0 +1,10 @@
+viewport 400x600
+block node=0 (0,0) 400x40
+  block node=1 (0,0) 400x20
+    block node=3 (0,0) 60x20
+    block node=2 (60,0) 50x20
+  block node=4 (0,20) 400x20
+    block anonymous (0,20) 50x20
+      line (0,20) 50x10 baseline=8
+        text node=5 (0,20) 50x10 baseline=8 "ab cd"
+    block node=6 (50,20) 30x20

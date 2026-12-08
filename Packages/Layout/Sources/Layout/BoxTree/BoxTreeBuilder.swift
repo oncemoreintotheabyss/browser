@@ -76,6 +76,7 @@ struct BoxTreeBuilder {
       }
       box.children = children.flatMap(boxes)
       takeOutsideMarker(from: &box)
+      if box.isFlexContainer { return [AnonymousBoxes.wrappingFlexItems(in: box)] }
       return box.kind == .inline
         ? AnonymousBoxes.splittingAroundBlocks(box)
         : [AnonymousBoxes.wrappingInlineRuns(in: box)]

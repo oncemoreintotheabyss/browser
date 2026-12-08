@@ -45,6 +45,16 @@ struct Box: Hashable, Sendable {
   /// Whether this is the root element's box.
   var isRoot = false
 
+  /// Whether the box is a flex item: an in-flow child of a flex container,
+  /// which lays out its contents in a formatting context of its own.
+  var isFlexItem = false
+
+  /// Whether the box lays out its in-flow children as flex items.
+  var isFlexContainer: Bool {
+    if case .box(_, .flex, _) = style.display { return true }
+    return false
+  }
+
   /// False on every piece but the first of an inline box that was split
   /// around a block: only the first piece has the box's left margin, border,
   /// and padding.
@@ -118,7 +128,7 @@ struct Box: Hashable, Sendable {
     // 'visible' (except when that value has been propagated to the
     // viewport) establish new block formatting contexts for their
     // contents."
-    if isRoot || kind == .atomicInline || isOutOfFlow { return true }
+    if isRoot || isFlexItem || kind == .atomicInline || isOutOfFlow { return true }
     // A replaced element holds no boxes, but section 9.5 has a block-level
     // one keep off floats as a box that establishes a block formatting
     // context does.

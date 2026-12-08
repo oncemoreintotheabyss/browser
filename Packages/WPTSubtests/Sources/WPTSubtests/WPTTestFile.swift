@@ -68,9 +68,16 @@ public struct WPTTestFile: Sendable {
     return WPTScript(path: resolved, source: try? text(resolved))
   }
 
-  /// The text of a file in the suite folder.
+  /// The text of a file in the suite folder: UTF-16 where a byte order mark says so, as a few
+  /// encoding tests are, and UTF-8 otherwise.
   func text(_ suitePath: String) throws -> String {
     let data = try Data(contentsOf: suiteFolder.appending(path: suitePath))
+    if data.starts(with: [0xFF, 0xFE]) {
+      return String(data: data.dropFirst(2), encoding: .utf16LittleEndian) ?? ""
+    }
+    if data.starts(with: [0xFE, 0xFF]) {
+      return String(data: data.dropFirst(2), encoding: .utf16BigEndian) ?? ""
+    }
     return String(decoding: data, as: UTF8.self)
   }
 

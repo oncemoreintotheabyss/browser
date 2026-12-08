@@ -1,8 +1,9 @@
 /// What media queries are evaluated against: the viewport and the device.
 ///
-/// Only the viewport size varies so far. Everything else is a fixed answer
-/// for a color screen with a fine pointer that can hover, which is what
-/// this browser runs on: see `MediaFeature` for each feature's value.
+/// The viewport size and the preferred color scheme vary. Everything else
+/// is a fixed answer for a color screen with a fine pointer that can
+/// hover, which is what this browser runs on: see `MediaFeature` for each
+/// feature's value.
 public struct MediaEnvironment: Sendable, Hashable {
   /// The width of the viewport, in CSS pixels.
   public var width: Double
@@ -20,10 +21,22 @@ public struct MediaEnvironment: Sendable, Hashable {
   /// initial values of the font and line-height properties").
   public var initialFontSize: Double
 
-  public init(width: Double, height: Double, resolution: Double = 1, initialFontSize: Double = 16) {
+  /// The color scheme the user prefers, from the system's appearance:
+  /// `prefers-color-scheme`, and which scheme an element that supports
+  /// both uses.
+  public var preferredColorScheme: ColorScheme
+
+  public init(
+    width: Double,
+    height: Double,
+    resolution: Double = 1,
+    initialFontSize: Double = 16,
+    preferredColorScheme: ColorScheme = .light
+  ) {
     self.width = width
     self.height = height
     self.resolution = resolution
     self.initialFontSize = initialFontSize
+    self.preferredColorScheme = preferredColorScheme
   }
 }

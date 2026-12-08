@@ -53,6 +53,12 @@ RSpec.describe Conformance::Result do
       expect { described_class.read(path) }.to raise_error(Conformance::InvalidResult, /passing.*total/)
     end
 
+    it 'reads an upstream file that is not run yet: no tests ran, and its upstream total says how many it has' do
+      result = described_class.read(File.join(fixtures, 'unrun/not-run-yet.json'))
+
+      expect([result.total, result.upstream_total]).to eq([0, 15])
+    end
+
     it 'rejects a result without tests, which means the suite was not found' do
       path = File.join(fixtures, 'invalid/no-tests.json')
 

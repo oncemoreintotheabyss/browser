@@ -9,7 +9,7 @@ module Conformance
   module Percent
     # Rounded down to one decimal, so that 100% always means every test passes.
     def percent
-      tenths = passing * 1000 / total
+      tenths = total.zero? ? 0 : passing * 1000 / total
       "#{tenths / 10}.#{tenths % 10}%"
     end
   end

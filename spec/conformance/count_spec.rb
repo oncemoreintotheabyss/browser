@@ -12,6 +12,10 @@ RSpec.describe Conformance::Count do
       expect(described_class.new(name: 'HTML', passing: 9999, total: 10_000).percent).to eq('99.9%')
     end
 
+    it 'shows nothing run as 0%, for a row whose upstream files are not run yet' do
+      expect(described_class.new(name: 'CSS', passing: 0, total: 0).percent).to eq('0.0%')
+    end
+
     it 'shows a full pass as 100%' do
       expect(described_class.new(name: 'HTML', passing: 7, total: 7).percent).to eq('100.0%')
     end

@@ -1,0 +1,1 @@
+- WebKit pages fetch their site icon with the page's cookies.

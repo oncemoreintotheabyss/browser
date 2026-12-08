@@ -3,11 +3,13 @@ import Foundation
 /// The HTML files in `Tests/Fixtures/`.
 enum Fixture: String {
   case first
+  case icons
   case second
 
   var title: String {
     switch self {
     case .first: "First fixture"
+    case .icons: "Icons fixture"
     case .second: "Second fixture"
     }
   }
@@ -16,6 +18,11 @@ enum Fixture: String {
   /// that must fail without touching the network.
   static var missingURL: URL {
     fixturesFolder.appending(component: "missing.html")
+  }
+
+  /// A file in `Tests/Fixtures/` other than a page, such as an icon.
+  static func file(named name: String) -> URL {
+    fixturesFolder.appending(component: name)
   }
 
   private static var fixturesFolder: URL {

@@ -29,14 +29,14 @@ The mixed content and upgrade-insecure-requests numbers hold both for `WebSecuri
 | WPT mixed content               |     468 |   468 |
 | WPT upgrade-insecure-requests   |     492 |   492 |
 | http-state cookie parser corpus |     195 |   222 |
-| HTTP caching tests (browser)    |     327 |   387 |
+| HTTP caching tests (browser)    |     339 |   387 |
 
-The URL failures come from the system's ICU; the redirect-mode failures need CORS; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 60 caching failures, 7 are of required behavior (`stale-while-revalidate`, partial content, and three where a browser cannot do what the suite expects of a proxy); the rest are optional or exploratory.
+The URL failures come from the system's ICU; the redirect-mode failures need CORS; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 48 caching failures, 5 are of required behavior (the `stale-while-revalidate` window, two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 
 ## What does not work yet
 
 - HTTP/2 and 3, proxies, and `zstd` (the system has no decoder).
-- The app does not give Fetch an HTTP cache yet. The cache has no `stale-while-revalidate`, partial content, or partitioning by top-level site.
+- The app does not give Fetch an HTTP cache yet. The cache has no `stale-while-revalidate` or partitioning by top-level site.
 - CORS: cross-origin CORS requests fail closed.
 - An HSTS preload list, authentication, service workers.
 - The app does not give Fetch an HSTS store, and the app and documents do not give it a client yet, so HSTS, Content Security Policy, mixed content, and upgrade-insecure-requests are not enforced in the browser; documents do not run CSP's inline and navigation checks.

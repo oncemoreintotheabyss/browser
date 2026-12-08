@@ -29,6 +29,8 @@ extension StyleComputer {
   struct ElementContext {
     /// What `currentcolor` inside a color function stands for.
     var currentColor: AbsoluteColor
+    /// The used color scheme, for `light-dark()` and the system colors.
+    var colorScheme: ColorScheme
     /// The relative lengths of math functions that must resolve to a
     /// number.
     var lengths: LengthContext
@@ -53,8 +55,10 @@ extension StyleComputer {
       return .cssWide(keyword)
     }
     let reparsed = ColorParser.$currentColor.withValue(element?.currentColor) {
-      CalculationEvaluator.$relativeLengths.withValue(element?.lengths) {
-        DeclarationParser.parseValue(substituted, as: definition)
+      ColorParser.$colorScheme.withValue(element?.colorScheme) {
+        CalculationEvaluator.$relativeLengths.withValue(element?.lengths) {
+          DeclarationParser.parseValue(substituted, as: definition)
+        }
       }
     }
     guard let parsed = reparsed else {

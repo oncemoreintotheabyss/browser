@@ -30,7 +30,8 @@ extension StyledTreeBuilder {
       environment: resolver.environment,
       isRoot: isRoot,
       containerDisplay: container,
-      fontMetrics: resolver.fontMetrics
+      fontMetrics: resolver.fontMetrics,
+      pageColorSchemes: pageColorSchemes
     )
     let computed = resolver.compute(matched, computer: computer)
     if let key { cache[key] = computed }
@@ -79,7 +80,8 @@ extension StyledTreeBuilder {
       environment: resolver.environment,
       isRoot: false,
       containerDisplay: container,
-      fontMetrics: resolver.fontMetrics
+      fontMetrics: resolver.fontMetrics,
+      pageColorSchemes: pageColorSchemes
     )
     let computed = resolver.compute(ruleSet.declarations(of: matches), computer: computer)
     cache[key] = computed

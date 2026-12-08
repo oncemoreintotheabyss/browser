@@ -4,8 +4,6 @@ stale-while-revalidate
 stale-while-revalidate-99999999999
 stale-while-revalidate-window
 stale-sie-close
-stale-sie-503
-stale-sie-503-99999999999
 stale-close-must-revalidate
 stale-close-no-cache
 stale-warning-stored

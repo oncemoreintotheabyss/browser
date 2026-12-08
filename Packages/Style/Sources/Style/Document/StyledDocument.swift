@@ -24,10 +24,28 @@ public struct StyledDocument: Sendable {
 
   private let styledNodes: [NodeID: StyledNodeID]
 
-  init(tree: StyledTree, nodes: [NodeID], styledNodes: [NodeID: StyledNodeID]) {
+  /// The root element's used color scheme, which is the canvas's (CSS
+  /// Color Adjust 1, section 2.1: "the used color scheme of the root
+  /// element" decides "the color of the canvas surface").
+  public let colorScheme: ColorScheme
+
+  /// The color of the canvas where no element gives it a background: the
+  /// `Canvas` system color in the root's used color scheme. Paint takes it
+  /// as `DocumentPainter`'s `canvasColor`.
+  public var canvasColor: AbsoluteColor {
+    SystemColors.color(named: "canvas", in: colorScheme) ?? AbsoluteColor(rgb: 0xffffff)
+  }
+
+  init(
+    tree: StyledTree,
+    nodes: [NodeID],
+    styledNodes: [NodeID: StyledNodeID],
+    colorScheme: ColorScheme = .light
+  ) {
     self.tree = tree
     self.nodes = nodes
     self.styledNodes = styledNodes
+    self.colorScheme = colorScheme
   }
 
   /// The computed style of a DOM element.

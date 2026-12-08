@@ -20,6 +20,11 @@ struct StyleComputer {
   /// The metrics of the element's own font, once its font properties are
   /// computed.
   var metrics = FontMetrics.fallback
+  /// The page's supported color schemes, from its `meta name=color-scheme`
+  /// (HTML, section 4.2.5.4): what `color-scheme: normal` supports.
+  var pageColorSchemes = ColorSchemeValue.normal
+  /// The element's used color scheme, once its `color-scheme` is computed.
+  var usedColorScheme = ColorScheme.light
 
   /// The root element's font size, line height, and font metrics.
   struct RootFont {
@@ -48,7 +53,8 @@ struct StyleComputer {
     let customProperties = computeCustomProperties(cascaded)
     var values: [StyleProperty: DeclaredValue] = [:]
     var computed = ComputedElement(
-      style: .initial, customProperties: customProperties, content: .normal)
+      style: .initial, customProperties: customProperties, content: .normal,
+      colorScheme: parent.colorScheme)
     for (id, declared) in cascaded {
       switch id {
       case .physical(let property): values[property] = declared
@@ -58,6 +64,13 @@ struct StyleComputer {
     }
     var style = ComputedStyle(inheritingFrom: parent.style)
     var computer = self
+    computer.usedColorScheme = usedColorScheme(of: computed.colorScheme)
+    computed.usedColorScheme = computer.usedColorScheme
+    if isRoot {
+      // `color`'s initial value is `CanvasText`, which the root inherits
+      // from nothing.
+      computer.applyInitial(.color, to: &style)
+    }
     for property in Self.order {
       // The font properties come first; from `line-height` on, the font
       // is known.
@@ -72,7 +85,8 @@ struct StyleComputer {
       let value = computer.substituted(
         declared, customProperties,
         element: ElementContext(
-          currentColor: property == .color ? parent.style.color : style.color, lengths: lengths))
+          currentColor: property == .color ? parent.style.color : style.color,
+          colorScheme: computer.usedColorScheme, lengths: lengths))
       values[property] = value
       computer.apply(value, to: property, in: &style)
     }
@@ -95,6 +109,14 @@ struct StyleComputer {
       changes = []
     }
     switch id {
+    case .colorScheme:
+      // Inherited: `inherit` and `unset` keep the parent's, which the
+      // element already has.
+      if case .specified(.colorScheme(let scheme)) = value {
+        computed.colorScheme = scheme
+      } else if value == .cssWide(.initial) {
+        computed.colorScheme = .normal
+      }
     case .content:
       if case .specified(.content(let content)) = value {
         computed.content = content
@@ -132,9 +154,12 @@ struct StyleComputer {
 
   /// The initial value. A border width's is `medium`: the style's initial
   /// value is `none`, so `StyleOutput` starts widths at 0, but a width
-  /// reset with `initial` next to a visible style is 3 pixels.
+  /// reset with `initial` next to a visible style is 3 pixels. `color`'s is
+  /// `CanvasText` in the used color scheme.
   private func applyInitial(_ property: StyleProperty, to style: inout ComputedStyle) {
-    if BorderWidths.sides.contains(where: { $0.width == property }) {
+    if property == .color, let text = SystemColors.color(named: "canvastext", in: usedColorScheme) {
+      style.color = text
+    } else if BorderWidths.sides.contains(where: { $0.width == property }) {
       computeValue(.keyword("medium"), for: property, in: &style)
     } else {
       PropertyCopier.copy(property, from: .initial, to: &style)

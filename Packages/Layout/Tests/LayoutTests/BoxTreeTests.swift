@@ -14,7 +14,7 @@ import Testing
     try file.expect(root?.dump() ?? "nothing\n")
   }
 
-  @Test(arguments: ["generated-content", "headings-and-paragraphs", "mixed-inline"])
+  @Test(arguments: ["generated-content", "headings-and-paragraphs", "images", "mixed-inline"])
   func buildsStyleOutputFixture(name: String) throws {
     let root = BoxTreeBuilder(tree: try Fixtures.styledTree(named: name)).build()
     let file = LayoutCaseFile(folder: "style-output-box-trees", name: name)

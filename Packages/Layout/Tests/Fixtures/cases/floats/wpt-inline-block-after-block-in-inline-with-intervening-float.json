@@ -1,0 +1,62 @@
+{
+  "description": "An inline-block after a block-in-inline, with a float between: the 50-wide inline-block does not fit in the 10 pixels the 90-wide float leaves in the 100-wide container, so its line goes below the float, at 110 (10 for the block, 50 of its bottom margin, then the 50-tall float). Layout used to loop forever here (#544).",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/CSS2/box-display/inline-block-after-block-in-inline-with-intervening-float.html",
+  "viewport": {
+    "width": 800,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "block",
+            "width": 100
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "inline"
+              },
+              "children": [
+                {
+                  "node": 4,
+                  "style": {
+                    "display": "block",
+                    "width": 100,
+                    "height": 10,
+                    "margin-bottom": 50
+                  }
+                }
+              ]
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "float": "left",
+                "width": 90,
+                "height": 50
+              }
+            },
+            {
+              "node": 6,
+              "style": {
+                "display": "inline-block",
+                "width": 50,
+                "height": 10,
+                "vertical-align": "top"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

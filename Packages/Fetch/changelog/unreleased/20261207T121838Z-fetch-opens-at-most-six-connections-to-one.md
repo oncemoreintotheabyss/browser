@@ -1,0 +1,1 @@
+- Fetch opens at most six connections to one endpoint at once; further requests wait in order for one to close.

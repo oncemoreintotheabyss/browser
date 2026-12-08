@@ -57,6 +57,9 @@ struct BoxTreeBuilder {
     if let text = tree.text(of: node) {
       return [Box(kind: .text(text), node: node, style: style)]
     }
+    if let content = tree.replacedContent(of: node) {
+      return replacedBoxes(for: node, style: style, content: content)
+    }
     let children = tree.children(of: node)
     switch style.display {
     case .none:
@@ -76,6 +79,32 @@ struct BoxTreeBuilder {
       return box.kind == .inline
         ? AnonymousBoxes.splittingAroundBlocks(box)
         : [AnonymousBoxes.wrappingInlineRuns(in: box)]
+    }
+  }
+
+  /// The box of a replaced element: block-level when its outer display
+  /// type is `block` or it is out of flow, an atomic inline otherwise, and
+  /// with no children either way.
+  ///
+  /// [CSS Display 4, section 2.5](https://drafts.csswg.org/css-display-4/#unbox):
+  /// `display: contents` on a replaced element computes to `none`.
+  private func replacedBoxes(
+    for node: StyledNodeID,
+    style: ComputedStyle,
+    content: ReplacedContent
+  ) -> [Box] {
+    switch style.display {
+    case .none, .contents:
+      return []
+    case .box(.inline, _, _):
+      var box = Box(kind: .atomicInline, node: node, style: style)
+      box.replaced = content
+      if box.isOutOfFlow { box.kind = .block }
+      return [box]
+    case .box(.block, _, _), .layoutInternal:
+      var box = Box(kind: .block, node: node, style: style)
+      box.replaced = content
+      return [box]
     }
   }
 

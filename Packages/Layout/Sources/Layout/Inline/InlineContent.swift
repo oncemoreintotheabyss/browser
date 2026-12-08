@@ -144,7 +144,8 @@ struct InlineBoxInfo: Sendable {
       direction: isLeftToRight ? .leftToRight : .rightToLeft,
       whiteSpace: WhiteSpace.typesetting(style),
       wordBreak: WhiteSpace.wordBreak(style),
-      overflowWrap: WhiteSpace.overflowWrap(style)
+      overflowWrap: WhiteSpace.overflowWrap(style),
+      lineBreak: TextSpacing.lineBreak(style)
     )
   }
 

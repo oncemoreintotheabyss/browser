@@ -13,11 +13,22 @@ final class ShapingSession {
   private var shaped: [TextItem: [ShapedRun]] = [:]
   private var tabStops: [Int: TabStops] = [:]
 
-  init(text: ParagraphText, fonts: [ResolvedFont?], shaper: any RunShaping) {
+  /// - Parameter shaped: Items already shaped, from an earlier session for
+  ///   the same text and fonts.
+  init(
+    text: ParagraphText,
+    fonts: [ResolvedFont?],
+    shaper: any RunShaping,
+    shaped: [TextItem: [ShapedRun]] = [:]
+  ) {
     self.text = text
     self.fonts = fonts
     self.shaper = shaper
+    self.shaped = shaped
   }
+
+  /// The items shaped so far.
+  var shapedItems: [TextItem: [ShapedRun]] { shaped }
 
   /// The glyph runs of an item, in drawing order, with ranges and clusters
   /// as UTF-16 offsets into the paragraph's text. Empty when the item's

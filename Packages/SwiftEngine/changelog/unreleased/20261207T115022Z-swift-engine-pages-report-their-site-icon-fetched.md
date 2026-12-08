@@ -1,0 +1,1 @@
+- Swift engine pages report their site icon, fetched through the page's own transport.

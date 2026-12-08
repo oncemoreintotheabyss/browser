@@ -5,14 +5,14 @@ URLs, fetching, MIME types, cookies, the HTTP cache, and web security. Packages:
 ## What works
 
 - **URLs.** `WebURL` implements the WHATWG URL standard: parsing with base URLs, hosts (IDNA through the system ICU, IPv4, IPv6), percent-encoding, serialization, origins, and the URL interface's setters. Foundation's `URL` matched the standard on only 399 of WPT's 915 cases, which is why the package exists.
-- **Fetch.** The Fetch standard's request and response model, main fetch, HTTP fetch with its own redirect handling, `data:`, `about:blank`, and `file:` URLs, referrer policy, cookies, Content Security Policy, mixed content, and upgrade-insecure-requests (through `WebSecurity`, for a request whose client is given), and network errors with a reason. It has its own HTTP/1.1 client on Apple's Network framework: RFC 9112's framing with its limits, persistent connections reused per origin (an idempotent request is retried once when a reused connection turns out to be closed), bodies streamed only as fast as they are read, and `gzip`, `deflate`, and `br` decoded with Apple's Compression framework. Everything above the socket is tested against recorded byte streams, split at every byte. The HTTP cache plugs in through `HTTPCachePartition`, honoring the request's cache mode. It has loaded example.com, danluu.com, and `http://info.cern.ch` in the browser.
+- **Fetch.** The Fetch standard's request and response model, main fetch, HTTP fetch with its own redirect handling, `data:`, `about:blank`, and `file:` URLs, referrer policy, cookies, Content Security Policy, mixed content, and upgrade-insecure-requests (through `WebSecurity`, for a request whose client is given), HSTS (when given a store), and network errors with a reason. It has its own HTTP/1.1 client on Apple's Network framework: RFC 9112's framing with its limits, persistent connections reused per origin and partitioned by top-level site, at most six open to each at once (an idempotent request is retried once when a reused connection turns out to be closed), bodies streamed only as fast as they are read, and `gzip`, `deflate`, and `br` decoded with Apple's Compression framework. Everything above the socket is tested against recorded byte streams, split at every byte. The HTTP cache plugs in through `HTTPCachePartition`, honoring the request's cache mode. It has loaded example.com, danluu.com, and `http://info.cern.ch` in the browser.
 - **MIME types.** One shared MIME type and the MIME Sniffing standard's algorithms, used by the loader and image decoding.
 - **Cookies.** The current cookie draft (RFC 6265bis, draft 22): parsing, storage with the public suffix list, `SameSite`, prefixes, and the Cookie header, in memory or on SQLite. Fetch sends and stores cookies through it when it is given a store.
 - **HTTP cache.** `HTTPCache` is a private cache per RFC 9111 for Fetch: what may be stored, `Vary`, freshness and age, validation with 304s, and invalidation, in memory or on disk, with a clock passed in. Not yet given to Fetch by the app.
 - **Structured fields.** `WebSecurity` has a parser for HTTP Structured Field Values (RFC 9651).
 - **Content Security Policy.** `WebSecurity` parses CSP Level 3 policies from headers and `<meta>` and answers the spec's checks: requests and redirects, responses, inline scripts, styles, and attributes (nonces, hashes, `'strict-dynamic'`, `'unsafe-hashes'`), `javascript:` URLs, form submissions, `frame-ancestors`, `base-uri`, and `eval` and WebAssembly. Violations come back as data. Fetch calls its request and response checks for a request with a client; documents do not call it yet. `Packages/WebSecurity/AGENT.md` says where they must.
 - **Mixed content and secure contexts.** `WebSecurity` decides which origins and URLs are potentially trustworthy, which environments are secure contexts, which requests mixed content upgrades or blocks, and what `upgrade-insecure-requests` upgrades. Fetch calls it in main fetch.
-- **HSTS.** `WebSecurity` parses `Strict-Transport-Security` (RFC 6797), keeps Known HSTS Hosts in memory or on SQLite with a clock passed in, matches subdomains, and upgrades `http` URLs. A browser-supplied preload list plugs in; none is bundled. Not yet called by Fetch.
+- **HSTS.** `WebSecurity` parses `Strict-Transport-Security` (RFC 6797), keeps Known HSTS Hosts in memory or on SQLite with a clock passed in, matches subdomains, and upgrades `http` URLs. A browser-supplied preload list plugs in; none is bundled. Fetch stores and applies it when given a store; the app does not give it one yet.
 - **Permissions Policy.** `WebSecurity` parses `Permissions-Policy` (on the structured field parser) and `<iframe allow>`, inherits policies into frames, and answers whether a feature is enabled in a document for an origin, with violation reports as data. Its registry holds seven features so far. Not yet called by documents.
 
 ## Conformance
@@ -35,11 +35,11 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 
 ## What does not work yet
 
-- HTTP/2 and 3, a limit on connections per host, proxies, and `zstd` (the system has no decoder).
+- HTTP/2 and 3, proxies, and `zstd` (the system has no decoder).
 - The app does not give Fetch an HTTP cache yet. The cache has no `stale-while-revalidate` or partitioning by top-level site.
 - CORS: cross-origin CORS requests fail closed.
-- HSTS in Fetch, an HSTS preload list, authentication, service workers.
-- The app and documents do not give Fetch a client yet, so Content Security Policy, mixed content, and upgrade-insecure-requests are not enforced in the browser; documents do not run CSP's inline and navigation checks.
+- An HSTS preload list, authentication, service workers.
+- The app does not give Fetch an HSTS store, and the app and documents do not give it a client yet, so HSTS, Content Security Policy, mixed content, and upgrade-insecure-requests are not enforced in the browser; documents do not run CSP's inline and navigation checks.
 
 ## Decisions worth knowing
 

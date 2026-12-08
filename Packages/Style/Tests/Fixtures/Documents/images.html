@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- An img element's width and height attributes map to the width and height properties (HTML Standard, section 15.4.3), parsed by the rules for parsing dimension values. Each title says what the two must compute to. -->
+<title>Image dimension attributes</title>
+<p>
+  <img src="a.png" width="40" height="20" title="width 40px, height 20px">
+  <img src="b.png" width="50%" height=" 12.5 " title="width 50%, height 12.5px">
+  <img src="c.png" width="7px" height="x" title="width 7px, height auto">
+  <img src="d.png" style="width: 30px" width="99" height="3." title="width 30px (the style attribute wins), height 3px">
+  <img src="e.png" width="0" height="-5" title="width 0px, height auto">
+  <img src="f.png" width=".5" height="" title="width and height auto">
+  <span width="10" height="10">not an image: no hints</span>
+</p>

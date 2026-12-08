@@ -15,6 +15,8 @@ enum KeywordSerialization {
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
+    case .letterSpacing: ComputedValueSerialization.pixels(style.letterSpacing)
+    case .lineBreak: style.lineBreak.rawValue
     case .lineHeight: lineHeight(style.lineHeight)
     case .listStylePosition: style.listStylePosition.rawValue
     case .listStyleType: listStyleType(style.listStyleType)
@@ -23,12 +25,14 @@ enum KeywordSerialization {
     case .overflowX: style.overflowX.rawValue
     case .overflowY: style.overflowY.rawValue
     case .position: style.position.rawValue
+    case .tabSize: tabSize(style.tabSize)
     case .textAlign: style.textAlign.rawValue
     case .textWrapMode: style.textWrapMode.rawValue
     case .verticalAlign: verticalAlign(style.verticalAlign)
     case .visibility: style.visibility.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
     case .wordBreak: style.wordBreak.rawValue
+    case .wordSpacing: ComputedValueSerialization.pixels(style.wordSpacing)
     case .writingMode: style.writingMode.rawValue
     case .zIndex: zIndex(style.zIndex)
     default: ""
@@ -55,6 +59,13 @@ enum KeywordSerialization {
     case .counterStyle(let name): name
     case .none: "none"
     case .string(let text): "\"\(text)\""
+    }
+  }
+
+  private static func tabSize(_ tabSize: TabSize) -> String {
+    switch tabSize {
+    case .length(let pixels): ComputedValueSerialization.pixels(pixels)
+    case .number(let number): ComputedValueSerialization.number(number)
     }
   }
 

@@ -22,6 +22,7 @@ let package = Package(
     .package(path: "../CSSParser"),
     .package(path: "../DisplayList"),
     .package(path: "../DocumentLoader"),
+    .package(path: "../DOM"),
     .package(path: "../Layout"),
     .package(path: "../Paint"),
     .package(path: "../Raster"),
@@ -51,7 +52,11 @@ let package = Package(
     ),
     .testTarget(
       name: "RenderPageTests",
-      dependencies: ["DisplayList", "Raster", "RenderPage", "StyleOutput"],
+      // DocumentLoader, DOM, and WebURL read web-platform-tests pages'
+      // `rel=match` links and fuzzy metadata.
+      dependencies: [
+        "DisplayList", "DocumentLoader", "DOM", "Raster", "RenderPage", "StyleOutput", "WebURL",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

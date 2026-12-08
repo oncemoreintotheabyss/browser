@@ -12,10 +12,7 @@ import WebURL
   static func request(_ url: String, destination: Destination) -> Request {
     var request = Request(url: WebURL(url)!)
     request.destination = destination
-    request.client = RequestClient(
-      cspList: CSPList(selfOrigin: page.origin),
-      mixedContent: MixedContent(clientOrigin: page.origin)
-    )
+    request.client = RequestClient(creationURL: page)
     return request
   }
 

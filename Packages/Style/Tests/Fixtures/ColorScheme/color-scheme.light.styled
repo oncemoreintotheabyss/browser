@@ -1,0 +1,90 @@
+html
+  background-color: rgb(238, 238, 238);
+  display: block;
+  head
+    display: none;
+    "\n"
+    title
+      display: none;
+      "color-scheme, light-dark(), system colors, and prefers-color-scheme"
+    "\n"
+    style
+      display: none;
+      "\nhtml { color-scheme: light dark; background-color: light-dark(#eeeeee, #222222); }\n#inherits { border-top-color: light-dark(red, lime); }\n#light-only { color-scheme: light; color: light-dark(red, lime); }\n#unsupported { color-scheme: sepia; color: light-dark(red, lime); }\n#dark-first { color-scheme: dark light; color: light-dark(red, lime); }\n#system { color: LinkText; background-color: Canvas; }\n#variable { --pair: light-dark(red, lime); color: var(--pair); }\n#mixed { color: color-mix(in srgb, light-dark(white, black) 50%, red); }\n@media (prefers-color-scheme: dark) { #media { color: lime; } }\n#invalid { color: light-dark(red); }\n#initial { color: initial; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p#inherits
+      border-top-color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "a"
+    "\n"
+    p#light-only
+      color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "b"
+    "\n"
+    p#unsupported
+      color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "c"
+    "\n"
+    p#dark-first
+      color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "d"
+    "\n"
+    p#system
+      background-color: rgb(255, 255, 255);
+      color: rgb(0, 0, 238);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "e"
+    "\n"
+    p#variable
+      color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "f"
+    "\n"
+    p#mixed
+      color: rgb(255, 128, 128);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "g"
+    "\n"
+    p#media
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "h"
+    "\n"
+    p#invalid
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "i"
+    "\n"
+    p#initial
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "j"
+    "\n\n\n"

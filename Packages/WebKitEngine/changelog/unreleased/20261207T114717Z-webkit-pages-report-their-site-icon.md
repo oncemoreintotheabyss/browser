@@ -1,0 +1,1 @@
+- WebKit pages report their site icon.

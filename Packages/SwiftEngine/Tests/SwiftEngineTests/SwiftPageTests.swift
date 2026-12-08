@@ -16,6 +16,11 @@ import WebURL
     textMeasurer: FixedWidthTextMeasurer()
   )
 
+  /// Sized as the content view sizes it, before anything loads.
+  init() {
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
+  }
+
   private func url(_ name: String) -> URL {
     URL(string: FixtureTransport.url(name).serialized)!
   }
@@ -42,6 +47,14 @@ import WebURL
     #expect(page.lastNavigationFailure == nil)
     #expect(page.rendered != nil)
     #expect(!page.canGoBack)
+  }
+
+  @Test func linkedAndImportedStylesheetsAreLoadedBeforeThePageIsShown() async throws {
+    try await load("linked.html")
+    // imported.css makes the div 2000 pixels tall and linked.css takes the
+    // body's margin away; wrong-type.txt, served as text/plain, would make
+    // it 5000.
+    #expect(page.rendered?.contentSize.height == 2000)
   }
 
   @Test func clickingALinkLoadsItsAddress() async throws {
@@ -146,13 +159,24 @@ import WebURL
     try await wait { page.rendered?.contentSize.width == 300 }
   }
 
+  @Test func resizesWhileRenderingAreCoalescedIntoTheLatest() async throws {
+    try await load("first.html")
+    let shown = page.renderer.shownCount
+    page.viewportDidChange(to: Size(width: 300, height: 200), scale: 1)
+    page.viewportDidChange(to: Size(width: 310, height: 200), scale: 1)
+    page.viewportDidChange(to: Size(width: 320, height: 200), scale: 1)
+    try await wait { page.rendered?.contentSize.width == 320 && !page.renderer.isRendering }
+    // The first width, already under way, then only the latest.
+    #expect(page.renderer.shownCount == shown + 2)
+  }
+
   @Test func anEmptyViewIsNotLaidOutFor() async throws {
     page.viewportDidChange(to: Size(width: 0, height: 0), scale: 2)
     try await load("first.html")
     #expect(page.rendered?.contentSize == Size(width: 800, height: 600))
   }
 
-  @Test func aPageLoadedBeforeItsViewIsSizedIsLaidOutAgain() async throws {
+  @Test func aViewResizedWhileLoadingIsLaidOutAgain() async throws {
     page.load(url("first.html"))
     page.viewportDidChange(to: Size(width: 320, height: 200), scale: 1)
     try await wait { page.rendered?.contentSize.width == 320 && !page.isLoading }

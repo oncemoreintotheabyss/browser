@@ -30,6 +30,8 @@ struct StyledTreeBuilder {
   /// early.
   var ancestorFilter = AncestorFilter()
   private(set) var root: StyleComputer.RootFont?
+  /// The page's supported color schemes, from its `meta name=color-scheme`.
+  private(set) var pageColorSchemes = ColorSchemeValue.normal
 
   /// The last parent hashed for a cache key, and its hash: siblings share
   /// a parent, and comparing one parent with the same one is a few pointer
@@ -100,6 +102,7 @@ struct StyledTreeBuilder {
     else {
       return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
     }
+    pageColorSchemes = Self.pageColorSchemes(in: dom, document: document)
     let rootStyle = computeElement(rootElement, parent: .initial, container: nil, isRoot: true)
     let rootMetrics = resolver.fontMetrics?.metrics(of: rootStyle.style) ?? .fallback
     root = StyleComputer.RootFont(
@@ -125,7 +128,25 @@ struct StyledTreeBuilder {
         ancestorFilter.pop()
       }
     }
-    return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
+    return StyledDocument(
+      tree: tree, nodes: nodes, styledNodes: styledNodes,
+      colorScheme: rootStyle.usedColorScheme)
+  }
+
+  /// The page's supported color schemes: the `content` of the first HTML
+  /// `meta` element named `color-scheme` (ASCII case-insensitively) whose
+  /// content parses as `color-scheme`, or `normal` when there is none
+  /// (HTML, section 4.2.5.4).
+  static func pageColorSchemes(in dom: DOMTree, document: NodeID) -> ColorSchemeValue {
+    for node in dom.descendants(of: document)
+    where dom.localName(of: node) == "meta" && dom.namespaceURI(of: node) == Namespace.html {
+      guard dom.attribute("name", of: node)?.asciiLowercased() == "color-scheme",
+        let content = dom.attribute("content", of: node),
+        let schemes = ColorSchemeProperty.parse(content: content)
+      else { continue }
+      return schemes
+    }
+    return .normal
   }
 
   private mutating func visit(

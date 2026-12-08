@@ -75,11 +75,11 @@ color: oklch(60% 0.15 50)
 color: color(srgb 1 0 0)
   color: rgba(255, 0, 0, 1)
 color: Canvas
-  color: rgba(255, 255, 255, 1)
+  color: unparsed(color)
 color: LinkText
-  color: rgba(0, 0, 238, 1)
+  color: unparsed(color)
 color: ThreeDFace
-  color: rgba(239, 239, 239, 1)
+  color: unparsed(color)
 color: notacolor
   invalid
 background-color: lime

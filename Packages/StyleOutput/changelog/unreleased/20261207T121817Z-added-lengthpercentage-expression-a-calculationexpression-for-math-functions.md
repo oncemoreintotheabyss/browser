@@ -1,0 +1,1 @@
+- Added LengthPercentage.expression, a CalculationExpression for math functions with a percentage inside, such as min(50%, 300px).

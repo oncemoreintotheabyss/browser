@@ -1,0 +1,1 @@
+- The Swift engine loads <link rel=stylesheet> and @import stylesheets through Fetch, with the page as the referrer, before it shows the page.

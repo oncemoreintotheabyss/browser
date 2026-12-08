@@ -96,15 +96,19 @@ import Testing
 
     #expect(style.color == AbsoluteColor(red: 0.2, green: 0.4, blue: 0.6, alpha: 1))
     #expect(style.direction == .rightToLeft)
+    #expect(style.letterSpacing == 1.5)
+    #expect(style.lineBreak == .strict)
     #expect(style.lineHeight == .number(1.5))
     #expect(style.listStylePosition == .inside)
     #expect(style.listStyleType == .string("→ "))
     #expect(style.overflowWrap == .anywhere)
+    #expect(style.tabSize == .number(4))
     #expect(style.textAlign == .justify)
     #expect(style.textWrapMode == .noWrap)
     #expect(style.visibility == .hidden)
     #expect(style.whiteSpaceCollapse == .preserve)
     #expect(style.wordBreak == .breakAll)
+    #expect(style.wordSpacing == -2)
     #expect(style.writingMode == .verticalRightToLeft)
   }
 

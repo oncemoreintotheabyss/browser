@@ -4,15 +4,19 @@
 struct TextGroup: Hashable, Sendable {
   var color = AbsoluteColor.black
   var direction = Direction.leftToRight
+  var letterSpacing = 0.0
+  var lineBreak = LineBreak.auto
   var lineHeight = LineHeight.normal
   var listStylePosition = ListStylePosition.outside
   var listStyleType = ListStyleType.disc
   var overflowWrap = OverflowWrap.normal
+  var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
   var textWrapMode = TextWrapMode.wrap
   var visibility = Visibility.visible
   var whiteSpaceCollapse = WhiteSpaceCollapse.collapse
   var wordBreak = WordBreak.normal
+  var wordSpacing = 0.0
   var writingMode = WritingMode.horizontalTopToBottom
 
   init() {}
@@ -20,15 +24,19 @@ struct TextGroup: Hashable, Sendable {
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     color = try container.value(of: .color, default: color)
     direction = try container.value(of: .direction, default: direction)
+    letterSpacing = try container.value(of: .letterSpacing, default: letterSpacing)
+    lineBreak = try container.value(of: .lineBreak, default: lineBreak)
     lineHeight = try container.value(of: .lineHeight, default: lineHeight)
     listStylePosition = try container.value(of: .listStylePosition, default: listStylePosition)
     listStyleType = try container.value(of: .listStyleType, default: listStyleType)
     overflowWrap = try container.value(of: .overflowWrap, default: overflowWrap)
+    tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
     visibility = try container.value(of: .visibility, default: visibility)
     whiteSpaceCollapse = try container.value(of: .whiteSpaceCollapse, default: whiteSpaceCollapse)
     wordBreak = try container.value(of: .wordBreak, default: wordBreak)
+    wordSpacing = try container.value(of: .wordSpacing, default: wordSpacing)
     writingMode = try container.value(of: .writingMode, default: writingMode)
   }
 
@@ -36,6 +44,8 @@ struct TextGroup: Hashable, Sendable {
     let initial = Self()
     try container.encode(color, as: .color, unless: initial.color)
     try container.encode(direction, as: .direction, unless: initial.direction)
+    try container.encode(letterSpacing, as: .letterSpacing, unless: initial.letterSpacing)
+    try container.encode(lineBreak, as: .lineBreak, unless: initial.lineBreak)
     try container.encode(lineHeight, as: .lineHeight, unless: initial.lineHeight)
     try container.encode(
       listStylePosition,
@@ -44,6 +54,7 @@ struct TextGroup: Hashable, Sendable {
     )
     try container.encode(listStyleType, as: .listStyleType, unless: initial.listStyleType)
     try container.encode(overflowWrap, as: .overflowWrap, unless: initial.overflowWrap)
+    try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
     try container.encode(visibility, as: .visibility, unless: initial.visibility)
@@ -53,6 +64,7 @@ struct TextGroup: Hashable, Sendable {
       unless: initial.whiteSpaceCollapse
     )
     try container.encode(wordBreak, as: .wordBreak, unless: initial.wordBreak)
+    try container.encode(wordSpacing, as: .wordSpacing, unless: initial.wordSpacing)
     try container.encode(writingMode, as: .writingMode, unless: initial.writingMode)
   }
 }
@@ -70,6 +82,20 @@ extension ComputedStyle {
   public var direction: Direction {
     get { text.value.direction }
     set { text.value.direction = newValue }
+  }
+
+  /// `letter-spacing` in CSS pixels: `normal` is 0, and a percentage is
+  /// already a length, of the font size (CSS Text 4, section 8.2).
+  /// Initial value: `normal`.
+  public var letterSpacing: Double {
+    get { text.value.letterSpacing }
+    set { text.value.letterSpacing = newValue }
+  }
+
+  /// `line-break`. Initial value: `auto`.
+  public var lineBreak: LineBreak {
+    get { text.value.lineBreak }
+    set { text.value.lineBreak = newValue }
   }
 
   /// `line-height`. Initial value: `normal`.
@@ -94,6 +120,12 @@ extension ComputedStyle {
   public var overflowWrap: OverflowWrap {
     get { text.value.overflowWrap }
     set { text.value.overflowWrap = newValue }
+  }
+
+  /// `tab-size`. Initial value: 8.
+  public var tabSize: TabSize {
+    get { text.value.tabSize }
+    set { text.value.tabSize = newValue }
   }
 
   /// `text-align`. Initial value: `start`.
@@ -125,6 +157,14 @@ extension ComputedStyle {
   public var wordBreak: WordBreak {
     get { text.value.wordBreak }
     set { text.value.wordBreak = newValue }
+  }
+
+  /// `word-spacing` in CSS pixels, added to each word separator: `normal`
+  /// is 0, and a percentage is already a length, of the font size (CSS
+  /// Text 4, section 8.1). Initial value: `normal`.
+  public var wordSpacing: Double {
+    get { text.value.wordSpacing }
+    set { text.value.wordSpacing = newValue }
   }
 
   /// `writing-mode`. Initial value: `horizontal-tb`.

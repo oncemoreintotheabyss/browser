@@ -17,6 +17,7 @@ final class WebKitPage: Page {
   @ObservationIgnored private var navigationWatcher: Task<Void, Never>?
 
   private(set) var lastNavigationFailure: NavigationFailure?
+  private(set) var icon: PageIcon?
 
   init() {
     navigationWatcher = Task { [weak self, webPage] in

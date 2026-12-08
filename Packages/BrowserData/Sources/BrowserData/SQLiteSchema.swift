@@ -9,7 +9,17 @@ enum SQLiteSchema {
     history,
     bookmarks,
     documents,
+    icons,
   ]
+
+  /// Site icons, one per host, as the image file's bytes.
+  private static let icons = """
+    CREATE TABLE icons (
+      host TEXT PRIMARY KEY,
+      data BLOB NOT NULL,
+      saved_at REAL NOT NULL
+    );
+    """
 
   /// Small values saved whole, as JSON, under a name: the session and the
   /// settings. A JSON document can gain fields without a migration.

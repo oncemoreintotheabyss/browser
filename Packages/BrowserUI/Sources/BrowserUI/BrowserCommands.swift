@@ -150,8 +150,8 @@ public struct BrowserCommands: Commands {
     #endif
   }
 
-  /// Opens a bookmark in the browser window with the focus, else in the one
-  /// last in front, else in a new one.
+  /// Opens a bookmark in the browser window with the focus, else in a new
+  /// tab of the one last in front, else in a new window.
   private func open(_ url: URL) {
     if let window {
       window.show(url)

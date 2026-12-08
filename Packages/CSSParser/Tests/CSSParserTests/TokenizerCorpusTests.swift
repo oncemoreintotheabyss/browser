@@ -44,6 +44,7 @@ func tokenizerCorpusMatchesExpectedFailures(folder: String) throws {
     path: folder,
     passing: passingCount,
     total: totalCount,
+    upstreamTotal: totalCount,
     expectedFailures: expectedFailureCount
   ).write()
 }

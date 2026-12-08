@@ -35,8 +35,11 @@ public actor InMemoryBrowserDataStore: BrowserDataStore {
 
   var settings: BrowserSettings?
 
-  /// Site icons by `IconKey`.
+  /// Site icons by `SiteKey`.
   var icons: [String: Data] = [:]
+
+  /// Zoom levels by `SiteKey`.
+  var zoomLevels: [String: Double] = [:]
 
   public init() {}
 }

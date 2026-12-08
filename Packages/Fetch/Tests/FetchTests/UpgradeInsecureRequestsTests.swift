@@ -10,12 +10,11 @@ import WebURL
 
   static func client(upgrades: Bool) -> RequestClient {
     RequestClient(
-      cspList: CSPList(selfOrigin: page.origin),
+      creationURL: page,
       insecureRequestsPolicy: InsecureRequestsPolicy(
         upgradesRequests: upgrades,
         upgradeInsecureNavigations: upgrades ? [InsecureRequestsPolicy.HostAndPort(page)] : []
-      ),
-      mixedContent: MixedContent(clientOrigin: page.origin)
+      )
     )
   }
 

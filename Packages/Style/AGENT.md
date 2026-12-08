@@ -23,9 +23,10 @@ Exposed:
 - `MediaQueryList`, `MediaQuery`, `MediaCondition`, `MediaFeatureTest`, `MediaEnvironment`: media queries and what they are evaluated against.
 - `CascadeOrigin`: user agent, user, author.
 - `StyleResolver(stylesheets:environment:textMeasurer:)`: the rules of a list of stylesheets, as a `RuleSet`; `style(_:document:states:)` styles a `DOMTree` document into a `StyledDocument`. `StyleResolver.styleDocument(_:document:environment:stylesheets:textMeasurer:)` does it all with the user-agent stylesheet and the document's `style` elements. `textMeasurer` (any `Typesetting.TextMeasuring`, default nil) gives the font-relative units real metrics: pass `TextMeasurer()` in the browser, `FixedWidthTextMeasurer()` in tests.
-- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form.
+- `StyledDocument`: the `StyledTree`, `node(for:)` from a styled node back to its DOM `NodeID` (`StyledNodeOrigin.node` is an index into `nodes`), `styledNode(for:)`, `style(of:)`, and `dump(dom:)`, the readable form. `imageElements(in:)` lists the HTML `img` elements, and `markImages(in:content:)` makes them replaced elements showing what the caller loaded (`StyleOutput.ReplacedContent`); an `img`'s `width` and `height` attributes are already in its style as presentational hints.
 - `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
+- `InteractionState` (hovered, active, and focused elements, `isFocusVisible`, and the target) and its `elementStates(in:)`, the `states` to style with. `RuleSet.usesState(_:)`: whether any rule depends on a state, so an embedder can skip restyling when none does.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
 - `FontMetrics`: the font metrics font-relative units use, as multiples of the font size, and `FontMetrics.fallback`.
 
@@ -79,6 +80,10 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `img` elements are marked replaced after styling, by the caller's images
+
+Which elements are replaced is HTML's rendering section, so it is here; whether an image has loaded and how big it is is the caller's, who fetches and decodes. So styling stays as it was, and `StyledDocument.markImages(in:content:)` afterwards sets `StyleOutput.ReplacedContent` on every HTML `img`, with what the caller hands back for each element (`imageElements(in:)` lists them, so it can load them first). A new image arriving means marking again on a fresh copy of the styled document, not styling again. Rejected: a loader protocol passed into `styleDocument` (as stylesheets are), which would make styling wait for images or make the tree depend on timing. The `width` and `height` attributes are presentational hints like `li value` (`ImageDimensions`), parsed by HTML's rules for dimension values; the `aspect-ratio` hint waits for `aspect-ratio` in the computed style. Not yet: `alt` text in place of a broken image, `<input type=image>`, `<object>`, `<video>`, and `<canvas>`.
 
 ### Class lists are split on bytes, and a cache key hashes its parent once
 
@@ -164,6 +169,8 @@ Written from section 15 of the HTML Standard, only with properties Style parses.
 ### Host state comes from `DOMSelectorTree.states`, plus links
 
 `:link` and `:any-link` match HTML `a` and `area` with `href` (nothing is visited), `:defined` matches everything but autonomous custom elements, and every other state (hover, focus, checked, enabled) is whatever the embedder passes. `dir=auto` is treated as no `dir`.
+
+The embedder describes interaction with an `InteractionState`, and Style spreads it as HTML says: `:hover` and `:active` on the element and every ancestor element (in the DOM tree; there is no shadow DOM, so it is the flat tree), `:focus-within` on the focused element and its ancestors, `:focus-visible` only when the embedder says the focus is visible (it knows whether the keyboard moved it), and `:target` on the target alone. The label of a hovered control is not hovered yet: there are no form controls. `RuleSet.usesState` is collected while selectors are filed, from every pseudo-class anywhere in them (`:is()`, `:not()`, `:where()`, `:has()`, `of S`, and after `::before`, `::after`, and `::marker`), so a page without `:hover` rules restyles for nothing when the pointer moves. Rejected: restyling only the elements whose matched rules change, which needs invalidation sets per state (Blink's approach); the whole document is styled again when a used state changes, which costs about 5 ms on a 137 KB page in a release build. Rejected too: walking the selectors in `Selectors`, which would be a contract addition to save Style one file.
 
 ### `larger` and `smaller` are a ratio of 1.2
 

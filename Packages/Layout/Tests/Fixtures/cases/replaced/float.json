@@ -1,0 +1,16 @@
+{
+  "description": "A floating image is sized as an inline one (CSS 2, section 10.3.6) and lines go beside it. A block-level image after it keeps off the float (section 9.5).",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 200 },
+      "children": [
+        { "node": 2, "style": { "display": "block", "float": "left", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 50 }, "replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } },
+        { "node": 3, "text": "aaa" },
+        { "node": 4, "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "replaced": { "image": 1, "naturalWidth": 20, "naturalHeight": 10 } }
+      ]
+    }
+  }
+}

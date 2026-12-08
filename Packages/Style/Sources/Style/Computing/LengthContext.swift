@@ -85,6 +85,7 @@ struct LengthContext: Sendable {
   /// The computed `<length-percentage>`: lengths absolute, a percentage
   /// kept (CSS Values 4, section 5.6.1).
   func lengthPercentage(_ length: SpecifiedLength) -> LengthPercentage {
+    if length.calculations.contains(where: \.containsPercentage) { return expression(of: length) }
     guard let written = length.percentage else { return .length(pixels: pixels(length)) }
     let percent =
       written.isFinite ? written : CalculationEvaluator.censored(written, limit: Self.largestLength)

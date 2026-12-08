@@ -13,9 +13,7 @@ extension StyleComputer {
     case .smaller:
       return parentSize / Self.relativeSizeRatio
     case .length(let length):
-      let pixels = parentLengths.pixels(length)
-      let percent = length.percentage.map { parentSize * $0 / 100 } ?? 0
-      return max(pixels + percent, 0)
+      return max(parentLengths.lengthPercentage(length).resolved(against: parentSize), 0)
     }
   }
 
@@ -77,8 +75,8 @@ extension StyleComputer {
       var context = parentLengths
       context.fontSize = fontSize
       context.rootFontSize = root?.fontSize ?? fontSize
-      let percent = length.percentage.map { fontSize * $0 / 100 } ?? 0
-      return .length(pixels: max(context.pixels(length) + percent, 0))
+      let pixels = context.lengthPercentage(length).resolved(against: fontSize)
+      return .length(pixels: max(pixels, 0))
     default:
       return nil
     }

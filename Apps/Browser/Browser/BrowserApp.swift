@@ -12,6 +12,7 @@ struct BrowserApp: App {
     let dataStore = DataStoreLocation(name: launchArguments.dataStoreName).makeStore()
     let cookieStore = CookieStoreLocation(name: launchArguments.dataStoreName).makeStore()
     let hstsStore = HSTSStoreLocation(name: launchArguments.dataStoreName).makeStore()
+    let httpCache = HTTPCacheLocation(name: launchArguments.dataStoreName).makeCache()
     CookieSessionStart(
       cookieStore: cookieStore,
       dataStore: dataStore,
@@ -19,7 +20,9 @@ struct BrowserApp: App {
     ).run()
     _model = State(
       initialValue: BrowserModel(
-        engines: EngineRegistry(cookieStore: cookieStore, hstsStore: hstsStore).engines,
+        engines: EngineRegistry(
+          cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache
+        ).engines,
         store: dataStore,
         homeURLOverride: launchArguments.homeURL
       ))

@@ -1,0 +1,1 @@
+- The Swift engine keeps an HTTP cache on disk in the app's Caches folder.

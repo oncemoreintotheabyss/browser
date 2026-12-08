@@ -15,7 +15,7 @@ width: clamp(10px, 50px, none)
 width: calc(10% + min(1em, 20px) * 2)
   width: calc(10% + (min(1em, 20px) * 2))
 width: min(10%, 20px)
-  invalid
+  width: min(10%, 20px)
 width: min(10px, 2s)
   invalid
 width: min(10px, 2)

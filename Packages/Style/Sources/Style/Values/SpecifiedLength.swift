@@ -16,8 +16,9 @@ public struct SpecifiedLength: Sendable, Hashable {
 
   /// The parts of a math function that are not a sum of units and cannot
   /// be resolved before the element is known (`min(1em, 20px)`), each a
-  /// length to resolve to pixels and add. Never holds a percentage: a
-  /// percentage inside `min()` and the like needs layout (see Decisions).
+  /// length to resolve to pixels and add. A part with a percentage inside
+  /// (`min(50%, 20px)`) computes to a `LengthPercentage.expression` for
+  /// layout to resolve (see Decisions).
   public var calculations: [CalculationNode] = []
 
   /// One unit and its amount.

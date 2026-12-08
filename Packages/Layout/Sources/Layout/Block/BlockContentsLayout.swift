@@ -20,6 +20,10 @@ extension BlockLayout {
       x: edges.border.left + edges.padding.left,
       y: edges.border.top + edges.padding.top
     )
+    if box.isFlexContainer {
+      return FlexLayout(blockLayout: self, container: box, inside: containingBlock)
+        .layout(contentOrigin: contentOrigin)
+    }
     var contents: BlockContents
     if Self.holdsBlocks(box) {
       var flow = BlockFlow(

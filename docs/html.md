@@ -1,6 +1,6 @@
 # HTML and the DOM
 
-From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLParser`, `DOM`, `DocumentParser`, `HeadlessShell`. Back to [the system map](SYSTEM.md).
+From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLParser`, `DOM`, `DocumentParser`, `HeadlessShell`, `PageScripts`, `ScriptEngineInterface`, `JavaScriptCoreEngine`. Back to [the system map](SYSTEM.md).
 
 ## What works
 
@@ -9,6 +9,7 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 - **Tree building.** Every insertion mode, the adoption agency algorithm, foster parenting, templates, SVG and MathML foreign content, and fragment parsing. The tree builder emits events (create element, insert, append text, and so on) rather than building nodes, so the parser does not depend on the DOM.
 - **The DOM.** `DOMTree` holds every node as a fixed-size row in one array, addressed by a `NodeID`. It has the standard's mutation algorithms, traversal, lookup by `id` (indexed), tag name, and class, template contents, a change log that style and layout can read, and reclaiming of nodes nothing refers to. Every element's attributes live in one array the tree owns. `Attr` nodes, `isEqualNode`, the namespace lookups, the `CharacterData` offset methods (in UTF-16 code units), `splitText`, `toggleAttribute`, `insertAdjacentElement`, and the `ParentNode` and `ChildNode` methods that take lists are all there; `matches` and `closest` take a selector the caller supplies, so the DOM does not depend on the selector engine. Boundary points, static ranges, and a selection are plain values, which the Swift engine's text selection uses.
 - **Putting it together.** `DocumentParser` applies the parser's events to a `DOMTree` and serializes HTML back out. `HeadlessShell` prints the tree of a file or URL.
+- **Scripts.** The parser pauses after each `</script>` for a handler. `PageScripts` decides which `script` elements run (classic ones, by `type` and `language`, not `nomodule`) and runs inline and blocking scripts there, then `defer` and `async` ones after parsing, in a realm from `ScriptEngineInterface`; the Swift engine uses JavaScriptCore (`JavaScriptCoreEngine`), with `window`, `self`, and `console`, and logs uncaught exceptions with their line in the document. External scripts are fetched before the parse that runs them.
 
 ## Conformance
 
@@ -23,7 +24,7 @@ The tokenizer failures need lone surrogates (which a Swift `String` cannot hold)
 
 ## What does not work yet
 
-- Scripts never run, so `document.write`, the scripted parsing tests, and anything that changes the page do not either.
+- Scripts run, but cannot reach the DOM yet (#420), and there are no events (#421), timers (#422), module scripts (#473), or `document.write` (#424). The scripted parsing tests need all of that.
 - Input is parsed whole, not as it arrives from the network.
 - No XML or plain-text documents: anything that is not HTML is refused.
 - DOM events, live ranges (ranges that follow changes to the tree), shadow trees, live collections, and node iterators.

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flex properties</title>
+<style>
+#container { display: flex; flex-flow: column wrap-reverse; gap: 1em 5%; justify-content: center; align-items: baseline; align-content: space-around; }
+#item { flex: 2 0 50%; order: 3; align-self: flex-end; }
+#basis { flex: auto; flex-basis: content; }
+</style>
+</head>
+<body>
+<div id="container" title="Column, wrap-reverse, a 16px row gap and a 5% column gap.">
+<div id="item" title="2 0 50%, order 3, aligned to the end.">a</div>
+<div id="basis" title="1 1 content.">b</div>
+</div>
+</body>
+</html>

@@ -26,7 +26,8 @@ public enum ComputedValueSerialization {
       .maxWidth, .minHeight, .minWidth, .width:
       SizeSerialization.value(of: property, in: style)
     default:
-      KeywordSerialization.value(of: property, in: style)
+      FlexSerialization.value(of: property, in: style)
+        ?? KeywordSerialization.value(of: property, in: style)
     }
   }
 

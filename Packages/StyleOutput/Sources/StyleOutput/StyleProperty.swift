@@ -5,6 +5,9 @@
 /// The raw value is the CSS property name, which is also the property's key
 /// in a computed style's JSON. One case per line, in alphabetical order.
 public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, CodingKey {
+  case alignContent = "align-content"
+  case alignItems = "align-items"
+  case alignSelf = "align-self"
   case backgroundColor = "background-color"
   case borderBottomColor = "border-bottom-color"
   case borderBottomStyle = "border-bottom-style"
@@ -22,8 +25,14 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case boxSizing = "box-sizing"
   case clear
   case color
+  case columnGap = "column-gap"
   case direction
   case display
+  case flexBasis = "flex-basis"
+  case flexDirection = "flex-direction"
+  case flexGrow = "flex-grow"
+  case flexShrink = "flex-shrink"
+  case flexWrap = "flex-wrap"
   case float
   case fontFamily = "font-family"
   case fontSize = "font-size"
@@ -31,6 +40,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case fontStyle = "font-style"
   case fontWeight = "font-weight"
   case height
+  case justifyContent = "justify-content"
   case left
   case letterSpacing = "letter-spacing"
   case lineBreak = "line-break"
@@ -46,6 +56,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case minHeight = "min-height"
   case minWidth = "min-width"
   case opacity
+  case order
   case overflowWrap = "overflow-wrap"
   case overflowX = "overflow-x"
   case overflowY = "overflow-y"
@@ -55,6 +66,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case paddingTop = "padding-top"
   case position
   case right
+  case rowGap = "row-gap"
   case tabSize = "tab-size"
   case textAlign = "text-align"
   case textWrapMode = "text-wrap-mode"
@@ -97,7 +109,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .wordSpacing,
       .writingMode:
       true
-    case .backgroundColor,
+    case .alignContent, .alignItems, .alignSelf,
+      .backgroundColor,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
       .borderLeftColor, .borderLeftStyle, .borderLeftWidth,
       .borderRightColor, .borderRightStyle, .borderRightWidth,
@@ -105,17 +118,22 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .bottom,
       .boxSizing,
       .clear,
+      .columnGap,
       .display,
+      .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
       .float,
       .height,
+      .justifyContent,
       .left,
       .marginBottom, .marginLeft, .marginRight, .marginTop,
       .maxHeight, .maxWidth, .minHeight, .minWidth,
       .opacity,
+      .order,
       .overflowX, .overflowY,
       .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,
       .position,
       .right,
+      .rowGap,
       .top,
       .verticalAlign,
       .width,

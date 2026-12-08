@@ -5,18 +5,41 @@ import StyleOutput
 ///
 /// The section lets a user agent "return fixed values for the used value of
 /// system colors which do not reflect customisation or theming choices made
-/// by the user", and there is only a light color scheme so far, so each is
-/// a fixed sRGB color: the ones Chromium and WebKit use in a light scheme
-/// where they agree. A system color is resolved when it is parsed. The
-/// deprecated keywords "compute to the color of" the system color the
-/// appendix names.
+/// by the user", so each is a fixed sRGB color per color scheme: in a light
+/// scheme the ones Chromium and WebKit use where they agree, in a dark one
+/// Chromium's. A system color is resolved for the element's used color
+/// scheme, when its declaration is computed. The deprecated keywords
+/// "compute to the color of" the system color the appendix names.
 enum SystemColors {
-  static func color(named name: String) -> AbsoluteColor? {
-    guard let value = values[deprecated[name] ?? name] else { return nil }
+  static func color(named name: String, in scheme: ColorScheme) -> AbsoluteColor? {
+    let key = deprecated[name] ?? name
+    let table = scheme == .dark ? darkValues : lightValues
+    guard let value = table[key] ?? lightValues[key] else { return nil }
     return AbsoluteColor(rgb: value)
   }
 
-  private static let values: [String: UInt32] = [
+  /// The differences from the light scheme in a dark one; the rest (`Mark`,
+  /// `MarkText`, `GrayText`) are the same in both.
+  private static let darkValues: [String: UInt32] = [
+    "accentcolor": 0x99c8ff,
+    "accentcolortext": 0x000000,
+    "activetext": 0xff9e9e,
+    "buttonborder": 0x6b6b6b,
+    "buttonface": 0x6b6b6b,
+    "buttontext": 0xffffff,
+    "canvas": 0x121212,
+    "canvastext": 0xffffff,
+    "field": 0x3b3b3b,
+    "fieldtext": 0xffffff,
+    "highlight": 0x99c8ff,
+    "highlighttext": 0x000000,
+    "linktext": 0x9e9eff,
+    "selecteditem": 0x99c8ff,
+    "selecteditemtext": 0x000000,
+    "visitedtext": 0xd0adf0,
+  ]
+
+  private static let lightValues: [String: UInt32] = [
     "accentcolor": 0x0075ff,
     "accentcolortext": 0xffffff,
     "activetext": 0xff0000,

@@ -28,12 +28,12 @@ extension BlockWidth {
     let borderLeft = max(containingBlockLeft + (margin(style.marginLeft) ?? 0), band.left)
     let borderRight = min(containingBlockRight - (margin(style.marginRight) ?? 0), band.right)
     let available = borderRight - borderLeft
-    var content =
-      style.width.lengthPercentage.map(contentWidth) ?? max(0, available - edges.horizontal)
-    if let maximum = style.maxWidth.lengthPercentage.map(contentWidth), content > maximum {
+    let fitAvailable = max(0, available - edges.horizontal)
+    var content = preferred(style.width, available: fitAvailable) ?? fitAvailable
+    if let maximum = maximum(available: fitAvailable), content > maximum {
       content = maximum
     }
-    let minimum = style.minWidth.lengthPercentage.map(contentWidth) ?? 0
+    let minimum = minimum(available: fitAvailable) ?? 0
     if content < minimum {
       content = minimum
     }
@@ -105,7 +105,8 @@ extension BlockLayout {
     floats: FloatContext
   ) -> (LaidOutBlock, Double) {
     let edges = BoxEdges(style: child.style, containingBlockWidth: containingBlock.width)
-    let rules = BlockWidth(style: child.style, edges: edges, containingBlock: containingBlock)
+    let rules = BlockWidth(
+      box: child, edges: edges, containingBlock: containingBlock, measurer: measurer)
     let containingBlockLeft = start.x
     let right = containingBlockLeft + containingBlock.width
     var top = start.y

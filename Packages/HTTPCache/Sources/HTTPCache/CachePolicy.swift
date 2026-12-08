@@ -5,13 +5,15 @@ import Fetch
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111
 enum CachePolicy {
-  /// Section 3: a `GET` response with a final status other than 206 and 304, without
+  /// Section 3: a `GET` response with a final status other than 304 (a 206 only with
+  /// `Content-Range`, section 3.4), without
   /// `no-store` in the request or the response, and with something that makes it reusable:
   /// `public`, `private`, `max-age`, `Expires`, or a status that allows a heuristic
   /// freshness lifetime. `Vary: *` never matches, so it is not stored.
   static func mayStore(_ response: Response, for request: Request) -> Bool {
     guard request.method == .get, (200...599).contains(response.status),
-      response.status != 206, response.status != 304
+      response.status != 304,
+      response.status != 206 || response.headerList.contains("Content-Range")
     else { return false }
     let responseDirectives = CacheControl(response.headerList)
     if responseDirectives.contains("no-store")

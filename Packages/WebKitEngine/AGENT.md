@@ -12,7 +12,7 @@ It holds no browser UI and no logic beyond translating the contract to WebKit; n
 
 Exposed: `WebKitEngine`, an `Engine` named "WebKit" with the identifier `io.github.oncemoreintotheabyss.WebKitEngine`, which saved sessions store and so must never change. Its pages are `any Page`; the concrete page type is internal.
 
-Consumed: `Engine` and `Page` from `EngineInterface`; `WebPage` from WebKit and `WebView` from its SwiftUI overlay.
+Consumed: `Engine`, `Page`, `PageIcon`, and `IconLink` from `EngineInterface`; `WebPage` from WebKit and `WebView` from its SwiftUI overlay.
 
 Do not write against WebKit from memory. The API in use is the one in the installed SDK:
 
@@ -27,6 +27,7 @@ No upstream suite. The tests drive a real `WebPage` through `any Page` only, loa
 
 Newest first.
 
+- Site icons (issue 364): when a navigation finishes, `WebKitIconLoader` reads the document's `<link>` elements with `callJavaScript` in the `defaultClient` content world (so page scripts cannot see or change the call), ranks them with `IconLink.ranked`, and fetches them in turn until one decodes as an image (ImageIO). The fetch is `URLSession` with an ephemeral configuration: `WebPage` has no API to fetch a resource through WebKit's own networking, so icon requests carry no cookies and skip WebKit's cache. Rejected: `fetch()` from the page's JavaScript (cross-origin icons on a CDN fail CORS) and AppKit or `WKWebView` routes. The previous icon stays until the next document finishes, so a same-site navigation does not flash an empty icon. A newer navigation cancels an icon fetch still under way.
 - The engine identifier is the repo's reverse-DNS prefix (the same as the app's bundle identifier's) plus the package name, `io.github.oncemoreintotheabyss.WebKitEngine`. It names this adapter, not WebKit itself: a different WebKit adapter would be a different engine. Rejected: `com.apple.WebKit` (not ours to claim).
 - Errors are classified by `URLError.Code` when the underlying error is a `URLError`, and are `other` with WebKit's `localizedDescription` otherwise (for example `WebKitErrorDomain` 103, a restricted port). The failing URL is read from the error's `NSURLErrorFailingURLErrorKey` user info, which both domains fill in. Observed in the macOS 27.2 SDK by loading unreachable URLs: a failed load throws `WebPage.NavigationError.failedProvisionalNavigation` wrapping an `NSError`; a missing file is `NSURLErrorDomain` -1100, a stop is -999, a bad certificate is -1202. `WebPage.NavigationError`'s other cases (`invalidURL`, `pageClosed`, `webContentProcessTerminated`) become `other` with a description written here, since they carry none.
 - `lastNavigationFailure` is also cleared synchronously in `load`, `reload`, `goBack`, and `goForward`, not only when the watcher sees `startedProvisionalNavigation`, so a retry never shows the old failure for a moment.

@@ -74,6 +74,13 @@ import WebURL
     #expect(page.link(at: Point(x: 5, y: 10)) == WebURL("https://elsewhere.test/folder/page.html"))
   }
 
+  @Test func fontRelativeUnitsUseTheTextMeasurersMetrics() async throws {
+    let page = try await rendered("font-metrics.html")
+    // 100ex at 16px: 0.8em an ex with the fixed width measurer, not the
+    // fallback's 0.5em.
+    #expect(page.contentSize.height == 1280)
+  }
+
   @Test func theContentIsAtLeastTheViewport() async throws {
     let page = try await rendered("second.html")
     #expect(page.contentSize == viewport)

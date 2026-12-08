@@ -1,0 +1,1 @@
+- Added images: a replaced element's image is drawn into its content box.

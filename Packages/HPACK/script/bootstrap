@@ -1,0 +1,9 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+set -e
+cd "$(dirname "$0")/.."
+
+# http2jp/hpack-test-case (MIT): header blocks that HPACK encoders wrote,
+# with the header lists they hold, decoded as they are.
+../../script/fetch-suite hpack-test-case https://github.com/http2jp/hpack-test-case 8a1406e7d14bfcb6c046021f13cc15cfb162726d

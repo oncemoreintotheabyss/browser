@@ -26,6 +26,9 @@ struct BlockLayout {
     width: BlockWidth.Solution? = nil,
     height specifiedHeight: Double? = nil
   ) -> LaidOutBlock {
+    if let content = box.replaced {
+      return layoutReplaced(box, content: content, in: containingBlock, width: width)
+    }
     let edges = BoxEdges(style: box.style, containingBlockWidth: containingBlock.width)
     let width = width ?? usedWidth(of: box, edges: edges, in: containingBlock)
     var height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
@@ -38,12 +41,7 @@ struct BlockLayout {
       height: height.forChildren,
       direction: box.style.direction
     )
-    // Section 10.6.3: "If 'margin-top', or 'margin-bottom' are 'auto', their
-    // used value is 0." Percentages refer to the containing block's width.
-    let marginTop =
-      box.style.marginTop.lengthPercentage?.resolved(against: containingBlock.width) ?? 0
-    let marginBottom =
-      box.style.marginBottom.lengthPercentage?.resolved(against: containingBlock.width) ?? 0
+    let (marginTop, marginBottom) = Self.verticalMargins(of: box.style, in: containingBlock)
     let contents: BlockContents
     if box.establishesBlockFormattingContext {
       var own = FloatContext()
@@ -77,6 +75,21 @@ struct BlockLayout {
     result.fragment.borderBox.size.height = contentHeight + edges.vertical
     OutsideMarker(blockLayout: self).place(of: box, in: &result.fragment, containingBlock: inside)
     return result
+  }
+
+  /// The used top and bottom margins.
+  ///
+  /// Sections 10.6.2 and 10.6.3: "If 'margin-top', or 'margin-bottom' are
+  /// 'auto', their used value is 0." Percentages refer to the containing
+  /// block's width.
+  static func verticalMargins(
+    of style: ComputedStyle,
+    in containingBlock: ContainingBlock
+  ) -> (top: Double, bottom: Double) {
+    (
+      style.marginTop.lengthPercentage?.resolved(against: containingBlock.width) ?? 0,
+      style.marginBottom.lengthPercentage?.resolved(against: containingBlock.width) ?? 0
+    )
   }
 
   /// The used width and horizontal margins: shrink-to-fit for inline-blocks

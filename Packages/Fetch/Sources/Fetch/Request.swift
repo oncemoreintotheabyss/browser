@@ -30,9 +30,9 @@ public struct Request: Sendable {
   public var destination: Destination = .none
   public var initiator: Initiator = .none
 
-  /// The referrer policy of the request's client's policy container, which main fetch uses
-  /// when `referrerPolicy` is empty. There is no client or policy container yet, so the
-  /// caller says it; empty means the default policy.
+  /// The policy container's referrer policy for a request with no client, which main fetch
+  /// uses when `referrerPolicy` is empty; a client's `referrerPolicy` takes its place. Empty
+  /// means the default policy.
   public var policyContainerReferrerPolicy: ReferrerPolicy = .none
 
   /// The client's security state, which main fetch's Content Security Policy, mixed content,

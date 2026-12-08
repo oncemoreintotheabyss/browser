@@ -2,7 +2,7 @@ import MIMESniffing
 import WebURL
 
 extension Fetcher {
-  /// "Main fetch". HSTS and integrity metadata are not here yet (see the package's Seams).
+  /// "Main fetch". Integrity metadata is not here yet (see the package's Seams).
   /// The filtering of step 14 is applied last, after the steps that change the internal
   /// response.
   ///
@@ -12,18 +12,20 @@ extension Fetcher {
     if request.isLocalURLsOnly, !Self.isLocal(request.currentURL) {
       response = .networkError("only local URLs may be fetched")
     }
-    await Self.applySecurityUpgrades(&request)
+    await applySecurityUpgrades(&request)
     if BadPort.isBlocked(request.currentURL) {
       response = .networkError("port \(request.currentURL.port ?? 0) is blocked")
     } else if let reason = await Self.securityBlockedReason(request) {
       response = .networkError(reason)
     }
     if request.referrerPolicy == .none {
-      request.referrerPolicy = request.policyContainerReferrerPolicy
+      request.referrerPolicy =
+        request.client?.referrerPolicy ?? request.policyContainerReferrerPolicy
     }
     if request.referrer != .noReferrer {
       request.referrer = Self.determineReferrer(request)
     }
+    await upgradeKnownHSTSHost(&request)
     let fetched: Response
     if let response {
       fetched = response
@@ -118,11 +120,19 @@ extension Fetcher {
     ["about", "blob", "data"].contains(url.scheme)
   }
 
-  /// Step 9, "determine request's referrer". With no client, "client" is no referrer.
+  /// Step 9, "determine request's referrer". "client" is the client's URL, or no referrer
+  /// when there is no client.
   ///
   /// https://w3c.github.io/webappsec-referrer-policy/#determine-requests-referrer
   static func determineReferrer(_ request: Request) -> Referrer {
-    guard case .url(let source) = request.referrer else { return .noReferrer }
+    let source: WebURL
+    switch request.referrer {
+    case .noReferrer: return .noReferrer
+    case .client:
+      guard let client = request.client else { return .noReferrer }
+      source = client.creationURL
+    case .url(let url): source = url
+    }
     let referrer = request.referrerPolicy.referrer(source: source, currentURL: request.currentURL)
     return referrer.map(Referrer.url) ?? .noReferrer
   }

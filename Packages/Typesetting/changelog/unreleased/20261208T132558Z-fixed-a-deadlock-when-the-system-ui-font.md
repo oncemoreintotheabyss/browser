@@ -1,0 +1,1 @@
+- Fixed a deadlock when the system UI font was made while the main thread waited for the font cache.

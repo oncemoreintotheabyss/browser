@@ -40,7 +40,7 @@ struct ConformanceResult {
   /// runs them or not: the tests that need JavaScript, a DOM, or a network it does not have yet
   /// count here too. Equal to `total` when the ratchet runs everything. Leave it `nil` until
   /// counted; the report then calls the row a subset and never marks it complete.
-  var upstreamTotal: Int? = nil
+  var upstreamTotal: Int?
 
   /// How many tests the expected-failure lists name.
   var expectedFailures: Int

@@ -1,0 +1,12 @@
+<!doctype html>
+<title>Subtests built from markup</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div class="case">one</div>
+<div class="case">two</div>
+<script>
+  test(() => {}, "before the markup");
+  document.querySelectorAll(".case").forEach((element) => {
+    test(() => {}, element.textContent);
+  });
+</script>

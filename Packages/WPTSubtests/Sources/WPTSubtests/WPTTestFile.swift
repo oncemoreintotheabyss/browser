@@ -1,0 +1,93 @@
+import Foundation
+
+/// One test file of web-platform-tests: a page (`.html`, `.htm`, `.xhtml`, `.svg`) or a
+/// script that the server wraps in a page (`.any.js`, `.window.js`, `.worker.js`).
+public struct WPTTestFile: Sendable {
+  /// The file, relative to the suite folder: `url/url-constructor.any.js`.
+  public var path: String
+
+  /// The root of the web-platform-tests checkout, which absolute references such as
+  /// `/common/subset-tests.js` start from.
+  public var suiteFolder: URL
+
+  public init(path: String, suiteFolder: URL) {
+    self.path = path
+    self.suiteFolder = suiteFolder
+  }
+
+  /// Scripts the stand-in harness replaces, so they are never run.
+  static let harnessPaths: Set<String> = [
+    "resources/testdriver-actions.js",
+    "resources/testdriver-vendor.js",
+    "resources/testdriver.js",
+    "resources/testharness.js",
+    "resources/testharnessreport.js",
+  ]
+
+  var isScript: Bool { path.hasSuffix(".js") }
+
+  public func kind() throws -> WPTTestKind {
+    if isScript { return .testharness }
+    let page = try page()
+    if page.hasHarness { return .testharness }
+    return page.hasReference ? .reftest : .other
+  }
+
+  /// The global scopes the test runs in, as its `global` metadata names them. A page runs in a
+  /// window.
+  public func globals() throws -> [String] {
+    guard isScript else { return ["window"] }
+    if path.hasSuffix(".worker.js") { return ["dedicatedworker"] }
+    guard path.hasSuffix(".any.js") else { return ["window"] }
+    let named = try metadata().filter { $0.key == "global" }.flatMap { entry in
+      entry.value.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+    }
+    return named.isEmpty ? ["window", "dedicatedworker"] : named
+  }
+
+  /// The scripts the test runs, in order, without the harness's own.
+  public func scripts() throws -> [WPTScript] {
+    if isScript {
+      let included = try metadata().filter { $0.key == "script" }.map(\.value)
+      return included.compactMap(externalScript) + [WPTScript(path: path, source: try text(path))]
+    }
+    return try page().scripts.compactMap { script in
+      switch script {
+      case .external(let reference): externalScript(reference)
+      case .inline(let source): WPTScript(path: path, source: source)
+      }
+    }
+  }
+
+  /// The script a `src` or `META: script` names, or `nil` for one of the harness's.
+  func externalScript(_ reference: String) -> WPTScript? {
+    guard let resolved = resolve(reference) else {
+      return WPTScript(path: reference, source: nil)
+    }
+    if Self.harnessPaths.contains(resolved) { return nil }
+    return WPTScript(path: resolved, source: try? text(resolved))
+  }
+
+  /// The text of a file in the suite folder.
+  func text(_ suitePath: String) throws -> String {
+    let data = try Data(contentsOf: suiteFolder.appending(path: suitePath))
+    return String(decoding: data, as: UTF8.self)
+  }
+
+  /// A reference from this file resolved to a path in the suite folder, or `nil` for one on
+  /// another server.
+  func resolve(_ reference: String) -> String? {
+    let withoutQuery = reference.prefix { $0 != "?" && $0 != "#" }
+    if withoutQuery.contains(":") || withoutQuery.hasPrefix("//") { return nil }
+    var components: [Substring] =
+      withoutQuery.hasPrefix("/") ? [] : path.split(separator: "/").dropLast()
+    for component in withoutQuery.split(separator: "/") {
+      switch component {
+      case ".": continue
+      case "..": _ = components.popLast()
+      default: components.append(component)
+      }
+    }
+    return components.joined(separator: "/")
+  }
+}

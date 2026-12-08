@@ -11,8 +11,20 @@ import WebURL
 struct DocumentFetcher: Sendable {
   let transport: any HTTPTransport
 
+  /// What fetches the documents' subresources: Fetch's own fetcher (with
+  /// its cookie store) when the transport is Fetch's, else the transport.
+  var subresourceFetcher: any SubresourceFetching {
+    (transport as? FetchTransport)?.fetcher ?? TransportSubresourceFetcher(transport: transport)
+  }
+
   @concurrent
   func document(at url: WebURL) async throws(LoadFailure) -> LoadedDocument {
+    try await fetchedDocument(at: url).document
+  }
+
+  /// The document with the bytes it was parsed from.
+  @concurrent
+  func fetchedDocument(at url: WebURL) async throws(LoadFailure) -> FetchedDocument {
     let loader = DocumentLoader(transport: transport)
     let start = ContinuousClock.now
     defer { TimingLog.log("Fetch and parse of \(url.serialized)", since: start) }
@@ -32,10 +44,11 @@ struct DocumentFetcher: Sendable {
       }
     }
     do {
-      return try TimingLog.measure("Parse of \(url.serialized)") {
+      let document = try TimingLog.measure("Parse of \(url.serialized)") {
         () throws(LoadingError) -> LoadedDocument in
         try loader.document(from: response, isLocal: url.scheme == "file")
       }
+      return FetchedDocument(document: document, body: response.body)
     } catch {
       throw LoadFailure(loadingError: error)
     }

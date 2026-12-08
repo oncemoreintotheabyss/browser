@@ -149,6 +149,7 @@ struct LayerPainter {
   /// Step 4: the inline content of a box's block-level descendants, line by
   /// line.
   private mutating func paintInlineContent(in placed: PlacedBox) {
+    paintReplacedContent(of: placed)
     for child in placed.box.children {
       guard case .box(let box) = child else {
         let lineOrigin = placed.origin.offset(by: child.rectangle.origin)
@@ -230,6 +231,22 @@ struct LayerPainter {
     commands.append(
       contentsOf: decorations.commands(paintsBackground: !propagatedBackgrounds.contains(node))
     )
+  }
+
+  /// A replaced element's image (step 7.1 of appendix E for a block-level
+  /// one: "If the element is a block-level replaced element, then: the
+  /// replaced content, atomically"; an inline one is painted whole in its
+  /// place on the line, which comes here too). A replaced box has no
+  /// children, so what follows in its steps paints nothing.
+  private mutating func paintReplacedContent(of placed: PlacedBox) {
+    guard let node = placed.box.node, let content = styledTree.replacedContent(of: node) else {
+      return
+    }
+    let image = ReplacedImage(
+      placed: placed, content: content, style: styledTree.style(of: node), snapping: snapping)
+    if let command = image.command {
+      commands.append(command)
+    }
   }
 
   /// Runs `paint` with the box's overflow clip pushed, if it has one.

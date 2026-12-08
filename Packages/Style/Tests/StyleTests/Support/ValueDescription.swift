@@ -23,6 +23,7 @@ enum ValueDescription {
   static func specified(_ value: SpecifiedValue) -> String {
     switch value {
     case .color(let color): self.color(color)
+    case .colorScheme(let scheme): colorScheme(scheme)
     case .content(let content): self.content(content)
     case .counterChanges(let changes): counterChanges(changes)
     case .display(let display): display.keyword ?? "\(display)"
@@ -44,6 +45,11 @@ enum ValueDescription {
     if let percentage = length.percentage { parts.append(number(percentage) + "%") }
     parts += length.calculations.map(CalculationDescription.text)
     return parts.count == 1 ? parts[0] : "calc(" + parts.joined(separator: " + ") + ")"
+  }
+
+  static func colorScheme(_ value: ColorSchemeValue) -> String {
+    guard !value.schemes.isEmpty else { return "normal" }
+    return "schemes(\(value.schemes.joined(separator: " ")))" + (value.isOnly ? " only" : "")
   }
 
   static func counterChanges(_ changes: [CounterChange]) -> String {

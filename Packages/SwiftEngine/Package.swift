@@ -16,26 +16,35 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../Cookies"),
+    .package(path: "../CSSParser"),
     .package(path: "../DisplayList"),
     .package(path: "../DocumentLoader"),
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../EngineInterface"),
     .package(path: "../Fetch"),
+    .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../Layout"),
+    .package(path: "../MIMESniffing"),
+    .package(path: "../PageScripts"),
     .package(path: "../Paint"),
     .package(path: "../Raster"),
+    .package(path: "../ScriptEngineInterface"),
     .package(path: "../Style"),
     .package(path: "../StyleOutput"),
+    .package(path: "../TextEncoding"),
     .package(path: "../Typesetting"),
+    .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "SwiftEngine",
       dependencies: [
-        "Cookies", "DisplayList", "DocumentLoader", "DocumentParser", "DOM", "EngineInterface",
-        "Fetch", "Layout", "Paint", "Raster", "Style", "StyleOutput", "Typesetting", "WebURL",
+        "Cookies", "CSSParser", "DisplayList", "DocumentLoader", "DocumentParser", "DOM",
+        "EngineInterface", "Fetch", "JavaScriptCoreEngine", "Layout", "MIMESniffing", "PageScripts",
+        "Paint", "Raster", "ScriptEngineInterface", "Style", "StyleOutput", "TextEncoding",
+        "Typesetting", "WebSecurity", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
@@ -45,7 +54,8 @@ let package = Package(
       name: "SwiftEngineTests",
       dependencies: [
         "Cookies", "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Fetch", "Layout",
-        "Raster", "StyleOutput", "SwiftEngine", "WebURL",
+        "Paint", "Raster", "Style", "StyleOutput", "SwiftEngine", "Typesetting", "WebSecurity",
+        "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

@@ -1,0 +1,25 @@
+{
+  "root": {
+    "node": 1,
+    "style": {
+      "display": "block",
+      "margin-top": { "calc": { "round": { "strategy": "up", "value": { "sum": [{ "percent": 10 }, 3] }, "step": 10 } } },
+      "max-width": { "calc": { "max": [{ "percent": 25 }, { "product": [{ "number": 2 }, 40] }] } },
+      "padding-left": { "calc": { "clamp": { "min": 10, "value": { "percent": 5 }, "max": 40 } } },
+      "padding-right": { "calc": { "mod": { "value": { "percent": 100 }, "step": 64 } } },
+      "width": { "calc": { "min": [{ "percent": 50 }, 300] } }
+    },
+    "children": [
+      {
+        "node": 2,
+        "style": {
+          "display": "block",
+          "margin-left": { "calc": { "abs": { "negate": { "percent": 10 } } } },
+          "margin-right": { "calc": { "product": [{ "sign": { "sum": [{ "percent": 50 }, -100] } }, 7] } },
+          "padding-top": { "calc": { "hypot": [{ "percent": 3 }, 4] } },
+          "padding-bottom": { "calc": { "rem": { "value": { "negate": { "percent": 30 } }, "step": 50 } } }
+        }
+      }
+    ]
+  }
+}

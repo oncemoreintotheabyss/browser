@@ -67,6 +67,7 @@ enum PropertyRegistry {
     "box-sizing": BoxProperties.boxSizing,
     "clear": BoxProperties.clear,
     "color": TextProperties.color,
+    "color-scheme": ColorSchemeProperty.definition,
     "content": ContentProperty.definition,
     "counter-increment": CounterProperties.counterIncrement,
     "counter-reset": CounterProperties.counterReset,

@@ -11,6 +11,11 @@ struct PageRenderingState {
 
   var isRendering = false
 
+  /// The scroll owed to a document committed before there was a viewport
+  /// to render it for: whether it restores the entry's position (see
+  /// `scrollShownDocument(restoring:)`), or nil when nothing is owed.
+  var deferredScrollRestores: Bool?
+
   /// Counts what has been shown, so the content view redraws only when this
   /// changes.
   var shownCount = 0

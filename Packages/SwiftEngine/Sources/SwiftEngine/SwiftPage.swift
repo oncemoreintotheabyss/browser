@@ -3,6 +3,8 @@ import DisplayList
 import DocumentLoader
 import EngineInterface
 import Foundation
+import JavaScriptCoreEngine
+import ScriptEngineInterface
 import SwiftUI
 import Typesetting
 import WebURL
@@ -12,7 +14,8 @@ import WebURL
 /// A navigation fetches and parses off the main actor, then styles, lays out,
 /// and paints for the page's viewport, also off the main actor; only the
 /// results land here. Its document is kept, so a new viewport only runs the
-/// stages after parsing again. No scripts run.
+/// stages after parsing again. Scripts run once, on the main actor, while the
+/// document is parsed again with them (`PageScripting`).
 @MainActor
 @Observable
 final class SwiftPage: Page {
@@ -60,8 +63,14 @@ final class SwiftPage: Page {
 
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
-  @ObservationIgnored var document: LoadedDocument?
-  @ObservationIgnored var viewport = Viewport.initial
+  @ObservationIgnored let scripting: PageScripting
+  @ObservationIgnored var document: PreparedDocument?
+
+  /// The realm the shown document's scripts ran in, kept for as long as it is shown.
+  @ObservationIgnored var scriptRealm: (any ScriptRealm)?
+  /// Where the page is shown, or nil until its content view has said; a
+  /// document that arrives before then is rendered when it does.
+  @ObservationIgnored var viewport: Viewport?
   var renderer = PageRenderingState()
   @ObservationIgnored private var navigation: PendingNavigation?
   @ObservationIgnored private var navigationCount = 0
@@ -69,7 +78,10 @@ final class SwiftPage: Page {
 
   init(fetcher: DocumentFetcher, textMeasurer: any TextMeasuring = TextMeasurer()) {
     self.fetcher = fetcher
-    preparation = PagePreparation(textMeasurer: textMeasurer)
+    preparation = PagePreparation(
+      textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher)
+    scripting = PageScripting(
+      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(transport: fetcher.transport))
   }
 
   isolated deinit {
@@ -142,16 +154,24 @@ final class SwiftPage: Page {
     lastNavigationFailure = nil
     isLoading = true
     estimatedProgress = 0.1
-    let task = Task { [weak self, fetcher, preparation] in
+    let task = Task { [weak self, fetcher, preparation, scripting] in
       do {
-        let document = try await fetcher.document(at: url)
+        let fetched = try await fetcher.fetchedDocument(at: url)
         guard let self, self.isCurrentNavigation(number) else { return }
-        estimatedProgress = 0.5
-        let title = await preparation.title(of: document)
-        let target = viewport
-        let rendered = await preparation.render(document, for: target)
+        let scripted = await scripting.run(fetched)
         guard isCurrentNavigation(number) else { return }
-        commit(document, title: title, rendered: (rendered, target), kind: kind)
+        let loaded = scripted.document
+        estimatedProgress = 0.5
+        let title = await preparation.title(of: loaded)
+        let document = await preparation.prepare(loaded)
+        guard isCurrentNavigation(number) else { return }
+        var rendering: (page: RenderedPage, viewport: Viewport)?
+        if let target = viewport {
+          rendering = (await preparation.render(document, for: target), target)
+          guard isCurrentNavigation(number) else { return }
+        }
+        commit(document, title: title, rendered: rendering, kind: kind)
+        scriptRealm = scripted.realm
       } catch {
         guard let self, self.isCurrentNavigation(number) else { return }
         navigation = nil
@@ -168,30 +188,36 @@ final class SwiftPage: Page {
   }
 
   private func commit(
-    _ document: LoadedDocument,
+    _ document: PreparedDocument,
     title: String,
-    rendered: (page: RenderedPage, viewport: Viewport),
+    rendered: (page: RenderedPage, viewport: Viewport)?,
     kind: NavigationKind
   ) {
     navigation = nil
     self.document = document
     history.saveScrollPosition(scrollPosition)
     renderer.documentCount += 1
+    let url = document.loaded.url
     switch kind {
-    case .push: history.push(document.url, document: renderer.documentCount)
-    case .reload: history.replaceCurrent(with: document.url, document: renderer.documentCount)
+    case .push: history.push(url, document: renderer.documentCount)
+    case .reload: history.replaceCurrent(with: url, document: renderer.documentCount)
     case .traverse(let index):
-      history.move(to: index, url: document.url, document: renderer.documentCount)
+      history.move(to: index, url: url, document: renderer.documentCount)
     }
-    currentURL = URL(string: document.url.serialized)
+    currentURL = URL(string: url.serialized)
     self.title = title
     hoveredLink = nil
     selection = nil
     selectionAnchor = nil
-    show(rendered.page, for: rendered.viewport)
-    scrollShownDocument(restoring: kind != .push)
+    if let rendered {
+      show(rendered.page, for: rendered.viewport)
+      scrollShownDocument(restoring: kind != .push)
+    } else {
+      // Rendered, then scrolled, once the content view gives a size.
+      renderer.deferredScrollRestores = kind != .push
+    }
     finishLoading(progress: 1)
-    loadIcon(of: document)
+    loadIcon(of: document.loaded)
   }
 
   /// Shows the current entry's address, after a fragment navigation or a

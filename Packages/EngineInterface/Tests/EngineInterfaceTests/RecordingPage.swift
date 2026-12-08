@@ -15,6 +15,14 @@ final class RecordingPage: Page {
   private(set) var canGoForward = false
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
+  var downloadsFolder = URL.downloadsDirectory
+  private var storedZoom = 1.0
+
+  var zoom: Double {
+    get { storedZoom }
+    set { storedZoom = PageZoom.limited(newValue) }
+  }
+  var downloadStarted: ((any Download) -> Void)?
 
   var contentView: AnyView {
     AnyView(Text(title))
@@ -34,6 +42,33 @@ final class RecordingPage: Page {
   /// Takes an icon the way an engine does once it has fetched one.
   func show(_ icon: PageIcon) {
     self.icon = icon
+  }
+
+  /// Starts a download the way an engine does when a response is one.
+  @discardableResult
+  func download(_ url: URL) -> RecordingDownload {
+    let name = DownloadFilename(contentDisposition: nil, url: url)
+    let download = RecordingDownload(
+      sourceURL: url, fileURL: name.uniqueFileURL(in: downloadsFolder))
+    downloadStarted?(download)
+    return download
+  }
+
+  private var findText = ""
+  private var findResult = FindResult.none
+
+  /// Finds `text` in the title, the only text this page has.
+  func find(_ text: String, direction: FindDirection) async -> FindResult {
+    let count = text.isEmpty ? 0 : title.lowercased().ranges(of: text.lowercased()).count
+    let current = text == findText ? findResult.currentMatch : nil
+    findText = text
+    findResult = FindResult.moving(from: current, matchCount: count, direction: direction)
+    return findResult
+  }
+
+  func endFind() {
+    findText = ""
+    findResult = .none
   }
 
   func reload() {}

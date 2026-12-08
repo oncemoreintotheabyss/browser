@@ -1,0 +1,1 @@
+- Added Page.zoom and PageZoom to the engine contract.

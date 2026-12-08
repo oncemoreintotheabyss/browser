@@ -45,6 +45,21 @@ public protocol Page: AnyObject, Observable {
   /// navigation to the same site is under way.
   var icon: PageIcon? { get }
 
+  /// How large the page is drawn: 1 is its own size, 2 twice as large.
+  /// The page is laid out again for the width it then has, as CSS `zoom`
+  /// on the root element does, and keeps it across navigations until
+  /// changed. The app sets it; engines limit it to ``PageZoom/range``.
+  var zoom: Double { get set }
+
+  /// The folder downloads are saved in. The app sets it; until then it is
+  /// the user's Downloads folder.
+  var downloadsFolder: URL { get set }
+
+  /// Called with each download the page starts, whoever started it: the
+  /// app keeps the ones it is told about. A page with no handler still
+  /// downloads, and nobody is told.
+  var downloadStarted: ((any Download) -> Void)? { get set }
+
   /// A view that renders the page's content. The same page may be asked for
   /// its view more than once; each view shows the same live content.
   var contentView: AnyView { get }
@@ -65,4 +80,15 @@ public protocol Page: AnyObject, Observable {
   /// Goes to the next entry in this page's history. Does nothing when
   /// ``canGoForward`` is `false`.
   func goForward()
+
+  /// Finds `text` in the page, ignoring case: highlights every match, makes
+  /// one current, and scrolls it into view. The same text again moves the
+  /// current match one step in `direction`, wrapping at the ends, as
+  /// ``FindResult/moving(from:matchCount:direction:)`` says; new text starts
+  /// over. Empty text finds nothing and removes the highlights.
+  func find(_ text: String, direction: FindDirection) async -> FindResult
+
+  /// Removes find's highlights and forgets the text, as closing the find
+  /// bar does. A selection or scroll position it left stays.
+  func endFind()
 }

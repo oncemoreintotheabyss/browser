@@ -18,6 +18,9 @@ final class FakePage: Page {
   private(set) var reloadCount = 0
   private(set) var lastNavigationFailure: NavigationFailure?
   var icon: PageIcon?
+  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  var zoom = 1.0
+  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   var currentURL: URL? {
     history.isEmpty ? nil : history[historyIndex]
@@ -39,6 +42,29 @@ final class FakePage: Page {
     history = Array(history.prefix(historyIndex + 1)) + [url]
     historyIndex = history.count - 1
     startLoading()
+  }
+
+  /// How many matches any text has in this page, as the test sets it.
+  var matchCount = 0
+
+  /// The searches asked for, in order.
+  private(set) var searches: [(text: String, direction: FindDirection)] = []
+  private(set) var hasEndedFind = false
+  private var findResult = FindResult.none
+
+  func find(_ text: String, direction: FindDirection) async -> FindResult {
+    let isSameSearch = !hasEndedFind && searches.last?.text == text
+    let current = isSameSearch ? findResult.currentMatch : nil
+    searches.append((text, direction))
+    hasEndedFind = false
+    findResult = FindResult.moving(
+      from: current, matchCount: text.isEmpty ? 0 : matchCount, direction: direction)
+    return findResult
+  }
+
+  func endFind() {
+    hasEndedFind = true
+    findResult = .none
   }
 
   func reload() {

@@ -27,6 +27,10 @@ final class SwiftPage: Page {
 
   /// The site icon, set through `loadIcon(of:)` in `SwiftPage+Icon`.
   var icon: PageIcon?
+  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+  /// Kept, not applied yet: this engine draws every page at its own size.
+  var zoom = 1.0
+  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   /// What the content view draws: the current document for the current
   /// viewport, or nil before anything has loaded. Set through `show`.

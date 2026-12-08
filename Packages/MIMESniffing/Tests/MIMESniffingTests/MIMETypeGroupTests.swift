@@ -17,7 +17,7 @@ import Testing
       let groups = MIMEType(parsing: testCase.input).map(Self.groups(of:)) ?? []
       return (name: MIMETypeTests.escaped(testCase.input), passed: groups == testCase.groups)
     }
-    try Ratchet(upstreamPath: upstreamPath).check(outcomes)
+    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
   }
 
   @Test func matchesJavaScriptEssencesIgnoringASCIICase() {

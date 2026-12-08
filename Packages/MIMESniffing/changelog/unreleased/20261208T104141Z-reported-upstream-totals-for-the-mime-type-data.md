@@ -1,0 +1,1 @@
+- Reported upstream totals for the MIME type data files from web-platform-tests.

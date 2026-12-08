@@ -204,7 +204,7 @@ final class SwiftPage: Page {
       renderer.deferredScrollRestores = kind != .push
     }
     finishLoading(progress: 1)
-    loadIcon(of: document)
+    loadIcon(of: document.loaded)
   }
 
   /// Shows the current entry's address, after a fragment navigation or a

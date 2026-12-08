@@ -9,6 +9,7 @@ import StyleOutput
 /// parse time. Keywords are kept as the CSS keyword in lowercase.
 public enum SpecifiedValue: Sendable, Hashable {
   case color(StyleColor)
+  case colorScheme(ColorSchemeValue)
   case content(GeneratedContent)
   /// `counter-reset`, `counter-increment`, or `counter-set`: the counters
   /// named, in order; empty for `none`.

@@ -1,0 +1,54 @@
+viewport 400x600
+block node=0 (0,0) 400x130
+  block node=1 (0,0) 40x20 margin=[0 360 0 0]
+    line (0,0) 40x10 baseline=8
+      text node=2 (0,0) 20x10 baseline=8 "aa"
+    line (0,10) 40x10 baseline=8
+      text node=2 (0,10) 40x10 baseline=8 "bbbb"
+  block node=3 (0,20) 70x10 margin=[0 330 0 0]
+    line (0,20) 70x10 baseline=8
+      text node=4 (0,20) 70x10 baseline=8 "aa bbbb"
+  block node=5 (0,30) 70x10 margin=[0 330 0 0]
+    line (0,30) 70x10 baseline=8
+      text node=6 (0,30) 70x10 baseline=8 "aa bbbb"
+  block node=7 (0,40) 50x20 margin=[0 350 0 0]
+    block node=8 (0,40) 50x20
+      line (0,40) 50x10 baseline=8
+        text node=9 (0,40) 20x10 baseline=8 "aa"
+      line (0,50) 50x10 baseline=8
+        text node=9 (0,50) 40x10 baseline=8 "bbbb"
+  block node=10 (0,60) 40x20 margin=[0 360 0 0]
+    line (0,60) 40x10 baseline=8
+      text node=11 (0,60) 20x10 baseline=8 "aa"
+    line (0,70) 40x10 baseline=8
+      text node=11 (0,70) 40x10 baseline=8 "bbbb"
+  block node=12 (0,80) 70x10 margin=[0 330 0 0]
+    line (0,80) 70x10 baseline=8
+      text node=13 (0,80) 70x10 baseline=8 "aa bbbb"
+  block node=14 (165,90) 70x10 margin=[0 165 0 165]
+    line (165,90) 70x10 baseline=8
+      text node=15 (165,90) 70x10 baseline=8 "aa bbbb"
+  block node=16 (0,100) 80x10 margin=[0 320 0 0] border=[0 0 0 5] padding=[0 0 0 5]
+    line (10,100) 70x10 baseline=8
+      text node=17 (10,100) 70x10 baseline=8 "aa bbbb"
+  block anonymous (0,110) 400x20
+    line (70,110) 290x20 baseline=18
+      atomicInline node=18 (70,110) 40x20
+        line (70,110) 40x10 baseline=8
+          text node=19 (70,110) 20x10 baseline=8 "aa"
+        line (70,120) 40x10 baseline=8
+          text node=19 (70,120) 40x10 baseline=8 "bbbb"
+    block node=20 (0,110) 70x10
+      line (0,110) 70x10 baseline=8
+        text node=21 (0,110) 70x10 baseline=8 "aa bbbb"
+    block node=24 (360,110) 40x20
+      block node=25 (360,110) 40x20
+        line (360,110) 40x10 baseline=8
+          text node=26 (360,110) 20x10 baseline=8 "aa"
+        line (360,120) 40x10 baseline=8
+          text node=26 (360,120) 40x10 baseline=8 "bbbb"
+  block node=22 (110,300) 40x20
+    line (110,300) 40x10 baseline=8
+      text node=23 (110,300) 20x10 baseline=8 "aa"
+    line (110,310) 40x10 baseline=8
+      text node=23 (110,310) 40x10 baseline=8 "bbbb"

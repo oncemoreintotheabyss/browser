@@ -18,6 +18,14 @@ struct ComputedElement: Hashable {
   /// inherited.
   var counters = CounterProperties.Computed()
 
+  /// The computed `color-scheme` (CSS Color Adjust 1, section 2.1).
+  /// Inherited.
+  var colorScheme = ColorSchemeValue.normal
+
+  /// The color scheme `light-dark()`, the system colors, and the initial
+  /// `color` were resolved in.
+  var usedColorScheme = ColorScheme.light
+
   /// What the root element's parent would be: nothing set, nothing
   /// inherited.
   static let initial = Self(style: .initial, customProperties: [:], content: .normal)

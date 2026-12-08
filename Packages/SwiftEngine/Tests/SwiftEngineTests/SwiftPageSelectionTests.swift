@@ -15,6 +15,11 @@ import Typesetting
     textMeasurer: FixedWidthTextMeasurer()
   )
 
+  /// Sized as the content view sizes it, before anything loads.
+  init() {
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
+  }
+
   private func load() async throws {
     page.load(URL(string: FixtureTransport.url("selection.html").serialized)!)
     try await wait { !page.isLoading }

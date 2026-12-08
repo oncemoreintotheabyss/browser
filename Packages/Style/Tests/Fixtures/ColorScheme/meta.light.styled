@@ -1,0 +1,40 @@
+html
+  color: rgb(255, 255, 255);
+  display: block;
+  head
+    color: rgb(255, 255, 255);
+    display: none;
+    "\n"
+    title
+      color: rgb(255, 255, 255);
+      display: none;
+      "The page's supported color schemes, from a meta element"
+    "\n"
+    meta
+      color: rgb(255, 255, 255);
+      display: none;
+    "\n"
+  "\n"
+  body
+    color: rgb(255, 255, 255);
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p
+      color: rgb(255, 255, 255);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "a"
+    "\n"
+    p
+      background-color: rgb(255, 255, 255);
+      color: rgb(255, 255, 255);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "b"
+    "\n\n\n"

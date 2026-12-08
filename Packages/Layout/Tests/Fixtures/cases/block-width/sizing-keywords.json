@@ -1,0 +1,269 @@
+{
+  "description": "The sizing keywords on width, min-width, and max-width (CSS Box Sizing 3, sections 3.1 and 5). The text is \"aa bbbb\" in Ahem at 10: min-content 40 (the longer word), max-content 70. In order: width min-content, 40; max-content, 70; fit-content in 400, 70; fit-content in a 50-wide parent, 50 (min(max(40, 50), 70)); max-width min-content, 40; min-width max-content over width 10, 70; max-content with auto margins, centered; max-content is a content width whatever box-sizing says, so 70 plus 10 of padding and border; an inline-block with width min-content, 40; a float with width max-content, 70; an absolutely positioned box with width min-content, 40; a float of auto width shrinks to fit a child whose width is min-content, so it is 40 too.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block",
+        "font-family": [
+          {
+            "name": "Ahem"
+          }
+        ],
+        "font-size": 10
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": "min-content"
+          },
+          "children": [
+            {
+              "node": 3,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 4,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": "max-content"
+          },
+          "children": [
+            {
+              "node": 5,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 6,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": "fit-content"
+          },
+          "children": [
+            {
+              "node": 7,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 8,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 9,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "width": "fit-content"
+              },
+              "children": [
+                {
+                  "node": 10,
+                  "text": "aa bbbb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 11,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "max-width": "min-content"
+          },
+          "children": [
+            {
+              "node": 12,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 13,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 10,
+            "min-width": "max-content"
+          },
+          "children": [
+            {
+              "node": 14,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 15,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": "max-content",
+            "margin-left": "auto",
+            "margin-right": "auto"
+          },
+          "children": [
+            {
+              "node": 16,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 17,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": "max-content",
+            "box-sizing": "border-box",
+            "padding-left": 5,
+            "border-left-style": "solid",
+            "border-left-width": 5
+          },
+          "children": [
+            {
+              "node": 18,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 19,
+          "style": {
+            "display": "inline-block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": "min-content"
+          },
+          "children": [
+            {
+              "node": 20,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 21,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "float": "left",
+            "width": "max-content"
+          },
+          "children": [
+            {
+              "node": 22,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 23,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "position": "absolute",
+            "top": 300,
+            "width": "min-content"
+          },
+          "children": [
+            {
+              "node": 24,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 25,
+          "style": { "display": "block", "float": "right", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "children": [
+            {
+              "node": 26,
+              "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": "min-content" },
+              "children": [{ "node": 27, "text": "aa bbbb" }]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

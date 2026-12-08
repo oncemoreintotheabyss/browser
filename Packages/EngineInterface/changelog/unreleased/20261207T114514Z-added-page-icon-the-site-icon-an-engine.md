@@ -1,0 +1,1 @@
+- Added Page.icon, the site icon an engine fetched, as a PageIcon.

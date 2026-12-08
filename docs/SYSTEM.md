@@ -130,3 +130,101 @@ The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the 
 - Contracts first: the plain-data types between stages (`StyleOutput`, the fragment tree, `DisplayList`, the engine protocol) landed early with fixtures, so both sides could be built in parallel.
 - Conformance suites define "done": html5lib-tests, test262, web-platform-tests, Unicode's own test files, and others. Each package keeps a ratchet: a list of expected failures that may only shrink.
 - Pull requests merge automatically when CI is green. The owner acts as product owner and architect; AI agents wrote most of the code. See the [journal](JOURNAL.md) for how that went.
+
+## Dependency graph
+
+Each package nests the packages it depends on. The ones at the top level are what nothing else in `Packages/` depends on. A package is spelled out in full the first time it appears; after that it is just its name followed by ↑. 🍁 marks a leaf, as in the tables above.
+
+- BrowserUI
+   - 🍁 BrowserData
+   - 🍁 EngineInterface
+- 🍁 EventLoop
+- HTTPCache
+   - Fetch
+      - Cookies
+         - 🍁 WebURL
+      - MIMESniffing
+         - 🍁 TextEncoding
+      - WebSecurity
+         - 🍁 WebURL
+      - 🍁 WebURL
+   - 🍁 WebURL
+- HeadlessShell
+   - 🍁 DOM
+   - DocumentLoader
+      - 🍁 DOM
+      - DocumentParser
+         - 🍁 DOM
+         - 🍁 HTMLParser
+      - Fetch ↑
+      - MIMESniffing ↑
+      - 🍁 TextEncoding
+      - 🍁 WebURL
+   - DocumentParser ↑
+   - 🍁 TextEncoding
+   - 🍁 WebURL
+- Images
+   - 🍁 DisplayList
+   - MIMESniffing ↑
+- JSShell
+   - JSHeap
+      - 🍁 JSNumerics
+   - JSInterpreter
+      - JSBytecode
+         - JSParser
+            - 🍁 JSLexer
+            - 🍁 JSRegExp
+      - JSHeap ↑
+      - 🍁 JSNumerics
+      - JSParser ↑
+      - 🍁 JSRegExp
+- JavaScriptCoreEngine
+   - 🍁 ScriptEngineInterface
+- RenderPage
+   - CSSParser
+      - 🍁 TextEncoding
+   - 🍁 DisplayList
+   - DocumentLoader ↑
+   - Layout
+      - 🍁 DisplayList
+      - 🍁 StyleOutput
+      - Typesetting
+         - 🍁 DisplayList
+   - Paint
+      - 🍁 DisplayList
+      - Layout ↑
+      - 🍁 StyleOutput
+      - Typesetting ↑
+   - Raster
+      - 🍁 DisplayList
+   - Style
+      - CSSParser ↑
+      - 🍁 DOM
+      - DocumentParser ↑
+      - Selectors
+         - CSSParser ↑
+         - 🍁 DOM
+      - 🍁 StyleOutput
+      - Typesetting ↑
+   - 🍁 StyleOutput
+   - 🍁 TextEncoding
+   - Typesetting ↑
+   - 🍁 WebURL
+- SwiftEngine
+   - Cookies ↑
+   - 🍁 DOM
+   - 🍁 DisplayList
+   - DocumentLoader ↑
+   - DocumentParser ↑
+   - 🍁 EngineInterface
+   - Fetch ↑
+   - Layout ↑
+   - Paint ↑
+   - Raster ↑
+   - Style ↑
+   - 🍁 StyleOutput
+   - Typesetting ↑
+   - 🍁 WebURL
+- 🍁 WebIDL
+- WebKitEngine
+   - 🍁 EngineInterface

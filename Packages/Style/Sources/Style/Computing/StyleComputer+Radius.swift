@@ -32,7 +32,7 @@ extension StyleComputer {
     switch value {
     case .length(let pixels): .length(pixels: max(0, pixels))
     case .percentage(let percent): .percentage(percent: max(0, percent))
-    case .calculation: value
+    case .calculation, .expression: value
     }
   }
 }

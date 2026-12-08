@@ -24,6 +24,10 @@ struct Ratchet {
   /// The upstream file, relative to `Suites/`: `html5lib-tests/encoding/tests1.dat`.
   let upstreamPath: String
 
+  /// Whether the cases checked are every test the upstream file has, so their count is its
+  /// upstream total. A ported file whose tests are counted by hand leaves it false.
+  var runsWholeFile = false
+
   var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
 
   /// Checks the outcome of every case of the upstream file, in order, and prints the
@@ -32,7 +36,11 @@ struct Ratchet {
     let failures = outcomes.filter { !$0.passed }.map(\.name)
     print(
       "CONFORMANCE \(upstreamPath): \(outcomes.count - failures.count)/\(outcomes.count) passing")
-    try reportResult(passing: outcomes.count - failures.count, total: outcomes.count)
+    try reportResult(
+      passing: outcomes.count - failures.count,
+      total: outcomes.count,
+      upstreamTotal: runsWholeFile ? outcomes.count : nil
+    )
     if Self.isUpdating {
       try write(failures)
       return
@@ -47,9 +55,14 @@ struct Ratchet {
     }
   }
 
+  /// Reports an upstream file that is not run yet, so its tests still count toward the total.
+  func reportNotRunYet(upstreamTotal: Int) throws {
+    try reportResult(passing: 0, total: 0, upstreamTotal: upstreamTotal)
+  }
+
   /// The row for the repo's conformance report: the suite and the upstream file's folder, such
   /// as "wpt html/syntax/charset", under "URL and encoding" (see the package's Decisions).
-  private func reportResult(passing: Int, total: Int) throws {
+  private func reportResult(passing: Int, total: Int, upstreamTotal: Int? = nil) throws {
     let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
     let suite = components[0]
     let path = components[1]
@@ -61,6 +74,7 @@ struct Ratchet {
       path: path,
       passing: passing,
       total: total,
+      upstreamTotal: upstreamTotal,
       expectedFailures: read().count
     ).write()
   }

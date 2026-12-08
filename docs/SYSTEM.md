@@ -136,95 +136,95 @@ The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the 
 Each package nests the packages it depends on. The ones at the top level are what nothing else in `Packages/` depends on. A package is spelled out in full the first time it appears; after that it is just its name followed by ↑. 🍁 marks a leaf, as in the tables above.
 
 - BrowserUI
-   - 🍁 BrowserData
-   - 🍁 EngineInterface
+  - 🍁 BrowserData
+  - 🍁 EngineInterface
 - 🍁 EventLoop
 - HTTPCache
-   - Fetch
-      - Cookies
-         - 🍁 WebURL
-      - MIMESniffing
-         - 🍁 TextEncoding
-      - WebSecurity
-         - 🍁 WebURL
+  - Fetch
+    - Cookies
       - 🍁 WebURL
-   - 🍁 WebURL
+    - MIMESniffing
+      - 🍁 TextEncoding
+    - WebSecurity
+      - 🍁 WebURL
+    - 🍁 WebURL
+  - 🍁 WebURL
 - HeadlessShell
-   - 🍁 DOM
-   - DocumentLoader
+  - 🍁 DOM
+  - DocumentLoader
+    - 🍁 DOM
+    - DocumentParser
       - 🍁 DOM
-      - DocumentParser
-         - 🍁 DOM
-         - 🍁 HTMLParser
-      - Fetch ↑
-      - MIMESniffing ↑
-      - 🍁 TextEncoding
-      - 🍁 WebURL
-   - DocumentParser ↑
-   - 🍁 TextEncoding
-   - 🍁 WebURL
+      - 🍁 HTMLParser
+    - Fetch ↑
+    - MIMESniffing ↑
+    - 🍁 TextEncoding
+    - 🍁 WebURL
+  - DocumentParser ↑
+  - 🍁 TextEncoding
+  - 🍁 WebURL
 - Images
-   - 🍁 DisplayList
-   - MIMESniffing ↑
+  - 🍁 DisplayList
+  - MIMESniffing ↑
 - JSShell
-   - JSHeap
-      - 🍁 JSNumerics
-   - JSInterpreter
-      - JSBytecode
-         - JSParser
-            - 🍁 JSLexer
-            - 🍁 JSRegExp
-      - JSHeap ↑
-      - 🍁 JSNumerics
-      - JSParser ↑
-      - 🍁 JSRegExp
+  - JSHeap
+    - 🍁 JSNumerics
+  - JSInterpreter
+    - JSBytecode
+      - JSParser
+        - 🍁 JSLexer
+        - 🍁 JSRegExp
+    - JSHeap ↑
+    - 🍁 JSNumerics
+    - JSParser ↑
+    - 🍁 JSRegExp
 - JavaScriptCoreEngine
-   - 🍁 ScriptEngineInterface
+  - 🍁 ScriptEngineInterface
 - RenderPage
-   - CSSParser
-      - 🍁 TextEncoding
-   - 🍁 DisplayList
-   - DocumentLoader ↑
-   - Layout
+  - CSSParser
+    - 🍁 TextEncoding
+  - 🍁 DisplayList
+  - DocumentLoader ↑
+  - Layout
+    - 🍁 DisplayList
+    - 🍁 StyleOutput
+    - Typesetting
       - 🍁 DisplayList
-      - 🍁 StyleOutput
-      - Typesetting
-         - 🍁 DisplayList
-   - Paint
-      - 🍁 DisplayList
-      - Layout ↑
-      - 🍁 StyleOutput
-      - Typesetting ↑
-   - Raster
-      - 🍁 DisplayList
-   - Style
+  - Paint
+    - 🍁 DisplayList
+    - Layout ↑
+    - 🍁 StyleOutput
+    - Typesetting ↑
+  - Raster
+    - 🍁 DisplayList
+  - Style
+    - CSSParser ↑
+    - 🍁 DOM
+    - DocumentParser ↑
+    - Selectors
       - CSSParser ↑
       - 🍁 DOM
-      - DocumentParser ↑
-      - Selectors
-         - CSSParser ↑
-         - 🍁 DOM
-      - 🍁 StyleOutput
-      - Typesetting ↑
-   - 🍁 StyleOutput
-   - 🍁 TextEncoding
-   - Typesetting ↑
-   - 🍁 WebURL
+    - 🍁 StyleOutput
+    - Typesetting ↑
+  - 🍁 StyleOutput
+  - 🍁 TextEncoding
+  - Typesetting ↑
+  - 🍁 WebURL
 - SwiftEngine
-   - Cookies ↑
-   - 🍁 DOM
-   - 🍁 DisplayList
-   - DocumentLoader ↑
-   - DocumentParser ↑
-   - 🍁 EngineInterface
-   - Fetch ↑
-   - Layout ↑
-   - Paint ↑
-   - Raster ↑
-   - Style ↑
-   - 🍁 StyleOutput
-   - Typesetting ↑
-   - 🍁 WebURL
+  - Cookies ↑
+  - 🍁 DOM
+  - 🍁 DisplayList
+  - DocumentLoader ↑
+  - DocumentParser ↑
+  - 🍁 EngineInterface
+  - Fetch ↑
+  - Layout ↑
+  - Paint ↑
+  - Raster ↑
+  - Style ↑
+  - 🍁 StyleOutput
+  - Typesetting ↑
+  - 🍁 WebURL
 - 🍁 WebIDL
 - WebKitEngine
-   - 🍁 EngineInterface
+  - 🍁 EngineInterface

@@ -2,7 +2,7 @@
 
 A web browser, a rendering engine, and a JavaScript engine, written in Swift for macOS and iOS/iPadOS on Apple Silicon.
 
-This page is the map. Each area has its own page with what works, what does not, and why things are the way they are. For the day-by-day story, read the [journal](JOURNAL.md). For conformance numbers, read [`project/CONFORMANCE.md`](../project/CONFORMANCE.md). For the plan and milestones, read [`project/PLAN.md`](../project/PLAN.md).
+This page is the map. Each area has its own page with what works, what does not, and why things are the way they are. For the day-by-day story, read the [journal](journal/README.md). For conformance numbers, read [`project/CONFORMANCE.md`](../project/CONFORMANCE.md). For the plan and milestones, read [`project/PLAN.md`](../project/PLAN.md).
 
 Every package also has an `AGENT.md` with its contract, its decisions, and its gaps. Those are written for whoever works on the package next; these pages are written for someone who wants to understand the whole.
 
@@ -129,7 +129,7 @@ The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the 
 - One package per component, so many contributors can work at once without touching the same files. The rules are in [`AGENT.md`](../AGENT.md).
 - Contracts first: the plain-data types between stages (`StyleOutput`, the fragment tree, `DisplayList`, the engine protocol) landed early with fixtures, so both sides could be built in parallel.
 - Conformance suites define "done": html5lib-tests, test262, web-platform-tests, Unicode's own test files, and others. Each package keeps a ratchet: a list of expected failures that may only shrink.
-- Pull requests merge automatically when CI is green. The owner acts as product owner and architect; AI agents wrote most of the code. See the [journal](JOURNAL.md) for how that went.
+- Pull requests merge automatically when CI is green. The owner acts as product owner and architect; AI agents wrote most of the code. See the [journal](journal/README.md) for how that went.
 
 ## Dependency graph
 

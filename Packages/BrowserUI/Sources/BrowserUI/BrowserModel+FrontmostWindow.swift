@@ -8,8 +8,8 @@ extension BrowserModel {
     frontmostWindow = window
   }
 
-  /// Shows `url` in the browser window last in front, or, when none has
-  /// been in front since it opened, the newest one.
+  /// Shows `url` in a new tab of the browser window last in front, or,
+  /// when none has been in front since it opened, of the newest one.
   ///
   /// - Returns: `false` when no browser window is open. The page is then
   ///   kept for the next window to open, and the caller opens one.
@@ -20,7 +20,7 @@ extension BrowserModel {
       return false
     }
 
-    window.show(url)
+    window.openTab(loading: url)
     return true
   }
 }

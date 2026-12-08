@@ -9,5 +9,7 @@ cd "$(dirname "$0")/.."
 # they are; the scripted redirect and header tests are ported to Swift; and
 # referrer-policy/spec.src.json (a file at the root of a listed folder's parent,
 # which a cone-mode sparse checkout includes) holds the referrer policy
-# expectations.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 fetch/api/headers fetch/api/redirect fetch/data-urls referrer-policy/generic
+# expectations. mixed-content/spec.src.json and
+# upgrade-insecure-requests/spec.src.json are read the same way, with the
+# dimensions common/security-features defines.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common/security-features fetch/api/headers fetch/api/redirect fetch/data-urls mixed-content referrer-policy/generic upgrade-insecure-requests

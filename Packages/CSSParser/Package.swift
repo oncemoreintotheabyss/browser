@@ -14,16 +14,20 @@ let package = Package(
       targets: ["CSSParser"]
     )
   ],
+  dependencies: [
+    .package(path: "../TextEncoding")
+  ],
   targets: [
     .target(
       name: "CSSParser",
+      dependencies: ["TextEncoding"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "CSSParserTests",
-      dependencies: ["CSSParser"],
+      dependencies: ["CSSParser", "TextEncoding"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- A page opened from the Bookmarks or History window opens in a new tab of the browser window last in front.

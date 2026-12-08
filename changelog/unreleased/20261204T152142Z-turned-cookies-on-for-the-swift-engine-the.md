@@ -1,0 +1,1 @@
+- Turned cookies on for the Swift engine: the app keeps them in a SQLite file and ends the last session's cookies at launch unless it restores the session.

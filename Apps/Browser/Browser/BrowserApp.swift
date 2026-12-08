@@ -5,11 +5,24 @@ import SwiftUI
 /// a browser window per scene. Everything else lives in packages.
 @main
 struct BrowserApp: App {
-  @State private var model = BrowserModel(
-    engines: EngineRegistry().engines,
-    store: DataStoreLocation(name: LaunchArguments().dataStoreName).makeStore(),
-    homeURLOverride: LaunchArguments().homeURL
-  )
+  @State private var model: BrowserModel
+
+  init() {
+    let launchArguments = LaunchArguments()
+    let dataStore = DataStoreLocation(name: launchArguments.dataStoreName).makeStore()
+    let cookieStore = CookieStoreLocation(name: launchArguments.dataStoreName).makeStore()
+    CookieSessionStart(
+      cookieStore: cookieStore,
+      dataStore: dataStore,
+      homeURLOverride: launchArguments.homeURL
+    ).run()
+    _model = State(
+      initialValue: BrowserModel(
+        engines: EngineRegistry(cookieStore: cookieStore).engines,
+        store: dataStore,
+        homeURLOverride: launchArguments.homeURL
+      ))
+  }
 
   var body: some Scene {
     browserWindows

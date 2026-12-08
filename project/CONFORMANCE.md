@@ -6,61 +6,75 @@ How a package reports its results is in the root [AGENT.md](../AGENT.md).
 
 Updated 2026-12-04 at commit `d91864d`.
 
+![Tests passing in total over time](conformance/charts/total.svg)
+
 ## By area
 
-| Area | Passing | Total | Percent |
-| :--- | ---: | ---: | ---: |
-| CSS | 1,234 | 1,246 | 99.0% |
-| HTML | 14,814 | 14,854 | 99.7% |
-| JavaScript | 66,648 | 67,414 | 98.8% |
-| Networking | 1,919 | 1,959 | 97.9% |
-| Text | 111,045 | 111,045 | 100.0% |
-| URL and encoding | 378,685 | 378,704 | 99.9% |
-| Total | 574,345 | 575,222 | 99.8% |
+| Area             | Passing |   Total | Percent | Progress             |
+| :--------------- | ------: | ------: | ------: | :------------------- |
+| CSS              |   1,234 |   1,246 |   99.0% | ███████████████████▊ |
+| HTML             |  14,814 |  14,854 |   99.7% | ███████████████████▉ |
+| JavaScript       |  66,648 |  67,414 |   98.8% | ███████████████████▊ |
+| Networking       |   1,919 |   1,959 |   97.9% | ███████████████████▌ |
+| Text             | 111,045 | 111,045 |  100.0% | ████████████████████ |
+| URL and encoding | 378,685 | 378,704 |   99.9% | ███████████████████▉ |
+| Total            | 574,345 | 575,222 |   99.8% | ███████████████████▉ |
+
+![Tests passing in CSS over time](conformance/charts/css.svg)
+
+![Tests passing in HTML over time](conformance/charts/html.svg)
+
+![Tests passing in JavaScript over time](conformance/charts/javascript.svg)
+
+![Tests passing in Networking over time](conformance/charts/networking.svg)
+
+![Tests passing in Text over time](conformance/charts/text.svg)
+
+![Tests passing in URL and encoding over time](conformance/charts/url-and-encoding.svg)
 
 ## By package
 
-| Package | Suite | Upstream | Revision | Passing | Total | Percent |
-| :--- | :--- | :--- | :--- | ---: | ---: | ---: |
-| CSSParser | css-parsing-tests | `css-parsing-tests` | `203ce36` | 176 | 188 | 93.6% |
-| CSSParser | css-tokenizer-tests | `css-tokenizer-tests` | `0db1d12` | 291 | 291 | 100.0% |
-| Cookies | http-state dates | `http-state/tests/data/dates` | `155e45c` | 70 | 70 | 100.0% |
-| Cookies | http-state parser | `http-state/tests/data/parser` | `155e45c` | 195 | 222 | 87.8% |
-| Cookies | publicsuffix-list | `publicsuffix-list/tests/tests.txt` | `adbe358` | 78 | 78 | 100.0% |
-| DocumentLoader | html5lib-tests encoding | `html5lib-tests/encoding` | `c5495c5` | 82 | 82 | 100.0% |
-| DocumentLoader | wpt encoding | `wpt/encoding` | `81d7e26` | 13 | 13 | 100.0% |
-| DocumentLoader | wpt html/syntax/charset | `wpt/html/syntax/charset` | `81d7e26` | 22 | 30 | 73.3% |
-| DocumentLoader | wpt html/syntax/parsing-html-fragments | `wpt/html/syntax/parsing-html-fragments` | `81d7e26` | 11 | 11 | 100.0% |
-| DocumentLoader | wpt html/syntax/xmldecl | `wpt/html/syntax/xmldecl` | `81d7e26` | 83 | 87 | 95.4% |
-| DocumentParser | html5lib tree construction | `wpt/html/syntax/parsing/resources` | `81d7e26` | 3,898 | 3,904 | 99.8% |
-| Fetch | wpt fetch | `wpt/fetch` | `81d7e26` | 237 | 247 | 95.9% |
-| Fetch | wpt referrer-policy | `wpt/referrer-policy/spec.src.json` | `81d7e26` | 212 | 212 | 100.0% |
-| HTMLParser | html5lib tokenizer | `html5lib-tests/tokenizer` | `c5495c5` | 7,026 | 7,046 | 99.7% |
-| HTMLParser | html5lib tree construction | `wpt/html/syntax/parsing/resources` | `81d7e26` | 3,890 | 3,904 | 99.6% |
-| JSLexer | test262 reject | `test262/test` | `44cb921` | 175 | 495 | 35.3% |
-| JSLexer | test262 tokenize | `test262/test` | `44cb921` | 20,180 | 20,200 | 99.9% |
-| JSParser | test262 parse | `test262/test` | `44cb921` | 36,885 | 37,304 | 98.8% |
-| JSParser | test262 reject | `test262/test` | `44cb921` | 8,300 | 8,300 | 100.0% |
-| JSRegExp | test262 generated RegExp | `test262/test/built-ins/RegExp` | `44cb921` | 583 | 583 | 100.0% |
-| MIMESniffing | wpt fetch/content-type/resources | `wpt/fetch/content-type/resources/content-types.json` | `81d7e26` | 20 | 20 | 100.0% |
-| MIMESniffing | wpt mimesniff/mime-types/resources | `wpt/mimesniff/mime-types/resources` | `81d7e26` | 1,102 | 1,104 | 99.8% |
-| MIMESniffing | wpt mimesniff/sniffing | `wpt/mimesniff/sniffing` | `81d7e26` | 5 | 6 | 83.3% |
-| Selectors | wpt css/selectors | `wpt/css/selectors/attribute-selectors/attribute-case` | `81d7e26` | 767 | 767 | 100.0% |
-| TextEncoding | wpt encoding | `wpt/encoding` | `81d7e26` | 372,154 | 372,154 | 100.0% |
-| Typesetting | Unicode bidi | `ucd/BidiCharacterTest.txt` | `17.0.0` | 91,707 | 91,707 | 100.0% |
-| Typesetting | Unicode line breaking | `ucd/auxiliary/LineBreakTest.txt` | `17.0.0` | 19,338 | 19,338 | 100.0% |
-| WebIDL | webidl2.js invalid | `webidl2.js/test/invalid/idl` | `f4ceade` | 101 | 102 | 99.0% |
-| WebIDL | webidl2.js syntax | `webidl2.js/test/syntax/idl` | `f4ceade` | 64 | 68 | 94.1% |
-| WebIDL | wpt interfaces parse | `wpt/interfaces` | `81d7e26` | 360 | 362 | 99.4% |
-| WebSecurity | structured-field-tests | `structured-field-tests` | `d263143` | 2,162 | 2,162 | 100.0% |
-| WebURL | wpt url | `wpt/url/resources` | `81d7e26` | 4,158 | 4,165 | 99.8% |
+| Package        | Suite                                  | Upstream                                               | Revision  | Passing |   Total | Percent | Progress             |
+| :------------- | :------------------------------------- | :----------------------------------------------------- | :-------- | ------: | ------: | ------: | :------------------- |
+| CSSParser      | css-parsing-tests                      | `css-parsing-tests`                                    | `203ce36` |     176 |     188 |   93.6% | ██████████████████▋░ |
+| CSSParser      | css-tokenizer-tests                    | `css-tokenizer-tests`                                  | `0db1d12` |     291 |     291 |  100.0% | ████████████████████ |
+| Cookies        | http-state dates                       | `http-state/tests/data/dates`                          | `155e45c` |      70 |      70 |  100.0% | ████████████████████ |
+| Cookies        | http-state parser                      | `http-state/tests/data/parser`                         | `155e45c` |     195 |     222 |   87.8% | █████████████████▌░░ |
+| Cookies        | publicsuffix-list                      | `publicsuffix-list/tests/tests.txt`                    | `adbe358` |      78 |      78 |  100.0% | ████████████████████ |
+| DocumentLoader | html5lib-tests encoding                | `html5lib-tests/encoding`                              | `c5495c5` |      82 |      82 |  100.0% | ████████████████████ |
+| DocumentLoader | wpt encoding                           | `wpt/encoding`                                         | `81d7e26` |      13 |      13 |  100.0% | ████████████████████ |
+| DocumentLoader | wpt html/syntax/charset                | `wpt/html/syntax/charset`                              | `81d7e26` |      22 |      30 |   73.3% | ██████████████▋░░░░░ |
+| DocumentLoader | wpt html/syntax/parsing-html-fragments | `wpt/html/syntax/parsing-html-fragments`               | `81d7e26` |      11 |      11 |  100.0% | ████████████████████ |
+| DocumentLoader | wpt html/syntax/xmldecl                | `wpt/html/syntax/xmldecl`                              | `81d7e26` |      83 |      87 |   95.4% | ███████████████████░ |
+| DocumentParser | html5lib tree construction             | `wpt/html/syntax/parsing/resources`                    | `81d7e26` |   3,898 |   3,904 |   99.8% | ███████████████████▉ |
+| Fetch          | wpt fetch                              | `wpt/fetch`                                            | `81d7e26` |     237 |     247 |   95.9% | ███████████████████▏ |
+| Fetch          | wpt referrer-policy                    | `wpt/referrer-policy/spec.src.json`                    | `81d7e26` |     212 |     212 |  100.0% | ████████████████████ |
+| HTMLParser     | html5lib tokenizer                     | `html5lib-tests/tokenizer`                             | `c5495c5` |   7,026 |   7,046 |   99.7% | ███████████████████▉ |
+| HTMLParser     | html5lib tree construction             | `wpt/html/syntax/parsing/resources`                    | `81d7e26` |   3,890 |   3,904 |   99.6% | ███████████████████▉ |
+| JSLexer        | test262 reject                         | `test262/test`                                         | `44cb921` |     175 |     495 |   35.3% | ███████░░░░░░░░░░░░░ |
+| JSLexer        | test262 tokenize                       | `test262/test`                                         | `44cb921` |  20,180 |  20,200 |   99.9% | ███████████████████▉ |
+| JSParser       | test262 parse                          | `test262/test`                                         | `44cb921` |  36,885 |  37,304 |   98.8% | ███████████████████▊ |
+| JSParser       | test262 reject                         | `test262/test`                                         | `44cb921` |   8,300 |   8,300 |  100.0% | ████████████████████ |
+| JSRegExp       | test262 generated RegExp               | `test262/test/built-ins/RegExp`                        | `44cb921` |     583 |     583 |  100.0% | ████████████████████ |
+| MIMESniffing   | wpt fetch/content-type/resources       | `wpt/fetch/content-type/resources/content-types.json`  | `81d7e26` |      20 |      20 |  100.0% | ████████████████████ |
+| MIMESniffing   | wpt mimesniff/mime-types/resources     | `wpt/mimesniff/mime-types/resources`                   | `81d7e26` |   1,102 |   1,104 |   99.8% | ███████████████████▉ |
+| MIMESniffing   | wpt mimesniff/sniffing                 | `wpt/mimesniff/sniffing`                               | `81d7e26` |       5 |       6 |   83.3% | ████████████████▋░░░ |
+| Selectors      | wpt css/selectors                      | `wpt/css/selectors/attribute-selectors/attribute-case` | `81d7e26` |     767 |     767 |  100.0% | ████████████████████ |
+| TextEncoding   | wpt encoding                           | `wpt/encoding`                                         | `81d7e26` | 372,154 | 372,154 |  100.0% | ████████████████████ |
+| Typesetting    | Unicode bidi                           | `ucd/BidiCharacterTest.txt`                            | `17.0.0`  |  91,707 |  91,707 |  100.0% | ████████████████████ |
+| Typesetting    | Unicode line breaking                  | `ucd/auxiliary/LineBreakTest.txt`                      | `17.0.0`  |  19,338 |  19,338 |  100.0% | ████████████████████ |
+| WebIDL         | webidl2.js invalid                     | `webidl2.js/test/invalid/idl`                          | `f4ceade` |     101 |     102 |   99.0% | ███████████████████▊ |
+| WebIDL         | webidl2.js syntax                      | `webidl2.js/test/syntax/idl`                           | `f4ceade` |      64 |      68 |   94.1% | ██████████████████▊░ |
+| WebIDL         | wpt interfaces parse                   | `wpt/interfaces`                                       | `81d7e26` |     360 |     362 |   99.4% | ███████████████████▉ |
+| WebSecurity    | structured-field-tests                 | `structured-field-tests`                               | `d263143` |   2,162 |   2,162 |  100.0% | ████████████████████ |
+| WebURL         | wpt url                                | `wpt/url/resources`                                    | `81d7e26` |   4,158 |   4,165 |   99.8% | ███████████████████▉ |
 
 ## History
 
 One row per update, newest first.
 
-| Date | Commit | Passing | Total | Percent |
-| :--- | :--- | ---: | ---: | ---: |
-| 2026-12-04 | `d91864d` | 574,345 | 575,222 | 99.8% |
-| 2026-12-04 | `2d10a14` | 566,079 | 566,901 | 99.8% |
-| 2026-12-04 | `caca7ae` | 565,630 | 566,442 | 99.8% |
+| Date       | Commit    | Passing |   Total | Percent |
+| :--------- | :-------- | ------: | ------: | ------: |
+| 2026-12-04 | `d91864d` | 574,345 | 575,222 |   99.8% |
+| 2026-12-04 | `2d10a14` | 566,079 | 566,901 |   99.8% |
+| 2026-12-04 | `caca7ae` | 565,630 | 566,442 |   99.8% |

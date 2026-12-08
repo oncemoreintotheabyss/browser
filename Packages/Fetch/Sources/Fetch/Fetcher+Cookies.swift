@@ -22,7 +22,7 @@ extension Fetcher {
       sameSiteStatus: SameSiteStatus(url: url, siteForCookies: nil),
       api: .http,
       method: request.method.rawValue,
-      isTopLevelNavigation: request.mode == .navigate && request.destination == .document
+      isTopLevelNavigation: request.isTopLevelNavigation
     )
   }
 

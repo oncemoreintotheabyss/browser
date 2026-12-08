@@ -29,8 +29,17 @@ struct AddressBar: View {
           viewModel.discardTypedAddress()
         }
       }
+      .onChange(of: viewModel.addressText, dropSelectionUnlessTyping)
       .onChange(
         of: viewModel.isAddressBarFocusRequested, initial: true, focusAndSelectAllIfRequested)
+  }
+
+  /// A selection made in one address is meaningless in the next: kept, it
+  /// shows part of the newly loaded URL as selected. Only typing keeps it.
+  private func dropSelectionUnlessTyping() {
+    guard viewModel.typedAddress == nil else { return }
+
+    selection = nil
   }
 
   private func submit() {

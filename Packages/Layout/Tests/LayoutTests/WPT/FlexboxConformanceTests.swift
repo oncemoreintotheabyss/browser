@@ -19,18 +19,25 @@ struct FlexboxConformanceTests {
   static let listFile = Fixtures.packageFolder.appending(
     path: "Tests/ExpectedFailures/wpt/\(path).txt")
 
+  static let folder = suiteRoot.appending(path: path)
+
+  /// The file names of the pages at the top of the folder that check their layout with
+  /// `check-layout-th.js`: the pages this test runs.
+  static func checkLayoutPages() throws -> [String] {
+    try FileManager.default.contentsOfDirectory(atPath: folder.path())
+      .filter { $0.hasSuffix(".html") }.sorted()
+      .filter { name in
+        let text = try? String(contentsOf: folder.appending(path: name), encoding: .utf8)
+        return text.map(CheckLayoutPage.usesCheckLayout) ?? false
+      }
+  }
+
   @Test func checkLayoutPagesMatchExpectedFailures() async throws {
     let environment = ProcessInfo.processInfo.environment
-    let folder = Self.suiteRoot.appending(path: Self.path)
-    let names = try FileManager.default.contentsOfDirectory(atPath: folder.path())
-      .filter { $0.hasSuffix(".html") }.sorted()
     var failures: Set<String> = []
     var total = 0
-    for name in names {
-      let file = folder.appending(path: name)
-      guard let text = try? String(contentsOf: file, encoding: .utf8),
-        CheckLayoutPage.usesCheckLayout(text)
-      else { continue }
+    for name in try Self.checkLayoutPages() {
+      let file = Self.folder.appending(path: name)
       total += 1
       let mismatches = try await CheckLayoutPage(file: file, suiteRoot: Self.suiteRoot).mismatches()
       guard !mismatches.isEmpty else { continue }

@@ -182,6 +182,8 @@ all: initial
   align-self: initial
   background-color: initial
   border-bottom-color: initial
+  border-bottom-left-radius: initial
+  border-bottom-right-radius: initial
   border-bottom-style: initial
   border-bottom-width: initial
   border-left-color: initial
@@ -191,9 +193,12 @@ all: initial
   border-right-style: initial
   border-right-width: initial
   border-top-color: initial
+  border-top-left-radius: initial
+  border-top-right-radius: initial
   border-top-style: initial
   border-top-width: initial
   bottom: initial
+  box-shadow: initial
   box-sizing: initial
   clear: initial
   color: initial
@@ -240,6 +245,12 @@ all: initial
   row-gap: initial
   tab-size: initial
   text-align: initial
+  text-decoration-color: initial
+  text-decoration-line: initial
+  text-decoration-style: initial
+  text-decoration-thickness: initial
+  text-shadow: initial
+  text-underline-offset: initial
   text-wrap-mode: initial
   top: initial
   vertical-align: initial

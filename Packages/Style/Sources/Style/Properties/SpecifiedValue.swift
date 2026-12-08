@@ -22,8 +22,15 @@ public enum SpecifiedValue: Sendable, Hashable {
   case integer(Int)
   case keyword(String)
   case length(SpecifiedLength)
+  /// Two lengths, horizontal then vertical: an elliptical corner's radii.
+  case lengthPair(SpecifiedLength, SpecifiedLength)
   case listStyleType(ListStyleType)
   case number(Double)
+  /// `box-shadow` or `text-shadow`: the shadows, the first on top; empty
+  /// for `none`.
+  case shadows([SpecifiedShadow])
+  /// `text-decoration-line` other than `none`.
+  case textDecorationLine(TextDecorationLine)
   /// The value of a custom property: its component values as written,
   /// without white space at either end (CSS Variables 1, section 2).
   case tokens([CSSComponentValue])

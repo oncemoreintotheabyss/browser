@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<!-- Shadows: CSS Backgrounds 3, section 6.1, and CSS Text Decoration 3, section 4. Each element's title says what it must compute to. -->
+<style>
+  .box { box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.5), inset 0 0 0 1em red; font-size: 10px; }
+  .text { text-shadow: 1px 1px; color: green; }
+</style>
+<div class="box" title="box-shadow: rgba(0, 0, 0, 0.5) 2px 3px 4px 0px, inset red 0px 0px 0px 10px"></div>
+<div class="text" title="text-shadow: currentcolor 1px 1px 0px 0px"><span title="inherits the text shadow">inner</span></div>

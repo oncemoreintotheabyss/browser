@@ -129,6 +129,81 @@ import Testing
     #expect(style.writingMode == .verticalRightToLeft)
   }
 
+  @Test func decodesShadows() throws {
+    let style = try style()
+
+    #expect(
+      style.boxShadow == [
+        Shadow(
+          offsetX: 2, offsetY: 3, blur: 4, spread: 1,
+          color: .absolute(AbsoluteColor(red: 0, green: 0, blue: 0, alpha: 0.5))),
+        Shadow(offsetX: 0, offsetY: 0, isInset: true),
+      ])
+    #expect(style.textShadow == [Shadow(offsetX: 1, offsetY: 2, blur: 3)])
+  }
+
+  @Test func decodesBorderRadii() throws {
+    let style = try style()
+
+    #expect(style.borderTopLeftRadius == CornerRadius(.length(pixels: 8)))
+    #expect(
+      style.borderTopRightRadius
+        == CornerRadius(horizontal: .length(pixels: 6), vertical: .length(pixels: 3)))
+    #expect(style.borderBottomRightRadius == CornerRadius(.percentage(percent: 10)))
+    #expect(
+      style.borderBottomLeftRadius
+        == CornerRadius(horizontal: .percentage(percent: 50), vertical: .length(pixels: 4)))
+  }
+
+  @Test func writesACircularCornerAsOneValue() throws {
+    let json = String(
+      decoding: try JSONEncoder().encode(CornerRadius(.length(pixels: 5))), as: UTF8.self)
+    #expect(json == "5")
+  }
+
+  @Test func decodesTextDecorationProperties() throws {
+    let style = try style()
+
+    #expect(
+      style.textDecorationColor == .absolute(AbsoluteColor(red: 0, green: 0, blue: 1, alpha: 1)))
+    #expect(style.textDecorationLine == TextDecorationLine(underline: true, lineThrough: true))
+    #expect(style.textDecorationStyle == .wavy)
+    #expect(style.textDecorationThickness == .length(2))
+    #expect(style.textUnderlineOffset == .length(3))
+  }
+
+  @Test(arguments: [
+    (#""none""#, TextDecorationLine.none),
+    (#"["overline"]"#, TextDecorationLine(overline: true)),
+    (
+      #"["underline", "overline", "line-through", "blink"]"#,
+      TextDecorationLine(underline: true, overline: true, lineThrough: true, blink: true)
+    ),
+  ])
+  func readsDecorationLines(json: String, expected: TextDecorationLine) throws {
+    let line = try JSONDecoder().decode(TextDecorationLine.self, from: Data(json.utf8))
+    #expect(line == expected)
+    let again = try JSONDecoder().decode(
+      TextDecorationLine.self, from: try JSONEncoder().encode(line))
+    #expect(again == expected)
+  }
+
+  @Test(arguments: [#"[]"#, #"["underline", "underline"]"#, #"["sideways"]"#, #""underline""#])
+  func refusesDecorationLinesThatAreNotOne(json: String) {
+    #expect(throws: DecodingError.self) {
+      try JSONDecoder().decode(TextDecorationLine.self, from: Data(json.utf8))
+    }
+  }
+
+  @Test func readsDecorationThicknessKeywords() throws {
+    let fromFont = try JSONDecoder().decode(
+      TextDecorationThickness.self, from: Data(#""from-font""#.utf8))
+    let auto = try JSONDecoder().decode(TextDecorationThickness.self, from: Data(#""auto""#.utf8))
+
+    #expect(fromFont == .fromFont)
+    #expect(auto == .auto)
+  }
+
   @Test func coversEveryProperty() throws {
     let keys = try encodedKeys(of: try style())
 

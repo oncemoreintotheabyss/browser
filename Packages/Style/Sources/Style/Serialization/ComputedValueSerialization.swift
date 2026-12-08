@@ -13,10 +13,17 @@ public enum ComputedValueSerialization {
     case .borderRightColor: color(style.borderRightColor)
     case .borderTopColor: color(style.borderTopColor)
     case .color: color(style.color)
+    case .boxShadow: shadows(style.boxShadow)
+    case .textShadow: shadows(style.textShadow)
+    case .textDecorationColor: color(style.textDecorationColor)
     case .borderBottomStyle: style.borderBottomStyle.rawValue
     case .borderLeftStyle: style.borderLeftStyle.rawValue
     case .borderRightStyle: style.borderRightStyle.rawValue
     case .borderTopStyle: style.borderTopStyle.rawValue
+    case .borderBottomLeftRadius: radius(style.borderBottomLeftRadius)
+    case .borderBottomRightRadius: radius(style.borderBottomRightRadius)
+    case .borderTopLeftRadius: radius(style.borderTopLeftRadius)
+    case .borderTopRightRadius: radius(style.borderTopRightRadius)
     case .borderBottomWidth: pixels(style.borderBottomWidth)
     case .borderLeftWidth: pixels(style.borderLeftWidth)
     case .borderRightWidth: pixels(style.borderRightWidth)
@@ -42,6 +49,23 @@ public enum ComputedValueSerialization {
   }
 
   /// A number with no more digits than it needs: `8`, `21.44`, `0.5`.
+  /// Shadows with every part written out, or `none`.
+  static func shadows(_ shadows: [Shadow]) -> String {
+    guard !shadows.isEmpty else { return "none" }
+    return shadows.map { shadow in
+      (shadow.isInset ? "inset " : "") + color(shadow.color) + " "
+        + [shadow.offsetX, shadow.offsetY, shadow.blur, shadow.spread].map(pixels)
+        .joined(separator: " ")
+    }.joined(separator: ", ")
+  }
+
+  /// One value for a circular corner, two for an elliptical one.
+  static func radius(_ radius: CornerRadius) -> String {
+    let horizontal = lengthPercentage(radius.horizontal)
+    guard radius.horizontal != radius.vertical else { return horizontal }
+    return horizontal + " " + lengthPercentage(radius.vertical)
+  }
+
   static func number(_ value: Double) -> String {
     if value == value.rounded(), abs(value) < 1e15 { return String(Int(value)) }
     let rounded = (value * 10_000).rounded() / 10_000

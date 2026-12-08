@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- Text decorations: CSS Text Decoration 3 and 4, and the HTML Standard's user agent rules (section 15.3.4). Each element's title says what it must compute to. -->
+<style>
+  .shorthand { text-decoration: overline wavy blue 2px; font-size: 20px; }
+  .percent { text-decoration-thickness: 10%; text-underline-offset: 25%; font-size: 20px; }
+  .reset { text-decoration: none; }
+</style>
+<p>
+  <a href="#" title="underline, from the user agent">link</a>
+  <a title="nothing: not a link without href">no link</a>
+  <u title="underline">u</u> <ins title="underline">ins</ins>
+  <s title="line-through">s</s> <del title="line-through">del</del>
+  <abbr title="dotted underline">abbr</abbr>
+  <span class="shorthand" title="overline, wavy, blue, 2px">shorthand</span>
+  <span class="percent" title="thickness 2px, offset 5px">percent</span>
+  <a href="#" class="reset" title="none">reset</a>
+</p>

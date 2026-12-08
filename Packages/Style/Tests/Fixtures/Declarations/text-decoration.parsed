@@ -1,0 +1,63 @@
+text-decoration-line: none
+  text-decoration-line: none
+text-decoration-line: underline
+  text-decoration-line: underline
+text-decoration-line: line-through underline
+  text-decoration-line: underline line-through
+text-decoration-line: underline overline line-through blink
+  text-decoration-line: underline overline line-through blink
+text-decoration-line: underline underline
+  invalid
+text-decoration-line: none underline
+  invalid
+text-decoration-line: sideways
+  invalid
+text-decoration-style: wavy
+  text-decoration-style: wavy
+text-decoration-style: groove
+  invalid
+text-decoration-color: red
+  text-decoration-color: rgba(255, 0, 0, 1)
+text-decoration-thickness: from-font
+  text-decoration-thickness: from-font
+text-decoration-thickness: 2px
+  text-decoration-thickness: 2px
+text-decoration-thickness: 10%
+  text-decoration-thickness: 10%
+text-decoration-thickness: thin
+  invalid
+text-underline-offset: auto
+  text-underline-offset: auto
+text-underline-offset: 0.2em
+  text-underline-offset: 0.2em
+text-underline-offset: 20%
+  text-underline-offset: 20%
+text-decoration: underline
+  text-decoration-line: underline
+  text-decoration-thickness: initial
+  text-decoration-style: initial
+  text-decoration-color: initial
+text-decoration: dotted underline
+  text-decoration-line: underline
+  text-decoration-thickness: initial
+  text-decoration-style: dotted
+  text-decoration-color: initial
+text-decoration: underline red 3px wavy
+  text-decoration-line: underline
+  text-decoration-thickness: 3px
+  text-decoration-style: wavy
+  text-decoration-color: rgba(255, 0, 0, 1)
+text-decoration: none
+  text-decoration-line: none
+  text-decoration-thickness: initial
+  text-decoration-style: initial
+  text-decoration-color: initial
+text-decoration: red
+  text-decoration-line: initial
+  text-decoration-thickness: initial
+  text-decoration-style: initial
+  text-decoration-color: rgba(255, 0, 0, 1)
+text-decoration: underline underline
+  invalid
+text-decoration: underline solid dotted
+  invalid

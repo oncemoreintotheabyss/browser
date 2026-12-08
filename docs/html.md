@@ -7,7 +7,7 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 - **Encoding.** `DocumentLoader` follows the HTML standard's encoding sniffing: byte order mark, the transport's `charset`, the `<meta charset>` prescan of the first 1024 bytes, and a reparse when a later `<meta>` contradicts a tentative guess. `TextEncoding` has a decoder for every encoding in the WHATWG Encoding standard.
 - **Tokenizing.** `HTMLParser`'s tokenizer implements every state of the standard, including character references with the full named entity table and parse errors with positions. The standard now tokenizes `<?target data?>` as a processing instruction, and so does this one.
 - **Tree building.** Every insertion mode, the adoption agency algorithm, foster parenting, templates, SVG and MathML foreign content, and fragment parsing. The tree builder emits events (create element, insert, append text, and so on) rather than building nodes, so the parser does not depend on the DOM.
-- **The DOM.** `DOMTree` holds every node as a fixed-size row in one array, addressed by a `NodeID`. It has the standard's mutation algorithms, traversal, lookup by `id` (indexed), tag name, and class, template contents, a change log that style and layout can read, and reclaiming of nodes nothing refers to. Every element's attributes live in one array the tree owns. `Attr` nodes, `isEqualNode`, the namespace lookups, the `CharacterData` offset methods (in UTF-16 code units), `splitText`, `toggleAttribute`, `insertAdjacentElement`, and the `ParentNode` and `ChildNode` methods that take lists are all there; `matches` and `closest` take a selector the caller supplies, so the DOM does not depend on the selector engine.
+- **The DOM.** `DOMTree` holds every node as a fixed-size row in one array, addressed by a `NodeID`. It has the standard's mutation algorithms, traversal, lookup by `id` (indexed), tag name, and class, template contents, a change log that style and layout can read, and reclaiming of nodes nothing refers to. Every element's attributes live in one array the tree owns. `Attr` nodes, `isEqualNode`, the namespace lookups, the `CharacterData` offset methods (in UTF-16 code units), `splitText`, `toggleAttribute`, `insertAdjacentElement`, and the `ParentNode` and `ChildNode` methods that take lists are all there; `matches` and `closest` take a selector the caller supplies, so the DOM does not depend on the selector engine. Boundary points, static ranges, and a selection are plain values, which the Swift engine's text selection uses.
 - **Putting it together.** `DocumentParser` applies the parser's events to a `DOMTree` and serializes HTML back out. `HeadlessShell` prints the tree of a file or URL.
 
 ## Conformance
@@ -26,7 +26,7 @@ The tokenizer failures need lone surrogates (which a Swift `String` cannot hold)
 - Scripts never run, so `document.write`, the scripted parsing tests, and anything that changes the page do not either.
 - Input is parsed whole, not as it arrives from the network.
 - No XML or plain-text documents: anything that is not HTML is refused.
-- DOM events, ranges, shadow trees, live collections, and node iterators.
+- DOM events, live ranges (ranges that follow changes to the tree), shadow trees, live collections, and node iterators.
 - An offset that splits a surrogate pair leaves U+FFFD where the half was, because a Swift `String` cannot hold a lone surrogate.
 
 ## Decisions worth knowing

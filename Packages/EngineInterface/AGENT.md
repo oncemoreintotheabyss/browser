@@ -13,7 +13,9 @@ It grows only when the app needs something from an engine that it cannot get tod
 Exposed:
 
 - `Engine`: a `Sendable` value with an `identifier`, a `name`, and `makePage()`. The app holds several and picks one per tab. The identifier is a reverse-DNS-style string that never changes once an engine ships; the app matches and stores engines by it. The name is for display only.
-- `Page`: a `@MainActor`, observable object made by an engine. State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`, `lastNavigationFailure`. Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`. Content: `contentView`.
+- `Page`: a `@MainActor`, observable object made by an engine. State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`, `lastNavigationFailure`, `icon`. Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`. Content: `contentView`.
+- `PageIcon`: a `Sendable`, `Equatable` value, the site icon an engine fetched: its `url` and the image file's `data`.
+- `IconLink`: a `<link rel="icon">` or `apple-touch-icon` an engine found, with `isIconRel(_:)`, `pixelSizes`, and `ranked(_:pixelSize:pageURL:)`, which orders the addresses to try; `preferredPixelSize` is the size engines ask for.
 - `NavigationFailure`: a `Sendable`, `Equatable` value an engine translates its own errors into: a `reason` (`cancelled`, `cannotConnectToHost`, `cannotFindHost`, `noNetwork`, `other`, `timedOut`, `tlsFailure`), the `url` that failed, and the engine's `description`.
 
 Consumed: nothing from this repo. Foundation (`URL`), Observation, and SwiftUI (`AnyView`) only.
@@ -21,7 +23,7 @@ Consumed: nothing from this repo. Foundation (`URL`), Observation, and SwiftUI (
 Who builds against it: engine adapters (`WebKitEngine`, later `SwiftEngine`) conform; the UI package and the app consume.
 A change here that breaks a dependent updates that dependent in the same PR.
 
-Deliberately left out until the app needs them: HTTP status of the loaded content, favicon, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, and engine configuration (user agent, private browsing).
+Deliberately left out until the app needs them: HTTP status of the loaded content, find in page, zoom, downloads, new-window and permission requests, JavaScript dialogs, session restore, snapshots, access to the history entries themselves, loading HTML strings or requests, and engine configuration (user agent, private browsing).
 
 ## Conformance
 
@@ -31,6 +33,7 @@ No upstream suite. The tests conform a minimal engine to the protocols and use i
 
 Newest first.
 
+- The site icon is `Page.icon`, a `PageIcon` holding the fetched image's bytes, not a URL for the app to fetch (issue 364): the icon must come through the engine's own fetching (its cookies, cache, and network rules), as the page did. The app decodes the bytes at the size and scale it shows them, so one icon serves the tab, the bookmarks, and the history. Which icon to fetch is ranked here, `IconLink.ranked`, so both engines pick alike: sized icons at least `preferredPixelSize` (64 pixels, a 16-point icon at 3x or a 32-point one at 2x) smallest first, then smaller ones largest first, then unsized ones in document order, then `/favicon.ico`; an Apple touch icon without `sizes` counts as 180. SVG icons are left out until the app can decode vector images. Rejected: a list of candidates on `Page` with a fetch command (the app would carry the engine's fetching logic), and the app passing its display scale to the engine (the bytes of an ICO or a large PNG already serve every scale).
 - `Engine.identifier` is a `String` in reverse-DNS style (`io.github.oncemoreintotheabyss.WebKitEngine`), named `identifier`, not `id`. Saved sessions store it, so it must outlive renames of the display `name` and of the Swift type. Rejected: `Identifiable` (an `any Engine` existential still does not conform, so `ForEach` gains nothing, and `id` reads as a per-instance identity rather than a per-engine one), a UUID (unreadable in a stored session and easy to paste wrong), and an enum of known engines (the contract cannot list engines that do not exist yet). Two values of the same engine type share an identifier, so it identifies the engine, not the value.
 - `NavigationFailure.Reason` has `cannotConnectToHost` beyond the cases the task asked for (cannot find host, no network, timed out, TLS failure, cancelled, other). A server that is down is one of the commonest failures and reads differently from a name that does not resolve. Everything rarer is `other`, told apart only by `description`; add a case when the app needs to act on it differently, not before.
 - A stopped navigation is reported, as `Reason.cancelled`, rather than hidden by the engine. The engine cannot know whether the app wants to react to a stop; the app decides not to show it as an error. Rejected: leaving `lastNavigationFailure` `nil` on cancel.

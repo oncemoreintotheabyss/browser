@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require_relative 'chart_set'
 require_relative 'count'
+require_relative 'markdown_table'
+require_relative 'progress_bar'
 
 module Conformance
-  # The committed report, project/CONFORMANCE.md: the totals by area, one row
-  # per result, and the history of the overall counts.
+  # The committed report, project/CONFORMANCE.md: a chart in total, the totals
+  # and a chart by area, one row per result, and the history of the overall counts.
   class Report
     INTRODUCTION = <<~MARKDOWN
       # Conformance
@@ -14,17 +17,20 @@ module Conformance
       How a package reports its results is in the root [AGENT.md](../AGENT.md).
     MARKDOWN
 
-    def initialize(history:, summary:)
-      @history = history
+    # The snapshots are oldest first, as HistoryFolder reads them.
+    def initialize(snapshots:, summary:)
+      @snapshots = snapshots
       @summary = summary
     end
 
     def to_s
-      latest = @history.entries.first
+      latest = @snapshots.last
       [
         INTRODUCTION,
         "Updated #{latest.date} at commit `#{latest.commit}`.\n",
+        chart('in total', ChartSet::TOTAL),
         "## By area\n\n#{areas}",
+        *@summary.areas.map { chart("in #{it.name}", ChartSet.file_name(it.name)) },
         "## By package\n\n#{results}",
         "## History\n\nOne row per update, newest first.\n\n#{history}"
       ].join("\n")
@@ -32,44 +38,27 @@ module Conformance
 
     private
 
+    def chart(subject, file_name) = "![Tests passing #{subject} over time](conformance/charts/#{file_name})\n"
+
     def areas
-      rows = [*@summary.areas, @summary.total].map { [it.name, *numbers(it)] }
-      table(%w[Area Passing Total Percent], rows, text_columns: 1)
+      rows = [*@summary.areas, @summary.total].map { [it.name, *numbers(it), ProgressBar.new(it).to_s] }
+      MarkdownTable.new(%w[Area Passing Total Percent Progress], rows, numbers: 1..3).to_s
     end
 
     def results
       rows = @summary.rows.map do |result|
         upstream = "`#{[result.suite, result.path].reject(&:empty?).join('/')}`"
         revision = "`#{result.revision[0, 7]}`"
-        [result.package, result.name, upstream, revision, *numbers(result)]
+        [result.package, result.name, upstream, revision, *numbers(result), ProgressBar.new(result).to_s]
       end
-      table(%w[Package Suite Upstream Revision Passing Total Percent], rows, text_columns: 4)
+      MarkdownTable.new(%w[Package Suite Upstream Revision Passing Total Percent Progress], rows, numbers: 4..6).to_s
     end
 
     def history
-      rows = @history.entries.map { [it.date, "`#{it.commit}`", *numbers(it)] }
-      table(%w[Date Commit Passing Total Percent], rows, text_columns: 2)
+      rows = @snapshots.reverse.map { [it.date, "`#{it.commit}`", *numbers(it.total)] }
+      MarkdownTable.new(%w[Date Commit Passing Total Percent], rows, numbers: 2..4).to_s
     end
 
     def numbers(count) = [Conformance.thousands(count.passing), Conformance.thousands(count.total), count.percent]
-
-    # Text columns are aligned left and number columns right, and every column
-    # is padded to its widest cell so the table lines up in plain text too.
-    def table(header, rows, text_columns:)
-      widths = column_widths([header, *rows])
-      alignments = widths.each_with_index.map { |width, index| separator(width, text: index < text_columns) }
-      lines = [header, *rows].map { pad(it, widths:, text_columns:) }
-      [lines.first, alignments, *lines.drop(1)].map { "| #{it.join(' | ')} |\n" }.join
-    end
-
-    def column_widths(lines) = lines.first.each_index.map { |index| lines.map { it[index].length }.max }
-
-    def separator(width, text:) = text ? ":#{'-' * (width - 1)}" : "#{'-' * (width - 1)}:"
-
-    def pad(cells, widths:, text_columns:)
-      cells.each_with_index.map do |cell, index|
-        index < text_columns ? cell.ljust(widths[index]) : cell.rjust(widths[index])
-      end
-    end
   end
 end

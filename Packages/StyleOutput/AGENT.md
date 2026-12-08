@@ -16,6 +16,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 - `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
 - Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Overflow`, `LineStyle`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`, `TabSize`, `LineBreak`. `letterSpacing` and `wordSpacing` are plain CSS pixels.
 - `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
+- `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `naturalAspectRatio`. Set with `StyledTree.setReplacedContent(_:of:)`, read with `replacedContent(of:)`.
 - `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
 
 Consumed from other packages: nothing.
@@ -44,7 +45,8 @@ Rules Style must keep and Layout relies on:
 - Generated content is spelled out as nodes, because Layout cannot run the cascade. A `::marker`, `::before`, or `::after` is an element node whose `origin` names the originating element and the pseudo-element, placed where CSS puts it (marker first, then `::before`, then the element's children, then `::after`), with its text as a text node inside carrying the same origin. Style resolves counters and `content` to that text.
 - A `::marker` node is the first child of an element whose `display` is a list item (`isListItem`) and whose marker has content: its text is already the marker string (`"1. "`, `"• "`). Layout places it by the list item's `listStylePosition`: `inside` lays it out as the first inline box of the item; `outside` takes it out of flow and puts it before the start edge of the item's first line box, aligned to that line's baseline, without affecting the line (CSS Lists 3, section 3.5, and the `::marker` box of section 3.1). `listStyleType` says how the marker was made, for a layout that treats bullets and numbers differently; it is not to be turned into text again.
 - `StyledNodeOrigin.node` is a `UInt64` the builder chooses and maps back to its own node. Nothing downstream interprets it.
-- Not covered yet: replaced elements (an image needs its natural size and an image identifier on the node), `::first-line` and `::first-letter` (they restyle part of a text run, so they are not nodes), and form controls.
+- A replaced element (an `<img>`) is an element node with `replacedContent(of:)`: the number of the image to draw (`ReplacedContent.image`, nil when it has not loaded) and its natural width and height in CSS pixels (nil when unknown). Its children, if any, are not laid out. Its `width` and `height` attributes are already in its style as presentational hints. Layout sizes it from its style and natural dimensions (CSS 2, sections 10.3.2 and 10.6.2); Paint draws the image over its content box.
+- Not covered yet: other replaced elements (video, canvas, embedded documents), `::first-line` and `::first-letter` (they restyle part of a text run, so they are not nodes), and form controls.
 
 ## JSON
 
@@ -73,7 +75,7 @@ A styled tree is nested the way the document is:
 } }
 ```
 
-A node with `text` is a text run. Any other node is an element and must have `style`; `children` may be left out. Reading a file adds nodes in document order, so `StyledNodeID`s count up from 0 in the order nodes appear in the file. Layout's fixtures refer to styled nodes by that number.
+A node with `text` is a text run. Any other node is an element and must have `style`; `children` may be left out. A replaced element has `"replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }`, each key optional, `{}` for an image that has not loaded. Reading a file adds nodes in document order, so `StyledNodeID`s count up from 0 in the order nodes appear in the file. Layout's fixtures refer to styled nodes by that number.
 
 `Tests/Fixtures/every-property.json` shows every property once with a value that is not its initial value, and `EveryPropertyTests` pins it.
 
@@ -84,6 +86,7 @@ A node with `text` is a text run. Any other node is an element and must have `st
 - `every-property.json`: one element with every property set to something other than its initial value.
 - `generated-content.json`: a list whose items have `::marker` nodes; an inline element with `::before` and `::after`; a `display: contents` element with a block child.
 - `headings-and-paragraphs.json`: `html`, a `display: none` `head`, and a `body` with two headings and three paragraphs, with the white space text nodes a real document has between them. One paragraph has a line break in its source text, one is centered.
+- `images.json`: a paragraph with text around two `img` elements, one showing image 1 (natural size 4 by 2, the size of `DisplayList`'s `images.json` image 1 and `Images`' `rgba-4x2.png`) at a `width` of 40 and a `height` of 20, one not loaded at 20 by 10; then a block-level `img` showing image 1 at its natural size.
 - `mixed-inline.json`: a paragraph with plain text, emphasis, nested emphasis in bold, a span with border, padding, margin, and background that is long enough to wrap, and monospace text in another size and color; a block that holds text, an inline, a block, and more text (so anonymous block boxes are needed); a block with preserved white space.
 - `nested-blocks.json`: blocks without text. A fixed-width box with margin, border, and padding holding a `border-box` child with percentage width and padding and `auto` side margins, then a sibling whose margins collapse with it and whose `max-width` applies; then three nested blocks whose top margins collapse through each other.
 
@@ -111,6 +114,12 @@ Initial values and "Inherited" come from each property's definition table in its
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Replaced content is on the node, with an image number and natural size
+
+A replaced element (an `<img>` today) carries a `ReplacedContent`: the number of the image to draw and its natural width and height, all optional because an image that has not loaded, or failed, is still a replaced element (HTML sizes it from its attributes). Whoever builds the tree has decoded the image already and chooses the number, as it chooses `StyledNodeOrigin.node`; Paint passes it on as `DisplayList.ImageIdentifier(rawValue:)`, and the one who rasters is given the image under it. So Layout and Paint read everything from the tree, and fixtures stay plain data. It is a field on the node, not a property of `ComputedStyle`: the cascade does not produce it, and `object-fit` and the like, which it does produce, belong in the style. `setReplacedContent(_:of:)` exists apart from `appendElement` so a builder can mark an element after the fact, and so the many callers of `appendElement` do not change.
+
+Rejected: the image's URL in the tree with a protocol Layout and Paint ask for sizes and identifiers (the way text is measured). Images, unlike text, are not measured by layout but known before it, and a protocol would make every fragment tree depend on a second input that fixtures could not show. Rejected: `DisplayList.ImageIdentifier` itself in the tree, which would give this package its first dependency. Rejected: a natural aspect ratio stored apart from the dimensions; a raster image has both dimensions, and SVG's ratio-only case can add a field when SVG comes.
 
 ### The package is `StyleOutput`, not `ComputedStyle`
 

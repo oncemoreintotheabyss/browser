@@ -1,18 +1,4 @@
 {
-  "history": [
-    {
-      "commit": "abc1234",
-      "date": "2026-12-03",
-      "passing": 11813,
-      "total": 11850
-    },
-    {
-      "commit": "0123abc",
-      "date": "2026-11-26",
-      "passing": 11000,
-      "total": 11850
-    }
-  ],
   "results": [
     {
       "area": "HTML",

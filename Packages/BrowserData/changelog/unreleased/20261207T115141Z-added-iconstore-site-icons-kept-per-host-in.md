@@ -1,0 +1,1 @@
+- Added IconStore: site icons kept per host, in both stores.

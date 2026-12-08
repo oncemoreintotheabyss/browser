@@ -15,20 +15,25 @@ import WebKit
 final class WebKitPage: Page {
   @ObservationIgnored private let webPage = WebPage()
   @ObservationIgnored private var navigationWatcher: Task<Void, Never>?
+  @ObservationIgnored private var iconLoad: Task<Void, Never>?
+  @ObservationIgnored private let iconSession = URLSession(configuration: .ephemeral)
 
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
 
   init() {
     navigationWatcher = Task { [weak self, webPage] in
-      await Self.watchNavigations(of: webPage) { failure in
-        self?.lastNavigationFailure = failure
-      }
+      await Self.watchNavigations(
+        of: webPage,
+        report: { failure in self?.lastNavigationFailure = failure },
+        finished: { self?.loadIcon() }
+      )
     }
   }
 
   isolated deinit {
     navigationWatcher?.cancel()
+    iconLoad?.cancel()
   }
 
   var currentURL: URL? {
@@ -87,20 +92,37 @@ final class WebKitPage: Page {
     webPage.load(next)
   }
 
+  /// Finds and fetches the icon of the document that just finished loading,
+  /// replacing any fetch still under way for an earlier one.
+  private func loadIcon() {
+    iconLoad?.cancel()
+    iconLoad = Task { [weak self, webPage, iconSession] in
+      let icon = await WebKitIconLoader(webPage: webPage, session: iconSession).load()
+      guard !Task.isCancelled else { return }
+
+      self?.icon = icon
+    }
+  }
+
   /// Follows every navigation of `webPage`, whoever started it, and reports
-  /// `nil` when one starts and a failure when one fails.
+  /// `nil` when one starts, a failure when one fails, and when one finishes.
   ///
   /// `WebPage.navigations` ends by throwing when a navigation fails, so each
   /// failure is followed by subscribing again. It ends without throwing when
   /// the task is cancelled, which is what stops the loop.
   private static func watchNavigations(
     of webPage: WebPage,
-    report: @MainActor (NavigationFailure?) -> Void
+    report: @MainActor (NavigationFailure?) -> Void,
+    finished: @MainActor () -> Void
   ) async {
     while !Task.isCancelled {
       do {
-        for try await event in webPage.navigations where event == .startedProvisionalNavigation {
-          report(nil)
+        for try await event in webPage.navigations {
+          switch event {
+          case .startedProvisionalNavigation: report(nil)
+          case .finished: finished()
+          default: break
+          }
         }
         return
       } catch {

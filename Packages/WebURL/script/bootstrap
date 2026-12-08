@@ -10,4 +10,5 @@
 set -e
 cd "$(dirname "$0")/.."
 
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 url
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 url \
+  common interfaces resources

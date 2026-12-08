@@ -18,7 +18,10 @@ import WebURL
       SecurityFeaturesFetch()
     }
     #expect(outcomes.count > 100)
-    try Ratchet(name: "wpt mixed-content", suite: "wpt", path: path).check(outcomes)
+    // The data's cases count as a whole; the generated files that test them in every context
+    // are reported as not run yet (`WPTNotRunYetTests`), so the row is not complete before.
+    try Ratchet(name: "wpt mixed-content", suite: "wpt", path: path, runsWholeFile: true)
+      .check(outcomes)
   }
 
   @Test func upgradeInsecureRequests() throws {
@@ -36,7 +39,9 @@ import WebURL
       return fetch
     }
     #expect(outcomes.count > 20)
-    try Ratchet(name: "wpt upgrade-insecure-requests", suite: "wpt", path: path).check(outcomes)
+    try Ratchet(
+      name: "wpt upgrade-insecure-requests", suite: "wpt", path: path, runsWholeFile: true
+    ).check(outcomes)
   }
 
   /// One outcome per selection with an expectation. A delivery value is tried with each

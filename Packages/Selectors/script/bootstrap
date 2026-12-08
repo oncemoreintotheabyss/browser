@@ -13,4 +13,5 @@ cd "$(dirname "$0")/.."
 # web-platform-tests, to read and port cases from by hand: nothing here can
 # run them yet. See AGENT.md, "Conformance". The same commit as the other
 # packages, so the shared cache holds one copy.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/selectors
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/selectors \
+  common css/support resources

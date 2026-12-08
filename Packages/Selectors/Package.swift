@@ -19,6 +19,8 @@ let package = Package(
     // For the tests only: the library reaches a tree through `SelectorTree`
     // and must not depend on the DOM package.
     .package(path: "../DOM"),
+    // For the tests only: counts the subtests of the files not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -30,7 +32,7 @@ let package = Package(
     ),
     .testTarget(
       name: "SelectorsTests",
-      dependencies: ["DOM", "Selectors"],
+      dependencies: ["DOM", "Selectors", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

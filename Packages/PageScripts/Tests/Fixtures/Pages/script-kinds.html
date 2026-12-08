@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<title>Every kind of script element</title>
+<script>log("inline")</script>
+<script src=deferred.js defer></script>
+<script src=async.js async></script>
+<script src=blocking.js></script>
+<script type=module>log("module")</script>
+<script nomodule>log("nomodule")</script>
+<script type="text/template">log("data block")</script>
+<script type=" TEXT/JavaScript ">log("type with spaces")</script>
+<script language=javascript>log("language")</script>
+<script type="text/javascript; charset=utf-8">log("type with a parameter")</script>
+<script src="">log("empty src")</script>
+<script src=missing.js></script>
+<script></script>
+<script>throw "thrown"</script>
+<script>log("after the throw")</script>
+<script src=blocking.js></script>

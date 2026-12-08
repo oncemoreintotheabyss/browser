@@ -127,9 +127,9 @@ border-block: 1px solid
   border-block-end-style: solid
   border-block-end-color: initial
 border-inline-start: groove 2px ThreeDFace
-  border-inline-start-width: 2px
-  border-inline-start-style: groove
-  border-inline-start-color: rgba(239, 239, 239, 1)
+  border-inline-start-width: unparsed(border-inline-start)
+  border-inline-start-style: unparsed(border-inline-start)
+  border-inline-start-color: unparsed(border-inline-start)
 border-block-width: 1px 2px
   border-block-start-width: 1px
   border-block-end-width: 2px

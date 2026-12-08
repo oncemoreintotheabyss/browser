@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Subtests from inline and external scripts</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="resources/helper.js"></script>
+<div id="log"></div>
+<script>
+  test(() => {
+    assert_equals(helperValue(), 42);
+  }, "the helper's value");
+
+  window.onload = () => {
+    test(() => {}, "after load");
+  };
+
+  setTimeout(() => {
+    test(() => {}, "after a timeout");
+  }, 10);
+</script>

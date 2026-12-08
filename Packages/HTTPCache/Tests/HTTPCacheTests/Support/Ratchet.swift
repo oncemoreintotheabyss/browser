@@ -34,6 +34,7 @@ struct Ratchet {
       path: suiteID,
       passing: passing,
       total: outcomes.count,
+      upstreamTotal: outcomes.count,
       expectedFailures: expected.count
     ).write()
     if Self.isUpdating {

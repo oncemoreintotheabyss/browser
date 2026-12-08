@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'count'
+require_relative 'coverage'
 require_relative 'result'
 
 module Conformance
@@ -37,6 +38,16 @@ module Conformance
 
     def total = count('Total', @results)
 
+    # Each area against the upstream totals of its results.
+    def area_coverage
+      @results.group_by(&:area).sort.map { |name, results| coverage(name, results) }
+    end
+
+    def total_coverage = coverage('Total', @results)
+
+    # One row of the report against its upstream total.
+    def row_coverage(row) = coverage(row.name, [row])
+
     private
 
     def row(results)
@@ -45,8 +56,19 @@ module Conformance
         passing:           results.sum(&:passing),
         path:              common_path(results.map(&:path)),
         revision:          results.map(&:revision).uniq.join(' '),
-        total:             results.sum(&:total)
+        total:             results.sum(&:total),
+        upstream_total:    upstream_total(results)
       )
+    end
+
+    def upstream_total(results)
+      totals = results.map(&:upstream_total)
+      totals.all? ? totals.sum : nil
+    end
+
+    def coverage(name, results)
+      Coverage.new(name:, passing: results.sum(&:passing), upstream: results.sum { it.upstream_total || it.total },
+                   known: results.all?(&:upstream_total))
     end
 
     def common_path(paths)

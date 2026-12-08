@@ -64,6 +64,7 @@ import Testing
       path: "BidiCharacterTest.txt",
       passing: cases.count - failures,
       total: cases.count,
+      upstreamTotal: cases.count,
       expectedFailures: Self.allowedFailures
     ).write()
     print(

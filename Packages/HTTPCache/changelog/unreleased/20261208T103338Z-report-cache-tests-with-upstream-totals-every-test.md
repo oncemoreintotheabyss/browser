@@ -1,0 +1,1 @@
+- Report cache-tests with upstream totals: every test the suite has for a browser's cache is run.

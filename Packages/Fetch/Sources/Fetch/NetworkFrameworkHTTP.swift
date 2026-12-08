@@ -1,17 +1,19 @@
 import Network
 
-/// The real `HTTPNetwork`: HTTP/1.1 over Network.framework connections, TCP for `http` and TLS
-/// for `https`. It never follows redirects, keeps no cookies, and has no cache; Fetch does what
-/// the standard says about each. App Transport Security applies to `URLSession`, not to
+/// The real `HTTPNetwork`: HTTP/1.1 and HTTP/2 over Network.framework connections, TCP for
+/// `http` and TLS for `https`, with HTTP/2 when an `https` server chooses `h2` by ALPN. It
+/// never follows redirects, keeps no cookies, and has no cache; Fetch does what the standard
+/// says about each. App Transport Security applies to `URLSession`, not to
 /// Network.framework, so plain `http` works in a sandboxed app.
 ///
-/// Persistent connections are kept and reused per scheme, host, and port; copies of one value
-/// share them.
+/// Persistent connections are kept and reused per scheme, host, and port, and HTTP/2
+/// connections are shared by every request to their endpoint; copies of one value share them.
 public struct NetworkFrameworkHTTP: HTTPNetwork {
   /// How long to wait for a connection, and for each piece of a response.
   public var timeout: Duration
 
   private let pool = HTTP1ConnectionPool()
+  private let sessions = HTTP2Sessions()
 
   public init(timeout: Duration = .seconds(60)) {
     self.timeout = timeout
@@ -19,16 +21,30 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
 
   public func send(_ request: Request) async throws -> Response {
     let connector = NetworkFrameworkConnector(timeout: timeout)
-    return try await HTTP1Client(connector: connector, pool: pool).send(request)
+    let client = HTTPClient(
+      http1: HTTP1Client(connector: connector, pool: pool),
+      alpnConnector: connector,
+      sessions: sessions
+    )
+    return try await client.send(request)
   }
 }
 
-/// Opens Network.framework connections.
-struct NetworkFrameworkConnector: HTTP1Connector {
+/// Opens Network.framework connections: without ALPN for the HTTP/1.1 pool, and offering `h2`
+/// then `http/1.1` to learn what an `https` server speaks.
+struct NetworkFrameworkConnector: HTTP1Connector, ALPNConnector {
   var timeout: Duration
 
   func connect(to endpoint: HTTP1Endpoint) async throws(NetworkError) -> any HTTP1Transport {
     try await NetworkFrameworkTransport.connect(to: endpoint, timeout: timeout)
+  }
+
+  func connect(offeringHTTP2To endpoint: HTTP1Endpoint) async throws(NetworkError)
+    -> NegotiatedTransport
+  {
+    let transport = try await NetworkFrameworkTransport.connect(
+      to: endpoint, timeout: timeout, applicationProtocols: ["h2", "http/1.1"])
+    return NegotiatedTransport(transport: transport, isHTTP2: transport.negotiatedProtocol == "h2")
   }
 }
 

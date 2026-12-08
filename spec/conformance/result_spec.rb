@@ -18,8 +18,21 @@ RSpec.describe Conformance::Result do
         path:              'tokenizer/test1.test',
         revision:          'c5495c539ca8a79c3c5107f5f14010bcff9a35d5',
         suite:             'html5lib-tests',
-        total:             5010
+        total:             5010,
+        upstream_total:    5010
       )
+    end
+
+    it 'reads a result without an upstream total as covering an unknown share of its suite' do
+      file = File.join(fixtures, 'results/HTMLParser/wpt-tree-construction.json')
+
+      expect(described_class.read(file).upstream_total).to be_nil
+    end
+
+    it 'rejects an upstream total below the tests that ran' do
+      path = File.join(fixtures, 'invalid/upstream-under-total.json')
+
+      expect { described_class.read(path) }.to raise_error(Conformance::InvalidResult, /upstreamTotal.*total/)
     end
 
     it 'rejects a file with a missing field' do
@@ -38,6 +51,12 @@ RSpec.describe Conformance::Result do
       path = File.join(fixtures, 'invalid/passing-over-total.json')
 
       expect { described_class.read(path) }.to raise_error(Conformance::InvalidResult, /passing.*total/)
+    end
+
+    it 'reads an upstream file that is not run yet: no tests ran, and its upstream total says how many it has' do
+      result = described_class.read(File.join(fixtures, 'unrun/not-run-yet.json'))
+
+      expect([result.total, result.upstream_total]).to eq([0, 15])
     end
 
     it 'rejects a result without tests, which means the suite was not found' do

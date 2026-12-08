@@ -134,6 +134,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | ------------- | --------------------------------------------------------- | ---- | --------------------------------------------------- | ------ |
 | HeadlessShell | DocumentLoader, DocumentParser, DOM, TextEncoding, WebURL | ours | Command-line tool printing the DOM of a file or URL | works  |
 | JSShell       | JSHeap, JSInterpreter                                     | ours | REPL and script runner                              | works  |
+| WPTSubtests   | HTMLParser                                                | ours | Counts a web-platform-tests file's subtests         | works  |
 
 The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the engines.
 
@@ -252,3 +253,5 @@ Each package nests the packages it depends on. The ones at the top level are wha
 - 🍁 WebIDL
 - WebKitEngine
    - 🍁 EngineInterface
+- WPTSubtests
+   - 🍁 HTMLParser

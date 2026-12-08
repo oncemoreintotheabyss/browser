@@ -26,6 +26,7 @@ struct Ratchet {
       path: folder,
       passing: outcomes.count - failures.count,
       total: outcomes.count,
+      upstreamTotal: outcomes.count,
       expectedFailures: expected.count
     ).write()
     if Self.isUpdating {

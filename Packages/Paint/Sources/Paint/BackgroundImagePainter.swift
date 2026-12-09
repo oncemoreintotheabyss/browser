@@ -30,35 +30,25 @@ struct BackgroundImagePainter {
     var commands: [Command] = []
     let images = style.backgroundImage
     for layer in images.indices.reversed() {
-      guard case .url(let reference) = images[layer],
-        let content = styledTree.image(for: reference), let image = content.image,
-        let naturalWidth = content.naturalWidth, let naturalHeight = content.naturalHeight
-      else { continue }
-      let natural = Size(width: naturalWidth, height: naturalHeight)
-      let pixels = Size(
-        width: content.pixelWidth ?? naturalWidth, height: content.pixelHeight ?? naturalHeight)
       let area = boxes.rectangle(of: Self.value(style.backgroundOrigin, layer))
-      let clipBox = Self.value(style.backgroundClip, layer)
-      let clip = paintingArea ?? boxes.rectangle(of: clipBox)
+      guard let source = LayerSource(images[layer], in: styledTree, area: area.size) else {
+        continue
+      }
+      let clip = paintingArea ?? boxes.rectangle(of: Self.value(style.backgroundClip, layer))
       let tiling = BackgroundTiling(
         area: area,
         clip: clip,
         tile: BackgroundTileSize(
           size: Self.value(style.backgroundSize, layer),
           repeatStyle: Self.value(style.backgroundRepeat, layer),
-          natural: natural,
+          natural: source.natural,
           area: area.size
         ).size,
         position: Self.value(style.backgroundPosition, layer),
         repeatStyle: Self.value(style.backgroundRepeat, layer)
       )
-      let draws = tiling.tiles().map { tile in
-        Command.drawImage(
-          image: ImageIdentifier(rawValue: image),
-          source: Rectangle(origin: .zero, size: pixels),
-          destination: tile
-        )
-      }
+      let currentColor = style.color
+      let draws = tiling.tiles().map { tile in source.command(drawing: tile, currentColor) }
       guard !draws.isEmpty else { continue }
       commands.append(.pushClip(rectangle: snapping.snap(clip)))
       commands += draws

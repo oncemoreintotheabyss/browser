@@ -1,0 +1,21 @@
+# HTTP/3 frames a server might send, one per paragraph: hex octets, `#` starts a comment.
+# Type and length are QUIC variable-length integers.
+
+# SETTINGS: QPACK_MAX_TABLE_CAPACITY 4096 (two-octet integer), QPACK_BLOCKED_STREAMS 16,
+# and a reserved identifier 0x21 = 0
+04 07 01 50 00 07 10 21 00
+
+# HEADERS with the field section 00 00 d9 (:status 200 from the static table)
+01 03 00 00 d9
+
+# DATA "hello", one frame
+00 05 68 65 6c 6c 6f
+
+# A reserved frame type 0x21 with two octets, which is ignored
+21 02 ab cd
+
+# DATA of length 0
+00 00
+
+# GOAWAY with stream ID 4
+07 01 04

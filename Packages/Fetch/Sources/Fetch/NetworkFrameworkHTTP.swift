@@ -17,19 +17,36 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   public var proxySettings: ProxySettings?
 
   private let pool = HTTP1ConnectionPool()
-  private let sessions = HTTP2Sessions()
+  /// Whether HTTP/3 is tried where a server offers it (`Alt-Svc`). Off by default until it
+  /// has been tried against more real servers.
+  public var isHTTP3Enabled: Bool
 
-  public init(timeout: Duration = .seconds(60), proxySettings: ProxySettings? = nil) {
+  private let sessions = HTTP2Sessions()
+  private let http3Sessions = HTTP3Sessions()
+  private let altServices = AltServices()
+
+  public init(
+    timeout: Duration = .seconds(60), proxySettings: ProxySettings? = nil,
+    isHTTP3Enabled: Bool = false
+  ) {
     self.timeout = timeout
     self.proxySettings = proxySettings
+    self.isHTTP3Enabled = isHTTP3Enabled
   }
 
   public func send(_ request: Request) async throws -> Response {
     let connector = NetworkFrameworkConnector(timeout: timeout, proxySettings: proxySettings)
+    // QUIC goes direct: an HTTP proxy cannot carry it.
+    let isDirect =
+      (try? HTTP1Endpoint(url: request.currentURL)).map { connector.route(for: $0) == .direct }
+      ?? false
+    let quic = NetworkFrameworkQUICConnector(timeout: min(timeout, .seconds(10)))
     let client = HTTPClient(
       http1: HTTP1Client(connector: connector, pool: pool),
       alpnConnector: connector,
-      sessions: sessions
+      sessions: sessions,
+      http3: isHTTP3Enabled && isDirect
+        ? HTTP3Route(connector: quic, sessions: http3Sessions, altServices: altServices) : nil
     )
     return try await client.send(request)
   }
@@ -42,7 +59,7 @@ struct NetworkFrameworkConnector: HTTP1Connector, ALPNConnector {
   /// nil for the system's settings, read for each connection.
   var proxySettings: ProxySettings?
 
-  private func route(for endpoint: HTTP1Endpoint) -> ProxyRoute {
+  func route(for endpoint: HTTP1Endpoint) -> ProxyRoute {
     (proxySettings ?? .system).route(for: endpoint)
   }
 

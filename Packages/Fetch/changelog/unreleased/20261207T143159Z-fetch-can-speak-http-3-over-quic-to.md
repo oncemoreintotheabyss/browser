@@ -1,0 +1,1 @@
+- Fetch can speak HTTP/3 over QUIC to servers that offer it with Alt-Svc, behind NetworkFrameworkHTTP(isHTTP3Enabled:), off by default.

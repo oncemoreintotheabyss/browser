@@ -39,7 +39,7 @@ struct Ratchet {
     try reportResult(
       passing: outcomes.count - failures.count,
       total: outcomes.count,
-      upstreamTotal: runsWholeFile ? outcomes.count : nil
+      upstreamTotal: runsWholeFile ? outcomes.count : try countedUpstreamTotal(at: outcomes.count)
     )
     if Self.isUpdating {
       try write(failures)
@@ -53,6 +53,15 @@ struct Ratchet {
     for name in expected.sorted() where passing.contains(name) {
       Issue.record("\(upstreamPath): unexpected pass, remove it from the list: \(name)")
     }
+  }
+
+  /// The subtests of a web-platform-tests file ported by hand, counted by `WPTSubtests`, and at
+  /// least as many as were ported; nil for another suite's file.
+  private func countedUpstreamTotal(at least: Int) throws -> Int? {
+    guard upstreamPath.hasPrefix("wpt/") else { return nil }
+    let path = String(upstreamPath.dropFirst("wpt/".count))
+    #expect(WPTNotRunYetTests.filesRun.contains(path))
+    return max(least, try WPTNotRunYetTests.upstreamTotal(of: path))
   }
 
   /// Reports an upstream file that is not run yet, so its tests still count toward the total.

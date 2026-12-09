@@ -26,6 +26,9 @@ struct Ratchet {
       path: folder,
       passing: outcomes.count - failures.count,
       total: outcomes.count,
+      // Every encoded file in the folder runs. The `examples` folder is left out
+      // (see `QIFSConformanceTests`): its QIF does not hold what it encodes.
+      upstreamTotal: outcomes.count,
       expectedFailures: expected.count
     ).write()
     if Self.isUpdating {

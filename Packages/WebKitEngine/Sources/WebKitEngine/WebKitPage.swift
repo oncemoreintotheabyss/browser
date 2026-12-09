@@ -15,6 +15,11 @@ import WebKit
 final class WebKitPage: Page {
   @ObservationIgnored private let downloads = WebKitDownloadStarter()
   @ObservationIgnored private let webPage: WebPage
+
+  /// What find in page last looked for and found. Changed in
+  /// `WebKitPage+Find`.
+  @ObservationIgnored var findText = ""
+  @ObservationIgnored var findResult = FindResult.none
   @ObservationIgnored private var navigationWatcher: Task<Void, Never>?
   @ObservationIgnored private var iconLoad: Task<Void, Never>?
 
@@ -117,6 +122,12 @@ final class WebKitPage: Page {
 
       self?.icon = icon
     }
+  }
+
+  /// Runs one of `WebKitFindScript`'s scripts in the page, out of its
+  /// scripts' reach. A page that cannot run it answers `nil`.
+  func callFindScript(_ script: String, _ arguments: [String: Any]) async -> Any? {
+    try? await webPage.callJavaScript(script, arguments: arguments, contentWorld: .defaultClient)
   }
 
   /// Follows every navigation of `webPage`, whoever started it, and reports

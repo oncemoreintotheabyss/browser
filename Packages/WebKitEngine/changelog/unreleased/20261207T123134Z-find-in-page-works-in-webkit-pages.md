@@ -1,0 +1,1 @@
+- Find in page works in WebKit pages.

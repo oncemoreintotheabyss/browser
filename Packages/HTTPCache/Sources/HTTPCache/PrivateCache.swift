@@ -27,11 +27,16 @@ public struct PrivateCache: HTTPCachePartition {
     self.maximumBodySize = maximumBodySize
   }
 
-  /// The cache key (section 2): the URL without its fragment. Only `GET` is stored, so the
-  /// method is left out.
-  static func primaryKey(_ url: WebURL) -> String {
+  /// The cache key (section 2): the URL without its fragment, in the request's partition.
+  /// Only `GET` is stored, so the method is left out. A request with a network partition key
+  /// has it first, then a space, which a serialized URL never holds; one without a client has
+  /// the URL alone, so entries stored before partitioning are still found.
+  ///
+  /// https://fetch.spec.whatwg.org/#determine-the-http-cache-partition
+  static func primaryKey(_ url: WebURL, for request: Request) -> String {
     // A serialized URL's first `#` starts its fragment: earlier ones are percent-encoded.
-    String(url.serialized.prefix { $0 != "#" })
+    let key = String(url.serialized.prefix { $0 != "#" })
+    return request.networkPartitionKey.map { "\($0) \(key)" } ?? key
   }
 
   /// Whether `first` and `second` have the same tuple origin.
@@ -43,15 +48,36 @@ public struct PrivateCache: HTTPCachePartition {
   public func storedResponse(for request: Request) async -> StoredResponse? {
     guard request.method == .get || request.method == .head else { return nil }
     if request.headerList.contains("Range") { return await storedPartialResponse(for: request) }
-    let entries = await store.entries(for: Self.primaryKey(request.currentURL))
+    let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
     // A stored 206 holds only part of the resource: it answers only `Range` requests.
     let entry = entries.last { $0.status != 206 && CachePolicy.matches($0, request) }
-    guard let entry else { return nil }
+    guard let entry else { return storedPartToComplete(for: request, among: entries) }
     let freshness = Freshness(entry, now: clock.now())
     let needsValidation = CachePolicy.needsValidation(
       freshness, response: entry.headerList, request: request.headerList)
     let response = Self.response(entry, age: freshness.currentAge, for: request)
-    return StoredResponse(response: response, needsValidation: needsValidation, key: entry.id)
+    return StoredResponse(
+      response: response, needsValidation: needsValidation, key: entry.id,
+      isStaleWhileRevalidate: needsValidation
+        && Self.isWithinStaleWhileRevalidate(entry, freshness, request))
+  }
+
+  /// Whether a stored response that needs validation may be used while it is validated (RFC
+  /// 5861 section 3): it would not need validation if its freshness lifetime were longer by
+  /// its `stale-while-revalidate` window, and `must-revalidate` does not forbid serving it
+  /// stale.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc5861#section-3
+  static func isWithinStaleWhileRevalidate(
+    _ entry: CacheEntry, _ freshness: Freshness, _ request: Request
+  ) -> Bool {
+    let stored = CacheControl(entry.headerList)
+    guard let window = stored.seconds("stale-while-revalidate"), !stored.contains("must-revalidate")
+    else { return false }
+    let extended = Freshness(
+      lifetime: freshness.lifetime + window, currentAge: freshness.currentAge)
+    return !CachePolicy.needsValidation(
+      extended, response: entry.headerList, request: request.headerList)
   }
 
   public func store(_ response: Response, for request: Request) async -> Response {
@@ -86,7 +112,7 @@ public struct PrivateCache: HTTPCachePartition {
     with notModified: Response,
     for request: Request
   ) async -> Response {
-    let primaryKey = Self.primaryKey(request.currentURL)
+    let primaryKey = Self.primaryKey(request.currentURL, for: request)
     let entries = await store.entries(for: primaryKey)
     guard var entry = entries.first(where: { $0.id == storedResponse.key }) else {
       return storedResponse.response
@@ -100,14 +126,14 @@ public struct PrivateCache: HTTPCachePartition {
   }
 
   public func invalidate(for request: Request, response: Response) async {
-    await store.removeAll(for: Self.primaryKey(request.currentURL))
+    await store.removeAll(for: Self.primaryKey(request.currentURL, for: request))
     // Section 4.4: and the URLs in `Location` and `Content-Location`, when same-origin.
     for name in ["Location", "Content-Location"] {
       guard let value = response.headerList.get(name),
         let url = WebURL(value, base: request.currentURL),
         Self.isSameOrigin(url, request.currentURL)
       else { continue }
-      await store.removeAll(for: Self.primaryKey(url))
+      await store.removeAll(for: Self.primaryKey(url, for: request))
     }
   }
 
@@ -117,7 +143,7 @@ public struct PrivateCache: HTTPCachePartition {
     let now = clock.now()
     return CacheEntry(
       id: UUID().uuidString,
-      primaryKey: Self.primaryKey(request.currentURL),
+      primaryKey: Self.primaryKey(request.currentURL, for: request),
       selectingHeaders: CachePolicy.selectingHeaders(names: names, request: request),
       status: response.status,
       statusMessage: response.statusMessage,

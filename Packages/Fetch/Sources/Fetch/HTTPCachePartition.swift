@@ -29,6 +29,23 @@ public protocol HTTPCachePartition: Sendable {
   /// "Invalidating stored responses" (section 4.4), after `request`, whose method is unsafe,
   /// got the non-error `response`.
   func invalidate(for request: Request, response: Response) async
+
+  /// "Combining partial content" (section 3.4): the whole response, made from a stored part
+  /// whose `rangeToRequest` was asked for and `partial`, the 206 that answered it, and stored;
+  /// nil when they do not fit together.
+  func complete(_ storedResponse: StoredResponse, with partial: Response, for request: Request)
+    async -> Response?
+}
+
+extension HTTPCachePartition {
+  /// A partition that never offers a stored part combines nothing.
+  public func complete(
+    _ storedResponse: StoredResponse, with partial: Response, for request: Request
+  )
+    async -> Response?
+  {
+    nil
+  }
 }
 
 /// A response a cache partition holds, as it would be served.
@@ -43,9 +60,26 @@ public struct StoredResponse: Sendable {
   /// The partition's name for it, so `freshen` updates this one and no other.
   public var key: String
 
-  public init(response: Response, needsValidation: Bool, key: String) {
+  /// Whether, though it needs validation, it may be used while it is validated in the
+  /// background: Fetch's "stale-while-revalidate response" (RFC 5861 section 3).
+  public var isStaleWhileRevalidate: Bool
+
+  /// For a stored part of the resource offered to a request for all of it: the `Range` value
+  /// that asks the server for the rest, whose 206 `complete(_:with:for:)` combines with it.
+  /// The stored response itself is not to be used.
+  public var rangeToRequest: String?
+
+  public init(
+    response: Response,
+    needsValidation: Bool,
+    key: String,
+    isStaleWhileRevalidate: Bool = false,
+    rangeToRequest: String? = nil
+  ) {
+    self.rangeToRequest = rangeToRequest
     self.response = response
     self.needsValidation = needsValidation
     self.key = key
+    self.isStaleWhileRevalidate = isStaleWhileRevalidate
   }
 }

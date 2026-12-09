@@ -1,0 +1,1 @@
+- Fetch serves a stale-while-revalidate response at once to a request with a client and validates it in the background.

@@ -15,7 +15,9 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../WebURL")
+    .package(path: "../WebURL"),
+    // Tests only: counts the subtests of the files not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -27,7 +29,7 @@ let package = Package(
     ),
     .testTarget(
       name: "WebSecurityTests",
-      dependencies: ["WebSecurity", "WebURL"],
+      dependencies: ["WebSecurity", "WebURL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

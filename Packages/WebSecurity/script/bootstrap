@@ -12,5 +12,6 @@ cd "$(dirname "$0")/.."
 # shared. Most cases are scripted; the data-shaped ones are ported by hand to
 # Tests/Fixtures/, citing the upstream file. mixed-content/spec.src.json and
 # upgrade-insecure-requests/spec.src.json are read as they are, with the
-# dimensions common/security-features defines.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common/security-features content-security-policy mixed-content permissions-policy secure-contexts upgrade-insecure-requests
+# dimensions common/security-features defines. common and resources are there
+# so the files not run yet can have their subtests counted.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common content-security-policy mixed-content permissions-policy resources secure-contexts upgrade-insecure-requests

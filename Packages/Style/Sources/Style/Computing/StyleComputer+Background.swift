@@ -59,6 +59,8 @@ extension StyleComputer {
     case .percentage(let percent): return .percentage(percent: 100 - percent)
     case .calculation(let pixels, let percent):
       return .calculation(pixels: -pixels, percent: 100 - percent)
+    case .expression(let expression):
+      return .expression(.sum([.percentage(100), .negate(expression)]))
     }
   }
 

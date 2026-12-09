@@ -1,0 +1,84 @@
+{
+  "commands": [
+    { "fillRectangle": { "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } }, "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" } } },
+    {
+      "fillGradient": {
+        "rectangle": { "origin": { "x": 10, "y": 10 }, "size": { "width": 120, "height": 80 } },
+        "gradient": {
+          "linear": {
+            "start": { "x": 10, "y": 10 },
+            "end": { "x": 130, "y": 10 },
+            "stops": [
+              { "offset": 0, "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 1, "color": { "red": 0, "green": 0, "blue": 1, "alpha": 1, "colorSpace": "srgb" } }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fillGradient": {
+        "rectangle": { "origin": { "x": 140, "y": 10 }, "size": { "width": 120, "height": 80 } },
+        "gradient": {
+          "linear": {
+            "start": { "x": 140, "y": 10 },
+            "end": { "x": 260, "y": 90 },
+            "stops": [
+              { "offset": 0.5, "color": { "red": 1, "green": 0.8, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 0.5, "color": { "red": 0, "green": 0.5, "blue": 0, "alpha": 1, "colorSpace": "srgb" } }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fillGradient": {
+        "rectangle": { "origin": { "x": 270, "y": 10 }, "size": { "width": 120, "height": 80 } },
+        "gradient": {
+          "linear": {
+            "start": { "x": 270, "y": 10 },
+            "end": { "x": 270, "y": 90 },
+            "stops": [
+              { "offset": 0, "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 1, "color": { "red": 0, "green": 0, "blue": 0, "alpha": 0, "colorSpace": "srgb" } }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fillGradient": {
+        "rectangle": { "origin": { "x": 10, "y": 110 }, "size": { "width": 180, "height": 80 } },
+        "gradient": {
+          "radial": {
+            "center": { "x": 100, "y": 150 },
+            "radii": { "width": 90, "height": 40 },
+            "stops": [
+              { "offset": 0, "color": { "red": 1, "green": 1, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 0.6, "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 1, "color": { "red": 0.2, "green": 0, "blue": 0.4, "alpha": 1, "colorSpace": "srgb" } }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fillGradient": {
+        "rectangle": { "origin": { "x": 210, "y": 110 }, "size": { "width": 180, "height": 80 } },
+        "gradient": {
+          "conic": {
+            "center": { "x": 300, "y": 150 },
+            "startAngle": 0,
+            "stops": [
+              { "offset": 0, "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 0.25, "color": { "red": 1, "green": 1, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 0.5, "color": { "red": 0, "green": 1, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 0.75, "color": { "red": 0, "green": 0, "blue": 1, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 1, "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" } }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

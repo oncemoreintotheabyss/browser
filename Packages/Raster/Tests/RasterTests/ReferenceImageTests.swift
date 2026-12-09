@@ -16,7 +16,7 @@ import Testing
 @Suite struct ReferenceImageTests {
   static let scales = [1.0, 2.0]
 
-  static let geometry = ["boxes", "clips-and-transforms", "images"].flatMap { name in
+  static let geometry = ["boxes", "clips-and-transforms", "gradients", "images"].flatMap { name in
     scales.map { scale in
       ReferenceImage(name: name, scale: scale, channelTolerance: 8, differingShare: 0.001)
     }

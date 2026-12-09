@@ -13,12 +13,13 @@ Not here: anything that draws, measures, shapes, decodes, or lays out. No CoreGr
 Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 
 - `DisplayList`: the list. `commands`, `append(_:)`, `append(contentsOf:)`, `reserveCapacity(_:)`.
-- `Command`: one step. Drawing: `fillRectangle`, `fillRoundedRectangle`, `drawBorder`, `drawGlyphRun`, `drawImage`. State: `pushClip`, `pushRoundedClip`, `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
+- `Command`: one step. Drawing: `fillRectangle`, `fillRoundedRectangle`, `fillGradient`, `drawBorder`, `drawGlyphRun`, `drawImage`. State: `pushClip`, `pushRoundedClip`, `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
 - Geometry: `Point`, `Size`, `Rectangle`, `RoundedRectangle`, `AffineTransform`.
 - Color: `Color`, `ColorSpace`.
 - Borders: `Border`, `BorderEdge`, `BorderStyle`.
 - Text: `GlyphRun`, `Glyph`, `Font`, `FontSource`, `FontVariation`, `FontIdentifier`.
 - Images: `ImageIdentifier`.
+- Gradients: `Gradient` (`linear` from a start point to an end point, `radial` out to an ellipse's radii, `conic` around a center from a start angle in CSS degrees) and `GradientStop` (offset from 0 to 1 and color). Interpolation is of premultiplied sRGB components; past the first and last stops their colors continue.
 
 Consumed from other packages: nothing.
 
@@ -45,6 +46,7 @@ Every type uses the `Codable` conformance the compiler synthesizes, so the JSON 
 - `boxes.json`: backgrounds; a border with four different widths and colors; a rounded fill with a rounded border; a fill with elliptical corners; dashed, dotted, and double sides with one side absent; two translucent fills that overlap.
 - `clips-and-transforms.json`: a rounded clip inside a rectangular clip; a rotation and scale inside a translation; an opacity group whose two fills overlap; a clip inside a scale; a fill rotated by 30 degrees.
 - `every-command.json`: one of each command, values chosen to be told apart, not to look like anything.
+- `gradients.json`: a linear gradient left to right, a hard stop across a diagonal, a fade from red to transparent over white, an elliptical radial gradient, and a conic gradient around four colors starting at the top.
 - `images.json`: image 1 is 4 pixels wide and 2 tall, drawn whole and then cropped to its right half. Image 2 is deliberately one the consumer has not been given.
 - `text-lines.json`: six lines of text in Helvetica, Helvetica Bold, Courier, and Times New Roman Italic, fonts that ship with every macOS and iOS.
 
@@ -63,6 +65,10 @@ There is no upstream suite for a display list; it is this project's own format. 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### A gradient fills a rectangle with final geometry and stops
+
+`fillGradient` takes a rectangle and a `Gradient` whose geometry is in the list's coordinates and whose stops are final: offsets from 0 to 1, in order. Everything CSS adds (gradient lines from angles and corners, `closest-side` and the other sizes, stop positions in lengths, missing positions, repeating gradients) is the producer's, so a rasterizer only draws. Interpolation is premultiplied sRGB, CSS's for gradients without an interpolation color space. Rejected: CSS's own gradient syntax in the list (every consumer would reimplement CSS Images); a repeat flag (a repeating gradient is its stops spread over the painted area, which Paint knows and a rasterizer would have to work out again); separate commands per kind (the clip, the stops, and the extend rules are shared). Not covered: interpolation in other color spaces and hue methods, and dithering.
 
 ### Big payloads are stored out of line, so a command is 72 bytes
 

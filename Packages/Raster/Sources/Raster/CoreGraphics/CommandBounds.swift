@@ -18,6 +18,7 @@ enum CommandBounds {
     case .drawBorder(let border): CGRect(border.outline.rectangle)
     case .drawGlyphRun(let glyphRun): bounds(of: glyphRun)
     case .drawImage(_, _, let destination): CGRect(destination)
+    case .fillGradient(let rectangle, _): CGRect(rectangle)
     case .fillRectangle(let rectangle, _): CGRect(rectangle)
     case .fillRoundedRectangle(let roundedRectangle, _): CGRect(roundedRectangle.rectangle)
     default: nil

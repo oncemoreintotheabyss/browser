@@ -18,6 +18,9 @@ public enum Command: Sendable, Hashable, Codable {
   /// at the image's top-left corner.
   case drawImage(image: ImageIdentifier, source: Rectangle, destination: Rectangle)
 
+  /// Fills a rectangle with a gradient, in the same coordinates.
+  indirect case fillGradient(rectangle: Rectangle, gradient: Gradient)
+
   /// Fills a rectangle with a color.
   case fillRectangle(rectangle: Rectangle, color: Color)
 

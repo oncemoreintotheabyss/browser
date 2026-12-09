@@ -29,10 +29,12 @@ struct PageCanvas: View, Equatable {
           key: BandKey(rendering: shownCount, band: index, scale: displayScale),
           displayList: bands.displayList(ofBand: index),
           size: bands.size(ofBand: index),
+          decodedImages: rendered.images,
           images: images,
-          drawAhead: { [images] in
+          drawAhead: { [images, decodedImages = rendered.images] in
             await images.drawAhead(
-              of: BandKey(rendering: shownCount, band: index, scale: displayScale), in: bands)
+              of: BandKey(rendering: shownCount, band: index, scale: displayScale), in: bands,
+              decodedImages: decodedImages)
           }
         )
       }

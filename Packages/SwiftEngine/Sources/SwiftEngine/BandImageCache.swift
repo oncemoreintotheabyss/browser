@@ -44,13 +44,22 @@ final class BandImageCache {
   /// Makes sure the picture for `key` is drawn: draws `displayList` at
   /// `size` off the main actor unless it is kept or already being drawn.
   /// A picture of a rendering no longer shown when it is done is dropped.
-  func draw(_ key: BandKey, displayList: DisplayList, size: Size) async {
+  /// `decodedImages` are the page's images the list's `drawImage` commands
+  /// name.
+  func draw(
+    _ key: BandKey,
+    displayList: DisplayList,
+    size: Size,
+    decodedImages: [ImageIdentifier: CGImage] = [:]
+  ) async {
     if images[key] != nil {
       return markUsed(key)
     }
     guard key.rendering == rendering, drawing.insert(key).inserted else { return }
     drawCount += 1
-    let image = await Self.image(of: displayList, size: size, scale: key.scale)
+    let resources = RasterResources(images: decodedImages)
+    let image = await Self.image(
+      of: displayList, size: size, scale: key.scale, resources: resources)
     drawing.remove(key)
     guard let image, key.rendering == rendering else { return }
     images[key] = image
@@ -68,11 +77,15 @@ final class BandImageCache {
   /// The list drawn into an image, with how long it took in the log; nil
   /// when it cannot be drawn.
   @concurrent
-  private static func image(of displayList: DisplayList, size: Size, scale: Double) async
-    -> CGImage?
-  {
+  private static func image(
+    of displayList: DisplayList,
+    size: Size,
+    scale: Double,
+    resources: RasterResources
+  ) async -> CGImage? {
     TimingLog.measure("Band of \(size.width) by \(size.height) at \(scale)x") {
-      let bitmap = try? CoreGraphicsRasterizer().render(displayList, size: size, scale: scale)
+      let bitmap = try? CoreGraphicsRasterizer().render(
+        displayList, size: size, scale: scale, resources: resources)
       return try? bitmap?.makeImage()
     }
   }

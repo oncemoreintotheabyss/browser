@@ -16,16 +16,20 @@ struct PagePreparation: Sendable {
     DocumentTitle(tree: document.tree.dom, document: document.document).text
   }
 
-  /// The document with its author stylesheets: `style` elements, and
-  /// `link rel=stylesheet` and `@import` fetched, once per document.
+  /// The document with its author stylesheets (`style` elements, and
+  /// `link rel=stylesheet` and `@import` fetched) and its `img` elements'
+  /// images, fetched at the same time, once per document.
   @concurrent
   func prepare(_ document: LoadedDocument) async -> PreparedDocument {
     let start = ContinuousClock.now
-    defer { TimingLog.log("Stylesheets of \(document.url.serialized)", since: start) }
+    defer {
+      TimingLog.log("Stylesheets and images of \(document.url.serialized)", since: start)
+    }
     let loader = PageStylesheetLoader(document: document, fetcher: subresources)
+    async let images = PageImageLoader(document: document, fetcher: subresources).images()
     let stylesheets = await DocumentStylesheets.authorStylesheets(
       in: document.tree.dom, document: document.document, loader: loader)
-    return PreparedDocument(loaded: document, stylesheets: stylesheets)
+    return PreparedDocument(loaded: document, stylesheets: stylesheets, images: await images)
   }
 
   /// The document styled, laid out, and painted for `viewport`.
@@ -37,6 +41,7 @@ struct PagePreparation: Sendable {
       RenderedPage(
         document: document.loaded,
         authorStylesheets: document.stylesheets,
+        images: document.images,
         viewport: viewport.size,
         scale: viewport.scale,
         textMeasurer: textMeasurer

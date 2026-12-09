@@ -85,6 +85,7 @@ public struct BrowserWindow: View {
   {
     switch sheet {
     case .bookmarks: LibrarySheet(model: model, window: viewModel, section: .bookmarks)
+    case .downloads: DownloadsSheet(list: model.downloads)
     case .history: LibrarySheet(model: model, window: viewModel, section: .history)
     case .settings: SettingsSheet(model: model)
     }

@@ -5,9 +5,12 @@ import RenderPage
 import StyleOutput
 import Testing
 
+// Serialized until #617: too many font queries in flight at once hang the
+// system's font daemon.
+
 /// The sample pages through every stage, from their HTML and from their
 /// styled trees, compared with their reference images.
-@Suite struct SampleTests {
+@Suite(.serialized) struct SampleTests {
   struct Sample: Sendable, CustomTestStringConvertible {
     var name: String
     var scale: Double
@@ -54,6 +57,31 @@ import Testing
   func htmlMatchesItsReferenceImage(sample: Sample) async throws {
     let png = try await sample.pipeline.png(of: .html(sample.html))
     try expectMatch(png, sample: sample, path: "html")
+  }
+
+  /// Images are read from files beside the HTML, so this page is drawn from
+  /// its HTML only; a styled tree names images by number and carries none.
+  @Test(arguments: [1.0, 2.0])
+  func imagesMatchTheirReferenceImage(scale: Double) async throws {
+    let sample = Sample(name: "images", scale: scale, hasText: true)
+    let png = try await sample.pipeline.png(of: .html(sample.html))
+    if ReferenceImage.isRecording {
+      try png.write(to: sample.reference)
+    }
+    try expectMatch(png, sample: sample, path: "html")
+  }
+
+  @Test func imagesAreReadOnceAndNumberedInTreeOrder() async throws {
+    let sample = Sample(name: "images", scale: 1, hasText: true)
+    let page = try await sample.pipeline.styledPage(ofHTMLFile: sample.html)
+    let replaced = (0..<page.tree.count).map(StyledNodeID.init(index:))
+      .compactMap { page.tree.replacedContent(of: $0) }
+    let colors = ReplacedContent(
+      image: 1, naturalWidth: 4, naturalHeight: 2, pixelWidth: 4, pixelHeight: 2)
+
+    #expect(replaced == [colors, colors, colors, ReplacedContent()])
+    #expect(page.images.count == 1)
+    #expect(page.images[ImageIdentifier(rawValue: 1)]?.width == 4)
   }
 
   /// Style's output for each page is its styled tree, except where Style

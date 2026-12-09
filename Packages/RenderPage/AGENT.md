@@ -14,7 +14,7 @@ Exposed:
 
 - The executable `render-page`. `script/run` builds and runs it, passing every argument through; paths are relative to where it is run from.
 - `RenderOptions`: the arguments, read with `RenderOptions(arguments:)`, and `RenderOptions.usage`. `RenderError` for arguments it cannot read.
-- `PagePipeline(viewport:scale:)`: `styledTree(ofHTMLFile:) async` (DocumentLoader's encoding sniffing and parse, then Style's `StyleResolver.styleDocument` for the viewport, with `TextMeasurer` and `FileStylesheetLoader`), `fragmentTree(for:)` (Layout with Typesetting's `TextMeasurer`), `displayList(for:styledTree:)` (Paint with the system's fonts), `bitmap(of:)` (Raster's `CoreGraphicsRasterizer`), and `png(of: RenderOptions.Input) async`.
+- `PagePipeline(viewport:scale:)`: `styledTree(ofHTMLFile:) async` (DocumentLoader's encoding sniffing and parse, then Style's `StyleResolver.styleDocument` for the viewport, with `TextMeasurer` and `FileStylesheetLoader`), `styledPage(ofHTMLFile:) async` (the same with the page's local images, a `StyledPage`: the tree and the images by number), `fragmentTree(for:)` (Layout with Typesetting's `TextMeasurer`), `displayList(for:styledTree:)` (Paint with the system's fonts), `bitmap(of:images:)` (Raster's `CoreGraphicsRasterizer`), and `png(of: RenderOptions.Input) async`.
 
 Consumed: `DocumentLoader` and `TransportResponse` from DocumentLoader, `StyleResolver`, `MediaEnvironment`, and `StylesheetLoading` from Style, `CSSStylesheetDecoding` from CSSParser, `Encoding` from TextEncoding, `WebURL`, `DocumentLayout` from Layout, `DocumentPainter` from Paint, `CoreGraphicsRasterizer` and `PNGEncoder` from Raster, `TextMeasurer` from Typesetting, and the JSON forms of `StyledTree`, `FragmentTree`, and `DisplayList`.
 
@@ -36,7 +36,7 @@ script/run --display-list list.json --output list.png
 
 The viewport is the picture: `--width` by `--height` CSS pixels, drawn at `--scale` device pixels per CSS pixel. A fragment tree keeps the viewport it was laid out for; the picture is still the size the arguments give.
 
-`--html` reads the file as a local file (UTF-8 detection on, no `Content-Type`), styles it for a viewport of `--width` by `--height` with the user agent style sheet, the page's `style` elements, and the stylesheets it links to (`<link rel=stylesheet>`) and imports (`@import`), read from the file system relative to the HTML file, and goes on as `--styled-tree` does. Font-relative units (`ex`, `ch`, `cap`, `ic`) use the system's font metrics. Scripts are not run; images are not fetched, and neither is anything outside a `file` URL.
+`--html` reads the file as a local file (UTF-8 detection on, no `Content-Type`), styles it for a viewport of `--width` by `--height` with the user agent style sheet, the page's `style` elements, and the stylesheets it links to (`<link rel=stylesheet>`) and imports (`@import`), read from the file system relative to the HTML file, and goes on as `--styled-tree` does. Font-relative units (`ex`, `ch`, `cap`, `ic`) use the system's font metrics. Each `img` element's `src` is resolved against the file's URL and read when it names a local file, decoded with `Images`, and handed to Raster (`LocalImages`); an image that is not a file, missing, or undecodable stays an empty box sized by its attributes. Scripts are not run, and nothing outside a `file` URL is fetched.
 
 ## Samples
 
@@ -44,6 +44,7 @@ The viewport is the picture: `--width` by `--height` CSS pixels, drawn at `--sca
 
 - `boxes`: a bordered card with a dashed and a centered double-bordered box inside, an `overflow: hidden` box clipping a taller child, a box at half opacity, and the body's background on the canvas.
 - `headings-and-paragraphs`: two headings and two paragraphs, one wrapping; also at 2x.
+- `images`: an image scaled by its `width` and `height` attributes in a line of text, the same 4 by 2 image (`colors-4x2.png`, a copy of `Images`' `rgba-4x2.png`, with a transparent pixel) at its natural size, a block-level one centered by `auto` margins with a border and padding, and a missing image sized by its attributes. Drawn from its HTML only, at 1x and 2x: a styled tree names images but holds none.
 - `mixed-inline-text`: italic, bold, a bordered and padded span that breaks across two lines, monospace code in another color and size, and a centered blue paragraph.
 
 `SampleTests` draws each twice, from its styled tree and from its HTML, and compares both with its PNG; it also checks that Style gives each page its styled tree (`mixed-inline-text` is a known issue until Style sizes monospace text as browsers do). The tolerances are Raster's: 8 per channel and 0.1% of pixels for `boxes`, 48 per channel and 1% of pixels for pages with text. A failure writes what was drawn to `.build/reference-image-failures/`. To write the reference images again, then look at each before committing:
@@ -77,6 +78,10 @@ The tests expected to fail are listed one per line in `Tests/ExpectedFailures/wp
 Newest first. What was chosen, what was rejected, and why.
 
 - Linked and imported stylesheets are read from the file system by `FileStylesheetLoader`: a `link`'s URL resolves against the HTML file's URL (not a `base` element's), an `@import`'s against its stylesheet's, only `file` URLs are read, and the bytes are decoded by CSSParser's `CSSStylesheetDecoding` with the page's encoding as the fallback; a file that cannot be read is left out. Style's loading is asynchronous, so `styledTree(ofHTMLFile:)` and `png(of:)` are too; the tool's top-level code awaits them. Rejected: fetching `http` links, which would make a local rendering depend on the network.
+
+### Images are read from local files, before layout, numbered in tree order
+
+`--html` loads every `img` before laying out, synchronously, since the tool draws one picture and has nothing to show in between. `src` is resolved with `WebURL` against the file's own URL, and only `file` URLs are read: the tool does not touch the network, so a sample's picture cannot depend on it. Each distinct URL is decoded once and numbered from 1 in tree order, so the same page always gives the same display list. Rejected: a `--image` flag for styled-tree inputs (a styled tree names images by number only); load the HTML for that.
 
 ### The samples' styled trees were checked against Style and replaced by its output
 

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Images</title>
+<style>
+  body { background: #fffbe6; font: 16px Helvetica, sans-serif; margin: 12px; }
+  .framed { border: 2px solid #333; padding: 4px; background: white; }
+  .centered { display: block; margin: 12px auto; width: 160px; }
+  .missing { border: 1px dashed #c00; }
+</style>
+</head>
+<body>
+<p>An image <img src="colors-4x2.png" width="64" height="32"> in a line of text, and one at its natural size: <img src="colors-4x2.png">.</p>
+<img class="centered framed" src="colors-4x2.png">
+<p>Not found, sized by its attributes: <img class="missing" src="missing.png" width="48" height="24"></p>
+</body>
+</html>

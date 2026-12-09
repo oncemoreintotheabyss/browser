@@ -1,0 +1,1 @@
+- Fetch's HTTP/2 connection stops a server that sends past the receive windows it offered, with FLOW_CONTROL_ERROR.

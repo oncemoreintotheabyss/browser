@@ -8,15 +8,15 @@ import HPACK
 ///
 /// https://www.rfc-editor.org/rfc/rfc9113
 actor HTTP2Connection {
-  /// The stream receive window this end offers, larger than the default 65,535 octets so a
-  /// fast server is not held back by round trips.
-  static let localStreamWindow = 1 << 20
-  /// The connection receive window this end offers.
-  static let localConnectionWindow = 1 << 24
   static let defaultWindow = 65_535
   static let maximumWindow = Int(Int32.max)
 
   let transport: any HTTP1Transport
+  /// The stream receive window this end offers, larger than the default 65,535 octets so a
+  /// fast server is not held back by round trips.
+  let localStreamWindow: Int
+  /// The connection receive window this end offers.
+  let localConnectionWindow: Int
   var parser = HTTP2FrameParser()
   var encoder = HPACKEncoder()
   var decoder = HPACKDecoder()
@@ -27,6 +27,8 @@ actor HTTP2Connection {
   var nextStreamID: UInt32 = 1
   var connectionSendWindow = defaultWindow
   var connectionUnacknowledged = 0
+  /// How much more DATA the server may send on the connection before this end opens it.
+  var connectionReceiveWindow: Int
   /// A header block whose CONTINUATION frames are still to come.
   var pendingBlock: HTTP2PendingBlock?
   /// Set once the connection has failed or the server has said GOAWAY.
@@ -37,21 +39,30 @@ actor HTTP2Connection {
   private var outbox: [[UInt8]] = []
   var isWriting = false
 
-  init(transport: any HTTP1Transport) {
+  init(
+    transport: any HTTP1Transport,
+    localStreamWindow: Int = 1 << 20,
+    localConnectionWindow: Int = 1 << 24
+  ) {
     self.transport = transport
+    self.localStreamWindow = localStreamWindow
+    self.localConnectionWindow = localConnectionWindow
+    connectionReceiveWindow = localConnectionWindow
   }
 
   /// Sends the connection preface and this end's settings, and starts reading.
   func start() {
     let settings: [HTTP2Setting] = [
       HTTP2Setting(.enablePush, 0),
-      HTTP2Setting(.initialWindowSize, UInt32(Self.localStreamWindow)),
+      HTTP2Setting(.initialWindowSize, UInt32(localStreamWindow)),
     ]
-    enqueue(
-      HTTP2Frame.clientPreface + HTTP2Frame.settings(settings).bytes
-        + HTTP2Frame.windowUpdate(
-          streamID: 0, increment: UInt32(Self.localConnectionWindow - Self.defaultWindow)
-        ).bytes)
+    var preface = HTTP2Frame.clientPreface + HTTP2Frame.settings(settings).bytes
+    // A WINDOW_UPDATE of 0 is an error: the connection window starts at the default.
+    let increment = localConnectionWindow - Self.defaultWindow
+    if increment > 0 {
+      preface += HTTP2Frame.windowUpdate(streamID: 0, increment: UInt32(increment)).bytes
+    }
+    enqueue(preface)
     Task { await self.read() }
   }
 
@@ -70,7 +81,8 @@ actor HTTP2Connection {
     }
     let streamID = nextStreamID
     nextStreamID += 2
-    streams[streamID] = HTTP2Stream(sendWindow: peer.initialWindowSize)
+    streams[streamID] = HTTP2Stream(
+      sendWindow: peer.initialWindowSize, receiveWindow: localStreamWindow)
     let body = request.body ?? []
     let block = encoder.encode(HTTP2RequestHead.fields(for: request))
     enqueue(headerFrames(streamID, block, isEndStream: body.isEmpty).flatMap(\.bytes))

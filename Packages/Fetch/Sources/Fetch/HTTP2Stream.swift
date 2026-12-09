@@ -16,11 +16,14 @@ struct HTTP2Stream {
   var failure: HTTP2StreamFailure?
   /// How much body this end may still send.
   var sendWindow: Int
+  /// How much more DATA the server may send on the stream before this end opens it.
+  var receiveWindow: Int
   /// Body octets read since the last WINDOW_UPDATE for the stream.
   var unacknowledged = 0
 
-  init(sendWindow: Int) {
+  init(sendWindow: Int, receiveWindow: Int) {
     self.sendWindow = sendWindow
+    self.receiveWindow = receiveWindow
   }
 
   /// Open or half-closed: counted against the server's SETTINGS_MAX_CONCURRENT_STREAMS.

@@ -57,4 +57,10 @@ import WPTSubtests
     #expect(count.names == ["the only subtest this file can be seen to have"])
     #expect(!count.isExact)
   }
+
+  @Test func aLoopOverTheStandInsEndsInALowerBound() throws {
+    let count = try count("loops/stand-in-loop.window.js")
+    #expect(count.names.contains("before the loop"))
+    #expect(!count.isExact)
+  }
 }

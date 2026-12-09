@@ -12,6 +12,7 @@ It does not judge any subtest, and it is a test-time tool: no product code depen
 
 - `WPTTestFile(path:suiteFolder:)`: a test file, by its path in a web-platform-tests checkout. `kind()`, `globals()` (the scopes it runs in, from `META: global`), and `scripts()` (what it runs, in order, without the harness).
 - `WPTSubtestCounter().count(_:)` gives a `WPTSubtestCount`: the subtests' `names`, and `isExact`, which is false when the count is only a lower bound, with `reasons` saying why.
+- `WPTTestDirectory(path:suiteFolder:)`: a directory of the checkout. `testFiles()` finds its tests as WPT's manifest does (not in `resources`, `support`, or `tools`; not a reference, hidden, or manual; a page that is a testharness.js test or a reftest, or an `.any.js`, `.window.js`, or `.worker.js` script), and `subtestCounts()` counts each.
 
 The count is for one global scope. An `.any.js` file runs once per scope `globals()` lists, and web-platform-tests counts each run; a caller that counts every scope multiplies.
 

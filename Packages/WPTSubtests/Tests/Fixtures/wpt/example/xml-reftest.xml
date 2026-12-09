@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>A reftest in a file with the .xml extension</title>
+    <link rel="match" href="reftest-ref.html"/>
+  </head>
+  <body>
+    <p>The manifest reads .xml files as XHTML.</p>
+  </body>
+</html>

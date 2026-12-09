@@ -45,4 +45,8 @@ import WPTSubtests
     #expect(scripts.first?.path == "example/resources/not-fetched.js")
     #expect(scripts.first?.source == nil)
   }
+
+  @Test func readsAPageInTheEncodingItsByteOrderMarkNames() throws {
+    #expect(try file("encodings/utf-16le.html").kind() == .testharness)
+  }
 }

@@ -21,6 +21,9 @@ public final class BrowserModel {
   /// The bookmarks, kept up to date for menus and lists.
   let bookmarks: BookmarkLibrary
 
+  /// Site icons for tabs, bookmarks, and history, shared by every window.
+  let siteIcons: SiteIcons
+
   /// Whether the settings and the saved session have been read.
   private(set) var isLoaded = false
 
@@ -70,6 +73,7 @@ public final class BrowserModel {
     self.homeURLOverride = homeURLOverride
     self.sessionSaveDelay = sessionSaveDelay
     bookmarks = BookmarkLibrary(store: store)
+    siteIcons = SiteIcons(store: store)
   }
 
   isolated deinit {
@@ -110,7 +114,8 @@ public final class BrowserModel {
     let window = BrowserWindowViewModel(
       engines: engines,
       searchProvider: settings.searchProvider,
-      store: store
+      store: store,
+      siteIcons: siteIcons
     )
     if let url = urlForNextWindow {
       window.openTab(loading: url)

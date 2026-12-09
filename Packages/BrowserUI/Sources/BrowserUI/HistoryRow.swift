@@ -1,13 +1,14 @@
 import BrowserData
 import SwiftUI
 
-/// One visit in the history list: the page's title, its address, and when.
+/// One visit in the history list: its site's icon, the page's title, its address, and when.
 struct HistoryRow: View {
   let visit: HistoryVisit
 
   var body: some View {
     VStack(alignment: .leading, spacing: 2) {
       HStack {
+        SiteIconView(url: visit.url)
         Text(visit.title.isEmpty ? visit.url.absoluteString : visit.title)
           .lineLimit(1)
         Spacer()

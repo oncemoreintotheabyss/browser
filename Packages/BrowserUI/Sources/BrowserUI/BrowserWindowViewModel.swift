@@ -44,6 +44,9 @@ final class BrowserWindowViewModel: Identifiable {
   /// Where the window's tabs find bookmarks and history, or `nil` for none.
   private let store: (any BrowserDataStore)?
 
+  /// Where the window's tabs show their pages' icons, or `nil` for none.
+  private let siteIcons: SiteIcons?
+
   /// Whether the window's tabs record the pages they show in history. A
   /// private window will not.
   private let recordsHistory: Bool
@@ -52,11 +55,13 @@ final class BrowserWindowViewModel: Identifiable {
     engines: [any Engine],
     searchProvider: SearchProvider,
     store: (any BrowserDataStore)? = nil,
+    siteIcons: SiteIcons? = nil,
     recordsHistory: Bool = true
   ) {
     self.engines = engines
     self.searchProvider = searchProvider
     self.store = store
+    self.siteIcons = siteIcons
     self.recordsHistory = recordsHistory
   }
 
@@ -98,6 +103,7 @@ final class BrowserWindowViewModel: Identifiable {
       searchProvider: searchProvider,
       history: recordsHistory ? store : nil,
       suggestionStore: store,
+      siteIcons: siteIcons,
       restoredURL: restoredURL
     )
   }

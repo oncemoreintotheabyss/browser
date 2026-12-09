@@ -19,6 +19,10 @@ public enum SpecifiedValue: Sendable, Hashable {
   case fontSize(FontSize)
   case fontStyle(FontStyle)
   case fontWeight(FontWeight)
+  /// A grid placement: `auto`, a line, or a span.
+  case gridLine(GridLine)
+  /// A track list, `repeat()` expanded; empty for `none`.
+  case gridTracks([SpecifiedTrackSize])
   case integer(Int)
   case keyword(String)
   case length(SpecifiedLength)

@@ -31,6 +31,8 @@ enum ValueDescription {
     case .fontSize(let size): fontSize(size)
     case .fontStyle(let style): fontStyle(style)
     case .fontWeight(let weight): fontWeight(weight)
+    case .gridLine(let line): "grid-line \(line)"
+    case .gridTracks(let tracks): tracks.isEmpty ? "tracks none" : "tracks \(tracks.map(track))"
     case .integer(let integer): "integer \(integer)"
     case .keyword(let keyword): keyword
     case .length(let length): self.length(length)
@@ -49,6 +51,24 @@ enum ValueDescription {
         }.joined(separator: ", ")
     case .textDecorationLine(let line): textDecorationLine(line)
     case .tokens(let tokens): "tokens(\(tokens.count))"
+    }
+  }
+
+  static func track(_ size: SpecifiedTrackSize) -> String {
+    switch size {
+    case .breadth(let breadth): self.breadth(breadth)
+    case .minmax(let minimum, let maximum): "minmax(\(breadth(minimum)), \(breadth(maximum)))"
+    case .fitContent(let limit): "fit-content(\(length(limit)))"
+    }
+  }
+
+  static func breadth(_ breadth: SpecifiedTrackBreadth) -> String {
+    switch breadth {
+    case .length(let value): length(value)
+    case .flex(let fraction): number(fraction) + "fr"
+    case .minContent: "min-content"
+    case .maxContent: "max-content"
+    case .auto: "auto"
     }
   }
 

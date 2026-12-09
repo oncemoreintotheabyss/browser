@@ -14,6 +14,9 @@ let package = Package(
       targets: ["WebURL"]
     )
   ],
+  dependencies: [
+    .package(path: "../WPTSubtests")
+  ],
   targets: [
     .target(
       name: "WebURL",
@@ -23,7 +26,7 @@ let package = Package(
     ),
     .testTarget(
       name: "WebURLTests",
-      dependencies: ["WebURL"],
+      dependencies: ["WebURL", "WPTSubtests"],
       exclude: ["ExpectedFailures"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

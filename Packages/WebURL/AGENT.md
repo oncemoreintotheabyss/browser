@@ -49,7 +49,7 @@ The expected failures are listed per upstream file in `Tests/WebURLTests/Expecte
 
 `ConformanceRatchet` also writes each file's counts to `.build/conformance/` under the name `wpt url`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
-Not run: the `URLSearchParams` tests (out of scope), `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM.
+Not run: the `URLSearchParams` tests (out of scope), `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM. `WPTNotRunYetTests` reports each of them as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's.
 
 ### Foundation measurement
 
@@ -88,6 +88,7 @@ What is behind the categories:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- The `wpt url` row's upstream total is the whole `url` directory (issue 585). Each data file the ratchets run counts as its cases, and stands for the test file that reads it (`url-constructor.any.js` for `urltestdata.json`, and so on); every other test file is reported as not run yet with its subtests, counted by running it in JavaScriptCore through the test-only dependency on `WPTSubtests` (which brings `HTMLParser`; the library itself still depends on nothing). Each file is counted in one global scope, though web-platform-tests runs an `.any.js` file in a window and a worker: the scopes exercise the same parser, so counting both would only double the denominator. A file the counter finds no subtest in counts one, and a count that is only a lower bound (`idlharness.any.js`, whose subtests come from IDL) is reported as it is: either way the row cannot be complete while the file is not run. Rejected: leaving those files out, which hid most of the suite.
 - The seven expected failures in `IdnaTestV2.json` are left to the system ICU. Each input holds an unassigned code point (U+3F8CD or U+3E8AC) that the test expects to pass through; ICU 78.1 (Unicode 17.0) reports `UIDNA_ERROR_DISALLOWED` for it. Fixing this means replacing ICU's mapping table with our own, which is the work the ICU decision avoided. They will pass by themselves if a later ICU changes, and the ratchet will then ask for the list to shrink.
 - Test inputs with lone surrogates are converted to U+FFFD before parsing, in the JSON text, because a Swift `String` cannot hold a lone surrogate and Foundation's JSON parser rejects the file. This is the same conversion JavaScript's USVString applies before `new URL()` sees the string. The public API takes `String`, so a caller with UTF-16 input (the JavaScript bindings) must do that conversion too.
 - The `<a>` and `<area>` variants of the upstream tests (`a-element.html`, `url-setters-a-area.window.js`, the element half of `toascii.window.js`) are not run here. They need a DOM and belong to whichever package implements `HTMLHyperlinkElementUtils`.
@@ -112,5 +113,5 @@ Newest first. What was chosen, what was rejected, and why.
 - A percent-encode set answers per UTF-8 byte, not per code point. Every set in the standard contains all non-ASCII code points, so the two are equivalent and the byte form avoids a second pass.
 - Implement the standard's parser in Swift rather than wrap Foundation. Foundation matches 44% of `urltestdata.json`, and the mismatches are not a thin layer: they are in every component and in what counts as a failure. A wrapper would have to pre-parse the input to fix the scheme, host, path, and failure rules, which is the standard's state machine anyway, with Foundation's RFC 3986 behavior left underneath to work around. Rejected: wrapping `URL`; wrapping `URLComponents` (same numbers, and it has no base URL support of its own).
 - The measurement stays in the test target as a test that prints its report and asserts nothing about the counts. The counts depend on the operating system's Foundation, not on this package, so pinning them would fail CI for reasons unrelated to a change here.
-- Conformance suite pinned to WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78`, fetching only the `url` folder.
+- Conformance suite pinned to WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78`, fetching the `url` folder, and `common`, `interfaces`, and `resources` for the scripts its test files include.
 - Package and module name `WebURL`. Rejected: `URL`, which collides with Foundation's `URL` in every file that imports both; `URLStandard` and `WHATWGURL`, which are longer without being clearer.

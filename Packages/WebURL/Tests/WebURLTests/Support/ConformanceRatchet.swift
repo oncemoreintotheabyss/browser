@@ -36,6 +36,8 @@ struct ConformanceRatchet {
       path: "url/resources/\(upstreamFile)",
       passing: results.count { $0.passed },
       total: results.count,
+      // Every ratchet runs its whole data file.
+      upstreamTotal: results.count,
       expectedFailures: (try? loadExpectedFailures())?.count ?? 0
     ).write()
 

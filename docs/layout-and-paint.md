@@ -10,6 +10,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 - **Floats and `clear`**, and relative positioning.
 - **List markers.** Outside markers sit before the list item's first line, on its baseline, without moving it; inside markers are the first thing on the line.
 - **Flexbox.** Rows and columns, reversed or not, on one line or wrapping; growing and shrinking with min and max sizes; `order`; gaps; `justify-content`, `align-items`, `align-self`, and `align-content`; auto margins; text in a flex container as an anonymous item. Not yet: baseline alignment and absolutely positioned children.
+- **Grid.** Templates with lengths, percentages, `fr`, `minmax()`, `fit-content()`, `repeat()`, and the content-sized keywords; implicit tracks; placement by line numbers and spans and by auto-placement (rows or columns, sparse or dense); gaps; and items stretched or aligned in their areas.
 - **Tables.** Rows and cells in columns sized by CSS 2's automatic algorithm, tables that shrink to fit or fill a given width, header and footer groups, anonymous rows and cells, captions, and `vertical-align` in cells.
 - **Absolute and fixed positioning.** Boxes leave normal flow and are placed in their containing block (the nearest positioned ancestor's padding box, or the viewport) by CSS 2's width and height equations, from their static position when their insets are `auto`.
 - **Paint.** `Paint` walks the fragment tree in CSS 2's painting order (Appendix E): canvas background propagated from the root or body, backgrounds, borders in every line style, rounded corners (`border-radius`, on backgrounds, borders, and `overflow` clips), text, text decorations (link underlines, overlines, line-throughs, propagated from ancestors in each box's own color, style, and thickness), `visibility`, `opacity`, `overflow` clipping, floats, and stacking contexts with `z-index`.
@@ -27,7 +28,7 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 
 - Sticky positioning (laid out as static).
 - `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
-- Grid; in tables, spanning cells, `border-spacing`, collapsed borders, and the fixed layout algorithm; replaced elements (images, and image list markers), justification, `text-indent`.
+- In grids, named lines and areas, `auto-fill` and `auto-fit`, baseline alignment, and `subgrid`; in tables, spanning cells, `border-spacing`, collapsed borders, and the fixed layout algorithm; replaced elements (images, and image list markers), justification, `text-indent`.
 - Background images, shadows, transforms. Wavy text decorations (drawn straight), `text-underline-position`, and skipping ink under descenders. Rounded corners on the pieces of a broken inline box round every piece.
 - Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.
 - Acid1. `Packages/RenderPage/AGENT.md` lists exactly what each stage lacks to render it.

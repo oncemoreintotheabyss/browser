@@ -1,3 +1,4 @@
+import DisplayList
 import EngineInterface
 import Foundation
 import Testing
@@ -14,6 +15,7 @@ import Typesetting
   )
 
   private func loadFixture() async throws {
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
     page.load(URL(string: FixtureTransport.url("find.html").serialized)!)
     try await wait { !page.isLoading && page.rendered != nil }
   }

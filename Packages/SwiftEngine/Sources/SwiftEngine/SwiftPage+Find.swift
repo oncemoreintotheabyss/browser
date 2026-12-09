@@ -38,6 +38,6 @@ extension SwiftPage {
       anchor: pageText.boundaryPoint(for: start), focus: pageText.boundaryPoint(for: end))
     findSelection = found
     select(found)
-    scroll(to: match.top - viewport.size.height / 3)
+    scroll(to: match.top - shownViewportHeight / 3)
   }
 }

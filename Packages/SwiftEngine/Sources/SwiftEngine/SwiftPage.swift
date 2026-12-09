@@ -80,6 +80,12 @@ final class SwiftPage: Page {
   @ObservationIgnored private var navigationCount = 0
   @ObservationIgnored var iconLoad: Task<Void, Never>?
 
+  /// What find in page last looked for, found, and selected. Changed in
+  /// `SwiftPage+Find`.
+  @ObservationIgnored var findText = ""
+  @ObservationIgnored var findResult = FindResult.none
+  @ObservationIgnored var findSelection: DOM.Selection?
+
   init(fetcher: DocumentFetcher, textMeasurer: any TextMeasuring = TextMeasurer()) {
     self.fetcher = fetcher
     preparation = PagePreparation(

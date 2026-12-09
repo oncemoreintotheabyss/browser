@@ -24,7 +24,7 @@ extension SwiftPage {
   }
 
   /// The height of the viewport the shown rendering was made for.
-  private var shownViewportHeight: Double {
+  var shownViewportHeight: Double {
     renderer.shownViewport?.size.height ?? viewport?.size.height ?? 0
   }
 

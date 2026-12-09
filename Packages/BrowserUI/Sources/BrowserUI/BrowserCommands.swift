@@ -42,6 +42,17 @@ public struct BrowserCommands: Commands {
           .keyboardShortcut("w", modifiers: [.command, .shift])
       }
     }
+    CommandGroup(after: .textEditing) {
+      Button("Find…", action: showFindBar)
+        .keyboardShortcut("f", modifiers: .command)
+        .disabled(tab == nil)
+      Button("Find Next", action: findNext)
+        .keyboardShortcut("g", modifiers: .command)
+        .disabled(tab?.findBar.text.isEmpty != false)
+      Button("Find Previous", action: findPrevious)
+        .keyboardShortcut("g", modifiers: [.command, .shift])
+        .disabled(tab?.findBar.text.isEmpty != false)
+    }
     CommandGroup(before: .toolbar) {
       Button("Reload Page", action: reload)
         .keyboardShortcut("r", modifiers: .command)
@@ -54,6 +65,16 @@ public struct BrowserCommands: Commands {
           .keyboardShortcut(.tab, modifiers: .control)
           .disabled(window?.nextEngine == nil)
       }
+      Divider()
+      Button("Actual Size", action: resetZoom)
+        .keyboardShortcut("0", modifiers: .command)
+        .disabled(tab == nil || tab?.zoom == 1)
+      Button("Zoom In", action: zoomIn)
+        .keyboardShortcut("+", modifiers: .command)
+        .disabled(tab == nil)
+      Button("Zoom Out", action: zoomOut)
+        .keyboardShortcut("-", modifiers: .command)
+        .disabled(tab == nil)
       Divider()
     }
     CommandMenu("History") {
@@ -79,6 +100,11 @@ public struct BrowserCommands: Commands {
       BookmarkMenuItems(nodes: model.bookmarks.tree, open: open)
     }
     CommandGroup(before: .windowArrangement) {
+      #if os(macOS)
+        Button("Downloads", action: showDownloads)
+          .keyboardShortcut("l", modifiers: [.command, .option])
+        Divider()
+      #endif
       Button("Select Previous Tab", action: selectPreviousTab)
         .keyboardShortcut("[", modifiers: [.command, .shift])
         .disabled(hasOneTabAtMost)
@@ -117,6 +143,32 @@ public struct BrowserCommands: Commands {
     tab?.reload()
   }
 
+  private func showFindBar() {
+    tab?.showFindBar()
+  }
+
+  private func findNext() {
+    guard let tab else { return }
+    Task { await tab.findNext() }
+  }
+
+  private func findPrevious() {
+    guard let tab else { return }
+    Task { await tab.findPrevious() }
+  }
+
+  private func resetZoom() {
+    tab?.resetZoom()
+  }
+
+  private func zoomIn() {
+    tab?.zoomIn()
+  }
+
+  private func zoomOut() {
+    tab?.zoomOut()
+  }
+
   private func stopLoading() {
     tab?.stopLoading()
   }
@@ -150,6 +202,12 @@ public struct BrowserCommands: Commands {
       window?.presentedSheet = .history
     #endif
   }
+
+  #if os(macOS)
+    private func showDownloads() {
+      openWindow(id: DownloadsWindow.sceneID)
+    }
+  #endif
 
   private func showBookmarks() {
     #if os(macOS)

@@ -13,13 +13,14 @@ Not here: anything that draws, measures, shapes, decodes, or lays out. No CoreGr
 Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 
 - `DisplayList`: the list. `commands`, `append(_:)`, `append(contentsOf:)`, `reserveCapacity(_:)`.
-- `Command`: one step. Drawing: `fillRectangle`, `fillRoundedRectangle`, `fillGradient`, `drawBorder`, `drawGlyphRun`, `drawImage`. State: `pushClip`, `pushRoundedClip`, `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
+- `Command`: one step. Drawing: `fillRectangle`, `fillRoundedRectangle`, `fillGradient`, `drawBorder`, `drawBoxShadow`, `drawGlyphRun`, `drawTextShadow`, `drawImage`. State: `pushClip`, `pushRoundedClip`, `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
 - Geometry: `Point`, `Size`, `Rectangle`, `RoundedRectangle`, `AffineTransform`.
 - Color: `Color`, `ColorSpace`.
 - Borders: `Border`, `BorderEdge`, `BorderStyle`.
 - Text: `GlyphRun`, `Glyph`, `Font`, `FontSource`, `FontVariation`, `FontIdentifier`.
 - Images: `ImageIdentifier`.
 - Gradients: `Gradient` (`linear` from a start point to an end point, `radial` out to an ellipse's radii, `conic` around a center from a start angle in CSS degrees) and `GradientStop` (offset from 0 to 1 and color). Interpolation is of premultiplied sRGB components; past the first and last stops their colors continue.
+- Shadows: `BoxShadow` (a box's outer or inner shadow, without the box: the box, offset, CSS blur radius, spread, color) and `TextShadow` (a glyph run's shadow, without the glyphs).
 
 Consumed from other packages: nothing.
 
@@ -47,6 +48,7 @@ Every type uses the `Codable` conformance the compiler synthesizes, so the JSON 
 - `clips-and-transforms.json`: a rounded clip inside a rectangular clip; a rotation and scale inside a translation; an opacity group whose two fills overlap; a clip inside a scale; a fill rotated by 30 degrees.
 - `every-command.json`: one of each command, values chosen to be told apart, not to look like anything.
 - `gradients.json`: a linear gradient left to right, a hard stop across a diagonal, a fade from red to transparent over white, an elliptical radial gradient, and a conic gradient around four colors starting at the top.
+- `shadows.json`: an outer blurred shadow under a box, an unblurred spread around a rounded box, an inner shadow, and a text shadow under bold text.
 - `images.json`: image 1 is 4 pixels wide and 2 tall, drawn whole and then cropped to its right half. Image 2 is deliberately one the consumer has not been given.
 - `text-lines.json`: six lines of text in Helvetica, Helvetica Bold, Courier, and Times New Roman Italic, fonts that ship with every macOS and iOS.
 
@@ -65,6 +67,10 @@ There is no upstream suite for a display list; it is this project's own format. 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Shadows are commands that draw only the shadow
+
+`drawBoxShadow` and `drawTextShadow` draw a shadow and nothing else; the box's background and the glyphs are their own commands, painted after. CSS paints a box's outer shadows under its background, its inner shadows over it and under the border, and text shadows under the text, each list with its first shadow on top, which is an order Paint can give plainly as commands. An outer shadow is only drawn outside its box, as CSS says, so a box with a transparent background does not show its own shadow through it. Rejected: a `pushShadow`/`popShadow` scope that shadows whatever is drawn inside it (CoreGraphics' model): CSS shadows are not the shadow of what is drawn (an outer box shadow is the box's shape, whether or not it has a background) and one element can have several, so a scope would need its contents drawn once per shadow.
 
 ### A gradient fills a rectangle with final geometry and stops
 

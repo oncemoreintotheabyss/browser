@@ -1,0 +1,37 @@
+import StyleOutput
+
+/// One layer's specified value of a background layer property:
+/// `background-image`, `-position`, `-size`, `-repeat`, `-origin`, or
+/// `-clip`. A declaration of one of them is a list of these, all of one
+/// kind (`SpecifiedValue.backgroundLayers`).
+public enum BackgroundLayerValue: Sendable, Hashable {
+  case box(BackgroundBox)
+  case image(BackgroundImage)
+  case position(horizontal: PositionOffset, vertical: PositionOffset)
+  case repeatStyle(BackgroundRepeat)
+  case size(SpecifiedBackgroundSize)
+}
+
+/// One axis of a `<bg-position>`: an offset from the near edge (left or
+/// top) or from the far edge (right or bottom). `center` is 50% from the
+/// near edge.
+public struct PositionOffset: Sendable, Hashable {
+  public var isFromFarEdge: Bool
+  public var offset: SpecifiedLength
+
+  public init(isFromFarEdge: Bool = false, offset: SpecifiedLength) {
+    self.isFromFarEdge = isFromFarEdge
+    self.offset = offset
+  }
+
+  static let near = Self(offset: .percent(0))
+  static let center = Self(offset: .percent(50))
+  static let far = Self(offset: .percent(100))
+}
+
+/// A specified `<bg-size>`: a nil width or height is `auto`.
+public enum SpecifiedBackgroundSize: Sendable, Hashable {
+  case contain
+  case cover
+  case explicit(width: SpecifiedLength?, height: SpecifiedLength?)
+}

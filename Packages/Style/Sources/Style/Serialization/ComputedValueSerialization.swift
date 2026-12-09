@@ -8,6 +8,9 @@ public enum ComputedValueSerialization {
   public static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
     case .backgroundColor: color(style.backgroundColor)
+    case .backgroundClip, .backgroundImage, .backgroundOrigin, .backgroundPosition,
+      .backgroundRepeat, .backgroundSize:
+      BackgroundSerialization.value(of: property, in: style)
     case .borderBottomColor: color(style.borderBottomColor)
     case .borderLeftColor: color(style.borderLeftColor)
     case .borderRightColor: color(style.borderRightColor)

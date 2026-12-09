@@ -8,7 +8,13 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case alignContent = "align-content"
   case alignItems = "align-items"
   case alignSelf = "align-self"
+  case backgroundClip = "background-clip"
   case backgroundColor = "background-color"
+  case backgroundImage = "background-image"
+  case backgroundOrigin = "background-origin"
+  case backgroundPosition = "background-position"
+  case backgroundRepeat = "background-repeat"
+  case backgroundSize = "background-size"
   case borderBottomColor = "border-bottom-color"
   case borderBottomLeftRadius = "border-bottom-left-radius"
   case borderBottomRightRadius = "border-bottom-right-radius"
@@ -133,7 +139,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .writingMode:
       true
     case .alignContent, .alignItems, .alignSelf,
-      .backgroundColor,
+      .backgroundClip, .backgroundColor, .backgroundImage, .backgroundOrigin,
+      .backgroundPosition, .backgroundRepeat, .backgroundSize,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
       .borderBottomLeftRadius, .borderBottomRightRadius,
       .borderLeftColor, .borderLeftStyle, .borderLeftWidth,

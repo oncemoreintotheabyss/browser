@@ -54,6 +54,9 @@ extension Stylesheet {
     chain: [String]
   ) async -> Stylesheet {
     var sheet = Stylesheet(parsing: text, origin: origin)
+    if let url {
+      sheet.relativeImages(to: url)
+    }
     guard !sheet.imports.isEmpty, chain.count < maximumImportDepth else { return sheet }
     var imported: [(rule: ImportRule, sheet: Stylesheet)] = []
     for rule in sheet.imports {

@@ -1,0 +1,34 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  .shorthand { background: url(tile.png) no-repeat right 10px bottom / 2em auto padding-box #fff; font-size: 10px; }\n  .layers { background-image: url(top.png), url(bottom.png); background-position: center, 0 0; background-repeat: repeat-x; }\n  .expression { background-position: right min(10%, 5px) top; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div.shorthand
+      background-clip: padding-box;
+      background-color: rgb(255, 255, 255);
+      background-image: url("tile.png");
+      background-position: calc(100% - 10px) 100%;
+      background-repeat: no-repeat no-repeat;
+      background-size: 20px auto;
+      display: block;
+      font-size: 10px;
+    "\n"
+    div.layers
+      background-image: url("top.png"), url("bottom.png");
+      background-position: 50% 50%, 0px 0px;
+      background-repeat: repeat no-repeat;
+      display: block;
+    "\n"
+    div.expression
+      background-position: calc(100% + (-1 * min(10%, 5px))) 0%;
+      display: block;
+    "\n"

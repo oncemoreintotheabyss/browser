@@ -1,0 +1,1 @@
+- Added background-image, -position, -size, -repeat, -origin, and -clip, the full background shorthand, and image URLs relative to their stylesheet.

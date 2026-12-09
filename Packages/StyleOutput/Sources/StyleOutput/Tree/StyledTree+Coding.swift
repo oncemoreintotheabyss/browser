@@ -18,12 +18,23 @@
 
 extension StyledTree: Codable {
   private enum CodingKeys: String, CodingKey {
+    case images
     case root
   }
 
-  /// Reads the nested form described at the top of this file.
+  /// One loaded image as the JSON lists it.
+  private struct LoadedImage: Codable {
+    var reference: ImageReference
+    var content: ReplacedContent
+  }
+
+  /// Reads the nested form described at the top of this file, and the
+  /// loaded images, a list of `{ "reference": …, "content": … }`.
   public init(from decoder: any Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
+    for loaded in try container.decodeIfPresent([LoadedImage].self, forKey: .images) ?? [] {
+      setImage(loaded.content, for: loaded.reference)
+    }
     guard let root = try container.decodeIfPresent(NestedNode.self, forKey: .root) else { return }
     guard let style = root.style else { throw NestedNode.invalid("the root must be an element") }
     let identifier = setRoot(style: style, origin: root.origin)
@@ -34,6 +45,15 @@ extension StyledTree: Codable {
   /// Writes the nested form described at the top of this file.
   public func encode(to encoder: any Encoder) throws {
     var container = encoder.container(keyedBy: CodingKeys.self)
+    let loaded = images.map { LoadedImage(reference: $0.key, content: $0.value) }
+      .sorted {
+        ($0.reference.url, $0.reference.baseURL ?? "") < (
+          $1.reference.url, $1.reference.baseURL ?? ""
+        )
+      }
+    if !loaded.isEmpty {
+      try container.encode(loaded, forKey: .images)
+    }
     try container.encodeIfPresent(root.map(nested), forKey: .root)
   }
 

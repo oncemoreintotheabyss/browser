@@ -15,6 +15,10 @@
 public struct StyledTree: Sendable, Hashable {
   var nodes: [StyledNode] = []
 
+  /// The images styles name by URL (backgrounds), as whoever built the tree
+  /// loaded them.
+  var images: [ImageReference: ReplacedContent] = [:]
+
   /// The root element, or nil while the tree is empty.
   public var root: StyledNodeID? { nodes.isEmpty ? nil : StyledNodeID(index: 0) }
 
@@ -59,6 +63,19 @@ public struct StyledTree: Sendable, Hashable {
   public mutating func setReplacedContent(_ content: ReplacedContent?, of element: StyledNodeID) {
     precondition(kind(of: element) == .element, "only an element is replaced")
     nodes[element.index].replacedContent = content
+  }
+
+  /// Records what the image a style names as `reference` turned out to be
+  /// once loaded: its number for the display list and its natural size.
+  /// An image not recorded draws nothing.
+  public mutating func setImage(_ content: ReplacedContent, for reference: ImageReference) {
+    images[reference] = content
+  }
+
+  /// The loaded image a style names as `reference`, or nil when it was not
+  /// loaded.
+  public func image(for reference: ImageReference) -> ReplacedContent? {
+    images[reference]
   }
 
   private mutating func add(

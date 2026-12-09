@@ -16,4 +16,4 @@ cd "$(dirname "$0")/.."
   css/CSS2/linebox css/CSS2/text css/CSS2/floats css/CSS2/floats-clear \
   css/CSS2/abspos css/CSS2/positioning \
   css/css-text/line-breaking css/css-text/overflow-wrap css/css-text/word-break \
-  css/css-text/white-space css/css-lists css/css-flexbox css/support
+  css/css-text/white-space css/css-lists css/css-flexbox css/support common resources

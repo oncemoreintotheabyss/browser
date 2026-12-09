@@ -20,6 +20,8 @@ let package = Package(
     .package(path: "../MIMESniffing"),
     .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
+    // Tests only: counts the subtests of the files not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -31,7 +33,9 @@ let package = Package(
     ),
     .testTarget(
       name: "FetchTests",
-      dependencies: ["Cookies", "Fetch", "HPACK", "MIMESniffing", "WebSecurity", "WebURL"],
+      dependencies: [
+        "Cookies", "Fetch", "HPACK", "MIMESniffing", "WebSecurity", "WebURL", "WPTSubtests",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

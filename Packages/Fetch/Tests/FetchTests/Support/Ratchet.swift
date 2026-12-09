@@ -60,8 +60,17 @@ struct Ratchet {
       path: path,
       passing: passing,
       total: total,
+      upstreamTotal: try upstreamTotal(of: path, total: total),
       expectedFailures: expected.count
     ).write()
+  }
+
+  /// The tests upstream has in the file: a data file's cases are all of them; a test file
+  /// ported by hand has its subtests counted by `WPTSubtests`, and must be listed as run.
+  private func upstreamTotal(of path: String, total: Int) throws -> Int {
+    guard !path.hasSuffix(".json") else { return total }
+    #expect(WPTNotRunYetTests.filesRun.contains(path))
+    return max(total, try WPTNotRunYetTests.upstreamTotal(of: path))
   }
 
   private func read() -> Set<String> {

@@ -1,0 +1,63 @@
+import Testing
+import WPTSubtests
+
+/// The rest of web-platform-tests' `fetch` and `referrer-policy` directories: every test file
+/// no ratchet here runs, reported as not run yet with its subtests counted, so the "wpt fetch"
+/// and "wpt referrer-policy" rows measure the whole suites.
+@Suite struct WPTNotRunYetTests {
+  static let directories = ["fetch", "referrer-policy"]
+
+  /// The upstream test files whose cases a ratchet here checks: ported by hand, or run
+  /// through the data file they read, whose cases are reported instead.
+  static let filesRun: Set<String> = [
+    "fetch/api/redirect/redirect-count.any.js",
+    "fetch/api/redirect/redirect-method.any.js",
+    "fetch/api/redirect/redirect-mode.any.js",
+    "fetch/api/redirect/redirect-schemes.any.js",
+    "fetch/api/redirect/redirect-to-dataurl.any.js",
+    "fetch/data-urls/base64.any.js",
+    "fetch/data-urls/processing.any.js",
+  ]
+
+  static let suiteFolder = Fixtures.suites.appending(path: "wpt")
+
+  static func testFiles() throws -> [String] {
+    try directories.flatMap { directory in
+      try WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles().map(\.path)
+    }
+  }
+
+  /// The test files not run, one argument each, so that they are counted in parallel:
+  /// counting runs each file in JavaScriptCore.
+  static let filesNotRun: [String] = ((try? testFiles()) ?? []).filter { !filesRun.contains($0) }
+
+  /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
+  /// counter finds no subtest in still holds one test; a count that is only a lower bound
+  /// still keeps the row from being complete.
+  static func upstreamTotal(of path: String) throws -> Int {
+    let count = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suiteFolder))
+    return max(1, count.count)
+  }
+
+  @Test func everyFileRunIsATestFile() throws {
+    let paths = Set(try Self.testFiles())
+
+    #expect(!Self.filesNotRun.isEmpty)
+    #expect(Self.filesRun.subtracting(paths).isEmpty)
+  }
+
+  @Test(arguments: filesNotRun)
+  func reportsAFileNotRunYet(path: String) throws {
+    let directory = path.split(separator: "/").first.map(String.init) ?? path
+    try ConformanceResult(
+      name: "wpt \(directory)",
+      area: .networking,
+      suite: "wpt",
+      path: path,
+      passing: 0,
+      total: 0,
+      upstreamTotal: try Self.upstreamTotal(of: path),
+      expectedFailures: 0
+    ).write()
+  }
+}

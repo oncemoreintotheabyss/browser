@@ -5,12 +5,14 @@ enum Fixture: String {
   case first
   case icons
   case second
+  case vectorIcon = "vector-icon"
 
   var title: String {
     switch self {
     case .first: "First fixture"
     case .icons: "Icons fixture"
     case .second: "Second fixture"
+    case .vectorIcon: "Vector icon fixture"
     }
   }
 

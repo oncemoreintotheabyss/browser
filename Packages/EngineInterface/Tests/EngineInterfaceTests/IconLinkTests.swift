@@ -53,6 +53,19 @@ struct IconLinkTests {
   }
 
   @Test
+  func `an engine that draws vector icons gets them first, as they fit any size`() {
+    let links = [link("/64.png", sizes: "64x64"), link("/icon.svg", sizes: "any")]
+
+    let ranked = IconLink.ranked(links, pixelSize: 64, pageURL: page, includesVector: true)
+
+    #expect(ranked.map { $0.path() } == ["/icon.svg", "/64.png", "/favicon.ico"])
+    #expect(link("/icon.svg").isVector)
+    #expect(!link("/64.png").isVector)
+    #expect(
+      IconLink(url: URL(string: "data:image/svg+xml,%3Csvg%3E")!, rel: "icon", sizes: nil).isVector)
+  }
+
+  @Test
   func `the favicon fallback is not listed twice`() {
     let ranked = IconLink.ranked([link("/favicon.ico")], pixelSize: 64, pageURL: page)
 

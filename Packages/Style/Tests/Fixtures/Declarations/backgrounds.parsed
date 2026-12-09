@@ -3,7 +3,7 @@ background-image: url(a.png)
 background-image: url("b.png"), none
   background-image: url(b.png), none
 background-image: linear-gradient(red, blue)
-  background-image: none
+  background-image: linear(direction: StyleOutput.GradientDirection.angle(degrees: 180.0), stops: [Style.SpecifiedColorStop(color: StyleOutput.StyleColor.absolute(StyleOutput.AbsoluteColor(red: 1.0, green: 0.0, blue: 0.0, alpha: 1.0)), position: nil), Style.SpecifiedColorStop(color: StyleOutput.StyleColor.absolute(StyleOutput.AbsoluteColor(red: 0.0, green: 0.0, blue: 1.0, alpha: 1.0)), position: nil)], isRepeating: false)
 background-image: url(a.png) url(b.png)
   invalid
 background-position: center

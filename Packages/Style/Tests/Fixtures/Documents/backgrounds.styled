@@ -4,7 +4,7 @@ html
     display: none;
     style
       display: none;
-      "\n  .shorthand { background: url(tile.png) no-repeat right 10px bottom / 2em auto padding-box #fff; font-size: 10px; }\n  .layers { background-image: url(top.png), url(bottom.png); background-position: center, 0 0; background-repeat: repeat-x; }\n"
+      "\n  .shorthand { background: url(tile.png) no-repeat right 10px bottom / 2em auto padding-box #fff; font-size: 10px; }\n  .layers { background-image: url(top.png), url(bottom.png); background-position: center, 0 0; background-repeat: repeat-x; }\n  .expression { background-position: right min(10%, 5px) top; }\n"
     "\n"
   body
     display: block;
@@ -26,5 +26,9 @@ html
       background-image: url("top.png"), url("bottom.png");
       background-position: 50% 50%, 0px 0px;
       background-repeat: repeat no-repeat;
+      display: block;
+    "\n"
+    div.expression
+      background-position: calc(100% + (-1 * min(10%, 5px))) 0%;
       display: block;
     "\n"

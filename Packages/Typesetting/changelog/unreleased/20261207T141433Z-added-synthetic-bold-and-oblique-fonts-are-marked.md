@@ -1,0 +1,1 @@
+- Added synthetic bold and oblique: fonts are marked when the family has no face of the weight or slant asked for.

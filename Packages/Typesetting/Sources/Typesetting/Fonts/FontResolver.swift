@@ -43,7 +43,12 @@ public struct FontResolver: Sendable {
 
     let fonts = faces.map { face in
       guard face.isSystemUI else {
-        return Font(source: .installed(postScriptName: face.postScriptName), size: request.size)
+        return Font(
+          source: .installed(postScriptName: face.postScriptName),
+          size: request.size,
+          syntheticBold: Self.needsBold(face, for: request),
+          syntheticOblique: request.style != .normal && !face.isSlanted
+        )
       }
       return Font(
         source: .systemUI(isItalic: face.isSlanted), size: request.size,
@@ -61,6 +66,15 @@ public struct FontResolver: Sendable {
 
   /// The `wght` axis tag, as CoreText numbers it.
   static let weightAxis: UInt32 = 0x7767_6874
+
+  /// Whether a face must be drawn bolder: bold (600 or more) was asked for
+  /// and the best face the family has is not (CSS Fonts 4, section 3.5:
+  /// with `font-synthesis-weight: auto`, the initial value, "the user agent
+  /// may synthesize bold faces for families that lack bold faces"; browsers
+  /// do it across the line between 500 and 600).
+  static func needsBold(_ face: FontFace, for request: FontRequest) -> Bool {
+    request.weight >= 600 && face.weight < 600
+  }
 
   /// `system-ui` and `ui-sans-serif` are the system UI font itself (CSS
   /// Fonts 4, section 4.1: "the default user interface font on a given

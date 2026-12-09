@@ -13,18 +13,28 @@ import WebKit
 @MainActor
 @Observable
 final class WebKitPage: Page {
-  @ObservationIgnored private let webPage = WebPage()
+  @ObservationIgnored private let downloads = WebKitDownloadStarter()
+  @ObservationIgnored private let webPage: WebPage
   @ObservationIgnored private var navigationWatcher: Task<Void, Never>?
   @ObservationIgnored private var iconLoad: Task<Void, Never>?
 
   private(set) var lastNavigationFailure: NavigationFailure?
   private(set) var icon: PageIcon?
-  @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
   /// Kept, not applied yet.
   var zoom = 1.0
-  @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
+
+  var downloadsFolder: URL {
+    get { downloads.folder }
+    set { downloads.folder = newValue }
+  }
+
+  var downloadStarted: ((any Download) -> Void)? {
+    get { downloads.started }
+    set { downloads.started = newValue }
+  }
 
   init() {
+    webPage = WebPage(navigationDecider: WebKitNavigationDecider(downloads: downloads))
     navigationWatcher = Task { [weak self, webPage] in
       await Self.watchNavigations(
         of: webPage,
@@ -131,7 +141,11 @@ final class WebKitPage: Page {
         }
         return
       } catch {
-        report(WebKitNavigationFailure(error: error).navigationFailure)
+        let failure = WebKitNavigationFailure(error: error)
+        // A navigation cancelled to download instead is not a failure.
+        guard !failure.isInterruptedByPolicy else { continue }
+
+        report(failure.navigationFailure)
       }
     }
   }

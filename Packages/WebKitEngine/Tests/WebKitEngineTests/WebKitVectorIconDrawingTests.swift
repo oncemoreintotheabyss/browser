@@ -19,11 +19,16 @@ struct WebKitVectorIconDrawingTests {
       %3Ccircle cx='8' cy='8' r='8' fill='%23c03080'/%3E%3C/svg%3E
       """
     let arguments: [String: Any] = ["url": svg, "size": IconLink.preferredPixelSize]
+    let canvasWorks = await CanvasEncoding.works(in: webPage)
     do {
       let result = try await webPage.callJavaScript(
         WebKitVectorIcon.drawScript, arguments: arguments, contentWorld: .defaultClient)
       let dataURL = try #require(result as? String)
-      #expect(dataURL.hasPrefix("data:image/png;base64,"))
+      withKnownIssue("This machine's WebKit cannot read a canvas back") {
+        #expect(dataURL.hasPrefix("data:image/png;base64,"))
+      } when: {
+        !canvasWorks
+      }
     } catch {
       Issue.record("The drawing script threw: \(error)")
     }

@@ -1,0 +1,1 @@
+- The Selectors conformance row counts the whole css/selectors directory, with the files not run yet.

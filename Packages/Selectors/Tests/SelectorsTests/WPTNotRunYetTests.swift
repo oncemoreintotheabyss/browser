@@ -1,0 +1,52 @@
+import Testing
+import WPTSubtests
+
+/// The rest of web-platform-tests' `css/selectors` directory: every test file
+/// no ratchet here runs (most are reftests, which need rendering, or check
+/// the DOM's `querySelector` and `matches`), reported as not run yet with its
+/// subtests counted, so the "wpt css/selectors" row measures the whole suite.
+@Suite struct WPTNotRunYetTests {
+  /// The upstream files the ratchet runs, each whole; it checks that every
+  /// file it is given is listed here.
+  static let filesRun: Set<String> = [
+    "css/selectors/attribute-selectors/attribute-case/cssom.html",
+    "css/selectors/attribute-selectors/attribute-case/semantics.html",
+    "css/selectors/attribute-selectors/attribute-case/syntax.html",
+  ]
+
+  static let directory = WPTTestDirectory(
+    path: "css/selectors", suiteFolder: ConformanceRatchet.suite)
+
+  /// The test files not run, one argument each, so that they are counted in
+  /// parallel: counting runs each file in JavaScriptCore.
+  static let filesNotRun: [String] = {
+    let files = (try? directory.testFiles()) ?? []
+    return files.map(\.path).filter { !filesRun.contains($0) }
+  }()
+
+  @Test func everyFileRunIsATestFile() throws {
+    let paths = Set(try Self.directory.testFiles().map(\.path))
+
+    #expect(!Self.filesNotRun.isEmpty)
+    #expect(Self.filesRun.subtracting(paths).isEmpty)
+  }
+
+  @Test(arguments: filesNotRun)
+  func reportsAFileNotRunYet(path: String) throws {
+    let count = try WPTSubtestCounter().count(
+      WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite))
+    try ConformanceResult(
+      name: "wpt css/selectors",
+      area: .css,
+      suite: "wpt",
+      path: path,
+      passing: 0,
+      total: 0,
+      // A file the counter finds no subtest in still holds one test; a
+      // count that is only a lower bound still keeps the row from being
+      // complete.
+      upstreamTotal: max(1, count.count),
+      expectedFailures: 0
+    ).write()
+  }
+}

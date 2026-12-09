@@ -27,6 +27,9 @@ enum ConformanceRatchet {
   ///   - cases: Every case's name.
   ///   - failures: The names of the cases that failed.
   static func check(path: String, cases: [String], failures: Set<String>) throws {
+    #expect(
+      WPTNotRunYetTests.filesRun.contains(path),
+      "\(path) is run: list it in WPTNotRunYetTests.filesRun, so it is not reported as not run yet")
     let listFile = packageFolder.appending(path: "Tests/ExpectedFailures/wpt/\(path).txt")
     let listed = (try? String(contentsOf: listFile, encoding: .utf8)) ?? ""
     let expected = Set(listed.split(separator: "\n").map(String.init))
@@ -40,6 +43,8 @@ enum ConformanceRatchet {
       path: path,
       passing: cases.count - failures.count,
       total: cases.count,
+      // Every file the ratchet checks is run whole.
+      upstreamTotal: cases.count,
       expectedFailures: expected.count
     ).write()
 

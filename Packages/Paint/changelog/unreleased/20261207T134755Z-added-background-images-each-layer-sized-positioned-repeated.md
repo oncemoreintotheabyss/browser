@@ -1,0 +1,1 @@
+- Added background images: each layer sized, positioned, repeated, and clipped, and the root's or body's images over the whole canvas.

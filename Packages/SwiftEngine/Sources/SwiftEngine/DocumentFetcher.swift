@@ -1,4 +1,5 @@
 import DocumentLoader
+import EngineInterface
 import WebURL
 
 /// Fetches and parses a document, off the main actor.
@@ -22,9 +23,45 @@ struct DocumentFetcher: Sendable {
     try await fetchedDocument(at: url).document
   }
 
-  /// The document with the bytes it was parsed from.
+  /// The document with the bytes it was parsed from. A response that is
+  /// not a document is a failure here; a navigation uses ``resource(at:)``
+  /// to download it.
   @concurrent
   func fetchedDocument(at url: WebURL) async throws(LoadFailure) -> FetchedDocument {
+    switch try await resource(at: url) {
+    case .document(let fetched):
+      return fetched
+    case .file(_, .unsupported(let reason)):
+      throw LoadFailure(loadingError: reason)
+    case .file(_, .attachment):
+      throw LoadFailure(reason: .other, description: "the server asks to save it, not show it")
+    }
+  }
+
+  /// What `url` answers, the body handed over as it arrives, for a
+  /// download: `http` and `https` stream through the transport; other
+  /// schemes are read whole by the loader and handed over at once.
+  func stream(_ url: WebURL) async throws -> TransportStream {
+    switch url.scheme {
+    case "http", "https":
+      return try await transport.fetchStreaming(url)
+    default:
+      let response = try await DocumentLoader(transport: transport).response(for: url)
+      return TransportStream(
+        url: response.url, contentType: response.contentType,
+        contentDisposition: response.contentDisposition,
+        expectedLength: Int64(response.body.count),
+        body: AsyncThrowingStream {
+          $0.yield(response.body)
+          $0.finish()
+        })
+    }
+  }
+
+  /// The document at `url`, or the response itself when it is of a type
+  /// that is not shown.
+  @concurrent
+  func resource(at url: WebURL) async throws(LoadFailure) -> FetchedResource {
     let loader = DocumentLoader(transport: transport)
     let start = ContinuousClock.now
     defer { TimingLog.log("Fetch and parse of \(url.serialized)", since: start) }
@@ -43,12 +80,17 @@ struct DocumentFetcher: Sendable {
         throw LoadFailure(loadingError: error)
       }
     }
+    if DownloadFilename.isAttachment(contentDisposition: response.contentDisposition) {
+      return .file(response, notShownBecause: .attachment)
+    }
     do {
       let document = try TimingLog.measure("Parse of \(url.serialized)") {
         () throws(LoadingError) -> LoadedDocument in
         try loader.document(from: response, isLocal: url.scheme == "file")
       }
-      return FetchedDocument(document: document, body: response.body)
+      return .document(FetchedDocument(document: document, body: response.body))
+    } catch .unsupportedMIMEType(let type) {
+      return .file(response, notShownBecause: .unsupported(.unsupportedMIMEType(type)))
     } catch {
       throw LoadFailure(loadingError: error)
     }

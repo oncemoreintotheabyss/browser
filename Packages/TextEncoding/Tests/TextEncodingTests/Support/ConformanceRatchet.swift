@@ -24,6 +24,9 @@ struct ConformanceRatchet {
   private static let reportLimit = 10
 
   func check(_ results: [ConformanceCaseResult]) throws {
+    #expect(
+      WPTFilesRun.paths.contains(upstream),
+      "\(upstream) is run: list it in WPTFilesRun, so it is not reported as not run yet")
     let expectedFailures = try expectedFailures()
     let failed = results.filter { $0.failure != nil }
     let failedNames = Set(failed.map(\.name))
@@ -34,6 +37,8 @@ struct ConformanceRatchet {
       path: upstream,
       passing: results.count - failed.count,
       total: results.count,
+      // Every ratchet runs its whole upstream file.
+      upstreamTotal: results.count,
       expectedFailures: expectedFailures.count
     ).write()
 

@@ -1,0 +1,1 @@
+- Transport responses and streams carry Fetch's URL list: every URL a response went through, not only the final one.

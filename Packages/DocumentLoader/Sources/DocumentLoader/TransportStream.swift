@@ -17,17 +17,24 @@ public struct TransportStream: Sendable {
   /// fetch.
   public var body: AsyncThrowingStream<[UInt8], any Error>
 
+  /// Fetch's URL list: every URL the response went through, the request's first and `url`
+  /// last.
+  public var urlList: [WebURL]
+
+  /// `urlList` is `[url]` when it is not given or empty: a response that was not redirected.
   public init(
     url: WebURL,
     contentType: String?,
     contentDisposition: String?,
     expectedLength: Int64?,
-    body: AsyncThrowingStream<[UInt8], any Error>
+    body: AsyncThrowingStream<[UInt8], any Error>,
+    urlList: [WebURL] = []
   ) {
     self.url = url
     self.contentType = contentType
     self.contentDisposition = contentDisposition
     self.expectedLength = expectedLength
     self.body = body
+    self.urlList = urlList.isEmpty ? [url] : urlList
   }
 }

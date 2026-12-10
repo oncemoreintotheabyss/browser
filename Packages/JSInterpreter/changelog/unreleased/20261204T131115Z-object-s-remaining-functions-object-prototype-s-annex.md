@@ -1,1 +1,0 @@
-- Object's remaining functions, Object.prototype's Annex B accessors, Reflect, and the Function constructor.

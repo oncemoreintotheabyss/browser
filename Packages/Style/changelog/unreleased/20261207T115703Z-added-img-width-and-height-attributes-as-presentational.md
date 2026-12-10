@@ -1,1 +1,0 @@
-- Added img width and height attributes as presentational hints, and marking img elements as replaced elements with the caller's images.

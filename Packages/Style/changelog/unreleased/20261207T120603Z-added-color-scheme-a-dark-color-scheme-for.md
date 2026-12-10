@@ -1,1 +1,0 @@
-- Added color-scheme, a dark color scheme for light-dark(), the system colors, and prefers-color-scheme, from MediaEnvironment.preferredColorScheme, and StyledDocument.canvasColor.

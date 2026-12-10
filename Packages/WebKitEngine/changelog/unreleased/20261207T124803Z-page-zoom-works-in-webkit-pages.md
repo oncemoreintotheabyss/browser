@@ -1,1 +1,0 @@
-- Page zoom works in WebKit pages.

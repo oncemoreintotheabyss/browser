@@ -1,1 +1,0 @@
-- Find in page: Command-F opens a find bar, Command-G and Shift-Command-G step through the matches.

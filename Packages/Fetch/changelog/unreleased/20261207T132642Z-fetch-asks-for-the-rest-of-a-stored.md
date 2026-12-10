@@ -1,1 +1,0 @@
-- Fetch asks for the rest of a stored partial response, with If-Range, and has the cache combine the parts.

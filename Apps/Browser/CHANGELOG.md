@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Downloads are saved to the Downloads folder, and a Downloads window lists them.
 - The Swift engine is registered next to WebKit, so a tab's engine picker offers it. WebKit stays the default.
 
 - History, bookmarks, the session, and settings are kept in an SQLite file in the app's Application Support folder, so they survive a relaunch. `-DataStoreName <name>` picks a scratch store for manual checks.

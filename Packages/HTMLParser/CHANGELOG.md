@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Reported upstream totals for the html5lib tokenizer and tree-construction suites, counting xmlViolation.test as not run yet.
 - The tokenizer and tree-construction ratchets write their counts, one result per upstream file, for the repo's conformance report.
 - Added `isIframeSrcdoc` to `HTMLTreeBuilder`: an iframe srcdoc document stays in no-quirks mode and needs no DOCTYPE.
 - Added fragment parsing: `HTMLTreeBuilder(fragment:context:isScriptingEnabled:)` with an `HTMLFragmentContext` describing the context element.

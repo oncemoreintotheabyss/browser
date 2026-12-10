@@ -1,1 +1,0 @@
-- HTTPCache completes a stored part with the 206 for the rest, and stores the whole. cache-tests 345 of 387.

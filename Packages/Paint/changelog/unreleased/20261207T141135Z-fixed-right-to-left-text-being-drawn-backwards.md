@@ -1,1 +1,0 @@
-- Fixed right-to-left text being drawn backwards: fragments with an odd bidi level are shaped right to left.

@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Built-in objects can have internal slots, including ephemerons and FinalizationRegistry cells the collector treats weakly.
 - Added the register file API over the root stack: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, and `heap[register:]`.
 - Added the inline-cache API: `shapeID(of:)`, `cacheableProperty`, `cachedValue`, and `setCachedValue`.
 - Added environments for captured bindings, `copyEnvironment`, and made `JSValue.empty` public for bindings in their temporal dead zone.

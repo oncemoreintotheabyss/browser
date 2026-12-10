@@ -4,6 +4,10 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The DocumentLoader conformance rows count their whole wpt folders, with the files not run yet.
+- Reported upstream totals for the html5lib encoding tests, counting encoding/scripted/tests1.dat as not run yet.
+- Transports can hand a response's body over as it arrives: fetchStreaming(_:) and TransportStream.
+- TransportResponse carries the Content-Disposition header.
 - The conformance ratchet reports to the repo's conformance report.
 - Replaced the transport with Fetch: `FetchTransport` is the default, `file`, `about:blank`, and `data:` URLs come from Fetch's scheme fetch, redirects follow the Fetch standard, `nosniff` reaches MIME sniffing, and network failures throw Fetch's `NetworkError` with a kind. `URLSessionTransport` remains for callers that name it.
 - Sniffed responses as the MIME Sniffing Standard says for a browsing context: a loaded file or response without a usable type is HTML only when its bytes look like HTML (`response(for:)` reports the computed type), and an old Apache `text/plain` is never HTML. A response built by a caller with no `Content-Type` at all is still HTML.

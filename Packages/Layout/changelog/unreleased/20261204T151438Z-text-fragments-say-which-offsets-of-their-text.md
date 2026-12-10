@@ -1,1 +1,0 @@
-- Text fragments say which offsets of their text node they stand for, where the caret goes between their characters, and their bidi level, for hit testing and selection.

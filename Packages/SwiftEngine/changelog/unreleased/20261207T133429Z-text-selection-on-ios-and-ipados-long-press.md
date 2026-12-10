@@ -1,1 +1,0 @@
-- Text selection on iOS and iPadOS: long press for a word, handles, Copy and Select All.

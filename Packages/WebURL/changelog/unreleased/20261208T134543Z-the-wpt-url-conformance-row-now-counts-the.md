@@ -1,1 +1,0 @@
-- The wpt url conformance row now counts the whole url directory: test files not run yet are reported with their subtests.

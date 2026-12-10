@@ -1,1 +1,0 @@
-- Fixed a page loading right after launch sending a session cookie from the last run.

@@ -1,1 +1,0 @@
-- Added WPTSubtests, which counts the subtests of a web-platform-tests file by running it in JavaScriptCore with a stand-in harness.

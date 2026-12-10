@@ -1,1 +1,0 @@
-- CI runs every check on the pull request and on main, without a merge queue.

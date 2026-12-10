@@ -1,1 +1,0 @@
-- Added SwiftEngine(cookieStore:), so pages send and store cookies through the given store.

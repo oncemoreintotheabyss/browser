@@ -1,1 +1,0 @@
-- Added images to --html: img elements read from local files beside the page, with an images sample.

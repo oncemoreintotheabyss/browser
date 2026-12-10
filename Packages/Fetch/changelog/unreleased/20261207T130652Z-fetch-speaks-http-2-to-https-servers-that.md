@@ -1,1 +1,0 @@
-- Fetch speaks HTTP/2 to https servers that choose h2 by ALPN: many requests on one connection, with flow control and HPACK.

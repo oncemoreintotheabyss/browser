@@ -1,1 +1,0 @@
-- The conformance report shows a progress bar per area and per suite, and SVG charts of the tests passing over time, in total and per area, drawn from a history kept as one snapshot file per update in `project/conformance/history/`.

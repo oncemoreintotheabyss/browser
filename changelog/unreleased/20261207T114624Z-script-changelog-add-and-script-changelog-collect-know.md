@@ -1,1 +1,0 @@
-- `script/changelog-add` and `script/changelog-collect` know about apps: `--app Name`, or run from an app's folder, adds to `Apps/<Name>/changelog/unreleased/`, and collecting includes every app's changelog.

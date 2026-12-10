@@ -1,1 +1,0 @@
-- Added text-decoration and its longhands, and HTML's underlines and line-throughs in the user agent stylesheet.

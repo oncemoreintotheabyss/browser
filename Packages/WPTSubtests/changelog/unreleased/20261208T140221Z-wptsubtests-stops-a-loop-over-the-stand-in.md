@@ -1,1 +1,0 @@
-- WPTSubtests stops a loop over the stand-in DOM after a million reads, and counts the file as a lower bound.

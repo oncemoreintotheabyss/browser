@@ -4,6 +4,11 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Fitted dashed and dotted border sides to end in whole dashes and dots, and antialiased the joins between sides of different colors.
+- Added drawing in the system UI font, upright or italic, at any weight.
+- Added drawing of synthesized bold and oblique glyph runs.
+- Added drawing of box shadows, outer and inner, and text shadows.
+- Added drawing of linear, radial, and conic gradients, interpolating premultiplied colors.
 - Drawing commands wholly outside the surface, after transforms and clips, are skipped: a band of a long page draws in less than half the time.
 - Borders draw the `dashed` and `dotted` styles, following rounded corners.
 - Borders draw the `double`, `groove`, `ridge`, `inset`, and `outset` styles.

@@ -1,1 +1,0 @@
-- The DocumentLoader conformance rows count their whole wpt folders, with the files not run yet.

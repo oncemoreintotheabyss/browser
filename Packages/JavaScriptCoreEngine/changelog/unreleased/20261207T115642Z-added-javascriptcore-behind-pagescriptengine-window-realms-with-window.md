@@ -1,1 +1,0 @@
-- Added JavaScriptCore behind `PageScriptEngine`: window realms with `window`, `self`, and `console`, and classic scripts whose uncaught exceptions come back with their URL, line, and column.

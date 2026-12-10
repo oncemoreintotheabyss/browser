@@ -1,1 +1,0 @@
-- Added PageScripts: prepares parser-inserted classic `script` elements and runs them in a script realm at each `</script>`, with `defer` and `async` scripts after parsing.

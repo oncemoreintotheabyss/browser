@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Report http-state and publicsuffix-list with upstream totals: every file is run.
 - Conformance results are reported under the new "Networking" area instead of "URL and encoding".
 - Port web-platform-tests' `Max-Age` and cookie size tests.
 - `SQLiteCookieStore`: a persistent cookie store on the system SQLite.

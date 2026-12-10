@@ -1,1 +1,0 @@
-- The Fetch conformance rows count the whole fetch and referrer-policy directories, with the files not run yet.

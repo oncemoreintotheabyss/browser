@@ -1,1 +1,0 @@
-- Added IconLink, which ranks a document's icons so every engine picks a page's icon alike.

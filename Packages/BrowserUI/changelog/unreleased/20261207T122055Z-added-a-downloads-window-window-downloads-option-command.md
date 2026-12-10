@@ -1,1 +1,0 @@
-- Added a Downloads window (Window > Downloads, Option-Command-L) listing downloads with progress, cancel, retry, and Show in Finder.

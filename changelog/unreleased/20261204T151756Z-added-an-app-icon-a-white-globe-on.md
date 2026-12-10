@@ -1,1 +1,0 @@
-- Added an app icon: a white globe on a pink, purple, and blue gradient.

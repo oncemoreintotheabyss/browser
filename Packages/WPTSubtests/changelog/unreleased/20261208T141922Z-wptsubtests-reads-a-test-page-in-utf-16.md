@@ -1,1 +1,0 @@
-- WPTSubtests reads a test page in UTF-16 when its byte order mark says so.

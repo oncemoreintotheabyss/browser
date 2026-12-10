@@ -4,6 +4,19 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The Layout css-flexbox row counts the whole css-flexbox directory, with the files not run yet.
+- Layout lays out grid containers: templates, implicit tracks, placement and auto-placement, track sizing with fr, minmax, and fit-content, gaps, and item alignment.
+- Fixed Layout looping forever when a line that met a float does not fit beside it.
+- Layout lays out tables: anonymous rows and cells, auto column widths, row heights, header and footer groups, captions, and vertical-align in cells.
+- Layout runs web-platform-tests css-flexbox check-layout pages under a ratchet, reported to the conformance report.
+- Layout lays out flex containers: rows and columns, wrapping, flexing, order, gaps, and alignment.
+- Layout sizes boxes whose width, min-width, or max-width is min-content, max-content, or fit-content.
+- Layout passes letter-spacing, word-spacing, tab-size, and line-break to Typesetting.
+- Added replaced elements: images sized from their natural dimensions, width and height, and minimum and maximum sizes, inline, block-level, and floating.
+- Text fragments say which offsets of their text node they stand for, where the caret goes between their characters, and their bidi level, for hit testing and selection.
+- List markers: outside markers are laid out out of flow before the start edge of the list item's first line box, on its baseline; inside markers stay the item's first inline box.
+- Inline formatting contexts are laid out as Typesetting paragraphs: lines break by the Unicode line breaking algorithm with CSS's rules, with word-break and overflow-wrap per inline box, and are reordered for bidirectional text.
+- Absolutely and fixed positioned boxes are laid out out of flow, against their containing blocks (CSS 2, sections 10.3.7 and 10.6.4), as children of the containing block's fragment.
 - Added boxes that establish a block formatting context keeping clear of floats (CSS 2, section 9.5): beside them, narrowed if their width is `auto`, or below them.
 
 - Added `clear` and clearance (CSS 2, section 9.5.2) for blocks and floats, with the margin collapsing it interrupts, and floats at the top of a block whose margins are still collapsing waiting for them to settle, as browsers do.

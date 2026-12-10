@@ -1,1 +1,0 @@
-- Clearing history also deletes the icons of sites no longer in history or bookmarks.

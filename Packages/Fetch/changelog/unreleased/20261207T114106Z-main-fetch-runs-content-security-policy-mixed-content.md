@@ -1,1 +1,0 @@
-- Main fetch runs Content Security Policy, mixed content, and upgrade-insecure-requests through WebSecurity for a request given a RequestClient, and WPT's mixed-content and upgrade-insecure-requests data run through Fetcher.

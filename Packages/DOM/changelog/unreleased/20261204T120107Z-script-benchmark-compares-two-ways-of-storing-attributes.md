@@ -1,1 +1,0 @@
-- script/benchmark compares two ways of storing attributes: a list per element, and one array for the whole tree. `script/benchmark <count> attributes` runs only those and `DOMTree`.

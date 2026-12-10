@@ -1,1 +1,0 @@
-- Added an About window, so Command-W closes it instead of a browser tab when it is in front.

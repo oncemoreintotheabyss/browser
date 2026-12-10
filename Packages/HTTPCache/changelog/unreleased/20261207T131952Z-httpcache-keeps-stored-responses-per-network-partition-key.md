@@ -1,1 +1,0 @@
-- HTTPCache keeps stored responses per network partition key, so one top-level site cannot read another's cache.

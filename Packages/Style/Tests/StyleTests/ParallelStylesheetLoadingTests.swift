@@ -29,7 +29,9 @@ struct ParallelStylesheetLoadingTests {
 
     func loadStylesheet(url: String, baseURL: String?) async -> FetchedStylesheet? {
       await counter.begin()
-      let delays = ["first.css": 60, "layers.css": 40, "print.css": 20]
+      let delays = [
+        "first.css": 60, "layers.css": 40, "print.css": 20, "low.css": 30, "print-only.css": 10,
+      ]
       try? await Task.sleep(for: .milliseconds(delays[url] ?? 1))
       await counter.end()
       return await LinkedStylesheetTests.FixtureLoader().loadStylesheet(url: url, baseURL: baseURL)
@@ -50,6 +52,31 @@ struct ParallelStylesheetLoadingTests {
     _ = try await sheets(loader: SlowLoader(counter: counter))
 
     #expect(await counter.mostAtOnce >= 3)
+  }
+
+  @Test
+  func aStylesheetsImportsLoadAtOnce() async throws {
+    let counter = LoadCounter()
+    let text = try Fixtures.text("Linked/layers.css")
+
+    _ = await Stylesheet.load(
+      parsing: text, origin: .author, url: "layers.css", loader: SlowLoader(counter: counter))
+
+    #expect(await counter.mostAtOnce >= 2)
+  }
+
+  @Test
+  func importsThatFinishOutOfOrderStillTakeTheirRulesPlaces() async throws {
+    let text = try Fixtures.text("Linked/layers.css")
+    let slow = await Stylesheet.load(
+      parsing: text, origin: .author, url: "layers.css",
+      loader: SlowLoader(counter: LoadCounter()))
+
+    let inTurn = await Stylesheet.load(
+      parsing: text, origin: .author, url: "layers.css",
+      loader: LinkedStylesheetTests.FixtureLoader())
+
+    #expect(slow == inTurn)
   }
 
   @Test

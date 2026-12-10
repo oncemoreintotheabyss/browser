@@ -1,0 +1,1 @@
+- A stylesheet's @imports load at once, not one after another.

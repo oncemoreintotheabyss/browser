@@ -33,12 +33,20 @@ struct PagePreparation: Sendable {
   /// images, fetched at the same time, once per document. Every request carries `client`, the
   /// document's, when there is one. When they have not all arrived within `timeLimit`, the
   /// first stage has the stylesheets that have and no images, and the rest follows, as a
-  /// browser shows a page whose render-blocking stylesheets are slow.
+  /// browser shows a page whose render-blocking stylesheets are slow. `progress` hears the
+  /// share of the stylesheet and image fetches started that have finished, each time one does.
   @concurrent
-  func prepare(_ document: LoadedDocument, client: RequestClient? = nil) async -> Stages {
+  func prepare(
+    _ document: LoadedDocument, client: RequestClient? = nil,
+    progress: (@Sendable (Double) -> Void)? = nil
+  ) async -> Stages {
+    let fetcher: any SubresourceFetching =
+      progress.map { SubresourceProgress(fetching: subresources, report: $0) } ?? subresources
     let loader = ArrivingStylesheets(
-      loading: PageStylesheetLoader(document: document, fetcher: subresources, client: client))
-    let whole = Task { await prepareWhole(document, loader: loader, client: client) }
+      loading: PageStylesheetLoader(document: document, fetcher: fetcher, client: client))
+    let whole = Task {
+      await prepareWhole(document, loader: loader, images: fetcher, client: client)
+    }
     return await withTaskCancellationHandler {
       guard await !Self.finishes(whole, within: timeLimit) else {
         return Stages(first: await whole.value, rest: nil)
@@ -85,13 +93,14 @@ struct PagePreparation: Sendable {
   }
 
   private func prepareWhole(
-    _ document: LoadedDocument, loader: ArrivingStylesheets, client: RequestClient?
+    _ document: LoadedDocument, loader: ArrivingStylesheets,
+    images imageFetcher: any SubresourceFetching, client: RequestClient?
   ) async -> PreparedDocument {
     let start = ContinuousClock.now
     defer {
       TimingLog.log("Stylesheets and images of \(document.url.serialized)", since: start)
     }
-    async let images = PageImageLoader(document: document, fetcher: subresources, client: client)
+    async let images = PageImageLoader(document: document, fetcher: imageFetcher, client: client)
       .images()
     let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
     let stylesheets = await DocumentStylesheets.authorStylesheets(

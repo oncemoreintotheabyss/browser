@@ -45,6 +45,7 @@ extension StyledTreeBuilder {
     guard let text = dom.attribute(localName: "style", namespace: nil, of: element) else {
       return []
     }
+    if let policy, !policy.allowsStyleAttribute(element, value: text, in: dom) { return [] }
     switch dom.namespaceURI(of: element) {
     case Namespace.html, Namespace.mathML, Namespace.svg:
       return Stylesheet.declarations(ofStyleAttribute: text)

@@ -13,11 +13,15 @@ import DOM
 /// `authorStylesheets(in:document:)` reads only `style` elements. With one,
 /// `authorStylesheets(in:document:loader:)` also fetches linked stylesheets
 /// and imports, in document order.
+///
+/// A `style` element that `policy` does not allow is left out, as its CSP would have it.
 public enum DocumentStylesheets {
-  public static func authorStylesheets(in tree: DOMTree, document: NodeID) -> [Stylesheet] {
+  public static func authorStylesheets(
+    in tree: DOMTree, document: NodeID, policy: (any InlineStylePolicy)? = nil
+  ) -> [Stylesheet] {
     var sheets: [Stylesheet] = []
     for node in tree.descendants(of: document) where tree.kind(of: node) == .element {
-      guard let text = styleElementText(node, in: tree) else { continue }
+      guard let text = styleElementText(node, in: tree, policy: policy) else { continue }
       var sheet = Stylesheet(parsing: text, origin: .author)
       limit(&sheet, toMediaOf: node, in: tree)
       sheets.append(sheet)
@@ -29,12 +33,13 @@ public enum DocumentStylesheets {
   /// tree order, with every `@import` loaded through `loader`. A linked
   /// stylesheet that fails to load is left out.
   public static func authorStylesheets(
-    in tree: DOMTree, document: NodeID, loader: any StylesheetLoading
+    in tree: DOMTree, document: NodeID, loader: any StylesheetLoading,
+    policy: (any InlineStylePolicy)? = nil
   ) async -> [Stylesheet] {
     var sheets: [Stylesheet] = []
     for node in tree.descendants(of: document) where tree.kind(of: node) == .element {
       var sheet: Stylesheet
-      if let text = styleElementText(node, in: tree) {
+      if let text = styleElementText(node, in: tree, policy: policy) {
         sheet = await Stylesheet.load(parsing: text, origin: .author, url: nil, loader: loader)
       } else if let href = LinkedStylesheet.href(of: node, in: tree),
         let fetched = await loader.loadStylesheet(url: href, baseURL: nil)
@@ -52,7 +57,9 @@ public enum DocumentStylesheets {
 
   /// The text of a `style` element that holds CSS, or nil for any other
   /// element.
-  private static func styleElementText(_ node: NodeID, in tree: DOMTree) -> String? {
+  private static func styleElementText(
+    _ node: NodeID, in tree: DOMTree, policy: (any InlineStylePolicy)?
+  ) -> String? {
     guard tree.localName(of: node) == "style" else { return nil }
     let namespace = tree.namespaceURI(of: node)
     guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
@@ -61,7 +68,9 @@ public enum DocumentStylesheets {
     {
       return nil
     }
-    return childText(of: node, in: tree)
+    let text = childText(of: node, in: tree)
+    if let policy, !policy.allowsStyleElement(node, text: text, in: tree) { return nil }
+    return text
   }
 
   /// A `media` attribute limits the whole stylesheet.

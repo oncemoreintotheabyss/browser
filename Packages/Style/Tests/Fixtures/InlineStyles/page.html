@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<title>Inline styles a policy may block</title>
+<style>#allowed-rule { color: rgb(1, 0, 0) }</style>
+<style>/* blocked */ #blocked-rule { color: rgb(2, 0, 0) }</style>
+<p id=allowed-rule>A rule from an allowed style element.</p>
+<p id=blocked-rule>A rule from a blocked style element.</p>
+<p id=allowed-attribute style="color: rgb(3, 0, 0)">An allowed style attribute.</p>
+<p id=blocked-attribute style="color: rgb(4, 0, 0) /* blocked */">A blocked style attribute.</p>

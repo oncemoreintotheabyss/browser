@@ -1,0 +1,1 @@
+- WebIDL: a syntax error in a member drops only that member, not its whole definition, so its other members are still validated.

@@ -22,7 +22,7 @@ extension GrammarParser {
     let name = try expectIdentifier()
     let inheritance = try parseInheritance()
     try expect("{")
-    let members = try parseInterfaceMembers(isPartial: false)
+    let members = parseInterfaceMembers(isPartial: false)
     try expect("}")
     try expect(";")
     return IDLInterface(
@@ -62,7 +62,7 @@ extension GrammarParser {
     let location = current.location
     let name = try expectIdentifier()
     try expect("{")
-    let members = try parseInterfaceMembers(isPartial: true)
+    let members = parseInterfaceMembers(isPartial: true)
     try expect("}")
     try expect(";")
     return IDLInterface(
@@ -89,7 +89,7 @@ extension GrammarParser {
     let location = current.location
     let name = try expectIdentifier()
     try expect("{")
-    let members = try parseMixinMembers()
+    let members = parseMixinMembers()
     try expect("}")
     try expect(";")
     return IDLInterfaceMixin(
@@ -130,7 +130,7 @@ extension GrammarParser {
     let location = current.location
     let name = try expectIdentifier()
     try expect("{")
-    let members = try parseCallbackInterfaceMembers()
+    let members = parseCallbackInterfaceMembers()
     try expect("}")
     try expect(";")
     return .callbackInterface(
@@ -151,7 +151,7 @@ extension GrammarParser {
     let location = current.location
     let name = try expectIdentifier()
     try expect("{")
-    let members = try parseNamespaceMembers()
+    let members = parseNamespaceMembers()
     try expect("}")
     try expect(";")
     return IDLNamespace(

@@ -2,13 +2,17 @@ interface Good {  // 1:11
   attribute long one;  // 2:18
 };
 
-interface AlsoGood {  // 9:11
+interface Bad {  // 5:11
+  attribute long kept;  // 7:18
 };
 
-interface Last {  // 18:11
-  attribute long last;  // 19:18
+interface AlsoGood {  // 10:11
+};
+
+interface Last {  // 19:11
+  attribute long last;  // 20:18
 };
 
 errors.webidl:6:17: error: Expected an identifier, found ';' [syntax]
-errors.webidl:12:14: error: Expected a string, found '}' [syntax]
-errors.webidl:16:1: error: Expected ';', found '}' [syntax]
+errors.webidl:13:14: error: Expected a string, found '}' [syntax]
+errors.webidl:17:1: error: Expected ';', found '}' [syntax]

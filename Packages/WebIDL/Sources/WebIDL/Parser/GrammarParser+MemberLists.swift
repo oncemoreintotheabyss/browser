@@ -4,17 +4,14 @@ extension GrammarParser {
   /// https://webidl.spec.whatwg.org/#prod-InterfaceMembers,
   /// https://webidl.spec.whatwg.org/#prod-InterfaceMember,
   /// and https://webidl.spec.whatwg.org/#prod-PartialInterfaceMembers
-  mutating func parseInterfaceMembers(isPartial: Bool) throws(IDLSyntaxError) -> [IDLMember] {
-    var members: [IDLMember] = []
-    while !at("}") && !isAtEnd {
-      let extendedAttributes = try parseExtendedAttributeList()
-      if !isPartial && at("constructor") {
-        members.append(.constructor(try parseConstructor(extendedAttributes: extendedAttributes)))
-      } else {
-        members.append(try parsePartialInterfaceMember(extendedAttributes: extendedAttributes))
+  mutating func parseInterfaceMembers(isPartial: Bool) -> [IDLMember] {
+    parseMembers { (parser: inout GrammarParser) throws(IDLSyntaxError) -> IDLMember in
+      let extendedAttributes = try parser.parseExtendedAttributeList()
+      if !isPartial && parser.at("constructor") {
+        return .constructor(try parser.parseConstructor(extendedAttributes: extendedAttributes))
       }
+      return try parser.parsePartialInterfaceMember(extendedAttributes: extendedAttributes)
     }
-    return members
   }
 
   /// https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember
@@ -56,61 +53,52 @@ extension GrammarParser {
 
   /// https://webidl.spec.whatwg.org/#prod-MixinMembers
   /// and https://webidl.spec.whatwg.org/#prod-MixinMember
-  mutating func parseMixinMembers() throws(IDLSyntaxError) -> [IDLMember] {
-    var members: [IDLMember] = []
-    while !at("}") && !isAtEnd {
-      let extendedAttributes = try parseExtendedAttributeList()
-      if at("const") {
-        members.append(.constant(try parseConst(extendedAttributes: extendedAttributes)))
-      } else if at("stringifier") {
-        members.append(try parseStringifier(extendedAttributes: extendedAttributes))
-      } else if at("readonly") || at("attribute") {
-        var modifiers = AttributeModifiers()
-        modifiers.isReadOnly = parseOptionalReadOnly()
-        members.append(
-          .attribute(try parseAttributeRest(modifiers, extendedAttributes: extendedAttributes)))
-      } else {
-        members.append(
-          .operation(try parseRegularOperation(extendedAttributes: extendedAttributes)))
+  mutating func parseMixinMembers() -> [IDLMember] {
+    parseMembers { (parser: inout GrammarParser) throws(IDLSyntaxError) -> IDLMember in
+      let extendedAttributes = try parser.parseExtendedAttributeList()
+      if parser.at("const") {
+        return .constant(try parser.parseConst(extendedAttributes: extendedAttributes))
       }
+      if parser.at("stringifier") {
+        return try parser.parseStringifier(extendedAttributes: extendedAttributes)
+      }
+      if parser.at("readonly") || parser.at("attribute") {
+        var modifiers = AttributeModifiers()
+        modifiers.isReadOnly = parser.parseOptionalReadOnly()
+        return .attribute(
+          try parser.parseAttributeRest(modifiers, extendedAttributes: extendedAttributes))
+      }
+      return .operation(try parser.parseRegularOperation(extendedAttributes: extendedAttributes))
     }
-    return members
   }
 
   /// https://webidl.spec.whatwg.org/#prod-CallbackInterfaceMembers
   /// and https://webidl.spec.whatwg.org/#prod-CallbackInterfaceMember
-  mutating func parseCallbackInterfaceMembers() throws(IDLSyntaxError) -> [IDLMember] {
-    var members: [IDLMember] = []
-    while !at("}") && !isAtEnd {
-      let extendedAttributes = try parseExtendedAttributeList()
-      if at("const") {
-        members.append(.constant(try parseConst(extendedAttributes: extendedAttributes)))
-      } else {
-        members.append(
-          .operation(try parseRegularOperation(extendedAttributes: extendedAttributes)))
+  mutating func parseCallbackInterfaceMembers() -> [IDLMember] {
+    parseMembers { (parser: inout GrammarParser) throws(IDLSyntaxError) -> IDLMember in
+      let extendedAttributes = try parser.parseExtendedAttributeList()
+      if parser.at("const") {
+        return .constant(try parser.parseConst(extendedAttributes: extendedAttributes))
       }
+      return .operation(try parser.parseRegularOperation(extendedAttributes: extendedAttributes))
     }
-    return members
   }
 
   /// https://webidl.spec.whatwg.org/#prod-NamespaceMembers
   /// and https://webidl.spec.whatwg.org/#prod-NamespaceMember
-  mutating func parseNamespaceMembers() throws(IDLSyntaxError) -> [IDLMember] {
-    var members: [IDLMember] = []
-    while !at("}") && !isAtEnd {
-      let extendedAttributes = try parseExtendedAttributeList()
-      if at("const") {
-        members.append(.constant(try parseConst(extendedAttributes: extendedAttributes)))
-      } else if consume("readonly") {
+  mutating func parseNamespaceMembers() -> [IDLMember] {
+    parseMembers { (parser: inout GrammarParser) throws(IDLSyntaxError) -> IDLMember in
+      let extendedAttributes = try parser.parseExtendedAttributeList()
+      if parser.at("const") {
+        return .constant(try parser.parseConst(extendedAttributes: extendedAttributes))
+      }
+      if parser.consume("readonly") {
         var modifiers = AttributeModifiers()
         modifiers.isReadOnly = true
-        members.append(
-          .attribute(try parseAttributeRest(modifiers, extendedAttributes: extendedAttributes)))
-      } else {
-        members.append(
-          .operation(try parseRegularOperation(extendedAttributes: extendedAttributes)))
+        return .attribute(
+          try parser.parseAttributeRest(modifiers, extendedAttributes: extendedAttributes))
       }
+      return .operation(try parser.parseRegularOperation(extendedAttributes: extendedAttributes))
     }
-    return members
   }
 }

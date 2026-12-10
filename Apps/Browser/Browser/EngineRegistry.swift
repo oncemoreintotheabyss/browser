@@ -19,11 +19,17 @@ struct EngineRegistry {
   /// The app's HTTP cache, for the same engines.
   let httpCache: any HTTPCachePartition
 
+  /// Asked when a proxy wants a user name and password, for the same
+  /// engines. WebKit asks through its own delegate.
+  let proxyCredentials: any ProxyCredentialProvider
+
   /// The first engine is the one a new tab uses unless another is chosen.
   var engines: [any Engine] {
     [
       WebKitEngine(),
-      SwiftEngine(cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache),
+      SwiftEngine(
+        cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache,
+        proxyCredentials: proxyCredentials),
     ]
   }
 }

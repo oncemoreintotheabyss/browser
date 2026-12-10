@@ -32,9 +32,11 @@ struct PagePreparation: Sendable {
     let loader = PageStylesheetLoader(document: document, fetcher: subresources, client: client)
     async let images = PageImageLoader(document: document, fetcher: subresources, client: client)
       .images()
+    let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
     let stylesheets = await DocumentStylesheets.authorStylesheets(
-      in: document.tree.dom, document: document.document, loader: loader)
-    return PreparedDocument(loaded: document, stylesheets: stylesheets, images: await images)
+      in: document.tree.dom, document: document.document, loader: loader, policy: policy)
+    return PreparedDocument(
+      loaded: document, stylesheets: stylesheets, images: await images, policy: policy)
   }
 
   /// The document styled, laid out, and painted for `viewport`.
@@ -47,6 +49,7 @@ struct PagePreparation: Sendable {
         document: document.loaded,
         authorStylesheets: document.stylesheets,
         images: document.images,
+        policy: document.policy,
         viewport: viewport.size,
         scale: viewport.scale,
         textMeasurer: textMeasurer

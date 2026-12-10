@@ -1,0 +1,1 @@
+- SwiftEngine(cookieStore:hstsStore:httpCache:proxyCredentials:) gives Fetch a provider to ask when a proxy wants credentials.

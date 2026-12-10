@@ -1,0 +1,1 @@
+- The loading bar no longer slides backwards when a load starts, and fades out full when it ends.

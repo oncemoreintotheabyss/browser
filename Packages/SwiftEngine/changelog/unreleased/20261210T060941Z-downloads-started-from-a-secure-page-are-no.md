@@ -1,0 +1,1 @@
+- Downloads started from a secure page are no longer saved over an insecure connection (Mixed Content section 5.2).

@@ -179,12 +179,15 @@ final class SwiftPage: Page {
     lastNavigationFailure = nil
     isLoading = true
     estimatedProgress = 0.1
+    let source = history.current?.url
     let task = Task { [weak self, fetcher, preparation, scripting] in
       do {
         let resource = try await fetcher.resource(at: url)
         guard let self, self.isCurrentNavigation(number) else { return }
         guard case .document(let fetched) = resource else {
-          if case .file(let response, _) = resource { download(response, from: url) }
+          if case .file(let response, _) = resource {
+            download(response, from: url, source: source)
+          }
           return
         }
         let scripted = await scripting.run(fetched)

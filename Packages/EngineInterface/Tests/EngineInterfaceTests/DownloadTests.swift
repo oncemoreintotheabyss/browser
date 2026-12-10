@@ -11,7 +11,7 @@ struct DownloadTests {
   @Test
   func `the app is told of each download a page starts, saved in its folder`() {
     let recordingPage = RecordingPage()
-    var page: any Page = recordingPage
+    let page: any Page = recordingPage
     let folder = URL(filePath: "/tmp/DownloadTests", directoryHint: .isDirectory)
     var started: [any Download] = []
     page.downloadsFolder = folder

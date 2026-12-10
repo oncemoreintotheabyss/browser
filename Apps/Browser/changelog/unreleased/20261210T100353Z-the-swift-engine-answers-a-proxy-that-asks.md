@@ -1,0 +1,1 @@
+- The Swift engine answers a proxy that asks for a user name and password: from the Keychain, else with a sign-in sheet, saving the password once the proxy takes it if asked to.

@@ -18,13 +18,16 @@ struct BrowserApp: App {
       dataStore: dataStore,
       homeURLOverride: launchArguments.homeURL
     ).run()
+    let signIns = SignInPrompts()
     _model = State(
       initialValue: BrowserModel(
         engines: EngineRegistry(
-          cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache
+          cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache,
+          proxyCredentials: ProxySignInProvider.make(signIns: signIns)
         ).engines,
         store: dataStore,
-        homeURLOverride: launchArguments.homeURL
+        homeURLOverride: launchArguments.homeURL,
+        signIns: signIns
       ))
   }
 

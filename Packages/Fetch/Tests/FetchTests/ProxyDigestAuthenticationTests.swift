@@ -30,7 +30,7 @@ import Testing
     #expect(answer.contains("algorithm=SHA-256, nonce=\"first-nonce\", nc=00000001"))
     #expect(answer.contains("opaque=\"opaque-value\""))
     #expect(!answer.contains("secret"))
-    #expect(provider.accepted.withLock { $0 } == [Shared.alice])
+    #expect(try await provider.accepted(count: 1) == [Shared.alice])
   }
 
   @Test func theNextRequestCountsTheNonceAgain() async throws {

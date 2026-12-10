@@ -9,13 +9,15 @@ final class ScriptedConnector: HTTP1Connector {
   private let scripts: Mutex<[[ScriptedTransport.Turn]]>
   private let opened = Mutex<[ScriptedTransport]>([])
   let pieceSize: Int
-  /// Whether its connections go to a forward proxy.
-  let isForwardProxy: Bool
+  /// The forward proxy its connections go to, if any.
+  let forwardProxy: ProxyServer?
 
-  init(_ scripts: [[ScriptedTransport.Turn]], pieceSize: Int = 5, isForwardProxy: Bool = false) {
+  init(
+    _ scripts: [[ScriptedTransport.Turn]], pieceSize: Int = 5, forwardProxy: ProxyServer? = nil
+  ) {
     self.scripts = Mutex(scripts)
     self.pieceSize = pieceSize
-    self.isForwardProxy = isForwardProxy
+    self.forwardProxy = forwardProxy
   }
 
   var transports: [ScriptedTransport] { opened.withLock { $0 } }
@@ -24,7 +26,7 @@ final class ScriptedConnector: HTTP1Connector {
     let turns = scripts.withLock { $0.isEmpty ? nil : $0.removeFirst() }
     guard let turns else { throw NetworkError(.cannotConnect, "no more scripted connections") }
     let transport = ScriptedTransport(
-      turns: turns, pieceSize: pieceSize, isForwardProxy: isForwardProxy)
+      turns: turns, pieceSize: pieceSize, forwardProxy: forwardProxy)
     opened.withLock { $0.append(transport) }
     return transport
   }
@@ -54,12 +56,12 @@ final class ScriptedTransport: HTTP1Transport {
 
   private let state: Mutex<State>
   private let pieceSize: Int
-  let isForwardProxy: Bool
+  let forwardProxy: ProxyServer?
 
-  init(turns: [Turn], pieceSize: Int, isForwardProxy: Bool = false) {
+  init(turns: [Turn], pieceSize: Int, forwardProxy: ProxyServer? = nil) {
     state = Mutex(State(turns: turns))
     self.pieceSize = pieceSize
-    self.isForwardProxy = isForwardProxy
+    self.forwardProxy = forwardProxy
   }
 
   /// What the client wrote, one entry per `send`.

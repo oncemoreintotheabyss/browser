@@ -13,13 +13,13 @@ final class NetworkFrameworkTransport: HTTP1Transport {
   /// Set once the server has closed its side; later receives end at once.
   private let isReceiveComplete = Atomic(false)
 
-  /// Whether the connection goes to an HTTP proxy that forwards requests.
-  let isForwardProxy: Bool
+  /// The HTTP proxy the connection goes to, which forwards requests.
+  let forwardProxy: ProxyServer?
 
-  private init(connection: NWConnection, timeout: Duration, isForwardProxy: Bool) {
+  private init(connection: NWConnection, timeout: Duration, forwardProxy: ProxyServer?) {
     self.connection = connection
     self.timeout = timeout
-    self.isForwardProxy = isForwardProxy
+    self.forwardProxy = forwardProxy
   }
 
   /// A connection to `endpoint`, once it is ready. For `https`, `applicationProtocols` are
@@ -46,7 +46,7 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     let connection = NWConnection(
       host: NWEndpoint.Host(endpointHost(endpoint.host)), port: port, using: parameters)
     let transport = NetworkFrameworkTransport(
-      connection: connection, timeout: timeout, isForwardProxy: false)
+      connection: connection, timeout: timeout, forwardProxy: nil)
     try await transport.start()
     return transport
   }
@@ -60,7 +60,7 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     }
     let connection = NWConnection(host: NWEndpoint.Host(proxy.host), port: port, using: .tcp)
     let transport = NetworkFrameworkTransport(
-      connection: connection, timeout: timeout, isForwardProxy: true)
+      connection: connection, timeout: timeout, forwardProxy: proxy)
     try await transport.start()
     return transport
   }

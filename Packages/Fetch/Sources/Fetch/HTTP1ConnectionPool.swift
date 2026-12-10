@@ -211,7 +211,7 @@ private final class PooledTransport: HTTP1Transport {
     self.onClose = onClose
   }
 
-  var isForwardProxy: Bool { transport.isForwardProxy }
+  var forwardProxy: ProxyServer? { transport.forwardProxy }
 
   func send(_ bytes: [UInt8]) async throws(NetworkError) {
     try await transport.send(bytes)

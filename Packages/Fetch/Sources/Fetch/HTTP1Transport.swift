@@ -10,13 +10,16 @@ protocol HTTP1Transport: AnyObject, Sendable {
   /// Closes the connection. Pending and later calls fail.
   func close()
 
-  /// Whether the connection goes to an HTTP proxy that forwards requests, which name their
-  /// target in absolute form.
-  var isForwardProxy: Bool { get }
+  /// The HTTP proxy the connection goes to, which forwards requests that name their target in
+  /// absolute form; nil for a connection to the server itself (or through a tunnel).
+  var forwardProxy: ProxyServer? { get }
 }
 
 extension HTTP1Transport {
-  var isForwardProxy: Bool { false }
+  var forwardProxy: ProxyServer? { nil }
+
+  /// Whether the connection goes to an HTTP proxy that forwards requests.
+  var isForwardProxy: Bool { forwardProxy != nil }
 }
 
 /// Opens connections.

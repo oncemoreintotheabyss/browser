@@ -1,0 +1,1 @@
+- Removed an unnecessary try in fetchStreaming, which warned on build.

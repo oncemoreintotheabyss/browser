@@ -44,15 +44,16 @@ import Typesetting
   }
 
   @Test func progressCountsTheStylesheetsThatHaveArrived() async throws {
-    let address = URL(string: FixtureTransport.url("fast-and-slow-stylesheets.html").serialized)!
+    let address = URL(string: FixtureTransport.url("fast-and-hanging-stylesheets.html").serialized)!
 
     page.load(address)
     try await wait { page.rendered != nil }
-    try await wait(upTo: .milliseconds(300)) { page.estimatedProgress > 0.1 }
+    try await wait { page.estimatedProgress > 0.1 }
 
     // Two of the three fetches (linked.css and its import) have landed.
     #expect(page.estimatedProgress > 0.1 && page.estimatedProgress < 0.9)
     #expect(page.isLoading)
+    page.stopLoading()
   }
 
   @Test func aNewNavigationDropsTheLateStylesheet() async throws {

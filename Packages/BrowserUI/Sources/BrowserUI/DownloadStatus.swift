@@ -30,6 +30,9 @@ struct DownloadStatus {
     case .cancelled:
       text = "Cancelled"
       fractionDone = nil
+    case .blocked(let reason):
+      text = "Blocked: \(reason)"
+      fractionDone = nil
     }
   }
 

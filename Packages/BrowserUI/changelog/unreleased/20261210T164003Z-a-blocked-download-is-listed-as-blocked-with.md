@@ -1,0 +1,1 @@
+- A blocked download is listed as blocked, with a Keep button that fetches it anyway.

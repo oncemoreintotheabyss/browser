@@ -35,6 +35,15 @@ struct DownloadStatusTests {
   }
 
   @Test
+  func `blocked says why`() {
+    let status = DownloadStatus(
+      download(state: .blocked("insecure connection"), received: 0, expected: nil))
+
+    #expect(status.text == "Blocked: insecure connection")
+    #expect(status.fractionDone == nil)
+  }
+
+  @Test
   func `finished, failed, and cancelled say so`() {
     #expect(
       DownloadStatus(download(state: .finished, received: 3_000_000, expected: nil)).text == "3 MB")

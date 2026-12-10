@@ -15,6 +15,7 @@
 		B0000000000000000000A006 /* WebSecurity in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D006 /* WebSecurity */; };
 		B0000000000000000000A007 /* Fetch in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D007 /* Fetch */; };
 		B0000000000000000000A008 /* HTTPCache in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D008 /* HTTPCache */; };
+		B0000000000000000000A009 /* ProxyCredentials in Frameworks */ = {isa = PBXBuildFile; productRef = B0000000000000000000D009 /* ProxyCredentials */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +43,7 @@
 				B0000000000000000000A006 /* WebSecurity in Frameworks */,
 				B0000000000000000000A007 /* Fetch in Frameworks */,
 				B0000000000000000000A008 /* HTTPCache in Frameworks */,
+				B0000000000000000000A009 /* ProxyCredentials in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +94,7 @@
 				B0000000000000000000D006 /* WebSecurity */,
 				B0000000000000000000D007 /* Fetch */,
 				B0000000000000000000D008 /* HTTPCache */,
+				B0000000000000000000D009 /* ProxyCredentials */,
 			);
 			productName = Browser;
 			productReference = B00000000000000000001001 /* Browser.app */;
@@ -130,6 +133,7 @@
 				B0000000000000000000C006 /* XCLocalSwiftPackageReference "../../Packages/WebSecurity" */,
 				B0000000000000000000C007 /* XCLocalSwiftPackageReference "../../Packages/Fetch" */,
 				B0000000000000000000C008 /* XCLocalSwiftPackageReference "../../Packages/HTTPCache" */,
+				B0000000000000000000C009 /* XCLocalSwiftPackageReference "../../Packages/ProxyCredentials" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B00000000000000000004002 /* Products */;
@@ -316,6 +320,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../Packages/HTTPCache;
 		};
+		B0000000000000000000C009 /* XCLocalSwiftPackageReference "../../Packages/ProxyCredentials" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/ProxyCredentials;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -350,6 +358,10 @@
 		B0000000000000000000D008 /* HTTPCache */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = HTTPCache;
+		};
+		B0000000000000000000D009 /* ProxyCredentials */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ProxyCredentials;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

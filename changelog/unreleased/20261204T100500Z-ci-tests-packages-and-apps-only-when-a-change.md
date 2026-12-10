@@ -1,1 +1,0 @@
-- CI tests packages and apps only when a change touches them or one of the few repo-level files their jobs read (listed in `script/lib/build_inputs.rb`); Ruby tooling, specs, the Gemfile, templates, and docs now run the repo lint alone.

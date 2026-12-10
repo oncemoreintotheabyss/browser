@@ -1,1 +1,0 @@
-- IconLink.ranked can rank vector icons first for an engine that draws them.

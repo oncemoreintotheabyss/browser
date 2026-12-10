@@ -1,1 +1,0 @@
-- The journal is one post per file under docs/journal/, started with script/journal-add.

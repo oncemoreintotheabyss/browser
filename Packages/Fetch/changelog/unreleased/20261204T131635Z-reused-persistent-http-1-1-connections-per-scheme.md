@@ -1,1 +1,0 @@
-- Reused persistent HTTP/1.1 connections per scheme, host, and port, and retried an idempotent request once on a new connection when a reused one turns out to be closed.

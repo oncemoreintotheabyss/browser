@@ -1,1 +1,0 @@
-- Added gradients: linear, radial, and conic background layers, repeating or not.

@@ -1,1 +1,0 @@
-- WordBoundaries finds the word at an offset in text, for selecting a word.

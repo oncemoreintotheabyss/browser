@@ -1,1 +1,0 @@
-- Added the `ParentNode` and `ChildNode` methods that take lists of nodes and strings, as `NodeOrString`: `prepend(_:to:)`, `append(_:to:)`, `replaceChildren(of:with:)`, `insert(_:before:)`, `insert(_:after:)`, and `replace(_:with:)`.

@@ -1,1 +1,0 @@
-- Added drawBoxShadow and drawTextShadow.

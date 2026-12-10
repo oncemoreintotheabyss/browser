@@ -4,6 +4,19 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Style parses and computes the grid properties, with repeat(), minmax(), fit-content(), and the grid-row, grid-column, and grid-area shorthands.
+- Added box-shadow and text-shadow.
+- Added linear, radial, and conic gradients, repeating or not, as background images.
+- Added background-image, -position, -size, -repeat, -origin, and -clip, the full background shorthand, and image URLs relative to their stylesheet.
+- Added border-radius and the four corner radius properties.
+- Added text-decoration and its longhands, and HTML's underlines and line-throughs in the user agent stylesheet.
+- Style parses and computes the flex properties and the flex, flex-flow, and gap shorthands.
+- Added InteractionState, which turns the hovered, pressed, focused, and target elements into the states :hover, :active, :focus, :focus-within, :focus-visible, and :target match, and RuleSet.usesState.
+- Percentages inside min(), max(), clamp(), round(), mod(), rem(), hypot(), abs(), and sign() compute to a LengthPercentage.expression that layout resolves, instead of making the declaration invalid.
+- Style computes letter-spacing, word-spacing, tab-size, and line-break.
+- Added color-scheme, a dark color scheme for light-dark(), the system colors, and prefers-color-scheme, from MediaEnvironment.preferredColorScheme, and StyledDocument.canvasColor.
+- Added img width and height attributes as presentational hints, and marking img elements as replaced elements with the caller's images.
+- Fixed the SendableMetatypes warning in PropertyCopier by requiring the copied value type's metatype to be Sendable.
 - Faster styling: class lists split on bytes, and the style cache hashes a parent once per run of siblings: about 18% on the benchmark page.
 - Linked stylesheets: `<link rel=stylesheet>` (with `media`) and `@import` (with media, `layer()`, and `supports()`) are loaded through `StylesheetLoading`, a protocol the caller implements, and take their place in the cascade.
 - Counters: `counter-reset` (with `reversed()`), `counter-increment`, `counter-set`, and `counter()` and `counters()` in `content`, with CSS Lists 3's inheritance and nesting and the implicit `list-item` counter. List items get `::marker` nodes with their marker string; HTML's `ol start`, `reversed`, `type`, and `li value` are honored.

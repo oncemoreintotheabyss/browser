@@ -4,6 +4,7 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- The Selectors conformance row counts the whole css/selectors directory, with the files not run yet.
 - The conformance ratchet writes its counts, one result per upstream file, for the repo's conformance report.
 - Ported web-platform-tests `css/selectors/nth-child-large-anplusb-clamp.html`, now that `CSSAnPlusB` clamps.
 - Ported more of web-platform-tests `css/selectors`: the structural pseudo-classes, `:is()` and `:where()` queries and error recovery, attribute and class escapes, attribute value case in SVG and XHTML, XML class selectors, and selector specificity.

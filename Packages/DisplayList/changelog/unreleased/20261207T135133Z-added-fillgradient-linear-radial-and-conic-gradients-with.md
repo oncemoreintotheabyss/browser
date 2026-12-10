@@ -1,1 +1,0 @@
-- Added fillGradient: linear, radial, and conic gradients with premultiplied stops.

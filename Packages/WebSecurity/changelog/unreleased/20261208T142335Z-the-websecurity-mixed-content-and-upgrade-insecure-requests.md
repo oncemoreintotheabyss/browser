@@ -1,1 +1,0 @@
-- The WebSecurity mixed-content and upgrade-insecure-requests rows count their whole wpt directories, with the files not run yet.

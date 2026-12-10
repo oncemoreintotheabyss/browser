@@ -1,1 +1,0 @@
-- The conformance report counts each suite's upstream total, marks a spec done with a check mark only when every upstream test passes, and lists the rows closest to complete.

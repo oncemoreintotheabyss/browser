@@ -1,1 +1,0 @@
-- test262's test/built-ins runs through the interpreter with a ratchet of expected failures; script/test takes directories to run only those.

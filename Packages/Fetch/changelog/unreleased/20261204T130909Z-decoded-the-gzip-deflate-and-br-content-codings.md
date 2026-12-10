@@ -1,1 +1,0 @@
-- Decoded the gzip, deflate, and br content codings with Apple's Compression framework, a piece at a time, and sent `Accept-Encoding: gzip, deflate, br`.

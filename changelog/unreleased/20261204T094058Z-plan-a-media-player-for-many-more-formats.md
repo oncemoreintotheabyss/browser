@@ -1,1 +1,0 @@
-- Plan: a media player idea for many more formats, with format extensions installed on demand, and how codec licenses shape what is built in.

@@ -1,1 +1,0 @@
-- Reported upstream totals for the html5lib encoding tests, counting encoding/scripted/tests1.dat as not run yet.

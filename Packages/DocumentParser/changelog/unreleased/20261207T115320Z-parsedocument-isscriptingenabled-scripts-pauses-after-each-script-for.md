@@ -1,1 +1,0 @@
-- `parseDocument(_:isScriptingEnabled:scripts:)` pauses after each `</script>` for a `ScriptElementHandling` to run the script, with the tree and the start tag's line.

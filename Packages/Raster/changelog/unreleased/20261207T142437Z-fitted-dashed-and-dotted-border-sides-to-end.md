@@ -1,1 +1,0 @@
-- Fitted dashed and dotted border sides to end in whole dashes and dots, and antialiased the joins between sides of different colors.

@@ -1,1 +1,0 @@
-- Inline formatting contexts are laid out as Typesetting paragraphs: lines break by the Unicode line breaking algorithm with CSS's rules, with word-break and overflow-wrap per inline box, and are reordered for bidirectional text.

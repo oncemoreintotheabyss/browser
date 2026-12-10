@@ -1,1 +1,0 @@
-- Added drawing of synthesized bold and oblique glyph runs.

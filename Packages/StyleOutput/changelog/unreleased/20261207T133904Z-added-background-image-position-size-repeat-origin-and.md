@@ -1,1 +1,0 @@
-- Added background-image, -position, -size, -repeat, -origin, and -clip as per-layer lists, and loaded images by URL on the styled tree.

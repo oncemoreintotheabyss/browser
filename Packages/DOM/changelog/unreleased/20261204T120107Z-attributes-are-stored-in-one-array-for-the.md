@@ -1,1 +1,0 @@
-- Attributes are stored in one array for the whole tree instead of a list per element: building a tree is about 15% faster and dropping it more than twice as fast.

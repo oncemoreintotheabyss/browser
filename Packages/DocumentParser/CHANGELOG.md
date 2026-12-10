@@ -4,6 +4,8 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Reported upstream totals for the html5lib tree-construction suite.
+- `parseDocument(_:isScriptingEnabled:scripts:)` pauses after each `</script>` for a `ScriptElementHandling` to run the script, with the tree and the start tag's line.
 - The tree-construction ratchet reports to the repo's conformance report.
 - Template contents come from the DOM, owned by an inert template document; the side table is gone. Processing instructions use the DOM's non-throwing parser entry point.
 

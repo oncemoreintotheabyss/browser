@@ -1,1 +1,0 @@
-- Control-Tab switches the tab between the Swift engine and WebKit.

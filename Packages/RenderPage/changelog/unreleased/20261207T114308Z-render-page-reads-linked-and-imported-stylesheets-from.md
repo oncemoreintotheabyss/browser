@@ -1,1 +1,0 @@
-- render-page reads linked and imported stylesheets from beside the HTML file, and uses real font metrics for font-relative units.

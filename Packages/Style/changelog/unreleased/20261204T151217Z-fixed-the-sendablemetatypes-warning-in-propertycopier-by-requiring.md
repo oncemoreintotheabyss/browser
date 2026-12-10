@@ -1,1 +1,0 @@
-- Fixed the SendableMetatypes warning in PropertyCopier by requiring the copied value type's metatype to be Sendable.

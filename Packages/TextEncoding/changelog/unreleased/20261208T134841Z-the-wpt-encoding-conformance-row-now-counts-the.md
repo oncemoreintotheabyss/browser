@@ -1,1 +1,0 @@
-- The wpt encoding conformance row now counts the whole encoding directory, the encoders' tests included.

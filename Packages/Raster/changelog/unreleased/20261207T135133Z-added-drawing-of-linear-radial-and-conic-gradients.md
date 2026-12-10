@@ -1,1 +1,0 @@
-- Added drawing of linear, radial, and conic gradients, interpolating premultiplied colors.

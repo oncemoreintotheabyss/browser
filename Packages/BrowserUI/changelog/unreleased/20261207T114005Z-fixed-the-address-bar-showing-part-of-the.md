@@ -1,1 +1,0 @@
-- Fixed the address bar showing part of the URL selected after a page loads.

@@ -1,1 +1,0 @@
-- Added images: img elements are fetched through Fetch, decoded, and drawn.

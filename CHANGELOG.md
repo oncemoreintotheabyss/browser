@@ -7,6 +7,24 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Conformance result files carry a digest of their name and path, so two paths that differ only in punctuation keep separate results.
+- A conformance result may report an upstream file that is not run yet, with no tests run and its upstream total.
+- The conformance report counts each suite's upstream total, marks a spec done with a check mark only when every upstream test passes, and lists the rows closest to complete.
+- The journal is one post per file under docs/journal/, started with script/journal-add.
+- CI runs every check on the pull request and on main, without a merge queue.
+- The Swift engine keeps an HTTP cache on disk in the app's Caches folder.
+- The Swift engine keeps Known HSTS Hosts in a SQLite file beside the data store and loads them over https.
+- Fixed a page loading right after launch sending a session cookie from the last run.
+- Browser windows present their identity, so a page opened from Bookmarks or History brings its window forward.
+- `script/changelog-add` and `script/changelog-collect` know about apps: `--app Name`, or run from an app's folder, adds to `Apps/<Name>/changelog/unreleased/`, and collecting includes every app's changelog.
+- The conformance report shows a progress bar per area and per suite, and SVG charts of the tests passing over time, in total and per area, drawn from a history kept as one snapshot file per update in `project/conformance/history/`.
+- Turned cookies on for the Swift engine: the app keeps them in a SQLite file and ends the last session's cookies at launch unless it restores the session.
+- Added an app icon: a white globe on a pink, purple, and blue gradient.
+- AGENT.md: work still to do lives in issues. Closing an issue means filing successor issues for what remains and linking them; reports and closing comments no longer carry "still owed" lists.
+- Plan: networking is its own track (N, with Fetch, HTTP cache, cookies, security, MIME sniffing) with milestones N-0 to N-5; platform services (P) keeps storage, processes, and workers, with milestones P-1 to P-3.
+- CI tests packages and apps only when a change touches them or one of the few repo-level files their jobs read (listed in `script/lib/build_inputs.rb`); Ruby tooling, specs, the Gemfile, templates, and docs now run the repo lint alone.
+- Plan: a media player idea for many more formats, with format extensions installed on demand, and how codec licenses shape what is built in.
+- Changelog entries are one file each under changelog/unreleased/, added with script/changelog-add and moved into CHANGELOG.md by script/changelog-collect, so pull requests no longer conflict on changelogs.
 - SwiftLint's `closure_parameter_position` is off (it contradicts `swift format`); `AGENT.md` explains rebasing after a squash merge; RuboCop skips agent worktrees under `.claude/`.
 - Plan: more optional feature ideas (native media players, ZIM export, an outbox, one feed for everything, a local-first agent panel, desktop widgets, Sherlock-style channels).
 - Plan and docs: the renderer and the JavaScript engine are swappable on their own (JavaScriptCore behind our renderer, WebKit behind the app); the JavaScript engine is standalone with an embedding API that grows, then freezes; iOS is built assuming third-party engines will be allowed, and nothing rules out a JIT.

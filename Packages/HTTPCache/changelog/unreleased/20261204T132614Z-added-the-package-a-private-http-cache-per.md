@@ -1,1 +1,0 @@
-- Added the package: a private HTTP cache per RFC 9111 for Fetch, storing, freshening, Vary, freshness and age, validation, and invalidation, over a memory or disk store with a clock passed in.

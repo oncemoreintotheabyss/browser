@@ -1,1 +1,0 @@
-- Conformance result files carry a digest of their name and path, so two paths that differ only in punctuation keep separate results.

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- The Downloads list is kept between launches, and opens as a sheet on iOS and iPadOS.
+- Page zoom: Command-plus, Command-minus, and Command-0, remembered per site.
+- Find in page: Command-F opens a find bar, Command-G and Shift-Command-G step through the matches.
+- Added a Downloads window (Window > Downloads, Option-Command-L) listing downloads with progress, cancel, retry, and Show in Finder.
+- Site icons show in tabs and in the Bookmarks and History lists.
+- A page opened from the Bookmarks or History window brings its browser window forward, once the app presents each window by its identity.
+- Control-Tab switches the tab between the Swift engine and WebKit.
+- Fixed the address bar showing part of the URL selected after a page loads.
+- A page opened from the Bookmarks or History window opens in a new tab of the browser window last in front.
+- Made bookmarks and history windows of their own on macOS; pages opened from them go to the browser window last in front.
+- Added an About window, so Command-W closes it instead of a browser tab when it is in front.
 - Settings: `BrowserSettingsView` for the home page, the search provider, and restoring the last session; a sheet on iOS.
 - Bookmarks and history: Bookmark This Page (Command-D), a Bookmarks menu, and a sheet with the bookmarks (search, rename, move, delete, new folder) and the history (search, delete, clear the last hour, today, or everything), from Show Bookmarks (Option-Command-B), Show History (Command-Y), or a menu at the end of the tab bar.
 - The address bar suggests bookmarks and visited pages as an address is typed; the arrow keys move through them, Return opens one, Escape hides them.

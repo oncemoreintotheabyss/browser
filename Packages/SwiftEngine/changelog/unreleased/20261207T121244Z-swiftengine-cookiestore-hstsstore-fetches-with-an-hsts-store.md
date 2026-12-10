@@ -1,1 +1,0 @@
-- SwiftEngine(cookieStore:hstsStore:) fetches with an HSTS store as well as a cookie store.

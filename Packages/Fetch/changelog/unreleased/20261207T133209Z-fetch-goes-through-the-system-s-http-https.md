@@ -1,1 +1,0 @@
-- Fetch goes through the system's HTTP, HTTPS (CONNECT), and SOCKS proxies, with its exceptions.

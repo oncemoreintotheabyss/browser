@@ -1,1 +1,0 @@
-- Swift engine pages save attachments and download links instead of showing them.

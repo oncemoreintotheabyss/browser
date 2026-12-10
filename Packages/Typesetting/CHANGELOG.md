@@ -4,6 +4,12 @@ Newest first: add new entries at the top of their section.
 
 ## Unreleased
 
+- Fixed a deadlock when the system UI font was made while the main thread waited for the font cache.
+- Run Unicode's BidiTest.txt, all 770,241 cases of bidi classes, and report both Unicode test files with their upstream totals.
+- Added system-ui and ui-sans-serif as the system UI font (San Francisco), at any weight, upright or italic.
+- Added synthetic bold and oblique: fonts are marked when the family has no face of the weight or slant asked for.
+- TextMeasurer keeps each paragraph's width-independent analysis, so measuring it again at another width does not shape it again.
+- WordBoundaries finds the word at an offset in text, for selecting a word.
 - The bidi and line breaking conformance tests write their counts for the repo's conformance report.
 - Added dictionary word breaks for Thai, Lao, Khmer, and Myanmar (line breaking class SA), from CoreFoundation's word tokenizer.
 - Added `TextSpan.fontFeatures` and `FontFeature` for `font-feature-settings`, and `TextShaper.shape(_:font:direction:features:)`. Letter spacing turns optional ligatures off unless the span's features turn them on.

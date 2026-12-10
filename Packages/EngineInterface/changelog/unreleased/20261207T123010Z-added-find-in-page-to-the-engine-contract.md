@@ -1,1 +1,0 @@
-- Added find in page to the engine contract: Page.find(_:direction:), endFind(), FindResult, and FindDirection.

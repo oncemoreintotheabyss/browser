@@ -1,1 +1,0 @@
-- Added DownloadStore: ended downloads kept between launches, in both stores.

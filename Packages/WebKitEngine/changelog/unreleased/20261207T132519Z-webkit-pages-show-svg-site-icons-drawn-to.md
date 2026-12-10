@@ -1,1 +1,0 @@
-- WebKit pages show SVG site icons, drawn to a bitmap by the page.

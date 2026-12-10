@@ -1,1 +1,0 @@
-- Added HSTS (RFC 6797): Strict-Transport-Security parsing, Known HSTS Hosts in memory or on SQLite with a clock passed in, includeSubDomains, URL upgrades, and a seam for a preload list.

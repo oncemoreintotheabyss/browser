@@ -1,1 +1,0 @@
-- Added Secure Contexts, Mixed Content, and Upgrade Insecure Requests: potentially trustworthy origins and URLs, secure contexts, mixed content upgrades and blocking, and the insecure requests policy, with web-platform-tests' mixed-content and upgrade-insecure-requests expectations.

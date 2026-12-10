@@ -1,1 +1,0 @@
-- Added ZoomStore: page zoom remembered per site, in both stores.

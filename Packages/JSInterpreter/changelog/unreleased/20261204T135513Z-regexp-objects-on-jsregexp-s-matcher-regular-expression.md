@@ -1,1 +1,0 @@
-- RegExp objects on JSRegExp's matcher, regular expression literals, and the String methods that use them.

@@ -1,1 +1,0 @@
-- Added the grid properties to ComputedStyle: grid-template-columns and -rows, grid-auto-columns, -rows, and -flow, the grid line placements, and justify-items and justify-self.

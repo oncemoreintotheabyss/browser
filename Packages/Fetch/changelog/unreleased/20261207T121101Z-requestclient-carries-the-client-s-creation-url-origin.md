@@ -1,1 +1,0 @@
-- RequestClient carries the client's creation URL, origin, and referrer policy, which a request's "client" origin, referrer, and referrer policy now become.

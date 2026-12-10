@@ -1,1 +1,0 @@
-- Fetcher takes an HSTSStore: it stores Strict-Transport-Security from https responses and upgrades requests to Known HSTS Hosts.

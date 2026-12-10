@@ -1,1 +1,0 @@
-- Reported upstream totals for the html5lib tree-construction suite.

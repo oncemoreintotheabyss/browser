@@ -1,1 +1,0 @@
-- Built-in loops over array-likes count toward the step limit, and indices past the largest array index are string keys.

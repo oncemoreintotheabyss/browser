@@ -1,1 +1,0 @@
-- The Swift engine keeps Known HSTS Hosts in a SQLite file beside the data store and loads them over https.

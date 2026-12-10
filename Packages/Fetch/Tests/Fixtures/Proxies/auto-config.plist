@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ExceptionsList</key>
+	<array>
+		<string>*.local</string>
+		<string>169.254/16</string>
+	</array>
+	<key>ProxyAutoConfigEnable</key>
+	<integer>1</integer>
+	<key>ProxyAutoConfigURLString</key>
+	<string>http://wpad.intranet.test/office.pac</string>
+	<key>FTPPassive</key>
+	<integer>1</integer>
+</dict>
+</plist>

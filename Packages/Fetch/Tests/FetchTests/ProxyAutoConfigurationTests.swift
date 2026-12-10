@@ -37,6 +37,24 @@ import WebURL
     #expect(broken.route(for: try HTTP1Endpoint(url: WebURL("http://example.com/")!)) == nil)
   }
 
+  @Test func theScriptIsFetchedFromItsURL() async throws {
+    var settings = ProxySettings()
+    settings.autoConfigurationURL = Fixtures.root.appending(path: "Proxies/office.pac")
+
+    let resolved = await ProxyAutoConfigurationScripts().resolve(settings)
+
+    #expect(resolved.autoConfiguration == (try Self.configuration()))
+  }
+
+  @Test func aScriptThatCannotBeFetchedLeavesTheManualProxies() async throws {
+    var settings = ProxySettings(http: ProxyServer(host: "manual.test", port: 8080))
+    settings.autoConfigurationURL = Fixtures.root.appending(path: "Proxies/missing.pac")
+
+    let resolved = await ProxyAutoConfigurationScripts().resolve(settings)
+
+    #expect(resolved == settings)
+  }
+
   @Test func theAutoConfigurationComesBeforeTheManualProxies() throws {
     var settings = ProxySettings(http: ProxyServer(host: "manual.test", port: 8080))
     settings.autoConfiguration = try Self.configuration()

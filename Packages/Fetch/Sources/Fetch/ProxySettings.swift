@@ -18,6 +18,8 @@ public struct ProxySettings: Sendable, Hashable {
   /// A proxy auto-configuration script, asked before the proxies above. Where it gives no
   /// answer, they apply.
   public var autoConfiguration: ProxyAutoConfiguration?
+  /// Where the auto-configuration script is, when it has not been fetched yet.
+  public var autoConfigurationURL: URL?
 
   public init(
     http: ProxyServer? = nil,
@@ -51,6 +53,11 @@ public struct ProxySettings: Sendable, Hashable {
       exceptions: settings["ExceptionsList"] as? [String] ?? [],
       excludesSimpleHostnames: (settings["ExcludeSimpleHostnames"] as? Int ?? 0) != 0
     )
+    if (settings["ProxyAutoConfigEnable"] as? Int ?? 0) != 0,
+      let string = settings["ProxyAutoConfigURLString"] as? String
+    {
+      autoConfigurationURL = URL(string: string)
+    }
   }
 
   private static func server(_ settings: [String: Any], _ prefix: String) -> ProxyServer? {

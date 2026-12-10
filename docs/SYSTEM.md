@@ -2,7 +2,7 @@
 
 A web browser, a rendering engine, and a JavaScript engine, written in Swift for macOS and iOS/iPadOS on Apple Silicon.
 
-This page is the map. Each area has its own page with what works, what does not, and why things are the way they are. For the day-by-day story, read the [journal](journal/README.md). For conformance numbers, read [`project/CONFORMANCE.md`](../project/CONFORMANCE.md). For the plan and milestones, read [`project/PLAN.md`](../project/PLAN.md).
+This page is the map; [the drawings](map/README.md) show it as pictures. Each area has its own page with what works, what does not, and why things are the way they are. For the day-by-day story, read the [journal](journal/README.md). For conformance numbers, read [`project/CONFORMANCE.md`](../project/CONFORMANCE.md). For the plan and milestones, read [`project/PLAN.md`](../project/PLAN.md).
 
 Every package also has an `AGENT.md` with its contract, its decisions, and its gaps. Those are written for whoever works on the package next; these pages are written for someone who wants to understand the whole.
 
@@ -100,7 +100,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | 🍁 DisplayList  |                                                                                                                           | ours, the contract from Paint to Raster | Plain-data drawing commands                        | works      |
 | Paint           | DisplayList, Layout, StyleOutput, Typesetting                                                                             | ours, following CSS painting order      | Fragment tree to display list                      | partial    |
 | Raster          | DisplayList                                                                                                               | ours, on CoreGraphics                   | Display list to pixels                             | works      |
-| Images          | DisplayList, MIMESniffing                                                                                                 | image formats through ImageIO: finite   | Image sniffing and decoding                        | groundwork |
+| Images          | DisplayList, MIMESniffing                                                                                                 | image formats through ImageIO: finite   | Image sniffing and decoding                        | works      |
 | 🍁 EventLoop    |                                                                                                                           | HTML event loop: never ending           | The HTML event loop                                | groundwork |
 | DocumentLoader  | DocumentParser, DOM, Fetch, MIMESniffing, TextEncoding, WebURL                                                            | HTML loading: never ending              | Bytes to a parsed document, with encoding sniffing | works      |
 | PageScripts     | DocumentParser, DOM, ScriptEngineInterface                                                                                | HTML scripting: never ending            | Which `script` elements run, and when              | partial    |
@@ -127,7 +127,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | Cookies      | WebURL                                     | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works      |
 | WebSecurity  | WebURL                                     | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works      |
 | Fetch        | Cookies, MIMESniffing, WebSecurity, WebURL | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial    |
-| HTTPCache    | Fetch, WebURL                              | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | groundwork |
+| HTTPCache    | Fetch, WebURL                              | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works      |
 
 ### Tooling
 

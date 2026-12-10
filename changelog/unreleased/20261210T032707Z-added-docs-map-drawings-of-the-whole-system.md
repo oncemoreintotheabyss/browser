@@ -1,0 +1,1 @@
+- Added docs/map: drawings of the whole system, every package by stage, and what the conformance numbers measure.

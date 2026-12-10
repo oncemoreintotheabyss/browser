@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a5f8a"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f7f4ec"/>
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#222">The whole thing, from far away</text>
+  <text x="40" y="70" font-size="15" fill="#555">One app, two engines it can show a page with, and a JavaScript engine of our own that is not plugged in yet.</text>
+
+  <!-- THE APP -->
+  <rect x="40" y="95" width="1120" height="110" rx="18" fill="#e3ecf7" stroke="#7d9cc4" stroke-width="2"/>
+  <text x="62" y="125" font-size="18" font-weight="700" fill="#1f3c63">The app</text>
+  <text x="62" y="147" font-size="14" fill="#33506f">What you see and click: windows, tabs, address bar, menus, settings,</text>
+  <text x="62" y="166" font-size="14" fill="#33506f">and what it remembers: history, bookmarks, sessions.</text>
+  <text x="62" y="190" font-size="12" fill="#6a7f99">BrowserUI · BrowserData · Apps/Browser</text>
+  <rect x="660" y="115" width="470" height="70" rx="10" fill="#fff" stroke="#7d9cc4"/>
+  <text x="680" y="142" font-size="14" font-weight="600" fill="#1f3c63">It never talks to an engine directly.</text>
+  <text x="680" y="164" font-size="13" fill="#33506f">It talks to one plug, and each tab picks what's behind it.</text>
+
+  <!-- THE PLUG -->
+  <rect x="400" y="222" width="400" height="44" rx="22" fill="#3a5f8a"/>
+  <text x="600" y="250" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">The engine plug · EngineInterface</text>
+  <line x1="600" y1="205" x2="600" y2="222" stroke="#3a5f8a" stroke-width="3"/>
+  <path d="M470,266 C 400,290 250,290 200,310" fill="none" stroke="#3a5f8a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M730,266 C 760,285 760,290 760,308" fill="none" stroke="#3a5f8a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- WEBKIT -->
+  <rect x="40" y="312" width="300" height="120" rx="16" fill="#ececec" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="60" y="342" font-size="17" font-weight="700" fill="#444">WebKit (Apple's)</text>
+  <text x="60" y="366" font-size="13" fill="#555">Safari's engine, borrowed whole.</text>
+  <text x="60" y="386" font-size="13" fill="#555">Every page works. It's the yardstick</text>
+  <text x="60" y="406" font-size="13" fill="#555">and the fallback.</text>
+  <text x="60" y="424" font-size="11" fill="#888">WebKitEngine</text>
+
+  <!-- OUR ENGINE -->
+  <rect x="370" y="312" width="790" height="300" rx="18" fill="#e6f1e4" stroke="#6f9e68" stroke-width="2"/>
+  <text x="392" y="342" font-size="18" font-weight="700" fill="#2d5a27">Our rendering engine · SwiftEngine</text>
+  <text x="392" y="363" font-size="13" fill="#40683a">Turns a URL into pixels. Each step is its own set of packages, handing a plain-data result to the next.</text>
+
+  <!-- pipeline river -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="392" y="385" width="98" height="78" rx="10" fill="#fff" stroke="#6f9e68"/>
+    <text x="441" y="410" font-weight="700" fill="#2d5a27">Network</text>
+    <text x="441" y="430" font-size="11" fill="#555">fetch the</text>
+    <text x="441" y="445" font-size="11" fill="#555">bytes</text>
+
+    <rect x="502" y="385" width="98" height="78" rx="10" fill="#fff" stroke="#6f9e68"/>
+    <text x="551" y="410" font-weight="700" fill="#2d5a27">HTML</text>
+    <text x="551" y="430" font-size="11" fill="#555">bytes → text</text>
+    <text x="551" y="445" font-size="11" fill="#555">→ DOM tree</text>
+
+    <rect x="612" y="385" width="98" height="78" rx="10" fill="#fff" stroke="#6f9e68"/>
+    <text x="661" y="410" font-weight="700" fill="#2d5a27">CSS</text>
+    <text x="661" y="430" font-size="11" fill="#555">which styles</text>
+    <text x="661" y="445" font-size="11" fill="#555">apply where</text>
+
+    <rect x="722" y="385" width="98" height="78" rx="10" fill="#fff" stroke="#6f9e68"/>
+    <text x="771" y="410" font-weight="700" fill="#2d5a27">Layout</text>
+    <text x="771" y="430" font-size="11" fill="#555">where every</text>
+    <text x="771" y="445" font-size="11" fill="#555">box goes</text>
+
+    <rect x="832" y="385" width="98" height="78" rx="10" fill="#fff" stroke="#6f9e68"/>
+    <text x="881" y="410" font-weight="700" fill="#2d5a27">Paint</text>
+    <text x="881" y="430" font-size="11" fill="#555">what to draw,</text>
+    <text x="881" y="445" font-size="11" fill="#555">in what order</text>
+
+    <rect x="942" y="385" width="98" height="78" rx="10" fill="#fff" stroke="#6f9e68"/>
+    <text x="991" y="410" font-weight="700" fill="#2d5a27">Raster</text>
+    <text x="991" y="430" font-size="11" fill="#555">draw it</text>
+    <text x="991" y="445" font-size="11" fill="#555">into pixels</text>
+
+    <rect x="1082" y="400" width="62" height="44" rx="5" fill="#2b2b2b"/>
+    <rect x="1088" y="406" width="50" height="32" rx="2" fill="#9fd3a8"/>
+    <rect x="1105" y="444" width="16" height="8" fill="#2b2b2b"/>
+    <text x="1113" y="470" font-size="11" fill="#555">screen</text>
+  </g>
+  <g stroke="#6f9e68" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="490" y1="424" x2="500" y2="424"/>
+    <line x1="600" y1="424" x2="610" y2="424"/>
+    <line x1="710" y1="424" x2="720" y2="424"/>
+    <line x1="820" y1="424" x2="830" y2="424"/>
+    <line x1="930" y1="424" x2="940" y2="424"/>
+    <line x1="1040" y1="424" x2="1080" y2="424"/>
+  </g>
+  <!-- text runs under layout -->
+  <rect x="722" y="472" width="98" height="30" rx="8" fill="#f4f9f2" stroke="#6f9e68" stroke-dasharray="4 3"/>
+  <text x="771" y="492" font-size="11" fill="#40683a" text-anchor="middle">Text: fonts, lines</text>
+
+  <!-- scripts inside engine -->
+  <rect x="392" y="520" width="430" height="76" rx="12" fill="#fff" stroke="#6f9e68"/>
+  <text x="410" y="544" font-size="14" font-weight="700" fill="#2d5a27">Scripts on the page</text>
+  <text x="410" y="564" font-size="12" fill="#555">Finds the page's &lt;script&gt;s and runs them while HTML parses.</text>
+  <text x="410" y="582" font-size="12" fill="#555">Scripts can't touch the page yet: no DOM, events, or timers.</text>
+  <path d="M551,463 C 551,490 560,505 560,518" fill="none" stroke="#6f9e68" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- script plug -->
+  <rect x="846" y="530" width="290" height="36" rx="18" fill="#3a5f8a"/>
+  <text x="991" y="553" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">The script plug · ScriptEngineInterface</text>
+  <line x1="822" y1="548" x2="846" y2="548" stroke="#3a5f8a" stroke-width="3"/>
+
+  <!-- JSC -->
+  <rect x="846" y="640" width="290" height="100" rx="16" fill="#ececec" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="866" y="668" font-size="16" font-weight="700" fill="#444">JavaScriptCore (Apple's)</text>
+  <text x="866" y="690" font-size="12" fill="#555">Safari's JavaScript engine, borrowed.</text>
+  <text x="866" y="708" font-size="12" fill="#555">What runs page scripts today.</text>
+  <text x="866" y="728" font-size="11" fill="#888">JavaScriptCoreEngine</text>
+  <line x1="991" y1="566" x2="991" y2="636" stroke="#3a5f8a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1000" y="606" font-size="11" fill="#3a5f8a">plugged in now</text>
+
+  <!-- OUR JS ENGINE island -->
+  <rect x="370" y="640" width="450" height="130" rx="40" fill="#f6ead7" stroke="#c49a5a" stroke-width="2"/>
+  <text x="400" y="672" font-size="17" font-weight="700" fill="#7a4e12">Our JavaScript engine</text>
+  <text x="400" y="694" font-size="13" fill="#7a5a2a">Reads JavaScript, compiles it, runs it, cleans up memory.</text>
+  <text x="400" y="713" font-size="13" fill="#7a5a2a">Runs most of the language. Its own island for now:</text>
+  <text x="400" y="732" font-size="13" fill="#7a5a2a">it will go behind the same script plug later.</text>
+  <text x="400" y="755" font-size="11" fill="#9a7a4a">JSLexer · JSParser · JSBytecode · JSInterpreter · JSHeap · JSRegExp</text>
+  <path d="M820,690 C 840,680 846,640 860,585" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#arrow-grey)"/>
+  <text x="826" y="625" font-size="11" fill="#8a8a8a" transform="rotate(-62 826 625)">later</text>
+
+  <!-- surveyors -->
+  <rect x="40" y="460" width="300" height="310" rx="16" fill="#fff" stroke="#bbb" stroke-width="1.5"/>
+  <text x="60" y="490" font-size="16" font-weight="700" fill="#444">Around the edges</text>
+  <text x="60" y="518" font-size="13" font-weight="600" fill="#555">Test suites (the surveyors)</text>
+  <text x="60" y="538" font-size="12" fill="#666">Published tests from the people who</text>
+  <text x="60" y="555" font-size="12" fill="#666">write the standards: web-platform-tests,</text>
+  <text x="60" y="572" font-size="12" fill="#666">html5lib, test262, Unicode's own files.</text>
+  <text x="60" y="589" font-size="12" fill="#666">They say how much of a standard is done.</text>
+  <text x="60" y="622" font-size="13" font-weight="600" fill="#555">Tools</text>
+  <text x="60" y="642" font-size="12" fill="#666">render-page: HTML in, PNG out.</text>
+  <text x="60" y="659" font-size="12" fill="#666">HeadlessShell: prints a page's DOM.</text>
+  <text x="60" y="676" font-size="12" fill="#666">JSShell: a JavaScript prompt.</text>
+  <text x="60" y="709" font-size="13" font-weight="600" fill="#555">Groundwork, not wired in</text>
+  <text x="60" y="729" font-size="12" fill="#666">EventLoop (timers and events) and</text>
+  <text x="60" y="746" font-size="12" fill="#666">WebIDL (for the DOM bindings).</text>
+
+</svg>

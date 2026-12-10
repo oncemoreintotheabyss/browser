@@ -5,8 +5,9 @@
 /// ```
 ///
 /// It follows the specification's LL(1) grammar production by production, starting with
-/// `Definitions`. After a syntax error it records the error, skips to the end of the definition
-/// it was in, and goes on, so one parse reports an error in each broken definition.
+/// `Definitions`. After a syntax error it records the error, skips to the end of the member it
+/// was in, or of the definition outside a member, and goes on, so one parse reports an error in
+/// each broken member and keeps the rest of its definition.
 /// https://webidl.spec.whatwg.org/#idl-grammar
 public struct IDLParser: Sendable {
   public var source: String

@@ -29,9 +29,9 @@ After making cases pass, run `WEBIDL_TIGHTEN_RATCHET=1 script/test` to drop them
 
 ### Totals
 
-WPT `interfaces/`: 362 files, 3765 definitions as parsed. 360 files parse. Merged: 2868 definitions, of which 1173 are interfaces with 9745 members (mixins included, inherited members not), 133 namespace members, 3411 dictionary members. 303 files validate without an error; the merged set has 166 errors, all listed.
+WPT `interfaces/`: 362 files, 3767 definitions as parsed. 360 files parse. Merged: 2868 definitions, of which 1173 are interfaces with 9752 members (mixins included, inherited members not), 133 namespace members, 3411 dictionary members. 303 files validate without an error; the merged set has 166 errors, all listed.
 
-The two files that do not parse, `mediacapture-surface-control.idl` and `webrtc-ice.idl`, declare a `constructor()` in a partial interface, which the grammar does not allow ([PartialInterfaceMember](https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember) has no `Constructor`).
+The two files that do not parse, `mediacapture-surface-control.idl` and `webrtc-ice.idl`, declare a `constructor()` in a partial interface, which the grammar does not allow ([PartialInterfaceMember](https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember) has no `Constructor`). The rest of each partial interface is kept.
 
 The 166 validation errors are, as far as checked, real departures from the specification's text in the upstream IDL, not bugs here:
 
@@ -53,7 +53,7 @@ The 166 validation errors are, as far as checked, real departures from the speci
 | 1 | `invalid-attribute-type` | a nullable dictionary attribute |
 | 1 | `invalid-annotated-type` | `[EnforceRange]` in a read only attribute |
 
-webidl2.js: 64 of 68 valid files parse; 101 of 102 invalid files are rejected on the right line. The valid files that do not parse use syntax the specification has since dropped or never had: `stringifier DOMString ();` (stringifier operations), and extended attributes whose right-hand side is a list of strings or decimals. The invalid file not rejected, `operation-nameless.webidl`, puts its first error on a line of an interface that is dropped for a syntax error later in it (a stringifier operation). A few invalid files pass on the right line for a different error than webidl2.js reports (an unknown type where webidl2.js names a migration, for example).
+webidl2.js: 64 of 68 valid files parse; all 102 invalid files are rejected on the right line. The valid files that do not parse use syntax the specification has since dropped or never had: `stringifier DOMString ();` (stringifier operations), and extended attributes whose right-hand side is a list of strings or decimals. A syntax error in a member drops only that member, not its definition, so `operation-nameless.webidl`'s stringifier operation does not hide the nameless operations above it. A few invalid files pass on the right line for a different error than webidl2.js reports (an unknown type where webidl2.js names a migration, for example).
 
 ### What is checked
 

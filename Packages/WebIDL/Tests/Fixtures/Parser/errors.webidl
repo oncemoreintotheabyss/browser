@@ -4,6 +4,7 @@ interface Good {
 
 interface Bad {
   attribute long;
+  attribute long kept;
 };
 
 interface AlsoGood {

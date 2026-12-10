@@ -62,6 +62,19 @@ import Testing
     #expect(user.requests.map(\.realm) == ["Office"])
   }
 
+  @Test func theRealmIsThatOfTheChallengeFetchAnswers() async {
+    let user = User(answer: ProxySignIn(credential: Self.alice, save: false))
+    let provider = Self.provider(store: InMemoryProxyPasswords(), user: user)
+    let challenges = [
+      AuthenticationChallenge(scheme: "Basic", parameters: ["realm": "Basic office"]),
+      AuthenticationChallenge(scheme: "Digest", parameters: ["realm": "Office", "nonce": "n"]),
+    ]
+
+    _ = await provider.credential(for: Self.proxy, challenges: challenges, rejected: nil)
+
+    #expect(user.requests.map(\.realm) == ["Office"])
+  }
+
   @Test func aPasswordTheUserChoseToSaveIsSavedOnceTheProxyTakesIt() async {
     let store = InMemoryProxyPasswords()
     let user = User(answer: ProxySignIn(credential: Self.alice, save: true))

@@ -37,14 +37,11 @@ import WPTSubtests
     return max(1, count.count)
   }
 
-  /// Every file run is upstream. `WPTTestDirectory` does not list the `__host` and `__secure`
-  /// prefix pages, whose names start with an underscore, so they are looked for by name.
-  @Test func everyFileRunIsUpstream() {
-    let missing = Self.filesRun.filter { path in
-      !FileManager.default.fileExists(atPath: Self.suiteFolder.appending(path: path).path())
-    }
+  /// Every file run is a test file upstream lists.
+  @Test func everyFileRunIsUpstream() throws {
+    let upstream = Set(try Self.testFiles().map(\.path))
 
-    #expect(missing.sorted() == [])
+    #expect(Self.filesRun.subtracting(upstream).sorted() == [])
   }
 
   @Test func reportsEveryFileNotRunYet() throws {

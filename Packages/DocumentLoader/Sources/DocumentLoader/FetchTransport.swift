@@ -61,7 +61,8 @@ public struct FetchTransport: HTTPTransport {
       contentType: response.contentType,
       body: body,
       isNoSniff: response.isNoSniff,
-      contentDisposition: response.headerList.get("Content-Disposition")
+      contentDisposition: response.headerList.get("Content-Disposition"),
+      status: response.status
     )
   }
 }

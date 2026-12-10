@@ -27,7 +27,8 @@ public struct URLSessionTransport: HTTPTransport {
       url: finalURL,
       contentType: httpResponse?.value(forHTTPHeaderField: "Content-Type"),
       body: Array(data),
-      contentDisposition: httpResponse?.value(forHTTPHeaderField: "Content-Disposition")
+      contentDisposition: httpResponse?.value(forHTTPHeaderField: "Content-Disposition"),
+      status: httpResponse?.statusCode ?? 200
     )
   }
 }

@@ -1,0 +1,1 @@
+- TransportResponse carries the HTTP status, with isOK for Fetch's ok status, so a subresource fetch can tell an error page from the resource.

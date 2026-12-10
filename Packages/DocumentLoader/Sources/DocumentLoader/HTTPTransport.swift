@@ -20,19 +20,28 @@ public struct TransportResponse: Sendable, Equatable {
   /// response asks to be saved rather than shown, and under what name (RFC 6266).
   public var contentDisposition: String?
 
+  /// The HTTP status code. An error status is still a response: a document shows its body, but
+  /// a subresource (a script, a stylesheet, an image) treats it as a failed fetch.
+  public var status: Int
+
   public init(
     url: WebURL,
     contentType: String?,
     body: [UInt8],
     isNoSniff: Bool = false,
-    contentDisposition: String? = nil
+    contentDisposition: String? = nil,
+    status: Int = 200
   ) {
     self.url = url
     self.contentType = contentType
     self.body = body
     self.isNoSniff = isNoSniff
     self.contentDisposition = contentDisposition
+    self.status = status
   }
+
+  /// Fetch's "ok status": 200 to 299.
+  public var isOK: Bool { (200...299).contains(status) }
 }
 
 /// Fetches `http` and `https` URLs. `FetchTransport`, the Fetch standard's fetch, is the real

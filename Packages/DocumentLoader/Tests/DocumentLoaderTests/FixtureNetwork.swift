@@ -7,7 +7,8 @@ import WebURL
 /// A fake HTTP layer for Fetch that never touches the network. It serves
 /// `https://example.test/<name>` from `Tests/Fixtures/Responses/<name>`, with the headers in
 /// `<name>.headers` if there is one, in the format web-platform-tests uses. A `Location` header
-/// makes the response a 302 with no body, which Fetch follows.
+/// makes the response a 302 with no body, which Fetch follows. A `Status` line, which is not a
+/// header and is not sent as one, gives the response's status code and message.
 struct FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
@@ -22,15 +23,26 @@ struct FixtureNetwork: HTTPNetwork {
       let name = segments.last
     else { throw NotFound() }
     let file = Self.folder.appending(path: name)
+    var headers = HeadersFile.headers(for: file)
+    let statusLine = headers.removeValue(forKey: "status")?.first ?? "200 OK"
     var headerList = HeaderList()
-    for (name, values) in HeadersFile.headers(for: file) {
+    for (name, values) in headers {
       for value in values { headerList.append(name: name, value: value) }
     }
     if headerList.contains("Location") {
       return Response(status: 302, statusMessage: "Found", headerList: headerList, body: .bytes([]))
     }
     guard let body = FileManager.default.contents(atPath: file.path()) else { throw NotFound() }
+    let (status, statusMessage) = Self.status(from: statusLine)
     return Response(
-      status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
+      status: status, statusMessage: statusMessage, headerList: headerList,
+      body: .bytes(Array(body)))
+  }
+
+  /// `404 Not Found` as its code and message.
+  private static func status(from line: String) -> (Int, String) {
+    let parts = line.split(separator: " ", maxSplits: 1)
+    let code = parts.first.flatMap { Int($0) } ?? 200
+    return (code, parts.count > 1 ? String(parts[1]) : "")
   }
 }

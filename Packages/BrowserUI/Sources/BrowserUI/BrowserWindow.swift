@@ -40,6 +40,9 @@ public struct BrowserWindow: View {
     Group {
       if let viewModel {
         selectedTab(of: viewModel)
+          .sheet(item: signIn(in: viewModel)) { request in
+            SignInSheet(request: request) { model.signIns.answer($0) }
+          }
           .safeAreaBar(edge: .top) {
             TabBar(viewModel: viewModel)
           }
@@ -77,6 +80,19 @@ public struct BrowserWindow: View {
     } else {
       Color.clear
     }
+  }
+
+  /// The proxy sign-in to show, in the browser window in front only (the
+  /// first window when none has come to front yet). The sheet answers it
+  /// itself, so dismissing it sets nothing.
+  private func signIn(in viewModel: BrowserWindowViewModel) -> Binding<SignInRequest?> {
+    Binding(
+      get: {
+        let front = model.frontmostWindow ?? model.windows.first
+        return front === viewModel ? model.signIns.current : nil
+      },
+      set: { _ in }
+    )
   }
 
   @ViewBuilder

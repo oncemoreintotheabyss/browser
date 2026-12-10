@@ -27,6 +27,9 @@ public final class BrowserModel {
   /// The downloads started since launch, for the Downloads window.
   let downloads: DownloadList
 
+  /// The proxy sign-ins waiting for the user, shown in the window in front.
+  let signIns: SignInPrompts
+
   /// Whether the settings and the saved session have been read.
   private(set) var isLoaded = false
 
@@ -65,16 +68,20 @@ public final class BrowserModel {
   ///     scripted launches. When given, the last session is not restored.
   ///   - sessionSaveDelay: How long the windows must stay unchanged before
   ///     the session is saved.
+  ///   - signIns: The proxy sign-ins to show; the app gives the same one to
+  ///     the engines' proxy credential provider.
   public init(
     engines: [any Engine],
     store: any BrowserDataStore,
     homeURLOverride: URL? = nil,
-    sessionSaveDelay: Duration = .seconds(1)
+    sessionSaveDelay: Duration = .seconds(1),
+    signIns: SignInPrompts = SignInPrompts()
   ) {
     self.engines = engines
     self.store = store
     self.homeURLOverride = homeURLOverride
     self.sessionSaveDelay = sessionSaveDelay
+    self.signIns = signIns
     bookmarks = BookmarkLibrary(store: store)
     siteIcons = SiteIcons(store: store)
     downloads = DownloadList(store: store)

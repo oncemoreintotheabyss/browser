@@ -1,3 +1,4 @@
+import Fetch
 import Foundation
 import WebURL
 
@@ -28,7 +29,17 @@ public struct URLSessionTransport: HTTPTransport {
       contentType: httpResponse?.value(forHTTPHeaderField: "Content-Type"),
       body: Array(data),
       contentDisposition: httpResponse?.value(forHTTPHeaderField: "Content-Disposition"),
-      status: httpResponse?.statusCode ?? 200
+      status: httpResponse?.statusCode ?? 200,
+      headers: Self.headers(of: httpResponse)
     )
+  }
+
+  /// `URLSession` hands headers over already combined, one value per name, in no order.
+  private static func headers(of response: HTTPURLResponse?) -> HeaderList {
+    var headers = HeaderList()
+    for case (let name as String, let value as String) in response?.allHeaderFields ?? [:] {
+      headers.append(name: name, value: value)
+    }
+    return headers
   }
 }

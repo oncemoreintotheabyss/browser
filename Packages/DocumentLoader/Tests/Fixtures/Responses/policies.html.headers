@@ -1,0 +1,4 @@
+Content-Type: text/html
+Content-Security-Policy: script-src 'self'
+Content-Security-Policy: img-src https:
+Referrer-Policy: no-referrer

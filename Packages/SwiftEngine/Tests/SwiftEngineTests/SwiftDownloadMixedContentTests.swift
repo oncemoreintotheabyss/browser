@@ -31,28 +31,28 @@ import Typesetting
     try await wait { !page.isLoading }
   }
 
-  @Test func aSecurePageDoesNotSaveAResponseOverHTTP() async throws {
+  @Test func aSecurePageBlocksAResponseOverHTTP() async throws {
     defer { try? FileManager.default.removeItem(at: folder) }
     let started = try startCollecting()
     try await load("https://example.test/first.html")
 
     try await load("http://example.test/plain.txt")
 
-    #expect(started().isEmpty)
+    #expect(started().map(\.state) == [.blocked("insecure connection")])
     #expect(page.currentURL == URL(string: "https://example.test/first.html"))
   }
 
-  @Test func aSecurePageDoesNotSaveAResponseRedirectedThroughHTTP() async throws {
+  @Test func aSecurePageBlocksAResponseRedirectedThroughHTTP() async throws {
     defer { try? FileManager.default.removeItem(at: folder) }
     let started = try startCollecting()
     try await load("https://example.test/first.html")
 
     try await load("https://example.test/via-http-plain.txt")
 
-    #expect(started().isEmpty)
+    #expect(started().map(\.state) == [.blocked("insecure connection")])
   }
 
-  @Test func aSecurePageDoesNotFollowADownloadLinkRedirectedThroughHTTP() async throws {
+  @Test func aSecurePageBlocksADownloadLinkRedirectedThroughHTTP() async throws {
     defer { try? FileManager.default.removeItem(at: folder) }
     let started = try startCollecting()
     page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
@@ -62,7 +62,20 @@ import Typesetting
     page.activateLink(at: Point(x: 5, y: 10))
     try await Task.sleep(for: .milliseconds(200))
 
-    #expect(started().isEmpty)
+    #expect(started().map(\.state) == [.blocked("insecure connection")])
+  }
+
+  @Test func keepingABlockedDownloadSavesIt() async throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let started = try startCollecting()
+    try await load("https://example.test/first.html")
+    try await load("http://example.test/plain.txt")
+    let blocked = try #require(started().first)
+
+    blocked.retry()
+    try await wait { blocked.state == .finished }
+
+    #expect(FileManager.default.fileExists(atPath: blocked.fileURL.path()))
   }
 
   @Test func anInsecurePageSavesAResponseOverHTTP() async throws {
@@ -76,7 +89,7 @@ import Typesetting
     #expect(started().count == 1)
   }
 
-  @Test func aSecurePageDoesNotFollowADownloadLinkOverHTTP() async throws {
+  @Test func aSecurePageBlocksADownloadLinkOverHTTP() async throws {
     defer { try? FileManager.default.removeItem(at: folder) }
     let started = try startCollecting()
     page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
@@ -86,6 +99,6 @@ import Typesetting
     page.activateLink(at: Point(x: 5, y: 10))
     try await Task.sleep(for: .milliseconds(200))
 
-    #expect(started().isEmpty)
+    #expect(started().map(\.state) == [.blocked("insecure connection")])
   }
 }

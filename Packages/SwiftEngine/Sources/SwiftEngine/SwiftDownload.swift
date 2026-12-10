@@ -28,6 +28,15 @@ final class SwiftDownload: Download {
     save(response.body)
   }
 
+  /// A download the page would not fetch, for `reason`; `retry()` fetches it
+  /// if the user keeps it.
+  init(blocked reason: String, sourceURL: URL, fileURL: URL, fetcher: DocumentFetcher) {
+    self.sourceURL = sourceURL
+    self.fileURL = fileURL
+    self.fetcher = fetcher
+    state = .blocked(reason)
+  }
+
   /// A download of a body still arriving, written as it does.
   init(stream: TransportStream, sourceURL: URL, fileURL: URL, fetcher: DocumentFetcher) {
     self.sourceURL = sourceURL

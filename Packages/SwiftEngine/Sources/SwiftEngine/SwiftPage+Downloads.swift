@@ -7,7 +7,7 @@ import WebURL
 extension SwiftPage {
   /// Ends the navigation that fetched `response` without showing it, and
   /// saves the response as a download instead, unless Mixed Content aborts
-  /// it. The page stays as it was.
+  /// it, when the download is listed as blocked. The page stays as it was.
   ///
   /// - Parameters:
   ///   - source: The URL of the document shown when the navigation started.
@@ -17,9 +17,11 @@ extension SwiftPage {
     _ response: TransportResponse, from url: WebURL, source: WebURL?, suggestedName: String? = nil
   ) {
     cancelNavigation()
-    guard !Self.isAborted(from: source, through: response.urlList),
-      let sourceURL = URL(string: url.serialized)
-    else { return }
+    guard !Self.isAborted(from: source, through: response.urlList) else {
+      return reportBlocked(
+        url, disposition: response.contentDisposition, suggestedName: suggestedName)
+    }
+    guard let sourceURL = URL(string: url.serialized) else { return }
 
     let name = Self.filename(
       disposition: response.contentDisposition, from: sourceURL, suggestedName: suggestedName)
@@ -33,17 +35,21 @@ extension SwiftPage {
 
   /// Saves what `url` answers, whatever its type, as a link with a
   /// `download` attribute asks, writing it as it arrives. The page does not
-  /// navigate. A fetch that fails, or that Mixed Content aborts, starts no
-  /// download.
+  /// navigate. A fetch that fails starts no download; one that Mixed
+  /// Content aborts is listed as blocked.
   func downloadLink(_ url: WebURL, suggestedName: String) {
     let source = history.current?.url
-    guard !Self.isAborted(from: source, through: [url]) else { return }
+    guard !Self.isAborted(from: source, through: [url]) else {
+      return reportBlocked(url, disposition: nil, suggestedName: suggestedName)
+    }
 
     Task { [weak self, fetcher] in
-      guard let stream = try? await fetcher.stream(url), let self,
-        !Self.isAborted(from: source, through: stream.urlList),
-        let sourceURL = URL(string: url.serialized)
-      else { return }
+      guard let stream = try? await fetcher.stream(url), let self else { return }
+      guard !Self.isAborted(from: source, through: stream.urlList) else {
+        return reportBlocked(
+          url, disposition: stream.contentDisposition, suggestedName: suggestedName)
+      }
+      guard let sourceURL = URL(string: url.serialized) else { return }
 
       let name = Self.filename(
         disposition: stream.contentDisposition, from: sourceURL, suggestedName: suggestedName)
@@ -52,6 +58,18 @@ extension SwiftPage {
         fileURL: name.uniqueFileURL(in: downloadsFolder), fetcher: fetcher)
       downloadStarted?(download)
     }
+  }
+
+  /// Lists a download Mixed Content blocked, named as it would have been
+  /// saved, so the user sees it and can keep it.
+  private func reportBlocked(_ url: WebURL, disposition: String?, suggestedName: String?) {
+    guard let sourceURL = URL(string: url.serialized) else { return }
+    let name = Self.filename(
+      disposition: disposition, from: sourceURL, suggestedName: suggestedName)
+    let download = SwiftDownload(
+      blocked: "insecure connection", sourceURL: sourceURL,
+      fileURL: name.uniqueFileURL(in: downloadsFolder), fetcher: fetcher)
+    downloadStarted?(download)
   }
 
   /// Does Mixed Content abort a download started from the document at

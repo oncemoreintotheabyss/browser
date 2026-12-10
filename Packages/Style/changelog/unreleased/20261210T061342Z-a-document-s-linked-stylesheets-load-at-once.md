@@ -1,0 +1,1 @@
+- A document's linked stylesheets load at once, so a page waits for its slowest stylesheet, not for all of them in turn.

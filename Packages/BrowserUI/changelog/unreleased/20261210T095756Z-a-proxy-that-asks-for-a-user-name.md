@@ -1,0 +1,1 @@
+- A proxy that asks for a user name and password gets a sign-in sheet in the browser window in front, with a choice to save in the Keychain.

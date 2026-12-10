@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 /// One row of the repo's conformance report, `project/CONFORMANCE.md`: how many tests of one
@@ -15,6 +16,7 @@ struct ConformanceResult {
     case css = "CSS"
     case html = "HTML"
     case javaScript = "JavaScript"
+    case networking = "Networking"
     case text = "Text"
     case urlAndEncoding = "URL and encoding"
   }
@@ -35,11 +37,16 @@ struct ConformanceResult {
 
   var total: Int
 
+  /// How many tests the upstream suite has for the spec this row measures, whether this package
+  /// runs them or not: the tests that need JavaScript, a DOM, or a network it does not have yet
+  /// count here too. Equal to `total` when the ratchet runs everything. Leave it `nil` until
+  /// counted; the report then calls the row a subset and never marks it complete.
+  var upstreamTotal: Int?
+
   /// How many tests the expected-failure lists name.
   var expectedFailures: Int
 
-  /// Writes `.build/conformance/<name> <path>.json` in this package, with every character other
-  /// than an ASCII letter or digit as a hyphen.
+  /// Writes `.build/conformance/<name> <path>-<digest>.json` in this package (see `fileName`).
   func write() throws {
     let packageFolder = Self.packageFolder
     let folder = packageFolder.appending(path: ".build/conformance")
@@ -52,7 +59,8 @@ struct ConformanceResult {
       path: path,
       revision: try revision(in: packageFolder),
       suite: suite,
-      total: total
+      total: total,
+      upstreamTotal: upstreamTotal
     )
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
@@ -69,9 +77,15 @@ struct ConformanceResult {
     return URL(filePath: destination).lastPathComponent
   }
 
+  /// The name and path with every character other than an ASCII letter or digit as a hyphen,
+  /// for people, then a digest of the exact name and path, so that two paths that read the same
+  /// that way (`4K+1/a.html` and `4K-1/a.html`) do not overwrite each other's result.
   private var fileName: String {
-    let text = "\(name) \(path)".lowercased()
-    return String(text.map { $0.isASCII && ($0.isLetter || $0.isNumber) ? $0 : "-" })
+    let text = "\(name) \(path)"
+    let readable = String(
+      text.lowercased().prefix(180).map { $0.isASCII && ($0.isLetter || $0.isNumber) ? $0 : "-" })
+    let digest = SHA256.hash(data: Data(text.utf8)).prefix(8)
+    return readable + "-" + digest.map { String(format: "%02x", $0) }.joined()
   }
 
   /// The folder of the nearest `Package.swift` above this file.
@@ -97,5 +111,6 @@ struct ConformanceResult {
     var revision: String
     var suite: String
     var total: Int
+    var upstreamTotal: Int?
   }
 }

@@ -12,9 +12,11 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   /// How long to wait for a connection, and for each piece of a response.
   public var timeout: Duration
 
-  /// Which proxies connections go through; nil reads the system's settings for each new
-  /// connection, so a change in System Settings applies without a relaunch.
+  /// Which proxies connections go through; nil reads the system's settings for each request,
+  /// so a change in System Settings applies without a relaunch.
   public var proxySettings: ProxySettings?
+
+  private let autoConfigurationScripts = ProxyAutoConfigurationScripts()
 
   private let pool = HTTP1ConnectionPool()
   /// Whether HTTP/3 is tried where a server offers it (`Alt-Svc`).
@@ -34,7 +36,8 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   }
 
   public func send(_ request: Request) async throws -> Response {
-    let connector = NetworkFrameworkConnector(timeout: timeout, proxySettings: proxySettings)
+    let settings = await autoConfigurationScripts.resolve(proxySettings ?? .system)
+    let connector = NetworkFrameworkConnector(timeout: timeout, proxySettings: settings)
     // QUIC goes direct: an HTTP proxy cannot carry it.
     let isDirect =
       (try? HTTP1Endpoint(url: request.currentURL)).map { connector.route(for: $0) == .direct }

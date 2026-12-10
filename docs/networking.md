@@ -35,7 +35,7 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 
 ## What does not work yet
 
-- Proxy auto-configuration and authentication, and `zstd` (the system has no decoder).
+- Proxy auto-discovery (WPAD) and authentication, and `zstd` (the system has no decoder).
 - CORS: cross-origin CORS requests fail closed.
 - An HSTS preload list, authentication, service workers.
 - The app does not give Fetch an HSTS store, and the app and documents do not give it a client yet, so HSTS, Content Security Policy, mixed content, and upgrade-insecure-requests are not enforced in the browser; documents do not run CSP's inline and navigation checks.

@@ -28,6 +28,13 @@ import WebURL
         == .tunnel(ProxyServer(host: "secure-proxy.test", port: 3129)))
   }
 
+  @Test func theAutoConfigurationURLIsReadWhenEnabled() throws {
+    #expect(
+      try Self.settings("auto-config").autoConfigurationURL
+        == URL(string: "http://wpad.intranet.test/office.pac"))
+    #expect(try Self.settings("none").autoConfigurationURL == nil)
+  }
+
   @Test func exceptionsAndSimpleHostnamesGoDirect() throws {
     let settings = try Self.settings("all")
     for url in [

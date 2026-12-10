@@ -1,0 +1,1 @@
+- Added proxy auto-configuration: the PAC script System Settings names is fetched and asked which proxy each connection goes through.

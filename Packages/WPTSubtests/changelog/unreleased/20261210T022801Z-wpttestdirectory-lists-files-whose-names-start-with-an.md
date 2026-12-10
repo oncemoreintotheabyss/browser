@@ -1,0 +1,1 @@
+- WPTTestDirectory lists files whose names start with an underscore, as wpt's manifest does: only a leading dot hides a file.

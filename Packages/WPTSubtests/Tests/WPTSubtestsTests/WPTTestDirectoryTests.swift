@@ -8,6 +8,7 @@ import WPTSubtests
   @Test func findsTheTestsAsTheManifestDoes() throws {
     #expect(
       try directory.testFiles().map(\.path) == [
+        "example/__prefixed.window.js",
         "example/data.any.js",
         "example/markup.html",
         "example/missing-global.window.js",
@@ -23,7 +24,7 @@ import WPTSubtests
   @Test func countsEveryTestFileOnce() throws {
     let counts = try directory.subtestCounts()
 
-    #expect(counts.count == 9)
+    #expect(counts.count == 10)
     #expect(counts["example/xml-reftest.xml"]?.count == 1)
     #expect(counts["example/reftest.html"]?.count == 1)
     #expect(counts["example/nested/deeper.window.js"]?.names == ["a test in a nested folder"])

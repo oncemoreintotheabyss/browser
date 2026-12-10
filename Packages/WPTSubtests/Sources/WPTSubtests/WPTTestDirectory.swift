@@ -74,7 +74,8 @@ public struct WPTTestDirectory: Sendable {
     if folders.contains(where: { supportFolders.contains($0) || $0 == "reference" }) {
       return false
     }
-    if components.contains(where: { $0.hasPrefix(".") || $0.hasPrefix("_") }) {
+    // Only a dot hides a file from wpt's manifest; `__host.header.html` is a test.
+    if components.contains(where: { $0.hasPrefix(".") }) {
       return false
     }
     let stem = name.split(separator: ".").first.map(String.init) ?? name

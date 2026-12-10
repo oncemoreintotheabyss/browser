@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 /// One row of the repo's conformance report, `project/CONFORMANCE.md`: how many tests of one
@@ -45,8 +46,7 @@ struct ConformanceResult {
   /// How many tests the expected-failure lists name.
   var expectedFailures: Int
 
-  /// Writes `.build/conformance/<name> <path>.json` in this package, with every character other
-  /// than an ASCII letter or digit as a hyphen.
+  /// Writes `.build/conformance/<name> <path>-<digest>.json` in this package (see `fileName`).
   func write() throws {
     let packageFolder = Self.packageFolder
     let folder = packageFolder.appending(path: ".build/conformance")
@@ -77,9 +77,15 @@ struct ConformanceResult {
     return URL(filePath: destination).lastPathComponent
   }
 
+  /// The name and path with every character other than an ASCII letter or digit as a hyphen,
+  /// for people, then a digest of the exact name and path, so that two paths that read the same
+  /// that way (`4K+1/a.html` and `4K-1/a.html`) do not overwrite each other's result.
   private var fileName: String {
-    let text = "\(name) \(path)".lowercased()
-    return String(text.map { $0.isASCII && ($0.isLetter || $0.isNumber) ? $0 : "-" })
+    let text = "\(name) \(path)"
+    let readable = String(
+      text.lowercased().prefix(180).map { $0.isASCII && ($0.isLetter || $0.isNumber) ? $0 : "-" })
+    let digest = SHA256.hash(data: Data(text.utf8)).prefix(8)
+    return readable + "-" + digest.map { String(format: "%02x", $0) }.joined()
   }
 
   /// The folder of the nearest `Package.swift` above this file.

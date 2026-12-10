@@ -1,0 +1,1 @@
+- Recopied the digest-named ConformanceResult template into the 13 packages that still had an older copy.

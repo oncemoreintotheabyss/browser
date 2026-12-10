@@ -19,7 +19,8 @@ struct TransportSubresourceFetcher: SubresourceFetching {
     if let contentType = fetched.contentType {
       headers.append(name: "Content-Type", value: contentType)
     }
-    var response = Response(headerList: headers, body: .bytes(fetched.body))
+    var response = Response(
+      status: fetched.status, headerList: headers, body: .bytes(fetched.body))
     response.urlList = [fetched.url]
     return response
   }

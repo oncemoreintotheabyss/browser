@@ -1,0 +1,1 @@
+- A script, or a subresource fetched through a test transport, served with an error status is a failed fetch: its error page is no longer run as the script.

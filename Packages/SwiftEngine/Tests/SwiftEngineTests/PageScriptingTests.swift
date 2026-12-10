@@ -41,6 +41,14 @@ private final class RecordingEngine: PageScriptEngine {
     #expect(result.realm != nil)
   }
 
+  @Test func aScriptServedWithAnErrorStatusIsNotRun() async throws {
+    let fetched = try await fetcher.fetchedDocument(
+      at: FixtureTransport.url("scripted-missing.html"))
+    _ = await scripting.run(fetched)
+
+    #expect(engine.ran == ["console.log(\"inline\")"])
+  }
+
   @Test func noscriptContentIsTextOnceScriptsRun() async throws {
     let fetched = try await fetcher.fetchedDocument(at: FixtureTransport.url("scripted.html"))
     let document = await scripting.run(fetched).document

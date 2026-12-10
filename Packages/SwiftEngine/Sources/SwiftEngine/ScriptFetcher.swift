@@ -35,7 +35,8 @@ struct ScriptFetcher: Sendable {
   }
 
   private func script(at url: WebURL, fallbackEncoding: Encoding) async -> ScriptSource? {
-    guard let response = try? await transport.fetch(url) else { return nil }
+    // Fetching a classic script needs an ok status: an error page is not the script.
+    guard let response = try? await transport.fetch(url), response.isOK else { return nil }
     let mimeType = response.contentType.flatMap { MIMEType(parsing: $0) }
     // A nosniff response must say it is JavaScript.
     if response.isNoSniff, !Self.isJavaScript(mimeType) { return nil }

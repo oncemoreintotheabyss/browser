@@ -18,9 +18,14 @@ struct PageStylesheetLoader: StylesheetLoading {
   let baseURL: WebURL
   let documentEncoding: Encoding
   let isQuirksMode: Bool
+  /// The document's client, which every stylesheet request carries.
+  let client: RequestClient?
 
-  init(document: LoadedDocument, fetcher: any SubresourceFetching) {
+  init(
+    document: LoadedDocument, fetcher: any SubresourceFetching, client: RequestClient? = nil
+  ) {
     self.fetcher = fetcher
+    self.client = client
     documentURL = document.url
     baseURL =
       LinkResolver(
@@ -35,7 +40,9 @@ struct PageStylesheetLoader: StylesheetLoading {
     guard let resolved = WebURL(url, base: importer.flatMap { WebURL($0) } ?? baseURL) else {
       return nil
     }
-    let response = await fetcher.fetch(.stylesheet(at: resolved, for: referrer))
+    var request = Request.stylesheet(at: resolved, for: referrer)
+    request.client = client
+    let response = await fetcher.fetch(request)
     // A cross-origin stylesheet's response is opaque to scripts, but the
     // user agent reads it all the same.
     let readable = response.internalResponse ?? response

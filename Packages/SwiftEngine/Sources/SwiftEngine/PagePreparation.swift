@@ -1,4 +1,5 @@
 import DocumentLoader
+import Fetch
 import Style
 import Typesetting
 
@@ -18,15 +19,19 @@ struct PagePreparation: Sendable {
 
   /// The document with its author stylesheets (`style` elements, and
   /// `link rel=stylesheet` and `@import` fetched) and its `img` elements'
-  /// images, fetched at the same time, once per document.
+  /// images, fetched at the same time, once per document. Every request carries `client`, the
+  /// document's, when there is one.
   @concurrent
-  func prepare(_ document: LoadedDocument) async -> PreparedDocument {
+  func prepare(
+    _ document: LoadedDocument, client: RequestClient? = nil
+  ) async -> PreparedDocument {
     let start = ContinuousClock.now
     defer {
       TimingLog.log("Stylesheets and images of \(document.url.serialized)", since: start)
     }
-    let loader = PageStylesheetLoader(document: document, fetcher: subresources)
-    async let images = PageImageLoader(document: document, fetcher: subresources).images()
+    let loader = PageStylesheetLoader(document: document, fetcher: subresources, client: client)
+    async let images = PageImageLoader(document: document, fetcher: subresources, client: client)
+      .images()
     let stylesheets = await DocumentStylesheets.authorStylesheets(
       in: document.tree.dom, document: document.document, loader: loader)
     return PreparedDocument(loaded: document, stylesheets: stylesheets, images: await images)

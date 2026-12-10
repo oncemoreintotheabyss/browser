@@ -88,7 +88,8 @@ struct DocumentFetcher: Sendable {
         () throws(LoadingError) -> LoadedDocument in
         try loader.document(from: response, isLocal: url.scheme == "file")
       }
-      return .document(FetchedDocument(document: document, body: response.body))
+      return .document(
+        FetchedDocument(document: document, body: response.body, headers: response.headers))
     } catch .unsupportedMIMEType(let type) {
       return .file(response, notShownBecause: .unsupported(.unsupportedMIMEType(type)))
     } catch {

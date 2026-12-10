@@ -27,19 +27,19 @@ import WebURL
     #expect(alpn.connectCount == 1)
   }
 
-  @Test func anHTTP1ServerIsRememberedAndUsesThePool() async throws {
-    let probe = ScriptedTransport(turns: [], pieceSize: 5)
-    let alpn = FakeALPNConnector([NegotiatedTransport(transport: probe, isHTTP2: false)])
+  @Test func anHTTP1ServerIsRememberedAndKeepsItsFirstConnection() async throws {
     let response = ScriptedTransport.Turn.respond(try HTTP1Feed.bytes("content-length"))
-    let http1 = ScriptedConnector([[response, response]])
+    let probe = ScriptedTransport(turns: [response, response], pieceSize: 5)
+    let alpn = FakeALPNConnector([NegotiatedTransport(transport: probe, isHTTP2: false)])
+    let http1 = ScriptedConnector([])
     let client = Self.client(alpn: alpn, http1: http1)
     for _ in 0..<2 {
       let body = try await client.send(Self.request("https://scripted.test/")).body?.allBytes()
       #expect(String(decoding: body ?? [], as: UTF8.self) == "hello")
     }
     #expect(alpn.connectCount == 1)
-    #expect(probe.isClosedByClient)
-    #expect(http1.transports.count == 1)
+    #expect(!probe.isClosedByClient)
+    #expect(http1.transports.isEmpty)
   }
 
   @Test func plainHTTPNeverOffersHTTP2() async throws {

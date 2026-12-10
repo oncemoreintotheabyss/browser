@@ -99,6 +99,24 @@ final class HTTP1ConnectionPool: Sendable {
     }
   }
 
+  /// Takes a connection opened outside the pool, such as one whose server chose `http/1.1` by
+  /// ALPN, as an idle one when `endpoint` has room for another and no request waits; closes it
+  /// otherwise. Like a connection the pool opened, it gives its slot back when it is closed.
+  func adopt(_ transport: any HTTP1Transport, for endpoint: HTTP1Endpoint) {
+    let hasRoom = state.withLock { state in
+      guard state.open[endpoint, default: 0] < limits.openPerEndpoint,
+        state.waiters[endpoint] == nil
+      else { return false }
+      state.open[endpoint, default: 0] += 1
+      return true
+    }
+    guard hasRoom else {
+      transport.close()
+      return
+    }
+    put(PooledTransport(transport) { [self] in release(endpoint) }, for: endpoint)
+  }
+
   /// How many idle connections there are to `endpoint`.
   func idleCount(_ endpoint: HTTP1Endpoint) -> Int {
     state.withLock { $0.idle[endpoint]?.count ?? 0 }

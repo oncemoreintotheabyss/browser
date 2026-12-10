@@ -28,7 +28,8 @@ struct HTTPClient: Sendable {
     var isRetry = false
     while true {
       guard
-        let connection = try await sessions.connection(for: endpoint, connector: alpnConnector)
+        let connection = try await sessions.connection(
+          for: endpoint, connector: alpnConnector, pool: http1.pool)
       else { return try await http1.send(request) }
       do throws(HTTP2StreamFailure) {
         return try await connection.send(request)

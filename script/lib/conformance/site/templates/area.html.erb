@@ -1,0 +1,15 @@
+<h1><%= page.h(area) %></h1>
+<table class="specs">
+<thead><tr><th>Spec</th><th class="number">Passing</th><th class="number">Upstream</th><th class="size">Status</th></tr></thead>
+<tbody>
+<%- specs.each do |spec| -%>
+<%- tally = spec.tally -%>
+<tr>
+<td><%= tally.complete? ? '✅ ' : '' %><a href="<%= spec.slug %>/"><%= page.h(spec.name) %></a><br><small><%= page.h(spec.packages.join(', ')) %></small></td>
+<td class="number"><%= page.thousands(tally.passing) %></td>
+<td class="number"><%= page.upstream_label(tally) %></td>
+<td class="size"><%= page.bar(tally) %></td>
+</tr>
+<%- end -%>
+</tbody>
+</table>

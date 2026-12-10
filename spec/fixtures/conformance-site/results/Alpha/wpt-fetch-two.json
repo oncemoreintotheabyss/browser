@@ -1,0 +1,12 @@
+{
+  "area": "Networking",
+  "expectedFailures": 0,
+  "name": "wpt fetch",
+  "package": "Alpha",
+  "passing": 4,
+  "path": "fetch/api/two.any.js",
+  "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "suite": "wpt",
+  "total": 4,
+  "upstreamTotal": 4
+}

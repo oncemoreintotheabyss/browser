@@ -1,0 +1,13 @@
+<%- tally = spec.tally -%>
+<h1><%= page.h(spec.name) %></h1>
+<p class="lede"><%= page.h(page.summary(tally)) %>.<br>
+<%- suite_link = page.suite_link(spec) -%>
+Suite <%- if suite_link -%><a href="<%= page.h(suite_link) %>"><code><%= page.h(spec.suite) %></code> at <code><%= page.h(spec.revision[0, 7]) %></code></a><%- else -%><code><%= page.h(spec.suite) %></code> at <code><%= page.h(spec.revision[0, 7]) %></code><%- end -%> · run by <%= page.h(spec.packages.join(', ')) %>.</p>
+<%= page.bar(tally) %>
+<p class="note">Open a folder to see its files. A file lists its failing tests by name where its package keeps a list of them; passing tests are counts until each package reports every test by name.</p>
+<div class="tree">
+<%- top = spec.root.sorted_children -%>
+<%- top.each do |child| -%>
+<%= page.node_html(child, spec, open: top.length == 1) %>
+<%- end -%>
+</div>

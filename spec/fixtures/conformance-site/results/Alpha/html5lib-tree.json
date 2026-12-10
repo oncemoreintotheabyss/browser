@@ -1,0 +1,12 @@
+{
+  "area": "HTML",
+  "expectedFailures": 0,
+  "name": "html5lib tree",
+  "package": "Alpha",
+  "passing": 4,
+  "path": "parsing/a.dat",
+  "revision": "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
+  "suite": "html5lib-tests",
+  "total": 4,
+  "upstreamTotal": 4
+}

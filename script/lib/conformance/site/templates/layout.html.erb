@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= page.h(title) %> · Browser conformance</title>
+<link rel="stylesheet" href="<%= '../' * depth %>style.css">
+</head>
+<body>
+<header>
+<nav class="crumbs">
+<%- crumbs.each do |label, href| -%>
+<a href="<%= href %>"><%= page.h(label) %></a> /
+<%- end -%>
+<strong><%= page.h(title) %></strong>
+</nav>
+<p class="legend">
+<span class="key passing"></span> passing
+<span class="key failing"></span> failing
+<span class="key not-run"></span> not run yet
+<span class="updated">Results from <a href="<%= page.h(page.commit[:url]) %>"><%= page.h(page.updated) %>, commit <%= page.h(page.commit[:label]) %></a></span>
+</p>
+</header>
+<main>
+<%= body %>
+</main>
+</body>
+</html>

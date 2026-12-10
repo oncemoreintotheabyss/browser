@@ -1,0 +1,17 @@
+<%- totals = areas.to_h { |area, specs| [area, page.area_total(specs)] } -%>
+<h1>How much of the web's standards the engine passes</h1>
+<p class="lede">Each area counts the standards' own published tests: web-platform-tests, test262, html5lib, Unicode's test files, and others. Upstream is every test those suites have for the area, run here or not. Pick an area to see its specs and every file.</p>
+<table class="specs">
+<thead><tr><th>Area</th><th class="number">Passing</th><th class="number">Upstream</th><th class="size">Status</th></tr></thead>
+<tbody>
+<%- areas.each do |area, specs| -%>
+<%- total = totals.fetch(area) -%>
+<tr>
+<td><a href="<%= Conformance::Site.slug(area) %>/"><%= page.h(area) %></a></td>
+<td class="number"><%= page.thousands(total.passing) %></td>
+<td class="number"><%= page.upstream_label(total) %></td>
+<td class="size"><%= page.bar(total) %></td>
+</tr>
+<%- end -%>
+</tbody>
+</table>

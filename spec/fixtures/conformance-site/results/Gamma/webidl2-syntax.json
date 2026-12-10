@@ -1,0 +1,12 @@
+{
+  "area": "JavaScript",
+  "expectedFailures": 1,
+  "name": "webidl2.js syntax",
+  "package": "Gamma",
+  "passing": 67,
+  "path": "test/syntax/idl",
+  "revision": "f4ceaded4739406321c219bfe889475071b4e34e",
+  "suite": "webidl2.js",
+  "total": 68,
+  "upstreamTotal": 68
+}

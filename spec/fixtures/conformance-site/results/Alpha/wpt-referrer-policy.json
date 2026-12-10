@@ -1,0 +1,12 @@
+{
+  "area": "Networking",
+  "expectedFailures": 0,
+  "name": "wpt referrer-policy",
+  "package": "Alpha",
+  "passing": 0,
+  "path": "referrer-policy/a.html",
+  "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "suite": "wpt",
+  "total": 0,
+  "upstreamTotal": 6
+}

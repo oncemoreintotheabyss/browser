@@ -1,0 +1,67 @@
+:root {
+  --passing: #4f9a47;
+  --failing: #e0a43a;
+  --not-run: #d6d3cb;
+  --ink: #222;
+  --muted: #666;
+  --paper: #f7f4ec;
+  --card: #fff;
+  --line: #e2ddd0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eee;
+    --muted: #aaa;
+    --paper: #1c1b19;
+    --card: #282724;
+    --line: #3b3935;
+    --not-run: #4a4843;
+  }
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 1.5rem;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: inherit; }
+h1 { font-size: 1.8rem; margin: 0.5rem 0; }
+.lede { color: var(--muted); max-width: 52rem; }
+.note { color: var(--muted); font-size: 0.85rem; }
+.crumbs { font-size: 0.9rem; color: var(--muted); }
+
+.legend { font-size: 0.8rem; color: var(--muted); display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.legend .key { display: inline-block; width: 0.9rem; height: 0.6rem; border-radius: 2px; margin-left: 0.6rem; }
+.legend .updated { margin-left: auto; }
+
+.progress { display: flex; align-items: center; gap: 0.4rem; }
+.progress .percent { flex: 0 0 3.2em; text-align: right; font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.progress .bar { flex: 1; }
+.bar { display: flex; height: 0.6rem; border-radius: 3px; overflow: hidden; background: var(--not-run); }
+.bar span { display: block; height: 100%; }
+.passing { background: var(--passing); }
+.failing { background: var(--failing); }
+.not-run { background: var(--not-run); }
+
+table.specs { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+table.specs th, table.specs td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+table.specs th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+table.specs .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.specs .size { width: 35%; }
+table.specs th.size { text-align: right; }
+table.specs small { color: var(--muted); }
+
+.tree { margin-top: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.5rem 0.8rem; }
+.tree details { margin: 0; }
+.tree summary { display: grid; grid-template-columns: minmax(12rem, 2fr) minmax(10rem, 2fr) 1fr; gap: 0.8rem; align-items: center; padding: 0.25rem 0; cursor: pointer; }
+.tree summary .name { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+.tree summary .counts { font-size: 0.8rem; color: var(--muted); }
+.tree .inside { margin-left: 1.1rem; border-left: 1px solid var(--line); padding-left: 0.8rem; }
+ul.failing { margin: 0.2rem 0 0.5rem; padding-left: 1.2rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; }
+ul.failing li::marker { color: var(--failing); }

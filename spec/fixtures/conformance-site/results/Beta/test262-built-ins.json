@@ -1,0 +1,11 @@
+{
+  "area": "JavaScript",
+  "expectedFailures": 2,
+  "name": "test262 built-ins",
+  "package": "Beta",
+  "passing": 10,
+  "path": "test/built-ins",
+  "revision": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "suite": "test262",
+  "total": 12
+}

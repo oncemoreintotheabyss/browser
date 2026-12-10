@@ -1,0 +1,22 @@
+<%- label, node = node.collapsed -%>
+<%- tally = node.tally -%>
+<%- listed_only = tally.upstream.zero? && node.listed_failures.positive? -%>
+<%- link = node.reported? && page.source_link(spec, node) -%>
+<details id="<%= page.anchor(node.path) %>"<%= open ? ' open' : '' %>>
+<summary><span class="name"><%= tally.complete? ? '✅ ' : '' %><%- if link -%><a href="<%= page.h(link) %>" title="Upstream source"><%= page.h(label) %></a><%- else -%><%= page.h(label) %><%- end -%></span> <%- if listed_only -%><span class="counts"><%= page.thousands(node.listed_failures) %> failing, listed</span><%= page.listed_bar %><%- else -%><span class="counts"><%= page.h(page.summary(tally)) %></span><%= page.bar(tally) %><%- end -%></summary>
+<div class="inside">
+<%- unless node.failing_names.empty? -%>
+<ul class="failing">
+<%- node.failing_names.each do |name| -%>
+<li><%= page.h(name) %></li>
+<%- end -%>
+</ul>
+<%- end -%>
+<%- if node.reported? && node.failing_names.empty? && tally.failing.positive? && node.listed_failures.zero? -%>
+<p class="note">Its <%= page.thousands(tally.failing) %> failing tests are not listed by name yet.</p>
+<%- end -%>
+<%- node.sorted_children.each do |child| -%>
+<%= page.node_html(child, spec) %>
+<%- end -%>
+</div>
+</details>

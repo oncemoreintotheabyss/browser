@@ -16,21 +16,30 @@ public struct PageScriptRunner: ScriptElementHandling {
   private let documentURL: String
   private let externalScripts: [String: ScriptSource]
   private let reportError: @MainActor (ScriptError) -> Void
+  private let allowsInlineScript: @MainActor (NodeID, String, DOMTree) -> Bool
   private var deferredScripts: [ScriptSource] = []
   private var asynchronousScripts: [ScriptSource] = []
 
   /// `externalScripts` maps each `src` attribute value, as written, to the fetched script.
-  /// Uncaught exceptions go to `reportError`.
+  /// Uncaught exceptions go to `reportError`. An inline script runs only when
+  /// `allowsInlineScript` allows its element and text: the document's Content Security Policy
+  /// ("should element's inline behavior be blocked", in "prepare the script element").
+  ///
+  /// https://w3c.github.io/webappsec-csp/#should-block-inline
   public init(
     realm: any ScriptRealm,
     documentURL: String,
     externalScripts: [String: ScriptSource],
-    reportError: @escaping @MainActor (ScriptError) -> Void
+    reportError: @escaping @MainActor (ScriptError) -> Void,
+    allowsInlineScript: @escaping @MainActor (NodeID, String, DOMTree) -> Bool = { _, _, _ in
+      true
+    }
   ) {
     self.realm = realm
     self.documentURL = documentURL
     self.externalScripts = externalScripts
     self.reportError = reportError
+    self.allowsInlineScript = allowsInlineScript
   }
 
   public mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
@@ -38,6 +47,7 @@ public struct PageScriptRunner: ScriptElementHandling {
     case nil:
       break
     case .inline(let text):
+      guard allowsInlineScript(script, text, tree.dom) else { break }
       run(ScriptSource(text: text, url: documentURL, startLine: startLine ?? 1))
     case .blocking(let source):
       externalScripts[source].map(run)

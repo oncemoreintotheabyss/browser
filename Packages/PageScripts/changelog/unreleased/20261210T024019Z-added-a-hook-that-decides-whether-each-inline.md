@@ -1,0 +1,1 @@
+- Added a hook that decides whether each inline script may run, for the document's Content Security Policy.

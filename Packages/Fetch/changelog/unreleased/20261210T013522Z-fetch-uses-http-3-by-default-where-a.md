@@ -1,0 +1,1 @@
+- Fetch uses HTTP/3 by default where a server offers it with Alt-Svc, after trying it against cloudflare-quic.com, www.google.com, and http3.is.

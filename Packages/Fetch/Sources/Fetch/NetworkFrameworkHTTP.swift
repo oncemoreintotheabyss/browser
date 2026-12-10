@@ -17,8 +17,7 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   public var proxySettings: ProxySettings?
 
   private let pool = HTTP1ConnectionPool()
-  /// Whether HTTP/3 is tried where a server offers it (`Alt-Svc`). Off by default until it
-  /// has been tried against more real servers.
+  /// Whether HTTP/3 is tried where a server offers it (`Alt-Svc`).
   public var isHTTP3Enabled: Bool
 
   private let sessions = HTTP2Sessions()
@@ -27,7 +26,7 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
 
   public init(
     timeout: Duration = .seconds(60), proxySettings: ProxySettings? = nil,
-    isHTTP3Enabled: Bool = false
+    isHTTP3Enabled: Bool = true
   ) {
     self.timeout = timeout
     self.proxySettings = proxySettings

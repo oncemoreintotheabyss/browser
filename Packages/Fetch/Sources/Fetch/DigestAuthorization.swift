@@ -17,11 +17,11 @@ struct DigestAuthorization {
     challenge: AuthenticationChallenge, credential: ProxyCredential, method: String,
     uri: String, nonceCount: Int, clientNonce: String
   ) {
-    guard let algorithm = DigestAlgorithm(of: challenge), let nonce = challenge.parameters["nonce"]
+    guard Self.canAnswer(challenge), let algorithm = DigestAlgorithm(of: challenge),
+      let nonce = challenge.parameters["nonce"]
     else { return nil }
     let realm = challenge.realm ?? ""
     let offersQop = challenge.parameters["qop"] != nil
-    guard !offersQop || Self.offersAuth(challenge) else { return nil }
 
     let secret = algorithm.hash("\(credential.user):\(realm):\(credential.password)")
     let requestHash = algorithm.hash("\(method):\(uri)")
@@ -44,6 +44,14 @@ struct DigestAuthorization {
       fields.append("opaque=\(Self.quoted(opaque))")
     }
     value = "Digest " + fields.joined(separator: ", ")
+  }
+
+  /// Whether `challenge` is a Digest challenge this answers: a nonce, an algorithm answered,
+  /// and `qop=auth` among the qualities of protection offered, or none offered.
+  static func canAnswer(_ challenge: AuthenticationChallenge) -> Bool {
+    challenge.isScheme("Digest") && challenge.parameters["nonce"] != nil
+      && DigestAlgorithm(of: challenge) != nil
+      && (challenge.parameters["qop"] == nil || offersAuth(challenge))
   }
 
   /// Whether the challenge's `qop`, a comma-separated list of tokens, offers `auth`.

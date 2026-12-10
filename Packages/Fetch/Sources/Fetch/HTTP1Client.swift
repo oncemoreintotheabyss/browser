@@ -76,10 +76,16 @@ struct HTTP1Client: Sendable {
     var reading = HeadReading(
       parser: HTTP1ResponseParser(isHeadRequest: request.method == .head))
     let proxy = transport.forwardProxy
-    let credential = proxy.flatMap { proxyAuthentication?.credential(for: $0) }
+    let target = HTTP1Request.target(
+      of: request.currentURL, isAbsoluteForm: transport.isForwardProxy)
+    let authorization = proxy.flatMap {
+      proxyAuthentication?.authorization(
+        for: $0, method: request.method.rawValue, uri: target)
+    }
+    let credential = authorization?.credential
     var wireRequest = request
-    if let credential {
-      wireRequest.headerList.set(name: "Proxy-Authorization", value: credential.basicAuthorization)
+    if let authorization {
+      wireRequest.headerList.set(name: "Proxy-Authorization", value: authorization.value)
     }
     do {
       try await transport.send(

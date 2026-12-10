@@ -14,13 +14,27 @@
 struct HTTP1Client: Sendable {
   let connector: any HTTP1Connector
   let pool: HTTP1ConnectionPool
+  /// Credentials for forward proxies that ask for them; nil passes their 407s on.
+  let proxyAuthentication: ProxyAuthentication?
 
-  init(connector: any HTTP1Connector, pool: HTTP1ConnectionPool = HTTP1ConnectionPool()) {
+  init(
+    connector: any HTTP1Connector, pool: HTTP1ConnectionPool = HTTP1ConnectionPool(),
+    proxyAuthentication: ProxyAuthentication? = nil
+  ) {
     self.connector = connector
     self.pool = pool
+    self.proxyAuthentication = proxyAuthentication
   }
 
-  func send(_ request: Request) async throws(NetworkError) -> Response {
+  /// A response, and the forward proxy it came through with the credential sent to it.
+  struct ProxiedResponse {
+    var response: Response
+    var proxy: ProxyServer?
+    var credential: ProxyCredential?
+  }
+
+  /// Sends the request once, on a reused connection or a new one.
+  func sendOnce(_ request: Request) async throws(NetworkError) -> ProxiedResponse {
     let endpoint = try HTTP1Endpoint(request: request)
     if request.method.isIdempotent, let reused = pool.take(endpoint) {
       do {
@@ -51,18 +65,25 @@ struct HTTP1Client: Sendable {
     }
   }
 
-  /// Writes the request and reads the response's head; the body follows as it is read.
-  /// Closes the connection when it fails.
+  /// Writes the request, with `Proxy-Authorization` when a forward proxy has an entry, and
+  /// reads the response's head; the body follows as it is read. Closes the connection when it
+  /// fails.
   private func exchange(
     _ request: Request,
     on transport: any HTTP1Transport,
     _ endpoint: HTTP1Endpoint
-  ) async throws(ExchangeFailure) -> Response {
+  ) async throws(ExchangeFailure) -> ProxiedResponse {
     var reading = HeadReading(
       parser: HTTP1ResponseParser(isHeadRequest: request.method == .head))
+    let proxy = transport.forwardProxy
+    let credential = proxy.flatMap { proxyAuthentication?.credential(for: $0) }
+    var wireRequest = request
+    if let credential {
+      wireRequest.headerList.set(name: "Proxy-Authorization", value: credential.basicAuthorization)
+    }
     do {
       try await transport.send(
-        HTTP1Request.bytes(for: request, isAbsoluteForm: transport.isForwardProxy))
+        HTTP1Request.bytes(for: wireRequest, isAbsoluteForm: transport.isForwardProxy))
       var response = try await reading.head(from: transport)
       let release: @Sendable (any HTTP1Transport, Bool) -> Void = { [pool] transport, isReusable in
         if isReusable { pool.put(transport, for: endpoint) } else { transport.close() }
@@ -76,7 +97,7 @@ struct HTTP1Client: Sendable {
       case nil:
         response.body = .stream(reading.bodyReader(transport, pending: nil, release).stream)
       }
-      return response
+      return ProxiedResponse(response: response, proxy: proxy, credential: credential)
     } catch {
       transport.close()
       throw ExchangeFailure(error: error, isBeforeResponse: !reading.hasReceived)

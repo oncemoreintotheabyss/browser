@@ -1,0 +1,1 @@
+- A forward HTTP proxy that answers 407 with a Basic challenge gets the request again with credentials from a ProxyCredentialProvider given to NetworkFrameworkHTTP, kept for later requests.

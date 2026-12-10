@@ -25,14 +25,18 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   private let sessions = HTTP2Sessions()
   private let http3Sessions = HTTP3Sessions()
   private let altServices = AltServices()
+  private let proxyAuthentication: ProxyAuthentication?
 
+  /// - Parameter proxyCredentials: Asked when a forward proxy answers 407, and told when what
+  ///   it gave works; nil passes the 407 on as the response.
   public init(
     timeout: Duration = .seconds(60), proxySettings: ProxySettings? = nil,
-    isHTTP3Enabled: Bool = true
+    isHTTP3Enabled: Bool = true, proxyCredentials: (any ProxyCredentialProvider)? = nil
   ) {
     self.timeout = timeout
     self.proxySettings = proxySettings
     self.isHTTP3Enabled = isHTTP3Enabled
+    proxyAuthentication = proxyCredentials.map(ProxyAuthentication.init(provider:))
   }
 
   public func send(_ request: Request) async throws -> Response {
@@ -44,7 +48,8 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
       ?? false
     let quic = NetworkFrameworkQUICConnector(timeout: min(timeout, .seconds(10)))
     let client = HTTPClient(
-      http1: HTTP1Client(connector: connector, pool: pool),
+      http1: HTTP1Client(
+        connector: connector, pool: pool, proxyAuthentication: proxyAuthentication),
       alpnConnector: connector,
       sessions: sessions,
       http3: isHTTP3Enabled && isDirect

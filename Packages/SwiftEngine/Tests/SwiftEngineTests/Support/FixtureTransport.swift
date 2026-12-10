@@ -7,7 +7,7 @@ import WebURL
 /// touches the network. A file's MIME type comes from its extension; a name
 /// with no file behind it fails the way a host that cannot be found does.
 /// A name ending in `.attachment.html` is served as an attachment named
-/// `saved.html`.
+/// `saved.html`. A name with `.404.` in it is served with a 404 status.
 struct FixtureTransport: HTTPTransport {
   static let host = "example.test"
 
@@ -25,7 +25,8 @@ struct FixtureTransport: HTTPTransport {
     let disposition =
       name.hasSuffix(".attachment.html") ? "attachment; filename=\"saved.html\"" : nil
     return TransportResponse(
-      url: url, contentType: contentType, body: Array(body), contentDisposition: disposition)
+      url: url, contentType: contentType, body: Array(body), contentDisposition: disposition,
+      status: name.contains(".404.") ? 404 : 200)
   }
 
   /// The address the transport serves a fixture page at.

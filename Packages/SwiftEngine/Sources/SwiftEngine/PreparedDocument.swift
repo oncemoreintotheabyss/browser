@@ -9,4 +9,6 @@ struct PreparedDocument: Sendable {
   let loaded: LoadedDocument
   let stylesheets: [Stylesheet]
   var images = PageImages()
+  /// Which inline styles apply, from the document's Content Security Policy; nil for all.
+  var policy: DocumentInlinePolicy?
 }

@@ -1,0 +1,1 @@
+- Inline scripts, style elements, and style attributes now run or apply only when the document's Content Security Policy allows them.

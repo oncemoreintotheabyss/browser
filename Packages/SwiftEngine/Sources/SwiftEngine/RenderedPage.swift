@@ -46,10 +46,12 @@ struct RenderedPage: Sendable {
   /// - Parameter images: What the document's `img` elements show, as
   ///   `PagePreparation` loaded them; none by default, so each is an empty
   ///   box sized by its attributes.
+  /// - Parameter policy: Which `style` elements and attributes apply; nil for all of them.
   init(
     document: LoadedDocument,
     authorStylesheets: [Stylesheet]? = nil,
     images: PageImages = PageImages(),
+    policy: (any InlineStylePolicy)? = nil,
     viewport: Size,
     scale: Double,
     textMeasurer: any TextMeasuring = TextMeasurer()
@@ -62,10 +64,11 @@ struct RenderedPage: Sendable {
     let stylesheets =
       [Stylesheet.userAgentHTML]
       + (authorStylesheets
-        ?? DocumentStylesheets.authorStylesheets(in: document.tree.dom, document: document.document))
+        ?? DocumentStylesheets.authorStylesheets(
+          in: document.tree.dom, document: document.document, policy: policy))
     var styled = StyleResolver(
       stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
-    ).style(document.tree.dom, document: document.document)
+    ).style(document.tree.dom, document: document.document, policy: policy)
     styled.markImages(in: document.tree.dom) { images.content(of: $0) }
     styledDocument = styled
     self.images = images.decoded

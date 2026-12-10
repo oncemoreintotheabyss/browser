@@ -26,12 +26,16 @@ struct PageScripting {
     let scripts = await fetcher.scripts(
       sources, baseURL: document.url, fallbackEncoding: document.encoding,
       client: fetched.client)
+    let policy = DocumentInlinePolicy(cspList: fetched.client.cspList)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write)
     var runner = PageScriptRunner(
       realm: realm,
       documentURL: document.url.serialized,
       externalScripts: scripts,
-      reportError: ConsoleLog.report
+      reportError: ConsoleLog.report,
+      allowsInlineScript: { element, text, tree in
+        policy.allowsScript(element, text: text, in: tree)
+      }
     )
     let text = fetched.text
     var tree = DocumentTree()

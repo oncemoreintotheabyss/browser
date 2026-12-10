@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<title>Inline scripts and styles, with and without a nonce</title>
+<style nonce=abc>#nonced { color: rgb(1, 0, 0) }</style>
+<style>#plain { color: rgb(2, 0, 0) }</style>
+<script nonce=abc>console.log("nonced")</script>
+<script>console.log("plain")</script>
+<p id=nonced>Styled by the nonced style element.</p>
+<p id=plain>Styled by the plain style element.</p>
+<p id=attributed style="color: rgb(3, 0, 0)">Styled by its own attribute.</p>

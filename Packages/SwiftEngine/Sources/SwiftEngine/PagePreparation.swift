@@ -11,6 +11,17 @@ struct PagePreparation: Sendable {
   /// What fetches the stylesheets a document links to and imports.
   let subresources: any SubresourceFetching
 
+  /// How long a document waits for its stylesheets and images before it is shown without the
+  /// ones still loading.
+  var timeLimit = Duration.seconds(1)
+
+  /// A document prepared in two stages: what can be shown now, and, when the time limit ran
+  /// out first, the whole of it once every stylesheet and image has arrived.
+  struct Stages: Sendable {
+    let first: PreparedDocument
+    let rest: Task<PreparedDocument, Never>?
+  }
+
   /// The document's title, read once per document.
   @concurrent
   func title(of document: LoadedDocument) async -> String {
@@ -20,16 +31,66 @@ struct PagePreparation: Sendable {
   /// The document with its author stylesheets (`style` elements, and
   /// `link rel=stylesheet` and `@import` fetched) and its `img` elements'
   /// images, fetched at the same time, once per document. Every request carries `client`, the
-  /// document's, when there is one.
+  /// document's, when there is one. When they have not all arrived within `timeLimit`, the
+  /// first stage has the stylesheets that have and no images, and the rest follows, as a
+  /// browser shows a page whose render-blocking stylesheets are slow.
   @concurrent
-  func prepare(
-    _ document: LoadedDocument, client: RequestClient? = nil
+  func prepare(_ document: LoadedDocument, client: RequestClient? = nil) async -> Stages {
+    let loader = ArrivingStylesheets(
+      loading: PageStylesheetLoader(document: document, fetcher: subresources, client: client))
+    let whole = Task { await prepareWhole(document, loader: loader, client: client) }
+    return await withTaskCancellationHandler {
+      guard await !Self.finishes(whole, within: timeLimit) else {
+        return Stages(first: await whole.value, rest: nil)
+      }
+      let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
+      let stylesheets = await DocumentStylesheets.authorStylesheets(
+        in: document.tree.dom, document: document.document, loader: loader.soFar, policy: policy)
+      let first = PreparedDocument(loaded: document, stylesheets: stylesheets, policy: policy)
+      return Stages(first: first, rest: whole)
+    } onCancel: {
+      whole.cancel()
+    }
+  }
+
+  /// The document with all its stylesheets and images, however long they take.
+  @concurrent
+  func prepareFully(_ document: LoadedDocument, client: RequestClient? = nil) async
+    -> PreparedDocument
+  {
+    let stages = await prepare(document, client: client)
+    guard let rest = stages.rest else { return stages.first }
+    return await rest.value
+  }
+
+  /// Whether `task` ends before `limit` has passed.
+  private static func finishes(
+    _ task: Task<PreparedDocument, Never>, within limit: Duration
+  ) async -> Bool {
+    let (ends, continuation) = AsyncStream<Bool>.makeStream()
+    let finishing = Task {
+      _ = await task.value
+      continuation.yield(true)
+    }
+    let timing = Task {
+      try? await Task.sleep(for: limit)
+      continuation.yield(false)
+    }
+    var iterator = ends.makeAsyncIterator()
+    let finished = await iterator.next() ?? false
+    timing.cancel()
+    finishing.cancel()
+    continuation.finish()
+    return finished
+  }
+
+  private func prepareWhole(
+    _ document: LoadedDocument, loader: ArrivingStylesheets, client: RequestClient?
   ) async -> PreparedDocument {
     let start = ContinuousClock.now
     defer {
       TimingLog.log("Stylesheets and images of \(document.url.serialized)", since: start)
     }
-    let loader = PageStylesheetLoader(document: document, fetcher: subresources, client: client)
     async let images = PageImageLoader(document: document, fetcher: subresources, client: client)
       .images()
     let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }

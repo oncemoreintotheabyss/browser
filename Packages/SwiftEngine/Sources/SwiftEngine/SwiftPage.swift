@@ -2,6 +2,7 @@ import DOM
 import DisplayList
 import DocumentLoader
 import EngineInterface
+import Fetch
 import Foundation
 import JavaScriptCoreEngine
 import ScriptEngineInterface
@@ -94,6 +95,9 @@ final class SwiftPage: Page {
   @ObservationIgnored private var navigation: PendingNavigation?
   @ObservationIgnored private var navigationCount = 0
   @ObservationIgnored var iconLoad: Task<Void, Never>?
+  /// The shown document's stylesheets and images that missed the time limit, still loading.
+  /// Set in `SwiftPage+LateStylesheets`.
+  @ObservationIgnored var lateStylesheets: Task<Void, Never>?
 
   /// What find in page last looked for, found, and selected. Changed in
   /// `SwiftPage+Find`.
@@ -101,16 +105,23 @@ final class SwiftPage: Page {
   @ObservationIgnored var findResult = FindResult.none
   @ObservationIgnored var findSelection: DOM.Selection?
 
-  init(fetcher: DocumentFetcher, textMeasurer: any TextMeasuring = TextMeasurer()) {
+  /// - Parameter stylesheetTimeLimit: How long a document waits for its stylesheets and
+  ///   images before it is shown without the ones still loading.
+  init(
+    fetcher: DocumentFetcher, textMeasurer: any TextMeasuring = TextMeasurer(),
+    stylesheetTimeLimit: Duration = .seconds(1)
+  ) {
     self.fetcher = fetcher
     preparation = PagePreparation(
-      textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher)
+      textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher,
+      timeLimit: stylesheetTimeLimit)
     scripting = PageScripting(
       engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(fetcher: fetcher.subresourceFetcher))
   }
 
   isolated deinit {
     navigation?.task.cancel()
+    lateStylesheets?.cancel()
     iconLoad?.cancel()
   }
 
@@ -137,7 +148,7 @@ final class SwiftPage: Page {
   }
 
   func stopLoading() {
-    guard let navigation else { return }
+    guard let navigation else { return stopLateStylesheets() }
     navigation.task.cancel()
     self.navigation = nil
     finishLoading(progress: 0)
@@ -174,6 +185,8 @@ final class SwiftPage: Page {
       return navigateToFragment(url)
     }
     navigation?.task.cancel()
+    lateStylesheets?.cancel()
+    lateStylesheets = nil
     navigationCount += 1
     let number = navigationCount
     lastNavigationFailure = nil
@@ -195,14 +208,10 @@ final class SwiftPage: Page {
         let loaded = scripted.document
         estimatedProgress = 0.5
         let title = await preparation.title(of: loaded)
-        let document = await preparation.prepare(loaded, client: fetched.client)
-        guard isCurrentNavigation(number) else { return }
-        var rendering: (page: RenderedPage, viewport: Viewport)?
-        if let target = viewport {
-          rendering = (await preparation.render(document, for: target), target)
-          guard isCurrentNavigation(number) else { return }
-        }
-        commit(document, title: title, rendered: rendering, kind: kind)
+        guard
+          await prepareAndCommit(
+            loaded, client: fetched.client, title: title, navigation: number, kind: kind)
+        else { return }
         scriptRealm = scripted.realm
       } catch {
         guard let self, self.isCurrentNavigation(number) else { return }
@@ -215,20 +224,43 @@ final class SwiftPage: Page {
     navigation = PendingNavigation(number: number, url: url, task: task)
   }
 
+  /// Prepares and renders a navigation's document, then commits it, unless the navigation is
+  /// no longer the latest by then. Whether it committed.
+  private func prepareAndCommit(
+    _ loaded: LoadedDocument, client: RequestClient?, title: String, navigation number: Int,
+    kind: NavigationKind
+  ) async -> Bool {
+    let stages = await preparation.prepare(loaded, client: client)
+    var rendering: (page: RenderedPage, viewport: Viewport)?
+    if isCurrentNavigation(number), let target = viewport {
+      rendering = (await preparation.render(stages.first, for: target), target)
+    }
+    guard isCurrentNavigation(number) else {
+      stages.rest?.cancel()
+      return false
+    }
+    commit(stages.first, title: title, rendered: rendering, kind: kind, rest: stages.rest)
+    return true
+  }
+
   private func isCurrentNavigation(_ number: Int) -> Bool {
     navigation?.number == number && !Task.isCancelled
   }
 
+  /// Makes `document` the shown one. `rest` is the document with the stylesheets and images
+  /// that missed the time limit, still loading; the page loads until it lands.
   private func commit(
     _ document: PreparedDocument,
     title: String,
     rendered: (page: RenderedPage, viewport: Viewport)?,
-    kind: NavigationKind
+    kind: NavigationKind,
+    rest: Task<PreparedDocument, Never>?
   ) {
     navigation = nil
     self.document = document
     history.saveScrollPosition(scrollPosition)
     renderer.documentCount += 1
+    renderer.preparationCount += 1
     let url = document.loaded.url
     switch kind {
     case .push: history.push(url, document: renderer.documentCount)
@@ -248,7 +280,12 @@ final class SwiftPage: Page {
       // Rendered, then scrolled, once the content view gives a size.
       renderer.deferredScrollRestores = kind != .push
     }
-    finishLoading(progress: 1)
+    if let rest {
+      estimatedProgress = 0.9
+      awaitLateStylesheets(rest)
+    } else {
+      finishLoading(progress: 1)
+    }
     loadIcon(of: document.loaded)
   }
 
@@ -267,7 +304,7 @@ final class SwiftPage: Page {
     finishLoading(progress: 1)
   }
 
-  private func finishLoading(progress: Double) {
+  func finishLoading(progress: Double) {
     isLoading = false
     estimatedProgress = progress
   }

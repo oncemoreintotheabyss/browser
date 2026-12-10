@@ -44,7 +44,7 @@ import WebURL
     for name in ["images.html", "linked.html"] {
       let document = try await FixtureTransport.document(name)
       let client = RequestClient.document(at: document.url, headers: headers)
-      _ = await preparation.prepare(document, client: client)
+      _ = await preparation.prepareFully(document, client: client)
     }
 
     let destinations = Set(fetcher.requests.map(\.destination))

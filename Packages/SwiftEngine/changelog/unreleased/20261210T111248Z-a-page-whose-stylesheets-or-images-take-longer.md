@@ -1,0 +1,1 @@
+- A page whose stylesheets or images take longer than a second is shown with what has arrived, and rendered again when the rest land.

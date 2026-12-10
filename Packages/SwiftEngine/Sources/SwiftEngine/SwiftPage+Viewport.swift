@@ -40,12 +40,14 @@ extension SwiftPage {
       !renderer.isRendering
     else { return }
     renderer.isRendering = true
-    let documentCount = renderer.documentCount
+    // Counts documents, and late stylesheets too, so a render of what has since changed is
+    // dropped.
+    let preparationCount = renderer.preparationCount
     Task { [weak self, preparation] in
       let page = await preparation.render(document, for: target)
       guard let self else { return }
       renderer.isRendering = false
-      guard renderer.documentCount == documentCount else { return renderAgainIfNeeded() }
+      guard renderer.preparationCount == preparationCount else { return renderAgainIfNeeded() }
       show(page, for: target)
     }
   }

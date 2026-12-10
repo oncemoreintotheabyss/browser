@@ -14,6 +14,6 @@ extension SQLiteBrowserDataStore: IconStore {
     guard let key = SiteKey.key(for: url) else { return nil }
 
     let rows = try connection.query("SELECT data FROM icons WHERE host = ?", [.text(key)])
-    return try rows.first?.blob(at: 0)
+    return rows.first?.blob(at: 0)
   }
 }

@@ -1,0 +1,1 @@
+- Removed an unnecessary try in the icon lookup, which warned on build.

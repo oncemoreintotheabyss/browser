@@ -7,7 +7,8 @@ import Testing
 @Suite struct ForwardProxyTests {
   static func firstLine(isForwardProxy: Bool) async throws -> String {
     let connector = ScriptedConnector(
-      [[.respond(try HTTP1Feed.bytes("content-length"))]], isForwardProxy: isForwardProxy)
+      [[.respond(try HTTP1Feed.bytes("content-length"))]],
+      forwardProxy: isForwardProxy ? ProxyServer(host: "proxy.test", port: 3128) : nil)
     _ = try await HTTP1ConnectionReuseTests.body(
       HTTP1Client(connector: connector), HTTP1ClientTests.request("/a?b=1"))
     let sent = String(decoding: connector.transports.first?.sent.first ?? [], as: UTF8.self)

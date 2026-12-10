@@ -54,7 +54,8 @@ struct DocumentFetcher: Sendable {
         body: AsyncThrowingStream {
           $0.yield(response.body)
           $0.finish()
-        })
+        },
+        urlList: response.urlList)
     }
   }
 

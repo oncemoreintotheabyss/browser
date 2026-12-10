@@ -27,16 +27,20 @@ struct Ratchet {
     let passing = outcomes.count - failures.count
     print("CONFORMANCE \(upstreamPath): \(passing)/\(outcomes.count) passing")
     let expected = read()
-    try ConformanceResult(
-      name: "cache-tests",
-      area: .networking,
-      suite: "cache-tests",
-      path: suiteID,
-      passing: passing,
-      total: outcomes.count,
-      upstreamTotal: outcomes.count,
-      expectedFailures: expected.count
-    ).write()
+    // A suite file with no test a browser's cache runs (`auth`: every test is for shared
+    // caches) has nothing to measure, and the report refuses a result of none of none.
+    if !outcomes.isEmpty {
+      try ConformanceResult(
+        name: "cache-tests",
+        area: .networking,
+        suite: "cache-tests",
+        path: suiteID,
+        passing: passing,
+        total: outcomes.count,
+        upstreamTotal: outcomes.count,
+        expectedFailures: expected.count
+      ).write()
+    }
     if Self.isUpdating {
       try write(failures)
       return

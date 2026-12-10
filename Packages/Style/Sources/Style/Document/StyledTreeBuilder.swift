@@ -13,6 +13,8 @@ import StyleOutput
 struct StyledTreeBuilder {
   let resolver: StyleResolver
   let matcher: SelectorMatcher<DOMSelectorTree>
+  /// Which `style` attributes may apply; nil for all of them.
+  let policy: (any InlineStylePolicy)?
   var tree = StyledTree()
   var nodes: [NodeID] = []
   /// Each DOM node's number in `nodes`.
@@ -79,9 +81,13 @@ struct StyledTreeBuilder {
       matches: matches, pseudoElement: pseudoElement)
   }
 
-  init(resolver: StyleResolver, matcher: SelectorMatcher<DOMSelectorTree>) {
+  init(
+    resolver: StyleResolver, matcher: SelectorMatcher<DOMSelectorTree>,
+    policy: (any InlineStylePolicy)? = nil
+  ) {
     self.resolver = resolver
     self.matcher = matcher
+    self.policy = policy
   }
 
   private var dom: DOMTree { matcher.tree.tree }

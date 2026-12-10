@@ -34,14 +34,17 @@ public struct StyleResolver: Sendable {
   /// - Parameters:
   ///   - states: What the embedder knows of each element's state (hover,
   ///     focus, form controls) for the pseudo-classes that depend on it.
+  ///   - policy: Which `style` attributes may apply; nil for all of them.
   public func style(
     _ tree: DOMTree,
     document: NodeID,
-    states: [NodeID: Set<ElementState>] = [:]
+    states: [NodeID: Set<ElementState>] = [:],
+    policy: (any InlineStylePolicy)? = nil
   ) -> StyledDocument {
     var builder = StyledTreeBuilder(
       resolver: self,
-      matcher: SelectorMatcher(tree: DOMSelectorTree(tree: tree, states: states))
+      matcher: SelectorMatcher(tree: DOMSelectorTree(tree: tree, states: states)),
+      policy: policy
     )
     return builder.build(document: document)
   }

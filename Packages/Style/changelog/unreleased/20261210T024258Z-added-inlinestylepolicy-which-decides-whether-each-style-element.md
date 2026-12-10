@@ -1,0 +1,1 @@
+- Added InlineStylePolicy, which decides whether each style element and style attribute may apply, for the document's Content Security Policy.

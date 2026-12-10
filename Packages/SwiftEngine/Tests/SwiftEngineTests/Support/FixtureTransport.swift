@@ -10,13 +10,17 @@ import WebURL
 /// `saved.html`. A name with `.404.` in it is served with a 404 status. A
 /// name starting `via-http-` is served as if redirected through the same
 /// path over `http` and back. A name with `.slow.` in it is answered after
-/// `slowDelay`.
+/// `slowDelay`. A name with `.hanging.` in it is answered only after
+/// `hangingDelay`, longer than any test looks, so a test can see the page
+/// while it is still missing however slow the machine is.
 struct FixtureTransport: HTTPTransport {
   static let host = "example.test"
   static let slowDelay = Duration.milliseconds(500)
+  static let hangingDelay = Duration.seconds(60)
 
   func fetch(_ url: WebURL) async throws -> TransportResponse {
     if url.path.serialized.contains(".slow.") { try await Task.sleep(for: Self.slowDelay) }
+    if url.path.serialized.contains(".hanging.") { try await Task.sleep(for: Self.hangingDelay) }
     guard url.host?.serialized == Self.host, case .segments(let segments) = url.path,
       let name = segments.last,
       let body = FileManager.default.contents(atPath: Fixtures.page(name).path())

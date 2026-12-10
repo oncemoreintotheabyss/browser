@@ -1,0 +1,1 @@
+- The loading bar moves as a page's stylesheets and images arrive, instead of stopping halfway while they load.

@@ -206,7 +206,6 @@ final class SwiftPage: Page {
         let scripted = await scripting.run(fetched)
         guard isCurrentNavigation(number) else { return }
         let loaded = scripted.document
-        estimatedProgress = 0.5
         let title = await preparation.title(of: loaded)
         guard
           await prepareAndCommit(
@@ -230,7 +229,11 @@ final class SwiftPage: Page {
     _ loaded: LoadedDocument, client: RequestClient?, title: String, navigation number: Int,
     kind: NavigationKind
   ) async -> Bool {
-    let stages = await preparation.prepare(loaded, client: client)
+    let stages = await preparation.prepare(loaded, client: client) { [weak self] fraction in
+      Task { @MainActor in
+        self?.advanceProgress(to: 0.1 + 0.8 * fraction, navigation: number)
+      }
+    }
     var rendering: (page: RenderedPage, viewport: Viewport)?
     if isCurrentNavigation(number), let target = viewport {
       rendering = (await preparation.render(stages.first, for: target), target)
@@ -281,7 +284,7 @@ final class SwiftPage: Page {
       renderer.deferredScrollRestores = kind != .push
     }
     if let rest {
-      estimatedProgress = 0.9
+      // Progress goes on moving as the late stylesheets and images land.
       awaitLateStylesheets(rest)
     } else {
       finishLoading(progress: 1)
@@ -307,5 +310,12 @@ final class SwiftPage: Page {
   func finishLoading(progress: Double) {
     isLoading = false
     estimatedProgress = progress
+  }
+
+  /// Moves the progress of navigation `number` forward to `value`, while it is still the
+  /// latest and still loading; never back.
+  private func advanceProgress(to value: Double, navigation number: Int) {
+    guard isLoading, number == navigationCount, value > estimatedProgress else { return }
+    estimatedProgress = value
   }
 }

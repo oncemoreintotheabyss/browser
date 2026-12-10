@@ -1,0 +1,1 @@
+- A cache-tests suite file with no test a browser's cache runs (auth) no longer writes an empty conformance result, which stopped the report.

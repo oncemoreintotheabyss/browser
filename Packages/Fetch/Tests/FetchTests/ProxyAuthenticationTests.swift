@@ -119,6 +119,15 @@ import Testing
     #expect(provider.asked.withLock { $0.isEmpty })
   }
 
+  @Test func theNetworkSaysWhichProviderItAsks() {
+    let provider = Provider([])
+
+    let network = NetworkFrameworkHTTP(proxyCredentials: provider)
+
+    #expect(network.proxyCredentials as? Provider === provider)
+    #expect(NetworkFrameworkHTTP().proxyCredentials == nil)
+  }
+
   @Test func aServersOwn407IsNotAnsweredWithProxyCredentials() async throws {
     let provider = Provider([Self.alice])
     let (client, _) = Self.client(

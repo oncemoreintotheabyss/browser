@@ -93,8 +93,10 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     guard
       let metadata = connection.metadata(definition: NWProtocolTLS.definition)
         as? NWProtocolTLS.Metadata,
-      let name = sec_protocol_metadata_get_negotiated_protocol(metadata.securityProtocolMetadata)
+      let name = sec_protocol_metadata_copy_negotiated_protocol(metadata.securityProtocolMetadata)
     else { return nil }
+    // The copy is ours to free.
+    defer { free(UnsafeMutablePointer(mutating: name)) }
     return String(cString: name)
   }
 

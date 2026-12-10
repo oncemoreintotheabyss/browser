@@ -1,0 +1,1 @@
+- Reads the ALPN-negotiated protocol with the non-deprecated sec_protocol_metadata_copy_negotiated_protocol.

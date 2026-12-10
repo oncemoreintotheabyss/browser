@@ -20,7 +20,7 @@ public struct FetchTransport: HTTPTransport {
 
   /// The body as Fetch reads it, chunk by chunk when it is a stream.
   public func fetchStreaming(_ url: WebURL) async throws -> TransportStream {
-    let response = try await fetcher.fetch(.navigation(to: url))
+    let response = await fetcher.fetch(.navigation(to: url))
     if response.isNetworkError {
       throw response.networkError ?? NetworkError(.other, "\(url.serialized) could not be fetched")
     }

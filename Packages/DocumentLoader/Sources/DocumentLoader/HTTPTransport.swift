@@ -1,3 +1,4 @@
+import Fetch
 import WebURL
 
 /// What a transport hands back for a request: the URL the response came from after any
@@ -24,13 +25,19 @@ public struct TransportResponse: Sendable, Equatable {
   /// a subresource (a script, a stylesheet, an image) treats it as a failed fetch.
   public var status: Int
 
+  /// Every header of the response, in order, for what a document reads from them that the
+  /// fields above do not carry: its policy container's `Content-Security-Policy` and
+  /// `Referrer-Policy`, say. Empty for a file.
+  public var headers: HeaderList
+
   public init(
     url: WebURL,
     contentType: String?,
     body: [UInt8],
     isNoSniff: Bool = false,
     contentDisposition: String? = nil,
-    status: Int = 200
+    status: Int = 200,
+    headers: HeaderList = []
   ) {
     self.url = url
     self.contentType = contentType
@@ -38,6 +45,7 @@ public struct TransportResponse: Sendable, Equatable {
     self.isNoSniff = isNoSniff
     self.contentDisposition = contentDisposition
     self.status = status
+    self.headers = headers
   }
 
   /// Fetch's "ok status": 200 to 299.

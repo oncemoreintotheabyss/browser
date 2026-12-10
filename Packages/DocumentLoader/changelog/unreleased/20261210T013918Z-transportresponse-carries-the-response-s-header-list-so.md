@@ -1,0 +1,1 @@
+- TransportResponse carries the response's header list, so the engine can build a document's policy container from its Content-Security-Policy and Referrer-Policy headers.

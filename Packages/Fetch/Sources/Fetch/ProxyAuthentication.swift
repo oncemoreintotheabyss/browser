@@ -63,8 +63,8 @@ final class ProxyAuthentication: Sendable {
   }
 
   /// Notes that `proxy` let a request with `credential` through, telling the provider the
-  /// first time.
-  func accept(_ credential: ProxyCredential, for proxy: ProxyServer) async {
+  /// first time, in a task of its own, so the response does not wait while it saves.
+  func accept(_ credential: ProxyCredential, for proxy: ProxyServer) {
     let isNew = entries.withLock { entries in
       guard var entry = entries[proxy], entry.credential == credential, !entry.isAccepted else {
         return false
@@ -73,7 +73,8 @@ final class ProxyAuthentication: Sendable {
       entries[proxy] = entry
       return true
     }
-    if isNew { await provider.accept(credential, for: proxy) }
+    guard isNew else { return }
+    Task { [provider] in await provider.accept(credential, for: proxy) }
   }
 
   /// A Digest client nonce: 16 random bytes, in hex.

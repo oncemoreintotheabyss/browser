@@ -17,7 +17,7 @@ extension HTTP1Client {
     for _ in 0..<Self.maximumProxyAuthenticationAttempts {
       guard let proxy = sent.proxy else { return sent.response }
       guard sent.response.status == 407 else {
-        if let credential = sent.credential { await authentication.accept(credential, for: proxy) }
+        if let credential = sent.credential { authentication.accept(credential, for: proxy) }
         return sent.response
       }
       guard let answer = await answer(to: sent, from: authentication) else {

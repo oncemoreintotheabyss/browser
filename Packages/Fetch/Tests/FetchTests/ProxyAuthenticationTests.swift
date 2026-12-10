@@ -13,13 +13,24 @@ import Testing
   static let aliceAuthorization = "Proxy-Authorization: Basic YWxpY2U6c2VjcmV0\r\n"
 
   /// Answers with the credentials it holds, in turn, then nil; records what it was asked.
+  /// Takes `acceptDelay` to note an accepted credential, as a slow Keychain would.
   final class Provider: ProxyCredentialProvider {
     private let answers: Mutex<[ProxyCredential]>
+    private let acceptDelay: Duration
     let asked = Mutex<[ProxyCredential?]>([])
     let accepted = Mutex<[ProxyCredential]>([])
 
-    init(_ answers: [ProxyCredential]) {
+    init(_ answers: [ProxyCredential], acceptDelay: Duration = .zero) {
       self.answers = Mutex(answers)
+      self.acceptDelay = acceptDelay
+    }
+
+    /// The accepted credentials, once there are `count` of them, or after five seconds.
+    func accepted(count: Int) async throws -> [ProxyCredential] {
+      for _ in 0..<500 where accepted.withLock({ $0.count }) < count {
+        try await Task.sleep(for: .milliseconds(10))
+      }
+      return accepted.withLock { $0 }
     }
 
     func credential(
@@ -30,6 +41,7 @@ import Testing
     }
 
     func accept(_ credential: ProxyCredential, for proxy: ProxyServer) async {
+      try? await Task.sleep(for: acceptDelay)
       accepted.withLock { $0.append(credential) }
     }
   }
@@ -60,7 +72,20 @@ import Testing
 
     #expect(response.status == 200)
     #expect(Self.sent(connector).map { $0.contains(Self.aliceAuthorization) } == [false, true])
-    #expect(provider.accepted.withLock { $0 } == [Self.alice])
+    #expect(try await provider.accepted(count: 1) == [Self.alice])
+  }
+
+  @Test(.timeLimit(.minutes(1)))
+  func theResponseDoesNotWaitForTheProviderToNoteTheCredential() async throws {
+    let provider = Provider([Self.alice], acceptDelay: .seconds(120))
+    let (client, _) = Self.client(
+      [try Self.respond("proxy-authentication-required"), try Self.respond("content-length")],
+      provider: provider)
+
+    let response = try await client.send(HTTP1ClientTests.request())
+
+    #expect(response.status == 200)
+    #expect(provider.accepted.withLock { $0.isEmpty })
   }
 
   @Test func theNextRequestCarriesTheCredentialWithoutAsking() async throws {
@@ -77,7 +102,7 @@ import Testing
 
     #expect(Self.sent(connector).last?.contains(Self.aliceAuthorization) == true)
     #expect(provider.asked.withLock { $0.count } == 1)
-    #expect(provider.accepted.withLock { $0.count } == 1)
+    #expect(try await provider.accepted(count: 2).count == 1)
   }
 
   @Test func aRefusedCredentialIsHandedBackWhenAskingAgain() async throws {
@@ -94,7 +119,7 @@ import Testing
 
     #expect(response.status == 200)
     #expect(provider.asked.withLock { $0 } == [nil, Self.alice])
-    #expect(provider.accepted.withLock { $0 } == [other])
+    #expect(try await provider.accepted(count: 1) == [other])
   }
 
   @Test func whenTheProviderGivesUpThe407IsTheResponse() async throws {

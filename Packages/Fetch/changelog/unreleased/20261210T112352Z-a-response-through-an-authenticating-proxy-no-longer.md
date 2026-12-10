@@ -1,0 +1,1 @@
+- A response through an authenticating proxy no longer waits while the browser saves the credential that got it through.

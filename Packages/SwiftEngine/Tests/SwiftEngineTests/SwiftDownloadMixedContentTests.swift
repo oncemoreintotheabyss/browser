@@ -42,6 +42,29 @@ import Typesetting
     #expect(page.currentURL == URL(string: "https://example.test/first.html"))
   }
 
+  @Test func aSecurePageDoesNotSaveAResponseRedirectedThroughHTTP() async throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let started = try startCollecting()
+    try await load("https://example.test/first.html")
+
+    try await load("https://example.test/via-http-plain.txt")
+
+    #expect(started().isEmpty)
+  }
+
+  @Test func aSecurePageDoesNotFollowADownloadLinkRedirectedThroughHTTP() async throws {
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let started = try startCollecting()
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
+    page.load(URL(string: "https://example.test/download-link-via-http.html")!)
+    try await wait { !page.isLoading && page.rendered != nil }
+
+    page.activateLink(at: Point(x: 5, y: 10))
+    try await Task.sleep(for: .milliseconds(200))
+
+    #expect(started().isEmpty)
+  }
+
   @Test func anInsecurePageSavesAResponseOverHTTP() async throws {
     defer { try? FileManager.default.removeItem(at: folder) }
     let started = try startCollecting()

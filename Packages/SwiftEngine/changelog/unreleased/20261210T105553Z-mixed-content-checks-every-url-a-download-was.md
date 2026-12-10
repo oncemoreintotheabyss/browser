@@ -1,0 +1,1 @@
+- Mixed Content checks every URL a download was redirected through, not only the first and last.

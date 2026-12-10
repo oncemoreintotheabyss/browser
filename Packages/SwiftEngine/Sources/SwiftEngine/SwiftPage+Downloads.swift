@@ -17,7 +17,7 @@ extension SwiftPage {
     _ response: TransportResponse, from url: WebURL, source: WebURL?, suggestedName: String? = nil
   ) {
     cancelNavigation()
-    guard !Self.isAborted(from: source, through: [url, response.url]),
+    guard !Self.isAborted(from: source, through: response.urlList),
       let sourceURL = URL(string: url.serialized)
     else { return }
 
@@ -41,7 +41,7 @@ extension SwiftPage {
 
     Task { [weak self, fetcher] in
       guard let stream = try? await fetcher.stream(url), let self,
-        !Self.isAborted(from: source, through: [url, stream.url]),
+        !Self.isAborted(from: source, through: stream.urlList),
         let sourceURL = URL(string: url.serialized)
       else { return }
 
@@ -55,10 +55,8 @@ extension SwiftPage {
   }
 
   /// Does Mixed Content abort a download started from the document at
-  /// `source` and fetched through `urls`? Yes when `source` is potentially
-  /// trustworthy and one of `urls` is not. Responses carry only their final
-  /// URL, so `urls` holds the request's and the response's, not the
-  /// redirects between them.
+  /// `source` and fetched through `urls`, the response's URL list? Yes when
+  /// `source` is potentially trustworthy and one of `urls` is not.
   ///
   /// https://w3c.github.io/webappsec-mixed-content/#html
   private static func isAborted(from source: WebURL?, through urls: [WebURL]) -> Bool {

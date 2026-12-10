@@ -28,7 +28,7 @@ import Testing
 
   @Test(arguments: [
     0.0, -0.0, 1.0, -1.5, .infinity, -.infinity, .greatestFiniteMagnitude,
-    .leastNonzeroMagnitude, -.leastNonzeroMagnitude, 9_007_199_254_740_993,
+    .leastNonzeroMagnitude, -.leastNonzeroMagnitude, 9_007_199_254_740_992,
   ])
   func numbersRoundTripTheirBits(_ number: Double) {
     let value = JSValue.number(number)

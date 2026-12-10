@@ -1,0 +1,1 @@
+idl/extended-attributes.webidl

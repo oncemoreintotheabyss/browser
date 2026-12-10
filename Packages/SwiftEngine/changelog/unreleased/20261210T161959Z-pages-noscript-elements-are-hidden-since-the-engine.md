@@ -1,0 +1,1 @@
+- Pages' noscript elements are hidden, since the engine runs their scripts.

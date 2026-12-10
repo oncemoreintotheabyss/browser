@@ -56,10 +56,13 @@ struct RenderedPage: Sendable {
     scale: Double,
     textMeasurer: any TextMeasuring = TextMeasurer()
   ) {
+    // This engine runs pages' scripts (`PageScripting`), so `@media (scripting)` matches and
+    // `noscript` is hidden.
     let environment = MediaEnvironment(
       width: viewport.width,
       height: viewport.height,
-      resolution: scale
+      resolution: scale,
+      scripting: .enabled
     )
     let stylesheets =
       [Stylesheet.userAgentHTML]

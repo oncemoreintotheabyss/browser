@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Total: 574,345 of 575,222 tests pass (99.8%) on 2026-12-04">
-<title>Total: 574,345 of 575,222 tests pass (99.8%) on 2026-12-04</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Total: 1,442,069 of 1,485,914 tests pass (97.0%) on 2026-12-10">
+<title>Total: 1,442,069 of 1,485,914 tests pass (97.0%) on 2026-12-10</title>
 <style>
 text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #666666; }
 .surface { fill: #ffffff; stroke: rgba(11, 11, 11, 0.1); }
@@ -25,16 +25,16 @@ text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Aria
 <line class="grid" x1="56" y1="172.0" x2="512" y2="172.0"/>
 <text x="48" y="176.0" text-anchor="end">0</text>
 <line class="grid" x1="56" y1="134.7" x2="512" y2="134.7"/>
-<text x="48" y="138.7" text-anchor="end">200K</text>
+<text x="48" y="138.7" text-anchor="end">500K</text>
 <line class="grid" x1="56" y1="97.3" x2="512" y2="97.3"/>
-<text x="48" y="101.3" text-anchor="end">400K</text>
+<text x="48" y="101.3" text-anchor="end">1M</text>
 <line class="grid" x1="56" y1="60.0" x2="512" y2="60.0"/>
-<text x="48" y="64.0" text-anchor="end">600K</text>
-<polygon class="wash" points="56.0,172 56.0,66.4 284.0,66.3 512.0,64.8 512.0,172"/>
-<polyline class="line" points="56.0,66.4 284.0,66.3 512.0,64.8"/>
-<circle class="dot" cx="512.0" cy="64.8" r="4"/>
-<text class="value" x="522.0" y="68.8">574,345</text>
-<text x="522.0" y="84.8">99.8% of 575,222</text>
+<text x="48" y="64.0" text-anchor="end">1.5M</text>
+<polygon class="wash" points="56.0,172 56.0,129.8 208.0,129.7 360.0,129.1 512.0,64.3 512.0,172"/>
+<polyline class="line" points="56.0,129.8 208.0,129.7 360.0,129.1 512.0,64.3"/>
+<circle class="dot" cx="512.0" cy="64.3" r="4"/>
+<text class="value" x="522.0" y="68.3">1,442,069</text>
+<text x="522.0" y="84.3">97.0% of 1,485,914</text>
 <text x="56.0" y="192" text-anchor="start">2026-12-04</text>
-<text x="512.0" y="192" text-anchor="end">2026-12-04</text>
+<text x="512.0" y="192" text-anchor="end">2026-12-10</text>
 </svg>

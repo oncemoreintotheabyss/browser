@@ -6,6 +6,11 @@ struct PageRenderingState {
   /// been replaced is dropped.
   var documentCount = 0
 
+  /// Counts the prepared documents the page has had: one for each committed document, and one
+  /// more when a document's late stylesheets land, so a render begun before they did is
+  /// dropped.
+  var preparationCount = 0
+
   /// The viewport of what is on screen.
   var shownViewport: Viewport?
 

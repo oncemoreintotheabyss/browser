@@ -18,7 +18,7 @@ import WebURL
       textMeasurer: FixedWidthTextMeasurer(),
       subresources: TransportSubresourceFetcher(transport: FixtureTransport())
     )
-    return await preparation.prepare(try await FixtureTransport.document("images.html"))
+    return await preparation.prepareFully(try await FixtureTransport.document("images.html"))
   }
 
   @Test func fetchesEachImageOnceAndLeavesOutWhatDoesNotDecode() async throws {

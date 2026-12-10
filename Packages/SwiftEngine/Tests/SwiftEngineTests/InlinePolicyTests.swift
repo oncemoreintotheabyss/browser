@@ -82,7 +82,7 @@ private final class RecordingEngine: PageScriptEngine {
     let preparation = PagePreparation(
       textMeasurer: FixedWidthTextMeasurer(),
       subresources: TransportSubresourceFetcher(transport: FixtureTransport()))
-    let prepared = await preparation.prepare(document, client: client)
+    let prepared = await preparation.prepareFully(document, client: client)
     let page = await preparation.render(
       prepared, for: Viewport(size: Size(width: 800, height: 600), scale: 1))
     let dom = document.tree.dom

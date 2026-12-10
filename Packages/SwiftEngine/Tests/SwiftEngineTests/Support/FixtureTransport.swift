@@ -9,11 +9,14 @@ import WebURL
 /// A name ending in `.attachment.html` is served as an attachment named
 /// `saved.html`. A name with `.404.` in it is served with a 404 status. A
 /// name starting `via-http-` is served as if redirected through the same
-/// path over `http` and back.
+/// path over `http` and back. A name with `.slow.` in it is answered after
+/// `slowDelay`.
 struct FixtureTransport: HTTPTransport {
   static let host = "example.test"
+  static let slowDelay = Duration.milliseconds(500)
 
   func fetch(_ url: WebURL) async throws -> TransportResponse {
+    if url.path.serialized.contains(".slow.") { try await Task.sleep(for: Self.slowDelay) }
     guard url.host?.serialized == Self.host, case .segments(let segments) = url.path,
       let name = segments.last,
       let body = FileManager.default.contents(atPath: Fixtures.page(name).path())

@@ -44,6 +44,7 @@ import WebURL
     #expect(outcomes.count > 40)
     try Ratchet(name: nil, suite: "wpt-ported", path: "permissions-policy/header-policy").check(
       outcomes)
+    try PortedFiles.report(outcomes)
   }
 
   static func isEnabled(_ testCase: Case, header: String) throws -> Bool {

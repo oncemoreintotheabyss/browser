@@ -1,0 +1,1 @@
+- The conformance report gets rows for web-platform-tests' content-security-policy, permissions-policy, and secure-contexts: the ported cases under their upstream files, and every other file as not run yet.

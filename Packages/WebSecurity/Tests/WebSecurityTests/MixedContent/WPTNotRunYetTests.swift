@@ -1,11 +1,20 @@
+import Foundation
 import Testing
 import WPTSubtests
 
-/// The test files of web-platform-tests' `mixed-content` and `upgrade-insecure-requests`
-/// directories, none of which run here yet, reported as not run with their subtests counted,
-/// so the rows measure the whole suites and not only the `spec.src.json` data.
+/// The test files of web-platform-tests' directories for the specs this package implements
+/// that no ratchet here runs, reported as not run with their subtests counted, so each row
+/// measures its whole suite: `mixed-content` and `upgrade-insecure-requests` (whose
+/// `spec.src.json` data runs, not their files), and `content-security-policy`,
+/// `permissions-policy`, and `secure-contexts` (less the files `PortedFiles` reports).
 @Suite struct WPTNotRunYetTests {
-  static let directories = ["mixed-content", "upgrade-insecure-requests"]
+  static let directories = [
+    "content-security-policy",
+    "mixed-content",
+    "permissions-policy",
+    "secure-contexts",
+    "upgrade-insecure-requests",
+  ]
 
   static let suiteFolder = Suite.url("wpt")
 
@@ -13,11 +22,20 @@ import WPTSubtests
   /// each file in JavaScriptCore.
   static let files: [String] = directories.flatMap { directory in
     let files = try? WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
-    return (files ?? []).map(\.path)
+    return (files ?? []).map(\.path).filter { !PortedFiles.paths.contains($0) }
   }
 
   @Test func findsTheTestFiles() {
     #expect(Self.files.count > 100)
+  }
+
+  @Test func everyPortedFileIsUpstream() {
+    let missing = PortedFiles.paths.filter { path in
+      !FileManager.default.fileExists(atPath: Self.suiteFolder.appending(path: path).path())
+    }
+
+    #expect(PortedFiles.paths.count >= 30)
+    #expect(missing.sorted() == [])
   }
 
   /// A file the counter finds no subtest in still holds one test; a count that is only a lower

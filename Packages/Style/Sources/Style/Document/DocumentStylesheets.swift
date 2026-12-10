@@ -31,28 +31,47 @@ public enum DocumentStylesheets {
 
   /// The `style` elements and `link` elements with `rel=stylesheet`, in
   /// tree order, with every `@import` loaded through `loader`. A linked
-  /// stylesheet that fails to load is left out.
+  /// stylesheet that fails to load is left out. Every stylesheet is loaded
+  /// at once, so a document waits for its slowest stylesheet, not for the
+  /// sum of them.
   public static func authorStylesheets(
     in tree: DOMTree, document: NodeID, loader: any StylesheetLoading,
     policy: (any InlineStylePolicy)? = nil
   ) async -> [Stylesheet] {
-    var sheets: [Stylesheet] = []
-    for node in tree.descendants(of: document) where tree.kind(of: node) == .element {
-      var sheet: Stylesheet
-      if let text = styleElementText(node, in: tree, policy: policy) {
-        sheet = await Stylesheet.load(parsing: text, origin: .author, url: nil, loader: loader)
-      } else if let href = LinkedStylesheet.href(of: node, in: tree),
-        let fetched = await loader.loadStylesheet(url: href, baseURL: nil)
-      {
-        sheet = await Stylesheet.load(
-          parsing: fetched.text, origin: .author, url: fetched.url, loader: loader)
-      } else {
-        continue
+    let pending = pendingStylesheets(in: tree, document: document, policy: policy)
+    let loaded = await withTaskGroup(of: (index: Int, sheet: Stylesheet?).self) { group in
+      for (index, stylesheet) in pending.enumerated() {
+        group.addTask { (index, await stylesheet.load(with: loader)) }
       }
-      limit(&sheet, toMediaOf: node, in: tree)
-      sheets.append(sheet)
+      var sheets = [Stylesheet?](repeating: nil, count: pending.count)
+      for await result in group {
+        sheets[result.index] = result.sheet
+      }
+      return sheets
     }
-    return sheets
+    return zip(pending, loaded).compactMap { stylesheet, sheet in
+      guard var sheet else { return nil }
+      if let media = stylesheet.media {
+        sheet.limit(to: MediaQueryParser.parseList(media))
+      }
+      return sheet
+    }
+  }
+
+  /// The document's `style` and linked stylesheets, in tree order, not
+  /// loaded yet.
+  private static func pendingStylesheets(
+    in tree: DOMTree, document: NodeID, policy: (any InlineStylePolicy)?
+  ) -> [PendingStylesheet] {
+    tree.descendants(of: document).compactMap { node in
+      guard tree.kind(of: node) == .element else { return nil }
+      let media = tree.attribute(localName: "media", namespace: nil, of: node)
+      if let text = styleElementText(node, in: tree, policy: policy) {
+        return PendingStylesheet(source: .text(text), media: media)
+      }
+      guard let href = LinkedStylesheet.href(of: node, in: tree) else { return nil }
+      return PendingStylesheet(source: .link(href), media: media)
+    }
   }
 
   /// The text of a `style` element that holds CSS, or nil for any other

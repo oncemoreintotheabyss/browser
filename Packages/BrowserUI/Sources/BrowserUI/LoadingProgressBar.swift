@@ -3,27 +3,42 @@ import SwiftUI
 /// A thin bar along the top of the page that fills as the page loads and
 /// disappears when it is done.
 ///
-/// Drawn as a tinted rectangle, not a `ProgressView`: the system's linear
-/// progress indicator animates every change of value on its own, and the
-/// value changes in the same update as `isLoading` when a load starts (from
-/// the last load's end back to its start) and when it ends. Animated, the bar
-/// slid backwards as it appeared and was part full as it faded. Only the fade
-/// is animated here.
+/// On macOS the linear `ProgressView` is the system's progress indicator,
+/// which animates every change of value on its own. A page's progress drops
+/// from the last load's end back to its start as a load begins, and jumps to
+/// the end as it finishes. So each load gets an indicator of its own (`id`),
+/// which starts where the load starts instead of sliding back, and the bar
+/// fades only after `fillTime`, once the indicator has filled.
 struct LoadingProgressBar: View {
   let progress: Double
   let isLoading: Bool
 
+  /// How long the indicator takes to fill at the end of a load before the
+  /// bar fades.
+  static let fillTime = Duration.milliseconds(600)
+
+  @State private var loadNumber = 0
+  @State private var isShown = false
+
   var body: some View {
-    Rectangle()
-      .fill(.tint)
-      .frame(maxWidth: .infinity)
-      .frame(height: 3)
-      .scaleEffect(x: min(max(progress, 0), 1), y: 1, anchor: .leading)
+    ProgressView(value: progress)
+      .progressViewStyle(.linear)
+      .labelsHidden()
+      .id(loadNumber)
       .animation(.default) { bar in
-        bar.opacity(isLoading ? 1 : 0)
+        bar.opacity(isShown ? 1 : 0)
       }
-      .accessibilityElement()
+      .onChange(of: isLoading, initial: true) { _, isLoading in
+        guard isLoading else { return }
+        loadNumber += 1
+        isShown = true
+      }
+      .task(id: isLoading) {
+        guard !isLoading else { return }
+        try? await Task.sleep(for: Self.fillTime)
+        guard !Task.isCancelled else { return }
+        isShown = false
+      }
       .accessibilityLabel("Page loading progress")
-      .accessibilityValue(Text(progress, format: .percent.precision(.fractionLength(0))))
   }
 }

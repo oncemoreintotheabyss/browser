@@ -17,8 +17,12 @@ module Conformance
 
     def self.read(file)
       fields = JSON.parse(File.read(file))
-      new(**ResultFields.new(fields:, file:).to_h)
+      parse(fields, source: file)
     end
+
+    # A result from fields already parsed, checked as a results file is;
+    # `source` names where they came from in an error.
+    def self.parse(fields, source:) = new(**ResultFields.new(fields:, file: source).to_h)
 
     # The fields as a results file has them, keys sorted.
     def to_data

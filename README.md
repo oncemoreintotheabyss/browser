@@ -58,6 +58,8 @@ Start with [docs/SYSTEM.md](docs/SYSTEM.md): how a page gets on screen, every pa
 
 [![Tests passing over time](project/conformance/charts/total.svg)](project/CONFORMANCE.md)
 
+[The conformance site](https://oncemoreintotheabyss.github.io/browser/spec/) drills into the same numbers, area by area, spec by spec, down to each upstream file and every failing test by name.
+
 ## Disclaimer
 
 This is an absurdly big project and probably a bad idea. It is being tried anyhow.

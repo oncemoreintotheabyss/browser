@@ -5,14 +5,19 @@
 # upstream folder and file, from the results the packages' conformance tests
 # write and their expected-failure lists.
 #
+#   script/conformance-site --data project/conformance.json --out DIR  # the committed results
 #   script/conformance-site --results DIR --out DIR   # results from DIR (CI artifacts)
 #   script/conformance-site --out DIR                 # results in each package's .build/conformance
+#
+# With --data, the pages say the results are from the last commit that
+# changed that file, on that commit's date.
 #
 # Needs only Ruby's standard library.
 
 require 'open3'
 require 'optparse'
 require_relative 'lib/conformance/opted_in_packages'
+require_relative 'lib/conformance/summary'
 require_relative 'lib/conformance/site/catalog'
 require_relative 'lib/conformance/site/pages'
 require_relative 'lib/conformance/site/suite_sources'
@@ -34,23 +39,34 @@ def commit_link(revision)
   { url: "#{repository}/commit/#{full}", label: full[0, 7] }
 end
 
+def load_catalog(options)
+  if options[:data]
+    results = Conformance::Summary.read(options[:data]).results
+    return Conformance::Site::Catalog.new(results:, root: ROOT)
+  end
+
+  folders = options[:results]
+  folders = Conformance::OptedInPackages.new(root: ROOT).results_folders if folders.empty?
+  Conformance::Site::Catalog.load(results_folders: folders, root: ROOT)
+end
+
 options = { results: [] }
 OptionParser.new do |parser|
+  parser.on('--data FILE', 'Read the results from a data file such as project/conformance.json')
   parser.on('--results DIR', 'Read results from DIR instead of the packages') { options[:results] << it }
   parser.on('--out DIR', 'Write the site into DIR')
   parser.on('--updated TEXT', 'When the results are from, for the pages')
   parser.on('--commit SHA', 'The commit the results are from (default HEAD)')
 end.parse!(into: options)
-abort 'usage: script/conformance-site [--results DIR] --out DIR' unless options[:out]
+abort 'usage: script/conformance-site [--data FILE | --results DIR] --out DIR' unless options[:out]
 
-folders = options[:results]
-folders = Conformance::OptedInPackages.new(root: ROOT).results_folders if folders.empty?
-catalog = Conformance::Site::Catalog.load(results_folders: folders, root: ROOT)
+catalog = load_catalog(options)
 abort 'No conformance results found. Run the tests first.' if catalog.specs.empty?
 
+data_commit = git('log', '-1', '--format=%H %cs', '--', options[:data]).split if options[:data]
 sources = Conformance::Site::SuiteSources.new(root: ROOT)
-updated = options[:updated] || Time.now.utc.strftime('%Y-%m-%d')
-commit = commit_link(options[:commit] || 'HEAD')
+updated = options[:updated] || data_commit&.last || Time.now.utc.strftime('%Y-%m-%d')
+commit = commit_link(options[:commit] || data_commit&.first || 'HEAD')
 Conformance::Site::Pages.new(catalog:, commit:, sources:, updated:).write(options[:out])
 unless catalog.unplaced.empty?
   warn "Expected-failure lists no result names, left off the site: #{catalog.unplaced.join(', ')}"

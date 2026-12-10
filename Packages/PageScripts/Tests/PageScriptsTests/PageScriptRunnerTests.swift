@@ -26,13 +26,19 @@ private final class RecordingRealm: ScriptRealm {
     "deferred.js": ScriptSource(text: "log(\"deferred\")", url: "https://example.org/deferred.js"),
   ]
 
-  private func parse(realm: RecordingRealm, errors: inout [ScriptError]) {
+  private func parse(
+    realm: RecordingRealm, errors: inout [ScriptError],
+    allowsInlineScript: @escaping @MainActor (NodeID, String, DOMTree) -> Bool = { _, _, _ in
+      true
+    }
+  ) {
     var reported: [ScriptError] = []
     var runner = PageScriptRunner(
       realm: realm,
       documentURL: documentURL,
       externalScripts: externalScripts,
-      reportError: { reported.append($0) }
+      reportError: { reported.append($0) },
+      allowsInlineScript: allowsInlineScript
     )
     var tree = DocumentTree()
     let html = Fixture.page("script-kinds.html")
@@ -69,6 +75,35 @@ private final class RecordingRealm: ScriptRealm {
     let expected = ScriptSource(text: "log(\"inline\")", url: documentURL, startLine: 3)
 
     #expect(realm.ran.first == expected)
+  }
+
+  @Test func anInlineScriptRunsOnlyWhenAllowed() {
+    let realm = RecordingRealm()
+    var errors: [ScriptError] = []
+    var asked: [String] = []
+    parse(realm: realm, errors: &errors) { script, text, dom in
+      asked.append("\(dom.localName(of: script) ?? "") \(text)")
+      return text != "log(\"inline\")"
+    }
+
+    #expect(
+      asked == [
+        "script log(\"inline\")", "script log(\"type with spaces\")", "script log(\"language\")",
+        "script throw \"thrown\"", "script log(\"after the throw\")",
+      ]
+    )
+    #expect(
+      realm.ran.map(\.text) == [
+        "log(\"blocking\")",
+        "log(\"type with spaces\")",
+        "log(\"language\")",
+        "throw \"thrown\"",
+        "log(\"after the throw\")",
+        "log(\"blocking\")",
+        "log(\"deferred\")",
+        "log(\"async\")",
+      ]
+    )
   }
 
   @Test func anUncaughtExceptionIsReportedAndScriptsGoOn() {

@@ -128,6 +128,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | WebSecurity  | WebURL                                     | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works      |
 | Fetch        | Cookies, MIMESniffing, WebSecurity, WebURL | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial    |
 | HTTPCache    | Fetch, WebURL                              | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works      |
+| ProxyCredentials | Fetch                                  | ours                                         | Proxy passwords: the Keychain, then a sign-in            | partial    |
 
 ### Tooling
 

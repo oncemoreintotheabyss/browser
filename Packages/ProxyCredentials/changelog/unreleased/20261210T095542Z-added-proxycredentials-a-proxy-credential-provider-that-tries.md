@@ -1,0 +1,1 @@
+- Added ProxyCredentials: a proxy credential provider that tries the Keychain, then asks the user, and saves a password once the proxy takes it.

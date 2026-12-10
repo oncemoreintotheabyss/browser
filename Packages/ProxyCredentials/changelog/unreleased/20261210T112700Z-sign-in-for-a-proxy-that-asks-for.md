@@ -1,0 +1,1 @@
+- Sign-in for a proxy that asks for Digest credentials names its realm, and saves and finds its password under it.

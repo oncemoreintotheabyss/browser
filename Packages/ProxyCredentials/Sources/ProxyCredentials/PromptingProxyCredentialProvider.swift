@@ -25,7 +25,7 @@ public actor PromptingProxyCredentialProvider: ProxyCredentialProvider {
   public func credential(
     for proxy: ProxyServer, challenges: [AuthenticationChallenge], rejected: ProxyCredential?
   ) async -> ProxyCredential? {
-    let realm = challenges.first { $0.isScheme("Basic") }?.realm
+    let realm = AuthenticationChallenge.strongest(in: challenges)?.realm
     if rejected == nil, let saved = await store.password(for: proxy, realm: realm) {
       return saved
     }

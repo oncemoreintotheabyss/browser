@@ -4,8 +4,8 @@
 /// Range features compare numbers in a canonical unit (CSS pixels, dppx,
 /// a ratio as a number). Discrete features have one keyword (or integer)
 /// value here: a color screen (sections 5 and 6) with a fine pointer that
-/// can hover (section 7), no scripting yet, and no user preferences but
-/// the color scheme, which `MediaEnvironment` carries.
+/// can hover (section 7), and no user preferences but the color scheme.
+/// The color scheme and scripting come from `MediaEnvironment`.
 enum MediaFeature: String {
   case anyHover = "any-hover"
   case anyPointer = "any-pointer"
@@ -60,13 +60,14 @@ enum MediaFeature: String {
     case .colorGamut: "srgb"
     case .displayMode: "browser"
     case .dynamicRange, .videoDynamicRange: "standard"
-    case .forcedColors, .invertedColors, .scripting: "none"
+    case .forcedColors, .invertedColors: "none"
     case .overflowBlock, .overflowInline: "scroll"
     case .prefersColorScheme: environment.preferredColorScheme.rawValue
     case .prefersContrast, .prefersReducedData, .prefersReducedMotion,
       .prefersReducedTransparency:
       "no-preference"
     case .scan: "progressive"
+    case .scripting: environment.scripting.rawValue
     case .update: "fast"
     default: nil
     }

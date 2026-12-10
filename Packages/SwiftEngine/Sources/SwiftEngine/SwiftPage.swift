@@ -106,7 +106,7 @@ final class SwiftPage: Page {
     preparation = PagePreparation(
       textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher)
     scripting = PageScripting(
-      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(transport: fetcher.transport))
+      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(fetcher: fetcher.subresourceFetcher))
   }
 
   isolated deinit {

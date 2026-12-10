@@ -12,9 +12,7 @@ enum HTTP1Request {
   /// an HTTP proxy that forwards it (section 3.2.2).
   static func bytes(for request: Request, isAbsoluteForm: Bool = false) -> [UInt8] {
     let url = request.currentURL
-    var target = url.path.serialized
-    if let query = url.query { target += "?" + query }
-    if isAbsoluteForm { target = String(url.serialized.prefix { $0 != "#" }) }
+    let target = target(of: url, isAbsoluteForm: isAbsoluteForm)
     var headerList = HeaderList()
     if !request.headerList.contains("Host") {
       headerList.append(name: "Host", value: hostValue(of: url))
@@ -31,6 +29,15 @@ enum HTTP1Request {
     }
     head += "\r\n"
     return HTTPByte.isomorphicEncode(head) + (request.body ?? [])
+  }
+
+  /// The request line's target: the path and query (origin form), or the whole URL without
+  /// its fragment (absolute form).
+  static func target(of url: WebURL, isAbsoluteForm: Bool) -> String {
+    if isAbsoluteForm { return String(url.serialized.prefix { $0 != "#" }) }
+    var target = url.path.serialized
+    if let query = url.query { target += "?" + query }
+    return target
   }
 
   /// The URL's host, and its port when it is not the scheme's default.

@@ -1,0 +1,1 @@
+- An https server that chooses http/1.1 by ALPN keeps that first connection: it joins the HTTP/1.1 pool instead of being closed, saving a TLS handshake per endpoint.

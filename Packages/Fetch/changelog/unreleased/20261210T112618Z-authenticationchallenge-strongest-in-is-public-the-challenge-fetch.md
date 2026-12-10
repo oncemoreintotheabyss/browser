@@ -1,0 +1,1 @@
+- AuthenticationChallenge.strongest(in:) is public: the challenge Fetch answers a 407 with, for a credential provider to read its realm.

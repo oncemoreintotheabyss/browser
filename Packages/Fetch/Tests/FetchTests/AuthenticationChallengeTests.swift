@@ -51,4 +51,19 @@ import Testing
 
     #expect(challenges == [AuthenticationChallenge(scheme: "Basic", parameters: ["realm": "a"])])
   }
+
+  @Test func theStrongestAnsweredChallengeIsDigestWithSHA256() {
+    let challenges = AuthenticationChallenge.parse([
+      "Basic realm=basic, Digest realm=md5, nonce=n, Digest realm=sha, nonce=n, algorithm=SHA-256"
+    ])
+
+    #expect(AuthenticationChallenge.strongest(in: challenges)?.realm == "sha")
+  }
+
+  @Test func aSchemeNotAnsweredIsNeverTheStrongest() {
+    let challenges = AuthenticationChallenge.parse(["Negotiate, Basic realm=basic"])
+
+    #expect(AuthenticationChallenge.strongest(in: challenges)?.realm == "basic")
+    #expect(AuthenticationChallenge.strongest(in: [challenges[0]]) == nil)
+  }
 }

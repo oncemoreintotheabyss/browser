@@ -1,8 +1,11 @@
 extension AuthenticationChallenge {
   /// The challenge to answer among `challenges`: the strongest one answered, as RFC 9110
   /// section 11.6.1 leaves to the client. Digest with SHA-256, then Digest with MD5, then
-  /// Basic; nil when none is answered.
-  static func strongest(in challenges: [AuthenticationChallenge]) -> AuthenticationChallenge? {
+  /// Basic; nil when none is answered. It is the one Fetch answers a 407 with, so a
+  /// `ProxyCredentialProvider` reads its realm.
+  public static func strongest(in challenges: [AuthenticationChallenge])
+    -> AuthenticationChallenge?
+  {
     let digests = challenges.filter(DigestAuthorization.canAnswer)
     return digests.first { DigestAlgorithm(of: $0) == .sha256 } ?? digests.first
       ?? challenges.first { $0.isScheme("Basic") }

@@ -15,7 +15,9 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../WebURL")
+    .package(path: "../WebURL"),
+    // Tests only: counts the subtests of web-platform-tests' cookie files.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -30,7 +32,7 @@ let package = Package(
     ),
     .testTarget(
       name: "CookiesTests",
-      dependencies: ["Cookies", "WebURL"],
+      dependencies: ["Cookies", "WebURL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

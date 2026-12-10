@@ -8,7 +8,7 @@ import WebURL
 /// size cases of `cookies/value/value.html`. They run as `WPTCookieParsingTests` runs
 /// `httpCookieTest`, reading at the default path.
 struct WPTCookieSizeTests {
-  private struct Case {
+  struct Case {
     var name: String
     var cookie: String
     var expected: String
@@ -54,7 +54,7 @@ struct WPTCookieSizeTests {
       cookie: cookie(2048, 2048) + "; Max-Age:43110;", expected: cookie(2048, 2048)),
   ]
 
-  private static let valueCases = [
+  static let valueCases = [
     Case(
       name: "Set cookie with large name + value ( = 4kb)",
       cookie: "test=11" + String(repeating: "a", count: 4090),
@@ -65,14 +65,20 @@ struct WPTCookieSizeTests {
   ]
 
   @Test func nameAndValue() async throws {
-    try await check(Self.nameAndValueCases, upstreamFile: "cookies/size/name-and-value.html")
+    let file = "cookies/size/name-and-value.html"
+    try await check(
+      Self.nameAndValueCases, upstreamFile: file,
+      upstreamTotal: try WPTNotRunYetTests.upstreamTotal(of: file))
   }
 
+  /// Part of `value.html`, whose other cases `WPTCookieParsingTests` runs: these count as many
+  /// upstream tests as there are, and that file's count leaves them out.
   @Test func valueSizes() async throws {
-    try await check(Self.valueCases, upstreamFile: "cookies/value/value.html (size)")
+    try await check(
+      Self.valueCases, upstreamFile: "cookies/value/value.html (size)", upstreamTotal: nil)
   }
 
-  private func check(_ cases: [Case], upstreamFile: String) async throws {
+  private func check(_ cases: [Case], upstreamFile: String, upstreamTotal: Int?) async throws {
     var outcomes: [Outcome] = []
     for testCase in cases {
       let store = InMemoryCookieStore(clock: ManualClock())
@@ -84,6 +90,8 @@ struct WPTCookieSizeTests {
         for: CookieRequest(url: readURL, sameSiteStatus: .sameSite, api: .nonHTTP))
       outcomes.append(Outcome(name: testCase.name, passed: actual == testCase.expected))
     }
-    try Ratchet(name: nil, suite: "wpt", path: upstreamFile).check(outcomes)
+    try Ratchet(
+      name: WPTNotRunYetTests.row, suite: "wpt", path: upstreamFile, upstreamTotal: upstreamTotal
+    ).check(outcomes)
   }
 }

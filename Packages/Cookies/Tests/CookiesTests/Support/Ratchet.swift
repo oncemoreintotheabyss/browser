@@ -28,6 +28,9 @@ struct Ratchet {
   /// The upstream file or folder inside the suite, such as `tests/data/parser`.
   let path: String
 
+  /// How many tests upstream has for `path`, run here or not; nil when every one is run.
+  var upstreamTotal: Int?
+
   private var listURL: URL {
     Suite.package.appending(path: "Tests/ExpectedFailures/\(suite)/\(path).txt")
   }
@@ -47,7 +50,7 @@ struct Ratchet {
         path: path,
         passing: passing,
         total: outcomes.count,
-        upstreamTotal: outcomes.count,
+        upstreamTotal: max(upstreamTotal ?? outcomes.count, outcomes.count),
         expectedFailures: expected.count
       ).write()
     }

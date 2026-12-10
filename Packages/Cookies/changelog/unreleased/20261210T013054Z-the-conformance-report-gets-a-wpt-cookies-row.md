@@ -1,0 +1,1 @@
+- The conformance report gets a "wpt cookies" row: the ported web-platform-tests files against their upstream totals, and every other file in cookies/ as not run yet.

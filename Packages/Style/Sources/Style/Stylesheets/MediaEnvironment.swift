@@ -26,17 +26,23 @@ public struct MediaEnvironment: Sendable, Hashable {
   /// both uses.
   public var preferredColorScheme: ColorScheme
 
+  /// Whether scripts run in the document: `scripting`. None by default, for
+  /// a document styled without running its scripts.
+  public var scripting: MediaScripting
+
   public init(
     width: Double,
     height: Double,
     resolution: Double = 1,
     initialFontSize: Double = 16,
-    preferredColorScheme: ColorScheme = .light
+    preferredColorScheme: ColorScheme = .light,
+    scripting: MediaScripting = .none
   ) {
     self.width = width
     self.height = height
     self.resolution = resolution
     self.initialFontSize = initialFontSize
     self.preferredColorScheme = preferredColorScheme
+    self.scripting = scripting
   }
 }

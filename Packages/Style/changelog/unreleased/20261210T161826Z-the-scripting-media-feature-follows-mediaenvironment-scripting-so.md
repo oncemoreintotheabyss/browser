@@ -1,0 +1,1 @@
+- The scripting media feature follows MediaEnvironment.scripting, so with scripting enabled the user agent stylesheet hides noscript.

@@ -20,13 +20,18 @@ import WebURL
 struct PageImageLoader {
   let fetcher: any SubresourceFetching
   let documentURL: WebURL
+  /// The document's client, which every image request carries.
+  let client: RequestClient?
 
   /// Each `img` element with a `src` that parses, in tree order, and the
   /// URL it names.
   let sources: [(element: NodeID, url: WebURL)]
 
-  init(document: LoadedDocument, fetcher: any SubresourceFetching) {
+  init(
+    document: LoadedDocument, fetcher: any SubresourceFetching, client: RequestClient? = nil
+  ) {
     self.fetcher = fetcher
+    self.client = client
     documentURL = document.url
     let base = LinkResolver(
       tree: document.tree.dom, document: document.document, documentURL: document.url
@@ -78,7 +83,9 @@ struct PageImageLoader {
   }
 
   private func image(at url: WebURL) async -> DecodedImage? {
-    let response = await fetcher.fetch(.image(at: url, for: documentURL))
+    var request = Request.image(at: url, for: documentURL)
+    request.client = client
+    let response = await fetcher.fetch(request)
     // A cross-origin image's response is opaque to scripts, but the user
     // agent shows it all the same.
     let readable = response.internalResponse ?? response

@@ -1,0 +1,1 @@
+- A document's stylesheet and image requests carry its request client, made from its response's Content-Security-Policy and Referrer-Policy headers, so Fetch enforces its Content Security Policy, mixed content, and upgrade-insecure-requests on them.

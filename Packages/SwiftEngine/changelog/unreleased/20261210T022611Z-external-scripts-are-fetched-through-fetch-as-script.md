@@ -1,0 +1,1 @@
+- External scripts are fetched through Fetch as script requests carrying the document's request client, so its Content Security Policy applies to them.

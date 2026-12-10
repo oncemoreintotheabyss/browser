@@ -106,7 +106,7 @@ final class SwiftPage: Page {
     preparation = PagePreparation(
       textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher)
     scripting = PageScripting(
-      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(transport: fetcher.transport))
+      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(fetcher: fetcher.subresourceFetcher))
   }
 
   isolated deinit {
@@ -192,7 +192,7 @@ final class SwiftPage: Page {
         let loaded = scripted.document
         estimatedProgress = 0.5
         let title = await preparation.title(of: loaded)
-        let document = await preparation.prepare(loaded)
+        let document = await preparation.prepare(loaded, client: fetched.client)
         guard isCurrentNavigation(number) else { return }
         var rendering: (page: RenderedPage, viewport: Viewport)?
         if let target = viewport {

@@ -30,7 +30,10 @@ private final class RecordingEngine: PageScriptEngine {
   private let fetcher = DocumentFetcher(transport: FixtureTransport())
 
   private var scripting: PageScripting {
-    PageScripting(engine: engine, fetcher: ScriptFetcher(transport: FixtureTransport()))
+    PageScripting(
+      engine: engine,
+      fetcher: ScriptFetcher(
+        fetcher: TransportSubresourceFetcher(transport: FixtureTransport())))
   }
 
   @Test func runsExternalAndInlineScriptsInDocumentOrder() async throws {

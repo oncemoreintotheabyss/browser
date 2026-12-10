@@ -24,7 +24,8 @@ struct PageScripting {
     guard Self.needsScripting(document) else { return Result(document: document, realm: nil) }
     let sources = ExternalScripts.sources(in: document.tree, document: document.document)
     let scripts = await fetcher.scripts(
-      sources, baseURL: document.url, fallbackEncoding: document.encoding)
+      sources, baseURL: document.url, fallbackEncoding: document.encoding,
+      client: fetched.client)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write)
     var runner = PageScriptRunner(
       realm: realm,

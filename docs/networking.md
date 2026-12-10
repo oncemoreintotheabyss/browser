@@ -36,7 +36,7 @@ The URL failures come from the system's ICU; the redirect-mode failures need COR
 ## What does not work yet
 
 - Proxy auto-discovery (WPAD), and `zstd` (the system has no decoder).
-- Proxy authentication works for HTTP proxies that ask for Basic credentials, given a provider; the app does not give Fetch one yet, and CONNECT and SOCKS proxies get no credentials.
+- Proxy authentication works for HTTP proxies that ask for Basic or Digest credentials; CONNECT and SOCKS proxies get no credentials, and Negotiate and NTLM are not answered.
 - CORS: cross-origin CORS requests fail closed.
 - An HSTS preload list, authentication, service workers.
 - The app does not give Fetch an HSTS store, so HSTS is not enforced in the browser. Navigations carry no client, so CSP's navigation checks do not run, and violations are not reported.

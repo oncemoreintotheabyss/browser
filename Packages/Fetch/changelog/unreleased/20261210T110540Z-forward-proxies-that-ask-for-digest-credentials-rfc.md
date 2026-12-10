@@ -1,0 +1,1 @@
+- Forward proxies that ask for Digest credentials (RFC 7616, SHA-256 or MD5) are answered, Digest preferred over Basic, and a stale nonce is answered again without asking.

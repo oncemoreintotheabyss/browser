@@ -6,6 +6,14 @@ RSpec.describe Conformance::Summary do
   let(:fixtures) { File.expand_path('../fixtures/conformance', __dir__) }
   let(:summary) { described_class.load([File.join(fixtures, 'results')]) }
 
+  describe '.read' do
+    it 'reads the results back from the committed data file' do
+      read = described_class.read(File.join(fixtures, 'conformance.json'))
+
+      expect(read.results).to eq(summary.results)
+    end
+  end
+
   describe '.load' do
     it 'reads every results file under the folders, sorted by package, name, and path' do
       paths = summary.results.map { [it.package, it.path] }

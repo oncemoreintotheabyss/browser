@@ -16,6 +16,13 @@ module Conformance
       new(files.map { Result.read(it) })
     end
 
+    # Reads the results back from the committed data file,
+    # project/conformance.json.
+    def self.read(data_file)
+      fields = JSON.parse(File.read(data_file)).fetch('results')
+      new(fields.map { Result.parse(it, source: data_file) })
+    end
+
     def initialize(results)
       @results = results.sort_by { [it.package, it.name, it.path] }
       duplicate = @results.map { [it.package, it.name, it.path] }.each_cons(2).find { |first, second| first == second }

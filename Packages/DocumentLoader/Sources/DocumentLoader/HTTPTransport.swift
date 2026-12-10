@@ -30,6 +30,11 @@ public struct TransportResponse: Sendable, Equatable {
   /// `Referrer-Policy`, say. Empty for a file.
   public var headers: HeaderList
 
+  /// Fetch's URL list: every URL the response went through, the request's first and `url`
+  /// last. Mixed Content looks at all of them, not only the final one.
+  public var urlList: [WebURL]
+
+  /// `urlList` is `[url]` when it is not given or empty: a response that was not redirected.
   public init(
     url: WebURL,
     contentType: String?,
@@ -37,7 +42,8 @@ public struct TransportResponse: Sendable, Equatable {
     isNoSniff: Bool = false,
     contentDisposition: String? = nil,
     status: Int = 200,
-    headers: HeaderList = []
+    headers: HeaderList = [],
+    urlList: [WebURL] = []
   ) {
     self.url = url
     self.contentType = contentType
@@ -46,6 +52,7 @@ public struct TransportResponse: Sendable, Equatable {
     self.contentDisposition = contentDisposition
     self.status = status
     self.headers = headers
+    self.urlList = urlList.isEmpty ? [url] : urlList
   }
 
   /// Fetch's "ok status": 200 to 299.

@@ -14,6 +14,7 @@ extension HTTPTransport {
       body: AsyncThrowingStream { continuation in
         continuation.yield(body)
         continuation.finish()
-      })
+      },
+      urlList: response.urlList)
   }
 }

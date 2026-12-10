@@ -39,7 +39,8 @@ public struct FetchTransport: HTTPTransport {
       contentType: response.contentType,
       contentDisposition: response.headerList.get("Content-Disposition"),
       expectedLength: response.headerList.get("Content-Length").flatMap { Int64($0) },
-      body: body)
+      body: body,
+      urlList: response.urlList)
   }
 
   /// The parts of a response the loader reads; a network error, or a body that fails while
@@ -63,7 +64,8 @@ public struct FetchTransport: HTTPTransport {
       isNoSniff: response.isNoSniff,
       contentDisposition: response.headerList.get("Content-Disposition"),
       status: response.status,
-      headers: response.headerList
+      headers: response.headerList,
+      urlList: response.urlList
     )
   }
 }

@@ -27,6 +27,9 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   private let altServices = AltServices()
   private let proxyAuthentication: ProxyAuthentication?
 
+  /// What is asked when a forward proxy answers 407; nil when nothing is.
+  public var proxyCredentials: (any ProxyCredentialProvider)? { proxyAuthentication?.provider }
+
   /// - Parameter proxyCredentials: Asked when a forward proxy answers 407, and told when what
   ///   it gave works; nil passes the 407 on as the response.
   public init(

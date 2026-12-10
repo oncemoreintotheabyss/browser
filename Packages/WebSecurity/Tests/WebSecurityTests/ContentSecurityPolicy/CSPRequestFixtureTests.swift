@@ -50,6 +50,7 @@ import WebURL
     #expect(outcomes.count > 100)
     try Ratchet(name: nil, suite: "wpt-ported", path: "content-security-policy/requests").check(
       outcomes)
+    try PortedFiles.report(outcomes)
   }
 
   static func isBlocked(_ testCase: Case, in group: Group, policy: String, delivery: String) throws

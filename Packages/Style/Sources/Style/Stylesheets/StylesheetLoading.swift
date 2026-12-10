@@ -32,7 +32,8 @@ extension Stylesheet {
   /// limited to its media and in its layer (CSS Cascading and Inheritance
   /// 5, section 2: the rules are treated "as if they were written in
   /// place of the @import rule"). An import that would loop back to a
-  /// stylesheet it is inside, or that fails to load, is left out.
+  /// stylesheet it is inside, or that fails to load, is left out. A
+  /// stylesheet's imports load at once.
   ///
   /// - Parameter url: The stylesheet's own URL, for resolving its imports;
   ///   nil for a `style` element's, which resolve against the document.
@@ -58,18 +59,41 @@ extension Stylesheet {
       sheet.relativeImages(to: url)
     }
     guard !sheet.imports.isEmpty, chain.count < maximumImportDepth else { return sheet }
-    var imported: [(rule: ImportRule, sheet: Stylesheet)] = []
-    for rule in sheet.imports {
-      guard let fetched = await loader.loadStylesheet(url: rule.url, baseURL: url),
-        !chain.contains(fetched.url)
-      else { continue }
-      let child = await load(
-        parsing: fetched.text, origin: origin, url: fetched.url, loader: loader,
-        chain: chain + [fetched.url])
-      imported.append((rule, child))
+    let rules = sheet.imports
+    let children = await withTaskGroup(of: (index: Int, sheet: Stylesheet?).self) { group in
+      for (index, rule) in rules.enumerated() {
+        group.addTask {
+          let child = await loadImport(
+            rule, origin: origin, baseURL: url, loader: loader, chain: chain)
+          return (index, child)
+        }
+      }
+      var children = [Stylesheet?](repeating: nil, count: rules.count)
+      for await result in group {
+        children[result.index] = result.sheet
+      }
+      return children
     }
+    let imported = zip(rules, children).compactMap { rule, child in child.map { (rule, $0) } }
     sheet.insert(imported)
     return sheet
+  }
+
+  /// The stylesheet an `@import` names, with its own imports loaded; nil when it fails to
+  /// load or would loop back to a stylesheet it is inside.
+  private static func loadImport(
+    _ rule: ImportRule,
+    origin: CascadeOrigin,
+    baseURL: String?,
+    loader: any StylesheetLoading,
+    chain: [String]
+  ) async -> Stylesheet? {
+    guard let fetched = await loader.loadStylesheet(url: rule.url, baseURL: baseURL),
+      !chain.contains(fetched.url)
+    else { return nil }
+    return await load(
+      parsing: fetched.text, origin: origin, url: fetched.url, loader: loader,
+      chain: chain + [fetched.url])
   }
 
   /// Puts imported stylesheets' items where their `@import` rules stood.

@@ -15,6 +15,9 @@ public struct ProxySettings: Sendable, Hashable {
   public var exceptions: [String]
   /// Whether a host name without a dot goes direct.
   public var excludesSimpleHostnames: Bool
+  /// A proxy auto-configuration script, asked before the proxies above. Where it gives no
+  /// answer, they apply.
+  public var autoConfiguration: ProxyAutoConfiguration?
 
   public init(
     http: ProxyServer? = nil,
@@ -65,6 +68,7 @@ public struct ProxySettings: Sendable, Hashable {
       !ProxyExceptions.isDirect(
         host, exceptions: exceptions, excludesSimpleHostnames: excludesSimpleHostnames)
     else { return .direct }
+    if let route = autoConfiguration?.route(for: endpoint) { return route }
     if endpoint.isSecure, let https { return .tunnel(https) }
     if !endpoint.isSecure, let http { return .forward(http) }
     if let socks { return .socks(socks) }

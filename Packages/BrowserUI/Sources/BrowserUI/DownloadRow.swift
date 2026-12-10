@@ -42,6 +42,10 @@ struct DownloadRow: View {
           .labelStyle(.iconOnly)
           .buttonStyle(.borderless)
       }
+    case .blocked:
+      // Fetches it anyway: the user's choice, as browsers offer.
+      Button("Keep", action: download.retry)
+        .buttonStyle(.borderless)
     case .finished:
       Button("Show in Finder", systemImage: "magnifyingglass.circle", action: showFolder)
         .labelStyle(.iconOnly)

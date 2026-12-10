@@ -30,6 +30,7 @@ public protocol Download: AnyObject, Observable {
   func cancel()
 
   /// Starts a failed or cancelled download again, from the beginning, to
-  /// the same file. Does nothing otherwise.
+  /// the same file, or a blocked one for the first time, as the user
+  /// chose to keep it. Does nothing otherwise.
   func retry()
 }

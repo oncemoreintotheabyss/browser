@@ -75,7 +75,7 @@ final class DownloadList {
     switch state {
     case .finished: failure = nil
     case .failed(let description): failure = description
-    case .inProgress, .cancelled: return nil
+    case .inProgress, .cancelled, .blocked: return nil
     }
     return DownloadRecord(
       sourceURL: download.sourceURL, fileURL: download.fileURL,

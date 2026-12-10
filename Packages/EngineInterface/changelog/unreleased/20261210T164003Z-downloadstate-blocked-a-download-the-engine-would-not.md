@@ -1,0 +1,1 @@
+- DownloadState.blocked: a download the engine would not fetch, with the reason; retry() fetches it anyway.

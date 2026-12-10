@@ -1,0 +1,55 @@
+name: Conformance site
+
+# Publish the conformance site to GitHub Pages, under /spec/: pages built by
+# script/conformance-site from project/conformance.json, the results the
+# Conformance workflow commits, and the packages' expected-failure lists.
+#
+# It runs when any of those change on main, so the site shows what main has.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/conformance-site.yml
+      - Packages/*/Tests/ExpectedFailures/**
+      - project/conformance.json
+      - script/conformance-site
+      - script/lib/conformance/**
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so the pages can name the commit that last changed
+      # project/conformance.json.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1.347.0
+      - uses: actions/configure-pages@v6.0.0
+      - run: script/conformance-site --data project/conformance.json --out "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}spec/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

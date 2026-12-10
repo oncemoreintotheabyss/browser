@@ -41,7 +41,13 @@ struct WPTCookieParsingTests {
         Outcome(name: Suite.escaped(testCase.name), passed: actual == testCase.expected))
     }
 
-    try Ratchet(name: nil, suite: "wpt", path: upstreamFile).check(outcomes)
+    // `value.html`'s two size cases run, and are reported, in `WPTCookieSizeTests`.
+    let elsewhere =
+      upstreamFile == "cookies/value/value.html" ? WPTCookieSizeTests.valueCases.count : 0
+    let upstreamTotal = try WPTNotRunYetTests.upstreamTotal(of: upstreamFile) - elsewhere
+    try Ratchet(
+      name: WPTNotRunYetTests.row, suite: "wpt", path: upstreamFile, upstreamTotal: upstreamTotal
+    ).check(outcomes)
   }
 
   private func run(_ testCase: Case, page: WebURL) async throws -> String {

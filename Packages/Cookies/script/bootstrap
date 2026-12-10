@@ -12,3 +12,7 @@ cd "$(dirname "$0")/.."
 # The Public Suffix List's own tests, at the commit the bundled list comes
 # from (keep it equal to COMMIT in script/update-public-suffix-list).
 ../../script/fetch-suite publicsuffix-list https://github.com/publicsuffix/list adbe358022d5d7024cbdfbbaa3c5e3f2ceac834c tests
+
+# web-platform-tests' cookies directory, at the commit the repo's other packages
+# pin, so the cache is shared: its test files are counted, not run.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 cookies

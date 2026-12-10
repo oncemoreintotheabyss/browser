@@ -126,7 +126,10 @@ struct WPTPrefixHeaderTests {
       outcomes.append(
         Outcome(name: Suite.escaped(testCase.title), passed: exists == testCase.shouldExist))
     }
-    try Ratchet(name: nil, suite: "wpt", path: upstreamFile).check(outcomes)
+    try Ratchet(
+      name: WPTNotRunYetTests.row, suite: "wpt", path: upstreamFile,
+      upstreamTotal: try WPTNotRunYetTests.upstreamTotal(of: upstreamFile)
+    ).check(outcomes)
   }
 
   /// Whether `list.py` receives the cookie after `set.py` sets it.

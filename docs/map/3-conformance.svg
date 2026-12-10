@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1010" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect width="1260" height="1010" fill="#f7f4ec"/>
+<text x="30" y="42" font-size="26" font-weight="700" fill="#222">What the conformance numbers measure</text>
+<text x="30" y="68" font-size="14" fill="#555">A percentage is tests passing ÷ tests upstream, for the test suites an area is pointed at. Each suite checks one part of a standard against</text>
+<text x="30" y="87" font-size="14" fill="#555">that standard's own tests. None of them checks that a real page looks right; for that, the yardstick is WebKit in the next tab.</text>
+<text x="30" y="124" font-size="15" font-weight="700" fill="#222">Which parts of the engine have tests counting them</text>
+<rect x="32" y="138" width="96" height="46" rx="8" fill="#5f9a57"/>
+<text x="80" y="166" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Network</text>
+<rect x="132" y="138" width="96" height="46" rx="8" fill="#5f9a57"/>
+<text x="180" y="166" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Encoding</text>
+<rect x="232" y="138" width="96" height="46" rx="8" fill="#5f9a57"/>
+<text x="280" y="166" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">HTML parsing</text>
+<rect x="332" y="138" width="96" height="46" rx="8" fill="#d9d9d9"/>
+<text x="380" y="166" font-size="12" font-weight="600" fill="#444" text-anchor="middle">DOM</text>
+<rect x="432" y="138" width="96" height="46" rx="8" fill="#5f9a57"/>
+<text x="480" y="166" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">CSS parsing</text>
+<rect x="532" y="138" width="96" height="46" rx="8" fill="#e8c27a"/>
+<text x="580" y="166" font-size="12" font-weight="600" fill="#3a2a00" text-anchor="middle">Selectors</text>
+<rect x="632" y="138" width="96" height="46" rx="8" fill="#d9d9d9"/>
+<text x="680" y="166" font-size="12" font-weight="600" fill="#444" text-anchor="middle">Style</text>
+<rect x="732" y="138" width="96" height="46" rx="8" fill="#e8c27a"/>
+<text x="780" y="166" font-size="12" font-weight="600" fill="#3a2a00" text-anchor="middle">Layout</text>
+<rect x="832" y="138" width="96" height="46" rx="8" fill="#e8c27a"/>
+<text x="880" y="166" font-size="12" font-weight="600" fill="#3a2a00" text-anchor="middle">Paint</text>
+<rect x="932" y="138" width="96" height="46" rx="8" fill="#5f9a57"/>
+<text x="980" y="166" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Text</text>
+<rect x="1032" y="138" width="96" height="46" rx="8" fill="#d9d9d9"/>
+<text x="1080" y="166" font-size="12" font-weight="600" fill="#444" text-anchor="middle">Page scripts</text>
+<rect x="1132" y="138" width="96" height="46" rx="8" fill="#5f9a57"/>
+<text x="1180" y="166" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">JS engine</text>
+<rect x="30" y="198" width="16" height="14" rx="3" fill="#5f9a57"/>
+<text x="54" y="210" font-size="12" fill="#444">measured well</text>
+<rect x="200" y="198" width="16" height="14" rx="3" fill="#e8c27a"/>
+<text x="224" y="210" font-size="12" fill="#444">barely measured</text>
+<rect x="370" y="198" width="16" height="14" rx="3" fill="#d9d9d9"/>
+<text x="394" y="210" font-size="12" fill="#444">not measured</text>
+<rect x="20" y="240" width="1220" height="112" rx="12" fill="#fff" stroke="#d8d2c2"/>
+<text x="40" y="274" font-size="18" font-weight="700" fill="#222">HTML</text>
+<text x="40" y="312" font-size="30" font-weight="700" fill="#3a5f8a">99.7%</text>
+<rect x="40" y="324" width="160" height="8" rx="4" fill="#e3e3e3"/>
+<rect x="40" y="324" width="159.5" height="8" rx="4" fill="#3a5f8a"/>
+<text x="240" y="268" font-size="12" font-weight="700" fill="#2d5a27">COUNTS</text>
+<text x="240" y="288" font-size="13" fill="#333">The HTML parser: given any markup, even broken, does it build the same</text>
+<text x="240" y="305" font-size="13" fill="#333">tree browsers do? (html5lib tokenizer and tree-construction tests; the</text>
+<text x="240" y="322" font-size="13" fill="#333">tree tests are counted twice, once per parsing package.)</text>
+<text x="760" y="268" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
+<text x="760" y="288" font-size="13" fill="#333">Anything after parsing: DOM methods, forms, events, rendering.</text>
+<text x="760" y="305" font-size="13" fill="#333">The rest of the HTML standard has no row yet.</text>
+<rect x="20" y="362" width="1220" height="112" rx="12" fill="#fff" stroke="#d8d2c2"/>
+<text x="40" y="396" font-size="18" font-weight="700" fill="#222">CSS</text>
+<text x="40" y="434" font-size="30" font-weight="700" fill="#3a5f8a">15.1%</text>
+<rect x="40" y="446" width="160" height="8" rx="4" fill="#e3e3e3"/>
+<rect x="40" y="446" width="24.2" height="8" rx="4" fill="#3a5f8a"/>
+<text x="240" y="390" font-size="12" font-weight="700" fill="#2d5a27">COUNTS</text>
+<text x="240" y="410" font-size="13" fill="#333">Reading CSS (tokenizer, parser), matching selectors, a slice of</text>
+<text x="240" y="427" font-size="13" fill="#333">flexbox, and 120 CSS 2 rendering reftests.</text>
+<text x="760" y="390" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
+<text x="760" y="410" font-size="13" fill="#333">Most of CSS: the cascade and the thousands of property and</text>
+<text x="760" y="427" font-size="13" fill="#333">layout tests in web-platform-tests.</text>
+<rect x="20" y="484" width="1220" height="112" rx="12" fill="#fff" stroke="#d8d2c2"/>
+<text x="40" y="518" font-size="18" font-weight="700" fill="#222">JavaScript</text>
+<text x="40" y="556" font-size="30" font-weight="700" fill="#3a5f8a">72.5%</text>
+<rect x="40" y="568" width="160" height="8" rx="4" fill="#e3e3e3"/>
+<rect x="40" y="568" width="116.0" height="8" rx="4" fill="#3a5f8a"/>
+<text x="240" y="512" font-size="12" font-weight="700" fill="#2d5a27">COUNTS</text>
+<text x="240" y="532" font-size="13" fill="#333">Our own JavaScript engine against test262, the language's official</text>
+<text x="240" y="549" font-size="13" fill="#333">tests: lexing, parsing, running, built-ins. A subset: some test</text>
+<text x="240" y="566" font-size="13" fill="#333">folders are not counted yet.</text>
+<text x="760" y="512" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
+<text x="760" y="532" font-size="13" fill="#333">Page scripts. They run on Apple's JavaScriptCore, which no row</text>
+<text x="760" y="549" font-size="13" fill="#333">measures, and they cannot reach the DOM yet.</text>
+<rect x="20" y="606" width="1220" height="112" rx="12" fill="#fff" stroke="#d8d2c2"/>
+<text x="40" y="640" font-size="18" font-weight="700" fill="#222">Networking</text>
+<text x="40" y="678" font-size="30" font-weight="700" fill="#3a5f8a">71.7%</text>
+<rect x="40" y="690" width="160" height="8" rx="4" fill="#e3e3e3"/>
+<rect x="40" y="690" width="114.7" height="8" rx="4" fill="#3a5f8a"/>
+<text x="240" y="634" font-size="12" font-weight="700" fill="#2d5a27">COUNTS</text>
+<text x="240" y="654" font-size="13" fill="#333">Fetch, cookies, CSP and mixed content, MIME sniffing, the HTTP cache,</text>
+<text x="240" y="671" font-size="13" fill="#333">HTTP/2 and /3 header compression.</text>
+<text x="760" y="634" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
+<text x="760" y="654" font-size="13" fill="#333">Weighted by test count: HPACK's 47,142 generated cases are</text>
+<text x="760" y="671" font-size="13" fill="#333">most of the 71.7%. Fetch itself is under 4%.</text>
+<rect x="20" y="728" width="1220" height="112" rx="12" fill="#fff" stroke="#d8d2c2"/>
+<text x="40" y="762" font-size="18" font-weight="700" fill="#222">URL and encoding</text>
+<text x="40" y="800" font-size="30" font-weight="700" fill="#3a5f8a">32.7%</text>
+<rect x="40" y="812" width="160" height="8" rx="4" fill="#e3e3e3"/>
+<rect x="40" y="812" width="52.3" height="8" rx="4" fill="#3a5f8a"/>
+<text x="240" y="756" font-size="12" font-weight="700" fill="#2d5a27">COUNTS</text>
+<text x="240" y="776" font-size="13" fill="#333">URL parsing, and decoding every web text encoding.</text>
+<text x="760" y="756" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
+<text x="760" y="776" font-size="13" fill="#333">Most of the remaining tests are encoding tests we do not run</text>
+<text x="760" y="793" font-size="13" fill="#333">yet, not tests that fail.</text>
+<rect x="20" y="850" width="1220" height="112" rx="12" fill="#fff" stroke="#d8d2c2"/>
+<text x="40" y="884" font-size="18" font-weight="700" fill="#222">Text</text>
+<text x="40" y="922" font-size="30" font-weight="700" fill="#3a5f8a">100%</text>
+<rect x="40" y="934" width="160" height="8" rx="4" fill="#e3e3e3"/>
+<rect x="40" y="934" width="160" height="8" rx="4" fill="#3a5f8a"/>
+<text x="240" y="878" font-size="12" font-weight="700" fill="#2d5a27">COUNTS</text>
+<text x="240" y="898" font-size="13" fill="#333">Unicode's own tests for bidirectional text and line breaking: the</text>
+<text x="240" y="915" font-size="13" fill="#333">rules, run as algorithms.</text>
+<text x="760" y="878" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
+<text x="760" y="898" font-size="13" fill="#333">Whether text looks right on screen: fonts, shaping, spacing.</text>
+<text x="30" y="980" font-size="12" fill="#666">Numbers from project/CONFORMANCE.md on 2026-12-10. A ≥ in that report means some of an area's suite is not counted yet, so its true percentage may be lower.</text>
+</svg>

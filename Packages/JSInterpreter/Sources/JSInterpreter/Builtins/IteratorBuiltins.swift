@@ -12,6 +12,7 @@ extension JSRuntime {
     defineIgnoringPrototypeAccessor(
       prototype, .symbol(symbols.toStringTag), name: "[Symbol.toStringTag]",
       value: .string(heap.makeString("Iterator")), context)
+    installIteratorFrom(iterator, &context)
   }
 
   /// Iterator ( ): only for subclasses, so a TypeError when NewTarget is

@@ -16,4 +16,18 @@ import Testing
   func constructor(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  @Test(arguments: [
+    ("[...Iterator.from('ab')].join()", "a,b"),
+    ("var it = [1].values(); Iterator.from(it) === it", "true"),
+    (
+      "var n = 0; [...Iterator.from({ next() { return { done: n++ > 1, value: n } } })].join()",
+      "1,2"
+    ),
+    ("Iterator.from({ next() {} }).return().done", "true"),
+    ("try { Iterator.from(5) } catch (e) { e instanceof TypeError }", "true"),
+  ])
+  func from(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
 }

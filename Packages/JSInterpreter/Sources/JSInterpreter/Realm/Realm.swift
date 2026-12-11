@@ -53,6 +53,7 @@ enum Intrinsic: Hashable {
   case weakMapPrototype
   case weakRefPrototype
   case weakSetPrototype
+  case wrapForValidIteratorPrototype
 }
 
 extension JSRuntime {

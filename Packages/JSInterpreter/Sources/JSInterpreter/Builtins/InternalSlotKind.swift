@@ -49,6 +49,9 @@ enum InternalSlotKind: UInt8 {
   case weakRef
   /// [[WeakSetData]]: the keys of `ephemerons`.
   case weakSet
+  /// [[Iterated]] of a %WrapForValidIteratorPrototype% object: the
+  /// iterator in `values[0]` and its `next` method in `values[1]`.
+  case wrapForValidIterator
 }
 
 extension JSRuntime {

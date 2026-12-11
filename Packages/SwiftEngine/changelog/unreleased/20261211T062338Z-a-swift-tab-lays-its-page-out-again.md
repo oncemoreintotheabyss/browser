@@ -1,0 +1,1 @@
+- A Swift tab lays its page out again when the window gets narrower, instead of keeping the old width.

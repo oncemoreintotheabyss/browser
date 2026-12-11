@@ -1,0 +1,1 @@
+- Showed an image the tab navigates to, in a document made to hold it, instead of downloading it.

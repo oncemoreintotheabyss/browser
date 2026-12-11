@@ -40,6 +40,18 @@ final class BrowserTabViewModel: Identifiable {
   /// to honor it, so it can be made of a tab that is not showing yet.
   private(set) var isAddressBarFocusRequested = false
 
+  /// Whether the address bar has been asked to give up the keyboard focus,
+  /// as it does once an address is submitted, and has not done so yet.
+  var isAddressBarLeaveRequested = false
+
+  /// The address a load was asked for and the page's address when it was,
+  /// shown in the address bar from the moment the load starts until the
+  /// page shows another address or the load ends. Engines change the page's
+  /// URL only once the new page arrives. Kept by
+  /// `BrowserTabViewModel+RequestedURL`.
+  var request: (url: URL, urlBefore: URL?)?
+  @ObservationIgnored var requestWatcher: Task<Void, Never>?
+
   /// Where address bar text that is not an address is sent.
   var searchProvider: SearchProvider
 
@@ -183,6 +195,7 @@ final class BrowserTabViewModel: Identifiable {
     guard newEngine.identifier != engine.identifier else { return }
 
     let url = shownURL
+    forgetRequestedURL()
     engine = newEngine
     findBar.hide()
     let zoom = page.zoom
@@ -240,7 +253,15 @@ final class BrowserTabViewModel: Identifiable {
   /// The URL of what the tab is showing: the address that failed when it is
   /// showing a failure, the page's own otherwise.
   private var shownURL: URL? {
-    navigationFailure?.url ?? page.currentURL
+    navigationFailure?.url ?? requestedURL ?? page.currentURL
+  }
+
+  /// The address a load was asked for, while the page still shows the one
+  /// from before it.
+  private var requestedURL: URL? {
+    guard let request, page.currentURL == request.urlBefore else { return nil }
+
+    return request.url
   }
 
   var isLoading: Bool {
@@ -267,22 +288,21 @@ final class BrowserTabViewModel: Identifiable {
 
   func load(_ url: URL) {
     typedAddress = nil
+    let urlBefore = page.currentURL
     page.load(url)
+    showUntilLoaded(url, replacing: urlBefore)
   }
 
   /// Loads what is in the address bar: the highlighted suggestion, else the
-  /// address, or a web search for text that is not one. Does nothing when
-  /// there is no text.
+  /// address, or a web search for text that is not one, and asks the address
+  /// bar to give up the focus. Does nothing when there is no text.
   func submitAddress() {
-    if let suggestion = highlightedSuggestion {
-      return load(suggestion.url)
-    }
-
     let typed = TypedAddress(text: addressText)
     let searchURL = typed.searchTerms.flatMap(searchProvider.searchURL(for:))
-    guard let url = typed.url ?? searchURL else { return }
+    guard let url = highlightedSuggestion?.url ?? typed.url ?? searchURL else { return }
 
     load(url)
+    isAddressBarLeaveRequested = true
   }
 
   /// Puts the page's URL back in the address bar.
@@ -292,11 +312,13 @@ final class BrowserTabViewModel: Identifiable {
 
   func goBack() {
     typedAddress = nil
+    forgetRequestedURL()
     page.goBack()
   }
 
   func goForward() {
     typedAddress = nil
+    forgetRequestedURL()
     page.goForward()
   }
 
@@ -320,6 +342,7 @@ final class BrowserTabViewModel: Identifiable {
   }
 
   func stopLoading() {
+    forgetRequestedURL()
     page.stopLoading()
   }
 
@@ -338,6 +361,7 @@ final class BrowserTabViewModel: Identifiable {
   /// content from before the failure, so a plain reload would load that.
   func retryFailedNavigation() {
     typedAddress = nil
+    forgetRequestedURL()
     guard let url = navigationFailure?.url else { return page.reload() }
 
     page.load(url)

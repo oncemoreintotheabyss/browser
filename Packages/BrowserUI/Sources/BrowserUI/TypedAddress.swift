@@ -16,8 +16,12 @@ struct TypedAddress {
   ///
   /// Text with a scheme is used as written. Text without one is an address
   /// only when it starts with something shaped like a host: it has a dot or
-  /// a port, or is `localhost`. That is then loaded over HTTPS.
+  /// a port, or is `localhost`. That is then loaded over HTTPS. An absolute
+  /// path, such as one dropped from the Finder, is a file.
   var url: URL? {
+    if trimmed.hasPrefix("/") {
+      return URL(filePath: trimmed)
+    }
     guard !trimmed.isEmpty, !trimmed.contains(where: \.isWhitespace) else { return nil }
 
     let hasScheme = hasScheme

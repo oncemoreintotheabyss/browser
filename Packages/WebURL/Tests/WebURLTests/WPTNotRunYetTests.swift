@@ -5,9 +5,9 @@ import WPTSubtests
 /// subtests no data-driven ratchet here runs, reported as not run yet with
 /// its subtests counted, so the "wpt url" row measures the whole suite.
 @Suite struct WPTNotRunYetTests {
-  /// The test files whose subtests the ratchets run through the data file
-  /// they read: `url-constructor.any.js` reads `urltestdata.json` and
-  /// `urltestdata-javascript-only.json`, and so on.
+  /// The test files whose subtests the ratchets here run, ported or through
+  /// the data file they read: `url-constructor.any.js` reads
+  /// `urltestdata.json` and `urltestdata-javascript-only.json`, and so on.
   static let runThroughTheirData: Set<String> = [
     "url/IdnaTestV2-removed.any.js",
     "url/IdnaTestV2.any.js",
@@ -15,8 +15,30 @@ import WPTSubtests
     "url/toascii.window.js",
     "url/url-constructor.any.js",
     "url/url-origin.any.js",
+    "url/url-setters-lone-surrogates.any.js",
     "url/url-setters-stripping.any.js",
     "url/url-setters.any.js",
+    "url/url-statics-canparse.any.js",
+    "url/url-statics-parse.any.js",
+    "url/url-tojson.any.js",
+  ]
+
+  /// The test files FormEncoding runs and reports, with their whole subtest
+  /// counts, as `wpt url URLSearchParams`: counting them here too would
+  /// count them twice.
+  static let reportedByFormEncoding: Set<String> = [
+    "url/urlencoded-parser.any.js",
+    "url/urlsearchparams-append.any.js",
+    "url/urlsearchparams-constructor.any.js",
+    "url/urlsearchparams-delete.any.js",
+    "url/urlsearchparams-foreach.any.js",
+    "url/urlsearchparams-get.any.js",
+    "url/urlsearchparams-getall.any.js",
+    "url/urlsearchparams-has.any.js",
+    "url/urlsearchparams-set.any.js",
+    "url/urlsearchparams-size.any.js",
+    "url/urlsearchparams-sort.any.js",
+    "url/urlsearchparams-stringifier.any.js",
   ]
 
   static let directory = WPTTestDirectory(
@@ -29,11 +51,13 @@ import WPTSubtests
     let paths = Set(try Self.directory.testFiles().map(\.path))
 
     #expect(Self.runThroughTheirData.isSubset(of: paths))
+    #expect(Self.reportedByFormEncoding.isSubset(of: paths))
   }
 
   @Test func reportsEveryOtherTestFile() throws {
     let counter = WPTSubtestCounter()
-    for file in try Self.directory.testFiles() where !Self.runThroughTheirData.contains(file.path) {
+    let reportedElsewhere = Self.runThroughTheirData.union(Self.reportedByFormEncoding)
+    for file in try Self.directory.testFiles() where !reportedElsewhere.contains(file.path) {
       let count = try counter.count(file)
       try ConformanceResult(
         name: "wpt url",

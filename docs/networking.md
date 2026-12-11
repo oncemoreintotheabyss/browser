@@ -21,7 +21,7 @@ The mixed content and upgrade-insecure-requests numbers hold both for `WebSecuri
 
 | Suite                           | Passing | Total |
 | ------------------------------- | ------: | ----: |
-| WPT `url/` (all files)          |   4,849 | 4,856 |
+| WPT `url/` (all files)          |   4,870 | 4,877 |
 | WPT URLSearchParams (ported)    |      98 |    98 |
 | WPT MIME types                  |     958 |   958 |
 | WPT data URLs                   |      72 |    72 |

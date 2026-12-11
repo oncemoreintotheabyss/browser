@@ -110,28 +110,10 @@ extension JSRuntime {
   {
     if base.isNullish { throw cannotSet(base, keyValue(key)) }
     let object = base.object ?? primitivePrototype(of: base, currentRealm)
-    let result: SetResult
-    do {
-      result = try heap.set(object, key, value, receiver: base)
-    } catch .needsPrimitive where value.isObject {
-      let number = try arrayLengthNumber(value)
-      do {
-        result = try heap.set(object, key, .number(number), receiver: base)
-      } catch {
-        throw objectOperationError(error)
-      }
-    } catch {
-      throw objectOperationError(error)
-    }
-    switch result {
-    case .completed(true): return
-    case .completed(false):
-      if isStrict {
-        let name = heap.repairedSwiftString(of: try toString(keyValue(key)))
-        throw makeError(.typeError, "Cannot assign to read only property '\(name)'")
-      }
-    case .callSetter(let setter, let receiver):
-      _ = try callFunction(setter, this: receiver, arguments: [value])
+    if try set(object, key, value, receiver: base) { return }
+    if isStrict {
+      let name = heap.repairedSwiftString(of: try toString(keyValue(key)))
+      throw makeError(.typeError, "Cannot assign to read only property '\(name)'")
     }
   }
 

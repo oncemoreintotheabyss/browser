@@ -1,0 +1,16 @@
+Cross origin redirection, empty init, unsafe-url redirect header 
+Cross origin redirection, empty init, no-referrer-when-downgrade redirect header 
+Cross origin redirection, empty init, same-origin redirect header 
+Cross origin redirection, empty init, origin redirect header 
+Cross origin redirection, empty init, origin-when-cross-origin redirect header 
+Cross origin redirection, empty init, no-referrer redirect header 
+Cross origin redirection, empty init, strict-origin redirect header 
+Cross origin redirection, empty init, strict-origin-when-cross-origin redirect header 
+Cross origin redirection, empty redirect header, unsafe-url init 
+Cross origin redirection, empty redirect header, no-referrer-when-downgrade init 
+Cross origin redirection, empty redirect header, same-origin init 
+Cross origin redirection, empty redirect header, origin init 
+Cross origin redirection, empty redirect header, origin-when-cross-origin init 
+Cross origin redirection, empty redirect header, no-referrer init 
+Cross origin redirection, empty redirect header, strict-origin init 
+Cross origin redirection, empty redirect header, strict-origin-when-cross-origin init 

@@ -4,7 +4,7 @@ import Testing
 
 @testable import BrowserUI
 
-/// Switching the selected tab to the next engine, as Control-Tab does.
+/// Switching the selected tab to the next engine, as Control-Option-Command-S does.
 @MainActor
 struct EngineSwitchTests {
   let url = URL(string: "https://example.com/")!

@@ -31,14 +31,14 @@ enum ImageDocument {
   private static let style =
     "body{margin:0}img{display:block;margin:0 auto;max-width:100%;max-height:100vh}"
 
-  /// The image's size and file name, as in "1300x400 photo.jpg"; just the name when the
+  /// The image's size and file name, as in "1300×400 photo.jpg"; just the name when the
   /// size can't be read.
   private static func title(of response: TransportResponse) -> String {
     let name = fileName(of: response.url)
     let reader = IncrementalImageDecoder()
     reader.update(Data(response.body), isFinal: true)
     guard let dimensions = reader.metadata?.naturalDimensions() else { return name }
-    return "\(dimensions) \(name)"
+    return "\(dimensions.width)×\(dimensions.height) \(name)"
   }
 
   /// The last segment of the URL's path, percent-decoded: what browsers title an image

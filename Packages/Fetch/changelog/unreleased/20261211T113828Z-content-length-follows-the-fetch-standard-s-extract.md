@@ -1,0 +1,1 @@
+- Content-Length follows the Fetch standard's extract a length: a value that is not digits is ignored instead of failing the response.

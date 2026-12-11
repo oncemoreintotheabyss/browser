@@ -49,16 +49,16 @@ enum HTTP1BodyFraming: Sendable, Equatable {
     return .chunked
   }
 
-  /// Rule 5: every `Content-Length` value, across fields and lists, must be the same run of
-  /// digits (RFC 9110 section 8.6), else the framing is unrecoverable. `nil` without one.
+  /// Rule 5, as the Fetch standard's "extract a length" replaces it: `Content-Length` values,
+  /// across fields and lists, that disagree make the framing unrecoverable; a value that is
+  /// not a run of digits is ignored, so the body ends with the connection. `nil` without one.
   static func contentLength(_ headerList: HeaderList) throws(HTTP1Failure) -> Int? {
-    guard let values = headerList.getDecodeAndSplit("Content-Length") else { return nil }
-    guard let first = values.first, values.allSatisfy({ $0 == first }), !first.isEmpty,
-      first.utf8.allSatisfy({ (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) }),
-      let length = Int(first)
-    else {
+    switch headerList.extractLength() {
+    case .none: return nil
+    case .length(let length): return length
+    case .failure:
+      let values = headerList.getDecodeAndSplit("Content-Length") ?? []
       throw .malformed("Content-Length is not one length: \(values.joined(separator: ", "))")
     }
-    return length
   }
 }

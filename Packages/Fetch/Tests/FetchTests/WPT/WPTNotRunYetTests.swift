@@ -16,6 +16,7 @@ import WPTSubtests
     "fetch/api/redirect/redirect-schemes.any.js",
     "fetch/api/redirect/redirect-to-dataurl.any.js",
     "fetch/api/request/request-bad-port.any.js",
+    "fetch/content-length/parsing.window.js",
     "fetch/data-urls/base64.any.js",
     "fetch/data-urls/processing.any.js",
   ]

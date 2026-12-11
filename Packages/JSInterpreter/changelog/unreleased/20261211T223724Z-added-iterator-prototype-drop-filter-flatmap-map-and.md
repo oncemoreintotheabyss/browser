@@ -1,0 +1,1 @@
+- Added Iterator.prototype.drop, filter, flatMap, map, and take with %IteratorHelperPrototype%.

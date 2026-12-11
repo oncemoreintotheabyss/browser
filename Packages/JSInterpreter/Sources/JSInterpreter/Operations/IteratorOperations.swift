@@ -74,6 +74,20 @@ extension JSRuntime {
     return result
   }
 
+  /// IteratorStepValue ( iteratorRecord ) on an iterator and its `next`
+  /// method: the next value, or nil when the iterator is done.
+  ///
+  /// ECMA-262 section 7.4.10: <https://tc39.es/ecma262/#sec-iteratorstepvalue>
+  mutating func iteratorStepValue(_ iterator: JSValue, next: JSValue) throws(JSThrow) -> JSValue? {
+    let result = try callFunction(next, this: iterator, arguments: [])
+    guard result.isObject else { throw makeError(.typeError, "Iterator result is not an object") }
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
+    _ = heap.root(result)
+    if toBoolean(try getValue(result, keys.done)) { return nil }
+    return try getValue(result, keys.value)
+  }
+
   /// IteratorClose ( iteratorRecord, completion ) for a throw completion:
   /// calls `return` if there is one and ignores what it does.
   ///

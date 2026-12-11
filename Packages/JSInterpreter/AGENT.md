@@ -21,7 +21,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Math`, every function and constant but `sumPrecise`.
 - `JSON.parse` (with a reviver) and `JSON.stringify`.
 - `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
-- `Iterator` (only for subclasses), the `constructor` and @@toStringTag accessors of Iterator.prototype, and `Iterator.from` with %WrapForValidIteratorPrototype%.
+- `Iterator` (only for subclasses), the `constructor` and @@toStringTag accessors of Iterator.prototype, `Iterator.from` with %WrapForValidIteratorPrototype%, and the helpers of Iterator.prototype: `drop`, `every`, `filter`, `find`, `flatMap`, `forEach`, `map`, `reduce`, `some`, `take`, and `toArray`, with %IteratorHelperPrototype%.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
@@ -85,6 +85,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Iterator helpers are Swift step functions, not suspended closures.** The specification writes each helper as an abstract closure that yields; here an Iterator Helper keeps its [[UnderlyingIterator]], callback or count, counter, [[GeneratorState]], and flatMap's inner iterator in internal slots (`IteratorHelperRecord`), and `next` runs the helper's step from those slots to its next value. Rejected: running the helpers on the generator machinery, which suspends bytecode frames, not Swift code.
 - **Date's local time is Foundation's `TimeZone`, asked one instant at a time.** LocalTime asks `secondsFromGMT(for:)` at the instant. UTC of a local time tries the offsets a day before and a day after and keeps the instants that map back to it: the earliest when there are two (clocks fall back), and the offset from before the transition when there is none (clocks spring forward), as ECMA-262 asks. A transition closer than a day to another is not handled. Rejected: a table of transitions (Foundation already has one), and the `TZ` environment variable in tests (process-wide, so it races between parallel tests); tests set `timeZone` instead.
 - **Date.parse reads the Date Time String Format strictly, then a small fallback.** A string in the format with a field out of range (`2019-02-30`, `24:01`) does not reach the fallback. The fallback reads what `toString` and `toUTCString` print and the common `Month day year` and `M/D/Y` forms, skipping text in parentheses and rejecting any word it does not know, so `Date.parse` round-trips every string Date makes. Two-digit years are 1950 to 2049.
 

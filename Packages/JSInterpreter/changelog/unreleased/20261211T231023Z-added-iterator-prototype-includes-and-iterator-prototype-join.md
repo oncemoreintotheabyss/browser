@@ -1,0 +1,1 @@
+- Added Iterator.prototype.includes and Iterator.prototype.join from their proposals.

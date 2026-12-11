@@ -64,6 +64,9 @@ import Testing
     ("[1, 2, 3].values().some((x) => x > 2) + ',' + [1].values().some((x) => x > 2)", "true,false"),
     ("[1, 2, 3].values().every((x) => x > 0) + ',' + [0].values().every((x) => x)", "true,false"),
     ("[1, 2, 3].values().find((x) => x > 1)", "2"),
+    ("[1, NaN].values().includes(NaN) + ',' + [1, 2].values().includes(1, 1)", "true,false"),
+    ("try { [].values().includes(1, 0.5) } catch (e) { e instanceof TypeError }", "true"),
+    ("['a', null, 1].values().join() + '|' + ['a', 'b'].values().join('-')", "a,,1|a-b"),
     (
       "var closed = 0; var it = Iterator.from({ next() { return { value: 1 } }, return() { closed++; return {} } });"
         + " it.find((x) => x) + closed",

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' url-setters-stripping.any.js, all but its searchParams subtests.

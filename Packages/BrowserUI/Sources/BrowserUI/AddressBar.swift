@@ -10,9 +10,21 @@ struct AddressBar: View {
 
   var body: some View {
     TextField("Search or enter a web address", text: $viewModel.addressText, selection: $selection)
-      .textFieldStyle(.roundedBorder)
       .addressInputTraits()
       .focused($isFocused)
+      #if os(macOS)
+        // Taller than the bordered style allows.
+        .textFieldStyle(.plain)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(.quaternary, in: .rect(cornerRadius: 10))
+        .overlay {
+          RoundedRectangle(cornerRadius: 10)
+            .strokeBorder(.tint, lineWidth: isFocused ? 2 : 0)
+        }
+      #else
+        .textFieldStyle(.roundedBorder)
+      #endif
       .frame(minWidth: 120, maxWidth: .infinity)
       .onSubmit(submit)
       .dropDestination(for: URL.self) { urls, _ in

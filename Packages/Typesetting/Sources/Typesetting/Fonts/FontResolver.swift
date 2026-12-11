@@ -11,6 +11,7 @@ import DisplayList
 /// covers is settled later, when text is shaped.
 public struct FontResolver: Sendable {
   private let catalog: any FontCatalog
+  private let cache = ResolvedFontCache()
 
   /// A resolver over the fonts installed on the system.
   public init() {
@@ -26,6 +27,10 @@ public struct FontResolver: Sendable {
   /// the default family. Nil only when that is missing too, which does not
   /// happen on a system with its fonts intact.
   public func resolve(_ request: FontRequest) -> ResolvedFont? {
+    cache.font(for: request) { match(request) }
+  }
+
+  private func match(_ request: FontRequest) -> ResolvedFont? {
     let matcher = FontFaceMatcher(request: request)
     var faces: [FontFace] = []
     for family in request.families {

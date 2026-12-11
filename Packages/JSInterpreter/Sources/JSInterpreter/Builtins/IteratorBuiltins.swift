@@ -14,6 +14,7 @@ extension JSRuntime {
       value: .string(heap.makeString("Iterator")), context)
     defineMethod(iterator, "concat", 0, context, Self.iteratorConcat)
     installIteratorFrom(iterator, &context)
+    installIteratorZip(iterator, context)
     installIteratorHelperPrototype(&context)
     installIteratorHelperMethods(prototype, context)
     installIteratorReductions(prototype, context)

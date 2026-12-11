@@ -66,6 +66,7 @@ extension JSRuntime {
     case .map: return try stepMap(&record)
     case .take: return try stepTake(&record)
     case .windows, .windowsAllowingPartial: return try stepWindows(helper, &record)
+    case .zip, .zipKeyed: return try stepZip(&record)
     }
   }
 

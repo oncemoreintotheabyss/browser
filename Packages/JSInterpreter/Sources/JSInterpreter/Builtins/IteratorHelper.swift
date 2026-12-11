@@ -13,6 +13,8 @@ enum IteratorHelperKind: Int {
   case windows
   /// windows with `undersized` "allow-partial".
   case windowsAllowingPartial
+  case zip
+  case zipKeyed
 }
 
 /// [[GeneratorState]] of an Iterator Helper object.
@@ -157,6 +159,10 @@ extension JSRuntime {
   /// iterator, if there is one: the return completion arriving at the
   /// helper's Yield, or `return` before the helper started.
   private mutating func closeIteratorHelperSources(_ record: IteratorHelperRecord) throws(JSThrow) {
+    if record.kind == .zip || record.kind == .zipKeyed {
+      try closeAll(Self.zipIterators(record.sources))
+      return
+    }
     if record.inner.isObject {
       do {
         try closeIterator(record.inner)

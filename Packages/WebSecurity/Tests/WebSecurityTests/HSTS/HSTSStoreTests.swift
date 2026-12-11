@@ -62,9 +62,9 @@ import WebURL
       try await harness.store.receive([field], for: Self.url(text), overSecureTransport: true)
     }
     let known = { (text: String) in try await harness.store.isKnownHSTSHost(Self.url(text).host) }
-    try await secure("https://foo.example.com/", "max-age=60")
+    _ = try await secure("https://foo.example.com/", "max-age=60")
     #expect(try await !known("http://qaz.bar.foo.example.com/"))
-    try await secure("https://bar.foo.example.com/", "max-age=60; includeSubDomains")
+    _ = try await secure("https://bar.foo.example.com/", "max-age=60; includeSubDomains")
     #expect(try await known("http://qaz.bar.foo.example.com/"))
     #expect(try await known("http://FOO.example.com./"))
     #expect(try await !known("http://example.com/"))

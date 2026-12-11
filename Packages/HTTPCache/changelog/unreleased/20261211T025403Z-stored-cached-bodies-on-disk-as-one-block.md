@@ -1,0 +1,1 @@
+- Stored cached bodies on disk as one block of bytes, so reading a large cached page back takes milliseconds instead of seconds.

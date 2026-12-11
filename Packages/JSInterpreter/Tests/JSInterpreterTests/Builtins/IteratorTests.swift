@@ -39,6 +39,10 @@ import Testing
     ("[...[1, 2, 3].values().take(2)].join()", "1,2"),
     ("[...[1, 2, 3].values().drop(1)].join()", "2,3"),
     ("[...[1, 2].values().flatMap((x) => [x, x])].join()", "1,1,2,2"),
+    ("JSON.stringify([...[1, 2, 3].values().chunks(2)])", "[[1,2],[3]]"),
+    ("JSON.stringify([...[1, 2, 3].values().windows(2)])", "[[1,2],[2,3]]"),
+    ("JSON.stringify([...[1].values().windows(2, 'allow-partial')])", "[[1]]"),
+    ("try { [].values().chunks(0) } catch (e) { e instanceof RangeError }", "true"),
     ("Object.prototype.toString.call([].values().map(String))", "[object Iterator Helper]"),
     ("try { [].values().take(-1) } catch (e) { e instanceof RangeError }", "true"),
     (

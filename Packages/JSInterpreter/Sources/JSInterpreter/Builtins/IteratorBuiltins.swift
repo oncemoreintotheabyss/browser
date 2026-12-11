@@ -18,6 +18,7 @@ extension JSRuntime {
     installIteratorHelperMethods(prototype, context)
     installIteratorReductions(prototype, context)
     installIteratorIncludesJoin(prototype, context)
+    installIteratorChunking(prototype, context)
   }
 
   /// Iterator ( ): only for subclasses, so a TypeError when NewTarget is

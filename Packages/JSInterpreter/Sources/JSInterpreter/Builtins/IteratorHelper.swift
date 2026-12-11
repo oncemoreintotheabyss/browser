@@ -2,12 +2,17 @@ import JSHeap
 
 /// Which iterator helper an Iterator Helper object runs.
 enum IteratorHelperKind: Int {
+  case chunks
   case concat
   case drop
   case filter
   case flatMap
   case map
   case take
+  /// windows with `undersized` "only-full".
+  case windows
+  /// windows with `undersized` "allow-partial".
+  case windowsAllowingPartial
 }
 
 /// [[GeneratorState]] of an Iterator Helper object.
@@ -24,11 +29,13 @@ enum IteratorHelperState: Int {
 /// the closure is.
 struct IteratorHelperRecord {
   /// [[UnderlyingIterator]]: the iterator and its `next` method; undefined
-  /// for `Iterator.concat`, which has none.
+  /// for `Iterator.concat`, which has none, and once chunks or windows has
+  /// exhausted it.
   var iterator: JSValue
   var next: JSValue
   var kind: IteratorHelperKind
-  /// The callback, or the number still to take or drop.
+  /// The callback, the number still to take or drop, or the size of a
+  /// chunk or window.
   var argument: JSValue
   /// The callback's counter, or the position in `sources` of concat's
   /// next iterable.
@@ -38,7 +45,8 @@ struct IteratorHelperRecord {
   /// is alive.
   var inner: JSValue = .undefined
   var innerNext: JSValue = .undefined
-  /// concat's iterables, each an @@iterator method and then its object.
+  /// concat's iterables, each an @@iterator method and then its object;
+  /// the values of the chunk or window being gathered.
   var sources: [JSValue] = []
 
   init(iterator: JSValue, next: JSValue, kind: IteratorHelperKind, argument: JSValue) {

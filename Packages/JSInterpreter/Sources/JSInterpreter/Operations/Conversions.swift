@@ -37,6 +37,17 @@ extension JSRuntime {
       if result.isObject { throw makeError(.typeError, "Cannot convert object to primitive value") }
       return result
     }
+    return try ordinaryToPrimitive(object, preferring: hint ?? .number)
+  }
+
+  /// OrdinaryToPrimitive ( O, hint ): `valueOf` then `toString`, or the
+  /// other way round for a string hint.
+  ///
+  /// ECMA-262 section 7.1.1.1: <https://tc39.es/ecma262/#sec-ordinarytoprimitive>
+  mutating func ordinaryToPrimitive(_ object: JSObject, preferring hint: PreferredType)
+    throws(JSThrow) -> JSValue
+  {
+    let value = JSValue.object(object)
     let order = hint == .string ? [keys.toString, keys.valueOf] : [keys.valueOf, keys.toString]
     for key in order {
       let method = try get(object, key, receiver: value)

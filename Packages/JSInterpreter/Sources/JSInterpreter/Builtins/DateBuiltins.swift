@@ -14,6 +14,7 @@ extension JSRuntime {
     defineMethod(constructor, "parse", 1, context, Self.dateParse)
     installDatePrototype(prototype, context)
     installDateGetters(prototype, context)
+    installDateSetters(prototype, context)
   }
 
   /// Date ( ...values ).

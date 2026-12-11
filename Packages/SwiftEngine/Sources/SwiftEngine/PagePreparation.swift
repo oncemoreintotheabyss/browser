@@ -40,10 +40,12 @@ struct PagePreparation: Sendable {
     _ document: LoadedDocument, client: RequestClient? = nil,
     progress: (@Sendable (Double) -> Void)? = nil
   ) async -> Stages {
-    let fetcher: any SubresourceFetching =
-      progress.map { SubresourceProgress(fetching: subresources, report: $0) } ?? subresources
+    let counter = progress.map { SubresourceProgress(fetching: subresources, report: $0) }
+    counter?.expect(fetchCountBeforeReading(document, client: client))
+    let fetcher: any SubresourceFetching = counter ?? subresources
     let loader = ArrivingStylesheets(
-      loading: PageStylesheetLoader(document: document, fetcher: fetcher, client: client))
+      loading: PageStylesheetLoader(
+        document: document, fetcher: fetcher, importFetcher: counter?.discovered, client: client))
     let whole = Task {
       await prepareWhole(document, loader: loader, images: fetcher, client: client)
     }
@@ -69,6 +71,15 @@ struct PagePreparation: Sendable {
     let stages = await prepare(document, client: client)
     guard let rest = stages.rest else { return stages.first }
     return await rest.value
+  }
+
+  /// The stylesheet and image fetches the document names itself, known before any starts.
+  private func fetchCountBeforeReading(_ document: LoadedDocument, client: RequestClient?) -> Int {
+    let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
+    let stylesheets = DocumentStylesheets.fetchCountBeforeReading(
+      in: document.tree.dom, document: document.document, policy: policy)
+    let images = PageImageLoader(document: document, fetcher: subresources).fetchCount
+    return stylesheets + images
   }
 
   /// Whether `task` ends before `limit` has passed.

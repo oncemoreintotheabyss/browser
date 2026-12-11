@@ -1,0 +1,1 @@
+- SwiftEngine: loading progress counts a page's stylesheets and images before their fetches start, so it no longer jumps to 90% when the first one lands before the others begin.

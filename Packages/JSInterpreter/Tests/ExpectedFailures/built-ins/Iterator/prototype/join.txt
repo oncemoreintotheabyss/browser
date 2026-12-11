@@ -12,8 +12,6 @@ does-not-close-on-iterator-error.js sloppy
 does-not-close-on-iterator-error.js strict
 does-not-close-on-iterator-exhaustion.js sloppy
 does-not-close-on-iterator-exhaustion.js strict
-does-not-close-on-iterator-protocol-violation.js sloppy
-does-not-close-on-iterator-protocol-violation.js strict
 does-not-close-on-next-getter-error.js sloppy
 does-not-close-on-next-getter-error.js strict
 length.js sloppy

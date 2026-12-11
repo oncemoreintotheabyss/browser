@@ -36,8 +36,6 @@ next-method-returns-throwing-value.js sloppy
 next-method-returns-throwing-value.js strict
 next-method-throws.js sloppy
 next-method-throws.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 prop-desc.js sloppy
 prop-desc.js strict
 proto.js sloppy
@@ -50,8 +48,6 @@ return-is-not-forwarded-after-exhaustion.js sloppy
 return-is-not-forwarded-after-exhaustion.js strict
 this-non-callable-next.js sloppy
 this-non-callable-next.js strict
-this-non-object.js sloppy
-this-non-object.js strict
 this-plain-iterator.js sloppy
 this-plain-iterator.js strict
 throws-typeerror-when-generator-is-running.js sloppy

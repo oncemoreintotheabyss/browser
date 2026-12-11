@@ -1,0 +1,1 @@
+- Added Iterator.from with %WrapForValidIteratorPrototype%.

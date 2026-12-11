@@ -18,8 +18,6 @@ iterables-iteration.js sloppy
 iterables-iteration.js strict
 iterables-primitive.js sloppy
 iterables-primitive.js strict
-iterator-non-iterable.js sloppy
-iterator-non-iterable.js strict
 iterator-zip-iteration-iterator-close-abrupt-completion.js sloppy
 iterator-zip-iteration-iterator-close-abrupt-completion.js strict
 iterator-zip-iteration-iterator-step-value-abrupt-completion.js sloppy
@@ -42,8 +40,6 @@ length.js sloppy
 length.js strict
 name.js sloppy
 name.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 options-mode.js sloppy
 options-mode.js strict
 options-padding.js sloppy

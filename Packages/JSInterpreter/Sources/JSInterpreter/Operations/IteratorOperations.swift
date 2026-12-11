@@ -33,6 +33,37 @@ extension JSRuntime {
     }
   }
 
+  /// GetIteratorDirect ( obj ): the iterator and its `next` method, read
+  /// once.
+  ///
+  /// ECMA-262 section 7.4.2: <https://tc39.es/ecma262/#sec-getiteratordirect>
+  mutating func iteratorDirect(_ iterator: JSObject) throws(JSThrow) -> (JSValue, JSValue) {
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
+    _ = heap.root(.object(iterator))
+    let next = try get(iterator, keys.next, receiver: .object(iterator))
+    return (.object(iterator), next)
+  }
+
+  /// GetIteratorFlattenable ( obj, primitiveHandling ): the iterator its
+  /// @@iterator method returns, or the object itself when it has none.
+  /// Primitives are rejected, except strings when `iteratingStrings`.
+  ///
+  /// ECMA-262 section 7.4.4: <https://tc39.es/ecma262/#sec-getiteratorflattenable>
+  mutating func iteratorFlattenable(_ value: JSValue, iteratingStrings: Bool) throws(JSThrow)
+    -> (JSValue, JSValue)
+  {
+    if !value.isObject, !(iteratingStrings && value.isString) {
+      throw makeError(.typeError, "\(describeForError(value)) is not an iterator or iterable")
+    }
+    let method = try getMethod(value, .symbol(symbols.iterator))
+    let iterator = method.isUndefined ? value : try callFunction(method, this: value, arguments: [])
+    guard let object = iterator.object else {
+      throw makeError(.typeError, "Result of the Symbol.iterator method is not an object")
+    }
+    return try iteratorDirect(object)
+  }
+
   /// CreateIteratorResultObject ( value, done ).
   ///
   /// ECMA-262 section 7.4.14: <https://tc39.es/ecma262/#sec-createiterresultobject>

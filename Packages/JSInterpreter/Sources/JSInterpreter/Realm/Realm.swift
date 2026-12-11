@@ -53,6 +53,7 @@ enum Intrinsic: Hashable {
   case weakMapPrototype
   case weakRefPrototype
   case weakSetPrototype
+  case wrapForValidIteratorPrototype
 }
 
 extension JSRuntime {
@@ -118,6 +119,7 @@ extension JSRuntime {
     installWeakRefBuiltins(&context)
     installMathBuiltins(&context)
     installGeneratorBuiltins(&context)
+    installIteratorBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

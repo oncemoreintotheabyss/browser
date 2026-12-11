@@ -58,7 +58,7 @@ web-platform-tests `cookies/` is driven by scripts and a server, so its data-sha
 | Ported file | Passing | Total |
 | --- | ---: | ---: |
 | `cookies/name/name.html` | 45 | 45 |
-| `cookies/value/value.html` | 25 | 26 |
+| `cookies/value/value.html` | 26 | 26 |
 | `cookies/attributes/invalid.html` | 26 | 26 |
 | `cookies/attributes/max-age.html` | 10 | 10 |
 | `cookies/attributes/path.html` | 21 | 21 |
@@ -68,7 +68,7 @@ web-platform-tests `cookies/` is driven by scripts and a server, so its data-sha
 | `cookies/prefix/__secure.header.html` | 16 | 16 |
 | `cookies/prefix/__secure.header.https.html` | 16 | 16 |
 
-The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. The one failure, "Set cookie but ignore value after LF", is the server's HTTP layer ending the header at the LF; given the whole string, draft 22 5.6 step 1 ignores it. What a `Set-Cookie` value with a bare LF becomes is up to `Fetch`'s HTTP parser. Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the `document.cookie` tests (they need a DOM).
+The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces. That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore. Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the `document.cookie` tests (they need a DOM).
 
 `COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", and "wpt cookies", under the area "Networking".
 

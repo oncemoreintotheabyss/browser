@@ -1,0 +1,1 @@
+- Read a WPT cookie test's Set-Cookie value as Fetch's HTTP/1.1 parser delivers it, so a bare LF ends the value.

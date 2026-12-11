@@ -24,12 +24,29 @@ struct BrowserTab: View {
       }
       .safeAreaBar(edge: .top) {
         VStack(spacing: 0) {
-          NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
+          #if os(iOS)
+            NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
+          #endif
           if viewModel.findBar.isShown {
             FindBarView(viewModel: viewModel)
           }
         }
       }
+      #if os(macOS)
+        // The navigation controls are the window's toolbar, in its title bar.
+        .toolbar {
+          ToolbarItemGroup(placement: .navigation) {
+            HistoryButtons(viewModel: viewModel)
+          }
+          ToolbarItem(placement: .principal) {
+            AddressBar(viewModel: viewModel)
+              .frame(minWidth: 240, idealWidth: 800, maxWidth: .infinity)
+          }
+          ToolbarItem(placement: .primaryAction) {
+            ReloadButton(viewModel: viewModel)
+          }
+        }
+      #endif
       .navigationTitle(viewModel.title)
   }
 

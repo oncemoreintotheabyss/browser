@@ -57,9 +57,14 @@ import WPTSubtests
   }
 
   /// The page's encoding: the `charset` its `.headers` file has the server
-  /// send in `Content-Type`, which a browser obeys over `<meta charset>`.
+  /// send in `Content-Type`, which a browser obeys over `<meta charset>`, or
+  /// the `<meta charset>` of a page without one.
   private static func charset(of path: String) throws -> String {
-    let url = WPTNotRunYetTests.directory.suiteFolder.appending(path: "\(path).headers")
+    let page = WPTNotRunYetTests.directory.suiteFolder.appending(path: path)
+    let url = page.appendingPathExtension("headers")
+    guard FileManager.default.fileExists(atPath: url.path) else {
+      return try WPTSpanFile.charset(in: Fixtures.bytes(at: page))
+    }
     let headers = try String(contentsOf: url, encoding: .utf8)
     let contentType = headers.split(separator: "\n").first {
       $0.lowercased().hasPrefix("content-type:")

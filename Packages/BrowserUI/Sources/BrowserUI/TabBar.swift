@@ -34,7 +34,7 @@ struct TabBar: View {
       #endif
     }
     .padding(.horizontal, 12)
-    .padding(.top, 8)
+    .padding(.vertical, 8)
     .frame(maxWidth: .infinity)
   }
 }

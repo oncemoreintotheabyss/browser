@@ -12,10 +12,13 @@ extension JSRuntime {
     defineIgnoringPrototypeAccessor(
       prototype, .symbol(symbols.toStringTag), name: "[Symbol.toStringTag]",
       value: .string(heap.makeString("Iterator")), context)
+    defineMethod(iterator, "concat", 0, context, Self.iteratorConcat)
     installIteratorFrom(iterator, &context)
     installIteratorHelperPrototype(&context)
     installIteratorHelperMethods(prototype, context)
     installIteratorReductions(prototype, context)
+    installIteratorIncludesJoin(prototype, context)
+    installIteratorChunking(prototype, context)
   }
 
   /// Iterator ( ): only for subclasses, so a TypeError when NewTarget is

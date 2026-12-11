@@ -25,6 +25,8 @@ import Testing
       "1,2"
     ),
     ("Iterator.from({ next() {} }).return().done", "true"),
+    ("[...Iterator.concat([1, 2], new Set([3]), new String('ab'))].join()", "1,2,3,a,b"),
+    ("try { Iterator.concat('ab') } catch (e) { e instanceof TypeError }", "true"),
     ("try { Iterator.from(5) } catch (e) { e instanceof TypeError }", "true"),
   ])
   func from(_ source: String, _ expected: String) {
@@ -37,6 +39,10 @@ import Testing
     ("[...[1, 2, 3].values().take(2)].join()", "1,2"),
     ("[...[1, 2, 3].values().drop(1)].join()", "2,3"),
     ("[...[1, 2].values().flatMap((x) => [x, x])].join()", "1,1,2,2"),
+    ("JSON.stringify([...[1, 2, 3].values().chunks(2)])", "[[1,2],[3]]"),
+    ("JSON.stringify([...[1, 2, 3].values().windows(2)])", "[[1,2],[2,3]]"),
+    ("JSON.stringify([...[1].values().windows(2, 'allow-partial')])", "[[1]]"),
+    ("try { [].values().chunks(0) } catch (e) { e instanceof RangeError }", "true"),
     ("Object.prototype.toString.call([].values().map(String))", "[object Iterator Helper]"),
     ("try { [].values().take(-1) } catch (e) { e instanceof RangeError }", "true"),
     (
@@ -62,6 +68,9 @@ import Testing
     ("[1, 2, 3].values().some((x) => x > 2) + ',' + [1].values().some((x) => x > 2)", "true,false"),
     ("[1, 2, 3].values().every((x) => x > 0) + ',' + [0].values().every((x) => x)", "true,false"),
     ("[1, 2, 3].values().find((x) => x > 1)", "2"),
+    ("[1, NaN].values().includes(NaN) + ',' + [1, 2].values().includes(1, 1)", "true,false"),
+    ("try { [].values().includes(1, 0.5) } catch (e) { e instanceof TypeError }", "true"),
+    ("['a', null, 1].values().join() + '|' + ['a', 'b'].values().join('-')", "a,,1|a-b"),
     (
       "var closed = 0; var it = Iterator.from({ next() { return { value: 1 } }, return() { closed++; return {} } });"
         + " it.find((x) => x) + closed",

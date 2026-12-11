@@ -58,11 +58,14 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue?
   {
     switch record.kind {
+    case .chunks: return try stepChunks(helper, &record)
+    case .concat: return try stepConcat(helper, &record)
     case .drop: return try stepDrop(&record)
     case .filter: return try stepFilter(&record)
     case .flatMap: return try stepFlatMap(helper, &record)
     case .map: return try stepMap(&record)
     case .take: return try stepTake(&record)
+    case .windows, .windowsAllowingPartial: return try stepWindows(helper, &record)
     }
   }
 

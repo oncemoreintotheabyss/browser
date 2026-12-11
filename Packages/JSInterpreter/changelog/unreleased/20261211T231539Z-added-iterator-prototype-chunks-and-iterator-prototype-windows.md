@@ -1,0 +1,1 @@
+- Added Iterator.prototype.chunks and Iterator.prototype.windows from the iterator-chunking proposal.

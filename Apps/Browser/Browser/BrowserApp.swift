@@ -50,7 +50,9 @@ struct BrowserApp: App {
   /// History windows can bring it forward.
   private var browserWindows: some Scene {
     #if os(macOS)
-      windowGroup.restorationBehavior(.disabled)
+      windowGroup
+        .restorationBehavior(.disabled)
+        .defaultSize(width: 2400, height: 1700)
     #else
       windowGroup
     #endif
@@ -59,6 +61,8 @@ struct BrowserApp: App {
   private var windowGroup: some Scene {
     WindowGroup(id: BrowserWindow.sceneID, for: UUID.self) { $windowID in
       BrowserWindow(model: model, windowID: $windowID)
+        // 200 by 200 for the whole window: the title bar takes 32 of the height.
+        .frame(minWidth: 200, minHeight: 168)
     }
     .commands {
       BrowserCommands(model: model)

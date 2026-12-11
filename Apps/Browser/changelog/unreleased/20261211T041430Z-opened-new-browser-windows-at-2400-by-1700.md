@@ -1,0 +1,1 @@
+- Opened new browser windows at 2400 by 1700 points (capped to the screen), and let them shrink to 200 by 200.

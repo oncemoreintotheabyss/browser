@@ -2,6 +2,7 @@ import JSHeap
 
 /// Which iterator helper an Iterator Helper object runs.
 enum IteratorHelperKind: Int {
+  case concat
   case drop
   case filter
   case flatMap
@@ -22,17 +23,23 @@ enum IteratorHelperState: Int {
 /// Yield; here each is a step function over this record, which says where
 /// the closure is.
 struct IteratorHelperRecord {
-  /// [[UnderlyingIterator]]: the iterator and its `next` method.
+  /// [[UnderlyingIterator]]: the iterator and its `next` method; undefined
+  /// for `Iterator.concat`, which has none.
   var iterator: JSValue
   var next: JSValue
   var kind: IteratorHelperKind
   /// The callback, or the number still to take or drop.
   var argument: JSValue
+  /// The callback's counter, or the position in `sources` of concat's
+  /// next iterable.
   var counter: Double
   var state: IteratorHelperState
-  /// flatMap's inner iterator and its `next` method, while it is alive.
+  /// flatMap's or concat's inner iterator and its `next` method, while it
+  /// is alive.
   var inner: JSValue = .undefined
   var innerNext: JSValue = .undefined
+  /// concat's iterables, each an @@iterator method and then its object.
+  var sources: [JSValue] = []
 
   init(iterator: JSValue, next: JSValue, kind: IteratorHelperKind, argument: JSValue) {
     self.iterator = iterator
@@ -56,13 +63,14 @@ struct IteratorHelperRecord {
     self.state = state
     inner = slots.values[6]
     innerNext = slots.values[7]
+    sources = Array(slots.values.dropFirst(8))
   }
 
   var values: [JSValue] {
     [
       iterator, next, .number(Double(kind.rawValue)), argument, .number(counter),
       .number(Double(state.rawValue)), inner, innerNext,
-    ]
+    ] + sources
   }
 }
 
@@ -126,7 +134,7 @@ extension JSRuntime {
     case .completed: break
     case .suspendedStart:
       runtime.saveIteratorHelper(helper, closing)
-      try runtime.closeIterator(record.iterator)
+      if record.iterator.isObject { try runtime.closeIterator(record.iterator) }
     case .suspendedYield, .executing:
       var running = record
       running.state = .executing
@@ -137,18 +145,19 @@ extension JSRuntime {
     return .object(runtime.iteratorResult(.undefined, done: true))
   }
 
-  /// Closes flatMap's inner iterator, if it is alive, then the underlying
-  /// iterator: the return completion arriving at the helper's Yield.
+  /// Closes the inner iterator, if it is alive, then the underlying
+  /// iterator, if there is one: the return completion arriving at the
+  /// helper's Yield.
   private mutating func closeIteratorHelperSources(_ record: IteratorHelperRecord) throws(JSThrow) {
     if record.inner.isObject {
       do {
         try closeIterator(record.inner)
       } catch {
-        closeIteratorAfterThrow(record.iterator)
+        if record.iterator.isObject { closeIteratorAfterThrow(record.iterator) }
         throw error
       }
     }
-    try closeIterator(record.iterator)
+    if record.iterator.isObject { try closeIterator(record.iterator) }
   }
 
   /// GeneratorValidate: `this` must be an Iterator Helper that is not

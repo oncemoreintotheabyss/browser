@@ -25,6 +25,8 @@ import Testing
       "1,2"
     ),
     ("Iterator.from({ next() {} }).return().done", "true"),
+    ("[...Iterator.concat([1, 2], new Set([3]), new String('ab'))].join()", "1,2,3,a,b"),
+    ("try { Iterator.concat('ab') } catch (e) { e instanceof TypeError }", "true"),
     ("try { Iterator.from(5) } catch (e) { e instanceof TypeError }", "true"),
   ])
   func from(_ source: String, _ expected: String) {

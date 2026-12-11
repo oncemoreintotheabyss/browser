@@ -53,7 +53,7 @@ The parser tests run as the suite's own server runs them (`HTTPStateParserTests`
 - An empty `Domain` after a real one (`domain=foo.example.org; domain=`): RFC 6265 5.2.3 ignored an empty `Domain`; draft 22 5.6.3 keeps it, so the last `Domain` is empty and the cookie is host-only. optional-domain0042.
 - A percent-encoded request path (`/cookie-parser-result/f%6Fo/bar` against `Path=/cookie-parser-result/foo/bar`): the corpus expects decoding; draft 22 5.6 says not to decode and 5.1.4 compares octets. disabled-path0029.
 
-web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, `attributes/max-age.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`, and the control-character files `name/name-ctl.html`, `value/value-ctl.html`, and `attributes/attributes-ctl.sub.html` by `WPTControlCharacterTests`. Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page; nothing else of the DOM is involved.
+web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, `attributes/max-age.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`, and the control-character files `name/name-ctl.html`, `value/value-ctl.html`, and `attributes/attributes-ctl.sub.html` by `WPTControlCharacterTests`, the five `prefix/*document-cookie*.html` files by `WPTPrefixDocumentCookieTests`, `path/match.html` by `WPTPathMatchTests`, and `value/value-overwrite.https.window.js` by `WPTValueOverwriteTests`. Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page; nothing else of the DOM is involved.
 
 | Ported file | Passing | Total |
 | --- | ---: | ---: |
@@ -70,6 +70,13 @@ web-platform-tests `cookies/` is driven by scripts and a server, so its data-sha
 | `cookies/name/name-ctl.html` | 65 | 66 |
 | `cookies/value/value-ctl.html` | 65 | 66 |
 | `cookies/attributes/attributes-ctl.sub.html` | 428 | 429 |
+| `cookies/prefix/document-cookie.non-secure.html` | 35 | 35 |
+| `cookies/prefix/__host.document-cookie.html` | 18 | 18 |
+| `cookies/prefix/__host.document-cookie.https.html` | 14 | 14 |
+| `cookies/prefix/__secure.document-cookie.html` | 12 | 12 |
+| `cookies/prefix/__secure.document-cookie.https.html` | 12 | 12 |
+| `cookies/path/match.html` | 16 | 16 |
+| `cookies/value/value-overwrite.https.window.js` | 25 | 25 |
 
 The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces. That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore.
 

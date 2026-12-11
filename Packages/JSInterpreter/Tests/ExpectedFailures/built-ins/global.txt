@@ -1,11 +1,7 @@
 S10.2.3_A1.1_T2.js sloppy
 S10.2.3_A1.1_T2.js strict
-S10.2.3_A1.1_T3.js sloppy
-S10.2.3_A1.1_T3.js strict
 S10.2.3_A1.2_T2.js sloppy
 S10.2.3_A1.2_T2.js strict
-S10.2.3_A1.2_T3.js sloppy
-S10.2.3_A1.2_T3.js strict
 S10.2.3_A1.3_T1.js sloppy
 S10.2.3_A1.3_T1.js strict
 S10.2.3_A1.3_T2.js sloppy
@@ -22,5 +18,3 @@ S10.2.3_A2.3_T3.js sloppy
 S10.2.3_A2.3_T3.js strict
 S10.2.3_A2.3_T4.js sloppy
 S10.2.3_A2.3_T4.js strict
-global-object.js sloppy
-global-object.js strict

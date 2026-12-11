@@ -1,6 +1,2 @@
-15.2.3.11-4-15.js sloppy
-15.2.3.11-4-15.js strict
-15.2.3.11-4-16.js sloppy
-15.2.3.11-4-16.js strict
 proxy-no-ownkeys-returned-keys-order.js sloppy
 proxy-no-ownkeys-returned-keys-order.js strict

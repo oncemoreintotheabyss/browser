@@ -1,2 +1,0 @@
-removed-symbol-wrapper-ordinary-toprimitive.js sloppy
-removed-symbol-wrapper-ordinary-toprimitive.js strict

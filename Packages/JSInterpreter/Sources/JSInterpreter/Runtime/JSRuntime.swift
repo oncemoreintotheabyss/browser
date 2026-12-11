@@ -1,3 +1,4 @@
+import Foundation
 import JSBytecode
 import JSHeap
 import JSParser
@@ -23,6 +24,8 @@ public struct JSRuntime: ~Copyable {
   var symbols: WellKnownSymbols
   /// Where `print` writes.
   public var output: (String) -> Void = { Swift.print($0) }
+  /// The time zone Date's local time is in.
+  public var timeZone = TimeZone.current
   /// When set, a script that runs this many loop iterations and calls
   /// without finishing is stopped with an error: for test runners.
   public var stepLimit: Int?

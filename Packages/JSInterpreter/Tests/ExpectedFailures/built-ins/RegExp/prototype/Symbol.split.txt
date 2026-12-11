@@ -1,4 +1,2 @@
-species-ctor-species-non-ctor.js sloppy
-species-ctor-species-non-ctor.js strict
 splitter-proto-from-ctor-realm.js sloppy
 splitter-proto-from-ctor-realm.js strict

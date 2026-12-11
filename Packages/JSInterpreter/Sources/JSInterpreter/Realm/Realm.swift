@@ -42,6 +42,7 @@ struct Realm {
 
 /// The intrinsics in `Realm.intrinsics`, alphabetized.
 enum Intrinsic: Hashable {
+  case datePrototype
   case finalizationRegistryPrototype
   case mapIteratorPrototype
   case mapPrototype
@@ -118,6 +119,7 @@ extension JSRuntime {
     installWeakCollections(&context)
     installWeakRefBuiltins(&context)
     installMathBuiltins(&context)
+    installDateBuiltins(&context)
     installGeneratorBuiltins(&context)
     installIteratorBuiltins(&context)
   }

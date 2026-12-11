@@ -1,4 +1,0 @@
-newtarget-is-not-constructor-throws.js sloppy
-newtarget-is-not-constructor-throws.js strict
-target-is-not-constructor-throws.js sloppy
-target-is-not-constructor-throws.js strict

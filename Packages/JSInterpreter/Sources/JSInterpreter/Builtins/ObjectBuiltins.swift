@@ -172,6 +172,7 @@ extension JSRuntime {
     if heap.getOwnProperty(object, keys.callee) != nil { return "Arguments" }
     switch heap.internalSlots(of: object).flatMap({ InternalSlotKind(rawValue: $0.kind) }) {
     case .booleanData: return "Boolean"
+    case .dateValue: return "Date"
     case .errorData: return "Error"
     case .numberData: return "Number"
     case .regExp: return "RegExp"

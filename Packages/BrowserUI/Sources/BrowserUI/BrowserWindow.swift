@@ -98,7 +98,8 @@ public struct BrowserWindow: View {
     if let tab = viewModel.selectedTab {
       BrowserTab(
         viewModel: tab,
-        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : []
+        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : [],
+        openTab: { _ = viewModel.openTab() }
       )
       .id(tab.id)
     } else {

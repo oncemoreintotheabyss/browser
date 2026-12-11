@@ -9,6 +9,9 @@ struct BrowserTab: View {
   /// The engines the tab can switch between. Empty when there is no choice.
   let engineChoices: [any Engine]
 
+  /// Opens a new tab in the window.
+  let openTab: () -> Void
+
   var body: some View {
     content
       // A click on the page ends editing the address, and still reaches the
@@ -42,10 +45,13 @@ struct BrowserTab: View {
             AddressBar(viewModel: viewModel)
               .frame(minWidth: 240, idealWidth: 800, maxWidth: .infinity)
           }
-          ToolbarItem(placement: .primaryAction) {
+          ToolbarItemGroup(placement: .primaryAction) {
             ReloadButton(viewModel: viewModel)
+            Button("New Tab", systemImage: "plus", action: openTab)
           }
         }
+        // The address bar shows where the tab is; the title would repeat it.
+        .toolbar(removing: .title)
       #endif
       .navigationTitle(viewModel.title)
   }

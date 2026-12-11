@@ -22,11 +22,12 @@ struct TabBar: View {
         }
       }
       .scrollIndicators(.hidden)
-      NewTabButton(viewModel: viewModel)
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
-      // On macOS bookmarks, history, and downloads are in the menu bar.
+      // On macOS the new tab button is in the toolbar, and bookmarks, history,
+      // and downloads are in the menu bar.
       #if os(iOS)
+        NewTabButton(viewModel: viewModel)
+          .labelStyle(.iconOnly)
+          .buttonStyle(.borderless)
         BrowserMenuButton(viewModel: viewModel)
           .labelStyle(.iconOnly)
           .buttonStyle(.borderless)

@@ -6,9 +6,10 @@ import WebURL
 
 /// A fake `HTTPNetwork` that never touches the network. `http(s)://fixture.test/<name>` is
 /// `Tests/Fixtures/Responses/<name>.asis`, a whole HTTP/1.1 response as bytes (status line,
-/// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`. Paths under `/redirect.py` run
-/// `WPTRedirect`, a port of web-platform-tests' `fetch/api/resources/redirect.py`, and under
-/// `/redirect-empty-location.py` its port of `redirect-empty-location.py`. Every request
+/// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`.
+/// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
+/// `fetch/api/resources/redirect.py`, and under `/redirect-empty-location.py` its port of
+/// `redirect-empty-location.py`; `/inspect-headers.py` is `WPTInspectHeaders`. Every request
 /// it is sent is kept, in order, in `requests`.
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
@@ -27,7 +28,10 @@ final class FixtureNetwork: HTTPNetwork {
     }
     if name == "redirect.py" {
       let count = requests.count { $0.currentURL.path.serialized.hasSuffix("/redirect.py") }
-      return WPTRedirect.response(to: url, count: count)
+      return WPTRedirect.response(to: url, origin: request.headerList.get("Origin"), count: count)
+    }
+    if name == "inspect-headers.py" {
+      return WPTInspectHeaders.response(to: request)
     }
     if name == "redirect-empty-location.py" {
       return WPTRedirect.emptyLocationResponse(to: url)

@@ -8,14 +8,21 @@ import WebURL
 /// with `redirect_status` (302 by default) and a `Location` built from `location`, carrying its
 /// own query parameters along unless `simple` is given. With `max_count`, once it has been
 /// asked more than that many times it answers 200 with the number of redirects as its body.
-/// The stash of the original is the request count the network passes in.
+/// The stash of the original is the request count the network passes in. Every response
+/// allows the request's `Origin`, with credentials, or any origin when it has none.
 enum WPTRedirect {
-  static func response(to url: WebURL, count: Int) -> Response {
+  static func response(to url: WebURL, origin: String?, count: Int) -> Response {
     let parameters = queryParameters(url.query ?? "")
     let value = { (name: String) in parameters.first { $0.name == name }?.value }
     var headerList: HeaderList = [
       ("Content-Type", "text/plain"), ("Cache-Control", "no-cache"), ("Pragma", "no-cache"),
     ]
+    if let origin {
+      headerList.append(name: "Access-Control-Allow-Origin", value: origin)
+      headerList.append(name: "Access-Control-Allow-Credentials", value: "true")
+    } else {
+      headerList.append(name: "Access-Control-Allow-Origin", value: "*")
+    }
     if let maxCount = value("max_count").flatMap(Int.init), count > maxCount {
       return Response(status: 200, headerList: headerList, body: .bytes(Array("\(count - 1)".utf8)))
     }

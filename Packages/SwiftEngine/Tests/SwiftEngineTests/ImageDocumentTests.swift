@@ -35,7 +35,7 @@ import Typesetting
     #expect(started.isEmpty)
     #expect(page.lastNavigationFailure == nil)
     #expect(page.currentURL == url("colors-4x2.png"))
-    #expect(page.title == "colors-4x2.png")
+    #expect(page.title == "4x2 colors-4x2.png")
     #expect(page.rendered?.images.count == 1)
   }
 

@@ -26,10 +26,10 @@ struct EngineRegistry {
   /// The first engine is the one a new tab uses unless another is chosen.
   var engines: [any Engine] {
     [
-      WebKitEngine(),
       SwiftEngine(
         cookieStore: cookieStore, hstsStore: hstsStore, httpCache: httpCache,
         proxyCredentials: proxyCredentials),
+      WebKitEngine(),
     ]
   }
 }

@@ -1,0 +1,1 @@
+- Made the Swift engine the default for a new tab; WebKit is the other choice.

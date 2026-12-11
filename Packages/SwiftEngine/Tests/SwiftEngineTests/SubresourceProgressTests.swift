@@ -47,6 +47,36 @@ import WebURL
     #expect(reports.withLock { $0 } == [0.5, 1])
   }
 
+  /// The fetches known up front count before they start, so one that finishes before the
+  /// others have begun is one share of them, not all.
+  @Test func expectedFetchesCountBeforeTheyStart() async {
+    let reports = Mutex<[Double]>([])
+    let progress = SubresourceProgress(fetching: RecordingSubresourceFetcher()) { fraction in
+      reports.withLock { $0.append(fraction) }
+    }
+    progress.expect(2)
+
+    _ = await progress.fetch(Self.request("first.png"))
+
+    #expect(reports.withLock { $0 } == [0.5])
+  }
+
+  /// A fetch found by reading another (an imported stylesheet) adds to the count when it
+  /// starts.
+  @Test func discoveredFetchesCountWhenTheyStart() async {
+    let reports = Mutex<[Double]>([])
+    let progress = SubresourceProgress(fetching: RecordingSubresourceFetcher()) { fraction in
+      reports.withLock { $0.append(fraction) }
+    }
+    progress.expect(2)
+
+    _ = await progress.fetch(Self.request("first.css"))
+    _ = await progress.discovered.fetch(Self.request("imported.css"))
+    _ = await progress.fetch(Self.request("second.css"))
+
+    #expect(reports.withLock { $0 } == [0.5, 2.0 / 3.0, 1])
+  }
+
   @Test func fetchesStillGoThroughTheFetcherItWraps() async {
     let fetcher = RecordingSubresourceFetcher()
     let progress = SubresourceProgress(fetching: fetcher) { _ in }

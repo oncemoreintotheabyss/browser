@@ -82,6 +82,11 @@ struct PageImageLoader {
     return images
   }
 
+  /// How many fetches `images()` makes: one per distinct URL.
+  var fetchCount: Int {
+    Set(sources.map(\.url)).count
+  }
+
   private func image(at url: WebURL) async -> DecodedImage? {
     var request = Request.image(at: url, for: documentURL)
     request.client = client

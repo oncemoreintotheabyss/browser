@@ -14,6 +14,8 @@ import WebURL
 /// https://html.spec.whatwg.org/multipage/links.html#link-type-stylesheet
 struct PageStylesheetLoader: StylesheetLoading {
   let fetcher: any SubresourceFetching
+  /// What fetches the imports of fetched stylesheets, which are found only by reading them.
+  let importFetcher: any SubresourceFetching
   let documentURL: WebURL
   let baseURL: WebURL
   let documentEncoding: Encoding
@@ -22,9 +24,11 @@ struct PageStylesheetLoader: StylesheetLoading {
   let client: RequestClient?
 
   init(
-    document: LoadedDocument, fetcher: any SubresourceFetching, client: RequestClient? = nil
+    document: LoadedDocument, fetcher: any SubresourceFetching,
+    importFetcher: (any SubresourceFetching)? = nil, client: RequestClient? = nil
   ) {
     self.fetcher = fetcher
+    self.importFetcher = importFetcher ?? fetcher
     self.client = client
     documentURL = document.url
     baseURL =
@@ -42,7 +46,9 @@ struct PageStylesheetLoader: StylesheetLoading {
     }
     var request = Request.stylesheet(at: resolved, for: referrer)
     request.client = client
-    let response = await fetcher.fetch(request)
+    // Style asks with no base URL for what the document names (its links and its `style`
+    // elements' imports), and with the importing stylesheet's URL for that stylesheet's imports.
+    let response = await (importer == nil ? fetcher : importFetcher).fetch(request)
     // A cross-origin stylesheet's response is opaque to scripts, but the
     // user agent reads it all the same.
     let readable = response.internalResponse ?? response

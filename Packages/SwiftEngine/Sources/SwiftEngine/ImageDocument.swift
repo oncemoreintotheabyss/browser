@@ -16,7 +16,7 @@ enum ImageDocument {
     let source = escaped(response.url.serialized)
     let title = escaped(fileName(of: response.url))
     let html = """
-      <!DOCTYPE html><html><head><title>\(title)</title></head>\
+      <!DOCTYPE html><html><head><title>\(title)</title><style>\(style)</style></head>\
       <body><img src="\(source)"></body></html>
       """
     var document = response
@@ -24,6 +24,12 @@ enum ImageDocument {
     document.body = Array(html.utf8)
     return document
   }
+
+  /// How the image sits in the window: centered along the top with no margin, scaled down
+  /// to fit the window (keeping its shape) when it is bigger, and never scaled up. The
+  /// standard leaves this to the browser; it is what other browsers do.
+  private static let style =
+    "body{margin:0}img{display:block;margin:0 auto;max-width:100%;max-height:100vh}"
 
   /// The last segment of the URL's path, percent-decoded: what browsers title an image
   /// document by.

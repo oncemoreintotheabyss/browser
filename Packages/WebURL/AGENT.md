@@ -39,6 +39,7 @@ At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The tes
 | --- | ---: | ---: |
 | `urltestdata.json` (including `origin`) | 915 | 915 |
 | `urltestdata-javascript-only.json` | 3 | 3 |
+| `url-origin.any.js` (the origins of both files above, and its loading subtest) | 431 | 431 |
 | `setters_tests.json` | 284 | 284 |
 | `toascii.json` (URL, `host` setter, `hostname` setter) | 261 | 261 |
 | `IdnaTestV2.json` | 2668 | 2675 |

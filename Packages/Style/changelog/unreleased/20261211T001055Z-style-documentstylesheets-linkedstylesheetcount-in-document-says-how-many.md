@@ -1,1 +1,0 @@
-- Style: DocumentStylesheets.linkedStylesheetCount(in:document:) says how many linked stylesheets will be fetched, before any fetch starts.

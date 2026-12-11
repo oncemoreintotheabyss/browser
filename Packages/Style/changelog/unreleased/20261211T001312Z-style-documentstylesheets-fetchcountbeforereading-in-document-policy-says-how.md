@@ -1,0 +1,1 @@
+- Style: DocumentStylesheets.fetchCountBeforeReading(in:document:policy:) says how many stylesheets will be fetched before any fetched one is read: links and style elements' imports.

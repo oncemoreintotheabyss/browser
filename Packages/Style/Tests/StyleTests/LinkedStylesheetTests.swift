@@ -1,6 +1,7 @@
 import DocumentParser
 import Foundation
 import Style
+import Synchronization
 import Testing
 
 /// Linked and imported stylesheets: `Tests/Fixtures/Linked/page.html`,
@@ -28,14 +29,31 @@ struct LinkedStylesheetTests {
     try Fixtures.expectGolden(styled.dump(dom: document.dom), at: "Linked/page.styled")
   }
 
-  /// The stylesheets a loader is asked for before any import is read: `first.css`,
-  /// `missing.css`, `print.css`, and `layers.css`, not the alternate, disabled, or
-  /// `text/plain` links.
+  /// The stylesheets a loader is asked for before any fetched one is read: the links
+  /// `first.css`, `missing.css`, `print.css`, and `layers.css` (not the alternate, disabled,
+  /// or `text/plain` ones), and the `style` element's import of `nested/inner.css`. Each is
+  /// requested with no base URL, and the imports of fetched stylesheets with one.
   @Test
-  func linkedStylesheetsAreCountedBeforeLoading() throws {
+  func fetchesBeforeReadingAreCountedUpFront() async throws {
     var document = DocumentTree()
     let root = document.parseDocument(try Fixtures.text("Linked/page.html"))
-    #expect(DocumentStylesheets.linkedStylesheetCount(in: document.dom, document: root) == 4)
+    let loader = RecordingLoader()
+    _ = await DocumentStylesheets.authorStylesheets(
+      in: document.dom, document: root, loader: loader)
+    let count = DocumentStylesheets.fetchCountBeforeReading(in: document.dom, document: root)
+    #expect(count == 5)
+    #expect(loader.requestsWithoutBase == count)
+  }
+
+  /// `FixtureLoader`, counting the requests that come with no base URL.
+  final class RecordingLoader: StylesheetLoading, Sendable {
+    private let count = Mutex(0)
+    var requestsWithoutBase: Int { count.withLock { $0 } }
+
+    func loadStylesheet(url: String, baseURL: String?) async -> FetchedStylesheet? {
+      if baseURL == nil { count.withLock { $0 += 1 } }
+      return await FixtureLoader().loadStylesheet(url: url, baseURL: baseURL)
+    }
   }
 
   /// Without a loader, only `style` elements apply, and their `@import`s

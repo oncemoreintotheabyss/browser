@@ -1,0 +1,1 @@
+- Added the encode and encode-or-fail hooks, with encoders for UTF-8, the single-byte encodings, x-user-defined, and EUC-KR, and ran web-platform-tests' EUC-KR encode tests.

@@ -36,7 +36,19 @@ struct AddressBar: View {
       }
       .onChange(of: viewModel.addressText, dropSelectionUnlessTyping)
       .onChange(
-        of: viewModel.isAddressBarFocusRequested, initial: true, focusAndSelectAllIfRequested)
+        of: viewModel.isAddressBarFocusRequested, initial: true, focusAndSelectAllIfRequested
+      )
+      .onChange(of: viewModel.isAddressBarLeaveRequested, leaveIfRequested)
+  }
+
+  /// Gives up the focus, leaving nothing selected, once an address is
+  /// submitted.
+  private func leaveIfRequested() {
+    guard viewModel.isAddressBarLeaveRequested else { return }
+
+    selection = nil
+    isFocused = false
+    viewModel.addressBarLeft()
   }
 
   /// A selection made in one address is meaningless in the next: kept, it

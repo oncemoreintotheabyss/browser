@@ -38,10 +38,23 @@ final class FakePage: Page {
     AnyView(Text(title))
   }
 
+  /// Whether a loaded URL becomes the current one only when its load
+  /// finishes, as the real engines' pages do, rather than as it starts.
+  @ObservationIgnored var showsURLWhenFinished = false
+  private var arrivingURL: URL?
+
   func load(_ url: URL) {
+    if showsURLWhenFinished {
+      arrivingURL = url
+    } else {
+      addToHistory(url)
+    }
+    startLoading()
+  }
+
+  private func addToHistory(_ url: URL) {
     history = Array(history.prefix(historyIndex + 1)) + [url]
     historyIndex = history.count - 1
-    startLoading()
   }
 
   /// How many matches any text has in this page, as the test sets it.
@@ -73,6 +86,7 @@ final class FakePage: Page {
   }
 
   func stopLoading() {
+    arrivingURL = nil
     isLoading = false
   }
 
@@ -91,6 +105,10 @@ final class FakePage: Page {
   }
 
   func finishLoading(title: String) {
+    if let arrivingURL {
+      addToHistory(arrivingURL)
+      self.arrivingURL = nil
+    }
     self.title = title
     estimatedProgress = 1.0
     isLoading = false

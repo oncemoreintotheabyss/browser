@@ -11,6 +11,9 @@ struct BrowserTab: View {
 
   var body: some View {
     content
+      // A click on the page ends editing the address, and still reaches the
+      // page.
+      .simultaneousGesture(TapGesture().onEnded(viewModel.leaveAddressBar))
       .overlay(alignment: .top) {
         LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
       }

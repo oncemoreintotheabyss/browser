@@ -1,0 +1,1 @@
+- Moved Switch Tab to the next engine from Control-Tab to Control-Option-Command-S, which WebKit pages pass on, and kept it in the menu bar whenever there is an engine choice.

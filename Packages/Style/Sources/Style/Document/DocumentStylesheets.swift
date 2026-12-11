@@ -58,6 +58,22 @@ public enum DocumentStylesheets {
     }
   }
 
+  /// How many stylesheets `authorStylesheets(in:document:loader:policy:)` asks its loader for
+  /// before it has read any it fetched: one per linked stylesheet and one per `@import` in a
+  /// `style` element, each requested with no base URL. The `@import`s of fetched stylesheets
+  /// come later, with the importing stylesheet's URL as their base. A caller can count these
+  /// before any fetch starts.
+  public static func fetchCountBeforeReading(
+    in tree: DOMTree, document: NodeID, policy: (any InlineStylePolicy)? = nil
+  ) -> Int {
+    pendingStylesheets(in: tree, document: document, policy: policy).reduce(0) { count, pending in
+      switch pending.source {
+      case .link: count + 1
+      case .text(let text): count + Stylesheet(parsing: text, origin: .author).imports.count
+      }
+    }
+  }
+
   /// The document's `style` and linked stylesheets, in tree order, not
   /// loaded yet.
   private static func pendingStylesheets(

@@ -9,7 +9,7 @@ JSInterpreter runs `JSBytecode` code over a `JSHeap`: the run loop, frames and c
 The built-in library is J-4 (issue 272), arriving one family per pull request. What exists:
 
 - `Boolean`, `Number` (every constant, `isFinite`, `isInteger`, `isNaN`, `isSafeInteger`, and the prototype's `toExponential`, `toFixed`, `toLocaleString`, `toPrecision`, `toString`, `valueOf` through JSNumerics), `parseFloat`, `parseInt`.
-- `Symbol` with all thirteen well-known symbols, `Symbol.for` and `keyFor`, and the prototype's `description`, `toString`, `valueOf`, and @@toPrimitive.
+- `Symbol` with all thirteen well-known symbols and explicit resource management's `dispose` and `asyncDispose`, `Symbol.for` and `keyFor`, and the prototype's `description`, `toString`, `valueOf`, and @@toPrimitive.
 - `String` (`fromCharCode`, `fromCodePoint`, `raw`) and String objects; the prototype's `at`, `charAt`, `charCodeAt`, `codePointAt`, `concat`, `endsWith`, `includes`, `indexOf`, `isWellFormed`, `lastIndexOf`, `localeCompare`, `normalize`, `padEnd`, `padStart`, `repeat`, `replace`, `replaceAll`, `slice`, `split`, `startsWith`, `substring`, the four case conversions, `toString`, `toWellFormed`, `trim`, `trimEnd`, `trimStart` (and Annex B's `trimLeft` and `trimRight`), `valueOf`, and @@iterator with String Iterators. `match`, `matchAll`, `replace`, `replaceAll`, `search`, and `split` defer to a pattern's symbol methods.
 - `RegExp` on JSRegExp's matcher: the constructor, `RegExp.escape`, @@species, regular expression literals, every accessor and method of RegExp.prototype (`exec`, `test`, `toString`, the flags, `source`, @@match, @@matchAll, @@replace, @@search, @@split), match indices (`d`), named groups, and RegExp String Iterators. Annex B's `compile` and legacy static properties are not here.
 - `Error`, the six NativeErrors, and `AggregateError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
@@ -21,7 +21,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Math`, every function and constant but `sumPrecise`.
 - `JSON.parse` (with a reviver) and `JSON.stringify`.
 - `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
-- `Iterator` (only for subclasses), the `constructor` and @@toStringTag accessors of Iterator.prototype, `Iterator.from` with %WrapForValidIteratorPrototype%, `Iterator.concat`, and the helpers of Iterator.prototype: `drop`, `every`, `filter`, `find`, `flatMap`, `forEach`, `map`, `reduce`, `some`, `take`, and `toArray`, with %IteratorHelperPrototype%, and from proposals `chunks`, `includes`, `join`, and `windows`.
+- `Iterator` (only for subclasses), the `constructor` and @@toStringTag accessors of Iterator.prototype, `Iterator.from` with %WrapForValidIteratorPrototype%, `Iterator.concat`, `Iterator.zip` and `zipKeyed` (joint iteration), @@dispose, and the helpers of Iterator.prototype: `drop`, `every`, `filter`, `find`, `flatMap`, `forEach`, `map`, `reduce`, `some`, `take`, and `toArray`, with %IteratorHelperPrototype%, and from proposals `chunks`, `includes`, `join`, and `windows`.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract

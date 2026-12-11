@@ -1,0 +1,1 @@
+- Added Symbol.dispose, Symbol.asyncDispose, and Iterator.prototype[Symbol.dispose].

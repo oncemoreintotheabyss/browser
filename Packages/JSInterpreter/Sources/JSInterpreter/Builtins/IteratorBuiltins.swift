@@ -13,7 +13,9 @@ extension JSRuntime {
       prototype, .symbol(symbols.toStringTag), name: "[Symbol.toStringTag]",
       value: .string(heap.makeString("Iterator")), context)
     defineMethod(iterator, "concat", 0, context, Self.iteratorConcat)
+    defineMethod(prototype, symbol: symbols.dispose, 0, context, Self.iteratorDispose)
     installIteratorFrom(iterator, &context)
+    installIteratorZip(iterator, context)
     installIteratorHelperPrototype(&context)
     installIteratorHelperMethods(prototype, context)
     installIteratorReductions(prototype, context)
@@ -33,6 +35,18 @@ extension JSRuntime {
     }
     let prototype = try runtime.prototype(from: call.newTarget) { $0.iteratorPrototype }
     return .object(runtime.heap.makeObject(prototype: prototype))
+  }
+
+  /// %Iterator.prototype% [ @@dispose ] ( ): calls `return` if there is
+  /// one.
+  ///
+  /// Proposal: <https://tc39.es/proposal-explicit-resource-management/#sec-%iteratorprototype%-@@dispose>
+  static func iteratorDispose(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let method = try runtime.getMethod(call.this, runtime.keys.returnKey)
+    if !method.isUndefined { _ = try runtime.callFunction(method, this: call.this, arguments: []) }
+    return .undefined
   }
 
   /// Defines the accessor pair %Iterator.prototype% has for `constructor`

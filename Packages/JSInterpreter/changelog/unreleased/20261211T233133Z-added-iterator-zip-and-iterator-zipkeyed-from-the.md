@@ -1,0 +1,1 @@
+- Added Iterator.zip and Iterator.zipKeyed from the joint-iteration proposal.

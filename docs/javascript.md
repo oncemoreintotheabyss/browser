@@ -9,7 +9,7 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 - **Numbers.** Every numeric conversion the language needs, built on Swift's own shortest round-trip digits and correctly rounded parsing.
 - **The heap.** NaN-boxed 64-bit values, objects as rows in an index-addressed arena with no unsafe code, shapes with a transition tree, and a mark-sweep garbage collector that only runs at points the interpreter chooses.
 - **The interpreter.** A register bytecode and its compiler, and an interpreter that runs every operator and statement, closures, destructuring, spread, `try`/`catch`/`finally`, classes with fields and `super`, generators, and regular expression literals.
-- **The standard library.** Object, Function (including the Function constructor), Boolean, Number, Symbol, String, the Error types with AggregateError, Array, Math, JSON, Reflect, Map, Set (with the set methods), WeakMap, WeakSet, WeakRef, FinalizationRegistry, RegExp, and Iterator with `Iterator.from`, `Iterator.concat`, and the iterator helpers. Built-in objects keep real internal slots in the heap; the weak collections use the collector's ephemerons.
+- **The standard library.** Object, Function (including the Function constructor), Boolean, Number, Symbol, String, the Error types with AggregateError, Array, Math, JSON, Reflect, Map, Set (with the set methods), WeakMap, WeakSet, WeakRef, FinalizationRegistry, RegExp, and Iterator with `Iterator.from`, `Iterator.concat`, `Iterator.zip`, and the iterator helpers. Built-in objects keep real internal slots in the heap; the weak collections use the collector's ephemerons.
 - **A REPL.** `JSShell` is a REPL and script runner.
 
 ## Conformance (test262)

@@ -10,6 +10,7 @@ import Testing
     ("[].keys() instanceof Iterator", "true"),
     ("Iterator.prototype.constructor === Iterator", "true"),
     ("Iterator.prototype[Symbol.toStringTag]", "Iterator"),
+    ("var n = 0; Iterator.from({ next() {}, return() { n++ } })[Symbol.dispose](); n", "1"),
     ("var o = Object.create(Iterator.prototype); o.constructor = 1; o.constructor", "1"),
     ("try { Iterator.prototype.constructor = 1 } catch (e) { e instanceof TypeError }", "true"),
   ])
@@ -27,6 +28,19 @@ import Testing
     ("Iterator.from({ next() {} }).return().done", "true"),
     ("[...Iterator.concat([1, 2], new Set([3]), new String('ab'))].join()", "1,2,3,a,b"),
     ("try { Iterator.concat('ab') } catch (e) { e instanceof TypeError }", "true"),
+    ("JSON.stringify([...Iterator.zip([[1, 2], [3]])])", "[[1,3]]"),
+    (
+      "JSON.stringify([...Iterator.zip([[1, 2], [3]], { mode: 'longest', padding: [0, 9] })])",
+      "[[1,3],[2,9]]"
+    ),
+    (
+      "try { [...Iterator.zip([[1, 2], [3]], { mode: 'strict' })] } catch (e) { e.name }",
+      "TypeError"
+    ),
+    (
+      "JSON.stringify([...Iterator.zipKeyed({ a: [1, 2], b: [3, 4] })])",
+      "[{\"a\":1,\"b\":3},{\"a\":2,\"b\":4}]"
+    ),
     ("try { Iterator.from(5) } catch (e) { e instanceof TypeError }", "true"),
   ])
   func from(_ source: String, _ expected: String) {

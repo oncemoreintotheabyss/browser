@@ -69,8 +69,8 @@ public struct BrowserWindow: View {
         Color.clear
       }
     }
-    // Outside the chain that carries the sheets: a file importer beside
-    // `.sheet` modifiers on one view never presents.
+    // Outside the chain that carries the sheets, which can keep a file
+    // importer from presenting.
     .fileImporter(
       isPresented: isChoosingFile,
       allowedContentTypes: [.html, .plainText, .image, .svg]

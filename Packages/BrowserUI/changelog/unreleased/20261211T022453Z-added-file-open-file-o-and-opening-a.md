@@ -1,0 +1,1 @@
+- Added File › Open File… (⌘O) and opening a file dropped on a window or its address bar; an absolute path typed in the address bar opens as a file.

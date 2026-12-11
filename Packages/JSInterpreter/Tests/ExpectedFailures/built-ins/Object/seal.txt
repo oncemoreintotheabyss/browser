@@ -1,9 +1,5 @@
 abrupt-completion.js sloppy
 abrupt-completion.js strict
-object-seal-o-is-a-date-object.js sloppy
-object-seal-o-is-a-date-object.js strict
-object-seal-p-is-own-property-of-a-date-object-that-uses-object-s-get-own-property.js sloppy
-object-seal-p-is-own-property-of-a-date-object-that-uses-object-s-get-own-property.js strict
 proxy-no-ownkeys-returned-keys-order.js sloppy
 proxy-no-ownkeys-returned-keys-order.js strict
 proxy-with-defineProperty-handler.js sloppy
@@ -22,8 +18,6 @@ seal-biguint64array.js sloppy
 seal-biguint64array.js strict
 seal-dataview.js sloppy
 seal-dataview.js strict
-seal-date.js sloppy
-seal-date.js strict
 seal-float32array.js sloppy
 seal-float32array.js strict
 seal-float64array.js sloppy

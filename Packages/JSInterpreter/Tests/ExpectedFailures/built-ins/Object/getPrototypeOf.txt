@@ -1,4 +1,0 @@
-15.2.3.2-2-25.js sloppy
-15.2.3.2-2-25.js strict
-15.2.3.2-2-9.js sloppy
-15.2.3.2-2-9.js strict

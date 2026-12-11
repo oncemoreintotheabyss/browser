@@ -2,7 +2,5 @@ S11.2.1_A1.1.js sloppy
 S11.2.1_A1.1.js strict
 S11.2.1_A1.2.js sloppy
 S11.2.1_A1.2.js strict
-S11.2.1_A4_T1.js sloppy
-S11.2.1_A4_T1.js strict
 S11.2.1_A4_T9.js sloppy
 S11.2.1_A4_T9.js strict

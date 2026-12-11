@@ -10,6 +10,8 @@ enum InternalSlotKind: UInt8 {
   case arrayIterator
   /// [[BooleanData]] in `values[0]`.
   case booleanData
+  /// [[DateValue]] in `values[0]`: a time value, NaN for an invalid date.
+  case dateValue
   /// [[ErrorData]]: no values.
   case errorData
   /// [[FinalizationRegistry]]: [[CleanupCallback]] in `values[0]`, the

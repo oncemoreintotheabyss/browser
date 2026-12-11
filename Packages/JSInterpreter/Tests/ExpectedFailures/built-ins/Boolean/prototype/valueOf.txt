@@ -1,2 +1,0 @@
-S15.6.4.3_A2_T3.js sloppy
-S15.6.4.3_A2_T3.js strict

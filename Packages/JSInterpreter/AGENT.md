@@ -17,6 +17,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Reflect`, all thirteen functions.
 - `Function` (CreateDynamicFunction for normal functions) and `Function.prototype` (`apply`, `bind`, `call`, `toString`, @@hasInstance, and the restricted `caller` and `arguments`).
 - `Array` with `from`, `isArray`, `of`, @@species, every method of Array.prototype in ECMA-262 section 23.1.3 (ArraySpeciesCreate where the specification uses it), @@unscopables, and Array Iterators with internal slots.
+- `Date` with [[DateValue]], `now`, `parse`, `UTC`, every getter in local time and UTC, the string forms (`toString`, `toDateString`, `toTimeString`, `toISOString`, `toUTCString` and Annex B's `toGMTString`, and the `toLocale` forms, which have no locale until Intl), `toJSON`, and @@toPrimitive.
 - `Math`, every function and constant but `sumPrecise`.
 - `JSON.parse` (with a reviver) and `JSON.stringify`.
 - `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
@@ -29,6 +30,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `display(_:)` shows a value the way a console does, without running user code. `string(of:)` and `property(_:of:)` are ToString and GetValue for embedders.
 - Host functions: `HostFunction` is `(inout JSRuntime, HostCall) throws(JSThrow) -> JSValue`. `defineFunction(_:length:on:realm:_:)`, `defineProperty(_:_:on:)`, `makePlainObject(realm:)`, `globalObject(realm:)`, `argument(_:_:)`, `arguments(_:)`, and `makeError(_:_:)` (a `JSThrow` holding a new error object of an `ErrorKind`).
 - `callFunction(_:this:arguments:)` and `constructFunction(_:arguments:newTarget:)` are Call and Construct from Swift.
+- `timeZone` is Date's local time zone, `TimeZone.current` unless the embedder sets another.
 - `output` is where `print` writes. `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
 
 Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
@@ -82,6 +84,9 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Date's local time is Foundation's `TimeZone`, asked one instant at a time.** LocalTime asks `secondsFromGMT(for:)` at the instant. UTC of a local time tries the offsets a day before and a day after and keeps the instants that map back to it: the earliest when there are two (clocks fall back), and the offset from before the transition when there is none (clocks spring forward), as ECMA-262 asks. A transition closer than a day to another is not handled. Rejected: a table of transitions (Foundation already has one), and the `TZ` environment variable in tests (process-wide, so it races between parallel tests); tests set `timeZone` instead.
+- **Date.parse reads the Date Time String Format strictly, then a small fallback.** A string in the format with a field out of range (`2019-02-30`, `24:01`) does not reach the fallback. The fallback reads what `toString` and `toUTCString` print and the common `Month day year` and `M/D/Y` forms, skipping text in parentheses and rejecting any word it does not know, so `Date.parse` round-trips every string Date makes. Two-digit years are 1950 to 2049.
 
 - **A RegExp object names its matcher in the runtime's `RegExpMatcherTable`.** A compiled `JSRegExpMatcher` is Swift data the heap cannot hold, so [[RegExpMatcher]] is a position in a table keyed by source and flags; RegExp objects made from one literal, or the same pattern, share a matcher, and evaluating a literal compiles nothing after the first time. Matchers are never freed, so a program that builds endless distinct patterns grows the table; a table weak in its objects is the fix if that matters.
 - **A search that runs past 50,000,000 matcher steps throws a RangeError.** The specification says nothing about catastrophic backtracking; a RangeError (as for too-deep recursion) is catchable and names the cause, and the limit is far above what any test262 pattern needs. Rejected: tying it to `stepLimit`, which counts loop iterations and calls, a different unit.

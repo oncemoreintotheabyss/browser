@@ -1,11 +1,5 @@
-15.4.4.20-1-11.js sloppy
-15.4.4.20-1-11.js strict
-15.4.4.20-5-15.js sloppy
-15.4.4.20-5-15.js strict
 15.4.4.20-5-7.js sloppy
 15.4.4.20-5-7.js strict
-15.4.4.20-9-c-iii-22.js sloppy
-15.4.4.20-9-c-iii-22.js strict
 callbackfn-resize-arraybuffer.js sloppy
 callbackfn-resize-arraybuffer.js strict
 create-proxy.js sloppy

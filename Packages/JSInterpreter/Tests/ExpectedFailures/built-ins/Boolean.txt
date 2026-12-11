@@ -1,6 +1,4 @@
 S9.2_A1_T1.js sloppy
 S9.2_A1_T1.js strict
-S9.2_A6_T1.js sloppy
-S9.2_A6_T1.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict

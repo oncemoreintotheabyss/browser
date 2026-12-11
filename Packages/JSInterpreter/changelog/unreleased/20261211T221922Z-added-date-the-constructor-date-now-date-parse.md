@@ -1,0 +1,1 @@
+- Added Date: the constructor, Date.now, Date.parse, Date.UTC, every getter in local time and UTC, the string forms, toJSON, and @@toPrimitive, with local time from Foundation's TimeZone.

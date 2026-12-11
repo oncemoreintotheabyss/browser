@@ -6,8 +6,6 @@ subclass-BigUint64Array.js sloppy
 subclass-BigUint64Array.js strict
 subclass-DataView.js sloppy
 subclass-DataView.js strict
-subclass-Date.js sloppy
-subclass-Date.js strict
 subclass-Float32Array.js sloppy
 subclass-Float32Array.js strict
 subclass-Float64Array.js sloppy

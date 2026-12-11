@@ -28,6 +28,16 @@ struct LinkedStylesheetTests {
     try Fixtures.expectGolden(styled.dump(dom: document.dom), at: "Linked/page.styled")
   }
 
+  /// The stylesheets a loader is asked for before any import is read: `first.css`,
+  /// `missing.css`, `print.css`, and `layers.css`, not the alternate, disabled, or
+  /// `text/plain` links.
+  @Test
+  func linkedStylesheetsAreCountedBeforeLoading() throws {
+    var document = DocumentTree()
+    let root = document.parseDocument(try Fixtures.text("Linked/page.html"))
+    #expect(DocumentStylesheets.linkedStylesheetCount(in: document.dom, document: root) == 4)
+  }
+
   /// Without a loader, only `style` elements apply, and their `@import`s
   /// stay unloaded.
   @Test

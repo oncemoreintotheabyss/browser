@@ -58,6 +58,14 @@ public enum DocumentStylesheets {
     }
   }
 
+  /// How many linked stylesheets `authorStylesheets(in:document:loader:policy:)` asks its loader
+  /// for before it reads any `@import`, so a caller can count them before their fetches start.
+  public static func linkedStylesheetCount(in tree: DOMTree, document: NodeID) -> Int {
+    tree.descendants(of: document).count(where: { node in
+      tree.kind(of: node) == .element && LinkedStylesheet.href(of: node, in: tree) != nil
+    })
+  }
+
   /// The document's `style` and linked stylesheets, in tree order, not
   /// loaded yet.
   private static func pendingStylesheets(

@@ -1,0 +1,1 @@
+- SwiftEngine: deeply nested pages no longer crash the app while rendering; style, layout, and paint run on a thread with a large stack.

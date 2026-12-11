@@ -120,21 +120,25 @@ struct PagePreparation: Sendable {
       loaded: document, stylesheets: stylesheets, images: await images, policy: policy)
   }
 
-  /// The document styled, laid out, and painted for `viewport`.
+  /// The document styled, laid out, and painted for `viewport`, on a thread with stack enough
+  /// for a deeply nested document.
   @concurrent
   func render(_ document: PreparedDocument, for viewport: Viewport) async -> RenderedPage {
-    TimingLog.measure(
-      "Style, layout, and paint of \(document.loaded.url.serialized) at \(viewport.size.width) wide"
-    ) {
-      RenderedPage(
-        document: document.loaded,
-        authorStylesheets: document.stylesheets,
-        images: document.images,
-        policy: document.policy,
-        viewport: viewport.size,
-        scale: viewport.scale,
-        textMeasurer: textMeasurer
-      )
+    let textMeasurer = textMeasurer
+    return await DeepStackThread.run {
+      TimingLog.measure(
+        "Style, layout, and paint of \(document.loaded.url.serialized) at \(viewport.size.width) wide"
+      ) {
+        RenderedPage(
+          document: document.loaded,
+          authorStylesheets: document.stylesheets,
+          images: document.images,
+          policy: document.policy,
+          viewport: viewport.size,
+          scale: viewport.scale,
+          textMeasurer: textMeasurer
+        )
+      }
     }
   }
 }

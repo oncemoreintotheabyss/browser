@@ -12,7 +12,9 @@ struct TabBar: View {
             TabBarItem(
               tab: tab,
               isSelected: tab.id == viewModel.selectedTab?.id,
-              showsEngineName: viewModel.offersEngineChoice,
+              // Only a tab off the default engine is labelled with its engine.
+              showsEngineName: viewModel.offersEngineChoice
+                && tab.engineIdentifier != viewModel.engines.first?.identifier,
               select: { viewModel.selectTab(id: tab.id) },
               close: { viewModel.closeTab(id: tab.id) }
             )

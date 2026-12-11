@@ -1,0 +1,1 @@
+- Added the Big5, gb18030, and GBK encoders, and ran web-platform-tests' Chinese encoder tests.

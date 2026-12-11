@@ -6,9 +6,11 @@ extension Encoding {
   func makeEncoder() -> any ScalarEncoder {
     if let index = SingleByteIndex.indexes[self] { return SingleByteEncoder(index: index) }
     switch self {
-    case .big5, .gb18030, .gbk: return PendingEncoder()
+    case .big5: return Big5Encoder()
     case .eucJP: return EUCJPEncoder()
     case .eucKR: return EUCKREncoder()
+    case .gb18030: return GB18030Encoder(isGBK: false)
+    case .gbk: return GB18030Encoder(isGBK: true)
     case .iso2022JP: return ISO2022JPEncoder()
     case .shiftJIS: return ShiftJISEncoder()
     case .xUserDefined: return XUserDefinedEncoder()

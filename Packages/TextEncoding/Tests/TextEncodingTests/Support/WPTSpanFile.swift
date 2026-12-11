@@ -51,7 +51,7 @@ struct WPTSpanFile {
 
   /// Finds `charset="..."` near the start of the file. Everything before it is
   /// ASCII in these files, whatever the encoding.
-  private static func charset(in bytes: [UInt8]) throws -> String {
+  static func charset(in bytes: [UInt8]) throws -> String {
     let head = String(bytes.prefix(1024).map { Character(Unicode.Scalar($0)) })
     guard let start = head.range(of: "charset=\""),
       let end = head.range(of: "\"", range: start.upperBound..<head.endIndex)

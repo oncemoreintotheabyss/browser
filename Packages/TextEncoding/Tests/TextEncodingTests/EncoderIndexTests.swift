@@ -81,6 +81,44 @@ import TextEncoding
     #expect(mismatches.isEmpty)
   }
 
+  @Test func big5SkipsHKSCSAndPrefersTheLastPointerForSix() throws {
+    let index = try SpecIndex(name: "big5")
+    let entries = index.entries.filter { $0.pointer >= (0xA1 - 0x81) * 157 }
+    var pointers = Self.firstPointers(SpecIndex(entries: entries))
+    let preferringLast: Set<UInt32> = [0x2550, 0x255E, 0x2561, 0x256A, 0x5341, 0x5345]
+    for entry in entries where preferringLast.contains(entry.codePoint) {
+      pointers[entry.codePoint] = entry.pointer
+    }
+    let mismatches = try pointers.filter { codePoint, pointer in
+      let scalar = try #require(Unicode.Scalar(codePoint))
+      let trail = pointer % 157
+      let expected = [UInt8(pointer / 157 + 0x81), UInt8(trail + (trail < 0x3F ? 0x40 : 0x62))]
+      return Self.encodeOrFail(scalar, as: .big5) != expected
+    }
+    #expect(mismatches.isEmpty)
+  }
+
+  @Test(arguments: [Encoding.gb18030, .gbk])
+  func everyGB18030CodePointEncodesToItsFirstPointer(encoding: Encoding) throws {
+    let pointers = Self.firstPointers(try SpecIndex(name: "gb18030"))
+    // U+E5E5 is an error, and 18 private-use code points keep their
+    // GB18030-2005 bytes; the encoder handles both before the index, and
+    // GBK's euro sign too.
+    var handledFirst: Set<UInt32> = [
+      0xE5E5, 0xE78D, 0xE78E, 0xE78F, 0xE790, 0xE791, 0xE792, 0xE793, 0xE794, 0xE795, 0xE796,
+      0xE81E, 0xE826, 0xE82B, 0xE82C, 0xE832, 0xE843, 0xE854, 0xE864,
+    ]
+    if encoding == .gbk { handledFirst.insert(0x20AC) }
+    let mismatches = try pointers.filter { codePoint, pointer in
+      guard !handledFirst.contains(codePoint) else { return false }
+      let scalar = try #require(Unicode.Scalar(codePoint))
+      let trail = pointer % 190
+      let expected = [UInt8(pointer / 190 + 0x81), UInt8(trail + (trail < 0x3F ? 0x40 : 0x41))]
+      return Self.encodeOrFail(scalar, as: encoding) != expected
+    }
+    #expect(mismatches.isEmpty)
+  }
+
   @Test func codePointsEUCKRDoesNotHaveAreErrors() throws {
     let pointers = Self.firstPointers(try SpecIndex(name: "euc-kr"))
     let unmapped = (UInt32(0x80)...0xFFFF).filter { pointers[$0] == nil }

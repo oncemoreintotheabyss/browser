@@ -1,0 +1,19 @@
+{
+  "upstream": "encoding/big5-encoder.html",
+  "label": "big5",
+  "cases": [
+    { "name": "big5 encoder: very basic", "scalars": "58 61 62 58", "expected": "58 61 62 58" },
+    { "name": "big5 encoder: Highest-pointer BMP character excluded from encoder", "scalars": "58 9EA6 58", "expected": "58 26 23 34 30 36 31 34 3B 58" },
+    { "name": "big5 encoder: Highest-pointer character excluded from encoder", "scalars": "58 2626B 58", "expected": "58 26 23 31 35 36 32 36 37 3B 58" },
+    { "name": "big5 encoder: Lowest-pointer character included in encoder", "scalars": "58 3000 58", "expected": "58 A1 40 58" },
+    { "name": "big5 encoder: Euro; the highest-pointer character before a range of 30 unmapped pointers", "scalars": "58 20AC 58", "expected": "58 A3 E1 58" },
+    { "name": "big5 encoder: The lowest-pointer character after the range of 30 unmapped pointers", "scalars": "58 4E00 58", "expected": "58 A4 40 58" },
+    { "name": "big5 encoder: The highest-pointer character before a range of 41 unmapped pointers", "scalars": "58 27607 58", "expected": "58 C8 A4 58" },
+    { "name": "big5 encoder: The lowest-pointer character after the range of 41 unmapped pointers", "scalars": "58 FFE2 58", "expected": "58 C8 CD 58" },
+    { "name": "big5 encoder: The last character in the index", "scalars": "58 79D4 58", "expected": "58 FE FE 58" },
+    { "name": "big5 encoder: The canonical BMP test character that is not in the index", "scalars": "58 2603 58", "expected": "58 26 23 39 37 33 31 3B 58" },
+    { "name": "big5 encoder: The canonical astral test character that is not in the index", "scalars": "58 1F4A9 58", "expected": "58 26 23 31 32 38 31 36 39 3B 58" },
+    { "name": "big5 encoder: A Plane 2 character whose low 16 bits match a BMP character that has a lower pointer", "scalars": "58 203B5 58", "expected": "58 FD 6A 58" },
+    { "name": "big5 encoder: A duplicate-mapped code point that prefers the highest pointer in the encoder", "scalars": "58 2550 58", "expected": "58 F9 F9 58" }
+  ]
+}

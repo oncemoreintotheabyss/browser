@@ -14,4 +14,15 @@ enum GB18030Ranges {
     guard let range = ranges.last(where: { $0.pointer <= pointer }) else { return nil }
     return Unicode.Scalar(range.codePoint + UInt32(pointer - range.pointer))
   }
+
+  /// The index gb18030 ranges pointer for `scalar`, which is not ASCII.
+  ///
+  /// https://encoding.spec.whatwg.org/#index-gb18030-ranges-pointer
+  static func pointer(for scalar: Unicode.Scalar) -> Int {
+    if scalar == "\u{E7C7}" { return 7457 }
+    // The first range starts at U+0080, so every scalar value that is not
+    // ASCII has one.
+    let range = ranges.last { $0.codePoint <= scalar.value } ?? ranges[0]
+    return range.pointer + Int(scalar.value - range.codePoint)
+  }
 }

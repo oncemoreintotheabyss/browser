@@ -1,0 +1,12 @@
+{
+  "upstream": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-errors-stateful.html",
+  "label": "iso-2022-jp",
+  "cases": [
+    {
+      "name": "Form submission using ISO-2022-JP correctly replaces unencodables",
+      "scalars": "41 42 43 7E A4 2022 2605 661F 1F31F 661F 2605 2022 A4 7E 58 59 5A",
+      "expected": "41 42 43 7E 26 23 31 36 34 3B 26 23 38 32 32 36 3B 1B 24 42 21 7A 40 31 1B 28 42 26 23 31 32 37 37 37 35 3B 1B 24 42 40 31 21 7A 1B 28 42 26 23 38 32 32 36 3B 26 23 31 36 34 3B 7E 58 59 5A",
+      "decoded": "41 42 43 7E 26 23 31 36 34 3B 26 23 38 32 32 36 3B 2605 661F 26 23 31 32 37 37 37 35 3B 661F 2605 26 23 38 32 32 36 3B 26 23 31 36 34 3B 7E 58 59 5A"
+    }
+  ]
+}

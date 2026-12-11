@@ -1,0 +1,1 @@
+- On macOS, back, forward, reload, and new tab sit in the title bar, the address bar is a taller row above the tabs, and the engine and library menus are left to the menu bar.

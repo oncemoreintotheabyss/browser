@@ -20,7 +20,7 @@ struct AddressBar: View {
         .background(.quaternary, in: .rect(cornerRadius: 10))
         .overlay {
           RoundedRectangle(cornerRadius: 10)
-            .strokeBorder(.tint, lineWidth: isFocused ? 2 : 0)
+          .strokeBorder(.tint, lineWidth: isFocused ? 2 : 0)
         }
       #else
         .textFieldStyle(.roundedBorder)

@@ -23,9 +23,12 @@ struct TabBar: View {
       NewTabButton(viewModel: viewModel)
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
-      BrowserMenuButton(viewModel: viewModel)
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
+      // On macOS bookmarks, history, and downloads are in the menu bar.
+      #if os(iOS)
+        BrowserMenuButton(viewModel: viewModel)
+          .labelStyle(.iconOnly)
+          .buttonStyle(.borderless)
+      #endif
     }
     .padding(.horizontal, 12)
     .padding(.top, 8)

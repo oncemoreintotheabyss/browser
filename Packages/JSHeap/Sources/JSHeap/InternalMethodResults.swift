@@ -27,4 +27,8 @@ public enum ObjectOperationError: Error, Equatable, Sendable {
   /// The operation needs ToPrimitive on an object, which runs user code. The
   /// interpreter converts the value first, observably, and calls again.
   case needsPrimitive
+  /// A typed array's element was given an object: ToNumber runs user code.
+  /// The interpreter converts the value once and calls again with the
+  /// Number.
+  case needsNumber
 }

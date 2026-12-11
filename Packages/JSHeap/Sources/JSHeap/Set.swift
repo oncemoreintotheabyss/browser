@@ -14,7 +14,10 @@ extension JSHeap {
     receiver: JSValue
   ) throws(ObjectOperationError) -> SetResult {
     let found = ownPropertyOnChain(from: object, key)
-    if let (holder, property) = found {
+    if case .typedArray(let typedArray, let index) = found {
+      return try typedArraySet(typedArray, index, key, value, receiver: receiver)
+    }
+    if case .property(let holder, let property) = found {
       if property.isAccessor {
         if property.setter.isUndefined { return .completed(false) }
         return .callSetter(property.setter, receiver: receiver)
@@ -67,18 +70,45 @@ extension JSHeap {
     return .completed(try defineOwnProperty(receiverObject, key, PropertyDescriptor(value: value)))
   }
 
+  /// A typed array's [[Set]] for a numeric key, reached on the object or
+  /// its prototype chain: the element itself when the typed array is the
+  /// receiver, nothing for a missing element, and otherwise OrdinarySet
+  /// with the element as ownDesc, which defines the property on the
+  /// receiver.
+  ///
+  /// ECMA-262 section 10.4.5.5: <https://tc39.es/ecma262/#sec-typedarray-set>
+  private mutating func typedArraySet(
+    _ typedArray: JSObject,
+    _ index: Double,
+    _ key: PropertyKey,
+    _ value: JSValue,
+    receiver: JSValue
+  ) throws(ObjectOperationError) -> SetResult {
+    if receiver == .object(typedArray) {
+      try setTypedArrayElement(typedArray, at: index, converting: value)
+      return .completed(true)
+    }
+    guard isValidIntegerIndex(typedArray, index) else { return .completed(true) }
+    return try setOnReceiver(key, value, receiver: receiver)
+  }
+
   /// The first own property for `key` on the object or its prototype chain,
   /// and the object that has it: the ownDesc OrdinarySetWithOwnDescriptor
-  /// ends up acting on.
-  private func ownPropertyOnChain(
-    from object: JSObject,
-    _ key: PropertyKey
-  ) -> (holder: JSObject, property: OwnProperty)? {
+  /// ends up acting on. A typed array met first with a numeric key ends the
+  /// walk instead, since its own [[Set]] decides.
+  private func ownPropertyOnChain(from object: JSObject, _ key: PropertyKey) -> SetTarget? {
     var cursor: JSObject? = object
     while let current = cursor {
-      if let property = ownProperty(of: current, key) { return (current, property) }
+      if let index = typedArrayIndex(current, key) { return .typedArray(current, index) }
+      if let property = ownProperty(of: current, key) { return .property(current, property) }
       cursor = getPrototypeOf(current)
     }
     return nil
   }
+}
+
+/// What [[Set]] found walking up the prototype chain.
+private enum SetTarget {
+  case property(JSObject, OwnProperty)
+  case typedArray(JSObject, Double)
 }

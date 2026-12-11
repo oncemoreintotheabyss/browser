@@ -6,7 +6,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The JavaScript engine's memory: the value type, heap strings and symbols, the atom table, ordinary and array objects with the ECMA-262 internal methods that need no evaluation of user code, function objects and the environments closures keep, and the garbage collector that decides when all of them die.
 
-Not here: running functions (the interpreter, `Packages/JSInterpreter/`), built-in constructors, proxies, typed arrays, BigInt arithmetic, and modules. Numeric conversions come from `Packages/JSNumerics/`.
+Typed arrays are here as far as their internal methods need: the bytes of ArrayBuffers and the TypedArray exotic object kind.
+
+Not here: running functions (the interpreter, `Packages/JSInterpreter/`), built-in constructors (the `ArrayBuffer` and `%TypedArray%` built-ins included), proxies, BigInt arithmetic, and modules. Numeric conversions come from `Packages/JSNumerics/`.
 
 ## Contract
 
@@ -26,6 +28,7 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - The register file: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, `heap[register:]`, all inlinable, over the root stack.
 - Host data and tracing for Bindings: `setHostData(_:of:)`, `hostData(of:)`, the `HostTracer` protocol and `HostMarker`, and `collectGarbage(hostTracer:)`.
 - Internal slots of built-in objects: `InternalSlots` (a `kind` the interpreter numbers, strong `values`, untraced `positions` for Map and Set lookups, weak-keyed `ephemerons` for WeakMap, WeakSet, and WeakRef, FinalizationRegistry `weakCells` of `WeakCell`, and the `finalized` held values a collection moved out of them), with `internalSlots(of:)`, `setInternalSlots(_:of:)`, and `withInternalSlots(of:_:)` to change them in place.
+- ArrayBuffers and typed arrays: `ArrayBufferData` (the bytes, nil once detached, `maxByteLength` of a resizable buffer, `isShared`) with `makeArrayBuffer(_:prototype:)`, `arrayBufferData(of:)`, and `withArrayBufferData(of:_:)`; `TypedArrayView` (buffer, `TypedArrayElementType`, byte offset, and a length that is nil when it tracks the buffer) with `makeTypedArray(_:prototype:)`, `typedArrayView(of:)`, `typedArrayLength(of:)` (nil when out of bounds or detached), `isValidIntegerIndex`, `typedArrayElement(_:at:)`, and `setTypedArrayElement(_:at:_:)`. `TypedArrayElementType` has `size` and the byte conversions `load(from:at:littleEndian:)` and `store(_:into:at:littleEndian:)`, which DataView uses too. A typed array's internal methods treat canonical numeric keys as elements; given an object as an element's value, they throw `needsNumber` for the interpreter to run ToNumber once and call again.
 - The collector: `collectGarbageIfDue()` at safepoints, `collectGarbage()`, and `CollectionPolicy` (`.standard`, `.stress`). Roots: `openRootScope`, `root`, `heap[root]`, `closeRootScope`; `makePersistentRoot`, `value(of:)`, `releasePersistentRoot`; `makeWeakReference(to:)`, `target(of:)`, `releaseWeakReference`.
 
 Consumed: `Packages/JSNumerics/` by relative path, for `stringToNumber` and `toUInt32`.
@@ -59,6 +62,10 @@ The object-storage table's last row is not a candidate but `JSHeap` itself, driv
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### Typed arrays are an object kind; their buffers are bytes in a side map
+
+A typed array's numeric keys reach every internal method, through prototype walks too ([[Get]] on an object inheriting from a typed array never looks past it for `"1.5"`), so the kind lives where those walks are: `.typedArray` rows, with the view in a side map keyed by row and each ArrayBuffer's `[UInt8]` in another, both freed with the object. The heap knows only what the internal methods need (where the bytes are, whether the buffer is detached, how long it is now); constructing, detaching, resizing, and transferring are the interpreter's, done by changing `ArrayBufferData`. Rejected: having the interpreter intercept typed arrays before calling the heap (more than a hundred call sites, and the heap's own prototype walks would still treat a typed array as ordinary); a generic "exotic, ask the interpreter" result from every internal method (the same call sites, each handling a new case, for a kind the heap can answer itself without user code); and the bytes as `InternalSlots` values (a `JSValue` per byte, and the heap would have to interpret slots it promises not to).
 
 ### Internal slots of built-ins are opaque values in a side map
 

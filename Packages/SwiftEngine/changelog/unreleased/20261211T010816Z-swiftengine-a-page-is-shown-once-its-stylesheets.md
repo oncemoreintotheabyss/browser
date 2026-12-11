@@ -1,0 +1,1 @@
+- SwiftEngine: a page is shown once its stylesheets are in, without waiting for its images, and drawn again as they arrive.

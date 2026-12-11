@@ -1,0 +1,1 @@
+- SwiftEngine: redrawing a page as images land keeps each band's old picture until the new one is drawn, and keeps the reader's place when content above it grows.

@@ -66,6 +66,37 @@ import Typesetting
     #expect(cache.images.isEmpty)
   }
 
+  /// A band of a new rendering shows the old picture until its own is drawn, so redrawing the
+  /// page as images land does not blank it.
+  @Test func anOldPictureStandsInUntilTheNewOneIsDrawn() async throws {
+    let bands = try await bands()
+    let cache = BandImageCache()
+    cache.show(rendering: 1)
+    await draw(0, of: bands, into: cache)
+    let old = try #require(cache.images[BandKey(rendering: 1, band: 0, scale: 2)])
+    let key = BandKey(rendering: 2, band: 0, scale: 2)
+
+    cache.show(rendering: 2)
+    #expect(cache.picture(for: key, size: bands.size(ofBand: 0)) === old)
+
+    await draw(0, of: bands, into: cache, rendering: 2)
+    let new = try #require(cache.images[key])
+    #expect(cache.picture(for: key, size: bands.size(ofBand: 0)) === new)
+    #expect(cache.standIns.isEmpty)
+  }
+
+  /// After a resize the old picture is the wrong size for the band, and is not shown.
+  @Test func aPictureOfAnotherSizeDoesNotStandIn() async throws {
+    let bands = try await bands()
+    let cache = BandImageCache()
+    cache.show(rendering: 1)
+    await draw(0, of: bands, into: cache)
+
+    cache.show(rendering: 2)
+    let narrower = Size(width: 600, height: bands.size(ofBand: 0).height)
+    #expect(cache.picture(for: BandKey(rendering: 2, band: 0, scale: 2), size: narrower) == nil)
+  }
+
   @Test func theLeastRecentlyUsedPictureGoesFirst() async throws {
     let bands = try await bands()
     let cache = BandImageCache(capacity: 1)

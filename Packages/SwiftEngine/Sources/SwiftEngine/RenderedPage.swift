@@ -131,6 +131,31 @@ struct RenderedPage: Sendable {
     }
   }
 
+  /// The element at the top of the view when it is scrolled to `position`, and how far below
+  /// the view's top it starts; nil at the top of the page, which needs no anchor. The element
+  /// is the deepest under the middle of the view's top edge, so it moves with what the reader
+  /// is looking at. A simplified form of CSS Scroll Anchoring's anchor node selection.
+  ///
+  /// https://drafts.csswg.org/css-scroll-anchoring/#anchor-node-selection
+  func scrollAnchor(at position: Double, viewportWidth: Double) -> ScrollAnchor? {
+    guard position > 0,
+      let styledNode = hitTester.node(at: Point(x: viewportWidth / 2, y: position + 1))
+    else { return nil }
+    let node = styledDocument.node(for: styledNode)
+    guard let top = top(of: node) else { return nil }
+    return ScrollAnchor(node: node, offset: top - position)
+  }
+
+  /// Where to scroll so `anchor`'s element is as far below the view's top as it was; nil when
+  /// it has no box here.
+  func scrollPosition(keeping anchor: ScrollAnchor) -> Double? {
+    top(of: anchor.node).map { $0 - anchor.offset }
+  }
+
+  private func top(of node: NodeID) -> Double? {
+    styledDocument.styledNode(for: node).flatMap { hitTester.top(ofAny: [$0]) }
+  }
+
   /// The address of the link under `point`, in the page's coordinates, or
   /// nil when there is no link there.
   /// The `download` attribute of the link at `point`, if it has one.

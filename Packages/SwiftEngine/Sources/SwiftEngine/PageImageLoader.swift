@@ -48,38 +48,46 @@ struct PageImageLoader {
   }
 
   func images() async -> PageImages {
+    await images { _ in }
+  }
+
+  /// The images, with `arriving` hearing those decoded so far each time one more is. Each
+  /// distinct URL is numbered by its place in tree order, so an image keeps its number however
+  /// the fetches finish.
+  func images(arriving: (PageImages) -> Void) async -> PageImages {
     var order: [WebURL] = []
     for (_, url) in sources where !order.contains(url) {
       order.append(url)
     }
-    let decoded = await withTaskGroup(of: (Int, DecodedImage?).self) { group in
+    return await withTaskGroup(of: (Int, DecodedImage?).self) { group in
       for (index, url) in order.enumerated() {
         group.addTask { (index, await image(at: url)) }
       }
-      var decoded: [Int: DecodedImage] = [:]
+      var images = PageImages()
       for await (index, image) in group {
-        decoded[index] = image
+        guard let image else { continue }
+        add(image, numbered: UInt64(index + 1), from: order[index], to: &images)
+        arriving(images)
       }
-      return decoded
+      return images
     }
-    var images = PageImages()
-    var contents: [WebURL: ReplacedContent] = [:]
-    for (index, url) in order.enumerated() {
-      guard let image = decoded[index] else { continue }
-      let identifier = UInt64(images.decoded.count + 1)
-      images.decoded[ImageIdentifier(rawValue: identifier)] = image.image
-      contents[url] = ReplacedContent(
-        image: identifier,
-        naturalWidth: Double(image.naturalDimensions.width),
-        naturalHeight: Double(image.naturalDimensions.height),
-        pixelWidth: Double(image.image.width),
-        pixelHeight: Double(image.image.height)
-      )
+  }
+
+  /// Puts `image` in `images` as number `number`, shown by every element whose source is `url`.
+  private func add(
+    _ image: DecodedImage, numbered number: UInt64, from url: WebURL, to images: inout PageImages
+  ) {
+    images.decoded[ImageIdentifier(rawValue: number)] = image.image
+    let content = ReplacedContent(
+      image: number,
+      naturalWidth: Double(image.naturalDimensions.width),
+      naturalHeight: Double(image.naturalDimensions.height),
+      pixelWidth: Double(image.image.width),
+      pixelHeight: Double(image.image.height)
+    )
+    for (element, source) in sources where source == url {
+      images.contents[element] = content
     }
-    for (element, url) in sources {
-      images.contents[element] = contents[url]
-    }
-    return images
   }
 
   /// How many fetches `images()` makes: one per distinct URL.

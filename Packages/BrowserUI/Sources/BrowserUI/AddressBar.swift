@@ -15,6 +15,11 @@ struct AddressBar: View {
       .focused($isFocused)
       .frame(minWidth: 120, maxWidth: .infinity)
       .onSubmit(submit)
+      .dropDestination(for: URL.self) { urls, _ in
+        guard let url = urls.first, url.isFileURL else { return false }
+        viewModel.openFile(url)
+        return true
+      }
       .onKeyPress(.downArrow) {
         viewModel.highlightNextSuggestion() ? .handled : .ignored
       }

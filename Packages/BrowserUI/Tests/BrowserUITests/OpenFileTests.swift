@@ -32,6 +32,16 @@ struct OpenFileTests {
   }
 
   @Test
+  func `a file dropped on a tab's address bar opens in that tab`() throws {
+    let tab = try #require(viewModel.openTab())
+    tab.addressText = "typed"
+
+    tab.openFile(Self.page)
+
+    #expect(tab.addressText == Self.page.absoluteString)
+  }
+
+  @Test
   func `a file opens in a new tab when the window has none`() throws {
     viewModel.openFile(Self.page)
 

@@ -21,6 +21,8 @@ struct TypedAddressTests {
     ("about:blank", "about:blank"),
     ("file:///tmp/page.html", "file:///tmp/page.html"),
     ("data:text/html,hello", "data:text/html,hello"),
+    ("/tmp/page.html", "file:///tmp/page.html"),
+    ("/tmp/my page.html", "file:///tmp/my%20page.html"),
   ])
   func `text that is an address becomes a URL`(text: String, expected: String) {
     let typedAddress = TypedAddress(text: text)

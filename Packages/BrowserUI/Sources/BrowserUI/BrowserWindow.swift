@@ -60,14 +60,6 @@ public struct BrowserWindow: View {
           .sheet(item: Bindable(viewModel).presentedSheet) { sheet in
             sheetContent(sheet, in: viewModel)
           }
-          .fileImporter(
-            isPresented: Bindable(viewModel).isChoosingFile,
-            allowedContentTypes: [.html, .plainText, .image, .svg]
-          ) { result in
-            if case .success(let url) = result {
-              viewModel.openFile(url)
-            }
-          }
           .dropDestination(for: URL.self) { urls, _ in
             guard let url = urls.first, url.isFileURL else { return false }
             viewModel.openFile(url)
@@ -77,8 +69,26 @@ public struct BrowserWindow: View {
         Color.clear
       }
     }
+    // Outside the chain that carries the sheets: a file importer beside
+    // `.sheet` modifiers on one view never presents.
+    .fileImporter(
+      isPresented: isChoosingFile,
+      allowedContentTypes: [.html, .plainText, .image, .svg]
+    ) { result in
+      if case .success(let url) = result {
+        viewModel?.openFile(url)
+      }
+    }
     .task(openFirstTabs)
     .environment(model.siteIcons)
+  }
+
+  /// Whether the window is asking which file to open.
+  private var isChoosingFile: Binding<Bool> {
+    Binding(
+      get: { viewModel?.isChoosingFile ?? false },
+      set: { viewModel?.isChoosingFile = $0 }
+    )
   }
 
   /// The selected tab. Each tab is a distinct view, so that one tab's focus

@@ -15,10 +15,10 @@ extension BrowserWindowViewModel {
   /// Opens `url`, a file the user picked or dropped, in the selected tab, or in a new tab when
   /// the window has none.
   func openFile(_ url: URL) {
-    _ = url.startAccessingSecurityScopedResource()
     if let selectedTab {
-      selectedTab.load(url)
+      selectedTab.openFile(url)
     } else {
+      _ = url.startAccessingSecurityScopedResource()
       openTab(loading: url)
     }
   }

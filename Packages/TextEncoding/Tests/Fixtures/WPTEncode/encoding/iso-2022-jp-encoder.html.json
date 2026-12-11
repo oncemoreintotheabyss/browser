@@ -1,0 +1,18 @@
+{
+  "upstream": "encoding/iso-2022-jp-encoder.html",
+  "label": "iso-2022-jp",
+  "cases": [
+    { "name": "iso-2022-jp encoder: very basic", "scalars": "73", "expected": "73" },
+    { "name": "iso-2022-jp encoder: basics", "scalars": "A5 203E 73 5C FF90 4F69", "expected": "1B 28 4A 5C 7E 73 1B 28 42 5C 1B 24 42 25 5F 50 50 1B 28 42" },
+    { "name": "iso-2022-jp encoder: Katakana", "scalars": "FF61", "expected": "1B 24 42 21 23 1B 28 42" },
+    { "name": "iso-2022-jp encoder: jis0208", "scalars": "393", "expected": "1B 24 42 26 23 1B 28 42" },
+    { "name": "iso-2022-jp encoder: SO/SI ESC", "scalars": "E F 1B 78", "expected": "26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 78" },
+    { "name": "iso-2022-jp encoder: Roman SO/SI ESC", "scalars": "203E E F 1B 78", "expected": "1B 28 4A 7E 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 78 1B 28 42" },
+    { "name": "iso-2022-jp encoder: Katakana SO/SI ESC", "scalars": "FF61 E F 1B 78", "expected": "1B 24 42 21 23 1B 28 42 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 78" },
+    { "name": "iso-2022-jp encoder: jis0208 SO/SI ESC", "scalars": "393 E F 1B 78", "expected": "1B 24 42 26 23 1B 28 42 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 26 23 36 35 35 33 33 3B 78" },
+    { "name": "iso-2022-jp encoder: U+FFFD", "scalars": "FFFD", "expected": "26 23 36 35 35 33 33 3B" },
+    { "name": "iso-2022-jp encoder: Roman U+FFFD", "scalars": "203E FFFD", "expected": "1B 28 4A 7E 26 23 36 35 35 33 33 3B 1B 28 42" },
+    { "name": "iso-2022-jp encoder: Katakana U+FFFD", "scalars": "FF61 FFFD", "expected": "1B 24 42 21 23 1B 28 42 26 23 36 35 35 33 33 3B" },
+    { "name": "iso-2022-jp encoder: jis0208 U+FFFD", "scalars": "393 FFFD", "expected": "1B 24 42 26 23 1B 28 42 26 23 36 35 35 33 33 3B" }
+  ]
+}

@@ -1,6 +1,6 @@
 # Encoding Standard data files
 
-Copied unmodified from the WHATWG Encoding Standard, <https://encoding.spec.whatwg.org/>, retrieved 2026-12-03.
+Copied unmodified from the WHATWG Encoding Standard, <https://encoding.spec.whatwg.org/>, retrieved 2026-12-03 (`index-iso-2022-jp-katakana.txt` on 2026-12-11).
 
 | File | Source |
 | --- | --- |

@@ -39,7 +39,7 @@ public struct StreamingEncoder: Sendable {
     // End-of-queue. An encoder may emit bytes for it before it finishes.
     while true {
       switch process(nil, into: &output) {
-      case .byte, .bytes: continue
+      case .byte, .bytes, .bytesThenRestore: continue
       case .error, .finished: return nil
       }
     }
@@ -60,17 +60,23 @@ public struct StreamingEncoder: Sendable {
     }
   }
 
-  /// Runs the handler on one item of input and appends any bytes it returns.
+  /// Runs the handler on one item of input, again for as long as it restores
+  /// the item, and appends the bytes it returns.
   private mutating func process(
     _ scalar: Unicode.Scalar?,
     into output: inout [UInt8]
   ) -> EncoderResult {
-    let result = encoder.handle(scalar)
-    switch result {
-    case .byte(let byte): output.append(byte)
-    case .bytes(let bytes): output.append(contentsOf: bytes)
-    case .error, .finished: break
+    while true {
+      let result = encoder.handle(scalar)
+      switch result {
+      case .byte(let byte): output.append(byte)
+      case .bytes(let bytes): output.append(contentsOf: bytes)
+      case .bytesThenRestore(let bytes):
+        output.append(contentsOf: bytes)
+        continue
+      case .error, .finished: break
+      }
+      return result
     }
-    return result
   }
 }

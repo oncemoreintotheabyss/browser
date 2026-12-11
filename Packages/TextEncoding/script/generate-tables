@@ -179,11 +179,12 @@ module TableGenerator
 
     # The index file's name without "index-" and ".txt" => the Swift property.
     INDEXES = {
-      'big5'    => 'big5',
-      'euc-kr'  => 'eucKR',
-      'gb18030' => 'gb18030',
-      'jis0208' => 'jis0208',
-      'jis0212' => 'jis0212'
+      'big5'                 => 'big5',
+      'euc-kr'               => 'eucKR',
+      'gb18030'              => 'gb18030',
+      'iso-2022-jp-katakana' => 'iso2022JPKatakana',
+      'jis0208'              => 'jis0208',
+      'jis0212'              => 'jis0212'
     }.freeze
 
     def initialize(name:)
@@ -219,16 +220,22 @@ module TableGenerator
     end
 
     def generate_whole(part_count)
-      rows = (1..part_count).map { "    #{@property}Part#{it}," }
       body = <<~SWIFT
         extension CodePointIndex {
           /// Index #{@name}.
-          static let #{@property} = CodePointIndex(parts: [
-        #{rows.join("\n")}
-          ])
+          static let #{@property} = CodePointIndex(parts: #{parts_literal(part_count)})
         }
       SWIFT
       SwiftFile.new(name: "CodePointIndex+#{@name}.swift", source: @index.file_name).write(body)
+    end
+
+    # The array of parts, written as `swift format` would: on one line when
+    # there is one part, one part per line otherwise.
+    def parts_literal(part_count)
+      return "[#{@property}Part1]" if part_count == 1
+
+      rows = (1..part_count).map { "    #{@property}Part#{it}," }
+      "[\n#{rows.join("\n")}\n  ]"
     end
   end
 

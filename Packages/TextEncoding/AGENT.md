@@ -45,6 +45,9 @@ What is used from `encoding/` so far:
 | `api-invalid-label.any.js` | loop ported, data from `resources/encodings.js` |
 | `api-replacement-encodings.any.js` | loop ported, data from `resources/encodings.js` |
 | `iso-2022-jp-decoder.any.js` | ported |
+| `iso-2022-jp-encoder.html` | ported to `Tests/Fixtures/WPTEncode/`, the expected query percent-decoded |
+| `legacy-mb-japanese/*/*-encode-*.html` (34 files) | as the EUC-KR encode tests |
+| `legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-errors-stateful.html` | ported to `Tests/Fixtures/WPTEncode/` |
 | `legacy-mb-japanese/euc-jp/eucjp-decode*.html` (4 files) | the `eucjp_chars*.html` and `eucjp_errors.html` resources decoded from `Suites/wpt`; expectations of the errors test ported to `Tests/Fixtures/WPTData/` |
 | `legacy-mb-japanese/iso-2022-jp/iso2022jp-decode*.html` (3 files) | the same, with `iso2022jp_*.html` |
 | `legacy-mb-japanese/shift_jis/sjis-decode*.html` (9 files) | the same, with `sjis_*.html` |
@@ -75,11 +78,11 @@ Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`
 ## Status and next steps
 
 Every encoding in the standard has its decoder, and there are no expected failures.
-UTF-8, the single-byte encodings, x-user-defined, and EUC-KR have their encoders; the other legacy multi-byte encodings use `PendingEncoder`, which encodes only ASCII.
+UTF-8, the single-byte encodings, x-user-defined, EUC-KR, EUC-JP, ISO-2022-JP, and Shift_JIS have their encoders; Big5, gb18030, and GBK use `PendingEncoder`, which encodes only ASCII.
 
 Next, in rough order of value:
 
-1. The rest of the legacy multi-byte encoders: Japanese (#798), Chinese (#799). Their `*-encode-*` and `*-encoder.*` web-platform-tests then run the way the EUC-KR ones do.
+1. The Chinese legacy multi-byte encoders (#799). Their `*-encode-*` and `*-encoder.*` web-platform-tests then run the way the Korean and Japanese ones do.
 2. A fast path for runs of ASCII in `StreamingDecoder`, and for UTF-8 in general. The decoders go one byte at a time through an existential, which is correct and slow.
 3. `TextDecoderStream` and `TextEncoderStream` semantics, once the Streams package exists.
 4. When a loader exists: run the document-level tests listed above against it.
@@ -90,6 +93,9 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **ISO-2022-JP encode tests compare without a final escape to ASCII.** Upstream's `normalizeStr` in `iso2022jp-encoder.js` drops a trailing ESC ( B from both sides, because some pages' expectations have it and some strip it; the comparison here does the same for ISO-2022-JP. The error pages replace `normalizeStr`, but a character reference never ends in an escape, so it changes nothing there.
+- **Encoder tests whose input is not in the name are ported to `Tests/Fixtures/WPTEncode/`**, one JSON file per upstream file, with the input as scalar values and the expectation percent-decoded to bytes (by a throwaway script, as with the other ported fixtures). They are left out of the name-driven run. `iso2022jp-encode-form-errors-stateful.html` also checks the submitted bytes decode back; its fixture says what to, under `decoded`.
+- **The encoder's "restore" is a result, `bytesThenRestore`.** ISO-2022-JP's handler emits an escape sequence and asks for the same scalar value again; `StreamingEncoder` appends the bytes and hands the scalar value back until the handler settles. Rejected: the handler calling itself, which cannot return an escape and an error together (the jis0208 state escapes to ASCII before reporting an error).
 - **The encode-form and encode-href tests take their cases from the subtests' names.** Upstream builds each subtest from a code point and its own reference encoder's output (`eucjpEncoder` and the like), and writes both into the name ("U+AC00 가 %B0%A1"). WPTSubtests already runs the file to count it, so the names come with the count: the expectations are upstream's, computed by upstream's code, and nothing is transcribed. The form or link is replaced by the "encode" hook, which both paths call; upstream compares the query percent-decoded, so comparing bytes is the same check. Rejected: porting the reference encoders (a second copy of the algorithm under test) and building the expectations from the index files alone (the index tests here already do that, and it would not be upstream's oracle).
 - **Encoders mirror the decoders: one `ScalarEncoder` per encoding, a handler per item, and `StreamingEncoder` running it.** The "html" error mode is `encode or fail` in a loop that encodes "&#NNN;" after each error, which is what processing the queue with the reference prepended does. An encoding without its encoder yet uses `PendingEncoder` (ASCII only), as the decoders once used `PendingDecoder`. A legacy multi-byte encoder finds pointers through `PointerIndex`, a dictionary built from the `CodePointIndex` on first use. Rejected: a linear search per scalar value (index gb18030 has 23,940 entries), and generating the reverse tables (twice the generated code for what a few milliseconds compute).
 - **`StreamingEncoder` encodes with the output encoding.** The standard asserts that nobody asks for the encoder of replacement or UTF-16; every caller first gets the output encoding, which is UTF-8 for those. Doing that inside means a mistaken caller gets UTF-8 instead of a trap on web content.

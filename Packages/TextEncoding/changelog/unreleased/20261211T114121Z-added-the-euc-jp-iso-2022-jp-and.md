@@ -1,0 +1,1 @@
+- Added the EUC-JP, ISO-2022-JP, and Shift_JIS encoders, and ran web-platform-tests' Japanese encode tests.

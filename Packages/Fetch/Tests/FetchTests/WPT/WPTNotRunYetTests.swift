@@ -11,6 +11,8 @@ import WPTSubtests
   /// through the data file they read, whose cases are reported instead.
   static let filesRun: Set<String> = [
     "fetch/api/redirect/redirect-count.any.js",
+    "fetch/api/redirect/redirect-empty-location.any.js",
+    "fetch/api/redirect/redirect-location.any.js",
     "fetch/api/redirect/redirect-method.any.js",
     "fetch/api/redirect/redirect-mode.any.js",
     "fetch/api/redirect/redirect-schemes.any.js",

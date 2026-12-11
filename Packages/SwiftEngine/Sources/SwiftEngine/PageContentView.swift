@@ -59,8 +59,9 @@ struct PageContentView: View {
       }
     }
     // The viewport is the space the page is given, never the size of what
-    // it shows.
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    // it shows. Without the minimums the frame takes the old rendering's
+    // size when the window gets smaller, so the page is never told it shrank.
+    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
     .focusable()
     .focusEffectDisabled()
     .focused($isFocused)

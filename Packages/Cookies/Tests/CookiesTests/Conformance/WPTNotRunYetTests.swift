@@ -11,15 +11,18 @@ import WPTSubtests
 
   /// The upstream test files whose cases are ported by hand and run.
   static let filesRun: Set<String> = [
+    "cookies/attributes/attributes-ctl.sub.html",
     "cookies/attributes/invalid.html",
     "cookies/attributes/max-age.html",
     "cookies/attributes/path.html",
+    "cookies/name/name-ctl.html",
     "cookies/name/name.html",
     "cookies/prefix/__host.header.html",
     "cookies/prefix/__host.header.https.html",
     "cookies/prefix/__secure.header.html",
     "cookies/prefix/__secure.header.https.html",
     "cookies/size/name-and-value.html",
+    "cookies/value/value-ctl.html",
     "cookies/value/value.html",
   ]
 

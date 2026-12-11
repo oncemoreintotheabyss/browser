@@ -12,7 +12,8 @@ import WebURL
 /// The test does what `cookies/resources/cookie-test.js` does with a fresh store: a same-origin
 /// `fetch` of `/cookies/resources/cookie.py?set=...` answers with the `Set-Cookie` headers, then
 /// `document.cookie` is read in `/cookies/resources/echo-cookie.html` (`defaultPath`, the
-/// default) or in the test page itself.
+/// default) or in the test page itself. Each `Set-Cookie` value is first read as an HTTP
+/// response carries it (`SetCookieField`).
 struct WPTCookieParsingTests {
   private struct Case: Decodable {
     var name: String
@@ -54,8 +55,9 @@ struct WPTCookieParsingTests {
     let store = InMemoryCookieStore(clock: ManualClock())
     let setURL = WebURL("\(Self.origin)/cookies/resources/cookie.py?set=")!
     for header in testCase.cookie {
+      let received = SetCookieField.received(header)
       try await store.receive(
-        setCookie: header, for: CookieRequest(url: setURL, sameSiteStatus: .sameSite))
+        setCookie: received, for: CookieRequest(url: setURL, sameSiteStatus: .sameSite))
     }
 
     let readURL =

@@ -53,12 +53,12 @@ The parser tests run as the suite's own server runs them (`HTTPStateParserTests`
 - An empty `Domain` after a real one (`domain=foo.example.org; domain=`): RFC 6265 5.2.3 ignored an empty `Domain`; draft 22 5.6.3 keeps it, so the last `Domain` is empty and the cookie is host-only. optional-domain0042.
 - A percent-encoded request path (`/cookie-parser-result/f%6Fo/bar` against `Path=/cookie-parser-result/foo/bar`): the corpus expects decoding; draft 22 5.6 says not to decode and 5.1.4 compares octets. disabled-path0029.
 
-web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, `attributes/max-age.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, and `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`.
+web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, `attributes/max-age.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`, and the control-character files `name/name-ctl.html`, `value/value-ctl.html`, and `attributes/attributes-ctl.sub.html` by `WPTControlCharacterTests`. Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page; nothing else of the DOM is involved.
 
 | Ported file | Passing | Total |
 | --- | ---: | ---: |
 | `cookies/name/name.html` | 45 | 45 |
-| `cookies/value/value.html` | 25 | 26 |
+| `cookies/value/value.html` | 26 | 26 |
 | `cookies/attributes/invalid.html` | 26 | 26 |
 | `cookies/attributes/max-age.html` | 10 | 10 |
 | `cookies/attributes/path.html` | 21 | 21 |
@@ -67,8 +67,18 @@ web-platform-tests `cookies/` is driven by scripts and a server, so its data-sha
 | `cookies/prefix/__host.header.https.html` | 20 | 20 |
 | `cookies/prefix/__secure.header.html` | 16 | 16 |
 | `cookies/prefix/__secure.header.https.html` | 16 | 16 |
+| `cookies/name/name-ctl.html` | 65 | 66 |
+| `cookies/value/value-ctl.html` | 65 | 66 |
+| `cookies/attributes/attributes-ctl.sub.html` | 428 | 429 |
 
-The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. The one failure, "Set cookie but ignore value after LF", is the server's HTTP layer ending the header at the LF; given the whole string, draft 22 5.6 step 1 ignores it. What a `Set-Cookie` value with a bare LF becomes is up to `Fetch`'s HTTP parser. Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the `document.cookie` tests (they need a DOM).
+The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces. That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore.
+
+The control-character files expect three things draft 22 and `Fetch` do otherwise, kept as expected failures:
+
+- "Cookie with %xa in name is rejected or modified (HTTP).", in both `name-ctl.html` and `value-ctl.html`: the server sends `Set-Cookie: test10` LF `name=10`. The test accepts a failed fetch or `test10 name=10`; `Fetch` takes the bare LF as the end of the line (RFC 9112 2.2) and ignores `name=10`, a line with no colon, so the store gets `test10`, a cookie with an empty name (draft 22 5.6 step 3).
+- "Cookie with %x9 after Secure attribute is handled correctly." expects `Secure` followed by a tab to set the cookie from an `http` page. Draft 22 5.6 trims the tab, so the attribute is `Secure`, and 5.7 step 13 ignores a secure cookie set from a non-secure page.
+
+Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
 `COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", and "wpt cookies", under the area "Networking".
 

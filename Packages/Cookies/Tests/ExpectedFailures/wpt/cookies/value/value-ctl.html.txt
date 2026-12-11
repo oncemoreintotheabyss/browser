@@ -1,0 +1,1 @@
+Cookie with %xa in name is rejected or modified (HTTP).

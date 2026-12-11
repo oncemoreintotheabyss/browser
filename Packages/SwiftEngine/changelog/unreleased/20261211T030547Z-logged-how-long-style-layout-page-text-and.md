@@ -1,0 +1,1 @@
+- Logged how long style, layout, page text, and paint each take in a rendering.

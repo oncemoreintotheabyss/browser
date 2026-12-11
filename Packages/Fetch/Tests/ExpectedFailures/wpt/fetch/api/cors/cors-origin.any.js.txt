@@ -1,0 +1,1 @@
+CORS preflight [PUT] [origin OK]

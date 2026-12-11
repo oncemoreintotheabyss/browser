@@ -10,6 +10,11 @@ import WPTSubtests
   /// The upstream test files whose cases a ratchet here checks: ported by hand, or run
   /// through the data file they read, whose cases are reported instead.
   static let filesRun: Set<String> = [
+    "fetch/api/cors/cors-basic.any.js",
+    "fetch/api/cors/cors-multiple-origins.sub.any.js",
+    "fetch/api/cors/cors-no-preflight.any.js",
+    "fetch/api/cors/cors-origin.any.js",
+    "fetch/api/cors/cors-redirect.any.js",
     "fetch/api/redirect/redirect-back-to-original-origin.any.js",
     "fetch/api/redirect/redirect-count.any.js",
     "fetch/api/redirect/redirect-empty-location.any.js",

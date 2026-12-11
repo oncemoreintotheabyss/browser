@@ -45,7 +45,19 @@ public struct BrowserWindow: View {
             SignInSheet(request: request) { model.signIns.answer($0) }
           }
           .safeAreaBar(edge: .top) {
-            TabBar(viewModel: viewModel)
+            VStack(spacing: 0) {
+              // On macOS the address bar is a row of its own above the tabs:
+              // in the toolbar, focus set from code never reaches it.
+              #if os(macOS)
+                if let tab = viewModel.selectedTab {
+                  AddressBar(viewModel: tab)
+                    .id(tab.id)
+                    .padding(.horizontal, 12)
+                    .padding(.top, 8)
+                }
+              #endif
+              TabBar(viewModel: viewModel)
+            }
           }
           .focusedSceneValue(viewModel)
           .onChange(of: viewModel.hasNoTabsLeft, closeWhenNoTabsAreLeft)
@@ -98,7 +110,8 @@ public struct BrowserWindow: View {
     if let tab = viewModel.selectedTab {
       BrowserTab(
         viewModel: tab,
-        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : []
+        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : [],
+        openTab: { _ = viewModel.openTab() }
       )
       .id(tab.id)
     } else {

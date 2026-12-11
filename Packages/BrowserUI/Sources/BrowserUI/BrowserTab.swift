@@ -9,6 +9,9 @@ struct BrowserTab: View {
   /// The engines the tab can switch between. Empty when there is no choice.
   let engineChoices: [any Engine]
 
+  /// Opens a new tab in the window.
+  let openTab: () -> Void
+
   var body: some View {
     content
       // A click on the page ends editing the address, and still reaches the
@@ -24,12 +27,30 @@ struct BrowserTab: View {
       }
       .safeAreaBar(edge: .top) {
         VStack(spacing: 0) {
-          NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
+          #if os(iOS)
+            NavigationBar(viewModel: viewModel, engineChoices: engineChoices)
+          #endif
           if viewModel.findBar.isShown {
             FindBarView(viewModel: viewModel)
           }
         }
       }
+      #if os(macOS)
+        // The navigation controls are the window's toolbar, in its title bar.
+        .toolbar {
+          ToolbarItemGroup(placement: .navigation) {
+            HistoryButtons(viewModel: viewModel)
+          }
+          // Pushes reload and new tab to the trailing edge.
+          ToolbarSpacer(.flexible)
+          ToolbarItemGroup(placement: .primaryAction) {
+            ReloadButton(viewModel: viewModel)
+            Button("New Tab", systemImage: "plus", action: openTab)
+          }
+        }
+        // The address bar shows where the tab is; the title would repeat it.
+        .toolbar(removing: .title)
+      #endif
       .navigationTitle(viewModel.title)
   }
 

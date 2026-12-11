@@ -14,9 +14,12 @@ struct NavigationBar: View {
       HistoryButtons(viewModel: viewModel)
       AddressBar(viewModel: viewModel)
       ReloadButton(viewModel: viewModel)
-      if !engineChoices.isEmpty {
-        EnginePicker(tab: viewModel, engines: engineChoices)
-      }
+      // On macOS the View menu switches a tab's engine.
+      #if os(iOS)
+        if !engineChoices.isEmpty {
+          EnginePicker(tab: viewModel, engines: engineChoices)
+        }
+      #endif
     }
     .labelStyle(.iconOnly)
     .buttonStyle(.borderless)

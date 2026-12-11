@@ -12,7 +12,9 @@ struct TabBar: View {
             TabBarItem(
               tab: tab,
               isSelected: tab.id == viewModel.selectedTab?.id,
-              showsEngineName: viewModel.offersEngineChoice,
+              // Only a tab off the default engine is labelled with its engine.
+              showsEngineName: viewModel.offersEngineChoice
+                && tab.engineIdentifier != viewModel.engines.first?.identifier,
               select: { viewModel.selectTab(id: tab.id) },
               close: { viewModel.closeTab(id: tab.id) }
             )
@@ -20,15 +22,19 @@ struct TabBar: View {
         }
       }
       .scrollIndicators(.hidden)
-      NewTabButton(viewModel: viewModel)
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
-      BrowserMenuButton(viewModel: viewModel)
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
+      // On macOS the new tab button is in the toolbar, and bookmarks, history,
+      // and downloads are in the menu bar.
+      #if os(iOS)
+        NewTabButton(viewModel: viewModel)
+          .labelStyle(.iconOnly)
+          .buttonStyle(.borderless)
+        BrowserMenuButton(viewModel: viewModel)
+          .labelStyle(.iconOnly)
+          .buttonStyle(.borderless)
+      #endif
     }
     .padding(.horizontal, 12)
-    .padding(.top, 8)
+    .padding(.vertical, 8)
     .frame(maxWidth: .infinity)
   }
 }

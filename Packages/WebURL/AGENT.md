@@ -41,6 +41,7 @@ At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The tes
 | `urltestdata-javascript-only.json` | 3 | 3 |
 | `url-origin.any.js` (the origins of both files above, and its loading subtest) | 431 | 431 |
 | `setters_tests.json` | 284 | 284 |
+| `url-setters-stripping.any.js` (all but the 60 `searchParams` subtests) | 260 | 260 |
 | `toascii.json` (URL, `host` setter, `hostname` setter) | 261 | 261 |
 | `IdnaTestV2.json` | 2668 | 2675 |
 | `IdnaTestV2-removed.json` | 20 | 20 |
@@ -50,7 +51,7 @@ The expected failures are listed per upstream file in `Tests/WebURLTests/Expecte
 
 `ConformanceRatchet` also writes each file's counts to `.build/conformance/` under the name `wpt url`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
-Not run: the `URLSearchParams` tests (out of scope), `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM. `WPTNotRunYetTests` reports each of them as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's.
+Not run: the `URLSearchParams` tests (out of scope), including the `searchParams` subtests of `url-setters-stripping.any.js`, which still count toward that file's upstream total, `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM. `WPTNotRunYetTests` reports each of them as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's.
 
 ### Foundation measurement
 

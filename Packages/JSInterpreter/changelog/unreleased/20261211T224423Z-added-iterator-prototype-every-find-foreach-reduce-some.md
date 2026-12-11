@@ -1,0 +1,1 @@
+- Added Iterator.prototype.every, find, forEach, reduce, some, and toArray.

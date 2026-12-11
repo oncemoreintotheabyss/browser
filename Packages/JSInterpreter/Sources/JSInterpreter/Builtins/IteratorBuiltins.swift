@@ -15,6 +15,7 @@ extension JSRuntime {
     installIteratorFrom(iterator, &context)
     installIteratorHelperPrototype(&context)
     installIteratorHelperMethods(prototype, context)
+    installIteratorReductions(prototype, context)
   }
 
   /// Iterator ( ): only for subclasses, so a TypeError when NewTarget is

@@ -52,4 +52,23 @@ import Testing
   func helpers(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  @Test(arguments: [
+    ("[1, 2, 3].values().toArray().join()", "1,2,3"),
+    ("[1, 2, 3].values().reduce((a, b) => a + b)", "6"),
+    ("[1, 2, 3].values().reduce((a, b, i) => a + i, 10)", "13"),
+    ("try { [].values().reduce((a, b) => a) } catch (e) { e instanceof TypeError }", "true"),
+    ("var s = 0; [1, 2].values().forEach((x, i) => { s += x * 10 + i }); s", "31"),
+    ("[1, 2, 3].values().some((x) => x > 2) + ',' + [1].values().some((x) => x > 2)", "true,false"),
+    ("[1, 2, 3].values().every((x) => x > 0) + ',' + [0].values().every((x) => x)", "true,false"),
+    ("[1, 2, 3].values().find((x) => x > 1)", "2"),
+    (
+      "var closed = 0; var it = Iterator.from({ next() { return { value: 1 } }, return() { closed++; return {} } });"
+        + " it.find((x) => x) + closed",
+      "2"
+    ),
+  ])
+  func reductions(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
 }

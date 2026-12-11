@@ -1,5 +1,3 @@
-get-next-method-only-once.js sloppy
-get-next-method-only-once.js strict
 get-return-method-when-call-return.js sloppy
 get-return-method-when-call-return.js strict
 primitives.js sloppy

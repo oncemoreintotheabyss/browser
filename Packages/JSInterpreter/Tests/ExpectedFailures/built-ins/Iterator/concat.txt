@@ -36,8 +36,6 @@ next-method-returns-throwing-value.js sloppy
 next-method-returns-throwing-value.js strict
 next-method-throws.js sloppy
 next-method-throws.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 prop-desc.js sloppy
 prop-desc.js strict
 proto.js sloppy

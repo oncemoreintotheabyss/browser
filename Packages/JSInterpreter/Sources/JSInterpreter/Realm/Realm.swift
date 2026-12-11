@@ -118,6 +118,7 @@ extension JSRuntime {
     installWeakRefBuiltins(&context)
     installMathBuiltins(&context)
     installGeneratorBuiltins(&context)
+    installIteratorBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

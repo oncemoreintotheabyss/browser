@@ -4,8 +4,6 @@ argument-validation-failure-closes-underlying.js sloppy
 argument-validation-failure-closes-underlying.js strict
 callable.js sloppy
 callable.js strict
-empty-iterator-not-closed-without-initial-value.js sloppy
-empty-iterator-not-closed-without-initial-value.js strict
 get-next-method-only-once.js sloppy
 get-next-method-only-once.js strict
 get-next-method-throws.js sloppy
@@ -24,8 +22,6 @@ length.js sloppy
 length.js strict
 name.js sloppy
 name.js strict
-next-method-returns-non-object.js sloppy
-next-method-returns-non-object.js strict
 next-method-returns-throwing-done.js sloppy
 next-method-returns-throwing-done.js strict
 next-method-returns-throwing-value-done.js sloppy
@@ -36,8 +32,6 @@ next-method-throws.js sloppy
 next-method-throws.js strict
 non-callable-reducer.js sloppy
 non-callable-reducer.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 prop-desc.js sloppy
 prop-desc.js strict
 proto.js sloppy
@@ -54,10 +48,6 @@ reducer-throws-then-closing-iterator-also-throws.js sloppy
 reducer-throws-then-closing-iterator-also-throws.js strict
 reducer-throws.js sloppy
 reducer-throws.js strict
-this-non-callable-next.js sloppy
-this-non-callable-next.js strict
-this-non-object.js sloppy
-this-non-object.js strict
 this-plain-iterator.js sloppy
 this-plain-iterator.js strict
 underlying-iterator-not-closed-when-step-throws.js sloppy

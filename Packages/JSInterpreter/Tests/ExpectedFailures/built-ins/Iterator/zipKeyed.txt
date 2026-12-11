@@ -52,8 +52,6 @@ length.js sloppy
 length.js strict
 name.js sloppy
 name.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 options-mode.js sloppy
 options-mode.js strict
 options-padding.js sloppy

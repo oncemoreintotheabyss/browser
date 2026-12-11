@@ -1,4 +1,0 @@
-prop-desc.js sloppy
-prop-desc.js strict
-weird-setter.js sloppy
-weird-setter.js strict

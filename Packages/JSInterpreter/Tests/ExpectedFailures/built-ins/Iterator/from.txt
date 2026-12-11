@@ -16,8 +16,6 @@ length.js sloppy
 length.js strict
 name.js sloppy
 name.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 primitives.js sloppy
 primitives.js strict
 prop-desc.js sloppy

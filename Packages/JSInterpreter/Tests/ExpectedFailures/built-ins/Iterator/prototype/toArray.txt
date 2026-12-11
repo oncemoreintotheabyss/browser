@@ -12,8 +12,6 @@ length.js sloppy
 length.js strict
 name.js sloppy
 name.js strict
-next-method-returns-non-object.js sloppy
-next-method-returns-non-object.js strict
 next-method-returns-throwing-done.js sloppy
 next-method-returns-throwing-done.js strict
 next-method-returns-throwing-value-done.js sloppy
@@ -22,16 +20,10 @@ next-method-returns-throwing-value.js sloppy
 next-method-returns-throwing-value.js strict
 next-method-throws.js sloppy
 next-method-throws.js strict
-non-constructible.js sloppy
-non-constructible.js strict
 prop-desc.js sloppy
 prop-desc.js strict
 proto.js sloppy
 proto.js strict
-this-non-callable-next.js sloppy
-this-non-callable-next.js strict
-this-non-object.js sloppy
-this-non-object.js strict
 this-plain-iterator.js sloppy
 this-plain-iterator.js strict
 underlying-iterator-not-closed-when-step-throws.js sloppy

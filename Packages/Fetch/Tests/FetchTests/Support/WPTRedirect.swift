@@ -37,6 +37,14 @@ enum WPTRedirect {
     return Response(status: status, headerList: headerList, body: .bytes([]))
   }
 
+  /// A port of `fetch/api/resources/redirect-empty-location.py`: `status` (302 by default)
+  /// with an empty `Location`.
+  static func emptyLocationResponse(to url: WebURL) -> Response {
+    let parameters = queryParameters(url.query ?? "")
+    let status = parameters.first { $0.name == "status" }.flatMap { Int($0.value) } ?? 302
+    return Response(status: status, headerList: [("Location", "")], body: .bytes([]))
+  }
+
   /// `application/x-www-form-urlencoded` pairs, `+` as space, the last of a repeated name
   /// winning as Python's dictionary does.
   static func queryParameters(_ query: String) -> [(name: String, value: String)] {

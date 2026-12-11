@@ -10,9 +10,15 @@ import WPTSubtests
   /// The upstream test files whose cases a ratchet here checks: ported by hand, or run
   /// through the data file they read, whose cases are reported instead.
   static let filesRun: Set<String> = [
+    "fetch/api/redirect/redirect-back-to-original-origin.any.js",
     "fetch/api/redirect/redirect-count.any.js",
+    "fetch/api/redirect/redirect-empty-location.any.js",
+    "fetch/api/redirect/redirect-location.any.js",
+    "fetch/api/redirect/redirect-referrer-override.any.js",
+    "fetch/api/redirect/redirect-referrer.any.js",
     "fetch/api/redirect/redirect-method.any.js",
     "fetch/api/redirect/redirect-mode.any.js",
+    "fetch/api/redirect/redirect-origin.any.js",
     "fetch/api/redirect/redirect-schemes.any.js",
     "fetch/api/redirect/redirect-to-dataurl.any.js",
     "fetch/api/request/request-bad-port.any.js",

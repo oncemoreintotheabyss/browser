@@ -1,0 +1,1 @@
+- Styled pages with many custom properties faster: a style cache key no longer hashes every inherited custom property.

@@ -28,7 +28,19 @@ extension SwiftPage {
       guard let target = viewport else { continue }
       let page = await preparation.render(fuller, for: target)
       guard isShowing(documentCount) else { return }
-      show(page, for: target)
+      showKeepingTheReadersPlace(page, for: target)
+    }
+  }
+
+  /// Shows `page`, a fuller rendering of the shown document, scrolled so the element at the
+  /// top of the view stays where it was, as content above it grows.
+  private func showKeepingTheReadersPlace(_ page: RenderedPage, for target: Viewport) {
+    let anchor = rendered?.scrollAnchor(at: scrollPosition, viewportWidth: target.size.width)
+    show(page, for: target)
+    if let anchor, let position = page.scrollPosition(keeping: anchor),
+      position != scrollPosition
+    {
+      scroll(to: position)
     }
   }
 

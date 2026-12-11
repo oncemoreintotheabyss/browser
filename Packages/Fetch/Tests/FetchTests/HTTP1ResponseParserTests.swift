@@ -15,6 +15,14 @@ import Testing
     #expect(feed.failure == nil)
   }
 
+  /// The Fetch standard's "extract a length": a value that is not digits is no length.
+  @Test func contentLengthThatIsNotDigitsIsIgnored() throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere("content-length-signed")
+    #expect(feed.failure == nil)
+    #expect(Self.text(feed) == "hello")
+    #expect(!feed.isPersistent)
+  }
+
   @Test func identicalContentLengthsAreOne() throws {
     let feed = try HTTP1Feed.parseSplitEverywhere("content-length-list")
     #expect(Self.text(feed) == "hello")
@@ -22,7 +30,7 @@ import Testing
 
   @Test(arguments: [
     "bad-status-code", "chunk-size-not-hexadecimal", "chunk-without-line-end",
-    "content-length-conflict", "content-length-signed", "http09", "http10-transfer-encoding",
+    "content-length-conflict", "http09", "http10-transfer-encoding",
     "http2-version", "switching-protocols", "transfer-coding-unsupported",
   ])
   func malformedResponsesFail(name: String) throws {

@@ -63,7 +63,9 @@ struct CommonKeys {
 ///
 /// ECMA-262 section 6.1.5.1: <https://tc39.es/ecma262/#sec-well-known-symbols>
 struct WellKnownSymbols {
+  let asyncDispose: JSSymbol
   let asyncIterator: JSSymbol
+  let dispose: JSSymbol
   let hasInstance: JSSymbol
   let isConcatSpreadable: JSSymbol
   let iterator: JSSymbol
@@ -83,7 +85,9 @@ struct WellKnownSymbols {
       _ = heap.makePersistentRoot(.symbol(symbol))
       return symbol
     }
+    asyncDispose = symbol("Symbol.asyncDispose")
     asyncIterator = symbol("Symbol.asyncIterator")
+    dispose = symbol("Symbol.dispose")
     hasInstance = symbol("Symbol.hasInstance")
     isConcatSpreadable = symbol("Symbol.isConcatSpreadable")
     iterator = symbol("Symbol.iterator")
@@ -101,7 +105,8 @@ struct WellKnownSymbols {
   /// Every well-known symbol with the name of its `Symbol` property.
   var all: [(String, JSSymbol)] {
     [
-      ("asyncIterator", asyncIterator), ("hasInstance", hasInstance),
+      ("asyncDispose", asyncDispose), ("asyncIterator", asyncIterator), ("dispose", dispose),
+      ("hasInstance", hasInstance),
       ("isConcatSpreadable", isConcatSpreadable), ("iterator", iterator), ("match", match),
       ("matchAll", matchAll), ("replace", replace), ("search", search), ("species", species),
       ("split", split), ("toPrimitive", toPrimitive), ("toStringTag", toStringTag),

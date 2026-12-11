@@ -10,6 +10,7 @@ import Testing
     ("[].keys() instanceof Iterator", "true"),
     ("Iterator.prototype.constructor === Iterator", "true"),
     ("Iterator.prototype[Symbol.toStringTag]", "Iterator"),
+    ("var n = 0; Iterator.from({ next() {}, return() { n++ } })[Symbol.dispose](); n", "1"),
     ("var o = Object.create(Iterator.prototype); o.constructor = 1; o.constructor", "1"),
     ("try { Iterator.prototype.constructor = 1 } catch (e) { e instanceof TypeError }", "true"),
   ])

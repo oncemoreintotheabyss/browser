@@ -1,0 +1,1 @@
+- Laid out pages with many absolutely positioned boxes faster: finding each box's placeholder no longer allocates at every node.

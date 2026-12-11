@@ -38,18 +38,23 @@ struct PlaceholderSearch {
 
   func first(in root: BoxFragment) -> FoundPlaceholder? {
     guard !pending.isEmpty else { return nil }
-    return search(.box(root), path: [], offset: .zero, ancestors: [])
+    var path: [Int] = []
+    var ancestors: [FoundPlaceholder.Ancestor] = []
+    return search(.box(root), path: &path, offset: .zero, ancestors: &ancestors)
   }
 
+  /// `path` and `ancestors` are the walk's own, pushed onto going down and
+  /// popped coming back, so that a node costs no new arrays; they are copied
+  /// only into the placeholder found.
   private func search(
     _ fragment: Fragment,
-    path: [Int],
+    path: inout [Int],
     offset: Point,
-    ancestors: [FoundPlaceholder.Ancestor]
+    ancestors: inout [FoundPlaceholder.Ancestor]
   ) -> FoundPlaceholder? {
     let rectangle = fragment.rectangle
     let origin = Point(x: offset.x + rectangle.origin.x, y: offset.y + rectangle.origin.y)
-    var ancestors = ancestors
+    var isAncestor = false
     if case .box(let box) = fragment {
       if let node = box.node, pending.contains(node), !path.isEmpty {
         return FoundPlaceholder(
@@ -60,9 +65,15 @@ struct PlaceholderSearch {
         )
       }
       ancestors.append(Self.ancestor(box, path: path, origin: origin))
+      isAncestor = true
+    }
+    defer {
+      if isAncestor { ancestors.removeLast() }
     }
     for (index, child) in fragment.children.enumerated() {
-      if let found = search(child, path: path + [index], offset: origin, ancestors: ancestors) {
+      path.append(index)
+      defer { path.removeLast() }
+      if let found = search(child, path: &path, offset: origin, ancestors: &ancestors) {
         return found
       }
     }

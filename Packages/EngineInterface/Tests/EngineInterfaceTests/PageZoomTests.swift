@@ -6,7 +6,7 @@ import Testing
 struct PageZoomTests {
   @Test
   func `a page starts at its own size and keeps the zoom it is given, within the range`() {
-    var page: any Page = RecordingPage()
+    let page: any Page = RecordingPage()
     #expect(page.zoom == 1)
 
     page.zoom = 1.5

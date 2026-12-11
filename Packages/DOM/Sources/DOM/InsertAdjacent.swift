@@ -31,7 +31,7 @@ extension DOMTree {
     relativeTo target: NodeID
   ) throws(DOMError) {
     let text = createTextNode(data, in: target)
-    try insertAdjacent(text, position: position, relativeTo: target)
+    _ = try insertAdjacent(text, position: position, relativeTo: target)
   }
 
   /// https://dom.spec.whatwg.org/#insert-adjacent

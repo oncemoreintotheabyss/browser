@@ -8,5 +8,3 @@ speciesctor-destination-backed-by-immutable-buffer.js sloppy
 speciesctor-destination-backed-by-immutable-buffer.js strict
 speciesctor-resize.js sloppy
 speciesctor-resize.js strict
-this-is-not-typedarray-instance.js sloppy
-this-is-not-typedarray-instance.js strict

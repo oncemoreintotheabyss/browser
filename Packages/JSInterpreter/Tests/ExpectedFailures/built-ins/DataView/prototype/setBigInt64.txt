@@ -2,8 +2,6 @@ detached-buffer-after-bigint-value.js sloppy
 detached-buffer-after-bigint-value.js strict
 detached-buffer-after-toindex-byteoffset.js sloppy
 detached-buffer-after-toindex-byteoffset.js strict
-detached-buffer-before-outofrange-byteoffset.js sloppy
-detached-buffer-before-outofrange-byteoffset.js strict
 detached-buffer.js sloppy
 detached-buffer.js strict
 immutable-buffer.js sloppy
@@ -18,16 +16,12 @@ name.js sloppy
 name.js strict
 negative-byteoffset-throws.js sloppy
 negative-byteoffset-throws.js strict
-no-value-arg.js sloppy
-no-value-arg.js strict
 not-a-constructor.js sloppy
 not-a-constructor.js strict
 range-check-after-value-conversion.js sloppy
 range-check-after-value-conversion.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict
-return-abrupt-from-tobigint-value-symbol.js sloppy
-return-abrupt-from-tobigint-value-symbol.js strict
 return-abrupt-from-tobigint-value.js sloppy
 return-abrupt-from-tobigint-value.js strict
 return-abrupt-from-tonumber-byteoffset-symbol.js sloppy
@@ -38,10 +32,6 @@ set-values-little-endian-order.js sloppy
 set-values-little-endian-order.js strict
 set-values-return-undefined.js sloppy
 set-values-return-undefined.js strict
-this-has-no-dataview-internal.js sloppy
-this-has-no-dataview-internal.js strict
-this-is-not-object.js sloppy
-this-is-not-object.js strict
 to-boolean-littleendian.js sloppy
 to-boolean-littleendian.js strict
 toindex-byteoffset.js sloppy

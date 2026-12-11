@@ -10,6 +10,10 @@ enum InternalSlotKind: UInt8 {
   case arrayIterator
   /// [[BooleanData]] in `values[0]`.
   case booleanData
+  /// A DataView: [[ViewedArrayBuffer]] in `values[0]`, [[ByteOffset]] in
+  /// `values[1]`, and [[ByteLength]] in `values[2]` (undefined when it
+  /// tracks a resizable buffer's length).
+  case dataView
   /// [[DateValue]] in `values[0]`: a time value, NaN for an invalid date.
   case dateValue
   /// [[ErrorData]]: no values.

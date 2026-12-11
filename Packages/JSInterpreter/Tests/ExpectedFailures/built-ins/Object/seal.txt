@@ -14,8 +14,6 @@ seal-bigint64array.js sloppy
 seal-bigint64array.js strict
 seal-biguint64array.js sloppy
 seal-biguint64array.js strict
-seal-dataview.js sloppy
-seal-dataview.js strict
 seal-promise.js sloppy
 seal-promise.js strict
 seal-proxy.js sloppy

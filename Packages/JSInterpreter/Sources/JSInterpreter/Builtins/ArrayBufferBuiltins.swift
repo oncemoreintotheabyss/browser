@@ -62,6 +62,10 @@ extension JSRuntime {
   /// The [[ViewedArrayBuffer]] of a typed array or a DataView.
   func viewedBuffer(of value: JSValue) -> JSObject? {
     guard let object = value.object else { return nil }
+    if let slots = heap.internalSlots(of: object), slots.kind == InternalSlotKind.dataView.rawValue
+    {
+      return slots.values[0].object
+    }
     return heap.typedArrayView(of: object)?.buffer
   }
 

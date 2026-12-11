@@ -4,5 +4,3 @@ resizable-buffer-shrink-mid-iteration.js sloppy
 resizable-buffer-shrink-mid-iteration.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict
-this-is-not-typedarray-instance.js sloppy
-this-is-not-typedarray-instance.js strict

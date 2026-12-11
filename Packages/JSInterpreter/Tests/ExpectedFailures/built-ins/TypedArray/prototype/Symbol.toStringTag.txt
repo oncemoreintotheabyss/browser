@@ -1,2 +1,0 @@
-this-has-no-typedarrayname-internal.js sloppy
-this-has-no-typedarrayname-internal.js strict

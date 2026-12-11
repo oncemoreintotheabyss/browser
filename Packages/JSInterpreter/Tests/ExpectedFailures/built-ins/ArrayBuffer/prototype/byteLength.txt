@@ -1,4 +1,2 @@
-this-has-no-typedarrayname-internal.js sloppy
-this-has-no-typedarrayname-internal.js strict
 this-is-sharedarraybuffer.js sloppy
 this-is-sharedarraybuffer.js strict

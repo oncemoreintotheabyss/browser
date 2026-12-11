@@ -1,5 +1,3 @@
-this-has-no-arraybufferdata-internal.js sloppy
-this-has-no-arraybufferdata-internal.js strict
 this-is-sharedarraybuffer-resizable.js sloppy
 this-is-sharedarraybuffer-resizable.js strict
 this-is-sharedarraybuffer.js sloppy

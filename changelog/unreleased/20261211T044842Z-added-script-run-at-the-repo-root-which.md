@@ -1,0 +1,1 @@
+- Added script/run at the repo root, which builds and launches the macOS app.

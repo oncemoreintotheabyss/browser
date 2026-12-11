@@ -6,6 +6,9 @@ enum EncoderResult: Equatable, Sendable {
   case byte(UInt8)
   /// More than one byte was encoded.
   case bytes([UInt8])
+  /// These bytes (an escape sequence) were emitted, and the same scalar
+  /// value has to be handled again: the standard's "restore" (ISO-2022-JP only).
+  case bytesThenRestore([UInt8])
   /// The encoding cannot represent this scalar value.
   case error(Unicode.Scalar)
   /// End-of-queue was handled; the encoder is done.

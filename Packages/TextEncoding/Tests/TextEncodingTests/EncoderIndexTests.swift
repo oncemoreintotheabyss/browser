@@ -55,6 +55,32 @@ import TextEncoding
     #expect(mismatches.isEmpty)
   }
 
+  @Test func everyJIS0208CodePointEncodesToItsFirstPointerInEUCJP() throws {
+    let pointers = Self.firstPointers(try SpecIndex(name: "jis0208"))
+    let mismatches = try pointers.filter { codePoint, pointer in
+      let scalar = try #require(Unicode.Scalar(codePoint))
+      let expected = [UInt8(pointer / 94 + 0xA1), UInt8(pointer % 94 + 0xA1)]
+      return Self.encodeOrFail(scalar, as: .eucJP) != expected
+    }
+    #expect(mismatches.isEmpty)
+  }
+
+  @Test func shiftJISSkipsTheNECSelectedIBMExtensions() throws {
+    let index = try SpecIndex(name: "jis0208")
+    let entries = index.entries.filter { !(8272...8835).contains($0.pointer) }
+    let pointers = Self.firstPointers(SpecIndex(entries: entries))
+    let mismatches = try pointers.filter { codePoint, pointer in
+      let scalar = try #require(Unicode.Scalar(codePoint))
+      let lead = pointer / 188
+      let trail = pointer % 188
+      let expected = [
+        UInt8(lead + (lead < 0x1F ? 0x81 : 0xC1)), UInt8(trail + (trail < 0x3F ? 0x40 : 0x41)),
+      ]
+      return Self.encodeOrFail(scalar, as: .shiftJIS) != expected
+    }
+    #expect(mismatches.isEmpty)
+  }
+
   @Test func codePointsEUCKRDoesNotHaveAreErrors() throws {
     let pointers = Self.firstPointers(try SpecIndex(name: "euc-kr"))
     let unmapped = (UInt32(0x80)...0xFFFF).filter { pointers[$0] == nil }

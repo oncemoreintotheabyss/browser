@@ -32,6 +32,10 @@ struct SpecIndex {
     }
   }
 
+  init(entries: [Entry]) {
+    self.entries = entries
+  }
+
   /// Pointer to code point.
   var codePoints: [Int: UInt32] {
     Dictionary(uniqueKeysWithValues: entries.map { ($0.pointer, $0.codePoint) })

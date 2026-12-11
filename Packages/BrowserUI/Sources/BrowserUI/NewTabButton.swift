@@ -6,13 +6,7 @@ struct NewTabButton: View {
   let viewModel: BrowserWindowViewModel
 
   var body: some View {
-    // On macOS a new tab uses the default engine, and the View menu switches it.
-    #if os(iOS)
-      let offersEngineChoice = viewModel.offersEngineChoice
-    #else
-      let offersEngineChoice = false
-    #endif
-    if offersEngineChoice {
+    if viewModel.offersEngineChoice {
       Menu {
         ForEach(viewModel.engines, id: \.identifier) { engine in
           Button("New \(engine.name) Tab") {

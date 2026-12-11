@@ -41,6 +41,8 @@ struct BrowserTab: View {
           ToolbarItemGroup(placement: .navigation) {
             HistoryButtons(viewModel: viewModel)
           }
+          // Pushes reload and new tab to the trailing edge.
+          ToolbarSpacer(.flexible)
           ToolbarItemGroup(placement: .primaryAction) {
             ReloadButton(viewModel: viewModel)
             Button("New Tab", systemImage: "plus", action: openTab)

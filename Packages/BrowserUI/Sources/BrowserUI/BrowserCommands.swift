@@ -26,6 +26,9 @@ public struct BrowserCommands: Commands {
       Button("New Tab", action: openTab)
         .keyboardShortcut("t", modifiers: .command)
         .disabled(window == nil)
+      Button("Open File…", action: openFile)
+        .keyboardShortcut("o", modifiers: .command)
+        .disabled(window == nil)
       Button("Open Location…", action: openLocation)
         .keyboardShortcut("l", modifiers: .command)
         .disabled(tab == nil)
@@ -125,6 +128,10 @@ public struct BrowserCommands: Commands {
 
   private func openTab() {
     window?.openTab()
+  }
+
+  private func openFile() {
+    window?.chooseFile()
   }
 
   private func openLocation() {

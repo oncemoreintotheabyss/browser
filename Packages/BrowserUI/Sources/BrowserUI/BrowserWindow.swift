@@ -1,4 +1,5 @@
 public import SwiftUI
+import UniformTypeIdentifiers
 
 /// The contents of one browser window: a bar of tabs, and the selected tab.
 ///
@@ -58,6 +59,19 @@ public struct BrowserWindow: View {
           }
           .sheet(item: Bindable(viewModel).presentedSheet) { sheet in
             sheetContent(sheet, in: viewModel)
+          }
+          .fileImporter(
+            isPresented: Bindable(viewModel).isChoosingFile,
+            allowedContentTypes: [.html, .plainText, .image, .svg]
+          ) { result in
+            if case .success(let url) = result {
+              viewModel.openFile(url)
+            }
+          }
+          .dropDestination(for: URL.self) { urls, _ in
+            guard let url = urls.first, url.isFileURL else { return false }
+            viewModel.openFile(url)
+            return true
           }
       } else {
         Color.clear

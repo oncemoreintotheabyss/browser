@@ -2,8 +2,8 @@ import CoreGraphics
 import DisplayList
 import SwiftUI
 
-/// One band of a page: its kept picture, or nothing at the band's size
-/// while the picture is drawn off the main actor.
+/// One band of a page: its kept picture, or, while the picture is drawn off the main actor,
+/// the last rendering's picture of the band, or nothing at the band's size.
 struct BandView: View {
   let key: BandKey
   let displayList: DisplayList
@@ -19,7 +19,7 @@ struct BandView: View {
 
   var body: some View {
     ZStack {
-      if let image = images.images[key] {
+      if let image = images.picture(for: key, size: size) {
         Image(decorative: image, scale: key.scale)
       }
     }

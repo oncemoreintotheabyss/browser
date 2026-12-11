@@ -6,8 +6,10 @@ import Raster
 /// The pictures of a page's bands, drawn off the main actor and kept, so
 /// scrolling back over a band only shows its picture again.
 ///
-/// Pictures belong to one rendering: showing a new one drops the others.
-/// At most `capacity` are kept, the least recently asked for going first.
+/// Pictures belong to one rendering: showing a new one drops the others, except that the last
+/// rendering's pictures stand in for their bands until the new ones are drawn, so a page drawn
+/// again (as its images land) does not blank. At most `capacity` are kept, the least recently
+/// asked for going first.
 @MainActor
 @Observable
 final class BandImageCache {
@@ -16,6 +18,15 @@ final class BandImageCache {
   static let defaultCapacity = 24
 
   private(set) var images: [BandKey: CGImage] = [:]
+
+  /// The pictures of the rendering shown before, by band and scale, until each band's new
+  /// picture is drawn.
+  private(set) var standIns: [StandInKey: CGImage] = [:]
+
+  struct StandInKey: Hashable {
+    let band: Int
+    let scale: Double
+  }
 
   @ObservationIgnored let capacity: Int
   @ObservationIgnored private var rendering = 0
@@ -33,12 +44,29 @@ final class BandImageCache {
     self.capacity = capacity
   }
 
-  /// A new rendering is on screen: drops every picture of the others.
+  /// A new rendering is on screen: the pictures of the one shown until now stand in for their
+  /// bands, and every other picture is dropped.
   func show(rendering: Int) {
     guard rendering != self.rendering else { return }
+    let outgoing = self.rendering
     self.rendering = rendering
+    standIns = [:]
+    for (key, image) in images where key.rendering == outgoing {
+      standIns[StandInKey(band: key.band, scale: key.scale)] = image
+    }
     images = images.filter { $0.key.rendering == rendering }
     recentlyUsed.removeAll { $0.rendering != rendering }
+  }
+
+  /// What to show for the band `key` names at `size`: its picture, or, until that is drawn, the
+  /// last rendering's picture of the band when it has the same size; nil when there is neither.
+  func picture(for key: BandKey, size: Size) -> CGImage? {
+    if let image = images[key] { return image }
+    guard let standIn = standIns[StandInKey(band: key.band, scale: key.scale)],
+      standIn.width == Int((size.width * key.scale).rounded()),
+      standIn.height == Int((size.height * key.scale).rounded())
+    else { return nil }
+    return standIn
   }
 
   /// Makes sure the picture for `key` is drawn: draws `displayList` at
@@ -63,6 +91,7 @@ final class BandImageCache {
     drawing.remove(key)
     guard let image, key.rendering == rendering else { return }
     images[key] = image
+    standIns[StandInKey(band: key.band, scale: key.scale)] = nil
     markUsed(key)
   }
 

@@ -17,13 +17,7 @@ extension JSRuntime {
   /// callable, or the iterator is closed and a TypeError thrown.
   static func iteratorCallbackHelper(_ kind: IteratorHelperKind) -> HostFunction {
     { runtime, call throws(JSThrow) in
-      let object = try runtime.thisObject(call, "Iterator.prototype.\(kind)")
-      let callback = runtime.argument(call, 0)
-      guard runtime.heap.isCallable(callback) else {
-        runtime.closeIteratorAfterThrow(call.this)
-        throw runtime.makeError(
-          .typeError, "Iterator.prototype.\(kind): \(runtime.display(callback)) is not a function")
-      }
+      let (object, callback) = try runtime.iteratorAndCallback(call, "\(kind)")
       let (iterator, next) = try runtime.iteratorDirect(object)
       return runtime.makeIteratorHelper(
         IteratorHelperRecord(iterator: iterator, next: next, kind: kind, argument: callback))
@@ -155,12 +149,6 @@ extension JSRuntime {
   private mutating func callClosing(_ record: IteratorHelperRecord, _ value: JSValue)
     throws(JSThrow) -> JSValue
   {
-    do {
-      return try callFunction(
-        record.argument, this: .undefined, arguments: [value, .number(record.counter)])
-    } catch {
-      closeIteratorAfterThrow(record.iterator)
-      throw error
-    }
+    try callClosingIterator(record.iterator, record.argument, [value, .number(record.counter)])
   }
 }

@@ -138,7 +138,7 @@ extension JSRuntime {
   /// The steps every method that takes a callback starts with: `this` must
   /// be an object and the callback callable, or the iterator is closed and
   /// a TypeError thrown.
-  private mutating func iteratorAndCallback(_ call: HostCall, _ method: String) throws(JSThrow)
+  mutating func iteratorAndCallback(_ call: HostCall, _ method: String) throws(JSThrow)
     -> (JSObject, JSValue)
   {
     let object = try thisObject(call, "Iterator.prototype.\(method)")

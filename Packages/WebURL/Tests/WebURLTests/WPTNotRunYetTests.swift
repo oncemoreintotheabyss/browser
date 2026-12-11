@@ -14,6 +14,7 @@ import WPTSubtests
     "url/percent-encoding.window.js",
     "url/toascii.window.js",
     "url/url-constructor.any.js",
+    "url/url-origin.any.js",
     "url/url-setters.any.js",
   ]
 

@@ -142,7 +142,7 @@ extension JSRuntime {
     case .completed: break
     case .suspendedStart:
       runtime.saveIteratorHelper(helper, closing)
-      if record.iterator.isObject { try runtime.closeIterator(record.iterator) }
+      try runtime.closeIteratorHelperSources(record)
     case .suspendedYield, .executing:
       var running = record
       running.state = .executing
@@ -155,7 +155,7 @@ extension JSRuntime {
 
   /// Closes the inner iterator, if it is alive, then the underlying
   /// iterator, if there is one: the return completion arriving at the
-  /// helper's Yield.
+  /// helper's Yield, or `return` before the helper started.
   private mutating func closeIteratorHelperSources(_ record: IteratorHelperRecord) throws(JSThrow) {
     if record.inner.isObject {
       do {

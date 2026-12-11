@@ -1,0 +1,1 @@
+- Allowed the sandboxed app to open files the user picks, so File › Open File… shows its chooser.

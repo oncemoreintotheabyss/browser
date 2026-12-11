@@ -1,0 +1,1 @@
+- Resolved each font request once per resolver, rather than matching faces for every span and measurement.

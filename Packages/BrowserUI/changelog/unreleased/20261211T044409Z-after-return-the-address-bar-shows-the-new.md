@@ -1,0 +1,1 @@
+- After Return, the address bar shows the new address at once, gives up the focus, and leaves nothing selected; a click on the page also ends editing the address.

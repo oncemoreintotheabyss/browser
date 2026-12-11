@@ -16,8 +16,15 @@ struct ConformanceRatchet {
     var passed: Bool
   }
 
-  /// The upstream file name, for example `urltestdata.json`.
+  /// The upstream file name, for example `urltestdata.json`, or a test file
+  /// such as `url-origin.any.js` that is run on its own.
   var upstreamFile: String
+
+  /// Where the upstream file is in web-platform-tests: data files are in
+  /// `url/resources`, test files in `url`.
+  private var reportedPath: String {
+    upstreamFile.hasSuffix(".js") ? "url/\(upstreamFile)" : "url/resources/\(upstreamFile)"
+  }
 
   private var expectedFailuresFile: URL {
     ConformanceSuite.packageDirectory
@@ -33,7 +40,7 @@ struct ConformanceRatchet {
       name: "wpt url",
       area: .urlAndEncoding,
       suite: "wpt",
-      path: "url/resources/\(upstreamFile)",
+      path: reportedPath,
       passing: results.count { $0.passed },
       total: results.count,
       // Every ratchet runs its whole data file.

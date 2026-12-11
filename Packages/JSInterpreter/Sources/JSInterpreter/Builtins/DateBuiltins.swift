@@ -15,6 +15,7 @@ extension JSRuntime {
     installDatePrototype(prototype, context)
     installDateGetters(prototype, context)
     installDateSetters(prototype, context)
+    installDateAnnexB(prototype, context)
   }
 
   /// Date ( ...values ).

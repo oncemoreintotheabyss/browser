@@ -103,6 +103,9 @@ import Testing
     ("Date.parse('Jul 15 2024 3:00 PM')", "1721070000000"),
     ("var d = new Date(2024, 0, 31); d.setMonth(1); d.getDate()", "2"),
     ("var d = new Date(2024, 2, 10); d.setHours(2, 30); d.getHours()", "3"),
+    ("new Date(0).getYear()", "69"),
+    ("var d = new Date(0); d.setYear(99); d.getFullYear()", "1999"),
+    ("var d = new Date(NaN); d.setYear(2000); d.getMonth() + d.getDate()", "1"),
   ])
   func localTime(_ source: String, _ expected: String) throws {
     var runtime = JSRuntime()

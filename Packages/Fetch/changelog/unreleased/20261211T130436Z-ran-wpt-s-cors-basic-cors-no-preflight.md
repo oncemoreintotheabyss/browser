@@ -1,0 +1,1 @@
+- Ran WPT's cors-basic, cors-no-preflight, cors-origin, cors-redirect, and cors-multiple-origins files.

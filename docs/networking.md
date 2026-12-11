@@ -28,12 +28,13 @@ The mixed content and upgrade-insecure-requests numbers hold both for `WebSecuri
 | WPT referrer policy             |     212 |   212 |
 | WPT redirect mode               |      60 |    60 |
 | WPT other redirect files        |     266 |   268 |
+| WPT CORS without preflight      |      72 |    73 |
 | WPT mixed content               |     468 |   468 |
 | WPT upgrade-insecure-requests   |     492 |   492 |
 | http-state cookie parser corpus |     195 |   222 |
 | HTTP caching tests (browser)    |     345 |   387 |
 
-The URLSearchParams port covers 98 of the 203 subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the two redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 42 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
+The URLSearchParams port covers 98 of the 203 subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the two redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure needs a preflight; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 42 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 
 ## What does not work yet
 

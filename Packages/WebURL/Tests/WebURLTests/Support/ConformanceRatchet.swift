@@ -32,7 +32,13 @@ struct ConformanceRatchet {
       .appending(path: "\(upstreamFile).txt", directoryHint: .notDirectory)
   }
 
-  func verify(_ results: [Result], sourceLocation: SourceLocation = #_sourceLocation) throws {
+  /// Checks `results` against the expected failures. `upstreamTotal` is how
+  /// many subtests the upstream file has, when some of them are not run.
+  func verify(
+    _ results: [Result],
+    upstreamTotal: Int? = nil,
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
     let failures = Set(results.filter { !$0.passed }.map(\.name))
     let passes = Set(results.filter(\.passed).map(\.name))
     print("\(upstreamFile): \(results.count { $0.passed }) of \(results.count) cases pass")
@@ -43,8 +49,8 @@ struct ConformanceRatchet {
       path: reportedPath,
       passing: results.count { $0.passed },
       total: results.count,
-      // Every ratchet runs its whole data file.
-      upstreamTotal: results.count,
+      // Most ratchets run their whole upstream file.
+      upstreamTotal: upstreamTotal ?? results.count,
       expectedFailures: (try? loadExpectedFailures())?.count ?? 0
     ).write()
 

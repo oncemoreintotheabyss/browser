@@ -69,14 +69,16 @@ struct RenderedPage: Sendable {
       + (authorStylesheets
         ?? DocumentStylesheets.authorStylesheets(
           in: document.tree.dom, document: document.document, policy: policy))
-    var styled = StyleResolver(
-      stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
-    ).style(document.tree.dom, document: document.document, policy: policy)
+    var styled = TimingLog.measure("Style") {
+      StyleResolver(
+        stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
+      ).style(document.tree.dom, document: document.document, policy: policy)
+    }
     styled.markImages(in: document.tree.dom) { images.content(of: $0) }
     styledDocument = styled
     self.images = images.decoded
     let layout = DocumentLayout(viewport: viewport, textMeasurer: textMeasurer)
-    fragmentTree = layout.fragmentTree(for: styledDocument.tree)
+    fragmentTree = TimingLog.measure("Layout") { layout.fragmentTree(for: styled.tree) }
     hitTester = HitTester(fragmentTree: fragmentTree)
     contentSize = Size(
       width: viewport.width,
@@ -84,15 +86,19 @@ struct RenderedPage: Sendable {
     )
     self.scale = scale
     displayList = DisplayList()
-    text = PageText(
-      dom: document.tree.dom, styledDocument: styledDocument, fragmentTree: fragmentTree)
+    let fragments = fragmentTree
+    text = TimingLog.measure("Page text") {
+      PageText(dom: document.tree.dom, styledDocument: styled, fragmentTree: fragments)
+    }
     linkResolver = LinkResolver(
       tree: document.tree.dom,
       document: document.document,
       documentURL: document.url
     )
     indicatedPartFinder = IndicatedPartFinder(tree: document.tree.dom, document: document.document)
+    let start = ContinuousClock.now
     displayList = paint(highlighting: nil)
+    TimingLog.log("Paint", since: start)
   }
 
   /// The page painted again with `selection` highlighted (or with nothing

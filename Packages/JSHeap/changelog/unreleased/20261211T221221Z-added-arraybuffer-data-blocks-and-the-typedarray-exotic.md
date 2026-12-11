@@ -1,0 +1,1 @@
+- Added ArrayBuffer data blocks and the TypedArray exotic object kind, with integer-indexed internal methods.

@@ -7,6 +7,8 @@ extension JSHeap {
   public func hasProperty(_ object: JSObject, _ key: PropertyKey) -> Bool {
     var cursor: JSObject? = object
     while let current = cursor {
+      // A typed array's numeric keys never reach its prototype (10.4.5.2).
+      if let index = typedArrayIndex(current, key) { return isValidIntegerIndex(current, index) }
       if ownProperty(of: current, key) != nil { return true }
       // A proxy on the chain will need its own [[HasProperty]] here.
       cursor = getPrototypeOf(current)

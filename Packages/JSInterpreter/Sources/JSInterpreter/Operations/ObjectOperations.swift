@@ -5,7 +5,8 @@ import JSHeap
 /// the "OrThrow" forms.
 extension JSRuntime {
   /// [[DefineOwnProperty]], with ArraySetLength's conversion of an object
-  /// given as an array's new length.
+  /// given as an array's new length, and TypedArraySetElement's ToNumber of
+  /// an object given as an element.
   mutating func defineOwnProperty(
     _ object: JSObject,
     _ key: PropertyKey,
@@ -17,6 +18,9 @@ extension JSRuntime {
     }
     do {
       return try heap.defineOwnProperty(object, key, descriptor)
+    } catch .needsNumber {
+      descriptor.value = .number(try toNumber(descriptor.value ?? .undefined))
+      return try defineOwnProperty(object, key, descriptor)
     } catch {
       throw objectOperationError(error)
     }
@@ -53,6 +57,8 @@ extension JSRuntime {
       result = try heap.set(object, key, value, receiver: receiver)
     } catch .needsPrimitive where value.isObject {
       return try set(object, key, .number(arrayLengthNumber(value)), receiver: receiver)
+    } catch .needsNumber where value.isObject {
+      return try set(object, key, .number(toNumber(value)), receiver: receiver)
     } catch {
       throw objectOperationError(error)
     }

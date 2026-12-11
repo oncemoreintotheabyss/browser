@@ -15,7 +15,33 @@ extension JSHeap {
     case .array: try arrayDefineOwnProperty(object, key, descriptor)
     case .boundFunction, .environment, .function, .hostFunction, .ordinary:
       ordinaryDefineOwnProperty(object, key, descriptor)
+    case .typedArray:
+      if let index = typedArrayIndex(object, key) {
+        try typedArrayDefineOwnProperty(object, index, descriptor)
+      } else {
+        ordinaryDefineOwnProperty(object, key, descriptor)
+      }
     }
+  }
+
+  /// A typed array's [[DefineOwnProperty]] for a numeric key: only an
+  /// element that exists, and only as a writable, enumerable, configurable
+  /// data property, whose value is written with TypedArraySetElement.
+  ///
+  /// ECMA-262 section 10.4.5.3: <https://tc39.es/ecma262/#sec-typedarray-defineownproperty>
+  mutating func typedArrayDefineOwnProperty(
+    _ object: JSObject,
+    _ index: Double,
+    _ descriptor: PropertyDescriptor
+  ) throws(ObjectOperationError) -> Bool {
+    guard isValidIntegerIndex(object, index), descriptor.configurable != false,
+      descriptor.enumerable != false, !descriptor.isAccessorDescriptor,
+      descriptor.writable != false
+    else { return false }
+    if let value = descriptor.value {
+      try setTypedArrayElement(object, at: index, converting: value)
+    }
+    return true
   }
 
   /// OrdinaryDefineOwnProperty ( O, P, Desc ).

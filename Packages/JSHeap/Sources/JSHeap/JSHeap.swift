@@ -20,6 +20,8 @@ public struct JSHeap: ~Copyable {
   var callables = SideTable<CallableSlots>()
   var hostData: [UInt32: UInt64] = [:]
   var internalSlots: [UInt32: InternalSlots] = [:]
+  var arrayBuffers: [UInt32: ArrayBufferData] = [:]
+  var typedArrays: [UInt32: TypedArrayView] = [:]
   /// The key `"length"`, made when the first array is, and kept alive from
   /// then on.
   var lengthKey: PropertyKey?

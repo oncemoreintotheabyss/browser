@@ -60,6 +60,7 @@ extension JSRuntime {
     case .invalidArrayLength: makeError(.rangeError, "Invalid array length")
     case .symbolToNumber: makeError(.typeError, "Cannot convert a Symbol value to a number")
     case .needsPrimitive: makeError(.typeError, "Cannot convert object to primitive value")
+    case .needsNumber: makeError(.typeError, "Cannot convert object to a number")
     }
   }
 

@@ -8,6 +8,10 @@ extension JSHeap {
   public func get(_ object: JSObject, _ key: PropertyKey, receiver: JSValue) -> GetResult {
     var cursor: JSObject? = object
     while let current = cursor {
+      // A typed array's numeric keys never reach its prototype (10.4.5.4).
+      if let index = typedArrayIndex(current, key) {
+        return .value(typedArrayElement(current, at: index))
+      }
       if let property = ownProperty(of: current, key) {
         guard property.isAccessor else { return .value(property.value) }
         if property.value.isUndefined { return .value(.undefined) }

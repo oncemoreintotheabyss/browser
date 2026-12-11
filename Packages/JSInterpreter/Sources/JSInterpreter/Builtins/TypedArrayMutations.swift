@@ -1,0 +1,115 @@
+import JSHeap
+import JSNumerics
+
+/// The methods of %TypedArray%.prototype that change the typed array in
+/// place (ECMA-262 section 23.2.3): `copyWithin`, `fill`, `reverse`, and
+/// `sort`. `set` is in `TypedArraySet.swift`.
+extension JSRuntime {
+  /// %TypedArray%.prototype.copyWithin ( target, start [ , end ] ): bytes
+  /// are copied one at a time in the direction that leaves an overlap
+  /// right, and stop at the end of a buffer that shrank meanwhile.
+  ///
+  /// ECMA-262 section 23.2.3.6: <https://tc39.es/ecma262/#sec-%typedarray%.prototype.copywithin>
+  static func typedArrayCopyWithin(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    let method = "TypedArray.prototype.copyWithin"
+    let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
+    let target = try runtime.clampedIndexArgument(call, 0, length: length)
+    let start = try runtime.clampedIndexArgument(call, 1, length: length)
+    let end = try runtime.clampedIndexArgument(call, 2, length: length, default: length)
+    let count = min(end - start, length - target)
+    guard count > 0 else { return call.this }
+    let (_, currentLength) = try runtime.validateTypedArray(call.this, method)
+    guard let view = runtime.heap.typedArrayView(of: typedArray) else { return call.this }
+    let size = view.elementType.size
+    let limit = currentLength * size + view.byteOffset
+    var source = start * size + view.byteOffset
+    var destination = target * size + view.byteOffset
+    var remaining = count * size
+    var direction = 1
+    if source < destination, destination < source + remaining {
+      direction = -1
+      source += remaining - 1
+      destination += remaining - 1
+    }
+    runtime.heap.withArrayBufferData(of: view.buffer) { data in
+      while remaining > 0, source < limit, destination < limit {
+        let byte = data.bytes?[source] ?? 0
+        data.bytes?[destination] = byte
+        source += direction
+        destination += direction
+        remaining -= 1
+      }
+    }
+    return call.this
+  }
+
+  /// A relative index argument (ToIntegerOrInfinity, counted from the end
+  /// when negative) clamped to 0...length; `default`, if given, when
+  /// undefined.
+  mutating func clampedIndexArgument(
+    _ call: HostCall,
+    _ index: Int,
+    length: Int,
+    default fallback: Int? = nil
+  ) throws(JSThrow) -> Int {
+    let value = argument(call, index)
+    if value.isUndefined, let fallback { return fallback }
+    return toClampedIndex(try toNumber(value), length: length)
+  }
+
+  /// %TypedArray%.prototype.fill ( value [ , start [ , end ] ] ).
+  ///
+  /// ECMA-262 section 23.2.3.9: <https://tc39.es/ecma262/#sec-%typedarray%.prototype.fill>
+  static func typedArrayFill(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let method = "TypedArray.prototype.fill"
+    let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
+    let value = try runtime.toNumber(runtime.argument(call, 0))
+    let start = try runtime.clampedIndexArgument(call, 1, length: length)
+    let end = try runtime.clampedIndexArgument(call, 2, length: length, default: length)
+    let (_, currentLength) = try runtime.validateTypedArray(call.this, method)
+    for index in start..<max(start, min(end, currentLength)) {
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(index), value)
+    }
+    return call.this
+  }
+
+  /// %TypedArray%.prototype.reverse ( ).
+  ///
+  /// ECMA-262 section 23.2.3.26: <https://tc39.es/ecma262/#sec-%typedarray%.prototype.reverse>
+  static func typedArrayReverse(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let (typedArray, length) = try runtime.validateTypedArray(
+      call.this, "TypedArray.prototype.reverse")
+    for lower in 0..<(length / 2) {
+      let upper = length - lower - 1
+      let lowerValue = runtime.typedArrayElement(typedArray, lower).number ?? 0
+      let upperValue = runtime.typedArrayElement(typedArray, upper).number ?? 0
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(lower), upperValue)
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(upper), lowerValue)
+    }
+    return call.this
+  }
+
+  /// %TypedArray%.prototype.sort ( comparator ): the elements are read
+  /// first, sorted, and written back where the buffer still has room.
+  ///
+  /// ECMA-262 section 23.2.3.29: <https://tc39.es/ecma262/#sec-%typedarray%.prototype.sort>
+  static func typedArraySort(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
+    -> JSValue
+  {
+    let method = "TypedArray.prototype.sort"
+    let comparator = try runtime.comparatorArgument(call, method)
+    let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
+    let items = (0..<length).map { runtime.typedArrayElement(typedArray, $0) }
+    let sorted = try runtime.mergeSort(items, comparator, numeric: true)
+    for (index, value) in sorted.enumerated() {
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(index), value.number ?? 0)
+    }
+    return call.this
+  }
+}

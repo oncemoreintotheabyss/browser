@@ -6,5 +6,3 @@ proxy-with-defineProperty-handler.js sloppy
 proxy-with-defineProperty-handler.js strict
 throws-when-false.js sloppy
 throws-when-false.js strict
-typedarray-backed-by-resizable-buffer.js sloppy
-typedarray-backed-by-resizable-buffer.js strict

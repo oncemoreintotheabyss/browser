@@ -1,5 +1,3 @@
-callbackfn-resize-arraybuffer.js sloppy
-callbackfn-resize-arraybuffer.js strict
 resizable-buffer-grow-mid-iteration.js sloppy
 resizable-buffer-grow-mid-iteration.js strict
 resizable-buffer-shrink-mid-iteration.js sloppy

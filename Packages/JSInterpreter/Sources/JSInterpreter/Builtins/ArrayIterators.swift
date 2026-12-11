@@ -20,7 +20,8 @@ extension JSRuntime {
     context.realm.arrayValues = values
     _ = heap.makePersistentRoot(.object(values))
     let iteratorPrototype = context.realm.arrayIteratorPrototype
-    defineMethod(iteratorPrototype, "next", 0, context, Self.arrayIteratorNext)
+    let next = defineMethod(iteratorPrototype, "next", 0, context, Self.arrayIteratorNext)
+    context.realm.intrinsics[.arrayIteratorNext] = next
     defineToStringTag(iteratorPrototype, "Array Iterator")
   }
 
@@ -53,7 +54,7 @@ extension JSRuntime {
     }
     let index = Int(slots.values[1].number ?? 0)
     let kind = ArrayIterationKind(rawValue: Int(slots.values[2].number ?? 1)) ?? .values
-    guard index < (try runtime.lengthOfArrayLike(object)) else {
+    guard index < (try runtime.iteratedLength(object)) else {
       runtime.heap.withInternalSlots(of: iterator) { $0.values[0] = .undefined }
       return .object(runtime.iteratorResult(.undefined, done: true))
     }
@@ -66,6 +67,16 @@ extension JSRuntime {
     case .entries: value = try runtime.arrayFromList([key, runtime.element(object, index)])
     }
     return .object(runtime.iteratorResult(value, done: false))
+  }
+
+  /// The length an Array Iterator stops at: a typed array's, which must
+  /// not be out of bounds, or LengthOfArrayLike.
+  private mutating func iteratedLength(_ object: JSObject) throws(JSThrow) -> Int {
+    guard heap.typedArrayView(of: object) != nil else { return try lengthOfArrayLike(object) }
+    guard let length = heap.typedArrayLength(of: object) else {
+      throw makeError(.typeError, "Cannot iterate a detached or out-of-bounds typed array")
+    }
+    return length
   }
 
   /// Array.prototype [ @@unscopables ]: a null-prototype object naming the

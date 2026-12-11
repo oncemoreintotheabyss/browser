@@ -1,8 +1,0 @@
-BYTES_PER_ELEMENT.js sloppy
-BYTES_PER_ELEMENT.js strict
-constructor.js sloppy
-constructor.js strict
-not-typedarray-object.js sloppy
-not-typedarray-object.js strict
-proto.js sloppy
-proto.js strict

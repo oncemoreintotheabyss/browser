@@ -18,8 +18,6 @@ option-coercion.js sloppy
 option-coercion.js strict
 results.js sloppy
 results.js strict
-string-coercion.js sloppy
-string-coercion.js strict
 subarray.js sloppy
 subarray.js strict
 target-size.js sloppy

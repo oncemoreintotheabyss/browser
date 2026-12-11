@@ -36,7 +36,7 @@ extension JSRuntime {
   /// The start of `includes` and `indexOf`: ToIntegerOrInfinity of
   /// `fromIndex`, counted from the end when negative; nil when no element
   /// can match.
-  private mutating func searchStart(_ call: HostCall, length: Int) throws(JSThrow) -> Int? {
+  mutating func searchStart(_ call: HostCall, length: Int) throws(JSThrow) -> Int? {
     guard length > 0 else { return nil }
     let start = try integerArgument(call, 1)
     if start == .infinity { return nil }

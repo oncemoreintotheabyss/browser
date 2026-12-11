@@ -1,5 +1,3 @@
-builtins.js sloppy
-builtins.js strict
 derived-class-return-override-catch-finally-arrow.js sloppy
 derived-class-return-override-catch-finally-arrow.js strict
 derived-class-return-override-catch-super.js sloppy

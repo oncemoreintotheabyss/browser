@@ -1,8 +1,0 @@
-Symbol.iterator.js sloppy
-Symbol.iterator.js strict
-constructor.js sloppy
-constructor.js strict
-resizable-and-fixed-have-same-prototype.js sloppy
-resizable-and-fixed-have-same-prototype.js strict
-toString.js sloppy
-toString.js strict

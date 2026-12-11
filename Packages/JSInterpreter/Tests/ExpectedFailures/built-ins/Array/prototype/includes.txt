@@ -2,7 +2,5 @@ coerced-searchelement-fromindex-resize.js sloppy
 coerced-searchelement-fromindex-resize.js strict
 get-prop.js sloppy
 get-prop.js strict
-resizable-buffer-special-float-values.js sloppy
-resizable-buffer-special-float-values.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict

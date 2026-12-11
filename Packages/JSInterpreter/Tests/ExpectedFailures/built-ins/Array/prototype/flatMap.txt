@@ -1,6 +1,2 @@
-array-like-objects-nested.js sloppy
-array-like-objects-nested.js strict
-array-like-objects-typedarrays.js sloppy
-array-like-objects-typedarrays.js strict
 proxy-access-count.js sloppy
 proxy-access-count.js strict

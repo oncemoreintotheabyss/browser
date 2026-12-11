@@ -1,7 +1,5 @@
 15.4.4.20-5-7.js sloppy
 15.4.4.20-5-7.js strict
-callbackfn-resize-arraybuffer.js sloppy
-callbackfn-resize-arraybuffer.js strict
 create-proxy.js sloppy
 create-proxy.js strict
 create-revoked-proxy.js sloppy

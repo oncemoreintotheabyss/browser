@@ -63,9 +63,12 @@ public struct BrowserCommands: Commands {
       Button("Stop", action: stopLoading)
         .keyboardShortcut(".", modifiers: .command)
         .disabled(tab?.isLoading != true)
-      if window?.offersEngineChoice == true {
+      // Shown by the app's engines, not the focused window's: the menu bar
+      // is not rebuilt when a window comes to front, and an item missing
+      // from it leaves its shortcut to nothing, or to a system command (#780).
+      if model.engines.count > 1 {
         Button("Switch Tab to \(window?.nextEngine?.name ?? "Next Engine")", action: switchEngine)
-          .keyboardShortcut(.tab, modifiers: .control)
+          .keyboardShortcut("s", modifiers: [.control, .option, .command])
           .disabled(window?.nextEngine == nil)
       }
       Divider()

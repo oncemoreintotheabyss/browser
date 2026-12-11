@@ -250,14 +250,14 @@ final class SwiftPage: Page {
     navigation?.number == number && !Task.isCancelled
   }
 
-  /// Makes `document` the shown one. `rest` is the document with the stylesheets and images
-  /// that missed the time limit, still loading; the page loads until it lands.
+  /// Makes `document` the shown one. `rest` is its stylesheets that missed the time limit and
+  /// its images, still loading; the page loads until they land.
   private func commit(
     _ document: PreparedDocument,
     title: String,
     rendered: (page: RenderedPage, viewport: Viewport)?,
     kind: NavigationKind,
-    rest: Task<PreparedDocument, Never>?
+    rest: PageArrivals?
   ) {
     navigation = nil
     self.document = document

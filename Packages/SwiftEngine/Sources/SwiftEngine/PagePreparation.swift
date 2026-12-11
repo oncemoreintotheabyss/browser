@@ -11,15 +11,15 @@ struct PagePreparation: Sendable {
   /// What fetches the stylesheets a document links to and imports.
   let subresources: any SubresourceFetching
 
-  /// How long a document waits for its stylesheets and images before it is shown without the
-  /// ones still loading.
+  /// How long a document waits for its stylesheets before it is shown without the ones still
+  /// loading. It never waits for its images.
   var timeLimit = Duration.seconds(1)
 
-  /// A document prepared in two stages: what can be shown now, and, when the time limit ran
-  /// out first, the whole of it once every stylesheet and image has arrived.
+  /// A document prepared in stages: what can be shown now, and, when stylesheets or images are
+  /// still loading, the document again as they land.
   struct Stages: Sendable {
     let first: PreparedDocument
-    let rest: Task<PreparedDocument, Never>?
+    let rest: PageArrivals?
   }
 
   /// The document's title, read once per document.
@@ -31,10 +31,11 @@ struct PagePreparation: Sendable {
   /// The document with its author stylesheets (`style` elements, and
   /// `link rel=stylesheet` and `@import` fetched) and its `img` elements'
   /// images, fetched at the same time, once per document. Every request carries `client`, the
-  /// document's, when there is one. When they have not all arrived within `timeLimit`, the
-  /// first stage has the stylesheets that have and no images, and the rest follows, as a
-  /// browser shows a page whose render-blocking stylesheets are slow. `progress` hears the
-  /// share of the stylesheet and image fetches started that have finished, each time one does.
+  /// document's, when there is one. The first stage comes once the stylesheets are in, or after
+  /// `timeLimit` with those that have arrived, as a browser shows a page whose render-blocking
+  /// stylesheets are slow; it has the images decoded by then, and the rest follow as they
+  /// land. `progress` hears the share of the stylesheet and image fetches counted that have
+  /// finished, each time one does.
   @concurrent
   func prepare(
     _ document: LoadedDocument, client: RequestClient? = nil,
@@ -46,20 +47,26 @@ struct PagePreparation: Sendable {
     let loader = ArrivingStylesheets(
       loading: PageStylesheetLoader(
         document: document, fetcher: fetcher, importFetcher: counter?.discovered, client: client))
-    let whole = Task {
-      await prepareWhole(document, loader: loader, images: fetcher, client: client)
-    }
+    let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
+    let images = PageImageLoader(document: document, fetcher: fetcher, client: client)
+    let arrivals = PageArrivals(document, policy: policy, stylesheets: loader, images: images)
     return await withTaskCancellationHandler {
-      guard await !Self.finishes(whole, within: timeLimit) else {
-        return Stages(first: await whole.value, rest: nil)
+      let stylesheets: [Stylesheet]
+      if await Self.finishes(arrivals.stylesheets, within: timeLimit) {
+        stylesheets = await arrivals.stylesheets.value
+      } else {
+        stylesheets = await DocumentStylesheets.authorStylesheets(
+          in: document.tree.dom, document: document.document, loader: loader.soFar,
+          policy: policy)
       }
-      let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
-      let stylesheets = await DocumentStylesheets.authorStylesheets(
-        in: document.tree.dom, document: document.document, loader: loader.soFar, policy: policy)
-      let first = PreparedDocument(loaded: document, stylesheets: stylesheets, policy: policy)
-      return Stages(first: first, rest: whole)
+      let (first, isComplete) = arrivals.show(with: stylesheets)
+      guard !isComplete else {
+        arrivals.cancel()
+        return Stages(first: first, rest: nil)
+      }
+      return Stages(first: first, rest: arrivals)
     } onCancel: {
-      whole.cancel()
+      arrivals.cancel()
     }
   }
 
@@ -70,7 +77,11 @@ struct PagePreparation: Sendable {
   {
     let stages = await prepare(document, client: client)
     guard let rest = stages.rest else { return stages.first }
-    return await rest.value
+    var whole = stages.first
+    for await fuller in rest.updates {
+      whole = fuller
+    }
+    return whole
   }
 
   /// The stylesheet and image fetches the document names itself, known before any starts.
@@ -83,8 +94,8 @@ struct PagePreparation: Sendable {
   }
 
   /// Whether `task` ends before `limit` has passed.
-  private static func finishes(
-    _ task: Task<PreparedDocument, Never>, within limit: Duration
+  private static func finishes<Value: Sendable>(
+    _ task: Task<Value, Never>, within limit: Duration
   ) async -> Bool {
     let (ends, continuation) = AsyncStream<Bool>.makeStream()
     let finishing = Task {
@@ -101,23 +112,6 @@ struct PagePreparation: Sendable {
     finishing.cancel()
     continuation.finish()
     return finished
-  }
-
-  private func prepareWhole(
-    _ document: LoadedDocument, loader: ArrivingStylesheets,
-    images imageFetcher: any SubresourceFetching, client: RequestClient?
-  ) async -> PreparedDocument {
-    let start = ContinuousClock.now
-    defer {
-      TimingLog.log("Stylesheets and images of \(document.url.serialized)", since: start)
-    }
-    async let images = PageImageLoader(document: document, fetcher: imageFetcher, client: client)
-      .images()
-    let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
-    let stylesheets = await DocumentStylesheets.authorStylesheets(
-      in: document.tree.dom, document: document.document, loader: loader, policy: policy)
-    return PreparedDocument(
-      loaded: document, stylesheets: stylesheets, images: await images, policy: policy)
   }
 
   /// The document styled, laid out, and painted for `viewport`, on a thread with stack enough

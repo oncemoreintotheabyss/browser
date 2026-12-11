@@ -1,0 +1,43 @@
+import DocumentLoader
+import Foundation
+import Images
+import WebURL
+
+/// The document HTML makes for a navigation to an image: `html`, `head`, and `body`, with an
+/// `img` whose `src` is the image's own URL, which then loads like any other image.
+///
+/// https://html.spec.whatwg.org/multipage/document-lifecycle.html#read-media
+enum ImageDocument {
+  /// The response to parse in place of `response`, an image this engine can show, or nil when
+  /// its bytes are not one of the image types it decodes (an SVG, a TIFF), which stays a file.
+  static func response(showing response: TransportResponse) -> TransportResponse? {
+    guard ImageSniffer().matchImageTypePattern(response.body) != nil else { return nil }
+
+    let source = escaped(response.url.serialized)
+    let title = escaped(fileName(of: response.url))
+    let html = """
+      <!DOCTYPE html><html><head><title>\(title)</title></head>\
+      <body><img src="\(source)"></body></html>
+      """
+    var document = response
+    document.contentType = "text/html;charset=utf-8"
+    document.body = Array(html.utf8)
+    return document
+  }
+
+  /// The last segment of the URL's path, percent-decoded: what browsers title an image
+  /// document by.
+  private static func fileName(of url: WebURL) -> String {
+    let path = url.path.serialized
+    let last = path.split(separator: "/").last.map(String.init) ?? path
+    return last.removingPercentEncoding ?? last
+  }
+
+  /// `text` safe inside a double-quoted attribute value or an element's text.
+  private static func escaped(_ text: String) -> String {
+    text
+      .replacing("&", with: "&amp;")
+      .replacing("\"", with: "&quot;")
+      .replacing("<", with: "&lt;")
+  }
+}

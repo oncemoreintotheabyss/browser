@@ -59,6 +59,8 @@ What this engine most needs, roughly in order:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- A navigation to an image shows it (issue 773): when a response parses as an image type and its bytes match one of the types `Images` decodes (`ImageSniffer`), `DocumentFetcher` parses `ImageDocument`'s HTML in its place, an `img` whose `src` is the URL, titled by the URL's last path segment, and the image loads as any other does, fetched a second time. Anything else that is not HTML (SVG, TIFF, text) is still a download. Rejected: drawing the response's bytes directly, which would need a second rendering path beside the document's.
+
 - **Rendering runs on a thread with a 64 MB stack** (issue 752, `DeepStackThread`): style, layout, and paint recurse once per level of the document, and Swift concurrency's threads have about 512 KB, which en.wikipedia.org/wiki/Cat overflowed in a debug build. Rejected: making layout iterative (every stage's recursion, in other packages), and a cap on nesting depth (a page past it would lay out wrong). A thread per rendering costs tens of microseconds. Hit testing, find, and selection still walk the fragment tree on the main actor, whose stack is 8 MB.
 - **Loading progress** (issue 733): rejected, fixed steps for phases that report nothing (0.3 after the fetch, 0.4 after scripts): tried in the app, each showed as a stop in the bar. The 0.1 start and 0.9 ceiling are not measured. Counting bytes instead of fetches is #734.
 

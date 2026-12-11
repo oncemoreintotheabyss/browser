@@ -92,7 +92,23 @@ struct DocumentFetcher: Sendable {
       return .document(
         FetchedDocument(document: document, body: response.body, headers: response.headers))
     } catch .unsupportedMIMEType(let type) {
+      if type.isImage, let imageDocument = ImageDocument.response(showing: response) {
+        return try imageResource(imageDocument, isLocal: url.scheme == "file", loader: loader)
+      }
       return .file(response, notShownBecause: .unsupported(.unsupportedMIMEType(type)))
+    } catch {
+      throw LoadFailure(loadingError: error)
+    }
+  }
+
+  /// The document made to show an image, from `ImageDocument`'s response for it.
+  private func imageResource(
+    _ response: TransportResponse, isLocal: Bool, loader: DocumentLoader
+  ) throws(LoadFailure) -> FetchedResource {
+    do {
+      let document = try loader.document(from: response, isLocal: isLocal)
+      return .document(
+        FetchedDocument(document: document, body: response.body, headers: response.headers))
     } catch {
       throw LoadFailure(loadingError: error)
     }

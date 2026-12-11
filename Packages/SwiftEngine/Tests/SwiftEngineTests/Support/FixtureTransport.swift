@@ -29,6 +29,7 @@ struct FixtureTransport: HTTPTransport {
       switch name.split(separator: ".").last {
       case "css": "text/css"
       case "html": "text/html; charset=utf-8"
+      case "png": "image/png"
       default: "text/plain"
       }
     let disposition =

@@ -1,0 +1,1 @@
+- Fetch runs the CORS check for cross-origin requests in "cors" mode that need no preflight, instead of failing them.

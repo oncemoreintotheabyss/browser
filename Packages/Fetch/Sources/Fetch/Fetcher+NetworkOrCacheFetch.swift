@@ -48,9 +48,8 @@ extension Fetcher {
   ///
   /// https://fetch.spec.whatwg.org/#append-a-request-origin-header
   static func appendOrigin(_ request: inout Request) {
-    guard case .origin(let origin) = request.origin else { return }
-    // "Serializing a request origin": "null" when the redirect-taint is not "same-origin".
-    var serialized = isRedirectTainted(request) ? "null" : origin.serialized
+    guard case .origin(let origin) = request.origin, var serialized = serializedOrigin(request)
+    else { return }
     let originModes: Set<RequestMode> = [.webSocket, .webTransport]
     if request.responseTainting == .cors || originModes.contains(request.mode) {
       request.headerList.append(name: "Origin", value: serialized)
@@ -74,6 +73,15 @@ extension Fetcher {
       }
     }
     request.headerList.append(name: "Origin", value: serialized)
+  }
+
+  /// "Byte-serializing a request origin": "null" when the redirect-taint is not
+  /// "same-origin", the origin's serialization otherwise; `nil` while the origin is "client".
+  ///
+  /// https://fetch.spec.whatwg.org/#byte-serializing-a-request-origin
+  static func serializedOrigin(_ request: Request) -> String? {
+    guard case .origin(let origin) = request.origin else { return nil }
+    return isRedirectTainted(request) ? "null" : origin.serialized
   }
 
   /// Whether the request's redirect-taint is not "same-origin": some URL in its URL list is of

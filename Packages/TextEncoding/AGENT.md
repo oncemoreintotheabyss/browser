@@ -5,7 +5,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 ## Scope
 
 The [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/) (plan component E2): the label-to-encoding table, BOM sniffing, the `decode`, `UTF-8 decode`, and `UTF-8 decode without BOM` hooks, and streaming decoders with the standard's exact error handling.
-Encoders are out of scope except UTF-8.
+Encoders too: "get an encoder", "encode", and "encode or fail".
 It does not sniff encodings from content (`<meta charset>` prescan, HTTP `Content-Type`); that belongs to the HTML parser and the loader, which hand this package a label or an `Encoding`.
 It imports nothing, not even Foundation.
 
@@ -17,6 +17,8 @@ Exposed, all `Sendable` value types:
 - `Encoding.sniffBOM(_:)`: "BOM sniff". Returns the encoding a byte order mark announces, or `nil`.
 - `Encoding.decode(_:)`: the "decode" hook. A byte order mark overrides the receiver. Never fails; errors become U+FFFD.
 - `Encoding.utf8Decode(_:)`, `Encoding.utf8DecodeWithoutBOM(_:)`, `Encoding.utf8DecodeWithoutBOMOrFail(_:)`, `Encoding.utf8Encode(_:)`: the hooks for standards.
+- `Encoding.encode(_:)`: the "encode" hook, in the "html" error mode (a scalar value the encoding lacks becomes "&#NNN;"), with the output encoding.
+- `StreamingEncoder`: one encoder instance. `encodeOrFail(_:into:)` is "encode or fail": it stops at a scalar value the encoding lacks, returns it, and carries on from there on the next call, which is what the URL parser's "percent-encode after encoding" needs.
 - `StreamingDecoder`: one decoder instance fed bytes in chunks. No byte order mark handling. `DecoderErrorMode` chooses between U+FFFD and throwing `DecodingFailure`.
 - `TextDecoder`: the semantics of the JavaScript `TextDecoder` object (byte order mark stripping, `ignoreBOM`, `fatal`, `stream`), for the binding layer to wrap.
 
@@ -46,6 +48,7 @@ What is used from `encoding/` so far:
 | `legacy-mb-japanese/euc-jp/eucjp-decode*.html` (4 files) | the `eucjp_chars*.html` and `eucjp_errors.html` resources decoded from `Suites/wpt`; expectations of the errors test ported to `Tests/Fixtures/WPTData/` |
 | `legacy-mb-japanese/iso-2022-jp/iso2022jp-decode*.html` (3 files) | the same, with `iso2022jp_*.html` |
 | `legacy-mb-japanese/shift_jis/sjis-decode*.html` (9 files) | the same, with `sjis_*.html` |
+| `legacy-mb-korean/euc-kr/euckr-encode-*.html` (15 files) | each subtest's code point and expected bytes read from its name, which WPTSubtests gets by running the file, and the code point encoded with the "encode" hook |
 | `legacy-mb-korean/euc-kr/euckr-decode*.html` (11 files) | the `euckr_chars*.html` and `euckr_errors.html` resources decoded from `Suites/wpt`; expectations of the errors test ported to `Tests/Fixtures/WPTData/` |
 | `legacy-mb-schinese/gb18030/gb18030-decoder.any.js` | explicit cases ported to `Tests/Fixtures/WPTData/`; the ranges loop ported, data from `resources/ranges.js` |
 | `legacy-mb-schinese/gbk/gbk-decoder.any.js` | loop ported, its two tables ported to `Tests/Fixtures/WPTData/` |
@@ -65,17 +68,18 @@ What is used from `encoding/` so far:
 
 Not ported, because they test the JavaScript binding rather than decoding: attribute existence and types, `SharedArrayBuffer` variants, `idlharness`, `textdecoder-arguments`, `textdecoder-copy`, the `TextEncoder` and `encodeInto` tests, and `streams/` (`TextDecoderStream`). The attribute defaults are covered in `TextDecoderTests.swift`.
 
-Not used, because they need a document loader, a network stack, or an encoder, none of which this package has: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, `unsupported-labels.window.js`, and every `*-encode-*` and `*-encoder.*` test.
+Not used, because they need a document loader, a network stack, or an encoder, none of which this package has: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, `unsupported-labels.window.js`, and the `*-encode-*` and `*-encoder.*` tests of the encoders not written yet.
 
 Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`, and writes the counts to `.build/conformance/` under the name `wpt encoding` with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report. The per-case outcome the ratchet checks is `ConformanceCaseResult`.
 
 ## Status and next steps
 
 Every encoding in the standard has its decoder, and there are no expected failures.
+UTF-8, the single-byte encodings, x-user-defined, and EUC-KR have their encoders; the other legacy multi-byte encodings use `PendingEncoder`, which encodes only ASCII.
 
 Next, in rough order of value:
 
-1. Encoders for the legacy encodings ("encode", "get an encoder", "encode or fail", with the "html" error mode). URL parsing and HTML form submission need them. The `*-encode-*` and `*-encoder.*` web-platform-tests then become usable, and the index tables already here are the encoders' input.
+1. The rest of the legacy multi-byte encoders: Japanese (#798), Chinese (#799). Their `*-encode-*` and `*-encoder.*` web-platform-tests then run the way the EUC-KR ones do.
 2. A fast path for runs of ASCII in `StreamingDecoder`, and for UTF-8 in general. The decoders go one byte at a time through an existential, which is correct and slow.
 3. `TextDecoderStream` and `TextEncoderStream` semantics, once the Streams package exists.
 4. When a loader exists: run the document-level tests listed above against it.
@@ -86,6 +90,9 @@ Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **The encode-form and encode-href tests take their cases from the subtests' names.** Upstream builds each subtest from a code point and its own reference encoder's output (`eucjpEncoder` and the like), and writes both into the name ("U+AC00 가 %B0%A1"). WPTSubtests already runs the file to count it, so the names come with the count: the expectations are upstream's, computed by upstream's code, and nothing is transcribed. The form or link is replaced by the "encode" hook, which both paths call; upstream compares the query percent-decoded, so comparing bytes is the same check. Rejected: porting the reference encoders (a second copy of the algorithm under test) and building the expectations from the index files alone (the index tests here already do that, and it would not be upstream's oracle).
+- **Encoders mirror the decoders: one `ScalarEncoder` per encoding, a handler per item, and `StreamingEncoder` running it.** The "html" error mode is `encode or fail` in a loop that encodes "&#NNN;" after each error, which is what processing the queue with the reference prepended does. An encoding without its encoder yet uses `PendingEncoder` (ASCII only), as the decoders once used `PendingDecoder`. A legacy multi-byte encoder finds pointers through `PointerIndex`, a dictionary built from the `CodePointIndex` on first use. Rejected: a linear search per scalar value (index gb18030 has 23,940 entries), and generating the reverse tables (twice the generated code for what a few milliseconds compute).
+- **`StreamingEncoder` encodes with the output encoding.** The standard asserts that nobody asks for the encoder of replacement or UTF-16; every caller first gets the output encoding, which is UTF-8 for those. Doing that inside means a mistaken caller gets UTF-8 instead of a trap on web content.
 - The `wpt encoding` row's upstream total is the whole `encoding` directory (issue 583). `WPTFilesRun` lists the upstream files the ratchets run, each counted as its cases; every ratchet checks that its file is listed. Every other test file is reported as not run yet with its subtests, counted by running it in JavaScriptCore through the test-only dependency on `WPTSubtests`. Most of them are the legacy encoders' form and `href` tests (about 767,000 subtests), which this package, having only decoders, cannot pass, so the row fell from 372,154 of 372,154 to 372,154 of about 1,140,000. Each file is counted in one global scope; a file the counter finds no subtest in counts one; a lower bound (`idlharness.any.js`) is reported as it is. Rejected: leaving the encoders out of the row because no encoder exists yet, which is exactly what the total should show. The five files about decoding a document (BOM handling, sniffing, UTF-32) are left out: DocumentLoader ports them and reports them in its own row, and the area should count each file once.
 
 - **Long ported fixtures were transcribed with throwaway scripts, which are not checked in.** `gb18030-decoder.any.js`, `iso-2022-jp-decoder.any.js`, and `textdecoder-mistakes.any.js` are lists of dozens of vectors. Their JSON fixtures were written by one-off Ruby scripts (the vectors copied into the script as data, or read from the upstream `decode(...)` lines) and the case counts checked against upstream by hand. The fixture is the source of truth from then on; when upstream changes a test, edit the JSON. Rejected: checking the scripts in (they parse JavaScript with regular expressions and would rot), and running them in the build (the suite is pinned, and a silent re-port could move expectations).

@@ -1,0 +1,19 @@
+{
+  "cases": [
+    { "name": "encode: UTF-8", "hook": "encode", "label": "utf-8", "scalars": "41 20AC 1F600", "expected": "41 E2 82 AC F0 9F 98 80" },
+    { "name": "encode: empty input", "hook": "encode", "label": "utf-8", "scalars": "", "expected": "" },
+    { "name": "encode: replacement encodes as UTF-8", "hook": "encode", "label": "replacement", "scalars": "41 E9", "expected": "41 C3 A9" },
+    { "name": "encode: UTF-16LE encodes as UTF-8", "hook": "encode", "label": "utf-16le", "scalars": "41 E9", "expected": "41 C3 A9" },
+    { "name": "encode: UTF-16BE encodes as UTF-8", "hook": "encode", "label": "utf-16be", "scalars": "41 E9", "expected": "41 C3 A9" },
+    { "name": "encode: windows-1252", "hook": "encode", "label": "windows-1252", "scalars": "41 20AC E9 81", "expected": "41 80 E9 81" },
+    { "name": "encode: windows-1252 unmapped becomes a character reference", "hook": "encode", "label": "windows-1252", "scalars": "41 3B1 42", "expected": "41 26 23 39 34 35 3B 42" },
+    { "name": "encode: single-byte U+FFFF is unmapped", "hook": "encode", "label": "koi8-r", "scalars": "FFFF", "expected": "26 23 36 35 35 33 35 3B" },
+    { "name": "encode: x-user-defined", "hook": "encode", "label": "x-user-defined", "scalars": "41 F780 F7FF", "expected": "41 80 FF" },
+    { "name": "encode: x-user-defined unmapped becomes a character reference", "hook": "encode", "label": "x-user-defined", "scalars": "80", "expected": "26 23 31 32 38 3B" },
+    { "name": "encode: EUC-KR", "hook": "encode", "label": "euc-kr", "scalars": "41 AC00 AC02", "expected": "41 B0 A1 81 41" },
+    { "name": "encode: EUC-KR unmapped becomes a character reference", "hook": "encode", "label": "euc-kr", "scalars": "41 E01 42", "expected": "41 26 23 33 35 38 35 3B 42" },
+    { "name": "encodeOrFail: no error", "hook": "encodeOrFail", "label": "euc-kr", "scalars": "41 AC00", "expected": "41 B0 A1" },
+    { "name": "encodeOrFail: stops at the first error", "hook": "encodeOrFail", "label": "euc-kr", "scalars": "41 E01 42", "expected": "41", "error": "E01" },
+    { "name": "encodeOrFail: windows-1252 stops at the first error", "hook": "encodeOrFail", "label": "windows-1252", "scalars": "3B1 3B2", "expected": "", "error": "3B1" }
+  ]
+}

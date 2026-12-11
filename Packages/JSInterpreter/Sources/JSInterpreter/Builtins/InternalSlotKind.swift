@@ -17,6 +17,8 @@ enum InternalSlotKind: UInt8 {
   /// [[FinalizationRegistry]]: [[CleanupCallback]] in `values[0]`, the
   /// cells in `weakCells`.
   case finalizationRegistry
+  /// An Iterator Helper: `IteratorHelperRecord.values`.
+  case iteratorHelper
   /// [[MapData]]: keys and values alternating in `values`, `.empty` for a
   /// deleted entry, and each live key's position in `positions`.
   case map

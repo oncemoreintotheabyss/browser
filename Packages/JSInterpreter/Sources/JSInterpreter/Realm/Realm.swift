@@ -44,6 +44,7 @@ struct Realm {
 enum Intrinsic: Hashable {
   case datePrototype
   case finalizationRegistryPrototype
+  case iteratorHelperPrototype
   case mapIteratorPrototype
   case mapPrototype
   case regExpConstructor

@@ -63,10 +63,12 @@ extension Fetcher {
       guard url.scheme == "http" || url.scheme == "https" else {
         return .networkError("\(url.scheme): URLs cannot be fetched with CORS")
       }
-      // Seam: CORS. A cross-origin request in "cors" mode needs the CORS check, and with
-      // unsafe methods or headers a CORS-preflight fetch; until those exist it fails closed.
       request.responseTainting = .cors
-      return .networkError("CORS requests are not supported yet")
+      // Seam: the CORS-preflight fetch. A request that needs one fails closed.
+      if Self.needsCORSPreflight(request) {
+        return .networkError("CORS-preflight requests are not supported yet")
+      }
+      return await httpFetch(&request)
     }
   }
 

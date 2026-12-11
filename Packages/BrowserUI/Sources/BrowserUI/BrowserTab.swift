@@ -41,10 +41,6 @@ struct BrowserTab: View {
           ToolbarItemGroup(placement: .navigation) {
             HistoryButtons(viewModel: viewModel)
           }
-          ToolbarItem(placement: .principal) {
-            AddressBar(viewModel: viewModel)
-              .frame(minWidth: 240, idealWidth: 800, maxWidth: .infinity)
-          }
           ToolbarItemGroup(placement: .primaryAction) {
             ReloadButton(viewModel: viewModel)
             Button("New Tab", systemImage: "plus", action: openTab)

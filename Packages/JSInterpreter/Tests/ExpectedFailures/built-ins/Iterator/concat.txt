@@ -1,8 +1,2 @@
 iterable-primitive-wrapper-objects.js sloppy
 iterable-primitive-wrapper-objects.js strict
-throws-typeerror-when-iterable-not-an-object.js sloppy
-throws-typeerror-when-iterable-not-an-object.js strict
-throws-typeerror-when-iterator-method-not-callable.js sloppy
-throws-typeerror-when-iterator-method-not-callable.js strict
-throws-typeerror-when-iterator-not-an-object.js sloppy
-throws-typeerror-when-iterator-not-an-object.js strict

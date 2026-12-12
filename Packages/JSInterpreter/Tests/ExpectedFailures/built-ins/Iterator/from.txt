@@ -1,7 +1,5 @@
 get-return-method-when-call-return.js sloppy
 get-return-method-when-call-return.js strict
-primitives.js sloppy
-primitives.js strict
 return-method-calls-base-return-method.js sloppy
 return-method-calls-base-return-method.js strict
 return-method-throws-for-invalid-this.js sloppy

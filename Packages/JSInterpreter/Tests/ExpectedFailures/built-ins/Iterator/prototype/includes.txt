@@ -1,2 +1,0 @@
-skipped-elements-not-a-number.js sloppy
-skipped-elements-not-a-number.js strict

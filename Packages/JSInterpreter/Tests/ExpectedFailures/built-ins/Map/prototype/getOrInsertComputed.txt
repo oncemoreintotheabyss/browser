@@ -1,2 +1,0 @@
-this-not-object-throw.js sloppy
-this-not-object-throw.js strict

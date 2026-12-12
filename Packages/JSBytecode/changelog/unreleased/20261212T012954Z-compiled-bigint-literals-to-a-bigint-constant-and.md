@@ -1,0 +1,1 @@
+- Compiled BigInt literals to a BigInt constant, and unary plus to a new toNumber instruction, since ToNumeric keeps a BigInt.

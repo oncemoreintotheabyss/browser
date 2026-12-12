@@ -18,7 +18,7 @@ Not yet (each throws a `JSCompileError` naming it, so it is visible in test262 f
 Exposed to `Packages/JSInterpreter/`:
 
 - `JSCompiler.compileScript(source:)`, and `compileScript(_:analysis:source:)` for a tree already parsed. Both return a `CodeBlock` or throw (`JSSyntaxError` from the parser, `JSCompileError` from the compiler).
-- `CodeBlock`: `kind` (`FunctionKind`), `name`, `flags` (`CodeFlags`: strict, constructor, uses `this`), `length`, `parameterCount`, `registerCount`, `instructions`, `constants` (`Constant`), `names`, nested `functions`, `handlers` (`ExceptionHandler`, innermost first), `lineTable`, `argumentsRegister`, `restRegister`, and a Script's `globals` (`GlobalDeclarations`).
+- `CodeBlock`: `kind` (`FunctionKind`), `name`, `flags` (`CodeFlags`: strict, constructor, uses `this`), `length`, `parameterCount`, `registerCount`, `instructions`, `constants` (`Constant`: a Number, a string's code units, or a BigInt literal's digits and radix, which the interpreter turns into a value with JSNumerics' `bigIntLiteralValue`), `names`, nested `functions`, `handlers` (`ExceptionHandler`, innermost first), `lineTable`, `argumentsRegister`, `restRegister`, and a Script's `globals` (`GlobalDeclarations`).
 - `Instruction`: one enum case per operation, operands first the destination; `Register`, `Label`, `ConstantIndex`, `NameIndex`, `FunctionIndex`. Each case's comment names what it does; the interpreter cites the specification.
 - `LineTable` and `SourceLocation`: the source line and column (UTF-16) of each instruction. `SourceLines` turns the tree's UTF-8 offsets into them.
 - `CodeBlock.disassembly()`: a deterministic text form.

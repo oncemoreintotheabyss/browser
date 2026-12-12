@@ -18,8 +18,6 @@ value-bigint-cross-realm.js sloppy
 value-bigint-cross-realm.js strict
 value-bigint-order.js sloppy
 value-bigint-order.js strict
-value-bigint-replacer.js sloppy
-value-bigint-replacer.js strict
 value-bigint-tojson-receiver.js sloppy
 value-bigint-tojson-receiver.js strict
 value-bigint-tojson.js sloppy

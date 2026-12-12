@@ -1,5 +1,3 @@
-bigint-tonumber.js sloppy
-bigint-tonumber.js strict
 immutable-buffer-key-is-canonical-non-strict.js sloppy
 immutable-buffer-key-is-canonical-prototype-chain-non-strict.js sloppy
 immutable-buffer-key-is-canonical-prototype-chain-strict.js strict

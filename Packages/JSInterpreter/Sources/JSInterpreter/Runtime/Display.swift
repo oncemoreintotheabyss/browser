@@ -16,6 +16,7 @@ extension JSRuntime {
     if value.isUndefined { return "undefined" }
     if value.isNull { return "null" }
     if let boolean = value.boolean { return boolean ? "true" : "false" }
+    if let bigInt = value.bigInt { return bigIntToString(heap.value(of: bigInt)) + "n" }
     if let symbol = value.symbol {
       let description = heap.description(of: symbol).map { heap.repairedSwiftString(of: $0) } ?? ""
       return "Symbol(\(description))"

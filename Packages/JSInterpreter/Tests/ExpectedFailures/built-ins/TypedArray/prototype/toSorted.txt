@@ -1,4 +1,0 @@
-comparefn-not-a-function.js sloppy
-comparefn-not-a-function.js strict
-this-value-invalid.js sloppy
-this-value-invalid.js strict

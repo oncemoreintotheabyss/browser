@@ -1,5 +1,3 @@
-bigint-number-same-value.js sloppy
-bigint-number-same-value.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict
 valid-values.js sloppy

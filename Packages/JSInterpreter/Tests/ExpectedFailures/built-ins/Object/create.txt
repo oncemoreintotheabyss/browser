@@ -1,2 +1,0 @@
-properties-arg-to-object-bigint.js sloppy
-properties-arg-to-object-bigint.js strict

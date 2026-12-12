@@ -103,4 +103,22 @@ extension FunctionCompiler {
       emit(.loadConstant(destination, constant(.number(number))))
     }
   }
+
+  /// Loads a BigInt literal. The tree keeps only its digits, so the radix
+  /// comes from the prefix in the source text.
+  mutating func loadBigInt(_ digits: JSNameID, at node: JSNodeID, into destination: Register) {
+    let prefix = unit.lines.bytes(from: Int(tree[node].range.start), count: 2)
+    var radix = 10
+    if prefix.first == UInt8(ascii: "0"), let indicator = prefix.dropFirst().first {
+      // ASCII letters differ from their capitals only in bit 0x20.
+      switch indicator | 0x20 {
+      case UInt8(ascii: "b"): radix = 2
+      case UInt8(ascii: "o"): radix = 8
+      case UInt8(ascii: "x"): radix = 16
+      default: break
+      }
+    }
+    let value = Constant.bigInt(digits: tree.name(digits), radix: radix)
+    emit(.loadConstant(destination, constant(value)))
+  }
 }

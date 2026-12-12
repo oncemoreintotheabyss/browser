@@ -1,0 +1,30 @@
+script "" [usesThis] length 0 parameters 0 registers 6
+  0 nop
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 newArray(r4)
+  4 loadConstant(r5, c0)
+  5 appendElement(r4, r5)
+  6 loadConstant(r5, c1)
+  7 appendElement(r4, r5)
+  8 loadConstant(r5, c2)
+  9 appendElement(r4, r5)
+  10 loadConstant(r5, c3)
+  11 appendElement(r4, r5)
+  12 loadConstant(r5, c4)
+  13 appendElement(r4, r5)
+  14 loadConstant(r5, c5)
+  15 appendElement(r4, r5)
+  16 initializeGlobalLexical(n0, r4)
+  17 loadConstant(r4, c1)
+  18 initializeGlobalLexical(n1, r4)
+  19 return(r3)
+  c0 = 0n (radix 10)
+  c1 = 1000n (radix 10)
+  c2 = 1Fffn (radix 16)
+  c3 = 101n (radix 2)
+  c4 = 17n (radix 8)
+  c5 = 123456789012345678901234567890n (radix 10)
+  n0 = values
+  n1 = repeated
+  global let n0, let n1

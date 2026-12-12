@@ -74,4 +74,7 @@ public enum Constant: Hashable, Sendable {
   case number(Double)
   /// UTF-16 code units, which may include lone surrogates.
   case string([UInt16])
+  /// A BigInt literal's value: its digits in `radix` (2, 8, 10, or 16),
+  /// without the radix prefix, numeric separators, or the `n`.
+  case bigInt(digits: String, radix: Int)
 }

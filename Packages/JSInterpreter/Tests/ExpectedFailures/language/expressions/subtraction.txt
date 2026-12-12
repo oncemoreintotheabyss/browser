@@ -4,8 +4,6 @@ bigint-and-number.js sloppy
 bigint-and-number.js strict
 bigint-arithmetic.js sloppy
 bigint-arithmetic.js strict
-bigint-errors.js sloppy
-bigint-errors.js strict
 bigint-toprimitive.js sloppy
 bigint-toprimitive.js strict
 bigint-wrapped-values.js sloppy

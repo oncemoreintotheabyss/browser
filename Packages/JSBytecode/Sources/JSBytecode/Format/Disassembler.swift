@@ -67,6 +67,7 @@ extension CodeBlock {
     switch constant {
     case .number(let number): "\(number)"
     case .string(let units): "\"\(String(decoding: units, as: UTF16.self))\""
+    case .bigInt(let digits, let radix): "\(digits)n (radix \(radix))"
     }
   }
 }

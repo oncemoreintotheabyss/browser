@@ -1,0 +1,41 @@
+{
+  "about": "Cases ported by hand from web-platform-tests at 81d7e265a21b36ca4e752e6359d2024d8fffba78, permissions-policy/permissions-policy-nested-header-policy-*.https.sub.html, one per subtest, named as upstream. A top-level document at https://web-platform.test:8443 is delivered with the file's Permissions-Policy header and embeds, with no allow attribute, resources/permissions-policy-nested-subframe-policy.https.sub.html at the case's frame origin (same: https://web-platform.test:8443, cross: https://www.web-platform.test:8443), delivered with Permissions-Policy: fullscreen=<frameHeader>. That page embeds six frames with no allow attribute: local ones at its own origin and remote ones at https://www1.web-platform.test:8443, each delivered with fullscreen=*, self, or (). expected lists whether each frame's document.permissionsPolicy.allowedFeatures() includes fullscreen, in the order local *, local self, local (), remote *, remote self, remote (); the subtest passes when all six do.",
+  "groups": [
+    {
+      "file": "permissions-policy/permissions-policy-nested-header-policy-allowed-for-all.https.sub.html",
+      "header": "fullscreen=*",
+      "cases": [
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=*\"", "frame": "same", "frameHeader": "*", "expected": [true, true, false, false, false, false] },
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=self", "frame": "same", "frameHeader": "self", "expected": [true, true, false, false, false, false] },
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=()\"", "frame": "same", "frameHeader": "()", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=*\"", "frame": "cross", "frameHeader": "*", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=self\"", "frame": "cross", "frameHeader": "self", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=()\"", "frame": "cross", "frameHeader": "()", "expected": [false, false, false, false, false, false] }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-nested-header-policy-allowed-for-self.https.sub.html",
+      "header": "fullscreen=self",
+      "cases": [
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=*\"", "frame": "same", "frameHeader": "*", "expected": [true, true, false, false, false, false] },
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=self\"", "frame": "same", "frameHeader": "self", "expected": [true, true, false, false, false, false] },
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=()\"", "frame": "same", "frameHeader": "()", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=*\"", "frame": "cross", "frameHeader": "*", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=self\"", "frame": "cross", "frameHeader": "self", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=()\"", "frame": "cross", "frameHeader": "()", "expected": [false, false, false, false, false, false] }
+      ]
+    },
+    {
+      "file": "permissions-policy/permissions-policy-nested-header-policy-disallowed-for-all.https.sub.html",
+      "header": "fullscreen=()",
+      "cases": [
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=*\".", "frame": "same", "frameHeader": "*", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=*\".", "frame": "cross", "frameHeader": "*", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=self\".", "frame": "same", "frameHeader": "self", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=self\".", "frame": "cross", "frameHeader": "self", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with local iframe on policy \"fullscreen=\\(\\)\".", "frame": "same", "frameHeader": "()", "expected": [false, false, false, false, false, false] },
+        { "name": "Test nested header policy with remote iframe on policy \"fullscreen=\\(\\)\".", "frame": "cross", "frameHeader": "()", "expected": [false, false, false, false, false, false] }
+      ]
+    }
+  ]
+}

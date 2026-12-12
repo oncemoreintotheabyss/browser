@@ -10,7 +10,9 @@ enum PortedFiles {
   static let fixtures = [
     "content-security-policy/inline.json",
     "content-security-policy/requests.json",
+    "permissions-policy/frame-policy.json",
     "permissions-policy/header-policy.json",
+    "permissions-policy/nested-header-policy.json",
   ]
 
   /// Every upstream file a fixture ports cases from. A fixture group may name a directory

@@ -1,7 +1,5 @@
 bad-range.js sloppy
 bad-range.js strict
-cannot-suspend-throws.js sloppy
-cannot-suspend-throws.js strict
 descriptor.js sloppy
 descriptor.js strict
 false-for-timeout-agent.js sloppy
@@ -40,16 +38,6 @@ no-spurious-wakeup-on-sub.js sloppy
 no-spurious-wakeup-on-sub.js strict
 no-spurious-wakeup-on-xor.js sloppy
 no-spurious-wakeup-on-xor.js strict
-non-int32-typedarray-throws.js sloppy
-non-int32-typedarray-throws.js strict
-non-shared-bufferdata-throws.js sloppy
-non-shared-bufferdata-throws.js strict
-not-a-typedarray-throws.js sloppy
-not-a-typedarray-throws.js strict
-not-an-object-throws.js sloppy
-not-an-object-throws.js strict
-null-bufferdata-throws.js sloppy
-null-bufferdata-throws.js strict
 null-for-timeout-agent.js sloppy
 null-for-timeout-agent.js strict
 null-for-timeout.js sloppy
@@ -86,12 +74,6 @@ undefined-for-timeout.js sloppy
 undefined-for-timeout.js strict
 undefined-index-defaults-to-zero.js sloppy
 undefined-index-defaults-to-zero.js strict
-validate-arraytype-before-index-coercion.js sloppy
-validate-arraytype-before-index-coercion.js strict
-validate-arraytype-before-timeout-coercion.js sloppy
-validate-arraytype-before-timeout-coercion.js strict
-validate-arraytype-before-value-coercion.js sloppy
-validate-arraytype-before-value-coercion.js strict
 value-not-equal.js sloppy
 value-not-equal.js strict
 wait-index-value-not-equal.js sloppy

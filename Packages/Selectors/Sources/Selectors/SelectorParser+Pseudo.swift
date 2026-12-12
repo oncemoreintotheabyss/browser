@@ -73,6 +73,7 @@ extension SelectorParser {
     case "empty": .empty
     case "first-child": .firstChild
     case "first-of-type": .firstOfType
+    case "heading": .heading(levels: nil)
     case "last-child": .lastChild
     case "last-of-type": .lastOfType
     case "only-child": .onlyChild

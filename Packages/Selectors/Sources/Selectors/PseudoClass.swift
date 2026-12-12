@@ -53,6 +53,11 @@ public enum PseudoClass: Sendable, Hashable {
   /// `:dir()` (section 7.1) with its argument in ASCII lowercase. Anything
   /// other than `ltr` and `rtl` is valid and matches nothing.
   case dir(String)
+  /// `:heading`, with `levels` `nil`, and `:heading(1, 2)` (HTML Standard,
+  /// section 4.16.3; Selectors Level 5): a heading element, of one of the
+  /// levels when they are given. A level no heading has is valid and
+  /// matches nothing.
+  case heading(levels: [Int]?)
   /// `:lang()` (section 7.2) with its language ranges.
   case lang([String])
   /// `:scope` (section 8.4).

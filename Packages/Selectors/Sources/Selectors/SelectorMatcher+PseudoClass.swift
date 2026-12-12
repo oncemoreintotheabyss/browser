@@ -14,6 +14,8 @@ extension SelectorMatcher {
       !hasSiblingOfSameType(element, fromEnd: false)
     case .has(let selectors):
       matchesAny(selectors, anchoredAt: element)
+    case .heading(let levels):
+      tree.headingLevel(of: element).map { level in levels?.contains(level) ?? true } ?? false
     case .lang(let ranges):
       LanguageRange.anyMatches(ranges, tag: tree.language(of: element) ?? "")
     case .lastChild:

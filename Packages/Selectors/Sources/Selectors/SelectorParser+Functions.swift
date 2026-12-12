@@ -13,6 +13,7 @@ extension SelectorParser {
     switch function.name.asciiLowercased() {
     case "dir": return Self.parseDirection(arguments)
     case "has": return parseHas(arguments, context: context)
+    case "heading": return Self.parseHeadingLevels(arguments)
     case "is": return .matchesAny(parseForgivingSelectorList(arguments, context: context))
     case "lang": return Self.parseLanguageRanges(arguments)
     case "not": return parseNegation(arguments, context: context)
@@ -133,6 +134,23 @@ extension SelectorParser {
     guard let name = cursor.consumeIdentifier() else { return nil }
     cursor.skipWhitespace()
     return cursor.isAtEnd ? .customState(name) : nil
+  }
+
+  /// Parses the argument of `:heading()`: integers between commas. Not an
+  /// An+B, and not a calculation.
+  private static func parseHeadingLevels(_ values: ArraySlice<CSSComponentValue>) -> PseudoClass? {
+    var levels: [Int] = []
+    for group in commaSeparatedGroups(of: values) {
+      var cursor = SelectorCursor(group)
+      cursor.skipWhitespace()
+      guard case .number(let number) = cursor.kind(), number.isInteger else { return nil }
+      let level = min(max(number.value, Double(Int32.min)), Double(Int32.max))
+      levels.append(Int(level))
+      cursor.consume()
+      cursor.skipWhitespace()
+      guard cursor.isAtEnd else { return nil }
+    }
+    return .heading(levels: levels)
   }
 
   /// Parses the argument of `:lang()`: language ranges between commas, each

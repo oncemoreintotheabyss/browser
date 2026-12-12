@@ -9,13 +9,14 @@
 # When a package or app job starts reading another repo-level file, add it here.
 module BuildInputs
   EVERY_BUILD = [
-    '.github/workflows/ci.yml',  # the jobs themselves
-    '.swiftlint.yml',            # every package's and app's script/lint
-    'Brewfile',                  # installs SwiftLint for those jobs
-    'script/affected-packages',  # decides what runs; a change to it is tested in full
-    'script/cibuild',            # the package job's entry point
-    'script/each-package',       # runs each package's own scripts
-    'script/fetch-suite'         # every package's script/bootstrap fetches suites with it
+    '.github/workflows/ci.yml',     # the jobs themselves
+    '.swiftlint.yml',               # every package's and app's script/lint
+    'Brewfile',                     # installs SwiftLint for those jobs
+    'script/affected-packages',     # decides what runs; a change to it is tested in full
+    'script/cibuild',               # the package job's entry point
+    'script/each-package',          # runs each package's own scripts
+    'script/fetch-suite',           # every package's script/bootstrap fetches suites with it
+    'script/lib/package_graph.rb'   # script/affected-packages reads the dependencies with it
   ].freeze
 
   module_function

@@ -7,7 +7,7 @@ RSpec.describe BuildInputs do
     it 'is true for the repo-level files that package and app jobs read', :aggregate_failures do
       %w[
         .github/workflows/ci.yml .swiftlint.yml Brewfile
-        script/affected-packages script/cibuild script/each-package script/fetch-suite
+        script/affected-packages script/cibuild script/each-package script/fetch-suite script/lib/package_graph.rb
       ].each { expect(described_class.every_build?(it)).to be(true), it }
     end
 

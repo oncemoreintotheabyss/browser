@@ -15,7 +15,7 @@ Exposed:
 - `HTMLHyperlinkElementUtils`: a value naming one `a` or `area` element, with the mixin's getters (`href(in:)`, `origin(in:)`, `protocol(in:)`, `username(in:)`, `password(in:)`, `host(in:)`, `hostname(in:)`, `port(in:)`, `pathname(in:)`, `search(in:)`, `hash(in:)`) taking the `DOMTree`, the setters (`setHref(_:in:)` and the rest) taking it `inout`, and `url(in:)` for the parsed `WebURL`.
 - On `DOMTree`: `baseURL(of:)`, the document base URL of a node's node document.
 
-Consumed: `DOMTree`, `NodeID`, `Attribute`, `Namespace` from DOM, including the document's URL as a string (`url(of:)`); `WebURL` and `WebURL.Attributes` from WebURL.
+Consumed: `DOMTree`, `NodeID`, `Attribute`, `Namespace` from DOM, including the document's URL as a string (`url(of:)`) and its encoding's name (`encodingName(of:)`); `WebURL`, `WebURL.Attributes`, and `WebURL.QueryEncoding` from WebURL; `Encoding` and `StreamingEncoder` from TextEncoding.
 
 ## Conformance
 
@@ -40,9 +40,9 @@ Newest first. What was chosen, what was rejected, and why.
 
 The standard stores an element's URL and sets it again whenever `href`, the node document, or the document base URL changes. Parsing `href` against the base URL on every read gives the same answers with no state to keep in step, and nothing here watches the tree for those changes. Rejected for now: a cache per element, which needs the change log; add one when profiling asks. The base URL is computed the same way, from the first `base` element with an `href` in tree order.
 
-### URLs are parsed as UTF-8
+### URLs are parsed in the document's encoding, read from the tree
 
-The standard's "encoding-parse a URL" encodes a special URL's query in the document's encoding. WebURL only writes UTF-8, so a link in a document in another encoding gets a UTF-8 query (#1079).
+`href` and the `base` element's `href` are encoding-parsed with the document's encoding name from the DOM, so this package depends on TextEncoding for the encoder that WebURL's `QueryEncoding` wraps. Rejected: making callers pass a `QueryEncoding` to every getter, when the tree already holds the encoding. A name TextEncoding does not know parses as UTF-8. The setters stay UTF-8, as the standard's basic URL parser has no encoding. No wpt file is ported for it: the `encoding/*-encode-href*.html` files are TextEncoding's rows and `url/percent-encoding.window.js` is WebURL's, so running them here would count them twice.
 
 ### The fallback base URL is the document's URL
 

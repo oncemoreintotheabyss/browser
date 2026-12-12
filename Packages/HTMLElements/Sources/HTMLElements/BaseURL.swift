@@ -14,7 +14,7 @@ extension DOMTree {
     guard let base = firstBaseElementWithHref(in: document),
       let href = attribute(localName: "href", namespace: nil, of: base)
     else { return fallback }
-    return frozenBaseURL(href: href, fallback: fallback)
+    return frozenBaseURL(href: href, fallback: fallback, queryEncoding: queryEncoding(of: document))
   }
 
   /// The document's URL. The standard's other cases (an `iframe` `srcdoc`
@@ -26,12 +26,17 @@ extension DOMTree {
     WebURL(url(of: document)) ?? .aboutBlank
   }
 
-  /// A `base` element's `href` resolved against the fallback base URL, or the
-  /// fallback base URL when it does not parse.
+  /// A `base` element's `href` resolved against the fallback base URL, its
+  /// query in the document's encoding, or the fallback base URL when it does
+  /// not parse.
   ///
   /// https://html.spec.whatwg.org/multipage/semantics.html#set-the-frozen-base-url
-  func frozenBaseURL(href: String, fallback: WebURL) -> WebURL {
-    WebURL(href, base: fallback) ?? fallback
+  func frozenBaseURL(
+    href: String,
+    fallback: WebURL,
+    queryEncoding: DocumentQueryEncoding?
+  ) -> WebURL {
+    WebURL(href, base: fallback, queryEncoding: queryEncoding) ?? fallback
   }
 
   /// The first `base` element in the HTML namespace, in tree order, that has

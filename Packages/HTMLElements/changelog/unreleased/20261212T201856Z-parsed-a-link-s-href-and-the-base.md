@@ -1,0 +1,1 @@
+- Parsed a link's href and the base element's href with the query in the document's encoding.

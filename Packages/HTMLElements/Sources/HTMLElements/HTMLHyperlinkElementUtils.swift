@@ -24,7 +24,7 @@ public struct HTMLHyperlinkElementUtils: Sendable, Hashable {
   /// https://html.spec.whatwg.org/multipage/links.html#concept-hyperlink-url-set
   public func url(in tree: DOMTree) -> WebURL? {
     guard let href = hrefAttribute(in: tree) else { return nil }
-    return WebURL(href, base: tree.baseURL(of: element))
+    return tree.encodingParseURL(href, relativeTo: element)
   }
 
   /// The URL, serialized; the `href` attribute as it is when it does not
@@ -33,7 +33,7 @@ public struct HTMLHyperlinkElementUtils: Sendable, Hashable {
   /// https://html.spec.whatwg.org/multipage/links.html#dom-hyperlink-href
   public func href(in tree: DOMTree) -> String {
     guard let href = hrefAttribute(in: tree) else { return "" }
-    return WebURL(href, base: tree.baseURL(of: element))?.serialized ?? href
+    return tree.encodingParseURL(href, relativeTo: element)?.serialized ?? href
   }
 
   /// Sets the `href` attribute.

@@ -1,0 +1,1 @@
+- Ran the Request and Response tests of web-platform-tests' mimesniff parsing.any.js whose input is a header value.

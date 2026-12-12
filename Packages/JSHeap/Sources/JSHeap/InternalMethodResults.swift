@@ -24,6 +24,8 @@ public enum ObjectOperationError: Error, Equatable, Sendable {
   case invalidArrayLength
   /// A TypeError: ToNumber given a Symbol.
   case symbolToNumber
+  /// A TypeError: ToNumber given a BigInt.
+  case bigIntToNumber
   /// The operation needs ToPrimitive on an object, which runs user code. The
   /// interpreter converts the value first, observably, and calls again.
   case needsPrimitive

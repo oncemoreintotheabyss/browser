@@ -18,6 +18,16 @@ public struct JSString: Hashable, Sendable, BitwiseCopyable {
   }
 }
 
+/// A handle naming one BigInt cell of a `JSHeap`. BigInts are interned, so
+/// handle identity is equality of value.
+public struct JSBigInt: Hashable, Sendable, BitwiseCopyable {
+  @usableFromInline let index: UInt32
+
+  @usableFromInline init(index: UInt32) {
+    self.index = index
+  }
+}
+
 /// A handle naming one symbol cell of a `JSHeap`. Every symbol is its own
 /// cell, so handle identity is symbol identity.
 public struct JSSymbol: Hashable, Sendable, BitwiseCopyable {

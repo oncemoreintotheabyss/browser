@@ -1,0 +1,1 @@
+- Added BigInt values: interned JSBigInt cells holding a BigInteger, collected like strings, and a TypeError for ToNumber of a BigInt.

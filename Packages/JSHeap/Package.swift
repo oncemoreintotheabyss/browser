@@ -34,7 +34,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSHeapTests",
-      dependencies: ["JSHeap"],
+      dependencies: ["JSHeap", "JSNumerics"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

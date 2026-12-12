@@ -1,10 +1,12 @@
+import JSNumerics
+
 /// The garbage collector: a stop-the-world, non-moving mark-sweep.
 ///
 /// Marking starts from the root stack, the persistent roots, and the keys of
 /// every shape (shapes are never collected), and follows references with an
 /// explicit worklist, never recursion, so a deep graph cannot overflow the
 /// native stack. Sweeping frees every unmarked row onto its arena's free
-/// list, drops dead atoms from the atom table, and clears weak references
+/// list, drops dead atoms and BigInts from their tables, and clears weak references
 /// whose targets died.
 extension JSHeap {
   /// Collects if the policy says a collection is due. The owner calls this at
@@ -45,7 +47,8 @@ extension JSHeap {
     sweep()
     collectionCount += 1
     cellsAllocatedSinceCollection = 0
-    survivorsOfLastCollection = strings.liveCount + symbols.liveCount + objects.liveCount
+    survivorsOfLastCollection =
+      strings.liveCount + symbols.liveCount + bigInts.liveCount + objects.liveCount
   }
 
   /// The cell a key refers to, as a value, or undefined for an index.
@@ -63,6 +66,8 @@ extension JSHeap {
     while let value = worklist.popLast() {
       if let string = value.string {
         _ = strings.mark(string.index)
+      } else if let bigInt = value.bigInt {
+        _ = bigInts.mark(bigInt.index)
       } else if let symbol = value.symbol, symbols.mark(symbol.index) {
         if let description = symbols[symbol.index].description {
           worklist.append(.string(description))
@@ -82,6 +87,7 @@ extension JSHeap {
   func isUnmarkedCell(_ value: JSValue) -> Bool {
     if let string = value.string { return !strings.isMarked(string.index) }
     if let symbol = value.symbol { return !symbols.isMarked(symbol.index) }
+    if let bigInt = value.bigInt { return !bigInts.isMarked(bigInt.index) }
     if let object = value.object { return !objects.isMarked(object.index) }
     return false
   }
@@ -99,6 +105,9 @@ extension JSHeap {
     }
     for units in deadAtoms { atoms[units] = nil }
     symbols.sweep(deadRow: .dead)
+    var deadBigInts: [BigInteger] = []
+    bigInts.sweep(deadRow: .dead) { _, row in deadBigInts.append(row.value) }
+    for value in deadBigInts { bigIntTable[value] = nil }
     var deadObjects: [(UInt32, ObjectRow)] = []
     objects.sweep(deadRow: .dead) { index, row in deadObjects.append((index, row)) }
     for (index, row) in deadObjects { releaseSideTables(of: row, index: index) }

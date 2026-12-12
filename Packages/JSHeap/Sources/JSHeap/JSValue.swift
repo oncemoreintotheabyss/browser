@@ -4,7 +4,7 @@
 /// to the positive quiet NaN `0x7FF8_0000_0000_0000`. Every other value lives
 /// in the negative quiet NaN space, which no canonical Number occupies: the
 /// top 13 bits are set, the next 3 are a tag, and the low 48 are a payload.
-/// For a string, symbol, or object the payload is the cell's row index in the
+/// For a string, symbol, BigInt, or object the payload is the cell's row index in the
 /// heap that made it, so a `JSValue` is meaningful only with that heap, as a
 /// `NodeID` is with its `DOMTree`.
 ///
@@ -39,7 +39,6 @@ public struct JSValue: Hashable, Sendable, BitwiseCopyable {
     case string = 4
     case symbol = 5
     case object = 6
-    /// Reserved for BigInt cells, which do not exist yet.
     case bigInt = 7
   }
 
@@ -82,6 +81,10 @@ extension JSValue {
   @inlinable public static func object(_ object: JSObject) -> Self {
     Self(.object, payload: UInt64(object.index))
   }
+
+  @inlinable public static func bigInt(_ bigInt: JSBigInt) -> Self {
+    Self(.bigInt, payload: UInt64(bigInt.index))
+  }
 }
 
 extension JSValue {
@@ -93,6 +96,7 @@ extension JSValue {
   @inlinable public var isString: Bool { has(.string) }
   @inlinable public var isSymbol: Bool { has(.symbol) }
   @inlinable public var isObject: Bool { has(.object) }
+  @inlinable public var isBigInt: Bool { has(.bigInt) }
   @inlinable public var isEmpty: Bool { bits == Self.empty.bits }
 
   @inlinable public var number: Double? {
@@ -113,5 +117,9 @@ extension JSValue {
 
   @inlinable public var object: JSObject? {
     isObject ? JSObject(index: payload) : nil
+  }
+
+  @inlinable public var bigInt: JSBigInt? {
+    isBigInt ? JSBigInt(index: payload) : nil
   }
 }

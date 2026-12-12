@@ -17,11 +17,12 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - `JSHeap`: a noncopyable struct that owns every cell of one agent. All reading, mutation, and allocation go through it, and its owner passes it `inout`.
 - `JSValue`: a 64-bit NaN-boxed value with type tests (`isNumber`, `isObject`, ...) and accessors (`number`, `string`, `object`, ...). It is meaningful only with the heap that made it, like a `NodeID` with its `DOMTree`. Its `==` is bit identity, not any language equality.
 - `JSString`, `JSSymbol`, `JSObject`: handles naming one cell each.
+- `JSBigInt`: a handle naming one BigInt cell. `makeBigInt(_:)` takes a JSNumerics `BigInteger` and `value(of:)` gives it back; BigInts are interned, so equal values are the same handle and the same `JSValue`.
 - Strings: `makeString`, `codeUnits(of:)`, `length(of:)`, `stringsEqual`, `repairedSwiftString(of:)`. Atoms: `atom`, `atomize`, `isAtom`. Symbols: `makeSymbol(description:)`, `description(of:)`.
 - Equality and types: `sameValue`, `sameValueZero`, `isStrictlyEqual`, `typeOf`, and `toNumber` for every value but an object.
 - Property keys: `PropertyKey`, made from a string with `propertyKey(_:)` (which turns array indices into `.index` keys and everything else into atoms), or `.index(_:)` and `.symbol(_:)`.
 - Objects: `makeObject(prototype:)` (OrdinaryObjectCreate), `makeArray(length:prototype:)` (ArrayCreate), `isArray`, `length(ofArray:)`, and the internal methods: `getPrototypeOf`, `setPrototypeOf`, `isExtensible`, `preventExtensions`, `getOwnProperty`, `defineOwnProperty`, `hasProperty`, `get`, `set`, `delete`, `ownPropertyKeys`, plus `createDataProperty`. `PropertyDescriptor` is the spec's descriptor with optional fields.
-- The seams for user code: `get` returns `GetResult`, which is a value or a getter for the interpreter to call; `set` returns `SetResult`, which is a Boolean or a setter to call. `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeError of ToNumber on a Symbol, and `needsPrimitive` where the specification would run ToPrimitive on an object.
+- The seams for user code: `get` returns `GetResult`, which is a value or a getter for the interpreter to call; `set` returns `SetResult`, which is a Boolean or a setter to call. `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeErrors of ToNumber on a Symbol or a BigInt, and `needsPrimitive` where the specification would run ToPrimitive on an object.
 - Functions, and the seam for [[Call]] and [[Construct]]: `makeFunction` (ECMAScript function objects, with `FunctionSlots`: the code and realm as the interpreter's indices, [[Environment]], [[HomeObject]], the lexical `this` and `new.target` of an arrow function, and `FunctionFlags`), `makeBoundFunction` (`BoundFunctionSlots`), `makeHostFunction` (`HostFunctionSlots`: a function number in the embedder's table and a data value). `callableSlots(of:)` says what a call would run; the interpreter runs it. `isCallable`, `isConstructor`, and `typeOf` answers `"function"` for all three kinds.
 - Environments for captured bindings: `makeEnvironment(parent:slotCount:initialValue:)`, `environmentSlot`, `setEnvironmentSlot`, `parent(ofEnvironment:)`, `copyEnvironment` (CreatePerIterationEnvironment). `JSValue.empty` is public so a slot can be in its temporal dead zone; it must never be stored in a property.
 - Inline caches: `shapeID(of:)`, `cacheableProperty(_:_:)` gives a `CachedProperty`, and `cachedValue(of:_:)` and `setCachedValue(_:of:_:)` read and write it, returning nil or false on a miss. The validity rule is on `CachedProperty`: same shape means same slot and attributes for an own data property.
@@ -31,7 +32,7 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - ArrayBuffers and typed arrays: `ArrayBufferData` (the bytes, nil once detached, `maxByteLength` of a resizable buffer, `isShared`) with `makeArrayBuffer(_:prototype:)`, `arrayBufferData(of:)`, and `withArrayBufferData(of:_:)`; `TypedArrayView` (buffer, `TypedArrayElementType`, byte offset, and a length that is nil when it tracks the buffer) with `makeTypedArray(_:prototype:)`, `typedArrayView(of:)`, `typedArrayLength(of:)` (nil when out of bounds or detached), `isValidIntegerIndex`, `typedArrayElement(_:at:)`, and `setTypedArrayElement(_:at:_:)`. `TypedArrayElementType` has `size` and the byte conversions `load(from:at:littleEndian:)` and `store(_:into:at:littleEndian:)`, which DataView uses too. A typed array's internal methods treat canonical numeric keys as elements; given an object as an element's value, they throw `needsNumber` for the interpreter to run ToNumber once and call again.
 - The collector: `collectGarbageIfDue()` at safepoints, `collectGarbage()`, and `CollectionPolicy` (`.standard`, `.stress`). Roots: `openRootScope`, `root`, `heap[root]`, `closeRootScope`; `makePersistentRoot`, `value(of:)`, `releasePersistentRoot`; `makeWeakReference(to:)`, `target(of:)`, `releaseWeakReference`.
 
-Consumed: `Packages/JSNumerics/` by relative path, for `stringToNumber` and `toUInt32`.
+Consumed: `Packages/JSNumerics/` by relative path, for `stringToNumber`, `toUInt32`, and `BigInteger`.
 
 How the API is shaped, as in `Packages/DOM/`: everything is a method on `JSHeap` that takes the handle it is about. Methods that only read are callable on a borrowed heap; methods that allocate or change cells are `mutating`.
 
@@ -62,6 +63,10 @@ The object-storage table's last row is not a candidate but `JSHeap` itself, driv
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### BigInts are interned cells
+
+A BigInt is a cell of its own arena holding a JSNumerics `BigInteger`, and a weak table from value to cell makes one cell per value, as the atom table does for property keys. So a BigInt `JSValue`'s bits are its value: `===`, SameValue, SameValueZero, and the interpreter's `Map` and `Set` lookups (which canonicalize a key and then compare bits) need no BigInt case. The cost is a hash of the value per BigInt made. Rejected: one cell per result, compared by value (every equality and every keyed collection would need a BigInt branch), and small values inline in the payload (48 bits, but then a value has two encodings unless every operation normalizes; worth it only when profiles show BigInt arithmetic).
 
 ### Typed arrays are an object kind; their buffers are bytes in a side map
 

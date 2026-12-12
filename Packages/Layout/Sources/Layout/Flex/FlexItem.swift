@@ -10,8 +10,9 @@ import StyleOutput
 struct FlexItem {
   var box: Box
   let edges: BoxEdges
-  /// Margins at the main start and end, and the cross start and end, in
-  /// physical terms for the axes (left and right for a row's main axis).
+  /// Margins at the main start and end, and the cross start and end: on a
+  /// reversed axis the start is the bottom or right margin, since items
+  /// are placed from the start and flipped afterwards.
   let mainMargins: (start: Double?, end: Double?)
   let crossMargins: (start: Double?, end: Double?)
 
@@ -41,8 +42,10 @@ struct FlexItem {
     }
     let horizontal = (start: margin(style.marginLeft), end: margin(style.marginRight))
     let vertical = (start: margin(style.marginTop), end: margin(style.marginBottom))
-    mainMargins = axes.isRow ? horizontal : vertical
-    crossMargins = axes.isRow ? vertical : horizontal
+    let main = axes.isRow ? horizontal : vertical
+    let cross = axes.isRow ? vertical : horizontal
+    mainMargins = axes.isMainReversed ? (main.end, main.start) : main
+    crossMargins = axes.isCrossReversed ? (cross.end, cross.start) : cross
   }
 
   /// Padding and border on the main axis and on the cross axis.

@@ -1,0 +1,1 @@
+- Margins of flex items on a reversed axis, auto ones included, start from that axis's start.

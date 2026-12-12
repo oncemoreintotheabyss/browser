@@ -32,7 +32,12 @@ import Testing
       "var a = []; a.constructor = other.Array; "
         + "Object.getPrototypeOf(a.map(x => x)) === Array.prototype",
       "true"
-    )
+    ),
+    (
+      "other.Array.prototype.constructor = null; var a = []; a.constructor = other.Array; "
+        + "Object.getPrototypeOf(a.map(x => x)) === Array.prototype",
+      "true"
+    ),
   ])
   func arraySpecies(_ source: String, _ expected: String) {
     #expect(evaluateWithOtherRealm(source) == expected)

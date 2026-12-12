@@ -1,0 +1,1 @@
+- Sent the fetch metadata headers (Sec-Fetch-Dest, -Mode, -Site, -User) to potentially trustworthy URLs, and ran WPT's fetch() files for them.

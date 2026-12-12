@@ -52,6 +52,9 @@ import WPTSubtests
     "fetch/cross-origin-resource-policy/syntax.any.js",
     "fetch/data-urls/base64.any.js",
     "fetch/data-urls/processing.any.js",
+    "fetch/metadata/fetch-preflight.https.sub.any.js",
+    "fetch/metadata/fetch.https.sub.any.js",
+    "fetch/metadata/trailing-dot.https.sub.any.js",
   ]
 
   /// The upstream test files another package's ratchet runs and reports in the "wpt fetch"

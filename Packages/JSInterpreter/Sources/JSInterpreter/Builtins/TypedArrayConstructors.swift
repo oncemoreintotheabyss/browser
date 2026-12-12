@@ -49,16 +49,18 @@ extension JSRuntime {
     guard let length = heap.typedArrayLength(of: source) else {
       throw makeError(.typeError, "The source typed array is detached or out of bounds")
     }
-    let made = try allocateTypedArray(type, prototype: prototype, length: length)
     let sourceType = elementType(of: source)
+    if sourceType.isBigInt != type.isBigInt {
+      throw makeError(.typeError, "Cannot mix BigInt and Number typed arrays")
+    }
+    let made = try allocateTypedArray(type, prototype: prototype, length: length)
     if sourceType == type, let view = heap.typedArrayView(of: source) {
       let target = heap.typedArrayView(of: made)?.buffer ?? view.buffer
       copyBytes(
         from: view.buffer, at: view.byteOffset, to: target, at: 0, count: length * type.size)
     } else {
       for index in 0..<length {
-        let number = typedArrayElement(source, index).number ?? 0
-        heap.setTypedArrayElement(made, at: Double(index), number)
+        heap.setTypedArrayElement(made, at: Double(index), value: typedArrayElement(source, index))
       }
     }
     return made

@@ -47,6 +47,7 @@ extension JSRuntime {
   {
     let targetLength = try inBoundsLength(target)
     let sourceLength = try inBoundsLength(source)
+    try requireSameContentType(target, source)
     try checkFits(sourceLength, offset: offset, length: targetLength)
     guard let targetView = heap.typedArrayView(of: target),
       let sourceView = heap.typedArrayView(of: source),
@@ -65,9 +66,10 @@ extension JSRuntime {
       return
     }
     for index in 0..<sourceLength {
-      let value = sourceType.load(
+      let bits = sourceType.loadBits(
         from: sourceBytes, at: sourceView.byteOffset + index * sourceType.size)
-      heap.setTypedArrayElement(target, at: Double(start + index), value)
+      let value = heap.typedArrayValue(ofBits: bits, sourceType)
+      heap.setTypedArrayElement(target, at: Double(start + index), value: value)
     }
   }
 

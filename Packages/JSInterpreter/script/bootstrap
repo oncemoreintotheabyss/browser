@@ -23,10 +23,15 @@ cd "$(dirname "$0")/.."
 
 # WebAssembly has no package yet, so its suites are counted here: the spec's
 # own core tests, and web-platform-tests' wasm (see AGENT.md, Decisions).
+# web-platform-tests' js, ecmascript, and import-maps test JavaScript in a
+# browser host, and are counted here too.
 ../../script/fetch-suite wasm-spec https://github.com/WebAssembly/spec c92c47aa986f7e88a1bf355a17aaeeaa401f23ca \
   test/core
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
   common \
+  ecmascript \
+  import-maps \
   interfaces \
+  js \
   resources \
   wasm

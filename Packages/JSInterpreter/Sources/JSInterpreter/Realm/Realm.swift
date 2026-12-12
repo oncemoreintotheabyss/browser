@@ -143,6 +143,7 @@ extension JSRuntime {
     installSharedArrayBufferBuiltins(&context)
     installTypedArrayBuiltins(&context)
     installDataViewBuiltins(&context)
+    installAtomicsBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

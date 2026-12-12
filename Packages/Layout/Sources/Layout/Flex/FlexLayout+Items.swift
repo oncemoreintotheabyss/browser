@@ -8,7 +8,7 @@ extension FlexLayout {
   func prepared(_ item: FlexItem) -> FlexItem {
     var item = item
     let style = item.box.style
-    if axes.isRow {
+    if axes.isMainHorizontal {
       let sizes = ItemWidths(layout: self, item: item)
       item.flexBaseSize = sizes.flexBaseSize
       item.maximumMainSize = sizes.width(Self.size(style.maxWidth)) ?? .infinity

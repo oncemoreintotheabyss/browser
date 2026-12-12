@@ -11,7 +11,7 @@ extension IntrinsicWidths {
     let axes = FlexAxes(container: box.style)
     let largest = IntrinsicSizes(
       minimum: items.map(\.minimum).max() ?? 0, maximum: items.map(\.maximum).max() ?? 0)
-    guard axes.isRow else { return largest }
+    guard axes.isMainHorizontal else { return largest }
     var gap = 0.0
     if case .lengthPercentage(let length) = box.style.columnGap, !length.hasPercentage {
       gap = length.resolved(against: 0)

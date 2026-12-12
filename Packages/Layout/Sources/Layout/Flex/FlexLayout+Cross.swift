@@ -9,7 +9,7 @@ extension FlexLayout {
   /// laid out again at the line's cross size.
   func lineCrossSizes(lines: [FlexLine], items: inout [FlexItem]) -> [Double] {
     for index in items.indices {
-      layOut(&items[index], crossSize: axes.isRow ? nil : items[index].crossSize)
+      layOut(&items[index], crossSize: axes.isMainHorizontal ? nil : items[index].crossSize)
     }
     var sizes = lines.map { line in
       line.items.reduce(0.0) { max($0, items[$1].outerCross(axes)) }
@@ -37,7 +37,7 @@ extension FlexLayout {
   /// `normal`), an `auto` cross size, and no `auto` cross margin.
   private func stretches(_ item: FlexItem) -> Bool {
     let style = item.box.style
-    let isAutoCross = axes.isRow ? style.height == .auto : style.width == .auto
+    let isAutoCross = axes.isMainHorizontal ? style.height == .auto : style.width == .auto
     return item.alignment(container: container.style) == .stretch && isAutoCross
       && item.crossMargins.start != nil && item.crossMargins.end != nil
   }
@@ -45,28 +45,30 @@ extension FlexLayout {
   /// A cross size within the item's `min-` and `max-` lengths on that axis.
   private func clampedCross(_ item: FlexItem, _ size: Double) -> Double {
     let style = item.box.style
-    let basis = axes.isRow ? inside.height : inside.width
+    let basis = axes.isMainHorizontal ? inside.height : inside.width
     let edges = item.crossEdges(axes)
     func length(_ value: LengthPercentage?) -> Double? {
       guard let value, !(value.hasPercentage && basis == nil) else { return nil }
       let size = value.resolved(against: basis ?? 0)
       return max(0, style.boxSizing == .borderBox ? size - edges : size)
     }
-    let minimum = length((axes.isRow ? style.minHeight : style.minWidth).lengthPercentage) ?? 0
+    let minimum =
+      length((axes.isMainHorizontal ? style.minHeight : style.minWidth).lengthPercentage) ?? 0
     let maximum =
-      length((axes.isRow ? style.maxHeight : style.maxWidth).lengthPercentage) ?? .infinity
+      length((axes.isMainHorizontal ? style.maxHeight : style.maxWidth).lengthPercentage)
+      ?? .infinity
     return max(minimum, min(size, maximum))
   }
 
   /// Lays an item out at its target main size and, when given, its cross
   /// size; a row item without one takes the height its contents need.
   private func layOut(_ item: inout FlexItem, crossSize: Double?) {
-    let width = axes.isRow ? item.targetMainSize : (crossSize ?? item.crossSize)
-    let height = axes.isRow ? crossSize : item.targetMainSize
+    let width = axes.isMainHorizontal ? item.targetMainSize : (crossSize ?? item.crossSize)
+    let height = axes.isMainHorizontal ? crossSize : item.targetMainSize
     let (fragment, offset) = laidOut(item, width: width, height: height)
     item.fragment = fragment
     item.relativeOffset = offset
     let border = fragment.borderBox.size
-    item.crossSize = axes.isRow ? border.height - item.edges.vertical : width
+    item.crossSize = axes.isMainHorizontal ? border.height - item.edges.vertical : width
   }
 }

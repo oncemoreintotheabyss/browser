@@ -30,7 +30,7 @@ struct FlexLayout {
 
   /// The space on the main axis, when definite: the width for a row, the
   /// height for a column.
-  var mainSpace: Double? { axes.isRow ? inside.width : inside.height }
+  var mainSpace: Double? { axes.isMainHorizontal ? inside.width : inside.height }
 
   /// The main size lines break at (section 9.3, step 5, "the flex
   /// container's inner main size"): the definite main space, or for a
@@ -51,19 +51,19 @@ struct FlexLayout {
   }
 
   /// The space on the cross axis, when definite.
-  var crossSpace: Double? { axes.isRow ? inside.height : inside.width }
+  var crossSpace: Double? { axes.isMainHorizontal ? inside.height : inside.width }
 
   /// The gap between items on a line, and between lines (CSS Box Alignment
   /// 3, section 8): `column-gap` runs between columns, `row-gap` between
   /// rows; `normal` is 0, and a percentage of an indefinite size is 0.
   var itemGap: Double {
-    axes.isRow
+    axes.isMainHorizontal
       ? gap(container.style.columnGap, basis: inside.width)
       : gap(container.style.rowGap, basis: inside.height)
   }
 
   var lineGap: Double {
-    axes.isRow
+    axes.isMainHorizontal
       ? gap(container.style.rowGap, basis: inside.height)
       : gap(container.style.columnGap, basis: inside.width)
   }

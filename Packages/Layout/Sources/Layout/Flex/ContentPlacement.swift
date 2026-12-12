@@ -7,7 +7,8 @@ import StyleOutput
 /// [CSS Box Alignment 3, section 5.3](https://drafts.csswg.org/css-align-3/#distribution-values):
 /// a distribution with no room (negative free space, or one item for
 /// `space-between`) falls back to `flex-start` for `space-between` and
-/// `center` for the others. `normal` and `stretch` start at the start.
+/// `safe center` for the others, which is the start when the content
+/// overflows. `normal` and `stretch` start at the start.
 struct ContentPlacement {
   let value: ContentDistribution
   let free: Double
@@ -24,10 +25,10 @@ struct ContentPlacement {
       guard count > 1, free > 0 else { return (0, 0) }
       return (0, free / (items - 1))
     case .spaceAround:
-      guard free > 0 else { return (free / 2, 0) }
+      guard free > 0 else { return (0, 0) }
       return (free / items / 2, free / items)
     case .spaceEvenly:
-      guard free > 0 else { return (free / 2, 0) }
+      guard free > 0 else { return (0, 0) }
       return (free / (items + 1), free / (items + 1))
     default: return (isFlexEnd ? free : 0, 0)
     }
@@ -36,16 +37,25 @@ struct ContentPlacement {
   /// Whether a position keyword is at the axis's end: `flex-end`; `end`
   /// (and `start`) by the writing direction, which a reversed flex
   /// direction or `wrap-reverse` turns against the axis; and `left` and
-  /// `right` on a row by where its main start is (they are `start` on a
-  /// column).
+  /// `right` on a horizontal main axis by which side its main start is on,
+  /// on a vertical inline one by whether its main start is line-left, and
+  /// as `start` otherwise.
   static func isFlexEnd(_ value: ContentDistribution, reversed: Bool, axes: FlexAxes) -> Bool {
     switch value {
     case .flexEnd: true
     case .end: !reversed
     case .start: reversed
-    case .left: axes.isRow ? axes.isMainReversed : reversed
-    case .right: axes.isRow ? !axes.isMainReversed : reversed
+    case .left: isLeftAtMainEnd(axes) ?? reversed
+    case .right: isLeftAtMainEnd(axes).map { !$0 } ?? reversed
     default: false
     }
+  }
+
+  /// Whether `left` is at the main end: the physical left on a horizontal
+  /// main axis, line-left on a vertical inline one, and nil on a vertical
+  /// block axis, where `left` and `right` are `start`.
+  private static func isLeftAtMainEnd(_ axes: FlexAxes) -> Bool? {
+    if axes.isMainHorizontal { return axes.isMainReversed }
+    return axes.isMainInline ? !axes.isLineLeftAtMainStart : nil
   }
 }

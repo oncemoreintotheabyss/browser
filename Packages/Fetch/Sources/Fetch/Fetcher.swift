@@ -36,6 +36,10 @@ public struct Fetcher: Sendable {
   /// "no-store".
   public var httpCache: (any HTTPCachePartition)?
 
+  /// What CORS-preflight responses allowed, shared by the fetcher's copies. `nil` is no
+  /// cache: every request that needs a preflight gets one.
+  public var corsPreflightCache: CORSPreflightCache?
+
   /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
   public static let defaultUserAgent =
     "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Abyss/0.1"
@@ -46,7 +50,8 @@ public struct Fetcher: Sendable {
     acceptLanguage: String? = AcceptLanguage.system,
     cookieStore: (any CookieStore)? = nil,
     hstsStore: (any HSTSStore)? = nil,
-    httpCache: (any HTTPCachePartition)? = nil
+    httpCache: (any HTTPCachePartition)? = nil,
+    corsPreflightCache: CORSPreflightCache? = CORSPreflightCache()
   ) {
     self.network = network
     self.userAgent = userAgent
@@ -54,6 +59,7 @@ public struct Fetcher: Sendable {
     self.cookieStore = cookieStore
     self.hstsStore = hstsStore
     self.httpCache = httpCache
+    self.corsPreflightCache = corsPreflightCache
   }
 
   /// "Fetch": steps 4, 12, and 13 (populating the request from its client, `Accept`, and

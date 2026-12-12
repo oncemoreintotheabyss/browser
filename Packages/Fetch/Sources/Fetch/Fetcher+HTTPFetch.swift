@@ -1,11 +1,15 @@
 import WebURL
 
 extension Fetcher {
-  /// "HTTP fetch". Service workers, the CORS-preflight fetch, the TAO check, and the
-  /// cross-origin resource policy check are seams.
+  /// "HTTP fetch". Service workers, the TAO check, and the cross-origin resource policy check
+  /// are seams.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-fetch
-  func httpFetch(_ request: inout Request) async -> Response {
+  func httpFetch(_ request: inout Request, makeCORSPreflight: Bool = false) async -> Response {
+    if makeCORSPreflight, needsPreflightFetch(request) {
+      let preflightResponse = await corsPreflightFetch(request)
+      if preflightResponse.isNetworkError { return preflightResponse }
+    }
     if request.redirectMode == .follow { request.serviceWorkersMode = .none }
     let response = await httpNetworkOrCacheFetch(request)
     guard !response.isNetworkError else { return response }

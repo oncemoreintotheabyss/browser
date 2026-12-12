@@ -1,0 +1,49 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = assign
+  global function n0
+  f0:
+    normal "assign" [constructor] length 3 parameters 3 registers 15
+      0 nop
+      1 move(r7, r2)
+      2 getIterator(r8, r7)
+      3 move(r13, r3)
+      4 loadUndefined(r12)
+      5 iteratorStep(r12, r8, @6)
+      6 jumpIfNotUndefined(r12, @8)
+      7 loadInteger(r12, 1)
+      8 setProperty(r13, n2, r12)
+      9 move(r13, r3)
+      10 move(r14, r4)
+      11 iteratorRest(r12, r8)
+      12 setIndexed(r13, r14, r12)
+      13 iteratorClose(r8, false)
+      14 jump(@17)
+      15 iteratorClose(r8, true)
+      16 throw(r11)
+      17 move(r7, r2)
+      18 jumpIfNotNullish(r7, @20)
+      19 toObject(r8, r7)
+      20 loadConstant(r9, c0)
+      21 move(r10, r3)
+      22 getIndexed(r11, r7, r9)
+      23 setProperty(r10, n4, r11)
+      24 move(r10, r3)
+      25 newObject(r11)
+      26 copyDataProperties(r11, r7, r9, 1)
+      27 setProperty(r10, n5, r11)
+      28 loadUndefined(r6)
+      29 return(r6)
+      c0 = "a"
+      n0 = source
+      n1 = target
+      n2 = first
+      n3 = key
+      n4 = a
+      n5 = rest
+      handler [3, 13) -> @15 in r11

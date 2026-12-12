@@ -1,0 +1,1 @@
+- A destructuring assignment evaluates a property target's object and key before reading the value it assigns.

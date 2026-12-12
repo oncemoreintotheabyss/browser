@@ -1,2 +1,0 @@
-bigints.js sloppy
-bigints.js strict

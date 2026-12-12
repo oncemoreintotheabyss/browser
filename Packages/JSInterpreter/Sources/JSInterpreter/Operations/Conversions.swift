@@ -13,6 +13,7 @@ extension JSRuntime {
     if let number = value.number { return !(number == 0 || number.isNaN) }
     if value.isNullish { return false }
     if let string = value.string { return heap.length(of: string) != 0 }
+    if let bigInt = value.bigInt { return !heap.value(of: bigInt).isZero }
     return true
   }
 
@@ -58,7 +59,7 @@ extension JSRuntime {
     throw makeError(.typeError, "Cannot convert object to primitive value")
   }
 
-  /// ToNumber ( argument ), and ToNumeric while there are no BigInts.
+  /// ToNumber ( argument ): a TypeError for a BigInt.
   ///
   /// ECMA-262 section 7.1.4: <https://tc39.es/ecma262/#sec-tonumber>
   @inline(__always)
@@ -125,7 +126,8 @@ extension JSRuntime {
       return makeStringObject(string, prototype: realm.stringPrototype)
     }
     let kind: InternalSlotKind =
-      value.isNumber ? .numberData : value.isBoolean ? .booleanData : .symbolData
+      value.isNumber
+      ? .numberData : value.isBoolean ? .booleanData : value.isBigInt ? .bigIntData : .symbolData
     return makeObject(prototype: primitivePrototype(of: value, realm), slots: kind, values: [value])
   }
 
@@ -135,6 +137,7 @@ extension JSRuntime {
     if value.isNumber { return realm.numberPrototype }
     if value.isBoolean { return realm.booleanPrototype }
     if value.isSymbol { return realm.symbolPrototype }
+    if value.isBigInt { return realm[.bigIntPrototype] }
     return realm.objectPrototype
   }
 

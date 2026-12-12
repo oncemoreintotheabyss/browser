@@ -39,9 +39,12 @@ extension JSRuntime {
   static func numberConstructor(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
-    let value =
-      call.argumentCount == 0
-      ? JSValue.number(0) : .number(try runtime.toNumber(runtime.argument(call, 0)))
+    var value = JSValue.number(0)
+    if call.argumentCount > 0 {
+      let numeric = try runtime.toNumeric(runtime.argument(call, 0))
+      // A BigInt becomes the Number nearest its value.
+      value = numeric.bigInt.map { .number(bigIntToNumber(runtime.heap.value(of: $0))) } ?? numeric
+    }
     if call.newTarget.isUndefined { return value }
     let prototype = try runtime.prototype(from: call.newTarget) { $0.numberPrototype }
     return .object(runtime.makeObject(prototype: prototype, slots: .numberData, values: [value]))

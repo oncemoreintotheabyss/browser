@@ -3,7 +3,5 @@ S11.3.2_A5_T2.js sloppy
 S11.3.2_A5_T3.js sloppy
 S11.3.2_A6_T3.js sloppy
 S11.3.2_A6_T3.js strict
-bigint.js sloppy
-bigint.js strict
 eval-nostrict.js sloppy
 operator-x-postfix-decrement-calls-putvalue-lhs-newvalue-.js sloppy

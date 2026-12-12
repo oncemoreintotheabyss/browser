@@ -1,14 +1,4 @@
 S11.5.2_A1.js sloppy
 S11.5.2_A1.js strict
-bigint-and-number.js sloppy
-bigint-and-number.js strict
-bigint-arithmetic.js sloppy
-bigint-arithmetic.js strict
-bigint-complex-infinity.js sloppy
-bigint-complex-infinity.js strict
-bigint-toprimitive.js sloppy
-bigint-toprimitive.js strict
-bigint-wrapped-values.js sloppy
-bigint-wrapped-values.js strict
 no-magic-asi-from-block-eval.js sloppy
 no-magic-asi-from-block-eval.js strict

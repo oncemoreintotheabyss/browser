@@ -70,15 +70,15 @@ extension JSRuntime {
         destination, state,
         .boolean(try hasPropertyOperator(value(key, state), value(object, state))))
     case .negate(let destination, let source):
-      set(destination, state, .number(-(try toNumber(value(source, state)))))
+      set(destination, state, try negate(value(source, state)))
     case .bitwiseNot(let destination, let source):
-      set(destination, state, .number(Double(~toInt32(try toNumber(value(source, state))))))
+      set(destination, state, try bitwiseNot(value(source, state)))
     case .logicalNot(let destination, let source):
       set(destination, state, .boolean(!toBoolean(value(source, state))))
     case .typeOf(let destination, let source):
       set(destination, state, .string(typeOfString(value(source, state))))
     case .toNumeric(let destination, let source):
-      set(destination, state, .number(try toNumber(value(source, state))))
+      set(destination, state, try toNumeric(value(source, state)))
     case .toNumber(let destination, let source):
       set(destination, state, .number(try toNumber(value(source, state))))
     case .decrement(let destination, let source):

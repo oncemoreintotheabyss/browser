@@ -6,7 +6,7 @@ import JSNumerics
 /// The numeric operators other than `+`, which ApplyStringOrNumericBinaryOperator
 /// sends to the Number type's operations.
 enum NumericOperator {
-  case multiply, divide, remainder, exponentiate
+  case subtract, multiply, divide, remainder, exponentiate
   case leftShift, signedRightShift, unsignedRightShift
   case bitwiseAnd, bitwiseOr, bitwiseXor
 }
@@ -39,20 +39,36 @@ extension JSRuntime {
       return .string(
         heap.makeString(heap.codeUnits(of: leftString) + heap.codeUnits(of: rightString)))
     }
-    return .number(try toNumber(leftPrimitive) + toNumber(rightPrimitive))
+    let leftNumeric = try toNumeric(leftPrimitive)
+    let rightNumeric = try toNumeric(rightPrimitive)
+    if let leftNumber = leftNumeric.number, let rightNumber = rightNumeric.number {
+      return .number(leftNumber + rightNumber)
+    }
+    guard let leftBigInt = leftNumeric.bigInt, let rightBigInt = rightNumeric.bigInt else {
+      throw mixedNumericTypesError()
+    }
+    return .bigInt(heap.makeBigInt(heap.value(of: leftBigInt) + heap.value(of: rightBigInt)))
   }
 
   @inline(__always)
   mutating func subtract(_ left: JSValue, _ right: JSValue) throws(JSThrow) -> JSValue {
     if let left = left.number, let right = right.number { return .number(left - right) }
-    let leftNumber = try toNumber(left)
-    return .number(leftNumber - (try toNumber(right)))
+    return try applyNumeric(.subtract, left, right)
   }
 
   /// `++` and `--` after ToNumeric.
   @inline(__always)
   mutating func increment(_ value: JSValue, by step: Double) throws(JSThrow) -> JSValue {
-    .number(try toNumber(value) + step)
+    if let number = value.number { return .number(number + step) }
+    return try incrementSlowly(value, by: step)
+  }
+
+  private mutating func incrementSlowly(_ value: JSValue, by step: Double) throws(JSThrow)
+    -> JSValue
+  {
+    let numeric = try toNumeric(value)
+    guard let bigInt = numeric.bigInt else { return .number(try toNumber(numeric) + step) }
+    return .bigInt(heap.makeBigInt(heap.value(of: bigInt) + BigInteger(Int(step))))
   }
 
   mutating func arithmetic(
@@ -62,14 +78,13 @@ extension JSRuntime {
     _ right: Register,
     _ state: ExecutionState
   ) throws(JSThrow) {
-    let leftNumber = try toNumber(value(left, state))
-    let rightNumber = try toNumber(value(right, state))
-    set(destination, state, .number(Self.apply(operation, leftNumber, rightNumber)))
+    set(destination, state, try applyNumeric(operation, value(left, state), value(right, state)))
   }
 
   /// The Number type's operations (6.1.6.1.4 to 6.1.6.1.19).
   static func apply(_ operation: NumericOperator, _ left: Double, _ right: Double) -> Double {
     switch operation {
+    case .subtract: left - right
     case .multiply: left * right
     case .divide: left / right
     case .remainder: left.truncatingRemainder(dividingBy: right)
@@ -135,10 +150,35 @@ extension JSRuntime {
       return heap.codeUnits(of: leftString).lexicographicallyPrecedes(
         heap.codeUnits(of: rightString))
     }
-    let leftNumber = try toNumber(leftPrimitive)
-    let rightNumber = try toNumber(rightPrimitive)
-    if leftNumber.isNaN || rightNumber.isNaN { return nil }
-    return leftNumber < rightNumber
+    if let leftBigInt = leftPrimitive.bigInt, let rightString = rightPrimitive.string {
+      guard let rightValue = stringToBigInt(heap.codeUnits(of: rightString)) else { return nil }
+      return heap.value(of: leftBigInt) < rightValue
+    }
+    if let leftString = leftPrimitive.string, let rightBigInt = rightPrimitive.bigInt {
+      guard let leftValue = stringToBigInt(heap.codeUnits(of: leftString)) else { return nil }
+      return leftValue < heap.value(of: rightBigInt)
+    }
+    return try isNumericLessThan(toNumeric(leftPrimitive), toNumeric(rightPrimitive))
+  }
+
+  /// IsLessThan's steps for two numeric values: Numbers, BigInts, or one
+  /// of each.
+  private func isNumericLessThan(_ left: JSValue, _ right: JSValue) -> Bool? {
+    switch (left.bigInt, right.bigInt) {
+    case (let leftBigInt?, let rightBigInt?):
+      return heap.value(of: leftBigInt) < heap.value(of: rightBigInt)
+    case (let leftBigInt?, nil):
+      return compareBigIntToNumber(heap.value(of: leftBigInt), right.number ?? .nan)
+        .map { $0 == .less }
+    case (nil, let rightBigInt?):
+      return compareBigIntToNumber(heap.value(of: rightBigInt), left.number ?? .nan)
+        .map { $0 == .greater }
+    case (nil, nil):
+      let leftNumber = left.number ?? .nan
+      let rightNumber = right.number ?? .nan
+      if leftNumber.isNaN || rightNumber.isNaN { return nil }
+      return leftNumber < rightNumber
+    }
   }
 
   /// IsLooselyEqual ( x, y ): `==`.
@@ -153,10 +193,33 @@ extension JSRuntime {
     if left.isNumber && right.isString || left.isString && right.isNumber {
       return try toNumber(left) == toNumber(right)
     }
+    if let bigIntEquality = isLooselyEqualToBigInt(left, right) { return bigIntEquality }
     if left.isBoolean { return try isLooselyEqual(.number(toNumber(left)), right) }
     if right.isBoolean { return try isLooselyEqual(left, .number(toNumber(right))) }
     if right.isObject, !left.isObject { return try isLooselyEqual(left, toPrimitive(right)) }
     if left.isObject, !right.isObject { return try isLooselyEqual(toPrimitive(left), right) }
     return false
+  }
+
+  /// IsLooselyEqual's steps for a BigInt and a String or a Number, in
+  /// either order; nil when neither side is a BigInt or the other side is
+  /// neither. A Boolean or an object becomes a Number or a primitive first,
+  /// and comes back here.
+  private func isLooselyEqualToBigInt(_ left: JSValue, _ right: JSValue) -> Bool? {
+    let bigInt: JSBigInt
+    let other: JSValue
+    if let leftBigInt = left.bigInt {
+      (bigInt, other) = (leftBigInt, right)
+    } else if let rightBigInt = right.bigInt {
+      (bigInt, other) = (rightBigInt, left)
+    } else {
+      return nil
+    }
+    let value = heap.value(of: bigInt)
+    if let string = other.string {
+      return stringToBigInt(heap.codeUnits(of: string)) == value
+    }
+    if let number = other.number { return compareBigIntToNumber(value, number) == .equal }
+    return nil
   }
 }

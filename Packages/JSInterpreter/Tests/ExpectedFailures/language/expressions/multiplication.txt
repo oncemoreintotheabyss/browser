@@ -1,10 +1,2 @@
 S11.5.1_A1.js sloppy
 S11.5.1_A1.js strict
-bigint-and-number.js sloppy
-bigint-and-number.js strict
-bigint-arithmetic.js sloppy
-bigint-arithmetic.js strict
-bigint-toprimitive.js sloppy
-bigint-toprimitive.js strict
-bigint-wrapped-values.js sloppy
-bigint-wrapped-values.js strict

@@ -1,2 +1,0 @@
-to-string-primitive.js sloppy
-to-string-primitive.js strict

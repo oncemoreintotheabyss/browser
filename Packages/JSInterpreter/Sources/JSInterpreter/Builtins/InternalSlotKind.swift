@@ -8,6 +8,8 @@ enum InternalSlotKind: UInt8 {
   /// once done), [[ArrayLikeNextIndex]] in `values[1]`, and its kind in
   /// `values[2]` (0 keys, 1 values, 2 entries).
   case arrayIterator
+  /// [[BigIntData]] in `values[0]`.
+  case bigIntData
   /// [[BooleanData]] in `values[0]`.
   case booleanData
   /// A DataView: [[ViewedArrayBuffer]] in `values[0]`, [[ByteOffset]] in

@@ -1,0 +1,1 @@
+- Ran the innerHTML pages of web-platform-tests' parsing-html-fragments folder as fragment parses, reported under that folder's row.

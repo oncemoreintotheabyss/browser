@@ -1,0 +1,55 @@
+{
+  "tests": [
+    {
+      "name": "</title> should not break out of title.",
+      "fragments": [{ "context": { "create": "title" }, "markup": "</title><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "&lt;/title&gt;&lt;div&gt;" }
+    },
+    {
+      "name": "</textarea> should not break out of textarea.",
+      "fragments": [{ "context": { "create": "textarea" }, "markup": "</textarea><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "&lt;/textarea&gt;&lt;div&gt;" }
+    },
+    {
+      "name": "</style> should not break out of style.",
+      "fragments": [{ "context": { "create": "style" }, "markup": "</style><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</style><div>" }
+    },
+    {
+      "name": "</xmp> should not break out of xmp.",
+      "fragments": [{ "context": { "create": "xmp" }, "markup": "</xmp><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</xmp><div>" }
+    },
+    {
+      "name": "</iframe> should not break out of iframe.",
+      "fragments": [{ "context": { "create": "iframe" }, "markup": "</iframe><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</iframe><div>" }
+    },
+    {
+      "name": "</noembed> should not break out of noembed.",
+      "fragments": [{ "context": { "create": "noembed" }, "markup": "</noembed><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</noembed><div>" }
+    },
+    {
+      "name": "</noframes> should not break out of noframes.",
+      "fragments": [{ "context": { "create": "noframes" }, "markup": "</noframes><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</noframes><div>" }
+    },
+    {
+      "name": "</script> should not break out of script.",
+      "fragments": [{ "context": { "create": "script" }, "markup": "</script><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</script><div>" }
+    },
+    {
+      "name": "</noscript> should not break out of noscript.",
+      "isScriptingEnabled": true,
+      "fragments": [{ "context": { "create": "noscript" }, "markup": "</noscript><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</noscript><div>" }
+    },
+    {
+      "name": "</plaintext> should not break out of plaintext.",
+      "fragments": [{ "context": { "create": "plaintext" }, "markup": "</plaintext><div>" }],
+      "expected": { "counts": { "div": 0 }, "serialization": "</plaintext><div>" }
+    }
+  ]
+}

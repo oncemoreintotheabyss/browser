@@ -17,6 +17,7 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 | --------------------------------------------------------------- | ------: | ----: |
 | html5lib tokenizer tests                                        |   7,026 | 7,046 |
 | Tree construction (`html/syntax/parsing`), through the real DOM |   3,898 | 3,904 |
+| WPT fragment parsing pages (`innerHTML`), through the real DOM  |      16 |    16 |
 | html5lib encoding prescan                                       |      82 |    82 |
 | WPT encoding-sniffing pages                                     |     134 |   141 |
 

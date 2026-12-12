@@ -26,6 +26,7 @@ struct DocumentRecord: Sendable {
   var url = "about:blank"
   /// The name of the document's encoding.
   var encodingName = "UTF-8"
+  var origin = DocumentOrigin.opaque(OpaqueOriginID())
   var mode = DocumentMode.noQuirks
   /// The row of this document's inert template document, once one is needed.
   ///
@@ -36,7 +37,8 @@ struct DocumentRecord: Sendable {
   var isInertTemplateDocument = false
 
   /// The record for a copy of this document: the same language, content type,
-  /// URL, encoding, and mode, and no inert template document of its own yet.
+  /// URL, encoding, origin, and mode, and no inert template document of its
+  /// own yet.
   ///
   /// https://dom.spec.whatwg.org/#clone-a-single-node
   var copied: DocumentRecord {
@@ -45,6 +47,7 @@ struct DocumentRecord: Sendable {
       contentType: contentType,
       url: url,
       encodingName: encodingName,
+      origin: origin,
       mode: mode
     )
   }

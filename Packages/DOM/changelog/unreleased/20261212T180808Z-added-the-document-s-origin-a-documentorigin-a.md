@@ -1,0 +1,1 @@
+- Added the document's origin, a DocumentOrigin: a tuple origin's serialization or an opaque origin's identity, with origin(of:) and setOrigin(_:of:).

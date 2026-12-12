@@ -1,0 +1,1 @@
+- Compiled yield* in generators.

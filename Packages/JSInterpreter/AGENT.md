@@ -70,7 +70,7 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
-Most failures are built-ins that do not exist yet (J-4), then async functions and `yield*` (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then async functions (not compiled yet), then modules and `eval`.
 
 ## Benchmark
 

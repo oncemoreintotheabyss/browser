@@ -1,0 +1,65 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 createClosure(r4, f1, r2)
+  6 defineGlobalFunction(n1, r4)
+  7 return(r3)
+  n0 = inner
+  n1 = outer
+  global function n0 n1
+  f0:
+    generator "inner" [] length 0 parameters 0 registers 11
+      0 nop
+      1 generatorStart(r4)
+      2 loadInteger(r6, 1)
+      3 yield(r7, r6, r4)
+      4 loadInteger(r10, 1)
+      5 strictEqual(r9, r8, r10)
+      6 jumpIfFalse(r9, @8)
+      7 throw(r7)
+      8 loadInteger(r10, 2)
+      9 strictEqual(r9, r8, r10)
+      10 jumpIfFalse(r9, @12)
+      11 return(r7)
+      12 move(r5, r7)
+      13 loadInteger(r5, 2)
+      14 return(r5)
+      15 loadUndefined(r3)
+      16 return(r3)
+  f1:
+    generator "outer" [] length 0 parameters 0 registers 15
+      0 nop
+      1 generatorStart(r5)
+      2 getGlobal(r13, n0)
+      3 loadUndefined(r14)
+      4 call(r12, r13, 0)
+      5 getIterator(r7, r12)
+      6 loadUndefined(r10)
+      7 loadInteger(r11, 0)
+      8 delegateStep(r12, r7, @11)
+      9 yieldDelegate(r10, r12, r5)
+      10 jump(@8)
+      11 loadInteger(r14, 2)
+      12 strictEqual(r13, r11, r14)
+      13 jumpIfFalse(r13, @15)
+      14 return(r12)
+      15 move(r6, r12)
+      16 move(r3, r6)
+      17 move(r7, r3)
+      18 yield(r8, r7, r5)
+      19 loadInteger(r11, 1)
+      20 strictEqual(r10, r9, r11)
+      21 jumpIfFalse(r10, @23)
+      22 throw(r8)
+      23 loadInteger(r11, 2)
+      24 strictEqual(r10, r9, r11)
+      25 jumpIfFalse(r10, @27)
+      26 return(r8)
+      27 move(r6, r8)
+      28 loadUndefined(r4)
+      29 return(r4)
+      n0 = inner
+      n1 = last

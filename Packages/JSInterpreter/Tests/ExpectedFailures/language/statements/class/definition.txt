@@ -4,5 +4,3 @@ methods-async-super-call-body.js sloppy
 methods-async-super-call-body.js strict
 methods-async-super-call-param.js sloppy
 methods-async-super-call-param.js strict
-methods-gen-yield-star-before-newline.js sloppy
-methods-gen-yield-star-before-newline.js strict

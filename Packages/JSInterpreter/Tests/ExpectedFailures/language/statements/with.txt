@@ -53,7 +53,5 @@ has-binding-call-with-proxy-env.js sloppy
 has-binding-idref-with-proxy-env.js sloppy
 has-property-err.js sloppy
 scope-var-open.js sloppy
-set-mutable-binding-binding-deleted-with-typed-array-in-proto-chain-strict-mode.js sloppy
-set-mutable-binding-binding-deleted-with-typed-array-in-proto-chain.js sloppy
 set-mutable-binding-idref-compound-assign-with-proxy-env.js sloppy
 set-mutable-binding-idref-with-proxy-env.js sloppy

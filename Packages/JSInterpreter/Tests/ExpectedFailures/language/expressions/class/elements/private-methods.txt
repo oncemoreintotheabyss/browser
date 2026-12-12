@@ -2,9 +2,3 @@ prod-private-async-generator.js sloppy
 prod-private-async-generator.js strict
 prod-private-async-method.js sloppy
 prod-private-async-method.js strict
-prod-private-generator.js sloppy
-prod-private-generator.js strict
-prod-private-method-initialize-order.js sloppy
-prod-private-method-initialize-order.js strict
-prod-private-method.js sloppy
-prod-private-method.js strict

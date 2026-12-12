@@ -1,0 +1,129 @@
+script "" [usesThis] length 0 parameters 0 registers 17
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createEnvironment(r6, r2, 4)
+  4 newPrivateName(r7, c0)
+  5 setSlot(r6, 0, 0, r7)
+  6 newPrivateName(r7, c1)
+  7 setSlot(r6, 0, 1, r7)
+  8 newPrivateName(r7, c2)
+  9 setSlot(r6, 0, 2, r7)
+  10 newPrivateName(r7, c3)
+  11 setSlot(r6, 0, 3, r7)
+  12 loadEmpty(r8)
+  13 createClass(r7, f0, r6)
+  14 getSlot(r9, r6, 0, 2)
+  15 createClosure(r10, f1, r6)
+  16 definePrivateMethod(r8, r9, r10, 1)
+  17 newArray(r9)
+  18 getSlot(r10, r6, 0, 2)
+  19 loadUndefined(r11)
+  20 appendElement(r9, r10)
+  21 appendElement(r9, r11)
+  22 getSlot(r10, r6, 0, 3)
+  23 createClosure(r11, f2, r6)
+  24 definePrivateMethod(r8, r10, r11, 0)
+  25 getSlot(r10, r6, 0, 3)
+  26 loadUndefined(r11)
+  27 appendElement(r9, r10)
+  28 appendElement(r9, r11)
+  29 getSlot(r10, r6, 0, 0)
+  30 createClosure(r11, f3, r6)
+  31 setHomeObject(r11, r8)
+  32 appendElement(r9, r10)
+  33 appendElement(r9, r11)
+  34 getSlot(r12, r6, 0, 1)
+  35 createClosure(r13, f4, r6)
+  36 loadConstant(r14, c4)
+  37 createClosure(r15, f5, r6)
+  38 defineClassMethod(r8, r14, r15, 0)
+  39 loadConstant(r14, c5)
+  40 createClosure(r15, f6, r6)
+  41 defineClassMethod(r7, r14, r15, 0)
+  42 setClassFields(r7, r9)
+  43 move(r5, r7)
+  44 setHomeObject(r13, r7)
+  45 move(r15, r13)
+  46 move(r16, r7)
+  47 call(r14, r15, 0)
+  48 addPrivateElement(r7, r12, r14)
+  49 move(r4, r7)
+  50 initializeGlobalLexical(n0, r4)
+  51 return(r3)
+  c0 = "#count"
+  c1 = "#made"
+  c2 = "#double"
+  c3 = "#bump"
+  c4 = "next"
+  c5 = "has"
+  n0 = Counter
+  n1 = count
+  n2 = made
+  n3 = double
+  n4 = bump
+  global let n0
+  f0:
+    classConstructor "Counter" [strict, constructor] length 0 parameters 0 registers 5
+      0 initializeFields
+      1 loadUndefined(r2)
+      2 return(r2)
+  f1:
+    getter "get #double" [strict, usesThis] length 0 parameters 0 registers 8
+      0 loadClosureEnvironment(r2)
+      1 move(r6, r1)
+      2 getSlot(r7, r2, 0, 0)
+      3 getPrivate(r5, r6, r7)
+      4 loadInteger(r6, 2)
+      5 multiply(r4, r5, r6)
+      6 return(r4)
+      7 loadUndefined(r3)
+      8 return(r3)
+      n0 = count
+  f2:
+    method "#bump" [strict, usesThis] length 0 parameters 0 registers 9
+      0 loadClosureEnvironment(r2)
+      1 move(r5, r1)
+      2 getSlot(r6, r2, 0, 0)
+      3 getPrivate(r7, r5, r6)
+      4 toNumeric(r7, r7)
+      5 increment(r8, r7)
+      6 setPrivate(r5, r6, r8)
+      7 move(r4, r7)
+      8 loadUndefined(r3)
+      9 return(r3)
+      n0 = count
+  f3:
+    method "" [strict] length 0 parameters 0 registers 4
+      0 nop
+      1 loadInteger(r3, 0)
+      2 return(r3)
+  f4:
+    method "" [strict] length 0 parameters 0 registers 4
+      0 nop
+      1 loadInteger(r3, 0)
+      2 return(r3)
+  f5:
+    method "next" [strict, usesThis] length 0 parameters 0 registers 8
+      0 loadClosureEnvironment(r2)
+      1 move(r6, r1)
+      2 getSlot(r7, r2, 0, 3)
+      3 getPrivate(r5, r6, r7)
+      4 call(r4, r5, 0)
+      5 move(r5, r1)
+      6 getSlot(r6, r2, 0, 2)
+      7 getPrivate(r4, r5, r6)
+      8 return(r4)
+      9 loadUndefined(r3)
+      10 return(r3)
+      n0 = bump
+      n1 = double
+  f6:
+    method "has" [strict] length 1 parameters 1 registers 7
+      0 loadClosureEnvironment(r3)
+      1 getSlot(r6, r3, 0, 0)
+      2 hasPrivate(r5, r6, r2)
+      3 return(r5)
+      4 loadUndefined(r4)
+      5 return(r4)
+      n0 = count

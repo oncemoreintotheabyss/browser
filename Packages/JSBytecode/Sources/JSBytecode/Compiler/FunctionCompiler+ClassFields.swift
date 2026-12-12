@@ -56,9 +56,12 @@ extension FunctionCompiler {
 
   /// Runs a static field's initializer or a static block with the
   /// constructor as `this`, and defines the field.
-  mutating func runStatic(key: Register?, function: Register?, on constructor: Register)
-    throws(JSCompileError)
-  {
+  mutating func runStatic(
+    key: Register?,
+    function: Register?,
+    isPrivate: Bool,
+    on constructor: Register
+  ) throws(JSCompileError) {
     let mark = nextRegister
     let value = allocate()
     if let function {
@@ -70,7 +73,12 @@ extension FunctionCompiler {
     } else {
       emit(.loadUndefined(value))
     }
-    if let key { emit(.defineIndexedField(constructor, key, value)) }
+    if let key {
+      emit(
+        isPrivate
+          ? .addPrivateElement(constructor, key, value)
+          : .defineIndexedField(constructor, key, value))
+    }
     release(to: mark)
   }
 

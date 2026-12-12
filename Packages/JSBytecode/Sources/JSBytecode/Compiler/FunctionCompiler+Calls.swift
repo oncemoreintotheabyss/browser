@@ -9,7 +9,6 @@ extension FunctionCompiler {
       case .memberExpression(let object, let property, let isComputed, let isOptional) =
         tree[node].kind
     else { return }
-    try checkSupportedMember(object, property)
     if Self.isSuper(tree[object].kind) {
       try compileSuperProperty(property, isComputed: isComputed, into: destination)
       return
@@ -18,7 +17,9 @@ extension FunctionCompiler {
     let base = try compileOperand(object, before: isComputed ? tree[property].range : nil)
     if isOptional { chainExits[chainExits.count - 1].append(emitJump { .jumpIfNullish(base, $0) }) }
     noteLocation(of: node)
-    if isComputed {
+    if Self.isPrivateName(tree[property].kind) {
+      try compilePrivateMember(property, of: base, into: destination)
+    } else if isComputed {
       let key = try compileOperand(property)
       noteLocation(of: node)
       emit(.getIndexed(destination, base, key))
@@ -31,12 +32,6 @@ extension FunctionCompiler {
   static func isSuper(_ kind: JSNodeKind) -> Bool {
     if case .superExpression = kind { return true }
     return false
-  }
-
-  func checkSupportedMember(_ object: JSNodeID, _ property: JSNodeID) throws(JSCompileError) {
-    if case .privateName = tree[property].kind {
-      throw error("Private names are not supported yet", at: property)
-    }
   }
 
   /// An optional chain: every `?.` in it jumps to the end, where the value
@@ -101,7 +96,6 @@ extension FunctionCompiler {
       emit(.loadUndefined(first.advanced(by: 1)))
       return
     }
-    try checkSupportedMember(object, property)
     let thisValue = first.advanced(by: 1)
     if Self.isSuper(tree[object].kind) {
       compileThis(into: thisValue)
@@ -113,7 +107,9 @@ extension FunctionCompiler {
       chainExits[chainExits.count - 1].append(emitJump { .jumpIfNullish(thisValue, $0) })
     }
     noteLocation(of: inner)
-    if isComputed {
+    if Self.isPrivateName(tree[property].kind) {
+      try compilePrivateMember(property, of: thisValue, into: first)
+    } else if isComputed {
       let mark = nextRegister
       let key = try compileOperand(property)
       emit(.getIndexed(first, thisValue, key))

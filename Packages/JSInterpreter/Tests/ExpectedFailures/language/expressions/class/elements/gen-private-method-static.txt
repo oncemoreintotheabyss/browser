@@ -1,6 +1,0 @@
-yield-spread-arr-multiple.js sloppy
-yield-spread-arr-multiple.js strict
-yield-spread-arr-single.js sloppy
-yield-spread-arr-single.js strict
-yield-spread-obj.js sloppy
-yield-spread-obj.js strict

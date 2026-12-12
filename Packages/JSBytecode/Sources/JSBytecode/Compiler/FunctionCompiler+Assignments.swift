@@ -8,6 +8,8 @@ enum AssignmentTarget {
   case indexed(object: Register, key: Register)
   /// `super[key]`, with the key already a property key.
   case superProperty(key: Register)
+  /// `object.#name`, with the Private Name in a register.
+  case privateMember(object: Register, name: Register)
 }
 
 /// Assignments and updates (13.15.2, 13.4).
@@ -25,11 +27,13 @@ extension FunctionCompiler {
           property, fixedKey: isComputed ? nil : staticKey(property), into: key)
         return .superProperty(key: key)
       }
-      if case .privateName = tree[property].kind {
-        throw error("Private names are not supported yet", at: property)
-      }
       let base = allocate()
       try compileExpression(object, into: base)
+      if Self.isPrivateName(tree[property].kind) {
+        let privateName = allocate()
+        try compilePrivateName(property, into: privateName)
+        return .privateMember(object: base, name: privateName)
+      }
       if !isComputed { return .property(object: base, name: name(ofIdentifier: property)) }
       let key = allocate()
       try compileExpression(property, into: key)
@@ -46,6 +50,7 @@ extension FunctionCompiler {
     case .property(let object, let name): emit(.getProperty(destination, object, name))
     case .indexed(let object, let key): emit(.getIndexed(destination, object, key))
     case .superProperty(let key): emit(.getSuperProperty(destination, key))
+    case .privateMember(let object, let name): emit(.getPrivate(destination, object, name))
     }
   }
 
@@ -57,6 +62,7 @@ extension FunctionCompiler {
     case .property(let object, let name): emit(.setProperty(object, name, value))
     case .indexed(let object, let key): emit(.setIndexed(object, key, value))
     case .superProperty(let key): emit(.setSuperProperty(key, value))
+    case .privateMember(let object, let name): emit(.setPrivate(object, name, value))
     }
   }
 

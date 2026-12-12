@@ -7,10 +7,11 @@ private struct StaticElement {
   /// The initializer or block, as a method of the constructor; nil for a
   /// field without an initializer.
   var function: Register?
+  /// Whether the key is a Private Name.
+  var isPrivate = false
 }
 
-/// Classes: ClassDefinitionEvaluation (ECMA-262 section 15.7.14), without
-/// private names yet.
+/// Classes: ClassDefinitionEvaluation (ECMA-262 section 15.7.14).
 extension FunctionCompiler {
   /// Compiles a class declaration or expression into `destination`.
   mutating func compileClass(
@@ -19,9 +20,9 @@ extension FunctionCompiler {
     name explicitName: [UInt16]?,
     into destination: Register
   ) throws(JSCompileError) {
-    try checkNoPrivateNames(parts)
     let mark = nextRegister
     let scopes = enterScopes(openedBy: node)
+    try createPrivateNames(of: node)
     let first = allocate(2)
     if let superclass = parts.superclass {
       try compileExpression(superclass, into: first.advanced(by: 1))
@@ -39,25 +40,12 @@ extension FunctionCompiler {
       try writeBinding(binding, from: first, mode: .initialize, at: nameNode)
     }
     for element in statics {
-      try runStatic(key: element.key, function: element.function, on: first)
+      try runStatic(
+        key: element.key, function: element.function, isPrivate: element.isPrivate, on: first)
     }
     emit(.move(destination, first))
     leaveScopes(scopes)
     release(to: mark)
-  }
-
-  private func checkNoPrivateNames(_ parts: JSClass) throws(JSCompileError) {
-    for element in tree[parts.body] {
-      let key: JSNodeID
-      switch tree[element].kind {
-      case .methodDefinition(let elementKey, _, _, _), .propertyDefinition(let elementKey, _, _):
-        key = elementKey
-      default: continue
-      }
-      if case .privateName = tree[key].kind {
-        throw error("Private names are not supported yet", at: key)
-      }
-    }
   }
 
   /// The constructor's code: the `constructor` method, or a default one.
@@ -91,19 +79,21 @@ extension FunctionCompiler {
     return FunctionIndex(UInt32(code.functions.count - 1))
   }
 
-  /// Methods go on the prototype or the constructor at once; instance
-  /// fields into an array for [[Fields]]; static fields and blocks into
-  /// `statics`, for after the name is bound. Returns the fields array, if
-  /// there are instance fields.
+  /// Private methods first, then public methods on the prototype or the
+  /// constructor at once; instance fields into an array for [[Fields]];
+  /// static fields and blocks into `statics`, for after the name is bound.
+  /// Returns the fields array, if there are instance fields or private
+  /// methods.
   private mutating func compileElements(
     _ body: JSNodeList,
     _ first: Register,
     _ statics: inout [StaticElement]
   ) throws(JSCompileError) -> Register? {
-    var fields: Register?
+    var fields = try compilePrivateMethods(body, first)
     for element in tree[body] {
       switch tree[element].kind {
-      case .methodDefinition(let key, let value, let kind, let flags) where kind != .constructor:
+      case .methodDefinition(let key, let value, let kind, let flags)
+      where kind != .constructor && !Self.isPrivateName(tree[key].kind):
         let target = flags.contains(.isStatic) ? first : first.advanced(by: 1)
         try compileClassMethod(key, value, kind, flags, on: target)
       case .propertyDefinition(let key, let value, let flags):
@@ -113,12 +103,12 @@ extension FunctionCompiler {
           try compileFieldInitializer(element, value, key: keyRegister, flags)
         }
         if flags.contains(.isStatic) {
-          statics.append(StaticElement(key: keyRegister, function: initializer))
+          let isPrivate = Self.isPrivateName(tree[key].kind)
+          let field = StaticElement(key: keyRegister, function: initializer, isPrivate: isPrivate)
+          statics.append(field)
         } else {
           if let initializer { emit(.setHomeObject(initializer, first.advanced(by: 1))) }
-          let array = fields ?? allocate()
-          if fields == nil { emit(.newArray(array)) }
-          fields = array
+          let array = fieldsArray(&fields)
           emit(.appendElement(array, keyRegister))
           let function = initializer ?? allocate()
           if initializer == nil { emit(.loadUndefined(function)) }
@@ -132,16 +122,30 @@ extension FunctionCompiler {
     return fields
   }
 
+  /// The array for [[Fields]], made the first time one is needed.
+  mutating func fieldsArray(_ fields: inout Register?) -> Register {
+    if let fields { return fields }
+    let array = allocate()
+    emit(.newArray(array))
+    fields = array
+    return array
+  }
+
+  /// A class element's key: a property key, or a Private Name.
   private mutating func compileClassKey(
     _ key: JSNodeID, _ flags: JSClassElementFlags, into register: Register
   )
     throws(JSCompileError)
   {
+    if Self.isPrivateName(tree[key].kind) {
+      try compilePrivateName(key, into: register)
+      return
+    }
     let fixedKey = flags.contains(.computed) ? nil : staticKey(key)
     try compilePropertyKey(key, fixedKey: fixedKey, into: register)
   }
 
-  private mutating func compileClassMethod(
+  mutating func compileClassMethod(
     _ key: JSNodeID,
     _ value: JSNodeID,
     _ kind: JSMethodKind,
@@ -165,7 +169,11 @@ extension FunctionCompiler {
       value, function, name: fixedKey.map { prefix + $0 }, kind: functionKind, into: closure)
     if fixedKey == nil { emit(.setFunctionName(closure, keyRegister)) }
     let code: UInt8 = kind == .getter ? 1 : kind == .setter ? 2 : 0
-    emit(.defineClassMethod(target, keyRegister, closure, code))
+    if Self.isPrivateName(tree[key].kind) {
+      emit(.definePrivateMethod(target, keyRegister, closure, code))
+    } else {
+      emit(.defineClassMethod(target, keyRegister, closure, code))
+    }
     release(to: mark)
   }
 }

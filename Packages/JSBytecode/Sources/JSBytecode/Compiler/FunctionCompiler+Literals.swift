@@ -45,6 +45,7 @@ extension FunctionCompiler {
     switch tree[key].kind {
     case .identifier(let nameID): Array(tree.name(nameID).utf16)
     case .stringLiteral(let value): tree.string(value)
+    case .privateName(let nameID): Array(("#" + tree.name(nameID)).utf16)
     default: nil
     }
   }

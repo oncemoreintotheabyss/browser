@@ -18,5 +18,3 @@ static-init-arguments-functions.js sloppy
 static-init-arguments-functions.js strict
 static-init-arguments-methods.js sloppy
 static-init-arguments-methods.js strict
-static-init-scope-private.js sloppy
-static-init-scope-private.js strict

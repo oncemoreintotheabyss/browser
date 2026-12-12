@@ -20,6 +20,9 @@ public struct Fetcher: Sendable {
   /// https://fetch.spec.whatwg.org/#default-user-agent-value
   public var userAgent: String
 
+  /// The `Accept-Language` value, sent when a request has none; `nil` sends none.
+  public var acceptLanguage: String?
+
   /// Where cookies are kept: read for the `Cookie` request header and written from
   /// `Set-Cookie` response headers. `nil` is a user agent configured to disable cookies.
   public var cookieStore: (any CookieStore)?
@@ -40,24 +43,29 @@ public struct Fetcher: Sendable {
   public init(
     network: any HTTPNetwork = NetworkFrameworkHTTP(),
     userAgent: String = defaultUserAgent,
+    acceptLanguage: String? = AcceptLanguage.system,
     cookieStore: (any CookieStore)? = nil,
     hstsStore: (any HSTSStore)? = nil,
     httpCache: (any HTTPCachePartition)? = nil
   ) {
     self.network = network
     self.userAgent = userAgent
+    self.acceptLanguage = acceptLanguage
     self.cookieStore = cookieStore
     self.hstsStore = hstsStore
     self.httpCache = httpCache
   }
 
-  /// "Fetch": steps 4 and 12 (populating the request from its client, and `Accept`), then main
-  /// fetch. Never throws: every failure is a network error.
+  /// "Fetch": steps 4, 12, and 13 (populating the request from its client, `Accept`, and
+  /// `Accept-Language`), then main fetch. Never throws: every failure is a network error.
   public func fetch(_ request: Request) async -> Response {
     var request = request
     Self.populateFromClient(&request)
     if !request.headerList.contains("Accept") {
       request.headerList.append(name: "Accept", value: Self.acceptValue(for: request))
+    }
+    if let acceptLanguage, !request.headerList.contains("Accept-Language") {
+      request.headerList.append(name: "Accept-Language", value: acceptLanguage)
     }
     return await mainFetch(&request, isRecursive: false)
   }

@@ -1,0 +1,1 @@
+- Answer Permissions Policy introspection (document.permissionsPolicy and iframe.permissionsPolicy), potential-violation reports for containers, and whether a request may use a feature.

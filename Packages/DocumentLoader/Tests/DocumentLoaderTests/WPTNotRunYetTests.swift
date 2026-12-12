@@ -21,7 +21,9 @@ import WPTSubtests
       String(url.path(percentEncoded: false).dropFirst(folder.count).dropLast(".json".count))
         .trimmingPrefix("/")
     }
-    let reftests = WPTPageTests.reftests.map { "\(WPTPageTests.charsetFolder)/\($0)" }
+    let reftests = (WPTPageTests.reftests + WPTPageTests.inheritancePages).map {
+      "\(WPTPageTests.charsetFolder)/\($0)"
+    }
     let declarations = (WPTPageTests.declarationPages + [WPTPageTests.trickledPage]).map {
       "html/syntax/xmldecl/\($0)"
     }

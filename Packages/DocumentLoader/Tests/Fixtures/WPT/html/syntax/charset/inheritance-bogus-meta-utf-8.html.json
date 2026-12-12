@@ -1,0 +1,26 @@
+{
+  "upstream": "html/syntax/charset/inheritance-bogus-meta-utf-8.html",
+  "cases": [
+    {
+      "name": "Child with bogus <meta charset>",
+      "resource": "html/syntax/charset/resources/bogus-charset.html",
+      "defaultEncoding": "UTF-8",
+      "element": "body",
+      "value": "�\n"
+    },
+    {
+      "name": "Child with bogus Content-Type charset",
+      "resource": "html/syntax/charset/resources/bogus-charset-http.py",
+      "defaultEncoding": "UTF-8",
+      "element": "body",
+      "value": "�\n"
+    },
+    {
+      "name": "Child with bogus Content-Type charset, but valid <meta charset>",
+      "resource": "html/syntax/charset/resources/bogus-charset-http-valid-meta.py",
+      "defaultEncoding": "UTF-8",
+      "element": "body",
+      "value": "ў\n"
+    }
+  ]
+}

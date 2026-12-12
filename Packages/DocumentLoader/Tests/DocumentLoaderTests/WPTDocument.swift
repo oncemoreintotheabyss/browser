@@ -17,7 +17,7 @@ enum WPTDocument {
   static func load(_ path: String, defaultEncoding: Encoding = .windows1252) throws
     -> LoadedDocument
   {
-    let file = folder.appending(path: path)
+    let file = Self.file(at: path)
     guard let body = FileManager.default.contents(atPath: file.path()),
       let url = WebURL("http://web-platform.test/\(path)")
     else { throw CocoaError(.fileReadNoSuchFile) }
@@ -27,6 +27,17 @@ enum WPTDocument {
       body: Array(body)
     )
     return try DocumentLoader(defaultEncoding: defaultEncoding).document(from: response)
+  }
+
+  /// The file served at `path`. What a server script (`.py`) sends is ported by hand to
+  /// `Tests/Fixtures/WPT/` at the script's path, with a `.headers` file; anything else is
+  /// upstream's file.
+  static func file(at path: String) -> URL {
+    let ported = WPTPortedTests.folder.appending(path: path)
+    guard path.hasSuffix(".py"), FileManager.default.fileExists(atPath: ported.path()) else {
+      return folder.appending(path: path)
+    }
+    return ported
   }
 
   /// The element with the ID `name`, or else the first element with that tag name.

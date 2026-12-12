@@ -1,0 +1,1 @@
+- Generators and class constructors keep their state in internal slots, so Reflect.ownKeys and Object.getOwnPropertySymbols no longer show it.

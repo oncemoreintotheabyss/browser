@@ -16,7 +16,7 @@ enum CachePolicy {
       response.status != 206 || response.headerList.contains("Content-Range")
     else { return false }
     let responseDirectives = CacheControl(response.headerList)
-    if responseDirectives.contains("no-store")
+    if isForbidden(response.status, by: responseDirectives)
       || CacheControl(request.headerList).contains("no-store")
     {
       return false
@@ -25,6 +25,20 @@ enum CachePolicy {
     return responseDirectives.contains("public") || responseDirectives.contains("private")
       || responseDirectives.contains("max-age") || response.headerList.contains("Expires")
       || Freshness.heuristicallyCacheable.contains(response.status)
+  }
+
+  /// The statuses whose caching rules this cache follows, for `must-understand`: the ones it
+  /// may store by default (RFC 9110 section 15.1), and the redirects it stores when told to.
+  static let understoodStatuses = Freshness.heuristicallyCacheable.union([302, 303, 307])
+
+  /// Section 5.2.2: whether the response's directives forbid storing it. With
+  /// `must-understand`, that is whether its status is not understood, and `no-store` is
+  /// ignored (section 5.2.2.3); without, whether it has `no-store`.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.3
+  private static func isForbidden(_ status: Int, by directives: CacheControl) -> Bool {
+    guard directives.contains("must-understand") else { return directives.contains("no-store") }
+    return !understoodStatuses.contains(status)
   }
 
   /// Sections 4.2 and 5.2: whether a stored response must be validated before it is used for

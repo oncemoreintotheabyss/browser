@@ -26,6 +26,8 @@ struct DocumentRecord: Sendable {
   var url = "about:blank"
   /// The name of the document's encoding.
   var encodingName = "UTF-8"
+  /// The document's about base URL, serialized, or nil. DOM never parses it.
+  var aboutBaseURL: String?
   var origin = DocumentOrigin.opaque(OpaqueOriginID())
   var mode = DocumentMode.noQuirks
   /// The row of this document's inert template document, once one is needed.

@@ -8,6 +8,19 @@ import WPTSubtests
   static let suiteFolder = Test262.packageRoot.appending(
     path: "Suites/wpt", directoryHint: .isDirectory)
 
+  @Test func reportsECMAScript() throws {
+    try Self.report(directory: "ecmascript", row: "wpt ecmascript")
+  }
+
+  /// Import maps belong to JSModules (J10), which has no package yet.
+  @Test func reportsImportMaps() throws {
+    try Self.report(directory: "import-maps", row: "wpt import-maps")
+  }
+
+  @Test func reportsJS() throws {
+    try Self.report(directory: "js", row: "wpt js")
+  }
+
   @Test func reportsWasm() throws {
     try Self.report(directory: "wasm", row: "wpt wasm")
   }

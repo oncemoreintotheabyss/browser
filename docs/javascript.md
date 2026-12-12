@@ -19,8 +19,8 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 | ------------------------------------------------------- | ------: | -----: |
 | `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
 | `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
-| `test/language`: run through the interpreter            |  30,318 | 44,709 |
-| `test/built-ins`: run through the interpreter           |  28,814 | 46,235 |
+| `test/language`: run through the interpreter            |  30,660 | 44,709 |
+| `test/built-ins`: run through the interpreter           |  29,294 | 46,235 |
 | Generated RegExp property and set tests                 |     583 |    583 |
 
 The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins total leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Most remaining failures are built-ins that do not exist yet (Temporal, Promise, Proxy, the BigInt typed arrays), then async functions and direct `eval`.

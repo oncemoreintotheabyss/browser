@@ -1,0 +1,1 @@
+- A flex item's automatic minimum size is zero only when it scrolls on the main axis; overflow: clip no longer counts.

@@ -47,11 +47,12 @@ struct ItemWidths {
 
   /// A row item's minimum main size: `min-width`, or for `auto` the
   /// automatic minimum (section 4.5), the smaller of its min-content width
-  /// and its specified width, within `max-width`; 0 when it is a scroll
-  /// container.
+  /// and its specified width, within `max-width`; 0 when it scrolls
+  /// horizontally ("for main-axis scroll containers the automatic minimum
+  /// size is zero").
   var minimum: Double {
     guard style.minWidth == .auto else { return width(style.minWidth) ?? 0 }
-    guard style.overflowX == .visible else { return 0 }
+    guard !style.scrolls(horizontally: true) else { return 0 }
     let suggestion = min(contents.minimum, width(style.width) ?? .infinity)
     return min(suggestion, width(FlexLayout.size(style.maxWidth)) ?? .infinity)
   }

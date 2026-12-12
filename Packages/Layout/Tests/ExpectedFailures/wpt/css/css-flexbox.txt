@@ -49,7 +49,6 @@ flex-item-percentage-height-img-001.html
 flex-minimum-height-flex-items-009.html
 flex-minimum-height-flex-items-010.html
 flex-minimum-size-003.html
-flex-minimum-size-single-axis-scroll-container.html
 flex-one-sets-flex-basis-to-zero-px.html
 flex-outer-flexbox-column-recalculate-height-on-resize-001.html
 flexbox-justify-content-wmvert-002.html

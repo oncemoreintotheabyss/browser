@@ -1,0 +1,1 @@
+- Added BigInteger, the BigInt type's arbitrary-precision arithmetic, bitwise operations, and conversions to and from Strings and Numbers.

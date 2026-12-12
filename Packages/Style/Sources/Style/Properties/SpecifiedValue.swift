@@ -12,6 +12,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case backgroundLayers([BackgroundLayerValue])
   case color(StyleColor)
   case colorScheme(ColorSchemeValue)
+  /// `contain` other than `none`, with `strict` and `content` spelled out.
+  case contain(Containment)
   case content(GeneratedContent)
   /// `counter-reset`, `counter-increment`, or `counter-set`: the counters
   /// named, in order; empty for `none`.

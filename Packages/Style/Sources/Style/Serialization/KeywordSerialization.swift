@@ -7,6 +7,7 @@ enum KeywordSerialization {
     switch property {
     case .boxSizing: style.boxSizing.rawValue
     case .clear: style.clear.rawValue
+    case .contain: contain(style.contain)
     case .direction: style.direction.rawValue
     case .display: style.display.keyword ?? "\(style.display)"
     case .float: style.float.rawValue
@@ -49,6 +50,23 @@ enum KeywordSerialization {
       line.lineThrough ? "line-through" : nil, line.blink ? "blink" : nil,
     ].compactMap(\.self)
     return keywords.isEmpty ? "none" : keywords.joined(separator: " ")
+  }
+
+  /// `strict` and `content` for the kinds they stand for, as browsers
+  /// serialize them; otherwise the kinds in the grammar's order.
+  private static func contain(_ containment: Containment) -> String {
+    switch containment {
+    case .none: return "none"
+    case .strict: return "strict"
+    case .content: return "content"
+    default: break
+    }
+    let keywords = [
+      containment.size ? "size" : nil, containment.inlineSize ? "inline-size" : nil,
+      containment.layout ? "layout" : nil, containment.style ? "style" : nil,
+      containment.paint ? "paint" : nil,
+    ].compactMap(\.self)
+    return keywords.joined(separator: " ")
   }
 
   private static func decorationThickness(_ thickness: TextDecorationThickness) -> String {

@@ -23,6 +23,7 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 | WPT cascade layer tests                    |      47 |     47 |
 | WPT `css-values` math functions            |   1,181 |  1,303 |
 | WPT `css-color` parsing                    |  11,038 | 11,055 |
+| WPT `css-contain` `contain` parsing        |      42 |     42 |
 | css-parsing-tests colors                   |   5,285 |  8,061 |
 
 The css-parsing-tests failures follow a 2021 draft that has since changed. Most of the color failures are Lab and LCH colors out of range, which the files keep and CSS Color 4 clamps.
@@ -32,6 +33,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. Most 
 - A percentage inside a trigonometric or exponential function (`sin(50%)`).
 - Colors are mapped into sRGB, because the display list is sRGB only; nothing is shown in a wider gamut.
 - `::first-line`, `::first-letter`, and anything that depends on user interaction (`:hover`, `:focus`), since nothing feeds the selector state yet.
+- `contain` is computed, but Layout does not apply containment yet.
 - Backgrounds beyond a color, the flow-relative corner radii (`border-start-start-radius` and the rest), transforms, and other properties `StyleOutput` does not carry yet.
 
 ## Decisions worth knowing

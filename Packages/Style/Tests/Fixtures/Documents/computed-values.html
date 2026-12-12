@@ -29,6 +29,8 @@
 #logical-after-physical { margin-left: 9px; margin-inline-start: 1px; }
 
 #overflow { overflow-x: visible; overflow-y: hidden; }
+#overflow-y { overflow-x: scroll; overflow-y: visible; }
+#overflow-clip { overflow-x: visible; overflow-y: clip; }
 #opacity { opacity: 1.5; z-index: -1; vertical-align: 50%; line-height: 20px; }
 #text-align { text-align: end; direction: rtl; }
 #text-align > p { text-align: match-parent; }
@@ -62,6 +64,8 @@
 <div id="physical-after-logical" title="margin-left 9px">physical after logical</div>
 <div id="logical-after-physical" title="margin-left 1px">logical after physical</div>
 <div id="overflow" title="overflow-x auto, overflow-y hidden">overflow</div>
+<div id="overflow-y" title="overflow-x scroll, overflow-y auto">overflow-y</div>
+<div id="overflow-clip" title="overflow-x visible, overflow-y clip (clip is not scrollable)">overflow-clip</div>
 <div id="opacity" title="opacity 1, z-index -1, vertical-align 10px">opacity</div>
 <div id="text-align" title="text-align end">
   <p title="text-align left (end against rtl)">match-parent</p>

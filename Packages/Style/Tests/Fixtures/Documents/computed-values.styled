@@ -9,7 +9,7 @@ html
     style
       display: none;
       font-size: 20px;
-      "\n#fonts { font-size: 10px; line-height: 2; }\n#fonts > .em { font-size: 2em; padding-left: 1em; line-height: 150%; }\n#fonts > .rem { font-size: 1.5rem; margin-left: 1rem; }\n#fonts > .percent { font-size: 50%; line-height: 1lh; }\n#fonts > .keyword { font-size: x-large; }\n#fonts > .larger { font-size: larger; }\n#fonts > .units { width: 1in; height: 2ex; min-width: 3ch; margin-left: 10vw; margin-right: 10vh; padding-top: 1cm; padding-right: 12pt; }\n#fonts > .lighter { font-weight: lighter; }\n\n#borders { border-style: solid none; border-width: 0.5px 2px 7.8px 3px; border-color: currentcolor; color: red; }\n#colors { color: hsl(120 100% 25%); border: 1px solid currentcolor; background-color: rgb(0 0 255 / 50%); }\n#colors > .current { color: currentcolor; }\n\n#floated { float: left; display: inline; }\n#absolute { position: absolute; float: right; display: inline-table; }\n#flex { display: flex; }\n#flex > span { display: inline; }\n#flex > .contents { display: contents; }\n#flex > .contents > span { display: inline-block; }\n\n#logical { direction: rtl; margin-inline-start: 1px; margin-inline-end: 2px; padding-block: 3px 4px; inline-size: 100px; }\n#vertical { writing-mode: vertical-rl; margin-inline-start: 5px; block-size: 50px; }\n#physical-after-logical { margin-inline-start: 1px; margin-left: 9px; }\n#logical-after-physical { margin-left: 9px; margin-inline-start: 1px; }\n\n#overflow { overflow-x: visible; overflow-y: hidden; }\n#opacity { opacity: 1.5; z-index: -1; vertical-align: 50%; line-height: 20px; }\n#text-align { text-align: end; direction: rtl; }\n#text-align > p { text-align: match-parent; }\n#calc { width: calc(100% - 2em); margin-left: calc(10px + 5px); padding-left: calc(10px - 20px); }\n"
+      "\n#fonts { font-size: 10px; line-height: 2; }\n#fonts > .em { font-size: 2em; padding-left: 1em; line-height: 150%; }\n#fonts > .rem { font-size: 1.5rem; margin-left: 1rem; }\n#fonts > .percent { font-size: 50%; line-height: 1lh; }\n#fonts > .keyword { font-size: x-large; }\n#fonts > .larger { font-size: larger; }\n#fonts > .units { width: 1in; height: 2ex; min-width: 3ch; margin-left: 10vw; margin-right: 10vh; padding-top: 1cm; padding-right: 12pt; }\n#fonts > .lighter { font-weight: lighter; }\n\n#borders { border-style: solid none; border-width: 0.5px 2px 7.8px 3px; border-color: currentcolor; color: red; }\n#colors { color: hsl(120 100% 25%); border: 1px solid currentcolor; background-color: rgb(0 0 255 / 50%); }\n#colors > .current { color: currentcolor; }\n\n#floated { float: left; display: inline; }\n#absolute { position: absolute; float: right; display: inline-table; }\n#flex { display: flex; }\n#flex > span { display: inline; }\n#flex > .contents { display: contents; }\n#flex > .contents > span { display: inline-block; }\n\n#logical { direction: rtl; margin-inline-start: 1px; margin-inline-end: 2px; padding-block: 3px 4px; inline-size: 100px; }\n#vertical { writing-mode: vertical-rl; margin-inline-start: 5px; block-size: 50px; }\n#physical-after-logical { margin-inline-start: 1px; margin-left: 9px; }\n#logical-after-physical { margin-left: 9px; margin-inline-start: 1px; }\n\n#overflow { overflow-x: visible; overflow-y: hidden; }\n#overflow-y { overflow-x: scroll; overflow-y: visible; }\n#overflow-clip { overflow-x: visible; overflow-y: clip; }\n#opacity { opacity: 1.5; z-index: -1; vertical-align: 50%; line-height: 20px; }\n#text-align { text-align: end; direction: rtl; }\n#text-align > p { text-align: match-parent; }\n#calc { width: calc(100% - 2em); margin-left: calc(10px + 5px); padding-left: calc(10px - 20px); }\n"
     "\n"
   "\n"
   body
@@ -191,6 +191,19 @@ html
       overflow-x: auto;
       overflow-y: hidden;
       "overflow"
+    "\n"
+    div#overflow-y
+      display: block;
+      font-size: 20px;
+      overflow-x: scroll;
+      overflow-y: auto;
+      "overflow-y"
+    "\n"
+    div#overflow-clip
+      display: block;
+      font-size: 20px;
+      overflow-y: clip;
+      "overflow-clip"
     "\n"
     div#opacity
       display: block;

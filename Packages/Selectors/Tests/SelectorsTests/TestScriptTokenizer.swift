@@ -1,16 +1,23 @@
 /// Tokens of the small part of JavaScript that web-platform-tests'
 /// `css/selectors` scripts use around their helper calls: names, numbers,
-/// strings, template literals without substitutions, and punctuation.
+/// strings, template literals, and punctuation.
 enum TestScriptToken: Equatable {
   case name(String)
   case number(Double)
   case string(String)
+  /// A template literal with substitutions. One without is a `string`.
+  case template([TemplatePart])
   case punctuation(String)
+
+  enum TemplatePart: Equatable {
+    case text(String)
+    /// The source of a substitution, to be tokenized on its own.
+    case code(String)
+  }
 }
 
 /// Splits a script into ``TestScriptToken``s, skipping white space and
-/// comments. A template literal with a substitution (`${...}`) is read
-/// whole as the punctuation `${`, which no expression accepts.
+/// comments. A regular expression literal is not recognized.
 struct TestScriptTokenizer {
   private let scalars: [Unicode.Scalar]
   private var position = 0
@@ -100,12 +107,14 @@ struct TestScriptTokenizer {
   /// A string or template literal. An unterminated one ends the script.
   private mutating func quoted(_ quote: Unicode.Scalar) -> TestScriptToken? {
     position += 1
+    var parts: [TestScriptToken.TemplatePart] = []
     var text = String.UnicodeScalarView()
     while let scalar = current, scalar != quote {
       if quote == "`", scalar == "$", self.scalar(at: 1) == "{" {
-        while let inTemplate = current, inTemplate != quote { position += 1 }
-        position += 1
-        return .punctuation("${")
+        parts.append(.text(String(text)))
+        text = String.UnicodeScalarView()
+        parts.append(.code(substitution()))
+        continue
       }
       position += 1
       guard scalar == "\\" else {
@@ -117,7 +126,22 @@ struct TestScriptTokenizer {
     }
     guard current != nil else { return nil }
     position += 1
-    return .string(String(text))
+    guard !parts.isEmpty else { return .string(String(text)) }
+    return .template(parts + [.text(String(text))])
+  }
+
+  /// The source of a template literal's `${...}`, without the braces.
+  private mutating func substitution() -> String {
+    position += 2
+    var depth = 1
+    var code = String.UnicodeScalarView()
+    while let scalar = current {
+      position += 1
+      depth += scalar == "{" ? 1 : scalar == "}" ? -1 : 0
+      if depth == 0 { break }
+      code.append(scalar)
+    }
+    return String(code)
   }
 
   /// What the escape after a backslash stands for.

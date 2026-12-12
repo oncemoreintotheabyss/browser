@@ -22,11 +22,3 @@
 15.3.5.4_2-91gs.js sloppy
 15.3.5.4_2-92gs.js sloppy
 15.3.5.4_2-93gs.js sloppy
-call-bind-this-realm-undef.js sloppy
-call-bind-this-realm-undef.js strict
-call-bind-this-realm-value.js sloppy
-call-bind-this-realm-value.js strict
-proto-from-ctor-realm-prototype.js sloppy
-proto-from-ctor-realm-prototype.js strict
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict

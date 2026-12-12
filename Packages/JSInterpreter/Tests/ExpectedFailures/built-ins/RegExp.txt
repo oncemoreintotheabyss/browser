@@ -2,5 +2,3 @@ S15.10.4.1_A5_T3.js sloppy
 S15.10.4.1_A5_T3.js strict
 S15.10.4.1_A8_T11.js sloppy
 S15.10.4.1_A8_T11.js strict
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict

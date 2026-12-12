@@ -1,2 +1,0 @@
-splitter-proto-from-ctor-realm.js sloppy
-splitter-proto-from-ctor-realm.js strict

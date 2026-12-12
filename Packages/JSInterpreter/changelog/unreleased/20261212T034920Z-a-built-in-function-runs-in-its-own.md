@@ -1,0 +1,1 @@
+- A built-in function runs in its own realm: objects and errors it makes, and code the Function constructor compiles, belong to the function's realm, not the caller's.

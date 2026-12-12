@@ -1,2 +1,0 @@
-non-generic-realm.js sloppy
-non-generic-realm.js strict

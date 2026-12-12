@@ -151,6 +151,8 @@ extension JSRuntime {
       throw makeError(.rangeError, "Maximum call stack size exceeded")
     }
     let function = hostFunctions[Int(host.function)]
+    builtinCalls.append(BuiltinCall(frameCount: frames.count, realm: host.realm))
+    defer { builtinCalls.removeLast() }
     return try function(&self, call)
   }
 

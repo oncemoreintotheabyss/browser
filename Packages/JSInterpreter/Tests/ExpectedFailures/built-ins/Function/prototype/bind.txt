@@ -1,6 +1,0 @@
-get-fn-realm-recursive.js sloppy
-get-fn-realm-recursive.js strict
-get-fn-realm.js sloppy
-get-fn-realm.js strict
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict

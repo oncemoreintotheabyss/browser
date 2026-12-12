@@ -2,5 +2,3 @@ newtarget-proto-custom.js sloppy
 newtarget-proto-custom.js strict
 newtarget-proto-fallback.js sloppy
 newtarget-proto-fallback.js strict
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict

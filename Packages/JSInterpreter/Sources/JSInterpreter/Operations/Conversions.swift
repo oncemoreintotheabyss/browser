@@ -151,8 +151,12 @@ extension JSRuntime {
     realms[currentRealmIndex]
   }
 
-  /// The number of the running code's realm, or the main realm's.
+  /// The number of the running code's realm, or the main realm's: a running
+  /// built-in's own realm when no frame was pushed since it was called.
   var currentRealmIndex: Int {
+    if let builtin = builtinCalls.last, builtin.frameCount == frames.count {
+      return Int(builtin.realm)
+    }
     guard let frame = frames.last else { return 0 }
     return Int(codes[frame.codeID].realm)
   }

@@ -36,8 +36,6 @@ new-instance-extensibility-sab.js sloppy
 new-instance-extensibility-sab.js strict
 proto-from-ctor-realm-sab.js sloppy
 proto-from-ctor-realm-sab.js strict
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict
 returns-new-instance-sab.js sloppy
 returns-new-instance-sab.js strict
 toindex-bytelength-sab.js sloppy

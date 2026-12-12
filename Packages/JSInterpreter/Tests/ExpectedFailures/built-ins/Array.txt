@@ -1,6 +1,0 @@
-proto-from-ctor-realm-one.js sloppy
-proto-from-ctor-realm-one.js strict
-proto-from-ctor-realm-two.js sloppy
-proto-from-ctor-realm-two.js strict
-proto-from-ctor-realm-zero.js sloppy
-proto-from-ctor-realm-zero.js strict

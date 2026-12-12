@@ -24,5 +24,3 @@ prop-expr-uninitialized-this-putvalue-increment.js sloppy
 prop-expr-uninitialized-this-putvalue-increment.js strict
 prop-expr-uninitialized-this-putvalue.js sloppy
 prop-expr-uninitialized-this-putvalue.js strict
-realm.js sloppy
-realm.js strict

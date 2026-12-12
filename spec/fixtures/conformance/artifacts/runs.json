@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "path": ".github/workflows/conformance.yml",
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "head_branch": "main",
+    "head_sha": "1111111111111111111111111111111111111111"
+  },
+  {
+    "id": 2,
+    "path": ".github/workflows/ci.yml",
+    "event": "push",
+    "conclusion": "success",
+    "head_branch": "main",
+    "head_sha": "2222222222222222222222222222222222222222"
+  },
+  {
+    "id": 3,
+    "path": ".github/workflows/ci.yml",
+    "event": "push",
+    "conclusion": "success",
+    "head_branch": "main",
+    "head_sha": "3333333333333333333333333333333333333333"
+  },
+  {
+    "id": 4,
+    "path": ".github/workflows/ci.yml",
+    "event": "pull_request",
+    "conclusion": "success",
+    "head_branch": "main",
+    "head_sha": "4444444444444444444444444444444444444444"
+  },
+  {
+    "id": 5,
+    "path": ".github/workflows/ci.yml",
+    "event": "push",
+    "conclusion": "failure",
+    "head_branch": "main",
+    "head_sha": "5555555555555555555555555555555555555555"
+  },
+  {
+    "id": 6,
+    "path": ".github/workflows/ci.yml",
+    "event": "pull_request",
+    "conclusion": "success",
+    "head_branch": "some-feature",
+    "head_sha": "6666666666666666666666666666666666666666"
+  }
+]

@@ -15,7 +15,7 @@ Exposed:
 - `HTMLHyperlinkElementUtils`: a value naming one `a` or `area` element, with the mixin's getters (`href(in:)`, `origin(in:)`, `protocol(in:)`, `username(in:)`, `password(in:)`, `host(in:)`, `hostname(in:)`, `port(in:)`, `pathname(in:)`, `search(in:)`, `hash(in:)`) taking the `DOMTree`, the setters (`setHref(_:in:)` and the rest) taking it `inout`, and `url(in:)` for the parsed `WebURL`.
 - On `DOMTree`: `baseURL(of:)`, the document base URL of a node's node document.
 
-Consumed: `DOMTree`, `NodeID`, `Attribute`, `Namespace` from DOM, including the document's URL as a string (`url(of:)`) and its encoding's name (`encodingName(of:)`); `WebURL`, `WebURL.Attributes`, and `WebURL.QueryEncoding` from WebURL; `Encoding` and `StreamingEncoder` from TextEncoding.
+Consumed: `DOMTree`, `NodeID`, `Attribute`, `Namespace` from DOM, including the document's URL as a string (`url(of:)`) its encoding's name (`encodingName(of:)`), and its about base URL (`aboutBaseURL(of:)`); `WebURL`, `WebURL.Attributes`, and `WebURL.QueryEncoding` from WebURL; `Encoding` and `StreamingEncoder` from TextEncoding.
 
 ## Conformance
 
@@ -44,9 +44,9 @@ The standard stores an element's URL and sets it again whenever `href`, the node
 
 `href` and the `base` element's `href` are encoding-parsed with the document's encoding name from the DOM, so this package depends on TextEncoding for the encoder that WebURL's `QueryEncoding` wraps. Rejected: making callers pass a `QueryEncoding` to every getter, when the tree already holds the encoding. A name TextEncoding does not know parses as UTF-8. The setters stay UTF-8, as the standard's basic URL parser has no encoding. No wpt file is ported for it: the `encoding/*-encode-href*.html` files are TextEncoding's rows and `url/percent-encoding.window.js` is WebURL's, so running them here would count them twice.
 
-### The fallback base URL is the document's URL
+### The fallback base URL reads the about base URL from the tree
 
-The standard's other cases, an `iframe` `srcdoc` document and an `about:blank` document with a creator, need browsing contexts; Document will have to pass those in (#1080).
+For an `about:srcdoc` or `about:blank` document, the fallback base URL is the document's about base URL, which DOM stores as a string and whoever creates the document sets. Rejected: a container or creator passed to every getter, or a protocol naming one, which the standard dropped for the stored about base URL. A `srcdoc` document without one, which the standard asserts cannot happen, falls back to its URL.
 
 ### A setter that does not apply leaves `href` alone
 

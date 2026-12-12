@@ -1,0 +1,1 @@
+- Made :is() and :where() invalid when their argument holds a bad token, such as a ) inside an unclosed [ block.

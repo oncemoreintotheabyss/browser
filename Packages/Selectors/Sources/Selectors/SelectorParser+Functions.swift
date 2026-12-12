@@ -13,7 +13,8 @@ extension SelectorParser {
     switch function.name.asciiLowercased() {
     case "dir": return Self.parseDirection(arguments)
     case "has": return parseHas(arguments, context: context)
-    case "is": return .matchesAny(parseForgivingSelectorList(arguments, context: context))
+    case "is":
+      return parseForgivingSelectorList(arguments, context: context).map { .matchesAny($0) }
     case "lang": return Self.parseLanguageRanges(arguments)
     case "not": return parseNegation(arguments, context: context)
     case "nth-child":
@@ -23,7 +24,7 @@ extension SelectorParser {
     case "nth-last-of-type": return CSSAnPlusB(Array(arguments)).map { .nthLastOfType($0) }
     case "nth-of-type": return CSSAnPlusB(Array(arguments)).map { .nthOfType($0) }
     case "state": return Self.parseCustomState(arguments)
-    case "where": return .where(parseForgivingSelectorList(arguments, context: context))
+    case "where": return parseForgivingSelectorList(arguments, context: context).map { .where($0) }
     default: return nil
     }
   }
@@ -57,10 +58,14 @@ extension SelectorParser {
 
   /// "Parse as a forgiving selector list" (section 16.1): the selectors of
   /// the list that are valid. It may be empty.
+  ///
+  /// - Returns: `nil` when the argument holds a bad token, which no
+  ///   forgiving is for.
   func parseForgivingSelectorList(
     _ values: ArraySlice<CSSComponentValue>,
     context: SelectorContext
-  ) -> SelectorList {
+  ) -> SelectorList? {
+    guard !Self.containsBadToken(values) else { return nil }
     let selectors = Self.commaSeparatedGroups(of: values).compactMap {
       parseLogicalArgument($0, context: context)
     }

@@ -14,7 +14,6 @@
 ":host(:where(div ))" should be a valid selector
 ":host(:where(div .foo))" should be a valid selector
 ":host(:where(div))" should be a valid selector
-":is(# C4єанйтж╕/┘ГЁжЮХєа▓┐ЁЭБМєаСеЁЭЖА%=[ямм0)" should be an invalid selector
 ":is(,,,)" should be a valid selector
 ":is(::before)" should be a valid selector
 ":is(::before:HOVER  )" should be a valid selector

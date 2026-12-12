@@ -37,17 +37,20 @@ struct BlockHeight: Hashable, Sendable {
 
   init(style: ComputedStyle, edges: BoxEdges, containingBlock: ContainingBlock) {
     let extra = style.boxSizing == .borderBox ? edges.vertical : 0
-    func contentHeight(_ value: LengthPercentage?) -> Double? {
+    func contentHeight(_ value: LengthPercentage?, basis: Double?) -> Double? {
       guard let value else { return nil }
       // Section 10.7: a percentage against a height that depends on content
       // "is treated as '0' (for 'min-height') or 'none' (for 'max-height')",
       // which is what nil comes to at both uses below.
-      if value.hasPercentage, containingBlock.height == nil { return nil }
-      return max(0, value.resolved(against: containingBlock.height ?? 0) - extra)
+      if value.hasPercentage, basis == nil { return nil }
+      return max(0, value.resolved(against: basis ?? 0) - extra)
     }
-    specified = contentHeight(style.height.lengthPercentage)
-    minimum = contentHeight(style.minHeight.lengthPercentage) ?? 0
-    maximum = contentHeight(style.maxHeight.lengthPercentage)
+    let heightBasis =
+      containingBlock.height
+      ?? (PercentageHeightQuirk.applies(to: style) ? containingBlock.quirkHeight : nil)
+    specified = contentHeight(style.height.lengthPercentage, basis: heightBasis)
+    minimum = contentHeight(style.minHeight.lengthPercentage, basis: containingBlock.height) ?? 0
+    maximum = contentHeight(style.maxHeight.lengthPercentage, basis: containingBlock.height)
     isComputedZero = style.height.lengthPercentage.map(Self.isZero) ?? false
     isMinimumComputedZero = style.minHeight.lengthPercentage.map(Self.isZero) ?? true
   }

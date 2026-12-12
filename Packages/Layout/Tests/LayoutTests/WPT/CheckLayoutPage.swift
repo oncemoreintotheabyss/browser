@@ -46,8 +46,11 @@ struct CheckLayoutPage {
       environment: MediaEnvironment(width: 800, height: 600),
       textMeasurer: measurer
     ).style(dom, document: root)
-    let fragments = DocumentLayout(viewport: Size(width: 800, height: 600), textMeasurer: measurer)
-      .fragmentTree(for: styled.tree)
+    let fragments = DocumentLayout(
+      viewport: Size(width: 800, height: 600), textMeasurer: measurer,
+      isQuirksMode: dom.mode(of: root) == .quirks
+    )
+    .fragmentTree(for: styled.tree)
     let boxes = PlacedBoxes(fragments: fragments, styled: styled)
     var result: [String] = []
     for element in dom.descendants(of: root) where dom.kind(of: element) == .element {

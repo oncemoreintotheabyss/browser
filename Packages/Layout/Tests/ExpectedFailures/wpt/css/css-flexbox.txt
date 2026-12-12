@@ -82,7 +82,6 @@ percentage-heights-000.html
 percentage-heights-003.html
 percentage-heights-012.html
 percentage-heights-013.html
-percentage-size-quirks-002.html
 quirks-auto-block-size-with-percentage-item.html
 relayout-align-items.html
 relayout-image-load.html

@@ -1,10 +1,2 @@
 S15.5.4.10_A1_T3.js sloppy
 S15.5.4.10_A1_T3.js strict
-cstm-matcher-on-bigint-primitive.js sloppy
-cstm-matcher-on-bigint-primitive.js strict
-cstm-matcher-on-boolean-primitive.js sloppy
-cstm-matcher-on-boolean-primitive.js strict
-cstm-matcher-on-number-primitive.js sloppy
-cstm-matcher-on-number-primitive.js strict
-cstm-matcher-on-string-primitive.js sloppy
-cstm-matcher-on-string-primitive.js strict

@@ -20,6 +20,9 @@ public struct JSRuntime: ~Copyable {
   var hostFunctions: [HostFunction] = []
   /// The frames of the running calls, innermost last.
   var frames: [Frame] = []
+  /// The running calls of built-in functions, innermost last, so that a
+  /// built-in runs in its own realm rather than its caller's.
+  var builtinCalls: [BuiltinCall] = []
   var keys: CommonKeys
   var symbols: WellKnownSymbols
   /// Where `print` writes.

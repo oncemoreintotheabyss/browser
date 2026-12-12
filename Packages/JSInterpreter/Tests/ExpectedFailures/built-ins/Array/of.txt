@@ -1,4 +1,2 @@
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict
 return-abrupt-from-data-property-using-proxy.js sloppy
 return-abrupt-from-data-property-using-proxy.js strict

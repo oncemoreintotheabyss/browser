@@ -30,8 +30,6 @@ newtarget-undefined-throws-sab.js sloppy
 newtarget-undefined-throws-sab.js strict
 proto-from-ctor-realm-sab.js sloppy
 proto-from-ctor-realm-sab.js strict
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict
 return-abrupt-tonumber-bytelength-sab.js sloppy
 return-abrupt-tonumber-bytelength-sab.js strict
 return-abrupt-tonumber-bytelength-symbol-sab.js sloppy

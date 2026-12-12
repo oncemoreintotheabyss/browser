@@ -9,7 +9,7 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 - **Numbers.** Every numeric conversion the language needs, built on Swift's own shortest round-trip digits and correctly rounded parsing, and arbitrary-precision integers for BigInt.
 - **The heap.** NaN-boxed 64-bit values, objects as rows in an index-addressed arena with no unsafe code, shapes with a transition tree, and a mark-sweep garbage collector that only runs at points the interpreter chooses.
 - **The interpreter.** A register bytecode and its compiler, and an interpreter that runs every operator and statement, closures, destructuring, spread, `try`/`catch`/`finally`, classes with fields, private names, and `super`, generators with `yield*`, `with`, tagged templates, and regular expression literals.
-- **The standard library.** Object, Function (including the Function constructor), Boolean, Number, BigInt, Symbol, String, the Error types with AggregateError, Array, Date (local time from Foundation's time zones), Math, JSON, Reflect, Map, Set (with the set methods), WeakMap, WeakSet, WeakRef, FinalizationRegistry, RegExp, and Iterator with `Iterator.from`, `Iterator.concat`, `Iterator.zip`, and the iterator helpers. Built-in objects keep real internal slots in the heap; the weak collections use the collector's ephemerons.
+- **The standard library.** Object, Function (including the Function constructor), Boolean, Number, BigInt, Symbol, String, the Error types with AggregateError, Array, Date (local time from Foundation's time zones), Math, JSON, Reflect, Map, Set (with the set methods), WeakMap, WeakSet, WeakRef, FinalizationRegistry, RegExp, and Iterator with `Iterator.from`, `Iterator.concat`, `Iterator.zip`, and the iterator helpers. Built-in objects keep real internal slots in the heap; the weak collections use the collector's ephemerons. An embedder can make more realms, and a built-in function works in its own realm, as do constructors' default prototypes.
 - **A REPL.** `JSShell` is a REPL and script runner.
 - **Binary data.** ArrayBuffer (resizable, with `transfer`), every typed array (the BigInt ones included), as integer-indexed exotic objects in the heap, and DataView.
 
@@ -19,8 +19,8 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 | ------------------------------------------------------- | ------: | -----: |
 | `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
 | `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
-| `test/language`: run through the interpreter            |  31,155 | 44,709 |
-| `test/built-ins`: run through the interpreter           |  31,205 | 46,235 |
+| `test/language`: run through the interpreter            |  31,163 | 44,709 |
+| `test/built-ins`: run through the interpreter           |  31,331 | 46,235 |
 | Generated RegExp property and set tests                 |     583 |    583 |
 
 The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins total leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Most remaining failures are built-ins that do not exist yet (Temporal, Promise, Proxy, Atomics), then async functions and direct `eval`.

@@ -3,6 +3,14 @@ import Selectors
 import StyleOutput
 
 extension StyledTreeBuilder {
+  /// The local name of an HTML element, which the styled tree carries for
+  /// HTML's element-specific rendering; nil in any other namespace.
+  func htmlElementName(of element: NodeID) -> String? {
+    let document = matcher.tree.tree
+    guard document.namespaceURI(of: element) == Namespace.html else { return nil }
+    return document.localName(of: element)
+  }
+
   /// The computed values of an element.
   mutating func computeElement(
     _ element: NodeID,

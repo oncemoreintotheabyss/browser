@@ -14,6 +14,7 @@
                 "text" : "Headings and paragraphs"
               }
             ],
+            "element" : "title",
             "node" : 3,
             "style" : {
               "display" : "none"
@@ -24,6 +25,7 @@
             "text" : "\n"
           }
         ],
+        "element" : "head",
         "node" : 1,
         "style" : {
           "display" : "none"
@@ -46,6 +48,7 @@
                 "text" : "A first heading"
               }
             ],
+            "element" : "h1",
             "node" : 9,
             "style" : {
               "display" : "block",
@@ -66,6 +69,7 @@
                 "text" : "A paragraph of text that is long enough to wrap onto a second line in a page four hundred pixels wide."
               }
             ],
+            "element" : "p",
             "node" : 12,
             "style" : {
               "display" : "block",
@@ -84,6 +88,7 @@
                 "text" : "A second heading"
               }
             ],
+            "element" : "h2",
             "node" : 15,
             "style" : {
               "display" : "block",
@@ -104,6 +109,7 @@
                 "text" : "A short paragraph."
               }
             ],
+            "element" : "p",
             "node" : 18,
             "style" : {
               "display" : "block",
@@ -116,6 +122,7 @@
             "text" : "\n\n\n"
           }
         ],
+        "element" : "body",
         "node" : 7,
         "style" : {
           "display" : "block",
@@ -126,6 +133,7 @@
         }
       }
     ],
+    "element" : "html",
     "node" : 0,
     "style" : {
       "display" : "block"

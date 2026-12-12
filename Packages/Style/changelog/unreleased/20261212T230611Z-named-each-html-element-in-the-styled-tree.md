@@ -1,0 +1,1 @@
+- Named each HTML element in the styled tree by its local name.

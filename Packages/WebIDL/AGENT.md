@@ -16,13 +16,14 @@ The parser follows the LL(1) grammar of the specification's [IDL grammar](https:
 - `IDLWriter` writes definitions back as IDL text, one member per line, optionally with each line's source location; `writeFlattened(_:in:)` writes a merged interface with everything it inherits and includes, each group of members headed by where it was declared. The model's types are `CustomStringConvertible` as IDL.
 - `Lexer` and `Token` are public for tools that want the tokens.
 
-It consumes nothing from other packages.
+It consumes nothing from other packages. Its tests use `WPTSubtests` to count web-platform-tests' subtests.
 
 ## Conformance
 
-`script/bootstrap` fetches two suites:
+`script/bootstrap` fetches from two suites:
 
 - web-platform-tests' `interfaces/`, at the commit the other packages pin (`81d7e265`). It holds the IDL of every standard, copied from `@webref/idl`. `WPTInterfacesParseTests` parses every `.idl` file; files that do not parse are listed in `Tests/ExpectedFailures/wpt-interfaces-parse.txt`. `WPTInterfacesValidationTests` merges and validates all of them together, as a browser would see them; every error found is listed, one per line, in `wpt-interfaces-validate.txt`. Errors rather than files are listed so that one known error in `html.idl` cannot hide a new one.
+- web-platform-tests' `webidl/`, at the same commit: the ECMAScript binding rules (exceptions, conversions, legacy extended attributes). Its tests need generated bindings (#444) and a script engine, so `WPTWebIDLNotRunYetTests` reports every test file as not run yet, with its subtests counted by `WPTSubtests`, in the "wpt webidl" row. `common/` and `resources/` are fetched so the counter can load their helpers.
 - [webidl2.js](https://github.com/w3c/webidl2.js) (MIT licensed) at `f4ceaded`, its `test/syntax` and `test/invalid` folders. `WebIDL2CorpusTests` checks that each file in `test/syntax/idl` parses (`webidl2-syntax.txt` lists the ones that do not), and that parsing and validating each file in `test/invalid/idl` gives an error on the line webidl2.js's baseline names (`webidl2-invalid.txt` lists the ones that do not).
 
 After making cases pass, run `WEBIDL_TIGHTEN_RATCHET=1 script/test` to drop them from the lists. A new failure must be fixed, not listed. `WEBIDL_PRINT_DIAGNOSTICS=1` prints every diagnostic of the WPT and webidl2.js runs.

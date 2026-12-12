@@ -63,7 +63,7 @@ extension JSRuntime {
         try call(destination, first, Int(count), &state)
       case .return(let result):
         if let value = try returnFromFrame(value(result, state), &state) { return value }
-      case .generatorStart, .yield:
+      case .generatorStart, .yield, .yieldDelegate:
         if let value = try executeGenerator(instruction, &state) { return value }
       default: try executeOther(instruction, &state)
       }

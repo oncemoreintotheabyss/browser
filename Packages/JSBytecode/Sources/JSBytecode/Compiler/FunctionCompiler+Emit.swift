@@ -38,6 +38,7 @@ extension FunctionCompiler {
       case .jumpIfNotUndefined(let value, _): .jumpIfNotUndefined(value, label)
       case .iteratorStep(let destination, let record, _): .iteratorStep(destination, record, label)
       case .forInNext(let destination, let state, _): .forInNext(destination, state, label)
+      case .delegateStep(let destination, let first, _): .delegateStep(destination, first, label)
       case let other: other
       }
   }

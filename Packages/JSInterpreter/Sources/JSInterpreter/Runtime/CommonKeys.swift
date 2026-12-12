@@ -23,6 +23,9 @@ struct CommonKeys {
   let generatorCode: PropertyKey
   let generatorPosition: PropertyKey
   let generatorResume: PropertyKey
+  /// Whether a suspended generator's last yield was `yield*` handing back
+  /// its inner iterator's result object as it is.
+  let generatorYieldsResult: PropertyKey
   let returnKey: PropertyKey
 
   init(_ heap: inout JSHeap) {
@@ -56,6 +59,7 @@ struct CommonKeys {
     generatorCode = hidden("[[GeneratorCode]]")
     generatorPosition = hidden("[[GeneratorPosition]]")
     generatorResume = hidden("[[GeneratorResume]]")
+    generatorYieldsResult = hidden("[[GeneratorYieldsResult]]")
   }
 }
 

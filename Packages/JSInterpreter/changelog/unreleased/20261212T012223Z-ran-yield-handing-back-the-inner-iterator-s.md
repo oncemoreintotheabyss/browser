@@ -1,0 +1,1 @@
+- Ran yield*, handing back the inner iterator's results as they are.

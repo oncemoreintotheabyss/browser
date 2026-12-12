@@ -12,5 +12,3 @@ scope-param-elem-var-close.js sloppy
 scope-param-elem-var-open.js sloppy
 scope-param-rest-elem-var-close.js sloppy
 scope-param-rest-elem-var-open.js sloppy
-yield-star-before-newline.js sloppy
-yield-star-before-newline.js strict

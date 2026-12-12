@@ -31,9 +31,13 @@ extension JSRuntime {
       set(register, state, .object(generator))
       suspend(generator, state, resume: nil)
       return try returnFromFrame(.object(generator), &state)
-    case .yield(let resume, let source, let generator):
+    case .yield(let resume, let source, let generator),
+      .yieldDelegate(let resume, let source, let generator):
       guard let object = value(generator, state).object else { return nil }
       suspend(object, state, resume: resume)
+      if case .yieldDelegate = instruction {
+        defineBuiltinProperty(object, keys.generatorYieldsResult, .true)
+      }
       return try returnFromFrame(value(source, state), &state)
     default:
       try executeClass(instruction, &state)
@@ -117,6 +121,10 @@ extension JSRuntime {
       throw error
     }
     if generatorState(of: generator) == .suspendedYield {
+      if heap.getOwnProperty(generator, keys.generatorYieldsResult)?.value == .true {
+        defineBuiltinProperty(generator, keys.generatorYieldsResult, .false)
+        return result
+      }
       return .object(iteratorResult(result, done: false))
     }
     setGeneratorState(generator, .completed)

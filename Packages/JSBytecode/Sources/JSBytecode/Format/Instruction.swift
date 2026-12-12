@@ -236,6 +236,16 @@ public enum Instruction: Hashable, Sendable {
   /// value sent and how (0 next, 1 throw, 2 return); the value yielded; the
   /// generator.
   case yield(Register, Register, Register)
+  /// `yield` of an inner iterator's result object as it is, for `yield*`:
+  /// the same operands as `yield`.
+  case yieldDelegate(Register, Register, Register)
+  /// One step of `yield*`: destination, and the first of five registers
+  /// (the inner iterator record, then the value and mode a resumption
+  /// sent, as `yield` receives them). Calls the inner iterator's `next`,
+  /// `throw`, or `return` and puts its result in the destination; when the
+  /// inner iterator is done (or has no `return` for a return), jumps to the
+  /// label with the value in the destination instead.
+  case delegateStep(Register, Register, Label)
 
   // MARK: Iteration
 

@@ -190,5 +190,3 @@ generator-prototype-prop.js strict
 meth-eval-var-scope-syntax-err.js sloppy
 object-method-returns-promise.js sloppy
 object-method-returns-promise.js strict
-yield-star-before-newline.js sloppy
-yield-star-before-newline.js strict

@@ -20,11 +20,3 @@ iterator-as-proxy.js strict
 iterator-next-result-type.js sloppy
 iterator-next-result-type.js strict
 scope-head-var-none.js sloppy
-yield-star-from-catch.js sloppy
-yield-star-from-catch.js strict
-yield-star-from-finally.js sloppy
-yield-star-from-finally.js strict
-yield-star-from-try.js sloppy
-yield-star-from-try.js strict
-yield-star.js sloppy
-yield-star.js strict

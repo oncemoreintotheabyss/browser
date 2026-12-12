@@ -63,9 +63,9 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, and `test/intl402`, 
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 30,955 | 44,709 |
-| expressions | 15,338 | 21,394 |
-| statements | 11,977 | 18,119 |
+| all | 31,155 | 44,709 |
+| expressions | 15,474 | 21,394 |
+| statements | 12,041 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
@@ -76,7 +76,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, and `test/intl402`, 
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
-Most failures are built-ins that do not exist yet (J-4), then async functions and `yield*` (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then async functions (not compiled yet), then modules and `eval`.
 
 ## Benchmark
 

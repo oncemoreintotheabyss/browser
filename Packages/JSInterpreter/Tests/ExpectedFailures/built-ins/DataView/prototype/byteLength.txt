@@ -1,4 +1,0 @@
-return-bytelength-sab.js sloppy
-return-bytelength-sab.js strict
-this-has-no-dataview-internal-sab.js sloppy
-this-has-no-dataview-internal-sab.js strict

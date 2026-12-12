@@ -1,2 +1,0 @@
-this-is-sharedarraybuffer.js sloppy
-this-is-sharedarraybuffer.js strict

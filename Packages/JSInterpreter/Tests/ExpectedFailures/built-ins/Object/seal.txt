@@ -14,7 +14,5 @@ seal-promise.js sloppy
 seal-promise.js strict
 seal-proxy.js sloppy
 seal-proxy.js strict
-seal-sharedarraybuffer.js sloppy
-seal-sharedarraybuffer.js strict
 throws-when-false.js sloppy
 throws-when-false.js strict

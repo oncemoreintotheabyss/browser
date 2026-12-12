@@ -1,2 +1,0 @@
-indexed-value-sab-non-strict.js sloppy
-indexed-value-sab-strict.js strict

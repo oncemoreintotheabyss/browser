@@ -1,4 +1,0 @@
-this-is-sharedarraybuffer-resizable.js sloppy
-this-is-sharedarraybuffer-resizable.js strict
-this-is-sharedarraybuffer.js sloppy
-this-is-sharedarraybuffer.js strict

@@ -7,7 +7,6 @@ mapped-arguments-nonconfigurable-delete-4.js sloppy
 mapped-arguments-nonconfigurable-nonwritable-3.js sloppy
 mapped-arguments-nonconfigurable-nonwritable-4.js sloppy
 mapped-arguments-nonconfigurable-nonwritable-5.js sloppy
-mapped-arguments-nonconfigurable-strict-delete-1.js sloppy
 mapped-arguments-nonconfigurable-strict-delete-2.js sloppy
 mapped-arguments-nonconfigurable-strict-delete-3.js sloppy
 mapped-arguments-nonconfigurable-strict-delete-4.js sloppy

@@ -10,16 +10,6 @@ reviver-array-length-coerce-err.js sloppy
 reviver-array-length-coerce-err.js strict
 reviver-array-length-get-err.js sloppy
 reviver-array-length-get-err.js strict
-reviver-call-args-after-forward-modification.js sloppy
-reviver-call-args-after-forward-modification.js strict
-reviver-context-source-array-literal.js sloppy
-reviver-context-source-array-literal.js strict
-reviver-context-source-object-literal.js sloppy
-reviver-context-source-object-literal.js strict
-reviver-context-source-primitive-literal.js sloppy
-reviver-context-source-primitive-literal.js strict
-reviver-forward-modifies-object.js sloppy
-reviver-forward-modifies-object.js strict
 reviver-object-define-prop-err.js sloppy
 reviver-object-define-prop-err.js strict
 reviver-object-delete-err.js sloppy

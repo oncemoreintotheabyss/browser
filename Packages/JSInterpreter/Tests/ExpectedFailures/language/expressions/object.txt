@@ -19,8 +19,6 @@ __proto__-permitted-dup.js strict
 cpn-obj-lit-computed-property-name-from-async-arrow-function-expression.js sloppy
 cpn-obj-lit-computed-property-name-from-async-arrow-function-expression.js strict
 cpn-obj-lit-computed-property-name-from-await-expression.js module
-literal-property-name-bigint.js sloppy
-literal-property-name-bigint.js strict
 object-spread-proxy-get-not-called-on-dontenum-keys.js sloppy
 object-spread-proxy-get-not-called-on-dontenum-keys.js strict
 object-spread-proxy-no-excluded-keys.js sloppy

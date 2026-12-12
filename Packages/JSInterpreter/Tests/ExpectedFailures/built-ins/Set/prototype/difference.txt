@@ -1,6 +1,0 @@
-called-with-object.js sloppy
-called-with-object.js strict
-require-internal-slot.js sloppy
-require-internal-slot.js strict
-size-is-a-number.js sloppy
-size-is-a-number.js strict

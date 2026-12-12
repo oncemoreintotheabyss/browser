@@ -1,2 +1,0 @@
-toFixed-tonumber-throws-typeerror-bigint.js sloppy
-toFixed-tonumber-throws-typeerror-bigint.js strict

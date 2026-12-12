@@ -53,8 +53,10 @@ public enum Instruction: Hashable, Sendable {
   case bitwiseNot(Register, Register)
   case logicalNot(Register, Register)
   case typeOf(Register, Register)
-  /// ToNumeric: unary `+`, and the old value of `x++`.
+  /// ToNumeric: the old value of `x++`, a Number or a BigInt.
   case toNumeric(Register, Register)
+  /// ToNumber: unary `+`, which throws for a BigInt.
+  case toNumber(Register, Register)
   case increment(Register, Register)
   case decrement(Register, Register)
   case toPropertyKey(Register, Register)

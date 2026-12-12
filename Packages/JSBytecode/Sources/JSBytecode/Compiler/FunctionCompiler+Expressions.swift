@@ -9,6 +9,7 @@ extension FunctionCompiler {
   {
     switch tree[node].kind {
     case .numberLiteral(let value): loadNumber(value, into: destination)
+    case .bigIntLiteral(let digits): loadBigInt(digits, at: node, into: destination)
     case .stringLiteral(let value): loadString(tree.string(value), into: destination)
     case .booleanLiteral(let value): emit(.loadBoolean(destination, value))
     case .nullLiteral: emit(.loadNull(destination))

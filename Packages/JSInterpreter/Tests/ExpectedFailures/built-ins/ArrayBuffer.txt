@@ -1,4 +1,2 @@
-options-non-object.js sloppy
-options-non-object.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict

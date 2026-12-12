@@ -12,15 +12,7 @@ extension JSRuntime {
     if let string = value.string {
       return depth == 0 ? heap.repairedSwiftString(of: string) : quoted(string)
     }
-    if let number = value.number { return numberToString(number) }
-    if value.isUndefined { return "undefined" }
-    if value.isNull { return "null" }
-    if let boolean = value.boolean { return boolean ? "true" : "false" }
-    if let symbol = value.symbol {
-      let description = heap.description(of: symbol).map { heap.repairedSwiftString(of: $0) } ?? ""
-      return "Symbol(\(description))"
-    }
-    guard let object = value.object else { return "?" }
+    guard let object = value.object else { return displayPrimitive(value) }
     if heap.isCallable(value) {
       let name = dataString(object, keys.name) ?? ""
       return name.isEmpty ? "[Function (anonymous)]" : "[Function: \(name)]"
@@ -32,6 +24,20 @@ extension JSRuntime {
     }
     if depth > 2 { return heap.isArray(object) ? "[Array]" : "[Object]" }
     return heap.isArray(object) ? displayArray(object, depth) : displayObject(object, depth)
+  }
+
+  /// A primitive other than a string.
+  private func displayPrimitive(_ value: JSValue) -> String {
+    if let number = value.number { return numberToString(number) }
+    if value.isUndefined { return "undefined" }
+    if value.isNull { return "null" }
+    if let boolean = value.boolean { return boolean ? "true" : "false" }
+    if let bigInt = value.bigInt { return bigIntToString(heap.value(of: bigInt)) + "n" }
+    if let symbol = value.symbol {
+      let description = heap.description(of: symbol).map { heap.repairedSwiftString(of: $0) } ?? ""
+      return "Symbol(\(description))"
+    }
+    return "?"
   }
 
   private func displayArray(_ array: JSObject, _ depth: Int) -> String {

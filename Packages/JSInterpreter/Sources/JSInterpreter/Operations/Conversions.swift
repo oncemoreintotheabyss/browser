@@ -72,7 +72,7 @@ extension JSRuntime {
     do {
       return try heap.toNumber(primitive)
     } catch {
-      throw makeError(.typeError, "Cannot convert a Symbol value to a number")
+      throw objectOperationError(error)
     }
   }
 
@@ -86,6 +86,7 @@ extension JSRuntime {
     if value.isNull { return heap.makeString("null") }
     if let boolean = value.boolean { return heap.makeString(boolean ? "true" : "false") }
     if value.isSymbol { throw makeError(.typeError, "Cannot convert a Symbol value to a string") }
+    if let bigInt = value.bigInt { return heap.makeString(bigIntToString(heap.value(of: bigInt))) }
     return try toString(toPrimitive(value, preferring: .string))
   }
 

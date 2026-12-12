@@ -118,7 +118,7 @@ extension FunctionCompiler {
     case .bitwiseNot: emit(.bitwiseNot(destination, value))
     case .logicalNot: emit(.logicalNot(destination, value))
     case .minus: emit(.negate(destination, value))
-    case .plus: emit(.toNumeric(destination, value))
+    case .plus: emit(.toNumber(destination, value))
     case .typeof: emit(.typeOf(destination, value))
     case .void: emit(.loadUndefined(destination))
     case .delete: break

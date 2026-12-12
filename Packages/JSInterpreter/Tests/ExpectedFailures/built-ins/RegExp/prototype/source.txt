@@ -1,7 +1,5 @@
 cross-realm.js sloppy
 cross-realm.js strict
-this-val-non-obj.js sloppy
-this-val-non-obj.js strict
 value-empty.js sloppy
 value-empty.js strict
 value-line-terminator.js sloppy

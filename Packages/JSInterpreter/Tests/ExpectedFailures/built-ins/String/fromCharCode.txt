@@ -1,2 +1,0 @@
-touint16-tonumber-throws-bigint.js sloppy
-touint16-tonumber-throws-bigint.js strict

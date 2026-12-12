@@ -1,5 +1,6 @@
 import JSBytecode
 import JSHeap
+import JSNumerics
 
 /// A code block made ready to run in one realm: its constants as heap
 /// values and its names as property keys, both kept alive for good, and its
@@ -60,6 +61,12 @@ extension JSRuntime {
         let string = JSValue.string(heap.makeString(units))
         _ = heap.makePersistentRoot(string)
         constants.append(string)
+      case .bigInt(let digits, let radix):
+        // The lexer checked the digits, so they always have a value.
+        let value = bigIntLiteralValue(digits.utf16, radix: radix) ?? .zero
+        let bigInt = JSValue.bigInt(heap.makeBigInt(value))
+        _ = heap.makePersistentRoot(bigInt)
+        constants.append(bigInt)
       }
     }
     var names: [PropertyKey] = []

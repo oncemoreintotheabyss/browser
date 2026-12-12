@@ -1,2 +1,0 @@
-this-val-non-obj.js sloppy
-this-val-non-obj.js strict

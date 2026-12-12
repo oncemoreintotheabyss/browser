@@ -8,7 +8,5 @@ coerced-P-grow.js sloppy
 coerced-P-grow.js strict
 coerced-P-shrink.js sloppy
 coerced-P-shrink.js strict
-property-description-must-be-an-object-not-bigint.js sloppy
-property-description-must-be-an-object-not-bigint.js strict
 typedarray-backed-by-resizable-buffer.js sloppy
 typedarray-backed-by-resizable-buffer.js strict

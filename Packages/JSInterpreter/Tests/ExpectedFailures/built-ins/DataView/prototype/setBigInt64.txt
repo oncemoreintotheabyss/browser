@@ -2,8 +2,6 @@ detached-buffer-after-bigint-value.js sloppy
 detached-buffer-after-bigint-value.js strict
 detached-buffer-after-toindex-byteoffset.js sloppy
 detached-buffer-after-toindex-byteoffset.js strict
-detached-buffer.js sloppy
-detached-buffer.js strict
 immutable-buffer.js sloppy
 immutable-buffer.js strict
 index-check-before-value-conversion.js sloppy
@@ -24,8 +22,6 @@ resizable-buffer.js sloppy
 resizable-buffer.js strict
 return-abrupt-from-tobigint-value.js sloppy
 return-abrupt-from-tobigint-value.js strict
-return-abrupt-from-tonumber-byteoffset-symbol.js sloppy
-return-abrupt-from-tonumber-byteoffset-symbol.js strict
 return-abrupt-from-tonumber-byteoffset.js sloppy
 return-abrupt-from-tonumber-byteoffset.js strict
 set-values-little-endian-order.js sloppy

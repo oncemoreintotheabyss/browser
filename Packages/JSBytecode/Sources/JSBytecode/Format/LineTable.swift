@@ -98,4 +98,9 @@ public struct SourceLines: Sendable {
     }
     return SourceLocation(line: UInt32(low), column: UInt32(column))
   }
+
+  /// Up to `count` bytes of the source's UTF-8 from `offset`.
+  func bytes(from offset: Int, count: Int) -> ArraySlice<UInt8> {
+    utf8[min(offset, utf8.count)..<min(offset + count, utf8.count)]
+  }
 }

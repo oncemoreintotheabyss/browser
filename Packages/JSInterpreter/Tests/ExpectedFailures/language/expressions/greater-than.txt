@@ -14,5 +14,3 @@ bigint-and-number.js sloppy
 bigint-and-number.js strict
 bigint-and-string.js sloppy
 bigint-and-string.js strict
-bigint-and-symbol.js sloppy
-bigint-and-symbol.js strict

@@ -79,6 +79,8 @@ extension JSRuntime {
       set(destination, state, .string(typeOfString(value(source, state))))
     case .toNumeric(let destination, let source):
       set(destination, state, .number(try toNumber(value(source, state))))
+    case .toNumber(let destination, let source):
+      set(destination, state, .number(try toNumber(value(source, state))))
     case .decrement(let destination, let source):
       set(destination, state, try increment(value(source, state), by: -1))
     case .toPropertyKey(let destination, let source):

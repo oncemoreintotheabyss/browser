@@ -6,8 +6,6 @@ bigint-arithmetic.js sloppy
 bigint-arithmetic.js strict
 bigint-complex-infinity.js sloppy
 bigint-complex-infinity.js strict
-bigint-errors.js sloppy
-bigint-errors.js strict
 bigint-toprimitive.js sloppy
 bigint-toprimitive.js strict
 bigint-wrapped-values.js sloppy

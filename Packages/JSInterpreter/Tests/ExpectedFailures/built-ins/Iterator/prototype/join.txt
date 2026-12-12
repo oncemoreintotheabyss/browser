@@ -1,2 +1,0 @@
-receiver-not-object.js sloppy
-receiver-not-object.js strict

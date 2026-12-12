@@ -1,2 +1,0 @@
-reducer-memo-can-be-any-type.js sloppy
-reducer-memo-can-be-any-type.js strict

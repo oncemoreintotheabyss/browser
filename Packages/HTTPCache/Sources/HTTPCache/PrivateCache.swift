@@ -35,9 +35,42 @@ public struct PrivateCache: HTTPCachePartition {
   ///
   /// https://fetch.spec.whatwg.org/#determine-the-http-cache-partition
   static func primaryKey(_ url: WebURL, for request: Request) -> String {
-    // A serialized URL's first `#` starts its fragment: earlier ones are percent-encoded.
-    let key = String(url.serialized.prefix { $0 != "#" })
+    primaryKey(url, for: request, includingCredentials: includesCredentials(request))
+  }
+
+  /// The cache key with or without credentials: a request without them has `anonymous` and a
+  /// space before the URL, which neither a partition key nor a URL can be, so the two never
+  /// share stored responses (whatwg/fetch#1253).
+  static func primaryKey(_ url: WebURL, for request: Request, includingCredentials: Bool)
+    -> String
+  {
+    primaryKey(serialized(url), for: request, includingCredentials: includingCredentials)
+  }
+
+  /// The cache key for `key`, which is a URL or ends with one.
+  static func primaryKey(_ key: String, for request: Request, includingCredentials: Bool)
+    -> String
+  {
+    let key = includingCredentials ? key : "anonymous \(key)"
     return request.networkPartitionKey.map { "\($0) \(key)" } ?? key
+  }
+
+  /// The URL serialized without its fragment. A serialized URL's first `#` starts its
+  /// fragment: earlier ones are percent-encoded.
+  static func serialized(_ url: WebURL) -> String {
+    String(url.serialized.prefix { $0 != "#" })
+  }
+
+  /// HTTP-network-or-cache fetch's includeCredentials: the credentials mode is "include", or
+  /// "same-origin" with response tainting "basic".
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
+  static func includesCredentials(_ request: Request) -> Bool {
+    switch request.credentialsMode {
+    case .include: true
+    case .sameOrigin: request.responseTainting == .basic
+    case .omit: false
+    }
   }
 
   /// Whether `first` and `second` have the same tuple origin.
@@ -61,7 +94,8 @@ public struct PrivateCache: HTTPCachePartition {
     if request.headerList.contains("Range") { return await storedPartialResponse(for: request) }
     let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
     // A stored 206 holds only part of the resource: it answers only `Range` requests.
-    let entry = entries.last { $0.status != 206 && CachePolicy.matches($0, request) }
+    var entry = entries.last { $0.status != 206 && CachePolicy.matches($0, request) }
+    if entry == nil { entry = await noVarySearchEntry(for: request) }
     guard let entry else { return storedPartToComplete(for: request, among: entries) }
     let freshness = Freshness(entry, now: clock.now())
     let needsValidation = CachePolicy.needsValidation(
@@ -123,9 +157,7 @@ public struct PrivateCache: HTTPCachePartition {
     with notModified: Response,
     for request: Request
   ) async -> Response {
-    let primaryKey = Self.primaryKey(request.currentURL, for: request)
-    let entries = await store.entries(for: primaryKey)
-    guard var entry = entries.first(where: { $0.id == storedResponse.key }) else {
+    guard var entry = await self.entry(withID: storedResponse.key, for: request) else {
       return storedResponse.response
     }
     entry.headers = Self.freshenedHeaders(entry.headers, with: notModified.headerList)
@@ -137,14 +169,25 @@ public struct PrivateCache: HTTPCachePartition {
   }
 
   public func invalidate(for request: Request, response: Response) async {
-    await store.removeAll(for: Self.primaryKey(request.currentURL, for: request))
+    await removeAll(for: request.currentURL, in: request)
     // Section 4.4: and the URLs in `Location` and `Content-Location`, when same-origin.
     for name in ["Location", "Content-Location"] {
       guard let value = response.headerList.get(name),
         let url = WebURL(value, base: request.currentURL),
         Self.isSameOrigin(url, request.currentURL)
       else { continue }
-      await store.removeAll(for: Self.primaryKey(url, for: request))
+      await removeAll(for: url, in: request)
+    }
+  }
+
+  /// Removes the responses stored for `url` in the request's partition, with credentials and
+  /// without, and those with `No-Vary-Search` for any query, which the draft allows.
+  private func removeAll(for url: WebURL, in request: Request) async {
+    for includingCredentials in [true, false] {
+      await store.removeAll(
+        for: Self.primaryKey(url, for: request, includingCredentials: includingCredentials))
+      await store.removeAll(
+        for: Self.noVarySearchKey(url, for: request, includingCredentials: includingCredentials))
     }
   }
 
@@ -152,7 +195,7 @@ public struct PrivateCache: HTTPCachePartition {
   private func newEntry(_ response: Response, for request: Request) -> CacheEntry {
     let names = CachePolicy.varyNames(response.headerList)
     let now = clock.now()
-    return CacheEntry(
+    var entry = CacheEntry(
       id: UUID().uuidString,
       primaryKey: Self.primaryKey(request.currentURL, for: request),
       selectingHeaders: CachePolicy.selectingHeaders(names: names, request: request),
@@ -163,12 +206,18 @@ public struct PrivateCache: HTTPCachePartition {
       requestTime: now,
       responseTime: now
     )
+    Self.place(&entry, for: request)
+    return entry
   }
 
-  /// Stores `entry`, replacing the entries the same request would have selected.
+  /// Stores `entry`, replacing the entries the same request would have selected. One with
+  /// `No-Vary-Search` also replaces those stored for its exact URL, which would be found first.
   private func put(_ entry: CacheEntry, for request: Request) async {
+    if entry.url != nil {
+      await store.removeAll(for: Self.primaryKey(request.currentURL, for: request))
+    }
     let existing = await store.entries(for: entry.primaryKey)
-    let matching = existing.filter { CachePolicy.matches($0, request) }
+    let matching = existing.filter { Self.selects($0, request) }
     guard entry.status == 206 else {
       await store.put(entry, replacing: Set(matching.map(\.id)))
       return

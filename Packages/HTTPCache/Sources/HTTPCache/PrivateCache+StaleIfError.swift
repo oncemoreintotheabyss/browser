@@ -15,7 +15,9 @@ extension PrivateCache {
       request.method == .get || request.method == .head
     else { return nil }
     let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
-    guard let entry = entries.last(where: { CachePolicy.matches($0, request) }) else { return nil }
+    var entry = entries.last { CachePolicy.matches($0, request) }
+    if entry == nil { entry = await noVarySearchEntry(for: request) }
+    guard let entry else { return nil }
     return staleResponse(entry, for: request, isDisconnected: false)
   }
 
@@ -27,8 +29,7 @@ extension PrivateCache {
   public func responseAfterNetworkError(
     validating storedResponse: StoredResponse, for request: Request
   ) async -> Response? {
-    let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
-    guard let entry = entries.first(where: { $0.id == storedResponse.key }) else { return nil }
+    guard let entry = await entry(withID: storedResponse.key, for: request) else { return nil }
     return staleResponse(entry, for: request, isDisconnected: true)
   }
 

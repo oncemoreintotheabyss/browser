@@ -4,7 +4,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-A private HTTP cache, [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111), plugged into Fetch as its `HTTPCachePartition`: what may be stored (section 3), freshening with a 304 (3.2 and 4.3.4), matching a request with `Vary` (4.1), freshness lifetimes and ages (4.2), when a stored response must be validated (4.2, 5.2, 5.4), `Age` on what it serves (5.1), invalidation after an unsafe method (4.4), freshening with a 200 to `HEAD` (4.3.5), storing 206 responses, answering single ranges from stored responses, and completing a stored part by asking only for the rest (3.4), `stale-if-error` for a 5xx (RFC 5861 section 4), serving stale when a validation gets no response (RFC 9111 section 4.2.4), and marking a stored response that may be served while it is revalidated (`stale-while-revalidate`, RFC 5861 section 3), which Fetch then serves and validates in the background. Entries are kept per network partition key and live in memory or on disk, within a size limit.
+A private HTTP cache, [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111), plugged into Fetch as its `HTTPCachePartition`: what may be stored (section 3), freshening with a 304 (3.2 and 4.3.4), matching a request with `Vary` (4.1), freshness lifetimes and ages (4.2), when a stored response must be validated (4.2, 5.2, 5.4), `Age` on what it serves (5.1), invalidation after an unsafe method (4.4), freshening with a 200 to `HEAD` (4.3.5), storing 206 responses, answering single ranges from stored responses, and completing a stored part by asking only for the rest (3.4), `stale-if-error` for a 5xx (RFC 5861 section 4), serving stale when a validation gets no response (RFC 9111 section 4.2.4), and marking a stored response that may be served while it is revalidated (`stale-while-revalidate`, RFC 5861 section 3), which Fetch then serves and validates in the background; and `No-Vary-Search` (a draft), reusing a response for a URL that differs only in the query parameters it names. Entries are kept per network partition key and live in memory or on disk, within a size limit.
 
 Not here: the cache modes, conditional request headers, and when to look in the cache, which are the Fetch standard's and live in `Fetch`; shared-cache rules (`s-maxage`, `proxy-revalidate`, `Authorization`), since a browser's cache is private; combining parts other than a start and its rest.
 
@@ -14,10 +14,10 @@ Exposed, all `Sendable`:
 
 - `PrivateCache`: `init(store:clock:maximumBodySize:)`, an `HTTPCachePartition` (`Fetch`). Give it to `Fetcher(httpCache:)`.
 - `CacheStore`: `entries(for:)`, `put(_:replacing:)`, `removeAll(for:)`. `MemoryCacheStore(capacity:)` drops the entries stored longest ago past its capacity; `DiskCacheStore(folder:capacity:)` keeps one binary property list per primary key, named by its SHA-256, and past `capacity` (256 MiB by default) removes the files stored longest ago; `size`.
-- `CacheEntry` (`Codable`): `id`, `primaryKey`, `selectingHeaders`, `status`, `statusMessage`, `headers`, `body`, `requestTime`, `responseTime`; `CacheEntry.Field`.
+- `CacheEntry` (`Codable`): `id`, `primaryKey`, `selectingHeaders`, `status`, `statusMessage`, `headers`, `body`, `requestTime`, `responseTime`, `url` (only for a response with `No-Vary-Search`); `CacheEntry.Field`.
 - `CacheClock` (`now()`) and `SystemCacheClock`.
 
-Consumed: `Fetch` (`HTTPCachePartition`, `StoredResponse`, `Request`, `Response`, `HeaderList`), `WebURL` (resolving `Location` and `Content-Location`, origins). Foundation and CryptoKit from the system.
+Consumed: `Fetch` (`HTTPCachePartition`, `StoredResponse`, `Request`, `Response`, `HeaderList`), `WebURL` (resolving `Location` and `Content-Location`, origins), `WebSecurity` (structured fields, for `No-Vary-Search`), `FormEncoding` (`URLSearchParams`, for comparing queries). Foundation and CryptoKit from the system.
 
 ## Conformance
 
@@ -38,17 +38,17 @@ web-platform-tests' `fetch/http-cache/*.any.js` (BSD-3-Clause) at `81d7e265a21b3
 | `304-update.any.js` | 5 | 5 |
 | `cache-mode.any.js` | 5 | 5 |
 | `cc-request.any.js` | 12 | 12 |
-| `credentials.tentative.any.js` | 0 | 2 |
+| `credentials.tentative.any.js` | 2 | 2 |
 | `freshness.any.js` | 17 | 17 |
 | `heuristic.any.js` | 17 | 17 |
 | `invalidate.any.js` | 15 | 15 |
-| `no-vary-search.tentative.any.js` | 7 | 13 |
+| `no-vary-search.tentative.any.js` | 13 | 13 |
 | `partial.any.js` | 5 | 9 |
 | `post-patch.any.js` | 0 | 2 |
 | `status.any.js` | 26 | 26 |
 | `vary.any.js` | 14 | 14 |
 
-The 14 failures: `No-Vary-Search`, which the cache does not read; keying stored responses by credentials mode (Firefox's behaviour, which the tentative file expects); the four 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
+The 6 failures: the four 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
 
 The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start. `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw), and `WPTRequestCacheServer` ports `resources/cache.py` for every origin. Lists are `Tests/ExpectedFailures/wpt/fetch/api/request/<file>.txt`.
 
@@ -57,12 +57,12 @@ The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixt
 | `request-cache-default-conditional.any.js` | 40 | 40 |
 | `request-cache-default.any.js` | 8 | 8 |
 | `request-cache-force-cache.any.js` | 16 | 16 |
-| `request-cache-no-cache.any.js` | 2 | 4 |
+| `request-cache-no-cache.any.js` | 4 | 4 |
 | `request-cache-no-store.any.js` | 8 | 8 |
 | `request-cache-only-if-cached.any.js` | 14 | 14 |
 | `request-cache-reload.any.js` | 12 | 12 |
 
-The 2 failures: "no-cache" mode does not validate a fresh response whose age is 0, since the `max-age=0` Fetch sends for it allows an age of 0 (RFC 9111 section 5.2.1.1). Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
+Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
 
 `PrivateCacheTests` covers what the suites do not: streamed bodies, the disk store, `Age`.
 
@@ -70,6 +70,9 @@ The 2 failures: "no-cache" mode does not validate a fresh response whose age is 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **`No-Vary-Search` is parsed as WICG's proposal had it, which the pinned tentative web-platform-tests check: `params` may be a boolean, and `except` counts only beside `params` that is true.** The IETF draft now takes `params` only as a list and reads `except` alone; revisit when the tests follow it. Unknown keys are ignored, as the draft says. A response with it is stored under a primary key without the query (`no-vary-search` before the URL) and keeps its URL in `CacheEntry.url`; a request looks there only when nothing stored for its exact URL matches, and storing one removes what is stored for the exact URL, so an older response cannot shadow it. An unsafe request removes every such response for the path, whatever the query, which the draft allows. A 206 with it is stored as if it had none. Rejected: a primary key without the query for every response (every query of a path in one disk file, and every stored entry's key changes), and the draft's index of the latest `No-Vary-Search` per path (a second structure to keep in step, for a lookup the key already gives).
+- **Responses to requests with and without credentials are stored apart**, by Firefox's rule that the tentative web-platform-tests expect, before whatwg/fetch#1253 settles: a request without credentials (Fetch's includeCredentials, worked out here from the credentials mode and response tainting, which Fetch keeps internal) has `anonymous` in its primary key; one with them keeps the key it had, so stored entries are still found. An unsafe request invalidates both. Rejected: one shared entry, as the standard has it today, which lets an anonymous request be answered with a response personalised by cookies.
+- **A request's `max-age=0` always validates** (but a fresh `immutable` response), though section 5.2.1.1 allows an age of 0: ages are whole seconds, so a response stored a moment ago has age 0, and Fetch's "no-cache" mode sends `max-age=0` to mean "validate whatever matches". Rejected: Fetch validating every stored response in "no-cache" mode, which would also validate `immutable` ones on a reload.
 - **web-platform-tests' `fetch/http-cache` and `request-cache` tests are exported to JSON by Node and committed, like cache-tests.** The files build their tests with a little JavaScript (loops over statuses, `http_content()`, `location`, `now`), which `script/export-wpt-http-cache` evaluates with `http_content()` made deterministic and `new Date()` the test clock's start. Rejected: evaluating them in JavaScriptCore at test time (Fetch's subtest counter does, but the tests would then depend on a JavaScript engine to read data), and transcribing them by hand. The port keeps `http-cache.js`'s quirks: a sent header is compared only when its third member is `true`, a request marked `skip` shifts the data of the requests after it, and a request that never reached the server fails only when its entry is checked.
 
 - **`Accept-Language` is matched as a set of lowercased ranges with their qvalues, and a request whose only first choice is the stored `Content-Language`, exactly, is given that response.** A range is not matched by prefix (`de` to `de-CH`, either way), and two first choices of equal quality do not count as preferring either, since the server may hold a variant for each. Other `Vary`ing fields are still compared as they are.

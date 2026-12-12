@@ -1,0 +1,1 @@
+- A stored response with No-Vary-Search now answers requests whose URLs differ only in the query parameters, or their order, it does not vary on.

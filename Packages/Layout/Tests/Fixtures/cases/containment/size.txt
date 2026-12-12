@@ -1,0 +1,17 @@
+viewport 800x600
+block node=0 (0,0) 800x20
+  block node=1 (0,0) 800x0
+    line (0,0) 800x10 baseline=8
+      text node=2 (0,0) 30x10 baseline=8 "aaa"
+  block node=3 (0,0) 800x0
+    block node=4 (0,0) 0x0
+      line (0,0) 0x10 baseline=8
+        text node=5 (0,0) 30x10 baseline=8 "Row"
+  block node=6 (0,0) 0x10
+    line (0,0) 0x10 baseline=8
+      text node=7 (0,0) 30x10 baseline=8 "aaa"
+  block node=8 (0,10) 20x10 margin=[0 780 0 0]
+    block anonymous (0,10) 20x10
+      block node=9 (0,10) 20x10
+        line (0,10) 20x10 baseline=8
+          text node=10 (0,10) 20x10 baseline=8 "aa"

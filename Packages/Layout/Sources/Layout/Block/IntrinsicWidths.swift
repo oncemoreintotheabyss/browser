@@ -42,6 +42,12 @@ struct IntrinsicWidths {
       let width = ReplacedSize(of: box, content: content, edges: edges, in: nil).width
       return IntrinsicSizes(minimum: width, maximum: width)
     }
+    if box.style.containsWidth, !box.children.isEmpty {
+      // Size containment: the widths of the same box with no contents.
+      var empty = box
+      empty.children = []
+      return contentSizes(of: empty)
+    }
     if box.isFlexContainer { return flexContentSizes(of: box) }
     if box.isGridContainer { return gridContentSizes(of: box) }
     if box.isTable { return TableColumns(table: box, widths: self).tableSizes }

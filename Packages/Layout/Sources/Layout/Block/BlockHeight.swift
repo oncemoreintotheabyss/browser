@@ -35,6 +35,10 @@ struct BlockHeight: Hashable, Sendable {
   /// is 0 for a block in normal flow.
   var isMinimumComputedZero: Bool
 
+  /// Whether size containment makes an `auto` height that of a box with
+  /// no contents: 0.
+  var ignoresContents: Bool
+
   init(style: ComputedStyle, edges: BoxEdges, containingBlock: ContainingBlock) {
     let extra = style.boxSizing == .borderBox ? edges.vertical : 0
     func contentHeight(_ value: LengthPercentage?, basis: Double?) -> Double? {
@@ -53,6 +57,7 @@ struct BlockHeight: Hashable, Sendable {
     maximum = contentHeight(style.maxHeight.lengthPercentage, basis: containingBlock.height)
     isComputedZero = style.height.lengthPercentage.map(Self.isZero) ?? false
     isMinimumComputedZero = style.minHeight.lengthPercentage.map(Self.isZero) ?? true
+    ignoresContents = style.containsHeight
   }
 
   /// Whether a computed value is zero whatever it is resolved against.
@@ -70,7 +75,7 @@ struct BlockHeight: Hashable, Sendable {
   /// rules above are applied again, but this time using the value of
   /// 'min-height' as the computed value for 'height'."
   func used(contentHeight: Double) -> Double {
-    var height = specified ?? contentHeight
+    var height = specified ?? (ignoresContents ? 0 : contentHeight)
     if let maximum, height > maximum {
       height = maximum
     }

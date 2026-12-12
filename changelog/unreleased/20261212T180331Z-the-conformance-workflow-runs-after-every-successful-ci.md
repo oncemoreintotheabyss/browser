@@ -1,0 +1,1 @@
+- The Conformance workflow runs after every successful CI run on main, and its report pull request starts CI and merges by itself. The history gets a snapshot only when the counts change.

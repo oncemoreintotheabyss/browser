@@ -42,6 +42,13 @@ RSpec.describe Conformance::HistoryFolder do
         .to eq([['0123abc', '2026-11-26T12:00:00Z', 11_000], ['abc1234', '2026-12-05T08:30:00Z', 10_950]])
     end
 
+    it 'adds nothing when the counts are the same as the latest snapshot' do
+      latest = described_class.new(folder).snapshots.last
+      described_class.new(folder).record(latest.with(commit: 'fedcba9', time: '2026-12-05T08:30:00Z'))
+
+      expect(Dir.children(folder).sort).to eq(%w[20261126T120000Z-0123abc.json 20261203T120000Z-abc1234.json])
+    end
+
     it 'creates the folder when there is none yet' do
       new_folder = File.join(directory, 'new')
       described_class.new(new_folder).record(snapshot(commit: 'fedcba9', time: '2026-12-05T08:30:00Z'))

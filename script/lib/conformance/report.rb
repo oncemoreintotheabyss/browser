@@ -46,7 +46,7 @@ module Conformance
       [
         "## Closest to complete\n\n#{closest}",
         "## By package\n\n#{results}",
-        "## History\n\nOne row per update, newest first.\n\n#{history}"
+        "## History\n\nOne row per change in the counts, newest first.\n\n#{history}"
       ]
     end
 

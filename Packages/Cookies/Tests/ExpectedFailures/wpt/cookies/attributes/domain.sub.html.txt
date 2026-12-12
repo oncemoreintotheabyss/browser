@@ -1,0 +1,1 @@
+No cookie returned for domain with single dot ('.') value.

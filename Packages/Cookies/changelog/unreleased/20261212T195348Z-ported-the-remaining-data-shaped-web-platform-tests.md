@@ -1,0 +1,1 @@
+- Ported the remaining data-shaped web-platform-tests cookie files: expires, path redirects, domains, Secure, HttpOnly overwrites, SameSite attributes, ordering, charset, and attribute sizes.

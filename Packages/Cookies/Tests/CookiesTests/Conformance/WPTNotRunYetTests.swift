@@ -12,14 +12,30 @@ import WPTSubtests
   /// The upstream test files whose cases are ported by hand and run.
   static let filesRun: Set<String> = [
     "cookies/attributes/attributes-ctl.sub.html",
+    "cookies/attributes/domain.sub.html",
+    "cookies/attributes/expires.html",
+    "cookies/attributes/httponly-overwrite.https.window.js",
     "cookies/attributes/invalid.html",
     "cookies/attributes/max-age.html",
+    "cookies/attributes/path-redirect.html",
     "cookies/attributes/path.html",
+    "cookies/attributes/secure-non-secure.html",
+    "cookies/attributes/secure.https.html",
+    "cookies/domain/domain-attribute-host-with-and-without-leading-period.sub.https.html",
+    "cookies/domain/domain-attribute-host-with-leading-period.sub.https.html",
+    "cookies/domain/domain-attribute-idn-host.sub.https.html",
+    "cookies/domain/domain-attribute-matches-host.sub.https.html",
+    "cookies/domain/domain-attribute-missing.sub.html",
+    "cookies/encoding/charset.html",
     "cookies/name/name-ctl.html",
     "cookies/name/name.html",
+    "cookies/ordering/ordering.sub.html",
+    "cookies/path/match-segment-boundaries.https.window.js",
     "cookies/path/match.html",
+    "cookies/path/non-ascii-path-attribute.https.window.js",
     "cookies/prefix/__host.document-cookie.html",
     "cookies/prefix/__host.document-cookie.https.html",
+    "cookies/prefix/__host.explicit-path.https.window.js",
     "cookies/prefix/__host.header.html",
     "cookies/prefix/__host.header.https.html",
     "cookies/prefix/__secure.document-cookie.html",
@@ -27,6 +43,14 @@ import WPTSubtests
     "cookies/prefix/__secure.header.html",
     "cookies/prefix/__secure.header.https.html",
     "cookies/prefix/document-cookie.non-secure.html",
+    "cookies/samesite-none-secure/cookies-without-samesite-must-be-secure.https.html",
+    "cookies/samesite/multiple-samesite-attributes.https.html",
+    "cookies/secure/set-from-dom.https.sub.html",
+    "cookies/secure/set-from-dom.sub.html",
+    "cookies/secure/set-from-http.https.sub.html",
+    "cookies/secure/set-from-http.sub.html",
+    "cookies/set-and-delete-document-cookie.window.js",
+    "cookies/size/attributes.www.sub.html",
     "cookies/size/name-and-value.html",
     "cookies/value/value-ctl.html",
     "cookies/value/value-overwrite.https.window.js",
@@ -45,6 +69,17 @@ import WPTSubtests
   static func upstreamTotal(of path: String) throws -> Int {
     let count = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suiteFolder))
     return max(1, count.count)
+  }
+
+  /// Checks the outcomes of a ported file's cases against its ratchet and reports them against
+  /// the file's upstream total.
+  static func check(
+    _ outcomes: [Outcome], upstreamFile: String, sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
+    try Ratchet(
+      name: row, suite: "wpt", path: upstreamFile,
+      upstreamTotal: try upstreamTotal(of: upstreamFile)
+    ).check(outcomes, sourceLocation: sourceLocation)
   }
 
   /// Every file run is a test file upstream lists.

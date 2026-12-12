@@ -14,8 +14,7 @@ enum PortedFiles {
   ]
 
   /// Every upstream file a fixture ports cases from. A fixture group may name a directory
-  /// instead (`content-security-policy/img-src/`), its cases drawn from several of its files;
-  /// those files are not listed, so they are still reported as not run yet.
+  /// instead (`content-security-policy/img-src/`), its cases each named after a file in it.
   static let paths: Set<String> = {
     var paths: Set<String> = []
     for fixture in fixtures {
@@ -24,7 +23,7 @@ enum PortedFiles {
       else { continue }
       collectFiles(in: json, into: &paths)
     }
-    return paths.filter { !$0.hasSuffix("/") }
+    return paths.filter { !$0.hasSuffix("/") }  // The directories themselves are not files.
   }()
 
   /// The upstream file (or directory) a case name belongs to: the name up to the first `: `,
@@ -35,8 +34,7 @@ enum PortedFiles {
 
   /// Writes a result per upstream file of `outcomes`. A file's upstream total is what the
   /// counter finds in it, or how many cases ran from it when that is more (a case run once per
-  /// delivery, header and `<meta>`). Cases from a directory count only themselves upstream: the
-  /// directory's files are reported as not run yet as well, which can only understate the row.
+  /// delivery, header and `<meta>`).
   static func report(_ outcomes: [Outcome]) throws {
     let byFile = Dictionary(grouping: outcomes) { file(named: $0.name) }
     for (path, fileOutcomes) in byFile {
@@ -56,7 +54,6 @@ enum PortedFiles {
   }
 
   private static func upstreamCount(of path: String) throws -> Int {
-    guard !path.hasSuffix("/") else { return 0 }
     let file = WPTTestFile(path: path, suiteFolder: WPTNotRunYetTests.suiteFolder)
     return try WPTSubtestCounter().count(file).count
   }
@@ -64,6 +61,14 @@ enum PortedFiles {
   private static func collectFiles(in json: Any, into paths: inout Set<String>) {
     if let object = json as? [String: Any] {
       if let file = object["file"] as? String { paths.insert(Self.file(named: file)) }
+      if let directory = object["file"] as? String, directory.hasSuffix("/"),
+        let cases = object["cases"] as? [[String: Any]]
+      {
+        for testCase in cases {
+          guard let name = testCase["name"] as? String else { continue }
+          paths.insert(directory + Self.file(named: name))
+        }
+      }
       for value in object.values { collectFiles(in: value, into: &paths) }
     } else if let array = json as? [Any] {
       for value in array { collectFiles(in: value, into: &paths) }

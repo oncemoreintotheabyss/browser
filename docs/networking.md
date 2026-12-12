@@ -17,7 +17,7 @@ URLs, fetching, MIME types, cookies, the HTTP cache, and web security. Packages:
 
 ## Conformance
 
-The mixed content and upgrade-insecure-requests numbers hold both for `WebSecurity`'s model of main fetch and through `Fetch` itself.
+The mixed content and upgrade-insecure-requests numbers are their generated files whose scenarios run in the top-level document, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
 
 | Suite                           | Passing | Total |
 | ------------------------------- | ------: | ----: |
@@ -30,8 +30,8 @@ The mixed content and upgrade-insecure-requests numbers hold both for `WebSecuri
 | WPT other redirect files        |     266 |   268 |
 | WPT CORS without preflight      |      94 |    95 |
 | WPT basic fetch (ported files)  |      25 |    25 |
-| WPT mixed content               |     468 |   468 |
-| WPT upgrade-insecure-requests   |     492 |   492 |
+| WPT mixed content               |     542 |   542 |
+| WPT upgrade-insecure-requests   |     324 |   324 |
 | http-state cookie parser corpus |     195 |   222 |
 | HTTP caching tests (browser)    |     345 |   387 |
 

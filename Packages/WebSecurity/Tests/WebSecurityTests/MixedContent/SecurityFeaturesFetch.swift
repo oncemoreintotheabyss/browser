@@ -122,7 +122,8 @@ struct Subresource {
     switch name {
     case "audio-tag": destination = .audio
     case "beacon", "fetch", "websocket", "xhr": destination = .none
-    case "iframe-tag":
+    // `svg-a-tag` follows a link into an `<iframe>`.
+    case "iframe-tag", "svg-a-tag":
       destination = .iframe
       isNavigation = true
     case "img-tag": destination = .image

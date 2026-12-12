@@ -42,7 +42,7 @@ import WebURL
           let policy = testCase.policy ?? group.policy ?? ""
           if delivery == "header", policy.contains("\n") || policy.contains("\r") { continue }
           let blocked = try Self.isBlocked(testCase, in: group, policy: policy, delivery: delivery)
-          let name = "\(group.file): \(testCase.name) (\(delivery))"
+          let name = "\(Self.caseName(testCase.name, in: group.file)) (\(delivery))"
           outcomes.append(Outcome(name: Suite.escaped(name), passed: blocked == testCase.blocked))
         }
       }
@@ -51,6 +51,18 @@ import WebURL
     try Ratchet(name: nil, suite: "wpt-ported", path: "content-security-policy/requests").check(
       outcomes)
     try PortedFiles.report(outcomes)
+  }
+
+  /// `file: name`, the upstream file first. A group that names a directory (`img-src/`) has
+  /// cases named after their file in it (`img-src-4_1.sub.html: same origin`), so the case's
+  /// file is the directory and that file; a case that is its file's only one is named
+  /// `the request`.
+  static func caseName(_ name: String, in file: String) -> String {
+    guard file.hasSuffix("/") else { return "\(file): \(name)" }
+
+    let parts = name.components(separatedBy: ": ")
+    let rest = parts.dropFirst().joined(separator: ": ")
+    return "\(file)\(parts[0]): \(rest.isEmpty ? "the request" : rest)"
   }
 
   static func isBlocked(_ testCase: Case, in group: Group, policy: String, delivery: String) throws

@@ -4,84 +4,52 @@ import WebURL
 
 @testable import WebSecurity
 
-/// web-platform-tests' `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`,
-/// the data their generated `gen/` tests come from, evaluated for a top-level `https` document:
-/// every delivery value, subresource, origin, and redirection the file lists that is not
-/// excluded, through `SecurityFeaturesFetch`. The source contexts other than "top" (iframes,
-/// workers) change nothing here and are not run.
+/// web-platform-tests' generated `mixed-content/gen/` and `upgrade-insecure-requests/gen/` files
+/// whose scenarios run in the top-level document (`top.meta/`, `top.http-rp/`), read as data
+/// (`GeneratedTestFile`) and run through `SecurityFeaturesFetch` from an `https` page with the
+/// file's `Content-Security-Policy`. Each file is reported under its own path. The files for
+/// frames, srcdoc documents, and workers need their scenarios run in those contexts, and are
+/// reported as not run yet (`WPTNotRunYetTests`).
 @Suite struct SecurityFeaturesConformanceTests {
-  static let redirections = ["no-redirect", "keep-scheme", "swap-scheme", "downgrade"]
+  static let directories = ["mixed-content", "upgrade-insecure-requests"]
 
-  @Test func mixedContent() throws {
-    let path = "mixed-content/spec.src.json"
-    let outcomes = try Self.outcomes(path, deliveryValues: [nil, "opt-in"]) { _ in
-      SecurityFeaturesFetch()
+  static let paths: [String] = directories.flatMap { directory in
+    (try? GeneratedTestFile.topLevelPaths(in: directory)) ?? []
+  }
+
+  @Test func findsTheGeneratedFiles() {
+    #expect(Self.paths.count == 152)
+  }
+
+  @Test(arguments: paths)
+  func runsAGeneratedFile(path: String) throws {
+    let file = try GeneratedTestFile(path: path)
+    let fetch = Self.fetch(policy: file.policy)
+    let outcomes = file.scenarios.map { scenario in
+      let outcome = Subresource(scenario.subresource).flatMap { subresource in
+        fetch.fetch(subresource, origin: scenario.origin, redirection: scenario.redirection)
+      }
+      return Outcome(
+        name: scenario.description, passed: Self.meets(outcome, scenario.expectation))
     }
-    #expect(outcomes.count > 100)
-    // The data's cases count as a whole; the generated files that test them in every context
-    // are reported as not run yet (`WPTNotRunYetTests`), so the row is not complete before.
-    try Ratchet(name: "wpt mixed-content", suite: "wpt", path: path, runsWholeFile: true)
+    #expect(outcomes.isEmpty == false)
+    let directory = path.split(separator: "/").first.map(String.init) ?? path
+    try Ratchet(name: "wpt \(directory)", suite: "wpt", path: path, runsWholeFile: true)
       .check(outcomes)
   }
 
-  @Test func upgradeInsecureRequests() throws {
-    let path = "upgrade-insecure-requests/spec.src.json"
-    let outcomes = try Self.outcomes(path, deliveryValues: [nil, "upgrade"]) { deliveryValue in
-      var fetch = SecurityFeaturesFetch()
-      if deliveryValue == "upgrade" {
-        fetch.insecureRequests = InsecureRequestsPolicy(
-          upgradesRequests: true,
-          upgradeInsecureNavigations: [
-            InsecureRequestsPolicy.HostAndPort(SecurityFeaturesFetch.document)
-          ]
-        )
-      }
-      return fetch
-    }
-    #expect(outcomes.count > 20)
-    try Ratchet(
-      name: "wpt upgrade-insecure-requests", suite: "wpt", path: path, runsWholeFile: true
-    ).check(outcomes)
-  }
-
-  /// One outcome per selection with an expectation. A delivery value is tried with each
-  /// delivery type until one is not excluded, as the two deliver the same policy.
-  static func outcomes(
-    _ path: String,
-    deliveryValues: [String?],
-    fetcher: (String?) -> SecurityFeaturesFetch
-  ) throws -> [Outcome] {
-    let spec = try SecurityFeaturesSpec(Suite.url("wpt/\(path)"))
-    var outcomes: [Outcome] = []
-    for deliveryValue in deliveryValues {
-      let fetch = fetcher(deliveryValue)
-      for subresourceName in try SecurityFeaturesSpec.schemaValues(of: "subresource").sorted() {
-        guard let subresource = Subresource(subresourceName) else { continue }
-
-        for origin in SecurityFeaturesFetch.origins.keys.sorted() {
-          for redirection in redirections {
-            let selections = ["meta", "http-rp"].map { deliveryType in
-              SecurityFeaturesSpec.Selection(
-                deliveryType: deliveryType,
-                deliveryValue: deliveryValue,
-                redirection: redirection,
-                subresource: subresourceName,
-                origin: origin
-              )
-            }
-            guard let expectation = selections.lazy.compactMap(spec.expectation).first else {
-              continue
-            }
-
-            let outcome = fetch.fetch(subresource, origin: origin, redirection: redirection)
-            let name =
-              "\(deliveryValue ?? "unset"): \(subresourceName) to \(origin), \(redirection)"
-            outcomes.append(Outcome(name: name, passed: Self.meets(outcome, expectation)))
-          }
-        }
-      }
-    }
-    return outcomes
+  /// The page's own policy, as main fetch sees it: `upgrade-insecure-requests` upgrades;
+  /// `block-all-mixed-content` is obsolete and changes nothing.
+  static func fetch(policy: String?) -> SecurityFeaturesFetch {
+    var fetch = SecurityFeaturesFetch()
+    let document = SecurityFeaturesFetch.document
+    let list = CSPList(
+      contentSecurityPolicy: policy.map { [$0] } ?? [],
+      contentSecurityPolicyReportOnly: [],
+      responseURL: document
+    )
+    fetch.insecureRequests = InsecureRequestsPolicy(cspList: list, url: document)
+    return fetch
   }
 
   static func meets(_ outcome: SecurityFeaturesFetch.Outcome?, _ expectation: String) -> Bool {

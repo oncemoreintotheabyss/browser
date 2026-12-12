@@ -1,0 +1,1 @@
+- Left the css/selectors :lang() files, which Style reports, out of the wpt css/selectors row.

@@ -58,10 +58,12 @@ import WPTSubtests
     "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
   ]
 
-  /// The folders Style runs through the cascade and reports in its own
-  /// "wpt css/selectors" row, run or not, so this row leaves them out.
+  /// The folders, and the files by the start of their path, that Style
+  /// runs through the cascade and reports in its own "wpt css/selectors"
+  /// row, run or not, so this row leaves them out.
   static let foldersStyleReports = [
-    "css/selectors/old-tests/"
+    "css/selectors/i18n/css3-selectors-lang-",
+    "css/selectors/old-tests/",
   ]
 
   static let directory = WPTTestDirectory(
@@ -78,6 +80,15 @@ import WPTSubtests
 
   @Test func leavesOutTheFilesStyleReports() {
     #expect(!Self.filesNotRun.contains { $0.hasPrefix("css/selectors/old-tests/") })
+  }
+
+  @Test func leavesOutTheLangFilesStyleReports() {
+    let langFiles = Self.filesNotRun.filter {
+      $0.hasPrefix("css/selectors/i18n/css3-selectors-lang-")
+    }
+
+    #expect(langFiles == [])
+    #expect(Self.filesNotRun.contains { $0.hasPrefix("css/selectors/i18n/") })
   }
 
   @Test func everyFileRunIsATestFile() throws {

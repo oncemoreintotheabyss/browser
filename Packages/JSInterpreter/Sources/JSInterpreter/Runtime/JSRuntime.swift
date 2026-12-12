@@ -54,6 +54,12 @@ public struct JSRuntime: ~Copyable {
   /// Compiled regular expressions, one per distinct source and flags; a
   /// RegExp object's internal slots hold its matcher's position here.
   var regExpMatchers = RegExpMatcherTable()
+  /// The host function number of each `BuiltinClosure`, registered the
+  /// first time one is made.
+  var closureNumbers: [BuiltinClosure: UInt32] = [:]
+  /// The promise jobs queued and not yet run or taken by the host, oldest
+  /// first: HostEnqueuePromiseJob's queue.
+  var pendingJobs: [PromiseJob] = []
 
   public init(policy: CollectionPolicy = .standard) {
     var heap = JSHeap(policy: policy)

@@ -46,6 +46,17 @@ enum InternalSlotKind: UInt8 {
   /// and a setter in `values[3]`, and the objects that have the element as
   /// the keys of `ephemerons`, each with a field's value.
   case privateName
+  /// A promise: `PromiseSlot` names each value.
+  case promise
+  /// The record a GetCapabilitiesExecutor function captures: [[Resolve]]
+  /// in `values[0]` and [[Reject]] in `values[1]`.
+  case promiseCapability
+  /// A promise job waiting in the queue: `PromiseJobKind` says what its
+  /// values are.
+  case promiseJob
+  /// The record a promise's resolving functions share: [[Promise]] in
+  /// `values[0]` and [[AlreadyResolved]] in `values[1]`.
+  case promiseResolvingFunctions
   /// [[OriginalSource]] in `values[0]`, [[OriginalFlags]] in `values[1]`,
   /// [[RegExpMatcher]] as a position in the runtime's matcher table in
   /// `values[2]`, and Annex B's [[Realm]] (as a realm number) and

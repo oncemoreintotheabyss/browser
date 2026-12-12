@@ -11,6 +11,7 @@ struct CommonKeys {
   let name: PropertyKey
   let next: PropertyKey
   let prototype: PropertyKey
+  let then: PropertyKey
   let toString: PropertyKey
   let value: PropertyKey
   let valueOf: PropertyKey
@@ -30,6 +31,7 @@ struct CommonKeys {
     name = key("name")
     next = key("next")
     prototype = key("prototype")
+    then = key("then")
     toString = key("toString")
     value = key("value")
     valueOf = key("valueOf")

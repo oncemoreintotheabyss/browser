@@ -1,2 +1,0 @@
-custom-ctor-returns-immutable-arraybuffer.js sloppy
-custom-ctor-returns-immutable-arraybuffer.js strict

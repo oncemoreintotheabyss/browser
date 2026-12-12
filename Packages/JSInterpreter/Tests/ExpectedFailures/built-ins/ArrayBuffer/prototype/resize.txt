@@ -1,4 +1,2 @@
-this-is-immutable-arraybuffer-object.js sloppy
-this-is-immutable-arraybuffer-object.js strict
 this-is-sharedarraybuffer.js sloppy
 this-is-sharedarraybuffer.js strict

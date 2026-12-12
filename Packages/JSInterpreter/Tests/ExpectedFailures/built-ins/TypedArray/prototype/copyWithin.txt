@@ -1,4 +1,2 @@
 coerced-target-start-end-shrink.js sloppy
 coerced-target-start-end-shrink.js strict
-immutable-buffer.js sloppy
-immutable-buffer.js strict

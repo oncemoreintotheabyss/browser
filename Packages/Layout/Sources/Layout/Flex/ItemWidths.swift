@@ -11,7 +11,21 @@ struct ItemWidths {
   init(layout: FlexLayout, item: FlexItem) {
     self.layout = layout
     self.item = item
-    contents = IntrinsicWidths(measurer: layout.blockLayout.measurer).contentSizes(of: item.box)
+    contents = IntrinsicWidths(measurer: layout.blockLayout.measurer)
+      .contentSizes(of: Self.unlimited(item.box))
+  }
+
+  /// A replaced box with `min-width` and `max-width` as `auto` and `none`:
+  /// its content widths are then its natural width (or one transferred
+  /// through its ratio), which "the flex base size is determined
+  /// regardless of" its min and max main sizes (section 9.2, step 3)
+  /// needs. They clamp the hypothetical main size instead.
+  private static func unlimited(_ box: Box) -> Box {
+    guard box.replaced != nil else { return box }
+    var box = box
+    box.style.minWidth = .auto
+    box.style.maxWidth = .none
+    return box
   }
 
   private var style: ComputedStyle { item.box.style }

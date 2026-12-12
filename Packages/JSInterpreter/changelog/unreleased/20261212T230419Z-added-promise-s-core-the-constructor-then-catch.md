@@ -1,0 +1,1 @@
+- Added Promise's core: the constructor, then, catch, Promise.resolve, Promise.reject, and @@species, with a job queue the embedder runs, and test262's async tests.

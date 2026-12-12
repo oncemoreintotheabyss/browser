@@ -28,6 +28,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `JSON.parse` (with a reviver, given each primitive's source text), `JSON.stringify`, `JSON.rawJSON`, and `JSON.isRawJSON`.
 - `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
 - `Iterator` (only for subclasses), the `constructor` and @@toStringTag accessors of Iterator.prototype, `Iterator.from` with %WrapForValidIteratorPrototype%, `Iterator.concat`, `Iterator.zip` and `zipKeyed` (joint iteration), @@dispose, and the helpers of Iterator.prototype: `drop`, `every`, `filter`, `find`, `flatMap`, `forEach`, `map`, `reduce`, `some`, `take`, and `toArray`, with %IteratorHelperPrototype%, and from proposals `chunks`, `includes`, `join`, and `windows`.
+- `Promise` with its constructor, `reject`, `resolve`, @@species, and the prototype's `catch` and `then`, with capabilities, resolving functions, and reaction and thenable jobs on the runtime's job queue. The combinators are #941.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
@@ -38,6 +39,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `detachArrayBuffer(_:)` is DetachArrayBuffer, for an embedder transferring a buffer and for test262's `$262.detachArrayBuffer`.
 - `callFunction(_:this:arguments:)` and `constructFunction(_:arguments:newTarget:)` are Call and Construct from Swift.
 - `timeZone` is Date's local time zone, `TimeZone.current` unless the embedder sets another.
+- The job queue (HostEnqueuePromiseJob): `hasPendingJobs`, `runPendingJobs()` (run every job, and the jobs they queue, then ClearKeptObjects), and for a host with a microtask queue of its own, `takePendingJobs()`, which hands over `PromiseJob` handles to run in order with `runJob(_:)`. Jobs run only when the embedder says so; `evaluateScript` and `run` do not run them.
 - `output` is where `print` writes. `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
 
 Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
@@ -55,7 +57,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 31,205 | 46,235 |
+| all | 32,955 | 46,235 |
 
 | test262 `test/annexB` | Passing | Runs |
 |---|---:|---:|
@@ -65,16 +67,16 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 31,155 | 44,709 |
-| expressions | 15,474 | 21,394 |
-| statements | 12,041 | 18,119 |
+| all | 31,232 | 44,709 |
+| expressions | 15,514 | 21,394 |
+| statements | 12,077 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 266 | 281 |
 | asi | 204 | 204 |
 | types | 201 | 211 |
-| arguments-object | 312 | 460 |
+| arguments-object | 313 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
@@ -104,6 +106,9 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **The runtime queues promise jobs; the host takes them.** A job is an object with internal slots of kind `promiseJob`, held by a persistent root until it runs, so the queue survives collections and the EventLoop's `ScriptEngine.Job` can be a `PromiseJob` handle. The glue moves jobs into the HTML microtask queue with `takePendingJobs()` after each call into script, which keeps their order among `queueMicrotask` callbacks. Rejected: a host callback per enqueue, which would have to reach the event loop's context while the runtime is borrowed `inout`. A job's steps count toward `stepLimit` with the script's, so a promise loop with no end stops too.
+- **Functions made while code runs are `BuiltinClosure`s.** A resolving function, a capability executor, and the like register their Swift function once per runtime (`closureNumbers`) and carry what they captured in their host function data, as an object with internal slots (a resolve and a reject function share one record, so [[AlreadyResolved]] is one value). Rejected: registering a closure per function made, which grows the host function table with every promise.
+
 - **The WebAssembly spec tests come from WebAssembly/spec, not the WebAssembly/testsuite mirror.** The specification's repository is where the tests are written and reviewed with the text they test, so its `test/core` is the standard as merged; a sparse fetch of that one folder keeps the rest of the repository out. Rejected: the mirror, which copies the same scripts and adds folders for proposals that are not in the standard, which would count work the standard does not ask for. A script with no `assert_*` command (seven, which only check that their modules are valid) counts as one test.
 
 - **JSONTestSuite's `i_` files are not counted.** RFC 8259 lets a parser accept or reject each of the 35, so none has a right answer to score; the row's upstream total is the 95 `y_` and 188 `n_` files. When the runner comes, an `i_` file only has to finish without a crash or a hang, and that is checked, not counted. Rejected: counting an `i_` file as a pass whenever the parser does not crash, which would add 35 passes no behavior earned.
@@ -124,7 +129,7 @@ Newest first. What was chosen, what was rejected, and why.
 
 - **Map and Set keep their entries in place and never compact.** `values` holds the entries in insertion order and `positions` finds a key's place; keys are canonicalized first (-0 as +0, a string as its atom), so SameValueZero is identity and a Swift dictionary does the lookup. A deleted entry becomes `.empty` where it was, and `clear` empties every entry rather than the array, so an iterator's position stays right through any change and sees entries added later. The cost is that a Map with heavy churn grows until it is collected; compacting when no iterator is live is the fix when profiles ask.
 - **Weakness is the heap's ephemerons.** A WeakMap's or WeakSet's entries, and a WeakRef's target, are `ephemerons` keyed by the object or unregistered symbol itself. A WeakRef's target is also kept by a persistent root until the job ends (AddToKeptObjects); `run` calls `clearKeptObjects()` when a Script finishes.
-- **FinalizationRegistry cleanup is the embedder's job to schedule.** A collection moves the held values of dead targets to the registry's `finalized`; `runFinalizationCleanup()` calls the callbacks, and the embedder calls it where HostEnqueueFinalizationRegistryCleanupJob's job would run, such as between tasks. It is the first host job; Promise reactions will be the next, through the same kind of seam when Promise lands.
+- **FinalizationRegistry cleanup is the embedder's job to schedule.** A collection moves the held values of dead targets to the registry's `finalized`; `runFinalizationCleanup()` calls the callbacks, and the embedder calls it where HostEnqueueFinalizationRegistryCleanupJob's job would run, such as between tasks. Promise jobs came next, through the job queue.
 - **Intrinsics made by installers live in `Realm.intrinsics`.** `realm[.mapPrototype]` and the rest are a keyed table, so a new family adds an `Intrinsic` case rather than a field and an argument to CreateRealm's initializer.
 
 - **Array.prototype's methods follow the specification's generic steps, with no fast paths.** Every method works through [[Get]], [[HasProperty]], and the "OrThrow" operations on any array-like, counting each iteration toward the step limit, and roots what it holds across calls into scripts. Index ranges are walked with strides, never materialized, since an array-like's `length` may be 2^53 - 1. Dense-array fast paths wait for profiles. `sort` is a stable bottom-up merge sort whose comparisons may throw.

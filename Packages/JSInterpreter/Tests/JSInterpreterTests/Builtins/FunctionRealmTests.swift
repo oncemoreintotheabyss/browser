@@ -42,18 +42,4 @@ import Testing
   func arraySpecies(_ source: String, _ expected: String) {
     #expect(evaluateWithOtherRealm(source) == expected)
   }
-
-  /// Runs `source` in the main realm, with `other` bound to a second realm's
-  /// global object and `F` to a function of that realm whose `prototype`
-  /// is not an object.
-  private func evaluateWithOtherRealm(_ source: String) -> String {
-    var runtime = JSRuntime()
-    let realm = runtime.addRealm()
-    let function = try? runtime.evaluateScript(
-      "function F() {} F.prototype = null; F", realm: realm)
-    let global = runtime.globalObject()
-    runtime.defineProperty("other", .object(runtime.globalObject(realm: realm)), on: global)
-    runtime.defineProperty("F", function ?? .undefined, on: global)
-    return evaluate(source, in: &runtime)
-  }
 }

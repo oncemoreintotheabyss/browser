@@ -53,7 +53,7 @@ The parser tests run as the suite's own server runs them (`HTTPStateParserTests`
 - An empty `Domain` after a real one (`domain=foo.example.org; domain=`): RFC 6265 5.2.3 ignored an empty `Domain`; draft 22 5.6.3 keeps it, so the last `Domain` is empty and the cookie is host-only. optional-domain0042.
 - A percent-encoded request path (`/cookie-parser-result/f%6Fo/bar` against `Path=/cookie-parser-result/foo/bar`): the corpus expects decoding; draft 22 5.6 says not to decode and 5.1.4 compares octets. disabled-path0029.
 
-web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). `name/name.html`, `value/value.html`, `attributes/invalid.html`, `attributes/max-age.html`, and `attributes/path.html` are transcribed into `Tests/Fixtures/wpt/cookies/` and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`, and the control-character files `name/name-ctl.html`, `value/value-ctl.html`, and `attributes/attributes-ctl.sub.html` by `WPTControlCharacterTests`, the five `prefix/*document-cookie*.html` files by `WPTPrefixDocumentCookieTests`, `path/match.html` by `WPTPathMatchTests`, and `value/value-overwrite.https.window.js` by `WPTValueOverwriteTests`. Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page; nothing else of the DOM is involved.
+web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). The case arrays of the files that call `httpCookieTest`, `httpRedirectCookieTest`, and `domCookieTest` (`name/name.html`, `value/value.html`, `encoding/charset.html`, `size/attributes.www.sub.html`, `ordering/ordering.sub.html`, and the `attributes/` files `invalid.html`, `max-age.html`, `path.html`, `path-redirect.html`, `expires.html`, `secure.https.html`, `secure-non-secure.html`, `domain.sub.html`) are in `Tests/Fixtures/wpt/cookies/`, with wptserve's host names written out, and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`, and the control-character files `name/name-ctl.html`, `value/value-ctl.html`, and `attributes/attributes-ctl.sub.html` by `WPTControlCharacterTests`, the five `prefix/*document-cookie*.html` files by `WPTPrefixDocumentCookieTests`, `path/match.html` by `WPTPathMatchTests`, `value/value-overwrite.https.window.js` by `WPTValueOverwriteTests`, `attributes/httponly-overwrite.https.window.js` by `WPTHTTPOnlyOverwriteTests`, the two `path/*.https.window.js` files by `WPTPathAttributeTests`, the five `domain/` files by `WPTDomainAttributeTests`, the four `secure/set-from-{http,dom}` files and `samesite-none-secure/` by `WPTSecureTests`, `samesite/multiple-samesite-attributes.https.html` by `WPTSameSiteMultipleAttributesTests`, and `prefix/__host.explicit-path.https.window.js` and `set-and-delete-document-cookie.window.js` by `WPTDocumentCookieTests`. Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page or frame (`WPTPage`); nothing else of the DOM is involved. A file that runs a child window's tests (`fetch_tests_from_window`) is ported from the child page and counts the child's cases.
 
 | Ported file | Passing | Total |
 | --- | ---: | ---: |
@@ -77,6 +77,24 @@ web-platform-tests `cookies/` is driven by scripts and a server, so its data-sha
 | `cookies/prefix/__secure.document-cookie.https.html` | 12 | 12 |
 | `cookies/path/match.html` | 16 | 16 |
 | `cookies/value/value-overwrite.https.window.js` | 25 | 25 |
+| `cookies/attributes/expires.html` | 23 | 23 |
+| `cookies/attributes/path-redirect.html` | 18 | 18 |
+| `cookies/attributes/domain.sub.html` | 53 | 54 |
+| `cookies/attributes/secure.https.html` | 9 | 9 |
+| `cookies/attributes/secure-non-secure.html` | 11 | 11 |
+| `cookies/attributes/httponly-overwrite.https.window.js` | 8 | 8 |
+| `cookies/size/attributes.www.sub.html` | 14 | 14 |
+| `cookies/encoding/charset.html` | 6 | 6 |
+| `cookies/ordering/ordering.sub.html` | 4 | 4 |
+| `cookies/samesite/multiple-samesite-attributes.https.html` | 12 | 12 |
+| `cookies/samesite-none-secure/cookies-without-samesite-must-be-secure.https.html` | 1 | 1 |
+| `cookies/path/non-ascii-path-attribute.https.window.js` | 7 | 7 |
+| `cookies/path/match-segment-boundaries.https.window.js` | 6 | 6 |
+| `cookies/prefix/__host.explicit-path.https.window.js` | 3 | 5 |
+| `cookies/domain/` (four `.headers` files) | 12 | 12 |
+| `cookies/domain/domain-attribute-idn-host.sub.https.html` | 6 | 6 |
+| `cookies/secure/set-from-{http,dom}{,.https}.sub.html` | 8 | 8 |
+| `cookies/set-and-delete-document-cookie.window.js` | 1 | 1 |
 
 The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces. That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore.
 
@@ -85,13 +103,20 @@ The control-character files expect three things draft 22 and `Fetch` do otherwis
 - "Cookie with %xa in name is rejected or modified (HTTP).", in both `name-ctl.html` and `value-ctl.html`: the server sends `Set-Cookie: test10` LF `name=10`. The test accepts a failed fetch or `test10 name=10`; `Fetch` takes the bare LF as the end of the line (RFC 9112 2.2) and ignores `name=10`, a line with no colon, so the store gets `test10`, a cookie with an empty name (draft 22 5.6 step 3).
 - "Cookie with %x9 after Secure attribute is handled correctly." expects `Secure` followed by a tab to set the cookie from an `http` page. Draft 22 5.6 trims the tab, so the attribute is `Secure`, and 5.7 step 13 ignores a secure cookie set from a non-secure page.
 
-Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), `attributes/expires.html` and `domain.sub.html` (their cases depend on the current date or on the server's host names; `SetCookieTests` and `StorageDomainAndPathTests` cover the same rules), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
+Three more expected failures are draft 22 against newer drafts:
+
+- `domain.sub.html`, "No cookie returned for domain with single dot ('.') value.": draft 22 5.6.3 strips the leading dot of `Domain=.`, leaving an empty domain, which 5.7 makes a host-only cookie, so it is set.
+- `__host.explicit-path.https.window.js`, `Path=` and a bare `Path` on a `__Host-` cookie from a document at `/`: draft 22 5.6.4 turns either into a `Path` attribute holding the default path, "/", which step 22 accepts; draft-ietf-httpbis-layered-cookies requires the attribute to say "/".
+
+Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the rest of the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
 `COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", and "wpt cookies", under the area "Networking".
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **`expires.html` and `domain.sub.html` are ported after all** (issue 1024), reversing the earlier choice to leave them out because they depend on the date and on the server's host names. A fixed clock (`ManualClock`, 2023-11-14) stands in for "now", and wptserve's host names are written out. The fixed clock also keeps `expires.html`'s 2027 date in the future, which the live suite will not. The case arrays were evaluated once from the upstream files with a JavaScript engine to make the fixtures; nothing runs JavaScript at test time. `multiple-samesite-attributes.https.html` is ported with the `Set-Cookie` values wptserve really sends, which have one `SameSite` each (a Python dict keeps one of two equal keys), not the two its script's docstring lists.
 
 - **The "wpt cookies" row is the whole `cookies/` directory** (issue 576). Ported files report against their counted upstream totals; every other test file is reported as not run yet with its subtests counted through the test-only dependency on `WPTSubtests`, so the row cannot read as done while most of the directory (which needs a DOM, frames, or a server) is not run. A count that is only a lower bound is used as it is, as the other packages do: it can only make the row look less done than it is. Rejected: keeping ported results off the report as extracts, which hid 218 passing cases.
 - The persistent store is the system SQLite through the SDK's `SQLite3` module, following `BrowserData`'s choice and its reasons (no third-party code, ships with macOS and iOS, one file, numbered `user_version` migrations, a newer database refused). One table keyed by name, domain, host-only flag, and path (`WITHOUT ROWID`), indexed by domain (retrieval looks up a host and its parent domains) and by expiry-time (expired cookies are removed by range). WAL journaling; every call is one transaction.

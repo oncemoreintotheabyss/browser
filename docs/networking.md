@@ -28,7 +28,7 @@ The mixed content and upgrade-insecure-requests numbers hold both for `WebSecuri
 | WPT referrer policy             |     212 |   212 |
 | WPT redirect mode               |      60 |    60 |
 | WPT other redirect files        |     266 |   268 |
-| WPT CORS without preflight      |      72 |    73 |
+| WPT CORS without preflight      |      94 |    95 |
 | WPT basic fetch (ported files)  |      25 |    25 |
 | WPT mixed content               |     468 |   468 |
 | WPT upgrade-insecure-requests   |     492 |   492 |
@@ -41,7 +41,7 @@ The URLSearchParams port covers 98 of the 203 subtests in its files; the rest ne
 
 - Proxy auto-discovery (WPAD), and `zstd` (the system has no decoder).
 - Proxy authentication works for HTTP proxies that ask for Basic or Digest credentials; CONNECT and SOCKS proxies get no credentials, and Negotiate and NTLM are not answered.
-- CORS: the CORS check runs, but a request that needs a CORS-preflight fetch fails closed, and `Access-Control-Expose-Headers` is not read.
+- CORS: the CORS check runs, but a request that needs a CORS-preflight fetch fails closed.
 - An HSTS preload list, authentication, service workers.
 - The app does not give Fetch an HSTS store, so HSTS is not enforced in the browser. Navigations carry no client, so CSP's navigation checks do not run, and violations are not reported.
 

@@ -1,0 +1,1 @@
+- Read Access-Control-Expose-Headers into the CORS-exposed header-name list, and ran WPT's cors-expose-star and cors-filtering.

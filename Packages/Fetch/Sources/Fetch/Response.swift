@@ -18,6 +18,12 @@ public struct Response: Sendable {
   public var headerList = HeaderList()
   public var body: ResponseBody?
 
+  /// The CORS-exposed header-name list: the names a CORS filtered response shows beyond the
+  /// CORS-safelisted ones, from `Access-Control-Expose-Headers` (main fetch step 14).
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-response-cors-exposed-header-name-list
+  public var corsExposedHeaderNames: [String] = []
+
   /// For a network error, its kind and a message for people. Not in the standard, which gives
   /// callers no reason; never show it to a page.
   public var networkError: NetworkError?
@@ -96,10 +102,11 @@ public struct Response: Sendable {
       headerList = HeaderList(
         unfiltered.headerList.filter { !Header.isForbiddenResponseName($0.name) })
     case .cors:
-      // The CORS-exposed header-name list is a seam with CORS itself: empty for now.
+      let exposed = unfiltered.corsExposedHeaderNames
       headerList = HeaderList(
-        unfiltered.headerList.filter { Header.isCORSSafelistedResponseName($0.name, exposed: []) }
-      )
+        unfiltered.headerList.filter {
+          Header.isCORSSafelistedResponseName($0.name, exposed: exposed)
+        })
     case .opaque, .opaqueRedirect:
       if type == .opaque { urlList = [] }
       status = 0

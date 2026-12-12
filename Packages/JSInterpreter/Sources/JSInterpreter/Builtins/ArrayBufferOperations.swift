@@ -19,23 +19,29 @@ extension JSRuntime {
     return index
   }
 
-  /// AllocateArrayBuffer ( constructor, byteLength [ , maxByteLength ] ).
+  /// AllocateArrayBuffer ( constructor, byteLength [ , maxByteLength ] ),
+  /// and with `shared` AllocateSharedArrayBuffer.
   ///
   /// ECMA-262 section 25.1.3.1: <https://tc39.es/ecma262/#sec-allocatearraybuffer>
+  /// and 25.2.2.1: <https://tc39.es/ecma262/#sec-allocatesharedarraybuffer>
   mutating func allocateArrayBuffer(
     _ constructor: JSValue,
     byteLength: Int,
-    maxByteLength: Int? = nil
+    maxByteLength: Int? = nil,
+    shared: Bool = false
   ) throws(JSThrow) -> JSObject {
     if let maxByteLength, byteLength > maxByteLength {
       throw makeError(.rangeError, "byteLength exceeds maxByteLength")
     }
-    let prototype = try prototype(from: constructor) { $0[.arrayBufferPrototype] }
+    let prototype = try prototype(from: constructor) {
+      shared ? $0[.sharedArrayBufferPrototype] : $0[.arrayBufferPrototype]
+    }
     guard byteLength <= Self.maximumByteLength, maxByteLength ?? 0 <= Self.maximumByteLength
     else {
       throw makeError(.rangeError, "Array buffer allocation failed")
     }
-    let data = ArrayBufferData(byteLength: byteLength, maxByteLength: maxByteLength)
+    let data = ArrayBufferData(
+      byteLength: byteLength, maxByteLength: maxByteLength, isShared: shared)
     return heap.makeArrayBuffer(data, prototype: prototype)
   }
 

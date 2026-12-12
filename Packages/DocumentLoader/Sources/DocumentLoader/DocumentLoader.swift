@@ -33,9 +33,13 @@ public struct DocumentLoader: Sendable {
     self.isScriptingEnabled = isScriptingEnabled
   }
 
-  /// Loads the document at `url`.
-  public func load(_ url: WebURL) async throws(LoadingError) -> LoadedDocument {
-    try await document(from: response(for: url), isLocal: url.scheme == "file")
+  /// Loads the document at `url`. A frame's document passes its container document as
+  /// `parent`, whose encoding it takes when it declares none and the two are same origin.
+  public func load(
+    _ url: WebURL,
+    parent: ParentDocument? = nil
+  ) async throws(LoadingError) -> LoadedDocument {
+    try await document(from: response(for: url), isLocal: url.scheme == "file", parent: parent)
   }
 
   /// The bytes at `url` and what came with them, without parsing: a file read from disk, or
@@ -63,19 +67,23 @@ public struct DocumentLoader: Sendable {
 
   /// Parses a response that has already arrived. `isLocal` says the bytes came from this
   /// machine (a file, standard input), which turns on the sniffing algorithm's UTF-8 detection,
-  /// as the standard suggests for local files.
+  /// as the standard suggests for local files. `parent` is a frame's container document.
   public func document(
     from response: TransportResponse,
-    isLocal: Bool = false
+    isLocal: Bool = false,
+    parent: ParentDocument? = nil
   ) throws(LoadingError) -> LoadedDocument {
     let mimeType = try Self.htmlMIMEType(of: response)
+    let origin = DocumentOrigin(response.url.origin)
+    var encodingSniffer = sniffer(for: mimeType, isLocal: isLocal)
+    encodingSniffer.parentEncoding = parent?.encoding(inheritedBy: origin)
     var parsed = HTMLDocumentParse(
       bytes: response.body,
-      sniffed: sniffer(for: mimeType, isLocal: isLocal).sniff(response.body),
+      sniffed: encodingSniffer.sniff(response.body),
       isScriptingEnabled: isScriptingEnabled
     )
     parsed.tree.dom.setURL(response.url.serialized, of: parsed.document)
-    parsed.tree.dom.setOrigin(DocumentOrigin(response.url.origin), of: parsed.document)
+    parsed.tree.dom.setOrigin(origin, of: parsed.document)
     parsed.tree.dom.setEncodingName(parsed.sniffed.encoding.name, of: parsed.document)
     return LoadedDocument(
       tree: parsed.tree,

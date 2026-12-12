@@ -1,1 +1,0 @@
-Cross-origin child with bogus <meta charset>

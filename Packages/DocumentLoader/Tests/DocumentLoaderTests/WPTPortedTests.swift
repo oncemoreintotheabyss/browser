@@ -1,3 +1,4 @@
+import DOM
 import Foundation
 import Testing
 import TextEncoding
@@ -21,8 +22,12 @@ import TextEncoding
     /// The page loaded, relative to the suite's root.
     var resource: String
 
-    /// Stands in for the parent document's encoding where upstream loads the page in a frame.
-    var defaultEncoding: String?
+    /// The encoding of the parent document, the upstream test page, where upstream loads the
+    /// page in a frame. The parent is at the test server's origin.
+    var parentEncoding: String?
+
+    /// Whether the frame comes from another origin than its parent (`HTTP_REMOTE_ORIGIN`).
+    var isCrossOrigin: Bool?
 
     var encoding: String?
     var notEncoding: String?
@@ -60,8 +65,11 @@ import TextEncoding
   }
 
   static func passes(_ testCase: Case) throws -> Bool {
-    let defaultEncoding = testCase.defaultEncoding.flatMap { Encoding(label: $0) } ?? .windows1252
-    let loaded = try WPTDocument.load(testCase.resource, defaultEncoding: defaultEncoding)
+    let parent = testCase.parentEncoding.flatMap { Encoding(label: $0) }.map {
+      ParentDocument(encoding: $0, origin: .tuple(WPTDocument.origin))
+    }
+    let origin = testCase.isCrossOrigin == true ? WPTDocument.remoteOrigin : WPTDocument.origin
+    let loaded = try WPTDocument.load(testCase.resource, origin: origin, parent: parent)
     if let expected = testCase.encoding, loaded.encoding != Encoding(label: expected) {
       return false
     }

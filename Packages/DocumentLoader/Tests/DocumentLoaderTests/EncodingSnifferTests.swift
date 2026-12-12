@@ -69,6 +69,25 @@ import TextEncoding
     #expect(try Self.sniff("ascii-without-declaration.html", sniffer).encoding == .shiftJIS)
   }
 
+  @Test func aParentsEncodingBeatsTheDefaultAndIsTentative() throws {
+    let sniffer = EncodingSniffer(parentEncoding: .windows1253)
+    let sniffed = try Self.sniff("ascii-without-declaration.html", sniffer)
+
+    #expect(sniffed == SniffedEncoding(encoding: .windows1253, confidence: .tentative))
+  }
+
+  @Test func aParentsEncodingBeatsUTF8Detection() throws {
+    let sniffer = EncodingSniffer(detectsUTF8: true, parentEncoding: .windows1253)
+
+    #expect(try Self.sniff("utf-8-without-declaration.html", sniffer).encoding == .windows1253)
+  }
+
+  @Test func aMetaBeatsAParentsEncoding() throws {
+    let sniffer = EncodingSniffer(parentEncoding: .windows1253)
+
+    #expect(try Self.sniff("meta-koi8-r.html", sniffer).encoding == .koi8R)
+  }
+
   @Test func utf8DetectionFindsValidUTF8WithNonASCIIBytes() throws {
     let sniffer = EncodingSniffer(detectsUTF8: true)
     let sniffed = try Self.sniff("utf-8-without-declaration.html", sniffer)

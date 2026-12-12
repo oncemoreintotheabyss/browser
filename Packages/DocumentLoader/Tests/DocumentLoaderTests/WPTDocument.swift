@@ -12,21 +12,24 @@ import WebURL
 enum WPTDocument {
   static let folder = Ratchet.suites.appending(path: "wpt")
 
-  /// `defaultEncoding` stands in for a parent document's encoding, which the sniffing
-  /// algorithm uses for a same-origin frame (step 6).
-  static func load(_ path: String, defaultEncoding: Encoding = .windows1252) throws
-    -> LoadedDocument
+  /// The test server's origin, and the one `get_host_info().HTTP_REMOTE_ORIGIN` names.
+  static let origin = "http://web-platform.test"
+  static let remoteOrigin = "http://www1.web-platform.test"
+
+  /// Loads the page at `path` from `origin`, as a frame of `parent` if there is one.
+  static func load(_ path: String, origin: String = origin, parent: ParentDocument? = nil)
+    throws -> LoadedDocument
   {
     let file = Self.file(at: path)
     guard let body = FileManager.default.contents(atPath: file.path()),
-      let url = WebURL("http://web-platform.test/\(path)")
+      let url = WebURL("\(origin)/\(path)")
     else { throw CocoaError(.fileReadNoSuchFile) }
     let response = TransportResponse(
       url: url,
       contentType: HeadersFile.contentType(for: file) ?? "text/html",
       body: Array(body)
     )
-    return try DocumentLoader(defaultEncoding: defaultEncoding).document(from: response)
+    return try DocumentLoader().document(from: response, parent: parent)
   }
 
   /// The file served at `path`. What a server script (`.py`) sends is ported by hand to

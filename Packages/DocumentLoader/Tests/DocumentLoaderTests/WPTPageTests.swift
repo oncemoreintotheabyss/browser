@@ -53,20 +53,22 @@ import WebURL
 
   /// Pages that load each charset reftest in an `iframe` and check the frame's encoding and
   /// the character after `Test: `. A frame with no usable declaration takes its parent's
-  /// encoding (step 6 of encoding sniffing, modeled by `defaultEncoding`) unless that is
-  /// UTF-16, which a frame of `without-inheritance.html` does not inherit.
-  static let inheritancePages = ["with-inheritance.html", "without-inheritance.html"]
+  /// encoding (step 6 of encoding sniffing) unless that is UTF-16, which a frame of
+  /// `without-inheritance.html` does not inherit. Upstream asserts the inherited encoding only
+  /// in `with-inheritance.html`.
+  static let inheritingPage = "with-inheritance.html"
+  static let inheritancePages = [inheritingPage, "without-inheritance.html"]
 
   @Test(arguments: inheritancePages)
   func inheritance(fileName: String) throws {
     let page = try WPTDocument.load("\(Self.charsetFolder)/\(fileName)")
-    let parent = page.encoding == .utf16LE || page.encoding == .utf16BE ? nil : page.encoding
+    let inherited = fileName == Self.inheritingPage ? page.encoding : nil
     let dom = page.tree.dom
     let outcomes = try dom.elements(withTagName: "iframe", in: page.document).map { frame in
       let source = dom.attribute("src", of: frame) ?? ""
       let child = try WPTDocument.load(
-        "\(Self.charsetFolder)/\(source)", defaultEncoding: parent ?? .windows1252)
-      return (name: "Check \(source)", passed: Self.framePasses(child, parent: parent))
+        "\(Self.charsetFolder)/\(source)", parent: ParentDocument(page))
+      return (name: "Check \(source)", passed: Self.framePasses(child, parent: inherited))
     }
     #expect(outcomes.count > 20)
     try Ratchet(upstreamPath: "wpt/\(Self.charsetFolder)/\(fileName)").check(outcomes)

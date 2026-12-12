@@ -71,7 +71,7 @@ struct SetCookieAttributeParser {
 
   /// 5.6.4
   private func path(_ value: [UInt8]) -> CookieAttribute {
-    guard value.first == UInt8(ascii: "/") else { return .path(defaultPath) }
+    guard value.first == UInt8(ascii: "/") else { return .path(defaultPath, isExplicit: false) }
 
     return .path(value)
   }

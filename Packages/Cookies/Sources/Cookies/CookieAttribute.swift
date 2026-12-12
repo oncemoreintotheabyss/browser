@@ -11,8 +11,10 @@ enum CookieAttribute: Equatable {
   case httpOnly
   /// The expiry-time a `Max-Age` attribute gives (5.6.2).
   case maxAge(Date)
-  /// The cookie-path of a `Path` attribute, or the default-path (5.6.4).
-  case path([UInt8])
+  /// The cookie-path of a `Path` attribute, or the default-path (5.6.4); `isExplicit` when the
+  /// attribute's value is the path, for the `__Host-` prefix's "has-path"
+  /// (draft-ietf-httpbis-layered-cookies).
+  case path([UInt8], isExplicit: Bool = true)
   /// The enforcement of a `SameSite` attribute (5.6.7).
   case sameSite(SameSite)
   /// `Secure` (5.6.5).

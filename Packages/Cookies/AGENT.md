@@ -6,7 +6,7 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 HTTP cookies as the current cookie draft defines them: [draft-ietf-httpbis-rfc6265bis-22](https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/22/) (December 2025), the revision that obsoletes RFC 6265. Section numbers in this package refer to that revision. This is component P3 in `project/PLAN.md`.
 
-In scope: parsing a `Set-Cookie` header (5.6) with its dates (5.1.1), the storage model (5.7), and the retrieval algorithm that builds the `Cookie` header (5.8).
+In scope: parsing a `Set-Cookie` header (5.6) with its dates (5.1.1), the storage model (5.7), and the retrieval algorithm that builds the `Cookie` header (5.8). The cookie name prefixes follow [draft-ietf-httpbis-layered-cookies](https://httpwg.org/http-extensions/draft-ietf-httpbis-layered-cookies.html) instead (see Decisions).
 
 Not in scope: deciding a request's same-site status from documents and workers (5.2; the caller knows its documents), `document.cookie` itself (HTML), cookie partitioning (CHIPS), and the user's cookie policy.
 
@@ -103,10 +103,7 @@ The control-character files expect three things draft 22 and `Fetch` do otherwis
 - "Cookie with %xa in name is rejected or modified (HTTP).", in both `name-ctl.html` and `value-ctl.html`: the server sends `Set-Cookie: test10` LF `name=10`. The test accepts a failed fetch or `test10 name=10`; `Fetch` takes the bare LF as the end of the line (RFC 9112 2.2) and ignores `name=10`, a line with no colon, so the store gets `test10`, a cookie with an empty name (draft 22 5.6 step 3).
 - "Cookie with %x9 after Secure attribute is handled correctly." expects `Secure` followed by a tab to set the cookie from an `http` page. Draft 22 5.6 trims the tab, so the attribute is `Secure`, and 5.7 step 13 ignores a secure cookie set from a non-secure page.
 
-Three more expected failures are draft 22 against newer drafts:
-
-- `domain.sub.html`, "No cookie returned for domain with single dot ('.') value.": draft 22 5.6.3 strips the leading dot of `Domain=.`, leaving an empty domain, which 5.7 makes a host-only cookie, so it is set.
-- `__host.explicit-path.https.window.js`, `Path=` and a bare `Path` on a `__Host-` cookie from a document at `/`: draft 22 5.6.4 turns either into a `Path` attribute holding the default path, "/", which step 22 accepts; draft-ietf-httpbis-layered-cookies requires the attribute to say "/".
+One more expected failure is draft 22 against a newer draft: `domain.sub.html`, "No cookie returned for domain with single dot ('.') value.". Draft 22 5.6.3 strips the leading dot of `Domain=.`, leaving an empty domain, which 5.7 makes a host-only cookie, so it is set.
 
 Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the rest of the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), `__Host-Http` and `__Http` prefixes (not in draft 22), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
@@ -115,6 +112,8 @@ Ported results are reported as the "wpt cookies" row, each file against its upst
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **The name prefixes follow draft-ietf-httpbis-layered-cookies, the rest stays on draft 22** (issue 1025). `__Http-` needs `Secure` and `HttpOnly`, so `document.cookie` can never set it. `__Host-Http-` needs that and the `__Host-` rules. A nameless cookie's value may not start with `__Http-`. `__Host-` needs a `Path` attribute whose own value is "/": draft 22 turns `Path=` and a bare `Path` into the default path, so from a page at `/` they used to pass. These are the prefix rules browsers ship and that newer web-platform-tests check, and each is a few lines in the storage model. Rejected: moving everything to layered-cookies now. That draft restructures parsing (paths as segments, a non-ASCII `Path` fails the cookie, an empty `Path` keeps an earlier one) and is still changing, with no numbered revision on 2026-12-12. Re-read it when it settles.
 
 - **`expires.html` and `domain.sub.html` are ported after all** (issue 1024), reversing the earlier choice to leave them out because they depend on the date and on the server's host names. A fixed clock (`ManualClock`, 2023-11-14) stands in for "now", and wptserve's host names are written out. The fixed clock also keeps `expires.html`'s 2027 date in the future, which the live suite will not. The case arrays were evaluated once from the upstream files with a JavaScript engine to make the fixtures; nothing runs JavaScript at test time. `multiple-samesite-attributes.https.html` is ported with the `Set-Cookie` values wptserve really sends, which have one `SameSite` each (a Python dict keeps one of two equal keys), not the two its script's docstring lists.
 

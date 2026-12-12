@@ -40,7 +40,8 @@ struct CookieStorageModel {
       sameSite: attributes.lastSameSite ?? .default
     )
     guard isAllowed(cookie, request: request) else { return nil }
-    guard hasValidPrefix(cookie, name: name, value: value, hasPath: attributes.lastPath != nil)
+    guard
+      hasValidPrefix(cookie, name: name, value: value, hasPath: attributes.hasExplicitPath)
     else {
       return nil
     }
@@ -86,24 +87,35 @@ struct CookieStorageModel {
   }
 
   /// Steps 20 to 22: the `__Secure-` and `__Host-` prefixes, matched
-  /// case-insensitively (5.4).
+  /// case-insensitively (5.4), with draft-ietf-httpbis-layered-cookies'
+  /// `__Http-` and `__Host-Http-` (which starts with `__Host-`, so it meets
+  /// both rules). `hasPath` is layered-cookies' "has-path": the last `Path`
+  /// attribute's value is the path, not the default-path draft 22 puts in
+  /// its place.
   private func hasValidPrefix(_ cookie: Cookie, name: [UInt8], value: [UInt8], hasPath: Bool)
     -> Bool
   {
     if name.hasPrefixIgnoringASCIICase("__Secure-"), !cookie.isSecureOnly {
       return false
     }
-    if name.hasPrefixIgnoringASCIICase("__Host-") {
-      guard cookie.isSecureOnly, cookie.isHostOnly, hasPath, cookie.path == "/" else {
-        return false
-      }
+    if name.hasPrefixIgnoringASCIICase("__Host-"), !isHostPrefixCompatible(cookie, hasPath) {
+      return false
     }
-    if name.isEmpty {
-      return !value.hasPrefixIgnoringASCIICase("__Secure-")
-        && !value.hasPrefixIgnoringASCIICase("__Host-")
+    if name.hasPrefixIgnoringASCIICase("__Http-")
+      || name.hasPrefixIgnoringASCIICase("__Host-Http-"),
+      !(cookie.isSecureOnly && cookie.isHTTPOnly)
+    {
+      return false
     }
-    return true
+    return !name.isEmpty || !Self.prefixes.contains { value.hasPrefixIgnoringASCIICase($0) }
   }
+
+  private func isHostPrefixCompatible(_ cookie: Cookie, _ hasPath: Bool) -> Bool {
+    cookie.isSecureOnly && cookie.isHostOnly && hasPath && cookie.path == "/"
+  }
+
+  /// The prefixes a nameless cookie's value may not start with.
+  private static let prefixes = ["__Secure-", "__Host-", "__Http-"]
 }
 
 extension [CookieAttribute] {
@@ -125,7 +137,14 @@ extension [CookieAttribute] {
 
   /// Step 11: the value of the last `Path` attribute.
   var lastPath: [UInt8]? {
-    reversed().lazy.compactMap { if case .path(let path) = $0 { path } else { nil } }.first
+    reversed().lazy.compactMap { if case .path(let path, _) = $0 { path } else { nil } }.first
+  }
+
+  /// Whether the last `Path` attribute's value is its path ("has-path" in
+  /// draft-ietf-httpbis-layered-cookies).
+  var hasExplicitPath: Bool {
+    reversed().lazy.compactMap { if case .path(_, let isExplicit) = $0 { isExplicit } else { nil } }
+      .first ?? false
   }
 
   /// Step 17: the value of the last `SameSite` attribute.

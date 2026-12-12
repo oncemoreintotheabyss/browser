@@ -23,6 +23,7 @@
 require 'json'
 require 'open3'
 require_relative 'lib/build_inputs'
+require_relative 'lib/package_graph'
 
 NO_COMMIT = /\A0+\z/
 
@@ -31,13 +32,6 @@ def run(*command, directory:)
   abort "failed: #{command.join(' ')}" unless status.success?
 
   output
-end
-
-def local_dependencies(package_directory)
-  manifest = JSON.parse(run('swift', 'package', 'dump-package', directory: package_directory), symbolize_names: true)
-  local = manifest.fetch(:dependencies).flat_map { it.fetch(:fileSystem, []) }
-
-  local.map { File.basename(it.fetch(:path)) }
 end
 
 # The packages an app's Xcode project references by relative path.
@@ -52,23 +46,10 @@ def referenced_packages(app_directory)
   end
 end
 
-# The given packages plus everything that depends on them, directly or not.
-def with_dependents(affected, dependencies)
-  loop do
-    dependents = dependencies.keys.select { !affected.include?(it) && dependencies.fetch(it).intersect?(affected) }
-    return affected if dependents.empty?
-
-    affected += dependents
-  end
-end
-
 def affected_packages(packages:, changed:, root:)
   changed_packages = changed.filter_map { it.split('/')[1] if it.start_with?('Packages/') }.uniq & packages
-  return changed_packages if changed_packages.empty?
 
-  dependencies = packages.to_h { [it, local_dependencies(File.join(root, 'Packages', it))] }
-
-  with_dependents(changed_packages, dependencies)
+  PackageGraph.new(root:).with_dependents(changed_packages)
 end
 
 def affected_apps(apps:, changed:, packages:, root:)

@@ -1,4 +1,2 @@
 S11.12_A1.js sloppy
 S11.12_A1.js strict
-tco-cond.js strict
-tco-pos.js strict

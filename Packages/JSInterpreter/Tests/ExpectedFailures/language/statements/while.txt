@@ -12,4 +12,3 @@ cptn-iter.js sloppy
 cptn-iter.js strict
 cptn-no-iter.js sloppy
 cptn-no-iter.js strict
-tco-body.js strict

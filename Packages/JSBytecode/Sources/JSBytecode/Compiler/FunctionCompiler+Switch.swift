@@ -83,7 +83,9 @@ extension FunctionCompiler {
     let mark = nextRegister
     let exception = allocate()
     let start = here
+    catchingDepth += 1
     try compileStatement(block)
+    catchingDepth -= 1
     let end = here
     let toEnd = emitJump { .jump($0) }
     let entry = here

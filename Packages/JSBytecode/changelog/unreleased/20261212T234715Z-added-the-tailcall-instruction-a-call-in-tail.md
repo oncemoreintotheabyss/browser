@@ -1,0 +1,1 @@
+- Added the tailCall instruction: a call in tail position in strict code.

@@ -1,0 +1,62 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 loadConstant(r3, c0)
+  6 createClosure(r4, f1, r2)
+  7 setGlobal(n1, r4)
+  8 return(r3)
+  c0 = "use strict"
+  n0 = f
+  n1 = h
+  global var n1
+  global function n0
+  f0:
+    normal "f" [strict, constructor] length 2 parameters 2 registers 13
+      0 nop
+      1 jumpIfFalse(r2, @8)
+      2 move(r7, r3)
+      3 loadUndefined(r8)
+      4 loadInteger(r10, 1)
+      5 subtract(r9, r2, r10)
+      6 tailCall(r6, r7, 1)
+      7 return(r6)
+      8 move(r8, r3)
+      9 loadUndefined(r9)
+      10 move(r10, r2)
+      11 call(r7, r8, 1)
+      12 return(r7)
+      13 jump(@29)
+      14 move(r7, r6)
+      15 jumpIfFalse(r2, @21)
+      16 move(r9, r3)
+      17 loadUndefined(r10)
+      18 loadInteger(r11, 1)
+      19 tailCall(r8, r9, 1)
+      20 return(r8)
+      21 move(r8, r2)
+      22 jumpIfTrue(r8, @28)
+      23 move(r9, r3)
+      24 loadUndefined(r10)
+      25 getTemplateObject(r11, 0)
+      26 loadInteger(r12, 2)
+      27 tailCall(r8, r9, 2)
+      28 return(r8)
+      29 loadUndefined(r5)
+      30 return(r5)
+      n0 = g
+      n1 = n
+      n2 = e
+      t0 = cooked ["", ""] raw ["", ""]
+      handler [8, 13) -> @14 in r6
+  f1:
+    arrow "h" [strict] length 1 parameters 1 registers 7
+      0 nop
+      1 loadInteger(r4, 0)
+      2 move(r5, r2)
+      3 loadUndefined(r6)
+      4 tailCall(r4, r5, 0)
+      5 return(r4)
+      n0 = g

@@ -16,5 +16,3 @@ cptn-no-else-true-abrupt-empty.js sloppy
 cptn-no-else-true-abrupt-empty.js strict
 cptn-no-else-true-nrml.js sloppy
 cptn-no-else-true-nrml.js strict
-tco-else-body.js strict
-tco-if-body.js strict

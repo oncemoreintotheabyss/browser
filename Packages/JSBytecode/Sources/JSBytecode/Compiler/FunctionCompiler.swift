@@ -37,6 +37,9 @@ struct FunctionCompiler {
   var isDerivedConstructor = false
   /// The register holding a generator function's generator object.
   var generatorRegister: Register?
+  /// How many `try` blocks with a `catch` enclose the code being compiled:
+  /// a call inside one is never in tail position.
+  var catchingDepth = 0
 
   init(
     unit: CompilationUnit,

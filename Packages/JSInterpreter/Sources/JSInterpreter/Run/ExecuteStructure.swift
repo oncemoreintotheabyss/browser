@@ -42,6 +42,8 @@ extension JSRuntime {
       setHomeObject(value(function, state), home: value(home, state))
     case .callWithSpread(let destination, let first):
       try callWithSpread(destination, first, &state)
+    case .tailCall(let destination, let first, let count):
+      try tailCall(destination, first, Int(count), &state)
     case .construct(let destination, let first, let count):
       try construct(destination, first, Int(count), &state)
     case .constructWithSpread(let destination, let first):

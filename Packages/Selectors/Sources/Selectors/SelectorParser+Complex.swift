@@ -31,7 +31,8 @@ extension SelectorParser {
       }
       // Nothing follows a pseudo-element (section 3.6.5), and what
       // qualifies a pseudo-element is a compound selector.
-      guard unit.pseudoElement == nil, !context.qualifiesPseudoElement else { return nil }
+      guard unit.pseudoElement == nil, !context.qualifiesPseudoElement, !context.compoundOnly
+      else { return nil }
       guard let combinator = Self.parseCombinator(&cursor, afterWhitespace: hadWhitespace) else {
         return nil
       }

@@ -14,6 +14,10 @@ extension SelectorMatcher {
       !hasSiblingOfSameType(element, fromEnd: false)
     case .has(let selectors):
       matchesAny(selectors, anchoredAt: element)
+    case .host, .hostContext:
+      // Only an element of a shadow tree sees its host, and no tree here
+      // has shadow trees yet.
+      false
     case .heading(let levels):
       tree.headingLevel(of: element).map { level in levels?.contains(level) ?? true } ?? false
     case .lang(let ranges):

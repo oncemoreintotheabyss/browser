@@ -66,6 +66,16 @@ struct SelectorContext {
   /// action pseudo-classes and logical combinations of them are valid
   /// there (section 3.6.3).
   var qualifiesPseudoElement = false
+
+  /// Whether the pseudo-element qualified is `::part()`, after which any
+  /// pseudo-class may appear that is not tree-structural and not `:has()`
+  /// (CSS Shadow Parts, section 4.2).
+  var qualifiesPart = false
+
+  /// Whether the selector must be a compound selector: inside `:host()`,
+  /// `:host-context()`, and `::slotted()`, and the logical combinations
+  /// within them (CSS Scoping).
+  var compoundOnly = false
 }
 
 extension SelectorParser {

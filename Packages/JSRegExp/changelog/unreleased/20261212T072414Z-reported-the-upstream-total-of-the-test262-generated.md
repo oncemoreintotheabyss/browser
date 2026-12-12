@@ -1,0 +1,1 @@
+- Reported the upstream total of the test262 generated RegExp row.

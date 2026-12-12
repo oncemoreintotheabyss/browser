@@ -38,6 +38,7 @@ import Testing
       path: "test/\(directory)",
       passing: files.count - failures.count,
       total: files.count,
+      upstreamTotal: files.count,
       expectedFailures: ExpectedFailures.count(in: directory)
     ).write()
     try ExpectedFailures.check(failures, in: directory)

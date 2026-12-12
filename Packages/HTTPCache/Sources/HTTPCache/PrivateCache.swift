@@ -35,9 +35,31 @@ public struct PrivateCache: HTTPCachePartition {
   ///
   /// https://fetch.spec.whatwg.org/#determine-the-http-cache-partition
   static func primaryKey(_ url: WebURL, for request: Request) -> String {
+    primaryKey(url, for: request, includingCredentials: includesCredentials(request))
+  }
+
+  /// The cache key with or without credentials: a request without them has `anonymous` and a
+  /// space before the URL, which neither a partition key nor a URL can be, so the two never
+  /// share stored responses (whatwg/fetch#1253).
+  static func primaryKey(_ url: WebURL, for request: Request, includingCredentials: Bool)
+    -> String
+  {
     // A serialized URL's first `#` starts its fragment: earlier ones are percent-encoded.
-    let key = String(url.serialized.prefix { $0 != "#" })
+    let serialized = String(url.serialized.prefix { $0 != "#" })
+    let key = includingCredentials ? serialized : "anonymous \(serialized)"
     return request.networkPartitionKey.map { "\($0) \(key)" } ?? key
+  }
+
+  /// HTTP-network-or-cache fetch's includeCredentials: the credentials mode is "include", or
+  /// "same-origin" with response tainting "basic".
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
+  static func includesCredentials(_ request: Request) -> Bool {
+    switch request.credentialsMode {
+    case .include: true
+    case .sameOrigin: request.responseTainting == .basic
+    case .omit: false
+    }
   }
 
   /// Whether `first` and `second` have the same tuple origin.
@@ -137,14 +159,23 @@ public struct PrivateCache: HTTPCachePartition {
   }
 
   public func invalidate(for request: Request, response: Response) async {
-    await store.removeAll(for: Self.primaryKey(request.currentURL, for: request))
+    await removeAll(for: request.currentURL, in: request)
     // Section 4.4: and the URLs in `Location` and `Content-Location`, when same-origin.
     for name in ["Location", "Content-Location"] {
       guard let value = response.headerList.get(name),
         let url = WebURL(value, base: request.currentURL),
         Self.isSameOrigin(url, request.currentURL)
       else { continue }
-      await store.removeAll(for: Self.primaryKey(url, for: request))
+      await removeAll(for: url, in: request)
+    }
+  }
+
+  /// Removes the responses stored for `url` in the request's partition, with credentials and
+  /// without.
+  private func removeAll(for url: WebURL, in request: Request) async {
+    for includingCredentials in [true, false] {
+      await store.removeAll(
+        for: Self.primaryKey(url, for: request, includingCredentials: includingCredentials))
     }
   }
 

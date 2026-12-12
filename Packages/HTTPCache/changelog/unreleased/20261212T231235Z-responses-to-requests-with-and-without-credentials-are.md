@@ -1,0 +1,1 @@
+- Responses to requests with and without credentials are now stored apart.

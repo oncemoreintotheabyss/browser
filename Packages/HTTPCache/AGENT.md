@@ -38,7 +38,7 @@ web-platform-tests' `fetch/http-cache/*.any.js` (BSD-3-Clause) at `81d7e265a21b3
 | `304-update.any.js` | 5 | 5 |
 | `cache-mode.any.js` | 5 | 5 |
 | `cc-request.any.js` | 12 | 12 |
-| `credentials.tentative.any.js` | 0 | 2 |
+| `credentials.tentative.any.js` | 2 | 2 |
 | `freshness.any.js` | 17 | 17 |
 | `heuristic.any.js` | 17 | 17 |
 | `invalidate.any.js` | 15 | 15 |
@@ -48,7 +48,7 @@ web-platform-tests' `fetch/http-cache/*.any.js` (BSD-3-Clause) at `81d7e265a21b3
 | `status.any.js` | 26 | 26 |
 | `vary.any.js` | 14 | 14 |
 
-The 14 failures: `No-Vary-Search`, which the cache does not read; keying stored responses by credentials mode (Firefox's behaviour, which the tentative file expects); the four 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
+The 12 failures: `No-Vary-Search`, which the cache does not read; the four 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
 
 The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start. `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw), and `WPTRequestCacheServer` ports `resources/cache.py` for every origin. Lists are `Tests/ExpectedFailures/wpt/fetch/api/request/<file>.txt`.
 
@@ -70,6 +70,7 @@ Upstream's server-state check never fails for an expected header the server did 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Responses to requests with and without credentials are stored apart**, by Firefox's rule that the tentative web-platform-tests expect, before whatwg/fetch#1253 settles: a request without credentials (Fetch's includeCredentials, worked out here from the credentials mode and response tainting, which Fetch keeps internal) has `anonymous` in its primary key; one with them keeps the key it had, so stored entries are still found. An unsafe request invalidates both. Rejected: one shared entry, as the standard has it today, which lets an anonymous request be answered with a response personalised by cookies.
 - **A request's `max-age=0` always validates** (but a fresh `immutable` response), though section 5.2.1.1 allows an age of 0: ages are whole seconds, so a response stored a moment ago has age 0, and Fetch's "no-cache" mode sends `max-age=0` to mean "validate whatever matches". Rejected: Fetch validating every stored response in "no-cache" mode, which would also validate `immutable` ones on a reload.
 - **web-platform-tests' `fetch/http-cache` and `request-cache` tests are exported to JSON by Node and committed, like cache-tests.** The files build their tests with a little JavaScript (loops over statuses, `http_content()`, `location`, `now`), which `script/export-wpt-http-cache` evaluates with `http_content()` made deterministic and `new Date()` the test clock's start. Rejected: evaluating them in JavaScriptCore at test time (Fetch's subtest counter does, but the tests would then depend on a JavaScript engine to read data), and transcribing them by hand. The port keeps `http-cache.js`'s quirks: a sent header is compared only when its third member is `true`, a request marked `skip` shifts the data of the requests after it, and a request that never reached the server fails only when its entry is checked.
 

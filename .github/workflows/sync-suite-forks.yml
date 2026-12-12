@@ -1,0 +1,37 @@
+# Keeps the project's forks of upstream conformance suites in step with
+# upstream, so script/fetch-suite finds new pins in them. Every fork in the
+# organization is synced; a new fork needs no change here. The forks never
+# carry commits of their own, so a sync is always a fast-forward.
+name: Sync suite forks
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fast-forward every fork from its upstream
+        env:
+          # A fine-grained token for the organization with read and write
+          # access to the contents of its repositories. GITHUB_TOKEN can only
+          # write to this repository.
+          GH_TOKEN: ${{ secrets.SUITE_FORKS_TOKEN }}
+          OWNER: oncemoreintotheabyss
+        run: |
+          set -e
+          failed=0
+          for fork in $(gh repo list "$OWNER" --fork --limit 200 --json name --jq '.[].name'); do
+            branch=$(gh api "repos/$OWNER/$fork" --jq .default_branch)
+            if gh api -X POST "repos/$OWNER/$fork/merge-upstream" -f branch="$branch" --jq .message; then
+              echo "$fork: synced $branch"
+            else
+              echo "::error::$fork: could not sync $branch"
+              failed=1
+            fi
+          done
+          exit "$failed"

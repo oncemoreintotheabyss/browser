@@ -1,0 +1,1 @@
+- Fetched conformance suites from the project's own forks, with upstream as the fallback, and synced the forks daily.

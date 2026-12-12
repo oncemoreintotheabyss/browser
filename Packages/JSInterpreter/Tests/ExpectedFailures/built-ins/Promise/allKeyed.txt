@@ -12,8 +12,6 @@ ctx-ctor-constructed.js sloppy
 ctx-ctor-constructed.js strict
 ctx-ctor-throws.js sloppy
 ctx-ctor-throws.js strict
-ctx-non-ctor.js sloppy
-ctx-non-ctor.js strict
 extensible.js sloppy
 extensible.js strict
 get-value-not-called-for-non-enumerable.js sloppy

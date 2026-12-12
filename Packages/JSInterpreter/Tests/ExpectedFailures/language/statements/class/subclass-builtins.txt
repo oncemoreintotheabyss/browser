@@ -1,2 +1,0 @@
-subclass-Promise.js sloppy
-subclass-Promise.js strict

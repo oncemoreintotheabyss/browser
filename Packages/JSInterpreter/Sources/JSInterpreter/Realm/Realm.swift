@@ -55,6 +55,8 @@ enum Intrinsic: Hashable {
   case iteratorHelperPrototype
   case mapIteratorPrototype
   case mapPrototype
+  case promiseConstructor
+  case promisePrototype
   case regExpConstructor
   case regExpPrototype
   case regExpStringIteratorPrototype
@@ -144,6 +146,7 @@ extension JSRuntime {
     installTypedArrayBuiltins(&context)
     installDataViewBuiltins(&context)
     installAtomicsBuiltins(&context)
+    installPromiseBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

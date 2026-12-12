@@ -1,0 +1,65 @@
+{
+  "root": {
+    "node": 1,
+    "element": "html",
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 2,
+        "element": "body",
+        "style": {
+          "display": "block",
+          "margin-bottom": 8,
+          "margin-left": 8,
+          "margin-right": 8,
+          "margin-top": 8
+        },
+        "children": [
+          {
+            "node": 3,
+            "element": "fieldset",
+            "style": {
+              "align-items": "center",
+              "border-bottom-style": "solid",
+              "border-bottom-width": 1,
+              "border-left-style": "solid",
+              "border-left-width": 1,
+              "border-right-style": "solid",
+              "border-right-width": 1,
+              "border-top-style": "solid",
+              "border-top-width": 1,
+              "display": "flex",
+              "flex-direction": "column",
+              "justify-content": "center",
+              "margin-left": 2,
+              "margin-right": 2,
+              "min-height": 200,
+              "min-width": "min-content",
+              "position": "relative",
+              "width": 200
+            },
+            "children": [
+              {
+                "node": 4,
+                "element": "legend",
+                "style": { "display": "block", "padding-left": 2, "padding-right": 2 },
+                "children": [{ "node": 5, "text": "Legend" }]
+              },
+              {
+                "node": 6,
+                "element": "div",
+                "style": {
+                  "background-color": { "red": 1, "green": 0.6470588235294118, "blue": 0, "alpha": 1 },
+                  "display": "block",
+                  "height": 100,
+                  "width": 100
+                }
+              },
+              { "node": 7, "text": "\n" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ import StyleOutput
 enum Fixture: String, CaseIterable {
   case backgrounds
   case everyProperty = "every-property"
+  case fieldset
   case generatedContent = "generated-content"
   case headingsAndParagraphs = "headings-and-paragraphs"
   case images
@@ -34,6 +35,7 @@ enum Fixture: String, CaseIterable {
 enum InvalidFixture: String, CaseIterable {
   case elementWithoutStyle = "element-without-style"
   case textWithChildren = "text-with-children"
+  case textWithElementName = "text-with-element-name"
   case textWithReplacedContent = "text-with-replaced-content"
   case unknownKeyword = "unknown-keyword"
   case unknownNodeKey = "unknown-node-key"

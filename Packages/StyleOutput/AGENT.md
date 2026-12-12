@@ -15,7 +15,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 - `ComputedStyle`: one typed member per CSS longhand, named after the property in lowerCamelCase (`margin-top` is `marginTop`). `ComputedStyle()` and `ComputedStyle.initial` have every property at its initial value. `ComputedStyle(inheritingFrom:)` is what an element starts from before declarations apply: inherited properties from the parent, the rest initial. It is also the style of an anonymous box.
 - `StyleProperty`: every property as a case whose raw value is the CSS name, with `isInherited`. Style uses it to drive inheritance; it is also the key set of a style's JSON.
 - Value types, one file each in `Sources/StyleOutput/Values/`: `LengthPercentage`, `LengthPercentageOrAuto`, `PreferredSize`, `MaximumSize`, `Display` (with `DisplayOutside`, `DisplayInside`, `DisplayInternal`), `Position`, `FloatSide`, `Clear`, `BoxSizing`, `Containment` (`contain`: `"none"` or a list of `size`, `inline-size`, `layout`, `style`, `paint` in JSON; `strict` and `content` are lists too), `Overflow`, `LineStyle`, `CornerRadius`, `StyleColor`, `AbsoluteColor`, `FontFamily`, `GenericFontFamily`, `FontStyle`, `LineHeight`, `ListStylePosition`, `ListStyleType`, `TextAlign`, `TextDecorationLine`, `TextDecorationStyle`, `TextDecorationThickness`, `TextUnderlineOffset`, `Shadow`, `WhiteSpaceCollapse`, `TextWrapMode`, `WordBreak`, `OverflowWrap`, `VerticalAlign`, `Direction`, `WritingMode`, `Visibility`, `ZIndex`, `TabSize`, `LineBreak`, and for flex layout `FlexDirection`, `FlexWrap`, `FlexBasis` (`content` or a `PreferredSize`), `ContentDistribution` (`justify-content`, `align-content`), `ItemAlignment` (`align-items`, `align-self`, `justify-items`, `justify-self`), and `Gap`; for grid layout `GridTrackSize` and `TrackBreadth` (track lists are arrays, `repeat()` expanded, empty for `none`; in JSON a breadth is a length, `{ "fr": 1 }`, or a keyword, and a size may be `{ "minmax": [min, max] }` or `{ "fit-content": … }`), `GridLine` (`"auto"`, an integer, or `{ "span": 2 }`), and `GridAutoFlow`. `flexGrow` and `flexShrink` are numbers and `order` an integer. `letterSpacing` and `wordSpacing` are plain CSS pixels.
-- `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
+- `StyledTree`: the tree. Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `elementName(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
 - `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `pixelWidth`, `pixelHeight`, `naturalAspectRatio`. Set with `StyledTree.setReplacedContent(_:of:)`, read with `replacedContent(of:)`.
 - `StyledNodeID`: names one node of one tree. `StyledNodeKind`: element or text. `StyledNodeOrigin` and `PseudoElement`: which document node, or which pseudo-element of it, a styled node came from.
 
@@ -34,6 +34,7 @@ Rules Style must keep and Layout relies on:
 - `color` is never `currentcolor`. Other colors may be: `StyleColor.currentColor` is resolved by whoever uses it, with `resolved(currentColor:)`.
 - `vertical-align` percentages are already lengths.
 - `display` is already adjusted for floats, absolute positioning, and the root element (blockification). Layout takes it as given.
+- `overflow-x` or `overflow-y` is never `visible` beside `auto`, `hidden`, or `scroll` on the other axis: it is already `auto` (CSS Overflow 3, section 3.1). `clip` is not scrollable and leaves `visible` alone. So a box scrolls in an axis exactly when that axis is neither `visible` nor `clip`.
 - All properties are physical longhands. Logical properties (`margin-inline-start`) and shorthands (`margin`, `overflow`, `white-space`) are mapped by Style. `white-space` is its two longhands, `whiteSpaceCollapse` and `textWrapMode`.
 - Padding and border widths are never negative.
 
@@ -44,6 +45,7 @@ Rules Style must keep and Layout relies on:
 - Comments, doctypes, and processing instructions are left out.
 - Generated content is spelled out as nodes, because Layout cannot run the cascade. A `::marker`, `::before`, or `::after` is an element node whose `origin` names the originating element and the pseudo-element, placed where CSS puts it (marker first, then `::before`, then the element's children, then `::after`), with its text as a text node inside carrying the same origin. Style resolves counters and `content` to that text.
 - A `::marker` node is the first child of an element whose `display` is a list item (`isListItem`) and whose marker has content: its text is already the marker string (`"1. "`, `"• "`). Layout places it by the list item's `listStylePosition`: `inside` lays it out as the first inline box of the item; `outside` takes it out of flow and puts it before the start edge of the item's first line box, aligned to that line's baseline, without affecting the line (CSS Lists 3, section 3.5, and the `::marker` box of section 3.1). `listStyleType` says how the marker was made, for a layout that treats bullets and numbers differently; it is not to be turned into text again.
+- An HTML element carries its local name, `elementName(of:)` (`"fieldset"`), for the rendering rules HTML gives particular elements (the anonymous content box of a `fieldset`). It is nil for a pseudo-element, an element in another namespace, and text.
 - `StyledNodeOrigin.node` is a `UInt64` the builder chooses and maps back to its own node. Nothing downstream interprets it.
 - A replaced element (an `<img>`) is an element node with `replacedContent(of:)`: the number of the image to draw (`ReplacedContent.image`, nil when it has not loaded) and its natural width and height in CSS pixels (nil when unknown), and its size in its own pixels when that differs (density correction), which is what Paint's source rectangle is in. Its children, if any, are not laid out. Its `width` and `height` attributes are already in its style as presentational hints. Layout sizes it from its style and natural dimensions (CSS 2, sections 10.3.2 and 10.6.2); Paint draws the image over its content box.
 - A `canvas` is replaced the same way, with no image and its bitmap's size as its natural size.
@@ -81,7 +83,7 @@ A styled tree is nested the way the document is:
 } }
 ```
 
-A node with `text` is a text run. Any other node is an element and must have `style`; `children` may be left out. A replaced element has `"replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }`, each key optional, `{}` for an image that has not loaded. Reading a file adds nodes in document order, so `StyledNodeID`s count up from 0 in the order nodes appear in the file. Layout's fixtures refer to styled nodes by that number.
+A node with `text` is a text run. Any other node is an element and must have `style`; `children` may be left out, and so may `element`, its HTML local name (`"element": "fieldset"`), which fixtures give only where it matters. A replaced element has `"replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }`, each key optional, `{}` for an image that has not loaded. Reading a file adds nodes in document order, so `StyledNodeID`s count up from 0 in the order nodes appear in the file. Layout's fixtures refer to styled nodes by that number.
 
 `Tests/Fixtures/every-property.json` shows every property once with a value that is not its initial value, and `EveryPropertyTests` pins it.
 
@@ -90,6 +92,7 @@ A node with `text` is a text run. Any other node is an element and must have `st
 `Tests/Fixtures/*.json`, each a `StyledTree`. All are written by hand, with the values a browser's default style sheet would give (`body` margin 8, `h1` 32 pixels bold with margins of 21.44, `p` margins of 16).
 
 - `every-property.json`: one element with every property set to something other than its initial value.
+- `fieldset.json`: the styled tree of web-platform-tests' `css/css-flexbox/fieldset-as-container-justify-center.tentative.html`, every element named: a column flex `fieldset` with a `min-height` of 200 and `justify-content: center`, holding a `legend` and a 100 by 100 `div`.
 - `generated-content.json`: a list whose items have `::marker` nodes; an inline element with `::before` and `::after`; a `display: contents` element with a block child.
 - `headings-and-paragraphs.json`: `html`, a `display: none` `head`, and a `body` with two headings and three paragraphs, with the white space text nodes a real document has between them. One paragraph has a line break in its source text, one is centered.
 - `images.json`: a paragraph with text around two `img` elements, one showing image 1 (natural size 4 by 2, the size of `DisplayList`'s `images.json` image 1 and `Images`' `rgba-4x2.png`) at a `width` of 40 and a `height` of 20, one not loaded at 20 by 10; then a block-level `img` showing image 1 at density 2 (natural size 2 by 1, 4 by 2 pixels) at its natural size.
@@ -121,6 +124,10 @@ Initial values and "Inherited" come from each property's definition table in its
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### An HTML element's local name is on the node, as a string
+
+HTML's rendering section gives some elements boxes CSS cannot describe (a `fieldset`'s anonymous content box and rendered `legend`, later `button` and `details`), so Layout needs to know which element a box is. The node carries the HTML local name, nil outside the HTML namespace, given when the element is added. Rejected: a fieldset flag (one contract change per element); a closed enum of element kinds (the same, one case at a time); the namespace too (no rendering rule needs a foreign element's name yet). Optional in JSON so existing fixtures stay valid; a fixture that leaves it out describes elements with no element-specific rendering.
 
 ### Background images are URLs in the style and loaded images on the tree
 

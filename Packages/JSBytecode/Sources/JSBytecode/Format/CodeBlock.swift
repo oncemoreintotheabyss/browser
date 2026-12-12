@@ -24,6 +24,8 @@ public struct CodeBlock: Hashable, Sendable {
   public var constants: [Constant]
   /// Identifiers and property names, as UTF-16 code units.
   public var names: [[UInt16]]
+  /// The strings of each tagged template, one per site.
+  public var templates: [TemplateStrings]
   public var functions: [CodeBlock]
   /// Innermost first, so the first handler that covers a position is the
   /// one to use.
@@ -47,6 +49,7 @@ public struct CodeBlock: Hashable, Sendable {
     instructions = []
     constants = []
     names = []
+    templates = []
     functions = []
     handlers = []
     lineTable = LineTable()

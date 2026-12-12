@@ -9,8 +9,9 @@ extension FunctionCompiler {
     into destination: Register,
     at node: JSNodeID
   ) throws(JSCompileError) {
-    if case .privateName = tree[left].kind {
-      throw error("Private names are not supported yet", at: left)
+    if Self.isPrivateName(tree[left].kind) {
+      try compilePrivateIn(left, right, into: destination, at: node)
+      return
     }
     let mark = nextRegister
     let leftValue = try compileOperand(left, before: tree[right].range)

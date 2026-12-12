@@ -3,7 +3,7 @@ import JSParser
 extension CompilationUnit {
   /// A binding goes in a register unless something outlives the frame or
   /// reaches it by name: a Script's top-level bindings are global, captured
-  /// bindings get a slot in their scope's environment, and a named function
+  /// bindings and private names get a slot in their scope's environment, and a named function
   /// expression's name is the callee itself unless captured.
   mutating func placeBindings() {
     for (index, scope) in analysis.scopes.enumerated() {
@@ -14,7 +14,10 @@ extension CompilationUnit {
       var slots: UInt16 = 0
       for bindingID in scope.bindings {
         let binding = analysis[bindingID]
-        if binding.flags.contains(.captured) {
+        // The analysis resolves a private name from its class's scope, not
+        // the function using it, so it never marks one captured; nearly all
+        // are used by methods and initializers, so all get a slot.
+        if binding.flags.contains(.captured) || binding.kind == .privateName {
           placements[Int(bindingID.index)] = .slot(slots)
           slots += 1
         } else if binding.kind == .functionName {

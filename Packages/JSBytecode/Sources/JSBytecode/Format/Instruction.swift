@@ -191,6 +191,26 @@ public enum Instruction: Hashable, Sendable {
   /// `super[key] = value`: key, value.
   case setSuperProperty(Register, Register)
 
+  // MARK: Private names
+
+  /// NewPrivateName: destination, and its description (`#x`) as a string
+  /// constant.
+  case newPrivateName(Register, ConstantIndex)
+  /// A private method (kind 0), getter (1), or setter (2): home object,
+  /// private name, function, kind. Keeps the function in the name and sets
+  /// its [[HomeObject]]; `addPrivateElement` gives it to an object.
+  case definePrivateMethod(Register, Register, Register, UInt8)
+  /// PrivateFieldAdd, or PrivateMethodOrAccessorAdd for the name of a
+  /// method or an accessor (the value is then ignored): object, private
+  /// name, value.
+  case addPrivateElement(Register, Register, Register)
+  /// PrivateGet: destination, object, private name.
+  case getPrivate(Register, Register, Register)
+  /// PrivateSet: object, private name, value.
+  case setPrivate(Register, Register, Register)
+  /// `#x in object`: destination, private name, object.
+  case hasPrivate(Register, Register, Register)
+
   // MARK: Generators
 
   /// The end of a generator function's declaration instantiation: makes

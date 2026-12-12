@@ -56,20 +56,20 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 25,876 | 44,709 |
-| expressions | 12,444 | 21,394 |
-| statements | 9,495 | 18,119 |
-| literals | 868 | 1,041 |
-| identifiers | 415 | 535 |
+| all | 30,318 | 44,709 |
+| expressions | 14,889 | 21,394 |
+| statements | 11,837 | 18,119 |
+| literals | 948 | 1,041 |
+| identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
-| function-code | 235 | 281 |
+| function-code | 266 | 281 |
 | asi | 204 | 204 |
-| types | 187 | 211 |
-| arguments-object | 234 | 460 |
+| types | 201 | 211 |
+| arguments-object | 312 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
-Most failures are built-ins that do not exist yet (J-4), then async functions, private names, and `yield*` (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then async functions and `yield*` (not compiled yet), then modules and `eval`.
 
 ## Benchmark
 
@@ -90,6 +90,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 Newest first. What was chosen, what was rejected, and why.
 
 - **A data block holds at most 2^32 bytes.** CreateByteDataBlock throws a RangeError when a block cannot be made, and test262 asks for petabytes to see it; past 4 GiB (for `maxByteLength` too) this engine says so up front instead of letting the allocation fail. A resizable buffer allocates only its current length.
+- **An object's private elements live in their Private Names, not in the object.** A Private Name is an object no script can reach, with internal slots of kind `privateName`; the objects that have its element are its ephemerons, each with a field's value (or a brand for a method or accessor, which the name itself holds). So private elements are never among an object's properties (`Object.freeze`, `Reflect.ownKeys`, and later Proxy never see them) and die with the object or the class. Rejected: private symbols as property keys in the heap, which would need JSHeap's own-keys, freezing, and lookups to skip them. Adding a private element to a non-extensible object throws, as the stage 3 proposal nonextensible-applies-to-private asks, which test262 tests.
 - **Iterator helpers are Swift step functions, not suspended closures.** The specification writes each helper as an abstract closure that yields; here an Iterator Helper keeps its [[UnderlyingIterator]], callback or count, counter, [[GeneratorState]], and flatMap's inner iterator in internal slots (`IteratorHelperRecord`), and `next` runs the helper's step from those slots to its next value. Rejected: running the helpers on the generator machinery, which suspends bytecode frames, not Swift code.
 - **Date's local time is Foundation's `TimeZone`, asked one instant at a time.** LocalTime asks `secondsFromGMT(for:)` at the instant. UTC of a local time tries the offsets a day before and a day after and keeps the instants that map back to it: the earliest when there are two (clocks fall back), and the offset from before the transition when there is none (clocks spring forward), as ECMA-262 asks. A transition closer than a day to another is not handled. Rejected: a table of transitions (Foundation already has one), and the `TZ` environment variable in tests (process-wide, so it races between parallel tests); tests set `timeZone` instead.
 - **Date.parse reads the Date Time String Format strictly, then a small fallback.** A string in the format with a field out of range (`2019-02-30`, `24:01`) does not reach the fallback. The fallback reads what `toString` and `toUTCString` print and the common `Month day year` and `M/D/Y` forms, skipping text in parentheses and rejecting any word it does not know, so `Date.parse` round-trips every string Date makes. Two-digit years are 1950 to 2049.

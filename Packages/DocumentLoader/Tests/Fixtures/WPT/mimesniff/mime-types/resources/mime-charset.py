@@ -1,0 +1,2 @@
+<meta charset=utf-8>
+<script>document.write(document.characterSet)</script>

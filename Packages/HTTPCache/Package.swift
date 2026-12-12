@@ -16,12 +16,14 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../Fetch"),
+    .package(path: "../FormEncoding"),
+    .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "HTTPCache",
-      dependencies: ["Fetch", "WebURL"],
+      dependencies: ["Fetch", "FormEncoding", "WebSecurity", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

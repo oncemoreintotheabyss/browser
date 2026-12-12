@@ -30,6 +30,9 @@ public struct CacheEntry: Sendable, Codable, Equatable {
   /// 4.2.3's `request_time` and `response_time`).
   public var requestTime: Date
   public var responseTime: Date
+  /// The request's URL without its fragment, for a response with `No-Vary-Search`, whose
+  /// primary key leaves the query out; nil for others, whose primary key holds it.
+  public var url: String?
 
   public init(
     id: String,
@@ -40,8 +43,10 @@ public struct CacheEntry: Sendable, Codable, Equatable {
     headers: [Field],
     body: [UInt8],
     requestTime: Date,
-    responseTime: Date
+    responseTime: Date,
+    url: String? = nil
   ) {
+    self.url = url
     self.id = id
     self.primaryKey = primaryKey
     self.selectingHeaders = selectingHeaders

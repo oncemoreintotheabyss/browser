@@ -42,6 +42,16 @@ import Testing
     #expect(await store.size <= fileSize * 5 / 2)
   }
 
+  @Test func keepsAnEntrysURL() async throws {
+    let folder = Self.folder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    var entry = Self.entry("a", size: 1)
+    entry.url = "https://example.com/?a=1"
+    await DiskCacheStore(folder: folder).put(entry, replacing: [])
+    let read = await DiskCacheStore(folder: folder).entries(for: "a")
+    #expect(read.map(\.url) == ["https://example.com/?a=1"])
+  }
+
   @Test func countsWhatIsAlreadyInItsFolder() async throws {
     let folder = Self.folder()
     defer { try? FileManager.default.removeItem(at: folder) }

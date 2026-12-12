@@ -1,15 +1,17 @@
 import Testing
 import WPTSubtests
 
-/// The rest of web-platform-tests' `mimesniff` directory: every test file no ratchet here runs
-/// (they need `Blob`, `Request`, navigation, or media elements), reported as not run yet with
-/// its subtests counted, so the "wpt mimesniff" row measures the whole suite.
+/// The rest of web-platform-tests' `mimesniff` directory: every test file no ratchet runs,
+/// reported as not run yet with its subtests counted, so the "wpt mimesniff" row measures the
+/// whole suite. At the pinned commit every file runs; a file a newer pin adds shows up here.
 @Suite struct WPTNotRunYetTests {
   static let directory = "mimesniff"
 
   /// The upstream test files ported by hand and run, each with its subtests counted.
+  /// `charset-parameter.window.js` runs in DocumentLoader, which reports it under this row.
   static let filesRun: Set<String> = [
     "mimesniff/media/media-sniff.window.js",
+    "mimesniff/mime-types/charset-parameter.window.js",
     "mimesniff/mime-types/parsing.any.js",
     "mimesniff/sniffing/html-comment.tentative.window.js",
     "mimesniff/sniffing/html.window.js",
@@ -39,7 +41,6 @@ import WPTSubtests
   @Test func reportsEveryFileNotRunYet() throws {
     let paths = try Self.testFiles().map(\.path).filter { !Self.filesRun.contains($0) }
 
-    #expect(!paths.isEmpty)
     for path in paths {
       try ConformanceResult(
         name: "wpt \(Self.directory)",

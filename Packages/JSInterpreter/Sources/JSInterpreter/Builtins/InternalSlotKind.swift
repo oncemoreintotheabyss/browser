@@ -47,9 +47,15 @@ enum InternalSlotKind: UInt8 {
   /// the keys of `ephemerons`, each with a field's value.
   case privateName
   /// [[OriginalSource]] in `values[0]`, [[OriginalFlags]] in `values[1]`,
-  /// and [[RegExpMatcher]] as a position in the runtime's matcher table in
-  /// `values[2]`.
+  /// [[RegExpMatcher]] as a position in the runtime's matcher table in
+  /// `values[2]`, and Annex B's [[Realm]] (as a realm number) and
+  /// [[LegacyFeaturesEnabled]] in `values[3]` and `values[4]`.
   case regExp
+  /// %RegExp%'s legacy static properties: [[RegExpInput]],
+  /// [[RegExpLastMatch]], [[RegExpLastParen]], [[RegExpLeftContext]],
+  /// [[RegExpRightContext]], and [[RegExpParen1]] to [[RegExpParen9]], in
+  /// `LegacyRegExpStatic` order; `.empty` once invalidated.
+  case regExpLegacyStatics
   /// A RegExp String Iterator: [[IteratingRegExp]], [[IteratedString]],
   /// [[Global]], [[Unicode]], and [[Done]] in `values[0...4]`.
   case regExpStringIterator

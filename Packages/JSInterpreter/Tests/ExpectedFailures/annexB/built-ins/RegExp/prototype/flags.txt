@@ -1,2 +1,0 @@
-order-after-compile.js sloppy
-order-after-compile.js strict

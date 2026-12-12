@@ -1,0 +1,1 @@
+- Added Annex B's RegExp.prototype.compile and RegExp's legacy static properties.

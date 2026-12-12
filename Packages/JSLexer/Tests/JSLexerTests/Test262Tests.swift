@@ -36,7 +36,8 @@ import Testing
       }
       return result
     }
-    try check(results, against: ExpectedFailures(list: "Tokenize"))
+    let upstreamTotal = Test262.upstreamTestCount { !$1.isNegativeSyntax }
+    try check(results, against: ExpectedFailures(list: "Tokenize"), upstreamTotal: upstreamTotal)
   }
 
   /// In the directories about the lexical grammar, every negative syntax test must be a lexical error.
@@ -44,12 +45,7 @@ import Testing
   @Test func negativeLexicalTestsAreRejected() async throws {
     let results = await Test262.scoreDirectories { directory in
       var result = Test262.DirectoryResult()
-      guard
-        Self.lexicalDirectories.contains(where: { directory == $0 || directory.hasPrefix($0 + "/") }
-        )
-      else {
-        return result
-      }
+      guard Self.isLexical(directory) else { return result }
       for fileName in Test262.testFileNames(in: directory) {
         guard let outcome = Test262.tokenize(fileName, in: directory),
           outcome.metadata.isNegativeSyntax
@@ -63,11 +59,18 @@ import Testing
       }
       return result
     }
-    try check(results, against: ExpectedFailures(list: "Reject"))
+    let upstreamTotal = Test262.upstreamTestCount { Self.isLexical($0) && $1.isNegativeSyntax }
+    try check(results, against: ExpectedFailures(list: "Reject"), upstreamTotal: upstreamTotal)
+  }
+
+  /// Whether `directory` is one of `lexicalDirectories` or inside one.
+  private static func isLexical(_ directory: String) -> Bool {
+    lexicalDirectories.contains { directory == $0 || directory.hasPrefix($0 + "/") }
   }
 
   private func check(
-    _ results: [String: Test262.DirectoryResult], against expected: ExpectedFailures
+    _ results: [String: Test262.DirectoryResult], against expected: ExpectedFailures,
+    upstreamTotal: Int
   ) throws {
     if Self.isRecording {
       try expected.record(results)
@@ -84,6 +87,7 @@ import Testing
       path: "test",
       passing: passCount,
       total: testCount,
+      upstreamTotal: upstreamTotal,
       expectedFailures: expectedFailureCount
     ).write()
   }

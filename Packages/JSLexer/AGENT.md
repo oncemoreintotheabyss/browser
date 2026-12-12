@@ -51,6 +51,7 @@ Each has a ratchet in `Tests/ExpectedFailures/<Tokenize or Reject>/`, one list p
 A failure that is not listed fails the run, and so does a listed test that no longer fails, so the lists only shrink.
 After a fix, `JSLEXER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists; read the diff before committing it.
 Both write their counts to `.build/conformance/` as `test262 tokenize` and `test262 reject`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
+Each reports its upstream total, the files its ratchet covers counted from their front matter without tokenizing (`Test262.upstreamTestCount`), which equals the tests run.
 
 What is on the lists today:
 
@@ -68,6 +69,8 @@ Recording never overwrites an existing listing.
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **A test262 file is one upstream test here, not one per mode.** The lexer tokenizes each file once, whatever modes its front matter asks for. Rejected: counting a strict and a sloppy run per file as JSParser and JSInterpreter do, which would leave half of every row out of reach of a ratchet that has no modes.
 
 - **`JSKeyword` has `using`, as a contextual keyword.** The specification's grammar uses it (`UsingDeclaration`) although its prose list of contextual keywords does not mention it yet. Words from proposals that are not in ECMA-262 (`accessor`, `defer`, `source`) are left out.
 - **`@` is not a punctuator.** Decorators are a proposal, not part of ECMA-262, so the twenty test262 decorator tests are expected failures. Add `@` in the same change that JSParser starts on decorators.

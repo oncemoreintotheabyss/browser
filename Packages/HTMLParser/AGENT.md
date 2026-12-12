@@ -86,7 +86,7 @@ How they are run:
 - The ratchets are `HTML5LibTokenizerTests` and `HTML5LibTreeConstructionTests`. They fail when a test fails that is not listed, and when a listed test passes. The lists only shrink.
 - After making tests pass, rewrite the lists with `HTMLPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` and check that the diff only removes lines.
 - `HTMLPARSER_SHOW_FAILURES=1 script/test` prints what each failing test produced next to what it expected.
-- Both ratchets write one result per upstream file to `.build/conformance/` with `ConformanceResult.swift` (a copy of the repo's template), under the names `html5lib tokenizer` and `html5lib tree construction`.
+- The tokenizer ratchet writes one result per upstream file to `.build/conformance/` with `ConformanceResult.swift` (a copy of the repo's template), under the name `html5lib tokenizer`. The tree-construction ratchet writes none: `DocumentParser` reports that row.
 
 Tokenizer:
 
@@ -107,6 +107,7 @@ Tree construction:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Only `DocumentParser` reports "html5lib tree construction".** Both packages ran the same suite under one row name, so the report added them together and counted every run twice. `DocumentParser` builds a real DOM, which is what the suite tests, so its numbers are the row; this package keeps its ratchet as a test. Rejected: two rows with different names, which shows one suite twice.
 - **Whether a document is an iframe srcdoc document is an initializer argument.** It is a fact about the consumer's document (its URL is `about:srcdoc`), and the "initial" insertion mode reads it to skip the quirks decision. The DOCTYPE's own parse error is still reported, as the specification says. The "parser cannot change the mode" flag is left out: nothing in the HTML standard sets it. Rejected: an options struct for one boolean, and taking the document URL (URL matching is not this package's job).
 - **There is no nesting depth limit yet.** The specification allows one and browsers have one (512 in Blink). Without it, twenty thousand nested `<div>` (100 KB) take about 1.2 s in a release build, because every block start tag searches the whole stack for a `p` in button scope. Rejected for now: picking a limit before there is a consumer to agree it with.
 - **An open element's category is worked out once.** Whether it is in the special category and whether it bounds a scope are stored when the element is created, and "parsing template contents" is read off the stack of template insertion modes, which is not empty exactly when a template is open or is the context element. Scope searches then cost one comparison per element. For reference, a release build parsed 8.7 MB of ordinary markup into 1.6 million events in 1.1 s (about 8 MB/s) on an Apple Silicon Mac, measured once with a throwaway test; it was 2.0 s before this change. Rejected for now: interning element names as integers, the likely next step for speed.

@@ -30,7 +30,7 @@ extension JSRuntime {
       try privateSet(value(object, state), value(name, state), value(source, state))
     case .hasPrivate(let destination, let name, let object):
       set(destination, state, try privateIn(value(name, state), value(object, state)))
-    default: preconditionFailure("Unhandled instruction \(instruction)")
+    default: try executeWith(instruction, &state)
     }
   }
 

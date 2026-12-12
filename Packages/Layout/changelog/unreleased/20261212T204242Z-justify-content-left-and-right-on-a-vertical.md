@@ -1,0 +1,1 @@
+- justify-content: left and right on a vertical row of a flex container align to line-left and line-right.

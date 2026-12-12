@@ -23,6 +23,12 @@ struct FlexAxes: Hashable, Sendable {
   var isCrossReversed: Bool
   /// Whether items may wrap onto more lines.
   var isMultiLine: Bool
+  /// Whether the main axis is the inline axis (`row`, `row-reverse`).
+  var isMainInline: Bool
+  /// On an inline main axis, whether the main start is line-left (CSS
+  /// Writing Modes 4, section 6.4): the left in horizontal writing, the
+  /// top in vertical writing, the bottom in `sideways-lr`.
+  var isLineLeftAtMainStart: Bool
 
   init(container style: ComputedStyle) {
     let isRow = style.flexDirection == .row || style.flexDirection == .rowReverse
@@ -38,5 +44,7 @@ struct FlexAxes: Hashable, Sendable {
     isMainReversed = (isRow ? isInlineReversed : isBlockReversed) != isFlexReversed
     isCrossReversed = (isRow ? isBlockReversed : isInlineReversed) != isWrapReversed
     isMultiLine = style.flexWrap != .noWrap
+    isMainInline = isRow
+    isLineLeftAtMainStart = isMainReversed == (style.writingMode == .sidewaysLeftToRight)
   }
 }

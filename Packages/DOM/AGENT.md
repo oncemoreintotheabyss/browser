@@ -16,6 +16,7 @@ Exposed to other packages:
 
 - `DOMTree`: a value that owns every node of a group of documents that can exchange nodes. All reading and mutation goes through it.
 - `NodeID`: a small `Sendable`, `Hashable` handle naming one node of a `DOMTree`. It says nothing about how nodes are stored.
+- `DocumentOrigin` and `OpaqueOriginID`: a document's origin, compared with `==` for same origin.
 - `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `Namespace`, `DOMError`, `DOMChange`: plain values.
 - `AttributeNodeID`: a handle naming one `Attr` node, which is not a node of the tree (see "Attr nodes are a side table").
 - Ranges and selection, plain values: `BoundaryPoint`, `BoundaryPointPosition`, `StaticRange`, `TextPart`, `Selection`, `SelectionDirection`; on the tree, `index(of:)`, `length(of:)`, `position(of:relativeTo:)`, `precedes(_:_:)`, `isValid(_: StaticRange)`, `isContained(_:in:)`, `textParts(in:)`, and `string(of:)`.
@@ -25,7 +26,7 @@ Consumed from other packages: nothing.
 What each consumer is expected to use:
 
 - A tree builder: `createDocument`, the non-throwing `createElement(localName:namespace:prefix:in:)`, `setAttribute(_: Attribute, on:)`, `createTextNode`, `createComment`, `createProcessingInstruction(uncheckedTarget:data:in:)`, `createDocumentType(name:...)`, `append`, `insert`, `setMode`, and `templateContents(of:)`, the fragment a `template`'s children go into. `append` and `insert` throw when the standard says the node cannot go there (a second element in a document, say); the parser's rule for that case is to drop the node.
-- A document loader: `setURL(_:of:)` and `setEncodingName(_:of:)` with the response's URL serialized and the encoding's name. Whoever needs either back (bindings for `document.URL` and `characterSet`, base URL resolution) reads `url(of:)` and `encodingName(of:)`, which accept any node and answer for its node document.
+- A document loader: `setURL(_:of:)` and `setEncodingName(_:of:)` with the response's URL serialized and the encoding's name. Whoever needs either back (bindings for `document.URL` and `characterSet`, base URL resolution) reads `url(of:)` and `encodingName(of:)`, which accept any node and answer for its node document. Navigation sets the origin with `setOrigin(_:of:)`: `.tuple` with WebURL's serialization of a tuple origin, `.opaque(OpaqueOriginID())` for an opaque one, or a copy of another document's `origin(of:)` to inherit it.
 - Selector matching and style: `following(_:within:)`, `parent(of:)`, the sibling reads, `kind(of:)`, `localName(of:)`, `namespaceURI(of:)`, `id(of:)`, `hasClass(_:of:ignoringASCIICase:)`, `attribute(localName:namespace:of:)`. These allocate nothing.
 - Layout: `firstChild(of:)`, `nextSibling(of:)`, `parent(of:)`, `kind(of:)`, `data(of:)`.
 - Whoever owns the tree and must react to its changes (style and layout invalidation, a document layer running `<script>` and `<style>`): `startRecordingChanges()`, then `takeChanges()` whenever it wants the `DOMChange`s since the last call. There is one log per tree, so one owner drains it and hands the records to the others.
@@ -73,6 +74,12 @@ In rough order of who is waiting for it:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### A document's origin is a `DocumentOrigin`
+
+A tuple origin is kept as its serialization, which WebURL makes canonical, so `==` is same origin; an opaque origin is an `OpaqueOriginID`, because two opaque origins both serialize as `null` and still differ. The origin lives in the document's record, so it travels with the tree's snapshots. Rejected: a plain string (loses opaque identity); a token in DOM with a table from token to WebURL's `Origin` kept by the host (outside the value-type tree, it falls out of step with snapshots); depending on WebURL (breaks the leaf).
+
+`OpaqueOriginID()` mints from one process-wide atomic counter, not a counter the browsing-context owner keeps: a new document's origin is a new opaque origin, so DOM must mint too, and two counters would hand out the same IDs. With several processes it must become globally unique (a UUID, say), which changes nothing outside this type. `document.domain` and "same origin-domain" are not here.
 
 ### A document's URL and encoding are strings
 

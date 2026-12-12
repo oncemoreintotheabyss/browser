@@ -33,6 +33,10 @@ import Testing
     ("function f(a, b = a + 1) { return b } f(1)", "2"),
     ("function f(...rest) { return rest.length } f(1, 2, 3)", "3"),
     ("function f() { return arguments.length } f(1, 2)", "2"),
+    (
+      "function f() { var t = typeof arguments; var r = 1; return t + (() => r)() } f()",
+      "object1"
+    ),
     ("const f = (x) => x * 2; f(21)", "42"),
     ("function counter() { let n = 0; return () => ++n } const c = counter(); c(); c(); c()", "3"),
     ("let fs = []; for (let i = 0; i < 3; i++) fs.push(() => i); fs[0]() + fs[1]() + fs[2]()", "3"),

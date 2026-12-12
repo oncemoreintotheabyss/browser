@@ -57,6 +57,25 @@ enum Test262 {
     return names.filter(isTestFile).sorted()
   }
 
+  /// How many runs every test file in `folders` asks for under each ratchet, counted from the front
+  /// matter without parsing anything: what the suite has upstream.
+  static func upstreamRunCounts() -> (parse: Int, reject: Int) {
+    var counts = (parse: 0, reject: 0)
+    for directory in directories() {
+      for fileName in testFileNames(in: directory) {
+        let url = testRoot.appending(path: directory).appending(path: fileName)
+        let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        let metadata = Test262Metadata(source: source)
+        if metadata.isNegativeSyntax {
+          counts.reject += metadata.modes.count
+        } else {
+          counts.parse += metadata.modes.count
+        }
+      }
+    }
+    return counts
+  }
+
   /// Files with `_FIXTURE` in their name are helpers that tests import, not tests.
   private static func isTestFile(_ path: String) -> Bool {
     path.hasSuffix(".js") && !path.contains("_FIXTURE")

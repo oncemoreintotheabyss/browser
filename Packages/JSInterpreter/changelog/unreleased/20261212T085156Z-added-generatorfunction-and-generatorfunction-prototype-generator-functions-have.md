@@ -1,0 +1,1 @@
+- Added %GeneratorFunction% and %GeneratorFunction.prototype%: generator functions have it as their prototype, and GeneratorFunction makes them from strings.

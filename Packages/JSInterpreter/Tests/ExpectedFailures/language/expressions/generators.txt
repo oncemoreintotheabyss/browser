@@ -1,12 +1,8 @@
-default-proto.js sloppy
-default-proto.js strict
 eval-body-proto-realm.js sloppy
 eval-body-proto-realm.js strict
 eval-var-scope-syntax-err.js sloppy
 named-no-strict-reassign-fn-name-in-body-in-eval.js sloppy
 named-strict-error-reassign-fn-name-in-body-in-eval.js strict
-prototype-relation-to-function.js sloppy
-prototype-relation-to-function.js strict
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy
 scope-param-elem-var-open.js sloppy

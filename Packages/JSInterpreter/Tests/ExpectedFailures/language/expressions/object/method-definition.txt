@@ -185,8 +185,6 @@ async-super-call-body.js strict
 async-super-call-param.js sloppy
 async-super-call-param.js strict
 gen-meth-eval-var-scope-syntax-err.js sloppy
-generator-prototype-prop.js sloppy
-generator-prototype-prop.js strict
 meth-eval-var-scope-syntax-err.js sloppy
 object-method-returns-promise.js sloppy
 object-method-returns-promise.js strict

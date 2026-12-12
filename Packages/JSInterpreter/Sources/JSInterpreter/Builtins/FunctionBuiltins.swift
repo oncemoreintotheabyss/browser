@@ -31,7 +31,8 @@ extension JSRuntime {
           getter: .object(thrower), setter: .object(thrower), enumerable: false,
           configurable: true))
     }
-    defineConstructor("Function", 1, prototype: prototype, context, Self.functionConstructor)
+    context.realm.intrinsics[.functionConstructor] = defineConstructor(
+      "Function", 1, prototype: prototype, context, Self.functionConstructor)
   }
 
   /// Function.prototype [ @@hasInstance ] ( V ).

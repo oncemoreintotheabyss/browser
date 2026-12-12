@@ -2,8 +2,6 @@ AsyncFunction.js sloppy
 AsyncFunction.js strict
 AsyncGenerator.js sloppy
 AsyncGenerator.js strict
-GeneratorFunction.js sloppy
-GeneratorFunction.js strict
 async-arrow-function.js sloppy
 async-arrow-function.js strict
 async-function-declaration.js sloppy

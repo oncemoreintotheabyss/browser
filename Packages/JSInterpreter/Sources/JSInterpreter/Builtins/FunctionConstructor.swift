@@ -3,7 +3,8 @@ import JSHeap
 import JSParser
 
 /// The Function constructor: CreateDynamicFunction (ECMA-262 sections
-/// 20.2.1.1 and 20.2.1.1.1) for normal functions.
+/// 20.2.1.1 and 20.2.1.1.1) for normal functions, and for generators
+/// through %GeneratorFunction%.
 extension JSRuntime {
   /// Function ( ...parameterArgs, bodyArg ).
   ///
@@ -23,9 +24,12 @@ extension JSRuntime {
   /// function expression in the global scope of the running realm.
   ///
   /// ECMA-262 section 20.2.1.1.1: <https://tc39.es/ecma262/#sec-createdynamicfunction>
-  mutating func createDynamicFunction(_ arguments: [JSValue], prefix: String, newTarget: JSValue)
-    throws(JSThrow) -> JSValue
-  {
+  mutating func createDynamicFunction(
+    _ arguments: [JSValue],
+    prefix: String,
+    newTarget: JSValue,
+    fallbackPrototype: (Realm) -> JSObject = { $0.functionPrototype }
+  ) throws(JSThrow) -> JSValue {
     var parameterTexts: [String] = []
     for argument in arguments.dropLast() {
       parameterTexts.append(heap.repairedSwiftString(of: try toString(argument)))
@@ -52,7 +56,7 @@ extension JSRuntime {
     let scope = heap.openRootScope()
     defer { heap.closeRootScope(scope) }
     _ = heap.root(function)
-    let prototype = try self.prototype(from: newTarget) { $0.functionPrototype }
+    let prototype = try self.prototype(from: newTarget, default: fallbackPrototype)
     _ = heap.setPrototypeOf(object, to: prototype)
     return function
   }

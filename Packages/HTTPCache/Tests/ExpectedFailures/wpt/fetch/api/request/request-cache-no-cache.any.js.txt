@@ -1,0 +1,2 @@
+RequestCache "no-cache" mode revalidates fresh responses found in the cache with Etag and fresh response
+RequestCache "no-cache" mode revalidates fresh responses found in the cache with Last-Modified and fresh response

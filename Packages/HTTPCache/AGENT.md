@@ -50,13 +50,27 @@ web-platform-tests' `fetch/http-cache/*.any.js` (BSD-3-Clause) at `81d7e265a21b3
 
 The 14 failures: `No-Vary-Search`, which the cache does not read; keying stored responses by credentials mode (Firefox's behaviour, which the tentative file expects); the four 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
 
+The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start. `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw), and `WPTRequestCacheServer` ports `resources/cache.py` for every origin. Lists are `Tests/ExpectedFailures/wpt/fetch/api/request/<file>.txt`.
+
+| File | Passing | Total |
+| --- | ---: | ---: |
+| `request-cache-default-conditional.any.js` | 40 | 40 |
+| `request-cache-default.any.js` | 8 | 8 |
+| `request-cache-force-cache.any.js` | 16 | 16 |
+| `request-cache-no-cache.any.js` | 2 | 4 |
+| `request-cache-no-store.any.js` | 8 | 8 |
+| `request-cache-only-if-cached.any.js` | 14 | 14 |
+| `request-cache-reload.any.js` | 12 | 12 |
+
+The 2 failures: "no-cache" mode does not validate a fresh response whose age is 0, since the `max-age=0` Fetch sends for it allows an age of 0 (RFC 9111 section 5.2.1.1). Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
+
 `PrivateCacheTests` covers what the suites do not: streamed bodies, the disk store, `Age`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
 
-- **web-platform-tests' `fetch/http-cache` tests are exported to JSON by Node and committed, like cache-tests.** The files build their tests with a little JavaScript (loops over statuses, `http_content()`, `location`), which `script/export-wpt-http-cache` evaluates with `http_content()` made deterministic. Rejected: evaluating them in JavaScriptCore at test time (Fetch's subtest counter does, but the tests would then depend on a JavaScript engine to read data), and transcribing them by hand. The port keeps `http-cache.js`'s quirks: a sent header is compared only when its third member is `true`, a request marked `skip` shifts the data of the requests after it, and a request that never reached the server fails only when its entry is checked.
+- **web-platform-tests' `fetch/http-cache` and `request-cache` tests are exported to JSON by Node and committed, like cache-tests.** The files build their tests with a little JavaScript (loops over statuses, `http_content()`, `location`, `now`), which `script/export-wpt-http-cache` evaluates with `http_content()` made deterministic and `new Date()` the test clock's start. Rejected: evaluating them in JavaScriptCore at test time (Fetch's subtest counter does, but the tests would then depend on a JavaScript engine to read data), and transcribing them by hand. The port keeps `http-cache.js`'s quirks: a sent header is compared only when its third member is `true`, a request marked `skip` shifts the data of the requests after it, and a request that never reached the server fails only when its entry is checked.
 
 - **`Accept-Language` is matched as a set of lowercased ranges with their qvalues, and a request whose only first choice is the stored `Content-Language`, exactly, is given that response.** A range is not matched by prefix (`de` to `de-CH`, either way), and two first choices of equal quality do not count as preferring either, since the server may hold a variant for each. Other `Vary`ing fields are still compared as they are.
 - **`immutable` is applied in the cache alone: a fresh `immutable` response ignores the request's `max-age`**, which Fetch's "no-cache" mode (a reload) sends. A force reload is Fetch's "reload" or "no-store" mode, which never asks the cache, so Fetch needs no flag for it. Request `no-cache` and `Pragma` still validate.

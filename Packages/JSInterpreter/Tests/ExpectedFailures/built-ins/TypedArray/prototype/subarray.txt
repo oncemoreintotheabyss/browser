@@ -4,5 +4,3 @@ coerced-begin-end-shrink.js sloppy
 coerced-begin-end-shrink.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict
-this-is-not-typedarray-instance.js sloppy
-this-is-not-typedarray-instance.js strict

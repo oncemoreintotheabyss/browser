@@ -2,5 +2,3 @@ coerced-searchelement-fromindex-resize.js sloppy
 coerced-searchelement-fromindex-resize.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict
-this-is-not-typedarray-instance.js sloppy
-this-is-not-typedarray-instance.js strict

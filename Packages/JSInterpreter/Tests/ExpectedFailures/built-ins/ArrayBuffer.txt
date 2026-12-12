@@ -1,5 +1,3 @@
-init-zero.js sloppy
-init-zero.js strict
 options-non-object.js sloppy
 options-non-object.js strict
 proto-from-ctor-realm.js sloppy

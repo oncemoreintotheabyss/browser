@@ -8,5 +8,3 @@ immutable-buffer.js sloppy
 immutable-buffer.js strict
 resizable-buffer-default-comparator.js sloppy
 resizable-buffer-default-comparator.js strict
-this-is-not-typedarray-instance.js sloppy
-this-is-not-typedarray-instance.js strict

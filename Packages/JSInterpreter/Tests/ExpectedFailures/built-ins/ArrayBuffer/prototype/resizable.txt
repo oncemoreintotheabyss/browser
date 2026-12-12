@@ -1,4 +1,2 @@
-this-has-no-arraybufferdata-internal.js sloppy
-this-has-no-arraybufferdata-internal.js strict
 this-is-sharedarraybuffer.js sloppy
 this-is-sharedarraybuffer.js strict

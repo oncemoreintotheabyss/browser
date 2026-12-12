@@ -45,6 +45,7 @@ enum Intrinsic: Hashable {
   case arrayBufferConstructor
   case arrayBufferPrototype
   case arrayIteratorNext
+  case dataViewPrototype
   case datePrototype
   case finalizationRegistryPrototype
   case iteratorHelperPrototype
@@ -132,6 +133,7 @@ extension JSRuntime {
     installIteratorBuiltins(&context)
     installArrayBufferBuiltins(&context)
     installTypedArrayBuiltins(&context)
+    installDataViewBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

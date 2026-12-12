@@ -2,5 +2,3 @@ detached-buffer.js sloppy
 detached-buffer.js strict
 return-typedarrayname.js sloppy
 return-typedarrayname.js strict
-this-has-no-typedarrayname-internal.js sloppy
-this-has-no-typedarrayname-internal.js strict

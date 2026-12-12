@@ -10,5 +10,3 @@ speciesctor-resizable-buffer-grow.js sloppy
 speciesctor-resizable-buffer-grow.js strict
 speciesctor-resizable-buffer-shrink.js sloppy
 speciesctor-resizable-buffer-shrink.js strict
-this-is-not-typedarray-instance.js sloppy
-this-is-not-typedarray-instance.js strict

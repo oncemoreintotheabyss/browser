@@ -1,0 +1,91 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Gather the conformance results CI already has, so that the Conformance
+# workflow tests on macOS only the packages it must.
+#
+#   script/conformance-artifacts --out DIR [--run ID]
+#
+# For each opted-in package, downloads the conformance-<Package> artifact of
+# the newest successful run on main of CI or the Conformance workflow (see
+# script/lib/conformance/artifact_choice.rb) into DIR/results, unless the
+# package or a package it depends on has changed since that run's commit.
+# Prints, as a JSON array, the packages left to test. Writes DIR/sources.json:
+# for each package, the run and commit its results come from; a package left
+# to test is credited to the run --run names (this one, in CI) at HEAD.
+#
+# Needs gh, signed in or with GH_TOKEN set, and the repo's whole history.
+
+require 'fileutils'
+require 'json'
+require 'open3'
+require 'optparse'
+require_relative 'lib/conformance/artifact_choice'
+require_relative 'lib/conformance/changed_since'
+require_relative 'lib/conformance/opted_in_packages'
+require_relative 'lib/conformance/result_source'
+require_relative 'lib/package_graph'
+
+ROOT = File.expand_path('..', __dir__)
+
+def options
+  options = { run: ENV.fetch('GITHUB_RUN_ID', nil) }
+  OptionParser.new do |parser|
+    parser.on('--out DIR', 'Write the results and sources.json to DIR')
+    parser.on('--run ID', Integer, 'The run that tests the packages left to test')
+  end.parse!(into: options)
+  abort 'Pass --out DIR.' unless options[:out]
+  options
+end
+
+def command(*arguments)
+  output, status = Open3.capture2(*arguments, chdir: ROOT)
+  abort "failed: #{arguments.join(' ')}" unless status.success?
+
+  output
+end
+
+def api(path) = JSON.parse(command('gh', 'api', "repos/{owner}/{repo}/#{path}"))
+
+def artifacts(package)
+  api("actions/artifacts?name=conformance-#{package}&per_page=100").fetch('artifacts')
+end
+
+def runs = @runs ||= Hash.new { |runs, id| runs[id] = api("actions/runs/#{id}") }
+
+def downloaded?(source, folder)
+  name = "conformance-#{source.package}"
+  _, status = Open3.capture2e('gh', 'run', 'download', source.run.to_s, '--name', name,
+                              '--dir', File.join(folder, name), chdir: ROOT)
+  status.success?
+end
+
+# Why a package's results cannot be reused; nil once they are downloaded.
+def reuse_failure(source, changed_since:, folder:)
+  return 'no usable artifact' if source.nil?
+  return "changed since run #{source.run}" if changed_since.changed?(source.package, commit: source.commit)
+
+  "could not download run #{source.run}'s artifact" unless downloaded?(source, folder)
+end
+
+# The source of a package's results, downloaded; nil when it must be tested.
+def reused_source(package, changed_since:, folder:)
+  source = Conformance::ArtifactChoice.new(artifacts: artifacts(package), package:) { runs[it] }.source
+  failure = reuse_failure(source, changed_since:, folder:)
+  warn "#{package}: #{failure || "run #{source.run} at #{source.commit[0, 7]}"}"
+  source unless failure
+end
+
+options = options()
+head = command('git', 'rev-parse', 'HEAD').strip
+changed_since = Conformance::ChangedSince.new(graph: PackageGraph.new(root: ROOT), root: ROOT)
+results = File.join(options[:out], 'results')
+FileUtils.mkdir_p(results)
+
+sources = Conformance::OptedInPackages.new(root: ROOT).names.map do |package|
+  reused_source(package, changed_since:, folder: results) ||
+    Conformance::ResultSource.new(commit: head, package:, retested: true, run: options[:run]&.to_i)
+end
+
+File.write(File.join(options[:out], 'sources.json'), "#{JSON.pretty_generate(sources.map(&:to_data))}\n")
+puts JSON.generate(sources.select(&:retested).map(&:package))

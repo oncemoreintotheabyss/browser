@@ -1,0 +1,1 @@
+- A flex container's main and cross axes follow its writing mode, so rows and columns in vertical-rl and vertical-lr run the right way; align-self start and end follow the writing mode on the cross axis.

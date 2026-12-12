@@ -103,8 +103,10 @@ struct FlexPlacement {
     switch item.alignment(container: style) {
     case .center: return marginStart + free / 2
     case .flexEnd: return marginStart + free
-    case .end, .selfEnd: return marginStart + (axes.isCrossReversed ? 0 : free)
-    case .start, .selfStart: return marginStart + (axes.isCrossReversed ? free : 0)
+    // `start` and `end` follow the writing mode, whose start on the cross
+    // axis is the cross start unless `wrap-reverse` swaps them.
+    case .end, .selfEnd: return marginStart + (isWrapReverse ? 0 : free)
+    case .start, .selfStart: return marginStart + (isWrapReverse ? free : 0)
     default: return marginStart
     }
   }

@@ -28,6 +28,7 @@ Exposed:
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
 - `InteractionState` (hovered, active, and focused elements, `isFocusVisible`, and the target) and its `elementStates(in:)`, the `states` to style with. `RuleSet.usesState(_:)`: whether any rule depends on a state, so an embedder can skip restyling when none does.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
+- `ColorSerialization.serialization(of:)`: a `<color>` component value as CSS Color 4, section 15, serializes its declared value, in its own space before gamut mapping; nil when it is not a color or is known only when computed (`currentcolor`, `light-dark()`).
 - `FontMetrics`: the font metrics font-relative units use, as multiples of the font size, and `FontMetrics.fallback`.
 
 ### `print-styles`
@@ -56,6 +57,8 @@ The expected failures are listed per upstream file in `Tests/ExpectedFailures/wp
 
 **web-platform-tests' color parsing files are run through the cascade.** `ColorParsingTests` reads the `color-computed-*`, `color-valid-*`, and `color-invalid-*` files of `css/css-color/parsing` with `ColorTestReader`, which runs the little JavaScript they use around their helpers (arrays of strings, `for ... of` loops, template literals, `test[0]`). A computed case passes when the value and the expected value compute to the same sRGB color within 0.006 per component on the file's own page (an expected `lab(...)` is compared by what it maps to, since `StyleOutput` holds sRGB); a valid case when the declaration is kept; an invalid one when it is dropped. 11038 of 11055 cases pass; the rest use container query units (`cqw`) and `sibling-index()`. `ColorSampleTests` checks CSS Color 4's own sample values (`Tests/Fixtures/Colors/spec-samples.txt`, each line citing its section) against the sRGB swatches the spec gives.
 
+**css-parsing-tests' color files are run from the pinned checkout.** `script/bootstrap` fetches css-parsing-tests at the commit `CSSParser` uses. `ColorFileTests` reads the 13 `color_*.json` files, pairs of an input and `null` or its serialization, and compares `ColorSerialization`'s output with numbers equal to a millionth. The ratchet is the same one, with lists in `Tests/ExpectedFailures/css-parsing-tests/`, and each file is reported to the conformance report as the row `css-parsing-tests color`. The failures are `lab()`, `lch()`, `oklab()`, and `oklch()` with a lightness outside its range or a negative chroma, which the files keep and CSS Color 4 clamps at parsed-value time (see Decisions), and `color_functions_5.json`'s `device-cmyk()`, custom color profiles (`color(--name ...)`), and `light-dark()`, which is known only when computed.
+
 ## Benchmark
 
 `script/benchmark` runs `StyleBenchmark` in a release build; it is skipped unless `STYLE_BENCHMARK` is set, which the script does. Pass an element count to change the page size: `script/benchmark 100000`. It styles a generated, page-shaped document (sections of articles with headings, paragraphs of links, spans, and emphasis, and lists, with classes from a fixed pseudo-random sequence) against the user-agent stylesheet and `Tests/Fixtures/Benchmark/page.css` (534 selectors once expanded, many with descendant combinators), best of five runs, parsing excluded.
@@ -80,6 +83,10 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### css-parsing-tests' colors are their own row, and their unclamped Lab lightness is not followed
+
+The `color_*.json` files test CSS Color's grammar, not CSS Syntax, so they are run here and reported as `css-parsing-tests color`, not added to `CSSParser`'s `css-parsing-tests` row, which leaves them out. The files expect `lab(110 0 0)` and `lch(10 -112.5 0)` to be kept as written; CSS Color 4, sections 9.2 and 9.3, clamp lightness to its range and chroma to zero or more at parsed-value time, which `ColorFunction` does. Those cases stay expected failures. Rejected: dropping the clamp to pass them, which would change how such colors render. A hue is normalized to [0, 360) when serialized (section 4.3), as the files expect.
 
 ### A document's stylesheets load at once
 

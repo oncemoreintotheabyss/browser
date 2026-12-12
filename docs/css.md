@@ -23,8 +23,9 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 | WPT cascade layer tests                    |      47 |     47 |
 | WPT `css-values` math functions            |   1,181 |  1,303 |
 | WPT `css-color` parsing                    |  11,038 | 11,055 |
+| css-parsing-tests colors                   |   5,285 |  8,061 |
 
-The css-parsing-tests failures follow a 2021 draft that has since changed.
+The css-parsing-tests failures follow a 2021 draft that has since changed. Most of the color failures are Lab and LCH colors out of range, which the files keep and CSS Color 4 clamps.
 
 ## What does not work yet
 

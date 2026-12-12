@@ -9,22 +9,33 @@ struct BigIntRow {
   static let dead = Self(value: .zero)
 }
 
+/// The BigInt cells and the table that interns them. A class, unlike the
+/// rest of the heap, so that reading a BigInt64Array's element, which the
+/// heap's non-mutating internal methods do, can make the BigInt it holds.
+/// It never leaves the heap that owns it.
+final class BigIntCells {
+  var arena = CellArena<BigIntRow>()
+  var table: [BigInteger: UInt32] = [:]
+  /// Cells made since the last collection, which count toward the next.
+  var allocatedSinceCollection = 0
+}
+
 /// BigInts are interned, like atoms: there is one cell per value, so two
 /// BigInt values are the same value exactly when they name the same cell,
 /// and every equality and `Map` key needs no special case. The table is weak:
 /// a value nothing refers to is dropped from it when its cell is swept.
 extension JSHeap {
   /// The BigInt with this value, made if there is none yet.
-  public mutating func makeBigInt(_ value: BigInteger) -> JSBigInt {
-    if let index = bigIntTable[value] { return JSBigInt(index: index) }
-    noteAllocation()
-    let index = bigInts.allocate(BigIntRow(value: value))
-    bigIntTable[value] = index
+  public func makeBigInt(_ value: BigInteger) -> JSBigInt {
+    if let index = bigInts.table[value] { return JSBigInt(index: index) }
+    bigInts.allocatedSinceCollection += 1
+    let index = bigInts.arena.allocate(BigIntRow(value: value))
+    bigInts.table[value] = index
     return JSBigInt(index: index)
   }
 
   /// The mathematical value of a BigInt.
   public func value(of bigInt: JSBigInt) -> BigInteger {
-    bigInts[bigInt.index].value
+    bigInts.arena[bigInt.index].value
   }
 }

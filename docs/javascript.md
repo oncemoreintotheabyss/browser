@@ -11,7 +11,7 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 - **The interpreter.** A register bytecode and its compiler, and an interpreter that runs every operator and statement, closures, destructuring, spread, `try`/`catch`/`finally`, classes with fields, private names, and `super`, generators with `yield*`, `with`, tagged templates, and regular expression literals.
 - **The standard library.** Object, Function (including the Function constructor), Boolean, Number, BigInt, Symbol, String, the Error types with AggregateError, Array, Date (local time from Foundation's time zones), Math, JSON, Reflect, Map, Set (with the set methods), WeakMap, WeakSet, WeakRef, FinalizationRegistry, RegExp, and Iterator with `Iterator.from`, `Iterator.concat`, `Iterator.zip`, and the iterator helpers. Built-in objects keep real internal slots in the heap; the weak collections use the collector's ephemerons. An embedder can make more realms, and a built-in function works in its own realm, as do constructors' default prototypes.
 - **A REPL.** `JSShell` is a REPL and script runner.
-- **Binary data.** ArrayBuffer (resizable, with `transfer`), every typed array (the BigInt ones included), as integer-indexed exotic objects in the heap, and DataView.
+- **Binary data.** ArrayBuffer (resizable, with `transfer`), every typed array (the BigInt ones included), as integer-indexed exotic objects in the heap, Uint8Array to and from base64 and hex, and DataView.
 
 ## Conformance (test262)
 

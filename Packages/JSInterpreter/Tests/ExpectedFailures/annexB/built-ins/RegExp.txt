@@ -1,0 +1,4 @@
+RegExp-leading-escape-BMP.js sloppy
+RegExp-leading-escape-BMP.js strict
+RegExp-trailing-escape-BMP.js sloppy
+RegExp-trailing-escape-BMP.js strict

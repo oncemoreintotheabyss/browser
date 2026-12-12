@@ -1,0 +1,4 @@
+superclass-emulates-undefined.js sloppy
+superclass-emulates-undefined.js strict
+superclass-prototype-emulates-undefined.js sloppy
+superclass-prototype-emulates-undefined.js strict

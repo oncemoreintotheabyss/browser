@@ -1,0 +1,1 @@
+- Added test262's annexB, run under the ratchet, and intl402, counted but not run, to the conformance report.

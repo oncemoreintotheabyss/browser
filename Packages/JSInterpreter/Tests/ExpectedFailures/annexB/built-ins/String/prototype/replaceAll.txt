@@ -1,0 +1,2 @@
+custom-replacer-emulates-undefined.js sloppy
+custom-replacer-emulates-undefined.js strict

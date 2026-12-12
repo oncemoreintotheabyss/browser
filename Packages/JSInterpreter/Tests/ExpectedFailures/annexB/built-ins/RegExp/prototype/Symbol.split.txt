@@ -1,0 +1,4 @@
+Symbol.match-getter-recompiles-source.js sloppy
+Symbol.match-getter-recompiles-source.js strict
+toint32-limit-recompiles-source.js sloppy
+toint32-limit-recompiles-source.js strict

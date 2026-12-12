@@ -1,0 +1,2 @@
+iterator-method-emulates-undefined.js sloppy
+iterator-method-emulates-undefined.js strict

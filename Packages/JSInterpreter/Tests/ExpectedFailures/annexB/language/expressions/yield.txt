@@ -1,0 +1,4 @@
+star-iterable-return-emulates-undefined-throws-when-called.js sloppy
+star-iterable-return-emulates-undefined-throws-when-called.js strict
+star-iterable-throw-emulates-undefined-throws-when-called.js sloppy
+star-iterable-throw-emulates-undefined-throws-when-called.js strict

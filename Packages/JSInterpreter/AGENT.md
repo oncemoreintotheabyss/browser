@@ -42,18 +42,24 @@ Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, an
 
 ## Conformance
 
-test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
+test262's `test/language`, `test/built-ins`, `test/annexB`, and `test/intl402`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `test/intl402` is counted from its front matter and reported with no runs (see Decisions); the other three run. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
 
 - A test with `negative: phase: parse` passes if parsing throws a SyntaxError. One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type. Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`). A construct the compiler does not support fails the run; it never counts as a SyntaxError. Modules fail until there are modules.
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
 - The expected failures are in `Tests/ExpectedFailures/<directory>.txt`, one run per line (`file.js mode`). An unlisted failure fails the test, and so does a listed run that passes, so the lists only shrink. After a fix, `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites them; read the diff before committing.
-- The two folders are two tests, run one after the other. Each scores directories on at most four threads outside CI and on every core in CI (`JSINTERPRETER_TEST262_THREADS` overrides). The whole run takes under two minutes on an 8-core Apple M1 in a debug build at four threads (language about 40 seconds, built-ins about 65), so all of it is part of `script/test` and CI runs all of it. Each prints its totals per top-level folder and reports to `project/CONFORMANCE.md`.
+- Each folder is a test, run one after the other. Each scores directories on at most four threads outside CI and on every core in CI (`JSINTERPRETER_TEST262_THREADS` overrides). The whole run takes under two minutes on an 8-core Apple M1 in a debug build at four threads (language about 40 seconds, built-ins about 65), so all of it is part of `script/test` and CI runs all of it. Each prints its totals per top-level folder and reports to `project/CONFORMANCE.md`.
 - While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them with `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1`. A partial run reports no conformance numbers. `JSINTERPRETER_TEST262_VERBOSE=1` prints why each failing run failed.
 - `built-ins/RegExp/CharacterClassEscapes` and `built-ins/RegExp/property-escapes` run only when named (`Test262.slowDirectories`): they match every code point through the interpreter, minutes in a debug build. JSRegExp runs the generated property escape tests itself in a release build.
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
 | all | 29,294 | 46,235 |
+
+| test262 `test/annexB` | Passing | Runs |
+|---|---:|---:|
+| all | 473 | 1,377 |
+| language | 375 | 895 |
+| built-ins | 98 | 482 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
@@ -89,6 +95,8 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **test262's `intl402` is counted, not run.** With no `Intl`, 40 of its 6,812 runs pass (Temporal alone is 4,102), and running it took about a minute at four threads, so its row reports no runs and the upstream total read from the front matter. Rejected: running it under the ratchet, a minute of CI and a list of nearly every run for 40 passes. `annexB` runs (about 7 seconds) under the ratchet like the other folders.
 
 - **A data block holds at most 2^32 bytes.** CreateByteDataBlock throws a RangeError when a block cannot be made, and test262 asks for petabytes to see it; past 4 GiB (for `maxByteLength` too) this engine says so up front instead of letting the allocation fail. A resizable buffer allocates only its current length.
 - **An object's private elements live in their Private Names, not in the object.** A Private Name is an object no script can reach, with internal slots of kind `privateName`; the objects that have its element are its ephemerons, each with a field's value (or a brand for a method or accessor, which the name itself holds). So private elements are never among an object's properties (`Object.freeze`, `Reflect.ownKeys`, and later Proxy never see them) and die with the object or the class. Rejected: private symbols as property keys in the heap, which would need JSHeap's own-keys, freezing, and lookups to skip them. Adding a private element to a non-extensible object throws, as the stage 3 proposal nonextensible-applies-to-private asks, which test262 tests.

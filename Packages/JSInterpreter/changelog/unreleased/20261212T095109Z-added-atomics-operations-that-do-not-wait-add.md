@@ -1,0 +1,1 @@
+- Added Atomics operations that do not wait: add, and, compareExchange, exchange, isLockFree, load, or, pause, store, sub, and xor.

@@ -9,9 +9,23 @@ import WPTSubtests
   /// The upstream files the ratchet runs, each whole; it checks that every
   /// file it is given is listed here.
   static let filesRun: Set<String> = [
+    "css/selectors/attribute-selector-escape.html",
     "css/selectors/attribute-selectors/attribute-case/cssom.html",
     "css/selectors/attribute-selectors/attribute-case/semantics.html",
     "css/selectors/attribute-selectors/attribute-case/syntax.html",
+    "css/selectors/class-prefix-selector-has-matching.tentative.html",
+    "css/selectors/class-prefix-selector-matching-quirks.tentative.html",
+    "css/selectors/class-prefix-selector-matching.tentative.html",
+    "css/selectors/class-prefix-selector-queryselector.tentative.html",
+    "css/selectors/dir-selector-querySelector.html",
+    "css/selectors/first-child.html",
+    "css/selectors/has-argument-with-explicit-scope.html",
+    "css/selectors/has-basic.html",
+    "css/selectors/has-relative-argument.html",
+    "css/selectors/is-where-basic.html",
+    "css/selectors/is-where-not.html",
+    "css/selectors/last-child.html",
+    "css/selectors/missing-right-token.html",
     "css/selectors/parsing/invalid-pseudos.html",
     "css/selectors/parsing/parse-anplusb.html",
     "css/selectors/parsing/parse-attribute.html",
@@ -36,6 +50,11 @@ import WPTSubtests
     "css/selectors/parsing/parse-state.html",
     "css/selectors/parsing/parse-universal.html",
     "css/selectors/parsing/parse-where.html",
+    "css/selectors/pseudo-enabled-disabled.html",
+    "css/selectors/query/query-is.html",
+    "css/selectors/query/query-where.html",
+    "css/selectors/selector-after-font-family.html",
+    "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
   ]
 
   static let directory = WPTTestDirectory(

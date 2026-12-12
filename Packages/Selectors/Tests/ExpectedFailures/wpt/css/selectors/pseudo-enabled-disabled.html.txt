@@ -1,0 +1,2 @@
+:not(:disabled) should match to enabled controls and non-controls
+:not(:enabeld) should match to disabled controls and non-controls

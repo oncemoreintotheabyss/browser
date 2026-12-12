@@ -1,0 +1,6 @@
+Element.closest() finds an ancestor via the class prefix selector
+Element.closest() matches the element itself first
+Element.closest() returns null when no ancestor matches the class prefix selector
+querySelector(".foo-*") returns the first matching element in document order
+querySelectorAll with a selector list containing a class prefix selector does not duplicate an element that matches more than one branch
+querySelectorAll(".foo-*") returns matching elements in document order and excludes non-matches (foobar, foo-)

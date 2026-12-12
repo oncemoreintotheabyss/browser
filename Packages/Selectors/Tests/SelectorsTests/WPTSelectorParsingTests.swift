@@ -14,7 +14,10 @@ struct WPTSelectorParsingTests {
 
   static let files: [String] = {
     let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
+    // A file with a `test()` that queries its page is run with the
+    // matching files instead.
     return ((try? directory.testFiles()) ?? []).map(\.path)
+      .filter { !WPTSelectorMatchingTests.files.contains($0) }
   }()
 
   @Test func filesExist() {

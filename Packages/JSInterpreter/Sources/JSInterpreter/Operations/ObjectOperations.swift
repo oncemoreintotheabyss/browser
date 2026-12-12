@@ -19,8 +19,11 @@ extension JSRuntime {
     do {
       return try heap.defineOwnProperty(object, key, descriptor)
     } catch .needsNumber {
-      descriptor.value = .number(try toNumber(descriptor.value ?? .undefined))
-      return try defineOwnProperty(object, key, descriptor)
+      // The typed array accepted the descriptor; TypedArraySetElement
+      // converts the value, then writes it if the element still exists.
+      let number = try toNumber(descriptor.value ?? .undefined)
+      if let index = numericIndex(key) { heap.setTypedArrayElement(object, at: index, number) }
+      return true
     } catch {
       throw objectOperationError(error)
     }

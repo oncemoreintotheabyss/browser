@@ -1,9 +1,5 @@
 detached-buffer-key-is-not-numeric-index.js sloppy
 detached-buffer-key-is-not-numeric-index.js strict
-detached-buffer-key-is-symbol.js sloppy
-detached-buffer-key-is-symbol.js strict
-detached-buffer-realm.js sloppy
-detached-buffer-realm.js strict
 detached-buffer.js sloppy
 detached-buffer.js strict
 indexed-value-ab-non-strict.js sloppy

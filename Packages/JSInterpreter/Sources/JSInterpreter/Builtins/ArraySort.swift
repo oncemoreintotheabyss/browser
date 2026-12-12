@@ -56,7 +56,7 @@ extension JSRuntime {
   }
 
   /// The comparator argument: undefined or a function.
-  private mutating func comparatorArgument(_ call: HostCall, _ method: String) throws(JSThrow)
+  mutating func comparatorArgument(_ call: HostCall, _ method: String) throws(JSThrow)
     -> JSValue
   {
     let comparator = argument(call, 0)
@@ -66,8 +66,11 @@ extension JSRuntime {
     return comparator
   }
 
-  /// A stable bottom-up merge sort with SortCompare.
-  mutating func mergeSort(_ items: [JSValue], _ comparator: JSValue) throws(JSThrow) -> [JSValue] {
+  /// A stable bottom-up merge sort with SortCompare, or with a typed
+  /// array's comparison of Numbers when `numeric` is set.
+  mutating func mergeSort(_ items: [JSValue], _ comparator: JSValue, numeric: Bool = false)
+    throws(JSThrow) -> [JSValue]
+  {
     var current = items
     var width = 1
     while width < current.count {
@@ -80,7 +83,11 @@ extension JSRuntime {
         var left = start
         var right = middle
         while left < middle, right < end {
-          if try sortCompare(current[right], current[left], comparator) < 0 {
+          let order =
+            numeric && comparator.isUndefined
+            ? numericOrder(current[right], current[left])
+            : try sortCompare(current[right], current[left], comparator)
+          if order < 0 {
             merged.append(current[right])
             right += 1
           } else {
@@ -121,5 +128,19 @@ extension JSRuntime {
     let right = try stringUnits(second)
     if left == right { return 0 }
     return left.lexicographicallyPrecedes(right) ? -1 : 1
+  }
+
+  /// A typed array's SortCompare without a comparator: NaN last, -0
+  /// before +0, then numeric order.
+  ///
+  /// ECMA-262 section 23.2.4.7: <https://tc39.es/ecma262/#sec-typedarray-sortcompare>
+  func numericOrder(_ first: JSValue, _ second: JSValue) -> Double {
+    let left = first.number ?? .nan
+    let right = second.number ?? .nan
+    if left.isNaN { return right.isNaN ? 0 : 1 }
+    if right.isNaN { return -1 }
+    if left != right { return left < right ? -1 : 1 }
+    if left == 0, left.sign != right.sign { return left.sign == .minus ? -1 : 1 }
+    return 0
   }
 }

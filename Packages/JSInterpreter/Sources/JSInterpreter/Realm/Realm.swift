@@ -42,6 +42,9 @@ struct Realm {
 
 /// The intrinsics in `Realm.intrinsics`, alphabetized.
 enum Intrinsic: Hashable {
+  case arrayBufferConstructor
+  case arrayBufferPrototype
+  case arrayIteratorNext
   case datePrototype
   case finalizationRegistryPrototype
   case iteratorHelperPrototype
@@ -52,6 +55,10 @@ enum Intrinsic: Hashable {
   case regExpStringIteratorPrototype
   case setIteratorPrototype
   case setPrototype
+  case typedArrayConstructor
+  case typedArrayConstructorFor(TypedArrayElementType)
+  case typedArrayPrototype
+  case typedArrayPrototypeFor(TypedArrayElementType)
   case weakMapPrototype
   case weakRefPrototype
   case weakSetPrototype
@@ -123,6 +130,8 @@ extension JSRuntime {
     installDateBuiltins(&context)
     installGeneratorBuiltins(&context)
     installIteratorBuiltins(&context)
+    installArrayBufferBuiltins(&context)
+    installTypedArrayBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

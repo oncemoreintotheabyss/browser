@@ -1,4 +1,0 @@
-detached-buffer.js sloppy
-detached-buffer.js strict
-not-a-constructor.js sloppy
-not-a-constructor.js strict

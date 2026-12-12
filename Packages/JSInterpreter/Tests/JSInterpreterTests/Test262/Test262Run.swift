@@ -99,7 +99,8 @@ enum Test262Harness {
 }
 
 /// The host-defined `$262` object (INTERPRETING.md), as far as the engine
-/// can support it: `global`, `gc`, `evalScript`, and `createRealm`.
+/// can support it: `global`, `gc`, `evalScript`, `createRealm`, and
+/// `detachArrayBuffer`.
 enum Test262Host {
   /// Defines `$262` on the realm's global object and returns it.
   @discardableResult
@@ -119,6 +120,11 @@ enum Test262Host {
     runtime.defineFunction("createRealm", length: 0, on: host, realm: realm) {
       runtime, _ throws(JSThrow) in
       .object(install(in: &runtime, realm: runtime.addRealm()))
+    }
+    runtime.defineFunction("detachArrayBuffer", length: 1, on: host, realm: realm) {
+      runtime, call throws(JSThrow) in
+      try runtime.detachArrayBuffer(runtime.argument(call, 0))
+      return .null
     }
     return host
   }

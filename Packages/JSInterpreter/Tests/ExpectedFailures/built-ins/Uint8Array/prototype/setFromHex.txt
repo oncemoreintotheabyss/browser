@@ -1,7 +1,5 @@
 descriptor.js sloppy
 descriptor.js strict
-detached-buffer.js sloppy
-detached-buffer.js strict
 illegal-characters.js sloppy
 illegal-characters.js strict
 length.js sloppy
@@ -12,8 +10,6 @@ nonconstructor.js sloppy
 nonconstructor.js strict
 results.js sloppy
 results.js strict
-string-coercion.js sloppy
-string-coercion.js strict
 subarray.js sloppy
 subarray.js strict
 target-size.js sloppy

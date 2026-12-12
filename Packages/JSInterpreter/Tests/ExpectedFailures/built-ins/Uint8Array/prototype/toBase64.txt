@@ -14,7 +14,5 @@ omit-padding.js sloppy
 omit-padding.js strict
 option-coercion.js sloppy
 option-coercion.js strict
-receiver-not-uint8array.js sloppy
-receiver-not-uint8array.js strict
 results.js sloppy
 results.js strict

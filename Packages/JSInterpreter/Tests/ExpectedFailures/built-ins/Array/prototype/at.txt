@@ -1,4 +1,2 @@
-coerced-index-resize.js sloppy
-coerced-index-resize.js strict
 typed-array-resizable-buffer.js sloppy
 typed-array-resizable-buffer.js strict

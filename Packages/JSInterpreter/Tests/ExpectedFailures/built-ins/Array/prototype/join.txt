@@ -1,6 +1,2 @@
-coerced-separator-grow.js sloppy
-coerced-separator-grow.js strict
-coerced-separator-shrink.js sloppy
-coerced-separator-shrink.js strict
 resizable-buffer.js sloppy
 resizable-buffer.js strict

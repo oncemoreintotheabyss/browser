@@ -27,7 +27,9 @@ extension SelectorList {
   }
 
   func replacingNestingSelector(withElementsOf parent: SelectorList) -> SelectorList {
-    SelectorList(selectors.map { $0.replacingNestingSelector(withElementsOf: parent) })
+    var result = self
+    result.selectors = selectors.map { $0.replacingNestingSelector(withElementsOf: parent) }
+    return result
   }
 }
 

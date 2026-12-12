@@ -1,0 +1,1 @@
+- Kept the text of an invalid item of :is() and :where() so that it serializes as written, given the parser's new source text.

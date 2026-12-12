@@ -1,4 +1,4 @@
-▿ Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.matchesAny(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "a", asciiLowercaseName: "a")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [], pseudoElement: nil)]))), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.not(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.id("c")], implicitNamespace: nil)], combinators: [], pseudoElement: nil)])))], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.where(Selectors.SelectorList(selectors: []))), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.has([Selectors.RelativeSelector(combinator: Selectors.SelectorCombinator.child, selector: Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "e", asciiLowercaseName: "e")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [], pseudoElement: nil)), Selectors.RelativeSelector(combinator: Selectors.SelectorCombinator.nextSibling, selector: Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "f", asciiLowercaseName: "f")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "g", asciiLowercaseName: "g")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.descendant], pseudoElement: nil))]))], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.descendant], pseudoElement: nil)]))
+▿ Optional(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.matchesAny(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "a", asciiLowercaseName: "a")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [], pseudoElement: nil)], forgivenSelectors: [Selectors.ForgivenSelector(text: ":unknown", position: 1)]))), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.not(Selectors.SelectorList(selectors: [Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.id("c")], implicitNamespace: nil)], combinators: [], pseudoElement: nil)], forgivenSelectors: [])))], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: nil, subclassSelectors: [Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.where(Selectors.SelectorList(selectors: [], forgivenSelectors: []))), Selectors.SubclassSelector.pseudoClass(Selectors.PseudoClass.has([Selectors.RelativeSelector(combinator: Selectors.SelectorCombinator.child, selector: Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "e", asciiLowercaseName: "e")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [], pseudoElement: nil)), Selectors.RelativeSelector(combinator: Selectors.SelectorCombinator.nextSibling, selector: Selectors.ComplexSelector(compounds: [Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "f", asciiLowercaseName: "f")))), subclassSelectors: [], implicitNamespace: nil), Selectors.CompoundSelector(typeSelector: Optional(Selectors.TypeSelector(namespace: Selectors.SelectorNamespace.unprefixed(defaultNamespace: nil), localName: Optional(Selectors.SelectorName(name: "g", asciiLowercaseName: "g")))), subclassSelectors: [], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.descendant], pseudoElement: nil))]))], implicitNamespace: nil)], combinators: [Selectors.SelectorCombinator.descendant], pseudoElement: nil)], forgivenSelectors: []))
   ▿ some: Selectors.SelectorList
     ▿ selectors: 1 element
       ▿ Selectors.ComplexSelector
@@ -26,6 +26,10 @@
                             - implicitNamespace: nil
                         - combinators: 0 elements
                         - pseudoElement: nil
+                    ▿ forgivenSelectors: 1 element
+                      ▿ Selectors.ForgivenSelector
+                        - text: ":unknown"
+                        - position: 1
               ▿ Selectors.SubclassSelector.pseudoClass
                 ▿ pseudoClass: Selectors.PseudoClass.not
                   ▿ not: Selectors.SelectorList
@@ -40,6 +44,7 @@
                             - implicitNamespace: nil
                         - combinators: 0 elements
                         - pseudoElement: nil
+                    - forgivenSelectors: 0 elements
             - implicitNamespace: nil
           ▿ Selectors.CompoundSelector
             - typeSelector: nil
@@ -48,6 +53,7 @@
                 ▿ pseudoClass: Selectors.PseudoClass.where
                   ▿ where: Selectors.SelectorList
                     - selectors: 0 elements
+                    - forgivenSelectors: 0 elements
               ▿ Selectors.SubclassSelector.pseudoClass
                 ▿ pseudoClass: Selectors.PseudoClass.has
                   ▿ has: 2 elements
@@ -104,3 +110,4 @@
         ▿ combinators: 1 element
           - Selectors.SelectorCombinator.descendant
         - pseudoElement: nil
+    - forgivenSelectors: 0 elements

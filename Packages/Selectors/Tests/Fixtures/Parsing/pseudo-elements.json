@@ -80,8 +80,7 @@
       "selector": "::selection:where(:focus)"
     },
     {
-      "selector": "::before:is(a)",
-      "serialization": "::before:is()"
+      "selector": "::before:is(a)"
     },
     {
       "selector": "::before:not(a)",
@@ -160,12 +159,10 @@
       "invalid": true
     },
     {
-      "selector": ":is(::before)",
-      "serialization": ":is()"
+      "selector": ":is(::before)"
     },
     {
-      "selector": ":where(a, ::before)",
-      "serialization": ":where(a)"
+      "selector": ":where(a, ::before)"
     },
     {
       "selector": ":not(::before)",

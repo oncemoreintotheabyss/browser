@@ -12,16 +12,18 @@
       "serialization": ":is()"
     },
     {
-      "selector": ":is(a, :unknown, b)",
-      "serialization": ":is(a, b)"
+      "selector": ":is(a, :unknown, b)"
     },
     {
       "selector": ":is(a,,b)",
-      "serialization": ":is(a, b)"
+      "serialization": ":is(a, , b)"
     },
     {
-      "selector": ":is(:unknown)",
-      "serialization": ":is()"
+      "selector": ":is(:unknown)"
+    },
+    {
+      "selector": ":is(a,  /* start */ :unknown  /* middle */ b  /* end */  )",
+      "serialization": ":is(a, :unknown  /* middle */ b)"
     },
     {
       "selector": ":is(a b > c)"
@@ -42,8 +44,7 @@
       "serialization": ":is(a)"
     },
     {
-      "selector": ":is(> a)",
-      "serialization": ":is()"
+      "selector": ":is(> a)"
     },
     {
       "selector": ":matches(a)",
@@ -283,8 +284,7 @@
       "selector": ":not(:has(a))"
     },
     {
-      "selector": ":has(:is(a, :has(b)))",
-      "serialization": ":has(:is(a))"
+      "selector": ":has(:is(a, :has(b)))"
     },
     {
       "selector": ":has(:not(:has(a)))",

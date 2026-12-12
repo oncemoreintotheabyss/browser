@@ -56,26 +56,10 @@ extension SelectorParser {
     return valid.count == selectors.count ? .not(SelectorList(valid)) : nil
   }
 
-  /// "Parse as a forgiving selector list" (section 16.1): the selectors of
-  /// the list that are valid. It may be empty.
-  ///
-  /// - Returns: `nil` when the argument holds a bad token, which no
-  ///   forgiving is for.
-  func parseForgivingSelectorList(
-    _ values: ArraySlice<CSSComponentValue>,
-    context: SelectorContext
-  ) -> SelectorList? {
-    guard !Self.containsBadToken(values) else { return nil }
-    let selectors = Self.commaSeparatedGroups(of: values).compactMap {
-      parseLogicalArgument($0, context: context)
-    }
-    return SelectorList(selectors)
-  }
-
   /// Parses one `<complex-real-selector>` of the argument of `:is()`,
   /// `:where()`, or `:not()`: no pseudo-elements, and a default namespace
   /// does not limit its subject unless it has a type selector (section 4.2).
-  private func parseLogicalArgument(
+  func parseLogicalArgument(
     _ values: ArraySlice<CSSComponentValue>,
     context: SelectorContext
   ) -> ComplexSelector? {

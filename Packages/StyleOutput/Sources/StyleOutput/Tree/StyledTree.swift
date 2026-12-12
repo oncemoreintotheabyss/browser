@@ -31,20 +31,27 @@ public struct StyledTree: Sendable, Hashable {
   // MARK: - Building
 
   /// Adds the root element. A tree has one root, added before anything else.
+  /// `elementName` is as ``elementName(of:)`` describes.
   @discardableResult
-  public mutating func setRoot(style: ComputedStyle, origin: StyledNodeOrigin) -> StyledNodeID {
+  public mutating func setRoot(
+    style: ComputedStyle,
+    origin: StyledNodeOrigin,
+    elementName: String? = nil
+  ) -> StyledNodeID {
     precondition(nodes.isEmpty, "a styled tree has one root, added first")
-    return add(.element(style), origin: origin, parent: nil)
+    return add(.element(style), origin: origin, elementName: elementName, parent: nil)
   }
 
   /// Adds an element or pseudo-element as the last child of `parent`.
+  /// `elementName` is as ``elementName(of:)`` describes.
   @discardableResult
   public mutating func appendElement(
     style: ComputedStyle,
     origin: StyledNodeOrigin,
+    elementName: String? = nil,
     to parent: StyledNodeID
   ) -> StyledNodeID {
-    add(.element(style), origin: origin, parent: parent)
+    add(.element(style), origin: origin, elementName: elementName, parent: parent)
   }
 
   /// Adds a run of text as the last child of `parent`.
@@ -54,7 +61,7 @@ public struct StyledTree: Sendable, Hashable {
     origin: StyledNodeOrigin,
     to parent: StyledNodeID
   ) -> StyledNodeID {
-    add(.text(text), origin: origin, parent: parent)
+    add(.text(text), origin: origin, elementName: nil, parent: parent)
   }
 
   /// Makes an element a replaced element showing `content`, or, with nil,
@@ -81,10 +88,12 @@ public struct StyledTree: Sendable, Hashable {
   private mutating func add(
     _ content: StyledNode.Content,
     origin: StyledNodeOrigin,
+    elementName: String?,
     parent: StyledNodeID?
   ) -> StyledNodeID {
     let node = StyledNodeID(index: nodes.count)
-    nodes.append(StyledNode(content: content, origin: origin, parent: parent))
+    nodes.append(
+      StyledNode(content: content, origin: origin, elementName: elementName, parent: parent))
     guard let parent else { return node }
     precondition(kind(of: parent) == .element, "only an element has children")
     if let last = nodes[parent.index].lastChild {
@@ -121,6 +130,14 @@ public struct StyledTree: Sendable, Hashable {
   public func text(of node: StyledNodeID) -> String? {
     guard case .text(let text) = nodes[node.index].content else { return nil }
     return text
+  }
+
+  /// The local name of an HTML element (`"fieldset"`, `"div"`), for the
+  /// rendering rules HTML gives particular elements. Nil for an element in
+  /// another namespace, a pseudo-element, text, and an element whose
+  /// builder did not say.
+  public func elementName(of node: StyledNodeID) -> String? {
+    nodes[node.index].elementName
   }
 
   /// What a replaced element shows, or nil for an element that is not

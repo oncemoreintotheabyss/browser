@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Element names</title>
+<style>
+fieldset { display: flex; flex-direction: column; min-height: 200px; }
+fieldset::before { content: "before"; }
+</style>
+</head>
+<body>
+<fieldset title="Named fieldset; its ::before has no name.">
+<legend title="Named legend.">Legend</legend>
+<svg title="Not an HTML element, so no name."><rect width="10" height="10"/></svg>
+</fieldset>
+</body>
+</html>

@@ -14,6 +14,7 @@
                 "text" : "A small page"
               }
             ],
+            "element" : "title",
             "node" : 3,
             "style" : {
               "display" : "none"
@@ -30,6 +31,7 @@
                 "text" : "\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 40em; }\nh1 { color: #333; }\n.note { border-left: 4px solid teal; padding: 0 1em; }\n.note::before { content: \"Note: \"; font-weight: bold; }\n"
               }
             ],
+            "element" : "style",
             "node" : 6,
             "style" : {
               "display" : "none"
@@ -40,6 +42,7 @@
             "text" : "\n"
           }
         ],
+        "element" : "head",
         "node" : 1,
         "style" : {
           "display" : "none"
@@ -62,6 +65,7 @@
                 "text" : "Hello"
               }
             ],
+            "element" : "h1",
             "node" : 12,
             "style" : {
               "color" : {
@@ -122,6 +126,7 @@
                     "text" : "Style"
                   }
                 ],
+                "element" : "em",
                 "node" : 17,
                 "style" : {
                   "font-family" : [
@@ -139,6 +144,7 @@
                 "text" : "."
               }
             ],
+            "element" : "p",
             "node" : 15,
             "style" : {
               "border-left-color" : {
@@ -168,6 +174,7 @@
             "text" : "\n\n\n"
           }
         ],
+        "element" : "body",
         "node" : 10,
         "style" : {
           "display" : "block",
@@ -184,6 +191,7 @@
         }
       }
     ],
+    "element" : "html",
     "node" : 0,
     "style" : {
       "display" : "block"

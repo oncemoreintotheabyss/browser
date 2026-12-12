@@ -1,0 +1,1 @@
+- Added the local name of an HTML element to the styled tree, elementName(of:), and a fieldset fixture.

@@ -115,7 +115,10 @@ struct StyledTreeBuilder {
       fontSize: rootStyle.style.fontSize,
       lineHeight: StyleComputer.lineHeightPixels(rootStyle.style, metrics: rootMetrics),
       metrics: rootMetrics)
-    let rootNode = tree.setRoot(style: rootStyle.style, origin: origin(of: rootElement))
+    let rootNode = tree.setRoot(
+      style: rootStyle.style,
+      origin: origin(of: rootElement),
+      elementName: htmlElementName(of: rootElement))
     styledNodes[rootElement] = rootNode
     let rootCounters = elementCounters(rootStyle, of: rootElement, parent: nil)
     counterScopes.record(rootCounters.set, node: rootNode.index, parent: nil, hasChildren: true)
@@ -165,7 +168,11 @@ struct StyledTreeBuilder {
     switch dom.kind(of: node) {
     case .element:
       let style = computeElement(node, parent: parentStyle, container: container, isRoot: false)
-      let styledNode = tree.appendElement(style: style.style, origin: origin(of: node), to: parent)
+      let styledNode = tree.appendElement(
+        style: style.style,
+        origin: origin(of: node),
+        elementName: htmlElementName(of: node),
+        to: parent)
       styledNodes[node] = styledNode
       let counters = elementCounters(style, of: node, parent: parent)
       counterScopes.record(

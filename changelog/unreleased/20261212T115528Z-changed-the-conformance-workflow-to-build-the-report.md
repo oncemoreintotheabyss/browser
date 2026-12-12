@@ -1,0 +1,1 @@
+- Changed the Conformance workflow to build the report from CI's conformance results on main, testing on macOS only the packages without current results, and to record each package's run and commit in project/conformance/sources.json.

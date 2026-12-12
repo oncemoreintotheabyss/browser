@@ -1,0 +1,1 @@
+- Honoured Cache-Control no-store and only-if-cached in requests: no-store is never answered from the cache, and only-if-cached gets a 504 when nothing usable is stored.

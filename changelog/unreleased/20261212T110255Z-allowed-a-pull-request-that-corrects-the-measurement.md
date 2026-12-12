@@ -1,0 +1,1 @@
+- Allowed a pull request that corrects the measurement, not the engine, to lower a conformance count.

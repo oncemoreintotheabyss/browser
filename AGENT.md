@@ -52,7 +52,7 @@ Every piece of work that is not done is an open issue. Not a line in a closing c
 - CI runs on `main` again after each merge, because a pull request is tested against the `main` it was based on. If that run fails, two changes broke each other: fix `main` before anything else.
 - macOS runners are the bottleneck. Prefer a few coherent pull requests of a few hundred lines over many tiny ones; keep the commits inside them small.
 - Pull requests are squash-merged, so after one merges, a branch stacked on it cannot be rebased plainly: its old commits conflict with the squashed one. Rebase only your own commits with `git rebase --onto origin/main <old-base-branch>`, or branch afresh from `origin/main` and cherry-pick them. Do not open two pull requests that edit the same lines (a `CHANGELOG.md` entry, an `AGENT.md` section, an expected-failure list): the second conflicts once the first merges. Wait for the first to merge.
-- Conformance pass counts may only go up.
+- Conformance pass counts may only go up, with one exception: a pull request that fixes the measurement rather than the engine may lower a count. Examples are a runner that counted a test with no checks as a pass, a test counted by two packages, and a test checked before its script ran. Accurate counts matter more than higher ones. The pull request says in its description that it corrects the measurement, which counts drop, and why. A count that drops because the engine got worse is a regression, never a correction.
 
 ## Code
 

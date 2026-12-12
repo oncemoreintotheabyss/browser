@@ -29,7 +29,7 @@ extension JSRuntime {
       set(destination, state, try getSuperProperty(value(key, state), state))
     case .setSuperProperty(let key, let source):
       try setSuperProperty(value(key, state), value(source, state), state)
-    default: preconditionFailure("Unhandled instruction \(instruction)")
+    default: try executePrivate(instruction, &state)
     }
   }
 
@@ -105,7 +105,9 @@ extension JSRuntime {
   }
 
   /// InitializeInstanceElements ( O, constructor ): each field of the
-  /// constructor, in order, defined on the object.
+  /// constructor, in order, defined on the object. A key that is a Private
+  /// Name adds a private element; the compiler puts the private methods
+  /// first.
   ///
   /// ECMA-262 section 7.3.34: <https://tc39.es/ecma262/#sec-initializeinstanceelements>
   mutating func initializeFields(of constructor: JSValue, on this: JSValue) throws(JSThrow) {
@@ -120,7 +122,11 @@ extension JSRuntime {
       let value =
         initializer.isUndefined
         ? JSValue.undefined : try callFunction(initializer, this: this, arguments: [])
-      try defineField(this, try toPropertyKey(key), value)
+      if hasSlots(key, .privateName) {
+        try addPrivateElement(this, key, value)
+      } else {
+        try defineField(this, try toPropertyKey(key), value)
+      }
       position += 2
     }
   }

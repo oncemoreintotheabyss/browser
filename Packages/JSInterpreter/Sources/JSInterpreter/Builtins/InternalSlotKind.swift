@@ -32,6 +32,11 @@ enum InternalSlotKind: UInt8 {
   case mapIterator
   /// [[NumberData]] in `values[0]`.
   case numberData
+  /// A Private Name: its description in `values[0]`, what it names in
+  /// `values[1]` (`PrivateElementKind`), a method or getter in `values[2]`
+  /// and a setter in `values[3]`, and the objects that have the element as
+  /// the keys of `ephemerons`, each with a field's value.
+  case privateName
   /// [[OriginalSource]] in `values[0]`, [[OriginalFlags]] in `values[1]`,
   /// and [[RegExpMatcher]] as a position in the runtime's matcher table in
   /// `values[2]`.

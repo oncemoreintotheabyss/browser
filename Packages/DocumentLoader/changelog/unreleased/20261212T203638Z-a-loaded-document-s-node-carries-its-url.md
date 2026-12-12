@@ -1,0 +1,1 @@
+- A loaded document's node carries its URL and encoding name in the DOM, after any reparse.

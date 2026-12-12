@@ -1,3 +1,0 @@
-vary-normalise-lang-order
-vary-normalise-lang-case
-vary-normalise-lang-select

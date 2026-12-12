@@ -1,22 +1,24 @@
 import Fetch
+import WebURL
 
 /// RFC 9111's rules for what a private cache may store, what a request may be given, and
 /// when a stored response must be validated first.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111
 enum CachePolicy {
-  /// Section 3: a `GET` response with a final status other than 304 (a 206 only with
-  /// `Content-Range`, section 3.4), without
+  /// Section 3: a `GET` response (or a `POST` one that represents its URL) with a final
+  /// status other than 304 (a 206 only with `Content-Range`, section 3.4), without
   /// `no-store` in the request or the response, and with something that makes it reusable:
   /// `public`, `private`, `max-age`, `Expires`, or a status that allows a heuristic
   /// freshness lifetime. `Vary: *` never matches, so it is not stored.
   static func mayStore(_ response: Response, for request: Request) -> Bool {
-    guard request.method == .get, (200...599).contains(response.status),
+    guard request.method == .get || isRepresentationOfItsURL(response, for: request),
+      (200...599).contains(response.status),
       response.status != 304,
       response.status != 206 || response.headerList.contains("Content-Range")
     else { return false }
     let responseDirectives = CacheControl(response.headerList)
-    if responseDirectives.contains("no-store")
+    if isForbidden(response.status, by: responseDirectives)
       || CacheControl(request.headerList).contains("no-store")
     {
       return false
@@ -25,6 +27,36 @@ enum CachePolicy {
     return responseDirectives.contains("public") || responseDirectives.contains("private")
       || responseDirectives.contains("max-age") || response.headerList.contains("Expires")
       || Freshness.heuristicallyCacheable.contains(response.status)
+  }
+
+  /// Whether a `POST` response may be stored as the response to a `GET` of its URL: it has
+  /// explicit freshness and a `Content-Location` naming that URL (RFC 9110 section 9.3.3,
+  /// RFC 9111 section 4).
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc9110#section-9.3.3
+  static func isRepresentationOfItsURL(_ response: Response, for request: Request) -> Bool {
+    guard request.method == .post,
+      let location = response.headerList.get("Content-Location"),
+      let url = WebURL(location, base: request.currentURL),
+      PrivateCache.primaryKey(url, for: request)
+        == PrivateCache.primaryKey(request.currentURL, for: request)
+    else { return false }
+    return CacheControl(response.headerList).contains("max-age")
+      || response.headerList.contains("Expires")
+  }
+
+  /// The statuses whose caching rules this cache follows, for `must-understand`: the ones it
+  /// may store by default (RFC 9110 section 15.1), and the redirects it stores when told to.
+  static let understoodStatuses = Freshness.heuristicallyCacheable.union([302, 303, 307])
+
+  /// Section 5.2.2: whether the response's directives forbid storing it. With
+  /// `must-understand`, that is whether its status is not understood, and `no-store` is
+  /// ignored (section 5.2.2.3); without, whether it has `no-store`.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.3
+  private static func isForbidden(_ status: Int, by directives: CacheControl) -> Bool {
+    guard directives.contains("must-understand") else { return directives.contains("no-store") }
+    return !understoodStatuses.contains(status)
   }
 
   /// Sections 4.2 and 5.2: whether a stored response must be validated before it is used for
@@ -45,7 +77,7 @@ enum CachePolicy {
     {
       return true
     }
-    if let maxAge = asked.seconds("max-age"), freshness.currentAge > maxAge { return true }
+    if isOlderThanAsked(freshness, asked: asked, stored: stored) { return true }
     if let minFresh = asked.seconds("min-fresh"),
       freshness.lifetime - freshness.currentAge < minFresh
     {
@@ -59,6 +91,19 @@ enum CachePolicy {
     return freshness.currentAge - freshness.lifetime > maxStale
   }
 
+  /// Section 5.2.1.1: whether the stored response is older than the request's `max-age`. A
+  /// fresh `immutable` one (RFC 8246) never is, so a reload's `max-age=0` does not validate it.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc8246
+  private static func isOlderThanAsked(
+    _ freshness: Freshness, asked: CacheControl, stored: CacheControl
+  ) -> Bool {
+    guard let maxAge = asked.seconds("max-age"), freshness.currentAge > maxAge else {
+      return false
+    }
+    return !(stored.contains("immutable") && freshness.isFresh)
+  }
+
   /// The field names a response's `Vary` lists, lowercased (section 4.1).
   static func varyNames(_ headerList: HeaderList) -> [String] {
     (headerList.getDecodeAndSplit("Vary") ?? []).map { $0.lowercased() }.filter { !$0.isEmpty }
@@ -69,8 +114,26 @@ enum CachePolicy {
   static func matches(_ entry: CacheEntry, _ request: Request) -> Bool {
     let names = varyNames(entry.headerList)
     if names.contains("*") { return false }
-    let stored = selectingHeaders(names: names, request: request)
-    return stored == entry.selectingHeaders
+    let asked = selectingHeaders(names: names, request: request)
+    guard asked.count == entry.selectingHeaders.count else { return false }
+    let contentLanguage = entry.headerList.get("Content-Language")
+    return zip(entry.selectingHeaders, asked).allSatisfy {
+      fieldMatches(stored: $0, asked: $1, contentLanguage: contentLanguage)
+    }
+  }
+
+  /// Whether a request's selecting field matches the stored one: the same value, or for
+  /// `Accept-Language`, the same languages in any order and case, or a first choice of the
+  /// stored response's `Content-Language`.
+  private static func fieldMatches(
+    stored: CacheEntry.Field, asked: CacheEntry.Field, contentLanguage: String?
+  ) -> Bool {
+    guard stored.name == asked.name else { return false }
+    if stored.value == asked.value { return true }
+    guard stored.name == "accept-language", let askedLanguages = AcceptLanguage(asked.value)
+    else { return false }
+    if AcceptLanguage(stored.value) == askedLanguages { return true }
+    return contentLanguage.map(askedLanguages.prefers) ?? false
   }
 
   /// The request's values of the fields `names` lists, combined and with whitespace around

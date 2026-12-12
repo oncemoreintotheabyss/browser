@@ -1,9 +1,8 @@
 /// A natural number of any size, for the conversions that need exact
 /// arithmetic on values far outside what a machine integer holds.
 ///
-/// This is not a general big integer: it has only the operations the
-/// conversions in this package use, and it is not the engine's BigInt.
-struct BigNatural: Equatable, Sendable {
+/// It is also the magnitude of a `BigInteger`, the engine's BigInt.
+struct BigNatural: Hashable, Sendable {
   /// The value in base 2^32, least significant limb first, with no zero limbs
   /// at the most significant end. Zero has no limbs.
   private(set) var limbs: [UInt32] = []
@@ -13,6 +12,13 @@ struct BigNatural: Equatable, Sendable {
 
   init(_ value: UInt64) {
     limbs = [UInt32(truncatingIfNeeded: value), UInt32(truncatingIfNeeded: value >> 32)]
+    removeLeadingZeroLimbs()
+  }
+
+  /// The value of limbs in base 2^32, least significant first. Zero limbs at
+  /// the most significant end are allowed and dropped.
+  init(limbs: [UInt32]) {
+    self.limbs = limbs
     removeLeadingZeroLimbs()
   }
 

@@ -4,9 +4,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 ## Scope
 
-The numeric conversions of ECMA-262, as pure functions on `Double` and on UTF-16 code units, with no dependency on the JavaScript engine: Number to String (`Number::toString` in every radix, `toFixed`, `toExponential`, `toPrecision`), String to Number (`StringToNumber`, `parseFloat`, `parseInt`, numeric literal values for the lexer), and the integer conversions (`ToInt32` and its relatives).
+The numeric conversions of ECMA-262, as pure functions on `Double` and on UTF-16 code units, with no dependency on the JavaScript engine: Number to String (`Number::toString` in every radix, `toFixed`, `toExponential`, `toPrecision`), String to Number (`StringToNumber`, `parseFloat`, `parseInt`, numeric literal values for the lexer), and the integer conversions (`ToInt32` and its relatives). Also the BigInt type's values and operations: `BigInteger`, an integer of any size, and its conversions to and from Strings and Numbers.
 
-Not here: anything that needs the engine's value type (`ToNumber` on a value, `ToPrimitive`, throwing errors), locale-aware formatting (`toLocaleString`), and BigInt, which is a later task for this package.
+Not here: anything that needs the engine's value type (`ToNumber` on a value, `ToPrimitive`, throwing errors) and locale-aware formatting (`toLocaleString`).
 
 ## Contract
 
@@ -20,15 +20,22 @@ The public API, one file per function in `Sources/JSNumerics/`:
 
 | Function | Specification |
 |---|---|
+| `bigIntAsIntN(bits:_:)`, `bigIntAsUIntN(bits:_:)` | BigInt.asIntN, BigInt.asUintN after their conversions |
+| `bigIntLiteralValue(_:radix:)` | MV of a BigIntLiteral's digits |
+| `bigIntToNumber(_:)` | 𝔽(ℝ(x)) for a BigInt |
+| `bigIntToString(_:radix:)` | BigInt::toString |
 | `canonicalNumericIndexString(_:)` | CanonicalNumericIndexString |
+| `compareBigIntToNumber(_:_:)` | IsLessThan and IsLooselyEqual between a BigInt and a Number |
 | `numberToExponential(_:fractionDigits:)` | Number.prototype.toExponential |
 | `numberToFixed(_:fractionDigits:)` | Number.prototype.toFixed |
 | `numberToPrecision(_:precision:)` | Number.prototype.toPrecision |
 | `numberToString(_:radix:)` | Number::toString |
+| `numberToBigInt(_:)` | NumberToBigInt |
 | `numericLiteralValue(_:)` | NumericValue of a NumericLiteral |
 | `parseFloat(_:)` | parseFloat |
 | `parseInt(_:radix:)` | parseInt |
 | `snapToInteger(_:_:minimum:maximum:)` | SnapToInteger |
+| `stringToBigInt(_:)` | StringToBigInt |
 | `stringToNumber(_:)` | StringToNumber |
 | `toAbsoluteIndex(_:length:)` | ToAbsoluteIndex |
 | `toClampedIndex(_:length:)` | ToClampedIndex |
@@ -38,6 +45,8 @@ The public API, one file per function in `Sources/JSNumerics/`:
 | `toLength(_:)` | ToLength |
 | `toUInt8(_:)`, `toUInt16(_:)`, `toUInt32(_:)` | ToUint8, ToUint16, ToUint32 |
 | `toUInt8Clamp(_:)` | ToUint8Clamp |
+
+A BigInt is a `BigInteger`: `Hashable` by value, `Comparable`, made from an `Int` or by the functions above. Its operations are the BigInt type's (ECMA-262 section 6.1.6.2) as operators and methods: unary `-`, `+`, `-`, `~`, `&`, `|`, `^`, and `<` never fail; `multiplied(by:)`, `raised(to:)`, `shiftedLeft(by:)`, and `shiftedRight(by:)` return `nil` for a RangeError; `quotientAndRemainder(dividingBy:)` requires a divisor that is not zero. `intValue` and `magnitudeBitWidth` help the engine with ToIndex-like checks.
 
 This package consumes nothing from other packages.
 
@@ -96,13 +105,15 @@ So this package recognizes the grammar itself and hands `Double(String)` only te
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A BigInt is at most 2^20 bits wide.** Multiplication, exponentiation, a left shift, and `asUintN` of a negative value return `nil` (the engine's RangeError) rather than make a wider value. The specification lets an implementation throw when it cannot make a BigInt; the limit is far below what memory allows (V8's is 2^30) because arithmetic is schoolbook, quadratic in the width, and a debug build squaring two 2^19-bit values already takes seconds. Raise it when Karatsuba multiplication is here. Addition and subtraction grow one bit at a time and are not checked.
+- **BigInt operations are operators and methods on `BigInteger`, not free functions.** Arithmetic reads as arithmetic in the engine, and `BigInt::add` as a function would only wrap `+`. The conversions, which have names of their own in the specification, stay free functions like the rest of this package. `BigInteger` is a sign and a `BigNatural` magnitude, the big-natural type the formatting functions already used, extended with multiplication, Knuth's long division, and shifts. Rejected: a third-party big integer, which needs an issue and would still need the two's complement bitwise semantics written here; and two's complement storage, which makes every arithmetic operation pay for what only the bitwise ones need.
 - **`snapToInteger` requires both bounds and returns `Int?`.** The specification's bounds are optional, but an unbounded integral Number may not fit an `Int`, and the only caller in scope (the radix of `Number.prototype.toString`) has bounds. `numberToString` itself takes the radix as an `Int` with a precondition, being the abstract operation, which is only ever called with a valid radix.
 - **Radix digits are the shortest that identify the Number, exactly as the specification now defines them, by the Burger and Dybvig free-format algorithm in exact arithmetic.** Number::toString used to leave other radixes implementation-defined; the current text gives one definition for every radix (shortest digits, zero padded), so one generic algorithm implements it. Rejected: V8's approach of peeling digits off the fraction in `Double` arithmetic until the remainder is below half an ulp, which is faster but accumulates error and is not what the specification says. Engines differ here today, so outputs for fractions in radixes that are not a power of two may differ from V8 or JavaScriptCore in the last digits, and integers above 2^53 are zero padded rather than exact. The generic algorithm is checked against `Double.description` in radix 10, where both implement the same definition.
 - **Integers below 2^53 skip digit generation in radixes other than 10.** They are their own shortest digits, so `String(_:radix:)` writes them directly; `(255).toString(16)` and `id.toString(36)` are the common calls. The generic path is still tested on the same integers.
 - **Radix 10 keeps using `Double.description`.** The generic algorithm gives the same digits (the tests compare them), but needs big-number arithmetic for every call, and radix 10 is by far the hot path.
 - **`toFixed`, `toExponential` and `toPrecision` round the exact decimal expansion of the Number.** The specification defines them on the mathematical value, so the Number is expanded exactly with big-natural arithmetic (`ExactDecimal`, at most 767 digits) and rounded half up by looking at one digit. Rejected: `String(format:)`, which needs Foundation, rounds ties to even instead of up, and writes exponents differently; it is used in the tests as an independent check everywhere except on ties. Rejected: a fast path through shortest digits, which gives wrong answers when the cut falls inside the shortest digits' rounding error (`(1.005).toFixed(2)`).
 - **The three formatting functions take their digit count as a `Double` and return `nil` for a RangeError.** The count is the argument after ToNumber (`nil` for `undefined` where that differs from 0); truncation, the range check, and the order of that check relative to the NaN and infinity cases all happen here, because the three methods order them differently and that order is observable.
-- **`numericLiteralValue` validates the whole literal and reports the legacy forms.** It takes the literal's full source text and returns `nil` unless that text is exactly one NumericLiteral for a Number, so the lexer needs no second copy of the separator and leading-zero rules; `isLegacy` tells it when strict mode must reject the literal. Rejected: trusting the lexer and only computing a value, because the two would then have to agree on a grammar with several easy-to-miss corners (`08.5` is a literal, `07.5` and `0_8` are not). BigInt literals return `nil` until BigInt is in scope.
+- **`numericLiteralValue` validates the whole literal and reports the legacy forms.** It takes the literal's full source text and returns `nil` unless that text is exactly one NumericLiteral for a Number, so the lexer needs no second copy of the separator and leading-zero rules; `isLegacy` tells it when strict mode must reject the literal. Rejected: trusting the lexer and only computing a value, because the two would then have to agree on a grammar with several easy-to-miss corners (`08.5` is a literal, `07.5` and `0_8` are not). BigInt literals return `nil`: the lexer already has their digits and radix, and `bigIntLiteralValue` takes those.
 - **`parseInt` is exact in every radix.** The specification lets an implementation drop decimal digits after the 20th and approximate any radix that is not a power of two; the digits are instead accumulated in a small big-natural type and rounded once. Work stays bounded because accumulation stops as soon as the value passes 2^1024, where the answer is Infinity whatever follows. Rejected: accumulating in a `Double`, which is what the allowance is for and which gives results that differ between engines.
 - **`parseInt` takes its radix as an `Int32`, 0 meaning absent.** That is the value the specification has in hand after `ToInt32(radix)`, so the engine calls `parseInt(codeUnits, radix: toInt32(number))` and every radix rule lives here. `parseFloat` and `parseInt` start after the `ToString` step.
 - **Fixture cases may expect "the same as another call" (`sameAs`).** Many test262 assertions compare two calls (`parseInt("0X6") === parseInt("6", 16)`) and porting them as written keeps the fixture faithful to upstream. Loop-driven upstream tests are rewritten as loops in the Swift tests, each naming its upstream file.

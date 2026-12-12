@@ -1,6 +1,0 @@
-bad-range.js sloppy
-bad-range.js strict
-good-views.js sloppy
-good-views.js strict
-non-shared-bufferdata.js sloppy
-non-shared-bufferdata.js strict

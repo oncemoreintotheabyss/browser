@@ -1,2 +1,0 @@
-expected-return-value.js sloppy
-expected-return-value.js strict

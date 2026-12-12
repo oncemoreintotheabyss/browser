@@ -1,7 +1,5 @@
 bad-range.js sloppy
 bad-range.js strict
-cannot-suspend-throws.js sloppy
-cannot-suspend-throws.js strict
 false-for-timeout-agent.js sloppy
 false-for-timeout-agent.js strict
 false-for-timeout.js sloppy
@@ -32,12 +30,6 @@ no-spurious-wakeup-on-sub.js sloppy
 no-spurious-wakeup-on-sub.js strict
 no-spurious-wakeup-on-xor.js sloppy
 no-spurious-wakeup-on-xor.js strict
-non-bigint64-typedarray-throws.js sloppy
-non-bigint64-typedarray-throws.js strict
-non-shared-bufferdata-throws.js sloppy
-non-shared-bufferdata-throws.js strict
-null-bufferdata-throws.js sloppy
-null-bufferdata-throws.js strict
 out-of-range-index-throws.js sloppy
 out-of-range-index-throws.js strict
 value-not-equal.js sloppy

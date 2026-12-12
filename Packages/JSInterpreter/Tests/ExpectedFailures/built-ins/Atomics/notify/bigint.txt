@@ -1,16 +1,10 @@
 bad-range.js sloppy
 bad-range.js strict
-non-bigint64-typedarray-throws.js sloppy
-non-bigint64-typedarray-throws.js strict
 non-shared-bufferdata-count-evaluation-throws.js sloppy
 non-shared-bufferdata-count-evaluation-throws.js strict
 non-shared-bufferdata-index-evaluation-throws.js sloppy
 non-shared-bufferdata-index-evaluation-throws.js strict
-non-shared-bufferdata-non-shared-int-views-throws.js sloppy
-non-shared-bufferdata-non-shared-int-views-throws.js strict
 non-shared-bufferdata-returns-0.js sloppy
 non-shared-bufferdata-returns-0.js strict
 notify-all-on-loc.js sloppy
 notify-all-on-loc.js strict
-null-bufferdata-throws.js sloppy
-null-bufferdata-throws.js strict

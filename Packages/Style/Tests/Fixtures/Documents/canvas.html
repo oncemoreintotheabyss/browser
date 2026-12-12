@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- A canvas element is a replaced element whose natural size is its bitmap's: its width and height attributes, parsed by the rules for parsing non-negative integers, 300 by 150 by default (HTML Standard, sections 4.12.5 and 15.4.1). The attributes are not presentational hints for the width and height properties. Each title says what its natural size must be. -->
+<title>Canvas dimension attributes</title>
+<p>
+  <canvas title="300 by 150"></canvas>
+  <canvas width="40" height="20" title="40 by 20"><span>fallback content</span></canvas>
+  <canvas width=" +7px" height="2.9" title="7 by 2"></canvas>
+  <canvas width="-5" height="x" title="300 by 150"></canvas>
+  <canvas width="0" height="" title="0 by 150"></canvas>
+  <span width="10" height="10">not a canvas: not replaced</span>
+</p>

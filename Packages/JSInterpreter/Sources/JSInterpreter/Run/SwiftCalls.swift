@@ -45,7 +45,7 @@ extension JSRuntime {
     case .function(let function):
       let this: JSValue =
         function.flags.contains(.derived)
-        ? .empty : .object(try ordinaryCreateFromConstructor(target, realm: function.realm))
+        ? .empty : .object(try ordinaryCreateFromConstructor(target))
       return try callCode(
         function, callee: constructor, this: this, arguments: arguments, newTarget: target)
     case .host(let host):
@@ -114,17 +114,12 @@ extension JSRuntime {
   }
 
   /// OrdinaryCreateFromConstructor with %Object.prototype% as the fallback:
-  /// a new object whose prototype is the constructor's `prototype`.
+  /// a new object whose prototype is the constructor's `prototype`, or the
+  /// constructor's realm's %Object.prototype%.
   ///
   /// ECMA-262 section 10.1.13: <https://tc39.es/ecma262/#sec-ordinarycreatefromconstructor>
-  mutating func ordinaryCreateFromConstructor(_ constructor: JSValue, realm: UInt32) throws(JSThrow)
-    -> JSObject
-  {
-    var prototype = realms[Int(realm)].objectPrototype
-    if let object = constructor.object {
-      let found = try get(object, keys.prototype, receiver: constructor)
-      if let found = found.object { prototype = found }
-    }
+  mutating func ordinaryCreateFromConstructor(_ constructor: JSValue) throws(JSThrow) -> JSObject {
+    let prototype = try prototype(from: constructor) { $0.objectPrototype }
     return heap.makeObject(prototype: prototype)
   }
 }

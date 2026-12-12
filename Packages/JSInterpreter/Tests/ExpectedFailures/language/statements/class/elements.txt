@@ -430,8 +430,6 @@ private-static-setter-visible-to-direct-eval.js sloppy
 private-static-setter-visible-to-direct-eval.js strict
 privatefield-on-proxy.js sloppy
 privatefield-on-proxy.js strict
-privatefieldset-evaluation-order-1.js sloppy
-privatefieldset-evaluation-order-1.js strict
 privategetter-on-proxy.js sloppy
 privategetter-on-proxy.js strict
 privatemethods-on-proxy.js sloppy

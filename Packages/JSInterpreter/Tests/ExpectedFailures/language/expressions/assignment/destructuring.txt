@@ -1,5 +1,1 @@
-iterator-destructuring-property-reference-target-evaluation-order.js sloppy
-iterator-destructuring-property-reference-target-evaluation-order.js strict
 keyed-destructuring-property-reference-target-evaluation-order-with-bindings.js sloppy
-keyed-destructuring-property-reference-target-evaluation-order.js sloppy
-keyed-destructuring-property-reference-target-evaluation-order.js strict

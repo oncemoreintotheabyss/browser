@@ -18,6 +18,7 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
     .package(path: "../Fetch"),
+    .package(path: "../HTMLParser"),
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
@@ -27,7 +28,9 @@ let package = Package(
   targets: [
     .target(
       name: "DocumentLoader",
-      dependencies: ["DOM", "DocumentParser", "Fetch", "MIMESniffing", "TextEncoding", "WebURL"],
+      dependencies: [
+        "DOM", "DocumentParser", "Fetch", "HTMLParser", "MIMESniffing", "TextEncoding", "WebURL",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- Added canvas elements as replaced elements sized by their width and height attributes.

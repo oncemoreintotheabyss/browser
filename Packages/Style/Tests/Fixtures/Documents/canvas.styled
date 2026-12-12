@@ -1,0 +1,35 @@
+html
+  display: block;
+  head
+    display: none;
+    title
+      display: none;
+      "Canvas dimension attributes"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "\n  "
+      canvas
+      "\n  "
+      canvas
+        span
+          "fallback content"
+      "\n  "
+      canvas
+      "\n  "
+      canvas
+      "\n  "
+      canvas
+      "\n  "
+      span
+        "not a canvas: not replaced"
+      "\n"
+    "\n"

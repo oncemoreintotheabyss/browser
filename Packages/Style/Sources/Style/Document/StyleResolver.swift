@@ -46,7 +46,9 @@ public struct StyleResolver: Sendable {
       matcher: SelectorMatcher(tree: DOMSelectorTree(tree: tree, states: states)),
       policy: policy
     )
-    return builder.build(document: document)
+    var styled = builder.build(document: document)
+    styled.markCanvases(in: tree)
+    return styled
   }
 
   /// Styles an HTML or XML document with the user-agent stylesheet for

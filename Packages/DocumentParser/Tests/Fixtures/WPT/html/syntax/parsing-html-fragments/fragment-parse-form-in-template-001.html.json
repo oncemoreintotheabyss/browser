@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "name": "management of form element pointer inside of a <template>",
+      "document": "<form>\n  <template id=\"t\"></template>\n</form>\n",
+      "fragments": [
+        { "context": { "id": "t" }, "markup": "<div><form></div><input type=text></form>" }
+      ],
+      "expected": { "counts": { "form": 1, "input": 1 }, "inputFormOwner": "none" }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "name": "management of form element pointer inside of template contents",
+      "fragments": [
+        { "context": { "create": "template" }, "markup": "<form id=f><div id=d></div></form>" },
+        { "context": { "id": "d" }, "markup": "<div><form></div><input type=text></form>" }
+      ],
+      "expected": { "counts": { "form": 0, "input": 1 } }
+    }
+  ]
+}

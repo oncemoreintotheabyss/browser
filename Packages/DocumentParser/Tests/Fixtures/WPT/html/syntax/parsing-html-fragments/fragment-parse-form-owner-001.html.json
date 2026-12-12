@@ -1,0 +1,29 @@
+{
+  "tests": [
+    {
+      "name": "parser-assigned form owner in a document parse",
+      "document": "<div><form></div><input type=text></form>",
+      "expected": { "counts": { "form": 1, "input": 1 }, "inputFormOwner": "form" }
+    },
+    {
+      "name": "parser-assigned form owner in a DOMParser document",
+      "document": "<div><form></div><input type=text></form>",
+      "expected": { "counts": { "form": 1, "input": 1 }, "inputFormOwner": "form" }
+    },
+    {
+      "name": "parser-assigned form owner in a fragment parse, disconnected context",
+      "fragments": [
+        { "context": { "create": "div" }, "markup": "<div><form></div><input type=text></form>" }
+      ],
+      "expected": { "counts": { "form": 1, "input": 1 }, "inputFormOwner": "none" }
+    },
+    {
+      "name": "parser-assigned form owner in a fragment parse, connected context",
+      "document": "<div id=\"host\"></div>",
+      "fragments": [
+        { "context": { "id": "host" }, "markup": "<div><form></div><input type=text></form>" }
+      ],
+      "expected": { "counts": { "form": 1, "input": 1 }, "inputFormOwner": "none" }
+    }
+  ]
+}

@@ -5,5 +5,6 @@ set -e
 cd "$(dirname "$0")/.."
 
 # The html5lib tree-construction tests, at the commit HTMLParser pins, so the two
-# packages' results can be compared test for test.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 html/syntax/parsing/resources
+# packages' results can be compared test for test. The fragment parsing pages whose
+# innerHTML tests are ported to Tests/Fixtures/WPT come from the same checkout.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 html/syntax/parsing/resources html/syntax/parsing-html-fragments

@@ -1,0 +1,1 @@
+- Used the about base URL as the fallback base URL of about:srcdoc and about:blank documents.

@@ -17,13 +17,19 @@ extension DOMTree {
     return frozenBaseURL(href: href, fallback: fallback, queryEncoding: queryEncoding(of: document))
   }
 
-  /// The document's URL. The standard's other cases (an `iframe` `srcdoc`
-  /// document, an `about:blank` document with a creator) need browsing
-  /// contexts, which this package does not know about.
+  /// The document's about base URL when the document's URL matches
+  /// `about:srcdoc` or `about:blank` and it has one, and the document's URL
+  /// otherwise. Whoever creates the document sets its about base URL; a
+  /// `srcdoc` document without one, which the standard rules out, falls back
+  /// to its URL.
   ///
   /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#fallback-base-url
   func fallbackBaseURL(of document: NodeID) -> WebURL {
-    WebURL(url(of: document)) ?? .aboutBlank
+    let url = WebURL(url(of: document)) ?? .aboutBlank
+    guard url.matchesAbout("blank") || url.matchesAbout("srcdoc"),
+      let aboutBaseURL = aboutBaseURL(of: document).flatMap({ WebURL($0) })
+    else { return url }
+    return aboutBaseURL
   }
 
   /// A `base` element's `href` resolved against the fallback base URL, its
@@ -58,4 +64,14 @@ extension DOMTree {
 extension WebURL {
   /// `about:blank`, which always parses.
   static let aboutBlank = WebURL("about:blank")!
+
+  /// Whether the URL is `about:` followed by `path`, with no credentials or
+  /// host; its query and fragment do not count.
+  ///
+  /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#matches-about:blank
+  /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#matches-about:srcdoc
+  func matchesAbout(_ path: String) -> Bool {
+    scheme == "about" && self.path == .opaque(path) && username.isEmpty && password.isEmpty
+      && host == nil
+  }
 }

@@ -51,6 +51,21 @@ enum Test262 {
     return names.filter(isTestFile).sorted()
   }
 
+  /// How many test files below `folders` a ratchet counts, given each file's directory and front
+  /// matter, read without tokenizing anything: what the suite has upstream. The lexer tokenizes a
+  /// file once whatever modes it runs in, so a file is one test.
+  static func upstreamTestCount(where isCounted: (String, Test262Metadata) -> Bool) -> Int {
+    var count = 0
+    for directory in directories() {
+      for fileName in testFileNames(in: directory) {
+        let url = testRoot.appending(path: directory).appending(path: fileName)
+        let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        if isCounted(directory, Test262Metadata(source: source)) { count += 1 }
+      }
+    }
+    return count
+  }
+
   /// Files with `_FIXTURE` in their name are helpers that tests import, not tests.
   private static func isTestFile(_ path: String) -> Bool {
     path.hasSuffix(".js") && !path.contains("_FIXTURE")

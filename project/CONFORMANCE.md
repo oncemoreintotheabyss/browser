@@ -146,7 +146,7 @@ Updated 2026-12-12 at commit `8254c4b`.
 
 ## History
 
-One row per update, newest first.
+One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |

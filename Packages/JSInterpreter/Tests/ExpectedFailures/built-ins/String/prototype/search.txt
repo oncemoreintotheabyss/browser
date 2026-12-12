@@ -1,8 +1,0 @@
-cstm-search-on-bigint-primitive.js sloppy
-cstm-search-on-bigint-primitive.js strict
-cstm-search-on-boolean-primitive.js sloppy
-cstm-search-on-boolean-primitive.js strict
-cstm-search-on-number-primitive.js sloppy
-cstm-search-on-number-primitive.js strict
-cstm-search-on-string-primitive.js sloppy
-cstm-search-on-string-primitive.js strict

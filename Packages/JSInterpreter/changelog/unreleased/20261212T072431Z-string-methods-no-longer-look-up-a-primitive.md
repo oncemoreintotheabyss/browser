@@ -1,0 +1,1 @@
+- String methods no longer look up a primitive pattern's @@match, @@replace, @@search, or @@split.

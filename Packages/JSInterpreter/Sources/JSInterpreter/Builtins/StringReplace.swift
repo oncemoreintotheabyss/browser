@@ -35,7 +35,7 @@ extension JSRuntime {
     if call.this.isNullish { throw makeError(.typeError, "\(method) called on null or undefined") }
     let searchValue = argument(call, 0)
     var replaceValue = argument(call, 1)
-    if !searchValue.isNullish {
+    if searchValue.isObject {
       if all { try requireGlobalFlag(searchValue, method) }
       let replacer = try getMethod(searchValue, .symbol(symbols.replace))
       if !replacer.isUndefined {

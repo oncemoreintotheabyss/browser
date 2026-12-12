@@ -1,6 +1,0 @@
-cstm-matchall-on-bigint-primitive.js sloppy
-cstm-matchall-on-bigint-primitive.js strict
-cstm-matchall-on-number-primitive.js sloppy
-cstm-matchall-on-number-primitive.js strict
-cstm-matchall-on-string-primitive.js sloppy
-cstm-matchall-on-string-primitive.js strict

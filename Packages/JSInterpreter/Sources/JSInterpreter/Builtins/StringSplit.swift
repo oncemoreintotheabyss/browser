@@ -12,7 +12,7 @@ extension JSRuntime {
     }
     let separator = runtime.argument(call, 0)
     let limitArgument = runtime.argument(call, 1)
-    if !separator.isNullish {
+    if separator.isObject {
       let splitter = try runtime.getMethod(separator, .symbol(runtime.symbols.split))
       if !splitter.isUndefined {
         return try runtime.callFunction(

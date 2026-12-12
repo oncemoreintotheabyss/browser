@@ -1,12 +1,4 @@
 checking-by-using-eval.js sloppy
 checking-by-using-eval.js strict
-cstm-split-on-bigint-primitive.js sloppy
-cstm-split-on-bigint-primitive.js strict
-cstm-split-on-boolean-primitive.js sloppy
-cstm-split-on-boolean-primitive.js strict
-cstm-split-on-number-primitive.js sloppy
-cstm-split-on-number-primitive.js strict
-cstm-split-on-string-primitive.js sloppy
-cstm-split-on-string-primitive.js strict
 separator-regexp-limit-string-via-eval.js sloppy
 separator-regexp-limit-string-via-eval.js strict

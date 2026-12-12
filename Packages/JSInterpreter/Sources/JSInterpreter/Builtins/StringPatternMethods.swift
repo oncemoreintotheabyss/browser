@@ -28,7 +28,8 @@ extension JSRuntime {
   }
 
   /// Calls the argument's method for `symbol` with `this` and `extra`
-  /// arguments when the argument is not null or undefined and has one.
+  /// arguments when the argument is an Object and has one. A primitive's
+  /// prototype is never asked.
   private mutating func deferToPattern(
     _ call: HostCall,
     _ symbol: JSSymbol,
@@ -37,7 +38,7 @@ extension JSRuntime {
   ) throws(JSThrow) -> JSValue? {
     if call.this.isNullish { throw makeError(.typeError, "\(method) called on null or undefined") }
     let pattern = argument(call, 0)
-    guard !pattern.isNullish else { return nil }
+    guard pattern.isObject else { return nil }
     let function = try getMethod(pattern, .symbol(symbol))
     guard !function.isUndefined else { return nil }
     return try callFunction(function, this: pattern, arguments: [call.this] + extra)

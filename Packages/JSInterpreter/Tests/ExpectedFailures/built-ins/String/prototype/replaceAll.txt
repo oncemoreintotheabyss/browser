@@ -1,8 +1,0 @@
-cstm-replaceall-on-bigint-primitive.js sloppy
-cstm-replaceall-on-bigint-primitive.js strict
-cstm-replaceall-on-boolean-primitive.js sloppy
-cstm-replaceall-on-boolean-primitive.js strict
-cstm-replaceall-on-number-primitive.js sloppy
-cstm-replaceall-on-number-primitive.js strict
-cstm-replaceall-on-string-primitive.js sloppy
-cstm-replaceall-on-string-primitive.js strict

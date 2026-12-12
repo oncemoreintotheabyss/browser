@@ -1,8 +1,0 @@
-cstm-replace-on-bigint-primitive.js sloppy
-cstm-replace-on-bigint-primitive.js strict
-cstm-replace-on-boolean-primitive.js sloppy
-cstm-replace-on-boolean-primitive.js strict
-cstm-replace-on-number-primitive.js sloppy
-cstm-replace-on-number-primitive.js strict
-cstm-replace-on-string-primitive.js sloppy
-cstm-replace-on-string-primitive.js strict

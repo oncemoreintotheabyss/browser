@@ -47,6 +47,16 @@ public struct PrivateCache: HTTPCachePartition {
 
   public func storedResponse(for request: Request) async -> StoredResponse? {
     guard request.method == .get || request.method == .head else { return nil }
+    let directives = CacheControl(request.headerList)
+    if directives.contains("no-store") { return nil }
+    let stored = await selectedResponse(for: request)
+    guard directives.contains("only-if-cached") else { return stored }
+    return Self.onlyIfCached(stored)
+  }
+
+  /// Section 4: the stored response `request` selects, if any, with whether it needs
+  /// validation.
+  private func selectedResponse(for request: Request) async -> StoredResponse? {
     if request.headerList.contains("Range") { return await storedPartialResponse(for: request) }
     let entries = await store.entries(for: Self.primaryKey(request.currentURL, for: request))
     // A stored 206 holds only part of the resource: it answers only `Range` requests.

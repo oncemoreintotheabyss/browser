@@ -84,6 +84,18 @@ import TextEncoding
     #expect(try Self.sniff("ascii-without-declaration.html", sniffer).encoding == .windows1252)
   }
 
+  @Test func aMetaThatStartsInTheFirstKilobyteIsReadToItsEnd() throws {
+    let sniffed = try Self.sniff("meta-koi8-r-from-byte-1023.html")
+
+    #expect(sniffed == SniffedEncoding(encoding: .koi8R, confidence: .tentative))
+  }
+
+  @Test func aMetaThatStartsAfterTheFirstKilobyteIsNotPrescanned() throws {
+    let sniffed = try Self.sniff("meta-koi8-r-from-byte-1024.html")
+
+    #expect(sniffed == SniffedEncoding(encoding: .windows1252, confidence: .tentative))
+  }
+
   @Test func aMetaBeatsUTF8Detection() throws {
     let sniffed = try Self.sniff("meta-koi8-r.html", EncodingSniffer(detectsUTF8: true))
 

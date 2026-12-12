@@ -14,7 +14,7 @@ import WPTSubtests
   ]
 
   /// The upstream test files a ratchet here checks: the ported ones, the charset reftests (every
-  /// page at the top of the charset folder), and the two XML declaration pages.
+  /// page at the top of the charset folder), and the three XML declaration pages.
   static let filesRun: Set<String> = {
     let folder = WPTPortedTests.folder.path(percentEncoded: false)
     let ported = WPTPortedTests.files.map { url in
@@ -22,7 +22,9 @@ import WPTSubtests
         .trimmingPrefix("/")
     }
     let reftests = WPTPageTests.reftests.map { "\(WPTPageTests.charsetFolder)/\($0)" }
-    let declarations = WPTPageTests.declarationPages.map { "html/syntax/xmldecl/\($0)" }
+    let declarations = (WPTPageTests.declarationPages + [WPTPageTests.trickledPage]).map {
+      "html/syntax/xmldecl/\($0)"
+    }
     return Set(ported.map(String.init) + reftests + declarations)
   }()
 

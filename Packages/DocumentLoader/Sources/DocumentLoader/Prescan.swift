@@ -8,7 +8,7 @@ import TextEncoding
 /// The end condition is the standard's suggestion: only the first 1024 bytes are scanned, except
 /// that a `meta` tag that starts in them is read to its end, as WebKit and Blink read the token
 /// that crosses the limit. When the scan runs out of bytes, the result is that of "get an XML
-/// encoding" on the first 1024 bytes.
+/// encoding", which reads an XML declaration to its end however far that is, as browsers do.
 ///
 /// https://html.spec.whatwg.org/multipage/parsing.html#prescan-a-byte-stream-to-determine-its-encoding
 struct Prescan {
@@ -33,7 +33,7 @@ struct Prescan {
     do {
       return try prescan.run()
     } catch {
-      return XMLEncodingDeclaration.encoding(in: Array(all.prefix(byteLimit)))
+      return XMLEncodingDeclaration.encoding(in: all)
     }
   }
 

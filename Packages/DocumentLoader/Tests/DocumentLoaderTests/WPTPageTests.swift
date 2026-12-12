@@ -2,6 +2,7 @@ import DOM
 import Foundation
 import Testing
 import TextEncoding
+import WebURL
 
 @testable import DocumentLoader
 
@@ -14,8 +15,8 @@ import TextEncoding
 ///   reference says it must not.
 /// - `html/syntax/xmldecl/xmldecl-1.html` and `xmldecl-2.html`. Each `div`'s class is the
 ///   encoding the pages in its `iframe`s must get. Upstream also checks the first node of
-///   some of them; only the encoding is compared here. `xmldecl-3.html` needs a server that
-///   sends bytes slowly and is not run.
+///   some of them; only the encoding is compared here. `xmldecl-3.html`'s page comes from a
+///   server that sends bytes slowly, which `FixtureNetwork` stands in for.
 @Suite struct WPTPageTests {
   static let charsetFolder = "html/syntax/charset"
 
@@ -62,5 +63,18 @@ import TextEncoding
     }
     #expect(outcomes.count > 10)
     try Ratchet(upstreamPath: "wpt/\(path)").check(outcomes)
+  }
+
+  /// The page `xmldecl-3.html` frames, `support/trickle.py`: an XML declaration sent one byte
+  /// at a time before its `>`, then the rest. Ported to `Tests/Fixtures/Responses/` and sent
+  /// the same way by `FixtureNetwork`.
+  static let trickledPage = "xmldecl-3.html"
+
+  @Test func trickledXMLDeclaration() async throws {
+    let url = try #require(WebURL("https://example.test/xmldecl-trickle.htm"))
+    let loaded = try await DocumentLoader(transport: FixtureNetwork.transport).load(url)
+    try Ratchet(upstreamPath: "wpt/html/syntax/xmldecl/\(Self.trickledPage)").check([
+      (name: "Check encoding windows-1251, trickle.py", passed: loaded.encoding == .windows1251)
+    ])
   }
 }

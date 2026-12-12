@@ -8,7 +8,8 @@ import WebURL
 /// `https://example.test/<name>` from `Tests/Fixtures/Responses/<name>`, with the headers in
 /// `<name>.headers` if there is one, in the format web-platform-tests uses. A `Location` header
 /// makes the response a 302 with no body, which Fetch follows. A `Status` line, which is not a
-/// header and is not sent as one, gives the response's status code and message.
+/// header and is not sent as one, gives the response's status code and message. A `Trickle`
+/// line, not sent either, sends that many bytes of the body one at a time before the rest.
 struct FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
@@ -25,6 +26,7 @@ struct FixtureNetwork: HTTPNetwork {
     let file = Self.folder.appending(path: name)
     var headers = HeadersFile.headers(for: file)
     let statusLine = headers.removeValue(forKey: "status")?.first ?? "200 OK"
+    let trickled = headers.removeValue(forKey: "trickle")?.first.flatMap { Int($0) }
     var headerList = HeaderList()
     for (name, values) in headers {
       for value in values { headerList.append(name: name, value: value) }
@@ -36,7 +38,21 @@ struct FixtureNetwork: HTTPNetwork {
     let (status, statusMessage) = Self.status(from: statusLine)
     return Response(
       status: status, statusMessage: statusMessage, headerList: headerList,
-      body: .bytes(Array(body)))
+      body: Self.body(Array(body), trickled: trickled))
+  }
+
+  /// The bytes at once, or as a stream of the first `trickled` bytes one at a time and then
+  /// the rest, as web-platform-tests' `trickle.py` sends them.
+  private static func body(_ bytes: [UInt8], trickled: Int?) -> ResponseBody {
+    guard let trickled else { return .bytes(bytes) }
+    return .stream(
+      AsyncThrowingStream { continuation in
+        for byte in bytes.prefix(trickled) {
+          continuation.yield([byte])
+        }
+        continuation.yield(Array(bytes.dropFirst(trickled)))
+        continuation.finish()
+      })
   }
 
   /// `404 Not Found` as its code and message.

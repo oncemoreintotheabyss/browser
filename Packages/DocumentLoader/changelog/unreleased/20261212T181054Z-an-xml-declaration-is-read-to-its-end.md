@@ -1,0 +1,1 @@
+- An XML declaration is read to its end past the first kilobyte, and web-platform-tests' xmldecl-3.html runs with its declaration sent a byte at a time.

@@ -15,6 +15,17 @@ enum ConformanceRatchet {
   /// The pinned web-platform-tests checkout that `script/bootstrap` fetches.
   static let suite = Fixtures.packageFolder.appending(path: "Suites/wpt")
 
+  /// The list of the cases of an upstream file expected to fail.
+  static func listFile(_ path: String, suite: String = "wpt") -> URL {
+    Fixtures.packageFolder.appending(path: "Tests/ExpectedFailures/\(suite)/\(path).txt")
+  }
+
+  /// How many cases of an upstream file are listed as expected to fail.
+  static func expectedFailureCount(_ path: String, suite: String = "wpt") -> Int {
+    let listed = (try? String(contentsOf: listFile(path, suite: suite), encoding: .utf8)) ?? ""
+    return listed.split(separator: "\n").count
+  }
+
   /// Checks the results of upstream files against their lists.
   ///
   /// - Parameters:
@@ -30,8 +41,7 @@ enum ConformanceRatchet {
     let environment = ProcessInfo.processInfo.environment
     let isTightening = environment["STYLE_TIGHTEN_RATCHET"] != nil
     for (path, cases) in results.sorted(by: { $0.key < $1.key }) {
-      let listFile = Fixtures.packageFolder.appending(
-        path: "Tests/ExpectedFailures/\(suite)/\(path).txt")
+      let listFile = Self.listFile(path, suite: suite)
       let failures = Set(cases.filter(\.failed).map(\.name))
       if environment["STYLE_RECORD_RATCHET"] != nil, !failures.isEmpty {
         // Only for a newly added upstream folder: lists what fails now.

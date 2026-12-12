@@ -1,0 +1,1 @@
+- Served a stored response stale when the request validating it gets no response at all, within its stale-if-error window if it has one, unless must-revalidate or no-cache forbids it.

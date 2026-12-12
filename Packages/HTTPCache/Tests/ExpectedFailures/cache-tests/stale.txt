@@ -1,6 +1,4 @@
-stale-close
 stale-503
-stale-sie-close
 stale-close-must-revalidate
 stale-close-no-cache
 stale-warning-stored

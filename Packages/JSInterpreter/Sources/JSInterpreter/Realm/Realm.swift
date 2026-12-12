@@ -50,6 +50,8 @@ enum Intrinsic: Hashable {
   case dataViewPrototype
   case datePrototype
   case finalizationRegistryPrototype
+  case functionConstructor
+  case generatorFunctionPrototype
   case iteratorHelperPrototype
   case mapIteratorPrototype
   case mapPrototype
@@ -133,6 +135,7 @@ extension JSRuntime {
     installMathBuiltins(&context)
     installDateBuiltins(&context)
     installGeneratorBuiltins(&context)
+    installGeneratorFunctionBuiltins(&context)
     installIteratorBuiltins(&context)
     installArrayBufferBuiltins(&context)
     installTypedArrayBuiltins(&context)

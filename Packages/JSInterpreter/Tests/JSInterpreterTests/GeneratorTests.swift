@@ -29,6 +29,14 @@ import Testing
       "true"
     ),
     ("function* g() { yield 1 } const [a, b] = g(); String(a) + String(b)", "1undefined"),
+    (
+      "const GeneratorFunction = Object.getPrototypeOf(function* () {}).constructor; "
+        + "[...new GeneratorFunction('a', 'yield a; yield a * 2')(3)].join()", "3,6"
+    ),
+    (
+      "Object.getPrototypeOf(function* () {}) === Object.getPrototypeOf(function* () {}).constructor.prototype",
+      "true"
+    ),
     ("function* g() { yield 1 } const it = g(); it.next(); Reflect.ownKeys(it).length", "0"),
     ("function* g() { yield* [1] } const it = g(); it.next(); Reflect.ownKeys(it).length", "0"),
   ])

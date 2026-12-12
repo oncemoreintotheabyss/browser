@@ -16,11 +16,11 @@ import Testing
   }
 
   @Test func languageTestsPassOrAreExpectedToFail() throws {
-    try run(folder: "language")
+    try run(folder: "language", upstreamTotal: Test262.upstreamRunCount(in: "language"))
   }
 
   @Test func builtInsTestsPassOrAreExpectedToFail() throws {
-    try run(folder: "built-ins")
+    try run(folder: "built-ins", upstreamTotal: Test262.upstreamRunCount(in: "built-ins"))
   }
 
   @Test func annexBTestsPassOrAreExpectedToFail() throws {

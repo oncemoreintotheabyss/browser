@@ -1,8 +1,0 @@
-prop-desc.js sloppy
-prop-desc.js strict
-this-cross-realm-constructor.js sloppy
-this-cross-realm-constructor.js strict
-this-not-regexp-constructor.js sloppy
-this-not-regexp-constructor.js strict
-this-subclass-constructor.js sloppy
-this-subclass-constructor.js strict

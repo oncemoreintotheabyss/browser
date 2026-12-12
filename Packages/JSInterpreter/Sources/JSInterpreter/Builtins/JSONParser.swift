@@ -9,6 +9,14 @@ struct JSONParser {
   var position = 0
   var depth = 0
 
+  /// Whether to make a parse record for every value, for a reviver.
+  var keepsRecords = false
+  /// The record of the value parsed last.
+  private(set) var record: JSONParseRecord?
+  /// Every value and key the records hold, to be rooted while a reviver
+  /// runs.
+  private(set) var recordValues: [JSValue] = []
+
   /// Deeper nesting than this is a SyntaxError rather than a native stack
   /// overflow.
   static let maximumDepth = 2_000
@@ -52,22 +60,31 @@ struct JSONParser {
   private mutating func parseValue(_ runtime: inout JSRuntime) throws(Failure) -> JSValue {
     skipWhiteSpace()
     guard position < units.count else { throw failure("Unexpected end of JSON input") }
+    let start = position
+    let value: JSValue
     switch units[position] {
     case 0x7B: return try parseObject(&runtime)
     case 0x5B: return try parseArray(&runtime)
-    case 0x22: return .string(runtime.heap.makeString(try parseString()))
+    case 0x22: value = .string(runtime.heap.makeString(try parseString()))
     case 0x74:
       try expect("true")
-      return .true
+      value = .true
     case 0x66:
       try expect("false")
-      return .false
+      value = .false
     case 0x6E:
       try expect("null")
-      return .null
-    case 0x2D, 0x30...0x39: return .number(try parseNumber())
+      value = .null
+    case 0x2D, 0x30...0x39: value = .number(try parseNumber())
     default: throw failure("Unexpected token")
     }
+    if keepsRecords { keep(JSONParseRecord(value: value, source: units[start..<position])) }
+    return value
+  }
+
+  private mutating func keep(_ newRecord: JSONParseRecord) {
+    record = newRecord
+    recordValues.append(newRecord.value)
   }
 
   private mutating func enter() throws(Failure) {
@@ -80,11 +97,24 @@ struct JSONParser {
   private mutating func parseObject(_ runtime: inout JSRuntime) throws(Failure) -> JSValue {
     try enter()
     let object = runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype)
+    var entries: [PropertyKey: JSONParseRecord] = [:]
     if position < units.count, units[position] == 0x7D {
       position += 1
-      depth -= 1
-      return .object(object)
+    } else {
+      try parseMembers(of: object, into: &entries, &runtime)
     }
+    depth -= 1
+    if keepsRecords { keep(JSONParseRecord(value: .object(object), entries: entries)) }
+    return .object(object)
+  }
+
+  /// The members of an object up to its `}`, with their records when
+  /// records are kept.
+  private mutating func parseMembers(
+    of object: JSObject,
+    into entries: inout [PropertyKey: JSONParseRecord],
+    _ runtime: inout JSRuntime
+  ) throws(Failure) {
     while true {
       skipWhiteSpace()
       guard position < units.count, units[position] == 0x22 else {
@@ -95,24 +125,28 @@ struct JSONParser {
       try expect(":")
       let value = try parseValue(&runtime)
       _ = try? runtime.heap.createDataProperty(object, key, value)
+      if keepsRecords {
+        entries[key] = record
+        recordValues.append(runtime.keyValue(key))
+      }
       skipWhiteSpace()
       guard position < units.count else { throw failure("Unexpected end of JSON input") }
       position += 1
-      if units[position - 1] == 0x7D { break }
+      if units[position - 1] == 0x7D { return }
       guard units[position - 1] == 0x2C else { throw failure("Expected ',' or '}'") }
     }
-    depth -= 1
-    return .object(object)
   }
 
   private mutating func parseArray(_ runtime: inout JSRuntime) throws(Failure) -> JSValue {
     try enter()
     var elements: [JSValue] = []
+    var elementRecords: [JSONParseRecord] = []
     if position < units.count, units[position] == 0x5D {
       position += 1
     } else {
       while true {
         elements.append(try parseValue(&runtime))
+        if keepsRecords, let record { elementRecords.append(record) }
         skipWhiteSpace()
         guard position < units.count else { throw failure("Unexpected end of JSON input") }
         position += 1
@@ -123,6 +157,7 @@ struct JSONParser {
     depth -= 1
     let array = try? runtime.makeArray(elements, prototype: runtime.currentRealm.arrayPrototype)
     guard let array else { throw failure("Array too long") }
+    if keepsRecords { keep(JSONParseRecord(value: .object(array), elements: elementRecords)) }
     return .object(array)
   }
 

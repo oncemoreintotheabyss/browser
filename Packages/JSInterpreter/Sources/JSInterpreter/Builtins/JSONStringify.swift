@@ -120,6 +120,9 @@ extension JSRuntime {
       return number.isFinite ? Array(numberToString(number).utf16) : Array("null".utf16)
     }
     if value.isBigInt { throw makeError(.typeError, "Do not know how to serialize a BigInt") }
+    if hasSlots(value, .isRawJSON) {
+      return try stringUnits(getValue(value, heap.propertyKey("rawJSON")))
+    }
     guard let object = value.object, !heap.isCallable(value) else { return nil }
     guard !state.stack.contains(object) else {
       throw makeError(.typeError, "Converting circular structure to JSON")

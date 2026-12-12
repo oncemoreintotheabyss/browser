@@ -23,6 +23,8 @@ enum InternalSlotKind: UInt8 {
   /// [[FinalizationRegistry]]: [[CleanupCallback]] in `values[0]`, the
   /// cells in `weakCells`.
   case finalizationRegistry
+  /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
+  case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.
   case iteratorHelper
   /// [[MapData]]: keys and values alternating in `values`, `.empty` for a

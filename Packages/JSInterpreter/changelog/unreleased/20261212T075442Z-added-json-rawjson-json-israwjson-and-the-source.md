@@ -1,0 +1,1 @@
+- Added JSON.rawJSON, JSON.isRawJSON, and the source text in a JSON.parse reviver's context.

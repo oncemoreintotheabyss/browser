@@ -1,0 +1,1 @@
+- Ran JSONTestSuite's test_parsing through JSON.parse under a conformance ratchet.

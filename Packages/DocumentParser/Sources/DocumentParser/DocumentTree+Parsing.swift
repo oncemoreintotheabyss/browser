@@ -16,6 +16,19 @@ extension DocumentTree {
     return document
   }
 
+  /// Parses `text`, the whole of a text file such as a `text/plain` resource, already decoded,
+  /// into a new HTML document in ``dom`` whose body is one `pre` element holding the text, and
+  /// returns the document.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#read-text
+  @discardableResult
+  public mutating func parsePlainTextDocument(_ text: String) -> NodeID {
+    let document = dom.createDocument(language: .html)
+    let builder = HTMLTreeBuilder(plainText: text)
+    run(builder, applier: TreeEventApplier(document: document, root: document))
+    return document
+  }
+
   /// Parses `html` as a fragment in the context of the element `context` and replaces the
   /// element's children with the result, as setting `innerHTML` does. When `context` is a
   /// `template`, its template contents get the result instead.

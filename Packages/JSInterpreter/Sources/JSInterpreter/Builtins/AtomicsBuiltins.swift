@@ -73,7 +73,8 @@ extension JSRuntime {
   {
     let iterationNumber = runtime.argument(call, 0)
     if iterationNumber.isUndefined { return .undefined }
-    guard let number = iterationNumber.number, number.isFinite, number == number.rounded(.towardZero)
+    guard let number = iterationNumber.number, number.isFinite,
+      number == number.rounded(.towardZero)
     else {
       throw runtime.makeError(.typeError, "Atomics.pause takes an integral Number")
     }

@@ -13,7 +13,11 @@ import Testing
         + " + Atomics.compareExchange(a, 0, 4, 2) + ',' + a[0]",
       "-1,4,2"
     ),
-    ("var a = new BigInt64Array(1); Atomics.store(a, 0, 3n); Atomics.add(a, 0, 2n) + ',' + a[0]", "3,5"),
+    (
+      "var a = new BigInt64Array(1); Atomics.store(a, 0, 3n);"
+        + " Atomics.add(a, 0, 2n) + ',' + a[0]",
+      "3,5"
+    ),
     ("1 / Atomics.store(new Int32Array(1), 0, -0)", "Infinity"),
     ("try { Atomics.load(new Float64Array(1), 0) } catch (e) { e instanceof TypeError }", "true"),
     ("try { Atomics.load(new Int32Array(1), 1) } catch (e) { e instanceof RangeError }", "true"),

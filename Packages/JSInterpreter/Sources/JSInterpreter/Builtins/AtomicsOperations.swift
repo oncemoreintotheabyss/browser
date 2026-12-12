@@ -62,7 +62,8 @@ extension JSRuntime {
   mutating func revalidateAtomicAccess(_ typedArray: JSObject, _ byteIndex: Int)
     throws(JSThrow)
   {
-    guard heap.typedArrayLength(of: typedArray) != nil, let view = heap.typedArrayView(of: typedArray)
+    guard heap.typedArrayLength(of: typedArray) != nil,
+      let view = heap.typedArrayView(of: typedArray)
     else {
       throw makeError(.typeError, "Atomics: the typed array is detached or out of bounds")
     }

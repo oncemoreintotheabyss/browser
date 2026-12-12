@@ -4,6 +4,7 @@ struct BoxGroup: Hashable, Sendable {
   var boxShadow: [Shadow] = []
   var boxSizing = BoxSizing.contentBox
   var clear = Clear.none
+  var contain = Containment.none
   var display = Display.inline
   var float = FloatSide.none
   var opacity = 1.0
@@ -19,6 +20,7 @@ struct BoxGroup: Hashable, Sendable {
     boxShadow = try container.value(of: .boxShadow, default: boxShadow)
     boxSizing = try container.value(of: .boxSizing, default: boxSizing)
     clear = try container.value(of: .clear, default: clear)
+    contain = try container.value(of: .contain, default: contain)
     display = try container.value(of: .display, default: display)
     float = try container.value(of: .float, default: float)
     opacity = try container.value(of: .opacity, default: opacity)
@@ -34,6 +36,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(boxShadow, as: .boxShadow, unless: initial.boxShadow)
     try container.encode(boxSizing, as: .boxSizing, unless: initial.boxSizing)
     try container.encode(clear, as: .clear, unless: initial.clear)
+    try container.encode(contain, as: .contain, unless: initial.contain)
     try container.encode(display, as: .display, unless: initial.display)
     try container.encode(float, as: .float, unless: initial.float)
     try container.encode(opacity, as: .opacity, unless: initial.opacity)
@@ -63,6 +66,12 @@ extension ComputedStyle {
   public var clear: Clear {
     get { box.value.clear }
     set { box.value.clear = newValue }
+  }
+
+  /// `contain`. Initial value: `none`.
+  public var contain: Containment {
+    get { box.value.contain }
+    set { box.value.contain = newValue }
   }
 
   /// `display`. Initial value: `inline`.

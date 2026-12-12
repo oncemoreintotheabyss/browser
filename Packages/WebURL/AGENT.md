@@ -24,7 +24,7 @@ Everything public is a `Sendable`, `Hashable` value type:
 
 A `WebURL` can only be made by the parser and changed by the standard's setters, so it is always valid and normalized, and equal URLs have equal serializations.
 
-This package consumes no other package in the repo (its tests use TextEncoding and WPTSubtests). It links the system ICU for IDNA.
+This package consumes no other package in the repo (its tests use FormEncoding, TextEncoding, and WPTSubtests). It links the system ICU for IDNA.
 
 ## Conformance
 
@@ -42,7 +42,8 @@ At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The tes
 | `urltestdata-javascript-only.json` | 3 | 3 |
 | `url-origin.any.js` (the origins of both files above, and its loading subtest) | 431 | 431 |
 | `setters_tests.json` | 284 | 284 |
-| `url-setters-stripping.any.js` (all but the 60 `searchParams` subtests) | 260 | 260 |
+| `url-setters-stripping.any.js` | 320 | 320 |
+| `url-searchparams.any.js` (the two subtests that link a URL and its query object) | 2 | 2 |
 | `url-setters-lone-surrogates.any.js` | 5 | 5 |
 | `url-statics-canparse.any.js` | 8 | 8 |
 | `url-statics-parse.any.js` (all but the object-identity subtest) | 7 | 7 |
@@ -57,7 +58,7 @@ The expected failures are listed per upstream file in `Tests/WebURLTests/Expecte
 
 `ConformanceRatchet` also writes each file's counts to `.build/conformance/` under the name `wpt url`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
-Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), including the `searchParams` subtests of `url-setters-stripping.any.js`, which still count toward that file's upstream total, the 780 subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total too, `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM. `WPTNotRunYetTests` reports each of them as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's.
+Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the two subtests of `url-searchparams.any.js` about the JavaScript objects, which count toward its upstream total, the 780 subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total too, `idlharness` and the other tests of the JavaScript interface itself, and the `<a>` and `<area>` variants, which need a DOM. `WPTNotRunYetTests` reports each of them as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's.
 
 ### Foundation measurement
 
@@ -95,6 +96,8 @@ What is behind the categories:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- The link between a URL and its `URLSearchParams` (issue 816) belongs to the JavaScript bindings, which hold both as objects with identity; WebURL needs no API for it. The standard's update steps are the `search` setter given the list's serialization (`url.attributes.search = params.serialized`): the serializer's output holds nothing the query state would encode, and the empty string sets the query to null and strips an opaque path's trailing spaces, as the update steps do. The other direction parses the query with `URLSearchParams("?" + query)`, because that initializer drops one leading `?`, which a query may start with. `Tests/WebURLTests/Support/LinkedURL.swift` is that link, for the ported subtests. Rejected: a package over WebURL and FormEncoding, for two lines a binding writes anyway; and a query-setting method on `WebURL`, which would duplicate the `search` setter.
 
 - The `wpt url` row's upstream total is the whole `url` directory (issue 585). Each data file the ratchets run counts as its cases, and stands for the test file that reads it (`url-constructor.any.js` for `urltestdata.json`, and so on); every other test file is reported as not run yet with its subtests, counted by running it in JavaScriptCore through the test-only dependency on `WPTSubtests` (which brings `HTMLParser`; the library itself still depends on nothing). Each file is counted in one global scope, though web-platform-tests runs an `.any.js` file in a window and a worker: the scopes exercise the same parser, so counting both would only double the denominator. A file the counter finds no subtest in counts one, and a count that is only a lower bound (`idlharness.any.js`, whose subtests come from IDL) is reported as it is: either way the row cannot be complete while the file is not run. Rejected: leaving those files out, which hid most of the suite.
 - The seven expected failures in `IdnaTestV2.json` are left to the system ICU. Each input holds a code point (U+3F8CD or U+3E8AC) that Unicode 18.0 assigned and the data, regenerated for 18.0 upstream, expects to be valid; ICU 78.1 implements Unicode 17.0, where it is unassigned, and reports `UIDNA_ERROR_DISALLOWED`. Fixing this means replacing ICU's mapping table with our own, which is the work the ICU decision avoided. Rejected: masking the disallowed error when the offending code point is unassigned in ICU, which would also accept every code point Unicode 18.0 still leaves unassigned. They will pass by themselves once the system ICU reaches Unicode 18.0, and the ratchet will then ask for the list to shrink.

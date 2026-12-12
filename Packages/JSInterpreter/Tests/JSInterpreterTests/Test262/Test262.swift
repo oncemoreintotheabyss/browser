@@ -1,8 +1,8 @@
 import Foundation
 import Synchronization
 
-/// test262's `test/annexB`, `test/built-ins`, `test/intl402`, and
-/// `test/language`, as fetched by
+/// test262's `test/annexB`, `test/built-ins`, `test/intl402`,
+/// `test/language`, and `test/staging`, as fetched by
 /// `script/bootstrap` into `Suites/test262`.
 enum Test262 {
   static let packageRoot = URL(filePath: #filePath)
@@ -21,6 +21,7 @@ enum Test262 {
     "built-ins",
     "intl402",
     "language",
+    "staging",
   ]
 
   /// A directory's score: how many runs it made and which of them failed. A

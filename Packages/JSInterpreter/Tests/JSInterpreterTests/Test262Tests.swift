@@ -2,7 +2,8 @@ import Foundation
 import Testing
 
 /// Conformance against test262's `test/language`, `test/built-ins`, and
-/// `test/annexB`, with `test/intl402` counted but not run. See
+/// `test/annexB`, with `test/intl402` and `test/staging` counted but not
+/// run. See
 /// "Conformance" in the package's `AGENT.md`.
 ///
 /// Serialized, so the folders never run at once: each already scores
@@ -30,14 +31,26 @@ import Testing
   /// intl402 is counted, not run: there is no Intl, so nearly every run
   /// fails, and running them would cost CI a minute.
   @Test func intl402TestsAreCounted() throws {
-    let upstreamTotal = Test262.upstreamRunCount(in: "intl402")
+    try count(folder: "intl402")
+  }
+
+  /// staging is counted, not run yet: its tests are for proposals and
+  /// engine-contributed tests not yet moved into the other folders.
+  @Test func stagingTestsAreCounted() throws {
+    try count(folder: "staging")
+  }
+
+  /// Reports `folder` with no runs and the upstream total read from its
+  /// front matter.
+  private func count(folder: String) throws {
+    let upstreamTotal = Test262.upstreamRunCount(in: folder)
     #expect(upstreamTotal > 0, "Run script/bootstrap to fetch test262.")
     guard !Test262.isPartial else { return }
     try ConformanceResult(
-      name: "test262 intl402",
+      name: "test262 \(folder)",
       area: .javaScript,
       suite: "test262",
-      path: "test/intl402",
+      path: "test/\(folder)",
       passing: 0,
       total: 0,
       upstreamTotal: upstreamTotal,

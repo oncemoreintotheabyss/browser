@@ -1,0 +1,1 @@
+- Fetched test262's staging tests and reported them as the test262 staging row, counted from the front matter, not run yet.

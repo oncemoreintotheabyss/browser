@@ -1,17 +1,19 @@
 import Fetch
+import WebURL
 
 /// RFC 9111's rules for what a private cache may store, what a request may be given, and
 /// when a stored response must be validated first.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111
 enum CachePolicy {
-  /// Section 3: a `GET` response with a final status other than 304 (a 206 only with
-  /// `Content-Range`, section 3.4), without
+  /// Section 3: a `GET` response (or a `POST` one that represents its URL) with a final
+  /// status other than 304 (a 206 only with `Content-Range`, section 3.4), without
   /// `no-store` in the request or the response, and with something that makes it reusable:
   /// `public`, `private`, `max-age`, `Expires`, or a status that allows a heuristic
   /// freshness lifetime. `Vary: *` never matches, so it is not stored.
   static func mayStore(_ response: Response, for request: Request) -> Bool {
-    guard request.method == .get, (200...599).contains(response.status),
+    guard request.method == .get || isRepresentationOfItsURL(response, for: request),
+      (200...599).contains(response.status),
       response.status != 304,
       response.status != 206 || response.headerList.contains("Content-Range")
     else { return false }
@@ -25,6 +27,22 @@ enum CachePolicy {
     return responseDirectives.contains("public") || responseDirectives.contains("private")
       || responseDirectives.contains("max-age") || response.headerList.contains("Expires")
       || Freshness.heuristicallyCacheable.contains(response.status)
+  }
+
+  /// Whether a `POST` response may be stored as the response to a `GET` of its URL: it has
+  /// explicit freshness and a `Content-Location` naming that URL (RFC 9110 section 9.3.3,
+  /// RFC 9111 section 4).
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc9110#section-9.3.3
+  static func isRepresentationOfItsURL(_ response: Response, for request: Request) -> Bool {
+    guard request.method == .post,
+      let location = response.headerList.get("Content-Location"),
+      let url = WebURL(location, base: request.currentURL),
+      PrivateCache.primaryKey(url, for: request)
+        == PrivateCache.primaryKey(request.currentURL, for: request)
+    else { return false }
+    return CacheControl(response.headerList).contains("max-age")
+      || response.headerList.contains("Expires")
   }
 
   /// The statuses whose caching rules this cache follows, for `must-understand`: the ones it

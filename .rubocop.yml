@@ -11,7 +11,10 @@ inherit_mode:
 AllCops:
   NewCops: enable
   # Agent worktrees are whole copies of the repo; scanning them multiplies the
-  # work and lints other branches' files.
+  # work and lints other branches' files. Inside a worktree, the main
+  # checkout's copy of this exclusion would match every file, so `.rubocop`
+  # passes --ignore-parent-exclusion and only the nearest config's Exclude
+  # applies.
   Exclude:
     - .claude/**/*
 

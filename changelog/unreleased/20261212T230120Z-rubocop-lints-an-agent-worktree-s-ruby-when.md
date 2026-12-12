@@ -1,0 +1,1 @@
+- RuboCop lints an agent worktree's Ruby when run inside it: a `.rubocop` options file ignores the main checkout's exclusion of `.claude/`.

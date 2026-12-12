@@ -4,6 +4,9 @@ import JSParser
 /// already evaluated.
 enum AssignmentTarget {
   case identifier(JSNodeID)
+  /// An identifier a `with` may intercept, resolved once: the register
+  /// holds the `with` object that has the binding, or undefined.
+  case withIdentifier(JSNodeID, object: Register)
   case property(object: Register, name: NameIndex)
   case indexed(object: Register, key: Register)
   /// `super[key]`, with the key already a property key.
@@ -18,7 +21,9 @@ extension FunctionCompiler {
   /// the value: the base object and the key.
   mutating func evaluateTarget(_ node: JSNodeID) throws(JSCompileError) -> AssignmentTarget {
     switch tree[node].kind {
-    case .identifier: return .identifier(node)
+    case .identifier:
+      guard let scopes = try withScopes(of: node) else { return .identifier(node) }
+      return .withIdentifier(node, object: try resolveWithObject(node, through: scopes))
     case .parenthesizedExpression(let inner): return try evaluateTarget(inner)
     case .memberExpression(let object, let property, let isComputed, _):
       if Self.isSuper(tree[object].kind) {
@@ -47,6 +52,8 @@ extension FunctionCompiler {
   {
     switch target {
     case .identifier(let node): try compileIdentifier(node, into: destination)
+    case .withIdentifier(let node, let object):
+      try readDynamic(node, object: object, into: destination, orUndefined: false)
     case .property(let object, let name): emit(.getProperty(destination, object, name))
     case .indexed(let object, let key): emit(.getIndexed(destination, object, key))
     case .superProperty(let key): emit(.getSuperProperty(destination, key))
@@ -59,6 +66,8 @@ extension FunctionCompiler {
   {
     switch target {
     case .identifier(let node): try assignIdentifier(node, from: value, mode: mode)
+    case .withIdentifier(let node, let object):
+      try writeDynamic(node, object: object, from: value, mode: mode)
     case .property(let object, let name): emit(.setProperty(object, name, value))
     case .indexed(let object, let key): emit(.setIndexed(object, key, value))
     case .superProperty(let key): emit(.setSuperProperty(key, value))

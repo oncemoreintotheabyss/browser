@@ -24,4 +24,3 @@ tco-non-eval-function-dynamic.js sloppy
 tco-non-eval-function.js sloppy
 tco-non-eval-global.js sloppy
 tco-non-eval-with.js sloppy
-with-base-obj.js sloppy

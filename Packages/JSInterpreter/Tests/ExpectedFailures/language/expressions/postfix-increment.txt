@@ -1,7 +1,3 @@
-S11.3.1_A5_T1.js sloppy
-S11.3.1_A5_T2.js sloppy
-S11.3.1_A5_T3.js sloppy
 S11.3.1_A6_T3.js sloppy
 S11.3.1_A6_T3.js strict
 eval-nostrict.js sloppy
-operator-x-postfix-increment-calls-putvalue-lhs-newvalue-.js sloppy

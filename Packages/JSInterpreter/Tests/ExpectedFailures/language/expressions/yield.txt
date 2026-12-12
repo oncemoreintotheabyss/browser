@@ -1,5 +1,4 @@
 formal-parameters-after-reassignment-non-strict.js sloppy
-from-with.js sloppy
 star-array.js sloppy
 star-array.js strict
 star-in-rltn-expr.js sloppy

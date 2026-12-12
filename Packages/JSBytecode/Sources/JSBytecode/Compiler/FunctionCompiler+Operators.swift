@@ -111,6 +111,13 @@ extension FunctionCompiler {
       emit(.typeOf(destination, destination))
       return
     }
+    if operation == .typeof, case let inner = unparenthesized(argument),
+      case .identifier = tree[inner].kind, try withScopes(of: inner) != nil
+    {
+      try compileIdentifier(inner, into: destination, orUndefined: true)
+      emit(.typeOf(destination, destination))
+      return
+    }
     let mark = nextRegister
     let value = try compileOperand(argument)
     noteLocation(of: node)
@@ -128,12 +135,18 @@ extension FunctionCompiler {
 
   /// The name of an identifier (parentheses aside) that no scope declares.
   mutating func unresolvedGlobalName(_ node: JSNodeID) -> NameIndex? {
-    var inner = node
-    while case .parenthesizedExpression(let expression) = tree[inner].kind { inner = expression }
+    let inner = unparenthesized(node)
     guard case .identifier = tree[inner].kind, let reference = analysis.reference(at: inner),
       reference.binding == nil, !reference.isDynamic
     else { return nil }
     return name(ofIdentifier: inner)
+  }
+
+  /// The expression inside any parentheses.
+  func unparenthesized(_ node: JSNodeID) -> JSNodeID {
+    var inner = node
+    while case .parenthesizedExpression(let expression) = tree[inner].kind { inner = expression }
+    return inner
   }
 
   /// The `delete` operator (13.5.1.2).
@@ -157,7 +170,9 @@ extension FunctionCompiler {
       }
       release(to: mark)
     case .identifier:
-      if let global = unresolvedGlobalName(inner) {
+      if let scopes = try withScopes(of: inner) {
+        try compileDynamicDelete(inner, through: scopes, into: destination)
+      } else if let global = unresolvedGlobalName(inner) {
         emit(.deleteGlobal(destination, global))
       } else {
         emit(.loadBoolean(destination, false))

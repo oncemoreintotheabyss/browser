@@ -7,4 +7,3 @@ function-constructor.js strict
 module.js module
 no-line-separator.js sloppy
 no-line-separator.js strict
-use-strict.js sloppy

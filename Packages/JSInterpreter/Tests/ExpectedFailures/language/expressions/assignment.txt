@@ -1,9 +1,4 @@
-S11.13.1_A5_T1.js sloppy
-S11.13.1_A5_T2.js sloppy
-S11.13.1_A5_T3.js sloppy
 S11.13.1_A6_T1.js sloppy
 S11.13.1_A6_T2.js sloppy
-S11.13.1_A6_T3.js sloppy
-assignment-operator-calls-putvalue-lref--rval-.js sloppy
 target-super-computed-reference.js sloppy
 target-super-computed-reference.js strict

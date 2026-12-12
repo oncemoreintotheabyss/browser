@@ -42,15 +42,19 @@ struct FlexItem {
     }
     let horizontal = (start: margin(style.marginLeft), end: margin(style.marginRight))
     let vertical = (start: margin(style.marginTop), end: margin(style.marginBottom))
-    let main = axes.isRow ? horizontal : vertical
-    let cross = axes.isRow ? vertical : horizontal
+    let main = axes.isMainHorizontal ? horizontal : vertical
+    let cross = axes.isMainHorizontal ? vertical : horizontal
     mainMargins = axes.isMainReversed ? (main.end, main.start) : main
     crossMargins = axes.isCrossReversed ? (cross.end, cross.start) : cross
   }
 
   /// Padding and border on the main axis and on the cross axis.
-  func mainEdges(_ axes: FlexAxes) -> Double { axes.isRow ? edges.horizontal : edges.vertical }
-  func crossEdges(_ axes: FlexAxes) -> Double { axes.isRow ? edges.vertical : edges.horizontal }
+  func mainEdges(_ axes: FlexAxes) -> Double {
+    axes.isMainHorizontal ? edges.horizontal : edges.vertical
+  }
+  func crossEdges(_ axes: FlexAxes) -> Double {
+    axes.isMainHorizontal ? edges.vertical : edges.horizontal
+  }
 
   /// Margins on each axis, `auto` as 0.
   var mainMarginSum: Double { (mainMargins.start ?? 0) + (mainMargins.end ?? 0) }

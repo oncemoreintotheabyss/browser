@@ -43,8 +43,8 @@ struct ContentPlacement {
     case .flexEnd: true
     case .end: !reversed
     case .start: reversed
-    case .left: axes.isRow ? axes.isMainReversed : reversed
-    case .right: axes.isRow ? !axes.isMainReversed : reversed
+    case .left: axes.isMainHorizontal ? axes.isMainReversed : reversed
+    case .right: axes.isMainHorizontal ? !axes.isMainReversed : reversed
     default: false
     }
   }

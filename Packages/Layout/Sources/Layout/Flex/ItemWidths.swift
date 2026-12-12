@@ -27,7 +27,7 @@ struct ItemWidths {
     case .fitContent:
       let available =
         layout.inside.width - item.edges.horizontal
-        - (layout.axes.isRow ? item.mainMarginSum : item.crossMarginSum)
+        - (layout.axes.isMainHorizontal ? item.mainMarginSum : item.crossMarginSum)
       return min(max(contents.minimum, available), contents.maximum)
     case .lengthPercentage(let value):
       let width = value.resolved(against: layout.inside.width)

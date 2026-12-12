@@ -8,7 +8,7 @@ import StyleOutput
 /// vertical; `direction: rtl` reverses the inline axis.
 struct FlexAxes: Hashable, Sendable {
   /// Whether the main axis is horizontal (`row`, `row-reverse`).
-  var isRow: Bool
+  var isMainHorizontal: Bool
   /// Whether items run from the main end: `row-reverse`, `column-reverse`,
   /// and a row in a right-to-left container.
   var isMainReversed: Bool
@@ -21,13 +21,13 @@ struct FlexAxes: Hashable, Sendable {
   init(container style: ComputedStyle) {
     let isRightToLeft = style.direction == .rightToLeft
     switch style.flexDirection {
-    case .row: (isRow, isMainReversed) = (true, isRightToLeft)
-    case .rowReverse: (isRow, isMainReversed) = (true, !isRightToLeft)
-    case .column: (isRow, isMainReversed) = (false, false)
-    case .columnReverse: (isRow, isMainReversed) = (false, true)
+    case .row: (isMainHorizontal, isMainReversed) = (true, isRightToLeft)
+    case .rowReverse: (isMainHorizontal, isMainReversed) = (true, !isRightToLeft)
+    case .column: (isMainHorizontal, isMainReversed) = (false, false)
+    case .columnReverse: (isMainHorizontal, isMainReversed) = (false, true)
     }
     let isWrapReversed = style.flexWrap == .wrapReverse
-    isCrossReversed = isRow ? isWrapReversed : (isWrapReversed != isRightToLeft)
+    isCrossReversed = isMainHorizontal ? isWrapReversed : (isWrapReversed != isRightToLeft)
     isMultiLine = style.flexWrap != .noWrap
   }
 }

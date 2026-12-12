@@ -7,7 +7,8 @@ import StyleOutput
 /// [CSS Box Alignment 3, section 5.3](https://drafts.csswg.org/css-align-3/#distribution-values):
 /// a distribution with no room (negative free space, or one item for
 /// `space-between`) falls back to `flex-start` for `space-between` and
-/// `center` for the others. `normal` and `stretch` start at the start.
+/// `safe center` for the others, which is the start when the content
+/// overflows. `normal` and `stretch` start at the start.
 struct ContentPlacement {
   let value: ContentDistribution
   let free: Double
@@ -24,10 +25,10 @@ struct ContentPlacement {
       guard count > 1, free > 0 else { return (0, 0) }
       return (0, free / (items - 1))
     case .spaceAround:
-      guard free > 0 else { return (free / 2, 0) }
+      guard free > 0 else { return (0, 0) }
       return (free / items / 2, free / items)
     case .spaceEvenly:
-      guard free > 0 else { return (free / 2, 0) }
+      guard free > 0 else { return (0, 0) }
       return (free / (items + 1), free / (items + 1))
     default: return (isFlexEnd ? free : 0, 0)
     }

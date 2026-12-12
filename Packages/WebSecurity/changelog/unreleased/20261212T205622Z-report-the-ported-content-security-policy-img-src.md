@@ -1,0 +1,1 @@
+- Report the ported content-security-policy img-src and worker-src cases under their own files.

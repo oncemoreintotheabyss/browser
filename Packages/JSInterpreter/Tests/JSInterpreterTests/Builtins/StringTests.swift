@@ -31,4 +31,17 @@ import Testing
   func strings(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// A primitive pattern's symbol methods are never looked up.
+  @Test func primitivePatternsHaveNoSymbolMethods() {
+    let source = """
+      for (const s of [Symbol.match, Symbol.matchAll, Symbol.replace, Symbol.search]) {
+        Object.defineProperty(String.prototype, s, { get() { throw s.description } });
+      }
+      Object.defineProperty(Number.prototype, Symbol.split, { get() { throw 'split' } });
+      'ab'.replace('a', 'c') + 'ab'.replaceAll('b', 'd') + 'ab'.search('b') + 'ab'.match('b')
+        + [...'ab'.matchAll('a')] + 'a1b'.split(1)
+      """
+    #expect(evaluate(source) == "cbad1baa,b")
+  }
 }

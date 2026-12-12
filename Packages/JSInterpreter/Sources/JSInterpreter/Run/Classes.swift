@@ -14,7 +14,9 @@ extension JSRuntime {
       try defineClassMethod(value(object, state), value(key, state), value(function, state), kind)
     case .setClassFields(let constructor, let fields):
       if let object = value(constructor, state).object {
-        defineBuiltinProperty(object, keys.classFields, value(fields, state))
+        let slots = InternalSlots(
+          kind: InternalSlotKind.classFields.rawValue, values: [value(fields, state)])
+        heap.setInternalSlots(slots, of: object)
       }
     case .initializeFields:
       try initializeFields(of: value(.callee, state), on: value(.this, state))
@@ -111,9 +113,7 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 7.3.34: <https://tc39.es/ecma262/#sec-initializeinstanceelements>
   mutating func initializeFields(of constructor: JSValue, on this: JSValue) throws(JSThrow) {
-    guard let function = constructor.object,
-      let fields = heap.getOwnProperty(function, keys.classFields)?.value?.object
-    else { return }
+    guard let fields = slotValue(of: constructor, .classFields)?.object else { return }
     let length = heap.length(ofArray: fields)
     var position: UInt32 = 0
     while position + 1 < length {

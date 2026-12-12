@@ -16,9 +16,30 @@ enum GeneratorResumption: Double {
   case `return` = 2
 }
 
-/// Generators: a generator's frame is saved in it while suspended (its
-/// registers in an environment cell, its code and position as numbers), and
-/// each resumption runs the frame again in a run loop of its own.
+/// Where each part of a generator's suspended frame is in its internal
+/// slots of kind `generator`.
+enum GeneratorSlot: Int, CaseIterable {
+  /// [[GeneratorState]], a `GeneratorState` raw value.
+  case state
+  /// The code the frame runs, as a number.
+  case code
+  /// The position it resumes at, as a number.
+  case position
+  /// The register a resumption's value goes to, as a number; -1 before the
+  /// first `yield`.
+  case resume
+  /// The saved registers, in an environment cell; undefined until the
+  /// frame first suspends.
+  case registers
+  /// Whether the last yield was `yield*` handing back its inner iterator's
+  /// result object as it is.
+  case yieldsResult
+}
+
+/// Generators: a generator's frame is saved in its internal slots while
+/// suspended (its registers in an environment cell, its code and position
+/// as numbers), and each resumption runs the frame again in a run loop of
+/// its own.
 ///
 /// ECMA-262 section 27.5: <https://tc39.es/ecma262/#sec-generator-objects>
 extension JSRuntime {
@@ -36,7 +57,7 @@ extension JSRuntime {
       guard let object = value(generator, state).object else { return nil }
       suspend(object, state, resume: resume)
       if case .yieldDelegate = instruction {
-        defineBuiltinProperty(object, keys.generatorYieldsResult, .true)
+        setGeneratorSlot(object, .yieldsResult, .true)
       }
       return try returnFromFrame(value(source, state), &state)
     default:
@@ -54,32 +75,48 @@ extension JSRuntime {
     {
       prototype = found
     }
-    return heap.makeObject(prototype: prototype)
+    var values = [JSValue](repeating: .undefined, count: GeneratorSlot.allCases.count)
+    values[GeneratorSlot.code.rawValue] = .number(Double(state.codeID))
+    values[GeneratorSlot.yieldsResult.rawValue] = .false
+    return makeObject(prototype: prototype, slots: .generator, values: values)
+  }
+
+  /// The value in `slot` of a generator's internal slots, or nil if the
+  /// object is not a generator.
+  private func generatorSlot(_ generator: JSObject, _ slot: GeneratorSlot) -> JSValue? {
+    guard let slots = heap.internalSlots(of: generator),
+      slots.kind == InternalSlotKind.generator.rawValue
+    else { return nil }
+    return slots.values[slot.rawValue]
+  }
+
+  private mutating func setGeneratorSlot(
+    _ generator: JSObject, _ slot: GeneratorSlot, _ value: JSValue
+  ) {
+    heap.withInternalSlots(of: generator) { $0.values[slot.rawValue] = value }
   }
 
   /// Saves the running frame's registers and position in the generator.
   private mutating func suspend(_ generator: JSObject, _ state: ExecutionState, resume: Register?) {
     let count = codes[state.codeID].registerCount
-    var cell = heap.getOwnProperty(generator, keys.generatorRegisters)?.value?.object
+    var cell = generatorSlot(generator, .registers)?.object
     if cell == nil {
       cell = heap.makeEnvironment(parent: nil, slotCount: count)
-      defineBuiltinProperty(
-        generator, keys.generatorRegisters, cell.map(JSValue.object) ?? .undefined)
-      defineBuiltinProperty(generator, keys.generatorCode, .number(Double(state.codeID)))
+      setGeneratorSlot(generator, .registers, cell.map(JSValue.object) ?? .undefined)
     }
     guard let cell else { return }
     for position in 0..<count {
       heap.setEnvironmentSlot(position, of: cell, to: heap[register: state.base + position])
     }
-    defineBuiltinProperty(generator, keys.generatorPosition, .number(Double(state.next)))
+    setGeneratorSlot(generator, .position, .number(Double(state.next)))
     let resumeIndex = resume.map { Double($0.index) } ?? -1
-    defineBuiltinProperty(generator, keys.generatorResume, .number(resumeIndex))
+    setGeneratorSlot(generator, .resume, .number(resumeIndex))
     let suspended: GeneratorState = resume == nil ? .suspendedStart : .suspendedYield
-    defineBuiltinProperty(generator, keys.generatorState, .number(suspended.rawValue))
+    setGeneratorState(generator, suspended)
   }
 
   func generatorState(of generator: JSObject) -> GeneratorState? {
-    heap.getOwnProperty(generator, keys.generatorState)?.value?.number.flatMap(GeneratorState.init)
+    generatorSlot(generator, .state)?.number.flatMap(GeneratorState.init)
   }
 
   /// GeneratorResume and GeneratorResumeAbrupt: runs the generator until it
@@ -121,8 +158,8 @@ extension JSRuntime {
       throw error
     }
     if generatorState(of: generator) == .suspendedYield {
-      if heap.getOwnProperty(generator, keys.generatorYieldsResult)?.value == .true {
-        defineBuiltinProperty(generator, keys.generatorYieldsResult, .false)
+      if generatorSlot(generator, .yieldsResult) == .true {
+        setGeneratorSlot(generator, .yieldsResult, .false)
         return result
       }
       return .object(iteratorResult(result, done: false))
@@ -132,7 +169,7 @@ extension JSRuntime {
   }
 
   private mutating func setGeneratorState(_ generator: JSObject, _ state: GeneratorState) {
-    defineBuiltinProperty(generator, keys.generatorState, .number(state.rawValue))
+    setGeneratorSlot(generator, .state, .number(state.rawValue))
   }
 
   /// Puts the generator's frame back on the register file, with the value
@@ -143,17 +180,17 @@ extension JSRuntime {
     sent: JSValue,
     wasStarted: Bool
   ) {
-    let codeID = Int(heap.getOwnProperty(generator, keys.generatorCode)?.value?.number ?? 0)
-    let position = Int(heap.getOwnProperty(generator, keys.generatorPosition)?.value?.number ?? 0)
+    let codeID = Int(generatorSlot(generator, .code)?.number ?? 0)
+    let position = Int(generatorSlot(generator, .position)?.number ?? 0)
     let count = codes[codeID].registerCount
     let base = heap.registerCount
     heap.pushRegisters(count)
-    if let cell = heap.getOwnProperty(generator, keys.generatorRegisters)?.value?.object {
+    if let cell = generatorSlot(generator, .registers)?.object {
       for offset in 0..<count {
         heap[register: base + offset] = heap.environmentSlot(offset, of: cell)
       }
     }
-    let resume = heap.getOwnProperty(generator, keys.generatorResume)?.value?.number ?? -1
+    let resume = generatorSlot(generator, .resume)?.number ?? -1
     if wasStarted, resume >= 0 {
       heap[register: base + Int(resume)] = sent
       heap[register: base + Int(resume) + 1] = .number(resumption.rawValue)

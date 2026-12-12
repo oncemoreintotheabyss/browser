@@ -29,6 +29,8 @@ import Testing
       "true"
     ),
     ("function* g() { yield 1 } const [a, b] = g(); String(a) + String(b)", "1undefined"),
+    ("function* g() { yield 1 } const it = g(); it.next(); Reflect.ownKeys(it).length", "0"),
+    ("function* g() { yield* [1] } const it = g(); it.next(); Reflect.ownKeys(it).length", "0"),
   ])
   func generators(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)

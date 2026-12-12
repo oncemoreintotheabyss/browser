@@ -114,8 +114,26 @@ enum CachePolicy {
   static func matches(_ entry: CacheEntry, _ request: Request) -> Bool {
     let names = varyNames(entry.headerList)
     if names.contains("*") { return false }
-    let stored = selectingHeaders(names: names, request: request)
-    return stored == entry.selectingHeaders
+    let asked = selectingHeaders(names: names, request: request)
+    guard asked.count == entry.selectingHeaders.count else { return false }
+    let contentLanguage = entry.headerList.get("Content-Language")
+    return zip(entry.selectingHeaders, asked).allSatisfy {
+      fieldMatches(stored: $0, asked: $1, contentLanguage: contentLanguage)
+    }
+  }
+
+  /// Whether a request's selecting field matches the stored one: the same value, or for
+  /// `Accept-Language`, the same languages in any order and case, or a first choice of the
+  /// stored response's `Content-Language`.
+  private static func fieldMatches(
+    stored: CacheEntry.Field, asked: CacheEntry.Field, contentLanguage: String?
+  ) -> Bool {
+    guard stored.name == asked.name else { return false }
+    if stored.value == asked.value { return true }
+    guard stored.name == "accept-language", let askedLanguages = AcceptLanguage(asked.value)
+    else { return false }
+    if AcceptLanguage(stored.value) == askedLanguages { return true }
+    return contentLanguage.map(askedLanguages.prefers) ?? false
   }
 
   /// The request's values of the fields `names` lists, combined and with whitespace around

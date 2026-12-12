@@ -28,6 +28,8 @@ let package = Package(
     .package(path: "../StyleOutput"),
     // Font metrics for the font-relative units, through `TextMeasuring`.
     .package(path: "../Typesetting"),
+    // For the tests: the upstream totals of the web-platform-tests rows.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -55,7 +57,7 @@ let package = Package(
       name: "StyleTests",
       dependencies: [
         "CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput", "StyleTool",
-        "Typesetting",
+        "Typesetting", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

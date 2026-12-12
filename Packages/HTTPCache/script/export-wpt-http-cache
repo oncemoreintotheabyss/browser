@@ -1,0 +1,56 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Regenerate Tests/Fixtures/wpt-http-cache/ from web-platform-tests'
+# fetch/http-cache/*.any.js at the pinned commit: each file's tests as JSON,
+# as its run_tests() call receives them, and the suite's license. The files
+# build their tests with a little JavaScript (loops, http_content()), so Node
+# evaluates them, with http_content() made deterministic. Run it by hand after
+# changing COMMIT; it needs Node, which the tests and CI do not.
+#
+#   script/export-wpt-http-cache
+
+require 'English'
+require 'fileutils'
+require 'json'
+
+COMMIT = '81d7e265a21b36ca4e752e6359d2024d8fffba78'
+URL = 'https://github.com/web-platform-tests/wpt'
+PAGE = 'https://web-platform.test:8443/fetch/http-cache/'
+
+# Evaluates one test file in a context with what it calls at load, and prints
+# the tests it passes to run_tests().
+EVALUATE = <<~JAVASCRIPT
+  const fs = require('fs')
+  const vm = require('vm')
+  const [runner, file, page] = process.argv.slice(1)
+  let tests = null
+  const context = vm.createContext({ location: { href: page + file.split('/').pop() } })
+  vm.runInContext(fs.readFileSync(runner, 'utf8'), context)
+  context.http_content = key => `content-${key}`
+  context.run_tests = given => { tests = given }
+  vm.runInContext(fs.readFileSync(file, 'utf8'), context)
+  process.stdout.write(JSON.stringify(tests))
+JAVASCRIPT
+
+package = File.expand_path('..', __dir__)
+destination = File.join(package, 'Tests', 'Fixtures', 'wpt-http-cache')
+
+Dir.chdir(package) do
+  system('../../script/fetch-suite', 'wpt', URL, COMMIT, 'fetch', exception: true)
+end
+folder = File.join(package, 'Suites', 'wpt', 'fetch', 'http-cache')
+runner = File.join(folder, 'http-cache.js')
+
+FileUtils.mkdir_p(destination)
+Dir.glob(File.join(folder, '*.any.js')).each do |file|
+  json = IO.popen(['node', '-e', EVALUATE, runner, file, PAGE], &:read)
+  abort "node failed to export #{File.basename(file)}" unless $CHILD_STATUS.success?
+  name = File.basename(file, '.js')
+  File.write(File.join(destination, "#{name}.json"), "#{JSON.pretty_generate(JSON.parse(json))}\n")
+end
+license = File.read(File.join(package, 'Suites', 'wpt', 'LICENSE.md'))
+File.write(File.join(destination, 'LICENSE.md'), "# web-platform-tests license\n\n```text\n#{license.strip}\n```\n")
+File.write(File.join(destination, 'SOURCE.md'),
+           "# Source\n\n<#{URL}> `fetch/http-cache/` at `#{COMMIT}`, exported by `script/export-wpt-http-cache`.\n")
+puts "Exported #{URL} fetch/http-cache at #{COMMIT} to #{destination.delete_prefix("#{package}/")}"

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' fetch/http-cache files through PrivateCache, with a port of http-cache.js and http-cache.py, reporting in the wpt fetch row.

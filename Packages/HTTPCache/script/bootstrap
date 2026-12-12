@@ -14,3 +14,8 @@ cd "$(dirname "$0")/.."
 # conformance report reads the pinned commit from Suites/cache-tests. Keep this
 # commit equal to COMMIT in script/export-cache-tests.
 ../../script/fetch-suite cache-tests https://github.com/http-tests/cache-tests 3942fbfe1f6d23406e55b4120cde61da98080539
+
+# Likewise web-platform-tests' fetch/http-cache: the tests read the export in
+# Tests/Fixtures/wpt-http-cache, the report reads the commit. Keep it equal to
+# COMMIT in script/export-wpt-http-cache, and to Fetch's.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 fetch

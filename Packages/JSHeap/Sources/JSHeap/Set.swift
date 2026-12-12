@@ -74,7 +74,7 @@ extension JSHeap {
   /// its prototype chain: the element itself when the typed array is the
   /// receiver, nothing for a missing element, and otherwise OrdinarySet
   /// with the element as ownDesc, which defines the property on the
-  /// receiver.
+  /// receiver. Over an immutable buffer it fails first.
   ///
   /// ECMA-262 section 10.4.5.5: <https://tc39.es/ecma262/#sec-typedarray-set>
   private mutating func typedArraySet(
@@ -84,6 +84,7 @@ extension JSHeap {
     _ value: JSValue,
     receiver: JSValue
   ) throws(ObjectOperationError) -> SetResult {
+    if isBackedByImmutableBuffer(typedArray) { return .completed(false) }
     if receiver == .object(typedArray) {
       try setTypedArrayElement(typedArray, at: index, converting: value)
       return .completed(true)

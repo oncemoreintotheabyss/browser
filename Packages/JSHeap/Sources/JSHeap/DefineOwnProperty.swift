@@ -26,7 +26,8 @@ extension JSHeap {
 
   /// A typed array's [[DefineOwnProperty]] for a numeric key: only an
   /// element that exists, and only as a writable, enumerable, configurable
-  /// data property, whose value is written with TypedArraySetElement.
+  /// data property, whose value is written with TypedArraySetElement. Over
+  /// an immutable buffer, only a descriptor the element already matches.
   ///
   /// ECMA-262 section 10.4.5.3: <https://tc39.es/ecma262/#sec-typedarray-defineownproperty>
   mutating func typedArrayDefineOwnProperty(
@@ -34,6 +35,13 @@ extension JSHeap {
     _ index: Double,
     _ descriptor: PropertyDescriptor
   ) throws(ObjectOperationError) -> Bool {
+    if isValidIntegerIndex(object, index), isBackedByImmutableBuffer(object) {
+      let current = OwnProperty(
+        attributes: [.enumerable], value: typedArrayElement(object, at: index))
+      let outcome = validateAndApplyPropertyDescriptor(
+        extensible: false, descriptor, current: current)
+      return outcome == .accepted
+    }
     guard isValidIntegerIndex(object, index), descriptor.configurable != false,
       descriptor.enumerable != false, !descriptor.isAccessorDescriptor,
       descriptor.writable != false

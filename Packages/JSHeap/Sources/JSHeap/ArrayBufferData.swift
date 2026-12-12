@@ -14,6 +14,9 @@ public struct ArrayBufferData: Sendable {
   public var maxByteLength: Int?
   /// Whether this is a SharedArrayBuffer's block.
   public var isShared: Bool
+  /// [[ArrayBufferIsImmutable]], from the immutable ArrayBuffer proposal:
+  /// a typed array's elements over it are read-only.
+  public var isImmutable = false
 
   /// A block of `byteLength` zero bytes.
   public init(byteLength: Int, maxByteLength: Int? = nil, isShared: Bool = false) {
@@ -30,6 +33,14 @@ public struct ArrayBufferData: Sendable {
 
   /// IsFixedLengthArrayBuffer ( arrayBuffer ).
   public var isFixedLength: Bool { maxByteLength == nil }
+}
+
+extension JSHeap {
+  /// Whether `typedArray` views an immutable buffer.
+  func isBackedByImmutableBuffer(_ typedArray: JSObject) -> Bool {
+    guard let view = typedArrays[typedArray.index] else { return false }
+    return arrayBuffers[view.buffer.index]?.isImmutable == true
+  }
 }
 
 extension JSHeap {

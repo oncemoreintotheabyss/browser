@@ -8,11 +8,12 @@ extension JSHeap {
   func ownProperty(of object: JSObject, _ key: PropertyKey) -> OwnProperty? {
     if let index = typedArrayIndex(object, key) {
       // A typed array's [[GetOwnProperty]] (10.4.5.1): an element is a
-      // writable, enumerable, configurable data property.
+      // writable, enumerable, configurable data property, or only an
+      // enumerable one over an immutable buffer.
       guard isValidIntegerIndex(object, index) else { return nil }
-      return OwnProperty(
-        attributes: [.writable, .enumerable, .configurable],
-        value: typedArrayElement(object, at: index))
+      let attributes: PropertyAttributes =
+        isBackedByImmutableBuffer(object) ? [.enumerable] : [.writable, .enumerable, .configurable]
+      return OwnProperty(attributes: attributes, value: typedArrayElement(object, at: index))
     }
     if let index = key.arrayIndex {
       let elements = objects[object.index].elements

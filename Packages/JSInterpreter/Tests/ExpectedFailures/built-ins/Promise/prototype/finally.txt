@@ -4,8 +4,6 @@ invokes-then-with-non-function.js sloppy
 invokes-then-with-non-function.js strict
 is-a-function.js sloppy
 is-a-function.js strict
-is-a-method.js sloppy
-is-a-method.js strict
 length.js sloppy
 length.js strict
 name.js sloppy
@@ -32,8 +30,6 @@ resolved-observable-then-calls-argument.js sloppy
 resolved-observable-then-calls-argument.js strict
 resolved-observable-then-calls.js sloppy
 resolved-observable-then-calls.js strict
-species-constructor-throws.js sloppy
-species-constructor-throws.js strict
 species-constructor.js sloppy
 species-constructor.js strict
 subclass-reject-count.js sloppy

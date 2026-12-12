@@ -10,10 +10,6 @@ ctx-ctor-throws.js sloppy
 ctx-ctor-throws.js strict
 ctx-ctor.js sloppy
 ctx-ctor.js strict
-ctx-non-ctor.js sloppy
-ctx-non-ctor.js strict
-ctx-non-object.js sloppy
-ctx-non-object.js strict
 length.js sloppy
 length.js strict
 name.js sloppy

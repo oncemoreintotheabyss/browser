@@ -10,5 +10,3 @@ proxy-revoked.js sloppy
 proxy-revoked.js strict
 symbol-tag-non-str-proxy-function.js sloppy
 symbol-tag-non-str-proxy-function.js strict
-symbol-tag-promise-builtin.js sloppy
-symbol-tag-promise-builtin.js strict

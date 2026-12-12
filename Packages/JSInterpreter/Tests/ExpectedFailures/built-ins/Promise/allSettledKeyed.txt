@@ -12,8 +12,6 @@ ctx-ctor-constructed.js sloppy
 ctx-ctor-constructed.js strict
 ctx-ctor-throws.js sloppy
 ctx-ctor-throws.js strict
-ctx-non-ctor.js sloppy
-ctx-non-ctor.js strict
 element-function-properties.js sloppy
 element-function-properties.js strict
 extensible.js sloppy

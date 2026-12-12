@@ -1,2 +1,0 @@
-builtin-getter-name.js sloppy
-builtin-getter-name.js strict

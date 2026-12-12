@@ -18,8 +18,6 @@ ctx-ctor.js sloppy
 ctx-ctor.js strict
 ctx-non-ctor.js sloppy
 ctx-non-ctor.js strict
-ctx-non-object.js sloppy
-ctx-non-object.js strict
 invoke-resolve-error-close.js sloppy
 invoke-resolve-error-close.js strict
 invoke-resolve-error-reject.js sloppy

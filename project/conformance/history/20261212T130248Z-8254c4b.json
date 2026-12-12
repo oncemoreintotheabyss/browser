@@ -1,0 +1,36 @@
+{
+  "areas": [
+    {
+      "name": "CSS",
+      "passing": 1334,
+      "total": 1517
+    },
+    {
+      "name": "HTML",
+      "passing": 14814,
+      "total": 14854
+    },
+    {
+      "name": "JavaScript",
+      "passing": 130961,
+      "total": 159735
+    },
+    {
+      "name": "Networking",
+      "passing": 54629,
+      "total": 54708
+    },
+    {
+      "name": "Text",
+      "passing": 881286,
+      "total": 881286
+    },
+    {
+      "name": "URL and encoding",
+      "passing": 1144317,
+      "total": 1144336
+    }
+  ],
+  "commit": "8254c4b",
+  "time": "2026-12-12T13:02:48Z"
+}

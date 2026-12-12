@@ -30,8 +30,8 @@ text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Aria
 <text x="48" y="101.3" text-anchor="end">1,000</text>
 <line class="grid" x1="56" y1="60.0" x2="512" y2="60.0"/>
 <text x="48" y="64.0" text-anchor="end">1,500</text>
-<polygon class="wash" points="56.0,172 56.0,79.9 170.0,79.9 284.0,79.9 398.0,72.4 512.0,72.4 512.0,172"/>
-<polyline class="line" points="56.0,79.9 170.0,79.9 284.0,79.9 398.0,72.4 512.0,72.4"/>
+<polygon class="wash" points="56.0,172 56.0,79.9 147.2,79.9 238.4,79.9 329.6,72.4 420.8,72.4 512.0,72.4 512.0,172"/>
+<polyline class="line" points="56.0,79.9 147.2,79.9 238.4,79.9 329.6,72.4 420.8,72.4 512.0,72.4"/>
 <circle class="dot" cx="512.0" cy="72.4" r="4"/>
 <text class="value" x="522.0" y="76.4">1,334</text>
 <text x="522.0" y="92.4">87.9% of 1,517</text>

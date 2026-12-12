@@ -147,6 +147,9 @@ public enum Instruction: Hashable, Sendable {
   case appendSpread(Register, Register)
   /// A RegExp object: destination, pattern, flags.
   case newRegularExpression(Register, ConstantIndex, ConstantIndex)
+  /// GetTemplateObject: destination, and the site's index in the code's
+  /// `templates`. Each site makes its object once.
+  case getTemplateObject(Register, UInt32)
 
   // MARK: Functions
 

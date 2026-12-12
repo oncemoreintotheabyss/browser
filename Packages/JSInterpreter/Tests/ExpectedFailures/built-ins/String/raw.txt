@@ -1,8 +1,0 @@
-return-the-string-value-from-template.js sloppy
-return-the-string-value-from-template.js strict
-special-characters.js sloppy
-special-characters.js strict
-template-substitutions-are-appended-on-same-index.js sloppy
-template-substitutions-are-appended-on-same-index.js strict
-zero-literal-segments.js sloppy
-zero-literal-segments.js strict

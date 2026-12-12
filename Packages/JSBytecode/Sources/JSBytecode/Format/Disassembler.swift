@@ -23,6 +23,9 @@ extension CodeBlock {
     for (index, name) in names.enumerated() {
       lines.append("\(indent)  n\(index) = \(String(decoding: name, as: UTF16.self))")
     }
+    for (index, template) in templates.enumerated() {
+      lines.append("\(indent)  t\(index) = \(Self.text(of: template))")
+    }
     for handler in handlers {
       lines.append(
         "\(indent)  handler [\(handler.start), \(handler.end)) -> \(handler.handler) in "
@@ -61,6 +64,16 @@ extension CodeBlock {
 
   static func text(of instruction: Instruction) -> String {
     String(describing: instruction)
+  }
+
+  static func text(of template: TemplateStrings) -> String {
+    let cooked = template.cooked.map { $0.map { quoted($0) } ?? "undefined" }
+    let raw = template.raw.map { quoted($0) }
+    return "cooked [\(cooked.joined(separator: ", "))] raw [\(raw.joined(separator: ", "))]"
+  }
+
+  private static func quoted(_ units: [UInt16]) -> String {
+    "\"\(String(decoding: units, as: UTF16.self))\""
   }
 
   static func text(of constant: Constant) -> String {

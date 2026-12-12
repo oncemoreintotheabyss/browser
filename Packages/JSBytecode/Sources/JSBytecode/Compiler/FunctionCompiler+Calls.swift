@@ -83,7 +83,7 @@ extension FunctionCompiler {
   /// Puts the function in `first` and the `this` value in the register after
   /// it: the base object for a property reference, undefined otherwise
   /// (EvaluateCall's thisValue).
-  private mutating func compileCallee(_ callee: JSNodeID, into first: Register)
+  mutating func compileCallee(_ callee: JSNodeID, into first: Register)
     throws(JSCompileError)
   {
     var inner = callee

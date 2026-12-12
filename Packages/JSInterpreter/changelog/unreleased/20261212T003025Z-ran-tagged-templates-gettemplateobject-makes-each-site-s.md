@@ -1,0 +1,1 @@
+- Ran tagged templates: GetTemplateObject makes each site's frozen template object once.

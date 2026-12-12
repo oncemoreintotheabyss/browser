@@ -83,6 +83,8 @@ extension JSRuntime {
       let regExp = try regExpCreate(
         state.constants[Int(pattern.index)], flags: state.constants[Int(flags.index)])
       set(destination, state, regExp)
+    case .getTemplateObject(let destination, let site):
+      set(destination, state, .object(try templateObject(site, state)))
     default: try executeIteration(instruction, &state)
     }
   }

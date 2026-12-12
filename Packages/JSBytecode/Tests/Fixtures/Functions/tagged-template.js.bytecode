@@ -1,0 +1,48 @@
+script "" [usesThis] length 0 parameters 0 registers 8
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 newObject(r4)
+  6 getGlobal(r5, n0)
+  7 defineField(r4, n0, r5)
+  8 initializeGlobalLexical(n1, r4)
+  9 getGlobal(r4, n0)
+  10 loadUndefined(r5)
+  11 getTemplateObject(r6, 0)
+  12 loadInteger(r7, 1)
+  13 call(r3, r4, 2)
+  14 getGlobal(r5, n1)
+  15 getProperty(r4, r5, n0)
+  16 getTemplateObject(r6, 1)
+  17 loadInteger(r7, 2)
+  18 call(r3, r4, 2)
+  19 return(r3)
+  n0 = tag
+  n1 = logger
+  t0 = cooked ["a", undefined] raw ["a", "b\unicode"]
+  t1 = cooked ["escaped A", ""] raw ["escaped \x41", ""]
+  global function n0
+  global const n1
+  f0:
+    normal "tag" [constructor] length 1 parameters 1 registers 13
+      rest in r6
+      0 nop
+      1 move(r4, r2)
+      2 move(r5, r6)
+      3 getProperty(r11, r4, n2)
+      4 getProperty(r10, r11, n3)
+      5 loadConstant(r12, c0)
+      6 call(r9, r10, 1)
+      7 getProperty(r10, r5, n4)
+      8 add(r8, r9, r10)
+      9 return(r8)
+      10 loadUndefined(r7)
+      11 return(r7)
+      c0 = ""
+      n0 = strings
+      n1 = values
+      n2 = raw
+      n3 = join
+      n4 = length

@@ -27,6 +27,9 @@ final class LoadedCode {
   let kind: FunctionKind
   /// The function's `name` when known at compile time, made once.
   var name: JSValue = .undefined
+  /// The template object of each tagged template site run so far, kept
+  /// alive for good: the realm's [[TemplateMap]], keyed by site.
+  var templateObjects: [UInt32: JSObject] = [:]
 
   init(
     block: CodeBlock, constants: [JSValue], names: [PropertyKey], functions: [Int], cacheBase: Int,

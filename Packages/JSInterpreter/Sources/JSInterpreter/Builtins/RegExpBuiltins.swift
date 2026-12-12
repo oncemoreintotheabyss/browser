@@ -17,6 +17,7 @@ extension JSRuntime {
       Self.returnThis)
     installRegExpPrototype(prototype, context)
     installRegExpSymbolMethods(prototype, &context)
+    installLegacyRegExpBuiltins(constructor, prototype, context)
   }
 
   /// RegExp ( pattern, flags ).
@@ -73,13 +74,20 @@ extension JSRuntime {
   }
 
   /// RegExpAlloc ( newTarget ): an object with RegExp's internal slots,
-  /// not yet initialized, and its own `lastIndex`.
+  /// not yet initialized, and its own `lastIndex`. Annex B's legacy
+  /// features are enabled only for the running realm's own %RegExp%.
   ///
   /// ECMA-262 section 22.2.3.2: <https://tc39.es/ecma262/#sec-regexpalloc>
   mutating func regExpAlloc(_ newTarget: JSValue) throws(JSThrow) -> JSObject {
     let prototype = try self.prototype(from: newTarget) { $0[.regExpPrototype] }
+    let realm = currentRealmIndex
+    let legacyFeaturesEnabled = newTarget == .object(currentRealm[.regExpConstructor])
     let object = makeObject(
-      prototype: prototype, slots: .regExp, values: [.undefined, .undefined, .number(-1)])
+      prototype: prototype, slots: .regExp,
+      values: [
+        .undefined, .undefined, .number(-1), .number(Double(realm)),
+        .boolean(legacyFeaturesEnabled),
+      ])
     try definePropertyOrThrow(
       object, heap.propertyKey("lastIndex"),
       .data(.undefined, writable: true, enumerable: false, configurable: false))
@@ -106,7 +114,9 @@ extension JSRuntime {
       throw makeError(.syntaxError, "Invalid regular expression: \(error.message)")
     }
     heap.withInternalSlots(of: object) {
-      $0.values = [.string(source), .string(flagsString), .number(Double(position))]
+      $0.values[0] = .string(source)
+      $0.values[1] = .string(flagsString)
+      $0.values[2] = .number(Double(position))
     }
     try setOrThrow(object, heap.propertyKey("lastIndex"), .number(0))
   }

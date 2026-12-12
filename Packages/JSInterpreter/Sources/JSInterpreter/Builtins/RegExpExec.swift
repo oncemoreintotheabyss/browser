@@ -63,6 +63,7 @@ extension JSRuntime {
     if isGlobalOrSticky {
       try setOrThrow(regExp, lastIndexKey, .number(Double(match.range.upperBound)))
     }
+    noteLegacyMatch(regExp, match, input, string)
     return .object(try matchArray(match, matcher, input, string))
   }
 

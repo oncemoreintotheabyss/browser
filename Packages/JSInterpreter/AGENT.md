@@ -28,7 +28,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `JSON.parse` (with a reviver, given each primitive's source text), `JSON.stringify`, `JSON.rawJSON`, and `JSON.isRawJSON`.
 - `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
 - `Iterator` (only for subclasses), the `constructor` and @@toStringTag accessors of Iterator.prototype, `Iterator.from` with %WrapForValidIteratorPrototype%, `Iterator.concat`, `Iterator.zip` and `zipKeyed` (joint iteration), @@dispose, and the helpers of Iterator.prototype: `drop`, `every`, `filter`, `find`, `flatMap`, `forEach`, `map`, `reduce`, `some`, `take`, and `toArray`, with %IteratorHelperPrototype%, and from proposals `chunks`, `includes`, `join`, and `windows`.
-- `Promise` with its constructor, `reject`, `resolve`, @@species, and the prototype's `catch` and `then`, with capabilities, resolving functions, and reaction and thenable jobs on the runtime's job queue. The combinators are #941.
+- `Promise` with its constructor, `reject`, `resolve`, @@species, and the prototype's `catch`, `finally`, and `then`, with capabilities, resolving functions, and reaction and thenable jobs on the runtime's job queue. The combinators are #941.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 
 ## Contract
@@ -39,7 +39,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `detachArrayBuffer(_:)` is DetachArrayBuffer, for an embedder transferring a buffer and for test262's `$262.detachArrayBuffer`.
 - `callFunction(_:this:arguments:)` and `constructFunction(_:arguments:newTarget:)` are Call and Construct from Swift.
 - `timeZone` is Date's local time zone, `TimeZone.current` unless the embedder sets another.
-- The job queue (HostEnqueuePromiseJob): `hasPendingJobs`, `runPendingJobs()` (run every job, and the jobs they queue, then ClearKeptObjects), and for a host with a microtask queue of its own, `takePendingJobs()`, which hands over `PromiseJob` handles to run in order with `runJob(_:)`. Jobs run only when the embedder says so; `evaluateScript` and `run` do not run them.
+- The job queue (HostEnqueuePromiseJob): `hasPendingJobs`, `runPendingJobs()` (run every job, and the jobs they queue, then ClearKeptObjects), and for a host with a microtask queue of its own, `takePendingJobs()`, which hands over `PromiseJob` handles to run in order with `runJob(_:)`. Jobs run only when the embedder says so; `evaluateScript` and `run` do not run them. `promiseRejectionTracker` is HostPromiseRejectionTracker, told `.reject` and `.handle` with the promise; it must not run script.
 - `output` is where `print` writes. `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
 
 Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
@@ -57,7 +57,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 32,955 | 46,235 |
+| all | 33,007 | 46,235 |
 
 | test262 `test/annexB` | Passing | Runs |
 |---|---:|---:|

@@ -1,0 +1,1 @@
+- Added Promise.prototype.finally, and promiseRejectionTracker for the host's HostPromiseRejectionTracker.

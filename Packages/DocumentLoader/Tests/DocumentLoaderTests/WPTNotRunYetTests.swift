@@ -30,12 +30,25 @@ import WPTSubtests
     return Set(ported.map(String.init) + reftests + declarations)
   }()
 
+  /// The `innerHTML` pages DocumentParser runs as fragment parses and reports, with their whole
+  /// subtest counts, under the same row: counting them here too would count them twice.
+  static let reportedByDocumentParser: Set<String> = [
+    "html/syntax/parsing-html-fragments/fragment-parse-form-in-template-001.html",
+    "html/syntax/parsing-html-fragments/fragment-parse-form-in-template-002.html",
+    "html/syntax/parsing-html-fragments/fragment-parse-form-owner-001.html",
+    "html/syntax/parsing-html-fragments/tokenizer-modes-001.html",
+  ]
+
   static let suiteFolder = Ratchet.suites.appending(path: "wpt")
 
   static func testFiles() throws -> [String] {
     try folders.flatMap { folder in
       try WPTTestDirectory(path: folder, suiteFolder: suiteFolder).testFiles().map(\.path)
     }
+  }
+
+  static func filesNotRunYet() throws -> [String] {
+    try testFiles().filter { !filesRun.contains($0) && !reportedByDocumentParser.contains($0) }
   }
 
   /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
@@ -55,10 +68,16 @@ import WPTSubtests
     #expect(Self.filesRun.subtracting(paths).sorted() == [])
   }
 
-  @Test func reportsEveryFileNotRunYet() throws {
-    let paths = try Self.testFiles().filter { !Self.filesRun.contains($0) }
+  @Test func leavesTheFragmentParsesToDocumentParser() throws {
+    let notRunYet = Set(try Self.filesNotRunYet())
 
-    for path in paths {
+    #expect(Self.reportedByDocumentParser.count == 4)
+    #expect(Self.reportedByDocumentParser.isSubset(of: Set(try Self.testFiles())))
+    #expect(notRunYet.isDisjoint(with: Self.reportedByDocumentParser))
+  }
+
+  @Test func reportsEveryFileNotRunYet() throws {
+    for path in try Self.filesNotRunYet() {
       try Ratchet(upstreamPath: "wpt/\(path)").reportNotRunYet(
         upstreamTotal: try Self.upstreamTotal(of: path))
     }

@@ -43,6 +43,17 @@ import WPTSubtests
     "url/urlsearchparams-stringifier.any.js",
   ]
 
+  /// The test files HTMLElements runs through `<a>` and `<area>` and
+  /// reports as `wpt url a and area`. Its `<a>` and `<area>` subtests of
+  /// `toascii.window.js` are reported there too.
+  static let reportedByHTMLElements: Set<String> = [
+    "url/a-element-origin-xhtml.xhtml",
+    "url/a-element-origin.html",
+    "url/a-element-xhtml.xhtml",
+    "url/a-element.html",
+    "url/url-setters-a-area.window.js",
+  ]
+
   static let directory = WPTTestDirectory(
     path: "url",
     suiteFolder: ConformanceSuite.packageDirectory.appending(
@@ -54,11 +65,14 @@ import WPTSubtests
 
     #expect(Self.runThroughTheirData.isSubset(of: paths))
     #expect(Self.reportedByFormEncoding.isSubset(of: paths))
+    #expect(Self.reportedByHTMLElements.isSubset(of: paths))
   }
 
   @Test func reportsEveryOtherTestFile() throws {
     let counter = WPTSubtestCounter()
-    let reportedElsewhere = Self.runThroughTheirData.union(Self.reportedByFormEncoding)
+    let reportedElsewhere = Self.runThroughTheirData
+      .union(Self.reportedByFormEncoding)
+      .union(Self.reportedByHTMLElements)
     for file in try Self.directory.testFiles() where !reportedElsewhere.contains(file.path) {
       let count = try counter.count(file)
       try ConformanceResult(

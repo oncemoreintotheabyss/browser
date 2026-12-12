@@ -18,7 +18,8 @@ extension JSHeap {
 
   public mutating func collectGarbageIfDue(hostTracer: inout some HostTracer) {
     let threshold = max(policy.minimumAllocationsBetweenCollections, survivorsOfLastCollection)
-    if policy.collectsAtEverySafepoint || cellsAllocatedSinceCollection >= threshold {
+    let allocated = cellsAllocatedSinceCollection + bigInts.allocatedSinceCollection
+    if policy.collectsAtEverySafepoint || allocated >= threshold {
       collectGarbage(hostTracer: &hostTracer)
     }
   }
@@ -48,7 +49,8 @@ extension JSHeap {
     collectionCount += 1
     cellsAllocatedSinceCollection = 0
     survivorsOfLastCollection =
-      strings.liveCount + symbols.liveCount + bigInts.liveCount + objects.liveCount
+      strings.liveCount + symbols.liveCount + bigInts.arena.liveCount + objects.liveCount
+    bigInts.allocatedSinceCollection = 0
   }
 
   /// The cell a key refers to, as a value, or undefined for an index.
@@ -67,7 +69,7 @@ extension JSHeap {
       if let string = value.string {
         _ = strings.mark(string.index)
       } else if let bigInt = value.bigInt {
-        _ = bigInts.mark(bigInt.index)
+        _ = bigInts.arena.mark(bigInt.index)
       } else if let symbol = value.symbol, symbols.mark(symbol.index) {
         if let description = symbols[symbol.index].description {
           worklist.append(.string(description))
@@ -87,7 +89,7 @@ extension JSHeap {
   func isUnmarkedCell(_ value: JSValue) -> Bool {
     if let string = value.string { return !strings.isMarked(string.index) }
     if let symbol = value.symbol { return !symbols.isMarked(symbol.index) }
-    if let bigInt = value.bigInt { return !bigInts.isMarked(bigInt.index) }
+    if let bigInt = value.bigInt { return !bigInts.arena.isMarked(bigInt.index) }
     if let object = value.object { return !objects.isMarked(object.index) }
     return false
   }
@@ -106,8 +108,8 @@ extension JSHeap {
     for units in deadAtoms { atoms[units] = nil }
     symbols.sweep(deadRow: .dead)
     var deadBigInts: [BigInteger] = []
-    bigInts.sweep(deadRow: .dead) { _, row in deadBigInts.append(row.value) }
-    for value in deadBigInts { bigIntTable[value] = nil }
+    bigInts.arena.sweep(deadRow: .dead) { _, row in deadBigInts.append(row.value) }
+    for value in deadBigInts { bigInts.table[value] = nil }
     var deadObjects: [(UInt32, ObjectRow)] = []
     objects.sweep(deadRow: .dead) { index, row in deadObjects.append((index, row)) }
     for (index, row) in deadObjects { releaseSideTables(of: row, index: index) }

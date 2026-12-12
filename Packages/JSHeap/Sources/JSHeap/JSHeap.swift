@@ -1,5 +1,3 @@
-import JSNumerics
-
 /// Every cell of one agent: its strings, symbols, BigInts, and objects, the
 /// atom table, the roots, and the garbage collector that decides when cells
 /// die.
@@ -14,10 +12,9 @@ import JSNumerics
 public struct JSHeap: ~Copyable {
   var strings = CellArena<StringRow>()
   var symbols = CellArena<SymbolRow>()
-  var bigInts = CellArena<BigIntRow>()
+  let bigInts = BigIntCells()
   var objects = CellArena<ObjectRow>()
   var atoms: [ContiguousArray<UInt16>: UInt32] = [:]
-  var bigIntTable: [BigInteger: UInt32] = [:]
   var shapes = ShapeTree()
   var overflowSlots = SideTable<[JSValue]>()
   var dictionaries = SideTable<PropertyDictionary>()
@@ -45,7 +42,7 @@ public struct JSHeap: ~Copyable {
     let reusesRows = !policy.collectsAtEverySafepoint
     strings.reusesRows = reusesRows
     symbols.reusesRows = reusesRows
-    bigInts.reusesRows = reusesRows
+    bigInts.arena.reusesRows = reusesRows
     objects.reusesRows = reusesRows
   }
 

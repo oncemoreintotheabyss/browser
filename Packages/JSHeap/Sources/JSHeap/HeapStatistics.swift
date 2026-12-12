@@ -14,6 +14,6 @@ extension JSHeap {
   public var statistics: HeapStatistics {
     HeapStatistics(
       objects: objects.liveCount, strings: strings.liveCount, symbols: symbols.liveCount,
-      bigInts: bigInts.liveCount, collections: collectionCount)
+      bigInts: bigInts.arena.liveCount, collections: collectionCount)
   }
 }

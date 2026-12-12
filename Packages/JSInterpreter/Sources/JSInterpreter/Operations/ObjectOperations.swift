@@ -5,8 +5,8 @@ import JSHeap
 /// the "OrThrow" forms.
 extension JSRuntime {
   /// [[DefineOwnProperty]], with ArraySetLength's conversion of an object
-  /// given as an array's new length, and TypedArraySetElement's ToNumber of
-  /// an object given as an element.
+  /// given as an array's new length, and TypedArraySetElement's ToNumber or
+  /// ToBigInt of an element's value the heap cannot convert itself.
   mutating func defineOwnProperty(
     _ object: JSObject,
     _ key: PropertyKey,
@@ -21,8 +21,10 @@ extension JSRuntime {
     } catch .needsNumber {
       // The typed array accepted the descriptor; TypedArraySetElement
       // converts the value, then writes it if the element still exists.
-      let number = try toNumber(descriptor.value ?? .undefined)
-      if let index = numericIndex(key) { heap.setTypedArrayElement(object, at: index, number) }
+      let converted = try toElementValue(descriptor.value ?? .undefined, for: object)
+      if let index = numericIndex(key) {
+        heap.setTypedArrayElement(object, at: index, value: converted)
+      }
       return true
     } catch {
       throw objectOperationError(error)
@@ -60,8 +62,10 @@ extension JSRuntime {
       result = try heap.set(object, key, value, receiver: receiver)
     } catch .needsPrimitive where value.isObject {
       return try set(object, key, .number(arrayLengthNumber(value)), receiver: receiver)
-    } catch .needsNumber where value.isObject {
-      return try set(object, key, .number(toNumber(value)), receiver: receiver)
+    } catch .needsNumber {
+      // The receiver is the typed array whose element is being set.
+      let typedArray = receiver.object ?? object
+      return try set(object, key, toElementValue(value, for: typedArray), receiver: receiver)
     } catch {
       throw objectOperationError(error)
     }

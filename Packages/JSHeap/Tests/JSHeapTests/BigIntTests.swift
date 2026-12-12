@@ -5,14 +5,14 @@ import Testing
 
 @Suite struct BigIntTests {
   @Test func aBigIntKeepsItsValue() {
-    var heap = JSHeap()
+    let heap = JSHeap()
     let value = BigInteger(-42).shiftedLeft(by: BigInteger(100)) ?? .zero
     let bigInt = heap.makeBigInt(value)
     #expect(heap.value(of: bigInt) == value)
   }
 
   @Test func equalValuesShareOneCell() {
-    var heap = JSHeap()
+    let heap = JSHeap()
     let first = heap.makeBigInt(BigInteger(7))
     let second = heap.makeBigInt(BigInteger(3) + BigInteger(4))
     let other = heap.makeBigInt(BigInteger(-7))
@@ -21,7 +21,7 @@ import Testing
   }
 
   @Test func aBigIntValueIsABigInt() {
-    var heap = JSHeap()
+    let heap = JSHeap()
     let bigInt = heap.makeBigInt(BigInteger(1))
     let value = JSValue.bigInt(bigInt)
     #expect(value.isBigInt)
@@ -33,7 +33,7 @@ import Testing
   }
 
   @Test func equalityComparesValues() {
-    var heap = JSHeap()
+    let heap = JSHeap()
     let one = JSValue.bigInt(heap.makeBigInt(BigInteger(1)))
     let otherOne = JSValue.bigInt(heap.makeBigInt(BigInteger(1)))
     let two = JSValue.bigInt(heap.makeBigInt(BigInteger(2)))
@@ -46,7 +46,7 @@ import Testing
   }
 
   @Test func toNumberOfABigIntThrows() {
-    var heap = JSHeap()
+    let heap = JSHeap()
     let value = JSValue.bigInt(heap.makeBigInt(BigInteger(1)))
     #expect(throws: ObjectOperationError.bigIntToNumber) {
       _ = try heap.toNumber(value)
@@ -78,5 +78,14 @@ import Testing
     heap.collectGarbage()
     #expect(heap.value(of: bigInt) == BigInteger(99))
     heap.closeRootScope(scope)
+  }
+
+  @Test func bigIntsCountTowardTheNextCollection() {
+    let policy = CollectionPolicy(
+      minimumAllocationsBetweenCollections: 10, collectsAtEverySafepoint: false)
+    var heap = JSHeap(policy: policy)
+    for value in 0..<20 { _ = heap.makeBigInt(BigInteger(value)) }
+    heap.collectGarbageIfDue()
+    #expect(heap.statistics.collections == 1)
   }
 }

@@ -18,7 +18,7 @@ extension JSRuntime {
     defineGetter(
       prototype, key: heap.propertyKey("byteOffset"), name: "byteOffset", context,
       Self.dataViewByteOffset)
-    for type in TypedArrayElementType.allCases where type != .uint8Clamped {
+    for type in TypedArrayElementType.allCases where type != .uint8Clamped && !type.isBigInt {
       let name = Self.dataViewTypeName(type)
       defineMethod(prototype, "get\(name)", 1, context, Self.dataViewGet(type))
       defineMethod(prototype, "set\(name)", 2, context, Self.dataViewSet(type))

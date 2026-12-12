@@ -1,0 +1,5 @@
+flac.flac loads when served with Content-Type 
+flac.flac loads when served with Content-Type bogus/mime
+flac.flac loads when served with Content-Type application/octet-stream
+flac.flac loads when served with Content-Type text/html
+flac.flac loads when served with Content-Type application/pdf

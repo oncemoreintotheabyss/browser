@@ -78,6 +78,8 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, and `test/intl402`, 
 
 Most failures are built-ins that do not exist yet (J-4), then async functions (not compiled yet), then modules and `eval`.
 
+JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Suites/JSONTestSuite` for `JSON.parse`, which lives here until JSBuiltins splits out. `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8) and reports the "JSONTestSuite" row as not run yet, with 283 upstream: 95 `y_` files and 188 `n_` files.
+
 ## Benchmark
 
 `script/benchmark` builds and runs `JSInterpreterBenchmark` in release mode; it is not part of the test run. It times small programs from source to result, and the dispatch prototypes that chose the bytecode's design (see `Packages/JSBytecode/AGENT.md`). Apple M1, Swift 6.4.2, best of 5:
@@ -95,6 +97,8 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **JSONTestSuite's `i_` files are not counted.** RFC 8259 lets a parser accept or reject each of the 35, so none has a right answer to score; the row's upstream total is the 95 `y_` and 188 `n_` files. When the runner comes, an `i_` file only has to finish without a crash or a hang, and that is checked, not counted. Rejected: counting an `i_` file as a pass whenever the parser does not crash, which would add 35 passes no behavior earned.
 
 - **test262's `intl402` is counted, not run.** With no `Intl`, 40 of its 6,812 runs pass (Temporal alone is 4,102), and running it took about a minute at four threads, so its row reports no runs and the upstream total read from the front matter. Rejected: running it under the ratchet, a minute of CI and a list of nearly every run for 40 passes. `annexB` runs (about 7 seconds) under the ratchet like the other folders.
 

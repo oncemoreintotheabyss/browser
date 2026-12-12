@@ -55,6 +55,16 @@ struct Test262Run {
       return Self.constructorName(of: error.value, in: &runtime) == type
         ? nil : "threw \(thrown), not a \(type)"
     }
+    return finish(&runtime, log: log)
+  }
+
+  /// Runs the jobs the test queued, then checks how an async test ended.
+  private func finish(_ runtime: inout JSRuntime, log: OutputLog) -> String? {
+    do {
+      try runtime.runPendingJobs()
+    } catch {
+      return "a promise job threw \(Self.describe(error.value, in: &runtime))"
+    }
     if metadata.flags.contains("async"), !log.lines.contains("Test262:AsyncTestComplete") {
       return "did not print Test262:AsyncTestComplete: \(log.lines.joined(separator: " | "))"
     }

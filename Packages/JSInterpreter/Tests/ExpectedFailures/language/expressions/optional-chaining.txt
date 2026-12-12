@@ -1,5 +1,3 @@
-call-expression.js sloppy
-call-expression.js strict
 eval-optional-call.js sloppy
 eval-optional-call.js strict
 iteration-statement-for-await-of.js sloppy

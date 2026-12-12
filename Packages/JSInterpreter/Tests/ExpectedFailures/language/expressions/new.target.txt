@@ -1,4 +1,2 @@
 unary-expr.js sloppy
 unary-expr.js strict
-value-via-tagged-template.js sloppy
-value-via-tagged-template.js strict

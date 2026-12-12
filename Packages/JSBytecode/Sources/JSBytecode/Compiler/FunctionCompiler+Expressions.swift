@@ -40,6 +40,8 @@ extension FunctionCompiler {
     case .arrayExpression(let elements): try compileArray(elements, into: destination)
     case .templateLiteral(let quasis, let expressions):
       try compileTemplate(quasis, expressions, into: destination)
+    case .taggedTemplateExpression(let tag, let quasi):
+      try compileTaggedTemplate(tag, quasi, into: destination, at: node)
     case .functionExpression(let function), .arrowFunctionExpression(let function):
       try compileFunction(node, function, name: nil, into: destination)
     case .regularExpressionLiteral(let pattern, let flags):

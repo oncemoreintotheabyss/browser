@@ -1,4 +1,0 @@
-indices-array-non-unicode-match.js sloppy
-indices-array-non-unicode-match.js strict
-indices-array-unicode-match.js sloppy
-indices-array-unicode-match.js strict

@@ -1,9 +1,7 @@
 import FormEncoding
 
-/// `url/urlsearchparams-stringifier.any.js`. Not ported: "URLSearchParams
-/// connected to URL", which needs the link to a URL. "URLSearchParams must
-/// not do newline normalization" takes its empty object from a URL upstream;
-/// the port starts from an empty one.
+/// `url/urlsearchparams-stringifier.any.js`, every subtest. The two that
+/// take their object from a URL's `searchParams` go through `LinkedURL`.
 enum URLSearchParamsStringifierSubtests {
   static let file = WPTFile(
     name: "urlsearchparams-stringifier.any.js",
@@ -75,11 +73,23 @@ enum URLSearchParamsStringifierSubtests {
         && URLSearchParams("b=%2%2af%2a").serialized == "b=%252*f*"
         && URLSearchParams("b=%%2a").serialized == "b=%25*"
     },
+    WPTSubtest("URLSearchParams connected to URL") {
+      guard var url = LinkedURL("http://www.example.com/?a=b,c") else { return false }
+      let parsed =
+        url.url.attributes.href == "http://www.example.com/?a=b,c"
+        && url.searchParams.serialized == "a=b%2Cc"
+      url.updateSearchParams { $0.append(name: "x", value: "y") }
+      return parsed
+        && url.url.attributes.href == "http://www.example.com/?a=b%2Cc&x=y"
+        && url.searchParams.serialized == "a=b%2Cc&x=y"
+    },
     WPTSubtest("URLSearchParams must not do newline normalization") {
-      var params = URLSearchParams()
-      params.append(name: "a\nb", value: "c\rd")
-      params.append(name: "e\n\rf", value: "g\r\nh")
-      return params.serialized == "a%0Ab=c%0Dd&e%0A%0Df=g%0D%0Ah"
+      guard var url = LinkedURL("http://www.example.com/") else { return false }
+      url.updateSearchParams { params in
+        params.append(name: "a\nb", value: "c\rd")
+        params.append(name: "e\n\rf", value: "g\r\nh")
+      }
+      return url.searchParams.serialized == "a%0Ab=c%0Dd&e%0A%0Df=g%0D%0Ah"
     },
     WPTSubtest("Serialize U+0000 to U+00FF") {
       (0...0xFF).allSatisfy { codePoint in

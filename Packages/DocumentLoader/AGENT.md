@@ -32,6 +32,7 @@ Run `script/bootstrap` once, then `script/test`. Each conformance test prints `C
 - `html/syntax/charset/with-inheritance.html` and `without-inheritance.html`: each reftest in an `iframe` is loaded with the page's encoding as `defaultEncoding` (none for the UTF-16LE page), and its encoding and the character after "Test: " are checked as upstream does.
 - `html/syntax/xmldecl/xmldecl-1.html` and `xmldecl-2.html`: the pages are parsed for their `div` classes (the expected encoding) and `iframe` sources (the pages to load). `xmldecl-3.html` frames `support/trickle.py`, which sends an XML declaration a byte at a time: its bytes are copied to `Tests/Fixtures/Responses/xmldecl-trickle.htm`, and `FixtureNetwork` sends them the same way (the `Trickle` line of the `.headers` file).
 - Pages that report through JavaScript, ported by hand to `Tests/Fixtures/WPT/`, one JSON file per upstream file at its path plus `.json`. Each case names the upstream test, the page it loads (the test itself or its frame's resource), and the expected encoding and an element's text or attribute. Ported: `encoding/bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html` (the HTML resources; the XML ones need an XML loader), `html/syntax/charset/meta-*.html` and `inheritance-bogus-meta*.html`, and `html/syntax/parsing-html-fragments/the-input-byte-stream-*.html`. A response a server script (`.py`) makes is ported to `Tests/Fixtures/WPT/` at the script's path, with a `.headers` file.
+- `mimesniff/mime-types/charset-parameter.window.js`, read as data: each `text/html` input of `resources/mime-types.json` it makes a test of is the `Content-Type` of `mime-charset.py`'s body (`<meta charset=utf-8>`, copied to `Tests/Fixtures/WPT/`), and the document's encoding must be the case's, or UTF-8. Reported under MIMESniffing's row, "wpt mimesniff".
 - Not run: `html/syntax/charset/xhr.html` (`XMLHttpRequest`, issue 977), reported as not run, and `encoding/` tests that need `XMLHttpRequest`, forms, or encoders.
 
 The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. A missing file means none. The run fails on an unlisted failure and on a listed case that passes. `DOCUMENTLOADER_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines.
@@ -53,6 +54,8 @@ The expected failures, and why:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **`charset-parameter.window.js` reports under "wpt mimesniff", Networking** (issue 1110), the row of the folder it is in, with "Loading data…" as a case that passes when `mime-types.json` reads, so the file counts its 42 subtests. Rejected: a "wpt mimesniff/mime-types" row of its own, which would split one upstream folder across two rows. MIMESniffing reports the file as not run yet until it lists it as run (issue 1161).
 
 - **DocumentParser reports the `innerHTML` pages of `parsing-html-fragments`** (issue 1090): `tokenizer-modes-001.html` and the three `fragment-parse-form-*` pages are fragment parses, which DocumentParser runs under the same row, so `WPTNotRunYetTests.reportedByDocumentParser` leaves them out here. Rejected: reporting them here too, which counted their subtests twice.
 

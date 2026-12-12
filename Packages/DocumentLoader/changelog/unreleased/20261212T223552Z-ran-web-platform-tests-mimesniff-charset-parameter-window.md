@@ -1,0 +1,1 @@
+- Ran web-platform-tests' mimesniff charset-parameter.window.js: a Content-Type charset beats a meta.

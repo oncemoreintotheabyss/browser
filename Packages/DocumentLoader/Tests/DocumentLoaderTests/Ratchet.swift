@@ -28,6 +28,10 @@ struct Ratchet {
   /// upstream total. A ported file whose tests are counted by hand leaves it false.
   var runsWholeFile = false
 
+  /// The report's row and area, where they are another package's: nil for the row of the
+  /// file's suite and folder under "URL and encoding".
+  var row: (name: String, area: ConformanceResult.Area)?
+
   var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
 
   /// Checks the outcome of every case of the upstream file, in order, and prints the
@@ -77,8 +81,8 @@ struct Ratchet {
     let path = components[1]
     let folder = path.split(separator: "/").dropLast().joined(separator: "/")
     try ConformanceResult(
-      name: "\(suite) \(folder)",
-      area: .urlAndEncoding,
+      name: row?.name ?? "\(suite) \(folder)",
+      area: row?.area ?? .urlAndEncoding,
       suite: suite,
       path: path,
       passing: passing,

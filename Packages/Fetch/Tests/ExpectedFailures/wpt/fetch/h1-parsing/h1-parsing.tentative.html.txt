@@ -1,0 +1,8 @@
+SP at <after-num> should result in Network Error (fetch)
+COLON at <before-reason> should result in Network Error (fetch)
+COLON at <after-reason> should result in Network Error (fetch)
+COLON at <in-name> should result in Network Error (fetch)
+COLON at <before-colon> should result in Network Error (fetch)
+COLON at <after-colon> should result in Network Error (fetch)
+COLON at <in-value> should result in Network Error (fetch)
+COLON at <after-value> should result in Network Error (fetch)

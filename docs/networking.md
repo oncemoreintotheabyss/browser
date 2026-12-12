@@ -30,13 +30,14 @@ The mixed content and upgrade-insecure-requests numbers are their generated file
 | WPT other redirect files        |     266 |   268 |
 | WPT CORS                        |     254 |   255 |
 | WPT basic fetch (ported files)  |      25 |    25 |
+| WPT HTTP/1.1 parsing (fetch)    |     121 |   129 |
 | WPT mixed content               |     542 |   542 |
 | WPT upgrade-insecure-requests   |     324 |   324 |
 | WPT CSP generated files         |   2,480 | 2,480 |
 | http-state cookie parser corpus |     195 |   222 |
 | HTTP caching tests (browser)    |     345 |   387 |
 
-The URLSearchParams port covers 98 of the 203 subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the two redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure is where the default `Accept` counts toward the safelist's 1,024 bytes, as the standard says; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 42 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
+The URLSearchParams port covers 98 of the 203 subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the two redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure is where the default `Accept` counts toward the safelist's 1,024 bytes, as the standard says; the HTTP/1.1 parsing failures are where the tentative tests call a colon in a reason phrase or a field value an error, and where one response is expected both to fail and to succeed, and RFC 9112 is followed instead; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 42 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 
 ## What does not work yet
 

@@ -1,0 +1,9 @@
+viewport 400x600
+block node=0 (0,0) 400x320
+  block node=1 (0,0) 400x20
+    block node=2 (340,0) 50x20 margin=[0 10 0 0]
+    block node=3 (290,0) 50x20 margin=[0 0 0 20]
+  block node=4 (0,20) 400x200
+    block node=5 (0,170) 400x50
+  block node=6 (0,220) 400x100
+    block node=7 (0,300) 50x20 margin=[10 0 0 0]

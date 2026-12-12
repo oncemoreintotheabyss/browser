@@ -36,6 +36,30 @@ import WPTSubtests
     "fetch/data-urls/processing.any.js",
   ]
 
+  /// The upstream test files another package's ratchet runs and reports in the "wpt fetch"
+  /// row: `HTTPCache` runs the HTTP cache's, through `PrivateCache`.
+  static let filesRunElsewhere: Set<String> = [
+    "fetch/api/request/request-cache-default-conditional.any.js",
+    "fetch/api/request/request-cache-default.any.js",
+    "fetch/api/request/request-cache-force-cache.any.js",
+    "fetch/api/request/request-cache-no-cache.any.js",
+    "fetch/api/request/request-cache-no-store.any.js",
+    "fetch/api/request/request-cache-only-if-cached.any.js",
+    "fetch/api/request/request-cache-reload.any.js",
+    "fetch/http-cache/304-update.any.js",
+    "fetch/http-cache/cache-mode.any.js",
+    "fetch/http-cache/cc-request.any.js",
+    "fetch/http-cache/credentials.tentative.any.js",
+    "fetch/http-cache/freshness.any.js",
+    "fetch/http-cache/heuristic.any.js",
+    "fetch/http-cache/invalidate.any.js",
+    "fetch/http-cache/no-vary-search.tentative.any.js",
+    "fetch/http-cache/partial.any.js",
+    "fetch/http-cache/post-patch.any.js",
+    "fetch/http-cache/status.any.js",
+    "fetch/http-cache/vary.any.js",
+  ]
+
   static let suiteFolder = Fixtures.suites.appending(path: "wpt")
 
   static func testFiles() throws -> [String] {
@@ -46,7 +70,9 @@ import WPTSubtests
 
   /// The test files not run, one argument each, so that they are counted in parallel:
   /// counting runs each file in JavaScriptCore.
-  static let filesNotRun: [String] = ((try? testFiles()) ?? []).filter { !filesRun.contains($0) }
+  static let filesNotRun: [String] = ((try? testFiles()) ?? []).filter {
+    !filesRun.contains($0) && !filesRunElsewhere.contains($0)
+  }
 
   /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
   /// counter finds no subtest in still holds one test; a count that is only a lower bound
@@ -61,6 +87,7 @@ import WPTSubtests
 
     #expect(!Self.filesNotRun.isEmpty)
     #expect(Self.filesRun.subtracting(paths).isEmpty)
+    #expect(Self.filesRunElsewhere.subtracting(paths).isEmpty)
   }
 
   @Test(arguments: filesNotRun)

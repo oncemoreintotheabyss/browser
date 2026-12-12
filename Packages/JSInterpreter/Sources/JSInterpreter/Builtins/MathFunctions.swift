@@ -14,6 +14,7 @@ extension JSRuntime {
     defineMethod(math, "hypot", 2, context, Self.mathHypot)
     defineMethod(math, "imul", 2, context, Self.mathImul)
     defineMethod(math, "random", 0, context, Self.mathRandom)
+    defineMethod(math, "sumPrecise", 1, context, Self.mathSumPrecise)
   }
 
   /// The functions of one Number, alphabetized.

@@ -55,7 +55,8 @@ import Testing
   static let allowedFailures = 0
 
   @Test func bidiTest() throws {
-    let file = try UnicodeConformanceFile(named: "BidiTest.txt")
+    let path = "ucd/BidiTest.txt"
+    let file = try UnicodeConformanceFile(path: path)
     var expectation = Expectation()
     var total = 0
     var failures = 0
@@ -79,7 +80,7 @@ import Testing
       name: "Unicode bidi",
       area: .text,
       suite: "ucd",
-      path: "BidiTest.txt",
+      path: path,
       passing: total - failures,
       total: total,
       upstreamTotal: total,

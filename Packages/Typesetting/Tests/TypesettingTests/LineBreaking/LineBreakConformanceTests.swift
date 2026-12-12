@@ -38,7 +38,8 @@ import Testing
   static let allowedFailures = 0
 
   @Test func lineBreakTest() throws {
-    let file = try UnicodeConformanceFile(named: "LineBreakTest.txt")
+    let path = "ucd/auxiliary/LineBreakTest.txt"
+    let file = try UnicodeConformanceFile(path: path)
     let cases = file.lines.map(Case.init)
     try #require(cases.count > 19_000, "Suites/ucd is missing or short: run script/bootstrap")
 
@@ -47,7 +48,7 @@ import Testing
       name: "Unicode line breaking",
       area: .text,
       suite: "ucd",
-      path: "auxiliary/LineBreakTest.txt",
+      path: path,
       passing: cases.count - failed.count,
       total: cases.count,
       upstreamTotal: cases.count,

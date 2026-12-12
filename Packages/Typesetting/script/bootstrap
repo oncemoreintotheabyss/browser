@@ -4,54 +4,19 @@
 #
 # The Unicode Character Database's conformance files for the bidirectional
 # and line breaking algorithms, for the Unicode version the system's ICU
-# implements (17.0.0 on macOS and iOS 27.2). They are published as plain
-# files, not in a git repository, so ../../script/fetch-suite cannot fetch
-# them; this does the same job with curl and a checksum. They live in the
-# cache fetch-suite uses and appear at Suites/ucd in this package.
+# implements (17.0.0 on macOS and iOS 27.2). oncemoreintotheabyss/ucd is an
+# unmodified mirror of the UCD, one commit per Unicode version; this commit
+# is its tag 17.0.0. Only its ucd folder is fetched, so the files appear
+# under Suites/ucd/ucd in this package.
 set -e
 cd "$(dirname "$0")/.."
 
-version="17.0.0"
-package="$(pwd)"
-cache="${BROWSER_SUITE_CACHE:-$HOME/Library/Caches/oncemoreintotheabyss/browser/suites}"
-suite="$cache/ucd/$version"
-lock="$suite.lock"
-
-mkdir -p "$cache/ucd"
-
-# One fetch at a time: many worktrees may bootstrap at once.
-until mkdir "$lock" 2>/dev/null; do
-  sleep 1
-done
-trap 'rmdir "$lock"' EXIT
-
-mkdir -p "$suite"
-
-# fetch <path under the version's ucd folder> <sha256>
-fetch() {
-  file="$suite/$(basename "$1")"
-  if [ ! -f "$file" ] || ! echo "$2  $file" | shasum -a 256 --check --status; then
-    curl --silent --show-error --fail --location --retry 3 \
-      --output "$file.partial" "https://www.unicode.org/Public/$version/ucd/$1"
-    echo "$2  $file.partial" | shasum -a 256 --check --status
-    mv "$file.partial" "$file"
-  fi
-}
-
-fetch BidiCharacterTest.txt a3e6e905ab5afbe318a96df5401d0372a04cd73ef139ab5e3cf0ae241c255488
-fetch BidiTest.txt 888bdfc8090652272d1f859cdb00ae659e2dc6c26740be61ef1d03998a687620
-fetch auxiliary/LineBreakTest.txt e69884e0dde6a8724873f885d68c52dc14518abf9ae4ca9e2283b8773db3b752
-
-mkdir -p "$package/Suites"
-ln -sfn "$suite" "$package/Suites/ucd"
-echo "Suites/ucd -> $suite"
+../../script/fetch-suite ucd https://github.com/oncemoreintotheabyss/ucd 2c268d8a2f669207374dfa5834c1de19efdc22df ucd
 
 # web-platform-tests css/css-text is reading material only: its tests
 # compare rendered pages, which needs the whole pipeline. Cases are ported
 # by hand into tests that name this commit and the file they came from.
 # Only the folders ported from are fetched.
-rmdir "$lock"
-trap - EXIT
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
   css/css-text/line-breaking css/css-text/white-space css/css-text/letter-spacing \
   css/css-text/word-spacing css/css-text/tab-size

@@ -52,7 +52,8 @@ import Testing
   static let allowedFailures = 0
 
   @Test func bidiCharacterTest() throws {
-    let file = try UnicodeConformanceFile(named: "BidiCharacterTest.txt")
+    let path = "ucd/BidiCharacterTest.txt"
+    let file = try UnicodeConformanceFile(path: path)
     let cases = file.lines.compactMap(Case.init)
     try #require(cases.count > 90_000, "Suites/ucd is missing or short: run script/bootstrap")
 
@@ -61,7 +62,7 @@ import Testing
       name: "Unicode bidi",
       area: .text,
       suite: "ucd",
-      path: "BidiCharacterTest.txt",
+      path: path,
       passing: cases.count - failures,
       total: cases.count,
       upstreamTotal: cases.count,

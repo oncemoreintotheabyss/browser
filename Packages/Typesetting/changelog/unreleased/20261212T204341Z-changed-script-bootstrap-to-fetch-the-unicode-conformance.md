@@ -1,0 +1,1 @@
+- Changed script/bootstrap to fetch the Unicode conformance files from the oncemoreintotheabyss/ucd mirror with fetch-suite, instead of from unicode.org with curl.

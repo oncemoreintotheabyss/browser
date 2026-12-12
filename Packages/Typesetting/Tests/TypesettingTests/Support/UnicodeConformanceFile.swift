@@ -2,9 +2,10 @@ import Foundation
 import ICU
 
 /// A conformance file of the Unicode Character Database, fetched by
-/// `script/bootstrap` into `Suites/ucd`.
+/// `script/bootstrap` into `Suites/ucd`, a checkout of the UCD mirror.
 struct UnicodeConformanceFile {
-  /// The Unicode version `script/bootstrap` fetches the files for.
+  /// The Unicode version `script/bootstrap` fetches the files for: the
+  /// mirror's commit it pins is tagged with it.
   static let fetchedVersion = "17.0.0"
 
   static let suiteFolder = URL(filePath: #filePath)
@@ -31,8 +32,9 @@ struct UnicodeConformanceFile {
   /// The file's lines that hold data: comments and blank lines removed.
   let lines: [Substring]
 
-  init(named name: String) throws {
-    let url = Self.suiteFolder.appending(path: name)
+  /// The file at `path` in the mirror, such as `ucd/BidiTest.txt`.
+  init(path: String) throws {
+    let url = Self.suiteFolder.appending(path: path)
     let text = try String(contentsOf: url, encoding: .utf8)
     lines = text.split(separator: "\n").compactMap { line in
       let data = line.prefix { $0 != "#" }

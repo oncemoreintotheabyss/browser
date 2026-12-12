@@ -20,21 +20,29 @@ import WebURL
 @Suite struct WPTPageTests {
   static let charsetFolder = "html/syntax/charset"
 
+  /// The pages at the top of the charset folder that are reftests: those with a `<link rel>`.
+  /// The rest report through JavaScript and are ported or reported as not run.
   static let reftests: [String] = {
     let folder = WPTDocument.folder.appending(path: charsetFolder)
     let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path())) ?? []
-    return names.filter { $0.hasSuffix(".html") }.sorted()
+    return names.filter { $0.hasSuffix(".html") }.sorted().filter { name in
+      (try? WPTDocument.load("\(charsetFolder)/\(name)")).flatMap(relation(of:)) != nil
+    }
   }()
+
+  /// The `rel` of the page's first `link`: `match` or `mismatch` in a reftest.
+  static func relation(of loaded: LoadedDocument) -> String? {
+    let dom = loaded.tree.dom
+    let links = dom.elements(withTagName: "link", in: loaded.document)
+    return links.lazy.compactMap { dom.attribute("rel", of: $0) }.first
+  }
 
   @Test(arguments: reftests)
   func charsetReftest(fileName: String) throws {
     let path = "\(Self.charsetFolder)/\(fileName)"
     let loaded = try WPTDocument.load(path)
     let dom = loaded.tree.dom
-    let links = dom.elements(withTagName: "link", in: loaded.document)
-    guard let relation = links.lazy.compactMap({ dom.attribute("rel", of: $0) }).first else {
-      return  // Not a reftest: the scripted tests are ported in WPTPortedTests.
-    }
+    let relation = try #require(Self.relation(of: loaded))
     let paragraphs = dom.elements(withTagName: "p", in: loaded.document)
     let test = paragraphs.compactMap { dom.textContent(of: $0) }.first { $0.hasPrefix("Test: ") }
     let tookEffect = test == "Test: ж"

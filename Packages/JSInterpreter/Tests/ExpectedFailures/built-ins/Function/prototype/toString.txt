@@ -36,14 +36,6 @@ async-method-object.js sloppy
 async-method-object.js strict
 method-computed-property-name.js sloppy
 method-computed-property-name.js strict
-private-method-class-expression.js sloppy
-private-method-class-expression.js strict
-private-method-class-statement.js sloppy
-private-method-class-statement.js strict
-private-static-method-class-expression.js sloppy
-private-static-method-class-expression.js strict
-private-static-method-class-statement.js sloppy
-private-static-method-class-statement.js strict
 proxy-arrow-function.js sloppy
 proxy-arrow-function.js strict
 proxy-async-function.js sloppy

@@ -14,6 +14,9 @@ let package = Package(
       targets: ["FormEncoding"]
     )
   ],
+  dependencies: [
+    .package(path: "../WebURL")
+  ],
   targets: [
     .target(
       name: "FormEncoding",
@@ -23,7 +26,7 @@ let package = Package(
     ),
     .testTarget(
       name: "FormEncodingTests",
-      dependencies: ["FormEncoding"],
+      dependencies: ["FormEncoding", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

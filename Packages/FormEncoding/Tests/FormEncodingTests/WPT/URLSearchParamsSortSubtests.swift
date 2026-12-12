@@ -1,8 +1,8 @@
 import FormEncoding
 
-/// `url/urlsearchparams-sort.any.js`. Ported: the eight "Parse and sort"
-/// subtests. Not ported: the eight "URL parse and sort" subtests and the one
-/// that sorts an empty query, which sort a URL's `searchParams`.
+/// `url/urlsearchparams-sort.any.js`, every subtest. The eight "URL parse
+/// and sort" subtests and the one that sorts an empty query sort a URL's
+/// `searchParams` through `LinkedURL`.
 enum URLSearchParamsSortSubtests {
   static let file = WPTFile(
     name: "urlsearchparams-sort.any.js",
@@ -14,6 +14,19 @@ enum URLSearchParamsSortSubtests {
         return params.listEquals(output)
       }
     }
+      + cases.map { input, output in
+        WPTSubtest("URL parse and sort: " + input) {
+          guard var url = LinkedURL("?" + input, base: "https://example/") else { return false }
+          url.updateSearchParams { $0.sort() }
+          return URLSearchParams(url.url.attributes.search).listEquals(output)
+        }
+      } + [
+        WPTSubtest("Sorting non-existent params removes ? from URL") {
+          guard var url = LinkedURL("http://example.com/?") else { return false }
+          url.updateSearchParams { $0.sort() }
+          return url.url.attributes.href == "http://example.com/" && url.url.attributes.search == ""
+        }
+      ]
   )
 
   private static let cases: [(String, [[String]])] = [

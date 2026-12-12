@@ -62,16 +62,14 @@ public struct Fetcher: Sendable {
     self.corsPreflightCache = corsPreflightCache
   }
 
-  /// "Fetch": steps 4, 12, and 13 (populating the request from its client, `Accept`, and
-  /// `Accept-Language`), then main fetch. Never throws: every failure is a network error.
+  /// "Fetch": steps 4 and 12 (populating the request from its client, and `Accept`), then main
+  /// fetch. Step 13's `Accept-Language` is appended in HTTP-network-or-cache fetch, out of
+  /// CORS's sight. Never throws: every failure is a network error.
   public func fetch(_ request: Request) async -> Response {
     var request = request
     Self.populateFromClient(&request)
     if !request.headerList.contains("Accept") {
       request.headerList.append(name: "Accept", value: Self.acceptValue(for: request))
-    }
-    if let acceptLanguage, !request.headerList.contains("Accept-Language") {
-      request.headerList.append(name: "Accept-Language", value: acceptLanguage)
     }
     return await mainFetch(&request, isRecursive: false)
   }

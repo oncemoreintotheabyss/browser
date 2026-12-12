@@ -26,6 +26,7 @@ extension JSRuntime {
     for type in TypedArrayElementType.allCases {
       installTypedArrayConstructor(type, &context)
     }
+    installUint8ArrayEncodings(context)
   }
 
   private mutating func installTypedArrayAccessors(_ prototype: JSObject, _ context: RealmContext) {

@@ -1,0 +1,1 @@
+- Added HTMLHyperlinkElementUtils for a and area elements and the document base URL, run against web-platform-tests' URL data through a and area.

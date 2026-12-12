@@ -12,6 +12,9 @@ enum InternalSlotKind: UInt8 {
   case bigIntData
   /// [[BooleanData]] in `values[0]`.
   case booleanData
+  /// A class constructor's [[Fields]]: an array of keys and initializers
+  /// alternating, in `values[0]`.
+  case classFields
   /// A DataView: [[ViewedArrayBuffer]] in `values[0]`, [[ByteOffset]] in
   /// `values[1]`, and [[ByteLength]] in `values[2]` (undefined when it
   /// tracks a resizable buffer's length).
@@ -23,6 +26,8 @@ enum InternalSlotKind: UInt8 {
   /// [[FinalizationRegistry]]: [[CleanupCallback]] in `values[0]`, the
   /// cells in `weakCells`.
   case finalizationRegistry
+  /// A generator: its suspended frame, `GeneratorSlot` naming each value.
+  case generator
   /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
   case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.

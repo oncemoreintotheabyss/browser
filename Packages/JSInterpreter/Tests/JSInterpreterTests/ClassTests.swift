@@ -16,6 +16,7 @@ import Testing
     ("class A { ['comp' + 'uted']() { return 7 } } new A().computed()", "7"),
     ("const C = class {}; C.name", "C"),
     ("class A { constructor(a, b) {} } A.length", "2"),
+    ("class A { x = 1 } Object.getOwnPropertySymbols(A).length", "0"),
   ])
   func classes(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)

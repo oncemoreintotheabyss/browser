@@ -36,6 +36,19 @@ import Testing
   }
 
   @Test(arguments: [
+    ("var d = new Date(0); d.setUTCHours(25); d.getTime()", "90000000"),
+    ("new Date(NaN).setUTCFullYear(2000)", "946684800000"),
+    ("new Date(NaN).setUTCDate(1)", "NaN"),
+    ("new Date(0).setUTCMonth(1, 2)", "2764800000"),
+    ("new Date(0).setTime('5')", "5"),
+    ("var d = new Date(0); d.setUTCMilliseconds(8.64e15 + 1); d.getTime()", "NaN"),
+    ("Date.prototype.setHours.length + Date.prototype.setUTCSeconds.length", "6"),
+  ])
+  func setters(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
+
+  @Test(arguments: [
     ("new Date(0).toISOString()", "1970-01-01T00:00:00.000Z"),
     ("new Date(8.64e15).toISOString()", "+275760-09-13T00:00:00.000Z"),
     ("new Date(-62198755200000).toISOString()", "-000001-01-01T00:00:00.000Z"),
@@ -88,6 +101,11 @@ import Testing
     ("Date.parse('2024-07-15T00:00')", "1721016000000"),
     ("Date.parse('7/15/2024')", "1721016000000"),
     ("Date.parse('Jul 15 2024 3:00 PM')", "1721070000000"),
+    ("var d = new Date(2024, 0, 31); d.setMonth(1); d.getDate()", "2"),
+    ("var d = new Date(2024, 2, 10); d.setHours(2, 30); d.getHours()", "3"),
+    ("new Date(0).getYear()", "69"),
+    ("var d = new Date(0); d.setYear(99); d.getFullYear()", "1999"),
+    ("var d = new Date(NaN); d.setYear(2000); d.getMonth() + d.getDate()", "1"),
   ])
   func localTime(_ source: String, _ expected: String) throws {
     var runtime = JSRuntime()

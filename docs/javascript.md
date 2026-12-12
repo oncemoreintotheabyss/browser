@@ -19,7 +19,7 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 | ------------------------------------------------------- | ------: | -----: |
 | `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
 | `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
-| `test/language`: run through the interpreter            |  30,955 | 44,709 |
+| `test/language`: run through the interpreter            |  31,155 | 44,709 |
 | `test/built-ins`: run through the interpreter           |  31,205 | 46,235 |
 | Generated RegExp property and set tests                 |     583 |    583 |
 

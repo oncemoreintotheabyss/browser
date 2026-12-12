@@ -57,9 +57,9 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 30,955 | 44,709 |
-| expressions | 15,338 | 21,394 |
-| statements | 11,977 | 18,119 |
+| all | 31,155 | 44,709 |
+| expressions | 15,474 | 21,394 |
+| statements | 12,041 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |

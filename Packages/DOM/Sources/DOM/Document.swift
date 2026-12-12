@@ -22,6 +22,10 @@ public enum DocumentMode: Hashable, Sendable {
 struct DocumentRecord: Sendable {
   var language: DocumentLanguage
   var contentType: String
+  /// The document's URL, serialized. DOM never parses it.
+  var url = "about:blank"
+  /// The name of the document's encoding.
+  var encodingName = "UTF-8"
   var mode = DocumentMode.noQuirks
   /// The row of this document's inert template document, once one is needed.
   ///
@@ -32,11 +36,17 @@ struct DocumentRecord: Sendable {
   var isInertTemplateDocument = false
 
   /// The record for a copy of this document: the same language, content type,
-  /// and mode, and no inert template document of its own yet.
+  /// URL, encoding, and mode, and no inert template document of its own yet.
   ///
   /// https://dom.spec.whatwg.org/#clone-a-single-node
   var copied: DocumentRecord {
-    DocumentRecord(language: language, contentType: contentType, mode: mode)
+    DocumentRecord(
+      language: language,
+      contentType: contentType,
+      url: url,
+      encodingName: encodingName,
+      mode: mode
+    )
   }
 }
 

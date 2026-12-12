@@ -25,6 +25,7 @@ Consumed from other packages: nothing.
 What each consumer is expected to use:
 
 - A tree builder: `createDocument`, the non-throwing `createElement(localName:namespace:prefix:in:)`, `setAttribute(_: Attribute, on:)`, `createTextNode`, `createComment`, `createProcessingInstruction(uncheckedTarget:data:in:)`, `createDocumentType(name:...)`, `append`, `insert`, `setMode`, and `templateContents(of:)`, the fragment a `template`'s children go into. `append` and `insert` throw when the standard says the node cannot go there (a second element in a document, say); the parser's rule for that case is to drop the node.
+- A document loader: `setURL(_:of:)` and `setEncodingName(_:of:)` with the response's URL serialized and the encoding's name. Whoever needs either back (bindings for `document.URL` and `characterSet`, base URL resolution) reads `url(of:)` and `encodingName(of:)`, which accept any node and answer for its node document.
 - Selector matching and style: `following(_:within:)`, `parent(of:)`, the sibling reads, `kind(of:)`, `localName(of:)`, `namespaceURI(of:)`, `id(of:)`, `hasClass(_:of:ignoringASCIICase:)`, `attribute(localName:namespace:of:)`. These allocate nothing.
 - Layout: `firstChild(of:)`, `nextSibling(of:)`, `parent(of:)`, `kind(of:)`, `data(of:)`.
 - Whoever owns the tree and must react to its changes (style and layout invalidation, a document layer running `<script>` and `<style>`): `startRecordingChanges()`, then `takeChanges()` whenever it wants the `DOMChange`s since the last call. There is one log per tree, so one owner drains it and hands the records to the others.
@@ -72,6 +73,10 @@ In rough order of who is waiting for it:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### A document's URL and encoding are strings
+
+DOM stores the URL serialized and the encoding's name, and never parses either, so it stays a leaf. Code that needs a URL's parts parses the string with WebURL (HTMLElements, for hyperlinks and the base URL). Rejected: depending on WebURL to hold a URL record, which breaks the leaf; a URL type supplied by the host, whose generic parameter would leak through all of `DOMTree`. The reads take any node and answer for its node document, which is what base URL resolution asks; the setters, like `setMode`, change only a document.
 
 ### Ranges and selections are values
 

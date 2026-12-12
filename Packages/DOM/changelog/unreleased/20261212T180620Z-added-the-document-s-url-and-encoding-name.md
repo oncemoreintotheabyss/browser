@@ -1,0 +1,1 @@
+- Added the document's URL and encoding name, as strings, with url(of:), setURL(_:of:), encodingName(of:), and setEncodingName(_:of:).

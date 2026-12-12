@@ -128,7 +128,8 @@ extension JSRuntime {
       if runtime.toBoolean(result) { kept.append(value) }
       return false
     }
-    let made = try runtime.typedArraySpeciesCreate(typedArray, [.number(Double(kept.count))])
+    let made = try runtime.typedArraySpeciesCreate(
+      typedArray, [.number(Double(kept.count))], forWriting: true)
     for (index, value) in kept.enumerated() {
       try runtime.setOrThrow(made, .index(UInt32(index)), value)
     }
@@ -146,7 +147,8 @@ extension JSRuntime {
     let callback = try runtime.callableArgument(call, 0, method)
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
-    let made = try runtime.typedArraySpeciesCreate(typedArray, [.number(Double(length))])
+    let made = try runtime.typedArraySpeciesCreate(
+      typedArray, [.number(Double(length))], forWriting: true)
     _ = runtime.heap.root(.object(made))
     for index in 0..<length {
       try runtime.countStep()

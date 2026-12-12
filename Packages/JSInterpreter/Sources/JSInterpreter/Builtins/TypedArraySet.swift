@@ -11,6 +11,9 @@ extension JSRuntime {
   {
     let method = "TypedArray.prototype.set"
     let target = try runtime.requireTypedArray(call.this, method)
+    if let view = runtime.heap.typedArrayView(of: target) {
+      try runtime.requireMutable(buffer: view.buffer, method)
+    }
     let offset = try runtime.integerArgument(call, 1)
     if offset < 0 { throw runtime.makeError(.rangeError, "\(method): offset is out of bounds") }
     let source = runtime.argument(call, 0)

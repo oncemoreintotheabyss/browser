@@ -3,13 +3,19 @@ import JSHeap
 /// The abstract operations Uint8Array's base64 and hex methods share
 /// (ECMA-262 section 23.3.3).
 extension JSRuntime {
-  /// ValidateUint8Array ( ta ): a TypeError unless `value` is a Uint8Array.
+  /// ValidateUint8Array ( ta, accessMode ): a TypeError unless `value` is a
+  /// Uint8Array, and one to be written over a mutable buffer.
   ///
   /// ECMA-262 section 23.3.3.4: <https://tc39.es/ecma262/#sec-validateuint8array>
-  mutating func validateUint8Array(_ value: JSValue, _ method: String) throws(JSThrow) -> JSObject {
-    guard let object = value.object, heap.typedArrayView(of: object)?.elementType == .uint8 else {
+  mutating func validateUint8Array(_ value: JSValue, _ method: String, forWriting: Bool = false)
+    throws(JSThrow) -> JSObject
+  {
+    guard let object = value.object, let view = heap.typedArrayView(of: object),
+      view.elementType == .uint8
+    else {
       throw makeError(.typeError, "\(method) called on a value that is not a Uint8Array")
     }
+    if forWriting { try requireMutable(buffer: view.buffer, method) }
     return object
   }
 

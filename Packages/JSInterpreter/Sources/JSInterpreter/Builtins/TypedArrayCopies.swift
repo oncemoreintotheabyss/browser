@@ -15,7 +15,7 @@ extension JSRuntime {
     let start = try runtime.clampedIndexArgument(call, 0, length: length)
     var end = try runtime.clampedIndexArgument(call, 1, length: length, default: length)
     let made = try runtime.typedArraySpeciesCreate(
-      typedArray, [.number(Double(max(end - start, 0)))])
+      typedArray, [.number(Double(max(end - start, 0)))], forWriting: true)
     guard end > start else { return .object(made) }
     let (_, currentLength) = try runtime.validateTypedArray(call.this, method)
     end = min(end, currentLength)

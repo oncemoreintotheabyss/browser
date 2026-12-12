@@ -27,6 +27,7 @@ Consumed from other packages: nothing.
 
 - `HTMLTreeBuilder(_ text:, isScriptingEnabled:, isIframeSrcdoc:)` parses a whole document. The scripting flag decides how `<noscript>` is parsed. An iframe srcdoc document is never put in quirks or limited-quirks mode, and a missing DOCTYPE is not a parse error in one.
 - `HTMLTreeBuilder(fragment:context:isScriptingEnabled:)` runs the fragment parsing algorithm (`innerHTML`). `HTMLFragmentContext` describes the context element as plain data: namespace, local name, attributes, whether it is or is inside a `form`, and its document's mode.
+- `HTMLTreeBuilder(plainText:)` parses a text file as the standard's page load processing model for text files does: as if a `pre` start tag and a line feed came first, then the whole text in the PLAINTEXT state, so the document's body is one `pre` holding the text. With no DOCTYPE, the document is in quirks mode, as the standard's steps give.
 - `nextEvent()` returns one event per call and `nil` after `.finish`. The builder reads a token only when it has no event left to hand out.
 - `takeParseErrors()` drains the tokenizer's errors and tree construction's own, in the order found.
 

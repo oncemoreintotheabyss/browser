@@ -1,0 +1,1 @@
+- Added HTMLTreeBuilder(plainText:), which parses a text file into a document whose body is one pre element holding the text.

@@ -73,7 +73,9 @@ extension JSRuntime {
     else {
       throw makeError(.typeError, "Only an ArrayBuffer can be detached")
     }
-    if data.isImmutable { throw makeError(.typeError, "An immutable ArrayBuffer cannot be detached") }
+    if data.isImmutable {
+      throw makeError(.typeError, "An immutable ArrayBuffer cannot be detached")
+    }
     heap.withArrayBufferData(of: buffer) { $0.bytes = nil }
   }
 

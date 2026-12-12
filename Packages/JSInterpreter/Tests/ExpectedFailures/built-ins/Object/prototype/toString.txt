@@ -1,5 +1,3 @@
-Object.prototype.toString.call-bigint.js sloppy
-Object.prototype.toString.call-bigint.js strict
 proxy-array.js sloppy
 proxy-array.js strict
 proxy-function-async.js sloppy
@@ -12,11 +10,7 @@ proxy-revoked.js sloppy
 proxy-revoked.js strict
 symbol-tag-generators-builtin.js sloppy
 symbol-tag-generators-builtin.js strict
-symbol-tag-non-str-bigint.js sloppy
-symbol-tag-non-str-bigint.js strict
 symbol-tag-non-str-proxy-function.js sloppy
 symbol-tag-non-str-proxy-function.js strict
-symbol-tag-override-bigint.js sloppy
-symbol-tag-override-bigint.js strict
 symbol-tag-promise-builtin.js sloppy
 symbol-tag-promise-builtin.js strict

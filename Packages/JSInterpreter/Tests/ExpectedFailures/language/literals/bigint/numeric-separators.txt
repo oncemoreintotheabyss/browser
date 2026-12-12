@@ -1,2 +1,0 @@
-numeric-separator-literal-sign-minus-dds-nsl-dd.js sloppy
-numeric-separator-literal-sign-minus-dds-nsl-dd.js strict

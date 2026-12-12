@@ -84,7 +84,7 @@ extension JSRuntime {
     try countStep()
     var value = try get(holder, key, receiver: .object(holder))
     let slot = heap.root(value)
-    if value.isObject {
+    if value.isObject || value.isBigInt {
       let toJSON = try getValue(value, heap.propertyKey("toJSON"))
       if heap.isCallable(toJSON) {
         value = try callFunction(toJSON, this: value, arguments: [keyValue(key)])
@@ -101,11 +101,12 @@ extension JSRuntime {
     return try serializeJSONValue(&state, value)
   }
 
-  /// A Number, String, or Boolean object stands for its primitive.
+  /// A Number, String, Boolean, or BigInt object stands for its primitive.
   private mutating func unwrapJSONPrimitive(_ value: JSValue) throws(JSThrow) -> JSValue {
     if hasSlots(value, .numberData) { return .number(try toNumber(value)) }
     if hasSlots(value, .stringData) { return .string(try toString(value)) }
     if let boolean = slotValue(of: value, .booleanData) { return boolean }
+    if let bigInt = slotValue(of: value, .bigIntData) { return bigInt }
     return value
   }
 
@@ -118,6 +119,7 @@ extension JSRuntime {
     if let number = value.number {
       return number.isFinite ? Array(numberToString(number).utf16) : Array("null".utf16)
     }
+    if value.isBigInt { throw makeError(.typeError, "Do not know how to serialize a BigInt") }
     guard let object = value.object, !heap.isCallable(value) else { return nil }
     guard !state.stack.contains(object) else {
       throw makeError(.typeError, "Converting circular structure to JSON")

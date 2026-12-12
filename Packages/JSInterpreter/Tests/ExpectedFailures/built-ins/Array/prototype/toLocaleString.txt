@@ -1,6 +1,2 @@
 resizable-buffer.js sloppy
 resizable-buffer.js strict
-user-provided-tolocalestring-grow.js sloppy
-user-provided-tolocalestring-grow.js strict
-user-provided-tolocalestring-shrink.js sloppy
-user-provided-tolocalestring-shrink.js strict

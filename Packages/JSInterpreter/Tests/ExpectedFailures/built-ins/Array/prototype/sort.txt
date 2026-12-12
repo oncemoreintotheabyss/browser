@@ -1,5 +1,3 @@
-call-with-primitive.js sloppy
-call-with-primitive.js strict
 comparefn-grow.js sloppy
 comparefn-grow.js strict
 comparefn-resizable-buffer.js sloppy

@@ -2,5 +2,3 @@ S11.4.9_A1.js sloppy
 S11.4.9_A1.js strict
 S9.2_A1_T2.js sloppy
 S9.2_A1_T2.js strict
-bigint.js sloppy
-bigint.js strict

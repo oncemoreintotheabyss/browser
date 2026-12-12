@@ -45,6 +45,7 @@ enum Intrinsic: Hashable {
   case arrayBufferConstructor
   case arrayBufferPrototype
   case arrayIteratorNext
+  case bigIntPrototype
   case dataViewPrototype
   case datePrototype
   case finalizationRegistryPrototype
@@ -120,6 +121,7 @@ extension JSRuntime {
     installNumberBuiltins(&context)
     installStringBuiltins(&context)
     installSymbolBuiltins(&context)
+    installBigIntBuiltins(&context)
     installReflectBuiltins(&context)
     installJSONBuiltins(&context)
     installRegExpBuiltins(&context)

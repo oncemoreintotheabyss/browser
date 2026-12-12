@@ -16,14 +16,6 @@ value-array-proxy.js sloppy
 value-array-proxy.js strict
 value-bigint-cross-realm.js sloppy
 value-bigint-cross-realm.js strict
-value-bigint-order.js sloppy
-value-bigint-order.js strict
-value-bigint-tojson-receiver.js sloppy
-value-bigint-tojson-receiver.js strict
-value-bigint-tojson.js sloppy
-value-bigint-tojson.js strict
-value-bigint.js sloppy
-value-bigint.js strict
 value-object-proxy-revoked.js sloppy
 value-object-proxy-revoked.js strict
 value-object-proxy.js sloppy

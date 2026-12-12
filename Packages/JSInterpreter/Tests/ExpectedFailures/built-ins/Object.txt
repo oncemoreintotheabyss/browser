@@ -1,4 +1,2 @@
-bigint.js sloppy
-bigint.js strict
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict

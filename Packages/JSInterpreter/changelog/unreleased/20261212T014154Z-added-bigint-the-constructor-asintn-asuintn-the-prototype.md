@@ -1,0 +1,1 @@
+- Added BigInt: the constructor, asIntN, asUintN, the prototype, BigInt objects, every operator with BigInt operands, and BigInts in comparisons, equality, Number(), and JSON.stringify.

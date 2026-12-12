@@ -1,2 +1,0 @@
-iterable-primitive-wrapper-objects.js sloppy
-iterable-primitive-wrapper-objects.js strict

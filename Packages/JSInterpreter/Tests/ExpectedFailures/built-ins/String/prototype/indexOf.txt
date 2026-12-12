@@ -1,6 +1,2 @@
 S15.5.4.7_A3_T2.js sloppy
 S15.5.4.7_A3_T2.js strict
-position-tointeger-bigint.js sloppy
-position-tointeger-bigint.js strict
-searchstring-tostring-bigint.js sloppy
-searchstring-tostring-bigint.js strict

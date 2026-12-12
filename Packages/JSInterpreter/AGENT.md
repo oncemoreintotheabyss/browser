@@ -21,6 +21,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the ten Number constructors from `Int8Array` to `Float64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views. Elements are JSHeap's TypedArray exotic objects. `BigInt64Array` and `BigUint64Array` wait for BigInt.
 - `DataView` with the `buffer`, `byteLength`, and `byteOffset` accessors and a getter and setter for each Number element type (`getFloat16` included), over fixed-length and length-tracking views. Its slots are an `InternalSlotKind.dataView`.
 - `Date` with [[DateValue]], `now`, `parse`, `UTC`, every getter and setter in local time and UTC, Annex B's `getYear` and `setYear`, the string forms (`toString`, `toDateString`, `toTimeString`, `toISOString`, `toUTCString` and Annex B's `toGMTString`, and the `toLocale` forms, which have no locale until Intl), `toJSON`, and @@toPrimitive.
+- `BigInt` on JSNumerics' `BigInteger`: the constructor, `asIntN`, `asUintN`, the prototype's `toLocaleString`, `toString`, and `valueOf`, BigInt objects with [[BigIntData]], every operator with the mixed-type TypeError, ToBigInt, and BigInts in comparisons, equality, `Number()`, and `JSON.stringify`.
 - `Math`, every function and constant but `sumPrecise`.
 - `JSON.parse` (with a reviver) and `JSON.stringify`.
 - `Map` (with `groupBy`, `getOrInsert`, and `getOrInsertComputed`) and `Set` (with `union`, `intersection`, `difference`, `symmetricDifference`, `isSubsetOf`, `isSupersetOf`, and `isDisjointFrom`), with their iterators; `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`.
@@ -52,14 +53,14 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 22,314 | 46,235 |
+| all | 29,294 | 46,235 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 30,318 | 44,709 |
-| expressions | 14,889 | 21,394 |
-| statements | 11,837 | 18,119 |
-| literals | 948 | 1,041 |
+| all | 30,660 | 44,709 |
+| expressions | 15,187 | 21,394 |
+| statements | 11,841 | 18,119 |
+| literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 266 | 281 |

@@ -1,0 +1,10 @@
+":heading" should be a valid selector
+":heading(-1)" should be a valid selector
+":heading(0)" should be a valid selector
+":heading(0, 1, 2)" should be a valid selector
+":heading(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)" should be a valid selector
+":heading(2)" should be a valid selector
+":heading(99999)" should be a valid selector
+"h1:heading" should be a valid selector
+"h1:heading(1)" should be a valid selector
+"h1:heading(2)" should be a valid selector

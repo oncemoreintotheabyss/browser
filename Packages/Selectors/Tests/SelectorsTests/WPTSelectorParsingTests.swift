@@ -1,0 +1,51 @@
+import Foundation
+import Selectors
+import Testing
+import WPTSubtests
+
+/// web-platform-tests `css/selectors/parsing/`, run from the pinned
+/// checkout. Each file's subtests are calls to helpers with literal
+/// arguments (`test_valid_selector`, `test_invalid_selector`, and a few of
+/// the files' own), which ``TestScript`` reads without running the script;
+/// ``SelectorParsingCase`` then does what each helper does, with
+/// `SelectorParser` in place of `querySelector` and `insertRule`.
+struct WPTSelectorParsingTests {
+  static let folder = "css/selectors/parsing"
+
+  static let files: [String] = {
+    let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
+    return ((try? directory.testFiles()) ?? []).map(\.path)
+  }()
+
+  @Test func filesExist() {
+    #expect(!Self.files.isEmpty, "run script/bootstrap to fetch web-platform-tests")
+  }
+
+  @Test(arguments: files)
+  func parsingFile(path: String) throws {
+    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+    let script = try file.scripts().filter { $0.path == path }.compactMap(\.source)
+      .joined(separator: "\n")
+    let cases = TestScript(script).helperCalls(SelectorParsingCase.helpers)
+      .flatMap(SelectorParsingCase.cases(for:))
+
+    // The reader ignores calls it does not know, so check that it found
+    // every subtest testharness.js would register.
+    let counted = try WPTSubtestCounter().count(file)
+    let names = cases.map(\.name)
+    #expect(
+      names.count == counted.count, "\(path): found \(names.count) of \(counted.count) subtests")
+    let countedNames = counted.names.filter { !$0.isEmpty }.map { $0.replacing("\n", with: "\\n") }
+    #expect(Set(countedNames).subtracting(names).isEmpty, "\(path): subtests not found")
+
+    var failures: Set<String> = []
+    for testCase in cases {
+      guard let problem = testCase.problem() else { continue }
+      failures.insert(testCase.name)
+      if ProcessInfo.processInfo.environment["SELECTORS_WPT_VERBOSE"] != nil {
+        print("\(path): \(testCase.name): \(problem)")
+      }
+    }
+    try ConformanceRatchet.check(path: path, cases: names, failures: failures)
+  }
+}

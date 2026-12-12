@@ -41,7 +41,7 @@ Updated 2026-12-03 at commit `abc1234`.
 
 ## History
 
-One row per update, newest first.
+One row per change in the counts, newest first.
 
 | Date       | Commit    | Passing |  Total | Percent |
 | :--------- | :-------- | ------: | -----: | ------: |

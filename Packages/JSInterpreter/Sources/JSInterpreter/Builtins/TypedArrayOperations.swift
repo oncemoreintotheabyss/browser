@@ -22,14 +22,18 @@ extension JSRuntime {
     }
   }
 
-  /// ValidateTypedArray ( O, order ): the typed array and its length, or a
-  /// TypeError if `value` is not a typed array or is out of bounds.
+  /// ValidateTypedArray ( O, order, accessMode ): the typed array and its
+  /// length, or a TypeError if `value` is not a typed array, is out of
+  /// bounds, or is to be written and views an immutable buffer.
   ///
   /// ECMA-262 section 23.2.4.4: <https://tc39.es/ecma262/#sec-validatetypedarray>
-  mutating func validateTypedArray(_ value: JSValue, _ method: String) throws(JSThrow)
-    -> (JSObject, Int)
+  mutating func validateTypedArray(_ value: JSValue, _ method: String, forWriting: Bool = false)
+    throws(JSThrow) -> (JSObject, Int)
   {
     let typedArray = try requireTypedArray(value, method)
+    if forWriting, let view = heap.typedArrayView(of: typedArray) {
+      try requireMutable(buffer: view.buffer, method)
+    }
     guard let length = heap.typedArrayLength(of: typedArray) else {
       throw makeError(.typeError, "\(method): the typed array is detached or out of bounds")
     }
@@ -50,29 +54,35 @@ extension JSRuntime {
     heap.typedArrayView(of: typedArray)?.elementType ?? .uint8
   }
 
-  /// TypedArrayCreateFromConstructor ( constructor, argumentList ).
+  /// TypedArrayCreateFromConstructor ( constructor, argumentList,
+  /// accessMode ).
   ///
   /// ECMA-262 section 23.2.4.2: <https://tc39.es/ecma262/#sec-typedarraycreatefromconstructor>
-  mutating func typedArrayCreate(_ constructor: JSValue, _ arguments: [JSValue]) throws(JSThrow)
-    -> JSObject
-  {
+  mutating func typedArrayCreate(
+    _ constructor: JSValue,
+    _ arguments: [JSValue],
+    forWriting: Bool = false
+  ) throws(JSThrow) -> JSObject {
     let made = try constructFunction(constructor, arguments: arguments)
-    let (typedArray, length) = try validateTypedArray(made, "The typed array constructor")
+    let (typedArray, length) = try validateTypedArray(
+      made, "The typed array constructor", forWriting: forWriting)
     if arguments.count == 1, let wanted = arguments[0].number, Double(length) < wanted {
       throw makeError(.typeError, "The typed array constructor made too short an array")
     }
     return typedArray
   }
 
-  /// TypedArraySpeciesCreate ( exemplar, argumentList ).
+  /// TypedArraySpeciesCreate ( exemplar, argumentList, accessMode ).
   ///
   /// ECMA-262 section 23.2.4.1: <https://tc39.es/ecma262/#sec-typedarrayspeciescreate>
-  mutating func typedArraySpeciesCreate(_ exemplar: JSObject, _ arguments: [JSValue])
-    throws(JSThrow) -> JSObject
-  {
+  mutating func typedArraySpeciesCreate(
+    _ exemplar: JSObject,
+    _ arguments: [JSValue],
+    forWriting: Bool = false
+  ) throws(JSThrow) -> JSObject {
     let fallback = currentRealm[.typedArrayConstructorFor(elementType(of: exemplar))]
     let constructor = try speciesConstructor(exemplar, default: fallback)
-    let made = try typedArrayCreate(constructor, arguments)
+    let made = try typedArrayCreate(constructor, arguments, forWriting: forWriting)
     try requireSameContentType(made, exemplar)
     return made
   }

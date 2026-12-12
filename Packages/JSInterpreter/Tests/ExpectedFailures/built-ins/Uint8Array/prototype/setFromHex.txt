@@ -1,2 +1,0 @@
-throws-when-target-is-backed-by-immutable-arraybuffer.js sloppy
-throws-when-target-is-backed-by-immutable-arraybuffer.js strict

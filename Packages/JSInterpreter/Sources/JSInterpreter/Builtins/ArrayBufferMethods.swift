@@ -56,6 +56,7 @@ extension JSRuntime {
       throw runtime.makeError(.typeError, "\(method): the species did not make an ArrayBuffer")
     }
     try runtime.requireAttached(target, method)
+    try runtime.requireMutable(buffer: target, method)
     if target == buffer { throw runtime.makeError(.typeError, "\(method): the same buffer") }
     if data.byteLength < newLength {
       throw runtime.makeError(.typeError, "\(method): the species made too short a buffer")
@@ -75,7 +76,7 @@ extension JSRuntime {
   static func arrayBufferTransfer(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
-    .object(try runtime.copyAndDetach(call, "transfer", preserveResizability: true))
+    .object(try runtime.copyAndDetach(call, "transfer", mode: .preserveResizability))
   }
 
   /// ArrayBuffer.prototype.transferToFixedLength ( [ newLength ] ).
@@ -84,13 +85,21 @@ extension JSRuntime {
   static func arrayBufferTransferToFixed(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    .object(try runtime.copyAndDetach(call, "transferToFixedLength", preserveResizability: false))
+    .object(try runtime.copyAndDetach(call, "transferToFixedLength", mode: .fixedLength))
   }
 
-  /// ArrayBufferCopyAndDetach ( arrayBuffer, newLength, preserveResizability ).
+  /// What ArrayBufferCopyAndDetach makes: a buffer as resizable as the
+  /// old one, a fixed-length one, or an immutable one.
+  enum CopyAndDetachMode {
+    case fixedLength
+    case immutable
+    case preserveResizability
+  }
+
+  /// ArrayBufferCopyAndDetach ( arrayBuffer, newLength, mode ).
   ///
   /// ECMA-262 section 25.1.3.3: <https://tc39.es/ecma262/#sec-arraybuffercopyanddetach>
-  mutating func copyAndDetach(_ call: HostCall, _ name: String, preserveResizability: Bool)
+  mutating func copyAndDetach(_ call: HostCall, _ name: String, mode: CopyAndDetachMode)
     throws(JSThrow) -> JSObject
   {
     let method = "ArrayBuffer.prototype.\(name)"
@@ -100,12 +109,15 @@ extension JSRuntime {
       newLength.isUndefined
       ? heap.arrayBufferData(of: buffer)?.byteLength ?? 0 : try toIndex(newLength, "length")
     try requireAttached(buffer, method)
-    let maxByteLength = preserveResizability ? heap.arrayBufferData(of: buffer)?.maxByteLength : nil
+    try requireMutable(buffer: buffer, method)
+    let maxByteLength =
+      mode == .preserveResizability ? heap.arrayBufferData(of: buffer)?.maxByteLength : nil
     let newBuffer = try allocateArrayBuffer(
       .object(currentRealm[.arrayBufferConstructor]), byteLength: newByteLength,
       maxByteLength: maxByteLength)
     let copyLength = min(newByteLength, heap.arrayBufferData(of: buffer)?.byteLength ?? 0)
     copyBytes(from: buffer, at: 0, to: newBuffer, at: 0, count: copyLength)
+    if mode == .immutable { heap.withArrayBufferData(of: newBuffer) { $0.isImmutable = true } }
     try detachArrayBuffer(.object(buffer))
     return newBuffer
   }
@@ -115,5 +127,13 @@ extension JSRuntime {
     if heap.arrayBufferData(of: buffer)?.isDetached == true {
       throw makeError(.typeError, "\(method) called on a detached ArrayBuffer")
     }
+  }
+
+  /// A TypeError if `buffer` is immutable: what the write access mode asks
+  /// of a view before it writes, and what every operation that changes a
+  /// buffer asks.
+  mutating func requireMutable(buffer: JSObject, _ method: String) throws(JSThrow) {
+    guard heap.arrayBufferData(of: buffer)?.isImmutable == true else { return }
+    throw makeError(.typeError, "\(method) cannot change an immutable ArrayBuffer")
   }
 }

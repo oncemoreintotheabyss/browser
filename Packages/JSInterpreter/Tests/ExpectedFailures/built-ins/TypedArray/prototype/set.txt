@@ -1,5 +1,3 @@
-immutable-buffer.js sloppy
-immutable-buffer.js strict
 target-grow-mid-iteration.js sloppy
 target-grow-mid-iteration.js strict
 target-grow-source-length-getter.js sloppy

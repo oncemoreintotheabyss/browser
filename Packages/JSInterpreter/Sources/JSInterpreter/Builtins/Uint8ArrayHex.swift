@@ -35,7 +35,7 @@ extension JSRuntime {
     -> JSValue
   {
     let method = "Uint8Array.prototype.setFromHex"
-    let typedArray = try runtime.validateUint8Array(call.this, method)
+    let typedArray = try runtime.validateUint8Array(call.this, method, forWriting: true)
     let units = try runtime.encodedString(runtime.argument(call, 0), method)
     let length = try runtime.uint8ArrayLength(typedArray, method)
     let decoded = HexDecoder.decode(units, maximumLength: length)

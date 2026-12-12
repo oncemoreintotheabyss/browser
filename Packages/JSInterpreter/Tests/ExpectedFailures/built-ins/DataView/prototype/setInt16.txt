@@ -1,2 +1,0 @@
-immutable-buffer.js sloppy
-immutable-buffer.js strict

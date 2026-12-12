@@ -31,6 +31,7 @@ extension JSRuntime {
     defineMethod(prototype, "slice", 2, context, Self.arrayBufferSlice)
     defineMethod(prototype, "transfer", 0, context, Self.arrayBufferTransfer)
     defineMethod(prototype, "transferToFixedLength", 0, context, Self.arrayBufferTransferToFixed)
+    installImmutableArrayBufferBuiltins(prototype, &context)
     defineToStringTag(prototype, "ArrayBuffer")
   }
 

@@ -30,7 +30,8 @@ extension JSRuntime {
     let arrayLike = try runtime.toObject(source)
     var length = values?.count ?? 0
     if values == nil { length = try runtime.lengthOfArrayLike(arrayLike) }
-    let target = try runtime.typedArrayCreate(constructor, [.number(Double(length))])
+    let target = try runtime.typedArrayCreate(
+      constructor, [.number(Double(length))], forWriting: true)
     _ = runtime.heap.root(.object(target))
     let thisArgument = runtime.argument(call, 2)
     for index in 0..<length {
@@ -60,7 +61,8 @@ extension JSRuntime {
       throw runtime.makeError(.typeError, "TypedArray.of: `this` is not a constructor")
     }
     let items = runtime.arguments(call)
-    let target = try runtime.typedArrayCreate(call.this, [.number(Double(items.count))])
+    let target = try runtime.typedArrayCreate(
+      call.this, [.number(Double(items.count))], forWriting: true)
     for (index, item) in items.enumerated() {
       try runtime.setOrThrow(target, .index(UInt32(index)), item)
     }

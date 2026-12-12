@@ -14,7 +14,7 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let method = "TypedArray.prototype.copyWithin"
-    let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
+    let (typedArray, length) = try runtime.validateTypedArray(call.this, method, forWriting: true)
     let target = try runtime.clampedIndexArgument(call, 0, length: length)
     let start = try runtime.clampedIndexArgument(call, 1, length: length)
     let end = try runtime.clampedIndexArgument(call, 2, length: length, default: length)
@@ -66,7 +66,7 @@ extension JSRuntime {
     -> JSValue
   {
     let method = "TypedArray.prototype.fill"
-    let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
+    let (typedArray, length) = try runtime.validateTypedArray(call.this, method, forWriting: true)
     let value = try runtime.toElementValue(runtime.argument(call, 0), for: typedArray)
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
@@ -87,7 +87,7 @@ extension JSRuntime {
     -> JSValue
   {
     let (typedArray, length) = try runtime.validateTypedArray(
-      call.this, "TypedArray.prototype.reverse")
+      call.this, "TypedArray.prototype.reverse", forWriting: true)
     for lower in 0..<(length / 2) {
       let upper = length - lower - 1
       let lowerValue = runtime.typedArrayElement(typedArray, lower)
@@ -107,7 +107,7 @@ extension JSRuntime {
   {
     let method = "TypedArray.prototype.sort"
     let comparator = try runtime.comparatorArgument(call, method)
-    let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
+    let (typedArray, length) = try runtime.validateTypedArray(call.this, method, forWriting: true)
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
     let items = runtime.rootedElements(typedArray, length: length)

@@ -1,2 +1,0 @@
-speciesctor-destination-backed-by-immutable-buffer.js sloppy
-speciesctor-destination-backed-by-immutable-buffer.js strict

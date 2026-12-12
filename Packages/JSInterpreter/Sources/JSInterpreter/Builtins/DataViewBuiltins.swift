@@ -165,6 +165,7 @@ extension JSRuntime {
     { runtime, call throws(JSThrow) in
       let method = "DataView.prototype.set\(dataViewTypeName(type))"
       let view = try runtime.thisDataView(call, method)
+      try runtime.requireMutable(buffer: view.buffer, method)
       let index = try runtime.toIndex(runtime.argument(call, 0), "DataView index")
       let value = try runtime.toElementValue(runtime.argument(call, 1), type)
       let littleEndian = runtime.toBoolean(runtime.argument(call, 2))

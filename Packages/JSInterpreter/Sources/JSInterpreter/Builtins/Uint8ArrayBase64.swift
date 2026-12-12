@@ -27,7 +27,7 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let method = "Uint8Array.prototype.setFromBase64"
-    let typedArray = try runtime.validateUint8Array(call.this, method)
+    let typedArray = try runtime.validateUint8Array(call.this, method, forWriting: true)
     let units = try runtime.encodedString(runtime.argument(call, 0), method)
     let options = try runtime.optionsObject(runtime.argument(call, 1), method)
     let alphabet = try runtime.base64Alphabet(options, method)

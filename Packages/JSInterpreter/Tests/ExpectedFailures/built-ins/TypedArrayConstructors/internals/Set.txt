@@ -1,7 +1,3 @@
-immutable-buffer-key-is-canonical-non-strict.js sloppy
-immutable-buffer-key-is-canonical-prototype-chain-non-strict.js sloppy
-immutable-buffer-key-is-canonical-prototype-chain-strict.js strict
-immutable-buffer-key-is-canonical-strict.js strict
 key-is-canonical-invalid-index-prototype-chain-set.js sloppy
 key-is-canonical-invalid-index-prototype-chain-set.js strict
 key-is-valid-index-prototype-chain-set.js sloppy

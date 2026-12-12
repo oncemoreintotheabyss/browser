@@ -22,10 +22,13 @@ import Testing
     var heap = JSHeap()
     _ = try makeCycle(1_000, in: &heap)
     #expect(
-      heap.statistics == HeapStatistics(objects: 1_000, strings: 1, symbols: 0, collections: 0))
+      heap.statistics
+        == HeapStatistics(objects: 1_000, strings: 1, symbols: 0, bigInts: 0, collections: 0))
     heap.collectGarbage()
     // The atom "next" lives on in the shape that uses it.
-    #expect(heap.statistics == HeapStatistics(objects: 0, strings: 1, symbols: 0, collections: 1))
+    #expect(
+      heap.statistics
+        == HeapStatistics(objects: 0, strings: 1, symbols: 0, bigInts: 0, collections: 1))
   }
 
   @Test func aReachableCycleSurvivesWhole() throws {

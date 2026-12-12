@@ -14,7 +14,7 @@ extension JSHeap {
   }
 
   /// SameValueNonNumber ( x, y ), also answering false when SameType is
-  /// false. BigInts do not exist yet, so the BigInt step is absent.
+  /// false. BigInts are interned, so BigInt::equal is comparing cells.
   ///
   /// ECMA-262 section 7.2.11: <https://tc39.es/ecma262/#sec-samevaluenonnumber>
   func sameValueNonNumber(_ left: JSValue, _ right: JSValue) -> Bool {
@@ -22,8 +22,9 @@ extension JSHeap {
     if let leftString = left.string, let rightString = right.string {
       return stringsEqual(leftString, rightString)
     }
-    // Undefined, null, and booleans have one encoding per value, and symbols
-    // and objects compare by identity, so different bits are different values.
+    // Undefined, null, and booleans have one encoding per value, BigInts one
+    // cell per value, and symbols and objects compare by identity, so
+    // different bits are different values.
     return false
   }
 }

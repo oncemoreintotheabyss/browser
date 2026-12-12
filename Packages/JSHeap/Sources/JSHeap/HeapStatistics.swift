@@ -4,6 +4,7 @@ public struct HeapStatistics: Equatable, Sendable {
   public var objects: Int
   public var strings: Int
   public var symbols: Int
+  public var bigInts: Int
   public var collections: Int
 }
 
@@ -13,6 +14,6 @@ extension JSHeap {
   public var statistics: HeapStatistics {
     HeapStatistics(
       objects: objects.liveCount, strings: strings.liveCount, symbols: symbols.liveCount,
-      collections: collectionCount)
+      bigInts: bigInts.liveCount, collections: collectionCount)
   }
 }

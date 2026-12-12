@@ -1,5 +1,8 @@
-/// Every cell of one agent: its strings, symbols, and objects, the atom table,
-/// the roots, and the garbage collector that decides when cells die.
+import JSNumerics
+
+/// Every cell of one agent: its strings, symbols, BigInts, and objects, the
+/// atom table, the roots, and the garbage collector that decides when cells
+/// die.
 ///
 /// `JSHeap` is noncopyable, and everything that reads or changes it takes it
 /// `inout` or borrows it. A copy would duplicate every cell and fork the
@@ -11,8 +14,10 @@
 public struct JSHeap: ~Copyable {
   var strings = CellArena<StringRow>()
   var symbols = CellArena<SymbolRow>()
+  var bigInts = CellArena<BigIntRow>()
   var objects = CellArena<ObjectRow>()
   var atoms: [ContiguousArray<UInt16>: UInt32] = [:]
+  var bigIntTable: [BigInteger: UInt32] = [:]
   var shapes = ShapeTree()
   var overflowSlots = SideTable<[JSValue]>()
   var dictionaries = SideTable<PropertyDictionary>()
@@ -40,6 +45,7 @@ public struct JSHeap: ~Copyable {
     let reusesRows = !policy.collectsAtEverySafepoint
     strings.reusesRows = reusesRows
     symbols.reusesRows = reusesRows
+    bigInts.reusesRows = reusesRows
     objects.reusesRows = reusesRows
   }
 

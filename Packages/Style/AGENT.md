@@ -51,6 +51,8 @@ Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtur
 
 The expected failures are listed per upstream file in `Tests/ExpectedFailures/wpt/css/selectors/old-tests/<file>.txt`, by case name. A case that fails without being listed fails the test, and so does a listed case that passes; `STYLE_TIGHTEN_RATCHET=1 script/test` drops cases that now pass. `STYLE_WPT_VERBOSE=1` prints why each case fails. The remaining failures are `::first-line` and `::first-letter`, interaction (`:hover`, `:focus`, `:target` through `test_driver`), DOM mutation, and the CSSOM.
 
+**The `:lang()` files of `css/selectors/i18n` run the same way.** `SelectorsLangTests` parses each `css3-selectors-lang-*.html` with `DocumentParser`, styles it, and runs its script with `TestScriptEvaluator`, which reads an element's `offsetWidth` from its computed style: 0 when it makes no box, its border-box width when `width`, padding, and borders are pixel lengths, and a failure when it would need layout. 41 of 42 cases pass; `css3-selectors-lang-014.html` asserts with an array literal, which the reader does not parse.
+
 **web-platform-tests' cascade layer files that keep their cases as data are run too.** `CascadeLayerTests` reads the `testCases` array of `css/css-cascade/layer-basic.html`, `layer-important.html`, and `layer-vs-inline-style.html` (`ScriptObjectList`, a reader of arrays of string-valued objects), adds each case's stylesheet (and `style` attribute) to the page, and checks the color the file checks; same ratchet. All 47 cases pass. The other files of the folder are reftests, use the CSSOM, or need `@import`; `revert-layer-001`, `002`, `003`, `005`, and `006.html` are ported by hand into `Tests/Fixtures/Documents/wpt-revert-layer.html` (citing the commit), and the specification's examples into `cascade.html`.
 
 **web-platform-tests' math function files are run through the cascade.** `MathFunctionTests` reads the `-computed` and `-invalid` files of `css/css-values` for `min()` to `sign()` (listed in the test) with `MathTestReader`: the top-level calls with literal arguments of `numeric-testcommon.js` and `parsing-testcommon.js` helpers and of each file's one-line wrappers around them. Each case is checked on the file's own page with its declaration as `#target`'s `style` attribute: a length as `margin-left` (percentages resolved against the nearest ancestor width in pixels, as layout would), a number or other dimension as `margin-left: calc((value) / 1unit * 1px)`, an integer as `z-index`; equal to six significant digits, as a browser serializes. Invalid cases use the property itself when `Style` has it, or one with the same grammar. 1271 of 1303 cases pass. The failures are percentages inside the trigonometric and exponential functions (see Decisions), `sibling-index()`, a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions). `script/bootstrap` also fetches `css/css-values`, `css/css-color`, and `css/support`.
@@ -83,6 +85,10 @@ With matching cut short (every element taking its parent's style), the same page
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `TestScriptEvaluator` learns host properties, not JavaScript
+
+Issue 1002 lists 58 `css/selectors` files that check matching through computed style. Only the `:lang()` files use forms the reader already parses; the rest need arrow functions, `let`, wrapper functions, named-element globals, `querySelector`, or `getPropertyValue`. The reader gained `offsetWidth` and nothing else. Rejected for now: copying `Selectors`' test-only `PageScriptInterpreter`, or growing this reader into one, until the project owner decides whether tests may carry a JavaScript interpreter.
 
 ### css-parsing-tests' colors are their own row, and their unclamped Lab lightness is not followed
 

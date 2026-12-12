@@ -76,10 +76,14 @@ struct TestScriptEvaluator {
     case .member(.name("document"), let property):
       return try documentMember(property)
     case .member(let object, let property):
-      guard case .style(let element, let pseudoElement)? = try evaluate(object, variables) else {
+      switch try evaluate(object, variables) {
+      case .style(let element, let pseudoElement)?:
+        return .string(try computedValue(property, of: element, pseudoElement: pseudoElement))
+      case .element(let element)? where property == "offsetWidth":
+        return .number(try offsetWidth(of: element))
+      default:
         throw Failure(description: "unsupported member \(property)")
       }
-      return .string(try computedValue(property, of: element, pseudoElement: pseudoElement))
     case .name(let name):
       if let value = variables[name] { return value }
       if let value = Self.constants[name] { return .string(value) }

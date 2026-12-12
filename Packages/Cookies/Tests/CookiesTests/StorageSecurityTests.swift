@@ -66,10 +66,47 @@ struct StorageSecurityTests {
     #expect(stored.map { $0?.name } == [nil, nil, nil, nil, "__HOST-e"])
   }
 
+  /// draft-ietf-httpbis-layered-cookies: the `Path` attribute itself must say "/"; a default
+  /// path of "/" from an empty or relative `Path` does not do.
+  @Test func requiresAnExplicitRootPathForTheHostPrefix() async throws {
+    let stored = try await harness.set(
+      "https://example.com/",
+      "__Host-a=1; Secure; Path=",
+      "__Host-b=2; Secure; Path",
+      "__Host-c=3; Secure; Path=dir",
+      "__Host-d=4; Secure; Path=/"
+    )
+    #expect(stored.map { $0?.name } == [nil, nil, nil, "__Host-d"])
+  }
+
+  /// draft-ietf-httpbis-layered-cookies: `__Http-` needs `Secure` and `HttpOnly`, and so can
+  /// only come over HTTP.
+  @Test func requiresSecureAndHttpOnlyForTheHttpPrefix() async throws {
+    let stored = try await harness.set(
+      "https://example.com/dir/page",
+      "__Http-a=1; Secure",
+      "__Http-b=2; HttpOnly",
+      "__HTTP-c=3; Secure; HttpOnly; Domain=example.com"
+    )
+    #expect(stored.map { $0?.name } == [nil, nil, "__HTTP-c"])
+  }
+
+  @Test func requiresTheHostAndHttpRulesForTheHostHttpPrefix() async throws {
+    let stored = try await harness.set(
+      "https://example.com/dir/page",
+      "__Host-Http-a=1; Secure; Path=/",
+      "__Host-Http-b=2; Secure; HttpOnly; Path=/dir",
+      "__Host-Http-c=3; Secure; HttpOnly; Path=/; Domain=example.com",
+      "__host-http-d=4; Secure; HttpOnly; Path=/"
+    )
+    #expect(stored.map { $0?.name } == [nil, nil, nil, "__host-http-d"])
+  }
+
   @Test func refusesANamelessCookieWhoseValueLooksPrefixed() async throws {
     let stored = try await harness.set(
-      "https://example.com/", "__Secure-a; Secure", "=__host-b; Secure; Path=/")
-    #expect(stored == [nil, nil])
+      "https://example.com/", "__Secure-a; Secure", "=__host-b; Secure; Path=/",
+      "__http-c; Secure; HttpOnly")
+    #expect(stored == [nil, nil, nil])
   }
 
   @Test func ignoresACookieWithNeitherNameNorValue() async throws {

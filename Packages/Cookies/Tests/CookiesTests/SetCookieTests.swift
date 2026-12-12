@@ -108,8 +108,8 @@ struct SetCookieTests {
 
   @Test func usesTheDefaultPathForAPathThatDoesNotStartWithSlash() {
     #expect(parse("a=b; Path=/x/y")?.attributes == [.path(bytes("/x/y"))])
-    #expect(parse("a=b; Path=x")?.attributes == [.path(bytes("/default"))])
-    #expect(parse("a=b; Path=")?.attributes == [.path(bytes("/default"))])
+    #expect(parse("a=b; Path=x")?.attributes == [.path(bytes("/default"), isExplicit: false)])
+    #expect(parse("a=b; Path=")?.attributes == [.path(bytes("/default"), isExplicit: false)])
   }
 
   @Test func readsSameSiteEnforcement() {

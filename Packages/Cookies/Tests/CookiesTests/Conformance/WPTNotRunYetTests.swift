@@ -33,6 +33,8 @@ import WPTSubtests
     "cookies/path/match-segment-boundaries.https.window.js",
     "cookies/path/match.html",
     "cookies/path/non-ascii-path-attribute.https.window.js",
+    "cookies/prefix/__Host-Http.https.html",
+    "cookies/prefix/__Http.https.html",
     "cookies/prefix/__host.document-cookie.html",
     "cookies/prefix/__host.document-cookie.https.html",
     "cookies/prefix/__host.explicit-path.https.window.js",

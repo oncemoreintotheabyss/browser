@@ -1,0 +1,1 @@
+- Added the __Http- and __Host-Http- cookie prefixes, and __Host- now needs a Path attribute that says "/", as draft-ietf-httpbis-layered-cookies has them.

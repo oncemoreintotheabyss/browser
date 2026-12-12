@@ -18,7 +18,7 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 | ------------------------------------------ | ------: | -----: |
 | css-tokenizer-tests                        |     291 |    291 |
 | css-parsing-tests (component values, An+B) |     176 |    188 |
-| Selectors: WPT files run from the checkout |   1,076 |  1,202 |
+| Selectors: WPT files run from the checkout |   1,218 |  1,381 |
 | WPT `css3-modsel-*`, through the cascade   |     190 |    222 |
 | WPT cascade layer tests                    |      47 |     47 |
 | WPT `css-values` math functions            |   1,181 |  1,303 |

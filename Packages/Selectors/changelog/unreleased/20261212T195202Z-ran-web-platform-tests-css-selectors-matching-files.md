@@ -1,0 +1,1 @@
+- Ran web-platform-tests' css/selectors matching files whose pages do not change from the pinned checkout, with a test-only interpreter for their scripts.

@@ -43,10 +43,10 @@ struct ItemHeights {
 
   /// A column item's minimum main size: `min-height`, or for `auto` the
   /// automatic minimum, the smaller of its content height and its
-  /// specified height, within `max-height`; 0 for a scroll container.
+  /// specified height, within `max-height`; 0 when it scrolls vertically.
   var minimum: Double {
     guard style.minHeight == .auto else { return height(style.minHeight) ?? 0 }
-    guard style.overflowY == .visible else { return 0 }
+    guard !style.scrolls(horizontally: false) else { return 0 }
     let suggestion = min(contentHeight, height(style.height) ?? .infinity)
     return min(suggestion, height(FlexLayout.size(style.maxHeight)) ?? .infinity)
   }

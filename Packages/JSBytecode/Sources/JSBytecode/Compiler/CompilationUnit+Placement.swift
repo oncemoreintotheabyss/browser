@@ -24,7 +24,9 @@ extension CompilationUnit {
           placements[Int(bindingID.index)] = .callee
         }
       }
-      slotCounts[index] = Int(slots)
+      // A `with` scope's one slot holds its object, for closures made in
+      // its body.
+      slotCounts[index] = scope.kind == .with ? 1 : Int(slots)
     }
   }
 

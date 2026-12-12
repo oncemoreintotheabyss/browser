@@ -1,4 +1,3 @@
-S12.14_A14.js sloppy
 catch-parameter-boundnames-restriction-arguments-eval-throws.js strict
 catch-parameter-boundnames-restriction-eval-eval-throws.js strict
 completion-values.js sloppy

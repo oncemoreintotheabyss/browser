@@ -92,6 +92,17 @@ extension FunctionCompiler {
       case .memberExpression(let object, let property, let isComputed, let isOptional) =
         tree[inner].kind
     else {
+      if let scopes = try withScopes(of: inner) {
+        // A function found in a `with` object is called with the object as
+        // `this` (WithBaseObject); the resolved register is undefined
+        // otherwise.
+        let mark = nextRegister
+        let object = try resolveWithObject(inner, through: scopes)
+        try readDynamic(inner, object: object, into: first, orUndefined: false)
+        emit(.move(first.advanced(by: 1), object))
+        release(to: mark)
+        return
+      }
       try compileExpression(callee, into: first)
       emit(.loadUndefined(first.advanced(by: 1)))
       return

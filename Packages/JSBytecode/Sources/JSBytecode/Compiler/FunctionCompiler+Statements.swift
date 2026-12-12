@@ -38,7 +38,7 @@ extension FunctionCompiler {
     case .tryStatement(let block, let handler, let finalizer):
       try compileTry(block, handler, finalizer)
     case .classDeclaration(let parts): try compileClassDeclaration(node, parts)
-    case .withStatement: throw error("with is not supported yet", at: node)
+    case .withStatement(let object, let body): try compileWith(node, object, body)
     default: throw error("\(Self.kindName(tree[node].kind)) is not supported yet", at: node)
     }
   }

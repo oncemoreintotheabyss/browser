@@ -14,16 +14,36 @@ enum WriteMode {
 /// PutValue for identifiers).
 extension FunctionCompiler {
   /// Evaluates an identifier reference into `destination`.
-  mutating func compileIdentifier(_ node: JSNodeID, into destination: Register)
-    throws(JSCompileError)
-  {
+  mutating func compileIdentifier(
+    _ node: JSNodeID,
+    into destination: Register,
+    orUndefined: Bool = false
+  ) throws(JSCompileError) {
+    if let scopes = try withScopes(of: node) {
+      let mark = nextRegister
+      let object = try resolveWithObject(node, through: scopes)
+      try readDynamic(node, object: object, into: destination, orUndefined: orUndefined)
+      release(to: mark)
+      return
+    }
+    try compileStaticIdentifier(node, into: destination, orUndefined: orUndefined)
+  }
+
+  /// Evaluates an identifier reference from its binding, past any `with`.
+  /// With `orUndefined`, an unresolvable name is undefined (`typeof`).
+  mutating func compileStaticIdentifier(
+    _ node: JSNodeID,
+    into destination: Register,
+    orUndefined: Bool
+  ) throws(JSCompileError) {
     guard let reference = analysis.reference(at: node) else {
       throw error("An identifier that is not a reference", at: node)
     }
-    if reference.isDynamic { throw error("with and direct eval are not supported yet", at: node) }
     let nameIndex = name(ofIdentifier: node)
     guard let binding = reference.binding else {
-      emit(.getGlobal(destination, nameIndex))
+      emit(
+        orUndefined
+          ? .getGlobalOrUndefined(destination, nameIndex) : .getGlobal(destination, nameIndex))
       return
     }
     try readBinding(
@@ -69,6 +89,20 @@ extension FunctionCompiler {
   mutating func assignIdentifier(_ node: JSNodeID, from value: Register, mode: WriteMode)
     throws(JSCompileError)
   {
+    if let scopes = try withScopes(of: node) {
+      let mark = nextRegister
+      let object = try resolveWithObject(node, through: scopes)
+      try writeDynamic(node, object: object, from: value, mode: mode)
+      release(to: mark)
+      return
+    }
+    try assignStaticIdentifier(node, from: value, mode: mode)
+  }
+
+  /// Writes `value` to an identifier's binding, past any `with`.
+  mutating func assignStaticIdentifier(_ node: JSNodeID, from value: Register, mode: WriteMode)
+    throws(JSCompileError)
+  {
     guard let reference = analysis.reference(at: node) else {
       if let binding = analysis.binding(declaredBy: node) {
         try writeBinding(binding, from: value, mode: mode, at: node)
@@ -76,7 +110,6 @@ extension FunctionCompiler {
       }
       throw error("An identifier that is not a reference", at: node)
     }
-    if reference.isDynamic { throw error("with and direct eval are not supported yet", at: node) }
     guard let binding = reference.binding else {
       emit(.setGlobal(name(ofIdentifier: node), value))
       return

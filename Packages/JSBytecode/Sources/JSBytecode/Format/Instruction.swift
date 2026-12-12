@@ -92,6 +92,16 @@ public enum Instruction: Hashable, Sendable {
   case getSlot(Register, Register, UInt16, UInt16)
   /// Environment, how many parents to go up, slot, value.
   case setSlot(Register, UInt16, UInt16, Register)
+  /// HasBinding of a `with` statement's object environment, @@unscopables
+  /// included: destination, object, name. The object goes in the
+  /// destination if the binding is there; otherwise the destination keeps
+  /// its value.
+  case resolveWithBinding(Register, Register, NameIndex)
+  /// GetBindingValue of a `with` statement's object: destination, object,
+  /// name.
+  case getWithBinding(Register, Register, NameIndex)
+  /// SetMutableBinding of a `with` statement's object: object, name, value.
+  case setWithBinding(Register, NameIndex, Register)
 
   // MARK: Globals
 

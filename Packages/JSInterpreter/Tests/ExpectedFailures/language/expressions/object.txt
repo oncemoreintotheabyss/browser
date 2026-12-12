@@ -26,7 +26,6 @@ object-spread-proxy-no-excluded-keys.js strict
 object-spread-proxy-ownkeys-returned-keys-order.js sloppy
 object-spread-proxy-ownkeys-returned-keys-order.js strict
 prop-def-id-eval-error-2.js sloppy
-prop-def-id-eval-error.js sloppy
 scope-gen-meth-body-lex-distinct.js sloppy
 scope-gen-meth-param-elem-var-close.js sloppy
 scope-gen-meth-param-elem-var-open.js sloppy

@@ -1,6 +1,1 @@
-S10.2.2_A1_T5.js sloppy
-S10.2.2_A1_T6.js sloppy
-S10.2.2_A1_T7.js sloppy
-S10.2.2_A1_T8.js sloppy
-S10.2.2_A1_T9.js sloppy
 assign-to-global-undefined.js strict

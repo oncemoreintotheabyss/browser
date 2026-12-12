@@ -45,7 +45,10 @@ import Testing
     let changed = try heap.defineOwnProperty(
       typedArray, .index(1), .data(.number(3), writable: false, configurable: false))
     let writable = try heap.defineOwnProperty(typedArray, .index(1), .data(.number(2)))
+    let readOnly = try heap.defineOwnProperty(
+      typedArray, .index(1), PropertyDescriptor(writable: false))
     #expect(same)
+    #expect(readOnly)
     #expect(!changed)
     #expect(!writable)
     #expect(heap.value(typedArray, .index(1)) == .number(2))

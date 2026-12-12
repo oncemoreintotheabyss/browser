@@ -40,7 +40,9 @@ extension JSHeap {
         attributes: [.enumerable], value: typedArrayElement(object, at: index))
       let outcome = validateAndApplyPropertyDescriptor(
         extensible: false, descriptor, current: current)
-      return outcome == .accepted
+      // A descriptor that passes changes nothing a non-writable,
+      // non-configurable element could change, so nothing is written.
+      return outcome != .rejected
     }
     guard isValidIntegerIndex(object, index), descriptor.configurable != false,
       descriptor.enumerable != false, !descriptor.isAccessorDescriptor,

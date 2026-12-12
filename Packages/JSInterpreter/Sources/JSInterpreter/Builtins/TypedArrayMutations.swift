@@ -67,12 +67,15 @@ extension JSRuntime {
   {
     let method = "TypedArray.prototype.fill"
     let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
-    let value = try runtime.toNumber(runtime.argument(call, 0))
+    let value = try runtime.toElementValue(runtime.argument(call, 0), for: typedArray)
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    _ = runtime.heap.root(value)
     let start = try runtime.clampedIndexArgument(call, 1, length: length)
     let end = try runtime.clampedIndexArgument(call, 2, length: length, default: length)
     let (_, currentLength) = try runtime.validateTypedArray(call.this, method)
     for index in start..<max(start, min(end, currentLength)) {
-      runtime.heap.setTypedArrayElement(typedArray, at: Double(index), value)
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(index), value: value)
     }
     return call.this
   }
@@ -87,10 +90,10 @@ extension JSRuntime {
       call.this, "TypedArray.prototype.reverse")
     for lower in 0..<(length / 2) {
       let upper = length - lower - 1
-      let lowerValue = runtime.typedArrayElement(typedArray, lower).number ?? 0
-      let upperValue = runtime.typedArrayElement(typedArray, upper).number ?? 0
-      runtime.heap.setTypedArrayElement(typedArray, at: Double(lower), upperValue)
-      runtime.heap.setTypedArrayElement(typedArray, at: Double(upper), lowerValue)
+      let lowerValue = runtime.typedArrayElement(typedArray, lower)
+      let upperValue = runtime.typedArrayElement(typedArray, upper)
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(lower), value: upperValue)
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(upper), value: lowerValue)
     }
     return call.this
   }
@@ -105,11 +108,24 @@ extension JSRuntime {
     let method = "TypedArray.prototype.sort"
     let comparator = try runtime.comparatorArgument(call, method)
     let (typedArray, length) = try runtime.validateTypedArray(call.this, method)
-    let items = (0..<length).map { runtime.typedArrayElement(typedArray, $0) }
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    let items = runtime.rootedElements(typedArray, length: length)
     let sorted = try runtime.mergeSort(items, comparator, numeric: true)
     for (index, value) in sorted.enumerated() {
-      runtime.heap.setTypedArrayElement(typedArray, at: Double(index), value.number ?? 0)
+      runtime.heap.setTypedArrayElement(typedArray, at: Double(index), value: value)
     }
     return call.this
+  }
+
+  /// The elements below `length`, each rooted in the caller's root scope,
+  /// since a BigInt element is a cell that a comparator's collection could
+  /// otherwise free.
+  mutating func rootedElements(_ typedArray: JSObject, length: Int) -> [JSValue] {
+    (0..<length).map { index in
+      let value = typedArrayElement(typedArray, index)
+      _ = heap.root(value)
+      return value
+    }
   }
 }

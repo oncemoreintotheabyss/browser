@@ -1,6 +1,2 @@
-coerced-value-start-end-resize.js sloppy
-coerced-value-start-end-resize.js strict
 immutable-buffer.js sloppy
 immutable-buffer.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

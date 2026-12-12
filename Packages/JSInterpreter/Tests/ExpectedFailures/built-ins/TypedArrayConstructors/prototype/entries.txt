@@ -1,2 +1,0 @@
-bigint-inherited.js sloppy
-bigint-inherited.js strict

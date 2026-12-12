@@ -2,9 +2,3 @@
 15.4.4.15-2-8.js strict
 calls-only-has-on-prototype-after-length-zeroed.js sloppy
 calls-only-has-on-prototype-after-length-zeroed.js strict
-coerced-position-grow.js sloppy
-coerced-position-grow.js strict
-coerced-position-shrink.js sloppy
-coerced-position-shrink.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

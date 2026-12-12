@@ -23,8 +23,7 @@ extension JSRuntime {
       Self.returnThis)
     installTypedArrayAccessors(prototype, context)
     installTypedArrayMethods(prototype, context)
-    // BigInt64Array and BigUint64Array are not installed yet.
-    for type in TypedArrayElementType.allCases where !type.isBigInt {
+    for type in TypedArrayElementType.allCases {
       installTypedArrayConstructor(type, &context)
     }
   }

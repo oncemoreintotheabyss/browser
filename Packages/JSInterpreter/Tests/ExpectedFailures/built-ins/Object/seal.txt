@@ -10,10 +10,6 @@ seal-asyncfunction.js sloppy
 seal-asyncfunction.js strict
 seal-asyncgeneratorfunction.js sloppy
 seal-asyncgeneratorfunction.js strict
-seal-bigint64array.js sloppy
-seal-bigint64array.js strict
-seal-biguint64array.js sloppy
-seal-biguint64array.js strict
 seal-promise.js sloppy
 seal-promise.js strict
 seal-proxy.js sloppy

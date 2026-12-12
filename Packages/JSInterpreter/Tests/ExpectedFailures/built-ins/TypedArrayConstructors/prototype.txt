@@ -1,2 +1,0 @@
-bigint-Symbol.iterator.js sloppy
-bigint-Symbol.iterator.js strict

@@ -6,9 +6,3 @@ create-revoked-proxy.js sloppy
 create-revoked-proxy.js strict
 create-species-undef-invalid-len.js sloppy
 create-species-undef-invalid-len.js strict
-resizable-buffer-grow-mid-iteration.js sloppy
-resizable-buffer-grow-mid-iteration.js strict
-resizable-buffer-shrink-mid-iteration.js sloppy
-resizable-buffer-shrink-mid-iteration.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

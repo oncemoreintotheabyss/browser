@@ -1,10 +1,2 @@
-coerced-start-end-grow.js sloppy
-coerced-start-end-grow.js strict
-coerced-start-end-shrink.js sloppy
-coerced-start-end-shrink.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict
 speciesctor-destination-backed-by-immutable-buffer.js sloppy
 speciesctor-destination-backed-by-immutable-buffer.js strict
-speciesctor-resize.js sloppy
-speciesctor-resize.js strict

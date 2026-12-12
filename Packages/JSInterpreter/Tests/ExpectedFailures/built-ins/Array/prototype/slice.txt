@@ -1,7 +1,3 @@
-coerced-start-end-grow.js sloppy
-coerced-start-end-grow.js strict
-coerced-start-end-shrink.js sloppy
-coerced-start-end-shrink.js strict
 create-proxied-array-invalid-len.js sloppy
 create-proxied-array-invalid-len.js strict
 create-proxy.js sloppy
@@ -10,5 +6,3 @@ create-revoked-proxy.js sloppy
 create-revoked-proxy.js strict
 length-exceeding-integer-limit-proxied-array.js sloppy
 length-exceeding-integer-limit-proxied-array.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

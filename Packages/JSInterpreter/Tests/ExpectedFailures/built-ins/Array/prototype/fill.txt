@@ -1,4 +1,0 @@
-resizable-buffer.js sloppy
-resizable-buffer.js strict
-typed-array-resize.js sloppy
-typed-array-resize.js strict

@@ -26,8 +26,8 @@ extension JSRuntime {
       let target = runtime.heap.typedArrayView(of: made)
     else {
       for (offset, index) in (start..<end).enumerated() {
-        let value = runtime.typedArrayElement(typedArray, index).number ?? .nan
-        runtime.heap.setTypedArrayElement(made, at: Double(offset), value)
+        let value = runtime.typedArrayElement(typedArray, index)
+        runtime.heap.setTypedArrayElement(made, at: Double(offset), value: value)
       }
       return .object(made)
     }
@@ -88,8 +88,8 @@ extension JSRuntime {
       call.this, "TypedArray.prototype.toReversed")
     let made = try runtime.typedArrayCreateSameType(typedArray, length: length)
     for index in 0..<length {
-      let value = runtime.typedArrayElement(typedArray, length - 1 - index).number ?? .nan
-      runtime.heap.setTypedArrayElement(made, at: Double(index), value)
+      let value = runtime.typedArrayElement(typedArray, length - 1 - index)
+      runtime.heap.setTypedArrayElement(made, at: Double(index), value: value)
     }
     return .object(made)
   }
@@ -107,10 +107,10 @@ extension JSRuntime {
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
     _ = runtime.heap.root(.object(made))
-    let items = (0..<length).map { runtime.typedArrayElement(typedArray, $0) }
+    let items = runtime.rootedElements(typedArray, length: length)
     let sorted = try runtime.mergeSort(items, comparator, numeric: true)
     for (index, value) in sorted.enumerated() {
-      runtime.heap.setTypedArrayElement(made, at: Double(index), value.number ?? .nan)
+      runtime.heap.setTypedArrayElement(made, at: Double(index), value: value)
     }
     return .object(made)
   }
@@ -126,7 +126,10 @@ extension JSRuntime {
     let relative = try runtime.integerArgument(call, 0)
     // Adding +0 turns -0 into +0, as ToIntegerOrInfinity does.
     let actual = (relative >= 0 ? relative : Double(length) + relative) + 0
-    let replacement = try runtime.toNumber(runtime.argument(call, 1))
+    let replacement = try runtime.toElementValue(runtime.argument(call, 1), for: typedArray)
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    _ = runtime.heap.root(replacement)
     guard runtime.heap.isValidIntegerIndex(typedArray, actual) else {
       throw runtime.makeError(.rangeError, "\(method): index out of range")
     }
@@ -134,8 +137,8 @@ extension JSRuntime {
     for index in 0..<length {
       let value =
         Double(index) == actual
-        ? replacement : runtime.typedArrayElement(typedArray, index).number ?? .nan
-      runtime.heap.setTypedArrayElement(made, at: Double(index), value)
+        ? replacement : runtime.typedArrayElement(typedArray, index)
+      runtime.heap.setTypedArrayElement(made, at: Double(index), value: value)
     }
     return .object(made)
   }

@@ -1,4 +1,5 @@
 import JSHeap
+import JSNumerics
 
 /// Array.prototype.sort and toSorted (ECMA-262 sections 23.1.3.30 and
 /// 23.1.3.34), with a stable merge sort whose comparisons may throw.
@@ -131,10 +132,15 @@ extension JSRuntime {
   }
 
   /// A typed array's SortCompare without a comparator: NaN last, -0
-  /// before +0, then numeric order.
+  /// before +0, then numeric order; BigInts in numeric order.
   ///
   /// ECMA-262 section 23.2.4.7: <https://tc39.es/ecma262/#sec-typedarray-sortcompare>
   func numericOrder(_ first: JSValue, _ second: JSValue) -> Double {
+    if let leftBigInt = first.bigInt, let rightBigInt = second.bigInt {
+      let left = heap.value(of: leftBigInt)
+      let right = heap.value(of: rightBigInt)
+      return left < right ? -1 : right < left ? 1 : 0
+    }
     let left = first.number ?? .nan
     let right = second.number ?? .nan
     if left.isNaN { return right.isNaN ? 0 : 1 }

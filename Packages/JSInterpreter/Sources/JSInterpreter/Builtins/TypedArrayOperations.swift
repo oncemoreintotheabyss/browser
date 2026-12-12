@@ -72,7 +72,9 @@ extension JSRuntime {
   {
     let fallback = currentRealm[.typedArrayConstructorFor(elementType(of: exemplar))]
     let constructor = try speciesConstructor(exemplar, default: fallback)
-    return try typedArrayCreate(constructor, arguments)
+    let made = try typedArrayCreate(constructor, arguments)
+    try requireSameContentType(made, exemplar)
+    return made
   }
 
   /// TypedArrayCreateSameType ( exemplar, argumentList ).
@@ -134,9 +136,22 @@ extension JSRuntime {
   mutating func toElementValue(_ value: JSValue, for typedArray: JSObject) throws(JSThrow)
     -> JSValue
   {
-    if elementType(of: typedArray).isBigInt {
-      return .bigInt(heap.makeBigInt(try toBigInt(value)))
-    }
+    try toElementValue(value, elementType(of: typedArray))
+  }
+
+  /// ToBigInt for a BigInt element type, ToNumber for the others.
+  mutating func toElementValue(_ value: JSValue, _ type: TypedArrayElementType) throws(JSThrow)
+    -> JSValue
+  {
+    if type.isBigInt { return .bigInt(heap.makeBigInt(try toBigInt(value))) }
     return .number(try toNumber(value))
+  }
+
+  /// The TypeError when two typed arrays' [[ContentType]]s differ: one
+  /// holds BigInts and the other Numbers.
+  mutating func requireSameContentType(_ first: JSObject, _ second: JSObject) throws(JSThrow) {
+    if elementType(of: first).isBigInt != elementType(of: second).isBigInt {
+      throw makeError(.typeError, "Cannot mix BigInt and Number typed arrays")
+    }
   }
 }

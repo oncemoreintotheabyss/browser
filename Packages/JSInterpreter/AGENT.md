@@ -18,8 +18,8 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Function` (CreateDynamicFunction for normal functions) and `Function.prototype` (`apply`, `bind`, `call`, `toString`, @@hasInstance, and the restricted `caller` and `arguments`).
 - `Array` with `from`, `isArray`, `of`, @@species, every method of Array.prototype in ECMA-262 section 23.1.3 (ArraySpeciesCreate where the specification uses it), @@unscopables, and Array Iterators with internal slots.
 - `ArrayBuffer`, resizable, with `isView`, @@species, `resize`, `slice`, `transfer`, `transferToFixedLength`, and the `byteLength`, `detached`, `maxByteLength`, and `resizable` accessors. Its bytes are JSHeap's `ArrayBufferData`. The immutable ArrayBuffer proposal is not here.
-- `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the ten Number constructors from `Int8Array` to `Float64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views. Elements are JSHeap's TypedArray exotic objects. `BigInt64Array` and `BigUint64Array` wait for BigInt.
-- `DataView` with the `buffer`, `byteLength`, and `byteOffset` accessors and a getter and setter for each Number element type (`getFloat16` included), over fixed-length and length-tracking views. Its slots are an `InternalSlotKind.dataView`.
+- `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the twelve constructors from `Int8Array` to `BigUint64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views. Elements are JSHeap's TypedArray exotic objects. Mixing a BigInt and a Number typed array (constructing one from the other, `set`, a species of the other kind) is a TypeError.
+- `DataView` with the `buffer`, `byteLength`, and `byteOffset` accessors and a getter and setter for each element type (`getFloat16` and `getBigInt64` included), over fixed-length and length-tracking views. Its slots are an `InternalSlotKind.dataView`.
 - `Date` with [[DateValue]], `now`, `parse`, `UTC`, every getter and setter in local time and UTC, Annex B's `getYear` and `setYear`, the string forms (`toString`, `toDateString`, `toTimeString`, `toISOString`, `toUTCString` and Annex B's `toGMTString`, and the `toLocale` forms, which have no locale until Intl), `toJSON`, and @@toPrimitive.
 - `BigInt` on JSNumerics' `BigInteger`: the constructor, `asIntN`, `asUintN`, the prototype's `toLocaleString`, `toString`, and `valueOf`, BigInt objects with [[BigIntData]], every operator with the mixed-type TypeError, ToBigInt, and BigInts in comparisons, equality, `Number()`, and `JSON.stringify`.
 - `Math`, every function and constant but `sumPrecise`.
@@ -53,13 +53,13 @@ test262's `test/language` and `test/built-ins`, pinned to JSParser's commit, are
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 29,294 | 46,235 |
+| all | 31,190 | 46,235 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 30,660 | 44,709 |
-| expressions | 15,187 | 21,394 |
-| statements | 11,841 | 18,119 |
+| all | 30,680 | 44,709 |
+| expressions | 15,191 | 21,394 |
+| statements | 11,855 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |

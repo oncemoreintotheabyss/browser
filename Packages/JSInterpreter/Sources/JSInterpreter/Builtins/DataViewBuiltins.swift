@@ -18,7 +18,7 @@ extension JSRuntime {
     defineGetter(
       prototype, key: heap.propertyKey("byteOffset"), name: "byteOffset", context,
       Self.dataViewByteOffset)
-    for type in TypedArrayElementType.allCases where type != .uint8Clamped && !type.isBigInt {
+    for type in TypedArrayElementType.allCases where type != .uint8Clamped {
       let name = Self.dataViewTypeName(type)
       defineMethod(prototype, "get\(name)", 1, context, Self.dataViewGet(type))
       defineMethod(prototype, "set\(name)", 2, context, Self.dataViewSet(type))
@@ -153,7 +153,8 @@ extension JSRuntime {
       let littleEndian = runtime.toBoolean(runtime.argument(call, 1))
       let start = try runtime.viewPosition(view, index: index, type, method)
       let bytes = runtime.heap.arrayBufferData(of: view.buffer)?.bytes ?? []
-      return .number(type.load(from: bytes, at: start, littleEndian: littleEndian))
+      let bits = type.loadBits(from: bytes, at: start, littleEndian: littleEndian)
+      return runtime.heap.typedArrayValue(ofBits: bits, type)
     }
   }
 
@@ -165,12 +166,13 @@ extension JSRuntime {
       let method = "DataView.prototype.set\(dataViewTypeName(type))"
       let view = try runtime.thisDataView(call, method)
       let index = try runtime.toIndex(runtime.argument(call, 0), "DataView index")
-      let number = try runtime.toNumber(runtime.argument(call, 1))
+      let value = try runtime.toElementValue(runtime.argument(call, 1), type)
       let littleEndian = runtime.toBoolean(runtime.argument(call, 2))
       let start = try runtime.viewPosition(view, index: index, type, method)
+      let bits = runtime.heap.typedArrayBits(of: value, type) ?? 0
       runtime.heap.withArrayBufferData(of: view.buffer) { data in
         guard data.bytes != nil else { return }
-        type.store(number, into: &data.bytes!, at: start, littleEndian: littleEndian)
+        type.storeBits(bits, into: &data.bytes!, at: start, littleEndian: littleEndian)
       }
       return .undefined
     }

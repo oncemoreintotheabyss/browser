@@ -1,0 +1,1 @@
+- Added BigInt64Array, BigUint64Array, and DataView's getBigInt64, setBigInt64, getBigUint64, and setBigUint64.

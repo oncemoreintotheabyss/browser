@@ -1,10 +1,2 @@
-comparefn-grow.js sloppy
-comparefn-grow.js strict
-comparefn-resizable-buffer.js sloppy
-comparefn-resizable-buffer.js strict
-comparefn-shrink.js sloppy
-comparefn-shrink.js strict
 immutable-buffer.js sloppy
 immutable-buffer.js strict
-resizable-buffer-default-comparator.js sloppy
-resizable-buffer-default-comparator.js strict

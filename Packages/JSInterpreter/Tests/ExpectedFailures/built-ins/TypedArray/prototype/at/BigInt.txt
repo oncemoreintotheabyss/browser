@@ -1,2 +1,0 @@
-return-abrupt-from-this-out-of-bounds.js sloppy
-return-abrupt-from-this-out-of-bounds.js strict

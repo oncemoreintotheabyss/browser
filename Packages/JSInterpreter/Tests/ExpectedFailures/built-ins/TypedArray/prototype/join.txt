@@ -1,2 +1,0 @@
-resizable-buffer.js sloppy
-resizable-buffer.js strict

@@ -1,12 +1,2 @@
-resizable-buffer-grow-mid-iteration.js sloppy
-resizable-buffer-grow-mid-iteration.js strict
-resizable-buffer-shrink-mid-iteration.js sloppy
-resizable-buffer-shrink-mid-iteration.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict
 speciesctor-destination-backed-by-immutable-buffer.js sloppy
 speciesctor-destination-backed-by-immutable-buffer.js strict
-speciesctor-resizable-buffer-grow.js sloppy
-speciesctor-resizable-buffer-grow.js strict
-speciesctor-resizable-buffer-shrink.js sloppy
-speciesctor-resizable-buffer-shrink.js strict

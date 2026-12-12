@@ -3,7 +3,5 @@ S15.3.4.3_A3_T9.js sloppy
 S15.3.4.3_A3_T9.js strict
 argarray-not-object-realm.js sloppy
 argarray-not-object-realm.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict
 this-not-callable-realm.js sloppy
 this-not-callable-realm.js strict

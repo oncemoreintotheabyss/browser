@@ -1,4 +1,2 @@
 proxy-no-ownkeys-returned-keys-order.js sloppy
 proxy-no-ownkeys-returned-keys-order.js strict
-typedarray-backed-by-resizable-buffer.js sloppy
-typedarray-backed-by-resizable-buffer.js strict

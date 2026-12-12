@@ -20,16 +20,6 @@ iterator-as-proxy.js strict
 iterator-next-result-type.js sloppy
 iterator-next-result-type.js strict
 scope-head-var-none.js sloppy
-typedarray-backed-by-resizable-buffer-grow-before-end.js sloppy
-typedarray-backed-by-resizable-buffer-grow-before-end.js strict
-typedarray-backed-by-resizable-buffer-grow-mid-iteration.js sloppy
-typedarray-backed-by-resizable-buffer-grow-mid-iteration.js strict
-typedarray-backed-by-resizable-buffer-shrink-mid-iteration.js sloppy
-typedarray-backed-by-resizable-buffer-shrink-mid-iteration.js strict
-typedarray-backed-by-resizable-buffer-shrink-to-zero-mid-iteration.js sloppy
-typedarray-backed-by-resizable-buffer-shrink-to-zero-mid-iteration.js strict
-typedarray-backed-by-resizable-buffer.js sloppy
-typedarray-backed-by-resizable-buffer.js strict
 yield-star-from-catch.js sloppy
 yield-star-from-catch.js strict
 yield-star-from-finally.js sloppy

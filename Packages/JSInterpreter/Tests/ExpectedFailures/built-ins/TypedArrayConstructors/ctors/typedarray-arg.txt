@@ -1,6 +1,2 @@
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict
-src-typedarray-big-throws.js sloppy
-src-typedarray-big-throws.js strict
-src-typedarray-resizable-buffer.js sloppy
-src-typedarray-resizable-buffer.js strict

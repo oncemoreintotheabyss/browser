@@ -14,6 +14,22 @@ extension Fetcher {
     return response.headerList.get("Access-Control-Allow-Credentials") == "true"
   }
 
+  /// Main fetch step 14's CORS-exposed header-name list: the `Access-Control-Expose-Headers`
+  /// names, or every name in the header list when they include `*` and the request is without
+  /// credentials; none when the header is absent or does not parse.
+  static func corsExposedHeaderNames(_ response: Response, _ request: Request) -> [String] {
+    guard
+      case .values(let names) = response.headerList.extractTokens("Access-Control-Expose-Headers")
+    else { return [] }
+    guard request.credentialsMode != .include, names.contains("*") else { return names }
+    var unique: [String] = []
+    for header in response.headerList
+    where !unique.contains(where: { HTTPByte.caseInsensitiveEquals($0, header.name) }) {
+      unique.append(header.name)
+    }
+    return unique
+  }
+
   /// Whether main fetch step 12 needs a CORS-preflight fetch for `request`: its
   /// use-CORS-preflight flag, or an unsafe request with a method or headers outside the
   /// CORS-safelist.

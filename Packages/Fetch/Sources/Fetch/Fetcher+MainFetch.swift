@@ -81,6 +81,9 @@ extension Fetcher {
     }
     var internalResponse = fetched.unfiltered
     if internalResponse.urlList.isEmpty { internalResponse.urlList = request.urlList }
+    if request.responseTainting == .cors {
+      internalResponse.corsExposedHeaderNames = corsExposedHeaderNames(internalResponse, request)
+    }
     if let reason = blockedReason(internalResponse, for: request) {
       return .networkError(reason)
     }

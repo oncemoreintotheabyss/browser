@@ -15,6 +15,8 @@ import WPTSubtests
     "fetch/api/basic/referrer.any.js",
     "fetch/api/basic/scheme-about.any.js",
     "fetch/api/cors/cors-basic.any.js",
+    "fetch/api/cors/cors-expose-star.sub.any.js",
+    "fetch/api/cors/cors-filtering.sub.any.js",
     "fetch/api/cors/cors-multiple-origins.sub.any.js",
     "fetch/api/cors/cors-no-preflight.any.js",
     "fetch/api/cors/cors-origin.any.js",

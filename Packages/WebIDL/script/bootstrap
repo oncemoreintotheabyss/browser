@@ -4,8 +4,10 @@
 set -e
 cd "$(dirname "$0")/.."
 
-# Every standard's IDL, kept in sync with the specs. See AGENT.md, "Conformance".
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 interfaces
+# Every standard's IDL, kept in sync with the specs, and the tests of Web IDL's
+# ECMAScript binding, with the helpers (`common`, `resources`) needed to count
+# their subtests. See AGENT.md, "Conformance".
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common interfaces resources webidl
 
 # webidl2.js's valid and invalid IDL corpora (MIT). See AGENT.md, "Conformance".
 ../../script/fetch-suite webidl2.js https://github.com/w3c/webidl2.js f4ceaded4739406321c219bfe889475071b4e34e test/syntax test/invalid

@@ -68,11 +68,13 @@ public struct DocumentLoader: Sendable {
     isLocal: Bool = false
   ) throws(LoadingError) -> LoadedDocument {
     let mimeType = try Self.htmlMIMEType(of: response)
-    let parsed = HTMLDocumentParse(
+    var parsed = HTMLDocumentParse(
       bytes: response.body,
       sniffed: sniffer(for: mimeType, isLocal: isLocal).sniff(response.body),
       isScriptingEnabled: isScriptingEnabled
     )
+    parsed.tree.dom.setURL(response.url.serialized, of: parsed.document)
+    parsed.tree.dom.setEncodingName(parsed.sniffed.encoding.name, of: parsed.document)
     return LoadedDocument(
       tree: parsed.tree,
       document: parsed.document,

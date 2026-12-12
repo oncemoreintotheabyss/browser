@@ -6,14 +6,14 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The first step of plan component E16's loading pipeline, for milestone E-6: bytes in, a parsed HTML document out. It gets `file`, `about`, and `data` URLs from Fetch's scheme fetch and `http` and `https` URLs through a transport (Fetch by default), takes the MIME type and `charset` from `Content-Type` and runs MIME sniffing for a browsing context (`MIMESniffing`), runs the HTML standard's encoding sniffing algorithm (byte order mark, transport `charset`, the `<meta>` prescan of the first 1024 bytes, "get an XML encoding", a default), decodes with `TextEncoding`, parses with `DocumentParser`, and reparses when a `meta` the parser meets changes a tentative encoding.
 
-Not here: the Fetch standard itself (`Fetch`), MIME types and sniffing themselves (`MIMESniffing`), documents that are not HTML (XML, plain text, images), navigation and session history, incremental (streaming) parsing, scripts, and setting the document's URL, encoding, and content type on the DOM's document node, which has no fields for them yet.
+Not here: the Fetch standard itself (`Fetch`), MIME types and sniffing themselves (`MIMESniffing`), documents that are not HTML (XML, plain text, images), navigation and session history, incremental (streaming) parsing, and scripts.
 
 ## Contract
 
 Exposed, all `Sendable`:
 
 - `DocumentLoader`: `load(_: WebURL) async throws(LoadingError) -> LoadedDocument` for `file`, `http`, and `https` URLs; `document(from: TransportResponse, isLocal:) throws(LoadingError) -> LoadedDocument` for bytes that have already arrived (standard input, say); `response(for:)` to get a URL's bytes without parsing them; `decode(_:isLocal:)` to decode an HTML response without parsing it, for markup parsed some other way (a fragment). Configured with a transport, a default encoding (windows-1252), and the parser's scripting flag.
-- `LoadedDocument`: the `DocumentTree`, the document's `NodeID`, its `url` (the final one, after redirects), `mimeType`, `encoding`, and `confidence`.
+- `LoadedDocument`: the `DocumentTree`, the document's `NodeID`, its `url` (the final one, after redirects), `mimeType`, `encoding`, and `confidence`. The document node carries the same URL and encoding name (`url(of:)`, `encodingName(of:)`), the encoding after any reparse.
 - `LoadingError`: `unreadableFile`, `unsupportedMIMEType` (anything but `text/html`), `unsupportedScheme`, `transportFailed`, each with a `message`.
 - `HTTPTransport`: the protocol a transport conforms to, one `fetch(_: WebURL) async throws -> TransportResponse` that follows redirects. `FetchTransport` (the default) runs the Fetch package's fetch of a navigation request and throws Fetch's `NetworkError`, whose `kind` a caller can show; `URLSessionTransport`, the one it replaced, is kept for source compatibility. `TransportResponse` is the final URL, the `Content-Type` header value, the body, `isNoSniff`, and `contentDisposition`. `fetchStreaming(_:)` returns a `TransportStream` instead, with the body as chunks.
 - `EncodingSniffer`, `SniffedEncoding`, `Confidence`: the encoding sniffing algorithm on its own, for callers that decode without parsing a document (a fragment, say).
@@ -48,7 +48,7 @@ The expected failures, and why:
 - **Navigation's referrer, origin, and policy container**: `FetchTransport` sends `Request.navigation(to:)` (no referrer, an opaque origin). HTML's navigate algorithm supplies them when it exists.
 - **Documents that are not HTML**: a sniffed `text/plain`, XML, or image is `unsupportedMIMEType`. HTML's loaders for plain text (a `pre` element), XML, and media documents go here.
 - **Steps 2, 6, and 7 of encoding sniffing** (a user's override, a same-origin parent document's encoding, a remembered encoding) need a browsing context; `defaultEncoding` is where a caller can pass the parent's encoding today.
-- **The document node** should carry the URL, encoding, and content type once the DOM has fields for them; today they travel beside it in `LoadedDocument`.
+- **The document's content type** is the DOM's `text/html` default, which is right for every document loaded today; a loader for other types sets it when the document is created.
 
 ## Decisions
 

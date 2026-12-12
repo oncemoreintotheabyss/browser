@@ -1,0 +1,1 @@
+- Reported the upstream totals of the test262 parse and reject rows, counted from the front matter.

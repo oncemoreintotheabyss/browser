@@ -14,12 +14,19 @@ import Testing
   /// flags call for. The whole suite is parsed once and scored under both ratchets.
   @Test func testsParseOrAreRejected() throws {
     let results = Test262.scoreDirectories()
-    try check(results.mapValues(\.parse), against: ExpectedFailures(list: "Parse"))
-    try check(results.mapValues(\.reject), against: ExpectedFailures(list: "Reject"))
+    let upstream = Test262.upstreamRunCounts()
+    try check(
+      results.mapValues(\.parse),
+      against: ExpectedFailures(list: "Parse"),
+      upstreamTotal: upstream.parse)
+    try check(
+      results.mapValues(\.reject),
+      against: ExpectedFailures(list: "Reject"),
+      upstreamTotal: upstream.reject)
   }
 
   private func check(
-    _ results: [String: Test262.Tally], against expected: ExpectedFailures
+    _ results: [String: Test262.Tally], against expected: ExpectedFailures, upstreamTotal: Int
   ) throws {
     if Self.isRecording {
       try expected.record(results)
@@ -36,6 +43,7 @@ import Testing
       path: "test",
       passing: passCount,
       total: runCount,
+      upstreamTotal: upstreamTotal,
       expectedFailures: expectedFailureCount
     ).write()
   }

@@ -48,9 +48,6 @@ struct ColorFileTests {
     }
     let failing = cases.count { $0.failed }
     print("css-parsing-tests/\(name): \(cases.count - failing) / \(cases.count) passing")
-    let listFile = Fixtures.packageFolder.appending(
-      path: "Tests/ExpectedFailures/css-parsing-tests/\(name).txt")
-    let listed = (try? String(contentsOf: listFile, encoding: .utf8)) ?? ""
     try ConformanceResult(
       name: "css-parsing-tests color",
       area: .css,
@@ -59,7 +56,7 @@ struct ColorFileTests {
       passing: cases.count - failing,
       total: cases.count,
       upstreamTotal: cases.count,
-      expectedFailures: listed.split(separator: "\n").count
+      expectedFailures: ConformanceRatchet.expectedFailureCount(name, suite: "css-parsing-tests")
     ).write()
     try ConformanceRatchet.check([name: cases], suite: "css-parsing-tests")
   }

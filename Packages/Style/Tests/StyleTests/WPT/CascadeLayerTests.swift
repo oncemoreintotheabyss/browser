@@ -20,6 +20,8 @@ import Testing
 struct CascadeLayerTests {
   static let folder = "css/css-cascade"
 
+  static let files = ["layer-basic.html", "layer-important.html", "layer-vs-inline-style.html"]
+
   @Test
   func cascadeLayerFilesMatchExpectedFailures() throws {
     var results: [String: [(name: String, failed: Bool)]] = [:]
@@ -37,6 +39,8 @@ struct CascadeLayerTests {
     }
     let cases = results.values.flatMap(\.self)
     print("wpt/\(Self.folder)/layer-*: \(cases.count { !$0.failed }) / \(cases.count) passing")
+    #expect(Set(results.keys) == Set(Self.files.map { "\(Self.folder)/\($0)" }))
+    try WPTRow.cascade.report(results)
     try ConformanceRatchet.check(results)
   }
 

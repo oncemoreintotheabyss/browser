@@ -1,0 +1,1 @@
+- Added Style's web-platform-tests rows to the conformance report (wpt css-cascade, wpt css-color, wpt css-values, and Style's share of wpt css/selectors), each measuring its whole directory with the files not run yet counted by WPTSubtests.

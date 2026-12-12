@@ -26,22 +26,36 @@ struct CSS3SelectorsTests {
     ProcessInfo.processInfo.environment["STYLE_WPT_VERBOSE"] != nil
   }
 
+  /// The suite's files, by name in `folder`.
+  static func files() throws -> [String] {
+    let directory = ConformanceRatchet.suite.appending(path: folder)
+    return try FileManager.default.contentsOfDirectory(atPath: directory.path)
+      .filter { $0.hasPrefix("css3-modsel-") && $0.hasSuffix(".xml") }
+      .sorted()
+  }
+
   @Test
   func css3SelectorsSuiteMatchesExpectedFailures() throws {
     let directory = ConformanceRatchet.suite.appending(path: Self.folder)
-    let files = try FileManager.default.contentsOfDirectory(atPath: directory.path)
-      .filter { $0.hasPrefix("css3-modsel-") && $0.hasSuffix(".xml") }
-      .sorted()
+    let files = try Self.files()
     #expect(!files.isEmpty, "run script/bootstrap to fetch web-platform-tests")
+    let testFiles = try WPTRow.selectors.testFiles()
     var results: [String: [Result]] = [:]
     for file in files {
-      results["\(Self.folder)/\(file)"] = Self.run(directory.appending(path: file))
+      let path = "\(Self.folder)/\(file)"
+      if let cases = Self.run(directory.appending(path: file)) {
+        results[path] = cases
+      } else if testFiles.contains(path) {
+        try WPTRow.selectors.reportNotRun(path)
+      }
     }
+    #expect(Set(results.keys).isSubset(of: testFiles))
     let cases = results.values.flatMap(\.self)
     let passing = cases.filter { !$0.failed }.count
     print(
       "wpt/\(Self.folder)/css3-modsel-*: \(passing) / \(cases.count) passing,"
         + " \(files.count - results.count) of \(files.count) files not run (reftests)")
+    try WPTRow.selectors.report(results)
     try ConformanceRatchet.check(results)
   }
 

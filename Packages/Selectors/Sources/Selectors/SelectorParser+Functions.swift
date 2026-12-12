@@ -10,11 +10,14 @@ extension SelectorParser {
     context: SelectorContext
   ) -> PseudoClass? {
     let arguments = function.value[...]
-    switch function.name.asciiLowercased() {
+    let name = function.name.asciiLowercased()
+    // A forgiving selector list forgives what is not a selector, but its
+    // argument is still an `<any-value>`, which allows no bad token.
+    if name == "is" || name == "where", Self.containsBadToken(arguments) { return nil }
+    switch name {
     case "dir": return Self.parseDirection(arguments)
     case "has": return parseHas(arguments, context: context)
-    case "is":
-      return parseForgivingSelectorList(arguments, context: context).map { .matchesAny($0) }
+    case "is": return .matchesAny(parseForgivingSelectorList(arguments, context: context))
     case "lang": return Self.parseLanguageRanges(arguments)
     case "not": return parseNegation(arguments, context: context)
     case "nth-child":
@@ -24,7 +27,7 @@ extension SelectorParser {
     case "nth-last-of-type": return CSSAnPlusB(Array(arguments)).map { .nthLastOfType($0) }
     case "nth-of-type": return CSSAnPlusB(Array(arguments)).map { .nthOfType($0) }
     case "state": return Self.parseCustomState(arguments)
-    case "where": return parseForgivingSelectorList(arguments, context: context).map { .where($0) }
+    case "where": return .where(parseForgivingSelectorList(arguments, context: context))
     default: return nil
     }
   }

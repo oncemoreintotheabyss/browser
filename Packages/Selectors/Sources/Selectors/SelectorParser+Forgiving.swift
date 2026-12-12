@@ -4,15 +4,12 @@ extension SelectorParser {
   /// "Parse as a forgiving selector list" (section 16.1): the selectors of
   /// the list that are valid, and the text of the ones that are not, as
   /// ``ForgivenSelector``s. It may be empty. An argument that is only
-  /// whitespace is the empty list.
-  ///
-  /// - Returns: `nil` when the argument holds a bad token, which no
-  ///   forgiving is for.
+  /// whitespace is the empty list. Reject an argument with a bad token
+  /// (``containsBadToken(_:)``) first.
   func parseForgivingSelectorList(
     _ values: ArraySlice<CSSComponentValue>,
     context: SelectorContext
-  ) -> SelectorList? {
-    guard !Self.containsBadToken(values) else { return nil }
+  ) -> SelectorList {
     guard values.contains(where: { !$0.isWhitespace }) else { return SelectorList([]) }
     var list = SelectorList([])
     for (position, group) in Self.commaSeparatedGroups(of: values).enumerated() {

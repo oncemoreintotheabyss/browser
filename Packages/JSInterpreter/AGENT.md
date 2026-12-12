@@ -82,6 +82,8 @@ JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Su
 
 WebAssembly has no package yet (J13), so its suites are counted here as not run yet, in the JavaScript area. `WebAssemblySpecTests` reports each `.wast` script of the specification's `test/core` (fetched into `Suites/wasm-spec`) under "WebAssembly spec core", its upstream total the script's top-level `assert_*` commands as `WastAssertionCounter` reads them. `WPTNotRunYetTests` reports each test file of web-platform-tests' `wasm` under "wpt wasm", with `WPTSubtests` counting its subtests.
 
+The same test reports web-platform-tests' `js`, `ecmascript`, and `import-maps` (JavaScript in a browser host) as "wpt js", "wpt ecmascript", and "wpt import-maps", not run yet. `import-maps` belongs to JSModules (J10), which has no package yet; its row moves there when it does.
+
 ## Benchmark
 
 `script/benchmark` builds and runs `JSInterpreterBenchmark` in release mode; it is not part of the test run. It times small programs from source to result, and the dispatch prototypes that chose the bytecode's design (see `Packages/JSBytecode/AGENT.md`). Apple M1, Swift 6.4.2, best of 5:

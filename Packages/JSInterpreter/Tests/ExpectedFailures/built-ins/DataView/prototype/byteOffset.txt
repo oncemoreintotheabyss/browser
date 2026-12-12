@@ -1,4 +1,0 @@
-return-byteoffset-sab.js sloppy
-return-byteoffset-sab.js strict
-this-has-no-dataview-internal-sab.js sloppy
-this-has-no-dataview-internal-sab.js strict

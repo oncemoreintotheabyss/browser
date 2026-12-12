@@ -60,6 +60,8 @@ enum Intrinsic: Hashable {
   case regExpStringIteratorPrototype
   case setIteratorPrototype
   case setPrototype
+  case sharedArrayBufferConstructor
+  case sharedArrayBufferPrototype
   case typedArrayConstructor
   case typedArrayConstructorFor(TypedArrayElementType)
   case typedArrayPrototype
@@ -138,6 +140,7 @@ extension JSRuntime {
     installGeneratorFunctionBuiltins(&context)
     installIteratorBuiltins(&context)
     installArrayBufferBuiltins(&context)
+    installSharedArrayBufferBuiltins(&context)
     installTypedArrayBuiltins(&context)
     installDataViewBuiltins(&context)
   }

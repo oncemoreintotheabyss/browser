@@ -1,6 +1,0 @@
-typedarray-arg-set-values-diff-buffer-other-type-sab.js sloppy
-typedarray-arg-set-values-diff-buffer-other-type-sab.js strict
-typedarray-arg-set-values-diff-buffer-same-type-sab.js sloppy
-typedarray-arg-set-values-diff-buffer-same-type-sab.js strict
-typedarray-arg-set-values-same-buffer-same-type-sab.js sloppy
-typedarray-arg-set-values-same-buffer-same-type-sab.js strict

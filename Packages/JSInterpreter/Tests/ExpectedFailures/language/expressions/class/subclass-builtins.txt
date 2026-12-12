@@ -1,4 +1,2 @@
 subclass-Promise.js sloppy
 subclass-Promise.js strict
-subclass-SharedArrayBuffer.js sloppy
-subclass-SharedArrayBuffer.js strict

@@ -1,4 +1,0 @@
-return-buffer-sab.js sloppy
-return-buffer-sab.js strict
-this-has-no-dataview-internal-sab.js sloppy
-this-has-no-dataview-internal-sab.js strict

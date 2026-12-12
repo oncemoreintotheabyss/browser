@@ -1,0 +1,12 @@
+contain: none;
+contain: strict;
+contain: content;
+contain: size;
+contain: paint layout;
+contain: style inline-size;
+contain: size layout style paint;
+contain: size inline-size;
+contain: layout layout;
+contain: strict layout;
+contain: none size;
+contain: auto;

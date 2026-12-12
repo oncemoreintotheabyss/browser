@@ -1,0 +1,24 @@
+contain: none
+  contain: none
+contain: strict
+  contain: size layout style paint
+contain: content
+  contain: layout style paint
+contain: size
+  contain: size
+contain: paint layout
+  contain: layout paint
+contain: style inline-size
+  contain: inline-size style
+contain: size layout style paint
+  contain: size layout style paint
+contain: size inline-size
+  invalid
+contain: layout layout
+  invalid
+contain: strict layout
+  invalid
+contain: none size
+  invalid
+contain: auto
+  invalid

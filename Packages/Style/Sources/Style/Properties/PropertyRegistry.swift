@@ -84,6 +84,7 @@ enum PropertyRegistry {
     "color": TextProperties.color,
     "color-scheme": ColorSchemeProperty.definition,
     "column-gap": FlexProperties.columnGap,
+    "contain": ContainProperty.definition,
     "content": ContentProperty.definition,
     "counter-increment": CounterProperties.counterIncrement,
     "counter-reset": CounterProperties.counterReset,

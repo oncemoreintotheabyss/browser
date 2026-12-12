@@ -60,6 +60,7 @@ import Testing
 
     #expect(style.boxSizing == .borderBox)
     #expect(style.clear == .both)
+    #expect(style.contain == Containment(inlineSize: true, paint: true))
     #expect(style.display == .flowRoot)
     #expect(style.float == .left)
     #expect(style.opacity == 0.5)

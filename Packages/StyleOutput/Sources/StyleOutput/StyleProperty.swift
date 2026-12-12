@@ -37,6 +37,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case clear
   case color
   case columnGap = "column-gap"
+  case contain
   case direction
   case display
   case flexBasis = "flex-basis"
@@ -152,6 +153,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .boxSizing,
       .clear,
       .columnGap,
+      .contain,
       .display,
       .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
       .float,

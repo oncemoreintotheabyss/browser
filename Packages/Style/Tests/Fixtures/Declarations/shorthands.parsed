@@ -239,6 +239,7 @@ all: initial
   clear: initial
   color: initial
   column-gap: initial
+  contain: initial
   display: initial
   flex-basis: initial
   flex-direction: initial

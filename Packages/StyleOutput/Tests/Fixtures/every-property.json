@@ -37,6 +37,7 @@
       "clear": "both",
       "color": { "red": 0.2, "green": 0.4, "blue": 0.6, "alpha": 1 },
       "column-gap": 12,
+      "contain": ["inline-size", "paint"],
       "direction": "rtl",
       "display": "flow-root",
       "flex-basis": "content",

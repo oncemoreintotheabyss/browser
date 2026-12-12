@@ -11,6 +11,8 @@ extension StyleComputer {
       return
     }
     switch (property, value) {
+    case (.contain, .contain(let containment)):
+      style.update(\.contain, to: containment)
     case (.display, .display(let display)):
       style.update(\.display, to: display)
     case (.listStyleType, .listStyleType(let type)):
@@ -41,6 +43,7 @@ extension StyleComputer {
     case .borderTopStyle: set(\.borderTopStyle, keyword, &style)
     case .boxSizing: set(\.boxSizing, keyword, &style)
     case .clear: set(\.clear, keyword, &style)
+    case .contain: style.update(\.contain, to: .none)
     case .direction: set(\.direction, keyword, &style)
     case .float: set(\.float, keyword, &style)
     case .lineBreak: set(\.lineBreak, keyword, &style)

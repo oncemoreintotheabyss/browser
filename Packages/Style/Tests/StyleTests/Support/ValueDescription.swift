@@ -25,6 +25,7 @@ enum ValueDescription {
     case .backgroundLayers(let values): values.map(layer).joined(separator: ", ")
     case .color(let color): self.color(color)
     case .colorScheme(let scheme): colorScheme(scheme)
+    case .contain(let containment): self.containment(containment)
     case .content(let content): self.content(content)
     case .counterChanges(let changes): counterChanges(changes)
     case .display(let display): display.keyword ?? "\(display)"
@@ -103,6 +104,14 @@ enum ValueDescription {
   static func colorScheme(_ value: ColorSchemeValue) -> String {
     guard !value.schemes.isEmpty else { return "normal" }
     return "schemes(\(value.schemes.joined(separator: " ")))" + (value.isOnly ? " only" : "")
+  }
+
+  static func containment(_ containment: Containment) -> String {
+    [
+      containment.size ? "size" : nil, containment.inlineSize ? "inline-size" : nil,
+      containment.layout ? "layout" : nil, containment.style ? "style" : nil,
+      containment.paint ? "paint" : nil,
+    ].compactMap(\.self).joined(separator: " ")
   }
 
   static func textDecorationLine(_ line: TextDecorationLine) -> String {

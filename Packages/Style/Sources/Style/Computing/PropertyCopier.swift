@@ -49,6 +49,7 @@ enum PropertyCopier {
     .boxShadow: copier(\.boxShadow),
     .boxSizing: copier(\.boxSizing),
     .clear: copier(\.clear),
+    .contain: copier(\.contain),
     .color: copier(\.color),
     .direction: copier(\.direction),
     .display: copier(\.display),

@@ -1,0 +1,1 @@
+- Stopped reporting web-platform-tests' HTTP cache files as not run yet: HTTPCache runs them in the same row.

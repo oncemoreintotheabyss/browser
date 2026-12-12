@@ -28,6 +28,10 @@ struct WPTRow: Sendable {
   /// which leaves this directory out. A few `css3-modsel-*.xml` files are
   /// not tests to web-platform-tests (no reference and no script), so
   /// neither the ratchet's count nor this row has them.
+  static let contain = WPTRow(name: "wpt css-contain", directory: "css/css-contain") {
+    Set(ContainParsingTests.files.map { "\(ContainParsingTests.folder)/\($0)" })
+  }
+
   static let selectors = WPTRow(name: "wpt css/selectors", directory: CSS3SelectorsTests.folder) {
     let folder = CSS3SelectorsTests.folder
     let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
@@ -52,6 +56,7 @@ struct WPTRow: Sendable {
   static let all: [WPTRow] = [
     cascade,
     color,
+    contain,
     selectors,
     selectorsLang,
     values,

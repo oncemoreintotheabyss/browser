@@ -16,6 +16,7 @@ import WPTSubtests
     "url/toascii.window.js",
     "url/url-constructor.any.js",
     "url/url-origin.any.js",
+    "url/url-searchparams.any.js",
     "url/url-setters-lone-surrogates.any.js",
     "url/url-setters-stripping.any.js",
     "url/url-setters.any.js",

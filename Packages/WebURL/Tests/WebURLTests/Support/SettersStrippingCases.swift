@@ -2,8 +2,8 @@ import WebURL
 
 /// The subtests of upstream's `url-setters-stripping.any.js` for one scheme
 /// and one C0 control, written out from its loop. Upstream only tests U+0000,
-/// U+0009, U+000A, U+000D, and U+001F; the searchParams subtests are left out
-/// because this package has no `URLSearchParams`.
+/// U+0009, U+000A, U+000D, and U+001F. The searchParams subtests are in
+/// `SettersStrippingSearchParamsCase`.
 struct SettersStrippingCases {
   /// Where a subtest puts the code point in its value.
   enum Placement: String, CaseIterable {

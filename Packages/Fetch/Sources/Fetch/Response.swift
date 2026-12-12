@@ -24,6 +24,11 @@ public struct Response: Sendable {
   /// https://fetch.spec.whatwg.org/#concept-response-cors-exposed-header-name-list
   public var corsExposedHeaderNames: [String] = []
 
+  /// Whether the request this answers was sent with credentials (cookies).
+  ///
+  /// https://fetch.spec.whatwg.org/#response-request-includes-credentials
+  public var requestIncludesCredentials = false
+
   /// For a network error, its kind and a message for people. Not in the standard, which gives
   /// callers no reason; never show it to a page.
   public var networkError: NetworkError?

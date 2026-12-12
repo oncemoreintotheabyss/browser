@@ -1,8 +1,7 @@
 import WebURL
 
 extension Fetcher {
-  /// "HTTP fetch". Service workers, the TAO check, and the cross-origin resource policy check
-  /// are seams.
+  /// "HTTP fetch". Service workers and the TAO check are seams.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-fetch
   func httpFetch(_ request: inout Request, makeCORSPreflight: Bool = false) async -> Response {
@@ -15,6 +14,9 @@ extension Fetcher {
     guard !response.isNetworkError else { return response }
     if request.responseTainting == .cors, !Self.passesCORSCheck(request, response.unfiltered) {
       return .networkError("the CORS check failed")
+    }
+    if Self.isBlockedByResourcePolicy(request, response.unfiltered) {
+      return .networkError("blocked by Cross-Origin-Resource-Policy")
     }
     guard Status.isRedirect(response.status) else { return response }
     switch request.redirectMode {

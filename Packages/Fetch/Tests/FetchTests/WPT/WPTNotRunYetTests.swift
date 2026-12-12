@@ -46,6 +46,10 @@ import WPTSubtests
     "fetch/api/redirect/redirect-to-dataurl.any.js",
     "fetch/api/request/request-bad-port.any.js",
     "fetch/content-length/parsing.window.js",
+    "fetch/cross-origin-resource-policy/fetch.any.js",
+    "fetch/cross-origin-resource-policy/fetch.https.any.js",
+    "fetch/cross-origin-resource-policy/scheme-restriction.any.js",
+    "fetch/cross-origin-resource-policy/syntax.any.js",
     "fetch/data-urls/base64.any.js",
     "fetch/data-urls/processing.any.js",
   ]

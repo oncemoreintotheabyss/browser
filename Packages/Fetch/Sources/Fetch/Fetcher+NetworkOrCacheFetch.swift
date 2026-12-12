@@ -34,6 +34,7 @@ extension Fetcher {
     var response = await cacheOrNetworkFetch(&httpRequest, includeCredentials: includeCredentials)
     if response.isNetworkError { return response }
     response.urlList = httpRequest.urlList
+    response.requestIncludesCredentials = includeCredentials
     return response
   }
 

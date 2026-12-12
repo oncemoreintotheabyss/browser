@@ -1,0 +1,1 @@
+- Ran the cross-origin resource policy check on opaque responses, with the client's embedder policy, and WPT's fetch() files for it.

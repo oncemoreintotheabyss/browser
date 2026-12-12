@@ -21,6 +21,7 @@ Exposed: `DocumentTree`, a `Sendable` struct holding `dom: DOMTree` plus what th
 - `parseDocument(_:isScriptingEnabled:) -> NodeID`: parse a whole document into a new HTML document in `dom` and return it. The scripting flag only changes how `<noscript>` is parsed.
 - `parseDocument(_:isScriptingEnabled:scripts:) -> NodeID`: the same, pausing at each `</script>` to call `scripts.runScript(_:startLine:in:)` with the element, its start tag's line, and the tree `inout`; what the handler changes is in the tree when parsing resumes.
 - `ScriptElementHandling`: the protocol of that handler.
+- `parsePlainTextDocument(_:) -> NodeID`: parse the decoded text of a text file (`text/plain` and the other types a browser shows as text) into a new HTML document whose body is one `pre` holding the text, through `HTMLTreeBuilder(plainText:)`. The loader decodes it with the plain-text encoding rules.
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
 - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment. It forwards to `dom.templateContents(of:)`.
 - `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.

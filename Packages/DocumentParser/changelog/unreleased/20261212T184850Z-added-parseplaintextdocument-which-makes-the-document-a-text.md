@@ -1,0 +1,1 @@
+- Added parsePlainTextDocument(_:), which makes the document a text file is shown in: one pre element holding the text.

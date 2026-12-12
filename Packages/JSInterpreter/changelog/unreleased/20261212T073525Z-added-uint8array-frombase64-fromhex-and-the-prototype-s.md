@@ -1,0 +1,1 @@
+- Added Uint8Array.fromBase64, fromHex, and the prototype's setFromBase64, setFromHex, toBase64, and toHex.

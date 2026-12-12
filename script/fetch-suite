@@ -10,6 +10,13 @@
 #
 # Suites live in a cache shared by every clone and worktree on the machine, so
 # each one is downloaded once. Suites/ is gitignored; never commit a suite.
+#
+# Each suite is fetched from the project's own fork,
+# https://github.com/oncemoreintotheabyss/<name>, so a suite whose upstream
+# disappears or goes private still builds. The fork is kept in step with
+# upstream by .github/workflows/sync-suite-forks.yml. The <git-url> argument
+# names upstream, and is used only when the fork does not have the commit
+# (a suite not forked yet, or a pin newer than the last sync).
 set -e
 
 if [ "$#" -lt 3 ]; then
@@ -18,9 +25,10 @@ if [ "$#" -lt 3 ]; then
 fi
 
 name="$1"
-url="$2"
+upstream="$2"
 commit="$3"
 shift 3
+fork="https://github.com/oncemoreintotheabyss/$name"
 
 package="$(pwd)"
 cache="${BROWSER_SUITE_CACHE:-$HOME/Library/Caches/oncemoreintotheabyss/browser/suites}"
@@ -40,7 +48,7 @@ cd "$suite"
 
 if [ ! -d .git ]; then
   git init --quiet
-  git remote add origin "$url"
+  git remote add origin "$fork"
 fi
 
 if [ "$#" -gt 0 ]; then
@@ -54,7 +62,13 @@ fi
 # Blobs are fetched on demand at checkout, so a sparse suite only downloads
 # the folders that were asked for.
 if ! git cat-file -e "$commit^{commit}" 2>/dev/null; then
-  git fetch --quiet --depth 1 --filter=blob:none origin "$commit"
+  git remote set-url origin "$fork"
+  # A fork that does not exist must fail, not ask for a password.
+  if ! GIT_TERMINAL_PROMPT=0 git fetch --quiet --depth 1 --filter=blob:none origin "$commit" 2>/dev/null; then
+    echo "fetch-suite: $commit is not in $fork; fetching from $upstream" >&2
+    git remote set-url origin "$upstream"
+    git fetch --quiet --depth 1 --filter=blob:none origin "$commit"
+  fi
 fi
 
 git checkout --quiet "$commit"

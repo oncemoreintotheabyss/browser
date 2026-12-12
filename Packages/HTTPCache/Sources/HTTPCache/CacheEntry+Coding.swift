@@ -14,6 +14,7 @@ extension CacheEntry {
     case selectingHeaders
     case status
     case statusMessage
+    case url
   }
 
   public init(from decoder: any Decoder) throws {
@@ -27,7 +28,8 @@ extension CacheEntry {
       headers: try container.decode([Field].self, forKey: .headers),
       body: [UInt8](try container.decode(Data.self, forKey: .body)),
       requestTime: try container.decode(Date.self, forKey: .requestTime),
-      responseTime: try container.decode(Date.self, forKey: .responseTime)
+      responseTime: try container.decode(Date.self, forKey: .responseTime),
+      url: try container.decodeIfPresent(String.self, forKey: .url)
     )
   }
 
@@ -42,5 +44,6 @@ extension CacheEntry {
     try container.encode(Data(body), forKey: .body)
     try container.encode(requestTime, forKey: .requestTime)
     try container.encode(responseTime, forKey: .responseTime)
+    try container.encodeIfPresent(url, forKey: .url)
   }
 }

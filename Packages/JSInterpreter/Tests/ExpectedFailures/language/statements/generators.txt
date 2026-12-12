@@ -1,10 +1,6 @@
 cptn-decl.js sloppy
 cptn-decl.js strict
-default-proto.js sloppy
-default-proto.js strict
 eval-var-scope-syntax-err.js sloppy
-prototype-relation-to-function.js sloppy
-prototype-relation-to-function.js strict
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy
 scope-param-elem-var-open.js sloppy

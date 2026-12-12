@@ -1,6 +1,0 @@
-length.js sloppy
-length.js strict
-name.js sloppy
-name.js strict
-property-descriptor.js sloppy
-property-descriptor.js strict

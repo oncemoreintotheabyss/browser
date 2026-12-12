@@ -1,0 +1,57 @@
+{
+  "description": "A column flex container of auto height breaks lines and flexes at its min-height and max-height (CSS Flexbox 1, section 9.3, steps 4 to 6). A 300-wide column wrap with max-height: 100 puts items 60, 60, and 30 tall on two lines, 60 and 90, so it is 90 tall and its lines stretch to 150 each. A column with max-height: 50 shrinks two 40-tall items to 25 each. A column with min-height: 100 grows a 20-tall item that grows 1 to 70 beside a 30-tall one.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 5,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "flex-wrap": "wrap",
+            "max-height": 100,
+            "width": 300
+          },
+          "children": [
+            { "node": 2, "style": { "display": "block", "height": 60, "width": 50 } },
+            { "node": 3, "style": { "display": "block", "height": 60, "width": 50 } },
+            { "node": 4, "style": { "display": "block", "height": 30, "width": 50 } }
+          ]
+        },
+        {
+          "node": 8,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "max-height": 50
+          },
+          "children": [
+            { "node": 6, "style": { "display": "block", "height": 40 } },
+            { "node": 7, "style": { "display": "block", "height": 40 } }
+          ]
+        },
+        {
+          "node": 11,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "min-height": 100
+          },
+          "children": [
+            { "node": 9, "style": { "display": "block", "flex-grow": 1, "height": 20 } },
+            { "node": 10, "style": { "display": "block", "height": 30 } }
+          ]
+        }
+      ]
+    }
+  }
+}

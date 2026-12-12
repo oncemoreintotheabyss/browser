@@ -1,0 +1,4 @@
+array-pattern-emulates-undefined.js sloppy
+array-pattern-emulates-undefined.js strict
+object-pattern-emulates-undefined.js sloppy
+object-pattern-emulates-undefined.js strict

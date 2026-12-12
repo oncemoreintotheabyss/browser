@@ -1,10 +1,11 @@
 import Foundation
 import Testing
 
-/// Conformance against test262's `test/language` and `test/built-ins`. See
+/// Conformance against test262's `test/language`, `test/built-ins`, and
+/// `test/annexB`, with `test/intl402` counted but not run. See
 /// "Conformance" in the package's `AGENT.md`.
 ///
-/// Serialized, so the two folders never run at once: each already scores
+/// Serialized, so the folders never run at once: each already scores
 /// its directories on several threads.
 @Suite(.serialized) struct Test262Tests {
   private static let isRecording =
@@ -22,9 +23,31 @@ import Testing
     try run(folder: "built-ins")
   }
 
+  @Test func annexBTestsPassOrAreExpectedToFail() throws {
+    try run(folder: "annexB", upstreamTotal: Test262.upstreamRunCount(in: "annexB"))
+  }
+
+  /// intl402 is counted, not run: there is no Intl, so nearly every run
+  /// fails, and running them would cost CI a minute.
+  @Test func intl402TestsAreCounted() throws {
+    let upstreamTotal = Test262.upstreamRunCount(in: "intl402")
+    #expect(upstreamTotal > 0, "Run script/bootstrap to fetch test262.")
+    guard !Test262.isPartial else { return }
+    try ConformanceResult(
+      name: "test262 intl402",
+      area: .javaScript,
+      suite: "test262",
+      path: "test/intl402",
+      passing: 0,
+      total: 0,
+      upstreamTotal: upstreamTotal,
+      expectedFailures: 0
+    ).write()
+  }
+
   /// Runs every test in `folder`, reports the counts, checks them against
   /// the expected failures, and prints the totals per top-level folder.
-  private func run(folder: String) throws {
+  private func run(folder: String, upstreamTotal: Int? = nil) throws {
     let results = Test262.scoreDirectories(in: folder)
     let expected = ExpectedFailures()
     if Self.isRecording { try expected.record(results, in: folder) }
@@ -41,6 +64,7 @@ import Testing
         path: "test/\(folder)",
         passing: runCount - failureCount,
         total: runCount,
+        upstreamTotal: upstreamTotal,
         expectedFailures: expectedFailureCount
       ).write()
     }

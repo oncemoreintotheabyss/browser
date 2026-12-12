@@ -1,0 +1,5 @@
+if-decl-else-decl-a-global-block-scoping.js sloppy
+if-decl-else-decl-b-global-block-scoping.js sloppy
+if-decl-else-stmt-global-block-scoping.js sloppy
+if-decl-no-else-global-block-scoping.js sloppy
+if-stmt-else-decl-global-block-scoping.js sloppy

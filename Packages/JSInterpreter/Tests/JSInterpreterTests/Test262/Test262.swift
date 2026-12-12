@@ -1,7 +1,8 @@
 import Foundation
 import Synchronization
 
-/// test262's `test/language` and `test/built-ins`, as fetched by
+/// test262's `test/annexB`, `test/built-ins`, `test/intl402`, and
+/// `test/language`, as fetched by
 /// `script/bootstrap` into `Suites/test262`.
 enum Test262 {
   static let packageRoot = URL(filePath: #filePath)
@@ -15,7 +16,12 @@ enum Test262 {
 
   /// The folders below `test/` that run, each as a test of its own. The
   /// suite cache is shared with other packages, which may have fetched more.
-  static let folders = ["built-ins", "language"]
+  static let folders = [
+    "annexB",
+    "built-ins",
+    "intl402",
+    "language",
+  ]
 
   /// A directory's score: how many runs it made and which of them failed. A
   /// run is one test file in one mode, written `file.js mode`.
@@ -41,6 +47,20 @@ enum Test262 {
     let path = testRoot.appending(path: directory).path
     let names = (try? FileManager.default.contentsOfDirectory(atPath: path)) ?? []
     return names.filter(isTestFile).sorted()
+  }
+
+  /// How many runs every test file in `folder` asks for, counted from the
+  /// front matter without running anything: what the suite has upstream.
+  static func upstreamRunCount(in folder: String) -> Int {
+    var count = 0
+    for directory in directories(in: folder) {
+      for fileName in testFileNames(in: directory) {
+        let url = testRoot.appending(path: directory).appending(path: fileName)
+        let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        count += Test262Metadata(source: source).modes.count
+      }
+    }
+    return count
   }
 
   /// Files with `_FIXTURE` in their name are modules that tests import.

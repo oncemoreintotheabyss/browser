@@ -1,0 +1,2 @@
+emulates-undefined-coalesce.js sloppy
+emulates-undefined-coalesce.js strict

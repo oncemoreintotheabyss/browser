@@ -1,0 +1,2 @@
+custom-matcher-emulates-undefined.js sloppy
+custom-matcher-emulates-undefined.js strict

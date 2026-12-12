@@ -1,0 +1,2 @@
+custom-searcher-emulates-undefined.js sloppy
+custom-searcher-emulates-undefined.js strict

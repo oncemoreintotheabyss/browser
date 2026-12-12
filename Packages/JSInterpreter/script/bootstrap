@@ -2,13 +2,15 @@
 # Fetch what this package's tests need. Runs on every machine and in CI
 # before the tests, so keep it fast and safe to run twice.
 #
-# test262 is pinned to the same commit as JSParser. Only the language and
-# built-ins tests and the harness are fetched. It appears at Suites/test262
-# in this package.
+# test262 is pinned to the same commit as JSParser. Only the language,
+# built-ins, annexB, and intl402 tests and the harness are fetched. It
+# appears at Suites/test262 in this package.
 set -e
 cd "$(dirname "$0")/.."
 
 ../../script/fetch-suite test262 https://github.com/tc39/test262 44cb9212bee64bec2775f53af2c988662818eb66 \
-  test/language \
+  test/annexB \
   test/built-ins \
+  test/intl402 \
+  test/language \
   harness

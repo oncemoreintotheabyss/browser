@@ -1,0 +1,6 @@
+block-decl-func-skip-arguments.js sloppy
+if-decl-else-decl-a-func-block-scoping.js sloppy
+if-decl-else-decl-b-func-block-scoping.js sloppy
+if-decl-else-stmt-func-block-scoping.js sloppy
+if-decl-no-else-func-block-scoping.js sloppy
+if-stmt-else-decl-func-block-scoping.js sloppy

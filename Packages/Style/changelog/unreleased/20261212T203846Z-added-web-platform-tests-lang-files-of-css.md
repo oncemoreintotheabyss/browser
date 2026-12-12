@@ -1,0 +1,1 @@
+- Added web-platform-tests' :lang() files of css/selectors/i18n under the ratchet, with offsetWidth read from the computed style.

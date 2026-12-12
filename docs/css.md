@@ -20,6 +20,7 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 | css-parsing-tests (component values, An+B) |     176 |    188 |
 | Selectors: WPT files run from the checkout |   1,218 |  1,381 |
 | WPT `css3-modsel-*`, through the cascade   |     190 |    222 |
+| WPT `css3-selectors-lang-*`, likewise      |      41 |     42 |
 | WPT cascade layer tests                    |      47 |     47 |
 | WPT `css-values` math functions            |   1,181 |  1,303 |
 | WPT `css-color` parsing                    |  11,038 | 11,055 |

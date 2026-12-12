@@ -100,9 +100,27 @@ import Testing
     #expect(feed.statusMessage == "")
   }
 
-  @Test func invalidFieldLinesAreIgnoredAndControlsBecomeSpaces() throws {
-    let feed = try HTTP1Feed.parseSplitEverywhere("invalid-field-lines")
-    #expect(feed.headers == ["Good: yes", "Control: a b c", "Content-Length: 0"])
+  @Test(arguments: [
+    "field-before-the-first-starts-with-whitespace", "field-name-not-a-token",
+    "field-without-colon", "four-digit-status-code", "lone-cr", "mixed-line-endings",
+    "nul-in-field-value", "nul-in-reason-phrase",
+  ])
+  func malformedHeadsFail(name: String) throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere(name)
+    #expect(feed.failure == .malformed)
+  }
+
+  @Test func statusCodesMayBeShorterThanThreeDigits() throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere("short-status-code")
+    #expect(feed.status == 77)
+    #expect(feed.statusMessage == "Seventy-seven")
+  }
+
+  @Test func theConnectionClosingAfterAWholeLineEndsTheHead() throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere("head-ended-by-close")
+    #expect(feed.failure == nil)
+    #expect(feed.headers == ["X-Header: yes"])
+    #expect(feed.body.isEmpty)
   }
 
   @Test func someResponsesHaveNoBodyWhateverTheirHeadersSay() throws {

@@ -26,6 +26,16 @@ struct HTTP1InputBuffer: Sendable {
   ///
   /// - Throws: a malformed failure when more than `limit` bytes arrive without an LF.
   mutating func takeLine(limit: Int, what: String) throws(HTTP1Failure) -> [UInt8]? {
+    guard var line = try takeLineKeepingCR(limit: limit, what: what) else { return nil }
+    if line.last == 0x0D { line.removeLast() }
+    return line
+  }
+
+  /// The next line without its LF, but with a CR right before the LF kept, so that the caller
+  /// can tell CRLF from a bare LF. `nil` when no LF has arrived.
+  ///
+  /// - Throws: a malformed failure when more than `limit` bytes arrive without an LF.
+  mutating func takeLineKeepingCR(limit: Int, what: String) throws(HTTP1Failure) -> [UInt8]? {
     let start = max(position, searchedUpTo)
     guard let lineFeed = storage[start...].firstIndex(of: 0x0A) else {
       searchedUpTo = storage.count
@@ -33,8 +43,7 @@ struct HTTP1InputBuffer: Sendable {
       return nil
     }
     if lineFeed - position > limit { throw .malformed("\(what) is longer than \(limit) bytes") }
-    let end = lineFeed > position && storage[lineFeed - 1] == 0x0D ? lineFeed - 1 : lineFeed
-    let line = Array(storage[position..<end])
+    let line = Array(storage[position..<lineFeed])
     position = lineFeed + 1
     searchedUpTo = position
     return line

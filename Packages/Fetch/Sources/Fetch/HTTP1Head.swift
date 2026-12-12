@@ -5,14 +5,18 @@ struct HTTP1Head: Sendable {
   var response: Response
 
   /// Parses the status line, `HTTP-version SP status-code SP [ reason-phrase ]`. The space
-  /// before an empty reason phrase may be missing, as many servers leave it out.
+  /// before an empty reason phrase may be missing, as many servers leave it out. The status
+  /// code may have one to three digits, as browsers allow (WPT
+  /// `fetch/h1-parsing/status-code.window.js`); the reason phrase may hold no control
+  /// character but HTAB.
   ///
   /// https://www.rfc-editor.org/rfc/rfc9112#section-4
   init(statusLine: [UInt8]) throws(HTTP1Failure) {
     let text = HTTPByte.isomorphicDecode(statusLine)
     let parts = text.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false)
     guard parts.count >= 2, let version = Self.version(parts[0]),
-      let status = Self.statusCode(parts[1])
+      let status = Self.statusCode(parts[1]),
+      parts.count < 3 || parts[2].unicodeScalars.allSatisfy(Self.isReasonPhraseCharacter)
     else { throw .malformed("not an HTTP/1 status line: \(text.prefix(100))") }
     majorVersion = version.major
     minorVersion = version.minor
@@ -28,10 +32,15 @@ struct HTTP1Head: Sendable {
     return (1, Int(bytes[7] - UInt8(ascii: "0")))
   }
 
-  /// Three digits.
+  /// One to three digits.
   private static func statusCode(_ text: Substring) -> Int? {
-    guard text.utf8.count == 3, text.utf8.allSatisfy(isDigit) else { return nil }
+    guard (1...3).contains(text.utf8.count), text.utf8.allSatisfy(isDigit) else { return nil }
     return Int(text)
+  }
+
+  /// `HTAB / SP / VCHAR / obs-text`.
+  private static func isReasonPhraseCharacter(_ scalar: Unicode.Scalar) -> Bool {
+    scalar == "\t" || (scalar.value >= 0x20 && scalar.value != 0x7F)
   }
 
   private static func isDigit(_ byte: UInt8) -> Bool {
@@ -41,20 +50,24 @@ struct HTTP1Head: Sendable {
   /// Adds the field lines of the header section to the response's header list.
   ///
   /// A line that starts with whitespace continues the field before it (obsolete line folding,
-  /// replaced by a space, RFC 9112 section 5.2); before the first field it is ignored (section
-  /// 2.2). A line whose name is not a token, or that has no colon, is ignored. CR and NUL in a
-  /// value become spaces (RFC 9110 section 5.5).
-  mutating func addFieldLines(_ lines: [[UInt8]]) {
+  /// replaced by a space, RFC 9112 section 5.2). Every other line is an error, as WPT
+  /// `fetch/h1-parsing` expects: whitespace before the first field (section 2.2), a line
+  /// whose name is not a token or that has no colon, and a NUL anywhere (RFC 9110 section
+  /// 5.5). The line endings have already turned away CR and LF.
+  mutating func addFieldLines(_ lines: [[UInt8]]) throws(HTTP1Failure) {
     var headers: [Header] = []
     for line in lines {
-      let text = HTTPByte.isomorphicDecode(line.map { $0 == 0x0D || $0 == 0x00 ? 0x20 : $0 })
+      let text = HTTPByte.isomorphicDecode(line)
+      guard !line.contains(0x00) else { throw .malformed("a NUL in a field line") }
       if let first = text.unicodeScalars.first, HTTPByte.isTabOrSpace(first) {
-        if !headers.isEmpty { headers[headers.count - 1].value += " " + Header.normalize(text) }
+        guard !headers.isEmpty else { throw .malformed("whitespace before the first field") }
+        headers[headers.count - 1].value += " " + Header.normalize(text)
         continue
       }
-      guard let colon = text.firstIndex(of: ":") else { continue }
+      guard let colon = text.firstIndex(of: ":"), Header.isName(String(text[..<colon])) else {
+        throw .malformed("not a field line: \(text.prefix(100))")
+      }
       let name = String(text[..<colon])
-      guard Header.isName(name) else { continue }
       let value = Header.normalize(String(text[text.index(after: colon)...]))
       headers.append(Header(name: name, value: value))
     }

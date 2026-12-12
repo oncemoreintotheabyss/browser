@@ -1,0 +1,1 @@
+- Made the HTTP/1.1 parser reject a bare CR, mixed line endings, a NUL, and malformed field lines in a response head, accept one- and two-digit status codes, and end a head the connection closes after a whole line.

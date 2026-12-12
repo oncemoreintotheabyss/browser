@@ -12,17 +12,15 @@ struct FlexibleLengths {
   /// Step 3's initial free space.
   var initialFreeSpace = 0.0
 
-  /// Sets each item's `targetMainSize` on `line`. With no definite main
-  /// space the items keep their hypothetical main sizes: the container's
-  /// main size comes from them.
+  /// Sets each item's `targetMainSize` on `line`, in the container's inner
+  /// main size `space`.
   static func resolve(
-    _ line: inout FlexLine, in items: inout [FlexItem], axes: FlexAxes, space: Double?, gap: Double
+    _ line: inout FlexLine, in items: inout [FlexItem], axes: FlexAxes, space: Double, gap: Double
   ) {
     for index in line.items {
       items[index].targetMainSize = items[index].hypotheticalMainSize
       items[index].isFrozen = false
     }
-    guard let space else { return }
     var lengths = Self(
       line: line, axes: axes, available: space - gap * Double(max(0, line.items.count - 1)))
     lengths.resolve(&items)

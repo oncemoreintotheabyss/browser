@@ -25,8 +25,10 @@ extension BlockLayout {
         .layout(contentOrigin: contentOrigin)
     }
     if box.isFlexContainer {
-      return FlexLayout(blockLayout: self, container: box, inside: containingBlock)
-        .layout(contentOrigin: contentOrigin)
+      return FlexLayout(
+        blockLayout: self, container: box, inside: containingBlock, height: adjacency.height
+      )
+      .layout(contentOrigin: contentOrigin)
     }
     if box.isGridContainer {
       return GridLayout(blockLayout: self, container: box, inside: containingBlock)

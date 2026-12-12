@@ -17,17 +17,38 @@ struct FlexLayout {
   let axes: FlexAxes
   /// The container's content box: its width, and its height when definite.
   let inside: ContainingBlock
+  /// The container's `height`, `min-height`, and `max-height`.
+  let height: BlockHeight
 
-  init(blockLayout: BlockLayout, container: Box, inside: ContainingBlock) {
+  init(blockLayout: BlockLayout, container: Box, inside: ContainingBlock, height: BlockHeight) {
     self.blockLayout = blockLayout
     self.container = container
     self.inside = inside
+    self.height = height
     axes = FlexAxes(container: container.style)
   }
 
   /// The space on the main axis, when definite: the width for a row, the
   /// height for a column.
   var mainSpace: Double? { axes.isRow ? inside.width : inside.height }
+
+  /// The main size lines break at (section 9.3, step 5, "the flex
+  /// container's inner main size"): the definite main space, or for a
+  /// column of `auto` height its `max-height`, the largest it may become,
+  /// as browsers do; with neither, lines do not break.
+  var lineBreakSpace: Double? { mainSpace ?? height.maximum }
+
+  /// The container's inner main size once its lines are known (section
+  /// 9.3, step 4: "Determine the main size of the flex container using the
+  /// rules of the formatting context in which it participates"): the
+  /// definite main space, or for a column of `auto` height its longest
+  /// line within `min-height` and `max-height`. Flexible lengths resolve
+  /// against it and `justify-content` places items in it.
+  func mainSize(lines: [FlexLine], items: [FlexItem]) -> Double {
+    if let mainSpace { return mainSpace }
+    let longest = lines.map { FlexLines.outerHypotheticalSize(of: $0, items, axes, gap: itemGap) }
+    return height.used(contentHeight: longest.max() ?? 0)
+  }
 
   /// The space on the cross axis, when definite.
   var crossSpace: Double? { axes.isRow ? inside.height : inside.width }
@@ -64,12 +85,14 @@ struct FlexLayout {
     var items = ordered.map {
       prepared(FlexItem(box: $0.element, axes: axes, containingBlockWidth: inside.width))
     }
-    var lines = FlexLines.collect(items: items, axes: axes, space: mainSpace, gap: itemGap)
+    var lines = FlexLines.collect(items: items, axes: axes, space: lineBreakSpace, gap: itemGap)
+    let mainSize = mainSize(lines: lines, items: items)
     for index in lines.indices {
-      FlexibleLengths.resolve(&lines[index], in: &items, axes: axes, space: mainSpace, gap: itemGap)
+      FlexibleLengths.resolve(&lines[index], in: &items, axes: axes, space: mainSize, gap: itemGap)
     }
     let crossSizes = lineCrossSizes(lines: lines, items: &items)
-    let placement = FlexPlacement(layout: self, lines: lines, crossSizes: crossSizes)
+    let placement = FlexPlacement(
+      layout: self, lines: lines, mainSize: mainSize, crossSizes: crossSizes)
     return placement.place(&items, contentOrigin: contentOrigin)
   }
 }

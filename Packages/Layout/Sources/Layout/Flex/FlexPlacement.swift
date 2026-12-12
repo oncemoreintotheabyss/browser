@@ -8,6 +8,8 @@ import StyleOutput
 struct FlexPlacement {
   let layout: FlexLayout
   let lines: [FlexLine]
+  /// The container's inner main size.
+  let mainSize: Double
   let crossSizes: [Double]
 
   private var axes: FlexAxes { layout.axes }
@@ -16,7 +18,6 @@ struct FlexPlacement {
   /// The items' fragments, placed in the container's border box, and the
   /// content height.
   func place(_ items: inout [FlexItem], contentOrigin: Point) -> BlockContents {
-    let mainSize = layout.mainSpace ?? usedMainSize(items)
     let linesSize = crossSizes.reduce(0, +) + layout.lineGap * Double(max(0, crossSizes.count - 1))
     let crossSize = layout.crossSpace ?? linesSize
     let (lineStart, lineBetween) = ContentPlacement(
@@ -50,15 +51,6 @@ struct FlexPlacement {
   }
 
   private var isWrapReverse: Bool { style.flexWrap == .wrapReverse }
-
-  /// With an indefinite main size (a column of `auto` height), the longest
-  /// line's outer sizes and gaps.
-  private func usedMainSize(_ items: [FlexItem]) -> Double {
-    lines.map { line in
-      line.items.reduce(0.0) { $0 + items[$1].outerMain(items[$1].targetMainSize, axes) }
-        + layout.itemGap * Double(max(0, line.items.count - 1))
-    }.max() ?? 0
-  }
 
   /// Where each item's border box starts on the main axis, from the main
   /// start: `auto` margins take the free space first, `justify-content`

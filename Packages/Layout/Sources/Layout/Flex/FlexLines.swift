@@ -32,4 +32,12 @@ enum FlexLines {
     lines.append(FlexLine(items: current))
     return lines
   }
+
+  /// A line's outer hypothetical main sizes with the gaps between them.
+  static func outerHypotheticalSize(
+    of line: FlexLine, _ items: [FlexItem], _ axes: FlexAxes, gap: Double
+  ) -> Double {
+    line.items.reduce(0.0) { $0 + items[$1].outerMain(items[$1].hypotheticalMainSize, axes) }
+      + gap * Double(max(0, line.items.count - 1))
+  }
 }

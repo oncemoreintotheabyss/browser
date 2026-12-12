@@ -1,0 +1,1 @@
+- A column flex container of auto height breaks lines at its max-height and flexes its items at its min-height and max-height.

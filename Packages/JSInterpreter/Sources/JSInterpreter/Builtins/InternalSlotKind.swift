@@ -98,18 +98,18 @@ extension JSRuntime {
 
   /// GetPrototypeFromConstructor ( constructor, intrinsicDefaultProto ):
   /// `newTarget.prototype` if it is an object, else the intrinsic from the
-  /// running realm.
+  /// constructor's realm (GetFunctionRealm). A `newTarget` that is not an
+  /// object, which the specification never passes, gets the running realm's.
   ///
   /// ECMA-262 section 10.1.14: <https://tc39.es/ecma262/#sec-getprototypefromconstructor>
   mutating func prototype(
     from newTarget: JSValue,
     default intrinsic: (Realm) -> JSObject
   ) throws(JSThrow) -> JSObject {
-    if let constructor = newTarget.object,
-      let found = try get(constructor, keys.prototype, receiver: newTarget).object
-    {
+    guard let constructor = newTarget.object else { return intrinsic(currentRealm) }
+    if let found = try get(constructor, keys.prototype, receiver: newTarget).object {
       return found
     }
-    return intrinsic(currentRealm)
+    return intrinsic(realms[try functionRealm(of: constructor)])
   }
 }

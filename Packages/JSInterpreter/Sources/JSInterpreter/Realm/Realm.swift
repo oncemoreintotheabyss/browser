@@ -44,6 +44,7 @@ struct Realm {
 enum Intrinsic: Hashable {
   case arrayBufferConstructor
   case arrayBufferPrototype
+  case arrayConstructor
   case arrayIteratorNext
   case bigIntPrototype
   case dataViewPrototype

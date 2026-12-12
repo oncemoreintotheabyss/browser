@@ -1,0 +1,1 @@
+- Built-in constructors take a default prototype from the constructor's realm (GetFunctionRealm), not the running code's.

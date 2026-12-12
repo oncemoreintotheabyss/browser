@@ -1,0 +1,1 @@
+- ArraySpeciesCreate recognizes another realm's %Array% by GetFunctionRealm, not by its Array.prototype.constructor.

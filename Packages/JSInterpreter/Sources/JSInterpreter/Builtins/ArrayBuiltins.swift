@@ -7,6 +7,7 @@ extension JSRuntime {
   mutating func installArrayBuiltins(_ context: inout RealmContext) {
     let prototype = context.realm.arrayPrototype
     let array = defineConstructor("Array", 1, prototype: prototype, context, Self.arrayConstructor)
+    context.realm.intrinsics[.arrayConstructor] = array
     defineMethod(array, "from", 1, context, Self.arrayFrom)
     defineMethod(array, "isArray", 1, context, Self.arrayIsArray)
     defineMethod(array, "of", 0, context, Self.arrayOf)
@@ -94,7 +95,7 @@ extension JSRuntime {
     guard heap.isArray(original) else { return try arrayCreate(length) }
     var constructor = try get(original, keys.constructor, receiver: .object(original))
     if let object = constructor.object, heap.isConstructor(constructor),
-      isOtherRealmArrayConstructor(object)
+      try isOtherRealmArrayConstructor(object)
     {
       constructor = .undefined
     }
@@ -111,14 +112,9 @@ extension JSRuntime {
 
   /// Whether `object` is %Array% of a realm other than the running one,
   /// which ArraySpeciesCreate replaces with the running realm's.
-  private func isOtherRealmArrayConstructor(_ object: JSObject) -> Bool {
-    let current = currentRealmIndex
-    for (index, realm) in realms.enumerated() where index != current {
-      if heap.getOwnProperty(realm.arrayPrototype, keys.constructor)?.value == .object(object) {
-        return true
-      }
-    }
-    return false
+  private mutating func isOtherRealmArrayConstructor(_ object: JSObject) throws(JSThrow) -> Bool {
+    let realm = try functionRealm(of: object)
+    return realm != currentRealmIndex && realms[realm][.arrayConstructor] == object
   }
 
   /// LengthOfArrayLike ( obj ).

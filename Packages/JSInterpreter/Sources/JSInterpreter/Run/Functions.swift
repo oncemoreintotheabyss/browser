@@ -124,7 +124,7 @@ extension JSRuntime {
     }
     heap[register: base + 1] =
       function.flags.contains(.derived)
-      ? .empty : .object(try ordinaryCreateFromConstructor(constructor, realm: function.realm))
+      ? .empty : .object(try ordinaryCreateFromConstructor(constructor))
     try safepoint()
     frames[frames.count - 1].next = state.next
     try pushFrame(

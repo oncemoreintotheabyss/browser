@@ -17,13 +17,13 @@ struct ConformanceRatchet {
   }
 
   /// The upstream file name, for example `urltestdata.json`, or a test file
-  /// such as `url-origin.any.js` that is run on its own.
+  /// such as `url-origin.any.js` or `failure.html` that is run on its own.
   var upstreamFile: String
 
   /// Where the upstream file is in web-platform-tests: data files are in
   /// `url/resources`, test files in `url`.
   private var reportedPath: String {
-    upstreamFile.hasSuffix(".js") ? "url/\(upstreamFile)" : "url/resources/\(upstreamFile)"
+    upstreamFile.hasSuffix(".json") ? "url/resources/\(upstreamFile)" : "url/\(upstreamFile)"
   }
 
   private var expectedFailuresFile: URL {

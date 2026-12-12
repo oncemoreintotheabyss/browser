@@ -11,6 +11,7 @@ import WPTSubtests
   static let runThroughTheirData: Set<String> = [
     "url/IdnaTestV2-removed.any.js",
     "url/IdnaTestV2.any.js",
+    "url/failure.html",
     "url/percent-encoding.window.js",
     "url/toascii.window.js",
     "url/url-constructor.any.js",

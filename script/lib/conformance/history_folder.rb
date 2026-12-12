@@ -19,7 +19,11 @@ module Conformance
     end
 
     # A rerun for the same commit replaces that commit's snapshot instead of adding one.
+    # Counts the same as the latest snapshot's add nothing, so the history has one
+    # snapshot per change in the counts rather than one per commit on main.
     def record(snapshot)
+      return if snapshots.last&.areas == snapshot.areas
+
       FileUtils.mkdir_p(@path)
       FileUtils.rm_f(Dir.glob(File.join(@path, "*-#{snapshot.commit}.json")))
       File.write(File.join(@path, snapshot.file_name), snapshot.generate)

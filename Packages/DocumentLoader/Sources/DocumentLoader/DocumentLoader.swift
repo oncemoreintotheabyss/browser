@@ -1,3 +1,4 @@
+import DOM
 import Fetch
 import Foundation
 import TextEncoding
@@ -74,6 +75,7 @@ public struct DocumentLoader: Sendable {
       isScriptingEnabled: isScriptingEnabled
     )
     parsed.tree.dom.setURL(response.url.serialized, of: parsed.document)
+    parsed.tree.dom.setOrigin(DocumentOrigin(response.url.origin), of: parsed.document)
     parsed.tree.dom.setEncodingName(parsed.sniffed.encoding.name, of: parsed.document)
     return LoadedDocument(
       tree: parsed.tree,

@@ -80,6 +80,8 @@ Most failures are built-ins that do not exist yet (J-4), then async functions (n
 
 JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Suites/JSONTestSuite` for `JSON.parse`, which lives here until JSBuiltins splits out. `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8) and reports the "JSONTestSuite" row as not run yet, with 283 upstream: 95 `y_` files and 188 `n_` files.
 
+WebAssembly has no package yet (J13), so its suites are counted here as not run yet, in the JavaScript area. `WebAssemblySpecTests` reports each `.wast` script of the specification's `test/core` (fetched into `Suites/wasm-spec`) under "WebAssembly spec core", its upstream total the script's top-level `assert_*` commands as `WastAssertionCounter` reads them. `WPTNotRunYetTests` reports each test file of web-platform-tests' `wasm` under "wpt wasm", with `WPTSubtests` counting its subtests.
+
 ## Benchmark
 
 `script/benchmark` builds and runs `JSInterpreterBenchmark` in release mode; it is not part of the test run. It times small programs from source to result, and the dispatch prototypes that chose the bytecode's design (see `Packages/JSBytecode/AGENT.md`). Apple M1, Swift 6.4.2, best of 5:
@@ -97,6 +99,8 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **The WebAssembly spec tests come from WebAssembly/spec, not the WebAssembly/testsuite mirror.** The specification's repository is where the tests are written and reviewed with the text they test, so its `test/core` is the standard as merged; a sparse fetch of that one folder keeps the rest of the repository out. Rejected: the mirror, which copies the same scripts and adds folders for proposals that are not in the standard, which would count work the standard does not ask for. A script with no `assert_*` command (seven, which only check that their modules are valid) counts as one test.
 
 - **JSONTestSuite's `i_` files are not counted.** RFC 8259 lets a parser accept or reject each of the 35, so none has a right answer to score; the row's upstream total is the 95 `y_` and 188 `n_` files. When the runner comes, an `i_` file only has to finish without a crash or a hang, and that is checked, not counted. Rejected: counting an `i_` file as a pass whenever the parser does not crash, which would add 35 passes no behavior earned.
 

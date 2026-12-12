@@ -27,6 +27,37 @@ extension FunctionCompiler {
     }
   }
 
+  /// Evaluates the object and key of `element`'s target when the target is
+  /// a property reference, before its value is read: 13.15.5.5 and
+  /// 13.15.5.6 evaluate a DestructuringAssignmentTarget that is not a
+  /// pattern first. Nil for any other target.
+  private mutating func evaluateReference(of element: JSNodeID) throws(JSCompileError)
+    -> AssignmentTarget?
+  {
+    var target = element
+    if case .assignmentPattern(let left, _) = tree[element].kind { target = left }
+    while case .parenthesizedExpression(let inner) = tree[target].kind { target = inner }
+    guard case .memberExpression = tree[target].kind else { return nil }
+    return try evaluateTarget(target)
+  }
+
+  /// Gives `element` its part of the source, writing to `reference` when
+  /// its target was evaluated first, after applying any default.
+  private mutating func bindElement(
+    _ element: JSNodeID,
+    from value: Register,
+    reference: AssignmentTarget?,
+    mode: WriteMode
+  ) throws(JSCompileError) {
+    guard let reference else { return try bindPattern(element, from: value, mode: mode) }
+    if case .assignmentPattern(let left, let right) = tree[element].kind {
+      let skip = emitJump { .jumpIfNotUndefined(value, $0) }
+      try compileValue(right, named: namingName(of: left), into: value)
+      bind(skip, to: here)
+    }
+    try writeTarget(reference, from: value, mode: mode)
+  }
+
   private mutating func bindObjectPattern(
     _ properties: JSNodeList,
     from value: Register,
@@ -46,14 +77,16 @@ extension FunctionCompiler {
         let keyRegister = keys.advanced(by: offset)
         let fixedKey = flags.contains(.computed) ? nil : staticKey(key)
         try compilePropertyKey(key, fixedKey: fixedKey, into: keyRegister)
+        let reference = try evaluateReference(of: target)
         let element = allocate()
         emit(.getIndexed(element, value, keyRegister))
-        try bindPattern(target, from: element, mode: mode)
+        try bindElement(target, from: element, reference: reference, mode: mode)
       case .restElement(let target):
+        let reference = try evaluateReference(of: target)
         let rest = allocate()
         emit(.newObject(rest))
         emit(.copyDataProperties(rest, value, keys, UInt16(keyCount)))
-        try bindPattern(target, from: rest, mode: mode)
+        try bindElement(target, from: rest, reference: reference, mode: mode)
       default: throw error("Unexpected object pattern member", at: item)
       }
       release(to: part)
@@ -81,13 +114,15 @@ extension FunctionCompiler {
         let next = emitJump { .iteratorStep(item, record, $0) }
         bind(next, to: here)
       case .restElement(let target):
+        let reference = try evaluateReference(of: target)
         emit(.iteratorRest(item, record))
-        try bindPattern(target, from: item, mode: mode)
+        try bindElement(target, from: item, reference: reference, mode: mode)
       default:
+        let reference = try evaluateReference(of: element)
         emit(.loadUndefined(item))
         let next = emitJump { .iteratorStep(item, record, $0) }
         bind(next, to: here)
-        try bindPattern(element, from: item, mode: mode)
+        try bindElement(element, from: item, reference: reference, mode: mode)
       }
       release(to: part)
     }

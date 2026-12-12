@@ -32,13 +32,17 @@ enum MetaDeclaration {
     guard dom.kind(of: element) == .element, dom.namespaceURI(of: element) == Namespace.html,
       dom.localName(of: element) == "meta"
     else { return nil }
-    if let charset = dom.attribute("charset", of: element), let encoding = Encoding(label: charset)
-    {
+    return declaredEncoding(attribute: { dom.attribute($0, of: element) })
+  }
+
+  /// Steps 1 and 2 for a `meta` whose attribute values `attribute` looks up by name.
+  static func declaredEncoding(attribute: (String) -> String?) -> Encoding? {
+    if let charset = attribute("charset"), let encoding = Encoding(label: charset) {
       return encoding
     }
-    guard let httpEquiv = dom.attribute("http-equiv", of: element),
+    guard let httpEquiv = attribute("http-equiv"),
       ASCII.lowercased(httpEquiv) == "content-type",
-      let content = dom.attribute("content", of: element)
+      let content = attribute("content")
     else { return nil }
     return MetaContentCharset.encoding(in: content)
   }

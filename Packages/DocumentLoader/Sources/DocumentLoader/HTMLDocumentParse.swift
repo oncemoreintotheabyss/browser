@@ -5,8 +5,8 @@ import TextEncoding
 /// Bytes decoded and parsed into a new document, with the encoding they were decoded with.
 ///
 /// The parser is not incremental, so "change the encoding" happens after a whole first pass:
-/// when the encoding was tentative and the first pass made a `meta` element that declares an
-/// encoding, the standard's steps run on it, and if they call for a new encoding the bytes are
+/// when the encoding was tentative and a `meta` in the head declares an encoding
+/// (`HeadMetaScan`), the standard's steps run on it, and if they call for a new encoding the bytes are
 /// parsed again from memory with it, certain. That is the standard's own fallback (step 6
 /// restarts the navigation without the network), with the same result for a parser that runs
 /// no scripts.
@@ -19,10 +19,10 @@ struct HTMLDocumentParse {
 
   init(bytes: [UInt8], sniffed: SniffedEncoding, isScriptingEnabled: Bool) {
     self.sniffed = sniffed
-    document = tree.parseDocument(
-      sniffed.encoding.decode(bytes), isScriptingEnabled: isScriptingEnabled)
+    let text = sniffed.encoding.decode(bytes)
+    document = tree.parseDocument(text, isScriptingEnabled: isScriptingEnabled)
     guard sniffed.confidence == .tentative,
-      let declared = MetaDeclaration.firstEncoding(in: tree, document: document)
+      let declared = HeadMetaScan.encoding(in: text, isScriptingEnabled: isScriptingEnabled)
     else { return }
     let changed = Self.change(from: sniffed.encoding, to: declared)
     self.sniffed = SniffedEncoding(encoding: changed, confidence: .certain)

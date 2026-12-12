@@ -1,0 +1,1 @@
+- A `meta` past the first kilobyte changes the encoding only while the parser is still in `head`, and a `meta` tag that starts in the first kilobyte is prescanned to its end, as WebKit and Blink do.

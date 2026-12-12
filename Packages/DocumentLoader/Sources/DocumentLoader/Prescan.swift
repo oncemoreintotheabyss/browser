@@ -5,8 +5,10 @@ import TextEncoding
 /// `<meta http-equiv="content-type" content="…; charset=…">`, skipping comments and the
 /// attributes of other tags.
 ///
-/// The end condition is the standard's suggestion: only the first 1024 bytes are scanned. When
-/// the scan runs out of bytes, the result is that of "get an XML encoding" on the same bytes.
+/// The end condition is the standard's suggestion: only the first 1024 bytes are scanned, except
+/// that a `meta` tag that starts in them is read to its end, as WebKit and Blink read the token
+/// that crosses the limit. When the scan runs out of bytes, the result is that of "get an XML
+/// encoding" on the first 1024 bytes.
 ///
 /// https://html.spec.whatwg.org/multipage/parsing.html#prescan-a-byte-stream-to-determine-its-encoding
 struct Prescan {
@@ -20,14 +22,18 @@ struct Prescan {
   let bytes: [UInt8]
   var position = 0
 
+  /// The index past the last byte that may be scanned: the limit, or the end of the input
+  /// while a `meta` tag that started before the limit is read.
+  var end: Int
+
   /// The encoding the first bytes of `bytes` declare, or `nil` for failure.
   static func encoding(of bytes: some Collection<UInt8>) -> Encoding? {
-    let scanned = Array(bytes.prefix(byteLimit))
-    var prescan = Prescan(bytes: scanned)
+    let all = Array(bytes)
+    var prescan = Prescan(bytes: all, end: min(all.count, byteLimit))
     do {
       return try prescan.run()
     } catch {
-      return XMLEncodingDeclaration.encoding(in: scanned)
+      return XMLEncodingDeclaration.encoding(in: Array(all.prefix(byteLimit)))
     }
   }
 
@@ -48,6 +54,8 @@ struct Prescan {
       try skipComment()
     } else if startsMetaTag() {
       position += 5
+      end = bytes.count
+      defer { end = min(bytes.count, Self.byteLimit) }
       return try metaEncoding()
     } else if startsTag() {
       try skipTag()
@@ -78,7 +86,7 @@ struct Prescan {
     while try attribute() != nil {}
   }
 
-  /// A case-insensitive `<meta` followed by whitespace or `/`.
+  /// A case-insensitive `<meta` followed by whitespace or `/`, which may run past the limit.
   private func startsMetaTag() -> Bool {
     let name = Array("meta".utf8)
     guard position + 5 < bytes.count else { return false }
@@ -93,17 +101,17 @@ struct Prescan {
   /// `<`, then optionally `/`, then an ASCII letter.
   private func startsTag() -> Bool {
     var index = position + 1
-    if index < bytes.count, bytes[index] == ASCII.solidus { index += 1 }
-    return index < bytes.count && ASCII.isLetter(bytes[index])
+    if index < end, bytes[index] == ASCII.solidus { index += 1 }
+    return index < end && ASCII.isLetter(bytes[index])
   }
 
   func starts(with prefix: [UInt8]) -> Bool {
-    position + prefix.count <= bytes.count
+    position + prefix.count <= end
       && bytes[position..<(position + prefix.count)].elementsEqual(prefix)
   }
 
   func current() throws(OutOfBytes) -> UInt8 {
-    guard position < bytes.count else { throw OutOfBytes() }
+    guard position < end else { throw OutOfBytes() }
     return bytes[position]
   }
 

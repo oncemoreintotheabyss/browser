@@ -30,6 +30,20 @@ import Testing
     #expect(setup.origin.requests.count == 2)
   }
 
+  @Test func aMutableOneOfAgeZeroIs() async throws {
+    let setup = Self.origin("max-age=100")
+    _ = try await setup.body()
+    _ = try await setup.body { $0.cacheMode = .noCache }
+    #expect(setup.origin.requests.count == 2)
+  }
+
+  @Test func anImmutableOneOfAgeZeroIsNot() async throws {
+    let setup = Self.origin("max-age=100, immutable")
+    _ = try await setup.body()
+    _ = try await setup.body { $0.cacheMode = .noCache }
+    #expect(setup.origin.requests.count == 1)
+  }
+
   @Test func aStaleImmutableResponseIsValidated() async throws {
     let setup = Self.origin("max-age=1, immutable")
     _ = try await setup.body()

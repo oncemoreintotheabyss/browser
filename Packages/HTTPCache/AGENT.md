@@ -57,12 +57,12 @@ The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixt
 | `request-cache-default-conditional.any.js` | 40 | 40 |
 | `request-cache-default.any.js` | 8 | 8 |
 | `request-cache-force-cache.any.js` | 16 | 16 |
-| `request-cache-no-cache.any.js` | 2 | 4 |
+| `request-cache-no-cache.any.js` | 4 | 4 |
 | `request-cache-no-store.any.js` | 8 | 8 |
 | `request-cache-only-if-cached.any.js` | 14 | 14 |
 | `request-cache-reload.any.js` | 12 | 12 |
 
-The 2 failures: "no-cache" mode does not validate a fresh response whose age is 0, since the `max-age=0` Fetch sends for it allows an age of 0 (RFC 9111 section 5.2.1.1). Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
+Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
 
 `PrivateCacheTests` covers what the suites do not: streamed bodies, the disk store, `Age`.
 
@@ -70,6 +70,7 @@ The 2 failures: "no-cache" mode does not validate a fresh response whose age is 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A request's `max-age=0` always validates** (but a fresh `immutable` response), though section 5.2.1.1 allows an age of 0: ages are whole seconds, so a response stored a moment ago has age 0, and Fetch's "no-cache" mode sends `max-age=0` to mean "validate whatever matches". Rejected: Fetch validating every stored response in "no-cache" mode, which would also validate `immutable` ones on a reload.
 - **web-platform-tests' `fetch/http-cache` and `request-cache` tests are exported to JSON by Node and committed, like cache-tests.** The files build their tests with a little JavaScript (loops over statuses, `http_content()`, `location`, `now`), which `script/export-wpt-http-cache` evaluates with `http_content()` made deterministic and `new Date()` the test clock's start. Rejected: evaluating them in JavaScriptCore at test time (Fetch's subtest counter does, but the tests would then depend on a JavaScript engine to read data), and transcribing them by hand. The port keeps `http-cache.js`'s quirks: a sent header is compared only when its third member is `true`, a request marked `skip` shifts the data of the requests after it, and a request that never reached the server fails only when its entry is checked.
 
 - **`Accept-Language` is matched as a set of lowercased ranges with their qvalues, and a request whose only first choice is the stored `Content-Language`, exactly, is given that response.** A range is not matched by prefix (`de` to `de-CH`, either way), and two first choices of equal quality do not count as preferring either, since the server may hold a variant for each. Other `Vary`ing fields are still compared as they are.

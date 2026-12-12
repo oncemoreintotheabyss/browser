@@ -1,0 +1,1 @@
+- A request's max-age=0, which Fetch's "no-cache" mode sends, now validates a stored response even of age 0.

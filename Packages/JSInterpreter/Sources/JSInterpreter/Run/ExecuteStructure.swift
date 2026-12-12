@@ -97,6 +97,8 @@ extension JSRuntime {
       try getIterator(record, value(iterable, state), state)
     case .iteratorStep(let destination, let record, let label):
       if try !iteratorStep(destination, record, state) { try jump(to: label, &state) }
+    case .delegateStep(let destination, let first, let label):
+      if try delegateStep(destination, first, state) { try jump(to: label, &state) }
     case .iteratorClose(let record, let isThrow): try iteratorClose(record, isThrow: isThrow, state)
     case .iteratorRest(let destination, let record): try iteratorRest(destination, record, state)
     case .forInPrepare(let first, let object): try forInPrepare(first, value(object, state), state)

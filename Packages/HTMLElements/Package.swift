@@ -16,12 +16,13 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../DOM"),
+    .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "HTMLElements",
-      dependencies: ["DOM", "WebURL"],
+      dependencies: ["DOM", "TextEncoding", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

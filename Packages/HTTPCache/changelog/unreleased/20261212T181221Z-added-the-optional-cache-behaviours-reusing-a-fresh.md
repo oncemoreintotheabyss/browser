@@ -1,0 +1,1 @@
+- Added the optional cache behaviours: reusing a fresh immutable response on reload, must-understand, storing a POST response whose Content-Location names its URL, and matching Vary: Accept-Language by languages and qvalues.

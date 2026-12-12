@@ -7,6 +7,8 @@ extension JSRuntime {
   /// The constructor name of an element type: [[TypedArrayName]].
   static func typedArrayName(_ type: TypedArrayElementType) -> String {
     switch type {
+    case .bigInt64: "BigInt64Array"
+    case .bigUint64: "BigUint64Array"
     case .float16: "Float16Array"
     case .float32: "Float32Array"
     case .float64: "Float64Array"
@@ -116,12 +118,25 @@ extension JSRuntime {
     heap.typedArrayElement(typedArray, at: Double(index))
   }
 
-  /// `? Set(O, k, value, true)` on a typed array: ToNumber, then the write
-  /// if the index is still valid.
+  /// `? Set(O, k, value, true)` on a typed array: ToNumber or ToBigInt,
+  /// then the write if the index is still valid.
   mutating func setTypedArrayElement(_ typedArray: JSObject, _ index: Int, _ value: JSValue)
     throws(JSThrow)
   {
-    let number = try toNumber(value)
-    heap.setTypedArrayElement(typedArray, at: Double(index), number)
+    let converted = try toElementValue(value, for: typedArray)
+    heap.setTypedArrayElement(typedArray, at: Double(index), value: converted)
+  }
+
+  /// The conversion TypedArraySetElement makes first: ToBigInt for a typed
+  /// array whose content type is BigInt, ToNumber for the others.
+  ///
+  /// ECMA-262 section 10.4.5.17: <https://tc39.es/ecma262/#sec-typedarraysetelement>
+  mutating func toElementValue(_ value: JSValue, for typedArray: JSObject) throws(JSThrow)
+    -> JSValue
+  {
+    if elementType(of: typedArray).isBigInt {
+      return .bigInt(heap.makeBigInt(try toBigInt(value)))
+    }
+    return .number(try toNumber(value))
   }
 }

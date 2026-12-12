@@ -75,7 +75,25 @@ extension JSHeap {
       let bytes = arrayBuffers[view.buffer.index]?.bytes
     else { return .undefined }
     let offset = view.byteOffset + Int(index) * view.elementType.size
-    return .number(view.elementType.load(from: bytes, at: offset))
+    let bits = view.elementType.loadBits(from: bytes, at: offset)
+    return typedArrayValue(ofBits: bits, view.elementType)
+  }
+
+  /// The value an element's bits stand for: a Number, or for a BigInt type
+  /// a BigInt.
+  public func typedArrayValue(ofBits bits: UInt64, _ type: TypedArrayElementType) -> JSValue {
+    guard type.isBigInt else { return .number(type.number(fromBits: bits)) }
+    return .bigInt(makeBigInt(type.bigInt(fromBits: bits)))
+  }
+
+  /// The bits a value is stored as in an element of the type, after the
+  /// type's conversion, or nil when the value is not of the type's content
+  /// type: a Number for a Number type, a BigInt for a BigInt type.
+  public func typedArrayBits(of value: JSValue, _ type: TypedArrayElementType) -> UInt64? {
+    if type.isBigInt {
+      return value.bigInt.map { TypedArrayElementType.bits(of: self.value(of: $0)) }
+    }
+    return value.number.map { type.bits(of: $0) }
   }
 
   /// TypedArraySetElement ( O, index, value ) once the value is a Number:
@@ -84,19 +102,34 @@ extension JSHeap {
   /// ECMA-262 section 10.4.5.17: <https://tc39.es/ecma262/#sec-typedarraysetelement>
   public mutating func setTypedArrayElement(_ object: JSObject, at index: Double, _ number: Double)
   {
-    guard isValidIntegerIndex(object, index), let view = typedArrays[object.index] else { return }
-    let offset = view.byteOffset + Int(index) * view.elementType.size
-    view.elementType.store(number, into: &arrayBuffers[view.buffer.index]!.bytes!, at: offset)
+    setTypedArrayElement(object, at: index, value: .number(number))
   }
 
-  /// TypedArraySetElement with any value: ToNumber first, which may run
-  /// user code for an object, so an object is `needsNumber` for the
-  /// interpreter to convert.
+  /// TypedArraySetElement once the value has the element type's content
+  /// type (a Number or a BigInt): writes it if the index is valid, and does
+  /// nothing otherwise or when the value has the other content type.
+  public mutating func setTypedArrayElement(_ object: JSObject, at index: Double, value: JSValue) {
+    guard isValidIntegerIndex(object, index), let view = typedArrays[object.index],
+      let bits = typedArrayBits(of: value, view.elementType)
+    else { return }
+    let offset = view.byteOffset + Int(index) * view.elementType.size
+    view.elementType.storeBits(bits, into: &arrayBuffers[view.buffer.index]!.bytes!, at: offset)
+  }
+
+  /// TypedArraySetElement with any value: ToNumber or ToBigInt first. For
+  /// a Number type, ToNumber runs user code for an object, so an object is
+  /// `needsNumber` for the interpreter to convert; for a BigInt type every
+  /// value but a BigInt is, since ToBigInt may throw a SyntaxError.
   mutating func setTypedArrayElement(
     _ object: JSObject, at index: Double, converting value: JSValue
   )
     throws(ObjectOperationError)
   {
+    if typedArrays[object.index]?.elementType.isBigInt == true {
+      guard value.isBigInt else { throw .needsNumber }
+      setTypedArrayElement(object, at: index, value: value)
+      return
+    }
     if value.isObject { throw .needsNumber }
     setTypedArrayElement(object, at: index, try toNumber(value))
   }

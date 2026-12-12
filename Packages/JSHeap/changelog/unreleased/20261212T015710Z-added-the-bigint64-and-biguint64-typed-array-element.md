@@ -1,0 +1,1 @@
+- Added the BigInt64 and BigUint64 typed array element types, whose elements are BigInts.

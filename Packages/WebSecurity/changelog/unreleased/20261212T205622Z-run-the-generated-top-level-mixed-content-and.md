@@ -1,0 +1,1 @@
+- Run the generated top-level mixed-content and upgrade-insecure-requests files one by one, reported per file, in place of their spec.src.json data.

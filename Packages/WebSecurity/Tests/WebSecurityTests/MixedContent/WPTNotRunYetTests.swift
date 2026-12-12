@@ -4,9 +4,8 @@ import WPTSubtests
 
 /// The test files of web-platform-tests' directories for the specs this package implements
 /// that no ratchet here runs, reported as not run with their subtests counted, so each row
-/// measures its whole suite: `mixed-content` and `upgrade-insecure-requests` (whose
-/// `spec.src.json` data runs, not their files), and `content-security-policy`,
-/// `permissions-policy`, and `secure-contexts` (less the files `PortedFiles` reports).
+/// measures its whole suite: every file less the ones `PortedFiles` reports and the generated
+/// top-level files `SecurityFeaturesConformanceTests` runs.
 @Suite struct WPTNotRunYetTests {
   static let directories = [
     "content-security-policy",
@@ -20,10 +19,13 @@ import WPTSubtests
 
   /// The test files, one argument each, so that they are counted in parallel: counting runs
   /// each file in JavaScriptCore.
-  static let files: [String] = directories.flatMap { directory in
-    let files = try? WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
-    return (files ?? []).map(\.path).filter { !PortedFiles.paths.contains($0) }
-  }
+  static let files: [String] = {
+    let run = PortedFiles.paths.union(SecurityFeaturesConformanceTests.paths)
+    return directories.flatMap { directory in
+      let files = try? WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
+      return (files ?? []).map(\.path).filter { !run.contains($0) }
+    }
+  }()
 
   @Test func findsTheTestFiles() {
     #expect(Self.files.count > 100)

@@ -1,1 +1,0 @@
-Request through fetch should have a 'accept-language' header

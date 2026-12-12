@@ -23,10 +23,17 @@ final class PageScriptInterpreter {
     self.page = page
   }
 
+  /// Why each script that stopped early stopped.
+  var scriptErrors: [String] = []
+
   /// Runs one script. An exception that reaches its top level stops it,
   /// as in a browser; the next script still runs.
   func run(_ script: String) {
-    _ = try? execute(PageScriptParser.statements(script), in: global)
+    do {
+      _ = try execute(PageScriptParser.statements(script), in: global)
+    } catch {
+      scriptErrors.append(String(describing: error))
+    }
   }
 
   /// Runs statements, and returns the value of a `return` among them.

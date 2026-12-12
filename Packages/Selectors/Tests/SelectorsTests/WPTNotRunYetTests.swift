@@ -20,6 +20,7 @@ import WPTSubtests
     "css/selectors/dir-selector-querySelector.html",
     "css/selectors/first-child.html",
     "css/selectors/has-argument-with-explicit-scope.html",
+    "css/selectors/heading.html",
     "css/selectors/has-basic.html",
     "css/selectors/has-relative-argument.html",
     "css/selectors/is-where-basic.html",

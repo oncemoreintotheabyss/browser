@@ -16,7 +16,11 @@ extension PageScriptParser {
       position += 2
       return .assignment(name, expression())
     }
-    return binary(level: 0)
+    let condition = binary(level: 0)
+    guard consume("?") else { return condition }
+    let then = expression()
+    guard consume(":") else { return .unsupported("conditional") }
+    return .conditional(condition, then, expression())
   }
 
   private mutating func binary(level: Int) -> PageScriptExpression {
@@ -94,11 +98,32 @@ extension PageScriptParser {
     case .string(let text): return .literal(.string(text))
     case .template(let parts): return .template(parts.map(Self.templatePart))
     case .punctuation("["): return .array(list(closedBy: "]"))
+    case .punctuation("{"): return object()
     case .punctuation("("):
       let expression = self.expression()
       return consume(")") ? expression : .unsupported("parenthesis")
     case .punctuation(let symbol): return .unsupported(symbol)
     }
+  }
+
+  /// An object literal after its `{`: names or strings, each with a colon
+  /// and a value, up to the `}`, which is consumed.
+  private mutating func object() -> PageScriptExpression {
+    var properties: [(name: String, value: PageScriptExpression)] = []
+    while next != nil, !consume("}") {
+      let key: String
+      switch next {
+      case .name(let name), .string(let name): key = name
+      default: return .unsupported("object key")
+      }
+      position += 1
+      guard consume(":") else { return .unsupported("object property") }
+      properties.append((key, expression()))
+      if !consume(","), next != .punctuation("}") {
+        return .unsupported("object")
+      }
+    }
+    return .object(properties)
   }
 
   private static func templatePart(_ part: TestScriptToken.TemplatePart) -> PageScriptTemplatePart {

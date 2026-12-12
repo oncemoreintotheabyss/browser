@@ -1,0 +1,1 @@
+- Ran wpt css/selectors/heading.html, teaching the test interpreter object literals, the conditional operator, and outerHTML.

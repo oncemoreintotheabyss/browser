@@ -1,8 +1,2 @@
 calls-only-has-on-prototype-after-length-zeroed.js sloppy
 calls-only-has-on-prototype-after-length-zeroed.js strict
-coerced-searchelement-fromindex-grow.js sloppy
-coerced-searchelement-fromindex-grow.js strict
-coerced-searchelement-fromindex-shrink.js sloppy
-coerced-searchelement-fromindex-shrink.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

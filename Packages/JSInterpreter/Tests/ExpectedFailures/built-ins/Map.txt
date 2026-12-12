@@ -1,4 +1,2 @@
 proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict
-valid-keys.js sloppy
-valid-keys.js strict

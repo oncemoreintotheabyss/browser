@@ -1,7 +1,5 @@
 immutable-buffer.js sloppy
 immutable-buffer.js strict
-src-typedarray-big-throws.js sloppy
-src-typedarray-big-throws.js strict
 target-grow-mid-iteration.js sloppy
 target-grow-mid-iteration.js strict
 target-grow-source-length-getter.js sloppy
@@ -20,5 +18,3 @@ typedarray-arg-set-values-diff-buffer-same-type-sab.js sloppy
 typedarray-arg-set-values-diff-buffer-same-type-sab.js strict
 typedarray-arg-set-values-same-buffer-same-type-sab.js sloppy
 typedarray-arg-set-values-same-buffer-same-type-sab.js strict
-typedarray-arg-src-backed-by-resizable-buffer.js sloppy
-typedarray-arg-src-backed-by-resizable-buffer.js strict

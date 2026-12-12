@@ -1,2 +1,0 @@
-out-of-bounds-get-and-set.js sloppy
-out-of-bounds-get-and-set.js strict

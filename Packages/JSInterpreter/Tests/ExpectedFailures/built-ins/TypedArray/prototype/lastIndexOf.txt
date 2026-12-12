@@ -1,6 +1,0 @@
-coerced-position-grow.js sloppy
-coerced-position-grow.js strict
-coerced-position-shrink.js sloppy
-coerced-position-shrink.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

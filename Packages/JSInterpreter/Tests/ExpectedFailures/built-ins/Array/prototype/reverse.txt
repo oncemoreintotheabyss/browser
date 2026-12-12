@@ -1,4 +1,2 @@
 length-exceeding-integer-limit-with-proxy.js sloppy
 length-exceeding-integer-limit-with-proxy.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

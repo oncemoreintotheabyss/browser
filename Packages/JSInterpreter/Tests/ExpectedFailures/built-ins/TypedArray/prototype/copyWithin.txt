@@ -1,8 +1,4 @@
 coerced-target-start-end-shrink.js sloppy
 coerced-target-start-end-shrink.js strict
-coerced-target-start-grow.js sloppy
-coerced-target-start-grow.js strict
 immutable-buffer.js sloppy
 immutable-buffer.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

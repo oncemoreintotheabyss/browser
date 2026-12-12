@@ -1,8 +1,0 @@
-detached-buffer.js sloppy
-detached-buffer.js strict
-iter-prototype.js sloppy
-iter-prototype.js strict
-return-abrupt-from-this-out-of-bounds.js sloppy
-return-abrupt-from-this-out-of-bounds.js strict
-return-itor.js sloppy
-return-itor.js strict

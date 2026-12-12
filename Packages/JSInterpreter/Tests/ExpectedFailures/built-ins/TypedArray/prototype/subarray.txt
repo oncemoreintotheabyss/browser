@@ -1,6 +1,0 @@
-coerced-begin-end-grow.js sloppy
-coerced-begin-end-grow.js strict
-coerced-begin-end-shrink.js sloppy
-coerced-begin-end-shrink.js strict
-resizable-buffer.js sloppy
-resizable-buffer.js strict

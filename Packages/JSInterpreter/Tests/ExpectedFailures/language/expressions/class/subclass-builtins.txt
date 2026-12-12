@@ -1,7 +1,3 @@
-subclass-BigInt64Array.js sloppy
-subclass-BigInt64Array.js strict
-subclass-BigUint64Array.js sloppy
-subclass-BigUint64Array.js strict
 subclass-Promise.js sloppy
 subclass-Promise.js strict
 subclass-SharedArrayBuffer.js sloppy

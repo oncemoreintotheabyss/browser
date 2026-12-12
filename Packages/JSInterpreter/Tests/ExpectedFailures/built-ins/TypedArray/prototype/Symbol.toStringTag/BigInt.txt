@@ -1,4 +1,0 @@
-detached-buffer.js sloppy
-detached-buffer.js strict
-return-typedarrayname.js sloppy
-return-typedarrayname.js strict

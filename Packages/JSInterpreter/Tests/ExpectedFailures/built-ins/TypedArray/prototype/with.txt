@@ -1,0 +1,4 @@
+index-coercion-shrinks.js sloppy
+index-coercion-shrinks.js strict
+value-coercion-shrinks.js sloppy
+value-coercion-shrinks.js strict

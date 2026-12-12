@@ -23,14 +23,20 @@ public struct DocumentLoader: Sendable {
   /// The parser's scripting flag. It only changes how `<noscript>` is parsed.
   public var isScriptingEnabled: Bool
 
+  /// Whether a text file (`text/plain`, `text/css`, JavaScript, JSON) loads as a document whose
+  /// body is one `pre` element holding its text, instead of being `unsupportedMIMEType`.
+  public var loadsTextDocuments: Bool
+
   public init(
     transport: any HTTPTransport = FetchTransport(),
     defaultEncoding: Encoding = .windows1252,
-    isScriptingEnabled: Bool = false
+    isScriptingEnabled: Bool = false,
+    loadsTextDocuments: Bool = false
   ) {
     self.transport = transport
     self.defaultEncoding = defaultEncoding
     self.isScriptingEnabled = isScriptingEnabled
+    self.loadsTextDocuments = loadsTextDocuments
   }
 
   /// Loads the document at `url`. A frame's document passes its container document as
@@ -73,6 +79,9 @@ public struct DocumentLoader: Sendable {
     isLocal: Bool = false,
     parent: ParentDocument? = nil
   ) throws(LoadingError) -> LoadedDocument {
+    if loadsTextDocuments, let textType = Self.textDocumentMIMEType(of: response) {
+      return textDocument(from: response, mimeType: textType, isLocal: isLocal)
+    }
     let mimeType = try Self.htmlMIMEType(of: response)
     let origin = DocumentOrigin(response.url.origin)
     var encodingSniffer = sniffer(for: mimeType, isLocal: isLocal)
@@ -107,7 +116,7 @@ public struct DocumentLoader: Sendable {
     return (text: sniffed.encoding.decode(response.body), encoding: sniffed)
   }
 
-  private func sniffer(for mimeType: MIMEType, isLocal: Bool) -> EncodingSniffer {
+  func sniffer(for mimeType: MIMEType, isLocal: Bool) -> EncodingSniffer {
     EncodingSniffer(
       transportCharset: mimeType["charset"],
       defaultEncoding: defaultEncoding,

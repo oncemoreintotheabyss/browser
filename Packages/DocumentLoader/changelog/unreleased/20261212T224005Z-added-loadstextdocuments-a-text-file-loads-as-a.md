@@ -1,0 +1,1 @@
+- Added loadsTextDocuments: a text file loads as a document whose body is one pre element holding its text.

@@ -50,6 +50,10 @@ public struct EncodingSniffer: Sendable {
   /// default applies. The standard allows it (step 8) and suggests it for local files.
   public var detectsUTF8: Bool
 
+  /// Whether the prescan for a `meta` (and an XML declaration) runs: off for a text file, whose
+  /// markup is text.
+  var prescans = true
+
   public init(
     transportCharset: String? = nil,
     defaultEncoding: Encoding = .windows1252,
@@ -70,7 +74,7 @@ public struct EncodingSniffer: Sendable {
     if let transportCharset, let encoding = Encoding(label: transportCharset) {
       return SniffedEncoding(encoding: encoding, confidence: .certain)
     }
-    if let encoding = Prescan.encoding(of: bytes) {
+    if prescans, let encoding = Prescan.encoding(of: bytes) {
       return SniffedEncoding(encoding: encoding, confidence: .tentative)
     }
     if let parentEncoding {

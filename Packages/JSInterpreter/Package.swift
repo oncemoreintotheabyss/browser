@@ -20,6 +20,8 @@ let package = Package(
     .package(path: "../JSNumerics"),
     .package(path: "../JSParser"),
     .package(path: "../JSRegExp"),
+    // Tests only: counts the subtests of web-platform-tests files not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -38,7 +40,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSInterpreterTests",
-      dependencies: ["JSInterpreter"],
+      dependencies: ["JSInterpreter", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

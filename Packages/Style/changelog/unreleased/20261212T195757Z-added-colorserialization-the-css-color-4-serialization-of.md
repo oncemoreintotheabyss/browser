@@ -1,0 +1,1 @@
+- Added ColorSerialization, the CSS Color 4 serialization of a declared color, and ran css-parsing-tests' color files with it.

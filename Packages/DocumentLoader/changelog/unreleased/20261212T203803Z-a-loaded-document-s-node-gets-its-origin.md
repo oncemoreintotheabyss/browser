@@ -1,0 +1,1 @@
+- A loaded document's node gets its origin from its URL: a tuple origin, or a new opaque one.

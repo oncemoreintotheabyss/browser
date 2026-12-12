@@ -95,6 +95,11 @@ extension HTMLTreeBuilder {
       stopParsing()
       return
     }
+    processTokenizerToken(token)
+  }
+
+  /// Hands one of the tokenizer's tokens to tree construction.
+  mutating func processTokenizerToken(_ token: HTMLToken) {
     if shouldIgnoreNextLineFeed {
       shouldIgnoreNextLineFeed = false
       if token == .character("\n") { return }

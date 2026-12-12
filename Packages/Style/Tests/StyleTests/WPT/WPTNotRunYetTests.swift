@@ -30,6 +30,18 @@ import Testing
     #expect(notTestFiles == [])
   }
 
+  /// The rest of `css/selectors/i18n` is `Selectors`' row.
+  @Test
+  func selectorsLangRowHasOnlyTheLangFiles() throws {
+    let paths = try WPTRow.selectorsLang.testFiles()
+    let otherFiles = paths.filter {
+      !$0.hasPrefix("css/selectors/i18n/css3-selectors-lang-")
+    }
+
+    #expect(!paths.isEmpty)
+    #expect(otherFiles == [])
+  }
+
   @Test(arguments: filesNotRun)
   func reportsAFileNotRunYet(file: NotRun) throws {
     try file.row.reportNotRun(file.path)

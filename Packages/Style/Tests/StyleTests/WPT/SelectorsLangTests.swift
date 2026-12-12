@@ -17,17 +17,26 @@ import Testing
 struct SelectorsLangTests {
   static let folder = "css/selectors/i18n"
 
+  static let fileNamePrefix = "css3-selectors-lang-"
+
+  static let directory = ConformanceRatchet.suite.appending(path: folder)
+
+  /// The names of the files run, sorted.
+  static func files() throws -> [String] {
+    try FileManager.default.contentsOfDirectory(atPath: directory.path)
+      .filter { $0.hasPrefix(fileNamePrefix) && $0.hasSuffix(".html") }
+      .sorted()
+  }
+
   @Test
   func langFilesMatchExpectedFailures() throws {
-    let directory = ConformanceRatchet.suite.appending(path: Self.folder)
-    let files = try FileManager.default.contentsOfDirectory(atPath: directory.path)
-      .filter { $0.hasPrefix("css3-selectors-lang-") && $0.hasSuffix(".html") }
-      .sorted()
+    let files = try Self.files()
     #expect(!files.isEmpty, "run script/bootstrap to fetch web-platform-tests")
     var results: [String: [CSS3SelectorsTests.Result]] = [:]
     for file in files {
-      results["\(Self.folder)/\(file)"] = try Self.run(directory.appending(path: file))
+      results["\(Self.folder)/\(file)"] = try Self.run(Self.directory.appending(path: file))
     }
+    try WPTRow.selectorsLang.report(results)
     try ConformanceRatchet.check(results)
   }
 

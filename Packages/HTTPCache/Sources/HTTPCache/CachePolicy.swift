@@ -45,7 +45,7 @@ enum CachePolicy {
     {
       return true
     }
-    if let maxAge = asked.seconds("max-age"), freshness.currentAge > maxAge { return true }
+    if isOlderThanAsked(freshness, asked: asked, stored: stored) { return true }
     if let minFresh = asked.seconds("min-fresh"),
       freshness.lifetime - freshness.currentAge < minFresh
     {
@@ -57,6 +57,19 @@ enum CachePolicy {
       return asked.argument("max-stale") != nil
     }
     return freshness.currentAge - freshness.lifetime > maxStale
+  }
+
+  /// Section 5.2.1.1: whether the stored response is older than the request's `max-age`. A
+  /// fresh `immutable` one (RFC 8246) never is, so a reload's `max-age=0` does not validate it.
+  ///
+  /// https://www.rfc-editor.org/rfc/rfc8246
+  private static func isOlderThanAsked(
+    _ freshness: Freshness, asked: CacheControl, stored: CacheControl
+  ) -> Bool {
+    guard let maxAge = asked.seconds("max-age"), freshness.currentAge > maxAge else {
+      return false
+    }
+    return !(stored.contains("immutable") && freshness.isFresh)
   }
 
   /// The field names a response's `Vary` lists, lowercased (section 4.1).

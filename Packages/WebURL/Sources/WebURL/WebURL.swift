@@ -42,9 +42,17 @@ public struct WebURL: Sendable, Hashable {
 
   /// Parses `input`, resolving it against `base` when it is a relative
   /// reference. Returns nil when the standard's parser fails.
+  ///
+  /// `queryEncoding` is the standard's encoding, which HTML passes for a
+  /// document in a legacy encoding: it encodes the query of a special URL
+  /// other than `ws:` and `wss:`. Without it, the query is UTF-8.
   /// https://url.spec.whatwg.org/#concept-url-parser
-  public init?(_ input: String, base: WebURL? = nil) {
-    var parser = URLParser(input: input, base: base)
+  public init?(
+    _ input: String,
+    base: WebURL? = nil,
+    queryEncoding: (any QueryEncoding)? = nil
+  ) {
+    var parser = URLParser(input: input, base: base, queryEncoding: queryEncoding)
     guard let url = parser.run() else { return nil }
     self = url
   }

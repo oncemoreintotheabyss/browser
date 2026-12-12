@@ -57,6 +57,24 @@ enum PercentEncodeSet: Sendable {
     return output
   }
 
+  /// Percent-encodes `input` after encoding it in `encoding`, or in UTF-8
+  /// when there is none. A scalar value the encoding lacks becomes a
+  /// percent-encoded decimal character reference, "%26%238722%3B".
+  /// https://url.spec.whatwg.org/#string-percent-encode-after-encoding
+  func percentEncode(_ input: String, encoding: (any WebURL.QueryEncoding)?) -> String {
+    guard let encoding else { return percentEncode(input) }
+    var output = ""
+    for run in encoding.encodeOrFail(input) {
+      for byte in run.bytes {
+        appendPercentEncoded(byte, to: &output)
+      }
+      if let unencodable = run.unencodable {
+        output += "%26%23\(unencodable.value)%3B"
+      }
+    }
+    return output
+  }
+
   /// UTF-8 percent-encodes one scalar value using this set.
   /// https://url.spec.whatwg.org/#utf-8-percent-encode
   func percentEncode(_ scalar: Unicode.Scalar) -> String {

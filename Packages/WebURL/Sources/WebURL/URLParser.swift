@@ -44,6 +44,8 @@ struct URLParser {
   let input: [Unicode.Scalar]
   let base: WebURL?
   let stateOverride: State?
+  /// The standard's encoding; nil means UTF-8.
+  let queryEncoding: (any WebURL.QueryEncoding)?
 
   var url: WebURL
   var state: State
@@ -55,8 +57,9 @@ struct URLParser {
   /// back from the first code point.
   var pointer = 0
 
-  /// A parser for a whole URL string, with an optional base URL.
-  init(input: String, base: WebURL?) {
+  /// A parser for a whole URL string, with an optional base URL and an
+  /// optional encoding for a special URL's query.
+  init(input: String, base: WebURL?, queryEncoding: (any WebURL.QueryEncoding)? = nil) {
     var scalars = Array(input.unicodeScalars)
     while let last = scalars.last, last.isC0ControlOrSpace {
       scalars.removeLast()
@@ -68,6 +71,7 @@ struct URLParser {
     self.input = scalars
     self.base = base
     stateOverride = nil
+    self.queryEncoding = queryEncoding
     url = WebURL()
     state = .schemeStart
   }
@@ -81,6 +85,7 @@ struct URLParser {
     self.input = scalars
     base = nil
     self.stateOverride = stateOverride
+    queryEncoding = nil
     self.url = url
     state = stateOverride
   }

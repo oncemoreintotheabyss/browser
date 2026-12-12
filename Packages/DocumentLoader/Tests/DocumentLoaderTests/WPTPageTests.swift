@@ -51,6 +51,47 @@ import WebURL
     ])
   }
 
+  /// Pages that load each charset reftest in an `iframe` and check the frame's encoding and
+  /// the character after `Test: `. A frame with no usable declaration takes its parent's
+  /// encoding (step 6 of encoding sniffing, modeled by `defaultEncoding`) unless that is
+  /// UTF-16, which a frame of `without-inheritance.html` does not inherit.
+  static let inheritancePages = ["with-inheritance.html", "without-inheritance.html"]
+
+  @Test(arguments: inheritancePages)
+  func inheritance(fileName: String) throws {
+    let page = try WPTDocument.load("\(Self.charsetFolder)/\(fileName)")
+    let parent = page.encoding == .utf16LE || page.encoding == .utf16BE ? nil : page.encoding
+    let dom = page.tree.dom
+    let outcomes = try dom.elements(withTagName: "iframe", in: page.document).map { frame in
+      let source = dom.attribute("src", of: frame) ?? ""
+      let child = try WPTDocument.load(
+        "\(Self.charsetFolder)/\(source)", defaultEncoding: parent ?? .windows1252)
+      return (name: "Check \(source)", passed: Self.framePasses(child, parent: parent))
+    }
+    #expect(outcomes.count > 20)
+    try Ratchet(upstreamPath: "wpt/\(Self.charsetFolder)/\(fileName)").check(outcomes)
+  }
+
+  /// Upstream's assertions: a `match` frame is windows-1251 and reads `ж`; a `mismatch` frame
+  /// is its parent's windows-1253 and reads `ζ`, or with no parent to inherit, is not
+  /// windows-1251 and does not read `ж`.
+  static func framePasses(_ child: LoadedDocument, parent: Encoding?) -> Bool {
+    let dom = child.tree.dom
+    let root = dom.elements(withTagName: "html", in: child.document).first
+    let content = root.flatMap { dom.textContent(of: $0) } ?? ""
+    let character = content.firstRange(of: "Test: ").flatMap { content[$0.upperBound...].first }
+    switch relation(of: child) {
+    case "match":
+      return child.encoding == .windows1251 && character == "ж"
+    case "mismatch" where parent != nil:
+      return child.encoding == parent && character == "ζ"
+    case "mismatch":
+      return child.encoding != .windows1251 && character != "ж"
+    default:
+      return false
+    }
+  }
+
   static let declarationPages = ["xmldecl-1.html", "xmldecl-2.html"]
 
   @Test(arguments: declarationPages)

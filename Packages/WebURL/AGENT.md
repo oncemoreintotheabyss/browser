@@ -14,16 +14,17 @@ The package is named `WebURL` because a module named `URL` would collide with Fo
 
 Everything public is a `Sendable`, `Hashable` value type:
 
-- `WebURL`: a parsed URL record. `WebURL(_:base:)` runs the standard's URL parser and returns nil on failure. The components are read-only and named as in the standard: `scheme`, `username`, `password`, `host`, `port`, `path`, `query`, `fragment`. Also `serialized`, `serialized(excludingFragment:)`, `isSpecial`, `includesCredentials`, `hasOpaquePath`.
+- `WebURL`: a parsed URL record. `WebURL(_:base:queryEncoding:)` runs the standard's URL parser and returns nil on failure. The components are read-only and named as in the standard: `scheme`, `username`, `password`, `host`, `port`, `path`, `query`, `fragment`. Also `serialized`, `serialized(excludingFragment:)`, `isSpecial`, `includesCredentials`, `hasOpaquePath`.
 - `WebURL.Host`: `.domain`, `.empty`, `.ipv4`, `.ipv6`, `.opaque`, with `serialized`.
 - `WebURL.IPv4Address` and `WebURL.IPv6Address`, with `serialized`.
 - `WebURL.Path`: `.opaque` or `.segments`, with `serialized`.
+- `WebURL.QueryEncoding`: the protocol for the parser's optional encoding, which HTML passes for a document in a legacy encoding. One method, `encodeOrFail(_:)`, runs the Encoding Standard's "encode or fail" over a query until it ends and returns `WebURL.EncodedQueryRun`s (bytes, then the scalar value the encoding lacks, if any). A conformer wraps TextEncoding's `StreamingEncoder`; the tests hold one.
 - `WebURL.Origin`, from `url.origin`: `.opaque` or `.tuple(scheme:host:port:)`, with `serialized`. It is `Sendable` but not `Equatable`; see Decisions.
 - `WebURL.Attributes`, from `url.attributes`: the string attributes of the standard's `URL` JavaScript interface (`href`, `origin`, `protocol`, `username`, `password`, `host`, `hostname`, `port`, `pathname`, `search`, `hash`). All but `href` and `origin` are settable and run the interface's setters: `url.attributes.search = "q=1"` changes `url`.
 
 A `WebURL` can only be made by the parser and changed by the standard's setters, so it is always valid and normalized, and equal URLs have equal serializations.
 
-This package consumes no other package in the repo. It links the system ICU for IDNA.
+This package consumes no other package in the repo (its tests use TextEncoding and WPTSubtests). It links the system ICU for IDNA.
 
 ## Conformance
 
@@ -50,7 +51,7 @@ At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The tes
 | `toascii.json` (URL, `host` setter, `hostname` setter) | 261 | 261 |
 | `IdnaTestV2.json` | 2668 | 2675 |
 | `IdnaTestV2-removed.json` | 20 | 20 |
-| `percent-encoding.json` (`utf-8` outputs) | 7 | 7 |
+| `percent-encoding.json` (every output, as `percent-encoding.window.js`, and its loading subtest) | 17 | 17 |
 
 The expected failures are listed per upstream file in `Tests/WebURLTests/ExpectedFailures/`. The IDNA results depend on the ICU of the machine running the tests.
 
@@ -116,7 +117,7 @@ Newest first. What was chosen, what was rejected, and why.
 - The host types are nested in `WebURL` (`WebURL.Host`, `WebURL.IPv4Address`, `WebURL.IPv6Address`). The module and its main type share a name, so `WebURL.Host` written in another package always resolves to the nested type; top-level types could not be qualified by module name. Nesting also keeps `IPv4Address` and `IPv6Address` from colliding with the Network framework's types.
 - The empty host is its own case, `WebURL.Host.empty`, and `.opaque` is never the empty string, so there is one representation for it.
 - Expected failures are plain text, one case name per line, in `Tests/WebURLTests/ExpectedFailures/<upstream file>.txt`. A case is named by its input (and base), with everything outside printable ASCII escaped, so a name survives upstream reordering. Rejected: case indexes, which shift when the pinned commit moves. `WEBURL_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists.
-- UTF-8 is the only output encoding. The standard lets HTML pass a legacy encoding for the query of a special URL; that needs the Encoding package and can be added as a parameter later. `percent-encoding.json` is therefore checked for its `utf-8` outputs only.
+- The parser's legacy query encoding is a protocol, `WebURL.QueryEncoding`, not a dependency on TextEncoding, so the library still consumes no package; whoever holds the document's encoding (HTML, the loader) supplies the conformer. Its method takes the whole query and returns every run at once, because "percent-encode after encoding" needs one encoder for the whole query (ISO-2022-JP's has state). Rejected: a parameter of type `TextEncoding.Encoding`, which would make every consumer of WebURL build TextEncoding. The setters never pass an encoding, as the `URL` interface is always UTF-8.
 - A percent-encode set answers per UTF-8 byte, not per code point. Every set in the standard contains all non-ASCII code points, so the two are equivalent and the byte form avoids a second pass.
 - Implement the standard's parser in Swift rather than wrap Foundation. Foundation matches 44% of `urltestdata.json`, and the mismatches are not a thin layer: they are in every component and in what counts as a failure. A wrapper would have to pre-parse the input to fix the scheme, host, path, and failure rules, which is the standard's state machine anyway, with Foundation's RFC 3986 behavior left underneath to work around. Rejected: wrapping `URL`; wrapping `URLComponents` (same numbers, and it has no base URL support of its own).
 - The measurement stays in the test target as a test that prints its report and asserts nothing about the counts. The counts depend on the operating system's Foundation, not on this package, so pinning them would fail CI for reasons unrelated to a change here.

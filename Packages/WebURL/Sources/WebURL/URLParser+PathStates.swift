@@ -90,8 +90,12 @@ extension URLParser {
   mutating func runQueryState(_ scalar: Unicode.Scalar?) -> Step {
     let startsFragment = stateOverride == nil && scalar == "#"
     guard let scalar, !startsFragment else {
+      // A non-special or WebSocket URL's query is always UTF-8.
+      let isWebSocket = url.scheme == "ws" || url.scheme == "wss"
+      let encoding = url.isSpecial && !isWebSocket ? queryEncoding : nil
       let queryPercentEncodeSet: PercentEncodeSet = url.isSpecial ? .specialQuery : .query
-      url.query = (url.query ?? "") + queryPercentEncodeSet.percentEncode(buffer)
+      let encoded = queryPercentEncodeSet.percentEncode(buffer, encoding: encoding)
+      url.query = (url.query ?? "") + encoded
       buffer = ""
       if scalar == "#" {
         url.fragment = ""

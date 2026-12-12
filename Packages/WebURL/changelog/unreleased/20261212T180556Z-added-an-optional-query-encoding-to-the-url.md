@@ -1,0 +1,1 @@
+- Added an optional query encoding to the URL parser, for a document in a legacy encoding.

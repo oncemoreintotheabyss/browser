@@ -15,7 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../WPTSubtests")
+    .package(path: "../TextEncoding"),
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -26,7 +27,7 @@ let package = Package(
     ),
     .testTarget(
       name: "WebURLTests",
-      dependencies: ["WebURL", "WPTSubtests"],
+      dependencies: ["TextEncoding", "WebURL", "WPTSubtests"],
       exclude: ["ExpectedFailures"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

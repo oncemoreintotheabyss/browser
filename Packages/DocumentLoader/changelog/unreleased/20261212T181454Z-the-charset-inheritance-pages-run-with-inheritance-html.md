@@ -1,0 +1,1 @@
+- The charset inheritance pages run: with-inheritance.html, without-inheritance.html, and inheritance-bogus-meta*.html, and xhr.html is reported as not run.

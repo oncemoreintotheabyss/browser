@@ -19,7 +19,7 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 | html5lib tokenizer tests                                        |   7,026 | 7,046 |
 | Tree construction (`html/syntax/parsing`), through the real DOM |   3,898 | 3,904 |
 | html5lib encoding prescan                                       |      82 |    82 |
-| WPT encoding-sniffing pages                                     |     139 |   142 |
+| WPT encoding-sniffing pages                                     |     183 |   193 |
 | WPT URL tests through `<a>` and `<area>`                        |   3,786 | 3,786 |
 
 The tokenizer failures need lone surrogates (which a Swift `String` cannot hold) or look like mistakes in the upstream data. The tree-construction failures need a script to run during parsing. Live numbers are in [`project/CONFORMANCE.md`](../project/CONFORMANCE.md).

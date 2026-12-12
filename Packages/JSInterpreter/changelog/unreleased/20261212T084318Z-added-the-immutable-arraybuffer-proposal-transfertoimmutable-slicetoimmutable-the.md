@@ -1,0 +1,1 @@
+- Added the immutable ArrayBuffer proposal: transferToImmutable, sliceToImmutable, the immutable accessor, and the TypeError every writer throws on an immutable buffer.

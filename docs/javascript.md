@@ -27,7 +27,7 @@ The parse failures are all proposals not in ECMA-262 (decorators, `import defer`
 
 ## What does not work yet
 
-- **The rest of the standard library.** Promise and async functions, Proxy, SharedArrayBuffer, Atomics, Temporal, Intl, generator functions made from strings, `Math.sumPrecise`, `JSON.rawJSON`, and Annex B's RegExp legacy. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
+- **The rest of the standard library.** Promise and async functions, Proxy, SharedArrayBuffer, Atomics, Temporal, Intl, generator functions made from strings, `JSON.rawJSON`, and Annex B's RegExp legacy. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
 - **Language features:** async functions and `await`, modules, and direct `eval`.
 - **Pages.** The engine is not connected to the DOM. `WebIDL` parses the web platform's interface definitions (1,173 interfaces) for a binding generator that does not exist yet, and `EventLoop` models the HTML event loop with a seam for the interpreter that is not wired yet.
 - **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT. The interpreter has to be fast on its own, since iOS does not allow third-party JITs today, but nothing in the design rules one out.

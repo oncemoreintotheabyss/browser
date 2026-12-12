@@ -1,0 +1,1 @@
+- Added Math.sumPrecise.

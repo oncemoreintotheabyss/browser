@@ -57,6 +57,12 @@ import WPTSubtests
     "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
   ]
 
+  /// The folders Style runs through the cascade and reports in its own
+  /// "wpt css/selectors" row, run or not, so this row leaves them out.
+  static let foldersStyleReports = [
+    "css/selectors/old-tests/"
+  ]
+
   static let directory = WPTTestDirectory(
     path: "css/selectors", suiteFolder: ConformanceRatchet.suite)
 
@@ -64,8 +70,14 @@ import WPTSubtests
   /// parallel: counting runs each file in JavaScriptCore.
   static let filesNotRun: [String] = {
     let files = (try? directory.testFiles()) ?? []
-    return files.map(\.path).filter { !filesRun.contains($0) }
+    return files.map(\.path).filter { path in
+      !filesRun.contains(path) && !foldersStyleReports.contains { path.hasPrefix($0) }
+    }
   }()
+
+  @Test func leavesOutTheFilesStyleReports() {
+    #expect(!Self.filesNotRun.contains { $0.hasPrefix("css/selectors/old-tests/") })
+  }
 
   @Test func everyFileRunIsATestFile() throws {
     let paths = Set(try Self.directory.testFiles().map(\.path))

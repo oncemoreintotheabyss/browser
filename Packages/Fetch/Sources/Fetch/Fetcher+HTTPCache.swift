@@ -5,7 +5,9 @@ extension Fetcher {
   ///
   /// A stale-while-revalidate response is served at once to a request with a client in the
   /// default cache mode, and validated in the background; without a client it is validated
-  /// like any stale one, as the standard says. A network error is not stored.
+  /// like any stale one, as the standard says. A network error is not stored; when it answers
+  /// a validation, the partition may serve the stored response stale instead (RFC 9111 section
+  /// 4.2.4), which the standard leaves to the cache.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
   func cacheOrNetworkFetch(_ httpRequest: inout Request, includeCredentials: Bool) async
@@ -30,7 +32,13 @@ extension Fetcher {
     }
     let forwardResponse = await httpNetworkFetch(
       httpRequest, includeCredentials: includeCredentials)
-    if forwardResponse.isNetworkError { return forwardResponse }
+    if forwardResponse.isNetworkError {
+      guard let storedResponse, forwardResponse.networkError?.kind != .cancelled,
+        let stale = await httpCache.responseAfterNetworkError(
+          validating: storedResponse, for: httpRequest)
+      else { return forwardResponse }
+      return stale
+    }
     if !httpRequest.method.isSafe, (200...399).contains(forwardResponse.status) {
       await httpCache.invalidate(for: httpRequest, response: forwardResponse)
       storedResponse = nil

@@ -77,6 +77,16 @@ final class FakeCachePartition: HTTPCachePartition {
     }
   }
 
+  /// Always serves the stored response stale.
+  func responseAfterNetworkError(validating storedResponse: StoredResponse, for request: Request)
+    async -> Response?
+  {
+    state.withLock { state in
+      state.calls.append("serve stale")
+      return storedResponse.response
+    }
+  }
+
   /// Appends the 206's body to the stored part, as a 200.
   func complete(_ storedResponse: StoredResponse, with partial: Response, for request: Request)
     async -> Response?

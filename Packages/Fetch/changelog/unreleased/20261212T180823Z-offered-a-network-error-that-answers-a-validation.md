@@ -1,0 +1,1 @@
+- Offered a network error that answers a validation to the HTTP cache partition, which may serve the stored response stale (responseAfterNetworkError(validating:for:)).

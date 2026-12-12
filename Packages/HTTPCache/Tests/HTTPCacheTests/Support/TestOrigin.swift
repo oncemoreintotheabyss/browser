@@ -2,7 +2,8 @@ import Fetch
 import Synchronization
 
 /// A fake origin server under Fetch that never touches the network: it answers each request
-/// with what `respond` makes of it and its number (from 1), and keeps every request.
+/// with what `respond` makes of it and its number (from 1), and keeps every request. A network
+/// error from `respond` is thrown, as a failed connection is.
 final class TestOrigin: HTTPNetwork {
   private let respond: @Sendable (Request, Int) -> Response
   private let sent = Mutex<[Request]>([])
@@ -18,7 +19,10 @@ final class TestOrigin: HTTPNetwork {
       sent.append(request)
       return sent.count
     }
-    return respond(request, number)
+    let response = respond(request, number)
+    // A network error stands for the connection failing.
+    if let error = response.networkError { throw error }
+    return response
   }
 
   /// A 200 with `headers` and a body naming the request's number.

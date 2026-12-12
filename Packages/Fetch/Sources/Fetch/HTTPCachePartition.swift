@@ -35,9 +35,22 @@ public protocol HTTPCachePartition: Sendable {
   /// nil when they do not fit together.
   func complete(_ storedResponse: StoredResponse, with partial: Response, for request: Request)
     async -> Response?
+
+  /// "Serving stale responses" (section 4.2.4) when the cache is disconnected: the stored
+  /// response to use, stale, after `request`, which was validating it, got a network error
+  /// from the network; nil when it may not be served stale.
+  func responseAfterNetworkError(validating storedResponse: StoredResponse, for request: Request)
+    async -> Response?
 }
 
 extension HTTPCachePartition {
+  /// A partition that does not serve stale responses after a network error lets it through.
+  public func responseAfterNetworkError(
+    validating storedResponse: StoredResponse, for request: Request
+  ) async -> Response? {
+    nil
+  }
+
   /// A partition that never offers a stored part combines nothing.
   public func complete(
     _ storedResponse: StoredResponse, with partial: Response, for request: Request

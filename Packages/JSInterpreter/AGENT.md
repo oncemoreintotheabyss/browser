@@ -42,7 +42,7 @@ Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, an
 
 ## Conformance
 
-test262's `test/language`, `test/built-ins`, `test/annexB`, and `test/intl402`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `test/intl402` is counted from its front matter and reported with no runs (see Decisions); the other three run. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
+test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and `test/staging`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder. `test/intl402` and `test/staging` are counted from their front matter and reported with no runs (see Decisions); the other three run. `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
 
 - A test with `negative: phase: parse` passes if parsing throws a SyntaxError. One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type. Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`). A construct the compiler does not support fails the run; it never counts as a SyntaxError. Modules fail until there are modules.
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
@@ -99,6 +99,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 Newest first. What was chosen, what was rejected, and why.
 
 - **JSONTestSuite's `i_` files are not counted.** RFC 8259 lets a parser accept or reject each of the 35, so none has a right answer to score; the row's upstream total is the 95 `y_` and 188 `n_` files. When the runner comes, an `i_` file only has to finish without a crash or a hang, and that is checked, not counted. Rejected: counting an `i_` file as a pass whenever the parser does not crash, which would add 35 passes no behavior earned.
+- **test262's `staging` is counted, not run yet.** Its tests are for proposals and engine-contributed tests not yet moved into `language` or `built-ins`, and many need features behind flags upstream; a file counts upstream whatever its `features`. Running it under the ratchet means a list for nearly every directory, a change of its own.
 
 - **test262's `intl402` is counted, not run.** With no `Intl`, 40 of its 6,812 runs pass (Temporal alone is 4,102), and running it took about a minute at four threads, so its row reports no runs and the upstream total read from the front matter. Rejected: running it under the ratchet, a minute of CI and a list of nearly every run for 40 passes. `annexB` runs (about 7 seconds) under the ratchet like the other folders.
 

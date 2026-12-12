@@ -14,3 +14,8 @@ cd "$(dirname "$0")/.."
   test/intl402 \
   test/language \
   harness
+
+# JSONTestSuite's test_parsing measures JSON.parse, which lives here until
+# JSBuiltins splits out. Its latest commit, last pushed in November 2024.
+../../script/fetch-suite JSONTestSuite https://github.com/nst/JSONTestSuite 1ef36fa01286573e846ac449e8683f8833c5b26a \
+  test_parsing

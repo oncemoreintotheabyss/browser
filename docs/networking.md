@@ -32,6 +32,7 @@ The mixed content and upgrade-insecure-requests numbers are their generated file
 | WPT basic fetch (ported files)  |      25 |    25 |
 | WPT mixed content               |     542 |   542 |
 | WPT upgrade-insecure-requests   |     324 |   324 |
+| WPT CSP generated files         |   2,480 | 2,480 |
 | http-state cookie parser corpus |     195 |   222 |
 | HTTP caching tests (browser)    |     345 |   387 |
 

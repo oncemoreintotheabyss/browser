@@ -1,0 +1,1 @@
+- Made CORS-preflight requests, with a CORS-preflight cache, and ran WPT's CORS-preflight files.

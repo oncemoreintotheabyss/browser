@@ -14,6 +14,10 @@ let package = Package(
       targets: ["WebIDL"]
     )
   ],
+  dependencies: [
+    // Tests only: counts the subtests of web-platform-tests' webidl files.
+    .package(path: "../WPTSubtests")
+  ],
   targets: [
     .target(
       name: "WebIDL",
@@ -23,7 +27,7 @@ let package = Package(
     ),
     .testTarget(
       name: "WebIDLTests",
-      dependencies: ["WebIDL"],
+      dependencies: ["WebIDL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

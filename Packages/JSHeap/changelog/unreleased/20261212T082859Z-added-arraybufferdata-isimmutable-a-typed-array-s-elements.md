@@ -1,0 +1,1 @@
+- Added ArrayBufferData.isImmutable: a typed array's elements over an immutable buffer are read-only, non-configurable data properties, and [[Set]] on them fails.

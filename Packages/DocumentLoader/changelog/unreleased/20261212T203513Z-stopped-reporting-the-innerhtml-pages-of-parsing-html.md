@@ -1,0 +1,1 @@
+- Stopped reporting the innerHTML pages of parsing-html-fragments as not run, since DocumentParser reports them.

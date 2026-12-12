@@ -1,0 +1,1 @@
+- Fixed sniffing an MPEG-1 MP3 without ID3, the common kind, by reading the standard's bitrate table and frame scale as intended.

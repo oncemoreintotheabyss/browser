@@ -1,0 +1,1 @@
+- Changed the wpt css/selectors row to leave out css/selectors/old-tests, which Style runs and reports in its own row.

@@ -37,7 +37,6 @@ flex-item-compressible-001.html
 flex-item-compressible-002.html
 flex-item-contains-strict.html
 flex-item-min-max-width-intrinsic-contribution-001.html
-flex-item-percentage-height-img-001.html
 flex-minimum-height-flex-items-009.html
 flex-minimum-height-flex-items-010.html
 flex-minimum-size-003.html

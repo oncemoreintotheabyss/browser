@@ -112,6 +112,8 @@ In the order the milestones need them:
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **Intrinsic widths know one definite height: a stretched row flex item's** (issue 1124), carried as `IntrinsicWidths.definiteHeight` to the replaced boxes directly inside it, whose percentage heights (and so, through their ratios, widths) resolve against it. Known limit: boxes further down, and boxes whose own `height` is definite, are still measured with percentage heights as `auto` (issue 1168). Rejected: threading a full containing block through every intrinsic width, a larger change than the pages need yet.
+
 - **A flex item's automatic minimum is zero only on an axis it scrolls in** (issue 1013), as the current Flexbox and Overflow drafts say: `clip` does not scroll, and `visible` beside a scrollable value counts as `auto`. Style does not apply that computed-value rule yet (issue 1126), so `ComputedStyle.scrolls(horizontally:)` does. Rejected: the older Overflow text that turns `clip` into `hidden` beside a scrollable value, which would make the item scroll on both axes and contradicts the wpt page browsers pass.
 - **Quirks mode is a `DocumentLayout` parameter** (issue 1015), set by whoever lays the document out, since the DOM knows the mode. Rejected: carrying it in the styled tree, a StyleOutput contract change for a flag only Layout reads. The percentage height calculation quirk's walk up the ancestors is done on the way down (`ContainingBlock.quirkHeight`), and treats any height definite for percentages (a stretched flex item's) as "not auto", as browsers do.
 

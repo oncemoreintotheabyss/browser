@@ -26,6 +26,12 @@ struct IntrinsicSizes: Hashable, Sendable {
 /// percentages that would make the result cyclic.
 struct IntrinsicWidths {
   let measurer: StyledTextMeasurer
+  /// The content height of the box whose content sizes are asked for, when
+  /// it is definite though its `height` is `auto` (a stretched flex item's,
+  /// CSS Flexbox 1, section 9.8): the percentage heights of the replaced
+  /// boxes it contains resolve against it. Boxes further down are measured
+  /// without it.
+  var definiteHeight: Double?
 
   /// The widths of a block container's content box.
   func contentSizes(of box: Box) -> IntrinsicSizes {
@@ -78,7 +84,7 @@ struct IntrinsicWidths {
     func keyword(_ size: PreferredSize) -> IntrinsicSizes? {
       switch size {
       case .minContent, .maxContent, .fitContent:
-        let own = contents ?? contentSizes(of: box)
+        let own = contents ?? childContentSizes(of: box)
         contents = own
         if size == .minContent { return IntrinsicSizes(minimum: own.minimum, maximum: own.minimum) }
         if size == .maxContent { return IntrinsicSizes(minimum: own.maximum, maximum: own.maximum) }
@@ -90,7 +96,7 @@ struct IntrinsicWidths {
     if let width = contentWidth(style.width.lengthPercentage) {
       sizes = IntrinsicSizes(minimum: width, maximum: width)
     } else {
-      sizes = keyword(style.width) ?? contentSizes(of: box)
+      sizes = keyword(style.width) ?? childContentSizes(of: box)
     }
     if let maximum = contentWidth(style.maxWidth.lengthPercentage) {
       sizes = IntrinsicSizes(
@@ -108,6 +114,24 @@ struct IntrinsicWidths {
     }
     let outside = edges.horizontal + margins
     return IntrinsicSizes(minimum: sizes.minimum + outside, maximum: sizes.maximum + outside)
+  }
+
+  /// The content sizes of a box inside the one being measured: a replaced
+  /// one's percentage height resolves against `definiteHeight`, and
+  /// nothing further down knows it.
+  private func childContentSizes(of box: Box) -> IntrinsicSizes {
+    guard let content = box.replaced, let definiteHeight else {
+      return IntrinsicWidths(measurer: measurer).contentSizes(of: box)
+    }
+    let edges = BoxEdges(style: box.style, containingBlockWidth: 0)
+    let width = ReplacedSize(
+      of: box,
+      content: content,
+      edges: edges,
+      in: nil,
+      definiteHeight: definiteHeight
+    ).width
+    return IntrinsicSizes(minimum: width, maximum: width)
   }
 
   /// The width of the widest line when the box's inline content is broken

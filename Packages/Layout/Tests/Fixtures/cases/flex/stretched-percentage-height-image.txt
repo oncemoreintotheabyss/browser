@@ -1,0 +1,6 @@
+viewport 800x600
+block node=0 (0,0) 800x200
+  block node=1 (0,0) 800x200
+    block node=2 (0,0) 200x200 border=[5 5 5 5]
+      line (5,5) 190x193.2 baseline=190
+        atomicInline node=3 (5,5) 190x190

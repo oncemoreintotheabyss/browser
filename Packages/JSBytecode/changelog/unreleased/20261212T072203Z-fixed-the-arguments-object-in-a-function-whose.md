@@ -1,0 +1,1 @@
+- Fixed the arguments object in a function whose locals a closure captures.

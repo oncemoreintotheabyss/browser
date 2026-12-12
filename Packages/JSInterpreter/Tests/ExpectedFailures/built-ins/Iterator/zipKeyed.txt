@@ -6,7 +6,5 @@ iterables-iteration-get-own-property-abrupt-completion.js sloppy
 iterables-iteration-get-own-property-abrupt-completion.js strict
 iterables-iteration.js sloppy
 iterables-iteration.js strict
-iterator-zip-iteration.js sloppy
-iterator-zip-iteration.js strict
 padding-iteration.js sloppy
 padding-iteration.js strict

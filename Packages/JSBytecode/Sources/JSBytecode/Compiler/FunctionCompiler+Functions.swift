@@ -103,14 +103,17 @@ extension FunctionCompiler {
   /// The parts of FunctionDeclarationInstantiation that do not depend on
   /// the body: the function's own name, simple parameters kept in an
   /// environment, the arguments object, and `var` bindings in an
-  /// environment, which start undefined rather than empty.
+  /// environment, which start undefined rather than empty. The arguments
+  /// object comes first: the interpreter fills its register when the frame
+  /// is pushed, so no temporary may use that register before it is read.
   private mutating func initializeFunctionScope(isSimple: Bool) throws(JSCompileError) {
-    for scope in [functionScope]
-      + analysis.scopes(openedBy: analysis[functionScope].node).dropLast()
-    {
-      for binding in analysis[scope].bindings {
-        try initializeAtEntry(binding, isSimple: isSimple)
-      }
+    let scopes =
+      [functionScope] + analysis.scopes(openedBy: analysis[functionScope].node).dropLast()
+    let bindings = scopes.flatMap { analysis[$0].bindings }
+    let arguments = bindings.filter { analysis[$0].kind == .arguments }
+    let others = bindings.filter { analysis[$0].kind != .arguments }
+    for binding in arguments + others {
+      try initializeAtEntry(binding, isSimple: isSimple)
     }
   }
 

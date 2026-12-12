@@ -14,6 +14,7 @@ extension JSRuntime {
     defineGetter(
       promise, key: .symbol(symbols.species), name: "[Symbol.species]", context, Self.returnThis)
     defineMethod(prototype, "catch", 1, context, Self.promiseCatch)
+    defineMethod(prototype, "finally", 1, context, Self.promiseFinally)
     defineMethod(prototype, "then", 2, context, Self.promiseThen)
     defineToStringTag(prototype, "Promise")
   }

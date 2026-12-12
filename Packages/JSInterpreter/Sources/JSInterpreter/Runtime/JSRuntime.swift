@@ -60,6 +60,9 @@ public struct JSRuntime: ~Copyable {
   /// The promise jobs queued and not yet run or taken by the host, oldest
   /// first: HostEnqueuePromiseJob's queue.
   var pendingJobs: [PromiseJob] = []
+  /// HostPromiseRejectionTracker, if the host wants to hear of rejections
+  /// no handler saw.
+  public var promiseRejectionTracker: PromiseRejectionTracker?
 
   public init(policy: CollectionPolicy = .standard) {
     var heap = JSHeap(policy: policy)

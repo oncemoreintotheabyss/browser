@@ -51,6 +51,9 @@ enum InternalSlotKind: UInt8 {
   /// The record a GetCapabilitiesExecutor function captures: [[Resolve]]
   /// in `values[0]` and [[Reject]] in `values[1]`.
   case promiseCapability
+  /// The record Then Finally and Catch Finally functions share: onFinally
+  /// in `values[0]` and the constructor in `values[1]`.
+  case promiseFinally
   /// A promise job waiting in the queue: `PromiseJobKind` says what its
   /// values are.
   case promiseJob

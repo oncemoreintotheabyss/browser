@@ -18,4 +18,12 @@ struct ContainingBlock: Hashable, Sendable {
   /// The `direction` of the box that forms the containing block, which
   /// decides the side an over-constrained box gives way on.
   var direction: Direction
+
+  /// In quirks mode, what a percentage `height` resolves against when
+  /// `height` is nil: the height of the nearest ancestor the percentage
+  /// height calculation quirk stops at, or nil when that one has no
+  /// definite height either. Nil outside quirks mode, and for containing
+  /// blocks the quirk's walk does not go through (see
+  /// ``PercentageHeightQuirk``).
+  var quirkHeight: Double?
 }

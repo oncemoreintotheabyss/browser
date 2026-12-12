@@ -1,0 +1,44 @@
+{
+  "description": "The percentage height calculation quirk (Quirks Mode, section 3.5), in quirks mode. A height of 50% under the auto-height root and a box of auto height resolves against the viewport (300). One under a box of auto height inside a box 200 tall resolves against 200 (100); a min-height of 50% beside it is not part of the quirk and stays 0. One inside a flex item of auto height that is not stretched stops at the flex container, which is not a block container and has no height, so it is auto (0).",
+  "source": "own",
+  "quirksMode": true,
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block" },
+          "children": [{ "node": 3, "style": { "display": "block", "height": { "percent": 50 } } }]
+        },
+        {
+          "node": 4,
+          "style": { "display": "block", "height": 200 },
+          "children": [
+            {
+              "node": 5,
+              "style": { "display": "block" },
+              "children": [
+                { "node": 6, "style": { "display": "block", "height": { "percent": 50 } } },
+                { "node": 7, "style": { "display": "block", "height": 10, "min-height": { "percent": 50 } } }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 8,
+          "style": { "align-items": "flex-start", "display": "flex" },
+          "children": [
+            {
+              "node": 9,
+              "style": { "display": "block" },
+              "children": [{ "node": 10, "style": { "display": "block", "height": { "percent": 50 } } }]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

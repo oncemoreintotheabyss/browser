@@ -19,11 +19,17 @@ struct LayoutCase: Decodable {
   var viewport: Size
   var tree: StyledTree
 
+  /// Whether the document is in quirks mode; absent means no-quirks.
+  var quirksMode: Bool?
+
   /// The layout of the case's tree, as ``FragmentTree/dump()`` writes it.
   func dump() -> String {
-    DocumentLayout(viewport: viewport, textMeasurer: FixedWidthTextMeasurer())
-      .fragmentTree(for: tree)
-      .dump()
+    DocumentLayout(
+      viewport: viewport, textMeasurer: FixedWidthTextMeasurer(),
+      isQuirksMode: quirksMode ?? false
+    )
+    .fragmentTree(for: tree)
+    .dump()
   }
 }
 

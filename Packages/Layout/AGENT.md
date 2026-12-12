@@ -14,7 +14,7 @@ Consumed: `StyledTree` and `ComputedStyle` from `StyleOutput` (read its `AGENT.m
 
 Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values except `DocumentLayout` and the measuring protocol:
 
-- `DocumentLayout`: `DocumentLayout(viewport:textMeasurer:).fragmentTree(for:)` lays out a `StyledTree`.
+- `DocumentLayout`: `DocumentLayout(viewport:textMeasurer:isQuirksMode:).fragmentTree(for:)` lays out a `StyledTree`; `isQuirksMode` (default `false`) is true for a document in quirks mode, not limited-quirks.
 - `FragmentTree`: `viewport` and `root`. `dump()` gives a deterministic text form.
 - `Fragment`: one node of the layout tree, an enum: `.box(BoxFragment)`, `.line(LineFragment)`, `.text(TextFragment)`. `rectangle`, `node`, and `children` read the fields every case has.
 - `BoxFragment`: `kind` (`block`, `inline`, `atomicInline`), `node`, `borderBox`, `margin`, `border`, `padding`, `children`, and the derived `paddingBox` and `contentBox`.
@@ -111,6 +111,8 @@ In the order the milestones need them:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Quirks mode is a `DocumentLayout` parameter** (issue 1015), set by whoever lays the document out, since the DOM knows the mode. Rejected: carrying it in the styled tree, a StyleOutput contract change for a flag only Layout reads. The percentage height calculation quirk's walk up the ancestors is done on the way down (`ContainingBlock.quirkHeight`), and treats any height definite for percentages (a stretched flex item's) as "not auto", as browsers do.
 
 - **The "wpt css-flexbox" row's upstream total is the whole `css/css-flexbox` directory** (issue 579). The check-layout pages count one each, as the ratchet runs them, and `WPTNotRunYetTests` reports every other test file as not run yet, with its subtests counted in JavaScriptCore through the test-only dependency on `WPTSubtests` (a reftest counts one); the bootstrap fetches `common` and `resources` for it. The row went from 54 of 151 to 54 of about 2,600. Rejected: counting each check-layout page's checks as upstream's subtests, which would change the unit the ratchet passes and fails pages in.
 

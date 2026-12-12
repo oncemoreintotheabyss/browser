@@ -17,11 +17,17 @@ public struct DocumentLayout: Sendable {
   /// fonts, or its `FixedWidthTextMeasurer` in tests.
   public var textMeasurer: any TextMeasuring
 
+  /// Whether the document is in quirks mode, which turns on the layout
+  /// quirks of the [Quirks Mode Standard](https://quirks.spec.whatwg.org/).
+  /// Limited-quirks mode has none of them.
+  public var isQuirksMode: Bool
+
   /// Creates a layout for a viewport of the given size, measuring text with
-  /// `textMeasurer`.
-  public init(viewport: Size, textMeasurer: any TextMeasuring) {
+  /// `textMeasurer`, for a document in quirks mode or not.
+  public init(viewport: Size, textMeasurer: any TextMeasuring, isQuirksMode: Bool = false) {
     self.viewport = viewport
     self.textMeasurer = textMeasurer
+    self.isQuirksMode = isQuirksMode
   }
 
   /// Builds the box tree for a styled tree and lays it out.
@@ -37,9 +43,11 @@ public struct DocumentLayout: Sendable {
     let initialContainingBlock = ContainingBlock(
       width: viewport.width,
       height: viewport.height,
-      direction: root.style.direction
+      direction: root.style.direction,
+      quirkHeight: isQuirksMode ? viewport.height : nil
     )
-    let blockLayout = BlockLayout(measurer: StyledTextMeasurer(measurer: textMeasurer))
+    let blockLayout = BlockLayout(
+      measurer: StyledTextMeasurer(measurer: textMeasurer), isQuirksMode: isQuirksMode)
     var floats = FloatContext()
     let laidOut = blockLayout.layout(
       root, in: initialContainingBlock, at: .origin, floats: &floats)

@@ -6,6 +6,8 @@ import StyleOutput
 /// [CSS 2, section 9.4.1](https://drafts.csswg.org/css2/#block-formatting)
 struct BlockLayout {
   let measurer: StyledTextMeasurer
+  /// Whether the document is in quirks mode.
+  var isQuirksMode = false
 
   /// Sizes a block-level box at `position` in its block formatting context
   /// and places everything inside it. The floats of that context are in
@@ -36,11 +38,8 @@ struct BlockLayout {
       height.specified = specifiedHeight
     }
     let adjacency = MarginAdjacency(box: box, edges: edges, height: height)
-    let inside = ContainingBlock(
-      width: width.content,
-      height: height.forChildren,
-      direction: box.style.direction
-    )
+    let inside = childContainingBlock(
+      of: box, width: width.content, height: height.forChildren, in: containingBlock)
     let (marginTop, marginBottom) = Self.verticalMargins(of: box.style, in: containingBlock)
     let contents: BlockContents
     if box.establishesBlockFormattingContext {
@@ -75,6 +74,22 @@ struct BlockLayout {
     result.fragment.borderBox.size.height = contentHeight + edges.vertical
     OutsideMarker(blockLayout: self).place(of: box, in: &result.fragment, containingBlock: inside)
     return result
+  }
+
+  /// The containing block a box forms for its children: its content
+  /// width, its height when definite, and in quirks mode the height of the
+  /// percentage height calculation quirk.
+  private func childContainingBlock(
+    of box: Box, width: Double, height: Double?, in containingBlock: ContainingBlock
+  ) -> ContainingBlock {
+    ContainingBlock(
+      width: width,
+      height: height,
+      direction: box.style.direction,
+      quirkHeight: isQuirksMode
+        ? PercentageHeightQuirk.height(
+          forChildrenOf: box, forChildren: height, in: containingBlock) : nil
+    )
   }
 
   /// The used top and bottom margins.

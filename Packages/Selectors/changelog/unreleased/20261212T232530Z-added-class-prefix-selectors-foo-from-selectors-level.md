@@ -1,0 +1,1 @@
+- Added class prefix selectors (.foo-*) from Selectors Level 5, matched through a new SelectorTree.hasClass(where:_:).

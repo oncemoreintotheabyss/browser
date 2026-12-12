@@ -6,6 +6,10 @@ public enum SubclassSelector: Sendable, Hashable {
   case attribute(AttributeSelector)
   /// `.name`.
   case `class`(String)
+  /// `.prefix-*`, a class prefix selector (Selectors Level 5, section
+  /// 2.1): a class that starts with the prefix, which ends in a hyphen, and
+  /// goes on with a character that is not one.
+  case classPrefix(String)
   /// `#name`.
   case id(String)
   /// `&`, the nesting selector of CSS Nesting.

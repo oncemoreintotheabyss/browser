@@ -112,7 +112,7 @@ extension CompoundSelector {
     }
     for selector in subclassSelectors {
       switch selector {
-      case .attribute, .class: result.classes += 1
+      case .attribute, .class, .classPrefix: result.classes += 1
       case .id: result.identifiers += 1
       // Outside a nested style rule there is no parent selector list, so
       // the nesting selector's specificity is zero (CSS Nesting, section 4).

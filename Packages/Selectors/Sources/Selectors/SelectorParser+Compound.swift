@@ -75,7 +75,14 @@ extension SelectorParser {
         return .id(name)
       case .delimiter("."):
         cursor.consume()
-        return cursor.consumeIdentifier().map { .class($0) }
+        guard let name = cursor.consumeIdentifier() else { return nil }
+        // `.foo-*`: a class prefix selector (Selectors Level 5, section 2.1).
+        // After any other name, `*` is a universal selector out of place.
+        if name.hasSuffix("-"), cursor.isDelimiter("*") {
+          cursor.consume()
+          return .classPrefix(name)
+        }
+        return .class(name)
       case .delimiter("&"):
         cursor.consume()
         return .nesting

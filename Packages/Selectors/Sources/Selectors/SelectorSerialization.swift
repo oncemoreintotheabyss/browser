@@ -104,6 +104,7 @@ extension SubclassSelector {
     switch self {
     case .attribute(let attribute): attribute.serialization
     case .class(let name): "." + CSSSerialization.identifier(name)
+    case .classPrefix(let prefix): "." + CSSSerialization.identifier(prefix) + "*"
     case .id(let name): "#" + CSSSerialization.identifier(name)
     case .nesting: "&"
     case .pseudoClass(let pseudoClass): pseudoClass.serialization

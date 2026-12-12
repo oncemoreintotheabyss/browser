@@ -1,0 +1,7 @@
+{
+  "source": "Selectors Level 5, section 2.1: a class prefix selector is a class selector, which section 15 of Level 4 counts in B",
+  "cases": [
+    { "selector": ".foo-*", "specificity": [0, 1, 0] },
+    { "selector": "p.foo-*.bar-*", "specificity": [0, 2, 1] }
+  ]
+}

@@ -57,6 +57,8 @@ extension SelectorMatcher {
     case .class(let name):
       let ignoringCase = tree.isInQuirksModeDocument(element)
       return tree.hasClass(name, element, ignoringASCIICase: ignoringCase)
+    case .classPrefix(let prefix):
+      return hasClass(withPrefix: prefix, element)
     case .id(let name):
       return hasID(name, element)
     case .nesting:

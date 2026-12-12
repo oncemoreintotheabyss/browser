@@ -1,0 +1,1 @@
+- Ran web-platform-tests' fetch/api/request/request-cache-*.any.js through Fetch's cache modes and PrivateCache, with a port of request-cache.js and cache.py.

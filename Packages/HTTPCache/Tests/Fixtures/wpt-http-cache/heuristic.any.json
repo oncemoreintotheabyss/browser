@@ -1,0 +1,459 @@
+[
+  {
+    "name": "HTTP cache reuses an unknown response with Last-Modified based upon heuristic freshness when Cache-Control: public is present",
+    "requests": [
+      {
+        "response_status": [
+          299,
+          "Whatever"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ],
+          [
+            "Cache-Control",
+            "public"
+          ]
+        ]
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          299,
+          "Whatever"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not reuse an unknown response with Last-Modified based upon heuristic freshness when Cache-Control: public is not present",
+    "requests": [
+      {
+        "response_status": [
+          299,
+          "Whatever"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ]
+      },
+      {
+        "expected_type": "not_cached"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not reuse a redirected response with no max-age and no Last-Modified header",
+    "requests": [
+      {
+        "response_status": [
+          301,
+          "Moved Permanently"
+        ],
+        "response_headers": [
+          [
+            "Cache-Control",
+            "private"
+          ],
+          [
+            "Location",
+            "redirect_target"
+          ]
+        ]
+      },
+      {
+        "skip": true
+      },
+      {
+        "response_status": [
+          301,
+          "Moved Permanently"
+        ],
+        "response_headers": [
+          [
+            "Cache-Control",
+            "private"
+          ],
+          [
+            "Location",
+            "redirect_target"
+          ]
+        ],
+        "expected_type": "not_cached"
+      },
+      {
+        "skip": true
+      }
+    ],
+    "check_count": true
+  },
+  {
+    "name": "HTTP cache reuses a 200 OK response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          200,
+          "OK"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-200"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          200,
+          "OK"
+        ],
+        "response_body": "content-200"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 203 Non-Authoritative Information response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          203,
+          "Non-Authoritative Information"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-203"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          203,
+          "Non-Authoritative Information"
+        ],
+        "response_body": "content-203"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 204 No Content response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          204,
+          "No Content"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": ""
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          204,
+          "No Content"
+        ],
+        "response_body": ""
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 404 Not Found response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          404,
+          "Not Found"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-404"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          404,
+          "Not Found"
+        ],
+        "response_body": "content-404"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 405 Method Not Allowed response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          405,
+          "Method Not Allowed"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-405"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          405,
+          "Method Not Allowed"
+        ],
+        "response_body": "content-405"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 410 Gone response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          410,
+          "Gone"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-410"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          410,
+          "Gone"
+        ],
+        "response_body": "content-410"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 414 URI Too Long response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          414,
+          "URI Too Long"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-414"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          414,
+          "URI Too Long"
+        ],
+        "response_body": "content-414"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache reuses a 501 Not Implemented response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          501,
+          "Not Implemented"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-501"
+      },
+      {
+        "expected_type": "cached",
+        "response_status": [
+          501,
+          "Not Implemented"
+        ],
+        "response_body": "content-501"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not use a 201 Created response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          201,
+          "Created"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-201"
+      },
+      {
+        "expected_type": "not_cached",
+        "response_status": [
+          201,
+          "Created"
+        ],
+        "response_body": "content-201"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not use a 202 Accepted response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          202,
+          "Accepted"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-202"
+      },
+      {
+        "expected_type": "not_cached",
+        "response_status": [
+          202,
+          "Accepted"
+        ],
+        "response_body": "content-202"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not use a 403 Forbidden response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          403,
+          "Forbidden"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-403"
+      },
+      {
+        "expected_type": "not_cached",
+        "response_status": [
+          403,
+          "Forbidden"
+        ],
+        "response_body": "content-403"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not use a 502 Bad Gateway response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          502,
+          "Bad Gateway"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-502"
+      },
+      {
+        "expected_type": "not_cached",
+        "response_status": [
+          502,
+          "Bad Gateway"
+        ],
+        "response_body": "content-502"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not use a 503 Service Unavailable response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          503,
+          "Service Unavailable"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-503"
+      },
+      {
+        "expected_type": "not_cached",
+        "response_status": [
+          503,
+          "Service Unavailable"
+        ],
+        "response_body": "content-503"
+      }
+    ]
+  },
+  {
+    "name": "HTTP cache does not use a 504 Gateway Timeout response with Last-Modified based upon heuristic freshness",
+    "requests": [
+      {
+        "response_status": [
+          504,
+          "Gateway Timeout"
+        ],
+        "response_headers": [
+          [
+            "Last-Modified",
+            -300
+          ]
+        ],
+        "response_body": "content-504"
+      },
+      {
+        "expected_type": "not_cached",
+        "response_status": [
+          504,
+          "Gateway Timeout"
+        ],
+        "response_body": "content-504"
+      }
+    ]
+  }
+]

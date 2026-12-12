@@ -1,0 +1,4 @@
+HTTP cache stores partial content and reuses it
+HTTP cache stores partial response and serves smaller ranges from it (byte-range-spec)
+HTTP cache stores partial response and serves smaller ranges from it (absent last-byte-pos)
+HTTP cache stores partial response and serves smaller ranges from it (suffix-byte-range-spec)

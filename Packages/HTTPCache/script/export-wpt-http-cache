@@ -1,0 +1,88 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Regenerate Tests/Fixtures/wpt-http-cache/ and wpt-request-cache/ from
+# web-platform-tests at the pinned commit: the tests each of
+# fetch/http-cache/*.any.js and fetch/api/request/request-cache-*.any.js passes
+# to run_tests(), as JSON, and the suite's license. The files build their tests
+# with a little JavaScript (loops, http_content(), `now`), so Node evaluates
+# them, with http_content() made deterministic and `new Date()` the test
+# clock's start. Run it by hand after changing COMMIT; it needs Node, which the
+# tests and CI do not.
+#
+#   script/export-wpt-http-cache
+
+require 'English'
+require 'fileutils'
+require 'json'
+
+COMMIT = '81d7e265a21b36ca4e752e6359d2024d8fffba78'
+URL = 'https://github.com/web-platform-tests/wpt'
+# TestClock's start, in milliseconds since 1970.
+NOW = 1_800_000_000_000
+
+# Evaluates one test file in a context with what it calls at load, and prints
+# the tests it passes to run_tests().
+EVALUATE = <<~JAVASCRIPT
+  const fs = require('fs')
+  const vm = require('vm')
+  const [runner, file, page, now] = process.argv.slice(1)
+  class FixedDate extends Date {
+    constructor (...given) { if (given.length) { super(...given) } else { super(Number(now)) } }
+  }
+  let tests = null
+  const context = vm.createContext({
+    Date: FixedDate,
+    get_host_info: () => ({
+      HTTP_ORIGIN: 'http://web-platform.test:8000',
+      HTTP_REMOTE_ORIGIN: 'http://www1.web-platform.test:8000'
+    }),
+    location: { href: page + file.split('/').pop(), pathname: new URL(page).pathname }
+  })
+  vm.runInContext(fs.readFileSync(runner, 'utf8'), context)
+  context.http_content = key => `content-${key}`
+  context.run_tests = given => { tests = given }
+  vm.runInContext(fs.readFileSync(file, 'utf8'), context)
+  process.stdout.write(JSON.stringify(tests))
+JAVASCRIPT
+
+package = File.expand_path('..', __dir__)
+fixtures = File.join(package, 'Tests', 'Fixtures')
+Dir.chdir(package) do
+  system('../../script/fetch-suite', 'wpt', URL, COMMIT, 'fetch', exception: true)
+end
+suite = File.join(package, 'Suites', 'wpt')
+
+def export(files, runner:, page:, destination:)
+  FileUtils.mkdir_p(destination)
+  files.each do |file|
+    json = IO.popen(['node', '-e', EVALUATE, runner, file, page, NOW.to_s], &:read)
+    abort "node failed to export #{File.basename(file)}" unless $CHILD_STATUS.success?
+    name = File.basename(file, '.js')
+    File.write(File.join(destination, "#{name}.json"), "#{JSON.pretty_generate(JSON.parse(json))}\n")
+  end
+end
+
+def write_notes(destination, folder, suite)
+  license = File.read(File.join(suite, 'LICENSE.md'))
+  File.write(File.join(destination, 'LICENSE.md'), "# web-platform-tests license\n\n```text\n#{license.strip}\n```\n")
+  File.write(File.join(destination, 'SOURCE.md'),
+             "# Source\n\n<#{URL}> `#{folder}` at `#{COMMIT}`, exported by `script/export-wpt-http-cache`.\n")
+end
+
+http_cache = File.join(suite, 'fetch', 'http-cache')
+destination = File.join(fixtures, 'wpt-http-cache')
+export(Dir.glob(File.join(http_cache, '*.any.js')),
+       runner:      File.join(http_cache, 'http-cache.js'),
+       page:        'https://web-platform.test:8443/fetch/http-cache/',
+       destination: destination)
+write_notes(destination, 'fetch/http-cache/', suite)
+
+request = File.join(suite, 'fetch', 'api', 'request')
+destination = File.join(fixtures, 'wpt-request-cache')
+export(Dir.glob(File.join(request, 'request-cache-*.any.js')),
+       runner:      File.join(request, 'request-cache.js'),
+       page:        'http://web-platform.test:8000/fetch/api/request/',
+       destination: destination)
+write_notes(destination, 'fetch/api/request/request-cache-*.any.js', suite)
+puts "Exported #{URL} at #{COMMIT} to Tests/Fixtures/wpt-http-cache and wpt-request-cache"

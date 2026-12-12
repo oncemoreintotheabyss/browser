@@ -21,7 +21,7 @@ Consumed: `Fetch` (`HTTPCachePartition`, `StoredResponse`, `Request`, `Response`
 
 ## Conformance
 
-[http-tests/cache-tests](https://github.com/http-tests/cache-tests) (BSD-3-Clause, Mark Nottingham) at `3942fbfe1f6d23406e55b4120cde61da98080539`, the 387 tests a browser's cache runs (not `browser_skip`, not `cdn_only`). `script/test` runs them; there is nothing to bootstrap.
+[http-tests/cache-tests](https://github.com/http-tests/cache-tests) (BSD-3-Clause, Mark Nottingham) at `3942fbfe1f6d23406e55b4120cde61da98080539`, the 387 tests a browser's cache runs (not `browser_skip`, not `cdn_only`). `script/test` runs them from the committed export; `script/bootstrap` fetches the suite only for the report's commit.
 
 `CacheTestsConformanceTests` runs each test the way the suite's browser runner does: `CacheTestRun` ports `test-engine/client/test.mjs` (requests, `checkResponse`, the body check, `checkServerRequests`), and `CacheTestServer` ports `test-engine/server/handle-test.mjs` as a fake network under `Fetcher`, with `PrivateCache` in Fetch's default cache mode, each request with a client (the test page, as in the browser runner, so stale-while-revalidate responses are served), a yield after each response so a background revalidation finishes, and a `TestClock` that a pause moves by three seconds. Failure messages are upstream's; `HTTPCACHE_PRINT_FAILURES=1 script/test` prints them.
 
@@ -31,11 +31,46 @@ Consumed: `Fetch` (`HTTPCachePartition`, `StoredResponse`, `Request`, `Response`
 
 The ratchet: `Tests/ExpectedFailures/cache-tests/<suite id>.txt` lists the test ids expected to fail. `HTTPCACHE_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Of the 32, 4 are `required`: serving stale on a disconnect when `must-revalidate` or `no-cache` forbids it (upstream wants a 504, which only a proxy can give; a browser's fetch rejects, as here), and `Set-Cookie` in a cached response (Fetch's filtered response hides it, as a browser's does). The rest are `optimal` or `check`: a `Warning` header on a stale response (RFC 9111 dropped it), serving stale on a 503 without `stale-if-error`, storing partial content whose `Content-Range` disagrees with its body, freshening with a 410 to `HEAD`, repeated or malformed `max-age`, and interim responses (Fetch skips them).
 
-`PrivateCacheTests` covers what the suite does not: streamed bodies, the disk store, `Age`.
+web-platform-tests' `fetch/http-cache/*.any.js` (BSD-3-Clause) at `81d7e265a21b36ca4e752e6359d2024d8fffba78`, Fetch's pin, the 12 files that need no frames, popups, or authentication; they report in Fetch's "wpt fetch" row. `script/bootstrap` fetches the suite's `fetch` folder for the report's commit; the tests read `Tests/Fixtures/wpt-http-cache/`, each file's tests as its `run_tests()` call receives them, exported by `script/export-wpt-http-cache` (Node, by hand). `WPTHTTPCacheTests` runs them as a browser page would: `WPTHTTPCacheRun` ports `http-cache.js` (templates, `fetch()` from the page in "cors" mode, `checkResponse`, the body check, `checkRequests`), and `WPTHTTPCacheServer` ports `resources/http-cache.py` as a fake network, its data given rather than sent in `Test-Requests`. The ratchet's lists are `Tests/ExpectedFailures/wpt/fetch/http-cache/<file>.txt`, by subtest name.
+
+| File | Passing | Total |
+| --- | ---: | ---: |
+| `304-update.any.js` | 5 | 5 |
+| `cache-mode.any.js` | 5 | 5 |
+| `cc-request.any.js` | 12 | 12 |
+| `credentials.tentative.any.js` | 0 | 2 |
+| `freshness.any.js` | 17 | 17 |
+| `heuristic.any.js` | 17 | 17 |
+| `invalidate.any.js` | 15 | 15 |
+| `no-vary-search.tentative.any.js` | 7 | 13 |
+| `partial.any.js` | 5 | 9 |
+| `post-patch.any.js` | 0 | 2 |
+| `status.any.js` | 26 | 26 |
+| `vary.any.js` | 14 | 14 |
+
+The 14 failures: `No-Vary-Search`, which the cache does not read; keying stored responses by credentials mode (Firefox's behaviour, which the tentative file expects); the four 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
+
+The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start. `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw), and `WPTRequestCacheServer` ports `resources/cache.py` for every origin. Lists are `Tests/ExpectedFailures/wpt/fetch/api/request/<file>.txt`.
+
+| File | Passing | Total |
+| --- | ---: | ---: |
+| `request-cache-default-conditional.any.js` | 40 | 40 |
+| `request-cache-default.any.js` | 8 | 8 |
+| `request-cache-force-cache.any.js` | 16 | 16 |
+| `request-cache-no-cache.any.js` | 2 | 4 |
+| `request-cache-no-store.any.js` | 8 | 8 |
+| `request-cache-only-if-cached.any.js` | 14 | 14 |
+| `request-cache-reload.any.js` | 12 | 12 |
+
+The 2 failures: "no-cache" mode does not validate a fresh response whose age is 0, since the `max-age=0` Fetch sends for it allows an age of 0 (RFC 9111 section 5.2.1.1). Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
+
+`PrivateCacheTests` covers what the suites do not: streamed bodies, the disk store, `Age`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **web-platform-tests' `fetch/http-cache` and `request-cache` tests are exported to JSON by Node and committed, like cache-tests.** The files build their tests with a little JavaScript (loops over statuses, `http_content()`, `location`, `now`), which `script/export-wpt-http-cache` evaluates with `http_content()` made deterministic and `new Date()` the test clock's start. Rejected: evaluating them in JavaScriptCore at test time (Fetch's subtest counter does, but the tests would then depend on a JavaScript engine to read data), and transcribing them by hand. The port keeps `http-cache.js`'s quirks: a sent header is compared only when its third member is `true`, a request marked `skip` shifts the data of the requests after it, and a request that never reached the server fails only when its entry is checked.
 
 - **`Accept-Language` is matched as a set of lowercased ranges with their qvalues, and a request whose only first choice is the stored `Content-Language`, exactly, is given that response.** A range is not matched by prefix (`de` to `de-CH`, either way), and two first choices of equal quality do not count as preferring either, since the server may hold a variant for each. Other `Vary`ing fields are still compared as they are.
 - **`immutable` is applied in the cache alone: a fresh `immutable` response ignores the request's `max-age`**, which Fetch's "no-cache" mode (a reload) sends. A force reload is Fetch's "reload" or "no-store" mode, which never asks the cache, so Fetch needs no flag for it. Request `no-cache` and `Pragma` still validate.

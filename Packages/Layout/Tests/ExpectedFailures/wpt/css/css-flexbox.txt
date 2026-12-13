@@ -39,15 +39,9 @@ align-items-baseline-column-vert-rl-grid-item.html
 align-items-baseline-column-vert-rl-items.html
 align-items-baseline-column-vert-rl-table-item.html
 align-items-baseline-column-vert.html
-align-items-baseline-row-horz.html
 align-items-baseline-row-vert.html
-align-items-baseline-vert-lr-column-horz-flexbox-item.html
-align-items-baseline-vert-lr-column-horz-grid-item.html
 align-items-baseline-vert-lr-column-horz-table-item.html
-align-items-baseline-vert-rl-column-horz-flexbox-item.html
-align-items-baseline-vert-rl-column-horz-grid-item.html
 align-items-baseline-vert-rl-column-horz-table-item.html
-align-self-baseline-with-flex-wrap.html
 alignment/flex-align-baseline-001.html
 alignment/flex-align-baseline-002.html
 alignment/flex-align-baseline-003.html

@@ -1,0 +1,134 @@
+{
+  "description": "align-items: baseline. In a row, the item furthest from its cross-start margin edge to its baseline sits at the top: a 30-tall line of Ahem at 30 with a top margin of 5 has its baseline 29 down, one at 20 has it 16 down, and an empty 40-tall item synthesizes one at its bottom border edge, 40 down, so the first two go to 16 and 24 and the line is 46 tall (the 30-high item's 6 below its baseline added); an item with align-self: flex-start stays at 0. With wrap-reverse the cross start is the bottom: a 10-tall item and a 30-tall one with margins 2 and 5 meet 5 above the bottom of a 50-tall container, at 35 and 15. In a column the items have no baseline across, so one is synthesized at the left border edge: a 10-wide item goes to 2, beside a 30-wide one with a left margin of 2.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "flex",
+            "align-items": "baseline",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ]
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 30,
+                "margin-top": 5
+              },
+              "children": [{ "node": 4, "text": "a" }]
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 20
+              },
+              "children": [{ "node": 6, "text": "b" }]
+            },
+            {
+              "node": 7,
+              "style": {
+                "display": "block",
+                "height": 40,
+                "width": 40
+              }
+            },
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "height": 10,
+                "width": 10,
+                "align-self": "flex-start"
+              }
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "flex",
+            "align-items": "baseline",
+            "flex-wrap": "wrap-reverse",
+            "height": 50
+          },
+          "children": [
+            {
+              "node": 10,
+              "style": {
+                "display": "block",
+                "height": 10,
+                "width": 10
+              }
+            },
+            {
+              "node": 11,
+              "style": {
+                "display": "block",
+                "height": 30,
+                "width": 10,
+                "margin-top": 2,
+                "margin-bottom": 5
+              }
+            }
+          ]
+        },
+        {
+          "node": 12,
+          "style": {
+            "display": "flex",
+            "align-items": "baseline",
+            "flex-direction": "column",
+            "width": 100
+          },
+          "children": [
+            {
+              "node": 13,
+              "style": {
+                "display": "block",
+                "height": 10,
+                "width": 10
+              }
+            },
+            {
+              "node": 14,
+              "style": {
+                "display": "block",
+                "height": 10,
+                "width": 30,
+                "margin-left": 2,
+                "margin-right": 5
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

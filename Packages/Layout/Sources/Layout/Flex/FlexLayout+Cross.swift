@@ -2,18 +2,17 @@ import StyleOutput
 
 extension FlexLayout {
   /// Lays each item out at its main size, then works out each line's cross
-  /// size (section 9.4, steps 7 to 11): the largest outer cross size on it,
-  /// or the container's cross size for a single line when that is
+  /// size (section 9.4, steps 7 to 11): from its items' outer cross sizes
+  /// and baselines (`crossSize(of:_:)`), or the container's cross size for a single line when that is
   /// definite, with `align-content: stretch` (and `normal`) sharing what a
   /// definite cross size leaves among the lines. Items that stretch are
   /// laid out again at the line's cross size.
   func lineCrossSizes(lines: [FlexLine], items: inout [FlexItem]) -> [Double] {
     for index in items.indices {
       layOut(&items[index], crossSize: axes.isMainHorizontal ? nil : items[index].crossSize)
+      items[index].baseline = baseline(of: items[index])
     }
-    var sizes = lines.map { line in
-      line.items.reduce(0.0) { max($0, items[$1].outerCross(axes)) }
-    }
+    var sizes = lines.map { crossSize(of: $0, items) }
     if let crossSpace {
       if !axes.isMultiLine, !sizes.isEmpty {
         sizes[0] = crossSpace

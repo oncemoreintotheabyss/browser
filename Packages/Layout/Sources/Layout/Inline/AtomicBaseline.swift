@@ -25,6 +25,24 @@ struct AtomicBaseline {
 }
 
 extension BoxFragment {
+  /// The baseline of the first line box in normal flow inside the box,
+  /// measured down from the top of its border box, or nil when it has none.
+  var firstBaseline: Double? {
+    for child in children {
+      switch child {
+      case .line(let line):
+        return line.rectangle.origin.y + line.baseline
+      case .box(let box) where box.kind == .block:
+        if let baseline = box.firstBaseline {
+          return box.borderBox.origin.y + baseline
+        }
+      case .box, .text:
+        continue
+      }
+    }
+    return nil
+  }
+
   /// The baseline of the last line box in normal flow inside the box,
   /// measured down from the top of its border box, or nil when it has none.
   var lastBaseline: Double? {

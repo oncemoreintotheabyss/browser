@@ -1,0 +1,1 @@
+- Flex items with align-self: baseline line up by their first baselines, synthesized from the border box when they have none, and lines are sized to fit them.

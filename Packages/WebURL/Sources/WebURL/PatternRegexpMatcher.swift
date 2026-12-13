@@ -7,11 +7,15 @@ import ICU
 /// value; each match compiles the expression again. The initializer compiles
 /// it once to report an invalid expression up front, as the standard does.
 struct PatternRegexpMatcher: Sendable, Hashable {
+  /// The expression in ECMAScript syntax.
   let source: String
+  /// The same expression in ICU's syntax.
+  let icuSource: String
   let ignoresCase: Bool
 
   init(source: String, ignoresCase: Bool) throws(URLPatternError) {
     self.source = source
+    icuSource = try ECMAScriptRegexpTranslator().icuPattern(from: source)
     self.ignoresCase = ignoresCase
     guard withRegularExpression({ _ in true }) == true else {
       throw URLPatternError("The regular expression \(source) is not valid.")
@@ -59,7 +63,7 @@ struct PatternRegexpMatcher: Sendable, Hashable {
   private func withRegularExpression<Result>(
     _ body: (OpaquePointer) -> Result
   ) -> Result? {
-    let pattern = Array(source.utf16)
+    let pattern = Array(icuSource.utf16)
     let flags = ignoresCase ? UInt32(UREGEX_CASE_INSENSITIVE.rawValue) : 0
     var status = U_ZERO_ERROR
     let regularExpression = uregex_open(pattern, Int32(pattern.count), flags, nil, &status)

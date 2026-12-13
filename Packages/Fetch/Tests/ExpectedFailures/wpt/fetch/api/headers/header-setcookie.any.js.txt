@@ -1,1 +1,0 @@
-Set-Cookie is a forbidden response header

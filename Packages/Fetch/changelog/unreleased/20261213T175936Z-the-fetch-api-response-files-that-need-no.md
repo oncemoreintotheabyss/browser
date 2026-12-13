@@ -1,0 +1,1 @@
+- The fetch/api/response files that need no server and no streams run through WPTTestharness.

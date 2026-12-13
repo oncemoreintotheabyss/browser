@@ -8,13 +8,13 @@ import Testing
 import WPTSubtests
 import WPTTestharness
 
-/// The `fetch/api/headers/` files that test the `Headers` class without a server, run as a
-/// browser would: through `WPTTestharness`, in JavaScriptCore with the DOM bindings and
-/// upstream's `testharness.js`, the class applying this package's header rules
-/// (`PageHeaderRules`). Subtests that build a `Request` or `Response` fail until the bindings
-/// have them. A subtest `WPTSubtestCounter` counts beyond those the page registered fails,
-/// so a file's total does not shrink.
-@Suite struct WPTHeadersClassTests {
+/// The `fetch/api/` files that test the `Headers` and `Response` classes without a server, run
+/// as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM bindings and
+/// upstream's `testharness.js`, the classes applying this package's header rules
+/// (`PageHeaderRules`). Subtests that need `Request`, streams, or `Blob` fail until the
+/// bindings have them. A subtest `WPTSubtestCounter` counts beyond those the page registered
+/// fails, so a file's total does not shrink.
+@Suite struct WPTFetchClassesTests {
   static let files = [
     "fetch/api/headers/header-forbidden-compression-dictionary.tentative.any.js",
     "fetch/api/headers/header-setcookie.any.js",
@@ -27,6 +27,14 @@ import WPTTestharness
     "fetch/api/headers/headers-normalize.any.js",
     "fetch/api/headers/headers-record.any.js",
     "fetch/api/headers/headers-structure.any.js",
+    "fetch/api/response/response-consume-empty.any.js",
+    "fetch/api/response/response-error.any.js",
+    "fetch/api/response/response-init-001.any.js",
+    "fetch/api/response/response-init-002.any.js",
+    "fetch/api/response/response-init-contenttype.any.js",
+    "fetch/api/response/response-static-error.any.js",
+    "fetch/api/response/response-static-json.any.js",
+    "fetch/api/response/response-static-redirect.any.js",
   ]
 
   @MainActor

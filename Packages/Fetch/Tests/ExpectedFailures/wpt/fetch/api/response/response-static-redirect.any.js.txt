@@ -1,0 +1,10 @@
+Check default redirect response
+Check response returned by static method redirect(), status = 301
+Check response returned by static method redirect(), status = 302
+Check response returned by static method redirect(), status = 303
+Check response returned by static method redirect(), status = 307
+Check response returned by static method redirect(), status = 308
+Check error returned when giving invalid status to redirect(), status = 200
+Check error returned when giving invalid status to redirect(), status = 309
+Check error returned when giving invalid status to redirect(), status = 400
+Check error returned when giving invalid status to redirect(), status = 500

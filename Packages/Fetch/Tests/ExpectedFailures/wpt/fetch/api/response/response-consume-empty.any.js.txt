@@ -1,0 +1,12 @@
+Consume response's body as blob
+Consume response's body as formData with correct multipart type (error case)
+Consume response's body as formData with correct urlencoded type
+Consume response's body as formData without correct type (error case)
+(harness)
+Consume empty blob response body as arrayBuffer
+Consume empty text response body as arrayBuffer
+Consume empty blob response body as text
+Consume empty text response body as text
+Consume empty URLSearchParams response body as text
+Consume empty FormData response body as text
+Consume empty ArrayBuffer response body as text

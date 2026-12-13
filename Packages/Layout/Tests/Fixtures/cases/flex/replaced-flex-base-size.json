@@ -1,0 +1,25 @@
+{
+  "description": "A replaced flex item's flex base size ignores its min and max main sizes, which clamp only its hypothetical main size (CSS Flexbox 1, section 9.2, step 3). An image 300 wide with max-width: 100 and a box 300 wide in a row 300 wide: both shrink in proportion to a base size of 300, the image is frozen at 100 (and 10 / 3 tall, by its ratio), and the box gets the other 200.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-flexbox/flex-base-size-ignores-min-max-width-002.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "align-items": "flex-start", "display": "flex", "width": 300 },
+          "children": [
+            { "node": 3, "style": { "display": "inline", "max-width": 100, "min-width": 0 }, "replaced": { "image": 1, "naturalWidth": 300, "naturalHeight": 10 } },
+            {
+              "node": 4,
+              "style": { "display": "block", "min-width": 0 },
+              "children": [{ "node": 5, "style": { "display": "block", "height": 10, "width": 300 } }]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

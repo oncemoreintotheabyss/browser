@@ -1,0 +1,1 @@
+- A replaced flex item's flex base size ignores its min-width and max-width, which clamp only its hypothetical main size.

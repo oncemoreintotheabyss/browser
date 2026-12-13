@@ -24,7 +24,6 @@ flex-aspect-ratio-img-column-011.html
 flex-aspect-ratio-img-column-017.html
 flex-aspect-ratio-img-row-005.html
 flex-aspect-ratio-img-row-013.html
-flex-base-size-ignores-min-max-width-002.html
 flex-base-size-ignores-min-max-width-003.html
 flex-basis-009.html
 flex-basis-014.html

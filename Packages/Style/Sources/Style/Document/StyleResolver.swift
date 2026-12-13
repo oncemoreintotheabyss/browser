@@ -47,7 +47,7 @@ public struct StyleResolver: Sendable {
       policy: policy
     )
     var styled = builder.build(document: document)
-    styled.markCanvases(in: tree)
+    styled.markCanvases(in: tree, scripting: environment.scripting)
     styled.markFormControls(in: tree) { fontMetrics?.metrics(of: $0) ?? .fallback }
     return styled
   }

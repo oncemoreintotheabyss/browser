@@ -44,6 +44,7 @@ final class DOMBindings {
     "CSSStyleDeclaration",
     "Window",
     "Timers",
+    "AbortSignal",
     "Blob",
     "FormData",
     "URLSearchParams",

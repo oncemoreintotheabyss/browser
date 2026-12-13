@@ -11,8 +11,17 @@ public struct StyledPage: Sendable {
   /// The images, by the number each `ReplacedContent.image` gives.
   public var images: [ImageIdentifier: CGImage]
 
-  public init(tree: StyledTree, images: [ImageIdentifier: CGImage] = [:]) {
+  /// Whether the document is in quirks mode, which Layout's quirks need.
+  /// Limited-quirks mode has none of them, so it is false then.
+  public var isQuirksMode: Bool
+
+  public init(
+    tree: StyledTree,
+    images: [ImageIdentifier: CGImage] = [:],
+    isQuirksMode: Bool = false
+  ) {
     self.tree = tree
     self.images = images
+    self.isQuirksMode = isQuirksMode
   }
 }

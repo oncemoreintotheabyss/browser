@@ -15,6 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../JSLexer"),
     .package(path: "../JSRegExp"),
   ],
@@ -28,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSParserTests",
-      dependencies: ["JSParser"],
+      dependencies: ["ConformanceRunner", "JSParser"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

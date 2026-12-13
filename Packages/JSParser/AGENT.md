@@ -77,11 +77,10 @@ Each run is scored under one of two ratchets:
 - **Reject**: a test with `negative: phase: parse` must throw a `JSSyntaxError`.
 - **Parse**: every other test must parse. That includes tests whose error comes later (`phase: resolution` or `runtime`).
 
-The expected failures are in `Tests/ExpectedFailures/<Parse or Reject>/`, one list per upstream directory, one run per line (`file.js mode`).
+Both run on ConformanceRunner a directory at a time (`Support/Test262Ratchet.swift`): one row per upstream directory, and one list per directory in `Tests/ExpectedFailures/<Parse or Reject>/test262/test/<directory>.txt`, one run per line (`file.js mode`). The two ratchets cover the same directories, so `PackageFolders.keepingLists(under:)` keeps their lists apart.
 A failure that is not listed fails the test run, and so does a listed run that no longer fails, so the lists only shrink.
-After a fix, `JSPARSER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists; read the diff before committing it.
-Both write their counts to `.build/conformance/` as `test262 parse` and `test262 reject`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
-Each reports its upstream total, the runs the front matter of every test file in both folders asks for, counted without parsing (`Test262.upstreamRunCounts()`); it equals the runs made, since every file is parsed.
+After a fix, `CONFORMANCE_RATCHET=tighten script/test` drops the runs that pass, and `CONFORMANCE_RATCHET=record` rewrites the lists; read the diff before committing it.
+The directories add up to the report's `test262 parse` and `test262 reject` rows. Every run is parsed, so each row's upstream total is the runs made.
 
 The front matter is YAML. `Tests/JSParserTests/Support/YAMLSubsetParser.swift` is a small parser for the subset test262 writes, and `Test262Metadata` reads `flags`, `features`, and `negative` from its result.
 

@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import JSLexer
 import JSParser
@@ -17,20 +18,14 @@ enum Test262 {
   /// packages, which may have fetched more; only these are run.
   static let folders = ["annexB/language", "language"]
 
-  /// One ratchet's score for a directory: how many runs it made and which of them failed. A run is
-  /// one test file parsed in one mode, written `file.js mode`.
-  struct Tally: Sendable {
-    var runCount = 0
-    var failures: [String] = []
-  }
-
-  /// A directory's score under both ratchets.
+  /// A directory's outcomes under both ratchets. A run is one test file parsed in one mode,
+  /// written `file.js mode`.
   struct DirectoryResult: Sendable {
     /// Tests that must parse.
-    var parse = Tally()
+    var parse: [CaseResult] = []
 
     /// Negative syntax tests, which must be rejected.
-    var reject = Tally()
+    var reject: [CaseResult] = []
   }
 
   /// Every directory below `folders` that holds test files, relative to `testRoot`, sorted.
@@ -55,25 +50,6 @@ enum Test262 {
       (try? FileManager.default.contentsOfDirectory(
         atPath: testRoot.appending(path: directory).path)) ?? []
     return names.filter(isTestFile).sorted()
-  }
-
-  /// How many runs every test file in `folders` asks for under each ratchet, counted from the front
-  /// matter without parsing anything: what the suite has upstream.
-  static func upstreamRunCounts() -> (parse: Int, reject: Int) {
-    var counts = (parse: 0, reject: 0)
-    for directory in directories() {
-      for fileName in testFileNames(in: directory) {
-        let url = testRoot.appending(path: directory).appending(path: fileName)
-        let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
-        let metadata = Test262Metadata(source: source)
-        if metadata.isNegativeSyntax {
-          counts.reject += metadata.modes.count
-        } else {
-          counts.parse += metadata.modes.count
-        }
-      }
-    }
-    return counts
   }
 
   /// Files with `_FIXTURE` in their name are helpers that tests import, not tests.
@@ -103,20 +79,22 @@ enum Test262 {
       guard let data = try? Data(contentsOf: url),
         let source = String(validating: data, as: UTF8.self)
       else {
-        result.parse.runCount += 1
-        result.parse.failures.append("\(fileName) unreadable")
+        result.parse.append(
+          CaseResult(id: "\(fileName) unreadable", outcome: .error("not readable as UTF-8")))
         continue
       }
       let metadata = Test262Metadata(source: source)
       for mode in metadata.modes {
         let run = "\(fileName) \(mode.rawValue)"
-        let isRejected = syntaxError(in: source, mode: mode) != nil
+        let error = syntaxError(in: source, mode: mode)
         if metadata.isNegativeSyntax {
-          result.reject.runCount += 1
-          if !isRejected { result.reject.failures.append(run) }
+          let outcome: Outcome =
+            error == nil ? .fail(expected: "a syntax error", actual: "parsed") : .pass
+          result.reject.append(CaseResult(id: run, outcome: outcome))
         } else {
-          result.parse.runCount += 1
-          if isRejected { result.parse.failures.append(run) }
+          let outcome: Outcome =
+            error.map { .fail(expected: "parses", actual: "\($0)") } ?? .pass
+          result.parse.append(CaseResult(id: run, outcome: outcome))
         }
       }
     }

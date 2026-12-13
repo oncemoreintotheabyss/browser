@@ -1,0 +1,1 @@
+- Added SkipReason.notSupported(decision:), for a case that tests something decided against.

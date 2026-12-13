@@ -28,33 +28,33 @@ It consumes nothing from other packages. Its tests use `WPTSubtests` to count we
 
 After making cases pass, run `WEBIDL_TIGHTEN_RATCHET=1 script/test` to drop them from the lists. A new failure must be fixed, not listed. `WEBIDL_PRINT_DIAGNOSTICS=1` prints every diagnostic of the WPT and webidl2.js runs.
 
-### Totals
+### Known failures
 
-WPT `interfaces/`: 362 files, 3767 definitions as parsed. 360 files parse. Merged: 2868 definitions, of which 1173 are interfaces with 9752 members (mixins included, inherited members not), 133 namespace members, 3411 dictionary members. 303 files validate without an error; the merged set has 166 errors, all listed.
+How many pass is on the conformance site's rows for [WPT `interfaces/` parsing](https://oncemoreintotheabyss.github.io/browser/spec/javascript/wpt-interfaces-parse/), [webidl2.js syntax](https://oncemoreintotheabyss.github.io/browser/spec/javascript/webidl2-js-syntax/), and [webidl2.js invalid](https://oncemoreintotheabyss.github.io/browser/spec/javascript/webidl2-js-invalid/).
 
-The two files that do not parse, `mediacapture-surface-control.idl` and `webrtc-ice.idl`, declare a `constructor()` in a partial interface, which the grammar does not allow ([PartialInterfaceMember](https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember) has no `Constructor`). The rest of each partial interface is kept.
+The files that do not parse, `mediacapture-surface-control.idl` and `webrtc-ice.idl`, declare a `constructor()` in a partial interface, which the grammar does not allow ([PartialInterfaceMember](https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember) has no `Constructor`). The rest of each partial interface is kept.
 
-The 166 validation errors are, as far as checked, real departures from the specification's text in the upstream IDL, not bugs here:
+The validation errors of the merged set are, as far as checked, real departures from the specification's text in the upstream IDL, not bugs here:
 
-| Errors | Rule | What |
-|---:|---|---|
-| 48 | `invalid-member-extended-attribute` | `[SameObject]` on `FrozenArray`, `ArrayBuffer` and SVG types, `[NewObject]` returning an unknown SVG type |
-| 47 | `unknown-type` | `WindowProxy` (15, which HTML uses as a type but no IDL defines), `SVGPoint`, `SVGRect`, `SVGMatrix` (legacy aliases, not types), three in a tentative file |
-| 24 | `invalid-frozen-array` | `FrozenArray` of dictionaries, or as an argument's type |
-| 16 | `duplicate-definition` | a `.tentative.idl` file redefining what another file defines |
-| 9 | `duplicate-member` | the same, for members |
-| 4 | `invalid-union` | dictionaries, or an interface and its parent, in one union |
-| 4 | `invalid-default-value` | `{}` as the default of a `record`, `null` for a non-nullable dictionary |
-| 3 | `nullable-dictionary` | a nullable dictionary as a dictionary member's type |
-| 3 | `dictionary-includes-itself` | `HIDCollectionInfo`, `RouterCondition` |
-| 2 | `syntax` | the two files above |
-| 2 | `extended-attribute-target` | `[SameObject]` on an operation, `[EnforceRange]` on an attribute rather than its type |
-| 1 | `typedef-of-typedef` | `HashAlgorithmIdentifier` |
-| 1 | `overload-prefix-mismatch` | `URLPattern`'s constructors differ in optionality before the distinguishing argument |
-| 1 | `invalid-attribute-type` | a nullable dictionary attribute |
-| 1 | `invalid-annotated-type` | `[EnforceRange]` in a read only attribute |
+| Rule | What |
+|---|---|
+| `invalid-member-extended-attribute` | `[SameObject]` on `FrozenArray`, `ArrayBuffer` and SVG types, `[NewObject]` returning an unknown SVG type |
+| `unknown-type` | `WindowProxy` (which HTML uses as a type but no IDL defines), `SVGPoint`, `SVGRect`, `SVGMatrix` (legacy aliases, not types), some in a tentative file |
+| `invalid-frozen-array` | `FrozenArray` of dictionaries, or as an argument's type |
+| `duplicate-definition` | a `.tentative.idl` file redefining what another file defines |
+| `duplicate-member` | the same, for members |
+| `invalid-union` | dictionaries, or an interface and its parent, in one union |
+| `invalid-default-value` | `{}` as the default of a `record`, `null` for a non-nullable dictionary |
+| `nullable-dictionary` | a nullable dictionary as a dictionary member's type |
+| `dictionary-includes-itself` | `HIDCollectionInfo`, `RouterCondition` |
+| `syntax` | the files above that do not parse |
+| `extended-attribute-target` | `[SameObject]` on an operation, `[EnforceRange]` on an attribute rather than its type |
+| `typedef-of-typedef` | `HashAlgorithmIdentifier` |
+| `overload-prefix-mismatch` | `URLPattern`'s constructors differ in optionality before the distinguishing argument |
+| `invalid-attribute-type` | a nullable dictionary attribute |
+| `invalid-annotated-type` | `[EnforceRange]` in a read only attribute |
 
-webidl2.js: 64 of 68 valid files parse; all 102 invalid files are rejected on the right line. The valid files that do not parse use syntax the specification has since dropped or never had: `stringifier DOMString ();` (stringifier operations), and extended attributes whose right-hand side is a list of strings or decimals. A syntax error in a member drops only that member, not its definition, so `operation-nameless.webidl`'s stringifier operation does not hide the nameless operations above it. A few invalid files pass on the right line for a different error than webidl2.js reports (an unknown type where webidl2.js names a migration, for example).
+webidl2.js: every invalid file is rejected on the right line. The valid files that do not parse use syntax the specification has since dropped or never had: `stringifier DOMString ();` (stringifier operations), and extended attributes whose right-hand side is a list of strings or decimals. A syntax error in a member drops only that member, not its definition, so `operation-nameless.webidl`'s stringifier operation does not hide the nameless operations above it. A few invalid files pass on the right line for a different error than webidl2.js reports (an unknown type where webidl2.js names a migration, for example).
 
 ### What is checked
 

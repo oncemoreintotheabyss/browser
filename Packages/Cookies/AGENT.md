@@ -39,14 +39,9 @@ Run `script/bootstrap` once, then `script/test`. Suites, pinned in `script/boots
 - [http-state](https://github.com/abarth/http-state) at `155e45c6168e6de2eb727193010fd12e3c789185`, its last commit (2017; the repository is still at that address and not archived). It has no license file; its README says every contribution is an IETF Contribution under the IETF's Note Well. It is fetched at test time and never committed.
 - [publicsuffix/list](https://github.com/publicsuffix/list) `tests/`, at the commit of the bundled list.
 
-| Upstream | Passing | Total |
-| --- | ---: | ---: |
-| http-state `tests/data/parser` | 195 | 222 |
-| http-state `tests/data/dates/examples.json` | 15 | 15 |
-| http-state `tests/data/dates/bsd-examples.json` | 55 | 55 |
-| publicsuffix-list `tests/tests.txt` | 78 | 78 |
+They run http-state `tests/data/parser`, `tests/data/dates/examples.json`, and `tests/data/dates/bsd-examples.json`, and publicsuffix-list `tests/tests.txt`. How many pass is on the conformance site: [http-state parser](https://oncemoreintotheabyss.github.io/browser/spec/networking/http-state-parser/), [http-state dates](https://oncemoreintotheabyss.github.io/browser/spec/networking/http-state-dates/), and [publicsuffix-list](https://oncemoreintotheabyss.github.io/browser/spec/networking/publicsuffix-list/).
 
-The parser tests run as the suite's own server runs them (`HTTPStateParserTests` says how), with a clock fixed at the pinned commit's date. All 27 expected failures, in `Tests/ExpectedFailures/http-state/tests/data/parser.txt`, are places where the corpus expects RFC 6265 and draft 22 says otherwise:
+The parser tests run as the suite's own server runs them (`HTTPStateParserTests` says how), with a clock fixed at the pinned commit's date. All the expected failures, in `Tests/ExpectedFailures/http-state/tests/data/parser.txt`, are places where the corpus expects RFC 6265 and draft 22 says otherwise:
 
 - A name-value pair without `=`, or with an empty name (`foo`, `=x`, `=a=bar`, `"foo;bar"=baz`): RFC 6265 5.2 ignored the cookie; draft 22 5.6 step 3 makes it a cookie with an empty name, sent as its value alone (5.8.3 step 6), and two such cookies replace each other. 0004, 0021, 0023 to 0028, chromium0009, chromium0010, chromium0012, mozilla0012, mozilla0014 to mozilla0017, name0017, name0023, name0025, name0028, name0031 to name0033.
 - A control character in the value (`AAA=BB` then NUL or CR): the corpus expects the value cut at it; draft 22 5.6 step 1 ignores the whole string. disabled-chromium0022, disabled-chromium0023.
@@ -55,50 +50,9 @@ The parser tests run as the suite's own server runs them (`HTTPStateParserTests`
 
 web-platform-tests `cookies/` is driven by scripts and a server, so its data-shaped cases are ported, from WPT commit `81d7e265a21b36ca4e752e6359d2024d8fffba78` (the repo's pin). The case arrays of the files that call `httpCookieTest`, `httpRedirectCookieTest`, and `domCookieTest` (`name/name.html`, `value/value.html`, `encoding/charset.html`, `size/attributes.www.sub.html`, `ordering/ordering.sub.html`, and the `attributes/` files `invalid.html`, `max-age.html`, `path.html`, `path-redirect.html`, `expires.html`, `secure.https.html`, `secure-non-secure.html`, `domain.sub.html`) are in `Tests/Fixtures/wpt/cookies/`, with wptserve's host names written out, and run by `WPTCookieParsingTests` the way `cookies/resources/cookie-test.js` runs them. Cases built by code are ported as code: the four `prefix/__host.header*.html` and `prefix/__secure.header*.html` files by `WPTPrefixHeaderTests`, `size/name-and-value.html` with the two 4096-octet cases of `value.html` by `WPTCookieSizeTests`, and the control-character files `name/name-ctl.html`, `value/value-ctl.html`, and `attributes/attributes-ctl.sub.html` by `WPTControlCharacterTests`, the five `prefix/*document-cookie*.html` files by `WPTPrefixDocumentCookieTests`, `path/match.html` by `WPTPathMatchTests`, `value/value-overwrite.https.window.js` by `WPTValueOverwriteTests`, `attributes/httponly-overwrite.https.window.js` by `WPTHTTPOnlyOverwriteTests`, the two `path/*.https.window.js` files by `WPTPathAttributeTests`, the five `domain/` files by `WPTDomainAttributeTests`, the four `secure/set-from-{http,dom}` files and `samesite-none-secure/` by `WPTSecureTests`, `samesite/multiple-samesite-attributes.https.html` by `WPTSameSiteMultipleAttributesTests`, `prefix/__Http.https.html` and `__Host-Http.https.html` by `WPTPrefixHttpTests`, and `prefix/__host.explicit-path.https.window.js` and `set-and-delete-document-cookie.window.js` by `WPTDocumentCookieTests`. Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page or frame (`WPTPage`); nothing else of the DOM is involved. A file that runs a child window's tests (`fetch_tests_from_window`) is ported from the child page and counts the child's cases.
 
-| Ported file | Passing | Total |
-| --- | ---: | ---: |
-| `cookies/name/name.html` | 45 | 45 |
-| `cookies/value/value.html` | 26 | 26 |
-| `cookies/attributes/invalid.html` | 26 | 26 |
-| `cookies/attributes/max-age.html` | 10 | 10 |
-| `cookies/attributes/path.html` | 21 | 21 |
-| `cookies/size/name-and-value.html` | 11 | 11 |
-| `cookies/prefix/__host.header.html` | 26 | 26 |
-| `cookies/prefix/__host.header.https.html` | 20 | 20 |
-| `cookies/prefix/__secure.header.html` | 16 | 16 |
-| `cookies/prefix/__secure.header.https.html` | 16 | 16 |
-| `cookies/name/name-ctl.html` | 65 | 66 |
-| `cookies/value/value-ctl.html` | 65 | 66 |
-| `cookies/attributes/attributes-ctl.sub.html` | 428 | 429 |
-| `cookies/prefix/document-cookie.non-secure.html` | 35 | 35 |
-| `cookies/prefix/__host.document-cookie.html` | 18 | 18 |
-| `cookies/prefix/__host.document-cookie.https.html` | 14 | 14 |
-| `cookies/prefix/__secure.document-cookie.html` | 12 | 12 |
-| `cookies/prefix/__secure.document-cookie.https.html` | 12 | 12 |
-| `cookies/path/match.html` | 16 | 16 |
-| `cookies/value/value-overwrite.https.window.js` | 25 | 25 |
-| `cookies/attributes/expires.html` | 23 | 23 |
-| `cookies/attributes/path-redirect.html` | 18 | 18 |
-| `cookies/attributes/domain.sub.html` | 53 | 54 |
-| `cookies/attributes/secure.https.html` | 9 | 9 |
-| `cookies/attributes/secure-non-secure.html` | 11 | 11 |
-| `cookies/attributes/httponly-overwrite.https.window.js` | 8 | 8 |
-| `cookies/size/attributes.www.sub.html` | 14 | 14 |
-| `cookies/encoding/charset.html` | 6 | 6 |
-| `cookies/ordering/ordering.sub.html` | 4 | 4 |
-| `cookies/samesite/multiple-samesite-attributes.https.html` | 12 | 12 |
-| `cookies/samesite-none-secure/cookies-without-samesite-must-be-secure.https.html` | 1 | 1 |
-| `cookies/path/non-ascii-path-attribute.https.window.js` | 7 | 7 |
-| `cookies/path/match-segment-boundaries.https.window.js` | 6 | 6 |
-| `cookies/prefix/__host.explicit-path.https.window.js` | 5 | 5 |
-| `cookies/prefix/__Http.https.html` | 7 | 7 |
-| `cookies/prefix/__Host-Http.https.html` | 7 | 7 |
-| `cookies/domain/` (four `.headers` files) | 12 | 12 |
-| `cookies/domain/domain-attribute-idn-host.sub.https.html` | 6 | 6 |
-| `cookies/secure/set-from-{http,dom}{,.https}.sub.html` | 8 | 8 |
-| `cookies/set-and-delete-document-cookie.window.js` | 1 | 1 |
+Also ported: `path/non-ascii-path-attribute.https.window.js`, `path/match-segment-boundaries.https.window.js`, the four `.headers` files of `domain/`, and `domain/domain-attribute-idn-host.sub.https.html`. How many pass, file by file, is on [the conformance site's "wpt cookies" page](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-cookies/).
 
-The `value.html` row counts its 26 transcribed cases; its two size cases pass in `WPTCookieSizeTests`. A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces. That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore.
+The `value.html` result counts its transcribed cases; its two size cases pass in `WPTCookieSizeTests`. A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces. That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore.
 
 The control-character files expect three things draft 22 and `Fetch` do otherwise, kept as expected failures:
 

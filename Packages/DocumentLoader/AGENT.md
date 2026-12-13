@@ -25,11 +25,11 @@ Consumed: `DocumentTree` from `DocumentParser`; `HTMLTokenizer` from `HTMLParser
 
 ## Conformance
 
-Run `script/bootstrap` once, then `script/test`. Each conformance test prints `CONFORMANCE <upstream file>: <passing>/<total> passing`.
+Run `script/bootstrap` once, then `script/test`. Each conformance test prints `CONFORMANCE <upstream file>: <passing>/<total> passing`. How many pass is on [the conformance site's URL and encoding page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/).
 
-- html5lib-tests `encoding/tests1.dat`, `tests2.dat`, `test-yahoo-jp.dat`, at the commit `HTMLParser` pins: each document is loaded from its bytes with no `Content-Type` and the windows-1252 default, and the encoding it ends up with is compared. 82 of 82 pass. `encoding/scripted/tests1.dat` needs `document.write()` and is not run.
-- web-platform-tests MIME type data (978 of 978) moved to `MIMESniffing` with the parser.
-- web-platform-tests pages, at the commit `DocumentParser` pins, loaded from `Suites/wpt` as the test server sends them: with the `Content-Type` of a `.headers` file beside the page, or as `text/html` with no `charset`. 184 of 193 pass.
+- html5lib-tests `encoding/tests1.dat`, `tests2.dat`, `test-yahoo-jp.dat`, at the commit `HTMLParser` pins: each document is loaded from its bytes with no `Content-Type` and the windows-1252 default, and the encoding it ends up with is compared. `encoding/scripted/tests1.dat` needs `document.write()` and is not run.
+- web-platform-tests MIME type data moved to `MIMESniffing` with the parser.
+- web-platform-tests pages, at the commit `DocumentParser` pins, loaded from `Suites/wpt` as the test server sends them: with the `Content-Type` of a `.headers` file beside the page, or as `text/html` with no `charset`.
 - The `html/syntax/charset/*.html` reftests (the pages with a `<link rel>`): the page is loaded and its paragraph starting `Test:` must read `ж` exactly when its reference is a `match`.
 - `html/syntax/charset/with-inheritance.html` and `without-inheritance.html`: each reftest in an `iframe` is loaded with the page as its `parent`, and its encoding and the character after "Test: " are checked as upstream does.
 - `html/syntax/xmldecl/xmldecl-1.html` and `xmldecl-2.html`: the pages are parsed for their `div` classes (the expected encoding) and `iframe` sources (the pages to load). `xmldecl-3.html` frames `support/trickle.py`, which sends an XML declaration a byte at a time: its bytes are copied to `Tests/Fixtures/Responses/xmldecl-trickle.htm`, and `FixtureNetwork` sends them the same way (the `Trickle` line of the `.headers` file).

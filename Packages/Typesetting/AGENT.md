@@ -45,13 +45,13 @@ Not loaded yet. Two seams are in place. `FontCatalog` (internal) is what `FontRe
 
 Two Unicode algorithms have Unicode's own test files, three files in all, fetched by `script/bootstrap` with `fetch-suite` from [oncemoreintotheabyss/ucd](https://github.com/oncemoreintotheabyss/ucd), an unmodified mirror of the UCD, at the commit tagged `17.0.0`. They sit in `Suites/ucd/ucd`, as in the UCD's own layout. Each conformance test holds an allowed failure count that may only go down:
 
-- `BidiCharacterConformanceTests`: `BidiCharacterTest.txt`, resolved levels and visual order. 91707 of 91707 pass.
-- `BidiTestConformanceTests`: `BidiTest.txt`, the same for sequences of bidi classes, each run as one character of that class, in every paragraph direction the line names. 770241 of 770241 pass.
-- `LineBreakConformanceTests`: `LineBreakTest.txt`, where a line may and may not break. 19338 of 19338 pass.
+- `BidiCharacterConformanceTests`: `BidiCharacterTest.txt`, resolved levels and visual order.
+- `BidiTestConformanceTests`: `BidiTest.txt`, the same for sequences of bidi classes, each run as one character of that class, in every paragraph direction the line names.
+- `LineBreakConformanceTests`: `LineBreakTest.txt`, where a line may and may not break.
 
 When the fetched files' Unicode version is not the one the system's ICU implements, the character tests only require 99% to pass (`BidiTest.txt` names classes, not characters, so it does not depend on the version): the character properties come from ICU and differ by version.
 
-All three run their whole file, so their upstream totals are what ran. They write their counts to `.build/conformance/` as `Unicode bidi` (both bidi files, one row) and `Unicode line breaking`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report; the revision is the mirror's commit.
+All three run their whole file, so their upstream totals are what ran. They write their counts to `.build/conformance/` as `Unicode bidi` (both bidi files, one row) and `Unicode line breaking`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report; the revision is the mirror's commit. How many pass is on [the conformance site's text page](https://oncemoreintotheabyss.github.io/browser/spec/text/).
 
 There is no upstream suite for font matching against an operating system's fonts. The tests are instead:
 

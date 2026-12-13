@@ -94,7 +94,7 @@ Tokenizer:
 - A line is the test's index in the file, the initial state, and the description.
 - A test passes when the tokens and the parse errors (code, line, and column, in order) all match.
 - `xmlViolation.test` is not run. It tests the optional coercion of a DOM into an XML infoset, which is not tokenization.
-- Status: 7,030 of 7,046 runs pass (a test runs once per initial state). `doubleEscaped` tests run through `HTMLTokenizer(utf16:)`, since their escapes can name a lone surrogate. The 16 that do not pass are explained under Decisions.
+- A test runs once per initial state. `doubleEscaped` tests run through `HTMLTokenizer(utf16:)`, since their escapes can name a lone surrogate. The ones that do not pass are explained under Decisions; how many pass is on [the conformance site's HTML page](https://oncemoreintotheabyss.github.io/browser/spec/html/).
 
 Tree construction:
 
@@ -102,7 +102,7 @@ Tree construction:
 - A test runs with scripting off and with scripting on, unless it says `#script-off` or `#script-on`. `#document-fragment` tests run through fragment parsing with the named context element.
 - `TreeRecorder` applies the events to a plain tree, `HTML5LibTreeSerializer` writes it in the suite's format, and the test passes when that text equals `#document`. Parse errors are not compared.
 - `eventsApplyInEveryContext` parses every input of the suite as a fragment in sixteen different contexts. It has no expected trees; it checks that the parser reaches the end and never breaks the event contract.
-- Status: 3,890 of 3,904 runs pass. Every file passes in full except `webkit02.dat` (88 of 96: the four `selectedcontent` tests) and the four `scripted_*.dat` files (0 of 6: they need a script to run during parsing). Both are explained under Decisions.
+- Every file passes in full except `webkit02.dat` (the four `selectedcontent` tests) and the four `scripted_*.dat` files (they need a script to run during parsing). Both are explained under Decisions.
 
 ## Decisions
 

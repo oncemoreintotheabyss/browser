@@ -26,20 +26,7 @@ The form encodings have no upstream suite that fits: web-platform-tests checks t
 
 `URLSearchParams` and the urlencoded parser run the subtests of web-platform-tests' `url/urlencoded-parser.any.js` and `url/urlsearchparams-*.any.js` that need no JavaScript binding, `FormData`, or Fetch body, ported by hand into `Tests/FormEncodingTests/WPT/`, one file per upstream file. The subtests that link a `URLSearchParams` to a URL's `searchParams` go through `LinkedURL`, a copy of WebURL's test helper of that name. Each port lists what it leaves out. `script/bootstrap` fetches the `url` folder at WebURL's pinned commit only so that the tests can check every ported file exists and the conformance report can name the commit. The ratchet reports each file as `wpt url URLSearchParams`, with the file's whole subtest count as its upstream total; expected failures would go in `Tests/ExpectedFailures/<upstream file>.txt`, and there are none.
 
-| Upstream file | Passing | Ported | Upstream |
-| --- | ---: | ---: | ---: |
-| `urlencoded-parser.any.js` | 35 | 35 | 105 |
-| `urlsearchparams-append.any.js` | 4 | 4 | 4 |
-| `urlsearchparams-constructor.any.js` | 19 | 19 | 32 |
-| `urlsearchparams-delete.any.js` | 8 | 8 | 8 |
-| `urlsearchparams-foreach.any.js` | 7 | 7 | 8 |
-| `urlsearchparams-get.any.js` | 2 | 2 | 2 |
-| `urlsearchparams-getall.any.js` | 2 | 2 | 2 |
-| `urlsearchparams-has.any.js` | 4 | 4 | 4 |
-| `urlsearchparams-set.any.js` | 2 | 2 | 2 |
-| `urlsearchparams-size.any.js` | 4 | 4 | 4 |
-| `urlsearchparams-sort.any.js` | 17 | 17 | 17 |
-| `urlsearchparams-stringifier.any.js` | 15 | 15 | 15 |
+How many are ported and how many pass is on [the conformance site's "wpt url URLSearchParams" page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-url-urlsearchparams/).
 
 ## Decisions
 

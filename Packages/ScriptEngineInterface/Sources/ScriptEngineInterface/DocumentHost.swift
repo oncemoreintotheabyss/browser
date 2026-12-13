@@ -29,13 +29,17 @@ public final class DocumentHost {
   /// The Fetch Standard's header rules. Without them, the realm has no `Headers` class.
   public let headerRules: (any FetchHeaderRules)?
 
+  /// The URL parser. Without it, the realm has no `Request` class.
+  public let urls: (any URLParsing)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
     selectors: any SelectorParsing,
     computedStyle: any ComputedStyleReading,
     timers: (any TimerScheduling)? = nil,
-    headerRules: (any FetchHeaderRules)? = nil
+    headerRules: (any FetchHeaderRules)? = nil,
+    urls: (any URLParsing)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -43,6 +47,7 @@ public final class DocumentHost {
     self.computedStyle = computedStyle
     self.timers = timers
     self.headerRules = headerRules
+    self.urls = urls
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

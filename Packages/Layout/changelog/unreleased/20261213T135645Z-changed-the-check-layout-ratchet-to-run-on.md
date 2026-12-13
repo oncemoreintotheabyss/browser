@@ -1,0 +1,1 @@
+- Changed the check-layout ratchet to run on ConformanceRunner: pages that need scripting are skips with a reason, a page that throws is an error, and the switches are the shared CONFORMANCE_RATCHET and CONFORMANCE_VERBOSE.

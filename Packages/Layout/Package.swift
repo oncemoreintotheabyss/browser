@@ -15,6 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchet.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../DisplayList"),
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
@@ -41,8 +43,8 @@ let package = Package(
       // DocumentParser, DOM, and Style only run web-platform-tests pages
       // through the pipeline; the library depends on none of them.
       dependencies: [
-        "DisplayList", "DocumentParser", "DOM", "Images", "JSLexer", "Layout", "Style",
-        "StyleOutput", "Typesetting", "WPTSubtests",
+        "ConformanceRunner", "DisplayList", "DocumentParser", "DOM", "Images", "JSLexer",
+        "Layout", "Style", "StyleOutput", "Typesetting", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

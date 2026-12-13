@@ -56,17 +56,8 @@ extension JSRuntime {
   {
     let (base, this) = try superBase(state)
     let key = try toPropertyKey(keyValue)
-    let result: SetResult
-    do {
-      result = try heap.set(base, key, value, receiver: this)
-    } catch {
-      throw objectOperationError(error)
-    }
-    switch result {
-    case .completed(true): return
-    case .completed(false): throw makeError(.typeError, "Cannot assign to a super property")
-    case .callSetter(let setter, let receiver):
-      _ = try callFunction(setter, this: receiver, arguments: [value])
+    guard try set(base, key, value, receiver: this) else {
+      throw makeError(.typeError, "Cannot assign to a super property")
     }
   }
 

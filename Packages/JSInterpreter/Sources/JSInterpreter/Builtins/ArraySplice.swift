@@ -24,7 +24,7 @@ extension JSRuntime {
     _ = runtime.heap.root(.object(removed))
     for offset in 0..<deleteCount {
       try runtime.countStep()
-      guard runtime.hasElement(object, start + offset) else { continue }
+      guard try runtime.hasElement(object, start + offset) else { continue }
       let value = try runtime.element(object, start + offset)
       try runtime.createDataPropertyOrThrow(removed, runtime.indexKey(offset), value)
     }

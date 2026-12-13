@@ -81,9 +81,8 @@ extension JSRuntime {
       excluded.insert(try toPropertyKey(value(first.advanced(by: offset), state)))
     }
     let sourceObject = try toObject(source)
-    for key in heap.ownPropertyKeys(sourceObject) where !excluded.contains(key) {
-      guard let descriptor = heap.getOwnProperty(sourceObject, key), descriptor.enumerable == true
-      else { continue }
+    for key in try ownPropertyKeys(sourceObject) where !excluded.contains(key) {
+      guard try isEnumerableOwnProperty(sourceObject, key) else { continue }
       let value = try get(sourceObject, key, receiver: .object(sourceObject))
       try defineField(.object(targetObject), key, value)
     }

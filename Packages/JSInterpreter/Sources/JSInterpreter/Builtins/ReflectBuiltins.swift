@@ -84,7 +84,7 @@ extension JSRuntime {
   {
     let target = try runtime.reflectTarget(call, "deleteProperty")
     let key = try runtime.toPropertyKey(runtime.argument(call, 1))
-    return .boolean(runtime.heap.delete(target, key))
+    return .boolean(try runtime.delete(target, key))
   }
 
   /// Reflect.get ( target, propertyKey [ , receiver ] ).
@@ -101,7 +101,7 @@ extension JSRuntime {
   {
     let target = try runtime.reflectTarget(call, "getOwnPropertyDescriptor")
     let key = try runtime.toPropertyKey(runtime.argument(call, 1))
-    guard let descriptor = runtime.heap.getOwnProperty(target, key) else { return .undefined }
+    guard let descriptor = try runtime.getOwnProperty(target, key) else { return .undefined }
     return .object(runtime.fromPropertyDescriptor(descriptor))
   }
 
@@ -110,21 +110,21 @@ extension JSRuntime {
     -> JSValue
   {
     let target = try runtime.reflectTarget(call, "getPrototypeOf")
-    return runtime.heap.getPrototypeOf(target).map(JSValue.object) ?? .null
+    return try runtime.getPrototypeOf(target).map(JSValue.object) ?? .null
   }
 
   /// Reflect.has ( target, propertyKey ).
   static func reflectHas(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue {
     let target = try runtime.reflectTarget(call, "has")
     let key = try runtime.toPropertyKey(runtime.argument(call, 1))
-    return .boolean(runtime.heap.hasProperty(target, key))
+    return .boolean(try runtime.hasProperty(target, key))
   }
 
   /// Reflect.isExtensible ( target ).
   static func reflectIsExtensible(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
-    .boolean(runtime.heap.isExtensible(try runtime.reflectTarget(call, "isExtensible")))
+    .boolean(try runtime.isExtensible(runtime.reflectTarget(call, "isExtensible")))
   }
 
   /// Reflect.ownKeys ( target ).
@@ -132,7 +132,7 @@ extension JSRuntime {
     -> JSValue
   {
     let target = try runtime.reflectTarget(call, "ownKeys")
-    let keys = runtime.heap.ownPropertyKeys(target).map { runtime.keyValue($0) }
+    let keys = try runtime.ownPropertyKeys(target).map { runtime.keyValue($0) }
     return try runtime.arrayFromList(keys)
   }
 
@@ -140,7 +140,7 @@ extension JSRuntime {
   static func reflectPreventExtensions(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    .boolean(runtime.heap.preventExtensions(try runtime.reflectTarget(call, "preventExtensions")))
+    .boolean(try runtime.preventExtensions(runtime.reflectTarget(call, "preventExtensions")))
   }
 
   /// Reflect.set ( target, propertyKey, V [ , receiver ] ).
@@ -160,6 +160,6 @@ extension JSRuntime {
     guard prototype.isObject || prototype.isNull else {
       throw runtime.makeError(.typeError, "Object prototype may only be an Object or null")
     }
-    return .boolean(runtime.heap.setPrototypeOf(target, to: prototype.object))
+    return .boolean(try runtime.setPrototypeOf(target, to: prototype.object))
   }
 }

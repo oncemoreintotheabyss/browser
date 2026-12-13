@@ -72,7 +72,7 @@ extension JSRuntime {
       throw makeError(
         .typeError, "Cannot initialize \(description(of: slots)) twice on the same object")
     }
-    if !heap.isExtensible(target) {
+    if try !isExtensible(target) {
       throw makeError(
         .typeError, "Cannot define \(description(of: slots)) on an object that is not extensible")
     }

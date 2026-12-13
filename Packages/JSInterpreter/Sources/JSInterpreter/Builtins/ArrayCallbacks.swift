@@ -44,7 +44,7 @@ extension JSRuntime {
   ) throws(JSThrow) {
     for index in 0..<visit.length {
       try countStep()
-      guard hasElement(visit.object, index) else { continue }
+      guard try hasElement(visit.object, index) else { continue }
       let value = try element(visit.object, index)
       let arguments = [value, .number(Double(index)), .object(visit.object)]
       let result = try callFunction(visit.callback, this: visit.thisArgument, arguments: arguments)
@@ -157,7 +157,7 @@ extension JSRuntime {
       if call.argumentCount > 1 { runtime.heap[accumulator] = runtime.argument(call, 1) }
       for position in positions(length, fromEnd: fromEnd) {
         try runtime.countStep()
-        guard runtime.hasElement(object, position) else { continue }
+        guard try runtime.hasElement(object, position) else { continue }
         let value = try runtime.element(object, position)
         if runtime.heap[accumulator].isEmpty {
           runtime.heap[accumulator] = value

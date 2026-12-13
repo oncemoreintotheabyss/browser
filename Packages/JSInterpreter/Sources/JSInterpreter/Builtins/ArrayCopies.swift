@@ -37,7 +37,7 @@ extension JSRuntime {
       guard count + length <= maximumSafeLength else { throw runtime.tooLong() }
       for index in 0..<length {
         try runtime.countStep()
-        if runtime.hasElement(spread, index) {
+        if try runtime.hasElement(spread, index) {
           let value = try runtime.element(spread, index)
           try runtime.createDataPropertyOrThrow(result, runtime.indexKey(count), value)
         }
@@ -53,7 +53,7 @@ extension JSRuntime {
     guard let object = value.object else { return false }
     let spreadable = try get(object, .symbol(symbols.isConcatSpreadable), receiver: value)
     if !spreadable.isUndefined { return toBoolean(spreadable) }
-    return heap.isArray(object)
+    return try isArray(value)
   }
 
   /// The TypeError of a result longer than 2^53 - 1.
@@ -74,7 +74,7 @@ extension JSRuntime {
     _ = runtime.heap.root(.object(result))
     for offset in 0..<count {
       try runtime.countStep()
-      guard runtime.hasElement(object, start + offset) else { continue }
+      guard try runtime.hasElement(object, start + offset) else { continue }
       let value = try runtime.element(object, start + offset)
       try runtime.createDataPropertyOrThrow(result, runtime.indexKey(offset), value)
     }
@@ -130,7 +130,7 @@ extension JSRuntime {
   {
     for index in 0..<length {
       try countStep()
-      guard hasElement(source, index) else { continue }
+      guard try hasElement(source, index) else { continue }
       var element = try self.element(source, index)
       if !flattening.mapper.isUndefined {
         let arguments = [element, .number(Double(index)), .object(source)]
@@ -138,7 +138,7 @@ extension JSRuntime {
           flattening.mapper, this: flattening.thisArgument, arguments: arguments)
       }
       _ = heap.root(element)
-      if flattening.depth > 0, let inner = element.object, heap.isArray(inner) {
+      if flattening.depth > 0, let inner = element.object, try isArray(element) {
         guard nestedRuns < maximumNestedRuns else {
           throw makeError(.rangeError, "Maximum call stack size exceeded")
         }

@@ -92,14 +92,14 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 7.3.10: <https://tc39.es/ecma262/#sec-deletepropertyorthrow>
   mutating func deletePropertyOrThrow(_ object: JSObject, _ key: PropertyKey) throws(JSThrow) {
-    guard heap.delete(object, key) else {
+    guard try delete(object, key) else {
       throw makeError(.typeError, "Cannot delete property '\(keyDescription(key))'")
     }
   }
 
   /// HasOwnProperty ( O, P ).
-  func hasOwnProperty(_ object: JSObject, _ key: PropertyKey) -> Bool {
-    heap.getOwnProperty(object, key) != nil
+  mutating func hasOwnProperty(_ object: JSObject, _ key: PropertyKey) throws(JSThrow) -> Bool {
+    try getOwnProperty(object, key) != nil
   }
 
   /// A key as text for an error message.
@@ -124,10 +124,10 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 7.3.15: <https://tc39.es/ecma262/#sec-setintegritylevel>
   mutating func setIntegrityLevel(_ object: JSObject, frozen: Bool) throws(JSThrow) -> Bool {
-    guard heap.preventExtensions(object) else { return false }
-    for key in heap.ownPropertyKeys(object) {
+    guard try preventExtensions(object) else { return false }
+    for key in try ownPropertyKeys(object) {
       var descriptor = PropertyDescriptor(configurable: false)
-      if frozen, let current = heap.getOwnProperty(object, key), !current.isAccessorDescriptor {
+      if frozen, let current = try getOwnProperty(object, key), !current.isAccessorDescriptor {
         descriptor.writable = false
       }
       try definePropertyOrThrow(object, key, descriptor)
@@ -138,10 +138,10 @@ extension JSRuntime {
   /// TestIntegrityLevel ( O, level ).
   ///
   /// ECMA-262 section 7.3.16: <https://tc39.es/ecma262/#sec-testintegritylevel>
-  func testIntegrityLevel(_ object: JSObject, frozen: Bool) -> Bool {
-    if heap.isExtensible(object) { return false }
-    for key in heap.ownPropertyKeys(object) {
-      guard let current = heap.getOwnProperty(object, key) else { continue }
+  mutating func testIntegrityLevel(_ object: JSObject, frozen: Bool) throws(JSThrow) -> Bool {
+    if try isExtensible(object) { return false }
+    for key in try ownPropertyKeys(object) {
+      guard let current = try getOwnProperty(object, key) else { continue }
       if current.configurable == true { return false }
       if frozen, current.isDataDescriptor, current.writable == true { return false }
     }

@@ -41,7 +41,7 @@ extension JSRuntime {
       throw makeError(.typeError, "Object prototype may only be an Object or null")
     }
     guard let object = value.object else { return value }
-    if !heap.setPrototypeOf(object, to: prototype.object) {
+    if try !setPrototypeOf(object, to: prototype.object) {
       throw makeError(.typeError, "Cannot set the prototype")
     }
     return value
@@ -57,7 +57,7 @@ extension JSRuntime {
     var descriptor = PropertyDescriptor()
     func field(_ runtime: inout JSRuntime, _ name: String) throws(JSThrow) -> JSValue? {
       let key = runtime.heap.propertyKey(name)
-      guard runtime.heap.hasProperty(object, key) else { return nil }
+      guard try runtime.hasProperty(object, key) else { return nil }
       return try runtime.get(object, key, receiver: value)
     }
     if let enumerable = try field(&self, "enumerable") {
@@ -109,8 +109,8 @@ extension JSRuntime {
   mutating func ownKeys(_ value: JSValue, onlyEnumerable: Bool) throws(JSThrow) -> JSValue {
     let object = try toObject(value)
     var names: [JSValue] = []
-    for key in heap.ownPropertyKeys(object) where key.symbol == nil {
-      if onlyEnumerable, heap.getOwnProperty(object, key)?.enumerable != true { continue }
+    for key in try ownPropertyKeys(object) where key.symbol == nil {
+      if onlyEnumerable, try !isEnumerableOwnProperty(object, key) { continue }
       names.append(heap.value(of: key))
     }
     return .object(try makeArray(names, prototype: currentRealm.arrayPrototype))

@@ -42,7 +42,7 @@ extension JSRuntime {
       state.replacer = replacer
       return
     }
-    guard let list = replacer.object, heap.isArray(list) else { return }
+    guard let list = replacer.object, try isArray(replacer) else { return }
     var keys: [PropertyKey] = []
     for index in 0..<(try lengthOfArrayLike(list)) {
       try countStep()
@@ -137,7 +137,7 @@ extension JSRuntime {
     let stepback = state.indent
     state.indent += state.gap
     defer { state.indent = stepback }
-    if heap.isArray(object) { return try serializeJSONArray(&state, object) }
+    if try isArray(.object(object)) { return try serializeJSONArray(&state, object) }
     return try serializeJSONObject(&state, object)
   }
 
@@ -145,11 +145,8 @@ extension JSRuntime {
   private mutating func serializeJSONObject(_ state: inout JSONSerialization, _ object: JSObject)
     throws(JSThrow) -> [UInt16]
   {
-    let keys =
-      state.propertyList
-      ?? heap.ownPropertyKeys(object).filter {
-        $0.symbol == nil && heap.getOwnProperty(object, $0)?.enumerable == true
-      }
+    var keys = state.propertyList ?? []
+    if state.propertyList == nil { keys = try enumerableOwnStringKeys(object) }
     var members: [[UInt16]] = []
     for key in keys {
       guard let text = try serializeJSONProperty(&state, key, object) else { continue }

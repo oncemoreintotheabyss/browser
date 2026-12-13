@@ -39,7 +39,7 @@ extension JSRuntime {
     -> JSValue
   {
     let object = try runtime.toObject(call.this)
-    return runtime.heap.getPrototypeOf(object).map(JSValue.object) ?? .null
+    return try runtime.getPrototypeOf(object).map(JSValue.object) ?? .null
   }
 
   /// set Object.prototype.__proto__.
@@ -53,7 +53,7 @@ extension JSRuntime {
     guard prototype.isObject || prototype.isNull, let object = call.this.object else {
       return .undefined
     }
-    if !runtime.heap.setPrototypeOf(object, to: prototype.object) {
+    if try !runtime.setPrototypeOf(object, to: prototype.object) {
       throw runtime.makeError(.typeError, "Cannot set the prototype")
     }
     return .undefined
@@ -81,11 +81,11 @@ extension JSRuntime {
       var current: JSObject? = try runtime.toObject(call.this)
       let key = try runtime.toPropertyKey(runtime.argument(call, 0))
       while let object = current {
-        if let descriptor = runtime.heap.getOwnProperty(object, key) {
+        if let descriptor = try runtime.getOwnProperty(object, key) {
           guard descriptor.isAccessorDescriptor else { return .undefined }
           return (getter ? descriptor.getter : descriptor.setter) ?? .undefined
         }
-        current = runtime.heap.getPrototypeOf(object)
+        current = try runtime.getPrototypeOf(object)
       }
       return .undefined
     }

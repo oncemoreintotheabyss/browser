@@ -71,7 +71,7 @@ extension JSRuntime {
       defineBuiltinProperty(error, keys.message, .string(text))
     }
     let cause = heap.propertyKey("cause")
-    if let optionsObject = options.object, heap.hasProperty(optionsObject, cause) {
+    if let optionsObject = options.object, try hasProperty(optionsObject, cause) {
       let value = try get(optionsObject, cause, receiver: options)
       defineBuiltinProperty(error, cause, value)
     }

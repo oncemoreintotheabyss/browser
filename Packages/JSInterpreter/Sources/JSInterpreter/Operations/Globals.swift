@@ -43,7 +43,7 @@ extension JSRuntime {
       caches[cache] = heap.cacheableProperty(lexicals, key)
       return value
     }
-    if heap.hasProperty(global, key) {
+    if try hasProperty(global, key) {
       caches[cache] = heap.cacheableProperty(global, key)
       return try get(global, key, receiver: .object(global))
     }
@@ -81,7 +81,7 @@ extension JSRuntime {
       caches[cache] = heap.cacheableProperty(lexicals, key)
       return
     }
-    if state.isStrict, !heap.hasProperty(global, key) {
+    if state.isStrict, try !hasProperty(global, key) {
       throw makeError(.referenceError, "\(nameText(name, state)) is not defined")
     }
     try putValue(.object(global), key, value, isStrict: state.isStrict)

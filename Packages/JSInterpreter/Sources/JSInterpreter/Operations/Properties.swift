@@ -143,7 +143,7 @@ extension JSRuntime {
     throws(JSThrow) -> Bool
   {
     let object = try toObject(base)
-    let deleted = heap.delete(object, key)
+    let deleted = try delete(object, key)
     if !deleted, isStrict(state) {
       let name = heap.repairedSwiftString(of: try toString(keyValue(key)))
       throw makeError(.typeError, "Cannot delete property '\(name)'")
@@ -156,7 +156,7 @@ extension JSRuntime {
     guard let target = object.object else {
       throw makeError(.typeError, "Cannot use 'in' operator to search for a key in a primitive")
     }
-    return heap.hasProperty(target, try toPropertyKey(key))
+    return try hasProperty(target, toPropertyKey(key))
   }
 
   /// InstanceofOperator ( V, target ).
@@ -193,7 +193,7 @@ extension JSRuntime {
     guard let prototypeObject = prototype.object else {
       throw makeError(.typeError, "Function has non-object prototype in instanceof check")
     }
-    while let next = heap.getPrototypeOf(current) {
+    while let next = try getPrototypeOf(current) {
       if next == prototypeObject { return true }
       current = next
     }

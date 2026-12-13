@@ -21,7 +21,7 @@ extension JSRuntime {
     let (iterator, next) = try runtime.iteratorFlattenable(
       runtime.argument(call, 0), iteratingStrings: true)
     let realm = runtime.currentRealm
-    if runtime.inherits(iterator, from: realm.iteratorPrototype) { return iterator }
+    if try runtime.inherits(iterator, from: realm.iteratorPrototype) { return iterator }
     let wrapper = runtime.makeObject(
       prototype: realm[.wrapForValidIteratorPrototype], slots: .wrapForValidIterator,
       values: [iterator, next])
@@ -63,11 +63,12 @@ extension JSRuntime {
   }
 
   /// Whether `prototype` is on the prototype chain of `value`.
-  func inherits(_ value: JSValue, from prototype: JSObject) -> Bool {
-    var current = value.object.flatMap { heap.getPrototypeOf($0) }
+  mutating func inherits(_ value: JSValue, from prototype: JSObject) throws(JSThrow) -> Bool {
+    guard let object = value.object else { return false }
+    var current = try getPrototypeOf(object)
     while let object = current {
       if object == prototype { return true }
-      current = heap.getPrototypeOf(object)
+      current = try getPrototypeOf(object)
     }
     return false
   }

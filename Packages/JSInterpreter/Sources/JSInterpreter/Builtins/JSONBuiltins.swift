@@ -80,16 +80,14 @@ extension JSRuntime {
     }
     nestedRuns += 1
     defer { nestedRuns -= 1 }
-    if heap.isArray(object) {
+    if try isArray(.object(object)) {
       let elements = record?.elements ?? []
       for index in 0..<(try lengthOfArrayLike(object)) {
         let element = index < elements.count ? elements[index] : nil
         try revive(object, indexKey(index), reviver, element)
       }
     } else {
-      let keys = heap.ownPropertyKeys(object).filter {
-        $0.symbol == nil && heap.getOwnProperty(object, $0)?.enumerable == true
-      }
+      let keys = try enumerableOwnStringKeys(object)
       for key in keys { try revive(object, key, reviver, record?.entries[key]) }
     }
   }
@@ -104,7 +102,7 @@ extension JSRuntime {
   ) throws(JSThrow) {
     let revived = try internalizeJSONProperty(object, key, reviver, record)
     if revived.isUndefined {
-      _ = heap.delete(object, key)
+      _ = try delete(object, key)
     } else {
       _ = try defineOwnProperty(object, key, .data(revived))
     }

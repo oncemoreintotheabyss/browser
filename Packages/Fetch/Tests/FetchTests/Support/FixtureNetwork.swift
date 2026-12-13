@@ -46,6 +46,7 @@ final class FixtureNetwork: HTTPNetwork {
     case "hello.py": return WPTCrossOriginResourcePolicy.hello(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
     case "nosniff.py": return try WPTNosniff.response(to: request)
+    case "parse-headers.py": return try WPTParseHeaders.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
     case "preflight-unterminated-body.py": return WPTPreflightUnterminatedBody.response(to: request)
     case "redirect-empty-location.py": return WPTRedirect.emptyLocationResponse(to: url)
@@ -71,7 +72,8 @@ final class FixtureNetwork: HTTPNetwork {
     guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
       let host = request.currentURL.host?.serialized ?? ""
       guard host.hasSuffix("web-platform.test") else { throw NotFound() }
-      return WPTStaticFile.response(path: request.currentURL.path.serialized)
+      let path = request.currentURL.path.serialized
+      return try WPTStaticFile.response(path: path, isHeadRequest: request.method == .head)
         ?? Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
     }
     // The same HTTP/1.1 parser the real network uses reads the file.

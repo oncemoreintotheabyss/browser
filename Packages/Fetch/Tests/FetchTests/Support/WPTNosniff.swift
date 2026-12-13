@@ -11,11 +11,7 @@ enum WPTNosniff {
     let head =
       "HTTP/1.1 220 YOU HAVE NO POWER HERE\r\nContent-Length: 22\r\nConnection: close\r\n"
       + "Content-Type: x/x\r\n" + lines + "\r\n\r\n"
-    var parser = HTTP1ResponseParser(isHeadRequest: false)
-    parser.append(HTTPByte.isomorphicEncode(head) + Array("// nothing to see here".utf8))
-    guard let response = try parser.response(isEndOfStream: true) else {
-      throw NetworkError(.badServerResponse, "nosniff.py: an incomplete response")
-    }
-    return response
+    return try WPTStaticFile.parse(
+      HTTPByte.isomorphicEncode(head) + Array("// nothing to see here".utf8))
   }
 }

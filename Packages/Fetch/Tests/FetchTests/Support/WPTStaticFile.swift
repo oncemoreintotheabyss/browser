@@ -4,12 +4,20 @@ import Foundation
 
 /// wptserve's static file handler over `Suites/wpt`: a file at the URL's path, its bytes as
 /// the body, with the header fields of a `<file>.headers` beside it, one `Name: value` per
-/// line. Nothing is guessed from the extension.
+/// line. Nothing is guessed from the extension. An `.asis` file is a whole response, read by
+/// the HTTP/1.1 parser the real network uses.
 enum WPTStaticFile {
-  static func response(path: String) -> Response? {
+  /// `nil` when there is no such file, and for a Python handler, which wptserve runs rather
+  /// than serves: those the tests need are ported one by one.
+  static func response(path: String, isHeadRequest: Bool = false) throws -> Response? {
     let file = Fixtures.suites.appending(path: "wpt" + path)
-    guard let body = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
+    guard file.pathExtension != "py",
+      let body = FileManager.default.contents(atPath: file.path(percentEncoded: false))
+    else {
       return nil
+    }
+    if file.pathExtension == "asis" {
+      return try parse(Array(body), isHeadRequest: isHeadRequest)
     }
     var headerList = HeaderList()
     let headers = file.deletingLastPathComponent()
@@ -24,5 +32,15 @@ enum WPTStaticFile {
     }
     return Response(
       status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
+  }
+
+  /// A response written by hand, as the server closes the connection after it.
+  static func parse(_ bytes: [UInt8], isHeadRequest: Bool = false) throws -> Response {
+    var parser = HTTP1ResponseParser(isHeadRequest: isHeadRequest)
+    parser.append(bytes)
+    guard let response = try parser.response(isEndOfStream: true) else {
+      throw NetworkError(.badServerResponse, "an incomplete response")
+    }
+    return response
   }
 }

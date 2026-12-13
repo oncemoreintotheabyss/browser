@@ -18,11 +18,7 @@ enum WPTContentType {
     }
     let body = HTTPByte.isomorphicEncode(content)
     head += "Content-Length: \(body.count)\r\nConnection: close\r\n\r\n"
-    var parser = HTTP1ResponseParser(isHeadRequest: request.method == .head)
-    parser.append(HTTPByte.isomorphicEncode(head) + body)
-    guard let response = try parser.response(isEndOfStream: true) else {
-      throw NetworkError(.badServerResponse, "content-type.py: an incomplete response")
-    }
-    return response
+    return try WPTStaticFile.parse(
+      HTTPByte.isomorphicEncode(head) + body, isHeadRequest: request.method == .head)
   }
 }

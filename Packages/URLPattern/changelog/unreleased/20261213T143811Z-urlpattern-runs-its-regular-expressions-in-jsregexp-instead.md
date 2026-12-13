@@ -1,0 +1,1 @@
+- URLPattern runs its regular expressions in JSRegExp instead of ICU, and passes the *{}**? case.

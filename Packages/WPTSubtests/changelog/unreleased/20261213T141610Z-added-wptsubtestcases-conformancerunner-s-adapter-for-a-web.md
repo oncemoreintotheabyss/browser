@@ -1,0 +1,1 @@
+- Added WPTSubtestCases, ConformanceRunner's adapter for a web-platform-tests file: its subtests by name, or one case named by its path.

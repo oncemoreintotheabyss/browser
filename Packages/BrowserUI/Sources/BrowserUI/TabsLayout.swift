@@ -39,10 +39,6 @@ enum TabsLayout: String, CaseIterable, Identifiable, Sendable {
     }
   }
 
-  /// The layouts the drawer offers. Those that show page snapshots wait
-  /// until pages can be snapshotted (issue 1058).
-  static let offered = allCases.filter { !$0.showsSnapshots }
-
   /// Whether the layout shows a snapshot of each tab's page.
   var showsSnapshots: Bool {
     switch self {

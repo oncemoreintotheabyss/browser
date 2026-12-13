@@ -1,3 +1,4 @@
+import BrowserData
 import SwiftUI
 
 /// The macOS window's layout: the page between its two drawers, as columns
@@ -7,6 +8,10 @@ import SwiftUI
 /// bottom corner on its side.
 struct DrawerColumns<Page: View>: View {
   let window: BrowserWindowViewModel
+
+  /// What the drawers offer and how they draw it.
+  let settings: DrawerSettings
+
   @ViewBuilder let page: Page
 
   var body: some View {
@@ -60,8 +65,8 @@ struct DrawerColumns<Page: View>: View {
     if drawers.isOpen(drawer) {
       Group {
         switch drawer {
-        case .actions: ActionsDrawer(drawers: drawers)
-        case .tabs: TabsDrawer(window: window)
+        case .actions: ActionsDrawer(drawers: drawers, settings: settings)
+        case .tabs: TabsDrawer(window: window, settings: settings)
         }
       }
       .padding(.top, edge == .trailing ? 4 : 0)

@@ -15,8 +15,10 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     // Tests only: counts the subtests of web-platform-tests' webidl files.
-    .package(path: "../WPTSubtests")
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -27,7 +29,7 @@ let package = Package(
     ),
     .testTarget(
       name: "WebIDLTests",
-      dependencies: ["WebIDL", "WPTSubtests"],
+      dependencies: ["ConformanceRunner", "WebIDL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

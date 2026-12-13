@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WebIDL
@@ -18,18 +19,9 @@ import WebIDL
         print(diagnostics.map(\.description).joined(separator: "\n"))
       }
     }
-    let ratchet = Ratchet(name: "webidl2-syntax.txt")
-    try ConformanceResult(
-      name: "webidl2.js syntax",
-      area: .javaScript,
-      suite: "webidl2.js",
-      path: "test/syntax/idl",
-      passing: files.count - failing.count,
-      total: files.count,
-      upstreamTotal: files.count,
-      expectedFailures: try ratchet.expectedFailures().count
-    ).write()
-    try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))
+    let row = ReportRow(
+      name: "webidl2.js syntax", area: .javaScript, suite: "webidl2.js", path: "test/syntax/idl")
+    try Suite.check(row, files: files, failing: failing)
   }
 
   /// An invalid case passes when parsing and validating it gives an error on the line webidl2.js
@@ -53,18 +45,9 @@ import WebIDL
         failing.insert(file.lastPathComponent)
       }
     }
-    let ratchet = Ratchet(name: "webidl2-invalid.txt")
-    try ConformanceResult(
-      name: "webidl2.js invalid",
-      area: .javaScript,
-      suite: "webidl2.js",
-      path: "test/invalid/idl",
-      passing: files.count - failing.count,
-      total: files.count,
-      upstreamTotal: files.count,
-      expectedFailures: try ratchet.expectedFailures().count
-    ).write()
-    try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))
+    let row = ReportRow(
+      name: "webidl2.js invalid", area: .javaScript, suite: "webidl2.js", path: "test/invalid/idl")
+    try Suite.check(row, files: files, failing: failing)
   }
 
   private static func diagnostics(of file: URL) throws -> [IDLDiagnostic] {

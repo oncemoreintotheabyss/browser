@@ -1,10 +1,11 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WebIDL
 
 /// Merges and validates all of web-platform-tests' `interfaces/` as one set of IDL fragments, the
 /// way a browser would see them together. Each error expected is listed in
-/// `Tests/ExpectedFailures/wpt-interfaces-validate.txt`, one per line: listing errors rather than
+/// `Tests/ExpectedFailures/Validate/wpt/interfaces.txt`, one per line: listing errors rather than
 /// files keeps one known error in a file such as `html.idl` from hiding new ones.
 @Suite struct WPTInterfacesValidationTests {
   static func model() throws -> IDLModel {
@@ -32,8 +33,17 @@ import WebIDL
       print(model.diagnostics.map(\.description).joined(separator: "\n"))
     }
     print("wpt/interfaces: \(Self.totals(model))")
-    let failing = Set(errors.map(\.description))
-    try Ratchet(name: "wpt-interfaces-validate.txt").expectHolds(failing: failing, all: [])
+    // Only the errors are known, not every check that passed, so the list is held but not
+    // reported: an error that goes away names no case, and comes off the list.
+    let outcomes = Set(errors.map(\.description)).sorted().map {
+      CaseResult(id: $0, outcome: .fail(expected: "no error", actual: "this error"))
+    }
+    var ratchet = Ratchet(
+      row: ReportRow(
+        name: "wpt interfaces validate", area: .javaScript, suite: "wpt", path: "interfaces"),
+      folders: Suite.folders.keepingLists(under: "Validate"))
+    ratchet.isReported = false
+    try ratchet.check(outcomes)
   }
 
   /// The number of merged definitions and of members across them.

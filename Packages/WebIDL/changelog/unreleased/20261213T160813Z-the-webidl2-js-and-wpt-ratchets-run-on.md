@@ -1,0 +1,1 @@
+- The webidl2.js and wpt ratchets run on ConformanceRunner; wpt webidl's subtests are reported as skips.

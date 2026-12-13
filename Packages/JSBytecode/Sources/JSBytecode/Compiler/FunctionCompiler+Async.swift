@@ -49,9 +49,17 @@ extension FunctionCompiler {
     let mark = nextRegister
     let value = allocate()
     try compileExpression(argument, into: value)
+    noteLocation(of: node)
+    emitAwait(value, record: record, into: destination)
+    release(to: mark)
+  }
+
+  /// Awaits the value in a register: the destination receives what it
+  /// fulfilled with, or what it rejected with is thrown here.
+  mutating func emitAwait(_ value: Register, record: Register, into destination: Register) {
+    let mark = nextRegister
     let resume = allocate(2)
     let mode = resume.advanced(by: 1)
-    noteLocation(of: node)
     emit(.await(resume, value, record))
     let fulfilled = emitJump { .jumpIfFalse(mode, $0) }
     emit(.throw(resume))

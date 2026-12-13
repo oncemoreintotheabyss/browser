@@ -58,7 +58,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 33,911 | 46,235 |
+| all | 34,693 | 46,235 |
 
 | test262 `test/annexB` | Passing | Runs |
 |---|---:|---:|

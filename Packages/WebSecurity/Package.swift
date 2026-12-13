@@ -16,6 +16,9 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../WebURL"),
+    // Tests only: read the generated security-features pages' markup and script.
+    .package(path: "../HTMLParser"),
+    .package(path: "../JSParser"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
   ],
@@ -29,7 +32,7 @@ let package = Package(
     ),
     .testTarget(
       name: "WebSecurityTests",
-      dependencies: ["WebSecurity", "WebURL", "WPTSubtests"],
+      dependencies: ["HTMLParser", "JSParser", "WebSecurity", "WebURL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

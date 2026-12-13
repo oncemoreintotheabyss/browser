@@ -91,6 +91,9 @@ public struct CodeFlags: OptionSet, Hashable, Sendable {
   /// An async function, arrow function, or method: a call returns a
   /// promise.
   public static let async = Self(rawValue: 1 << 4)
+  /// The arguments object is a mapped one (a sloppy mode function with
+  /// simple parameters), whose indices `mapArgument` maps to parameters.
+  public static let mappedArguments = Self(rawValue: 1 << 5)
 }
 
 /// A range of instructions whose exceptions go to `handler`, with the

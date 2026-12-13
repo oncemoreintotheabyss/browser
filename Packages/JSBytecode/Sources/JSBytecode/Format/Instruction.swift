@@ -92,6 +92,11 @@ public enum Instruction: Hashable, Sendable {
   case getSlot(Register, Register, UInt16, UInt16)
   /// Environment, how many parents to go up, slot, value.
   case setSlot(Register, UInt16, UInt16, Register)
+  /// Maps an index of a mapped arguments object to the slot of the
+  /// parameter it aliases (CreateMappedArgumentsObject's [[ParameterMap]]):
+  /// arguments object, index, environment, slot. An index past the
+  /// arguments passed stays unmapped.
+  case mapArgument(Register, UInt16, Register, UInt16)
   /// HasBinding of a `with` statement's object environment, @@unscopables
   /// included: destination, object, name. The object goes in the
   /// destination if the binding is there; otherwise the destination keeps

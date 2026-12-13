@@ -1,0 +1,48 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 createClosure(r4, f1, r2)
+  6 defineGlobalFunction(n1, r4)
+  7 return(r3)
+  n0 = f
+  n1 = g
+  global function n0 n1
+  f0:
+    normal "f" [constructor, mappedArguments] length 3 parameters 3 registers 13
+      arguments in r8
+      0 loadClosureEnvironment(r5)
+      1 createEnvironment(r7, r5, 2)
+      2 move(r6, r8)
+      3 setSlot(r7, 0, 0, r4)
+      4 setSlot(r7, 0, 1, r3)
+      5 mapArgument(r8, 1, r7, 1)
+      6 mapArgument(r8, 2, r7, 0)
+      7 move(r11, r6)
+      8 loadInteger(r12, 1)
+      9 loadInteger(r10, 2)
+      10 setIndexed(r11, r12, r10)
+      11 getSlot(r11, r7, 0, 0)
+      12 getSlot(r12, r7, 0, 1)
+      13 add(r10, r11, r12)
+      14 return(r10)
+      15 loadUndefined(r9)
+      16 return(r9)
+      n0 = arguments
+      n1 = a
+      n2 = b
+  f1:
+    normal "g" [constructor] length 0 parameters 1 registers 8
+      arguments in r6
+      0 nop
+      1 move(r5, r6)
+      2 jumpIfNotUndefined(r2, @4)
+      3 loadInteger(r2, 1)
+      4 move(r4, r2)
+      5 return(r5)
+      6 loadUndefined(r7)
+      7 return(r7)
+      n0 = arguments
+      n1 = a

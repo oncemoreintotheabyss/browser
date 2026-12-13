@@ -71,6 +71,7 @@ extension FunctionCompiler {
     if isSimple { placeSimpleParameters(positional) }
     _ = enterScopes(openedBy: node)
     try initializeFunctionScope(isSimple: isSimple)
+    if isSimple { mapArguments(positional) }
     if !isSimple { try bindParameters(Array(positional)) }
     if hasRest, case .restElement(let target) = tree[parameters[parameters.count - 1]].kind {
       let rest = allocate()
@@ -144,6 +145,25 @@ extension FunctionCompiler {
     case .var:
       try initializeToUndefined(binding, at: node)
     default: break
+    }
+  }
+
+  /// Maps each index of a mapped arguments object to the slot of its
+  /// parameter, once the parameters are in their slots. Of two parameters
+  /// with one name, only the later is mapped.
+  ///
+  /// ECMA-262 section 10.4.4.7: <https://tc39.es/ecma262/#sec-createmappedargumentsobject>
+  private mutating func mapArguments(_ parameters: ArraySlice<JSNodeID>) {
+    guard let arguments = code.argumentsRegister, unit.mapsParameters(analysis[functionScope])
+    else { return }
+    code.flags.insert(.mappedArguments)
+    for (offset, parameter) in parameters.enumerated() {
+      guard let binding = analysis.binding(declaredBy: parameter),
+        parameterPosition(of: parameter) == offset,
+        case .slot(let slot) = unit.placement(of: binding),
+        let access = slotAccess(binding, slot: slot)
+      else { continue }
+      emit(.mapArgument(arguments, UInt16(offset), access.environment, slot))
     }
   }
 

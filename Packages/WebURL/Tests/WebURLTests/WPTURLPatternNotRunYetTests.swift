@@ -34,20 +34,14 @@ import WPTSubtests
 
     #expect(!files.isEmpty)
     for file in files where !Self.runThroughTheirData.contains(file.path) {
-      let count = try counter.count(file)
-      try ConformanceResult(
-        name: "wpt urlpattern",
-        area: .urlAndEncoding,
-        suite: "wpt",
-        path: file.path,
-        passing: 0,
-        total: 0,
-        // A file the counter finds no subtest in still holds one test; a
-        // count that is only a lower bound still keeps the row from being
-        // complete.
-        upstreamTotal: max(1, count.count),
-        expectedFailures: 0
-      ).write()
+      // A file the counter finds no subtest in still holds one test; a
+      // count that is only a lower bound still keeps the row from being
+      // complete.
+      let count = max(1, try counter.count(file).count)
+      try ConformanceRatchet(
+        upstreamFile: String(file.path.dropFirst("urlpattern/".count)), directory: "urlpattern",
+        reportName: "wpt urlpattern"
+      ).verify([], upstreamTotal: count)
     }
   }
 }

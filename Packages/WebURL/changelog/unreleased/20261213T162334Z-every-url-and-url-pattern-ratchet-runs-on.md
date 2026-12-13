@@ -1,0 +1,1 @@
+- Every URL and URL Pattern ratchet runs on ConformanceRunner, and the files not run are reported as skips.

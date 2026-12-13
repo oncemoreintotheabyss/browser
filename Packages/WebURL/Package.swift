@@ -32,7 +32,6 @@ let package = Package(
       dependencies: [
         "ConformanceRunner", "FormEncoding", "TextEncoding", "WebURL", "WPTSubtests",
       ],
-      exclude: ["ExpectedFailures"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

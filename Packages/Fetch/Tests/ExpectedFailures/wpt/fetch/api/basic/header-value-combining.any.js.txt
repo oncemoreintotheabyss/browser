@@ -1,6 +1,0 @@
-response.headers.get('content-length') expects 0
-response.headers.get('content-length') expects 0, 0
-response.headers.get('double-trouble') expects , 
-response.headers.get('foo-test') expects 1, 2, 3
-response.headers.get('heya') expects , \u{B}\u{C}, 1, , , 2
-response.headers.get('www-authenticate') expects 1, 2, 3, 4

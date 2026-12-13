@@ -23,24 +23,23 @@ struct WPTCORSDirectoryTests {
     let page = try Self.page("cors-safelisted-request-header.any.html")
     let crossDomain = try #require(WPTServer.current).url("http", subdomain: "www1", path: "/cors/")
     var outcomes: [(name: String, passed: Bool)] = []
-    for (name, value, expectsPreflight) in WPTCORSSafelistCases.all {
+    for safelistCase in WPTCORSSafelistCases.all {
       let token = UUID().uuidString
-      let headers = [(name: name, value: value)]
+      let headers = [(name: safelistCase.name, value: safelistCase.value)]
       let requestInit = WPTRequestInit(method: "POST", headers: headers, body: .text("data"))
       let url = crossDomain.serialized + "resources/preflight.py?token=" + token
       let response = await page.fetch(try #require(page.request(url, requestInit)))
       var wentAsExpected = response.isNetworkError
-      if !expectsPreflight {
+      if !safelistCase.expectsPreflight {
         let text = try await Self.text(response)
         wentAsExpected = text == "NO" && response.headerList.get("content-type") == "text/plain"
       }
       let check = WPTRequestInit(method: "POST", body: .text("data"))
       let checkURL = "resources/preflight.py?check&token=" + token
       let checked = await page.fetch(try #require(page.request(checkURL, check)))
-      let preflighted = try await Self.text(checked) == (expectsPreflight ? "1" : "0")
-      let title = (expectsPreflight ? "Preflight" : "No preflight") + " for {\""
-        + name + "\":" + WPTCORSSafelistCases.jsonString(value) + "}"
-      outcomes.append((title, wentAsExpected && preflighted))
+      let preflighted =
+        try await Self.text(checked) == (safelistCase.expectsPreflight ? "1" : "0")
+      outcomes.append((safelistCase.title, wentAsExpected && preflighted))
     }
     try Ratchet(upstreamPath: "wpt/cors/cors-safelisted-request-header.any.js").check(outcomes)
   }

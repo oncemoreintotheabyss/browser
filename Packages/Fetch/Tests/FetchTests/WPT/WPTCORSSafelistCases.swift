@@ -2,8 +2,22 @@
 /// 81d7e265a21b36ca4e752e6359d2024d8fffba78), in its order: a header, and whether it needs a
 /// CORS-preflight.
 enum WPTCORSSafelistCases {
-  static let all: [(name: String, value: String, expectsPreflight: Bool)] =
-    contentTypes.map { ("content-type", $0.0, $0.1) } + ranges.map { ("range", $0.0, $0.1) }
+  /// One `safelist(headers, expectPreflight)` call, with a single header.
+  struct Case {
+    let name: String
+    let value: String
+    let expectsPreflight: Bool
+
+    /// The subtest's name, with the headers as `JSON.stringify` writes them.
+    var title: String {
+      let headers = "{\"" + name + "\":" + WPTCORSSafelistCases.jsonString(value) + "}"
+      return (expectsPreflight ? "Preflight" : "No preflight") + " for " + headers
+    }
+  }
+
+  static let all: [Case] =
+    contentTypes.map { Case(name: "content-type", value: $0.0, expectsPreflight: $0.1) }
+    + ranges.map { Case(name: "range", value: $0.0, expectsPreflight: $0.1) }
 
   static let contentTypes: [(String, Bool)] = [
     ("text /plain", true),

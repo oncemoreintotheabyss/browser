@@ -9,7 +9,8 @@ import Typesetting
 
 /// A web-platform-tests page that checks its layout with
 /// `/resources/check-layout-th.js`: parsed, styled with its `style`
-/// elements and the stylesheets it links to (read from the suite), laid out
+/// elements and the stylesheets it links to (read from the suite), its
+/// images at their natural sizes (`CheckLayoutImages`), laid out
 /// in an 800 by 600 viewport with Typesetting's fake measurer (Ahem's
 /// numbers, which these pages use), and every element with a
 /// `data-expected-*` or `data-offset-*` attribute checked as the script
@@ -57,11 +58,12 @@ struct CheckLayoutPage {
     let author = await DocumentStylesheets.authorStylesheets(
       in: dom, document: root, loader: loader)
     let measurer = FixedWidthTextMeasurer()
-    let styled = StyleResolver(
+    var styled = StyleResolver(
       stylesheets: [.userAgentHTML] + author,
       environment: MediaEnvironment(width: 800, height: 600),
       textMeasurer: measurer
     ).style(dom, document: root)
+    CheckLayoutImages(file: file, suiteRoot: suiteRoot).load(into: &styled, dom: dom)
     let fragments = DocumentLayout(
       viewport: Size(width: 800, height: 600), textMeasurer: measurer,
       isQuirksMode: dom.mode(of: root) == .quirks

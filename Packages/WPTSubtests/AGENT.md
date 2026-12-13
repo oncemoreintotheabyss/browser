@@ -14,7 +14,10 @@ It does not judge any subtest, and it is a test-time tool: no product code depen
 - `WPTSubtestCounter().count(_:)` gives a `WPTSubtestCount`: the subtests' `names`, and `isExact`, which is false when the count is only a lower bound, with `reasons` saying why.
 - `WPTTestDirectory(path:suiteFolder:)`: a directory of the checkout. `testFiles()` finds its tests as WPT's manifest does (not in `resources`, `support`, or `tools`; not a reference, hidden, or manual; a page that is a testharness.js test or a reftest, or an `.any.js`, `.window.js`, or `.worker.js` script), and `subtestCounts()` counts each.
 
-- `WPTSubtestCases(file:)`: ConformanceRunner's adapter for one file. Its cases are the subtests the counter finds, ID and input the name (escaped to one line for the ID, a repeat numbered); a file with none found is one case named by its path. A ratchet runs a file not run yet as a skip per case, and a hand-ported file as its ported subtests matched by name, the rest skipped. The library depends on ConformanceRunner for this; its tests import only WPTSubtests, so the conformance report does not take this package for one that reports.
+- `WPTSubtestCases(file:)`: ConformanceRunner's adapter for one file. Its cases are the subtests the counter finds, ID and input the name (escaped to one line for the ID, a repeat numbered); a file with none found is one case named by its path. A ratchet runs a file not run yet as a skip per case, and a hand-ported file as its ported subtests matched by name, the rest skipped.
+- `WPTPortedFile(file:)`: a hand-ported file as cases. `matched(_:notPorted:)` matches the ported outcomes to upstream's subtests by name, skips the rest, and returns the ported names upstream lacks for the caller to fail on; a file with no named subtest is its ported outcomes. `padded(_:notPorted:)` is for ports named by their fixtures rather than upstream: the ported cases under the IDs given, then skips up to the count the counter finds.
+
+The library depends on ConformanceRunner for these; its tests import only WPTSubtests, so the conformance report does not take this package for one that reports.
 
 The count is for one global scope. An `.any.js` file runs once per scope `globals()` lists, and web-platform-tests counts each run; a caller that counts every scope multiplies.
 

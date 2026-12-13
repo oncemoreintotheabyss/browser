@@ -33,6 +33,22 @@ import WebURL
     ).verify(results)
   }
 
+  /// `urlpattern-empty-regexp-group.html`: two subtests.
+  @Test func urlPatternEmptyRegexpGroupHTML() throws {
+    let results = [
+      ConformanceRatchet.Result(
+        name: "URLPattern rejects an empty regexp group '()' with a TypeError",
+        passed: (try? URLPattern(.components(URLPattern.Init(pathname: "()")))) == nil),
+      ConformanceRatchet.Result(
+        name: "URLPattern accepts a non-empty regexp group '(a)'",
+        passed: (try? URLPattern(.components(URLPattern.Init(pathname: "(a)")))) != nil),
+    ]
+    try ConformanceRatchet(
+      upstreamFile: "urlpattern-empty-regexp-group.html", directory: "urlpattern",
+      reportName: "wpt urlpattern"
+    ).verify(results)
+  }
+
   private func hasRegExpGroupsHolds() -> Bool {
     guard hasRegExpGroups(URLPattern.Init()) == false else { return false }
     for component in URLPatternDataCase.componentNames {

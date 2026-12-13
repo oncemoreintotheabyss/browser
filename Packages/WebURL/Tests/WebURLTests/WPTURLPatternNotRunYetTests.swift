@@ -10,6 +10,7 @@ import WPTSubtests
   /// they read, and those `URLPatternPortedConformanceTests` ports.
   static let runThroughTheirData: Set<String> = [
     "urlpattern/urlpattern-constructor.any.js",
+    "urlpattern/urlpattern-empty-regexp-group.html",
     "urlpattern/urlpattern-hasregexpgroups.any.js",
     "urlpattern/urlpattern.any.js",
     "urlpattern/urlpattern.https.any.js",

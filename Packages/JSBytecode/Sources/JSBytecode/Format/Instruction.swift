@@ -238,12 +238,15 @@ public enum Instruction: Hashable, Sendable {
   // MARK: Generators
 
   /// The end of a generator function's declaration instantiation: makes
-  /// the generator object, keeps it in the register, suspends the frame in
-  /// it, and returns it to the caller.
+  /// the generator object (an async generator for code with the `async`
+  /// flag), keeps it in the register, suspends the frame in it, and
+  /// returns it to the caller.
   case generatorStart(Register)
   /// `yield`: the first of two registers that receive, on resumption, the
   /// value sent and how (0 next, 1 throw, 2 return); the value yielded; the
-  /// generator.
+  /// generator. In an async generator, the value (already awaited)
+  /// completes the oldest request, and the frame suspends only if no other
+  /// request is waiting (AsyncGeneratorYield).
   case yield(Register, Register, Register)
   /// `yield` of an inner iterator's result object as it is, for `yield*`:
   /// the same operands as `yield`.
@@ -264,14 +267,19 @@ public enum Instruction: Hashable, Sendable {
   case asyncFunctionStart(Register)
   /// `await`: the first of two registers that receive, on resumption, the
   /// value or reason and how (0 fulfilled, 1 rejected); the value awaited;
-  /// the async function's record. On the first `await`, returns the
-  /// function's promise to its caller.
+  /// the async function's record or the async generator. On the first
+  /// `await`, returns the function's promise to its caller.
   case await(Register, Register, Register)
   /// The function's normal end: resolves its promise with the value and
-  /// returns the promise. The record, then the value.
+  /// returns the promise. The record, then the value. For an async
+  /// generator (the generator in place of the record), completes the
+  /// oldest request with the value and `done` true, then the rest of the
+  /// queue (AsyncGeneratorStart's steps after the body).
   case asyncFunctionResolve(Register, Register)
   /// The function's abrupt end: rejects its promise with the value and
-  /// returns the promise. The record, then the value.
+  /// returns the promise. The record, then the value. For an async
+  /// generator, rejects the oldest request's promise, then completes the
+  /// rest of the queue.
   case asyncFunctionReject(Register, Register)
 
   // MARK: Iteration

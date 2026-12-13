@@ -1,0 +1,1 @@
+- Compile async generator functions and methods, with await, yield, and return awaiting their values.

@@ -27,9 +27,6 @@ extension FunctionCompiler {
     isDerived: Bool = false
   ) throws(JSCompileError) -> FunctionIndex {
     let isAsync = function.flags.contains(.async)
-    if isAsync, function.flags.contains(.generator) {
-      throw error("Async generators are not supported yet", at: node)
-    }
     guard let functionScope = analysis.scopes(openedBy: node).last else {
       throw error("A function without a scope", at: node)
     }
@@ -78,8 +75,8 @@ extension FunctionCompiler {
       code.restRegister = rest
       try bindPattern(target, from: rest, mode: .initialize)
     }
-    try compileBody(function)
-    finishAsyncFunction(from: asyncStart)
+    let bodyStart = try compileBody(function)
+    finishAsyncFunction(from: asyncStart ?? bodyStart)
     finishClosureEnvironment()
   }
 
@@ -205,34 +202,44 @@ extension FunctionCompiler {
     }
   }
 
-  private mutating func compileBody(_ function: JSFunction) throws(JSCompileError) {
+  /// Compiles the body, and returns where an async generator's body starts
+  /// running (after `generatorStart`), or nil for any other function.
+  private mutating func compileBody(_ function: JSFunction) throws(JSCompileError) -> Label? {
     if function.flags.contains(.expressionBody), returnsInTailPosition {
       try compileTailReturn(function.body)
-      return
+      return nil
     }
     let result = allocate()
     if function.flags.contains(.expressionBody) {
       try compileExpression(function.body, into: result)
       emitFunctionReturn(result)
-      return
+      return nil
     }
     guard case .blockStatement(let statements) = tree[function.body].kind else {
       throw error("A function body that is not a block", at: function.body)
     }
+    // Allocated outside the body's scopes, so the register stays the
+    // generator's through the code after them.
+    let generator = code.kind == .generator ? allocate() : nil
     let mark = enterScopes(openedBy: function.body)
     try initializeBodyVariables(function.body)
     try hoistFunctions(in: tree[statements])
-    if code.kind == .generator {
+    var bodyStart: Label?
+    if let generator {
       // Declaration instantiation is done; the body runs on the first
-      // `next()` (EvaluateGeneratorBody).
-      let generator = allocate()
+      // `next()` (EvaluateGeneratorBody and EvaluateAsyncGeneratorBody).
       generatorRegister = generator
       emit(.generatorStart(generator))
+      if code.flags.contains(.async) {
+        asyncRegister = generator
+        bodyStart = here
+      }
     }
     for statement in tree[statements] { try compileStatement(statement) }
     leaveScopes(mark)
     emit(.loadUndefined(result))
     emitFunctionReturn(result)
+    return bodyStart
   }
 
   /// With parameter expressions, the body's `var`s are a scope of their

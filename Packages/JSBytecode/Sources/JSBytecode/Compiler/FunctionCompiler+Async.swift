@@ -4,9 +4,11 @@ import JSParser
 extension FunctionCompiler {
   /// For an async function, makes its record and promise before anything
   /// else runs, and returns where the code that rejects the promise
-  /// instead of throwing starts.
+  /// instead of throwing starts. An async generator has no record of its
+  /// own: its generator object is made after declaration instantiation,
+  /// and its body's errors are handled from there.
   mutating func startAsyncFunction() -> Label? {
-    guard code.flags.contains(.async) else { return nil }
+    guard code.flags.contains(.async), code.kind != .generator else { return nil }
     let record = allocate()
     asyncRegister = record
     emit(.asyncFunctionStart(record))
@@ -25,8 +27,25 @@ extension FunctionCompiler {
     emit(.asyncFunctionReject(record, exception))
   }
 
+  /// An async generator's generator object, which its `await`s suspend;
+  /// nil in any other function.
+  var asyncGeneratorRegister: Register? {
+    code.kind == .generator ? asyncRegister : nil
+  }
+
+  /// `return value` in an async generator awaits the value first
+  /// (ReturnStatement's evaluation); anywhere else the value is returned
+  /// as it is.
+  mutating func returnedValue(_ value: Register) -> Register {
+    guard let generator = asyncGeneratorRegister else { return value }
+    let awaited = allocate()
+    emitAwait(value, record: generator, into: awaited)
+    return awaited
+  }
+
   /// Leaves the function with the value: an async function resolves its
-  /// promise with it and returns the promise.
+  /// promise with it and returns the promise; an async generator completes
+  /// its request with it.
   mutating func emitFunctionReturn(_ value: Register) {
     if let record = asyncRegister {
       emit(.asyncFunctionResolve(record, value))

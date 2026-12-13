@@ -1,0 +1,1 @@
+- The reftest ratchet runs on ConformanceRunner: scripted pages are skips, hanging pages are errors.

@@ -1,0 +1,1 @@
+- Run content-security-policy's generated gen/ files as data, reported per file.

@@ -5,6 +5,7 @@ import Testing
     let file = try GeneratedTestFile(path: "mixed-content/gen/top.meta/opt-in/fetch.https.html")
 
     #expect(file.policy == "block-all-mixed-content")
+    #expect(file.isPolicyInMeta)
     #expect(file.scenarios.count == 5)
     #expect(file.scenarios.first?.expectation == "allowed")
     #expect(file.scenarios.first?.origin == "same-https")
@@ -19,6 +20,7 @@ import Testing
       path: "upgrade-insecure-requests/gen/top.http-rp/upgrade/fetch.https.html")
 
     #expect(file.policy == "upgrade-insecure-requests")
+    #expect(file.isPolicyInMeta == false)
     #expect(file.scenarios.isEmpty == false)
   }
 

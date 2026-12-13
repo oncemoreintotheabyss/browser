@@ -23,6 +23,8 @@ struct GeneratedTestFile {
   var path: String
   /// The page's `Content-Security-Policy` value, or nil when it has none.
   var policy: String?
+  /// Whether the policy comes from a `<meta>`, rather than a header.
+  var isPolicyInMeta: Bool
   var scenarios: [Scenario]
 
   init(path: String) throws {
@@ -43,7 +45,9 @@ struct GeneratedTestFile {
       )
     }
     let headers = try? String(contentsOf: url.appendingPathExtension("headers"), encoding: .utf8)
-    policy = Self.metaPolicy(in: text) ?? headers.flatMap(Self.headerPolicy)
+    let metaPolicy = Self.metaPolicy(in: text)
+    isPolicyInMeta = metaPolicy != nil
+    policy = metaPolicy ?? headers.flatMap(Self.headerPolicy)
   }
 
   /// The generated files whose scenarios run in the top-level document: `gen/top.meta/` and

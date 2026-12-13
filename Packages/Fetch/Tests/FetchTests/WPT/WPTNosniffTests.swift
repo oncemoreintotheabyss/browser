@@ -20,7 +20,7 @@ import Testing
     var outcomes = [(name: "Loading JSON…", passed: true)]
     for testCase in cases {
       let page = WPTPage("/fetch/nosniff/parsing-nosniff.html")
-      let input = Self.encodeURIComponent(testCase.input)
+      let input = JavaScriptEscaping.encodeURIComponent(testCase.input)
       var request = try #require(
         page.request("resources/nosniff.py?nosniff=" + input, mode: .noCORS))
       request.destination = .script
@@ -29,13 +29,5 @@ import Testing
       outcomes.append((input, response.isNetworkError == testCase.nosniff))
     }
     try Ratchet(upstreamPath: "wpt/fetch/nosniff/parsing-nosniff.window.js").check(outcomes)
-  }
-
-  /// JavaScript's `encodeURIComponent` for ASCII: `%XX` for every byte but letters, digits,
-  /// and `-_.!~*'()`.
-  static func encodeURIComponent(_ text: String) -> String {
-    let unreserved = CharacterSet(
-      charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()")
-    return text.addingPercentEncoding(withAllowedCharacters: unreserved) ?? text
   }
 }

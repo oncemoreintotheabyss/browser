@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../ConformanceRunner"),
     .package(path: "../FormEncoding"),
     .package(path: "../TextEncoding"),
     .package(path: "../WPTSubtests"),
@@ -28,7 +29,9 @@ let package = Package(
     ),
     .testTarget(
       name: "WebURLTests",
-      dependencies: ["FormEncoding", "TextEncoding", "WebURL", "WPTSubtests"],
+      dependencies: [
+        "ConformanceRunner", "FormEncoding", "TextEncoding", "WebURL", "WPTSubtests",
+      ],
       exclude: ["ExpectedFailures"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

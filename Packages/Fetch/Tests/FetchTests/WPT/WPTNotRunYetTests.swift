@@ -72,6 +72,7 @@ import WPTSubtests
     "fetch/content-encoding/zstd/big-zstd-body.https.any.js",
     "fetch/content-encoding/zstd/zstd-body.https.any.js",
     "fetch/content-length/parsing.window.js",
+    "fetch/content-type/response.window.js",
     "fetch/cross-origin-resource-policy/fetch.any.js",
     "fetch/cross-origin-resource-policy/fetch.https.any.js",
     "fetch/cross-origin-resource-policy/scheme-restriction.any.js",

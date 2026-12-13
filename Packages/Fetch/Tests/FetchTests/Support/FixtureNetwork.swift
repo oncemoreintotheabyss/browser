@@ -41,6 +41,7 @@ final class FixtureNetwork: HTTPNetwork {
     case "bad-br-body.py": return WPTBadContentEncoding.response(coding: "br")
     case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
     case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
+    case "content-type.py": return try WPTContentType.response(to: request)
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
     case "hello.py": return WPTCrossOriginResourcePolicy.hello(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)

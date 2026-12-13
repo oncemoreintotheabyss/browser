@@ -1,0 +1,1 @@
+- Added ParentDocument and a parent: argument to load and document(from:): a frame takes a same-origin parent's encoding unless it is UTF-16 (step 6 of encoding sniffing).

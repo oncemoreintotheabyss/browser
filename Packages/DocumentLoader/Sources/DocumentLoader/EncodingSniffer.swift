@@ -26,16 +26,21 @@ public struct SniffedEncoding: Sendable, Equatable {
 /// The HTML standard's encoding sniffing algorithm: what a document's bytes are decoded with.
 ///
 /// In order: a byte order mark (certain), the transport layer's `charset` (certain), the
-/// prescan of the first 1024 bytes for a `meta` declaration (tentative), optionally a check for
-/// UTF-8 over the whole input (tentative), then the default (tentative).
+/// prescan of the first 1024 bytes for a `meta` declaration (tentative), a same-origin parent
+/// document's encoding (tentative), optionally a check for UTF-8 over the whole input
+/// (tentative), then the default (tentative).
 ///
-/// Not here: a user's override (step 2), a parent document's encoding (step 6), and
-/// remembered encodings (step 7), which need a browsing context.
+/// Not here: a user's override (step 2) and remembered encodings (step 7), which need a
+/// browsing context.
 ///
 /// https://html.spec.whatwg.org/multipage/parsing.html#encoding-sniffing-algorithm
 public struct EncodingSniffer: Sendable {
   /// The `charset` parameter of the `Content-Type` the document came with, a label.
   public var transportCharset: String?
+
+  /// What step 6 returns: a same-origin parent document's encoding, when it is not UTF-16
+  /// (`ParentDocument.encoding(inheritedBy:)`). It comes after the prescan, tentative.
+  public var parentEncoding: Encoding?
 
   /// The encoding when nothing else says: windows-1252, the standard's suggestion for every
   /// locale it does not list.
@@ -48,11 +53,13 @@ public struct EncodingSniffer: Sendable {
   public init(
     transportCharset: String? = nil,
     defaultEncoding: Encoding = .windows1252,
-    detectsUTF8: Bool = false
+    detectsUTF8: Bool = false,
+    parentEncoding: Encoding? = nil
   ) {
     self.transportCharset = transportCharset
     self.defaultEncoding = defaultEncoding
     self.detectsUTF8 = detectsUTF8
+    self.parentEncoding = parentEncoding
   }
 
   /// The encoding and confidence for a document whose bytes are `bytes`.
@@ -65,6 +72,9 @@ public struct EncodingSniffer: Sendable {
     }
     if let encoding = Prescan.encoding(of: bytes) {
       return SniffedEncoding(encoding: encoding, confidence: .tentative)
+    }
+    if let parentEncoding {
+      return SniffedEncoding(encoding: parentEncoding, confidence: .tentative)
     }
     if detectsUTF8, Self.isUTF8WithNonASCII(bytes) {
       return SniffedEncoding(encoding: .utf8, confidence: .tentative)

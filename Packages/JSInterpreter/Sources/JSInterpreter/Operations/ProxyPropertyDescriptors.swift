@@ -23,8 +23,21 @@ extension JSRuntime {
       }
       let extensible = try runtime.isExtensible(target)
       let descriptor = runtime.completePropertyDescriptor(try runtime.toPropertyDescriptor(result))
+      runtime.keepDescriptorValues(descriptor)
       try runtime.checkReported(descriptor, targetDescriptor, extensible: extensible)
       return descriptor
+    }
+  }
+
+  /// Keeps the value, getter, and setter a trap reported alive until the
+  /// job ends, since the caller may run user code before it is done with
+  /// them.
+  private mutating func keepDescriptorValues(_ descriptor: PropertyDescriptor) {
+    for value in [descriptor.value, descriptor.getter, descriptor.setter] {
+      guard let value, value.isObject || value.isString || value.isSymbol || value.isBigInt else {
+        continue
+      }
+      addToKeptObjects(value)
     }
   }
 

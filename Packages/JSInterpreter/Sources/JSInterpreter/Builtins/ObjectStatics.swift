@@ -140,6 +140,9 @@ extension JSRuntime {
   {
     let object = try runtime.toObject(runtime.argument(call, 0))
     let result = runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype)
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    _ = runtime.heap.root(.object(result))
     for key in try runtime.ownPropertyKeys(object) {
       guard let descriptor = try runtime.getOwnProperty(object, key) else { continue }
       let descriptorObject = runtime.fromPropertyDescriptor(descriptor)

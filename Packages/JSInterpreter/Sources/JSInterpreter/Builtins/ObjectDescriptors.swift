@@ -55,10 +55,15 @@ extension JSRuntime {
       throw makeError(.typeError, "Property description must be an object")
     }
     var descriptor = PropertyDescriptor()
+    // Each field read stays rooted while reading the next runs user code.
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
     func field(_ runtime: inout JSRuntime, _ name: String) throws(JSThrow) -> JSValue? {
       let key = runtime.heap.propertyKey(name)
       guard try runtime.hasProperty(object, key) else { return nil }
-      return try runtime.get(object, key, receiver: value)
+      let fieldValue = try runtime.get(object, key, receiver: value)
+      _ = runtime.heap.root(fieldValue)
+      return fieldValue
     }
     if let enumerable = try field(&self, "enumerable") {
       descriptor.enumerable = toBoolean(enumerable)

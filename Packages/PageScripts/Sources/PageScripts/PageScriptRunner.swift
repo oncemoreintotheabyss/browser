@@ -48,7 +48,12 @@ public struct PageScriptRunner: ScriptElementHandling {
   }
 
   public mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
-    document?.document = tree.dom.nodeDocument(of: script)
+    let scriptDocument = tree.dom.nodeDocument(of: script)
+    // The parser makes the document without a URL; scripts resolve theirs against it.
+    if tree.dom.url(of: scriptDocument) == "about:blank" {
+      tree.dom.setURL(documentURL, of: scriptDocument)
+    }
+    document?.document = scriptDocument
     switch PreparedScript(script, in: tree.dom) {
     case nil:
       break

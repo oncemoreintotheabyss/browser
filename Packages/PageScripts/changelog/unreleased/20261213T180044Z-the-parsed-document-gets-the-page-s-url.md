@@ -1,0 +1,1 @@
+- The parsed document gets the page's URL before its first script runs.

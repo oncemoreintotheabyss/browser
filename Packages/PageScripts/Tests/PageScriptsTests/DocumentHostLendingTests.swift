@@ -82,4 +82,20 @@ private final class DocumentReadingRealm: ScriptRealm {
 
     #expect(tree.dom.elements(withTagName: "script", in: document).count == 16)
   }
+
+  @Test func theDocumentHasThePagesURLBeforeItsFirstScriptRuns() {
+    let host = DocumentHost(selectors: NoSelectors(), computedStyle: NoComputedStyle())
+    var runner = PageScriptRunner(
+      realm: DocumentReadingRealm(host: host),
+      documentURL: "https://example.org/script-kinds.html",
+      externalScripts: externalScripts,
+      reportError: { _ in },
+      document: host
+    )
+    var tree = DocumentTree()
+    let document = tree.parseDocument(
+      Fixture.page("script-kinds.html"), isScriptingEnabled: true, scripts: &runner)
+
+    #expect(tree.dom.url(of: document) == "https://example.org/script-kinds.html")
+  }
 }

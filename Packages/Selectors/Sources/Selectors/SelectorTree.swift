@@ -69,6 +69,12 @@ public protocol SelectorTree {
   ///   case, which the matcher asks for in quirks mode.
   func hasClass(_ name: String, _ element: Element, ignoringASCIICase: Bool) -> Bool
 
+  /// Whether any of the element's classes satisfies `condition`, for a
+  /// class prefix selector (`.foo-*`). The matcher decides what a prefix
+  /// match is. A default implementation answers `false`, so that a
+  /// conformer that predates class prefix selectors matches none.
+  func hasClass(where condition: (Substring) -> Bool, _ element: Element) -> Bool
+
   /// The value of the element's attribute with this local name and
   /// namespace (`nil` for an attribute in no namespace), or `nil` when it
   /// has no such attribute. The names are compared exactly; the matcher has

@@ -1,0 +1,1 @@
+- Parsed and serialized the shadow tree selectors :host, :host(), :host-context(), ::slotted(), and ::part(), with a pseudo-element after ::part() or ::slotted(); they match nothing yet.

@@ -104,6 +104,7 @@ extension SubclassSelector {
     switch self {
     case .attribute(let attribute): attribute.serialization
     case .class(let name): "." + CSSSerialization.identifier(name)
+    case .classPrefix(let prefix): "." + CSSSerialization.identifier(prefix) + "*"
     case .id(let name): "#" + CSSSerialization.identifier(name)
     case .nesting: "&"
     case .pseudoClass(let pseudoClass): pseudoClass.serialization
@@ -143,9 +144,25 @@ extension AttributeSelector.Matcher {
 
 extension PseudoElementSelector {
   /// Two colons and the name, whichever way it was written, and then the
-  /// pseudo-classes.
+  /// pseudo-classes and the sub-pseudo-element.
   var serialization: String {
-    let name = CSSSerialization.identifier(pseudoElement.name)
-    return "::" + name + pseudoClasses.map(\.serialization).joined()
+    let subPseudoElement = subPseudoElement.map { "::" + $0.serialization } ?? ""
+    return "::" + pseudoElement.serialization + pseudoClasses.map(\.serialization).joined()
+      + subPseudoElement
+  }
+}
+
+extension PseudoElement {
+  /// The name and, for a functional pseudo-element, its arguments.
+  var serialization: String {
+    let name = CSSSerialization.identifier(name)
+    switch self {
+    case .part(let names):
+      return name + "(" + names.map(CSSSerialization.identifier).joined(separator: " ") + ")"
+    case .slotted(let compound):
+      return name + "(" + compound.serialization(beforePseudoElement: false) + ")"
+    default:
+      return name
+    }
   }
 }

@@ -76,10 +76,23 @@ extension ComplexSelector {
       result += compound.specificity
     }
     if let pseudoElement {
-      result.types += 1
-      for pseudoClass in pseudoElement.pseudoClasses {
-        result += pseudoClass.specificity
-      }
+      result += pseudoElement.specificity
+    }
+    return result
+  }
+}
+
+extension PseudoElementSelector {
+  /// A type's for each pseudo-element, the compound selector of
+  /// `::slotted()`, and the pseudo-classes after it.
+  var specificity: SelectorSpecificity {
+    var result = SelectorSpecificity.zero
+    result.types += subPseudoElement == nil ? 1 : 2
+    if case .slotted(let compound) = pseudoElement {
+      result += compound.specificity
+    }
+    for pseudoClass in pseudoClasses {
+      result += pseudoClass.specificity
     }
     return result
   }
@@ -99,7 +112,7 @@ extension CompoundSelector {
     }
     for selector in subclassSelectors {
       switch selector {
-      case .attribute, .class: result.classes += 1
+      case .attribute, .class, .classPrefix: result.classes += 1
       case .id: result.identifiers += 1
       // Outside a nested style rule there is no parent selector list, so
       // the nesting selector's specificity is zero (CSS Nesting, section 4).
@@ -118,6 +131,8 @@ extension PseudoClass {
     switch self {
     case .has(let selectors):
       selectors.map(\.specificity).max() ?? .zero
+    case .host(let compound?), .hostContext(let compound):
+      .oneClass + compound.specificity
     case .matchesAny(let selectors), .not(let selectors):
       selectors.maximumSpecificity
     case .nthChild(_, let selectors), .nthLastChild(_, let selectors):

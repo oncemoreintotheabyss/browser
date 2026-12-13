@@ -1,4 +1,0 @@
-":host(:not(.a))" should be a valid selector
-":not(:host(.a))" should be a valid selector
-":not(:host(:not(.a)))" should be a valid selector
-":not(:host)" should be a valid selector

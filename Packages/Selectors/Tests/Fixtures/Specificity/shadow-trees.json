@@ -1,0 +1,12 @@
+{
+  "source": "CSS Scoping, sections 3.2.1 and 3.3: :host is a pseudo-class, and :host() and :host-context() add their argument's specificity; ::slotted() is a pseudo-element and adds its argument's. CSS Shadow Parts, section 4: ::part() is a pseudo-element.",
+  "cases": [
+    { "selector": ":host", "specificity": [0, 1, 0] },
+    { "selector": ":host(#a.b)", "specificity": [1, 2, 0] },
+    { "selector": ":host-context(div.a)", "specificity": [0, 2, 1] },
+    { "selector": "::slotted(span.a)", "specificity": [0, 1, 2] },
+    { "selector": "::slotted(*)::before", "specificity": [0, 0, 2] },
+    { "selector": "::part(a b)", "specificity": [0, 0, 1] },
+    { "selector": "div::part(a):hover::after", "specificity": [0, 1, 3] }
+  ]
+}

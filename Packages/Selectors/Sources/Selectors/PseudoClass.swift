@@ -58,6 +58,14 @@ public enum PseudoClass: Sendable, Hashable {
   /// levels when they are given. A level no heading has is valid and
   /// matches nothing.
   case heading(levels: [Int]?)
+  /// `:host`, with no compound selector, and `:host(compound)` (CSS
+  /// Scoping): the shadow host, seen from inside its shadow tree. Matches
+  /// nothing until trees here have shadow trees.
+  case host(CompoundSelector?)
+  /// `:host-context(compound)` (CSS Scoping): the shadow host, when it or
+  /// an ancestor across shadow boundaries matches. Matches nothing until
+  /// trees here have shadow trees.
+  case hostContext(CompoundSelector)
   /// `:lang()` (section 7.2) with its language ranges.
   case lang([String])
   /// `:scope` (section 8.4).

@@ -1,0 +1,84 @@
+{
+  "source": "CSS Scoping, sections 3.2 and 3.3, and CSS Shadow Parts, section 4: what wpt's parsing files leave out",
+  "cases": [
+    {
+      "selector": ":HOST",
+      "serialization": ":host"
+    },
+    {
+      "selector": ":host-context(.a)"
+    },
+    {
+      "selector": ":host-context( div.a )",
+      "serialization": ":host-context(div.a)"
+    },
+    {
+      "selector": ":host-context(.a .b)",
+      "invalid": true
+    },
+    {
+      "selector": ":host()",
+      "invalid": true
+    },
+    {
+      "selector": ":host(::before)",
+      "invalid": true
+    },
+    {
+      "selector": ":host(:has(.a .b))"
+    },
+    {
+      "selector": "::slotted(*)::before"
+    },
+    {
+      "selector": "::slotted(*)::selection",
+      "invalid": true
+    },
+    {
+      "selector": "::slotted(*)::part(a)",
+      "invalid": true
+    },
+    {
+      "selector": "::slotted(.a .b)",
+      "invalid": true
+    },
+    {
+      "selector": "::part(a)::before::marker",
+      "invalid": true
+    },
+    {
+      "selector": "::part(a)::before:hover",
+      "invalid": true
+    },
+    {
+      "selector": "::part(a):first-child",
+      "invalid": true
+    },
+    {
+      "selector": "::part(a)::part(b)",
+      "invalid": true
+    },
+    {
+      "selector": "::part(a, b)",
+      "invalid": true
+    },
+    {
+      "selector": "::PART(A)",
+      "serialization": "::part(A)"
+    },
+    {
+      "selector": "::part(a) .b",
+      "invalid": true
+    },
+    {
+      "selector": "::before::after",
+      "invalid": true
+    },
+    {
+      "selector": ":is(::part(a))"
+    },
+    {
+      "selector": "::file-selector-button"
+    }
+  ]
+}

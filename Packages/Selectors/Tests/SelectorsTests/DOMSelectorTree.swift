@@ -103,6 +103,12 @@ struct DOMSelectorTree: SelectorTree {
     tree.hasClass(name, of: element, ignoringASCIICase: ignoringASCIICase)
   }
 
+  func hasClass(where condition: (Substring) -> Bool, _ element: NodeID) -> Bool {
+    let classes = tree.attribute(localName: "class", namespace: nil, of: element) ?? ""
+    let whitespace: Set<Character> = ["\t", "\n", "\u{0C}", "\r", " "]
+    return classes.split(whereSeparator: { whitespace.contains($0) }).contains(where: condition)
+  }
+
   func attribute(_ localName: String, namespace: String?, of element: NodeID) -> String? {
     tree.attribute(localName: localName, namespace: namespace, of: element)
   }

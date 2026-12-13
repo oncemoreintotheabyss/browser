@@ -14,8 +14,12 @@ extension SelectorParser {
     cursor.consume()
     if cursor.kind() == .colon {
       cursor.consume()
-      guard let name = cursor.consumeIdentifier() else { return false }
-      return add(Self.pseudoElement(named: name.asciiLowercased()), to: &unit, context: context)
+      if let name = cursor.consumeIdentifier() {
+        return add(Self.pseudoElement(named: name.asciiLowercased()), to: &unit, context: context)
+      }
+      guard case .function(let function) = cursor.next else { return false }
+      cursor.consume()
+      return add(parseFunctionalPseudoElement(function), to: &unit, context: context)
     }
     if let name = cursor.consumeIdentifier()?.asciiLowercased() {
       // The legacy names are never pseudo-classes (section 16).
@@ -29,21 +33,28 @@ extension SelectorParser {
     var argumentContext = context
     argumentContext.qualifiesPseudoElement =
       context.qualifiesPseudoElement || unit.pseudoElement != nil
+    argumentContext.qualifiesPart = context.qualifiesPart || unit.qualifiesPart
     let pseudoClass = parseFunctionalPseudoClass(function, context: argumentContext)
     return add(pseudoClass, to: &unit, context: context)
   }
 
   /// Adds a pseudo-element to `unit`, when one is allowed there. A second
-  /// one is not: no sub-pseudo-elements are supported (section 3.6.4).
+  /// one only after `::part()` or `::slotted()` (section 3.6.4), and
+  /// nothing after that.
   private func add(
     _ pseudoElement: PseudoElement?,
     to unit: inout CompoundUnit,
     context: SelectorContext
   ) -> Bool {
-    guard let pseudoElement, context.allowsPseudoElements, unit.pseudoElement == nil else {
-      return false
+    guard let pseudoElement, context.allowsPseudoElements else { return false }
+    guard let current = unit.pseudoElement else {
+      unit.pseudoElement = PseudoElementSelector(pseudoElement: pseudoElement)
+      return true
     }
-    unit.pseudoElement = PseudoElementSelector(pseudoElement: pseudoElement)
+    guard current.pseudoElement.allowsSubPseudoElement, current.subPseudoElement == nil,
+      pseudoElement.mayFollowShadowPseudoElement
+    else { return false }
+    unit.pseudoElement?.subPseudoElement = pseudoElement
     return true
   }
 
@@ -54,9 +65,13 @@ extension SelectorParser {
     to unit: inout CompoundUnit,
     context: SelectorContext
   ) -> Bool {
-    guard let pseudoClass else { return false }
+    guard let pseudoClass, unit.pseudoElement?.mayHavePseudoClasses ?? true else { return false }
     let qualifiesPseudoElement = context.qualifiesPseudoElement || unit.pseudoElement != nil
-    if qualifiesPseudoElement && !pseudoClass.mayQualifyPseudoElement {
+    let qualifiesPart = context.qualifiesPart || unit.qualifiesPart
+    if qualifiesPart
+      ? !pseudoClass.mayQualifyPart
+      : qualifiesPseudoElement && !pseudoClass.mayQualifyPseudoElement
+    {
       return false
     }
     if unit.pseudoElement == nil {
@@ -74,6 +89,7 @@ extension SelectorParser {
     case "first-child": .firstChild
     case "first-of-type": .firstOfType
     case "heading": .heading(levels: nil)
+    case "host": .host(nil)
     case "last-child": .lastChild
     case "last-of-type": .lastOfType
     case "only-child": .onlyChild
@@ -89,6 +105,7 @@ extension SelectorParser {
     switch name {
     case "after": .after
     case "before": .before
+    case "file-selector-button": .fileSelectorButton
     case "first-letter": .firstLetter
     case "first-line": .firstLine
     case "marker": .marker

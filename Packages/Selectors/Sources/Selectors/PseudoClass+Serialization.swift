@@ -21,6 +21,8 @@ extension PseudoClass {
     case .firstOfType: "first-of-type"
     case .has: "has"
     case .heading: "heading"
+    case .host: "host"
+    case .hostContext: "host-context"
     case .matchesAny: "is"
     case .lang: "lang"
     case .lastChild: "last-child"
@@ -51,6 +53,10 @@ extension PseudoClass {
       selectors.map(\.serialization).joined(separator: ", ")
     case .heading(let levels):
       levels.map { $0.map(String.init).joined(separator: ", ") }
+    case .host(let compound):
+      compound?.serialization(beforePseudoElement: false)
+    case .hostContext(let compound):
+      compound.serialization(beforePseudoElement: false)
     case .matchesAny(let selectors), .not(let selectors), .where(let selectors):
       selectors.serialization
     case .lang(let ranges):

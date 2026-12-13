@@ -18,6 +18,8 @@ extension SelectorParser {
     case "dir": return Self.parseDirection(arguments)
     case "has": return parseHas(arguments, context: context)
     case "heading": return Self.parseHeadingLevels(arguments)
+    case "host": return parseHost(arguments, context: context).map { .host($0) }
+    case "host-context": return parseHost(arguments, context: context).map { .hostContext($0) }
     case "is": return .matchesAny(parseForgivingSelectorList(arguments, context: context))
     case "lang": return Self.parseLanguageRanges(arguments)
     case "not": return parseNegation(arguments, context: context)
@@ -86,6 +88,7 @@ extension SelectorParser {
     var argumentContext = context
     argumentContext.allowsHas = false
     argumentContext.allowsPseudoElements = false
+    argumentContext.compoundOnly = false
     return parseRelativeSelectorList(values, context: argumentContext).map { .has($0) }
   }
 

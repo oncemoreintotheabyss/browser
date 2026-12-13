@@ -1,6 +1,6 @@
 /// The special schemes and their default ports.
 /// https://url.spec.whatwg.org/#special-scheme
-enum SpecialScheme: String, Sendable {
+enum SpecialScheme: String, CaseIterable, Sendable {
   case file
   case ftp
   case http

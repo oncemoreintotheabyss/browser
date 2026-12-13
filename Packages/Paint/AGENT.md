@@ -42,6 +42,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
 - Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1. A positioned box with `z-index: auto` is painted in step 8 and leaves its positioned descendants to the parent stacking context.
 - `overflow` other than `visible` on a block container or inline-block: its descendants are clipped to its padding box. With `clip` on one axis and `visible` on the other, only one axis is clipped. A positioned descendant painted later gets the clips of the boxes between it and its stacking context pushed again.
+- Paint containment (`contain: paint`, `content`, `strict`; CSS Containment 2, section 3.5): the box clips its descendants as `overflow: clip` on both axes would (to the padding box, rounded by its corners) and is a stacking context at level 0. It does nothing on an inline box or an internal table box other than a cell (`PaintContainment`).
 - Absolute and fixed positioning: Layout places each such box as a child of its containing block's fragment (the root's for a fixed box, which is then at its place in the viewport, since nothing scrolls), so the boxes between it and its stacking context are its containing block chain, and those are the clips it gets.
 
 Not painted yet, and what is missing for it:
@@ -68,6 +69,10 @@ Painting is defined by web-platform-tests reference tests (`css/CSS2/zindex`, `c
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Paint containment is read in Paint, not turned into overflow by Style
+
+`contain: paint` clips "as if overflow: visible was changed to overflow: clip at used value", so Paint reads `ComputedStyle.contain` where it reads `overflow` rather than Style rewriting the computed `overflow`, which would change what `getComputedStyle` reports. Limits: paint containment on the root element clips nothing, like the root's `overflow` (the viewport is the surface); a ruby box is not told apart, since there is no ruby display type yet; and `overflow-clip-margin` is not in the computed style, so the clip is always the padding box.
 
 ### Decorations are found by walking up from the text, and drawn per fragment
 

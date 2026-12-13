@@ -51,11 +51,8 @@ public struct RuleSet: Sendable {
     usedStates.contains(state)
   }
 
-  /// The number of selectors filed.
-  public var selectorCount: Int {
-    byID.values.reduce(0) { $0 + $1.count } + byClass.values.reduce(0) { $0 + $1.count }
-      + byLocalName.values.reduce(0) { $0 + $1.count } + universal.count
-  }
+  /// The number of selectors filed, each once however many buckets hold it.
+  public private(set) var selectorCount = 0
 
   /// The rules of `stylesheets`, in the order given, that apply in
   /// `environment`. Within an origin, earlier stylesheets come first in
@@ -126,6 +123,7 @@ public struct RuleSet: Sendable {
       pseudoElement = selected
     }
     usedStates.formUnion(selector.elementStates)
+    selectorCount += 1
     let entry = Entry(
       selector: selector,
       specificity: selector.specificity,
@@ -140,6 +138,10 @@ public struct RuleSet: Sendable {
       byClass[name.asciiLowercased(), default: []].append(entry)
     } else if let name = key.localName {
       byLocalName[name.asciiLowercaseName, default: []].append(entry)
+    } else if let names = HeadingBuckets.localNames(of: selector) {
+      for name in names {
+        byLocalName[name, default: []].append(entry)
+      }
     } else {
       universal.append(entry)
     }

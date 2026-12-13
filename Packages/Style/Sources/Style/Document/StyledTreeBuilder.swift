@@ -137,7 +137,7 @@ struct StyledTreeBuilder {
         appendPseudoElement(
           .after, of: element, to: styledNode, style: style, container: container)
         counterScopes.finish(node: styledNode.index)
-        styleContainment.leave(node: styledNode.index)
+        if let depth = styleContainment.leave(node: styledNode.index) { quoteDepth = depth }
         ancestorFilter.pop()
       }
     }

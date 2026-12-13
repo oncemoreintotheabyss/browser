@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Style containment and quotes: CSS Containment 2, section 3.4. Inside a style-contained element, quotes nest from the depth outside it, and their changes to the depth do not leave it. Cases follow web-platform-tests' css/css-contain quote-scoping files. Each title says what the generated text must be. -->
+<style>
+.contained { contain: style; }
+.outer::before { content: open-quote; }
+.outer::after { content: close-quote; }
+.open::before { content: open-quote; }
+.close::after { content: close-quote; }
+.no-open::before { content: no-open-quote; }
+.no-close::after { content: no-close-quote; }
+.contents { display: contents; contain: style; }
+</style>
+</head>
+<body>
+<div class="outer" title="before “, after ”"><span class="contained open" title="before ‘: nested in the outer quote"></span></div>
+<div class="outer" title="before “, after ”"><span class="contained close" title="after ”: closes the outer quote inside only"></span></div>
+<div class="outer" title="before “, after ”"><span class="contained no-open"></span></div>
+<div class="outer" title="before “, after ”"><span class="contained no-close"></span></div>
+<div class="contained"><div class="contained"><q title="“ and ”"></q></div></div>
+<div><span class="contained open" title="before “"></span><q title="“ and ”: the open quote before stays inside"></q></div>
+<div class="outer" title="before “, after ’: display contents makes no box, so no containment"><span class="contents"><span class="open" title="before ‘"></span></span></div>
+</body>
+</html>

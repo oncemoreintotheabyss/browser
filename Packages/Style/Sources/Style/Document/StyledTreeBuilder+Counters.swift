@@ -47,13 +47,14 @@ extension StyledTreeBuilder {
     return counters
   }
 
-  /// Starts scoping counters to an element's subtree, its pseudo-elements
-  /// included, when it contains style (CSS Containment 2, section 3.4).
+  /// Starts scoping counters and quotes to an element's subtree, its
+  /// pseudo-elements included, when it contains style (CSS Containment 2,
+  /// section 3.4).
   mutating func enterStyleContainment(
     _ computed: ComputedElement, node: StyledNodeID, creator: Int
   ) {
     guard StyleContainment.applies(to: computed.style) else { return }
-    styleContainment.enter(node: node.index, creator: creator)
+    styleContainment.enter(node: node.index, creator: creator, quoteDepth: quoteDepth)
   }
 
   /// "If multiple instances of the same counter-name occur in the property

@@ -38,6 +38,13 @@ console.log(fromStream.body === source, fromStream.headers.get("content-type"), 
   const taken = new Request(original);
   console.log("taken", original.bodyUsed, await taken.text(), await derived.text());
 
+  const chunk = new Uint16Array([1, 2]);
+  const teed = new Response(new ReadableStream({ start(controller) { controller.enqueue(chunk); controller.close(); } }));
+  const teedClone = teed.clone();
+  const [mine, theirs] = [await teed.body.getReader().read(), await teedClone.body.getReader().read()];
+  console.log("clone", mine.value === chunk, theirs.value !== chunk, theirs.value instanceof Uint16Array,
+    theirs.value.join(","));
+
   const bad = new Response(new ReadableStream({ start(controller) { controller.enqueue("not bytes"); } }));
   console.log("bad", await bad.text().catch((error) => error.constructor.name));
 })();

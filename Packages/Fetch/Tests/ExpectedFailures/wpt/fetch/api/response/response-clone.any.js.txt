@@ -1,2 +1,0 @@
-Cancelling stream should not affect cloned one
-Cloned responses should provide the same data

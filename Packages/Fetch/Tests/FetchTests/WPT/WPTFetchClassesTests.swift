@@ -11,11 +11,13 @@ import WPTTestharness
 /// The `fetch/api/` files that test the `Headers`, `Request`, and `Response` classes and their
 /// bodies, run as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM
 /// bindings and upstream's `testharness.js`, the classes applying this package's header rules
-/// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`). Subtests that call `fetch()`, or
-/// need `TextDecoder`, BYOB readers, or `pipeTo()`, fail until the realm has them. A subtest
-/// `WPTSubtestCounter` counts beyond those the page registered fails, so a file's total does
-/// not shrink.
-@Suite struct WPTFetchClassesTests {
+/// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`), and `fetch()` going to wptserve
+/// through this package's `Fetcher` (`WPTPageFetcher`). Subtests that need `TextDecoder`, BYOB
+/// readers, or `pipeTo()` fail until the realm has them. A subtest `WPTSubtestCounter` counts
+/// beyond those the page registered fails, so a file's total does not shrink.
+@Suite(
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+struct WPTFetchClassesTests {
   static let files = [
     "fetch/api/abort/request.any.js",
     "fetch/api/body/formdata.any.js",
@@ -71,11 +73,14 @@ import WPTTestharness
 
   @MainActor
   @Test(arguments: files)
-  func file(path: String) throws {
+  func file(path: String) async throws {
+    let server = try #require(WPTServer.current)
     let suite = Fixtures.package.appending(path: "Suites/wpt")
-    let results = try TestharnessPage(path: path, root: suite).run(
+    let page = TestharnessPage(path: path, root: suite)
+    let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs())
+      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
+      fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {

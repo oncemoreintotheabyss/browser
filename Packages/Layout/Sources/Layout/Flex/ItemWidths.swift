@@ -34,14 +34,18 @@ struct ItemWidths {
     return FlexLayout.replaced(item, width: nil, height: height)
   }
 
-  /// A replaced box with `min-width` and `max-width` as `auto` and `none`:
-  /// its content widths are then its natural width (or one transferred
-  /// through its ratio), which "the flex base size is determined
-  /// regardless of" its min and max main sizes (section 9.2, step 3)
-  /// needs. They clamp the hypothetical main size instead.
+  /// A replaced box with `width`, `min-width`, and `max-width` as `auto`
+  /// and `none`: its content widths are then its natural width (or one
+  /// transferred through its ratio), which "the flex base size is
+  /// determined regardless of" its min and max main sizes (section 9.2,
+  /// step 3) needs; they clamp the hypothetical main size instead. The
+  /// automatic minimum's "content size suggestion is the min-content size
+  /// in the main axis" (section 4.5), which a replaced box's own `width`
+  /// does not change: that is the "specified size suggestion".
   private static func unlimited(_ box: Box) -> Box {
     guard box.replaced != nil else { return box }
     var box = box
+    box.style.width = .auto
     box.style.minWidth = .auto
     box.style.maxWidth = .none
     return box

@@ -1,0 +1,1 @@
+- Runs the fetch() files of web-platform-tests' cors directory against wptserve.

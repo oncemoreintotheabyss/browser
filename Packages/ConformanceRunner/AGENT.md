@@ -13,7 +13,7 @@ It runs no suite of its own and judges nothing: the package supplies the adapter
 The public API is kept small on purpose; adapters elsewhere (the WPT testharness adapter, issue 1343) build on exactly this.
 
 - `Outcome`: `.error(String)`, `.fail(expected:actual:)`, `.pass`, `.skip(SkipReason)`. `Outcome.comparing(expected:actual:)` passes on equal values and fails showing both. `isRun` (not a skip) and `isFailure` (fail or error).
-- `SkipReason`: `.needsFeature(String)`, `.needsScripting`, `.needsTestServer`, `.other(String)`; `description` is the text the report shows. A reason with empty text is not given (`isGiven`).
+- `SkipReason`: `.needsFeature(String)`, `.needsScripting`, `.needsTestServer`, `.notSupported(decision:)` (decided against, with where: issue 1352), `.other(String)`; `description` is the text the report shows. A reason with empty text is not given (`isGiven`).
 - `TestCase<Input>`: a stable `id` and the `input` the package runs. `CaseID.oneLine(_:...)` joins parts with a spaced vertical bar and escapes what cannot sit on one line of a list.
 - `SuiteAdapter`: `cases() throws -> [TestCase<Input>]`, every case of one upstream file or directory, in suite order, skipped ones included. `corrected(_:by:)` makes the case an `Erratum` corrects, or nil (the default) when the format cannot state one.
 - `JSONDataFile<Entry: Decodable>(file:preparing:id:)`: the adapter for a JSON data file whose top level is an array of cases; strings in the array are comments. A repeated ID gets a space and `(2)`, `(3)`, … in suite order. An erratum's `corrected` is the whole case as it should read.

@@ -27,6 +27,12 @@ extension JSRuntime {
       if !value(register, state).isObject {
         throw makeError(.typeError, "Iterator result is not an object")
       }
+    case .throwTypeError(let message):
+      var text = ""
+      if case .string(let units) = codes[state.codeID].block.constants[Int(message.index)] {
+        text = String(decoding: units, as: UTF16.self)
+      }
+      throw makeError(.typeError, text)
     default: try executeClass(instruction, &state)
     }
   }

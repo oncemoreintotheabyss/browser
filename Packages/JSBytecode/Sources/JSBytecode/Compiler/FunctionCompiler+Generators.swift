@@ -17,8 +17,9 @@ extension FunctionCompiler {
     guard let generator = generatorRegister else {
       throw error("yield outside a generator body", at: node)
     }
-    if isDelegate, asyncGeneratorRegister != nil {
-      throw error("yield* in an async generator is not supported yet", at: node)
+    if isDelegate, asyncGeneratorRegister != nil, let argument {
+      try compileAsyncYieldDelegate(argument, generator: generator, into: destination, at: node)
+      return
     }
     if isDelegate, let argument {
       try compileYieldDelegate(argument, generator: generator, into: destination, at: node)

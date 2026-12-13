@@ -15,7 +15,9 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../WPTSubtests")
+    // Tests only: the conformance ratchet, and the subtests of the files not run yet.
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -26,7 +28,7 @@ let package = Package(
     ),
     .testTarget(
       name: "TextEncodingTests",
-      dependencies: ["TextEncoding", "WPTSubtests"],
+      dependencies: ["ConformanceRunner", "TextEncoding", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

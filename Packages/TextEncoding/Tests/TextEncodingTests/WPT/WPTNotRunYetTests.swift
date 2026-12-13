@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WPTSubtests
@@ -28,24 +29,13 @@ import WPTSubtests
     #expect(Self.filesDocumentLoaderRuns.subtracting(paths).isEmpty)
   }
 
-  @Test func reportsEveryOtherTestFile() throws {
-    let counter = WPTSubtestCounter()
+  /// Each subtest is a skip: these files need their scripts run. A file the counter finds no
+  /// subtest in still holds one test (`WPTSubtestCases` names it by its path).
+  @Test func reportsEveryOtherTestFile() async throws {
     let filesRun = WPTFilesRun.paths.union(Self.filesDocumentLoaderRuns)
     for file in try Self.directory.testFiles() where !filesRun.contains(file.path) {
-      let count = try counter.count(file)
-      try ConformanceResult(
-        name: "wpt encoding",
-        area: .urlAndEncoding,
-        suite: "wpt",
-        path: file.path,
-        passing: 0,
-        total: 0,
-        // A file the counter finds no subtest in still holds one test; a
-        // count that is only a lower bound still keeps the row from being
-        // complete.
-        upstreamTotal: max(1, count.count),
-        expectedFailures: 0
-      ).write()
+      let ratchet = Ratchet(row: ConformanceRatchet.row(file.path))
+      try await ratchet.run(WPTSubtestCases(file: file)) { _ in .skip(.needsScripting) }
     }
   }
 }

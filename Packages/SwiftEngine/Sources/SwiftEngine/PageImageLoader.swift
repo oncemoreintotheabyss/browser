@@ -37,7 +37,8 @@ struct PageImageLoader {
     self.client = client
     documentURL = document.url
     let base = LinkResolver(
-      tree: document.tree.dom, document: document.document, documentURL: document.url
+      tree: document.tree.dom, document: document.document, documentURL: document.url,
+      cspList: client?.cspList
     ).baseURL
     let dom = document.tree.dom
     sources = dom.descendants(of: document.document).compactMap { node in

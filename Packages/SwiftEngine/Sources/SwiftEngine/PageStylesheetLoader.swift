@@ -33,7 +33,8 @@ struct PageStylesheetLoader: StylesheetLoading {
     documentURL = document.url
     baseURL =
       LinkResolver(
-        tree: document.tree.dom, document: document.document, documentURL: document.url
+        tree: document.tree.dom, document: document.document, documentURL: document.url,
+        cspList: client?.cspList
       ).baseURL
     documentEncoding = document.encoding
     isQuirksMode = document.tree.dom.mode(of: document.document) == .quirks

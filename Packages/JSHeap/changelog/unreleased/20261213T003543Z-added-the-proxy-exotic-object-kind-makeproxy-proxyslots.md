@@ -1,0 +1,1 @@
+- Added the Proxy exotic object kind: makeProxy, proxySlots, and revokeProxy, walks up a prototype chain that stop at a proxy (GetResult.proxy, SetResult.proxy and defineOnReceiver, and HasPropertyResult), and isCompatiblePropertyDescriptor.

@@ -24,6 +24,7 @@ public struct JSHeap: ~Copyable {
   var internalSlots: [UInt32: InternalSlots] = [:]
   var arrayBuffers: [UInt32: ArrayBufferData] = [:]
   var typedArrays: [UInt32: TypedArrayView] = [:]
+  var proxies: [UInt32: ProxySlots] = [:]
   /// The key `"length"`, made when the first array is, and kept alive from
   /// then on.
   var lengthKey: PropertyKey?

@@ -14,6 +14,7 @@ extension JSHeap {
     receiver: JSValue
   ) throws(ObjectOperationError) -> SetResult {
     let found = ownPropertyOnChain(from: object, key)
+    if case .proxy(let proxy) = found { return .proxy(proxy) }
     if case .typedArray(let typedArray, let index) = found {
       return try typedArraySet(typedArray, index, key, value, receiver: receiver)
     }
@@ -61,8 +62,8 @@ extension JSHeap {
     receiver: JSValue
   ) throws(ObjectOperationError) -> SetResult {
     guard let receiverObject = receiver.object else { return .completed(false) }
-    // receiver.[[GetOwnProperty]] and [[DefineOwnProperty]]: ordinary or
-    // array here; a proxy receiver will need its own.
+    // A proxy's [[GetOwnProperty]] and [[DefineOwnProperty]] run its traps.
+    if isProxy(receiverObject) { return .defineOnReceiver }
     guard let existing = ownProperty(of: receiverObject, key) else {
       return .completed(try createDataProperty(receiverObject, key, value))
     }
@@ -96,10 +97,11 @@ extension JSHeap {
   /// The first own property for `key` on the object or its prototype chain,
   /// and the object that has it: the ownDesc OrdinarySetWithOwnDescriptor
   /// ends up acting on. A typed array met first with a numeric key ends the
-  /// walk instead, since its own [[Set]] decides.
+  /// walk instead, since its own [[Set]] decides, and so does a proxy.
   private func ownPropertyOnChain(from object: JSObject, _ key: PropertyKey) -> SetTarget? {
     var cursor: JSObject? = object
     while let current = cursor {
+      if isProxy(current) { return .proxy(current) }
       if let index = typedArrayIndex(current, key) { return .typedArray(current, index) }
       if let property = ownProperty(of: current, key) { return .property(current, property) }
       cursor = getPrototypeOf(current)
@@ -111,5 +113,6 @@ extension JSHeap {
 /// What [[Set]] found walking up the prototype chain.
 private enum SetTarget {
   case property(JSObject, OwnProperty)
+  case proxy(JSObject)
   case typedArray(JSObject, Double)
 }

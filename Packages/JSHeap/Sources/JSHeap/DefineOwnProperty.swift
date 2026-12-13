@@ -13,7 +13,7 @@ extension JSHeap {
   ) throws(ObjectOperationError) -> Bool {
     switch objects[object.index].kind {
     case .array: try arrayDefineOwnProperty(object, key, descriptor)
-    case .boundFunction, .environment, .function, .hostFunction, .ordinary:
+    case .boundFunction, .callableProxy, .environment, .function, .hostFunction, .ordinary, .proxy:
       ordinaryDefineOwnProperty(object, key, descriptor)
     case .typedArray:
       if let index = typedArrayIndex(object, key) {

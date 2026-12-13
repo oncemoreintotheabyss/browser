@@ -12,6 +12,7 @@ extension JSRuntime {
     _ key: PropertyKey,
     _ descriptor: PropertyDescriptor
   ) throws(JSThrow) -> Bool {
+    if heap.isProxy(object) { return try proxyDefineOwnProperty(object, key, descriptor) }
     var descriptor = descriptor
     if heap.isArray(object), key == keys.length, let value = descriptor.value, value.isObject {
       descriptor.value = .number(try arrayLengthNumber(value))
@@ -74,6 +75,10 @@ extension JSRuntime {
     case .callSetter(let setter, let receiver):
       _ = try callFunction(setter, this: receiver, arguments: [value])
       return true
+    case .proxy(let proxy): return try proxySet(proxy, key, value, receiver: receiver)
+    case .defineOnReceiver:
+      guard let receiverObject = receiver.object else { return false }
+      return try setOnReceiver(receiverObject, key, value)
     }
   }
 

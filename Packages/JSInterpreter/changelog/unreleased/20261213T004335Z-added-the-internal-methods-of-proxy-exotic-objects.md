@@ -1,0 +1,1 @@
+- Added the internal methods of Proxy exotic objects: every trap but apply and construct, with its invariant checks, proxies on prototype chains, and IsArray through proxies.

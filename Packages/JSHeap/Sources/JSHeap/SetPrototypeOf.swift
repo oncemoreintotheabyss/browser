@@ -12,7 +12,8 @@ extension JSHeap {
     while let step = cursor {
       if step == object { return false }
       // A proxy's [[GetPrototypeOf]] is not the ordinary one, so the walk
-      // will stop at the first proxy here once proxies exist.
+      // stops at the first proxy (step 8.c.i).
+      if isProxy(step) { break }
       cursor = getPrototypeOf(step)
     }
     let value = prototype.map(JSValue.object) ?? .null

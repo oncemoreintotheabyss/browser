@@ -28,13 +28,27 @@ extension JSHeap {
     if row.callable != SideTable<CallableSlots>.none {
       worklist.append(contentsOf: callables[row.callable].referencedValues)
     }
-    if row.kind == .typedArray, let view = typedArrays[object.index] {
-      worklist.append(.object(view.buffer))
-    }
+    appendExoticReferences(of: object, row.kind, to: &worklist)
     if !internalSlots.isEmpty, let slots = internalSlots[object.index] {
       worklist.append(contentsOf: slots.values)
       worklist.append(contentsOf: slots.weakCells.map(\.heldValue))
       worklist.append(contentsOf: slots.finalized)
+    }
+  }
+
+  /// What an exotic object's own side table refers to: a typed array's
+  /// buffer, a proxy's target and handler.
+  private func appendExoticReferences(
+    of object: JSObject,
+    _ kind: ObjectKind,
+    to worklist: inout [JSValue]
+  ) {
+    if kind == .typedArray, let view = typedArrays[object.index] {
+      worklist.append(.object(view.buffer))
+    }
+    if kind.isProxy, let proxy = proxies[object.index] {
+      if let target = proxy.target { worklist.append(.object(target)) }
+      if let handler = proxy.handler { worklist.append(.object(handler)) }
     }
   }
 
@@ -48,5 +62,6 @@ extension JSHeap {
     internalSlots[index] = nil
     if !arrayBuffers.isEmpty { arrayBuffers[index] = nil }
     if row.kind == .typedArray { typedArrays[index] = nil }
+    if row.kind.isProxy { proxies[index] = nil }
   }
 }

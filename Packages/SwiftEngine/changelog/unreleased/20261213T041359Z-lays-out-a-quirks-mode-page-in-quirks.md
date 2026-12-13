@@ -1,0 +1,1 @@
+- Lays out a quirks-mode page in quirks mode.

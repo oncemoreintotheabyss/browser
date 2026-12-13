@@ -77,7 +77,12 @@ struct RenderedPage: Sendable {
     styled.markImages(in: document.tree.dom) { images.content(of: $0) }
     styledDocument = styled
     self.images = images.decoded
-    let layout = DocumentLayout(viewport: viewport, textMeasurer: textMeasurer)
+    // Limited-quirks mode has none of Layout's quirks.
+    let layout = DocumentLayout(
+      viewport: viewport,
+      textMeasurer: textMeasurer,
+      isQuirksMode: document.tree.dom.mode(of: document.document) == .quirks
+    )
     fragmentTree = TimingLog.measure("Layout") { layout.fragmentTree(for: styled.tree) }
     hitTester = HitTester(fragmentTree: fragmentTree)
     contentSize = Size(

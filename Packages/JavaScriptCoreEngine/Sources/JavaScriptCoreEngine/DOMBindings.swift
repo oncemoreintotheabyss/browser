@@ -44,6 +44,7 @@ final class DOMBindings {
     "CSSStyleDeclaration",
     "Window",
     "Timers",
+    "Blob",
     "Headers",
     "Body",
     "Response",

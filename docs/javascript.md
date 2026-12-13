@@ -15,15 +15,15 @@ The project's own JavaScript engine. Packages: `JSLexer`, `JSParser`, `JSRegExp`
 
 ## Conformance (test262)
 
-| Suite                                                   | Passing |  Total |
-| ------------------------------------------------------- | ------: | -----: |
-| `test/language` and `annexB/language`: must parse       |  36,885 | 37,304 |
-| `test/language` and `annexB/language`: must be rejected |   8,300 |  8,300 |
-| `test/language`: run through the interpreter            |  36,895 | 44,709 |
-| `test/built-ins`: run through the interpreter           |  34,932 | 46,235 |
-| Generated RegExp property and set tests                 |     583 |    583 |
+These run:
 
-The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins total leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Most remaining failures are built-ins that do not exist yet (Temporal), then `for await` and `yield*` in async generators, modules, and direct `eval`.
+- `test/language` and `annexB/language`: what must parse and what must be rejected.
+- `test/language` and `test/built-ins`, through the interpreter.
+- The generated RegExp property and set tests.
+
+How many pass is on [the conformance site's JavaScript page](https://oncemoreintotheabyss.github.io/browser/spec/javascript/).
+
+The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Most remaining failures are built-ins that do not exist yet (Temporal), then `for await` and `yield*` in async generators, modules, and direct `eval`.
 
 ## What does not work yet
 

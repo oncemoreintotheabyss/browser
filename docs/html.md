@@ -14,16 +14,18 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 
 ## Conformance
 
-| Suite                                                           | Passing | Total |
-| --------------------------------------------------------------- | ------: | ----: |
-| html5lib tokenizer tests                                        |   7,030 | 7,046 |
-| Tree construction (`html/syntax/parsing`), through the real DOM |   3,898 | 3,904 |
-| WPT fragment parsing pages (`innerHTML`), through the real DOM  |      16 |    16 |
-| html5lib encoding prescan                                       |      82 |    82 |
-| WPT encoding-sniffing pages                                     |     184 |   193 |
-| WPT URL tests through `<a>` and `<area>`                        |   3,786 | 3,786 |
+These suites run:
 
-The tokenizer failures look like mistakes in the upstream data. Input with lone surrogates, as a script's string can have, goes through the tokenizer's UTF-16 entry point, which reports each one and tokenizes it as U+FFFD. The tree-construction failures need a script to run during parsing. Live numbers are in [`project/CONFORMANCE.md`](../project/CONFORMANCE.md).
+- html5lib tokenizer tests.
+- Tree construction (`html/syntax/parsing`), through the real DOM.
+- WPT fragment parsing pages (`innerHTML`), through the real DOM.
+- html5lib encoding prescan.
+- WPT encoding-sniffing pages.
+- WPT URL tests through `<a>` and `<area>`.
+
+How many pass is on the conformance site's [HTML page](https://oncemoreintotheabyss.github.io/browser/spec/html/) and, for fragments, encodings, and URLs, its [URL and encoding page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/).
+
+The tokenizer failures look like mistakes in the upstream data. Input with lone surrogates, as a script's string can have, goes through the tokenizer's UTF-16 entry point, which reports each one and tokenizes it as U+FFFD. The tree-construction failures need a script to run during parsing.
 
 ## What does not work yet
 

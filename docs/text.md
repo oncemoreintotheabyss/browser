@@ -14,10 +14,7 @@ Fonts, shaping, bidirectional text, and line breaking. Package: `Typesetting`. B
 
 ## Conformance
 
-| Suite                                        | Passing |  Total |
-| -------------------------------------------- | ------: | -----: |
-| Unicode `BidiCharacterTest.txt` (Unicode 17) |  91,707 | 91,707 |
-| Unicode `LineBreakTest.txt` (Unicode 17)     |  19,338 | 19,338 |
+Unicode's `BidiCharacterTest.txt` and `LineBreakTest.txt` (Unicode 17) run. How many pass is on [the conformance site's text page](https://oncemoreintotheabyss.github.io/browser/spec/text/).
 
 ## What does not work yet
 

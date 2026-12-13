@@ -242,8 +242,6 @@ arrow-body-private-direct-eval-err-contains-newtarget.js sloppy
 arrow-body-private-direct-eval-err-contains-newtarget.js strict
 arrow-body-private-indirect-eval-err-contains-newtarget.js sloppy
 arrow-body-private-indirect-eval-err-contains-newtarget.js strict
-class-field-is-observable-by-proxy.js sloppy
-class-field-is-observable-by-proxy.js strict
 derived-cls-direct-eval-contains-superproperty-1.js sloppy
 derived-cls-direct-eval-contains-superproperty-1.js strict
 derived-cls-direct-eval-contains-superproperty-2.js sloppy
@@ -444,8 +442,6 @@ privatename-not-valid-eval-earlyerr-7.js sloppy
 privatename-not-valid-eval-earlyerr-7.js strict
 privatename-not-valid-eval-earlyerr-8.js sloppy
 privatename-not-valid-eval-earlyerr-8.js strict
-public-class-field-initialization-is-visible-to-proxy.js sloppy
-public-class-field-initialization-is-visible-to-proxy.js strict
 regular-definitions-rs-static-async-generator-method-privatename-identifier-alt.js sloppy
 regular-definitions-rs-static-async-generator-method-privatename-identifier-alt.js strict
 regular-definitions-rs-static-async-generator-method-privatename-identifier.js sloppy

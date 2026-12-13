@@ -29,13 +29,7 @@ extension JSRuntime {
   mutating func defineField(_ object: JSValue, _ key: PropertyKey, _ value: JSValue) throws(JSThrow)
   {
     guard let target = object.object else { return }
-    let created: Bool
-    do {
-      created = try heap.createDataProperty(target, key, value)
-    } catch {
-      throw objectOperationError(error)
-    }
-    if !created { throw makeError(.typeError, "Cannot define property") }
+    try createDataPropertyOrThrow(target, key, value)
   }
 
   /// A getter or setter of an object literal (MethodDefinition's

@@ -1,0 +1,1 @@
+- Class fields defined on a proxy go through its defineProperty trap.

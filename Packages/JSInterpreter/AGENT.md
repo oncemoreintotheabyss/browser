@@ -68,9 +68,9 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 31,316 | 44,709 |
+| all | 31,320 | 44,709 |
 | expressions | 15,553 | 21,394 |
-| statements | 12,120 | 18,119 |
+| statements | 12,124 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |

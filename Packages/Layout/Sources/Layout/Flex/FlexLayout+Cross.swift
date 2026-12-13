@@ -33,6 +33,16 @@ extension FlexLayout {
     return sizes
   }
 
+  /// An item's cross size when it is known before lines are (section 9.8,
+  /// rule 1): "If a single-line flex container has a definite cross size,
+  /// the outer cross size of any stretched flex items is the flex
+  /// container's inner cross size (clamped to the flex item's min and max
+  /// cross size) and is considered definite."
+  func definiteStretchedCrossSize(of item: FlexItem) -> Double? {
+    guard !axes.isMultiLine, let crossSpace, stretches(item) else { return nil }
+    return clampedCross(item, max(0, crossSpace - item.crossMarginSum - item.crossEdges(axes)))
+  }
+
   /// Whether an item stretches to its line: `align-self: stretch` (or
   /// `normal`), an `auto` cross size, and no `auto` cross margin.
   private func stretches(_ item: FlexItem) -> Bool {

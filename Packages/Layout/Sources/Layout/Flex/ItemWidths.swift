@@ -11,8 +11,15 @@ struct ItemWidths {
   init(layout: FlexLayout, item: FlexItem) {
     self.layout = layout
     self.item = item
-    contents = IntrinsicWidths(measurer: layout.blockLayout.measurer)
-      .contentSizes(of: Self.unlimited(item.box))
+    // A row item that stretches has a definite height already, which its
+    // images' percentage heights, and so their widths, depend on.
+    let definiteHeight =
+      layout.axes.isMainHorizontal ? layout.definiteStretchedCrossSize(of: item) : nil
+    let widths = IntrinsicWidths(
+      measurer: layout.blockLayout.measurer,
+      definiteHeight: definiteHeight
+    )
+    contents = widths.contentSizes(of: Self.unlimited(item.box))
   }
 
   /// A replaced box with `min-width` and `max-width` as `auto` and `none`:

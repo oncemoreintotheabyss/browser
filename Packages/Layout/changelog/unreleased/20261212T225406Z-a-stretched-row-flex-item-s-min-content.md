@@ -1,0 +1,1 @@
+- A stretched row flex item's min-content and max-content widths take the percentage heights of the images in it against its definite height.

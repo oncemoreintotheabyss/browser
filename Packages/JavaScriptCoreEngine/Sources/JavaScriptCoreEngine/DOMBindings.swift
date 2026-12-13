@@ -29,6 +29,8 @@ final class DOMBindings {
   static let scripts = [
     "Interfaces",
     "DOMException",
+    "Event",
+    "EventTarget",
     "Node",
     "NodeList",
     "ParentNode",

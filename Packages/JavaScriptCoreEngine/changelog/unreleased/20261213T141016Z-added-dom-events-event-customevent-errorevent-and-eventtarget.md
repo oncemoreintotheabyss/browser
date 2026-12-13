@@ -1,0 +1,1 @@
+- Added DOM events: Event, CustomEvent, ErrorEvent, and EventTarget with dispatch through the tree to the window; and the window's parent, top, and opener.

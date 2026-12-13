@@ -45,7 +45,7 @@
   const node = (object) => bindings.handle(object);
   const wrap = bindings.wrap;
 
-  class Node {
+  class Node extends bindings.interfaces.EventTarget {
     constructor() { bindings.illegalConstructor(); }
 
     get nodeType() { return native.nodeType(node(this)); }

@@ -11,6 +11,17 @@
     configurable: false
   });
 
+  // A top-level window with no opener: its parent and top are itself.
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-parent
+  for (const name of ["parent", "top"]) {
+    Object.defineProperty(globalThis, name, {
+      get() { return globalThis; }, enumerable: true, configurable: true
+    });
+  }
+  Object.defineProperty(globalThis, "opener", {
+    value: null, writable: true, enumerable: true, configurable: true
+  });
+
   // https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle
   Object.defineProperty(globalThis, "getComputedStyle", {
     value: function getComputedStyle(element, pseudoElement) {

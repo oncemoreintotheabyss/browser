@@ -6,9 +6,9 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The system's JavaScriptCore behind `ScriptEngineInterface`'s `PageScriptEngine` (milestone E-13, issue #419): the bootstrap script engine that runs page scripts until the project's own engine replaces it. A realm is a `JSContext` with `window`, `self`, and `frames` naming its global object, and a `console`.
 
-The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMException`, the window's `document`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`.
+The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMException`, the window's `document`, `parent`, `top`, `opener`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`. Events (part of #421): `Event`, `CustomEvent`, `ErrorEvent`, `EventTarget` for nodes, the window, and `new EventTarget()`, with dispatch through the tree to the window, and "report an exception" as an `error` event at the window.
 
-Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), events (#421), and the event loop's `ScriptEngine` with timers and microtasks (#422). Not here ever: choosing which scripts run, fetching them, or anything that knows about `script` elements; that is the page glue's.
+Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), the events the engine fires (`load`, input, focus: #421), event handler attributes (`onclick`), and the event loop's `ScriptEngine` with timers and microtasks (#422). Not here ever: choosing which scripts run, fetching them, or anything that knows about `script` elements; that is the page glue's.
 
 ## Contract
 
@@ -23,6 +23,10 @@ None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measure
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The window's EventTarget methods are its own properties
+
+Listeners live in the binding scripts (a `WeakMap` from target to its list), so any object can be a target and dispatch is JavaScript, as the rest of the bindings are. The window cannot inherit from `EventTarget.prototype` (its prototype cannot change; see "Named elements are accessors on the global object"), so `addEventListener`, `removeEventListener`, and `dispatchEvent` are copied onto it, and `window instanceof EventTarget` is false.
 
 ### The DOM interfaces are JavaScript over native functions that take node handles
 

@@ -95,6 +95,30 @@ private final class DocumentPage {
     #expect(page.messages == ["red lime \"\""])
   }
 
+  @Test func eventsAreDispatchedThroughTheTreeAndTheWindow() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("events.js")
+
+    #expect(
+      page.messages == [
+        "window capture:1:false, outer capture:1:false, target:2:true, once:2:true, "
+          + "outer bubble:3:false, document bubble:3:false true",
+        // An event that does not bubble still goes through the capture phase.
+        "window capture:1:false, outer capture:1:false, target:2:true",
+        "stopped false",
+        "handled custom x",
+        "true number",
+      ]
+    )
+  }
+
+  @Test func aTopLevelWindowIsItsOwnParentAndTop() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("window-relations.js")
+
+    #expect(page.messages == ["true true null"])
+  }
+
   @Test func aRealmWithoutADocumentHasANullDocument() throws {
     var messages: [String] = []
     let realm = JavaScriptCoreEngine().makeWindowRealm { messages.append($0.text) }

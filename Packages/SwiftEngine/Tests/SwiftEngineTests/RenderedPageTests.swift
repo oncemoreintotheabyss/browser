@@ -91,6 +91,13 @@ import WebURL
     #expect(page.contentSize == Size(width: 800, height: 2030))
   }
 
+  @Test func aQuirksModeDocumentIsLaidOutInQuirksMode() async throws {
+    let page = try await rendered("quirks.html")
+    // No doctype, so the link's `height: 100%` resolves against the
+    // viewport through `body` and `html` (Quirks Mode, section 3.5).
+    #expect(page.link(at: Point(x: 5, y: 590)) == FixtureTransport.url("second.html"))
+  }
+
   @Test func theCanvasCoversTheWholeContent() async throws {
     let page = try await rendered("tall.html")
     guard case .fillRectangle(let rectangle, _) = page.displayList.commands.first else {

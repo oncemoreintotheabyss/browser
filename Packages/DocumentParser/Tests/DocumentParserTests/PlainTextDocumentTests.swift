@@ -25,4 +25,18 @@ import Testing
 
     #expect(tree.dom.isHTMLDocument(document))
   }
+
+  @Test func hasTheContentTypeItIsGiven() {
+    var tree = DocumentTree()
+    let document = tree.parsePlainTextDocument("body {}", contentType: "text/css")
+
+    #expect(tree.dom.contentType(of: document) == "text/css")
+  }
+
+  @Test func isTextPlainByDefault() {
+    var tree = DocumentTree()
+    let document = tree.parsePlainTextDocument("text")
+
+    #expect(tree.dom.contentType(of: document) == "text/plain")
+  }
 }

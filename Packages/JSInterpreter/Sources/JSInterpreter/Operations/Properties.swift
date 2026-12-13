@@ -12,6 +12,7 @@ extension JSRuntime {
     case .value(let value): return value
     case .callGetter(let getter, let receiver):
       return try callFunction(getter, this: receiver, arguments: [])
+    case .proxy(let proxy): return try proxyGet(proxy, key, receiver: receiver)
     }
   }
 

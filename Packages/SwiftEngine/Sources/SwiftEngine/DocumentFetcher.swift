@@ -60,10 +60,11 @@ struct DocumentFetcher: Sendable {
   }
 
   /// The document at `url`, or the response itself when it is of a type
-  /// that is not shown.
+  /// that is not shown. A text file (`text/plain`, `text/css`, JavaScript,
+  /// JSON) is shown as a document whose body is one `pre` holding its text.
   @concurrent
   func resource(at url: WebURL) async throws(LoadFailure) -> FetchedResource {
-    let loader = DocumentLoader(transport: transport)
+    let loader = DocumentLoader(transport: transport, loadsTextDocuments: true)
     let start = ContinuousClock.now
     defer { TimingLog.log("Fetch and parse of \(url.serialized)", since: start) }
     let response: TransportResponse

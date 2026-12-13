@@ -1,0 +1,1 @@
+- Shows a text file (text/plain, CSS, JavaScript, JSON) as text instead of downloading it; an attachment still downloads.

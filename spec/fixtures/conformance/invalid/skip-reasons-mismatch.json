@@ -1,0 +1,17 @@
+{
+  "area" : "URL and encoding",
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt url setters",
+  "package" : "WebURL",
+  "passing" : 10,
+  "path" : "url/resources/setters_tests.json",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs scripting" : 1
+  },
+  "skipped" : 2,
+  "suite" : "wpt",
+  "total" : 10,
+  "upstreamTotal" : 12
+}

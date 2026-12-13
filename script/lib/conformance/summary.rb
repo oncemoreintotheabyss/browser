@@ -59,7 +59,11 @@ module Conformance
 
     def row(results)
       results.first.with(
+        errata:            results.sum(&:errata),
+        errors:            results.sum(&:errors),
         expected_failures: results.sum(&:expected_failures),
+        skip_reasons:      results.map(&:skip_reasons).reduce { |sum, reasons| sum.merge(reasons) { _2 + _3 } },
+        skipped:           results.sum(&:skipped),
         passing:           results.sum(&:passing),
         path:              common_path(results.map(&:path)),
         revision:          results.map(&:revision).uniq.join(' '),

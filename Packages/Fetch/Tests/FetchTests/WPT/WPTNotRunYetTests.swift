@@ -174,6 +174,8 @@ import WPTSubtests
     "fetch/h1-parsing/status-code.window.js",
     "fetch/metadata/fetch-preflight.https.sub.any.js",
     "fetch/metadata/fetch.https.sub.any.js",
+    "fetch/metadata/generated/fetch.https.sub.html",
+    "fetch/metadata/generated/fetch.sub.html",
     "fetch/metadata/trailing-dot.https.sub.any.js",
     "fetch/nosniff/parsing-nosniff.window.js",
     "fetch/orb/tentative/content-range.sub.any.js",

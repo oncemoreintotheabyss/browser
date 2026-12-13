@@ -1,0 +1,1 @@
+- Runs the generated fetch/metadata fetch() pages against wptserve.

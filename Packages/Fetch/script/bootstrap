@@ -6,10 +6,10 @@ cd "$(dirname "$0")/.."
 
 # web-platform-tests at the commit DocumentParser, DocumentLoader, and
 # MIMESniffing pin, so the cache is shared. The data: URL data files are used as
-# they are; the scripted redirect and header tests are ported to Swift; and
-# referrer-policy/spec.src.json holds the referrer policy expectations.
+# they are; the scripted redirect and header tests are ported to Swift; and the
+# generated referrer-policy pages' scenarios are read as data.
 # mixed-content/spec.src.json and upgrade-insecure-requests/spec.src.json are
-# read the same way, with the dimensions common/security-features defines. The
+# read too, with the dimensions common/security-features defines. The
 # whole fetch and referrer-policy folders, with common and resources, are there
 # so their files not run yet can have their subtests counted. xhr/resources
 # holds responses some fetch files ask for. mimesniff/mime-types/resources holds

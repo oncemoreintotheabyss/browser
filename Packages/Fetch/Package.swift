@@ -21,7 +21,10 @@ let package = Package(
     .package(path: "../QPACK"),
     .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
-    // Tests only: what opaque-response blocking asks of a script.
+    // Tests only: reading the generated referrer-policy pages' markup.
+    .package(path: "../HTMLParser"),
+    // Tests only: what opaque-response blocking asks of a script, and the generated
+    // referrer-policy pages' `TestCase` calls.
     .package(path: "../JSParser"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
@@ -37,8 +40,8 @@ let package = Package(
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "Cookies", "Fetch", "HPACK", "JSParser", "MIMESniffing", "WebSecurity", "WebURL",
-        "WPTSubtests",
+        "Cookies", "Fetch", "HPACK", "HTMLParser", "JSParser", "MIMESniffing", "WebSecurity",
+        "WebURL", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

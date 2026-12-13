@@ -161,8 +161,11 @@ import WPTSubtests
   /// The test files not run, one argument each, so that they are counted in parallel:
   /// counting runs each file in JavaScriptCore.
   static let filesNotRun: [String] = ((try? testFiles()) ?? []).filter {
-    !filesRun.contains($0) && !filesRunElsewhere.contains($0)
+    !filesRun.contains($0) && !filesRunElsewhere.contains($0) && !generatedFilesRun.contains($0)
   }
+
+  /// The generated referrer-policy files `WPTReferrerPolicyGeneratedTests` runs.
+  static let generatedFilesRun = Set(ReferrerPolicyGeneratedFile.paths())
 
   /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
   /// counter finds no subtest in still holds one test; a count that is only a lower bound
@@ -178,6 +181,7 @@ import WPTSubtests
     #expect(!Self.filesNotRun.isEmpty)
     #expect(Self.filesRun.subtracting(paths).isEmpty)
     #expect(Self.filesRunElsewhere.subtracting(paths).isEmpty)
+    #expect(Self.generatedFilesRun.subtracting(paths).isEmpty)
   }
 
   @Test(arguments: filesNotRun)

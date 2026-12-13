@@ -1,0 +1,1 @@
+- Fetch runs web-platform-tests' 667 generated top-level referrer-policy files, each under its own path, in place of their spec.src.json.

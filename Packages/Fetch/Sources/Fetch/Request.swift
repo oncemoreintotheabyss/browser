@@ -45,7 +45,8 @@ public struct Request: Sendable {
   /// https://fetch.spec.whatwg.org/#concept-request-nonce-metadata
   public var cryptographicNonceMetadata = ""
 
-  /// The element's `integrity` attribute, for CSP's hash sources. It is not checked yet.
+  /// The element's `integrity` attribute: the hashes main fetch checks the body against, and
+  /// CSP's hash sources.
   ///
   /// https://fetch.spec.whatwg.org/#concept-request-integrity-metadata
   public var integrityMetadata = ""

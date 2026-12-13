@@ -2,9 +2,8 @@ import MIMESniffing
 import WebURL
 
 extension Fetcher {
-  /// "Main fetch". Integrity metadata is not here yet (see the package's Seams).
-  /// The filtering of step 14 is applied last, after the steps that change the internal
-  /// response.
+  /// "Main fetch". The filtering of step 14 is applied after the steps that change the
+  /// internal response, and step 22's integrity check after that.
   ///
   /// https://fetch.spec.whatwg.org/#concept-main-fetch
   func mainFetch(_ request: inout Request, isRecursive: Bool) async -> Response {
@@ -37,7 +36,7 @@ extension Fetcher {
     {
       return Self.finish(.networkError(reason), for: request)
     }
-    return Self.finish(fetched, for: request)
+    return await Self.checkIntegrity(Self.finish(fetched, for: request), for: request)
   }
 
   /// Step 12: the fetch the request's mode and URL call for.

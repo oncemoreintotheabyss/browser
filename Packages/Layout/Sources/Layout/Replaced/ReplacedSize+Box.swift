@@ -36,8 +36,28 @@ extension ReplacedSize {
     self.init(
       width: contentWidth(style.width.lengthPercentage),
       height: heights.specified,
-      natural: Natural(content),
+      natural: Natural(content, containedBy: style),
       limits: limits
     )
+  }
+}
+
+extension ReplacedSize.Natural {
+  /// The natural size, less what size containment hides.
+  ///
+  /// [CSS Containment 2, section 3.2](https://drafts.csswg.org/css-contain-2/#containment-size):
+  /// "Replaced elements must be treated as having a natural width and
+  /// height of 0 and no natural aspect ratio." With `inline-size` only the
+  /// width is 0, and the ratio goes too, since it would bring the width
+  /// back.
+  init(_ content: ReplacedContent, containedBy style: ComputedStyle) {
+    self.init(content)
+    if style.containsWidth {
+      width = 0
+      ratio = nil
+    }
+    if style.containsHeight {
+      height = 0
+    }
   }
 }

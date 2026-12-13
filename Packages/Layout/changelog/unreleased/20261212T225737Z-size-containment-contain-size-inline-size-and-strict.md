@@ -1,0 +1,1 @@
+- Size containment: contain: size, inline-size, and strict size a box as if it had no contents.

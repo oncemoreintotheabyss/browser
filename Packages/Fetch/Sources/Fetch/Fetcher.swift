@@ -41,8 +41,18 @@ public struct Fetcher: Sendable {
   public var corsPreflightCache: CORSPreflightCache?
 
   /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
+  /// Shaped like Ladybird's: the platform token is frozen to what the major browsers send,
+  /// because servers serve broken pages to one they don't recognize, and Chrome's and
+  /// Safari's tokens follow ours, because some servers treat an unknown browser badly.
+  /// The longer-term design (an honest default, masquerading only when needed) is issue 1315.
   public static let defaultUserAgent =
-    "Mozilla/5.0 (Macintosh; Apple Silicon Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Abyss/0.1"
+    "Mozilla/5.0 (\(userAgentPlatform)) Abyss/0.1 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+
+  #if os(macOS)
+    static let userAgentPlatform = "Macintosh; Intel Mac OS X 10_15_7"
+  #else
+    static let userAgentPlatform = "iPhone; CPU iPhone OS 27_3 like Mac OS X"
+  #endif
 
   public init(
     network: any HTTPNetwork = NetworkFrameworkHTTP(),

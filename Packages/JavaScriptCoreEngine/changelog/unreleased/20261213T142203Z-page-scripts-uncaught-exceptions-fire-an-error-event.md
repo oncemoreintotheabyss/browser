@@ -1,0 +1,1 @@
+- Page scripts' uncaught exceptions fire an error event at the window.

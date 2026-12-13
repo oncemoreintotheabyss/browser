@@ -67,6 +67,12 @@ final class DOMBindings {
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }
 
+  /// Reports a page script's uncaught exception: an `error` event at the window. The
+  /// console is left to whoever ran the script, who gets the exception thrown.
+  func report(_ exception: JSValue) {
+    shared.invokeMethod("reportException", withArguments: [exception, true])
+  }
+
   func handle(for node: NodeID) -> Int {
     if let handle = handles[node] { return handle }
     nodes.append(node)

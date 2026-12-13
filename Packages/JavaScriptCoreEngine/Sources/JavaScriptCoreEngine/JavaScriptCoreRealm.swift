@@ -25,7 +25,9 @@ final class JavaScriptCoreRealm: ScriptRealm {
   }
 
   /// Evaluates through the C API, the only one that takes the line the source starts on, so
-  /// an inline script's errors give lines of the document.
+  /// an inline script's errors give lines of the document. With a document, an uncaught
+  /// exception is also reported at the window, as HTML's "report an exception" asks, before
+  /// it is thrown to the caller.
   func runClassicScript(_ script: ScriptSource) throws(ScriptError) {
     bindings?.willRunScript()
     let text = JSStringCreateWithCFString(script.text as CFString)
@@ -38,6 +40,7 @@ final class JavaScriptCoreRealm: ScriptRealm {
     _ = JSEvaluateScript(
       context.jsGlobalContextRef, text, nil, url, Int32(clamping: script.startLine), &exception)
     guard let exception, let value = JSValue(jsValueRef: exception, in: context) else { return }
+    bindings?.report(value)
     throw ScriptError(exception: value)
   }
 }

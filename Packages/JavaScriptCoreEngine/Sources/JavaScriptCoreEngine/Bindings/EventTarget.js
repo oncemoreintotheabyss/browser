@@ -33,9 +33,9 @@
   }
 
   // "Report the exception": an `error` event at the window, or the console when nothing
-  // listens.
+  // listens, unless the caller reports it there itself (`thrownToHost`).
   // https://html.spec.whatwg.org/multipage/webappapis.html#report-an-exception
-  bindings.reportException = function (error) {
+  bindings.reportException = function (error, thrownToHost) {
     const event = new bindings.interfaces.ErrorEvent("error", { cancelable: true, error,
       message: String(error && error.message !== undefined ? error.message : error) });
     let handled = false;
@@ -43,7 +43,7 @@
       handled = globalThis.onerror.call(globalThis, event.message, "", 0, 0, error) === true;
     }
     const notCanceled = globalThis.dispatchEvent(event);
-    if (!handled && notCanceled && listenersOf(globalThis).every((listener) => listener.type !== "error")) {
+    if (!thrownToHost && !handled && notCanceled && listenersOf(globalThis).every((listener) => listener.type !== "error")) {
       console.error("Uncaught " + String(error));
     }
   };

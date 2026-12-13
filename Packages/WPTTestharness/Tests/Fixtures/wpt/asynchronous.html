@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<title>Subtests that wait</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+async_test(t => {
+  t.step_timeout(() => {
+    t.done();
+  }, 500);
+}, "an async test finishes after a timeout");
+promise_test(() => new Promise(resolve => setTimeout(resolve, 100)), "a promise test resolves");
+async_test(t => {
+  window.addEventListener("load", t.step_func_done(() => {
+    assert_true(document.getElementById("late") !== null);
+  }));
+}, "the load event comes after parsing");
+</script>
+<p id="late">parsed after the script</p>

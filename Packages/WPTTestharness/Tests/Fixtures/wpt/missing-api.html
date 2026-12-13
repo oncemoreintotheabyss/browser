@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<title>A page that calls what the engine does not have</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+test(() => assert_true(true), "registered before the error");
+document.notAnAPI();
+test(() => assert_true(true), "never registered");
+</script>

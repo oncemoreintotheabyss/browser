@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<title>Subtests that read the page</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="target" class="a b">text</div>
+<script>
+test(() => assert_true(true), "passes without the DOM");
+test(() => assert_equals(target.className, "a b"), "reads an element by its ID");
+test(() => assert_equals(document.getElementById("target").textContent, "other"), "fails");
+</script>

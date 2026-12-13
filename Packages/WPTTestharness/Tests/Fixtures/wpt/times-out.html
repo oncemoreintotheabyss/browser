@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<title>A subtest that never finishes</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+test(() => assert_true(true), "finishes");
+async_test(() => {}, "never finishes");
+</script>

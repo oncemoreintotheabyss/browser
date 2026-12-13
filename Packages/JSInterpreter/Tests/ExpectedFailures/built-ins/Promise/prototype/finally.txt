@@ -1,2 +1,0 @@
-this-value-proxy.js sloppy
-this-value-proxy.js strict

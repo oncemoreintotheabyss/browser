@@ -1,2 +1,0 @@
-get-prop.js sloppy
-get-prop.js strict

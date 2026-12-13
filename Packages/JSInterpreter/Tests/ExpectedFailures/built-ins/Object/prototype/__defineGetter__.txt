@@ -1,2 +1,0 @@
-define-abrupt.js sloppy
-define-abrupt.js strict

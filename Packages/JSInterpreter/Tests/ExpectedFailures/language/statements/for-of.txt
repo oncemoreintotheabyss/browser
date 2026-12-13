@@ -15,8 +15,4 @@ head-await-using-bound-names-fordecl-tdz.js sloppy
 head-await-using-bound-names-fordecl-tdz.js strict
 head-await-using-bound-names-in-stmt.js module
 head-await-using-fresh-binding-per-iteration.js module
-iterator-as-proxy.js sloppy
-iterator-as-proxy.js strict
-iterator-next-result-type.js sloppy
-iterator-next-result-type.js strict
 scope-head-var-none.js sloppy

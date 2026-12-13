@@ -1,8 +1,0 @@
-create-proxied-array-invalid-len.js sloppy
-create-proxied-array-invalid-len.js strict
-create-proxy.js sloppy
-create-proxy.js strict
-create-revoked-proxy.js sloppy
-create-revoked-proxy.js strict
-length-exceeding-integer-limit-proxied-array.js sloppy
-length-exceeding-integer-limit-proxied-array.js strict

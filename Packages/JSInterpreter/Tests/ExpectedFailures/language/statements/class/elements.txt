@@ -428,12 +428,6 @@ private-static-method-visible-to-direct-eval.js sloppy
 private-static-method-visible-to-direct-eval.js strict
 private-static-setter-visible-to-direct-eval.js sloppy
 private-static-setter-visible-to-direct-eval.js strict
-privatefield-on-proxy.js sloppy
-privatefield-on-proxy.js strict
-privategetter-on-proxy.js sloppy
-privategetter-on-proxy.js strict
-privatemethods-on-proxy.js sloppy
-privatemethods-on-proxy.js strict
 privatename-not-valid-eval-earlyerr-1.js sloppy
 privatename-not-valid-eval-earlyerr-1.js strict
 privatename-not-valid-eval-earlyerr-2.js sloppy
@@ -638,8 +632,6 @@ same-line-method-rs-static-async-method-privatename-identifier.js sloppy
 same-line-method-rs-static-async-method-privatename-identifier.js strict
 static-field-init-with-this.js sloppy
 static-field-init-with-this.js strict
-static-private-fields-proxy-default-handler-throws.js sloppy
-static-private-fields-proxy-default-handler-throws.js strict
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier-alt.js sloppy
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier-alt.js strict
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier.js sloppy

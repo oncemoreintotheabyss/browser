@@ -267,8 +267,6 @@ direct-eval-err-contains-arguments.js sloppy
 direct-eval-err-contains-arguments.js strict
 direct-eval-err-contains-newtarget.js sloppy
 direct-eval-err-contains-newtarget.js strict
-fields-multiple-definitions-static-private-methods-proxy.js sloppy
-fields-multiple-definitions-static-private-methods-proxy.js strict
 fields-run-once-on-double-super.js sloppy
 fields-run-once-on-double-super.js strict
 indirect-eval-contains-arguments.js sloppy
@@ -400,8 +398,6 @@ private-field-as-async-arrow-function.js sloppy
 private-field-as-async-arrow-function.js strict
 private-field-as-async-function.js sloppy
 private-field-as-async-function.js strict
-private-fields-proxy-default-handler-throws.js sloppy
-private-fields-proxy-default-handler-throws.js strict
 private-indirect-eval-contains-arguments.js sloppy
 private-indirect-eval-err-contains-newtarget.js sloppy
 private-indirect-eval-err-contains-newtarget.js strict
@@ -595,10 +591,6 @@ same-line-method-rs-static-async-method-privatename-identifier.js sloppy
 same-line-method-rs-static-async-method-privatename-identifier.js strict
 static-field-init-with-this.js sloppy
 static-field-init-with-this.js strict
-static-private-fields-proxy-default-handler-throws.js sloppy
-static-private-fields-proxy-default-handler-throws.js strict
-static-private-methods-proxy-default-handler-throws.js sloppy
-static-private-methods-proxy-default-handler-throws.js strict
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier-alt.js sloppy
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier-alt.js strict
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier.js sloppy

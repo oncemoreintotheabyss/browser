@@ -1,2 +1,0 @@
-cause_abrupt.js sloppy
-cause_abrupt.js strict

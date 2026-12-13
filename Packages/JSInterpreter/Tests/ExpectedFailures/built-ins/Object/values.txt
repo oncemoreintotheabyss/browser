@@ -1,4 +1,0 @@
-observable-operations.js sloppy
-observable-operations.js strict
-order-after-define-property.js sloppy
-order-after-define-property.js strict

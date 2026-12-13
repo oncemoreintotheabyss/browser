@@ -1,2 +1,0 @@
-arg-is-proxy.js sloppy
-arg-is-proxy.js strict

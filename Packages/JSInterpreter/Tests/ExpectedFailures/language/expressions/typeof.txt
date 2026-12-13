@@ -1,4 +1,2 @@
-proxy.js sloppy
-proxy.js strict
 syntax.js sloppy
 syntax.js strict

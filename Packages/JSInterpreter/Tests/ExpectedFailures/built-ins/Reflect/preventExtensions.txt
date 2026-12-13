@@ -1,4 +1,0 @@
-return-abrupt-from-result.js sloppy
-return-abrupt-from-result.js strict
-return-boolean-from-proxy-object.js sloppy
-return-boolean-from-proxy-object.js strict

@@ -13,6 +13,8 @@ enum BuiltinClosure: Hashable {
   case promiseThenFinally
   case promiseThrower
   case promiseValueThunk
+  case proxyCall
+  case proxyRevoke
 
   var body: HostFunction {
     switch self {
@@ -23,6 +25,8 @@ enum BuiltinClosure: Hashable {
     case .promiseThenFinally: JSRuntime.promiseThenFinally
     case .promiseThrower: JSRuntime.promiseThrower
     case .promiseValueThunk: JSRuntime.promiseValueThunk
+    case .proxyCall: JSRuntime.proxyCall
+    case .proxyRevoke: JSRuntime.proxyRevoke
     }
   }
 }
@@ -34,18 +38,20 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 10.3.4: <https://tc39.es/ecma262/#sec-createbuiltinfunction>
   mutating func makeClosure(_ closure: BuiltinClosure, length: Int, data: JSValue) -> JSObject {
-    let number: UInt32
-    if let registered = closureNumbers[closure] {
-      number = registered
-    } else {
-      number = register(closure.body)
-      closureNumbers[closure] = number
-    }
     let realm = currentRealmIndex
     let slots = HostFunctionSlots(
-      function: number, realm: UInt32(realm), isConstructor: false, data: data)
+      function: closureNumber(closure), realm: UInt32(realm), isConstructor: false, data: data)
     let function = heap.makeHostFunction(slots, prototype: realms[realm].functionPrototype)
     defineFunctionProperties(function, length: length, name: .string(heap.makeString("")))
     return function
+  }
+
+  /// The closure's number in the host function table, registered the first
+  /// time it is asked for.
+  mutating func closureNumber(_ closure: BuiltinClosure) -> UInt32 {
+    if let registered = closureNumbers[closure] { return registered }
+    let number = register(closure.body)
+    closureNumbers[closure] = number
+    return number
   }
 }

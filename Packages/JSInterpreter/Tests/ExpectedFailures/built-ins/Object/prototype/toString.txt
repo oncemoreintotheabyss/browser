@@ -1,12 +1,6 @@
-proxy-array.js sloppy
-proxy-array.js strict
 proxy-function-async.js sloppy
 proxy-function-async.js strict
 proxy-function.js sloppy
 proxy-function.js strict
-proxy-revoked-during-get-call.js sloppy
-proxy-revoked-during-get-call.js strict
-proxy-revoked.js sloppy
-proxy-revoked.js strict
 symbol-tag-non-str-proxy-function.js sloppy
 symbol-tag-non-str-proxy-function.js strict

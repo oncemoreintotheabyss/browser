@@ -1,2 +1,0 @@
-proxy-access-count.js sloppy
-proxy-access-count.js strict

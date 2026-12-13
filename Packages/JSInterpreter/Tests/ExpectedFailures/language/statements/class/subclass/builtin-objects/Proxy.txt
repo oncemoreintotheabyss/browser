@@ -1,2 +1,0 @@
-no-prototype-throws.js sloppy
-no-prototype-throws.js strict

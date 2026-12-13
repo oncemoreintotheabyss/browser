@@ -47,11 +47,4 @@ S12.10_A5_T5.js sloppy
 S12.10_A5_T6.js sloppy
 cptn-abrupt-empty.js sloppy
 cptn-nrml.js sloppy
-get-binding-value-call-with-proxy-env.js sloppy
-get-binding-value-idref-with-proxy-env.js sloppy
-has-binding-call-with-proxy-env.js sloppy
-has-binding-idref-with-proxy-env.js sloppy
-has-property-err.js sloppy
 scope-var-open.js sloppy
-set-mutable-binding-idref-compound-assign-with-proxy-env.js sloppy
-set-mutable-binding-idref-with-proxy-env.js sloppy

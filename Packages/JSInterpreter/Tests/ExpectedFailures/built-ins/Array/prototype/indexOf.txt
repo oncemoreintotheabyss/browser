@@ -1,2 +1,0 @@
-calls-only-has-on-prototype-after-length-zeroed.js sloppy
-calls-only-has-on-prototype-after-length-zeroed.js strict

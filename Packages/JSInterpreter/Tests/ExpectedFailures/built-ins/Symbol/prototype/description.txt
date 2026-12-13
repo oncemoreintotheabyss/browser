@@ -1,2 +1,0 @@
-this-val-non-symbol.js sloppy
-this-val-non-symbol.js strict

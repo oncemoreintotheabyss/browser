@@ -1,8 +1,0 @@
-proxy-invariant-absent-not-configurable-string-key.js sloppy
-proxy-invariant-absent-not-configurable-string-key.js strict
-proxy-invariant-duplicate-string-entry.js sloppy
-proxy-invariant-duplicate-string-entry.js strict
-proxy-invariant-not-extensible-absent-string-key.js sloppy
-proxy-invariant-not-extensible-absent-string-key.js strict
-proxy-invariant-not-extensible-extra-string-key.js sloppy
-proxy-invariant-not-extensible-extra-string-key.js strict

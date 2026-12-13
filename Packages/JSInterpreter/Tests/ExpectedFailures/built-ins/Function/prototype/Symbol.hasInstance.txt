@@ -1,2 +1,0 @@
-value-get-prototype-of-err.js sloppy
-value-get-prototype-of-err.js strict

@@ -18,11 +18,18 @@ struct StylesheetReader {
   private(set) var items: [StylesheetItem] = []
   private(set) var imports: [ImportRule] = []
   private var namespaces = SelectorNamespaces()
+  /// The stylesheet's text, which the component values' source ranges
+  /// point into, so that forgiven selectors keep their text.
+  private let text: String?
   private var anonymousLayerCount = 0
   /// Whether a rule has been seen that ends the prologue where `@import`
   /// and `@namespace` are allowed.
   var isPastImports = false
   var isPastNamespaces = false
+
+  init(text: String? = nil) {
+    self.text = text
+  }
 
   /// A number for the next anonymous layer, unique in this stylesheet.
   mutating func nextAnonymousLayer() -> Int {
@@ -65,7 +72,7 @@ struct StylesheetReader {
   }
 
   private mutating func readStyleRule(_ rule: CSSQualifiedRule, in context: Context) {
-    let parser = SelectorParser(namespaces: namespaces)
+    let parser = SelectorParser(namespaces: namespaces, source: text)
     let selectors: SelectorList?
     if let parent = context.parentSelectors {
       selectors = parser.parseNestedSelectorList(rule.prelude)?.replacingNestingSelector(

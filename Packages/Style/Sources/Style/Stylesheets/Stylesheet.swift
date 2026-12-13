@@ -39,7 +39,7 @@ public struct Stylesheet: Sendable, Hashable {
   /// Reads the text of a stylesheet.
   public init(parsing text: String, origin: CascadeOrigin) {
     var parser = CSSSyntaxParser(text)
-    var reader = StylesheetReader()
+    var reader = StylesheetReader(text: text)
     reader.read(parser.parseStylesheet())
     self.init(origin: origin, items: reader.items, imports: reader.imports)
   }

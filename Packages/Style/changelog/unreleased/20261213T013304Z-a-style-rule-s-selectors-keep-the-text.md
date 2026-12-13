@@ -1,0 +1,1 @@
+- A style rule's selectors keep the text of forgiven :is() and :where() items.

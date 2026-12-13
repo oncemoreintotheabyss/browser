@@ -1,0 +1,1 @@
+- A replaced flex item's automatic minimum size takes its natural size as the content size suggestion, not its own width.

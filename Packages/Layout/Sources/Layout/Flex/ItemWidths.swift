@@ -19,17 +19,33 @@ struct ItemWidths {
       measurer: layout.blockLayout.measurer,
       definiteHeight: definiteHeight
     )
-    contents = widths.contentSizes(of: Self.unlimited(item.box))
+    contents = widths.contentSizes(
+      of: Self.unlimited(Self.ratioSized(item, height: definiteHeight)))
   }
 
-  /// A replaced box with `min-width` and `max-width` as `auto` and `none`:
-  /// its content widths are then its natural width (or one transferred
-  /// through its ratio), which "the flex base size is determined
-  /// regardless of" its min and max main sizes (section 9.2, step 3)
-  /// needs. They clamp the hypothetical main size instead.
+  /// A replaced item that stretches to a definite height, with that
+  /// height as its `height`, so its content widths come from it through
+  /// its ratio. Section 9.2, step 3B: "If the flex item has an intrinsic
+  /// aspect ratio, a used flex basis of content, and a definite cross
+  /// size, then the flex base size is calculated from its inner cross size
+  /// and the flex item's intrinsic aspect ratio."
+  private static func ratioSized(_ item: FlexItem, height: Double?) -> Box {
+    guard item.box.replaced != nil, let height else { return item.box }
+    return FlexLayout.replaced(item, width: nil, height: height)
+  }
+
+  /// A replaced box with `width`, `min-width`, and `max-width` as `auto`
+  /// and `none`: its content widths are then its natural width (or one
+  /// transferred through its ratio), which "the flex base size is
+  /// determined regardless of" its min and max main sizes (section 9.2,
+  /// step 3) needs; they clamp the hypothetical main size instead. The
+  /// automatic minimum's "content size suggestion is the min-content size
+  /// in the main axis" (section 4.5), which a replaced box's own `width`
+  /// does not change: that is the "specified size suggestion".
   private static func unlimited(_ box: Box) -> Box {
     guard box.replaced != nil else { return box }
     var box = box
+    box.style.width = .auto
     box.style.minWidth = .auto
     box.style.maxWidth = .none
     return box

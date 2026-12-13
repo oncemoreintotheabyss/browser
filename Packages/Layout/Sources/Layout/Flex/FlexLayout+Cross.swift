@@ -70,14 +70,20 @@ extension FlexLayout {
   }
 
   /// Lays an item out at its target main size and, when given, its cross
-  /// size; a row item without one takes the height its contents need.
+  /// size; a row item without one takes the height its contents need, and
+  /// a replaced column item of `auto` width the width its ratio gives.
   private func layOut(_ item: inout FlexItem, crossSize: Double?) {
     let width = axes.isMainHorizontal ? item.targetMainSize : (crossSize ?? item.crossSize)
     let height = axes.isMainHorizontal ? crossSize : item.targetMainSize
-    let (fragment, offset) = laidOut(item, width: width, height: height)
+    let ratioWidth =
+      !axes.isMainHorizontal && !item.isStretched && item.box.replaced != nil
+      && item.box.style.width == .auto
+    let (fragment, offset) = laidOut(item, width: width, height: height, ratioWidth: ratioWidth)
     item.fragment = fragment
     item.relativeOffset = offset
     let border = fragment.borderBox.size
-    item.crossSize = axes.isMainHorizontal ? border.height - item.edges.vertical : width
+    item.crossSize =
+      axes.isMainHorizontal
+      ? border.height - item.edges.vertical : border.width - item.edges.horizontal
   }
 }

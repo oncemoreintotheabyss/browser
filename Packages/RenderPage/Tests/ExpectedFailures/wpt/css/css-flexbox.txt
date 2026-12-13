@@ -91,7 +91,6 @@ canvas-contain-size.html
 column-flex-child-with-max-width.html
 content-height-with-scrollbars.html
 cross-axis-scrollbar.html
-css-flexbox-img-expand-evenly.html
 css-flexbox-row-reverse-wrap-reverse.html
 css-flexbox-row-reverse-wrap.html
 css-flexbox-row-reverse.html
@@ -177,7 +176,6 @@ flex-minimum-height-flex-items-017.html
 flex-minimum-height-flex-items-018.html
 flex-minimum-height-flex-items-020.html
 flex-minimum-height-flex-items-021.html
-flex-minimum-height-flex-items-022.html
 flex-minimum-height-flex-items-023.html
 flex-minimum-width-flex-items-001.xht
 flex-minimum-width-flex-items-003.xht
@@ -244,8 +242,6 @@ flexbox-basic-fieldset-horiz-001.xhtml
 flexbox-basic-fieldset-vert-001.xhtml
 flexbox-basic-iframe-horiz-001.xhtml
 flexbox-basic-iframe-vert-001.xhtml
-flexbox-basic-img-horiz-001.xhtml
-flexbox-basic-img-vert-001.xhtml
 flexbox-basic-textarea-horiz-001.xhtml
 flexbox-basic-textarea-vert-001.xhtml
 flexbox-basic-video-horiz-001.xhtml
@@ -258,10 +254,6 @@ flexbox-column-row-gap-004.html
 flexbox-definite-sizes-001.html
 flexbox-definite-sizes-003.html
 flexbox-definite-sizes-004.html
-flexbox-flex-basis-content-001a.html
-flexbox-flex-basis-content-001b.html
-flexbox-flex-basis-content-002a.html
-flexbox-flex-basis-content-002b.html
 flexbox-items-as-stacking-contexts-001.xhtml
 flexbox-items-as-stacking-contexts-002.html
 flexbox-justify-content-horiz-001a.xhtml
@@ -292,11 +284,6 @@ flexbox-mbp-horiz-003-reverse.xhtml
 flexbox-mbp-horiz-003.xhtml
 flexbox-mbp-horiz-003v.xhtml
 flexbox-mbp-horiz-004.xhtml
-flexbox-min-height-auto-002a.html
-flexbox-min-height-auto-002b.html
-flexbox-min-height-auto-002c.html
-flexbox-min-width-auto-002a.html
-flexbox-min-width-auto-002b.html
 flexbox-min-width-auto-002c.html
 flexbox-min-width-auto-005.html
 flexbox-min-width-auto-006.html
@@ -411,7 +398,6 @@ percentage-max-height-004.html
 percentage-max-height-005.html
 position-relative-percentage-top-002.html
 position-relative-percentage-top-003.html
-relayout-intrinsic-block-size.html
 stretch-obeys-min-max-001.html
 stretch-obeys-min-max-002.html
 stretch-requires-computed-auto-size.html

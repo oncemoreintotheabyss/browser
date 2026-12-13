@@ -1,0 +1,1 @@
+- A replaced flex item, such as an image, takes its flexed size, and the other size through its natural ratio, instead of its own width and height.

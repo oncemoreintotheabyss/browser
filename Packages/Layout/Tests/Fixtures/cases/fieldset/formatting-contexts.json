@@ -1,0 +1,33 @@
+{
+  "description": "A fieldset and its rendered legend each establish a new block formatting context (HTML, section 15.3.13), so the top margins of their first children stay inside them though no border or padding separates them: the legend is 15 tall with its child 5 down, and the second fieldset is 20 tall with its child 10 down.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "element": "fieldset",
+          "style": { "display": "block" },
+          "children": [
+            {
+              "node": 3,
+              "element": "legend",
+              "style": { "display": "block" },
+              "children": [{ "node": 4, "style": { "display": "block", "height": 10, "margin-top": 5, "width": 20 } }]
+            },
+            { "node": 5, "style": { "display": "block", "height": 10, "margin-top": 10 } }
+          ]
+        },
+        {
+          "node": 6,
+          "element": "fieldset",
+          "style": { "display": "block" },
+          "children": [{ "node": 7, "style": { "display": "block", "height": 10, "margin-top": 10 } }]
+        }
+      ]
+    }
+  }
+}

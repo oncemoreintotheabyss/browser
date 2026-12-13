@@ -96,6 +96,25 @@ struct BlockHeight: Hashable, Sendable {
     return height
   }
 
+  /// The same heights less a fieldset's legend where it spills past the
+  /// top border.
+  ///
+  /// [HTML, section 15.3.13](https://html.spec.whatwg.org/multipage/rendering.html#the-fieldset-and-legend-elements):
+  /// "For the purpose of calculating the used 'block-size', if the computed
+  /// 'block-size' is not 'auto', the space allocated for the rendered
+  /// legend's margin box that spills out past the border, if any, is
+  /// expected to be subtracted from the 'block-size'. If the content box's
+  /// block-size would be negative, then let the content box's block-size be
+  /// zero instead." `min-height` and `max-height` lose it too, so that the
+  /// spill counts as border whatever the height is limited by.
+  func shortened(by spill: Double) -> BlockHeight {
+    var height = self
+    height.specified = specified.map { max(0, $0 - spill) }
+    height.minimum = max(0, minimum - spill)
+    height.maximum = maximum.map { max(0, $0 - spill) }
+    return height
+  }
+
   /// The height the box's children resolve their percentage heights
   /// against: known when `height` is not `auto`, and nil otherwise.
   var forChildren: Double? {

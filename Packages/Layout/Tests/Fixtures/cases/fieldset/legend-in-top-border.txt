@@ -1,0 +1,22 @@
+viewport 800x600
+block node=0 (0,0) 800x360
+  block node=1 (0,0) 224x72 margin=[0 576 0 0] border=[2 2 2 2] padding=[10 10 10 10]
+    block node=2 (12,0) 60x20 margin=[0 140 0 0]
+      block node=3 (12,0) 60x20
+    block node=4 (12,30) 200x30
+  block node=5 (0,72) 204x42 margin=[0 596 0 0] border=[30 2 2 2]
+    block node=6 (82,82) 40x10 margin=[0 80 0 80]
+      block node=7 (82,82) 40x10
+    block node=8 (2,102) 200x10
+  block node=9 (0,114) 224x124 margin=[0 576 0 0] border=[2 2 2 2] padding=[10 10 10 10]
+    block node=10 (12,114) 60x20 margin=[0 140 0 0]
+      block node=11 (12,114) 60x20
+    block node=12 (12,144) 200x10
+  block node=13 (0,238) 200x100 margin=[0 600 0 0] border=[2 2 2 2] padding=[10 10 10 10]
+    block node=14 (12,238) 60x20 margin=[0 116 0 0]
+      block node=15 (12,238) 60x20
+    block node=16 (12,268) 176x10
+  block node=17 (0,338) 154x22 border=[2 2 2 2]
+    block node=18 (2,338) 150x10
+      block node=19 (2,338) 150x10
+    block node=20 (2,348) 50x10 margin=[0 100 0 0]

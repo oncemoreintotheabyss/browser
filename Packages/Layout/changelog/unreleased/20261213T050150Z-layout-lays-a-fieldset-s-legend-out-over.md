@@ -1,0 +1,1 @@
+- Layout lays a fieldset's legend out over its top border, and a fieldset and its legend establish formatting contexts.

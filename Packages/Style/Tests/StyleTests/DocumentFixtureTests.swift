@@ -28,7 +28,10 @@ struct DocumentFixtureTests {
 
   /// Parses and styles a fixture. A `<name>.user.css` beside it is a user
   /// stylesheet.
-  static func style(_ path: String) throws -> (DOMTree, StyledDocument) {
+  static func style(
+    _ path: String,
+    environment: MediaEnvironment = environment
+  ) throws -> (DOMTree, StyledDocument) {
     var document = DocumentTree()
     let root = document.parseDocument(try Fixtures.text(path))
     let userPath = path.replacingOccurrences(of: ".html", with: ".user.css")

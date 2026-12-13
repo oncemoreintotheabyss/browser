@@ -72,14 +72,4 @@ import WebURL
     #expect(response.isNetworkError)
     #expect(network.requests.first?.headerList.get("Origin") == "http://page.test")
   }
-
-  @Test func stillRefusesARequestThatNeedsAPreflight() async {
-    var request = Self.request()
-    request.isUnsafeRequest = true
-    request.headerList.append(name: "X-Custom", value: "1")
-    let network = FixtureNetwork()
-    let response = await Fetcher(network: network).fetch(request)
-    #expect(response.isNetworkError)
-    #expect(network.requests.isEmpty)
-  }
 }

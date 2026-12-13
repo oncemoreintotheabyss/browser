@@ -64,11 +64,10 @@ extension Fetcher {
         return .networkError("\(url.scheme): URLs cannot be fetched with CORS")
       }
       request.responseTainting = .cors
-      // Seam: the CORS-preflight fetch. A request that needs one fails closed.
-      if Self.needsCORSPreflight(request) {
-        return .networkError("CORS-preflight requests are not supported yet")
-      }
-      return await httpFetch(&request)
+      guard Self.needsCORSPreflight(request) else { return await httpFetch(&request) }
+      let response = await httpFetch(&request, makeCORSPreflight: true)
+      if response.isNetworkError { corsPreflightCache?.clear(for: request) }
+      return response
     }
   }
 

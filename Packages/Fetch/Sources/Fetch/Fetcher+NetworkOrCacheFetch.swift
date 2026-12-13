@@ -16,6 +16,10 @@ extension Fetcher {
     if !httpRequest.headerList.contains("User-Agent") {
       httpRequest.headerList.append(name: "User-Agent", value: userAgent)
     }
+    // Fetch step 13, here so that it does not count toward the CORS-safelist's 1,024 bytes.
+    if let acceptLanguage, !httpRequest.headerList.contains("Accept-Language") {
+      httpRequest.headerList.append(name: "Accept-Language", value: acceptLanguage)
+    }
     Self.appendCacheHeaders(&httpRequest)
     if httpRequest.headerList.contains("Range") {
       httpRequest.headerList.append(name: "Accept-Encoding", value: "identity")

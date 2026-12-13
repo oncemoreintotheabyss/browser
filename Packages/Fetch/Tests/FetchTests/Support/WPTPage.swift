@@ -13,10 +13,16 @@ struct WPTPage {
   static let remoteOrigin = "http://www1.web-platform.test:8000"
 
   let url: WebURL
-  let network = FixtureNetwork()
+  let network: FixtureNetwork
+
+  /// One fetcher for the page, so its fetches share a CORS-preflight cache.
+  let fetcher: Fetcher
 
   init(_ path: String) {
     url = WebURL(Self.origin + path)!
+    let network = FixtureNetwork()
+    self.network = network
+    fetcher = Fetcher(network: network)
   }
 
   /// A request as the `Request` constructor makes one from `input`, relative to the page.
@@ -31,6 +37,6 @@ struct WPTPage {
   }
 
   func fetch(_ request: Request) async -> Response {
-    await Fetcher(network: network).fetch(request)
+    await fetcher.fetch(request)
   }
 }

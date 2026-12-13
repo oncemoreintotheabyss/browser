@@ -10,14 +10,18 @@ import WebURL
 /// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
 /// `fetch/api/resources/redirect.py`, and under `/redirect-empty-location.py` its port of
 /// `redirect-empty-location.py`; `/inspect-headers.py` is `WPTInspectHeaders` and
-/// `/preflight.py` `WPTPreflight`. A file's response takes `WPTPipe`'s headers. Every request
-/// it is sent is kept, in order, in `requests`.
+/// `/preflight.py` `WPTPreflight`, with the network's stash, and
+/// `/preflight-unterminated-body.py` `WPTPreflightUnterminatedBody`. A file's response takes
+/// `WPTPipe`'s headers. Every request it is sent is kept, in order, in `requests`.
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
   static let folder = Fixtures.root.appending(path: "Responses")
 
   private let sent = Mutex<[Request]>([])
+
+  /// wptserve's stash, as `preflight.py` uses it.
+  let preflightStash = WPTPreflight.Stashes()
 
   var requests: [Request] { sent.withLock { $0 } }
 
@@ -27,13 +31,18 @@ final class FixtureNetwork: HTTPNetwork {
     guard case .segments(let segments) = url.path, let name = segments.last else {
       throw NotFound()
     }
+    let isPreflight = request.method == Method("OPTIONS")
     switch name {
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
-    case "preflight.py": return WPTPreflight.response(to: request)
+    case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
+    case "preflight-unterminated-body.py": return WPTPreflightUnterminatedBody.response(to: request)
     case "redirect-empty-location.py": return WPTRedirect.emptyLocationResponse(to: url)
     case "redirect.py":
-      let count = requests.count { $0.currentURL.path.serialized.hasSuffix("/redirect.py") }
-      return WPTRedirect.response(to: url, origin: request.headerList.get("Origin"), count: count)
+      let count = requests.count {
+        $0.currentURL.path.serialized.hasSuffix("/redirect.py") && $0.method != Method("OPTIONS")
+      }
+      return WPTRedirect.response(
+        to: url, origin: request.headerList.get("Origin"), count: count, isPreflight: isPreflight)
     default:
       var response = try fileResponse(name: name, for: request)
       WPTPipe.apply(url.query ?? "", to: &response)

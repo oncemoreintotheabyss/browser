@@ -9,9 +9,16 @@ import WebURL
 /// own query parameters along unless `simple` is given. With `max_count`, once it has been
 /// asked more than that many times it answers 200 with the number of redirects as its body.
 /// The stash of the original is the request count the network passes in. Every response
-/// allows the request's `Origin`, with credentials, or any origin when it has none.
+/// allows the request's `Origin`, with credentials, or any origin when it has none. A
+/// CORS-preflight request gets a 200 allowing `allow_headers`, unless `redirect_preflight`
+/// says to redirect it too.
 enum WPTRedirect {
-  static func response(to url: WebURL, origin: String?, count: Int) -> Response {
+  static func response(
+    to url: WebURL,
+    origin: String?,
+    count: Int,
+    isPreflight: Bool = false
+  ) -> Response {
     let parameters = queryParameters(url.query ?? "")
     let value = { (name: String) in parameters.first { $0.name == name }?.value }
     var headerList: HeaderList = [
@@ -22,6 +29,14 @@ enum WPTRedirect {
       headerList.append(name: "Access-Control-Allow-Credentials", value: "true")
     } else {
       headerList.append(name: "Access-Control-Allow-Origin", value: "*")
+    }
+    if isPreflight {
+      if let allowHeaders = value("allow_headers") {
+        headerList.append(name: "Access-Control-Allow-Headers", value: allowHeaders)
+      }
+      if value("redirect_preflight") == nil {
+        return Response(status: 200, headerList: headerList, body: .bytes([]))
+      }
     }
     if let maxCount = value("max_count").flatMap(Int.init), count > maxCount {
       return Response(status: 200, headerList: headerList, body: .bytes(Array("\(count - 1)".utf8)))

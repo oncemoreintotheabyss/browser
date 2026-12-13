@@ -2,24 +2,32 @@ import JavaScriptCore
 import ScriptEngineInterface
 
 /// One `JSContext`, set up as a window's realm: `window` and `self` name the global object,
-/// and `console` writes to the realm's sink.
+/// `console` writes to the realm's sink, and, with a document, the DOM bindings reach the
+/// page through it. Without one, `document` is null.
 @MainActor
 final class JavaScriptCoreRealm: ScriptRealm {
   let context: JSContext
 
-  /// The page whose document the realm's scripts see, if any.
-  let document: DocumentHost?
+  /// The DOM bindings over the page's document, if the realm has one.
+  private let bindings: DOMBindings?
 
   init(virtualMachine: JSVirtualMachine, console: @escaping ConsoleSink, document: DocumentHost?) {
-    context = JSContext(virtualMachine: virtualMachine)
-    self.document = document
+    let context: JSContext = JSContext(virtualMachine: virtualMachine)
+    self.context = context
+    bindings = document.map { DOMBindings(host: $0, context: context) }
     WindowGlobal.install(in: context)
     ConsoleObject.install(in: context, sink: console)
+    if let bindings {
+      bindings.install()
+    } else {
+      context.globalObject.setObject(NSNull(), forKeyedSubscript: "document" as NSString)
+    }
   }
 
   /// Evaluates through the C API, the only one that takes the line the source starts on, so
   /// an inline script's errors give lines of the document.
   func runClassicScript(_ script: ScriptSource) throws(ScriptError) {
+    bindings?.willRunScript()
     let text = JSStringCreateWithCFString(script.text as CFString)
     let url = JSStringCreateWithCFString(script.url as CFString)
     defer {

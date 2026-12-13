@@ -6,21 +6,35 @@ Read the repo's root `AGENT.md` first. This file adds what is specific to this p
 
 The system's JavaScriptCore behind `ScriptEngineInterface`'s `PageScriptEngine` (milestone E-13, issue #419): the bootstrap script engine that runs page scripts until the project's own engine replaces it. A realm is a `JSContext` with `window`, `self`, and `frames` naming its global object, and a `console`.
 
-Not here yet: DOM bindings (#420), events (#421), and the event loop's `ScriptEngine` with timers and microtasks (#422). Not here ever: choosing which scripts run, fetching them, or anything that knows about `script` elements; that is the page glue's.
+The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMException`, the window's `document`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`.
+
+Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), events (#421), and the event loop's `ScriptEngine` with timers and microtasks (#422). Not here ever: choosing which scripts run, fetching them, or anything that knows about `script` elements; that is the page glue's.
 
 ## Contract
 
-Exposed: `JavaScriptCoreEngine`, a `@MainActor` `PageScriptEngine`. Everything else is internal. A realm keeps the `DocumentHost` it is made with, which its DOM bindings (#420) read the page through.
+Exposed: `JavaScriptCoreEngine`, a `@MainActor` `PageScriptEngine`. Everything else is internal. A realm made with a `DocumentHost` reads and changes the page through it; one made without has a null `document` and no DOM interfaces.
 
-Consumed: `ScriptEngineInterface`, and the system's `JavaScriptCore` framework.
+Consumed: `ScriptEngineInterface`; `DOMTree`, `NodeID`, `DOMError`, and `NodeOrString` from `DOM`; `DocumentTree`'s fragment parsing and serialization from `DocumentParser`; and the system's `JavaScriptCore` framework.
 
 ## Conformance
 
-None of its own: JavaScriptCore is Apple's. Tests in `Tests/JavaScriptCoreEngineTests` run fixture scripts from `Tests/Fixtures/Scripts` and check what they print and throw.
+None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measured by web-platform-tests pages through the testharness adapter (#1343). Tests in `Tests/JavaScriptCoreEngineTests` run fixture scripts from `Tests/Fixtures/Scripts`, some against the page `Tests/Fixtures/Pages/bindings.html`, and check what they print and throw. Their selectors and computed style are fakes (`FakeSelectors.swift`), since the real ones are the page's.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The DOM interfaces are JavaScript over native functions that take node handles
+
+Each interface is a class in `Sources/JavaScriptCoreEngine/Bindings/`, one script per interface or mixin, run once per realm in the order `DOMBindings.scripts` lists (an interface after what it extends or includes). The scripts call native functions (`DOMBindings+*.swift`) that never reach page scripts; nodes cross as integer handles, and the scripts keep one wrapper per handle, so a node is the same object every time. Prototype chains, accessors, `instanceof`, and brand checks are then plain JavaScript, and a native function is a few lines over `DOMTree`. Rejected: `JSExport` classes (a method with two arguments gets a mangled name without `JSExportAs`, which Swift lacks; properties become per-object, not prototype accessors), and a `JSClassRef` per interface through the C API (much more code for each member).
+
+### Named elements are accessors on the global object
+
+A browser puts the window's named properties on an object in the global's prototype chain. JavaScriptCore refuses to change a global object's prototype ("immutable prototype object"), even through `JSObjectSetPrototype`. So before each script runs, every ID in the document gets a configurable accessor on the global unless the global already has that name; a script's own `var`, `let`, `function`, or assignment of the name replaces it. An element given an ID during a script is not reachable by name until the next script.
+
+### Collections are snapshots
+
+`childNodes`, `children`, and `getElementsBy*()` are made when read and do not follow the tree (#1384).
 
 ### Scripts are evaluated through JavaScriptCore's C API
 

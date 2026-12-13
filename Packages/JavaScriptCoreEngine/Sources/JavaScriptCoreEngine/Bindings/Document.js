@@ -1,0 +1,72 @@
+// Document, DocumentType, and DocumentFragment.
+// https://dom.spec.whatwg.org/#interface-document
+// https://html.spec.whatwg.org/multipage/dom.html#the-document-object
+(function (native, bindings) {
+  "use strict";
+
+  const node = (object) => bindings.handle(object);
+  const wrap = bindings.wrap;
+  const htmlNamespace = "http://www.w3.org/1999/xhtml";
+
+  // The first child of `parent` that is an HTML element named `localName`.
+  function htmlChild(parent, localName) {
+    if (parent === null) return null;
+    for (let child = parent.firstChild; child !== null; child = child.nextSibling) {
+      if (child.nodeType === 1 && child.namespaceURI === htmlNamespace && child.localName === localName) {
+        return child;
+      }
+    }
+    return null;
+  }
+
+  class Document extends bindings.interfaces.Node {
+    constructor() { bindings.illegalConstructor(); }
+
+    get documentElement() { return this.firstElementChild; }
+    get head() { return htmlChild(this.documentElement, "head"); }
+    get body() {
+      const root = this.documentElement;
+      return htmlChild(root, "body") ?? htmlChild(root, "frameset");
+    }
+    get title() {
+      const title = this.getElementsByTagName("title")[0];
+      return title === undefined ? "" : title.textContent.replace(/[\t\n\f\r ]+/g, " ").trim();
+    }
+    get defaultView() { return globalThis; }
+
+    getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
+    getElementsByTagName(name) {
+      return bindings.htmlCollection(native.getElementsByTagName(node(this), String(name)));
+    }
+    getElementsByClassName(names) {
+      return bindings.htmlCollection(native.getElementsByClassName(node(this), String(names)));
+    }
+    createElement(localName) { return wrap(native.createElement(node(this), String(localName))); }
+    createElementNS(namespace, qualifiedName) {
+      const namespaceOrNull = namespace === null || namespace === undefined ? null : String(namespace);
+      return wrap(native.createElementNS(node(this), namespaceOrNull, String(qualifiedName)));
+    }
+    createTextNode(data) { return wrap(native.createTextNode(node(this), String(data))); }
+    createComment(data) { return wrap(native.createComment(node(this), String(data))); }
+    createDocumentFragment() { return wrap(native.createDocumentFragment(node(this))); }
+  }
+  bindings.mixin(Document, bindings.ParentNode);
+
+  class DocumentType extends bindings.interfaces.Node {
+    constructor() { bindings.illegalConstructor(); }
+
+    get name() { return native.nodeName(node(this)); }
+  }
+  bindings.mixin(DocumentType, bindings.ChildNode);
+
+  class DocumentFragment extends bindings.interfaces.Node {
+    constructor() { bindings.illegalConstructor(); }
+
+    getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
+  }
+  bindings.mixin(DocumentFragment, bindings.ParentNode);
+
+  bindings.expose("Document", Document);
+  bindings.expose("DocumentType", DocumentType);
+  bindings.expose("DocumentFragment", DocumentFragment);
+})

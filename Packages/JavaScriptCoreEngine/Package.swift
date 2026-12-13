@@ -15,19 +15,24 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../ScriptEngineInterface")
+    .package(path: "../DOM"),
+    .package(path: "../DocumentParser"),
+    .package(path: "../ScriptEngineInterface"),
   ],
   targets: [
     .target(
       name: "JavaScriptCoreEngine",
-      dependencies: ["ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "ScriptEngineInterface"],
+      resources: [
+        .copy("Bindings")
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "JavaScriptCoreEngineTests",
-      dependencies: ["JavaScriptCoreEngine", "ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "JavaScriptCoreEngine", "ScriptEngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

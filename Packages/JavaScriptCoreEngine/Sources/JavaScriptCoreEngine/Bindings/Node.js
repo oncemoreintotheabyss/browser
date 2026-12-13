@@ -1,0 +1,119 @@
+// Node, and the wrappers that stand for the tree's nodes.
+// https://dom.spec.whatwg.org/#interface-node
+(function (native, bindings) {
+  "use strict";
+
+  const handles = new WeakMap();
+  const wrappers = new Map();
+  bindings.interfaces = {};
+
+  // The handle of a node's wrapper. Anything else is not a node.
+  bindings.handle = function (object) {
+    const handle = handles.get(object);
+    if (handle === undefined) throw new TypeError("Argument is not a Node");
+    return handle;
+  };
+
+  bindings.handleOrNull = (object) => (object === null || object === undefined ? null : bindings.handle(object));
+
+  // The wrapper of the node with this handle: the same object every time.
+  bindings.wrap = function (handle) {
+    if (handle === null || handle === undefined) return null;
+    let wrapper = wrappers.get(handle);
+    if (wrapper !== undefined) return wrapper;
+    const constructor = bindings.interfaces[native.interfaceName(handle)];
+    wrapper = Object.create(constructor.prototype);
+    handles.set(wrapper, handle);
+    wrappers.set(handle, wrapper);
+    return wrapper;
+  };
+
+  // Exposes an interface object on the global, as Web IDL does: writable, configurable,
+  // not enumerable.
+  bindings.expose = function (name, constructor) {
+    bindings.interfaces[name] = constructor;
+    Object.defineProperty(globalThis, name, { value: constructor, writable: true, configurable: true });
+  };
+
+  bindings.illegalConstructor = function () {
+    throw new TypeError("Illegal constructor");
+  };
+
+  const nodeTypes = {
+    ELEMENT_NODE: 1,
+    ATTRIBUTE_NODE: 2,
+    TEXT_NODE: 3,
+    CDATA_SECTION_NODE: 4,
+    ENTITY_REFERENCE_NODE: 5,
+    ENTITY_NODE: 6,
+    PROCESSING_INSTRUCTION_NODE: 7,
+    COMMENT_NODE: 8,
+    DOCUMENT_NODE: 9,
+    DOCUMENT_TYPE_NODE: 10,
+    DOCUMENT_FRAGMENT_NODE: 11,
+    NOTATION_NODE: 12
+  };
+
+  const node = (object) => bindings.handle(object);
+  const wrap = bindings.wrap;
+
+  class Node {
+    constructor() { bindings.illegalConstructor(); }
+
+    get nodeType() { return native.nodeType(node(this)); }
+    get nodeName() { return native.nodeName(node(this)); }
+    get ownerDocument() {
+      return this.nodeType === 9 ? null : wrap(native.nodeDocument(node(this)));
+    }
+    get parentNode() { return wrap(native.parent(node(this))); }
+    get parentElement() {
+      const parent = this.parentNode;
+      return parent !== null && parent.nodeType === 1 ? parent : null;
+    }
+    get childNodes() { return bindings.nodeList(native.children(node(this))); }
+    get firstChild() { return wrap(native.firstChild(node(this))); }
+    get lastChild() { return wrap(native.lastChild(node(this))); }
+    get previousSibling() { return wrap(native.previousSibling(node(this))); }
+    get nextSibling() { return wrap(native.nextSibling(node(this))); }
+    get isConnected() { return native.isConnected(node(this)); }
+    get nodeValue() {
+      const type = this.nodeType;
+      return type === 3 || type === 4 || type === 7 || type === 8 ? native.data(node(this)) : null;
+    }
+    set nodeValue(value) {
+      const type = this.nodeType;
+      if (type === 3 || type === 4 || type === 7 || type === 8) {
+        native.setData(node(this), value === null ? "" : String(value));
+      }
+    }
+    get textContent() { return native.textContent(node(this)); }
+    set textContent(value) { native.setTextContent(node(this), value === null ? "" : String(value)); }
+
+    hasChildNodes() { return native.firstChild(node(this)) !== null; }
+    contains(other) {
+      return other === null || other === undefined ? false : native.contains(node(this), node(other));
+    }
+    getRootNode() {
+      let current = this;
+      while (current.parentNode !== null) current = current.parentNode;
+      return current;
+    }
+    isSameNode(other) { return this === other; }
+    cloneNode(subtree = false) { return wrap(native.cloneNode(node(this), Boolean(subtree))); }
+    appendChild(child) { return wrap(native.insertBefore(node(this), node(child), null)); }
+    insertBefore(child, reference) {
+      return wrap(native.insertBefore(node(this), node(child), bindings.handleOrNull(reference)));
+    }
+    removeChild(child) { return wrap(native.removeChild(node(this), node(child))); }
+    replaceChild(replacement, child) {
+      return wrap(native.replaceChild(node(this), node(replacement), node(child)));
+    }
+  }
+
+  for (const [name, value] of Object.entries(nodeTypes)) {
+    Object.defineProperty(Node, name, { value, enumerable: true });
+    Object.defineProperty(Node.prototype, name, { value, enumerable: true });
+  }
+
+  bindings.expose("Node", Node);
+})

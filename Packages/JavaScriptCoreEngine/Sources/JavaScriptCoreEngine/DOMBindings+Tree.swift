@@ -1,0 +1,94 @@
+import DOM
+
+/// Native functions that read the tree's shape: which node is where, and what kind it is.
+///
+/// https://dom.spec.whatwg.org/#interface-node
+extension DOMBindings {
+  func installTreeFunctions() {
+    define("document") { _ in .node(self.host.document) }
+    define("interfaceName") { arguments in
+      .string(arguments.node(0).map { self.interfaceName(of: $0) })
+    }
+    define("nodeType") { arguments in
+      .number(arguments.node(0).map { Self.nodeType(of: self.host.tree.dom.kind(of: $0)) } ?? 0)
+    }
+    define("nodeName") { arguments in .string(arguments.node(0).map(self.host.tree.dom.nodeName)) }
+    define("nodeDocument") { arguments in
+      .node(arguments.node(0).map { self.host.tree.dom.nodeDocument(of: $0) })
+    }
+    define("parent") { arguments in .node(arguments.node(0).flatMap(self.host.tree.dom.parent)) }
+    define("firstChild") { arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.firstChild))
+    }
+    define("lastChild") { arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.lastChild))
+    }
+    define("previousSibling") { arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.previousSibling))
+    }
+    define("nextSibling") { arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.nextSibling))
+    }
+    define("children") { arguments in
+      .nodes(arguments.node(0).map(self.host.tree.dom.children) ?? [])
+    }
+    define("contains") { arguments in
+      guard let node = arguments.node(0), let other = arguments.node(1) else {
+        return .boolean(false)
+      }
+      return .boolean(self.host.tree.dom.contains(other, within: node))
+    }
+    define("isConnected") { arguments in
+      .boolean(arguments.node(0).map(self.host.tree.dom.isConnected) ?? false)
+    }
+    installTextFunctions()
+  }
+
+  private func installTextFunctions() {
+    define("textContent") { arguments in
+      .string(arguments.node(0).flatMap(self.host.tree.dom.textContent))
+    }
+    define("setTextContent") { arguments in
+      guard let node = arguments.node(0) else { return .nothing }
+      self.host.tree.dom.setTextContent(arguments.optionalString(1) ?? "", of: node)
+      return .nothing
+    }
+    define("data") { arguments in .string(arguments.node(0).flatMap(self.host.tree.dom.data)) }
+    define("setData") { arguments in
+      guard let node = arguments.node(0) else { return .nothing }
+      self.host.tree.dom.setData(arguments.string(1), of: node)
+      return .nothing
+    }
+  }
+
+  /// The interface a node's wrapper is made from. Every HTML element is an `HTMLElement`
+  /// until the element interfaces exist.
+  func interfaceName(of node: NodeID) -> String {
+    let dom = host.tree.dom
+    switch dom.kind(of: node) {
+    case .cdataSection: return "CDATASection"
+    case .comment: return "Comment"
+    case .document: return "Document"
+    case .documentFragment: return "DocumentFragment"
+    case .documentType: return "DocumentType"
+    case .processingInstruction: return "ProcessingInstruction"
+    case .text: return "Text"
+    case .element:
+      return dom.namespaceURI(of: node) == Namespace.html ? "HTMLElement" : "Element"
+    }
+  }
+
+  /// https://dom.spec.whatwg.org/#dom-node-nodetype
+  static func nodeType(of kind: NodeKind) -> Int {
+    switch kind {
+    case .cdataSection: 4
+    case .comment: 8
+    case .document: 9
+    case .documentFragment: 11
+    case .documentType: 10
+    case .element: 1
+    case .processingInstruction: 7
+    case .text: 3
+    }
+  }
+}

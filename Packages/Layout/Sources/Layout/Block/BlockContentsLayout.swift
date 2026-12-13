@@ -25,10 +25,12 @@ extension BlockLayout {
         .layout(contentOrigin: contentOrigin)
     }
     if box.isFlexContainer {
-      return FlexLayout(
-        blockLayout: self, container: box, inside: containingBlock, height: adjacency.height
-      )
-      .layout(contentOrigin: contentOrigin)
+      // A flex fieldset lays its items out in its anonymous content box,
+      // which takes only its `height` (HTML, section 15.3.13).
+      let height = box.isFieldset ? adjacency.height.withoutLimits : adjacency.height
+      let layout = FlexLayout(
+        blockLayout: self, container: box, inside: containingBlock, height: height)
+      return layout.layout(contentOrigin: contentOrigin)
     }
     if box.isGridContainer {
       return GridLayout(blockLayout: self, container: box, inside: containingBlock)

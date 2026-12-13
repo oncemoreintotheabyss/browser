@@ -12,12 +12,15 @@ final class DocumentPage {
   let host: DocumentHost
   private(set) var realm: (any ScriptRealm)!
 
-  init(_ page: String, timers: (any TimerScheduling)? = nil) {
+  init(
+    _ page: String, timers: (any TimerScheduling)? = nil,
+    headerRules: (any FetchHeaderRules)? = nil
+  ) {
     var tree = DocumentTree()
     let document = tree.parseDocument(Fixture.page(page))
     host = DocumentHost(
       tree: tree, document: document, selectors: FakeSelectors(),
-      computedStyle: AttributeComputedStyle(), timers: timers)
+      computedStyle: AttributeComputedStyle(), timers: timers, headerRules: headerRules)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

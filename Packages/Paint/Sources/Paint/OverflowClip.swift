@@ -35,7 +35,8 @@ enum OverflowClip {
   ) -> Command? {
     guard let clip = rectangle(for: placed, style: style, isRoot: isRoot, snapping: snapping)
     else { return nil }
-    guard style.overflowX != .visible, style.overflowY != .visible else {
+    let isContained = PaintContainment.applies(to: placed.box.kind, style: style)
+    guard isContained || (style.overflowX != .visible && style.overflowY != .visible) else {
       return .pushClip(rectangle: clip)
     }
     let radii = CornerRadii(style: style, borderBox: snapping.snap(placed.borderBox))
@@ -52,8 +53,9 @@ enum OverflowClip {
     snapping: PixelSnapping
   ) -> Rectangle? {
     guard !isRoot, placed.box.kind != .inline else { return nil }
-    let clipsX = style.overflowX != .visible
-    let clipsY = style.overflowY != .visible
+    let isContained = PaintContainment.applies(to: placed.box.kind, style: style)
+    let clipsX = isContained || style.overflowX != .visible
+    let clipsY = isContained || style.overflowY != .visible
     guard clipsX || clipsY else { return nil }
 
     var clip = snapping.snap(placed.paddingBox)

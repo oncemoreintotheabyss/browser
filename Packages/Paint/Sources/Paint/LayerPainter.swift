@@ -288,7 +288,7 @@ struct LayerPainter {
 
   private func isLayer(_ box: BoxFragment) -> Bool {
     guard let node = box.node else { return false }
-    return PaintRole(style: styledTree.style(of: node), isRoot: false).isLayer
+    return PaintRole(style: styledTree.style(of: node), kind: box.kind, isRoot: false).isLayer
   }
 
   /// Whether a box has `float` other than `none`. Style blockifies floats,

@@ -1,0 +1,1 @@
+- Paint containment (contain: paint, content, strict) clips a box's contents to its padding box and makes it a stacking context.

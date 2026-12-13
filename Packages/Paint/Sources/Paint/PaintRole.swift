@@ -14,7 +14,8 @@ struct PaintRole {
   /// "Fixed and sticky positioned boxes nonetheless form a stacking
   /// context." [CSS Color 4, section 3.3](https://drafts.csswg.org/css-color-4/#transparency):
   /// "If a box has opacity less than 1, it forms a stacking context for its
-  /// children."
+  /// children." [CSS Containment 2, section 3.5](https://drafts.csswg.org/css-contain-2/#paint-containment):
+  /// a box with paint containment "creates a stacking context".
   var isStackingContext: Bool
 
   /// Whether the box is positioned (`position` other than `static`).
@@ -33,10 +34,10 @@ struct PaintRole {
   /// [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-order).
   var isLayer: Bool { isStackingContext || isPositioned }
 
-  init(style: ComputedStyle, isRoot: Bool) {
+  init(style: ComputedStyle, kind: BoxFragmentKind, isRoot: Bool) {
     isPositioned = style.position != .static
     var level = 0
-    var isStackingContext = isRoot
+    var isStackingContext = isRoot || PaintContainment.applies(to: kind, style: style)
     if isPositioned, case .integer(let zIndex) = style.zIndex {
       level = zIndex
       isStackingContext = true
@@ -54,5 +55,5 @@ struct PaintRole {
 
   /// The role of an anonymous box, which has no style of its own that could
   /// make it a layer.
-  static let anonymous = Self(style: ComputedStyle(), isRoot: false)
+  static let anonymous = Self(style: ComputedStyle(), kind: .block, isRoot: false)
 }

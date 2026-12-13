@@ -51,7 +51,7 @@ struct StackingContextBuilder {
 
   private func role(of box: BoxFragment, isRoot: Bool) -> PaintRole {
     guard let node = box.node else { return .anonymous }
-    return PaintRole(style: styledTree.style(of: node), isRoot: isRoot)
+    return PaintRole(style: styledTree.style(of: node), kind: box.kind, isRoot: isRoot)
   }
 
   private func clip(of placed: PlacedBox) -> [Command] {

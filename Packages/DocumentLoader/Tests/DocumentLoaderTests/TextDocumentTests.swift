@@ -67,6 +67,18 @@ import TextEncoding
     #expect(Self.preText(of: loaded) != nil)
   }
 
+  @Test func theDocumentsContentTypeIsTheEssenceOfItsMIMEType() async throws {
+    let loaded = try await Self.loader.load(DocumentLoaderTests.web("charset.txt"))
+
+    #expect(loaded.tree.dom.contentType(of: loaded.document) == "text/plain")
+  }
+
+  @Test func aCSSFileIsATextCSSDocument() async throws {
+    let loaded = try await Self.loader.load(DocumentLoaderTests.web("style.css"))
+
+    #expect(loaded.tree.dom.contentType(of: loaded.document) == "text/css")
+  }
+
   @Test func htmlIsStillParsedAsHTML() async throws {
     let loaded = try await Self.loader.load(DocumentLoaderTests.web("koi8-r.html"))
 

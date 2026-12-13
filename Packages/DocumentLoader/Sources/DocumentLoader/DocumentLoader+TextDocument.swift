@@ -18,8 +18,9 @@ extension DocumentLoader {
     var sniffer = sniffer(for: mimeType, isLocal: isLocal)
     sniffer.prescans = false
     let sniffed = sniffer.sniff(response.body)
+    let text = sniffed.encoding.decode(response.body)
     var tree = DocumentTree()
-    let document = tree.parsePlainTextDocument(sniffed.encoding.decode(response.body))
+    let document = tree.parsePlainTextDocument(text, contentType: mimeType.essence)
     tree.dom.setURL(response.url.serialized, of: document)
     tree.dom.setEncodingName(sniffed.encoding.name, of: document)
     return LoadedDocument(

@@ -1,0 +1,1 @@
+- A text document's content type is its MIME type's essence, such as `text/css`, not `text/html`.

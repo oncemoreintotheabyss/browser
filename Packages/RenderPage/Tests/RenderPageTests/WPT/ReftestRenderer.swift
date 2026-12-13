@@ -35,9 +35,23 @@ struct ReftestRenderer {
   private mutating func render(_ file: URL) async -> Bitmap? {
     if let known = rendered[file] { return known }
     guard let tree = try? await pipeline.styledTree(ofHTMLFile: file),
-      let bitmap = try? pipeline.bitmap(of: tree)
+      let bitmap = await Self.onDeepStack({ [pipeline] in try? pipeline.bitmap(of: tree) })
     else { return nil }
     rendered[file] = bitmap
     return bitmap
+  }
+
+  /// The value of `work`, run on a thread of its own with a 64 MB stack.
+  /// Layout recurses once per level of the page, and in a debug build a
+  /// few dozen levels of flex and block boxes overflow the 512 KB stack of
+  /// a Swift concurrency thread, as `SwiftEngine`'s `DeepStackThread` says.
+  private static func onDeepStack<Value: Sendable>(
+    _ work: @escaping @Sendable () -> Value
+  ) async -> Value {
+    await withCheckedContinuation { continuation in
+      let thread = Thread { continuation.resume(returning: work()) }
+      thread.stackSize = 64 << 20
+      thread.start()
+    }
   }
 }

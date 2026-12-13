@@ -23,6 +23,45 @@ RSpec.describe Conformance::Result do
       )
     end
 
+    it 'reads the errors, skips, and errata a ConformanceRunner result adds' do
+      result = described_class.read(File.join(fixtures, 'ported/setters-a.json'))
+
+      expect(result).to have_attributes(
+        errata: 1, errors: 2, skipped: 5, skip_reasons: { 'needs a test server' => 1, 'needs scripting' => 4 }
+      )
+    end
+
+    it 'reads a result without them as having none' do
+      file = File.join(fixtures, 'results/HTMLParser/html5lib-tests-tokenizer-tokenizer-test1-test.json')
+
+      expect(described_class.read(file)).to have_attributes(errata: 0, errors: 0, skipped: 0, skip_reasons: {})
+    end
+
+    it 'rejects skip reasons that do not add up to the skips' do
+      path = File.join(fixtures, 'invalid/skip-reasons-mismatch.json')
+
+      expect { described_class.read(path) }.to raise_error(Conformance::InvalidResult, /skipReasons/)
+    end
+
+    it 'rejects more errors than tests that did not pass' do
+      path = File.join(fixtures, 'invalid/errors-over-failing.json')
+
+      expect { described_class.read(path) }.to raise_error(Conformance::InvalidResult, /errors/)
+    end
+
+    it 'writes the added fields back only when they are not zero' do
+      plain = described_class.read(File.join(fixtures, 'results/HTMLParser/wpt-tree-construction.json'))
+
+      expect(plain.to_data.keys).not_to include('errata', 'errors', 'skipReasons', 'skipped')
+    end
+
+    it 'writes the added fields that are not zero' do
+      ported = described_class.read(File.join(fixtures, 'ported/setters-b.json'))
+
+      expect(ported.to_data.slice('errata', 'errors', 'skipReasons', 'skipped'))
+        .to eq('skipReasons' => { 'needs scripting' => 2 }, 'skipped' => 2)
+    end
+
     it 'reads a result without an upstream total as covering an unknown share of its suite' do
       file = File.join(fixtures, 'results/HTMLParser/wpt-tree-construction.json')
 

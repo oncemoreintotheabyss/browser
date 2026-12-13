@@ -8,6 +8,8 @@ How a package reports its results is in the root [AGENT.md](../AGENT.md).
 A row whose package does not report its upstream total yet counts only what ran and says *subset*, and an area with such a row has at least the upstream total shown (≥).
 ✅ means every upstream test passes: the spec is done, as of the suite's revision.
 
+Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
+
 Updated 2026-12-03 at commit `abc1234`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
@@ -33,11 +35,20 @@ Updated 2026-12-03 at commit `abc1234`.
 
 ## By package
 
-| Package    | Suite                    | Source                               | Revision  | Passing |   Ran | Upstream | Percent | Progress             | Status    |
-| :--------- | :----------------------- | :----------------------------------- | :-------- | ------: | ----: | -------: | ------: | :------------------- | :-------- |
-| HTMLParser | html5lib-tests tokenizer | `html5lib-tests/tokenizer`           | `c5495c5` |   7,026 | 7,046 |    7,046 |   99.7% | ███████████████████▉ | 20 to go  |
-| HTMLParser | wpt tree construction    | `wpt/html/syntax/parsing/resources`  | `81d7e26` |   3,890 | 3,904 |  ≥ 3,904 |   99.6% | ███████████████████▉ | subset    |
-| WebURL     | wpt urltestdata          | `wpt/url/resources/urltestdata.json` | `81d7e26` |     897 |   900 |    1,000 |   89.7% | █████████████████▉░░ | 103 to go |
+| Package    | Suite                    | Source                               | Revision  | Passing |   Ran | Errors | Skipped | Errata | Upstream | Percent | Progress             | Status    |
+| :--------- | :----------------------- | :----------------------------------- | :-------- | ------: | ----: | -----: | ------: | -----: | -------: | ------: | :------------------- | :-------- |
+| HTMLParser | html5lib-tests tokenizer | `html5lib-tests/tokenizer`           | `c5495c5` |   7,026 | 7,046 |      0 |       0 |      0 |    7,046 |   99.7% | ███████████████████▉ | 20 to go  |
+| HTMLParser | wpt tree construction    | `wpt/html/syntax/parsing/resources`  | `81d7e26` |   3,890 | 3,904 |      0 |       0 |      0 |  ≥ 3,904 |   99.6% | ███████████████████▉ | subset    |
+| WebURL     | wpt urltestdata          | `wpt/url/resources/urltestdata.json` | `81d7e26` |     897 |   900 |      2 |     100 |      1 |    1,000 |   89.7% | █████████████████▉░░ | 103 to go |
+
+## Not run yet
+
+The tests each row found and skipped, by reason.
+
+| Package | Suite           | Reason              | Tests |
+| :------ | :-------------- | :------------------ | ----: |
+| WebURL  | wpt urltestdata | needs a test server |    40 |
+| WebURL  | wpt urltestdata | needs scripting     |    60 |
 
 ## History
 

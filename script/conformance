@@ -12,8 +12,9 @@
 #   script/conformance --list           # print the opted-in packages as a JSON array
 #
 # Needs only Ruby's standard library. A package opts in by copying
-# Templates/Conformance/ConformanceResult.swift into its tests; see
-# "Conformance results" in AGENT.md.
+# Templates/Conformance/ConformanceResult.swift into its tests (see
+# "Conformance results" in AGENT.md), or by depending on ConformanceRunner,
+# which writes its results.
 
 require 'fileutils'
 require 'json'

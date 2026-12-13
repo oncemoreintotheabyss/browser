@@ -56,6 +56,18 @@ RSpec.describe Conformance::Summary do
     end
   end
 
+  describe '#rows errors, skips, and errata' do
+    it 'adds them up, and the skips of each reason' do
+      rows = described_class.load([File.join(fixtures, 'ported')]).rows
+
+      expect(rows).to contain_exactly(
+        have_attributes(
+          errata: 1, errors: 2, skipped: 7, skip_reasons: { 'needs a test server' => 1, 'needs scripting' => 6 }
+        )
+      )
+    end
+  end
+
   describe '#rows upstream totals' do
     it 'adds up the upstream totals of a row, or has none when a result does not say' do
       expect(summary.rows.map(&:upstream_total)).to eq([7046, nil, 1000])

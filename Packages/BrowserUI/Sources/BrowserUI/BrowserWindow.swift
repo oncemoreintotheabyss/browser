@@ -1,7 +1,8 @@
 public import SwiftUI
 import UniformTypeIdentifiers
 
-/// The contents of one browser window: a bar of tabs, and the selected tab.
+/// The contents of one browser window: the selected tab, and the way to the
+/// others (drawers beside it on macOS, a bar of tabs above it elsewhere).
 ///
 /// This is the package's root view. The app shows one per window, in a
 /// `WindowGroup` whose identifier is ``sceneID``, so that a window can open
@@ -40,24 +41,9 @@ public struct BrowserWindow: View {
   public var body: some View {
     Group {
       if let viewModel {
-        selectedTab(of: viewModel)
+        tabs(of: viewModel)
           .sheet(item: signIn(in: viewModel)) { request in
             SignInSheet(request: request) { model.signIns.answer($0) }
-          }
-          .safeAreaBar(edge: .top) {
-            VStack(spacing: 0) {
-              // On macOS the address bar is a row of its own above the tabs:
-              // in the toolbar, focus set from code never reaches it.
-              #if os(macOS)
-                if let tab = viewModel.selectedTab {
-                  AddressBar(viewModel: tab)
-                    .id(tab.id)
-                    .padding(.horizontal, 12)
-                    .padding(.top, 8)
-                }
-              #endif
-              TabBar(viewModel: viewModel)
-            }
           }
           .focusedSceneValue(viewModel)
           .onChange(of: viewModel.hasNoTabsLeft, closeWhenNoTabsAreLeft)
@@ -103,6 +89,22 @@ public struct BrowserWindow: View {
     )
   }
 
+  /// The selected tab and the way to the others: on macOS the drawers beside
+  /// it and the address capsule over it; elsewhere a bar of tabs above it.
+  @ViewBuilder
+  private func tabs(of viewModel: BrowserWindowViewModel) -> some View {
+    #if os(macOS)
+      DrawerColumns(window: viewModel) {
+        selectedTab(of: viewModel)
+      }
+    #else
+      selectedTab(of: viewModel)
+        .safeAreaBar(edge: .top) {
+          TabBar(viewModel: viewModel)
+        }
+    #endif
+  }
+
   /// The selected tab. Each tab is a distinct view, so that one tab's focus
   /// and text selection never carry over to another.
   @ViewBuilder
@@ -110,8 +112,7 @@ public struct BrowserWindow: View {
     if let tab = viewModel.selectedTab {
       BrowserTab(
         viewModel: tab,
-        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : [],
-        openTab: { _ = viewModel.openTab() }
+        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : []
       )
       .id(tab.id)
     } else {

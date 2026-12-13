@@ -13,19 +13,14 @@ struct AddressBar: View {
       .addressInputTraits()
       .focused($isFocused)
       #if os(macOS)
-        // Taller than the bordered style allows.
+        // Plain inside the address capsule, whose glass is its background.
+        // As wide as in the sketch it came from, narrower in a narrow window.
         .textFieldStyle(.plain)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background(.quaternary, in: .rect(cornerRadius: 10))
-        .overlay {
-          RoundedRectangle(cornerRadius: 10)
-          .strokeBorder(.tint, lineWidth: isFocused ? 2 : 0)
-        }
+        .frame(minWidth: 120, maxWidth: 315)
       #else
         .textFieldStyle(.roundedBorder)
+        .frame(minWidth: 120, maxWidth: .infinity)
       #endif
-      .frame(minWidth: 120, maxWidth: .infinity)
       .onSubmit(submit)
       .dropDestination(for: URL.self) { urls, _ in
         guard let url = urls.first, url.isFileURL else { return false }

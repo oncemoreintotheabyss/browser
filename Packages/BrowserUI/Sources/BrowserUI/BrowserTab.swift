@@ -1,30 +1,31 @@
 import EngineInterface
 import SwiftUI
 
-/// One tab: the engine's content view under a bar of navigation controls,
-/// and the find bar while it shows.
+/// One tab: the engine's content view, under a bar of navigation controls
+/// on iOS, and the find bar while it shows.
 struct BrowserTab: View {
   let viewModel: BrowserTabViewModel
 
   /// The engines the tab can switch between. Empty when there is no choice.
   let engineChoices: [any Engine]
 
-  /// Opens a new tab in the window.
-  let openTab: () -> Void
-
   var body: some View {
     content
       // A click on the page ends editing the address, and still reaches the
       // page.
       .simultaneousGesture(TapGesture().onEnded(viewModel.leaveAddressBar))
+      // At the top of the safe area, below the title bar the page runs under.
       .overlay(alignment: .top) {
         LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
       }
-      .overlay(alignment: .top) {
-        if !viewModel.visibleSuggestions.isEmpty {
-          AddressSuggestionList(viewModel: viewModel)
+      // On macOS the suggestions open above the address capsule instead.
+      #if os(iOS)
+        .overlay(alignment: .top) {
+          if !viewModel.visibleSuggestions.isEmpty {
+            AddressSuggestionList(viewModel: viewModel)
+          }
         }
-      }
+      #endif
       .safeAreaBar(edge: .top) {
         VStack(spacing: 0) {
           #if os(iOS)
@@ -36,19 +37,9 @@ struct BrowserTab: View {
         }
       }
       #if os(macOS)
-        // The navigation controls are the window's toolbar, in its title bar.
-        .toolbar {
-          ToolbarItemGroup(placement: .navigation) {
-            HistoryButtons(viewModel: viewModel)
-          }
-          // Pushes reload and new tab to the trailing edge.
-          ToolbarSpacer(.flexible)
-          ToolbarItemGroup(placement: .primaryAction) {
-            ReloadButton(viewModel: viewModel)
-            Button("New Tab", systemImage: "plus", action: openTab)
-          }
-        }
-        // The address bar shows where the tab is; the title would repeat it.
+        // A clear title bar with only the window's buttons, over the page.
+        // The title still names the window in the Window menu.
+        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .toolbar(removing: .title)
       #endif
       .navigationTitle(viewModel.title)
@@ -60,7 +51,14 @@ struct BrowserTab: View {
       NavigationFailureView(failure: failure, retry: viewModel.retryFailedNavigation)
     } else {
       viewModel.content
-        .ignoresSafeArea(.container, edges: .bottom)
+        #if os(macOS)
+          // Runs up under the clear title bar, which shows the page through
+          // it as it is, with no fade or blur.
+          .ignoresSafeArea(.container)
+          .scrollEdgeEffectHidden(true, for: .top)
+        #else
+          .ignoresSafeArea(.container, edges: .bottom)
+        #endif
     }
   }
 }

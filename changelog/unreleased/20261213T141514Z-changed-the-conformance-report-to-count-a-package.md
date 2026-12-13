@@ -1,0 +1,1 @@
+- Changed the conformance report to count a package as reporting when its tests import ConformanceRunner, so a library that only builds an adapter on it does not.

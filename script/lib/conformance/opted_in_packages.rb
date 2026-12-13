@@ -2,9 +2,11 @@
 
 module Conformance
   # The packages that report conformance results: those whose tests have a
-  # copy of Templates/Conformance/ConformanceResult.swift, and those that
-  # depend on ConformanceRunner, which writes the results for them. Finding
-  # them this way keeps the list out of any shared manifest.
+  # copy of Templates/Conformance/ConformanceResult.swift, and those whose
+  # tests import ConformanceRunner, which writes the results for them. A
+  # package whose library alone uses ConformanceRunner (an adapter, as in
+  # WPTSubtests) reports nothing, and neither does ConformanceRunner itself.
+  # Finding them this way keeps the list out of any shared manifest.
   class OptedInPackages
     def initialize(root:)
       @root = root
@@ -24,9 +26,13 @@ module Conformance
       Dir.glob("Packages/#{package}/Tests/**/ConformanceResult.swift", base: @root).any? || uses_runner?(package)
     end
 
-    # Whether the package's manifest names ConformanceRunner's folder as a dependency.
+    # Whether a Swift file of the package's tests has the line `import ConformanceRunner`.
     def uses_runner?(package)
-      File.read(File.join(@root, 'Packages', package, 'Package.swift')).include?('"../ConformanceRunner"')
+      return false if package == 'ConformanceRunner'
+
+      Dir.glob("Packages/#{package}/Tests/**/*.swift", base: @root).any? do |file|
+        File.foreach(File.join(@root, file)).any? { it.strip == 'import ConformanceRunner' }
+      end
     end
   end
 end

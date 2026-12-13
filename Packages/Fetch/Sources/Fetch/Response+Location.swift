@@ -20,10 +20,27 @@ extension Response {
     let values = headerList.filter { HTTPByte.caseInsensitiveEquals($0.name, "Location") }
     guard let value = values.first?.value else { return .none }
     guard values.count == 1 else { return .failure }
-    guard var location = WebURL(value, base: url) else { return .failure }
+    guard var location = WebURL(Self.percentEncodingNonASCII(value), base: url) else {
+      return .failure
+    }
     if location.fragment == nil, let requestFragment {
       location.attributes.hash = "#" + requestFragment
     }
     return .url(location)
+  }
+
+  /// A header value's bytes above 0x7F as `%XX`, so the URL parser keeps them as they are,
+  /// UTF-8 or not, as browsers do (whatwg/fetch#883).
+  static func percentEncodingNonASCII(_ value: String) -> String {
+    var result = ""
+    for scalar in value.unicodeScalars {
+      if scalar.isASCII {
+        result.unicodeScalars.append(scalar)
+      } else {
+        let hex = String(scalar.value, radix: 16, uppercase: true)
+        result += "%" + (hex.count < 2 ? "0" : "") + hex
+      }
+    }
+    return result
   }
 }

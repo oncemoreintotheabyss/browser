@@ -1,0 +1,1 @@
+- A redirect's Location with bytes that are not ASCII keeps them, percent-encoded, whether or not they are UTF-8, as browsers do.

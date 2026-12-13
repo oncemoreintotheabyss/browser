@@ -23,6 +23,7 @@ struct WPTRequestInit {
   var headers: [(name: String, value: String)] = []
   var body: Body?
   var mode: RequestMode = .cors
+  var credentials: CredentialsMode = .sameOrigin
   var integrity = ""
 
   /// The `referrer` member: `""` for none, `about:client` for the page, or a URL.
@@ -36,6 +37,7 @@ extension WPTPage {
   /// https://fetch.spec.whatwg.org/#dom-request
   func request(_ input: String, _ requestInit: WPTRequestInit) -> Request? {
     guard var request = request(input, mode: requestInit.mode) else { return nil }
+    request.credentialsMode = requestInit.credentials
     request.integrityMetadata = requestInit.integrity
     if let referrer = requestInit.referrer {
       guard let parsed = self.referrer(referrer) else { return nil }

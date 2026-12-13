@@ -81,8 +81,11 @@ enum WPTRedirect {
     return parameters
   }
 
+  /// The bytes a percent-encoded value stands for, one scalar per byte, as wptserve reads a
+  /// query: bytes, not UTF-8.
   private static func decoded(_ text: String) -> String {
-    text.replacingOccurrences(of: "+", with: " ").removingPercentEncoding ?? text
+    let bytes = Array(text.replacingOccurrences(of: "+", with: " ").utf8)
+    return HTTPByte.isomorphicDecode(PercentDecoding.decode(bytes))
   }
 
   private static func encoded(_ text: String) -> String {

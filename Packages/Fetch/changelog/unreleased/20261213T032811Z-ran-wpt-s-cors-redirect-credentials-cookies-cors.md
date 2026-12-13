@@ -1,0 +1,1 @@
+- Ran WPT's cors-redirect-credentials, cookies, cors-cookies, and cors-cookies-redirect files.

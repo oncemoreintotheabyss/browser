@@ -1,0 +1,1 @@
+- Added errors, skips, errata, and a Not run yet section to the conformance report, and counted packages that use ConformanceRunner as reporting.

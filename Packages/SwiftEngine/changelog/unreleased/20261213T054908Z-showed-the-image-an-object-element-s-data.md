@@ -1,0 +1,1 @@
+- Showed the image an object element's data names, and its fallback content when the data is not an image.

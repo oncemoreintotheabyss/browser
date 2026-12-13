@@ -8,6 +8,8 @@ struct ImageSource: Hashable, Sendable {
   enum Element: Hashable, Sendable {
     /// An `img`, by its `src`.
     case image
+    /// An `object`, by its `data`.
+    case object
   }
 
   let url: WebURL
@@ -17,6 +19,7 @@ struct ImageSource: Hashable, Sendable {
   func request(for documentURL: WebURL) -> Request {
     switch element {
     case .image: Request.image(at: url, for: documentURL)
+    case .object: Request.object(at: url, for: documentURL)
     }
   }
 }

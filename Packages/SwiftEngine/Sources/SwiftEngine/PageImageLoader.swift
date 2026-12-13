@@ -7,13 +7,16 @@ import Images
 import StyleOutput
 import WebURL
 
-/// Fetches and decodes the images of a document's `img` elements.
+/// Fetches and decodes the images of a document's `img` and `object`
+/// elements.
 ///
-/// Each `src` is resolved against the document's base URL, each distinct
-/// URL fetched once (all at the same time) as an image request and decoded
-/// with `Images`, and numbered from 1 in tree order. An element whose image
-/// cannot be fetched or decoded is left out: it stays a replaced element
-/// with nothing to show, sized by its attributes.
+/// Each `img`'s `src` and `object`'s `data` is resolved against the
+/// document's base URL, each distinct source fetched once (all at the same
+/// time) with its element's request and decoded with `Images`, and numbered
+/// from 1 in tree order. An element whose image cannot be fetched or
+/// decoded is left out: an `img` stays a replaced element with nothing to
+/// show, sized by its attributes, and an `object` shows its fallback
+/// content.
 ///
 /// Not yet: `srcset`, `sizes`, and `<picture>`, lazy loading, and showing
 /// the page before its images arrive.
@@ -23,8 +26,8 @@ struct PageImageLoader {
   /// The document's client, which every image request carries.
   let client: RequestClient?
 
-  /// Each `img` element with a `src` that parses, in tree order, and what
-  /// it asks to load.
+  /// Each `img` element with a `src` and `object` element with a `data`
+  /// that parses, in tree order, and what it asks to load.
   let sources: [(element: NodeID, source: ImageSource)]
 
   init(
@@ -38,13 +41,28 @@ struct PageImageLoader {
     ).baseURL
     let dom = document.tree.dom
     sources = dom.descendants(of: document.document).compactMap { node in
-      guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == Namespace.html,
-        dom.localName(of: node) == "img",
-        let source = dom.attribute(localName: "src", namespace: nil, of: node),
-        let url = WebURL(source, base: base)
-      else { return nil }
-      return (node, ImageSource(url: url, element: .image))
+      Self.source(of: node, in: dom, base: base).map { (node, $0) }
     }
+  }
+
+  /// What `node` asks to load: an `img`'s `src`, or an `object`'s `data` when it is not empty,
+  /// resolved against `base`.
+  private static func source(of node: NodeID, in dom: DOMTree, base: WebURL) -> ImageSource? {
+    guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == Namespace.html else {
+      return nil
+    }
+    let element: ImageSource.Element
+    let attribute: String
+    switch dom.localName(of: node) {
+    case "img": (element, attribute) = (.image, "src")
+    case "object": (element, attribute) = (.object, "data")
+    default: return nil
+    }
+    guard let value = dom.attribute(localName: attribute, namespace: nil, of: node),
+      element == .image || !value.isEmpty,
+      let url = WebURL(value, base: base)
+    else { return nil }
+    return ImageSource(url: url, element: element)
   }
 
   func images() async -> PageImages {

@@ -6,6 +6,7 @@ enum Fixture: String, CaseIterable {
   case backgrounds
   case everyProperty = "every-property"
   case fieldset
+  case formControls = "form-controls"
   case generatedContent = "generated-content"
   case headingsAndParagraphs = "headings-and-paragraphs"
   case images

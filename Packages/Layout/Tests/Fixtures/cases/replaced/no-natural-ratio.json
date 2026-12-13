@@ -1,0 +1,18 @@
+{
+  "description": "Inline form controls with a natural size and no natural ratio (CSS 2, sections 10.3.2 and 10.6.2): a given width keeps the natural height, a given height keeps the natural width, and both auto is the natural size.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 400 },
+      "children": [
+        { "node": 2, "text": "a" },
+        { "node": 3, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 40 }, "replaced": { "naturalWidth": 160, "naturalHeight": 18, "hasNaturalAspectRatio": false } },
+        { "node": 4, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 36 }, "replaced": { "naturalWidth": 160, "naturalHeight": 18, "hasNaturalAspectRatio": false } },
+        { "node": 5, "style": { "font-family": [{ "name": "Ahem" }], "font-size": 10 }, "replaced": { "naturalWidth": 160, "naturalHeight": 18, "hasNaturalAspectRatio": false } },
+        { "node": 6, "text": "b" }
+      ]
+    }
+  }
+}

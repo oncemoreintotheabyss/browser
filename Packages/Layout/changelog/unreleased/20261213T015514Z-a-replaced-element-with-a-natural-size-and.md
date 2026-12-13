@@ -1,0 +1,1 @@
+- A replaced element with a natural size and no natural aspect ratio (a form control) keeps its natural height when given only a width, and its natural width when given only a height.

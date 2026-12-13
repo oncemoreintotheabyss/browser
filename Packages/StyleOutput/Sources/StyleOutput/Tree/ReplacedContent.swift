@@ -12,8 +12,11 @@
 /// In JSON, `"replaced": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 }`
 /// on an element node, with `pixelWidth` and `pixelHeight` when they
 /// differ from the natural size; an image not loaded is `"replaced": {}`.
+/// Content with a natural size but no natural aspect ratio (a form control)
+/// adds `"hasNaturalAspectRatio": false`; the key is left out otherwise.
 public struct ReplacedContent: Sendable, Hashable, Codable {
   private enum CodingKeys: String, CodingKey, CaseIterable {
+    case hasNaturalAspectRatio
     case image
     case naturalHeight
     case naturalWidth
@@ -44,6 +47,13 @@ public struct ReplacedContent: Sendable, Hashable, Codable {
   /// `naturalHeight`.
   public var pixelHeight: Double?
 
+  /// False when the content has no natural aspect ratio even though both
+  /// natural dimensions are known, as browsers' form controls have none:
+  /// `input { width: 100% }` keeps its natural height of one line rather
+  /// than growing with its width. True by default, so an image's ratio is
+  /// its natural width over its natural height.
+  public var hasNaturalAspectRatio: Bool
+
   /// Creates replaced content. With no arguments, an image that has not
   /// loaded: nothing to draw and no natural dimensions.
   public init(
@@ -51,19 +61,23 @@ public struct ReplacedContent: Sendable, Hashable, Codable {
     naturalWidth: Double? = nil,
     naturalHeight: Double? = nil,
     pixelWidth: Double? = nil,
-    pixelHeight: Double? = nil
+    pixelHeight: Double? = nil,
+    hasNaturalAspectRatio: Bool = true
   ) {
     self.image = image
     self.naturalWidth = naturalWidth
     self.naturalHeight = naturalHeight
     self.pixelWidth = pixelWidth
     self.pixelHeight = pixelHeight
+    self.hasNaturalAspectRatio = hasNaturalAspectRatio
   }
 
-  /// The natural aspect ratio, width over height, when both natural
-  /// dimensions are known and not zero.
+  /// The natural aspect ratio, width over height, when the content has
+  /// one and both natural dimensions are known and not zero.
   public var naturalAspectRatio: Double? {
-    guard let naturalWidth, let naturalHeight, naturalWidth > 0, naturalHeight > 0 else {
+    guard hasNaturalAspectRatio, let naturalWidth, let naturalHeight, naturalWidth > 0,
+      naturalHeight > 0
+    else {
       return nil
     }
     return naturalWidth / naturalHeight
@@ -77,5 +91,19 @@ public struct ReplacedContent: Sendable, Hashable, Codable {
     naturalHeight = try container.decodeIfPresent(Double.self, forKey: .naturalHeight)
     pixelWidth = try container.decodeIfPresent(Double.self, forKey: .pixelWidth)
     pixelHeight = try container.decodeIfPresent(Double.self, forKey: .pixelHeight)
+    hasNaturalAspectRatio =
+      try container.decodeIfPresent(Bool.self, forKey: .hasNaturalAspectRatio) ?? true
+  }
+
+  public func encode(to encoder: any Encoder) throws {
+    var container = encoder.container(keyedBy: CodingKeys.self)
+    try container.encodeIfPresent(image, forKey: .image)
+    try container.encodeIfPresent(naturalWidth, forKey: .naturalWidth)
+    try container.encodeIfPresent(naturalHeight, forKey: .naturalHeight)
+    try container.encodeIfPresent(pixelWidth, forKey: .pixelWidth)
+    try container.encodeIfPresent(pixelHeight, forKey: .pixelHeight)
+    if !hasNaturalAspectRatio {
+      try container.encode(false, forKey: .hasNaturalAspectRatio)
+    }
   }
 }

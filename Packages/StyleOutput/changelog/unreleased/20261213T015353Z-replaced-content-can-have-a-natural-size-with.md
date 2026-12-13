@@ -1,0 +1,1 @@
+- Replaced content can have a natural size with no natural aspect ratio (`hasNaturalAspectRatio`), as form controls do.

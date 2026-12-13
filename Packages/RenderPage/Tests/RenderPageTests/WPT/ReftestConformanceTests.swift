@@ -5,9 +5,10 @@ import WPTSubtests
 /// web-platform-tests reference tests, rendered through every stage with
 /// `PagePipeline` at 800 by 600 and compared pixel by pixel with the
 /// pages they must match (or must not), under a ratchet per upstream
-/// folder.
+/// folder. A page with a script is not run, since scripts are not, and
+/// counts only toward the folder's upstream total.
 ///
-/// The tests expected to fail are listed, one file name per line, in
+/// The tests expected to fail are listed, one path from the folder per line, in
 /// `Tests/ExpectedFailures/wpt/<folder>.txt`. A test that fails without
 /// being listed fails, and so does a listed test that passes. After
 /// making more pass, run `RENDER_PAGE_TIGHTEN_RATCHET=1 script/test` to
@@ -24,12 +25,19 @@ struct ReftestConformanceTests {
     var renderer = ReftestRenderer()
     var failures: Set<String> = []
     var total = 0
+    var notRun = 0
     // Pages that never finish rendering are not run, and count as failing;
     // each names its issue in the list.
     let hanging = Self.lines(
       of: ReferenceImage.packages.appending(
         path: "RenderPage/Tests/ExpectedFailures/wpt/\(folder).hangs.txt"))
-    for name in try Self.reftests(in: folder) {
+    for file in try Self.reftests(in: folder) {
+      let name = String(file.path.dropFirst(folder.count + 1))
+      // Scripts are not run, so a page with one is not run either.
+      guard try file.scripts().isEmpty else {
+        notRun += 1
+        continue
+      }
       guard let test = try? Reftest(file: directory.appending(path: name)) else { continue }
       total += 1
       if hanging.contains(name) {
@@ -39,12 +47,7 @@ struct ReftestConformanceTests {
       let start = ContinuousClock.now
       let passes = await renderer.passes(test)
       if !passes { failures.insert(name) }
-      if let log = ProcessInfo.processInfo.environment["RENDER_PAGE_WPT_LOG"] {
-        // A file of its own, written as each page ends: the test's output
-        // is buffered and may not reach the terminal before a timeout.
-        let line = "\(name) \(passes ? "passes" : "fails") in \(ContinuousClock.now - start)\n"
-        Self.append(line, to: URL(filePath: log))
-      }
+      Self.log("\(name) \(passes ? "passes" : "fails") in \(ContinuousClock.now - start)\n")
     }
     #expect(total > 0, "no reference tests in \(folder); run script/bootstrap")
     let listFile = ReferenceImage.packages.appending(
@@ -54,7 +57,8 @@ struct ReftestConformanceTests {
     let listed = Self.lines(of: listFile)
     try ConformanceResult(
       name: "wpt css reftests", area: .css, suite: "wpt", path: folder,
-      passing: total - failures.count, total: total, expectedFailures: listed.count
+      passing: total - failures.count, total: total, upstreamTotal: total + notRun,
+      expectedFailures: listed.count
     ).write()
     #expect(failures.subtracting(listed).sorted() == [], "\(folder): failed without being listed")
     let unexpectedPasses = listed.subtracting(failures)
@@ -68,10 +72,17 @@ struct ReftestConformanceTests {
   /// The reftests in a folder and the folders inside it, by their paths
   /// from the folder, found as WPT's manifest finds them: the same pages
   /// Layout's not-run-yet count sees as reftests.
-  static func reftests(in folder: String) throws -> [String] {
+  static func reftests(in folder: String) throws -> [WPTTestFile] {
     try WPTTestDirectory(path: folder, suiteFolder: suiteRoot).testFiles()
       .filter { try $0.kind() == .reftest }
-      .map { String($0.path.dropFirst(folder.count + 1)) }
+  }
+
+  /// Appends a line to the file `RENDER_PAGE_WPT_LOG` names, if it names
+  /// one: a file of its own, written as each page ends, since the test's
+  /// output is buffered and may not reach the terminal before a timeout.
+  private static func log(_ line: String) {
+    guard let log = ProcessInfo.processInfo.environment["RENDER_PAGE_WPT_LOG"] else { return }
+    append(line, to: URL(filePath: log))
   }
 
   /// The first word of each line of a list, which may follow with a

@@ -6,8 +6,16 @@
 @MainActor
 public protocol PageScriptEngine {
   /// A new realm whose global object is a `Window`, for one document. What scripts write to
-  /// the console goes to `console`.
-  func makeWindowRealm(console: @escaping ConsoleSink) -> any ScriptRealm
+  /// the console goes to `console`. Its DOM bindings reach the page through `document`;
+  /// without one, `document` is null in the realm.
+  func makeWindowRealm(console: @escaping ConsoleSink, document: DocumentHost?) -> any ScriptRealm
+}
+
+extension PageScriptEngine {
+  /// A new window realm with no document.
+  public func makeWindowRealm(console: @escaping ConsoleSink) -> any ScriptRealm {
+    makeWindowRealm(console: console, document: nil)
+  }
 }
 
 /// Where a realm's console messages go.

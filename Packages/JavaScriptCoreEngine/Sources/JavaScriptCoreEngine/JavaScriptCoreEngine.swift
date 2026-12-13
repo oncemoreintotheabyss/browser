@@ -14,7 +14,10 @@ public final class JavaScriptCoreEngine: PageScriptEngine {
     virtualMachine = JSVirtualMachine()
   }
 
-  public func makeWindowRealm(console: @escaping ConsoleSink) -> any ScriptRealm {
-    JavaScriptCoreRealm(virtualMachine: virtualMachine, console: console)
+  public func makeWindowRealm(
+    console: @escaping ConsoleSink,
+    document: DocumentHost?
+  ) -> any ScriptRealm {
+    JavaScriptCoreRealm(virtualMachine: virtualMachine, console: console, document: document)
   }
 }

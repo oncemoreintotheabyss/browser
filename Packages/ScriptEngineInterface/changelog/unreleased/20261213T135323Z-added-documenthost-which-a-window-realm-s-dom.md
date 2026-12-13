@@ -1,0 +1,1 @@
+- Added DocumentHost, which a window realm's DOM bindings reach the page through, with protocols for selectors and computed style.

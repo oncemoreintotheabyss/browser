@@ -14,16 +14,21 @@ let package = Package(
       targets: ["ScriptEngineInterface"]
     )
   ],
+  dependencies: [
+    .package(path: "../DOM"),
+    .package(path: "../DocumentParser"),
+  ],
   targets: [
     .target(
       name: "ScriptEngineInterface",
+      dependencies: ["DOM", "DocumentParser"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "ScriptEngineInterfaceTests",
-      dependencies: ["ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "ScriptEngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- A window realm keeps the DocumentHost it is made with.

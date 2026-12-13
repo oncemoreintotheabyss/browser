@@ -10,7 +10,7 @@ Not here yet: DOM bindings (#420), events (#421), and the event loop's `ScriptEn
 
 ## Contract
 
-Exposed: `JavaScriptCoreEngine`, a `@MainActor` `PageScriptEngine`. Everything else is internal.
+Exposed: `JavaScriptCoreEngine`, a `@MainActor` `PageScriptEngine`. Everything else is internal. A realm keeps the `DocumentHost` it is made with, which its DOM bindings (#420) read the page through.
 
 Consumed: `ScriptEngineInterface`, and the system's `JavaScriptCore` framework.
 

@@ -7,8 +7,12 @@ import ScriptEngineInterface
 final class JavaScriptCoreRealm: ScriptRealm {
   let context: JSContext
 
-  init(virtualMachine: JSVirtualMachine, console: @escaping ConsoleSink) {
+  /// The page whose document the realm's scripts see, if any.
+  let document: DocumentHost?
+
+  init(virtualMachine: JSVirtualMachine, console: @escaping ConsoleSink, document: DocumentHost?) {
     context = JSContext(virtualMachine: virtualMachine)
+    self.document = document
     WindowGlobal.install(in: context)
     ConsoleObject.install(in: context, sink: console)
   }

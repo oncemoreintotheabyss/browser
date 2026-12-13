@@ -24,6 +24,10 @@ struct Ratchet {
   /// The upstream file, relative to `Suites/`: `wpt/mimesniff/mime-types/resources/mime-types.json`.
   let upstreamPath: String
 
+  /// Whether the result goes to the repo's conformance report. Files another package already
+  /// reports are checked here without being counted twice.
+  var isReported = true
+
   /// Whether the cases checked are every test the upstream file has, so their count is its
   /// upstream total. A ported file whose tests are counted by hand leaves it false.
   var runsWholeFile = false
@@ -40,11 +44,13 @@ struct Ratchet {
     let failures = outcomes.filter { !$0.passed }.map(\.name)
     print(
       "CONFORMANCE \(upstreamPath): \(outcomes.count - failures.count)/\(outcomes.count) passing")
-    try reportResult(
-      passing: outcomes.count - failures.count,
-      total: outcomes.count,
-      upstreamTotal: upstreamTotal ?? (runsWholeFile ? outcomes.count : nil)
-    )
+    if isReported {
+      try reportResult(
+        passing: outcomes.count - failures.count,
+        total: outcomes.count,
+        upstreamTotal: upstreamTotal ?? (runsWholeFile ? outcomes.count : nil)
+      )
+    }
     if Self.isUpdating {
       try write(failures)
       return
@@ -61,7 +67,7 @@ struct Ratchet {
 
   /// The row for the repo's conformance report, under "Networking" (see the package's
   /// Decisions): "wpt mimesniff" for every file of the MIME Sniffing Standard's directory, and
-  /// the suite and folder for another spec's data, such as "wpt fetch/content-type/resources".
+  /// the suite and folder for any other file.
   private func reportResult(passing: Int, total: Int, upstreamTotal: Int?) throws {
     let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
     let suite = components[0]

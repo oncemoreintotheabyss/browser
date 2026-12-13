@@ -16,7 +16,10 @@ import WPTSubtests
 /// added folder; `RENDER_PAGE_WPT_LOG=<file>` appends each test's result
 /// and time there as it ends. Never add a test to a list by hand.
 struct ReftestConformanceTests {
-  static let folders = ["css/CSS2/box-display"]
+  static let folders = [
+    "css/CSS2/box-display",
+    "css/css-flexbox",
+  ]
   static let suiteRoot = ReferenceImage.packages.appending(path: "RenderPage/Suites/wpt")
 
   @Test(arguments: folders)

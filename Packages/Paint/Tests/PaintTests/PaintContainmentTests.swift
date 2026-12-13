@@ -127,6 +127,28 @@ import Testing
     )
   }
 
+  /// The root's `overflow` goes to the viewport, so its used value is
+  /// `visible`, which paint containment then turns into `clip`.
+  @Test func paintContainmentOnTheRootClipsToItsPaddingBox() {
+    var page = TestPage(
+      rootStyle: colored(.white) {
+        $0.contain = Containment(paint: true)
+        $0.overflowX = .hidden
+      })
+    let child = page.element(colored(green))
+    let edges = EdgeSizes(top: 2, right: 2, bottom: 2, left: 2)
+    let root = block(
+      page.root, 0, 0, 100, 40, border: edges, children: [.box(block(child, 2, 30, 50, 50))])
+    #expect(
+      page.paint(root) == [
+        whiteCanvas,
+        .pushClip(rectangle: Rectangle(left: 2, top: 2, width: 96, height: 36)),
+        fill(2, 30, 50, 50, green),
+        .popClip,
+      ]
+    )
+  }
+
   /// The contained box paints after the positioned box before it, at level
   /// 0 in tree order, as a stacking context does.
   @Test func paintContainmentMakesAStackingContext() {

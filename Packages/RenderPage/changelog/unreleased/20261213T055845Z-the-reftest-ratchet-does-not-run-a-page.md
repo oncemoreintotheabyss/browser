@@ -1,0 +1,1 @@
+- The reftest ratchet does not run a page with a script, and counts it toward its folder's upstream total.

@@ -10,4 +10,4 @@ set -e
 cd "$(dirname "$0")/.."
 
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
-  css/CSS2/box-display css/CSS2/support css/reference
+  css/CSS2/box-display css/CSS2/support css/css-flexbox css/reference css/support

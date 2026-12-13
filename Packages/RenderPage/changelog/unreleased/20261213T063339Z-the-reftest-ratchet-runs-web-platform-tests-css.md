@@ -1,0 +1,1 @@
+- The reftest ratchet runs web-platform-tests css/css-flexbox: 513 of its 959 static reftests pass, of 1,029.

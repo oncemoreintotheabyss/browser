@@ -17,7 +17,7 @@ Exposed, all plain data or `@MainActor` protocols:
 - `ScriptSource`: text, URL, and the line it starts on.
 - `ScriptError`: message, URL, line, and column of an uncaught exception.
 - `ConsoleMessage`, `ConsoleLevel`, and `ConsoleSink`, where a realm's `console` output goes.
-- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`), and optionally its `TimerScheduling` (for `setTimeout()` and `setInterval()`: the page's event loop says when a timer is due, the engine keeps and runs the handler).
+- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`), and optionally its `TimerScheduling` (for `setTimeout()` and `setInterval()`: the page's event loop says when a timer is due, the engine keeps and runs the handler), and its `FetchHeaderRules` (for the `Headers` class: the Fetch Standard's header name, value, guard, and combining rules, over `HeaderEntry` lists), and its `URLParsing` (for `Request` and `Response.redirect()`: the URL Standard's parser, giving a `ParsedURL`'s `href`, `origin`, and whether it has credentials).
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`.
 
@@ -28,6 +28,10 @@ None of its own: the engines' packages and the page glue are tested against what
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### The `Headers` class applies Fetch's rules through stateless questions
+
+`FetchHeaderRules` asks the page's Fetch implementation only the questions the `Headers` class's algorithms ask (is this a header name, does this guard drop it, combine this list); the engine keeps the list and the guard, and passes the list by value when it needs one combined. Fetch then needs no engine and the seam no Fetch. Rejected: lists kept in Swift behind handles, a stateful seam that every engine would have to keep in step with its objects' lifetimes.
 
 ### Timers are scheduled by the page through a small protocol
 

@@ -57,4 +57,41 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(host.tree.dom.isValid(document) == false)
   }
+
+  @Test func aHostHasHeaderRulesOnlyWhenThePageGivesThem() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), headerRules: NoHeaderRules())
+
+    #expect(without.headerRules == nil)
+    #expect(with.headerRules != nil)
+  }
+
+  @Test func aHostHasAURLParserOnlyWhenThePageGivesOne() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), urls: NoURLs())
+
+    #expect(without.urls == nil)
+    #expect(with.urls?.parse("https://example.org/", base: nil) == nil)
+  }
+}
+
+/// A URL parser that fails on everything: these tests only carry it.
+private struct NoURLs: URLParsing {
+  func parse(_ input: String, base: String?) -> ParsedURL? { nil }
+}
+
+/// Header rules that accept nothing: these tests only carry them.
+private struct NoHeaderRules: FetchHeaderRules {
+  func isName(_ name: String) -> Bool { false }
+  func isValue(_ value: String) -> Bool { false }
+  func normalize(_ value: String) -> String { value }
+  func isForbiddenRequestHeader(_ header: HeaderEntry) -> Bool { true }
+  func isForbiddenResponseHeaderName(_ name: String) -> Bool { true }
+  func isNoCORSSafelistedRequestHeader(_ header: HeaderEntry) -> Bool { false }
+  func isNoCORSSafelistedRequestHeaderName(_ name: String) -> Bool { false }
+  func isPrivilegedNoCORSRequestHeaderName(_ name: String) -> Bool { false }
+  func combinedValue(of name: String, in headers: [HeaderEntry]) -> String? { nil }
+  func sortedAndCombined(_ headers: [HeaderEntry]) -> [HeaderEntry] { [] }
 }

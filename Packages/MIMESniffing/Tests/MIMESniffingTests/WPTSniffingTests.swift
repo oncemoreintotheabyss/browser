@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -25,19 +26,20 @@ import Testing
     "html.window.js",
     "mislabeled-binary-resource.tentative.window.js",
   ])
-  func sniffing(fileName: String) throws {
-    let url = Ratchet.fixtures.appending(path: "WPT/mimesniff/sniffing/\(fileName).json")
+  func sniffing(fileName: String) async throws {
+    let url = WPTConformance.fixtures.appending(path: "WPT/mimesniff/sniffing/\(fileName).json")
     let ported = try JSONDecoder().decode(PortedFile.self, from: Data(contentsOf: url))
     let outcomes = try ported.cases.map { testCase in
-      let resource = Ratchet.suites.appending(path: "wpt/\(testCase.resource)")
+      let resource = WPTConformance.suiteFolder.appending(path: testCase.resource)
       let bytes = try Data(contentsOf: resource)
       let metadata = ResourceMetadata(contentType: testCase.contentType)
       let computed = MIMETypeSniffer().computedMIMEType(of: bytes, metadata: metadata)
-      return (name: testCase.name, passed: computed.essence == testCase.computed)
+      let outcome = Outcome.comparing(expected: testCase.computed, actual: computed.essence)
+      return (name: testCase.name, outcome: outcome)
     }
     #expect(WPTNotRunYetTests.filesRun.contains(ported.upstream))
-    let upstreamTotal = try WPTNotRunYetTests.upstreamTotal(of: ported.upstream)
-    try Ratchet(upstreamPath: "wpt/\(ported.upstream)", upstreamTotal: upstreamTotal)
-      .check(outcomes)
+    try await WPTConformance.runPorted(ported.upstream, outcomes: outcomes) { name in
+      name.hasPrefix("Fetch: ") ? .other("what Fetch sniffs, which Fetch decides") : .needsScripting
+    }
   }
 }

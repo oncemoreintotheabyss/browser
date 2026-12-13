@@ -7,7 +7,7 @@ import Testing
   let sniffer = MIMETypeSniffer()
 
   static func fixture(_ name: String) throws -> Data {
-    try Data(contentsOf: Ratchet.fixtures.appending(path: "Sniffing/\(name)"))
+    try Data(contentsOf: WPTConformance.fixtures.appending(path: "Sniffing/\(name)"))
   }
 
   @Test(arguments: [

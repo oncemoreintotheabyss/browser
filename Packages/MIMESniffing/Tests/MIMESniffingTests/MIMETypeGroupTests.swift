@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Testing
 
 @testable import MIMESniffing
@@ -9,15 +10,15 @@ import Testing
     var groups: [String]
   }
 
-  @Test func groups() throws {
-    let upstreamPath = "wpt/mimesniff/mime-types/resources/mime-groups.json"
-    let cases = try MIMETypeTests.cases(GroupCase.self, in: upstreamPath)
-    #expect(!cases.isEmpty)
-    let outcomes = cases.map { testCase in
-      let groups = MIMEType(parsing: testCase.input).map(Self.groups(of:)) ?? []
-      return (name: MIMETypeTests.escaped(testCase.input), passed: groups == testCase.groups)
+  @Test func groups() async throws {
+    let path = "mimesniff/mime-types/resources/mime-groups.json"
+    let file: JSONDataFile<GroupCase> = WPTConformance.dataFile(at: path) { testCase in
+      CaseID.oneLine(testCase.input)
     }
-    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
+    try await WPTConformance.ratchet(path).run(file) { testCase in
+      let groups = MIMEType(parsing: testCase.input.input).map(Self.groups(of:)) ?? []
+      return .comparing(expected: testCase.input.groups, actual: groups)
+    }
   }
 
   @Test func matchesJavaScriptEssencesIgnoringASCIICase() {

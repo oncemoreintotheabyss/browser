@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Testing
 import WPTSubtests
 
@@ -18,18 +19,8 @@ import WPTSubtests
     "mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js",
   ]
 
-  static let suiteFolder = Ratchet.suites.appending(path: "wpt")
-
   static func testFiles() throws -> [WPTTestFile] {
-    try WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
-  }
-
-  /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
-  /// counter finds no subtest in still holds one test; a count that is only a lower bound
-  /// still keeps the row from being complete.
-  static func upstreamTotal(of path: String) throws -> Int {
-    let count = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suiteFolder))
-    return max(1, count.count)
+    try WPTTestDirectory(path: directory, suiteFolder: WPTConformance.suiteFolder).testFiles()
   }
 
   @Test func everyFileRunIsATestFile() throws {
@@ -38,20 +29,13 @@ import WPTSubtests
     #expect(Self.filesRun.subtracting(paths).isEmpty)
   }
 
-  @Test func reportsEveryFileNotRunYet() throws {
-    let paths = try Self.testFiles().map(\.path).filter { !Self.filesRun.contains($0) }
-
-    for path in paths {
-      try ConformanceResult(
-        name: "wpt \(Self.directory)",
-        area: .networking,
-        suite: "wpt",
-        path: path,
-        passing: 0,
-        total: 0,
-        upstreamTotal: try Self.upstreamTotal(of: path),
-        expectedFailures: 0
-      ).write()
+  /// Each subtest is a skip: these files need their scripts run. A file the counter finds no
+  /// subtest in still holds one test (`WPTSubtestCases` names it by its path).
+  @Test func reportsEveryFileNotRunYet() async throws {
+    for file in try Self.testFiles() where !Self.filesRun.contains(file.path) {
+      try await WPTConformance.ratchet(file.path).run(WPTSubtestCases(file: file)) { _ in
+        .skip(.needsScripting)
+      }
     }
   }
 }

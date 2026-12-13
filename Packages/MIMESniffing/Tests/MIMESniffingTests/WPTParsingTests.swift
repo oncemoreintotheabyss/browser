@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Testing
 
 @testable import MIMESniffing
@@ -15,24 +16,27 @@ import Testing
 @Suite struct WPTParsingTests {
   static let upstreamFile = "mimesniff/mime-types/parsing.any.js"
 
-  @Test func requestAndResponse() throws {
-    var outcomes: [(name: String, passed: Bool)] = []
+  @Test func requestAndResponse() async throws {
+    var outcomes: [(name: String, outcome: Outcome)] = []
     for fileName in ["mime-types.json", "generated-mime-types.json"] {
-      let upstreamPath = "wpt/mimesniff/mime-types/resources/\(fileName)"
-      let cases = try MIMETypeTests.cases(MIMETypeTests.ParsingCase.self, in: upstreamPath)
+      let cases = try MIMETypeTests.parsingFile(fileName).cases().map(\.input)
       for testCase in cases where Self.isHeaderValue(testCase.input) {
-        let extracted = MIMEType.extract(fromContentType: testCase.input)
+        let extracted = MIMEType.extract(fromContentType: testCase.input)?.serialized
         outcomes.append(
           (
-            name: MIMETypeTests.escaped(testCase.input) + " (Request/Response)",
-            passed: (extracted?.serialized ?? "") == (testCase.output ?? "")
+            name: testCase.input + " (Request/Response)",
+            outcome: .comparing(expected: testCase.output ?? "", actual: extracted ?? "")
           ))
       }
     }
     #expect(WPTNotRunYetTests.filesRun.contains(Self.upstreamFile))
-    let upstreamTotal = try WPTNotRunYetTests.upstreamTotal(of: Self.upstreamFile)
-    try Ratchet(upstreamPath: "wpt/\(Self.upstreamFile)", upstreamTotal: upstreamTotal)
-      .check(outcomes)
+    try await WPTConformance.runPorted(Self.upstreamFile, outcomes: outcomes) { name in
+      if name.hasSuffix(" (Blob/File)") { return .needsFeature("the File API") }
+      if name.hasSuffix(" (Request/Response)") {
+        return .other("Fetch's header value check, which Fetch decides")
+      }
+      return .needsScripting
+    }
   }
 
   /// What the file's `isByteCompatible` calls "compatible": no leading or trailing HTTP

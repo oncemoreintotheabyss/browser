@@ -1,0 +1,9 @@
+/* Selectors 4, section 16.1: an item of :is() or :where() that is not a
+   valid selector is forgiven, and kept as written, so the rule serializes
+   with it. Non-ASCII text before it checks that the source offsets are
+   bytes of this file. */
+p::before { content: "é ✓"; }
+:is(a, :unknown, b) { color: red; }
+:where( :nope(1) , em) { color: blue; }
+div { & :is(span, ::-webkit-thing) { color: green; } }
+@media screen { :is(:bad) { color: lime; } }

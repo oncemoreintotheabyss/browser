@@ -1,0 +1,11 @@
+rule p::before
+  content: "é ✓"
+rule :is(a, :unknown, b)
+  color: rgba(255, 0, 0, 1)
+rule :where(:nope(1), em)
+  color: rgba(0, 0, 255, 1)
+rule div
+rule :is(div) :is(span, ::-webkit-thing)
+  color: rgba(0, 128, 0, 1)
+rule :is(:bad) media true
+  color: rgba(0, 255, 0, 1)

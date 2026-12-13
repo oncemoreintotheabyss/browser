@@ -23,9 +23,9 @@ struct PageImageLoader {
   /// The document's client, which every image request carries.
   let client: RequestClient?
 
-  /// Each `img` element with a `src` that parses, in tree order, and the
-  /// URL it names.
-  let sources: [(element: NodeID, url: WebURL)]
+  /// Each `img` element with a `src` that parses, in tree order, and what
+  /// it asks to load.
+  let sources: [(element: NodeID, source: ImageSource)]
 
   init(
     document: LoadedDocument, fetcher: any SubresourceFetching, client: RequestClient? = nil
@@ -43,7 +43,7 @@ struct PageImageLoader {
         let source = dom.attribute(localName: "src", namespace: nil, of: node),
         let url = WebURL(source, base: base)
       else { return nil }
-      return (node, url)
+      return (node, ImageSource(url: url, element: .image))
     }
   }
 
@@ -52,16 +52,16 @@ struct PageImageLoader {
   }
 
   /// The images, with `arriving` hearing those decoded so far each time one more is. Each
-  /// distinct URL is numbered by its place in tree order, so an image keeps its number however
-  /// the fetches finish.
+  /// distinct source is numbered by its place in tree order, so an image keeps its number
+  /// however the fetches finish.
   func images(arriving: (PageImages) -> Void) async -> PageImages {
-    var order: [WebURL] = []
-    for (_, url) in sources where !order.contains(url) {
-      order.append(url)
+    var order: [ImageSource] = []
+    for (_, source) in sources where !order.contains(source) {
+      order.append(source)
     }
     return await withTaskGroup(of: (Int, DecodedImage?).self) { group in
-      for (index, url) in order.enumerated() {
-        group.addTask { (index, await image(at: url)) }
+      for (index, source) in order.enumerated() {
+        group.addTask { (index, await image(from: source)) }
       }
       var images = PageImages()
       for await (index, image) in group {
@@ -73,9 +73,10 @@ struct PageImageLoader {
     }
   }
 
-  /// Puts `image` in `images` as number `number`, shown by every element whose source is `url`.
+  /// Puts `image` in `images` as number `number`, shown by every element that asks for `wanted`.
   private func add(
-    _ image: DecodedImage, numbered number: UInt64, from url: WebURL, to images: inout PageImages
+    _ image: DecodedImage, numbered number: UInt64, from wanted: ImageSource,
+    to images: inout PageImages
   ) {
     images.decoded[ImageIdentifier(rawValue: number)] = image.image
     let content = ReplacedContent(
@@ -85,18 +86,18 @@ struct PageImageLoader {
       pixelWidth: Double(image.image.width),
       pixelHeight: Double(image.image.height)
     )
-    for (element, source) in sources where source == url {
+    for (element, source) in sources where source == wanted {
       images.contents[element] = content
     }
   }
 
-  /// How many fetches `images()` makes: one per distinct URL.
+  /// How many fetches `images()` makes: one per distinct source.
   var fetchCount: Int {
-    Set(sources.map(\.url)).count
+    Set(sources.map(\.source)).count
   }
 
-  private func image(at url: WebURL) async -> DecodedImage? {
-    var request = Request.image(at: url, for: documentURL)
+  private func image(from source: ImageSource) async -> DecodedImage? {
+    var request = source.request(for: documentURL)
     request.client = client
     let response = await fetcher.fetch(request)
     // A cross-origin image's response is opaque to scripts, but the user

@@ -1,0 +1,1 @@
+- Each package's script/test runs script/ensure-bootstrapped first, so a new or moved suite pin is fetched instead of failing the tests.

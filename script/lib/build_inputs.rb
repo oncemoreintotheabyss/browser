@@ -15,6 +15,7 @@ module BuildInputs
     'script/affected-packages',     # decides what runs; a change to it is tested in full
     'script/cibuild',               # the package job's entry point
     'script/each-package',          # runs each package's own scripts
+    'script/ensure-bootstrapped',   # every package's script/test brings its bootstrap up to date with it
     'script/fetch-suite',           # every package's script/bootstrap fetches suites with it
     'script/lib/package_graph.rb'   # script/affected-packages reads the dependencies with it
   ].freeze

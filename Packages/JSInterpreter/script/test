@@ -10,6 +10,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
+../../script/ensure-bootstrapped
 if [ $# -eq 0 ]; then
   swift test
 else

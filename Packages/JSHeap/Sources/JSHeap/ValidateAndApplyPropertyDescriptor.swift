@@ -34,6 +34,21 @@ extension JSHeap {
     return .replace(Self.applying(descriptor, to: current))
   }
 
+  /// IsCompatiblePropertyDescriptor ( Extensible, Desc, Current ): whether
+  /// an object could change `current` (fully populated, or nil for no
+  /// property) to match the descriptor. A proxy's invariant checks ask it.
+  ///
+  /// ECMA-262 section 10.1.6.2: <https://tc39.es/ecma262/#sec-iscompatiblepropertydescriptor>
+  public func isCompatiblePropertyDescriptor(
+    extensible: Bool,
+    _ descriptor: PropertyDescriptor,
+    current: PropertyDescriptor?
+  ) -> Bool {
+    let property = current.map(Self.newProperty(from:))
+    return validateAndApplyPropertyDescriptor(extensible: extensible, descriptor, current: property)
+      .isAccepted
+  }
+
   /// Step 2 of ValidateAndApplyPropertyDescriptor: a property made from the
   /// descriptor's fields, with each absent field at its default.
   private static func newProperty(from descriptor: PropertyDescriptor) -> OwnProperty {

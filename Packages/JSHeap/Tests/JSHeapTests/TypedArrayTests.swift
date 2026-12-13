@@ -84,7 +84,7 @@ import Testing
       let has = heap.hasProperty(typedArray, key)
       let own = heap.getOwnProperty(typedArray, key)
       #expect(value == .undefined, "\(name)")
-      #expect(!has, "\(name)")
+      #expect(has == .completed(false), "\(name)")
       #expect(own == nil, "\(name)")
     }
   }

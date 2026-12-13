@@ -5,6 +5,10 @@ public enum GetResult: Equatable, Sendable {
   case value(JSValue)
   /// Call `getter` with `receiver` as `this`; its result is the result.
   case callGetter(JSValue, receiver: JSValue)
+  /// The walk reached a proxy (the object itself, or one on its prototype
+  /// chain): the result is that proxy's [[Get]] with the same key and
+  /// receiver.
+  case proxy(JSObject)
 }
 
 /// What [[Set]] decided. Where the specification calls a setter, [[Set]]
@@ -14,6 +18,22 @@ public enum SetResult: Equatable, Sendable {
   case completed(Bool)
   /// Call `setter` with `receiver` as `this` and the value as its argument.
   case callSetter(JSValue, receiver: JSValue)
+  /// The walk reached a proxy: the result is that proxy's [[Set]] with the
+  /// same key, value, and receiver.
+  case proxy(JSObject)
+  /// Nothing on the chain stopped the write, and the receiver is a proxy:
+  /// the interpreter finishes OrdinarySetWithOwnDescriptor (10.1.9.2 steps
+  /// 2.c to 2.e) with the receiver's own [[GetOwnProperty]] and
+  /// [[DefineOwnProperty]].
+  case defineOnReceiver
+}
+
+/// What [[HasProperty]] found.
+public enum HasPropertyResult: Equatable, Sendable {
+  case completed(Bool)
+  /// The walk reached a proxy: the result is that proxy's [[HasProperty]]
+  /// with the same key.
+  case proxy(JSObject)
 }
 
 /// An abrupt completion an internal method can produce without running user

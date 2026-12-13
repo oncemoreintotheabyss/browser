@@ -8,7 +8,9 @@ The JavaScript engine's memory: the value type, heap strings and symbols, the at
 
 Typed arrays are here as far as their internal methods need: the bytes of ArrayBuffers and the TypedArray exotic object kind.
 
-Not here: running functions (the interpreter, `Packages/JSInterpreter/`), built-in constructors (the `ArrayBuffer` and `%TypedArray%` built-ins included), proxies, BigInt arithmetic, and modules. Numeric conversions come from `Packages/JSNumerics/`.
+Proxies are here as far as their slots go: the Proxy exotic object kind, its [[ProxyTarget]] and [[ProxyHandler]], and walks up a prototype chain that stop at one.
+
+Not here: running functions (the interpreter, `Packages/JSInterpreter/`), built-in constructors (the `ArrayBuffer`, `%TypedArray%`, and `Proxy` built-ins included), a proxy's traps, BigInt arithmetic, and modules. Numeric conversions come from `Packages/JSNumerics/`.
 
 ## Contract
 
@@ -22,7 +24,8 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - Equality and types: `sameValue`, `sameValueZero`, `isStrictlyEqual`, `typeOf`, and `toNumber` for every value but an object.
 - Property keys: `PropertyKey`, made from a string with `propertyKey(_:)` (which turns array indices into `.index` keys and everything else into atoms), or `.index(_:)` and `.symbol(_:)`.
 - Objects: `makeObject(prototype:)` (OrdinaryObjectCreate), `makeArray(length:prototype:)` (ArrayCreate), `isArray`, `length(ofArray:)`, and the internal methods: `getPrototypeOf`, `setPrototypeOf`, `isExtensible`, `preventExtensions`, `getOwnProperty`, `defineOwnProperty`, `hasProperty`, `get`, `set`, `delete`, `ownPropertyKeys`, plus `createDataProperty`. `PropertyDescriptor` is the spec's descriptor with optional fields.
-- The seams for user code: `get` returns `GetResult`, which is a value or a getter for the interpreter to call; `set` returns `SetResult`, which is a Boolean or a setter to call. `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeErrors of ToNumber on a Symbol or a BigInt, and `needsPrimitive` where the specification would run ToPrimitive on an object.
+- The seams for user code: `get` returns `GetResult`, which is a value or a getter for the interpreter to call; `set` returns `SetResult`, which is a Boolean or a setter to call; `hasProperty` returns `HasPropertyResult`. Each walk stops at a proxy, on the chain or as the object itself, and answers `.proxy` with it, for the interpreter to run that proxy's internal method; `set` answers `.defineOnReceiver` when the receiver is a proxy and the write would land on it. `isCompatiblePropertyDescriptor(extensible:_:current:)` is IsCompatiblePropertyDescriptor for a proxy's invariant checks.
+- Proxies: `makeProxy(target:handler:call:)` (with `call`, the host function that runs [[Call]] and [[Construct]], exactly when the target is callable), `isProxy`, `proxySlots(of:)` (`ProxySlots`, both nil once revoked), and `revokeProxy`. A proxy's other internal methods are the interpreter's; asked here, a proxy is an empty, non-extensible object with a null prototype. `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeErrors of ToNumber on a Symbol or a BigInt, and `needsPrimitive` where the specification would run ToPrimitive on an object.
 - Functions, and the seam for [[Call]] and [[Construct]]: `makeFunction` (ECMAScript function objects, with `FunctionSlots`: the code and realm as the interpreter's indices, [[Environment]], [[HomeObject]], the lexical `this` and `new.target` of an arrow function, and `FunctionFlags`), `makeBoundFunction` (`BoundFunctionSlots`), `makeHostFunction` (`HostFunctionSlots`: a function number in the embedder's table and a data value). `callableSlots(of:)` says what a call would run; the interpreter runs it. `isCallable`, `isConstructor`, and `typeOf` answers `"function"` for all three kinds.
 - Environments for captured bindings: `makeEnvironment(parent:slotCount:initialValue:)`, `environmentSlot`, `setEnvironmentSlot`, `parent(ofEnvironment:)`, `copyEnvironment` (CreatePerIterationEnvironment). `JSValue.empty` is public so a slot can be in its temporal dead zone; it must never be stored in a property.
 - Inline caches: `shapeID(of:)`, `cacheableProperty(_:_:)` gives a `CachedProperty`, and `cachedValue(of:_:)` and `setCachedValue(_:of:_:)` read and write it, returning nil or false on a miss. The validity rule is on `CachedProperty`: same shape means same slot and attributes for an own data property.
@@ -63,6 +66,10 @@ The object-storage table's last row is not a candidate but `JSHeap` itself, driv
 Newest first. What was chosen, what was rejected, and why.
 
 All numbers below are from `script/benchmark` on an Apple M1, Swift 6.4.2, release build, 1,000,000 items, best of 5 rounds, nanoseconds per item. A second run and a 100,000-item run gave the same ordering.
+
+### A proxy is an object kind whose walks stop
+
+A proxy is a row of kind `proxy` or `callableProxy`, with its target and handler in a side table, and every walk up a prototype chain here ([[Get]], [[Set]], [[HasProperty]], and the cycle check of [[SetPrototypeOf]]) checks each object for it and hands the proxy back. A callable proxy's [[Call]] is a host function's slots the interpreter passes in, so calls, `typeof`, and IsConstructor need nothing new. Rejected: a proxy as an ordinary object with internal slots the interpreter recognizes, since the heap's walks would then pass through a proxy on a prototype chain as if it were an empty object; and a precondition failure in a proxy's own internal methods here, since a call site that missed the interpreter's dispatch would then crash rather than see an empty object.
 
 ### BigInts are interned cells
 

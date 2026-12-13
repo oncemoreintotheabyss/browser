@@ -18,8 +18,8 @@ import Testing
     #expect(
       found.flatMap(\.string).map { heap.repairedSwiftString(of: $0) } == "from the prototype")
     #expect(heap.get(object, missing) == .value(.undefined))
-    #expect(heap.hasProperty(object, inherited) == true)
-    #expect(heap.hasProperty(object, missing) == false)
+    #expect(heap.hasProperty(object, inherited) == .completed(true))
+    #expect(heap.hasProperty(object, missing) == .completed(false))
   }
 
   @Test func getReturnsTheGetterToCall() throws {

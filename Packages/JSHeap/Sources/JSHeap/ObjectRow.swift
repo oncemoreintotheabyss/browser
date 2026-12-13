@@ -20,13 +20,21 @@ enum ObjectKind: UInt8 {
   /// bindings in. Its parent environment is in `prototype`, and its slots
   /// are the inline and overflow slots, with no shape.
   case environment
+  /// A Proxy exotic object (10.5) whose target has no [[Call]].
+  case proxy
+  /// A Proxy exotic object whose target has [[Call]]: so does the proxy.
+  case callableProxy
 
   /// Whether the kind has [[Call]].
   var isCallable: Bool {
     switch self {
-    case .boundFunction, .function, .hostFunction: true
-    case .array, .environment, .ordinary, .typedArray: false
+    case .boundFunction, .callableProxy, .function, .hostFunction: true
+    case .array, .environment, .ordinary, .proxy, .typedArray: false
     }
+  }
+
+  var isProxy: Bool {
+    self == .proxy || self == .callableProxy
   }
 }
 

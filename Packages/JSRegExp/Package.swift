@@ -14,6 +14,10 @@ let package = Package(
       targets: ["JSRegExp"]
     )
   ],
+  dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner")
+  ],
   targets: [
     .target(
       name: "JSRegExp",
@@ -26,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSRegExpTests",
-      dependencies: ["JSRegExp"],
+      dependencies: ["ConformanceRunner", "JSRegExp"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -30,6 +30,11 @@ let package = Package(
     .package(path: "../Typesetting"),
     // For the tests: the upstream totals of the web-platform-tests rows.
     .package(path: "../WPTSubtests"),
+    // For the tests: css/selectors pages run in JavaScriptCore with testharness.js.
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
@@ -56,8 +61,9 @@ let package = Package(
     .testTarget(
       name: "StyleTests",
       dependencies: [
-        "CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput", "StyleTool",
-        "Typesetting", "WPTSubtests",
+        "ConformanceRunner", "CSSParser", "DocumentParser", "DOM", "JavaScriptCoreEngine",
+        "ScriptEngineInterface", "Selectors", "Style", "StyleOutput", "StyleTool", "Typesetting",
+        "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

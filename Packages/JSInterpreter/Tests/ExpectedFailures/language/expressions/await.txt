@@ -1,4 +1,2 @@
-async-generator-interleaved.js sloppy
-async-generator-interleaved.js strict
 for-await-of-interleaved.js sloppy
 for-await-of-interleaved.js strict

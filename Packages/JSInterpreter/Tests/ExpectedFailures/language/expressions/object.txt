@@ -14,8 +14,6 @@
 11.1.5_7-3-1.js strict
 11.1.5_7-3-2.js sloppy
 11.1.5_7-3-2.js strict
-__proto__-permitted-dup.js sloppy
-__proto__-permitted-dup.js strict
 cpn-obj-lit-computed-property-name-from-await-expression.js module
 scope-gen-meth-body-lex-distinct.js sloppy
 scope-gen-meth-param-elem-var-close.js sloppy

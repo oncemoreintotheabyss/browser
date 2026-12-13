@@ -2,7 +2,5 @@ eval-optional-call.js sloppy
 eval-optional-call.js strict
 iteration-statement-for-await-of.js sloppy
 iteration-statement-for-await-of.js strict
-member-expression.js sloppy
-member-expression.js strict
 optional-call-preserves-this.js sloppy
 optional-call-preserves-this.js strict

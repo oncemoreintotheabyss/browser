@@ -8,6 +8,8 @@ import JSHeap
 enum BuiltinClosure: Hashable {
   case asyncFunctionAwaitFulfilled
   case asyncFunctionAwaitRejected
+  case asyncGeneratorAwaitReturnFulfilled
+  case asyncGeneratorAwaitReturnRejected
   case promiseAllResolveElement
   case promiseAllSettledRejectElement
   case promiseAllSettledResolveElement
@@ -26,6 +28,8 @@ enum BuiltinClosure: Hashable {
     switch self {
     case .asyncFunctionAwaitFulfilled: JSRuntime.asyncFunctionAwaitFulfilled
     case .asyncFunctionAwaitRejected: JSRuntime.asyncFunctionAwaitRejected
+    case .asyncGeneratorAwaitReturnFulfilled: JSRuntime.asyncGeneratorAwaitReturnFulfilled
+    case .asyncGeneratorAwaitReturnRejected: JSRuntime.asyncGeneratorAwaitReturnRejected
     case .promiseAllResolveElement: JSRuntime.promiseAllResolveElement
     case .promiseAllSettledRejectElement: JSRuntime.promiseAllSettledRejectElement
     case .promiseAllSettledResolveElement: JSRuntime.promiseAllSettledResolveElement

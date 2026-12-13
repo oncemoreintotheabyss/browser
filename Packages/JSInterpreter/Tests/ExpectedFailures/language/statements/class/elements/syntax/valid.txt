@@ -1,8 +1,2 @@
 grammar-field-accessor.js sloppy
 grammar-field-accessor.js strict
-grammar-special-prototype-async-gen-meth-valid.js sloppy
-grammar-special-prototype-async-gen-meth-valid.js strict
-grammar-static-ctor-async-gen-meth-valid.js sloppy
-grammar-static-ctor-async-gen-meth-valid.js strict
-grammar-static-private-async-gen-meth-prototype.js sloppy
-grammar-static-private-async-gen-meth-prototype.js strict

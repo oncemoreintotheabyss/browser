@@ -19,12 +19,21 @@ extension JSRuntime {
       guard let object = value(record, state).object else { return nil }
       try awaitValue(value(source, state), resuming: object, state)
       suspend(object, state, resume: resume)
+      if hasSlots(.object(object), .asyncGenerator) { setGeneratorState(object, .executing) }
       return try returnFromFrame(asyncFunctionPromise(.object(object)), &state)
     case .asyncFunctionResolve(let record, let source):
+      if let generator = asyncGenerator(in: record, state) {
+        try finishAsyncGenerator(generator, isThrow: false, value(source, state))
+        return try returnFromFrame(.undefined, &state)
+      }
       let promise = asyncFunctionPromise(value(record, state))
       if let object = promise.object { try resolvePromise(object, with: value(source, state)) }
       return try returnFromFrame(promise, &state)
     case .asyncFunctionReject(let record, let source):
+      if let generator = asyncGenerator(in: record, state) {
+        try finishAsyncGenerator(generator, isThrow: true, value(source, state))
+        return try returnFromFrame(.undefined, &state)
+      }
       let promise = asyncFunctionPromise(value(record, state))
       if let object = promise.object { rejectPromise(object, value(source, state)) }
       return try returnFromFrame(promise, &state)
@@ -43,6 +52,13 @@ extension JSRuntime {
     values[GeneratorSlot.yieldsResult.rawValue] = .false
     values[GeneratorSlot.promise.rawValue] = .object(promise)
     return makeObject(prototype: realm.objectPrototype, slots: .asyncFunction, values: values)
+  }
+
+  /// The async generator in the register, if it holds one rather than an
+  /// async function's record.
+  private func asyncGenerator(in register: Register, _ state: ExecutionState) -> JSObject? {
+    let record = value(register, state)
+    return hasSlots(record, .asyncGenerator) ? record.object : nil
   }
 
   private func asyncFunctionPromise(_ record: JSValue) -> JSValue {
@@ -90,7 +106,9 @@ extension JSRuntime {
     with resumption: GeneratorResumption,
     _ sent: JSValue
   ) throws(JSThrow) {
-    guard let object = record.object, hasSlots(record, .asyncFunction) else { return }
+    guard let object = record.object,
+      hasSlots(record, .asyncFunction) || hasSlots(record, .asyncGenerator)
+    else { return }
     if nestedRuns >= maximumNestedRuns {
       throw makeError(.rangeError, "Maximum call stack size exceeded")
     }

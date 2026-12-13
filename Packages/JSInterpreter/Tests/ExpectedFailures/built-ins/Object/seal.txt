@@ -1,2 +1,0 @@
-seal-asyncgeneratorfunction.js sloppy
-seal-asyncgeneratorfunction.js strict

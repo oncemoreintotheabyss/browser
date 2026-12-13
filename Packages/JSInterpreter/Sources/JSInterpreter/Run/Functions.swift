@@ -30,16 +30,14 @@ extension JSRuntime {
       }
     }
     let realm = realms[Int(code.realm)]
-    let functionPrototype =
-      code.isAsync
-      ? realm[.asyncFunctionPrototype]
-      : code.kind == .generator ? realm[.generatorFunctionPrototype] : realm.functionPrototype
-    let object = heap.makeFunction(slots, prototype: functionPrototype)
+    let object = heap.makeFunction(slots, prototype: functionPrototype(of: code, in: realm))
     defineFunctionProperties(object, length: code.block.length, name: code.name)
     if code.kind == .generator {
       // A generator function's `prototype` is its generators' prototype,
-      // with no `constructor` (27.3.4.3).
-      let prototype = heap.makeObject(prototype: realms[Int(code.realm)].generatorPrototype)
+      // with no `constructor` (27.3.4.3 and 27.4.4.3).
+      let generatorPrototype =
+        code.isAsync ? realm[.asyncGeneratorPrototype] : realm.generatorPrototype
+      let prototype = heap.makeObject(prototype: generatorPrototype)
       _ = try? heap.defineOwnProperty(
         object, keys.prototype,
         .data(.object(prototype), writable: true, enumerable: false, configurable: false))
@@ -53,6 +51,17 @@ extension JSRuntime {
         .data(.object(prototype), writable: true, enumerable: false, configurable: false))
     }
     return .object(object)
+  }
+
+  /// The [[Prototype]] of a function made from the code: %Function.prototype%
+  /// or the prototype of its kind of generator or async function.
+  private func functionPrototype(of code: LoadedCode, in realm: Realm) -> JSObject {
+    switch (code.kind == .generator, code.isAsync) {
+    case (true, true): realm[.asyncGeneratorFunctionPrototype]
+    case (true, false): realm[.generatorFunctionPrototype]
+    case (false, true): realm[.asyncFunctionPrototype]
+    case (false, false): realm.functionPrototype
+    }
   }
 
   /// The `length` and `name` every function has: read-only, not

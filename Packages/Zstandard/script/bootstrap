@@ -1,0 +1,16 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+#
+# To use an upstream conformance suite, pin it to a commit here:
+#
+#   ../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests <commit>
+#
+# It appears at Suites/html5lib-tests in this package.
+set -e
+cd "$(dirname "$0")/.."
+
+# zstd's golden files, at v1.6.0, the release Package.swift pins: frames every decoder must
+# decode, and frames it must reject.
+../../script/fetch-suite zstd https://github.com/meta/zstd 916e8e70b33317d469a41ee837e47317807815c8 \
+  tests/golden-decompression tests/golden-decompression-errors

@@ -7,8 +7,10 @@ import WPTSubtests
 /// the whole suite.
 @Suite struct WPTURLPatternNotRunYetTests {
   /// The test files `URLPatternConformanceTests` runs through the data file
-  /// they read.
+  /// they read, and those `URLPatternPortedConformanceTests` ports.
   static let runThroughTheirData: Set<String> = [
+    "urlpattern/urlpattern-constructor.any.js",
+    "urlpattern/urlpattern-hasregexpgroups.any.js",
     "urlpattern/urlpattern.any.js",
     "urlpattern/urlpattern.https.any.js",
   ]

@@ -12,7 +12,7 @@ It does not decide when to record or save anything; that is the UI's job.
 
 Exposed:
 
-- Models: `DownloadRecord`, `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `BrowserSettings`, `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
+- Models: `DownloadRecord`, `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `BrowserSettings` (with `drawers`, a `DrawerSettings` using `ThumbnailStyle` and `ActionColoring`), `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
 - Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, `ZoomStore`, `DownloadStore`, and `BrowserDataStore`, which is all seven. Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
 - Stores: `SQLiteBrowserDataStore(url:)`, the real one, one database file; `InMemoryBrowserDataStore()`, which behaves the same and forgets everything when released, for other packages' tests.
 - Errors: `BrowserDataError` for requests that do not fit what is stored (a missing bookmark item, a bookmark used as a folder, a folder moved into itself); `SQLiteError` for the database.
@@ -26,6 +26,8 @@ No upstream suite. Every store test is parameterized over both stores (`StoreKin
 ## Decisions
 
 Newest first.
+
+- `DrawerSettings` (issue 1059) names tab layouts and page actions by `BrowserUI`'s string identifiers rather than by enums here: what the layouts and actions are belongs to the interface, which can add one without a change in this package. It keeps the hidden ones, not the enabled ones, so a layout or action added later is shown until turned off. Rejected: moving the interface's enums here, as was done for `SearchProvider` (a provider is data a store must understand; a layout is not).
 
 - Ended downloads (issue 507) are kept as `DownloadRecord`s (source, file, size, failure, when it ended) in one JSON document, like the session: at most a hundred, newest first, read and written whole, never queried. A download in progress is not kept; one that a relaunch interrupted is lost.
 - Clearing history (`deleteVisits(in:)` and `deleteAllVisits()`) also deletes the icons of sites that no remaining page and no bookmark is on (issue 487), in the same transaction, so the icon table does not list the sites someone cleared. Deleting a single visit does not prune: it would read every page's URL for one row. The hosts are compared in Swift with `SiteKey`, because the stored addresses are not split by host. Zoom levels are kept: a zoom is a preference someone set, not a record of a visit.

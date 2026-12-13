@@ -3,6 +3,7 @@ public import Foundation
 /// The choices a person makes in the browser's settings.
 public struct BrowserSettings: Codable, Equatable, Sendable {
   private enum CodingKeys: String, CodingKey {
+    case drawers
     case homeURL
     case restoresLastSession
     case searchProvider
@@ -18,18 +19,24 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
   /// open when it last quit.
   public var restoresLastSession: Bool
 
+  /// What the browser window's drawers offer and how they are drawn.
+  public var drawers: DrawerSettings
+
   /// - Parameters:
   ///   - homeURL: Defaults to `https://example.com/`.
   ///   - searchProvider: Defaults to ``SearchProvider/duckDuckGo``.
   ///   - restoresLastSession: Defaults to `true`.
+  ///   - drawers: Defaults to everything shown, in color.
   public init(
     homeURL: URL? = URL(string: "https://example.com/"),
     searchProvider: SearchProvider = .duckDuckGo,
-    restoresLastSession: Bool = true
+    restoresLastSession: Bool = true,
+    drawers: DrawerSettings = DrawerSettings()
   ) {
     self.homeURL = homeURL
     self.searchProvider = searchProvider
     self.restoresLastSession = restoresLastSession
+    self.drawers = drawers
   }
 
   /// Reads settings saved by any version: a setting missing from what was
@@ -46,6 +53,8 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
     restoresLastSession =
       try container.decodeIfPresent(Bool.self, forKey: .restoresLastSession)
       ?? defaults.restoresLastSession
+    drawers =
+      try container.decodeIfPresent(DrawerSettings.self, forKey: .drawers) ?? defaults.drawers
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -53,5 +62,6 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
     try container.encode(homeURL, forKey: .homeURL)
     try container.encode(searchProvider, forKey: .searchProvider)
     try container.encode(restoresLastSession, forKey: .restoresLastSession)
+    try container.encode(drawers, forKey: .drawers)
   }
 }

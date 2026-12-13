@@ -1,0 +1,1 @@
+- Added drawer settings: hidden tab layouts and page actions, thumbnail styles, dimming, and action colors.

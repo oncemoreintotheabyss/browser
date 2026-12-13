@@ -1,0 +1,1 @@
+- Pages can be given the Fetch header rules their Headers class applies.

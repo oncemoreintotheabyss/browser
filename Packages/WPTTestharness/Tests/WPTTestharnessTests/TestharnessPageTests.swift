@@ -83,6 +83,14 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(page("script-test.any.js").url.hasSuffix("/script-test.any.html"))
   }
 
+  @Test func thePagesHeaderRulesReachItsRealm() throws {
+    let results = try page("headers.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules())
+
+    #expect(results.caseResults.map(\.outcome) == [.pass])
+  }
+
   @Test func anUncaughtExceptionIsAnErrorOfThePage() throws {
     let results = try run("missing-api.html")
 

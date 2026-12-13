@@ -55,12 +55,16 @@ public struct TestharnessPage: Sendable {
   public func run(
     engine: any PageScriptEngine,
     selectors: any SelectorParsing,
-    computedStyle: any ComputedStyleReading
+    computedStyle: any ComputedStyleReading,
+    headerRules: (any FetchHeaderRules)? = nil,
+    urls: (any URLParsing)? = nil
   ) throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
-    let host = DocumentHost(selectors: selectors, computedStyle: computedStyle, timers: timers)
+    let host = DocumentHost(
+      selectors: selectors, computedStyle: computedStyle, timers: timers,
+      headerRules: headerRules, urls: urls)
     var reported: ReportedResults?
     var errors: [ScriptError] = []
     let realm = engine.makeWindowRealm(

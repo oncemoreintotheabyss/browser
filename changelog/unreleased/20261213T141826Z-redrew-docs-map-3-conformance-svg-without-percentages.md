@@ -1,0 +1,1 @@
+- Redrew docs/map/3-conformance.svg without percentages; it links to the conformance site for the numbers.

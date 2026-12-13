@@ -30,12 +30,14 @@ extension DOMTree {
     documents[Int(row(of: nodeDocument(of: node)).payload)].origin
   }
 
-  /// Sets the origin of `document`. Does nothing when it is not a document.
+  /// Sets the origin of `document`, whose domain is then null. Does nothing
+  /// when it is not a document.
   ///
   /// https://dom.spec.whatwg.org/#concept-document-origin
   public mutating func setOrigin(_ origin: DocumentOrigin, of document: NodeID) {
     let row = self.row(of: document)
     guard row.kind == .document else { return }
     documents[Int(row.payload)].origin = origin
+    documents[Int(row.payload)].domain = nil
   }
 }

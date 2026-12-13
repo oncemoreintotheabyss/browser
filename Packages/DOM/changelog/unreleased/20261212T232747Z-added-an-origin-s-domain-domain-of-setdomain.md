@@ -1,0 +1,1 @@
+- Added an origin's domain (domain(of:), setDomain(_:of:)) and same origin-domain (isSameOriginDomain(_:as:in:)); == on DocumentOrigin is still same origin.

@@ -1,0 +1,1 @@
+- Counted charset-parameter.window.js once in the wpt mimesniff row, as run by DocumentLoader.

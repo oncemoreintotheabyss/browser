@@ -64,6 +64,8 @@ The expected failures are listed per upstream file in `Tests/WebURLTests/Expecte
 
 `ConformanceRatchet` also writes each file's counts to `.build/conformance/` under the name `wpt url`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
+`urltestdata.json` and `urltestdata-javascript-only.json` run on ConformanceRunner instead (issue 1319): its `JSONDataFile` adapter and `Ratchet`, with their expected failures in `Tests/ExpectedFailures/wpt/url/resources/` (no file while none fail) and the shared `CONFORMANCE_RATCHET=tighten` or `record` switch. The other files move to it one by one.
+
 Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the two subtests of `url-searchparams.any.js` about the JavaScript objects, which count toward its upstream total, the subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total too, and `idlharness` and the other tests of the JavaScript interface itself. `WPTNotRunYetTests` reports each of these as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's, less what FormEncoding and HTMLElements report.
 
 ### URL Pattern results

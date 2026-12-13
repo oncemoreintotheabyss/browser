@@ -1,0 +1,1 @@
+- The css/selectors pages Style now runs for computed style leave this package's not-run list.

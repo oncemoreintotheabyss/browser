@@ -65,30 +65,13 @@ public struct TestharnessPage: Sendable {
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls)
-    var reported: ReportedResults?
-    var errors: [ScriptError] = []
-    let realm = engine.makeWindowRealm(
-      console: { message in
-        if reported == nil { reported = ReportedResults(line: message.text) }
-      },
-      document: host)
-    var runner = PageScriptRunner(
-      realm: realm, documentURL: url, externalScripts: scripts,
-      reportError: { errors.append($0) }, document: host)
-    var tree = DocumentTree()
-    _ = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
-    runner.finishParsing(in: &tree)
+    let run = PageRun(url: url, engine: engine, host: host)
+    var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
-      do throws(ScriptError) {
-        try realm.runClassicScript(ScriptSource(text: Self.loadEvents, url: url))
-      } catch {
-        errors.append(error)
-      }
-      timers.run(until: { reported != nil }, limit: Self.timeLimit)
+      run.fireLoadEvents()
+      timers.run(until: { run.isFinished }, limit: Self.timeLimit)
     }
-    return TestharnessResults(
-      harnessStatus: reported.flatMap { TestharnessResults.HarnessStatus(rawValue: $0.status) },
-      harnessMessage: reported?.message, subtests: reported?.subtests ?? [], scriptErrors: errors)
+    return run.results
   }
 
   /// "The end" of parsing, for the events a test page waits on: `DOMContentLoaded` at the

@@ -1,0 +1,55 @@
+import DocumentParser
+import PageScripts
+import ScriptEngineInterface
+
+/// One run of a test page: its realm, its host, and what its scripts reported and threw so
+/// far.
+@MainActor
+final class PageRun {
+  let host: DocumentHost
+  private let url: String
+  private var realm: (any ScriptRealm)?
+  private var reported: ReportedResults?
+  private var errors: [ScriptError] = []
+
+  init(url: String, engine: any PageScriptEngine, host: DocumentHost) {
+    self.url = url
+    self.host = host
+    realm = engine.makeWindowRealm(
+      console: { [weak self] message in
+        guard let self, reported == nil else { return }
+        reported = ReportedResults(line: message.text)
+      },
+      document: host)
+  }
+
+  /// Whether the harness has reported its results.
+  var isFinished: Bool { reported != nil }
+
+  /// Parses `html`, running its scripts, and returns the tree.
+  func parse(_ html: String, scripts: [String: ScriptSource]) -> DocumentTree {
+    guard let realm else { return DocumentTree() }
+    var runner = PageScriptRunner(
+      realm: realm, documentURL: url, externalScripts: scripts,
+      reportError: { [weak self] in self?.errors.append($0) }, document: host)
+    var tree = DocumentTree()
+    _ = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
+    runner.finishParsing(in: &tree)
+    return tree
+  }
+
+  /// Fires `DOMContentLoaded` and `load`, with the host holding the tree.
+  func fireLoadEvents() {
+    do throws(ScriptError) {
+      try realm?.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))
+    } catch {
+      errors.append(error)
+    }
+  }
+
+  var results: TestharnessResults {
+    TestharnessResults(
+      harnessStatus: reported.flatMap { TestharnessResults.HarnessStatus(rawValue: $0.status) },
+      harnessMessage: reported?.message, subtests: reported?.subtests ?? [], scriptErrors: errors)
+  }
+}

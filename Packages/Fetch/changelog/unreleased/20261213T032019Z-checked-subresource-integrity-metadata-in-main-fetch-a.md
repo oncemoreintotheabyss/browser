@@ -1,0 +1,1 @@
+- Checked subresource integrity metadata in main fetch: a body that does not match the strongest hashes, an opaque response, or a null body is a network error.

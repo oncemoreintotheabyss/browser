@@ -49,6 +49,12 @@ struct Box: Hashable, Sendable {
   /// lays out in an anonymous fieldset content box.
   var isFieldset = false
 
+  /// A fieldset's rendered legend: none, or one. It is not among the
+  /// children, which are the anonymous fieldset content box's: it is laid
+  /// out over the fieldset's top border (see ``RenderedLegend``). An array
+  /// because a struct cannot hold an optional of itself.
+  var renderedLegends: [Box] = []
+
   /// Whether the box is a flex item: an in-flow child of a flex container,
   /// which lays out its contents in a formatting context of its own.
   var isFlexItem = false

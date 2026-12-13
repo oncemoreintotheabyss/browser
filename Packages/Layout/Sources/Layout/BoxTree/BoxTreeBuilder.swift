@@ -53,7 +53,12 @@ struct BoxTreeBuilder {
   /// element with `display: contents` or an inline box split around a block,
   /// several.
   func boxes(for node: StyledNodeID) -> [Box] {
-    let style = tree.style(of: node)
+    boxes(for: node, style: tree.style(of: node))
+  }
+
+  /// The boxes a styled node generates with `style` in place of its
+  /// computed style.
+  func boxes(for node: StyledNodeID, style: ComputedStyle) -> [Box] {
     if let text = tree.text(of: node) {
       return [Box(kind: .text(text), node: node, style: style)]
     }

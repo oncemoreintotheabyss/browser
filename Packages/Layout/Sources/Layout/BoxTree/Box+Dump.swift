@@ -30,6 +30,12 @@ extension Box {
       markerLines[0] += " outside-marker"
       lines += markerLines
     }
+    for legend in renderedLegends {
+      var legendLines: [String] = []
+      legend.appendDump(depth: depth + 1, to: &legendLines)
+      legendLines[0] += " rendered-legend"
+      lines += legendLines
+    }
     for child in children {
       child.appendDump(depth: depth + 1, to: &lines)
     }

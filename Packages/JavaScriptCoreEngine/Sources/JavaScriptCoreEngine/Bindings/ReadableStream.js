@@ -342,57 +342,9 @@
       return acquireReader(this);
     }
 
-    // https://streams.spec.whatwg.org/#readable-stream-default-tee
     tee() {
-      const stream = check(streams, this);
-      const reader = readers.get(acquireReader(this));
-      let reading = false;
-      let readAgain = false;
-      const canceled = [false, false];
-      const reasons = [undefined, undefined];
-      const cancelPromise = deferred();
-      const branches = [];
-      const pull = () => {
-        if (reading) {
-          readAgain = true;
-          return Promise.resolve();
-        }
-        reading = true;
-        read(reader, {
-          chunk: (chunk) => {
-            queueMicrotask(() => {
-              readAgain = false;
-              branches.forEach((branch, index) => {
-                if (!canceled[index]) controllerEnqueue(streams.get(branch).controller, chunk);
-              });
-              reading = false;
-              if (readAgain) pull();
-            });
-          },
-          close: () => {
-            reading = false;
-            branches.forEach((branch, index) => {
-              if (!canceled[index]) controllerClose(streams.get(branch).controller);
-            });
-            if (!canceled[0] || !canceled[1]) cancelPromise.resolve(undefined);
-          },
-          error: () => { reading = false; },
-        });
-        return Promise.resolve();
-      };
-      const cancelBranch = (index) => (reason) => {
-        canceled[index] = true;
-        reasons[index] = reason;
-        if (canceled[1 - index]) cancelPromise.resolve(cancel(stream, reasons));
-        return cancelPromise.promise;
-      };
-      branches.push(new ReadableStream({ pull, cancel: cancelBranch(0) }, { highWaterMark: 0 }));
-      branches.push(new ReadableStream({ pull, cancel: cancelBranch(1) }, { highWaterMark: 0 }));
-      reader.closed.promise.catch((reason) => {
-        branches.forEach((branch) => controllerError(streams.get(branch).controller, reason));
-        if (!canceled[0] || !canceled[1]) cancelPromise.resolve(undefined);
-      });
-      return branches;
+      check(streams, this);
+      return tee(this, false);
     }
 
     values(options = undefined) {
@@ -406,6 +358,70 @@
   Object.defineProperty(ReadableStream.prototype, Symbol.asyncIterator, {
     value: ReadableStream.prototype.values, writable: true, configurable: true,
   });
+
+  // A copy of a buffer source chunk, as structured cloning makes one; other chunks as they are.
+  // https://html.spec.whatwg.org/multipage/structured-data.html#structuredclone
+  function cloneChunk(chunk) {
+    if (chunk instanceof ArrayBuffer) return chunk.slice(0);
+    if (chunk instanceof DataView) return new DataView(chunk.buffer.slice(0), chunk.byteOffset, chunk.byteLength);
+    if (ArrayBuffer.isView(chunk)) return new chunk.constructor(chunk.buffer.slice(0), chunk.byteOffset, chunk.length);
+    return chunk;
+  }
+
+  // https://streams.spec.whatwg.org/#readable-stream-default-tee
+  function tee(streamObject, cloneForBranch2) {
+    const stream = streams.get(streamObject);
+    const reader = readers.get(acquireReader(streamObject));
+    let reading = false;
+    let readAgain = false;
+    const canceled = [false, false];
+    const reasons = [undefined, undefined];
+    const cancelPromise = deferred();
+    const branches = [];
+    const pull = () => {
+      if (reading) {
+        readAgain = true;
+        return Promise.resolve();
+      }
+      reading = true;
+      read(reader, {
+        chunk: (chunk) => {
+          queueMicrotask(() => {
+            readAgain = false;
+            branches.forEach((branch, index) => {
+              const value = index === 1 && cloneForBranch2 ? cloneChunk(chunk) : chunk;
+              if (!canceled[index]) controllerEnqueue(streams.get(branch).controller, value);
+            });
+            reading = false;
+            if (readAgain) pull();
+          });
+        },
+        close: () => {
+          reading = false;
+          branches.forEach((branch, index) => {
+            if (!canceled[index]) controllerClose(streams.get(branch).controller);
+          });
+          if (!canceled[0] || !canceled[1]) cancelPromise.resolve(undefined);
+        },
+        error: () => { reading = false; },
+      });
+      return Promise.resolve();
+    };
+    const cancelBranch = (index) => (reason) => {
+      canceled[index] = true;
+      reasons[index] = reason;
+      if (canceled[1 - index]) cancelPromise.resolve(cancel(stream, reasons));
+      return cancelPromise.promise;
+    };
+    branches.push(new ReadableStream({ pull, cancel: cancelBranch(0) }, { highWaterMark: 0 }));
+    branches.push(new ReadableStream({ pull, cancel: cancelBranch(1) }, { highWaterMark: 0 }));
+    reader.closed.promise.catch((reason) => {
+      branches.forEach((branch) => controllerError(streams.get(branch).controller, reason));
+      if (!canceled[0] || !canceled[1]) cancelPromise.resolve(undefined);
+    });
+    return branches;
+  }
+  bindings.teeForClone = (streamObject) => tee(streamObject, true);
 
   // https://streams.spec.whatwg.org/#rs-asynciterator
   const iterations = new WeakMap();
@@ -473,29 +489,41 @@
       },
     });
   };
+  // Reads through read requests rather than promises of result objects, so that a page's
+  // Object.prototype.then cannot step in.
   // https://fetch.spec.whatwg.org/#body-fully-read
-  bindings.readWholeStream = async function (object) {
+  bindings.readWholeStream = function (object) {
     const reader = readers.get(acquireReader(object));
+    const result = deferred();
     const chunks = [];
-    for (;;) {
-      const { value, done } = await readPromise(reader);
-      if (done) return bindings.joinBytes(chunks);
-      if (!(value instanceof Uint8Array)) {
-        const reason = new TypeError("A body chunk must be a Uint8Array");
-        await cancel(reader.stream, reason);
-        throw reason;
-      }
-      chunks.push(value);
-    }
+    const step = () => read(reader, {
+      chunk: (value) => {
+        if (!(value instanceof Uint8Array)) {
+          const reason = new TypeError("A body chunk must be a Uint8Array");
+          cancel(reader.stream, reason);
+          result.reject(reason);
+          return;
+        }
+        chunks.push(value);
+        queueMicrotask(step);
+      },
+      close: () => result.resolve(bindings.joinBytes(chunks)),
+      error: (reason) => result.reject(reason),
+    });
+    step();
+    return result.promise;
   };
   bindings.proxyStream = function (object) {
     const reader = readers.get(acquireReader(object));
     return new ReadableStream({
       pull(controller) {
-        return readPromise(reader).then(({ value, done }) => {
-          if (done) controller.close();
-          else controller.enqueue(value);
+        const pulled = deferred();
+        read(reader, {
+          chunk: (value) => { controller.enqueue(value); pulled.resolve(); },
+          close: () => { controller.close(); pulled.resolve(); },
+          error: (reason) => { controller.error(reason); pulled.resolve(); },
         });
+        return pulled.promise;
       },
       cancel(reason) { return cancel(reader.stream, reason); },
     }, { highWaterMark: 0 });

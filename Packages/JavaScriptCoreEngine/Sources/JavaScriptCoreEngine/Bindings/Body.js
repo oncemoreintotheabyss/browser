@@ -66,7 +66,7 @@
       bindings.setBody(to, body.bytes === null ? null : body.bytes.slice());
       return;
     }
-    const [mine, theirs] = body.stream.tee();
+    const [mine, theirs] = bindings.teeForClone(body.stream);
     body.stream = mine;
     bindings.setBody(to, body.bytes === null ? null : body.bytes.slice(), theirs);
   };

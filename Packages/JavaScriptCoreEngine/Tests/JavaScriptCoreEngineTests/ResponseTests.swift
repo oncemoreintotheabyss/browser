@@ -16,4 +16,17 @@ import Testing
       ]
     )
   }
+
+  @Test func blobFormDataAndSearchParamsBodiesCarryTheirTypes() throws {
+    let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
+    try page.run("body-kinds.js")
+
+    #expect(
+      page.messages == [
+        "text/x application/x-www-form-urlencoded;charset=UTF-8 true",
+        "text/html a=1+2 \"line\\r\\nbreak\" f.txt text/x \u{e9} TypeError TypeError",
+        "data",
+      ]
+    )
+  }
 }

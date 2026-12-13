@@ -47,6 +47,8 @@ final class DOMBindings {
     "Blob",
     "FormData",
     "URLSearchParams",
+    "MIMEType",
+    "Multipart",
     "Headers",
     "Body",
     "Response",

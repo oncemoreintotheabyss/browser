@@ -154,6 +154,7 @@
       }
       requests.set(this, request);
       request.headers = headers;
+      bindings.setBodyHeaders(this, headers);
       if (!isInitEmpty) {
         const given = options.headers !== undefined ? options.headers : request.headerList.slice();
         headersState.list = [];

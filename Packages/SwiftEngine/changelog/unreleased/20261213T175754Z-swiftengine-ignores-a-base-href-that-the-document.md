@@ -1,0 +1,1 @@
+- SwiftEngine ignores a <base href> that the document's Content Security Policy base-uri blocks.

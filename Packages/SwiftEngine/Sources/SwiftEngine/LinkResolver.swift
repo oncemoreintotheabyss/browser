@@ -1,4 +1,5 @@
 import DOM
+import WebSecurity
 import WebURL
 
 /// Finds the link a node is part of and the address it goes to.
@@ -11,21 +12,25 @@ struct LinkResolver: Sendable {
 
   /// The address relative links are resolved against: the first `base`
   /// element with an `href`, resolved against the document's address, or
-  /// the document's address when there is none or it does not parse.
+  /// the document's address when there is none, it does not parse, or the
+  /// document's CSP list blocks it (`base-uri`).
   ///
   /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url
+  /// https://html.spec.whatwg.org/multipage/semantics.html#set-the-frozen-base-url
   let baseURL: WebURL
 
-  init(tree: DOMTree, document: NodeID, documentURL: WebURL) {
+  init(tree: DOMTree, document: NodeID, documentURL: WebURL, cspList: CSPList? = nil) {
     self.tree = tree
     self.document = document
     self.documentURL = documentURL
     let base = tree.descendants(of: document).first { node in
       Self.isHTMLElement(node, named: "base", in: tree) && tree.attribute("href", of: node) != nil
     }
-    baseURL =
-      base.flatMap { tree.attribute("href", of: $0) }.flatMap { WebURL($0, base: documentURL) }
-      ?? documentURL
+    let frozen = base.flatMap { tree.attribute("href", of: $0) }.flatMap {
+      WebURL($0, base: documentURL)
+    }
+    let isBlocked = frozen.map { cspList?.shouldBlockBase($0).isBlocked == true } ?? false
+    baseURL = isBlocked ? documentURL : frozen ?? documentURL
   }
 
   /// The address of the nearest `a` or `area` element with an `href` that

@@ -100,7 +100,8 @@ struct RenderedPage: Sendable {
     linkResolver = LinkResolver(
       tree: document.tree.dom,
       document: document.document,
-      documentURL: document.url
+      documentURL: document.url,
+      cspList: (policy as? DocumentInlinePolicy)?.cspList
     )
     indicatedPartFinder = IndicatedPartFinder(tree: document.tree.dom, document: document.document)
     let start = ContinuousClock.now

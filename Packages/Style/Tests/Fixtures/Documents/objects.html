@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- object elements (HTML Standard, section 4.8.7): one with a data attribute that is not empty fetches it, and shows it as an image when it is one (section 15.4.4). Their width and height attributes map to the width and height properties (section 15.4.3), as img's do. Each title says what the two must compute to. -->
+<title>Object elements</title>
+<p>
+  <object data="a.png" width="40" height="20" title="width 40px, height 20px"><span>fallback</span></object>
+  <object data="b.html" width="50%" title="width 50%, height auto">fallback</object>
+  <object data="" title="width and height auto">no data</object>
+  <object title="width and height auto">no data attribute</object>
+  <object data="c.png" style="display: none" title="not rendered, but fetches its data"></object>
+  <span width="10" height="10">not an object: no hints</span>
+</p>

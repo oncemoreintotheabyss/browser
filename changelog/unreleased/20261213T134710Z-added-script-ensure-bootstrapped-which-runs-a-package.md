@@ -1,0 +1,1 @@
+- Added script/ensure-bootstrapped, which runs a package's script/bootstrap when it has not run since the script last changed, and stamps it in .build/.

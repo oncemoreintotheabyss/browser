@@ -71,14 +71,19 @@ enum WPTRedirect {
   /// winning as Python's dictionary does.
   static func queryParameters(_ query: String) -> [(name: String, value: String)] {
     var parameters: [(name: String, value: String)] = []
-    for pair in query.split(separator: "&") {
-      let parts = pair.split(separator: "=", maxSplits: 1).map(String.init)
-      let name = decoded(parts[0])
-      let value = parts.count > 1 ? decoded(parts[1]) : ""
+    for (name, value) in allQueryParameters(query) {
       parameters.removeAll { $0.name == name }
       parameters.append((name, value))
     }
     return parameters
+  }
+
+  /// Every pair, repeated names included, in order: what wptserve's `get_list` reads.
+  static func allQueryParameters(_ query: String) -> [(name: String, value: String)] {
+    query.split(separator: "&").map { pair in
+      let parts = pair.split(separator: "=", maxSplits: 1).map(String.init)
+      return (decoded(parts[0]), parts.count > 1 ? decoded(parts[1]) : "")
+    }
   }
 
   /// The bytes a percent-encoded value stands for, one scalar per byte, as wptserve reads a

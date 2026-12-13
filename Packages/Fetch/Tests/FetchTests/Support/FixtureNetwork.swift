@@ -38,9 +38,15 @@ final class FixtureNetwork: HTTPNetwork {
       return WPTCrossOriginResourcePolicy.redirect(to: request)
     }
     switch name {
+    case "bad-br-body.py": return WPTBadContentEncoding.response(coding: "br")
+    case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
+    case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
+    case "content-type.py": return try WPTContentType.response(to: request)
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
     case "hello.py": return WPTCrossOriginResourcePolicy.hello(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
+    case "nosniff.py": return try WPTNosniff.response(to: request)
+    case "parse-headers.py": return try WPTParseHeaders.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
     case "preflight-unterminated-body.py": return WPTPreflightUnterminatedBody.response(to: request)
     case "redirect-empty-location.py": return WPTRedirect.emptyLocationResponse(to: url)
@@ -59,13 +65,19 @@ final class FixtureNetwork: HTTPNetwork {
   }
 
   /// `Tests/Fixtures/Responses/<name>.asis`, read by `HTTP1ResponseParser`. With no such file,
-  /// a `web-platform.test` host answers 404, as wptserve does, and `fixture.test` fails.
+  /// a `web-platform.test` host serves the suite's file at the URL's path, as wptserve does
+  /// (`WPTStaticFile`), or a 404; `fixture.test` fails.
   private func fileResponse(name: String, for request: Request) throws -> Response {
     let file = Self.folder.appending(path: name + ".asis")
     guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
       let host = request.currentURL.host?.serialized ?? ""
       guard host.hasSuffix("web-platform.test") else { throw NotFound() }
-      return Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
+      let url = request.currentURL
+      let status = WPTPipe.status(in: url.query ?? "") ?? 200
+      let isHeadRequest = request.method == .head
+      return try WPTStaticFile.response(
+        path: url.path.serialized, status: status, isHeadRequest: isHeadRequest)
+        ?? Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
     }
     // The same HTTP/1.1 parser the real network uses reads the file.
     var parser = HTTP1ResponseParser(isHeadRequest: request.method == .head)

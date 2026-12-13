@@ -11,12 +11,15 @@ import WPTSubtests
   /// through the data file they read, whose cases are reported instead.
   static let filesRun: Set<String> = [
     "fetch/api/basic/accept-header.any.js",
+    "fetch/api/basic/header-value-combining.any.js",
+    "fetch/api/basic/header-value-null-byte.any.js",
     "fetch/api/basic/integrity.sub.any.js",
     "fetch/api/basic/mode-no-cors.sub.any.js",
     "fetch/api/basic/mode-same-origin.any.js",
     "fetch/api/basic/referrer.any.js",
     "fetch/api/basic/request-forbidden-headers.any.js",
     "fetch/api/basic/request-head.any.js",
+    "fetch/api/basic/request-headers-case.any.js",
     "fetch/api/basic/request-headers-nonascii.any.js",
     "fetch/api/basic/request-headers.any.js",
     "fetch/api/basic/request-referrer.any.js",
@@ -61,7 +64,18 @@ import WPTSubtests
     "fetch/api/redirect/redirect-schemes.any.js",
     "fetch/api/redirect/redirect-to-dataurl.any.js",
     "fetch/api/request/request-bad-port.any.js",
+    "fetch/content-encoding/br/bad-br-body.https.any.js",
+    "fetch/content-encoding/br/big-br-body.https.any.js",
+    "fetch/content-encoding/br/br-body.https.any.js",
+    "fetch/content-encoding/gzip/bad-gzip-body.any.js",
+    "fetch/content-encoding/gzip/big-gzip-body.https.any.js",
+    "fetch/content-encoding/gzip/gzip-body.any.js",
+    "fetch/content-encoding/zstd/bad-zstd-body.https.any.js",
+    "fetch/content-encoding/zstd/big-window-zstd-body.tentative.https.any.js",
+    "fetch/content-encoding/zstd/big-zstd-body.https.any.js",
+    "fetch/content-encoding/zstd/zstd-body.https.any.js",
     "fetch/content-length/parsing.window.js",
+    "fetch/content-type/response.window.js",
     "fetch/cross-origin-resource-policy/fetch.any.js",
     "fetch/cross-origin-resource-policy/fetch.https.any.js",
     "fetch/cross-origin-resource-policy/scheme-restriction.any.js",
@@ -75,6 +89,8 @@ import WPTSubtests
     "fetch/metadata/fetch-preflight.https.sub.any.js",
     "fetch/metadata/fetch.https.sub.any.js",
     "fetch/metadata/trailing-dot.https.sub.any.js",
+    "fetch/nosniff/parsing-nosniff.window.js",
+    "fetch/security/1xx-response.any.js",
   ]
 
   /// The upstream test files another package's ratchet runs and reports in the "wpt fetch"

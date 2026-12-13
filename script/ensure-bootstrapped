@@ -1,0 +1,24 @@
+#!/bin/sh
+# Bring the current package's bootstrap up to date before its tests. Call it
+# from a package's script/test, after changing into the package folder:
+#
+#   ../../script/ensure-bootstrapped
+#
+# After script/bootstrap succeeds, a stamp in .build/ (gitignored) holds a
+# hash of the bootstrap script. The script holds the suite pins and folder
+# lists, so a changed pin or a newly fetched suite changes the hash. When the
+# stamp is missing or differs, this runs script/bootstrap and writes the stamp
+# again; when it matches, it does nothing and touches no network.
+set -e
+
+stamp=.build/bootstrap-stamp
+current="$(shasum -a 256 script/bootstrap | cut -d ' ' -f 1)"
+
+if [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$current" ]; then
+  exit 0
+fi
+
+echo "==> script/bootstrap is new or changed since it last ran here; running it"
+script/bootstrap
+mkdir -p .build
+echo "$current" > "$stamp"

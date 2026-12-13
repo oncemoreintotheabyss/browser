@@ -1,3 +1,4 @@
+public import CoreGraphics
 public import Foundation
 public import Observation
 public import SwiftUI
@@ -91,4 +92,12 @@ public protocol Page: AnyObject, Observable {
   /// Removes find's highlights and forgets the text, as closing the find
   /// bar does. A selection or scroll position it left stays.
   func endFind()
+
+  /// A picture of part of the page's content, for a thumbnail of the tab:
+  /// `region` in the page's CSS pixels, measured from the top-left of the
+  /// document as it is laid out now, drawn `width` pixels wide and as tall
+  /// as keeps the region's proportions. Works whether or not the page's
+  /// content view is on screen. What lies outside the content is clear.
+  /// `nil` while there is nothing to draw, or when it cannot be drawn.
+  func snapshot(of region: CGRect, width: Double) async -> CGImage?
 }

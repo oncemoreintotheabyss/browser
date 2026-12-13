@@ -38,6 +38,8 @@ final class HelloPage: Page {
 
   func endFind() {}
 
+  func snapshot(of region: CGRect, width: Double) async -> CGImage? { nil }
+
   func reload() {}
 
   func stopLoading() {}

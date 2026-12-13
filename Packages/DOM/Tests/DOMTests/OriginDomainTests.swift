@@ -105,4 +105,60 @@ import Testing
     let copy = tree.clone(document)
     #expect(tree.domain(of: copy) == "example.com")
   }
+
+  // The clone has the same origin, not a copy of it, so a later domain reaches both.
+  @Test mutating func cloneSharesTheDomainSetLater() {
+    let document = makeDocument(.tuple("https://a.example.com"))
+    let copy = tree.clone(document)
+    tree.setDomain("example.com", of: copy)
+    #expect(tree.domain(of: document) == "example.com")
+  }
+
+  @Test mutating func anInheritedOriginIsTheSameOrigin() {
+    let creator = makeDocument(.tuple("https://a.example.com"), domain: "example.com")
+    let blank = tree.createDocument(language: .html)
+    tree.inheritOrigin(from: creator, into: blank)
+    #expect(tree.origin(of: blank) == tree.origin(of: creator))
+    #expect(tree.domain(of: blank) == "example.com")
+  }
+
+  @Test mutating func aDomainSetLaterInTheCreatorReachesTheInheritor() {
+    let creator = makeDocument(.tuple("https://a.example.com"))
+    let blank = tree.createDocument(language: .html)
+    tree.inheritOrigin(from: creator, into: blank)
+    tree.setDomain("example.com", of: creator)
+    #expect(tree.domain(of: blank) == "example.com")
+    #expect(tree.isSameOriginDomain(creator, as: blank))
+  }
+
+  @Test mutating func aDomainSetLaterInTheInheritorReachesTheCreator() {
+    let creator = makeDocument(.tuple("https://a.example.com"))
+    let blank = tree.createDocument(language: .html)
+    tree.inheritOrigin(from: creator, into: blank)
+    tree.setDomain("example.com", of: blank)
+    #expect(tree.domain(of: creator) == "example.com")
+  }
+
+  @Test mutating func aNewOriginStopsSharing() {
+    let creator = makeDocument(.tuple("https://a.example.com"))
+    let blank = tree.createDocument(language: .html)
+    tree.inheritOrigin(from: creator, into: blank)
+    tree.setOrigin(.tuple("https://a.example.com"), of: blank)
+    tree.setDomain("example.com", of: creator)
+    #expect(tree.domain(of: blank) == nil)
+  }
+
+  @Test mutating func aSameOriginDocumentThatDidNotInheritDoesNotShare() {
+    let first = makeDocument(.tuple("https://a.example.com"))
+    let second = makeDocument(.tuple("https://a.example.com"))
+    tree.setDomain("example.com", of: first)
+    #expect(tree.domain(of: second) == nil)
+  }
+
+  @Test mutating func aSnapshotKeepsItsDomain() {
+    let document = makeDocument(.tuple("https://a.example.com"))
+    let snapshot = tree
+    tree.setDomain("example.com", of: document)
+    #expect(snapshot.domain(of: document) == nil)
+  }
 }

@@ -29,8 +29,10 @@ struct DocumentRecord: Sendable {
   /// The document's about base URL, serialized, or nil. DOM never parses it.
   var aboutBaseURL: String?
   var origin = DocumentOrigin.opaque(OpaqueOriginID())
-  /// The domain of the document's origin: null until `document.domain` sets it.
-  var domain: String?
+  /// Which origin object the document has. Its domain is the tree's
+  /// `originDomains` entry for it, shared by every document with the same
+  /// identity.
+  var originIdentity = OriginIdentity()
   var mode = DocumentMode.noQuirks
   /// The row of this document's inert template document, once one is needed.
   ///
@@ -41,8 +43,8 @@ struct DocumentRecord: Sendable {
   var isInertTemplateDocument = false
 
   /// The record for a copy of this document: the same language, content type,
-  /// URL, encoding, origin (with its domain), and mode, and no inert template
-  /// document of its own yet.
+  /// URL, encoding, origin (the same origin object, so the same domain), and
+  /// mode, and no inert template document of its own yet.
   ///
   /// https://dom.spec.whatwg.org/#clone-a-single-node
   var copied: DocumentRecord {
@@ -52,7 +54,7 @@ struct DocumentRecord: Sendable {
       url: url,
       encodingName: encodingName,
       origin: origin,
-      domain: domain,
+      originIdentity: originIdentity,
       mode: mode
     )
   }

@@ -1,0 +1,1 @@
+- Added `inheritOrigin(from:into:)`: a document that inherits its creator's origin, and a clone, share one origin, so a domain set later in either reaches both.

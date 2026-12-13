@@ -38,6 +38,9 @@ public struct DOMTree: Sendable {
   var templateContentsByTemplate: [UInt32: UInt32] = [:]
   /// The inverse: each template contents' host, keyed by the fragment's row.
   var hostsByFragment: [UInt32: UInt32] = [:]
+  /// The domain of each origin that has one, keyed by the identity its
+  /// documents share. See `OriginDomain.swift`.
+  var originDomains: [OriginIdentity: String] = [:]
   /// Rows that `reclaim(keeping:)` freed, one list per side array (see
   /// `NodeKind.storage`), for new nodes to reuse.
   var freeRows = [[UInt32]](repeating: [], count: NodeKind.storageCount)

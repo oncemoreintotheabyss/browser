@@ -37,6 +37,38 @@ import Testing
     #expect(ReplacedContent(image: 1, naturalWidth: 4, naturalHeight: 0).naturalAspectRatio == nil)
   }
 
+  @Test func aFormControlHasANaturalSizeButNoNaturalAspectRatio() {
+    let field = ReplacedContent(naturalWidth: 160, naturalHeight: 18, hasNaturalAspectRatio: false)
+
+    #expect(loaded.hasNaturalAspectRatio)
+    #expect(field.naturalWidth == 160)
+    #expect(field.naturalHeight == 18)
+    #expect(field.naturalAspectRatio == nil)
+  }
+
+  @Test func readsTheFormControlsFixture() throws {
+    let tree = try Fixture.formControls.styledTree()
+    let replaced = (0..<tree.count).map(StyledNodeID.init(index:))
+      .compactMap { tree.replacedContent(of: $0) }
+
+    #expect(
+      replaced == [
+        ReplacedContent(naturalWidth: 160, naturalHeight: 18, hasNaturalAspectRatio: false),
+        ReplacedContent(naturalWidth: 160, naturalHeight: 36, hasNaturalAspectRatio: false),
+      ])
+  }
+
+  @Test func writesNoNaturalAspectRatioOnlyWhenThereIsNone() throws {
+    let field = ReplacedContent(naturalWidth: 160, naturalHeight: 18, hasNaturalAspectRatio: false)
+
+    let fieldJSON = String(decoding: try JSONEncoder().encode(field), as: UTF8.self)
+    let loadedJSON = String(decoding: try JSONEncoder().encode(loaded), as: UTF8.self)
+
+    #expect(fieldJSON.contains(#""hasNaturalAspectRatio":false"#))
+    #expect(!loadedJSON.contains("hasNaturalAspectRatio"))
+    #expect(try JSONDecoder().decode(ReplacedContent.self, from: Data(fieldJSON.utf8)) == field)
+  }
+
   @Test func readsTheImagesFixture() throws {
     let tree = try Fixture.images.styledTree()
     let replaced = (0..<tree.count).map(StyledNodeID.init(index:))

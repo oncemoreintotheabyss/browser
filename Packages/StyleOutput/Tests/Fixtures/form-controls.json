@@ -1,0 +1,20 @@
+{
+  "root": {
+    "node": 1,
+    "style": { "display": "block" },
+    "children": [
+      {
+        "node": 2,
+        "element": "input",
+        "style": { "display": "inline-block", "width": { "percent": 100 } },
+        "replaced": { "naturalWidth": 160, "naturalHeight": 18, "hasNaturalAspectRatio": false }
+      },
+      {
+        "node": 3,
+        "element": "textarea",
+        "style": { "display": "inline-block" },
+        "replaced": { "naturalWidth": 160, "naturalHeight": 36, "hasNaturalAspectRatio": false }
+      }
+    ]
+  }
+}

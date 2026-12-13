@@ -1,0 +1,21 @@
+import Testing
+
+@MainActor
+@Suite struct RequestTests {
+  @Test func requestsResolveTheirURLAndKeepTheirInit() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      url: "https://example.org/dir/page.html")
+    try page.run("request.js")
+
+    #expect(
+      page.messages == [
+        "POST https://example.org/dir/other.html cors about:client "
+          + "text/plain;charset=UTF-8 1 [object Request]",
+        "POST https://example.org/dir/other.html true",
+        "TypeError TypeError TypeError TypeError TypeError TypeError",
+        "text hi true true",
+      ]
+    )
+  }
+}

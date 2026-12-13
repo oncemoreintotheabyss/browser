@@ -84,17 +84,18 @@ extension JSRuntime {
       throw runtime.makeError(.typeError, "Bind must be called on a function")
     }
     let arguments = runtime.arguments(call)
+    let prototype = try runtime.getPrototypeOf(target)
     let bound = runtime.heap.makeBoundFunction(
       BoundFunctionSlots(
         target: target, boundThis: arguments.first ?? .undefined,
         boundArguments: Array(arguments.dropFirst())),
-      prototype: runtime.heap.getPrototypeOf(target))
+      prototype: prototype)
     // Reading the target's length and name may run getters.
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
     _ = runtime.heap.root(.object(bound))
     var length = 0.0
-    if runtime.heap.getOwnProperty(target, runtime.keys.length) != nil,
+    if try runtime.hasOwnProperty(target, runtime.keys.length),
       let targetLength = try runtime.get(target, runtime.keys.length, receiver: call.this).number
     {
       length = max(0, toIntegerOrInfinity(targetLength) - Double(max(arguments.count - 1, 0)))

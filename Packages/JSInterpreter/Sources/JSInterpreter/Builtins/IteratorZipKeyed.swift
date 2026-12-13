@@ -18,9 +18,9 @@ extension JSRuntime {
     defer { runtime.heap.closeRootScope(scope) }
     _ = runtime.heap.root(paddingOption)
     var entries: [JSValue] = []
-    for key in runtime.heap.ownPropertyKeys(iterables) {
+    for key in try runtime.ownPropertyKeys(iterables) {
       try runtime.countStep()
-      guard runtime.heap.getOwnProperty(iterables, key)?.enumerable == true else { continue }
+      guard try runtime.isEnumerableOwnProperty(iterables, key) else { continue }
       do {
         let value = try runtime.get(iterables, key, receiver: .object(iterables))
         if value.isUndefined { continue }

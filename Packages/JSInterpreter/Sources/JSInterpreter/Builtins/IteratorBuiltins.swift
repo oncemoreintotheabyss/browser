@@ -90,7 +90,7 @@ extension JSRuntime {
           .typeError, "Cannot assign to '\(runtime.keyDescription(key))' of Iterator.prototype")
       }
       let value = runtime.argument(call, 0)
-      if runtime.heap.getOwnProperty(object, key) == nil {
+      if try runtime.getOwnProperty(object, key) == nil {
         try runtime.createDataPropertyOrThrow(object, key, value)
       } else {
         try runtime.setOrThrow(object, key, value)

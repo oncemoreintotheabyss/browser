@@ -119,13 +119,13 @@ extension JSRuntime {
     set(first.advanced(by: 2), state, object.map(JSValue.object) ?? .undefined)
     var visited: Set<PropertyKey> = []
     while let current = object {
-      for key in heap.ownPropertyKeys(current) where key.symbol == nil && !visited.contains(key) {
+      for key in try ownPropertyKeys(current) where key.symbol == nil && !visited.contains(key) {
         visited.insert(key)
-        if heap.getOwnProperty(current, key)?.enumerable == true {
+        if try isEnumerableOwnProperty(current, key) {
           keyValues.append(heap.value(of: key))
         }
       }
-      object = heap.getPrototypeOf(current)
+      object = try getPrototypeOf(current)
     }
     set(first, state, .object(try makeArray(keyValues, prototype: realm(state).arrayPrototype)))
     set(first.advanced(by: 1), state, .number(0))
@@ -144,7 +144,7 @@ extension JSRuntime {
       let key = try get(keys, .index(position), receiver: .object(keys))
       position += 1
       set(first.advanced(by: 1), state, .number(Double(position)))
-      if heap.hasProperty(object, try toPropertyKey(key)) {
+      if try hasProperty(object, toPropertyKey(key)) {
         set(destination, state, key)
         return true
       }

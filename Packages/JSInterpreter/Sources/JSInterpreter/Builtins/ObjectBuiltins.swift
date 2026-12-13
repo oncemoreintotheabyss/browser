@@ -45,7 +45,7 @@ extension JSRuntime {
   {
     let key = try runtime.toPropertyKey(runtime.argument(call, 0))
     let object = try runtime.toObject(call.this)
-    return .boolean(runtime.heap.getOwnProperty(object, key) != nil)
+    return .boolean(try runtime.hasOwnProperty(object, key))
   }
 
   static func objectPropertyIsEnumerable(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -53,7 +53,7 @@ extension JSRuntime {
   {
     let key = try runtime.toPropertyKey(runtime.argument(call, 0))
     let object = try runtime.toObject(call.this)
-    return .boolean(runtime.heap.getOwnProperty(object, key)?.enumerable == true)
+    return .boolean(try runtime.isEnumerableOwnProperty(object, key))
   }
 
   static func objectIsPrototypeOf(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
@@ -61,7 +61,7 @@ extension JSRuntime {
   {
     guard var current = runtime.argument(call, 0).object else { return .false }
     let object = try runtime.toObject(call.this)
-    while let next = runtime.heap.getPrototypeOf(current) {
+    while let next = try runtime.getPrototypeOf(current) {
       if next == object { return .true }
       current = next
     }
@@ -100,7 +100,7 @@ extension JSRuntime {
     -> JSValue
   {
     let target = try runtime.toObject(runtime.argument(call, 0))
-    return runtime.heap.getPrototypeOf(target).map(JSValue.object) ?? .null
+    return try runtime.getPrototypeOf(target).map(JSValue.object) ?? .null
   }
 
   static func objectGetOwnPropertyDescriptor(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -108,7 +108,7 @@ extension JSRuntime {
   {
     let target = try runtime.toObject(runtime.argument(call, 0))
     let key = try runtime.toPropertyKey(runtime.argument(call, 1))
-    guard let descriptor = runtime.heap.getOwnProperty(target, key) else { return .undefined }
+    guard let descriptor = try runtime.getOwnProperty(target, key) else { return .undefined }
     return .object(runtime.fromPropertyDescriptor(descriptor))
   }
 
@@ -126,13 +126,13 @@ extension JSRuntime {
     -> JSValue
   {
     guard let target = runtime.argument(call, 0).object else { return .false }
-    return .boolean(runtime.heap.isExtensible(target))
+    return .boolean(try runtime.isExtensible(target))
   }
 
   static func objectPreventExtensions(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    if let target = runtime.argument(call, 0).object, !runtime.heap.preventExtensions(target) {
+    if let target = runtime.argument(call, 0).object, try !runtime.preventExtensions(target) {
       throw runtime.makeError(.typeError, "Cannot prevent extensions")
     }
     return runtime.argument(call, 0)
@@ -158,7 +158,7 @@ extension JSRuntime {
     let scope = heap.openRootScope()
     defer { heap.closeRootScope(scope) }
     _ = heap.root(.object(object))
-    var tag = builtinTag(of: object)
+    var tag = try builtinTag(of: object)
     let custom = try get(object, .symbol(symbols.toStringTag), receiver: .object(object))
     if let string = custom.string { tag = heap.repairedSwiftString(of: string) }
     return .string(heap.makeString("[object \(tag)]"))
@@ -166,8 +166,8 @@ extension JSRuntime {
 
   /// The builtinTag of Object.prototype.toString: from the object's kind
   /// and internal slots.
-  private func builtinTag(of object: JSObject) -> String {
-    if heap.isArray(object) { return "Array" }
+  private mutating func builtinTag(of object: JSObject) throws(JSThrow) -> String {
+    if try isArray(.object(object)) { return "Array" }
     if heap.isCallable(.object(object)) { return "Function" }
     if heap.getOwnProperty(object, keys.callee) != nil { return "Arguments" }
     switch heap.internalSlots(of: object).flatMap({ InternalSlotKind(rawValue: $0.kind) }) {

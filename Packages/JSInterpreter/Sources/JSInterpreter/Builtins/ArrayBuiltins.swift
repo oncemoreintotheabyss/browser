@@ -57,7 +57,7 @@ extension JSRuntime {
   /// Array.isArray ( arg ).
   static func arrayIsArray(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue
   {
-    .boolean(runtime.argument(call, 0).object.map { runtime.heap.isArray($0) } ?? false)
+    .boolean(try runtime.isArray(runtime.argument(call, 0)))
   }
 
   /// Array.of ( ...items ).
@@ -92,7 +92,7 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 10.4.2.3: <https://tc39.es/ecma262/#sec-arrayspeciescreate>
   mutating func arraySpeciesCreate(_ original: JSObject, length: Int) throws(JSThrow) -> JSObject {
-    guard heap.isArray(original) else { return try arrayCreate(length) }
+    guard try isArray(.object(original)) else { return try arrayCreate(length) }
     var constructor = try get(original, keys.constructor, receiver: .object(original))
     if let object = constructor.object, heap.isConstructor(constructor),
       try isOtherRealmArrayConstructor(object)
@@ -131,8 +131,8 @@ extension JSRuntime {
   }
 
   /// HasProperty ( O, ! ToString(𝔽(index)) ).
-  mutating func hasElement(_ object: JSObject, _ index: Int) -> Bool {
-    heap.hasProperty(object, indexKey(index))
+  mutating func hasElement(_ object: JSObject, _ index: Int) throws(JSThrow) -> Bool {
+    try hasProperty(object, indexKey(index))
   }
 
   /// The relative index arguments of `slice`, `fill`, `copyWithin`, and

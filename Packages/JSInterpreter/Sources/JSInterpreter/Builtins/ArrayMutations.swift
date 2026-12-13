@@ -24,7 +24,7 @@ extension JSRuntime {
   /// none: the step `shift`, `unshift`, `splice`, and `copyWithin` repeat.
   mutating func moveElement(_ object: JSObject, from: Int, to destination: Int) throws(JSThrow) {
     try countStep()
-    if hasElement(object, from) {
+    if try hasElement(object, from) {
       let value = try element(object, from)
       try setOrThrow(object, indexKey(destination), value)
     } else {
@@ -114,10 +114,10 @@ extension JSRuntime {
     while lower < length / 2 {
       try runtime.countStep()
       let upper = length - lower - 1
-      let lowerExists = runtime.hasElement(object, lower)
+      let lowerExists = try runtime.hasElement(object, lower)
       let lowerValue = lowerExists ? try runtime.element(object, lower) : .undefined
       runtime.heap[lowerSlot] = lowerValue
-      let upperExists = runtime.hasElement(object, upper)
+      let upperExists = try runtime.hasElement(object, upper)
       let upperValue = upperExists ? try runtime.element(object, upper) : .undefined
       runtime.heap[upperSlot] = upperValue
       if upperExists {

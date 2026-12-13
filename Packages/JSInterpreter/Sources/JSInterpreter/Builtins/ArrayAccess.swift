@@ -71,7 +71,7 @@ extension JSRuntime {
     let target = runtime.argument(call, 0)
     for index in start..<length {
       try runtime.countStep()
-      guard runtime.hasElement(object, index) else { continue }
+      guard try runtime.hasElement(object, index) else { continue }
       let element = try runtime.element(object, index)
       if runtime.heap.isStrictlyEqual(element, target) { return .number(Double(index)) }
     }
@@ -93,7 +93,7 @@ extension JSRuntime {
     let target = runtime.argument(call, 0)
     for index in stride(from: Int(start), through: 0, by: -1) {
       try runtime.countStep()
-      guard runtime.hasElement(object, index) else { continue }
+      guard try runtime.hasElement(object, index) else { continue }
       let element = try runtime.element(object, index)
       if runtime.heap.isStrictlyEqual(element, target) { return .number(Double(index)) }
     }

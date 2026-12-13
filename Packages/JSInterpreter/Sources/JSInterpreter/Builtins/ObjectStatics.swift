@@ -32,8 +32,8 @@ extension JSRuntime {
     for source in runtime.arguments(call).dropFirst() where !source.isNullish {
       let from = try runtime.toObject(source)
       _ = runtime.heap.root(.object(from))
-      for key in runtime.heap.ownPropertyKeys(from) {
-        guard runtime.heap.getOwnProperty(from, key)?.enumerable == true else { continue }
+      for key in try runtime.ownPropertyKeys(from) {
+        guard try runtime.isEnumerableOwnProperty(from, key) else { continue }
         let value = try runtime.get(from, key, receiver: .object(from))
         try runtime.setOrThrow(target, key, value)
       }
@@ -64,8 +64,8 @@ extension JSRuntime {
     defer { heap.closeRootScope(scope) }
     _ = heap.root(.object(props))
     var descriptors: [(PropertyKey, PropertyDescriptor)] = []
-    for key in heap.ownPropertyKeys(props) {
-      guard heap.getOwnProperty(props, key)?.enumerable == true else { continue }
+    for key in try ownPropertyKeys(props) {
+      guard try isEnumerableOwnProperty(props, key) else { continue }
       let descriptorObject = try get(props, key, receiver: .object(props))
       _ = heap.root(descriptorObject)
       let descriptor = try toPropertyDescriptor(descriptorObject)
@@ -104,8 +104,8 @@ extension JSRuntime {
     defer { heap.closeRootScope(scope) }
     _ = heap.root(.object(object))
     var results: [JSValue] = []
-    for key in heap.ownPropertyKeys(object) where key.symbol == nil {
-      guard heap.getOwnProperty(object, key)?.enumerable == true else { continue }
+    for key in try ownPropertyKeys(object) where key.symbol == nil {
+      guard try isEnumerableOwnProperty(object, key) else { continue }
       let property = try get(object, key, receiver: .object(object))
       let result = entries ? try arrayFromList([keyValue(key), property]) : property
       _ = heap.root(result)
@@ -140,8 +140,8 @@ extension JSRuntime {
   {
     let object = try runtime.toObject(runtime.argument(call, 0))
     let result = runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype)
-    for key in runtime.heap.ownPropertyKeys(object) {
-      guard let descriptor = runtime.heap.getOwnProperty(object, key) else { continue }
+    for key in try runtime.ownPropertyKeys(object) {
+      guard let descriptor = try runtime.getOwnProperty(object, key) else { continue }
       let descriptorObject = runtime.fromPropertyDescriptor(descriptor)
       try runtime.createDataPropertyOrThrow(result, key, .object(descriptorObject))
     }
@@ -153,7 +153,7 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let object = try runtime.toObject(runtime.argument(call, 0))
-    let symbols = runtime.heap.ownPropertyKeys(object).compactMap { $0.symbol.map(JSValue.symbol) }
+    let symbols = try runtime.ownPropertyKeys(object).compactMap { $0.symbol.map(JSValue.symbol) }
     return try runtime.arrayFromList(symbols)
   }
 
@@ -183,7 +183,7 @@ extension JSRuntime {
   {
     let object = try runtime.toObject(runtime.argument(call, 0))
     let key = try runtime.toPropertyKey(runtime.argument(call, 1))
-    return .boolean(runtime.hasOwnProperty(object, key))
+    return .boolean(try runtime.hasOwnProperty(object, key))
   }
 
   /// Object.is ( value1, value2 ).
@@ -196,7 +196,7 @@ extension JSRuntime {
     -> JSValue
   {
     guard let object = runtime.argument(call, 0).object else { return .true }
-    return .boolean(runtime.testIntegrityLevel(object, frozen: true))
+    return .boolean(try runtime.testIntegrityLevel(object, frozen: true))
   }
 
   /// Object.isSealed ( O ).
@@ -204,7 +204,7 @@ extension JSRuntime {
     -> JSValue
   {
     guard let object = runtime.argument(call, 0).object else { return .true }
-    return .boolean(runtime.testIntegrityLevel(object, frozen: false))
+    return .boolean(try runtime.testIntegrityLevel(object, frozen: false))
   }
 
   /// Object.seal ( O ).

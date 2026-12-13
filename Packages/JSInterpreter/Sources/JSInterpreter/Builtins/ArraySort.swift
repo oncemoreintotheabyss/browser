@@ -15,7 +15,7 @@ extension JSRuntime {
     var items: [JSValue] = []
     for index in 0..<length {
       try runtime.countStep()
-      guard runtime.hasElement(object, index) else { continue }
+      guard try runtime.hasElement(object, index) else { continue }
       let value = try runtime.element(object, index)
       _ = runtime.heap.root(value)
       items.append(value)

@@ -29,7 +29,7 @@ extension JSRuntime {
   private mutating func withHasBinding(_ bindingObject: JSValue, _ key: PropertyKey)
     throws(JSThrow) -> Bool
   {
-    guard let object = bindingObject.object, heap.hasProperty(object, key) else { return false }
+    guard let object = bindingObject.object, try hasProperty(object, key) else { return false }
     let unscopables = try get(object, .symbol(symbols.unscopables), receiver: bindingObject)
     guard let blockList = unscopables.object else { return true }
     return !toBoolean(try get(blockList, key, receiver: unscopables))
@@ -42,7 +42,7 @@ extension JSRuntime {
     _ bindingObject: JSValue, _ key: PropertyKey, _ state: ExecutionState
   ) throws(JSThrow) -> JSValue {
     guard let object = bindingObject.object else { return .undefined }
-    guard heap.hasProperty(object, key) else {
+    guard try hasProperty(object, key) else {
       if !state.isStrict { return .undefined }
       throw makeError(.referenceError, "\(keyDescription(key)) is not defined")
     }
@@ -56,7 +56,7 @@ extension JSRuntime {
     _ bindingObject: JSValue, _ key: PropertyKey, _ value: JSValue, _ state: ExecutionState
   ) throws(JSThrow) {
     guard let object = bindingObject.object else { return }
-    if !heap.hasProperty(object, key), state.isStrict {
+    if try !hasProperty(object, key), state.isStrict {
       throw makeError(.referenceError, "\(keyDescription(key)) is not defined")
     }
     try putValue(bindingObject, key, value, isStrict: state.isStrict)

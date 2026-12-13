@@ -116,7 +116,7 @@ extension ColorFunction {
       }
     }
 
-    private static func component(_ value: CSSComponentValue, _ keywords: [String: Double?])
+    static func component(_ value: CSSComponentValue, _ keywords: [String: Double?])
       -> Component?
     {
       if case .function(let function) = value {

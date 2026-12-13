@@ -56,3 +56,9 @@ color(xyz-d50 0.2004941 0.140872 0.4470838) = #7654CD
 # Section 12: powerless hues give equivalent colors.
 oklch(50% 0 40) = rgb(38.8573% 38.8573% 38.8573%)
 oklch(50% 0 200) = rgb(38.8573% 38.8573% 38.8573%)
+
+# CSS Color 5, section 6: device-cmyk() without a profile, naively
+# converted. The example gives whole sRGB channels, so within half of one.
+device-cmyk(0 81% 81% 30%) = rgb(178 34 34) = 0.002
+device-cmyk(0, 0.81, 0.81, 0.3) = rgb(178 34 34) = 0.002
+device-cmyk(0 81% 81% 130% / 50%) = rgb(0 0 0 / 50%)

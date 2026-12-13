@@ -14,17 +14,38 @@ struct InputStream: Sendable {
   private var locatedLine = 1
   private var locatedColumn = 1
 
+  /// The offsets of the code points that were lone surrogates in UTF-16 input. Each is U+FFFD
+  /// in `scalars`, since a `Unicode.Scalar` cannot be a surrogate.
+  let surrogateOffsets: Set<Int>
+
   init(_ text: String) {
-    var scalars = ContiguousArray<Unicode.Scalar>()
-    scalars.reserveCapacity(text.utf8.count)
-    var isAfterCarriageReturn = false
+    var normalizer = NewlineNormalizer(capacity: text.utf8.count)
     for scalar in text.unicodeScalars {
-      let isLineFeedOfPair = isAfterCarriageReturn && scalar == "\n"
-      isAfterCarriageReturn = scalar == "\r"
-      if isLineFeedOfPair { continue }
-      scalars.append(isAfterCarriageReturn ? "\n" : scalar)
+      normalizer.append(scalar)
     }
-    self.scalars = scalars
+    scalars = normalizer.scalars
+    surrogateOffsets = []
+  }
+
+  /// The input stream of UTF-16 code units, which may hold lone surrogates, as a script's
+  /// string can.
+  init(utf16 units: some Collection<UInt16>) {
+    var normalizer = NewlineNormalizer(capacity: units.count)
+    var surrogateOffsets = Set<Int>()
+    var remaining = units[...]
+    while let unit = remaining.popFirst() {
+      if UTF16.isLeadSurrogate(unit), let next = remaining.first, UTF16.isTrailSurrogate(next) {
+        remaining.removeFirst()
+        normalizer.append(UTF16.decode(UTF16.EncodedScalar([unit, next])))
+      } else if let scalar = Unicode.Scalar(unit) {
+        normalizer.append(scalar)
+      } else {
+        surrogateOffsets.insert(normalizer.scalars.count)
+        normalizer.append(.replacementCharacter)
+      }
+    }
+    scalars = normalizer.scalars
+    self.surrogateOffsets = surrogateOffsets
   }
 
   /// The offset of the current input character: the last one consumed.

@@ -53,6 +53,13 @@ public struct HTMLTokenizer: Sendable {
     input = InputStream(text)
   }
 
+  /// Creates a tokenizer for `units`, UTF-16 code units such as a script's string, which may
+  /// hold lone surrogates. Each lone surrogate is a `surrogate-in-input-stream` parse error and
+  /// is tokenized as U+FFFD, since a `Unicode.Scalar` cannot be a surrogate.
+  public init(utf16 units: some Collection<UInt16>) {
+    input = InputStream(utf16: units)
+  }
+
   /// Switches the state machine to `state`, as tree construction does after certain start
   /// tags and as fragment parsing does before the first token.
   public mutating func switchState(to state: HTMLTokenizerState) {
@@ -144,9 +151,11 @@ extension HTMLTokenizer {
   }
 
   // https://html.spec.whatwg.org/multipage/parsing.html#preprocessing-the-input-stream
-  // Surrogates cannot occur: a Swift string holds Unicode scalar values only.
+  // A surrogate is only in UTF-16 input, where it was replaced by U+FFFD and its offset kept.
   private mutating func validateInputStream(_ scalar: Unicode.Scalar, at offset: Int) {
-    if scalar.isNoncharacter {
+    if scalar == .replacementCharacter, input.surrogateOffsets.contains(offset) {
+      report("surrogate-in-input-stream", at: offset)
+    } else if scalar.isNoncharacter {
       report("noncharacter-in-input-stream", at: offset)
     } else if scalar.isControl && !scalar.isHTMLWhitespace && scalar != "\0" {
       report("control-character-in-input-stream", at: offset)

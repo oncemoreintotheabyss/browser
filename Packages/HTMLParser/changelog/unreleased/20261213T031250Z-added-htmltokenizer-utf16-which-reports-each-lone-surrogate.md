@@ -1,0 +1,1 @@
+- Added `HTMLTokenizer(utf16:)`, which reports each lone surrogate as `surrogate-in-input-stream` and tokenizes it as U+FFFD.

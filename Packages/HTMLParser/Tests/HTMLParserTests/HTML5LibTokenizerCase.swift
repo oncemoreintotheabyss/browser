@@ -15,6 +15,9 @@ struct HTML5LibTokenizerCase {
 
   var description: String
   var input: String
+  /// The input as UTF-16 code units, for a `doubleEscaped` test, whose escapes can name a lone
+  /// surrogate. Such a test is tokenized from these, as a script's string would be.
+  var inputUnits: [UInt16]?
   var initialStates: [InitialState]
   var lastStartTagName: String?
   var expectedTokens: [HTML5LibToken]
@@ -44,6 +47,7 @@ struct HTML5LibTokenizerCase {
 
     self.description = description
     self.input = unescape(input)
+    self.inputUnits = isDoubleEscaped ? Self.unescapedUnits(input) : nil
     self.initialStates = try stateNames.map { try Self.initialState(named: $0) }
     self.lastStartTagName = json["lastStartTag"] as? String
     self.expectedTokens = try output.map { try HTML5LibToken(json: $0, unescape: unescape) }
@@ -53,7 +57,7 @@ struct HTML5LibTokenizerCase {
   /// Runs the tokenizer from `state`. Returns `nil` when it produces exactly the expected
   /// tokens and errors, and otherwise what it produced instead.
   func mismatch(from state: HTMLTokenizerState) -> String? {
-    var tokenizer = HTMLTokenizer(input)
+    var tokenizer = inputUnits.map { HTMLTokenizer(utf16: $0) } ?? HTMLTokenizer(input)
     tokenizer.switchState(to: state)
     tokenizer.lastStartTagName = lastStartTagName
     // Only foreign content can be in a CDATA section, so a test that starts in one implies it.
@@ -100,8 +104,14 @@ struct HTML5LibTokenizerCase {
   }
 
   /// Replaces each `\uHHHH` with the UTF-16 code unit it names, as `doubleEscaped` tests
-  /// require. A lone surrogate cannot be held in a Swift string and becomes U+FFFD.
+  /// require. A lone surrogate cannot be held in a Swift string and becomes U+FFFD, as the
+  /// tokenizer's UTF-16 input makes it.
   private static func unescape(_ text: String) -> String {
+    String(decoding: unescapedUnits(text), as: UTF16.self)
+  }
+
+  /// The UTF-16 code units of `text` with each `\uHHHH` replaced by the code unit it names.
+  private static func unescapedUnits(_ text: String) -> [UInt16] {
     var units: [UInt16] = []
     var remaining = Substring(text)
     while let escape = remaining.firstRange(of: /\\u([0-9A-Fa-f]{4})/) {
@@ -111,6 +121,6 @@ struct HTML5LibTokenizerCase {
       remaining = remaining[escape.upperBound...]
     }
     units.append(contentsOf: remaining.utf16)
-    return String(decoding: units, as: UTF16.self)
+    return units
   }
 }

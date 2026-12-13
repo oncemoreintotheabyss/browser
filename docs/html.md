@@ -16,14 +16,14 @@ From bytes to a node tree. Packages: `DocumentLoader`, `TextEncoding`, `HTMLPars
 
 | Suite                                                           | Passing | Total |
 | --------------------------------------------------------------- | ------: | ----: |
-| html5lib tokenizer tests                                        |   7,026 | 7,046 |
+| html5lib tokenizer tests                                        |   7,030 | 7,046 |
 | Tree construction (`html/syntax/parsing`), through the real DOM |   3,898 | 3,904 |
 | WPT fragment parsing pages (`innerHTML`), through the real DOM  |      16 |    16 |
 | html5lib encoding prescan                                       |      82 |    82 |
 | WPT encoding-sniffing pages                                     |     184 |   193 |
 | WPT URL tests through `<a>` and `<area>`                        |   3,786 | 3,786 |
 
-The tokenizer failures need lone surrogates (which a Swift `String` cannot hold) or look like mistakes in the upstream data. The tree-construction failures need a script to run during parsing. Live numbers are in [`project/CONFORMANCE.md`](../project/CONFORMANCE.md).
+The tokenizer failures look like mistakes in the upstream data. Input with lone surrogates, as a script's string can have, goes through the tokenizer's UTF-16 entry point, which reports each one and tokenizes it as U+FFFD. The tree-construction failures need a script to run during parsing. Live numbers are in [`project/CONFORMANCE.md`](../project/CONFORMANCE.md).
 
 ## What does not work yet
 

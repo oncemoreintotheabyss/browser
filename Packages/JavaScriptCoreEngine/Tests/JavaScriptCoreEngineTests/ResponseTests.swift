@@ -17,6 +17,26 @@ import Testing
     )
   }
 
+  @Test func aBodyIsAStreamThatReadingDisturbs() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      url: "https://example.org/dir/page.html")
+    try page.run("body-streams.js")
+
+    #expect(
+      page.messages == [
+        "true true false null",
+        "true null TypeError TypeError TypeError",
+        "read true 3 true TypeError",
+        "texts hi hi true",
+        "taken true y x",
+        "clone true true true 1,2",
+        "guarded ok",
+        "bad TypeError",
+      ]
+    )
+  }
+
   @Test func blobFormDataAndSearchParamsBodiesCarryTheirTypes() throws {
     let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
     try page.run("body-kinds.js")

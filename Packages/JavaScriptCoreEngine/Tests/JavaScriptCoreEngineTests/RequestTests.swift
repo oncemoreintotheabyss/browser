@@ -19,4 +19,18 @@ import Testing
       ]
     )
   }
+
+  @Test func aRequestsSignalFollowsTheOneItIsGiven() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      url: "https://example.org/dir/page.html")
+    try page.run("request-signal.js")
+
+    #expect(
+      page.messages == [
+        "false true false",
+        "true true why TypeError",
+      ]
+    )
+  }
 }

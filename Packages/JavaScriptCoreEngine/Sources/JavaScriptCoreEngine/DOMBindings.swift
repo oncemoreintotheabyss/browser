@@ -29,6 +29,7 @@ final class DOMBindings {
   static let scripts = [
     "Interfaces",
     "UTF8",
+    "TextEncoder",
     "DOMException",
     "DOMStringMap",
     "Event",
@@ -44,6 +45,8 @@ final class DOMBindings {
     "CSSStyleDeclaration",
     "Window",
     "Timers",
+    "AbortSignal",
+    "ReadableStream",
     "Blob",
     "FormData",
     "URLSearchParams",

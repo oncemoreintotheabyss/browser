@@ -1,0 +1,18 @@
+import Testing
+
+@MainActor
+@Suite struct ReadableStreamTests {
+  @Test func aStreamPullsFromItsSourceForItsReader() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("readable-stream.js")
+
+    #expect(
+      page.messages == [
+        "true [object ReadableStream] [object ReadableStreamDefaultReader]",
+        "read a,p1,p2 true",
+        "tee 1,2 1",
+        "errors RangeError stop TypeError false",
+      ]
+    )
+  }
+}

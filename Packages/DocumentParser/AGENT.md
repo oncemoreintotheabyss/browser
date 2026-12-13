@@ -25,7 +25,7 @@ Exposed: `DocumentTree`, a `Sendable` struct holding `dom: DOMTree` plus what th
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
 - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment. It forwards to `dom.templateContents(of:)`.
 - `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.
-- `serializeHTMLFragment(of:isScriptingEnabled:) -> String`: the HTML fragment serialization algorithm, which writes the children of an element, document, or document fragment (a `template`'s contents for a `template`).
+- `serializeHTMLFragment(of:isScriptingEnabled:) -> String`: the HTML fragment serialization algorithm, which writes the children of an element, document, or document fragment (a `template`'s contents for a `template`). `serializeHTML(of:isScriptingEnabled:) -> String` writes the node itself too, as `outerHTML` does.
 - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
 Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `DOMTree`, `NodeID`, `Namespace`, `Attribute`, and `DocumentMode` from `DOM`.

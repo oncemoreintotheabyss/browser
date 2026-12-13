@@ -73,6 +73,19 @@ extension DocumentTree {
     return output
   }
 
+  /// Serializes `node` itself with its descendants: the HTML fragment serialization of a
+  /// fictional node whose only child is `node`, which is what `outerHTML` returns for an
+  /// element. A document or document fragment serializes as its children.
+  ///
+  /// https://w3c.github.io/DOM-Parsing/#dom-element-outerhtml
+  public func serializeHTML(of node: NodeID, isScriptingEnabled: Bool = false) -> String {
+    let children = serializeHTMLFragment(of: node, isScriptingEnabled: isScriptingEnabled)
+    let own = serialization(of: node, isScriptingEnabled: isScriptingEnabled)
+    guard dom.kind(of: node) == .element else { return own + children }
+    if dom.isHTMLElement(node, namedOneOf: Self.serializesAsVoid) { return own }
+    return own + children + "</\(tagName(of: node))>"
+  }
+
   /// The children to serialize, in reverse so that popping gives tree order.
   private func childSteps(of node: NodeID) -> [SerializationStep] {
     let parent = templateContents(of: node) ?? node

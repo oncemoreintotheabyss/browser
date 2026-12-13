@@ -1,0 +1,1 @@
+- Added serializeHTML(of:), which serializes a node with its descendants, as outerHTML does.

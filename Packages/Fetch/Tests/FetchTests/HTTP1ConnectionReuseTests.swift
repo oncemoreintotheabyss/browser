@@ -31,6 +31,19 @@ import WebURL
     #expect(connector.transports[0].sent.count == 2)
   }
 
+  /// HTTP-network fetch's forceNewConnection, as after a 421.
+  @Test func aForcedNewConnectionIsNotReused() async throws {
+    let connector = ScriptedConnector([
+      [try Self.respond("content-length")], [try Self.respond("chunked")],
+    ])
+    let client = HTTP1Client(connector: connector)
+    #expect(try await Self.body(client) == "hello")
+    var request = HTTP1ClientTests.request()
+    request.forcesNewConnection = true
+    #expect(try await Self.body(client, request) == "hello, world!!!")
+    #expect(connector.transports.count == 2)
+  }
+
   @Test(arguments: ["connection-close", "close-delimited", "chunked-over-content-length"])
   func aConnectionTheResponseEndsIsNotReused(name: String) async throws {
     let connector = ScriptedConnector([

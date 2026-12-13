@@ -100,6 +100,11 @@ public struct Request: Sendable {
     set { urlList[urlList.count - 1] = newValue }
   }
 
+  /// HTTP-network fetch's "forceNewConnection", set when a 421 is fetched again: the network
+  /// must not send it on a connection it already has. Internal, a hint to
+  /// `NetworkFrameworkHTTP` rather than part of the contract.
+  var forcesNewConnection = false
+
   /// A navigation request: destination "document", "embed", "frame", "iframe", or "object".
   ///
   /// https://fetch.spec.whatwg.org/#navigation-request

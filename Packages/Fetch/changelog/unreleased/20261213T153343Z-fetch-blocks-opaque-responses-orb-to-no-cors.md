@@ -1,0 +1,1 @@
+- Fetch blocks opaque responses (ORB) to no-cors requests, with a JavaScriptSyntaxChecking the engine can give it.

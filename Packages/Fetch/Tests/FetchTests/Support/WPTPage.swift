@@ -31,7 +31,7 @@ struct WPTPage {
   init(_ path: String, server: WPTServer, scheme: String = "http") throws {
     url = try server.url(scheme, path: path)
     network = FixtureNetwork()
-    fetcher = Fetcher(network: try server.network())
+    fetcher = Fetcher(network: try server.network(), javaScriptSyntax: JSParserSyntaxCheck())
   }
 
   /// A request as the `Request` constructor makes one from `input`, relative to the page.

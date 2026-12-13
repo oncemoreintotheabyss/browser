@@ -1,0 +1,1 @@
+- Fetch retries a 421 (Misdirected Request) once on a new connection, as HTTP-network-or-cache fetch says.

@@ -13,7 +13,11 @@ struct HTTPClient: Sendable {
 
   func send(_ request: Request) async throws(NetworkError) -> Response {
     let endpoint = try HTTP1Endpoint(url: request.currentURL)
-    guard endpoint.isSecure else { return try await http1.send(request) }
+    // A forced new connection goes over HTTP/1.1, which opens one; HTTP/2 and HTTP/3 share
+    // theirs.
+    guard endpoint.isSecure, !request.forcesNewConnection else {
+      return try await http1.send(request)
+    }
     if let http3, let response = try await http3.send(request, to: endpoint) { return response }
     let response = try await sendOverTCP(request, to: endpoint)
     http3?.altServices.record(response.headerList.get("Alt-Svc"), for: endpoint)

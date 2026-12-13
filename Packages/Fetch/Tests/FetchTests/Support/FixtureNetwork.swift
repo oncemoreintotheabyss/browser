@@ -48,6 +48,7 @@ final class FixtureNetwork: HTTPNetwork {
       }
       return WPTRedirect.response(
         to: url, origin: request.headerList.get("Origin"), count: count, isPreflight: isPreflight)
+    case "status.py": return WPTStatus.response(to: request)
     default:
       var response = try fileResponse(name: name, for: request)
       WPTPipe.apply(url.query ?? "", to: &response)
@@ -55,11 +56,14 @@ final class FixtureNetwork: HTTPNetwork {
     }
   }
 
-  /// `Tests/Fixtures/Responses/<name>.asis`, read by `HTTP1ResponseParser`.
+  /// `Tests/Fixtures/Responses/<name>.asis`, read by `HTTP1ResponseParser`. With no such file,
+  /// a `web-platform.test` host answers 404, as wptserve does, and `fixture.test` fails.
   private func fileResponse(name: String, for request: Request) throws -> Response {
     let file = Self.folder.appending(path: name + ".asis")
     guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
-      throw NotFound()
+      let host = request.currentURL.host?.serialized ?? ""
+      guard host.hasSuffix("web-platform.test") else { throw NotFound() }
+      return Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
     }
     // The same HTTP/1.1 parser the real network uses reads the file.
     var parser = HTTP1ResponseParser(isHeadRequest: request.method == .head)

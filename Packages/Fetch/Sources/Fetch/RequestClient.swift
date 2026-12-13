@@ -59,6 +59,12 @@ public struct RequestClient: Sendable {
   /// Whether the client prohibits mixed security contexts, and what the user allows.
   public var mixedContent: MixedContent
 
+  /// The policy container's embedder policy value, which the cross-origin resource policy
+  /// check reads.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsers.html#policy-container-embedder-policy
+  public var embedderPolicy = EmbedderPolicyValue.unsafeNone
+
   /// Receives the CSP violations main fetch finds; `nil` drops them.
   public var violationReporter: (any CSPViolationReporter)?
 

@@ -18,8 +18,9 @@ struct WPTPage {
   /// One fetcher for the page, so its fetches share a CORS-preflight cache.
   let fetcher: Fetcher
 
-  init(_ path: String) {
-    url = WebURL(Self.origin + path)!
+  /// The page at `path` on `origin`, wptserve's main origin unless given.
+  init(_ path: String, origin: String = Self.origin) {
+    url = WebURL(origin + path)!
     let network = FixtureNetwork()
     self.network = network
     fetcher = Fetcher(network: network)

@@ -11,7 +11,8 @@ import WebURL
 /// `fetch/api/resources/redirect.py`, and under `/redirect-empty-location.py` its port of
 /// `redirect-empty-location.py`; `/inspect-headers.py` is `WPTInspectHeaders` and
 /// `/preflight.py` `WPTPreflight`, with the network's stash, and
-/// `/preflight-unterminated-body.py` `WPTPreflightUnterminatedBody`. A file's response takes
+/// `/preflight-unterminated-body.py` `WPTPreflightUnterminatedBody`; `/hello.py` and
+/// `cross-origin-resource-policy/resources/redirect.py` are `WPTCrossOriginResourcePolicy`'s. A file's response takes
 /// `WPTPipe`'s headers. Every request it is sent is kept, in order, in `requests`.
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
@@ -32,7 +33,11 @@ final class FixtureNetwork: HTTPNetwork {
       throw NotFound()
     }
     let isPreflight = request.method == Method("OPTIONS")
+    if url.path.serialized.contains("/cross-origin-resource-policy/resources/redirect.py") {
+      return WPTCrossOriginResourcePolicy.redirect(to: request)
+    }
     switch name {
+    case "hello.py": return WPTCrossOriginResourcePolicy.hello(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
     case "preflight-unterminated-body.py": return WPTPreflightUnterminatedBody.response(to: request)

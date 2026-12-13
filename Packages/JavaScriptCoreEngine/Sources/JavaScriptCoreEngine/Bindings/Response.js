@@ -65,18 +65,39 @@
     const response = Object.create(Response.prototype);
     const headers = new bindings.interfaces.Headers();
     bindings.headersState(headers).guard = guard;
-    responses.set(response, { type, status: 200, statusText: "", headers });
+    responses.set(response, { type, status: 200, statusText: "", headers, urlList: [] });
     bindings.setBody(response, null);
     bindings.setBodyHeaders(response, headers);
     return response;
   }
+
+  // The Response fetch() resolves with, from the page's answer: its type, status, status
+  // text, flat header list, body as a byte string, and URL list. Its headers are immutable.
+  // An opaque response, a null body status, and a HEAD request's response have a null body.
+  // https://fetch.spec.whatwg.org/#fetch-method
+  bindings.makeFetchedResponse = function ([type, status, statusText, headers, body, urlList], method) {
+    const response = make(type, "immutable");
+    const current = state(response);
+    current.status = status;
+    current.statusText = statusText;
+    current.urlList = urlList;
+    const list = bindings.headersState(current.headers).list;
+    for (let index = 0; index + 1 < headers.length; index += 2) list.push([headers[index], headers[index + 1]]);
+    const isNullBody = type === "opaque" || type === "opaqueredirect" || method === "HEAD"
+      || nullBodyStatuses.includes(status);
+    if (isNullBody) return response;
+    const bytes = new Uint8Array(body.length);
+    for (let index = 0; index < body.length; index++) bytes[index] = body.charCodeAt(index);
+    bindings.setBody(response, bytes);
+    return response;
+  };
 
   class Response {
     constructor(body = null, init = undefined) {
       const options = dictionary(init);
       const headers = new bindings.interfaces.Headers();
       bindings.headersState(headers).guard = "response";
-      responses.set(this, { type: "default", status: 200, statusText: "", headers });
+      responses.set(this, { type: "default", status: 200, statusText: "", headers, urlList: [] });
       bindings.setBody(this, null);
       bindings.setBodyHeaders(this, headers);
       initialize(this, options, body === null || body === undefined ? null : bindings.extractBody(body));
@@ -111,8 +132,15 @@
     }
 
     get type() { return state(this).type; }
-    get url() { state(this); return ""; }
-    get redirected() { state(this); return false; }
+    // https://fetch.spec.whatwg.org/#dom-response-url
+    get url() {
+      const { urlList } = state(this);
+      if (urlList.length === 0) return "";
+      const url = urlList[urlList.length - 1];
+      const fragment = url.indexOf("#");
+      return fragment === -1 ? url : url.slice(0, fragment);
+    }
+    get redirected() { return state(this).urlList.length > 1; }
     get status() { return state(this).status; }
     get ok() { const { status } = state(this); return status >= 200 && status <= 299; }
     get statusText() { return state(this).statusText; }
@@ -127,6 +155,7 @@
       const copied = state(copy);
       copied.status = current.status;
       copied.statusText = current.statusText;
+      copied.urlList = current.urlList.slice();
       for (const [name, value] of bindings.headersState(current.headers).list) {
         bindings.headersState(copied.headers).list.push([name, value]);
       }

@@ -25,9 +25,7 @@ struct ReftestConformanceTests {
   @Test(arguments: folders)
   func referenceTestsMatchExpectedFailures(folder: String) async throws {
     let directory = Self.suiteRoot.appending(path: folder)
-    var renderer = ReftestRenderer()
-    var failures: Set<String> = []
-    var total = 0
+    var tests: [String: Reftest] = [:]
     var notRun = 0
     // Pages that never finish rendering are not run, and count as failing;
     // each names its issue in the list.
@@ -41,17 +39,11 @@ struct ReftestConformanceTests {
         notRun += 1
         continue
       }
-      guard let test = try? Reftest(file: directory.appending(path: name)) else { continue }
-      total += 1
-      if hanging.contains(name) {
-        failures.insert(name)
-        continue
-      }
-      let start = ContinuousClock.now
-      let passes = await renderer.passes(test)
-      if !passes { failures.insert(name) }
-      Self.log("\(name) \(passes ? "passes" : "fails") in \(ContinuousClock.now - start)\n")
+      tests[name] = try? Reftest(file: directory.appending(path: name))
     }
+    let total = tests.count
+    let failures = await Self.failures(of: tests.filter { !hanging.contains($0.key) })
+      .union(hanging.intersection(tests.keys))
     #expect(total > 0, "no reference tests in \(folder); run script/bootstrap")
     let listFile = ReferenceImage.packages.appending(
       path: "RenderPage/Tests/ExpectedFailures/wpt/\(folder).txt")
@@ -78,6 +70,37 @@ struct ReftestConformanceTests {
   static func reftests(in folder: String) throws -> [WPTTestFile] {
     try WPTTestDirectory(path: folder, suiteFolder: suiteRoot).testFiles()
       .filter { try $0.kind() == .reftest }
+  }
+
+  /// How many renderers run at once: a folder of a thousand pages takes
+  /// minutes one page at a time.
+  static let shardCount = 4
+
+  /// The names of the tests that fail, rendered in `shardCount` shards at
+  /// once, each with a renderer of its own.
+  private static func failures(of tests: [String: Reftest]) async -> Set<String> {
+    let names = tests.keys.sorted()
+    return await withTaskGroup(of: Set<String>.self) { group in
+      for shard in 0..<shardCount {
+        let shardTests = stride(from: shard, to: names.count, by: shardCount)
+          .map { index in names[index] }
+          .compactMap { name in tests[name].map { (name, $0) } }
+        group.addTask { await failures(ofShard: shardTests) }
+      }
+      return await group.reduce(into: []) { $0.formUnion($1) }
+    }
+  }
+
+  private static func failures(ofShard tests: [(String, Reftest)]) async -> Set<String> {
+    var renderer = ReftestRenderer()
+    var failures: Set<String> = []
+    for (name, test) in tests {
+      let start = ContinuousClock.now
+      let passes = await renderer.passes(test)
+      if !passes { failures.insert(name) }
+      log("\(name) \(passes ? "passes" : "fails") in \(ContinuousClock.now - start)\n")
+    }
+    return failures
   }
 
   /// Appends a line to the file `RENDER_PAGE_WPT_LOG` names, if it names

@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -36,38 +37,16 @@ import Testing
   func conformance(page: String) throws {
     let cases = try WPTFragmentCase.File.load(
       from: Self.fixtureFolder.appending(path: "\(page).json"))
-    var failures: [String] = []
-    var mismatches: [String] = []
-    for testCase in cases {
-      if let mismatch = testCase.mismatch() {
-        failures.append(testCase.name)
-        mismatches.append("\(testCase.name): \(mismatch)")
-      }
+    let results = cases.map { testCase in
+      let mismatch = testCase.mismatch()
+      return CaseResult(
+        id: testCase.name,
+        outcome: mismatch.map { .fail(expected: "what the page asserts", actual: $0) } ?? .pass)
     }
-    print("wpt \(Self.folderPath)/\(page): \(cases.count - failures.count)/\(cases.count) passing")
-    if ExpectedFailureList.isShowingFailures {
-      print(mismatches.joined(separator: "\n"))
-    }
-
-    let list = ExpectedFailureList(suitePath: "wpt/\(Self.folderPath)", fileName: page)
-    try ConformanceResult(
-      name: "wpt \(Self.folderPath)",
-      area: .urlAndEncoding,
-      suite: "wpt",
-      path: "\(Self.folderPath)/\(page)",
-      passing: cases.count - failures.count,
-      total: cases.count,
-      upstreamTotal: cases.count,
-      expectedFailures: list.read().count
-    ).write()
-    if ExpectedFailureList.isUpdating {
-      try list.write(failures)
-      return
-    }
-    let expected = list.read()
-    let unexpectedFailures = zip(failures, mismatches).filter { !expected.contains($0.0) }.map(\.1)
-    let unexpectedPasses = expected.subtracting(failures).sorted()
-    #expect(unexpectedFailures.isEmpty, "\(page): failing but not expected to")
-    #expect(unexpectedPasses.isEmpty, "\(page): passing, so remove from \(list.url.path())")
+    let row = ReportRow(
+      name: "wpt \(Self.folderPath)", area: .urlAndEncoding, suite: "wpt",
+      path: "\(Self.folderPath)/\(page)")
+    let folders = PackageFolders(package: ExpectedFailureList.packageFolder)
+    try Ratchet(row: row, folders: folders).check(results)
   }
 }

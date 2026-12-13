@@ -35,7 +35,7 @@ The files: `304-update`, `cache-mode`, `cc-request`, `credentials.tentative`, `f
 
 The failures: the 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
 
-The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start. `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw), and `WPTRequestCacheServer` ports `resources/cache.py` for every origin. Lists are `Tests/ExpectedFailures/wpt/fetch/api/request/<file>.txt`.
+The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start. `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw, from its `querystate`), against wptserve's own `resources/cache.py`, which `script/test` starts beside the tests; a cross-origin redirect goes to its `www1` subdomain. It replaced a Swift port of `cache.py` (#1368), with the same outcomes: every test passed both ways. Lists are `Tests/ExpectedFailures/wpt/fetch/api/request/<file>.txt`.
 
 The files: `request-cache-default-conditional`, `-default`, `-force-cache`, `-no-cache`, `-no-store`, `-only-if-cached`, and `-reload`.
 

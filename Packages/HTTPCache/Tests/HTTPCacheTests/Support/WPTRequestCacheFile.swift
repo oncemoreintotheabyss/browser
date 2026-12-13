@@ -10,9 +10,9 @@ struct WPTRequestCacheFile: Sendable {
   var name: String
   var tests: [WPTRequestCacheTest]
 
-  /// The page a browser runs the file in, which its requests are relative to.
-  var page: String {
-    "http://web-platform.test:8000/fetch/api/request/" + name.replacing(".js", with: ".html")
+  /// The path of the page a browser runs the file in, which its requests are relative to.
+  var pagePath: String {
+    "/fetch/api/request/" + name.replacing(".js", with: ".html")
   }
 
   static func load() throws -> [WPTRequestCacheFile] {

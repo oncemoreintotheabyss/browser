@@ -39,10 +39,12 @@ struct WPTServer: Decodable {
   static let certificateAuthority = Fixtures.package.appending(
     path: "Suites/wpt/tools/certs/cacert.pem")
 
-  /// The URL of `path` on the browser host, over the first port wptserve serves `scheme` on.
-  func url(_ scheme: String, path: String) throws -> WebURL {
+  /// The URL of `path` on `subdomain` of the browser host, over the first port wptserve
+  /// serves `scheme` on.
+  func url(_ scheme: String, subdomain: String? = nil, path: String) throws -> WebURL {
+    let host = [subdomain, browserHost].compactMap(\.self).joined(separator: ".")
     let port = try #require(ports[scheme]?.first, "wptserve has no \(scheme) port")
-    return try #require(WebURL("\(scheme)://\(browserHost):\(port)\(path)"))
+    return try #require(WebURL("\(scheme)://\(host):\(port)\(path)"))
   }
 
   /// A real network that reaches wptserve by its host names and trusts its certificate

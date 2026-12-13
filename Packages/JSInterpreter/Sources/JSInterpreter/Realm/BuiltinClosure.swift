@@ -7,14 +7,22 @@ import JSHeap
 /// Alphabetized.
 enum BuiltinClosure: Hashable {
   case promiseCapabilityExecutor
+  case promiseCatchFinally
   case promiseReject
   case promiseResolve
+  case promiseThenFinally
+  case promiseThrower
+  case promiseValueThunk
 
   var body: HostFunction {
     switch self {
     case .promiseCapabilityExecutor: JSRuntime.promiseCapabilityExecutor
+    case .promiseCatchFinally: JSRuntime.promiseCatchFinally
     case .promiseReject: JSRuntime.promiseRejectFunction
     case .promiseResolve: JSRuntime.promiseResolveFunction
+    case .promiseThenFinally: JSRuntime.promiseThenFinally
+    case .promiseThrower: JSRuntime.promiseThrower
+    case .promiseValueThunk: JSRuntime.promiseValueThunk
     }
   }
 }

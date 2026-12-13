@@ -93,6 +93,7 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 27.2.1.7: <https://tc39.es/ecma262/#sec-rejectpromise>
   mutating func rejectPromise(_ promise: JSObject, _ reason: JSValue) {
+    trackRejection(promise, .reject)
     settlePromise(promise, .rejected, reason)
   }
 

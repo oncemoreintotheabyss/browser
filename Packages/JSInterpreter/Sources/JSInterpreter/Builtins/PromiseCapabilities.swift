@@ -96,6 +96,7 @@ extension JSRuntime {
       enqueuePromiseJob(
         makeReactionJob(capability, handler: pair.onFulfilled, isRejection: false, result))
     case .rejected:
+      trackRejection(promise, .handle)
       enqueuePromiseJob(
         makeReactionJob(capability, handler: pair.onRejected, isRejection: true, result))
     }

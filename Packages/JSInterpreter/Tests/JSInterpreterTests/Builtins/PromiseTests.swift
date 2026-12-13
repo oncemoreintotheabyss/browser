@@ -56,4 +56,35 @@ import Testing
       """
     #expect(evaluateAfterJobs(setup, "log.join()") == "sync,then,caught7,10")
   }
+
+  /// `finally` calls its callback with no arguments and passes the value
+  /// or reason through, unless the callback throws.
+  @Test func finallyPassesTheOutcomeThrough() {
+    let setup = """
+      globalThis.log = [];
+      Promise.resolve(1).finally((...a) => log.push('f' + a.length)).then((v) => log.push('v' + v));
+      Promise.reject(2).finally(() => {}).catch((r) => log.push('r' + r));
+      Promise.resolve(3).finally(() => { throw 4; }).catch((r) => log.push('t' + r));
+      """
+    // A throwing callback rejects at once; the others wait for the
+    // promise their callback's result became.
+    #expect(evaluateAfterJobs(setup, "log.join()") == "f0,t4,v1,r2")
+  }
+
+  /// HostPromiseRejectionTracker: told when a promise is rejected with no
+  /// handler, and when one is added later.
+  @Test func theRejectionTrackerHearsOfUnhandledRejections() {
+    var runtime = JSRuntime()
+    let log = OperationLog()
+    runtime.promiseRejectionTracker = { _, _, operation in log.operations.append(operation) }
+    _ = evaluate(
+      "globalThis.p = Promise.reject(1); Promise.reject(2).catch(() => {}); p.catch(() => {})",
+      in: &runtime)
+    #expect(log.operations == [.reject, .reject, .handle, .handle])
+  }
+}
+
+/// What a rejection tracker was told.
+final class OperationLog {
+  var operations: [PromiseRejectionOperation] = []
 }

@@ -1,0 +1,1 @@
+- Wrote the user-agent heading rules with :heading(n), so headingoffset changes how headings look.

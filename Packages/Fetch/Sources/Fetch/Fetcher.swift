@@ -40,6 +40,10 @@ public struct Fetcher: Sendable {
   /// cache: every request that needs a preflight gets one.
   public var corsPreflightCache: CORSPreflightCache?
 
+  /// What opaque-response blocking asks whether a "no-cors" response's body is a script.
+  /// `nil` counts every body that is not JSON as one.
+  public var javaScriptSyntax: (any JavaScriptSyntaxChecking)?
+
   /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
   /// Shaped like Ladybird's: the platform token is frozen to what the major browsers send,
   /// because servers serve broken pages to one they don't recognize, and Chrome's and
@@ -61,8 +65,10 @@ public struct Fetcher: Sendable {
     cookieStore: (any CookieStore)? = nil,
     hstsStore: (any HSTSStore)? = nil,
     httpCache: (any HTTPCachePartition)? = nil,
-    corsPreflightCache: CORSPreflightCache? = CORSPreflightCache()
+    corsPreflightCache: CORSPreflightCache? = CORSPreflightCache(),
+    javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil
   ) {
+    self.javaScriptSyntax = javaScriptSyntax
     self.network = network
     self.userAgent = userAgent
     self.acceptLanguage = acceptLanguage

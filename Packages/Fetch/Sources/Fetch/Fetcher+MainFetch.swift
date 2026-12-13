@@ -25,13 +25,18 @@ extension Fetcher {
       request.referrer = Self.determineReferrer(request)
     }
     await upgradeKnownHSTSHost(&request)
-    let fetched: Response
+    var fetched: Response
     if let response {
       fetched = response
     } else {
       fetched = await fetchForMode(&request)
     }
     if isRecursive { return fetched }
+    if request.responseTainting == .opaque, !fetched.isNetworkError,
+      ["http", "https"].contains(request.currentURL.scheme)
+    {
+      fetched = await applyingOpaqueResponseBlocking(fetched)
+    }
     if !fetched.isNetworkError, let reason = await Self.securityBlockedReason(fetched, for: request)
     {
       return Self.finish(.networkError(reason), for: request)

@@ -106,6 +106,11 @@ import WPTSubtests
     "fetch/metadata/fetch.https.sub.any.js",
     "fetch/metadata/trailing-dot.https.sub.any.js",
     "fetch/nosniff/parsing-nosniff.window.js",
+    "fetch/orb/tentative/content-range.sub.any.js",
+    "fetch/orb/tentative/known-mime-type.sub.any.js",
+    "fetch/orb/tentative/nosniff.sub.any.js",
+    "fetch/orb/tentative/status.sub.any.js",
+    "fetch/orb/tentative/unknown-mime-type.sub.any.js",
     "fetch/range/general.any.js",
     "fetch/security/1xx-response.any.js",
   ]

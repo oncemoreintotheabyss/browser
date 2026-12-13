@@ -24,6 +24,21 @@ public struct ServerCredential: Sendable, Hashable {
     let userPass = Data("\(user):\(password)".utf8)
     return "Basic \(userPass.base64EncodedString())"
   }
+
+  /// `Authorization`'s value for a request to `url` with `method`: a Digest hash when
+  /// `challenge` is a Digest challenge answered, with its nonce counted `nonceCount` times;
+  /// Basic otherwise.
+  func authorization(
+    answering challenge: AuthenticationChallenge?, method: String, url: WebURL, nonceCount: Int
+  ) -> String {
+    guard let challenge,
+      let digest = DigestAuthorization(
+        challenge: challenge, user: user, password: password, method: method,
+        uri: HTTP1Request.target(of: url, isAbsoluteForm: false), nonceCount: nonceCount,
+        clientNonce: DigestAuthorization.clientNonce())
+    else { return basicAuthorization }
+    return digest.value
+  }
 }
 
 /// Where Fetch gets credentials for a server that answers 401 Unauthorized: the browser, which

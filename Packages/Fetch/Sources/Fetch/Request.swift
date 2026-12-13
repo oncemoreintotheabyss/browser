@@ -97,6 +97,10 @@ public struct Request: Sendable {
   /// which `WebURL` cannot set, and which would then show in the response's URL.
   var promptedCredential: ServerCredential?
 
+  /// The challenge of the 401 an authentication fetch answers: the strongest one Fetch
+  /// answers, so a Digest challenge's nonce is hashed in.
+  var answeredChallenge: AuthenticationChallenge?
+
   public internal(set) var redirectCount = 0
   public internal(set) var responseTainting: ResponseTainting = .basic
 

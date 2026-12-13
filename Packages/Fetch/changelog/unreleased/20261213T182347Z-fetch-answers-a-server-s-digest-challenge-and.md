@@ -1,0 +1,1 @@
+- Fetch answers a server's Digest challenge, and keeps an authentication entry per realm and path rather than per origin.

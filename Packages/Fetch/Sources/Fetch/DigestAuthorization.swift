@@ -1,4 +1,4 @@
-/// The Digest scheme's answer to a challenge: `Proxy-Authorization`'s value, a hash of the
+/// The Digest scheme's answer to a challenge: `Authorization`'s or `Proxy-Authorization`'s value, a hash of the
 /// credential with the challenge's nonce and the request, so the password never crosses the
 /// wire. Only `qop=auth`, or no `qop` at all, is answered; `auth-int` and `userhash` are not.
 ///
@@ -14,7 +14,7 @@ struct DigestAuthorization {
   ///   - nonceCount: How many requests have answered this nonce, this one included.
   ///   - clientNonce: A fresh random value of the client's.
   init?(
-    challenge: AuthenticationChallenge, credential: ProxyCredential, method: String,
+    challenge: AuthenticationChallenge, user: String, password: String, method: String,
     uri: String, nonceCount: Int, clientNonce: String
   ) {
     guard Self.canAnswer(challenge), let algorithm = DigestAlgorithm(of: challenge),
@@ -23,7 +23,7 @@ struct DigestAuthorization {
     let realm = challenge.realm ?? ""
     let offersQop = challenge.parameters["qop"] != nil
 
-    let secret = algorithm.hash("\(credential.user):\(realm):\(credential.password)")
+    let secret = algorithm.hash("\(user):\(realm):\(password)")
     let requestHash = algorithm.hash("\(method):\(uri)")
     let hexCount = String(nonceCount, radix: 16)
     let count = String(repeating: "0", count: max(0, 8 - hexCount.count)) + hexCount
@@ -33,7 +33,7 @@ struct DigestAuthorization {
       : algorithm.hash("\(secret):\(nonce):\(requestHash)")
 
     var fields = [
-      "username=\(Self.quoted(credential.user))", "realm=\(Self.quoted(realm))",
+      "username=\(Self.quoted(user))", "realm=\(Self.quoted(realm))",
       "uri=\(Self.quoted(uri))", "algorithm=\(algorithm.rawValue)", "nonce=\(Self.quoted(nonce))",
     ]
     if offersQop {
@@ -44,6 +44,14 @@ struct DigestAuthorization {
       fields.append("opaque=\(Self.quoted(opaque))")
     }
     value = "Digest " + fields.joined(separator: ", ")
+  }
+
+  /// A client nonce: 16 random bytes, in hex.
+  static func clientNonce() -> String {
+    (0..<16).map { _ in
+      let byte = UInt8.random(in: 0...255)
+      return (byte < 16 ? "0" : "") + String(byte, radix: 16)
+    }.joined()
   }
 
   /// Whether `challenge` is a Digest challenge this answers: a nonce, an algorithm answered,

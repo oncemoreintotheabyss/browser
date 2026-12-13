@@ -40,8 +40,9 @@ final class ProxyAuthentication: Sendable {
       entry.nonceCount += 1
       entries[proxy] = entry
       let digest = DigestAuthorization(
-        challenge: challenge, credential: entry.credential, method: method, uri: uri,
-        nonceCount: entry.nonceCount, clientNonce: Self.clientNonce())
+        challenge: challenge, user: entry.credential.user, password: entry.credential.password,
+        method: method, uri: uri, nonceCount: entry.nonceCount,
+        clientNonce: DigestAuthorization.clientNonce())
       return digest.map { Authorization(credential: entry.credential, value: $0.value) }
     }
   }
@@ -75,13 +76,5 @@ final class ProxyAuthentication: Sendable {
     }
     guard isNew else { return }
     Task { [provider] in await provider.accept(credential, for: proxy) }
-  }
-
-  /// A Digest client nonce: 16 random bytes, in hex.
-  private static func clientNonce() -> String {
-    (0..<16).map { _ in
-      let byte = UInt8.random(in: 0...255)
-      return (byte < 16 ? "0" : "") + String(byte, radix: 16)
-    }.joined()
   }
 }

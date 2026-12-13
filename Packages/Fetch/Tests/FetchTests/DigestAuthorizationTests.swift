@@ -23,7 +23,8 @@ import Testing
 
   static func authorization(_ challenge: AuthenticationChallenge) -> String? {
     DigestAuthorization(
-      challenge: challenge, credential: mufasa, method: "GET", uri: "/dir/index.html",
+      challenge: challenge, user: mufasa.user, password: mufasa.password, method: "GET",
+      uri: "/dir/index.html",
       nonceCount: 1, clientNonce: clientNonce
     )?.value
   }
@@ -75,8 +76,8 @@ import Testing
     let credential = ProxyCredential(user: "a\"b\\c", password: "x")
 
     let value = DigestAuthorization(
-      challenge: Self.challenge(algorithm: "MD5"), credential: credential, method: "GET",
-      uri: "/", nonceCount: 1, clientNonce: "n"
+      challenge: Self.challenge(algorithm: "MD5"), user: credential.user,
+      password: credential.password, method: "GET", uri: "/", nonceCount: 1, clientNonce: "n"
     )?.value
 
     #expect(value?.hasPrefix("Digest username=\"a\\\"b\\\\c\", ") == true)

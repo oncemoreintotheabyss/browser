@@ -37,11 +37,12 @@ import WebURL
     #expect(failure?.description.hasPrefix("cannot read") == true)
   }
 
-  @Test func aResponseThatIsNotHTMLIsAnotherFailure() async throws {
+  @Test func aResponseOfATypeNotShownIsAnotherFailure() async throws {
     let failure = await #expect(throws: LoadFailure.self) {
-      try await fetcher.document(at: FixtureTransport.url("plain.txt"))
+      try await fetcher.document(at: FixtureTransport.url("archive.bin"))
     }
-    #expect(failure == LoadFailure(reason: .other, description: "text/plain is not HTML"))
+    #expect(
+      failure == LoadFailure(reason: .other, description: "application/octet-stream is not HTML"))
   }
 
   @Test(arguments: [

@@ -17,7 +17,7 @@ import Typesetting
     URL(string: FixtureTransport.url(name).serialized)!
   }
 
-  @Test func aResponseThatIsNotHTMLIsSavedInTheDownloadsFolder() async throws {
+  @Test func aResponseOfATypeNotShownIsSavedInTheDownloadsFolder() async throws {
     let folder = FileManager.default.temporaryDirectory
       .appending(path: "SwiftDownloadTests-\(UUID().uuidString)", directoryHint: .isDirectory)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -27,12 +27,12 @@ import Typesetting
     page.downloadStarted = { started.append($0) }
     try await loadFirstPage()
 
-    page.load(url("plain.txt"))
+    page.load(url("archive.bin"))
     try await wait { started.first?.state == .finished }
 
     let download = try #require(started.first)
-    let expected = try Data(contentsOf: Fixtures.page("plain.txt"))
-    #expect(download.fileURL == folder.appending(path: "plain.txt"))
+    let expected = try Data(contentsOf: Fixtures.page("archive.bin"))
+    #expect(download.fileURL == folder.appending(path: "archive.bin"))
     #expect(try Data(contentsOf: download.fileURL) == expected)
     #expect(download.bytesReceived == Int64(expected.count))
     #expect(page.lastNavigationFailure == nil)

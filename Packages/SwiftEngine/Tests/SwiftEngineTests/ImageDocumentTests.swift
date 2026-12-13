@@ -84,7 +84,7 @@ import Typesetting
     page.downloadsFolder = folder
     page.downloadStarted = { started.append($0) }
 
-    page.load(url("plain.txt"))
+    page.load(url("archive.bin"))
     try await wait { started.first?.state == .finished }
 
     #expect(started.count == 1)

@@ -27,6 +27,7 @@ struct FixtureTransport: HTTPTransport {
     else { throw NetworkError(.cannotFindHost, "\(url.serialized) has no fixture") }
     let contentType =
       switch name.split(separator: ".").last {
+      case "bin": "application/octet-stream"
       case "css": "text/css"
       case "html": "text/html; charset=utf-8"
       case "png": "image/png"

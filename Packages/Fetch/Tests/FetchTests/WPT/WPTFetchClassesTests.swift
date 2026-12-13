@@ -87,19 +87,3 @@ import WPTTestharness
     try Ratchet(upstreamPath: "wpt/" + path).check(outcomes)
   }
 }
-
-/// No selectors: the fetch() API's pages do not query the document.
-private struct NoPageSelectors: SelectorParsing {
-  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
-    throw .syntax
-  }
-}
-
-/// No computed style: the fetch() API's pages do not read it.
-private struct NoPageComputedStyle: ComputedStyleReading {
-  func propertyValue(
-    _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
-  ) -> String {
-    ""
-  }
-}

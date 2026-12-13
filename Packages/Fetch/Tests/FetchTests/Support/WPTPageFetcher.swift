@@ -1,0 +1,100 @@
+import ScriptEngineInterface
+import Testing
+import WebURL
+
+@testable import Fetch
+
+/// A test page's `fetch()`, for pages run through `WPTTestharness`: each request goes
+/// through one `Fetcher` (so the page's fetches share a CORS-preflight cache) to wptserve, from
+/// the page's URL as its client.
+///
+/// The page's URL is on wptserve's usual ports (`TestharnessPage.origin`), but this run's
+/// server listens on ports of its own (`WPTServer`): each URL's port is moved to this run's
+/// on the way out, and back on the way in, so the page sees the ports it expects.
+@MainActor
+final class WPTPageFetcher: ResourceFetching {
+  private let fetcher: Fetcher
+  private let pageURL: WebURL
+
+  /// wptserve's usual ports and this run's, in pairs.
+  private let ports: [(usual: Int, run: Int)]
+
+  /// A fetcher for the page at `pageURL` (`TestharnessPage.url`), against `server`.
+  init(pageURL: String, server: WPTServer) throws {
+    let usual = ["http": [8000, 8001], "https": [8443, 8444], "h2": [9000]]
+    let ports = usual.flatMap { scheme, ports in
+      zip(ports, server.ports[scheme] ?? []).map { (usual: $0, run: $1) }
+    }
+    self.ports = ports
+    fetcher = Fetcher(network: try server.network(), javaScriptSyntax: JSParserSyntaxCheck())
+    let url = try #require(WebURL(pageURL))
+    self.pageURL = Self.moved(url, toRun: true, ports: ports)
+  }
+
+  func fetch(
+    _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
+  ) {
+    guard let fetchRequest = self.request(for: request) else {
+      completion(nil)
+      return
+    }
+    let fetcher = fetcher
+    Task { @MainActor in
+      let response = await fetcher.fetch(fetchRequest)
+      completion(await self.resourceResponse(for: response))
+    }
+  }
+
+  private func request(for resource: ResourceRequest) -> Request? {
+    guard let url = WebURL(resource.url) else { return nil }
+    var request = Request(url: moved(url, toRun: true))
+    request.method = Method(resource.method)
+    request.headerList = HeaderList(resource.headers.map { Header(name: $0.name, value: $0.value) })
+    request.body = resource.body
+    request.mode = RequestMode(rawValue: resource.mode) ?? .cors
+    request.credentialsMode = CredentialsMode(rawValue: resource.credentials) ?? .sameOrigin
+    request.cacheMode = CacheMode(rawValue: resource.cache) ?? .default
+    request.redirectMode = RedirectMode(rawValue: resource.redirect) ?? .follow
+    request.referrer = referrer(resource.referrer)
+    request.referrerPolicy = ReferrerPolicy(rawValue: resource.referrerPolicy) ?? .none
+    request.integrityMetadata = resource.integrity
+    request.origin = .origin(pageURL.origin)
+    request.client = RequestClient(creationURL: pageURL)
+    request.isUnsafeRequest = true
+    return request
+  }
+
+  private func referrer(_ referrer: String) -> Referrer {
+    switch referrer {
+    case "client": .client
+    case "no-referrer": .noReferrer
+    default: WebURL(referrer).map { .url(moved($0, toRun: true)) } ?? .client
+    }
+  }
+
+  private func resourceResponse(for response: Response) async -> ResourceResponse? {
+    guard !response.isNetworkError else { return nil }
+    guard let body = try? await response.body?.allBytes() ?? [] else { return nil }
+    return ResourceResponse(
+      type: response.type.rawValue, status: response.status,
+      statusText: response.statusMessage,
+      headers: response.headerList.map { HeaderEntry(name: $0.name, value: $0.value) },
+      body: body, urlList: response.urlList.map { moved($0, toRun: false).serialized })
+  }
+
+  private func moved(_ url: WebURL, toRun: Bool) -> WebURL {
+    Self.moved(url, toRun: toRun, ports: ports)
+  }
+
+  /// `url` with wptserve's usual port moved to this run's, or back.
+  private static func moved(
+    _ url: WebURL, toRun: Bool, ports: [(usual: Int, run: Int)]
+  ) -> WebURL {
+    guard let port = url.port.map(Int.init),
+      let pair = ports.first(where: { (toRun ? $0.usual : $0.run) == port })
+    else { return url }
+    var moved = url
+    moved.attributes.port = String(toRun ? pair.run : pair.usual)
+    return moved
+  }
+}

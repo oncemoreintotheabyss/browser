@@ -12,10 +12,10 @@ cd "$(dirname "$0")/.."
 # read too, with the dimensions common/security-features defines. The
 # whole fetch and referrer-policy folders, with common and resources, are there
 # so their files not run yet can have their subtests counted. xhr/resources
-# holds responses some fetch files ask for. mimesniff/mime-types/resources holds
-# the MIME type data whose header value cases Fetch's header check decides.
+# holds responses some fetch files ask for. mimesniff/mime-types holds
+# parsing.any.js, run here through WPTTestharness, and its MIME type data.
 # tools holds wptserve, which script/test runs beside the tests (script/wpt-server).
 # beacon, clear-site-data, client-hints, cors, eventsource,
 # subresource-integrity, and xhr are built on Fetch and counted here, not run
 # yet.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 beacon clear-site-data client-hints common cors eventsource fetch mimesniff/mime-types/resources mixed-content referrer-policy resources subresource-integrity tools upgrade-insecure-requests xhr
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 beacon clear-site-data client-hints common cors eventsource fetch mimesniff/mime-types mixed-content referrer-policy resources subresource-integrity tools upgrade-insecure-requests xhr

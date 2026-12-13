@@ -9,10 +9,12 @@ struct FetchedDocument: Sendable {
   var headers: HeaderList = []
 
   /// What the document's requests carry as their client: its policies, from its headers and
-  /// its `<meta http-equiv>` elements.
+  /// its `<meta http-equiv>` and `<meta name=referrer>` elements.
   var client: RequestClient {
-    let metaPolicies = MetaContentSecurityPolicies(document: document).policies
-    return .document(at: document.url, headers: headers, metaPolicies: metaPolicies)
+    .document(
+      at: document.url, headers: headers,
+      metaPolicies: MetaContentSecurityPolicies(document: document).policies,
+      metaReferrerPolicy: MetaReferrerPolicy(document: document).policy)
   }
 
   /// The text the loader parsed: the body decoded with the encoding loading settled on.

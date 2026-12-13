@@ -1,11 +1,21 @@
 import Testing
 import WPTSubtests
 
-/// The rest of web-platform-tests' `fetch` and `referrer-policy` directories: every test file
-/// no ratchet here runs, reported as not run yet with its subtests counted, so the "wpt fetch"
-/// and "wpt referrer-policy" rows measure the whole suites.
+/// The rest of web-platform-tests' `fetch` and `referrer-policy` directories, and the
+/// directories of the standards built on Fetch: every test file no ratchet here runs, reported
+/// as not run yet with its subtests counted, so each directory's row measures its whole suite.
 @Suite struct WPTNotRunYetTests {
-  static let directories = ["fetch", "referrer-policy"]
+  static let directories = [
+    "beacon",
+    "clear-site-data",
+    "client-hints",
+    "cors",
+    "eventsource",
+    "fetch",
+    "referrer-policy",
+    "subresource-integrity",
+    "xhr",
+  ]
 
   /// The upstream test files whose cases a ratchet here checks: ported by hand, or run
   /// through the data file they read, whose cases are reported instead.

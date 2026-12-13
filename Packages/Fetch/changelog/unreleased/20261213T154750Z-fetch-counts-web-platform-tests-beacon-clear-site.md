@@ -1,0 +1,1 @@
+- Fetch counts web-platform-tests' beacon, clear-site-data, client-hints, cors, eventsource, subresource-integrity, and xhr directories as not run yet.

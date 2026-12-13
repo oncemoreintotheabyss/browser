@@ -45,6 +45,7 @@ final class DOMBindings {
     "Window",
     "Timers",
     "AbortSignal",
+    "ReadableStream",
     "Blob",
     "FormData",
     "URLSearchParams",

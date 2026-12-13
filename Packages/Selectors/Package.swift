@@ -23,6 +23,11 @@ let package = Package(
     .package(path: "../DocumentParser"),
     // For the tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
+    // For the tests only: runs the testharness.js pages, in JavaScriptCore.
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
+    .package(path: "../ConformanceRunner"),
   ],
   targets: [
     .target(
@@ -34,7 +39,10 @@ let package = Package(
     ),
     .testTarget(
       name: "SelectorsTests",
-      dependencies: ["DOM", "DocumentParser", "Selectors", "WPTSubtests"],
+      dependencies: [
+        "ConformanceRunner", "DOM", "DocumentParser", "JavaScriptCoreEngine",
+        "ScriptEngineInterface", "Selectors", "WPTSubtests", "WPTTestharness",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

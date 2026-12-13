@@ -60,10 +60,27 @@ import WPTSubtests
 
   /// The folders, and the files by the start of their path, that Style
   /// runs through the cascade and reports in its own "wpt css/selectors"
-  /// row, run or not, so this row leaves them out.
+  /// row, run or not, so this row leaves them out. The single files are
+  /// Style's `SelectorsPageTests`, which read computed style.
   static let foldersStyleReports = [
+    "css/selectors/attribute-selectors/attribute-case/xhtml-mixed-case-attribute-ancestor.xhtml",
+    "css/selectors/class-selector-escape-exclamation.html",
+    "css/selectors/forgiving-selector-list-comma-in-block.html",
+    "css/selectors/has-specificity.html",
+    "css/selectors/has-where-computed.html",
+    "css/selectors/hash-collision.html",
     "css/selectors/i18n/css3-selectors-lang-",
+    "css/selectors/i18n/lang-pseudo-class-empty-attribute.xhtml",
+    "css/selectors/is-nested.html",
+    "css/selectors/is-specificity.html",
+    "css/selectors/is-where-error-recovery.html",
+    "css/selectors/is-where-pseudo-classes.html",
+    "css/selectors/not-specificity.html",
+    "css/selectors/nth-last-child-invalid.html",
     "css/selectors/old-tests/",
+    "css/selectors/placeholder-shown.html",
+    "css/selectors/selectors-attr-many-2.html",
+    "css/selectors/x-pseudo-element.html",
   ]
 
   static let directory = WPTTestDirectory(

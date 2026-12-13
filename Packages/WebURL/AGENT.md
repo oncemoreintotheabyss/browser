@@ -42,43 +42,35 @@ This package consumes no other package in the repo (its tests use FormEncoding, 
 
 ### Results
 
-At the pinned WPT commit, on macOS 27.2 (system ICU 78.1, Unicode 17.0). The test run prints the current line for each file.
+These upstream files run. The test run prints the current line for each file, and [the conformance site's "wpt url" page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-url/) has the numbers.
 
-| Upstream file | Passing | Total |
-| --- | ---: | ---: |
-| `urltestdata.json` (including `origin`) | 915 | 915 |
-| `urltestdata-javascript-only.json` | 3 | 3 |
-| `url-origin.any.js` (the origins of both files above, and its loading subtest) | 431 | 431 |
-| `setters_tests.json` | 284 | 284 |
-| `url-setters-stripping.any.js` | 320 | 320 |
-| `url-searchparams.any.js` (the two subtests that link a URL and its query object) | 2 | 2 |
-| `url-setters-lone-surrogates.any.js` | 5 | 5 |
-| `url-statics-canparse.any.js` | 8 | 8 |
-| `url-statics-parse.any.js` (all but the object-identity subtest) | 7 | 7 |
-| `url-tojson.any.js` | 1 | 1 |
-| `failure.html` (the base argument and `href` subtests, and its loading subtest) | 427 | 427 |
-| `toascii.json` (URL, `host` setter, `hostname` setter) | 261 | 261 |
-| `IdnaTestV2.json` | 2668 | 2675 |
-| `IdnaTestV2-removed.json` | 20 | 20 |
-| `percent-encoding.json` (every output, as `percent-encoding.window.js`, and its loading subtest) | 17 | 17 |
+- `urltestdata.json` (including `origin`)
+- `urltestdata-javascript-only.json`
+- `url-origin.any.js` (the origins of both files above, and its loading subtest)
+- `setters_tests.json`
+- `url-setters-stripping.any.js`
+- `url-searchparams.any.js` (the two subtests that link a URL and its query object)
+- `url-setters-lone-surrogates.any.js`
+- `url-statics-canparse.any.js`
+- `url-statics-parse.any.js` (all but the object-identity subtest)
+- `url-tojson.any.js`
+- `failure.html` (the base argument and `href` subtests, and its loading subtest)
+- `toascii.json` (URL, `host` setter, `hostname` setter)
+- `IdnaTestV2.json`
+- `IdnaTestV2-removed.json`
+- `percent-encoding.json` (every output, as `percent-encoding.window.js`, and its loading subtest)
 
 The expected failures are listed per upstream file in `Tests/WebURLTests/ExpectedFailures/`. The IDNA results depend on the ICU of the machine running the tests.
 
 `ConformanceRatchet` also writes each file's counts to `.build/conformance/` under the name `wpt url`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
 
-Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the two subtests of `url-searchparams.any.js` about the JavaScript objects, which count toward its upstream total, the 780 subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total too, and `idlharness` and the other tests of the JavaScript interface itself. `WPTNotRunYetTests` reports each of these as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's, less what FormEncoding and HTMLElements report.
+Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the two subtests of `url-searchparams.any.js` about the JavaScript objects, which count toward its upstream total, the subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total too, and `idlharness` and the other tests of the JavaScript interface itself. `WPTNotRunYetTests` reports each of these as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's, less what FormEncoding and HTMLElements report.
 
 ### URL Pattern results
 
 The `urlpattern` folder is reported under the name `wpt urlpattern`. `URLPatternConformanceTests` runs `urlpatterntestdata.json` as `urlpattern.any.js` does, once for it and once for its `urlpattern.https.any.js` twin, each with its own list of expected failures; `URLPatternPortedConformanceTests` ports the files whose cases are written in the script.
 
-| Upstream file | Passing | Total |
-| --- | ---: | ---: |
-| `urlpattern.any.js` (`urlpatterntestdata.json`, and its loading subtest) | 369 | 370 |
-| `urlpattern.https.any.js` (the same) | 369 | 370 |
-| `urlpattern-constructor.any.js` | 2 | 2 |
-| `urlpattern-empty-regexp-group.html` | 2 | 2 |
-| `urlpattern-hasregexpgroups.any.js` | 1 | 1 |
+They run `urlpattern.any.js` (`urlpatterntestdata.json`, and its loading subtest), `urlpattern.https.any.js` (the same), `urlpattern-constructor.any.js`, `urlpattern-empty-regexp-group.html`, and `urlpattern-hasregexpgroups.any.js`. How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-urlpattern/).
 
 Not run here, and reported as not run yet by `WPTURLPatternNotRunYetTests`: `urlpattern-detached-frame-regexp.html`, which needs the JavaScript bindings and a browsing context (issue 1277), and the two `tentative` pairs, `urlpattern-compare` and `urlpattern-generate`, which test API that is not in the standard (see Decisions).
 

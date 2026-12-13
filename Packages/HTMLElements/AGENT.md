@@ -23,14 +23,7 @@ web-platform-tests' `url` folder, the files that drive the URL data through `<a>
 
 `script/bootstrap` fetches `url` at the commit WebURL pins. Expected failures are in `Tests/ExpectedFailures/<upstream file>.txt`; `HTMLELEMENTS_RECORD_EXPECTED_FAILURES=1 script/test` rewrites them. Results go to the report as `wpt url a and area`.
 
-| Upstream file | Passing | Total |
-| --- | ---: | ---: |
-| `a-element.html` | 918 | 918 |
-| `a-element-xhtml.xhtml` | 917 | 917 |
-| `a-element-origin.html` | 430 | 430 |
-| `a-element-origin-xhtml.xhtml` | 430 | 430 |
-| `url-setters-a-area.window.js` | 569 | 569 |
-| `toascii.window.js` (`<a>` and `<area>`) | 522 | 522 |
+How many pass is on [its row on the conformance site](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-url-a-and-area/).
 
 ## Decisions
 

@@ -56,34 +56,11 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 - While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them with `JSINTERPRETER_RECORD_EXPECTED_FAILURES=1`. A partial run reports no conformance numbers. `JSINTERPRETER_TEST262_VERBOSE=1` prints why each failing run failed.
 - `built-ins/RegExp/CharacterClassEscapes` and `built-ins/RegExp/property-escapes` run only when named (`Test262.slowDirectories`): they match every code point through the interpreter, minutes in a debug build. JSRegExp runs the generated property escape tests itself in a release build.
 
-| test262 `test/built-ins` | Passing | Runs |
-|---|---:|---:|
-| all | 34,932 | 46,235 |
-
-| test262 `test/annexB` | Passing | Runs |
-|---|---:|---:|
-| all | 571 | 1,377 |
-| language | 375 | 895 |
-| built-ins | 196 | 482 |
-
-| test262 `test/language` | Passing | Runs |
-|---|---:|---:|
-| all | 36,895 | 44,709 |
-| expressions | 18,725 | 21,394 |
-| statements | 14,378 | 18,119 |
-| literals | 988 | 1,041 |
-| identifiers | 535 | 535 |
-| block-scope | 286 | 287 |
-| function-code | 266 | 281 |
-| asi | 204 | 204 |
-| types | 203 | 211 |
-| arguments-object | 456 | 460 |
-| module-code | 2 | 602 |
-| eval-code | 15 | 454 |
+How many pass is on the conformance site: [`test/built-ins`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-built-ins/), [`test/language`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-language/), and [`test/annexB`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-annexb/).
 
 Most failures are built-ins that do not exist yet (J-4), then `for await` and `yield*` in async generators (not compiled yet), then modules and `eval`.
 
-JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Suites/JSONTestSuite` for `JSON.parse`, which lives here until JSBuiltins splits out. `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8), decodes it as UTF-8 (`JSONTestRun`), and calls `JSON.parse` with it in a fresh runtime: a `y_` file passes if it parses, an `n_` file if it throws a SyntaxError. All 95 `y_` and 188 `n_` files pass; failures would go in `Tests/ExpectedFailures/JSONTestSuite/test_parsing.txt`, one file name per line, under the same ratchet and recording variable as test262.
+JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Suites/JSONTestSuite` for `JSON.parse`, which lives here until JSBuiltins splits out. `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8), decodes it as UTF-8 (`JSONTestRun`), and calls `JSON.parse` with it in a fresh runtime: a `y_` file passes if it parses, an `n_` file if it throws a SyntaxError ([its row](https://oncemoreintotheabyss.github.io/browser/spec/javascript/jsontestsuite/)). Failures go in `Tests/ExpectedFailures/JSONTestSuite/test_parsing.txt`, one file name per line, under the same ratchet and recording variable as test262.
 
 WebAssembly has no package yet (J13), so its suites are counted here as not run yet, in the JavaScript area. `WebAssemblySpecTests` reports each `.wast` script of the specification's `test/core` (fetched into `Suites/wasm-spec`) under "WebAssembly spec core", its upstream total the script's top-level `assert_*` commands as `WastAssertionCounter` reads them. `WPTNotRunYetTests` reports each test file of web-platform-tests' `wasm` under "wpt wasm", with `WPTSubtests` counting its subtests.
 

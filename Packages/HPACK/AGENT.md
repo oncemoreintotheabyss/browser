@@ -24,7 +24,7 @@ Consumed: nothing but the standard library.
 
 Run `script/bootstrap` once, then `script/test`.
 
-- [http2jp/hpack-test-case](https://github.com/http2jp/hpack-test-case) at `8a1406e7d14bfcb6c046021f13cc15cfb162726d` (MIT), the head of `master`, read as data: every story in each encoder's folder decoded in order by one decoder, each block compared with its header list. 47,142 of 47,142 blocks from 14 encoders, reported as "hpack-test-case" under "Networking", one result per folder. `raw-data`'s header lists are encoded by this encoder and decoded back, with a 4,096 and a 256-octet table.
+- [http2jp/hpack-test-case](https://github.com/http2jp/hpack-test-case) at `8a1406e7d14bfcb6c046021f13cc15cfb162726d` (MIT), the head of `master`, read as data: every story in each encoder's folder decoded in order by one decoder, each block compared with its header list. Reported as ["hpack-test-case"](https://oncemoreintotheabyss.github.io/browser/spec/networking/hpack-test-case/) under "Networking", one result per folder. `raw-data`'s header lists are encoded by this encoder and decoded back, with a 4,096 and a 256-octet table.
 - RFC 7541 Appendix C.3 to C.6 (`Tests/Fixtures/rfc7541-appendix-c.json`, extracted from the RFC's text in hpack-test-case's format): decoded, and the Huffman sections (C.4, C.6) encoded byte for byte as the RFC does.
 - `HPACKDecoderErrorTests`: the blocks a decoder must refuse.
 

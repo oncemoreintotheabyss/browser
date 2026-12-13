@@ -1,0 +1,3 @@
+# Async functions
+
+Async functions and `await` run (issue 942), in every form: declarations, expressions, arrow functions, methods, and `AsyncFunction` made from strings. They needed no new machinery, only a new use of two pieces already there. A call runs the function's frame at once, like any other; the first `await` saves the frame the way a generator's `yield` does and hands the caller the function's promise; the reactions it adds to the awaited promise put the frame back and run it from the job queue. A throw anywhere in the function, its parameters included, lands in one exception handler that rejects the promise. About a thousand test262 runs that were waiting on async functions pass now; async generators and `for await` come next.

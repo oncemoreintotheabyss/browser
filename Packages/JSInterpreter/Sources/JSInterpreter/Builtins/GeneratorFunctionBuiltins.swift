@@ -22,7 +22,7 @@ extension JSRuntime {
   }
 
   /// A property that is neither writable nor enumerable, but configurable.
-  private mutating func defineReadOnly(_ object: JSObject, _ key: PropertyKey, _ value: JSValue) {
+  mutating func defineReadOnly(_ object: JSObject, _ key: PropertyKey, _ value: JSValue) {
     _ = try? heap.defineOwnProperty(
       object, key, .data(value, writable: false, enumerable: false, configurable: true))
   }

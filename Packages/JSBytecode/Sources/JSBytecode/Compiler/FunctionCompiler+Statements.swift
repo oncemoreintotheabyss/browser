@@ -104,7 +104,7 @@ extension FunctionCompiler {
     if let argument, returnsInTailPosition {
       try compileTailReturn(argument)
     } else if let argument {
-      emitReturn(try compileOperand(argument))
+      emitReturn(returnedValue(try compileOperand(argument)))
     } else {
       let value = allocate()
       emit(.loadUndefined(value))

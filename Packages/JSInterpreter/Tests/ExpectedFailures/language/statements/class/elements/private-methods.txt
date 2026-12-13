@@ -1,2 +1,0 @@
-prod-private-async-generator.js sloppy
-prod-private-async-generator.js strict

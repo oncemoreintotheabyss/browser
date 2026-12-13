@@ -11,6 +11,10 @@ enum InternalSlotKind: UInt8 {
   /// An async function's record: its suspended frame, as a generator's
   /// (`GeneratorSlot` naming each value), and its promise.
   case asyncFunction
+  /// An async generator: its suspended frame, as a generator's
+  /// (`GeneratorSlot` naming each value), then [[AsyncGeneratorQueue]],
+  /// `AsyncGeneratorRequest.width` values per request, oldest first.
+  case asyncGenerator
   /// [[BigIntData]] in `values[0]`.
   case bigIntData
   /// [[BooleanData]] in `values[0]`.

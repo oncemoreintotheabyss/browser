@@ -1,4 +1,0 @@
-destructuring-array-parameters-function-arguments-length.js sloppy
-destructuring-array-parameters-function-arguments-length.js strict
-destructuring-object-parameters-function-arguments-length.js sloppy
-destructuring-object-parameters-function-arguments-length.js strict

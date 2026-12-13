@@ -16,7 +16,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
 - `Reflect`, all thirteen functions.
 - `Proxy` and `Proxy.revocable`, with every trap and its invariant checks, proxies anywhere on a prototype chain, and IsArray and GetFunctionRealm through proxies.
-- `Function`, %GeneratorFunction%, and %AsyncFunction% (CreateDynamicFunction for normal, generator, and async functions; every generator function's [[Prototype]] is %GeneratorFunction.prototype%, every async function's %AsyncFunction.prototype%) and `Function.prototype` (`apply`, `bind`, `call`, `toString`, @@hasInstance, and the restricted `caller` and `arguments`).
+- `Function`, %GeneratorFunction%, %AsyncFunction%, and %AsyncGeneratorFunction% (CreateDynamicFunction for normal, generator, async, and async generator functions; every generator function's [[Prototype]] is %GeneratorFunction.prototype%, every async function's %AsyncFunction.prototype%, every async generator function's %AsyncGeneratorFunction.prototype%), %AsyncIteratorPrototype%, and %AsyncGeneratorPrototype% with its request queue and `Function.prototype` (`apply`, `bind`, `call`, `toString`, @@hasInstance, and the restricted `caller` and `arguments`).
 - `Array` with `from`, `isArray`, `of`, @@species, every method of Array.prototype in ECMA-262 section 23.1.3 (ArraySpeciesCreate where the specification uses it), @@unscopables, and Array Iterators with internal slots.
 - `ArrayBuffer`, resizable, with `isView`, @@species, `resize`, `slice`, `transfer`, `transferToFixedLength`, and the `byteLength`, `detached`, `maxByteLength`, and `resizable` accessors. Its bytes are JSHeap's `ArrayBufferData`. The immutable ArrayBuffer proposal's `immutable`, `sliceToImmutable`, and `transferToImmutable`, with the TypeError every writer (typed array methods in write mode, `set`, `setFromBase64`, `setFromHex`, DataView setters, `transfer`, detaching) throws on an immutable buffer.
 - `SharedArrayBuffer`, growable, with @@species, `grow`, `slice`, and the `byteLength`, `growable`, and `maxByteLength` accessors. With one agent its block is an ordinary `ArrayBufferData` marked `isShared`; typed arrays and DataView take it like any buffer.
@@ -58,7 +58,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 34,764 | 46,235 |
+| all | 34,932 | 46,235 |
 
 | test262 `test/annexB` | Passing | Runs |
 |---|---:|---:|
@@ -68,20 +68,20 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 32,319 | 44,709 |
-| expressions | 16,104 | 21,394 |
-| statements | 12,549 | 18,119 |
+| all | 36,895 | 44,709 |
+| expressions | 18,725 | 21,394 |
+| statements | 14,378 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 266 | 281 |
 | asi | 204 | 204 |
 | types | 203 | 211 |
-| arguments-object | 336 | 460 |
+| arguments-object | 456 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
-Most failures are built-ins that do not exist yet (J-4), then async generators and `for await` (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then `for await` and `yield*` in async generators (not compiled yet), then modules and `eval`.
 
 JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Suites/JSONTestSuite` for `JSON.parse`, which lives here until JSBuiltins splits out. `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8), decodes it as UTF-8 (`JSONTestRun`), and calls `JSON.parse` with it in a fresh runtime: a `y_` file passes if it parses, an `n_` file if it throws a SyntaxError. All 95 `y_` and 188 `n_` files pass; failures would go in `Tests/ExpectedFailures/JSONTestSuite/test_parsing.txt`, one file name per line, under the same ratchet and recording variable as test262.
 
@@ -107,6 +107,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **An async generator's request queue lives in its internal slots, after the frame's.** A request is three values (how it resumes, the value, its promise) appended past the `GeneratorSlot`s of an `asyncGenerator` object, so the queue is traced with the generator and needs no object of its own. `await` suspends the generator's frame and leaves it executing; `yield` completes the oldest request and goes on without suspending when another is waiting. A request's iterator result is made in the generator's realm, not the caller's as AsyncGeneratorYield asks. Rejected: a queue as a script-invisible array object, one more allocation per generator for nothing the slots cannot hold.
 - **An async function runs on the caller's run loop until its first `await`, then on jobs.** The call pushes an ordinary frame; `await` suspends it into a record of kind `asyncFunction` (a generator's slots and the promise) and returns the promise to the caller, and the record's await closures (`BuiltinClosure`s carrying the record) resume it in a nested run loop from a reaction job. The promise is made directly rather than through NewPromiseCapability(%Promise%), which no script can observe. Rejected: an async function as a generator driven by a Swift loop, which needs a driver object per call and a second resumption path.
 - **A callable proxy's [[Call]] and [[Construct]] are one host function, run in the caller's realm.** JSHeap gives a proxy of a callable target the slots of the `proxyCall` closure, so calls, `new`, `typeof`, and IsConstructor work unchanged; the function tells [[Construct]] from [[Call]] by its new target, and resets its `builtinCalls` entry to the caller's realm, since a proxy is not a built-in function and its errors and arguments array belong to whoever called it. Rejected: a proxy case in every call path of the run loop and of `callFunction` and `constructFunction`.
 - **A proxy's traps run in the runtime's internal methods.** `InternalMethods.swift` sends a proxy to `Proxy*.swift`, and `get`, `set`, and `hasProperty` follow the heap's `.proxy` answers, so a proxy anywhere on a prototype chain is reached. A proxy forwarding to a proxy recurses in Swift, so each step counts toward `maximumNestedRuns`. The keys an `ownKeys` trap lists, the prototype a `getPrototypeOf` trap returns, and the value, getter, and setter a `getOwnPropertyDescriptor` trap reports are kept alive until the job ends (AddToKeptObjects), since atoms are weak and a caller holding them (the for-in walk, `getOwnPropertyDescriptors`) may run user code that collects. Rejected: rooting the keys at every caller, two dozen sites each needing a scope.

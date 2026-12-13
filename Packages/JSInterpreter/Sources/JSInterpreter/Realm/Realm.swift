@@ -47,6 +47,9 @@ enum Intrinsic: Hashable {
   case arrayConstructor
   case arrayIteratorNext
   case asyncFunctionPrototype
+  case asyncGeneratorFunctionPrototype
+  case asyncGeneratorPrototype
+  case asyncIteratorPrototype
   case bigIntPrototype
   case dataViewPrototype
   case datePrototype
@@ -149,6 +152,8 @@ extension JSRuntime {
     installAtomicsBuiltins(&context)
     installPromiseBuiltins(&context)
     installAsyncFunctionBuiltins(&context)
+    installAsyncGeneratorBuiltins(&context)
+    installAsyncGeneratorFunctionBuiltins(&context)
     installProxyBuiltins(&context)
   }
 

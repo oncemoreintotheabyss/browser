@@ -5,7 +5,9 @@ extension FunctionCompiler {
   /// Suspends the generator with the value, and on resumption does what
   /// the resumption asks: `next(v)` makes `v` the expression's value,
   /// `throw(e)` throws `e` here, and `return(v)` returns `v` from here,
-  /// through any `finally` blocks.
+  /// through any `finally` blocks. In an async generator the value is
+  /// awaited before it is yielded, and so is the value of a `return(v)`
+  /// (AsyncGeneratorUnwrapYieldResumption).
   mutating func compileYield(
     _ argument: JSNodeID?,
     isDelegate: Bool,
@@ -14,6 +16,9 @@ extension FunctionCompiler {
   ) throws(JSCompileError) {
     guard let generator = generatorRegister else {
       throw error("yield outside a generator body", at: node)
+    }
+    if isDelegate, asyncGeneratorRegister != nil {
+      throw error("yield* in an async generator is not supported yet", at: node)
     }
     if isDelegate, let argument {
       try compileYieldDelegate(argument, generator: generator, into: destination, at: node)
@@ -25,6 +30,10 @@ extension FunctionCompiler {
       try compileExpression(argument, into: value)
     } else {
       emit(.loadUndefined(value))
+    }
+    if asyncGeneratorRegister != nil {
+      noteLocation(of: node)
+      emitAwait(value, record: generator, into: value)
     }
     let resume = allocate(2)
     let mode = resume.advanced(by: 1)
@@ -40,7 +49,7 @@ extension FunctionCompiler {
     emit(.loadInteger(code, 2))
     emit(.strictEqual(test, mode, code))
     let notReturn = emitJump { .jumpIfFalse(test, $0) }
-    emitReturn(resume)
+    emitReturn(returnedValue(resume))
     bind(notReturn, to: here)
     emit(.move(destination, resume))
     release(to: mark)

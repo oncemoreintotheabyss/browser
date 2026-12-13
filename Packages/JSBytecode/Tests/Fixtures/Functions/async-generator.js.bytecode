@@ -1,0 +1,88 @@
+script "" [usesThis] length 0 parameters 0 registers 6
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 newObject(r4)
+  6 createClosure(r5, f1, r2)
+  7 setHomeObject(r5, r4)
+  8 defineField(r4, n2, r5)
+  9 initializeGlobalLexical(n1, r4)
+  10 return(r3)
+  n0 = pairs
+  n1 = object
+  n2 = method
+  global function n0
+  global const n1
+  f0:
+    generator "pairs" [async] length 1 parameters 1 registers 17
+      0 nop
+      1 generatorStart(r7)
+      2 move(r9, r2)
+      3 await(r10, r9, r7)
+      4 jumpIfFalse(r11, @6)
+      5 throw(r10)
+      6 move(r8, r10)
+      7 move(r4, r8)
+      8 move(r9, r4)
+      9 await(r10, r9, r7)
+      10 jumpIfFalse(r11, @12)
+      11 throw(r10)
+      12 move(r9, r10)
+      13 yield(r10, r9, r7)
+      14 loadInteger(r13, 1)
+      15 strictEqual(r12, r11, r13)
+      16 jumpIfFalse(r12, @18)
+      17 throw(r10)
+      18 loadInteger(r13, 2)
+      19 strictEqual(r12, r11, r13)
+      20 jumpIfFalse(r12, @26)
+      21 await(r15, r10, r7)
+      22 jumpIfFalse(r16, @24)
+      23 throw(r15)
+      24 move(r14, r15)
+      25 asyncFunctionResolve(r7, r14)
+      26 move(r8, r10)
+      27 move(r5, r8)
+      28 await(r9, r5, r7)
+      29 jumpIfFalse(r10, @31)
+      30 throw(r9)
+      31 move(r8, r9)
+      32 asyncFunctionResolve(r7, r8)
+      33 loadUndefined(r6)
+      34 asyncFunctionResolve(r7, r6)
+      35 asyncFunctionReject(r7, r8)
+      n0 = a
+      n1 = x
+      n2 = y
+      handler [2, 35) -> @35 in r8
+  f1:
+    generator "method" [async] length 0 parameters 0 registers 14
+      0 nop
+      1 generatorStart(r4)
+      2 loadUndefined(r6)
+      3 await(r7, r6, r4)
+      4 jumpIfFalse(r8, @6)
+      5 throw(r7)
+      6 move(r6, r7)
+      7 yield(r7, r6, r4)
+      8 loadInteger(r10, 1)
+      9 strictEqual(r9, r8, r10)
+      10 jumpIfFalse(r9, @12)
+      11 throw(r7)
+      12 loadInteger(r10, 2)
+      13 strictEqual(r9, r8, r10)
+      14 jumpIfFalse(r9, @20)
+      15 await(r12, r7, r4)
+      16 jumpIfFalse(r13, @18)
+      17 throw(r12)
+      18 move(r11, r12)
+      19 asyncFunctionResolve(r4, r11)
+      20 move(r5, r7)
+      21 loadUndefined(r5)
+      22 asyncFunctionResolve(r4, r5)
+      23 loadUndefined(r3)
+      24 asyncFunctionResolve(r4, r3)
+      25 asyncFunctionReject(r4, r5)
+      handler [2, 25) -> @25 in r5

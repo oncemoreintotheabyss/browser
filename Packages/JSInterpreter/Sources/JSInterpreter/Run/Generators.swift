@@ -7,6 +7,8 @@ enum GeneratorState: Double {
   case suspendedYield = 1
   case executing = 2
   case completed = 3
+  /// An async generator settling the requests left after its body ended.
+  case drainingQueue = 4
 }
 
 /// How a generator is resumed: GeneratorResume and GeneratorResumeAbrupt.
@@ -57,6 +59,9 @@ extension JSRuntime {
     case .yield(let resume, let source, let generator),
       .yieldDelegate(let resume, let source, let generator):
       guard let object = value(generator, state).object else { return nil }
+      if hasSlots(.object(object), .asyncGenerator) {
+        return try asyncGeneratorYield(object, value(source, state), resume: resume, &state)
+      }
       suspend(object, state, resume: resume)
       if case .yieldDelegate = instruction {
         setGeneratorSlot(object, .yieldsResult, .true)
@@ -68,10 +73,13 @@ extension JSRuntime {
     }
   }
 
-  /// OrdinaryCreateFromConstructor with %GeneratorPrototype% as the
-  /// fallback: the generator's prototype is its function's `prototype`.
+  /// OrdinaryCreateFromConstructor with %GeneratorPrototype% (or
+  /// %AsyncGeneratorPrototype%) as the fallback: the generator's prototype
+  /// is its function's `prototype`.
   private mutating func makeGenerator(_ state: ExecutionState) throws(JSThrow) -> JSObject {
-    var prototype = realms[state.realm].generatorPrototype
+    let isAsync = codes[state.codeID].isAsync
+    let realm = realms[state.realm]
+    var prototype = isAsync ? realm[.asyncGeneratorPrototype] : realm.generatorPrototype
     if let function = value(.callee, state).object,
       let found = try get(function, keys.prototype, receiver: .object(function)).object
     {
@@ -80,15 +88,18 @@ extension JSRuntime {
     var values = [JSValue](repeating: .undefined, count: GeneratorSlot.allCases.count)
     values[GeneratorSlot.code.rawValue] = .number(Double(state.codeID))
     values[GeneratorSlot.yieldsResult.rawValue] = .false
-    return makeObject(prototype: prototype, slots: .generator, values: values)
+    return makeObject(
+      prototype: prototype, slots: isAsync ? .asyncGenerator : .generator, values: values)
   }
 
   /// The value in `slot` of a generator's internal slots (or an async
-  /// function's record's), or nil if the object is neither.
+  /// function's record's, or an async generator's), or nil if the object
+  /// is none of them.
   func generatorSlot(_ generator: JSObject, _ slot: GeneratorSlot) -> JSValue? {
     guard let slots = heap.internalSlots(of: generator),
       slots.kind == InternalSlotKind.generator.rawValue
         || slots.kind == InternalSlotKind.asyncFunction.rawValue
+        || slots.kind == InternalSlotKind.asyncGenerator.rawValue
     else { return nil }
     return slots.values[slot.rawValue]
   }
@@ -173,7 +184,7 @@ extension JSRuntime {
     return .object(iteratorResult(result, done: true))
   }
 
-  private mutating func setGeneratorState(_ generator: JSObject, _ state: GeneratorState) {
+  mutating func setGeneratorState(_ generator: JSObject, _ state: GeneratorState) {
     setGeneratorSlot(generator, .state, .number(state.rawValue))
   }
 

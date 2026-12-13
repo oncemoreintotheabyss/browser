@@ -18,6 +18,8 @@ let package = Package(
     .package(path: "../DisplayList"),
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
+    // Tests only: reads a check-layout page's scripts to see whether they change the page.
+    .package(path: "../JSLexer"),
     .package(path: "../Style"),
     .package(path: "../StyleOutput"),
     .package(path: "../Typesetting"),
@@ -37,8 +39,8 @@ let package = Package(
       // DocumentParser, DOM, and Style only run web-platform-tests pages
       // through the pipeline; the library depends on none of them.
       dependencies: [
-        "DisplayList", "DocumentParser", "DOM", "Layout", "Style", "StyleOutput", "Typesetting",
-        "WPTSubtests",
+        "DisplayList", "DocumentParser", "DOM", "JSLexer", "Layout", "Style", "StyleOutput",
+        "Typesetting", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

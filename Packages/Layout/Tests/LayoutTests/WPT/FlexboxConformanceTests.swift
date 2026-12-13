@@ -4,7 +4,9 @@ import Testing
 /// web-platform-tests `css/css-flexbox`: every page there that checks its
 /// layout with `check-layout-th.js`, run through parsing, Style, and
 /// Layout (`CheckLayoutPage`), under a ratchet. A page passes when every
-/// one of its checks holds.
+/// one of its checks holds. A page that needs scripting (no checks in its
+/// markup, or scripts that do more than check) is not run yet, and is
+/// reported as one test not run.
 ///
 /// The pages expected to fail are listed, one file name per line, in
 /// `Tests/ExpectedFailures/wpt/css/css-flexbox.txt`. A page that fails
@@ -38,8 +40,12 @@ struct FlexboxConformanceTests {
     var total = 0
     for name in try Self.checkLayoutPages() {
       let file = Self.folder.appending(path: name)
+      let outcome = try await CheckLayoutPage(file: file, suiteRoot: Self.suiteRoot).outcome()
+      guard case .checked(let mismatches) = outcome else {
+        try reportNotRunYet(name)
+        continue
+      }
       total += 1
-      let mismatches = try await CheckLayoutPage(file: file, suiteRoot: Self.suiteRoot).mismatches()
       guard !mismatches.isEmpty else { continue }
       failures.insert(name)
       if environment["LAYOUT_WPT_VERBOSE"] != nil {
@@ -64,8 +70,17 @@ struct FlexboxConformanceTests {
     if environment["LAYOUT_TIGHTEN_RATCHET"] != nil, !unexpectedPasses.isEmpty {
       try write(listed.intersection(failures))
     } else {
-      #expect(unexpectedPasses == [], "listed as failing, and pass")
+      #expect(unexpectedPasses == [], "listed as failing, and pass or are not run")
     }
+  }
+
+  /// A page that needs scripting counts as one test not run yet, as every check-layout page
+  /// counts one.
+  private func reportNotRunYet(_ name: String) throws {
+    try ConformanceResult(
+      name: "wpt css-flexbox", area: .css, suite: "wpt", path: "\(Self.path)/\(name)",
+      passing: 0, total: 0, upstreamTotal: 1, expectedFailures: 0
+    ).write()
   }
 
   private func write(_ failures: Set<String>) throws {

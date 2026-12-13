@@ -1,0 +1,1 @@
+- Added CONFORMANCE_REQUIRE_TEST_SERVER: where web-platform-tests' server is meant to run, a case that needs it and skips is an error.

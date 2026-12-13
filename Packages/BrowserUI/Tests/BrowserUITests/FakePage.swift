@@ -80,6 +80,23 @@ final class FakePage: Page {
     findResult = .none
   }
 
+  /// How many snapshots the page has been asked for.
+  private(set) var snapshotCount = 0
+
+  /// A blank picture `width` pixels wide, once something has loaded.
+  func snapshot(of region: CGRect, width: Double) async -> CGImage? {
+    snapshotCount += 1
+    guard currentURL != nil, region.width > 0,
+      let space = CGColorSpace(name: CGColorSpace.sRGB)
+    else { return nil }
+
+    let height = (width * region.height / region.width).rounded()
+    let context = CGContext(
+      data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8, bytesPerRow: 0,
+      space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+    return context?.makeImage()
+  }
+
   func reload() {
     reloadCount += 1
     startLoading()

@@ -1,0 +1,1 @@
+- Added snapshots of a page, through WebKit's image export, for tab thumbnails.

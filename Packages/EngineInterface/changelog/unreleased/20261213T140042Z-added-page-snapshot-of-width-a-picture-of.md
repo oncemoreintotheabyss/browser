@@ -1,0 +1,1 @@
+- Added Page.snapshot(of:width:), a picture of part of a page for tab thumbnails.

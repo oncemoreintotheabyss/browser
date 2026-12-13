@@ -1,0 +1,1 @@
+- Added snapshots of a page, drawn from its display list, for tab thumbnails.

@@ -122,6 +122,18 @@ final class WebKitPage: Page {
     webPage.load(next)
   }
 
+  /// WebKit's image export of `region`, which works for a page in no view.
+  func snapshot(of region: CGRect, width: Double) async -> CGImage? {
+    guard webPage.url != nil, region.width > 0, region.height > 0, width >= 1 else { return nil }
+
+    let configuration = WebPage.ExportedContentConfiguration.image(
+      region: .rect(region), snapshotWidth: width)
+    guard let data = try? await webPage.exported(as: configuration) else { return nil }
+
+    let height = (width * region.height / region.width).rounded()
+    return SnapshotImage.image(from: data, width: Int(width), height: max(1, Int(height)))
+  }
+
   /// Finds and fetches the icon of the document that just finished loading,
   /// replacing any fetch still under way for an earlier one.
   private func loadIcon() {

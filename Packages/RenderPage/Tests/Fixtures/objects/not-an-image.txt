@@ -1,0 +1,1 @@
+Plain text, which an object shows in a nested navigable, not as an image.

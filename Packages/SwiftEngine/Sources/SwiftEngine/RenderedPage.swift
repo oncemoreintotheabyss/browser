@@ -43,9 +43,10 @@ struct RenderedPage: Sendable {
   /// - Parameter authorStylesheets: The document's author stylesheets, as
   ///   `PagePreparation` loaded them; nil reads its `style` elements and
   ///   fetches nothing.
-  /// - Parameter images: What the document's `img` elements show, as
-  ///   `PagePreparation` loaded them; none by default, so each is an empty
-  ///   box sized by its attributes.
+  /// - Parameter images: What the document's `img` and `object` elements
+  ///   show, as `PagePreparation` loaded them; none by default, so each
+  ///   `img` is an empty box sized by its attributes and each `object`
+  ///   shows its fallback content.
   /// - Parameter policy: Which `style` elements and attributes apply; nil for all of them.
   init(
     document: LoadedDocument,
@@ -75,6 +76,7 @@ struct RenderedPage: Sendable {
       ).style(document.tree.dom, document: document.document, policy: policy)
     }
     styled.markImages(in: document.tree.dom) { images.content(of: $0) }
+    styled.markObjects(in: document.tree.dom) { images.contents[$0] }
     styledDocument = styled
     self.images = images.decoded
     // Limited-quirks mode has none of Layout's quirks.

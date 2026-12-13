@@ -7,13 +7,16 @@ import Images
 import StyleOutput
 import WebURL
 
-/// Fetches and decodes the images of a document's `img` elements.
+/// Fetches and decodes the images of a document's `img` and `object`
+/// elements.
 ///
-/// Each `src` is resolved against the document's base URL, each distinct
-/// URL fetched once (all at the same time) as an image request and decoded
-/// with `Images`, and numbered from 1 in tree order. An element whose image
-/// cannot be fetched or decoded is left out: it stays a replaced element
-/// with nothing to show, sized by its attributes.
+/// Each `img`'s `src` and `object`'s `data` is resolved against the
+/// document's base URL, each distinct source fetched once (all at the same
+/// time) with its element's request and decoded with `Images`, and numbered
+/// from 1 in tree order. An element whose image cannot be fetched or
+/// decoded is left out: an `img` stays a replaced element with nothing to
+/// show, sized by its attributes, and an `object` shows its fallback
+/// content.
 ///
 /// Not yet: `srcset`, `sizes`, and `<picture>`, lazy loading, and showing
 /// the page before its images arrive.
@@ -23,9 +26,9 @@ struct PageImageLoader {
   /// The document's client, which every image request carries.
   let client: RequestClient?
 
-  /// Each `img` element with a `src` that parses, in tree order, and the
-  /// URL it names.
-  let sources: [(element: NodeID, url: WebURL)]
+  /// Each `img` element with a `src` and `object` element with a `data`
+  /// that parses, in tree order, and what it asks to load.
+  let sources: [(element: NodeID, source: ImageSource)]
 
   init(
     document: LoadedDocument, fetcher: any SubresourceFetching, client: RequestClient? = nil
@@ -38,13 +41,28 @@ struct PageImageLoader {
     ).baseURL
     let dom = document.tree.dom
     sources = dom.descendants(of: document.document).compactMap { node in
-      guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == Namespace.html,
-        dom.localName(of: node) == "img",
-        let source = dom.attribute(localName: "src", namespace: nil, of: node),
-        let url = WebURL(source, base: base)
-      else { return nil }
-      return (node, url)
+      Self.source(of: node, in: dom, base: base).map { (node, $0) }
     }
+  }
+
+  /// What `node` asks to load: an `img`'s `src`, or an `object`'s `data` when it is not empty,
+  /// resolved against `base`.
+  private static func source(of node: NodeID, in dom: DOMTree, base: WebURL) -> ImageSource? {
+    guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == Namespace.html else {
+      return nil
+    }
+    let element: ImageSource.Element
+    let attribute: String
+    switch dom.localName(of: node) {
+    case "img": (element, attribute) = (.image, "src")
+    case "object": (element, attribute) = (.object, "data")
+    default: return nil
+    }
+    guard let value = dom.attribute(localName: attribute, namespace: nil, of: node),
+      element == .image || !value.isEmpty,
+      let url = WebURL(value, base: base)
+    else { return nil }
+    return ImageSource(url: url, element: element)
   }
 
   func images() async -> PageImages {
@@ -52,16 +70,16 @@ struct PageImageLoader {
   }
 
   /// The images, with `arriving` hearing those decoded so far each time one more is. Each
-  /// distinct URL is numbered by its place in tree order, so an image keeps its number however
-  /// the fetches finish.
+  /// distinct source is numbered by its place in tree order, so an image keeps its number
+  /// however the fetches finish.
   func images(arriving: (PageImages) -> Void) async -> PageImages {
-    var order: [WebURL] = []
-    for (_, url) in sources where !order.contains(url) {
-      order.append(url)
+    var order: [ImageSource] = []
+    for (_, source) in sources where !order.contains(source) {
+      order.append(source)
     }
     return await withTaskGroup(of: (Int, DecodedImage?).self) { group in
-      for (index, url) in order.enumerated() {
-        group.addTask { (index, await image(at: url)) }
+      for (index, source) in order.enumerated() {
+        group.addTask { (index, await image(from: source)) }
       }
       var images = PageImages()
       for await (index, image) in group {
@@ -73,9 +91,10 @@ struct PageImageLoader {
     }
   }
 
-  /// Puts `image` in `images` as number `number`, shown by every element whose source is `url`.
+  /// Puts `image` in `images` as number `number`, shown by every element that asks for `wanted`.
   private func add(
-    _ image: DecodedImage, numbered number: UInt64, from url: WebURL, to images: inout PageImages
+    _ image: DecodedImage, numbered number: UInt64, from wanted: ImageSource,
+    to images: inout PageImages
   ) {
     images.decoded[ImageIdentifier(rawValue: number)] = image.image
     let content = ReplacedContent(
@@ -85,18 +104,18 @@ struct PageImageLoader {
       pixelWidth: Double(image.image.width),
       pixelHeight: Double(image.image.height)
     )
-    for (element, source) in sources where source == url {
+    for (element, source) in sources where source == wanted {
       images.contents[element] = content
     }
   }
 
-  /// How many fetches `images()` makes: one per distinct URL.
+  /// How many fetches `images()` makes: one per distinct source.
   var fetchCount: Int {
-    Set(sources.map(\.url)).count
+    Set(sources.map(\.source)).count
   }
 
-  private func image(at url: WebURL) async -> DecodedImage? {
-    var request = Request.image(at: url, for: documentURL)
+  private func image(from source: ImageSource) async -> DecodedImage? {
+    var request = source.request(for: documentURL)
     request.client = client
     let response = await fetcher.fetch(request)
     // A cross-origin image's response is opaque to scripts, but the user

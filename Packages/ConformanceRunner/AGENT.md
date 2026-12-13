@@ -24,7 +24,8 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 - `Ratchet.run(_:_:)` runs every case of an adapter through an `async throws` closure returning an `Outcome`, then checks. A thrown error is an error outcome; an adapter that throws or finds nothing is one error with the row's path as its ID. A case with an erratum runs twice: as upstream states it, where it must not pass, and as corrected, which gives its outcome; with no correction it is skipped.
 - `Ratchet.check(_:errata:)` takes `[CaseResult]` (`id`, `outcome`) found some other way, for a runner whose cases are only known once a page has run. They must be every case of the row, with errata already applied; `errata` is how many.
 - Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, (in CI) a skip without a reason, an erratum whose case passes as upstream states it, and an erratum that names no case.
-- `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`). `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures. `CI` (anything but empty, `0`, or `false`) is strict mode. `CONFORMANCE_VERBOSE=1` prints every failure with its details.
+- `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`). `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures. `CI` (anything but empty, `0`, or `false`) is strict mode. `CONFORMANCE_REQUIRE_TEST_SERVER=1` makes a `needsTestServer` skip an error. `CONFORMANCE_VERBOSE=1` prints every failure with its details.
+- A case that needs web-platform-tests' server returns `.skip(.needsTestServer)` when the server is not reachable; the ratchet turns that into an error where the server is required.
 
 ### The record
 
@@ -37,6 +38,8 @@ None of its own: its tests run hand-written fixtures in `Tests/Fixtures/`, where
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **Requiring the test server is its own switch, not `CI`.** Issue 1367 asked for the same switch as reasonless skips, but CI runs no server yet, so tying it to `CI` would turn every needs-server case red in CI the day its package is ported. CI sets `CONFORMANCE_REQUIRE_TEST_SERVER=1` in the same change that starts the server (issue 1003).
 
 - **Errata lists are JSON, not text.** An erratum carries prose (what upstream expects, what is correct, the evidence), a link, and a correction in the suite's own shape; a text line holds none of that. The correction is kept as a `JSONValue` and decoded by the adapter, so the engine stays format-blind.
 - **An erratum's case passing as upstream states it fails the test** rather than quietly counting: it means the pin moved past an upstream fix, and the erratum should be deleted.

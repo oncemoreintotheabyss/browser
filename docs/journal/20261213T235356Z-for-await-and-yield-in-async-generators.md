@@ -1,0 +1,5 @@
+# for await and yield* in async generators
+
+`for await` (issue 944) and `yield*` inside async generators (issue 1303) run, and with them the last pieces of async iteration in the language. They were the two largest groups of test262 failures left in `test/language`: `for-await-of` alone listed about 2,250 failing runs, and every async generator method folder under classes and object literals listed over a hundred more. All of those lists are now empty or down to direct `eval`.
+
+Neither needed new machinery in the interpreter's run loop. An instruction cannot stop partway to wait for a promise, so each step that the specification writes with an Await in the middle is split into small instructions around the ordinary `await`: call `next`, await, read the result; call `return`, await, check the result. A sync iterable in a `for await` goes through %AsyncFromSyncIteratorPrototype%, built-in functions that make a sync iterator look like an async one. The `yield*` loop then reuses those same pieces, so the two features share most of their code.

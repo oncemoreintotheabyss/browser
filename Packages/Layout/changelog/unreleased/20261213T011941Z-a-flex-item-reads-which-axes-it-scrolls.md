@@ -1,0 +1,1 @@
+- A flex item reads which axes it scrolls in from overflow-x and overflow-y as Style computes them.

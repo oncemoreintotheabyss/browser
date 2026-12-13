@@ -1,0 +1,1 @@
+- Request has a signal, which follows the one in its init or its input Request.

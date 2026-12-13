@@ -1,4 +1,4 @@
-// Request, with bodies held whole (see Body.js) and no AbortSignal yet. Defined only when the
+// Request, with bodies held whole (see Body.js). Defined only when the
 // page gives both header rules and a URL parser.
 // https://fetch.spec.whatwg.org/#request-class
 (function (native, bindings) {
@@ -65,7 +65,10 @@
     read("redirect", (value) => enumeration("redirect", value));
     read("referrer", (value) => `${value}`);
     read("referrerPolicy", (value) => enumeration("referrerPolicy", value));
-    read("signal", (value) => value);
+    read("signal", (value) => {
+      if (value !== null && !bindings.isAbortSignal(value)) throw new TypeError("signal must be an AbortSignal");
+      return value;
+    });
     if ("window" in init) result.window = init.window;
     return result;
   }
@@ -153,6 +156,9 @@
         headersState.guard = "request-no-cors";
       }
       requests.set(this, request);
+      let followed = isRequest ? state(input).signal : null;
+      if (options.signal !== undefined) followed = options.signal;
+      request.signal = bindings.dependentAbortSignal(followed === null ? [] : [followed]);
       request.headers = headers;
       bindings.setBodyHeaders(this, headers);
       if (!isInitEmpty) {
@@ -208,6 +214,7 @@
     get isReloadNavigation() { state(this); return false; }
     get isHistoryNavigation() { state(this); return false; }
     get duplex() { return state(this).duplex; }
+    get signal() { return state(this).signal; }
 
     // https://fetch.spec.whatwg.org/#dom-request-clone
     clone() {

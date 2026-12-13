@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import HPACK
 import Testing
@@ -22,15 +23,23 @@ import Testing
       .map { ($0.lastPathComponent, try Story(contentsOf: $0)) }
   }
 
-  @Test func decodesEveryEncodersBlocks() throws {
+  /// One row, "hpack-test-case", adding up a result per encoder's folder, under ConformanceRunner's
+  /// ratchet with its expected failures in `Tests/ExpectedFailures/hpack-test-case/<folder>.txt`.
+  @Test func decodesEveryEncodersBlocks() async throws {
     let folders = try Self.folders().filter { $0.lastPathComponent != "raw-data" }
     #expect(folders.count > 10)
     for folder in folders {
-      var outcomes: [(name: String, passed: Bool)] = []
-      for (name, story) in try Self.stories(in: folder) {
-        outcomes += story.decodedOutcomes().map { ("\(name) #\($0.seqno)", $0.passed) }
+      let ratchet = Ratchet(
+        row: ReportRow(
+          name: "hpack-test-case", area: .networking, suite: "hpack-test-case",
+          path: folder.lastPathComponent))
+      var decoded: [String: [Outcome]] = [:]
+      try await ratchet.run(StoryBlocks(folder: ratchet.upstream)) { block in
+        let story = block.input
+        let outcomes = decoded[story.storyName] ?? story.story.decodedOutcomes()
+        decoded[story.storyName] = outcomes
+        return outcomes[story.seqno]
       }
-      try Ratchet(folder: folder.lastPathComponent).check(outcomes)
     }
   }
 

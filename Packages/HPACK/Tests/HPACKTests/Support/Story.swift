@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import HPACK
 
@@ -28,14 +29,18 @@ struct Story: Decodable {
   }
 
   /// Decodes every case in order with one decoder: whether each block decodes to its list.
-  func decodedOutcomes() -> [(seqno: Int, passed: Bool)] {
+  func decodedOutcomes() -> [Outcome] {
     var decoder = HPACKDecoder()
     return cases.map { item in
       if let size = item.headerTableSize { decoder.maximumTableSizeLimit = size }
-      guard let wire = item.wireBytes, let fields = try? decoder.decode(wire) else {
-        return (item.seqno, false)
+      guard let wire = item.wireBytes else {
+        return .fail(expected: "a wire of hex digits", actual: item.wire ?? "none")
       }
-      return (item.seqno, fields == item.fields)
+      do {
+        return .comparing(expected: item.fields, actual: try decoder.decode(wire))
+      } catch {
+        return .fail(expected: "\(item.fields)", actual: "\(error)")
+      }
     }
   }
 }

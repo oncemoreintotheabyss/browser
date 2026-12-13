@@ -14,6 +14,10 @@ let package = Package(
       targets: ["HPACK"]
     )
   ],
+  dependencies: [
+    // Tests only: the conformance ratchet.
+    .package(path: "../ConformanceRunner")
+  ],
   targets: [
     .target(
       name: "HPACK",
@@ -23,7 +27,7 @@ let package = Package(
     ),
     .testTarget(
       name: "HPACKTests",
-      dependencies: ["HPACK"],
+      dependencies: ["ConformanceRunner", "HPACK"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -15,7 +15,8 @@ struct PaintRole {
   /// context." [CSS Color 4, section 3.3](https://drafts.csswg.org/css-color-4/#transparency):
   /// "If a box has opacity less than 1, it forms a stacking context for its
   /// children." [CSS Containment 2, section 3.5](https://drafts.csswg.org/css-contain-2/#paint-containment):
-  /// a box with paint containment "creates a stacking context".
+  /// a box with paint containment "creates a stacking context", and so does
+  /// one with layout containment ([section 3.3](https://drafts.csswg.org/css-contain-2/#containment-layout)).
   var isStackingContext: Bool
 
   /// Whether the box is positioned (`position` other than `static`).
@@ -37,7 +38,10 @@ struct PaintRole {
   init(style: ComputedStyle, kind: BoxFragmentKind, isRoot: Bool) {
     isPositioned = style.position != .static
     var level = 0
-    var isStackingContext = isRoot || PaintContainment.applies(to: kind, style: style)
+    var isStackingContext =
+      isRoot
+      || PaintContainment.applies(to: kind, style: style)
+      || LayoutContainment.applies(to: kind, style: style)
     if isPositioned, case .integer(let zIndex) = style.zIndex {
       level = zIndex
       isStackingContext = true

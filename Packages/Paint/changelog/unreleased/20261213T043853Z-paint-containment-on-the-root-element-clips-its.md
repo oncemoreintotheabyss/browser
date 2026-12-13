@@ -1,0 +1,1 @@
+- Paint containment on the root element clips its contents to the root's padding box.

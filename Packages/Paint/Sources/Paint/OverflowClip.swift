@@ -15,7 +15,10 @@ import StyleOutput
 /// ``unclippedExtent`` past the padding box on that axis.
 ///
 /// The root element's `overflow` applies to the viewport (section 3.3), and
-/// the viewport is the surface, so the root clips nothing here.
+/// the viewport is the surface, so the root's `overflow` clips nothing here.
+/// Its used value is then `visible`, which paint containment turns into
+/// `clip` ([CSS Containment 2, section 3.5](https://drafts.csswg.org/css-contain-2/#containment-paint)),
+/// so a root with paint containment clips to its padding box.
 enum OverflowClip {
   /// How far an axis that is not clipped reaches, in CSS pixels, both ways:
   /// far past any surface Raster can make (16384 device pixels).
@@ -52,10 +55,10 @@ enum OverflowClip {
     isRoot: Bool,
     snapping: PixelSnapping
   ) -> Rectangle? {
-    guard !isRoot, placed.box.kind != .inline else { return nil }
+    guard placed.box.kind != .inline else { return nil }
     let isContained = PaintContainment.applies(to: placed.box.kind, style: style)
-    let clipsX = isContained || style.overflowX != .visible
-    let clipsY = isContained || style.overflowY != .visible
+    let clipsX = isContained || (!isRoot && style.overflowX != .visible)
+    let clipsY = isContained || (!isRoot && style.overflowY != .visible)
     guard clipsX || clipsY else { return nil }
 
     var clip = snapping.snap(placed.paddingBox)

@@ -26,6 +26,14 @@ struct WPTPage {
     fetcher = Fetcher(network: network)
   }
 
+  /// The page at `path` on wptserve's main origin for `scheme` (`http`, `https`, or `h2`),
+  /// whose fetches go to wptserve itself; `network` is then unused.
+  init(_ path: String, server: WPTServer, scheme: String = "http") throws {
+    url = try server.url(scheme, path: path)
+    network = FixtureNetwork()
+    fetcher = Fetcher(network: try server.network())
+  }
+
   /// A request as the `Request` constructor makes one from `input`, relative to the page.
   func request(_ input: String, mode: RequestMode = .cors) -> Request? {
     guard let target = WebURL(input, base: url) else { return nil }

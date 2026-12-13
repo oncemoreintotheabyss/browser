@@ -1,0 +1,1 @@
+- Fetch runs the fetch() subtests of WPT's header-values files against wptserve: 36 more passing.

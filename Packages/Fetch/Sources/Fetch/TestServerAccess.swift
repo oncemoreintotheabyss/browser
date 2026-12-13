@@ -41,6 +41,11 @@ struct TestServerAccess: Sendable {
   func configure(_ tls: NWProtocolTLS.Options, for host: String, queue: DispatchQueue) {
     let options = tls.securityProtocolOptions
     sec_protocol_options_set_tls_server_name(options, host)
+    // Every host shares 127.0.0.1 and the port, so a session resumed by address would offer
+    // one host's session to another, which wptserve refuses (an SSL protocol error after a
+    // cross-host redirect in `authentication-redirection.any.js`).
+    sec_protocol_options_set_tls_resumption_enabled(options, false)
+    sec_protocol_options_set_tls_tickets_enabled(options, false)
     let authority = certificateAuthority
     sec_protocol_options_set_verify_block(
       options,

@@ -11,9 +11,7 @@ extension Stylesheet {
 /// Left out: declarations of properties Style does not parse (they would
 /// be dropped anyway, but leaving them out keeps this readable), rules for
 /// replaced elements and form control internals, and the quirks mode
-/// rules. The standard now writes headings as `:heading` and
-/// `:heading(n)`; the rules here still use `h1` to `h6`, which is what
-/// those selectors match without `headingoffset`. Rules the section gives "as presentational hints" are
+/// rules. Rules the section gives "as presentational hints" are
 /// included in this stylesheet instead of a presentational hint origin.
 enum UserAgentStylesheet {
   static let text = """
@@ -125,16 +123,16 @@ enum UserAgentStylesheet {
     [dir]:dir(rtl), bdi:dir(rtl) { direction: rtl; }
 
     /* 15.3.6 Sections and headings */
-    article, aside, h1, h2, h3, h4, h5, h6, hgroup, nav, section {
+    article, aside, :heading, hgroup, nav, section {
       display: block;
     }
-    h1, h2, h3, h4, h5, h6 { font-weight: bold; }
-    h1 { margin-block: 0.67em; font-size: 2.00em; }
-    h2 { margin-block: 0.83em; font-size: 1.50em; }
-    h3 { margin-block: 1.00em; font-size: 1.17em; }
-    h4 { margin-block: 1.33em; font-size: 1.00em; }
-    h5 { margin-block: 1.67em; font-size: 0.83em; }
-    h6 { margin-block: 2.33em; font-size: 0.67em; }
+    :heading { font-weight: bold; }
+    :heading(1) { margin-block: 0.67em; font-size: 2.00em; }
+    :heading(2) { margin-block: 0.83em; font-size: 1.50em; }
+    :heading(3) { margin-block: 1.00em; font-size: 1.17em; }
+    :heading(4) { margin-block: 1.33em; font-size: 1.00em; }
+    :heading(5) { margin-block: 1.67em; font-size: 0.83em; }
+    :heading(6, 7, 8, 9) { font-size: 0.67em; margin-block: 2.33em; }
 
     /* 15.3.7 Lists */
     dir, dd, dl, dt, menu, ol, ul { display: block; }

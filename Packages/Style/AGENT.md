@@ -213,9 +213,9 @@ A declaration containing `var()` keeps its component values (`DeclaredValue.unpa
 
 The HTML rules the standard gives "as presentational hints" (`pre[wrap]`, `center`, `div[align]`, `br[clear]`) are in the user-agent stylesheet. Their precedence differs slightly from a separate author-level hint origin (an author rule of any specificity beats them either way). Attribute mappings that need parsing rules (`bgcolor`, `width`, `<font size>`) are not implemented.
 
-### The user-agent stylesheet is HTML's, with `h1` to `h6` for `:heading`
+### The user-agent stylesheet is HTML's, headings by `:heading(n)`
 
-Written from section 15 of the HTML Standard, only with properties Style parses. The standard now writes the heading rules with `:heading(n)`; these were written with `h1` to `h6` before `Selectors` had it, and match the same elements when no `headingoffset` is used (issue 1225). `DOMSelectorTree.headingLevel(of:)` applies `headingoffset` and `headingreset` (HTML, section 4.3.11.1), so author `:heading()` rules see the offsets; each offset is held at 9, the highest level, so a chain of large values cannot overflow.
+Written from section 15 of the HTML Standard, only with properties Style parses. The heading rules use `:heading(n)` as the standard does, so a heading's size follows its level. A selector whose subject needs `:heading` and has no ID, class, or type is filed under each of `h1` to `h6` (`HeadingBuckets`) instead of the universal bucket, so the user-agent rules are not tried against every element; `RuleSet.selectorCount` still counts it once. `:heading` is a pseudo-class, so these rules have a class's specificity where `h1` had a type's; no other user-agent rule competes with them. `DOMSelectorTree.headingLevel(of:)` applies `headingoffset` and `headingreset` (HTML, section 4.3.11.1), so author `:heading()` rules see the offsets; each offset is held at 9, the highest level, so a chain of large values cannot overflow.
 
 ### Host state comes from `DOMSelectorTree.states`, plus links
 

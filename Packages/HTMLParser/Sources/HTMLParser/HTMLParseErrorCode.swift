@@ -2,10 +2,9 @@
 /// spells it: `"eof-in-tag"`, `"duplicate-attribute"`, and so on
 /// (https://html.spec.whatwg.org/multipage/parsing.html#parse-errors).
 ///
-/// The tokenizer reports every code in the specification's table except two.
-/// `surrogate-in-input-stream` cannot happen, because a Swift string never holds a lone
-/// surrogate. Whether a self-closing start tag is a
-/// `non-void-html-element-start-tag-with-trailing-solidus` is for tree construction to say.
+/// The tokenizer reports every code in the specification's table except one, and
+/// `surrogate-in-input-stream` only for input given as UTF-16. Whether a self-closing start tag
+/// is a `non-void-html-element-start-tag-with-trailing-solidus` is for tree construction to say.
 public struct HTMLParseErrorCode: RawRepresentable, Hashable, Sendable {
   public var rawValue: String
 

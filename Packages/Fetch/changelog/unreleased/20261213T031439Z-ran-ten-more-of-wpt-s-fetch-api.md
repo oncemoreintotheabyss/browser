@@ -1,0 +1,1 @@
+- Ran ten more of WPT's fetch/api/basic files: forbidden request headers, request headers, data: and unknown schemes, null bodies, no-cors, and response URLs.

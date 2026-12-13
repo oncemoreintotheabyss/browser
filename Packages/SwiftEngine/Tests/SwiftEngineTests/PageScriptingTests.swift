@@ -19,7 +19,7 @@ private final class RecordingEngine: PageScriptEngine {
 
   var ran: [String] = []
 
-  func makeWindowRealm(console: @escaping ConsoleSink) -> any ScriptRealm {
+  func makeWindowRealm(console: @escaping ConsoleSink, document: DocumentHost?) -> any ScriptRealm {
     Realm(engine: self)
   }
 }

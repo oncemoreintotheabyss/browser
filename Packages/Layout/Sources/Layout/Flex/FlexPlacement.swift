@@ -28,11 +28,13 @@ struct FlexPlacement {
     var contents = BlockContents()
     for (line, lineCross) in zip(lines, crossSizes) {
       let mains = mainPositions(line, items, mainSize: mainSize)
+      let lineBaseline = layout.lineBaseline(line, items)
       for (index, main) in zip(line.items, mains) {
         let item = items[index]
         let mainBorder = item.targetMainSize + item.mainEdges(axes)
         let crossBorder = item.crossSize + item.crossEdges(axes)
-        let crossPosition = cross + crossOffset(item, lineCross: lineCross)
+        let crossPosition =
+          cross + crossOffset(item, lineCross: lineCross, lineBaseline: lineBaseline)
         let physicalMain = axes.isMainReversed ? mainSize - main - mainBorder : main
         let physicalCross =
           axes.isCrossReversed ? crossSize - crossPosition - crossBorder : crossPosition
@@ -90,8 +92,9 @@ struct FlexPlacement {
   }
 
   /// Where an item's border box starts across its line: `auto` margins
-  /// share the free space, else `align-self` places it.
-  private func crossOffset(_ item: FlexItem, lineCross: Double) -> Double {
+  /// share the free space, else `align-self` places it. An item that takes
+  /// part in baseline alignment has its baseline at the line's.
+  private func crossOffset(_ item: FlexItem, lineCross: Double, lineBaseline: Double?) -> Double {
     let free = lineCross - item.outerCross(axes)
     let start = item.crossMargins.start
     let end = item.crossMargins.end
@@ -100,6 +103,9 @@ struct FlexPlacement {
       return start ?? free
     }
     let marginStart = start ?? 0
+    if let baseline = item.baseline, let lineBaseline {
+      return lineBaseline - baseline + marginStart
+    }
     switch item.alignment(container: style) {
     case .center: return marginStart + free / 2
     case .flexEnd: return marginStart + free

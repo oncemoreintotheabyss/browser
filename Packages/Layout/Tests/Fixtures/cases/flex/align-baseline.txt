@@ -1,0 +1,17 @@
+viewport 400x600
+block node=0 (0,0) 400x116
+  block node=1 (0,0) 400x46
+    block node=2 (0,16) 30x30 margin=[5 0 0 0]
+      line (0,16) 30x30 baseline=24
+        text node=3 (0,16) 30x30 baseline=24 "a"
+    block node=4 (30,24) 20x20
+      line (30,24) 20x20 baseline=16
+        text node=5 (30,24) 20x20 baseline=16 "b"
+    block node=6 (50,0) 40x40
+    block node=7 (90,0) 10x10
+  block node=8 (0,46) 400x50
+    block node=9 (0,81) 10x10
+    block node=10 (10,61) 10x30 margin=[2 0 5 0]
+  block node=11 (0,96) 100x20 margin=[0 300 0 0]
+    block node=12 (2,96) 10x10
+    block node=13 (2,106) 30x10 margin=[0 5 0 2]

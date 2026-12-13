@@ -28,6 +28,9 @@ struct FlexItem {
   var crossSize = 0.0
   /// Whether the cross size was stretched to the line.
   var isStretched = false
+  /// The distance from the cross-start margin edge to the baseline, for an
+  /// item that takes part in baseline alignment, once it is laid out.
+  var baseline: Double?
 
   /// The laid-out item, its border box at the origin until it is placed.
   var fragment: BoxFragment?

@@ -1,28 +1,40 @@
 import WebURL
 
 extension Fetcher {
-  /// "HTTP-network-or-cache fetch": the request headers the standard adds, cookies, then the
-  /// HTTP cache or the network. Authentication entries and prompts and keepalive quotas are
-  /// seams. A 421 is fetched once more on a new connection (`isNewConnectionFetch`).
+  /// "HTTP-network-or-cache fetch": the request headers the standard adds, cookies and
+  /// `Authorization`, then the HTTP cache or the network. A 401 is fetched again with
+  /// credentials (`isAuthenticationFetch`), and a 421 once more on a new connection
+  /// (`isNewConnectionFetch`). Keepalive quotas are a seam.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
-  func httpNetworkOrCacheFetch(_ request: Request, isNewConnectionFetch: Bool = false) async
-    -> Response
-  {
+  func httpNetworkOrCacheFetch(
+    _ request: Request, isAuthenticationFetch: Bool = false, isNewConnectionFetch: Bool = false
+  ) async -> Response {
     var httpRequest = request
     httpRequest.forcesNewConnection = isNewConnectionFetch
     appendRequestHeaders(&httpRequest)
     let includeCredentials = Self.includesCredentials(httpRequest)
-    if includeCredentials { await appendCookie(&httpRequest) }
+    var sent: ServerCredential?
+    if includeCredentials {
+      await appendCookie(&httpRequest)
+      sent = appendAuthorization(&httpRequest, isAuthenticationFetch: isAuthenticationFetch)
+    }
     var response = await cacheOrNetworkFetch(&httpRequest, includeCredentials: includeCredentials)
     if response.isNetworkError { return response }
-    // Step 17: a body is always bytes here, so it can always be sent again.
+    // A body is always bytes here, so it can always be sent again.
+    if let answered = await answerUnauthorized(
+      response, to: request, sent: sent, isAuthenticationFetch: isAuthenticationFetch)
+    {
+      return answered
+    }
     if response.status == 421, !isNewConnectionFetch {
       if Task.isCancelled {
         return .networkError(NetworkError(.cancelled, "the fetch was cancelled"))
       }
-      return await httpNetworkOrCacheFetch(request, isNewConnectionFetch: true)
+      return await httpNetworkOrCacheFetch(
+        request, isAuthenticationFetch: isAuthenticationFetch, isNewConnectionFetch: true)
     }
+    if isAuthenticationFetch { createAuthenticationEntry(sent, for: request, response: response) }
     response.urlList = httpRequest.urlList
     response.requestIncludesCredentials = includeCredentials
     return response

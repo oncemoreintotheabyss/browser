@@ -80,6 +80,23 @@ public struct Request: Sendable {
   /// (the address bar, a bookmark), which no site is responsible for: `Sec-Fetch-Site: none`.
   public var isBrowserInitiated = false
 
+  /// Whether the credentials the URL includes answer a 401 before the user is prompted, and
+  /// win over an authentication entry. `XMLHttpRequest.open()` with a user name sets it.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-use-url-credentials-flag
+  public var usesURLCredentials = false
+
+  /// Where a 401 may prompt the user: the client's, if it is a window, unless said otherwise.
+  /// A navigation sets `.traversable`, since it prompts in the navigable it loads into.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-window
+  public var traversableForUserPrompts: TraversableForUserPrompts = .client
+
+  /// The credential the provider gave for a 401, which an authentication fetch sends in
+  /// place of the URL's: the standard sets it as the current URL's user name and password,
+  /// which `WebURL` cannot set, and which would then show in the response's URL.
+  var promptedCredential: ServerCredential?
+
   public internal(set) var redirectCount = 0
   public internal(set) var responseTainting: ResponseTainting = .basic
 
@@ -112,7 +129,8 @@ public struct Request: Sendable {
 
   /// A request for a document, as HTML's navigate algorithm makes one: mode "navigate",
   /// credentials "include", destination "document", service workers "none", and an opaque
-  /// origin, browser-initiated and user-activated (a navigation from the address bar). HTML's
+  /// origin, browser-initiated and user-activated (a navigation from the address bar), which
+  /// may prompt for credentials in the navigable it loads into. HTML's
   /// redirect mode is "manual", with HTML following each redirect itself; until there is a
   /// navigate algorithm, it is "follow".
   public static func navigation(to url: WebURL, referrer: Referrer = .noReferrer) -> Request {
@@ -125,6 +143,7 @@ public struct Request: Sendable {
     request.serviceWorkersMode = .none
     request.referrer = referrer
     request.origin = .origin(.opaque)
+    request.traversableForUserPrompts = .traversable
     return request
   }
 }

@@ -7,3 +7,6 @@ xcuserdata/
 CLAUDE.md
 CLAUDE.local.md
 Suites/
+# Remote dependencies are pinned with `exact:` in Package.swift; every package and app that
+# reaches one would otherwise write its own copy.
+Package.resolved

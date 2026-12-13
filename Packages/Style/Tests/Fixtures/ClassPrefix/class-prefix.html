@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Class prefix selectors, Selectors Level 5, section 2.1: .card-* matches an element with a class that starts with "card-" and goes on with a character that is not a hyphen. Each title says whether .card-* matches the element; "descendant" is matched only by .card-* span. -->
+<title>Class prefix selectors</title>
+<p class="card-title" title="match"></p>
+<p class="other card-x" title="match"></p>
+<p class="	card-body
+" title="match"></p>
+<p class="card-" title="no match"></p>
+<p class="card--title" title="no match"></p>
+<p class="card" title="no match"></p>
+<p class="Card-title" title="no match"></p>
+<p class="xcard-title" title="no match"></p>
+<p title="no match"></p>
+<div class="card-wrapper" title="match"><span title="descendant"></span></div>

@@ -120,6 +120,24 @@ public struct DOMSelectorTree: SelectorTree {
     tree.hasClass(name, of: element, ignoringASCIICase: ignoringASCIICase)
   }
 
+  /// The element's classes are its `class` attribute split on ASCII white
+  /// space (DOM, section 4.9), split on the UTF-8 bytes since ASCII white
+  /// space is never part of another character.
+  @inlinable
+  public func hasClass(where condition: (Substring) -> Bool, _ element: NodeID) -> Bool {
+    guard let classes = tree.attribute(localName: "class", namespace: nil, of: element) else {
+      return false
+    }
+    return classes.utf8.split(whereSeparator: Self.isASCIIWhitespace).contains {
+      condition(Substring($0))
+    }
+  }
+
+  @inlinable
+  static func isASCIIWhitespace(_ byte: UInt8) -> Bool {
+    byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0C || byte == 0x0D
+  }
+
   @inlinable
   public func attribute(_ localName: String, namespace: String?, of element: NodeID) -> String? {
     tree.attribute(localName: localName, namespace: namespace, of: element)

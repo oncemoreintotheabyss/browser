@@ -1,0 +1,1 @@
+- Matched class prefix selectors (.foo-*) in real stylesheets.

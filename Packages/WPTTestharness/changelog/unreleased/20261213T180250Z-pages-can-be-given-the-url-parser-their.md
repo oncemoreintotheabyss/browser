@@ -1,0 +1,1 @@
+- Pages can be given the URL parser their Request class resolves with.

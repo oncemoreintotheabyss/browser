@@ -66,6 +66,11 @@ public struct Request: Sendable {
 
   public var usesCORSPreflight = false
 
+  /// Whether fetch step 12 appended `Accept` because the request had none. CORS then leaves it
+  /// out of the request's unsafe header names, as browsers do (see
+  /// `corsUnsafeRequestHeaderNames`).
+  var hasDefaultAccept = false
+
   /// Whether a navigation was triggered by user activation: `Sec-Fetch-User`. HTML sets it.
   ///
   /// https://w3c.github.io/webappsec-fetch-metadata/#request-user-activation

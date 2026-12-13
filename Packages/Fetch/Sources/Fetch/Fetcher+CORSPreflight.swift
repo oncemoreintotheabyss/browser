@@ -7,7 +7,7 @@ extension Fetcher {
     if !methodIsCovered, !request.method.isCORSSafelisted || request.usesCORSPreflight {
       return true
     }
-    return request.headerList.corsUnsafeRequestHeaderNames.contains { name in
+    return request.corsUnsafeRequestHeaderNames.contains { name in
       cache?.hasHeaderNameMatch(name, for: request) != true
     }
   }
@@ -31,7 +31,7 @@ extension Fetcher {
     preflight.headerList.append(name: "Accept", value: "*/*")
     preflight.headerList.append(
       name: "Access-Control-Request-Method", value: request.method.rawValue)
-    let unsafeNames = request.headerList.corsUnsafeRequestHeaderNames
+    let unsafeNames = request.corsUnsafeRequestHeaderNames
     if !unsafeNames.isEmpty {
       preflight.headerList.append(
         name: "Access-Control-Request-Headers", value: unsafeNames.joined(separator: ","))
@@ -81,7 +81,7 @@ extension Fetcher {
     }) && !allows(header.name) {
       return "the CORS-preflight response does not allow \(header.name)"
     }
-    for name in request.headerList.corsUnsafeRequestHeaderNames
+    for name in request.corsUnsafeRequestHeaderNames
     where !allows(name) && (hasCredentials || !headerNames.contains("*")) {
       return "the CORS-preflight response does not allow \(name)"
     }

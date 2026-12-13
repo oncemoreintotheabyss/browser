@@ -1,1 +1,0 @@
-Combined Content-Language value size above 1024 bytes needs a CORS-preflight

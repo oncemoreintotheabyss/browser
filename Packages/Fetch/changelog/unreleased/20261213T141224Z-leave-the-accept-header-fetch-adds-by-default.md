@@ -1,0 +1,1 @@
+- Leave the Accept header fetch adds by default out of the CORS-unsafe header names, as browsers do, so ten Content-Language values preflight for content-language alone.

@@ -1,0 +1,61 @@
+import Foundation
+
+/// The folders of the package whose ratchet runs: where its suites, lists, and results are.
+public struct PackageFolders: Sendable {
+  /// The package's name, as the report shows it.
+  public var packageName: String
+  /// `Suites/`, where `script/bootstrap` links each pinned suite.
+  public var suites: URL
+  /// `Tests/ExpectedFailures/`: one list per upstream file, at `<suite>/<path>.txt`.
+  public var expectedFailures: URL
+  /// `.build/conformance/`, where `script/conformance` collects the results.
+  public var results: URL
+
+  public init(packageName: String, suites: URL, expectedFailures: URL, results: URL) {
+    self.packageName = packageName
+    self.suites = suites
+    self.expectedFailures = expectedFailures
+    self.results = results
+  }
+
+  /// The folders of the package at `folder`.
+  public init(package folder: URL) {
+    self.init(
+      packageName: folder.lastPathComponent,
+      suites: folder.appending(path: "Suites", directoryHint: .isDirectory),
+      expectedFailures: folder.appending(
+        path: "Tests/ExpectedFailures", directoryHint: .isDirectory),
+      results: folder.appending(path: ".build/conformance", directoryHint: .isDirectory)
+    )
+  }
+
+  /// The folders of the nearest package above a source file: pass `#filePath`.
+  public init(containing filePath: StaticString) {
+    var folder = URL(filePath: "\(filePath)").deletingLastPathComponent()
+    while !FileManager.default.fileExists(
+      atPath: folder.appending(path: "Package.swift").path(percentEncoded: false))
+    {
+      precondition(folder.path(percentEncoded: false) != "/", "No Package.swift above \(filePath)")
+      folder = folder.deletingLastPathComponent()
+    }
+    self.init(package: folder)
+  }
+
+  /// The pinned revision of a suite: `script/fetch-suite` links `Suites/<suite>` to a cache
+  /// folder named after the commit (or version) it fetched.
+  public func revision(ofSuite suite: String) throws -> String {
+    let link = suites.appending(path: suite).path(percentEncoded: false)
+    let destination = try FileManager.default.destinationOfSymbolicLink(atPath: link)
+    return URL(filePath: destination).lastPathComponent
+  }
+
+  /// A file or directory inside a suite.
+  public func upstream(_ row: ReportRow) -> URL {
+    suites.appending(path: row.suite).appending(path: row.path)
+  }
+
+  /// The expected-failure list of a row: `Tests/ExpectedFailures/<suite>/<path>.txt`.
+  public func expectedFailureList(for row: ReportRow) -> URL {
+    expectedFailures.appending(path: row.suite).appending(path: row.path + ".txt")
+  }
+}

@@ -32,6 +32,7 @@ let package = Package(
     .package(path: "../TextEncoding"),
     .package(path: "../Typesetting"),
     .package(path: "../WebURL"),
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .executableTarget(
@@ -54,9 +55,11 @@ let package = Package(
     .testTarget(
       name: "RenderPageTests",
       // DocumentLoader, DOM, and WebURL read web-platform-tests pages'
-      // `rel=match` links and fuzzy metadata.
+      // `rel=match` links and fuzzy metadata; WPTSubtests finds the
+      // reftests in a folder as Layout's not-run-yet count does.
       dependencies: [
         "DisplayList", "DocumentLoader", "DOM", "Raster", "RenderPage", "StyleOutput", "WebURL",
+        "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

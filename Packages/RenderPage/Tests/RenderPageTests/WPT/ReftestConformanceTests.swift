@@ -1,8 +1,6 @@
-import DisplayList
 import Foundation
-import Raster
-import RenderPage
 import Testing
+import WPTSubtests
 
 /// web-platform-tests reference tests, rendered through every stage with
 /// `PagePipeline` at 800 by 600 and compared pixel by pixel with the
@@ -23,10 +21,6 @@ struct ReftestConformanceTests {
   @Test(arguments: folders)
   func referenceTestsMatchExpectedFailures(folder: String) async throws {
     let directory = Self.suiteRoot.appending(path: folder)
-    let names = try FileManager.default.contentsOfDirectory(atPath: directory.path())
-      .filter { name in [".xht", ".html", ".htm", ".xhtml"].contains { name.hasSuffix($0) } }
-      .filter { !$0.contains("-ref") }
-      .sorted()
     var renderer = ReftestRenderer()
     var failures: Set<String> = []
     var total = 0
@@ -35,7 +29,7 @@ struct ReftestConformanceTests {
     let hanging = Self.lines(
       of: ReferenceImage.packages.appending(
         path: "RenderPage/Tests/ExpectedFailures/wpt/\(folder).hangs.txt"))
-    for name in names {
+    for name in try Self.reftests(in: folder) {
       guard let test = try? Reftest(file: directory.appending(path: name)) else { continue }
       total += 1
       if hanging.contains(name) {
@@ -71,6 +65,15 @@ struct ReftestConformanceTests {
     }
   }
 
+  /// The reftests in a folder and the folders inside it, by their paths
+  /// from the folder, found as WPT's manifest finds them: the same pages
+  /// Layout's not-run-yet count sees as reftests.
+  static func reftests(in folder: String) throws -> [String] {
+    try WPTTestDirectory(path: folder, suiteFolder: suiteRoot).testFiles()
+      .filter { try $0.kind() == .reftest }
+      .map { String($0.path.dropFirst(folder.count + 1)) }
+  }
+
   /// The first word of each line of a list, which may follow with a
   /// comment (an issue number); empty when there is no list.
   private static func lines(of file: URL) -> Set<String> {
@@ -94,44 +97,5 @@ struct ReftestConformanceTests {
       at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
     try failures.sorted().map { $0 + "\n" }.joined().write(
       to: file, atomically: true, encoding: .utf8)
-  }
-}
-
-/// Renders the pages of reference tests, each reference once.
-struct ReftestRenderer {
-  private let pipeline = PagePipeline(viewport: Size(width: 800, height: 600))
-  private var rendered: [URL: Bitmap] = [:]
-
-  /// Whether the test renders as its matches do, within its fuzziness, and
-  /// unlike its mismatches. A page that cannot be rendered fails it.
-  mutating func passes(_ test: Reftest) async -> Bool {
-    guard let page = await render(test.file) else { return false }
-    for reference in test.matches {
-      guard let expected = await render(reference), isSame(page, expected, test) else {
-        return false
-      }
-    }
-    for reference in test.mismatches {
-      guard let unexpected = await render(reference), !isSame(page, unexpected, test) else {
-        return false
-      }
-    }
-    return true
-  }
-
-  private func isSame(_ page: Bitmap, _ reference: Bitmap, _ test: Reftest) -> Bool {
-    guard page.width == reference.width, page.height == reference.height else { return false }
-    let differing = ReferenceImage.differingPixels(
-      page, reference, channelTolerance: test.maximumDifference)
-    return differing <= test.maximumPixels
-  }
-
-  private mutating func render(_ file: URL) async -> Bitmap? {
-    if let known = rendered[file] { return known }
-    guard let tree = try? await pipeline.styledTree(ofHTMLFile: file),
-      let bitmap = try? pipeline.bitmap(of: tree)
-    else { return nil }
-    rendered[file] = bitmap
-    return bitmap
   }
 }

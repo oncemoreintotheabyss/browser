@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Fetch
 import HTTPCache
 import Testing
@@ -33,7 +34,10 @@ import WebURL
       first.status == 200 && first.headerList.get("X-HTTP-STATUS") == nil
       && second.status == 200 && second.headerList.get("X-HTTP-STATUS") == "304"
       && third.status == 304
-    try Ratchet(name: "wpt fetch", suite: "wpt", path: "fetch/api/basic/conditional-get.any.js")
-      .check([("Testing conditional GET with ETags", passed)])
+    let outcome: Outcome =
+      passed ? .pass : .fail(expected: "200, 200 from a 304, then 304", actual: "otherwise")
+    try ConformanceRows.checkWPTFetch(
+      "fetch/api/basic/conditional-get.any.js",
+      [CaseResult(id: "Testing conditional GET with ETags", outcome: outcome)])
   }
 }

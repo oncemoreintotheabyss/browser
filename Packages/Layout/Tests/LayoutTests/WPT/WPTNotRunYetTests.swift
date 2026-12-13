@@ -12,7 +12,7 @@ import WPTSubtests
     let ratchet = FlexboxConformanceTests.ratchet
     let pagesRun = Set(((try? ratchet.pages()) ?? []).map { "\(ratchet.path)/\($0)" })
     let files = try? WPTTestDirectory(
-      path: ratchet.path, suiteFolder: CheckLayoutRatchet.suiteRoot
+      path: ratchet.path, suiteFolder: ratchet.suiteRoot
     ).testFiles()
     return (files ?? []).map(\.path).filter { !pagesRun.contains($0) }
   }()
@@ -25,7 +25,8 @@ import WPTSubtests
   /// that is only a lower bound still keeps the row from being complete.
   @Test(arguments: filesNotRun)
   func reportsAFileNotRunYet(path: String) throws {
-    let file = WPTTestFile(path: path, suiteFolder: CheckLayoutRatchet.suiteRoot)
+    let file = WPTTestFile(
+      path: path, suiteFolder: FlexboxConformanceTests.ratchet.suiteRoot)
     let count = try WPTSubtestCounter().count(file)
     try ConformanceResult(
       name: "wpt css-flexbox", area: .css, suite: "wpt", path: path,

@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import WPTSubtests
 
 /// A web-platform-tests folder's pages that check their layout with `check-layout-th.js`, run
 /// through parsing, Style, and Layout (`CheckLayoutPage`) under a ratchet, and reported to the
@@ -14,24 +15,25 @@ import Testing
 /// `LAYOUT_WPT_VERBOSE=1` to print each failing page's mismatches. Never add a page to the list
 /// by hand.
 struct CheckLayoutRatchet {
-  static let suiteRoot = Fixtures.packageFolder.appending(path: "Suites/wpt")
-
   /// The conformance report's row, for example "wpt css-flexbox".
   let name: String
   /// The folder in the checkout, for example `css/css-flexbox`.
   let path: String
+  /// The root of the web-platform-tests checkout.
+  var suiteRoot = Fixtures.packageFolder.appending(path: "Suites/wpt")
 
-  var folder: URL { Self.suiteRoot.appending(path: path) }
+  var folder: URL { suiteRoot.appending(path: path) }
 
   var listFile: URL {
     Fixtures.packageFolder.appending(path: "Tests/ExpectedFailures/wpt/\(path).txt")
   }
 
-  /// The file names of the pages at the top of the folder that check their layout with
-  /// `check-layout-th.js`: the pages this ratchet runs.
+  /// The pages this ratchet runs: the folder's test pages, in its subfolders too, that check
+  /// their layout with `check-layout-th.js`, by their paths in the folder. Test pages are found
+  /// as web-platform-tests' manifest finds them, so support files and references are left out.
   func pages() throws -> [String] {
-    try FileManager.default.contentsOfDirectory(atPath: folder.path())
-      .filter { $0.hasSuffix(".html") }.sorted()
+    try WPTTestDirectory(path: path, suiteFolder: suiteRoot).testFiles()
+      .map { String($0.path.dropFirst(path.count + 1)) }
       .filter { name in
         let text = try? String(contentsOf: folder.appending(path: name), encoding: .utf8)
         return text.map(CheckLayoutPage.usesCheckLayout) ?? false
@@ -45,7 +47,7 @@ struct CheckLayoutRatchet {
     var total = 0
     for name in try pages() {
       let file = folder.appending(path: name)
-      let outcome = try await CheckLayoutPage(file: file, suiteRoot: Self.suiteRoot).outcome()
+      let outcome = try await CheckLayoutPage(file: file, suiteRoot: suiteRoot).outcome()
       guard case .checked(let mismatches) = outcome else {
         try reportNotRunYet(name)
         continue

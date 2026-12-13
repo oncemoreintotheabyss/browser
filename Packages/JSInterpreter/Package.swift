@@ -15,6 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../JSBytecode"),
     .package(path: "../JSHeap"),
     .package(path: "../JSNumerics"),
@@ -40,7 +42,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSInterpreterTests",
-      dependencies: ["JSInterpreter", "WPTSubtests"],
+      dependencies: ["ConformanceRunner", "JSInterpreter", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

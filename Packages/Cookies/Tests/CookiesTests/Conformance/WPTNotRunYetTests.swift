@@ -96,16 +96,9 @@ import WPTSubtests
 
     #expect(!paths.isEmpty)
     for path in paths {
-      try ConformanceResult(
-        name: Self.row,
-        area: .networking,
-        suite: "wpt",
-        path: path,
-        passing: 0,
-        total: 0,
-        upstreamTotal: try Self.upstreamTotal(of: path),
-        expectedFailures: 0
-      ).write()
+      try Ratchet(
+        name: Self.row, suite: "wpt", path: path, upstreamTotal: try Self.upstreamTotal(of: path)
+      ).check([])
     }
   }
 }

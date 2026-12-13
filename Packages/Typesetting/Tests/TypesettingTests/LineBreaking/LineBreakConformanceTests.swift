@@ -33,37 +33,18 @@ import Testing
     }
   }
 
-  /// How many cases may fail. Every case passes with ICU's Unicode 17.0
-  /// data; this number may only go down.
-  static let allowedFailures = 0
-
   @Test func lineBreakTest() throws {
     let path = "ucd/auxiliary/LineBreakTest.txt"
     let file = try UnicodeConformanceFile(path: path)
     let cases = file.lines.map(Case.init)
     try #require(cases.count > 19_000, "Suites/ucd is missing or short: run script/bootstrap")
 
-    let failed = cases.filter { !$0.passes }
-    try ConformanceResult(
-      name: "Unicode line breaking",
-      area: .text,
-      suite: "ucd",
-      path: path,
-      passing: cases.count - failed.count,
-      total: cases.count,
-      upstreamTotal: cases.count,
-      expectedFailures: Self.allowedFailures
-    ).write()
-    let version = UnicodeConformanceFile.fetchedVersion
-    print("LineBreakTest \(version): \(cases.count - failed.count) of \(cases.count) pass")
-    for failure in failed.prefix(20) {
-      print("  fails: \(failure.description)")
+    let passes = cases.map(\.passes)
+    try UnicodeRatchet(name: "Unicode line breaking", path: path).check(passes)
+    for (testCase, passed) in zip(cases, passes) where !passed {
+      print("  fails: \(testCase.description)")
     }
-    if UnicodeConformanceFile.matchesSystemVersion {
-      #expect(failed.count <= Self.allowedFailures)
-    } else {
-      // Another Unicode version's character classes: a few cases differ.
-      #expect(Double(failed.count) / Double(cases.count) < 0.01)
-    }
+    // Another Unicode version's character classes: a few cases differ.
+    #expect(Double(passes.count { !$0 }) / Double(cases.count) < 0.01)
   }
 }

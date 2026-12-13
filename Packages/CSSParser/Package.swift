@@ -15,7 +15,9 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../TextEncoding")
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../TextEncoding"),
   ],
   targets: [
     .target(
@@ -27,7 +29,7 @@ let package = Package(
     ),
     .testTarget(
       name: "CSSParserTests",
-      dependencies: ["CSSParser", "TextEncoding"],
+      dependencies: ["CSSParser", "ConformanceRunner", "TextEncoding"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

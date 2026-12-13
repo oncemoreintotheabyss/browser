@@ -1,0 +1,1 @@
+- The test262 tokenize and reject ratchets run on ConformanceRunner, a row per directory, with their lists kept apart.

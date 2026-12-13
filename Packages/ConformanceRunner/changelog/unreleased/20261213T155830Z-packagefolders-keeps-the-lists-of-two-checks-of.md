@@ -1,0 +1,1 @@
+- PackageFolders keeps the lists of two checks of the same files apart, and lists the paths a suite has lists for.

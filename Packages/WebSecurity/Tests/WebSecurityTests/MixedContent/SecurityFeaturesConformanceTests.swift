@@ -34,8 +34,7 @@ import WebURL
     }
     #expect(outcomes.isEmpty == false)
     let directory = path.split(separator: "/").first.map(String.init) ?? path
-    try Ratchet(name: "wpt \(directory)", suite: "wpt", path: path, runsWholeFile: true)
-      .check(outcomes)
+    try Ratchet(name: "wpt \(directory)", suite: "wpt", path: path).check(outcomes)
   }
 
   /// The page's own policy, as main fetch sees it: `upgrade-insecure-requests` upgrades;

@@ -36,19 +36,17 @@ It has two folders of tests, and both are run:
 
 `script/test` runs every case.
 The ratchet is `tokenizerCorpusMatchesExpectedFailures` in `Tests/CSSParserTests/TokenizerCorpusTests.swift`.
-The cases known to fail are listed by name, one per line, in `Tests/ExpectedFailures/css-tokenizer-tests/<category>.txt`, one file per upstream category folder; a category with no file has no expected failures.
+It is ConformanceRunner's: the cases known to fail are listed as `<category>/<case>`, one per line, in `Tests/ExpectedFailures/css-tokenizer-tests/<folder>.txt`, one file per upstream folder (`tests`, `tests-community`); a folder with no file has no expected failures.
 A case that fails without being listed fails the test, and so does a listed case that passes.
-After making more cases pass, run `CSS_PARSER_TIGHTEN_RATCHET=1 script/test` to drop them from the lists. Never add a case to a list by hand.
-
-The test prints the pass count of each folder as `css-tokenizer-tests/<folder>: <passing> / <total> passing`.
+After making more cases pass, run `CONFORMANCE_RATCHET=tighten script/test` to drop them from the lists. Never add a case to a list by hand. ConformanceRunner's `AGENT.md` has the other switches.
 
 The parser suite is [css-parsing-tests](https://github.com/CourtBouillon/css-parsing-tests), also pinned in `script/bootstrap`.
 It is one JSON file per parser entry point, alternating inputs and expected results.
 `component_value_list.json`, `one_component_value.json`, and `An+B.json` are run: the other files describe rules and declarations as an older draft of the specification shaped them (a rule's block as unparsed component values, declarations with their surrounding whitespace), which the current draft no longer produces.
-The ratchet is `ParsingTestsRatchetTests`; expected failures are case positions, one per line, in `Tests/ExpectedFailures/css-parsing-tests/<file>.txt`, and it tightens the same way.
+The ratchet is `ParsingTestsRatchetTests`; expected failures are case positions, one per line, in `Tests/ExpectedFailures/css-parsing-tests/<file>.json.txt`, and it tightens the same way. The files not run are reported as skips, one per case.
 The twelve expected failures in `component_value_list` are all places where the suite follows the older draft: unicode-range tokens produced everywhere, the `~=`-style match tokens, and every non-ASCII code point allowed in a name.
 
-Both ratchets write their counts to `.build/conformance/` with `ConformanceResult.swift` (a copy of the repo's template) for the repo's conformance report: one result per tokenizer folder under `css-tokenizer-tests`, and one per parser file under `css-parsing-tests`.
+Both ratchets report to the repo's conformance report: one result per tokenizer folder under `css-tokenizer-tests`, and one per parser file under `css-parsing-tests`.
 
 Rules and declarations are covered by hand-written fixtures, one folder of `Tests/Fixtures/` per parser entry point (`Stylesheets`, `DeclarationLists`, `Rules`, `Declarations`), as pairs of `<name>.css` and `<name>.parsed`. `CSS_PARSER_RECORD_FIXTURES=1 script/test` records them too.
 

@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import JSLexer
 
@@ -19,12 +20,6 @@ enum Test262 {
   struct Outcome: Sendable {
     var metadata: Test262Metadata
     var error: JSLexicalError?
-  }
-
-  /// One directory's score under a ratchet: how many tests it ran and which of them failed.
-  struct DirectoryResult: Sendable {
-    var testCount = 0
-    var failures: [String] = []
   }
 
   /// Every directory below `folders` that holds test files, relative to `testRoot`, sorted.
@@ -51,21 +46,6 @@ enum Test262 {
     return names.filter(isTestFile).sorted()
   }
 
-  /// How many test files below `folders` a ratchet counts, given each file's directory and front
-  /// matter, read without tokenizing anything: what the suite has upstream. The lexer tokenizes a
-  /// file once whatever modes it runs in, so a file is one test.
-  static func upstreamTestCount(where isCounted: (String, Test262Metadata) -> Bool) -> Int {
-    var count = 0
-    for directory in directories() {
-      for fileName in testFileNames(in: directory) {
-        let url = testRoot.appending(path: directory).appending(path: fileName)
-        let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
-        if isCounted(directory, Test262Metadata(source: source)) { count += 1 }
-      }
-    }
-    return count
-  }
-
   /// Files with `_FIXTURE` in their name are helpers that tests import, not tests.
   private static func isTestFile(_ path: String) -> Bool {
     path.hasSuffix(".js") && !path.contains("_FIXTURE")
@@ -90,15 +70,15 @@ enum Test262 {
     }
   }
 
-  /// Runs `score` for every directory, in parallel, and returns the results by directory.
+  /// Runs `score` for every directory, in parallel, and returns the outcomes by directory.
   static func scoreDirectories(
-    _ score: @escaping @Sendable (String) -> DirectoryResult
-  ) async -> [String: DirectoryResult] {
-    await withTaskGroup(of: (String, DirectoryResult).self) { group in
+    _ score: @escaping @Sendable (String) -> [CaseResult]
+  ) async -> [String: [CaseResult]] {
+    await withTaskGroup(of: (String, [CaseResult]).self) { group in
       for directory in directories() {
         group.addTask { (directory, score(directory)) }
       }
-      var results: [String: DirectoryResult] = [:]
+      var results: [String: [CaseResult]] = [:]
       for await (directory, result) in group {
         results[directory] = result
       }

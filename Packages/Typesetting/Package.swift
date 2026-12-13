@@ -15,7 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../DisplayList")
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../DisplayList"),
   ],
   targets: [
     .target(
@@ -27,7 +28,7 @@ let package = Package(
     ),
     .testTarget(
       name: "TypesettingTests",
-      dependencies: ["DisplayList", "Typesetting"],
+      dependencies: ["ConformanceRunner", "DisplayList", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

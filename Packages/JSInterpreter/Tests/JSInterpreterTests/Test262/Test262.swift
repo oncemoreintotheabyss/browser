@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Synchronization
 
@@ -24,13 +25,6 @@ enum Test262 {
     "staging",
   ]
 
-  /// A directory's score: how many runs it made and which of them failed. A
-  /// run is one test file in one mode, written `file.js mode`.
-  struct Tally: Sendable {
-    var runCount = 0
-    var failures: [String] = []
-  }
-
   /// Every directory below `folder` that holds test files, relative to
   /// `testRoot`, sorted.
   static func directories(in folder: String) -> [String] {
@@ -50,18 +44,19 @@ enum Test262 {
     return names.filter(isTestFile).sorted()
   }
 
-  /// How many runs every test file in `folder` asks for, counted from the
-  /// front matter without running anything: what the suite has upstream.
-  static func upstreamRunCount(in folder: String) -> Int {
-    var count = 0
-    for directory in directories(in: folder) {
-      for fileName in testFileNames(in: directory) {
-        let url = testRoot.appending(path: directory).appending(path: fileName)
-        let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
-        count += Test262Metadata(source: source).modes.count
+  /// Every run of every test file in `directory`, skipped for `reason`: the
+  /// runs its front matter asks for, read without running anything. A run is
+  /// one test file in one mode, written `file.js mode`.
+  static func skipped(_ directory: String, reason: SkipReason) -> [CaseResult] {
+    var results: [CaseResult] = []
+    for fileName in testFileNames(in: directory) {
+      let url = testRoot.appending(path: directory).appending(path: fileName)
+      let source = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+      for mode in Test262Metadata(source: source).modes {
+        results.append(CaseResult(id: "\(fileName) \(mode.rawValue)", outcome: .skip(reason)))
       }
     }
-    return count
+    return results
   }
 
   /// Files with `_FIXTURE` in their name are modules that tests import.
@@ -70,35 +65,33 @@ enum Test262 {
   }
 
   /// Runs every test file in `directory` in each of its modes.
-  static func score(_ directory: String) -> Tally {
-    var tally = Tally()
+  static func score(_ directory: String) -> [CaseResult] {
+    var results: [CaseResult] = []
     for fileName in testFileNames(in: directory) {
       let url = testRoot.appending(path: directory).appending(path: fileName)
       guard let source = try? String(contentsOf: url, encoding: .utf8) else {
-        tally.runCount += 1
-        tally.failures.append("\(fileName) unreadable")
+        results.append(CaseResult(id: "\(fileName) unreadable", outcome: .error("unreadable")))
         continue
       }
       let metadata = Test262Metadata(source: source)
       for mode in metadata.modes {
-        tally.runCount += 1
         let run = Test262Run(source: source, metadata: metadata, mode: mode)
-        guard let failure = run.failure() else { continue }
-        tally.failures.append("\(fileName) \(mode.rawValue)")
-        if isVerbose { print("\(directory)/\(fileName) \(mode.rawValue): \(failure)") }
+        let outcome: Outcome =
+          run.failure().map { .fail(expected: "passes", actual: $0) } ?? .pass
+        results.append(CaseResult(id: "\(fileName) \(mode.rawValue)", outcome: outcome))
       }
     }
-    return tally
+    return results
   }
 
   private struct Progress {
     var nextIndex = 0
-    var results: [String: Tally] = [:]
+    var results: [String: [CaseResult]] = [:]
   }
 
   /// Scores every directory on threads of their own with large stacks: the
   /// parser and compiler recurse, and so do calls from Swift into scripts.
-  static func scoreDirectories(in folder: String) -> [String: Tally] {
+  static func scoreDirectories(in folder: String) -> [String: [CaseResult]] {
     let directories = directories(in: folder).filter(isSelected)
     let progress = Mutex(Progress())
     let group = DispatchGroup()

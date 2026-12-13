@@ -1,10 +1,11 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WebIDL
 
 /// Parses every IDL file in web-platform-tests' `interfaces/`, which holds the IDL of every
 /// standard. A file that has a syntax error is listed in
-/// `Tests/ExpectedFailures/wpt-interfaces-parse.txt`.
+/// `Tests/ExpectedFailures/wpt/interfaces.txt`.
 @Suite struct WPTInterfacesParseTests {
   @Test func everyFileParses() throws {
     let files = try Suite.files(in: "wpt/interfaces", suffix: ".idl")
@@ -21,17 +22,8 @@ import WebIDL
       }
     }
     print("wpt/interfaces: \(files.count) files, \(definitionCount) definitions parsed")
-    let ratchet = Ratchet(name: "wpt-interfaces-parse.txt")
-    try ConformanceResult(
-      name: "wpt interfaces parse",
-      area: .javaScript,
-      suite: "wpt",
-      path: "interfaces",
-      passing: files.count - failing.count,
-      total: files.count,
-      upstreamTotal: files.count,
-      expectedFailures: try ratchet.expectedFailures().count
-    ).write()
-    try ratchet.expectHolds(failing: failing, all: files.map(\.lastPathComponent))
+    let row = ReportRow(
+      name: "wpt interfaces parse", area: .javaScript, suite: "wpt", path: "interfaces")
+    try Suite.check(row, files: files, failing: failing)
   }
 }

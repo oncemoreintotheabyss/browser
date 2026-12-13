@@ -51,6 +51,29 @@ public struct PackageFolders: Sendable {
     self.init(package: folder)
   }
 
+  /// These folders for one of several checks of the same upstream files, such as a lexer's
+  /// `Tokenize` and `Reject`: its lists are `Tests/ExpectedFailures/<name>/<suite>/<path>.txt`,
+  /// so each check keeps a list of its own.
+  public func keepingLists(under name: String) -> PackageFolders {
+    var folders = self
+    folders.expectedFailures = expectedFailures.appending(
+      path: name, directoryHint: .isDirectory)
+    return folders
+  }
+
+  /// The upstream paths that have an expected-failure list in `suite`, sorted. A runner that
+  /// checks a row per directory checks these too, so a list whose directory left upstream is
+  /// found.
+  public func listedPaths(inSuite suite: String) throws -> [String] {
+    let folder = expectedFailures.appending(path: suite, directoryHint: .isDirectory)
+    let path = folder.path(percentEncoded: false)
+    guard FileManager.default.fileExists(atPath: path) else { return [] }
+    return try FileManager.default.subpathsOfDirectory(atPath: path)
+      .filter { $0.hasSuffix(".txt") }
+      .map { String($0.dropLast(4)) }
+      .sorted()
+  }
+
   /// The pinned revision of a suite: `script/fetch-suite` links `Suites/<suite>` to a cache
   /// folder named after the commit (or version) it fetched.
   public func revision(ofSuite suite: String) throws -> String {

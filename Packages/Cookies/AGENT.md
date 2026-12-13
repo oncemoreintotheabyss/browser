@@ -63,9 +63,9 @@ One more expected failure is draft 22 against a newer draft: `domain.sub.html`, 
 
 Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the rest of the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
-`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", "wpt cookies", "wpt cookiestore", and "wpt storage-access-api", under the area "Networking".
+The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` and `Outcome` shadow ConformanceRunner's in this target; a file's tests not run are skipped as `not ported N` up to its upstream total). `CONFORMANCE_RATCHET=tighten script/test` drops the cases that pass, and `CONFORMANCE_RATCHET=record` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", "wpt cookies", "wpt cookiestore", and "wpt storage-access-api", under the area "Networking".
 
-The `cookiestore` and `storage-access-api` directories are counted, not run: `WPTCookieStoreNotRunYetTests` and `WPTStorageAccessNotRunYetTests` report every test file in them as not run yet, each against its subtests counted by `WPTSubtests`.
+The `cookiestore` and `storage-access-api` directories are counted, not run: `WPTCookieStoreNotRunYetTests` and `WPTStorageAccessNotRunYetTests` report every test file in them as skipped, a case per subtest counted by `WPTSubtests`.
 
 ## Decisions
 

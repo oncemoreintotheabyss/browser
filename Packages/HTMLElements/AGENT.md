@@ -21,7 +21,7 @@ Consumed: `DOMTree`, `NodeID`, `Attribute`, `Namespace` from DOM, including the 
 
 web-platform-tests' `url` folder, the files that drive the URL data through `<a>` and `<area>`, ported without JavaScript: `a-element.html` and `a-element-xhtml.xhtml` (`urltestdata.json` and `urltestdata-javascript-only.json` through an `<a>` with a `<base>`), `a-element-origin.html` and its XHTML twin, `url-setters-a-area.window.js` (`setters_tests.json`), and the `<a>` and `<area>` two thirds of `toascii.window.js`. Each ported page is a `TestPage`: a document at the page's URL with a `<base id=base>`; the XHTML ones are XML documents with type `application/xhtml+xml`. Each "Loading data…" subtest counts as one pass.
 
-`script/bootstrap` fetches `url` at the commit WebURL pins. Expected failures are in `Tests/ExpectedFailures/<upstream file>.txt`; `HTMLELEMENTS_RECORD_EXPECTED_FAILURES=1 script/test` rewrites them. Results go to the report as `wpt url a and area`.
+`script/bootstrap` fetches `url` at the commit WebURL pins. The ratchet runs on ConformanceRunner: expected failures are in `Tests/ExpectedFailures/wpt/url/<upstream file>.txt`, and `CONFORMANCE_RATCHET=record script/test` rewrites them. Results go to the report as `wpt url a and area`.
 
 How many pass is on [its row on the conformance site](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-url-a-and-area/).
 

@@ -1,9 +1,10 @@
+import ConformanceRunner
 import Testing
 import WPTSubtests
 
 /// The rest of web-platform-tests' `css/css-flexbox`: every test file that is not one of the
 /// check-layout pages `FlexboxConformanceTests` runs (mostly reftests, which need rendering),
-/// reported as not run yet with its subtests counted, so the "wpt css-flexbox" row measures the
+/// reported as skipped subtest by subtest, so the "wpt css-flexbox" row measures the
 /// whole suite.
 @Suite struct WPTNotRunYetTests {
   /// The test files not run, one argument each, so that they are counted in parallel:
@@ -21,16 +22,16 @@ import WPTSubtests
     #expect(Self.filesNotRun.count > 100)
   }
 
-  /// A file the counter finds no subtest in still holds one test, as a reftest does; a count
-  /// that is only a lower bound still keeps the row from being complete.
+  /// Every subtest the counter finds is skipped. A file it finds no subtest in still holds one
+  /// test, as a reftest does; a count that is only a lower bound still keeps the row from being
+  /// complete.
   @Test(arguments: filesNotRun)
-  func reportsAFileNotRunYet(path: String) throws {
+  func reportsAFileNotRunYet(path: String) async throws {
     let file = WPTTestFile(
       path: path, suiteFolder: FlexboxConformanceTests.ratchet.suiteRoot)
-    let count = try WPTSubtestCounter().count(file)
-    try ConformanceResult(
-      name: "wpt css-flexbox", area: .css, suite: "wpt", path: path,
-      passing: 0, total: 0, upstreamTotal: max(1, count.count), expectedFailures: 0
-    ).write()
+    let row = ReportRow(name: "wpt css-flexbox", area: .css, suite: "wpt", path: path)
+    try await Ratchet(row: row).run(WPTSubtestCases(file: file)) { _ in
+      .skip(.other("not ported: most are reftests, which RenderPage runs"))
+    }
   }
 }

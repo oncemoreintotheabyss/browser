@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../ConformanceRunner"),
     .package(path: "../DOM"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
@@ -29,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "HTMLElementsTests",
-      dependencies: ["DOM", "HTMLElements", "WebURL"],
+      dependencies: ["ConformanceRunner", "DOM", "HTMLElements", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

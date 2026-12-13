@@ -13,16 +13,10 @@ import WPTSubtests
 
     #expect(!files.isEmpty)
     for file in files {
-      try ConformanceResult(
-        name: "wpt storage-access-api",
-        area: .networking,
-        suite: "wpt",
-        path: file.path,
-        passing: 0,
-        total: 0,
-        upstreamTotal: try WPTNotRunYetTests.upstreamTotal(of: file.path),
-        expectedFailures: 0
-      ).write()
+      try Ratchet(
+        name: "wpt storage-access-api", suite: "wpt", path: file.path,
+        upstreamTotal: try WPTNotRunYetTests.upstreamTotal(of: file.path)
+      ).check([])
     }
   }
 }

@@ -19,6 +19,7 @@ let package = Package(
     ),
   ],
   dependencies: [
+    .package(path: "../ConformanceRunner"),
     .package(path: "../CSSParser"),
     .package(path: "../DisplayList"),
     .package(path: "../DocumentLoader"),
@@ -58,8 +59,8 @@ let package = Package(
       // `rel=match` links and fuzzy metadata; WPTSubtests finds the
       // reftests in a folder as Layout's not-run-yet count does.
       dependencies: [
-        "DisplayList", "DocumentLoader", "DOM", "Raster", "RenderPage", "StyleOutput", "WebURL",
-        "WPTSubtests",
+        "ConformanceRunner", "DisplayList", "DocumentLoader", "DOM", "Raster", "RenderPage",
+        "StyleOutput", "WebURL", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

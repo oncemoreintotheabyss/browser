@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 
 /// One file of the css-parsing-tests suite that `script/bootstrap` fetches
@@ -31,29 +32,11 @@ struct ParsingTestsFile {
     }
   }
 
-  /// The cases that are known to fail: one index per line in
-  /// `Tests/ExpectedFailures/css-parsing-tests/<name>.txt`. No file means
-  /// none.
-  func expectedFailures() -> Set<Int> {
-    guard let contents = try? String(contentsOf: expectedFailuresFile, encoding: .utf8) else {
-      return []
-    }
-    return Set(contents.split(separator: "\n").compactMap { Int($0) })
-  }
-
-  /// Writes the expected failures, or removes the file when there are none
-  /// left.
-  func writeExpectedFailures(_ indexes: Set<Int>) throws {
-    if indexes.isEmpty {
-      try? FileManager.default.removeItem(at: expectedFailuresFile)
-    } else {
-      let contents = indexes.sorted().map { "\($0)\n" }.joined()
-      try contents.write(to: expectedFailuresFile, atomically: true, encoding: .utf8)
-    }
-  }
-
-  private var expectedFailuresFile: URL {
-    TokenizerCorpus.packageFolder
-      .appending(path: "Tests/ExpectedFailures/css-parsing-tests/\(name).txt")
+  /// The file's ratchet: its cases are named by their index, and the ones known to fail are
+  /// listed in `Tests/ExpectedFailures/css-parsing-tests/<name>.json.txt`.
+  var ratchet: Ratchet {
+    let row = ReportRow(
+      name: "css-parsing-tests", area: .css, suite: "css-parsing-tests", path: "\(name).json")
+    return Ratchet(row: row, folders: PackageFolders(package: TokenizerCorpus.packageFolder))
   }
 }

@@ -1,11 +1,12 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WPTSubtests
 
 /// web-platform-tests' `webidl` directory, which tests the Web IDL ECMAScript binding rules
 /// (exceptions, conversions, legacy extended attributes). Its tests need generated bindings and
-/// a script engine, so every test file is reported as not run yet with its subtests counted, and
-/// the "wpt webidl" row measures the whole directory.
+/// a script engine, so every subtest of every test file is skipped, and the "wpt webidl" row
+/// measures the whole directory.
 @Suite struct WPTWebIDLNotRunYetTests {
   static let directory = "webidl"
   static let row = "wpt webidl"
@@ -15,28 +16,20 @@ import WPTSubtests
     try WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
   }
 
-  /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
-  /// counter finds no subtest in still holds one test; a count that is only a lower bound
-  /// still keeps the row from being complete.
-  static func upstreamTotal(of file: WPTTestFile) throws -> Int {
-    max(1, try WPTSubtestCounter().count(file).count)
-  }
-
-  @Test func reportsEveryFileNotRunYet() throws {
+  /// A file's cases are the subtests counted by running it in JavaScriptCore. A file the
+  /// counter finds no subtest in still holds one test; a count that is only a lower bound still
+  /// keeps the row from being complete.
+  @Test func reportsEveryFileNotRunYet() async throws {
     let files = try Self.testFiles()
 
     #expect(!files.isEmpty)
     for file in files {
-      try ConformanceResult(
-        name: Self.row,
-        area: .javaScript,
-        suite: "wpt",
-        path: file.path,
-        passing: 0,
-        total: 0,
-        upstreamTotal: try Self.upstreamTotal(of: file),
-        expectedFailures: 0
-      ).write()
+      let ratchet = Ratchet(
+        row: ReportRow(name: Self.row, area: .javaScript, suite: "wpt", path: file.path),
+        folders: Suite.folders)
+      try await ratchet.run(WPTSubtestCases(file: file)) { _ in
+        .skip(.needsFeature("Web IDL bindings in a script engine"))
+      }
     }
   }
 }

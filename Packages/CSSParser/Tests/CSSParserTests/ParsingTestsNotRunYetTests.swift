@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -21,14 +22,9 @@ func parsingTestsFileIsNotRunYet(name: String) throws {
   // does not model.
   let json = try JSONSerialization.jsonObject(with: Data(contentsOf: file))
   let items = try #require(json as? [Any])
-  try ConformanceResult(
-    name: "css-parsing-tests",
-    area: .css,
-    suite: "css-parsing-tests",
-    path: "\(name).json",
-    passing: 0,
-    total: 0,
-    upstreamTotal: items.count / 2,
-    expectedFailures: 0
-  ).write()
+  let results = (0..<items.count / 2).map { index in
+    CaseResult(
+      id: "\(index)", outcome: .skip(.other("follows the 2021 draft of CSS Syntax, see Decisions")))
+  }
+  try ParsingTestsFile(name: name).ratchet.check(results)
 }

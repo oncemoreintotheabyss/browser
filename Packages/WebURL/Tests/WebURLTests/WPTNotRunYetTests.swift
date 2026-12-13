@@ -74,20 +74,12 @@ import WPTSubtests
       .union(Self.reportedByFormEncoding)
       .union(Self.reportedByHTMLElements)
     for file in try Self.directory.testFiles() where !reportedElsewhere.contains(file.path) {
-      let count = try counter.count(file)
-      try ConformanceResult(
-        name: "wpt url",
-        area: .urlAndEncoding,
-        suite: "wpt",
-        path: file.path,
-        passing: 0,
-        total: 0,
-        // A file the counter finds no subtest in still holds one test; a
-        // count that is only a lower bound still keeps the row from being
-        // complete.
-        upstreamTotal: max(1, count.count),
-        expectedFailures: 0
-      ).write()
+      // A file the counter finds no subtest in still holds one test; a
+      // count that is only a lower bound still keeps the row from being
+      // complete.
+      let count = max(1, try counter.count(file).count)
+      try ConformanceRatchet(upstreamFile: String(file.path.dropFirst("url/".count)))
+        .verify([], upstreamTotal: count)
     }
   }
 }

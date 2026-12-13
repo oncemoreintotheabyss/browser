@@ -1,9 +1,10 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WPTSubtests
 
 /// The test files of web-platform-tests' directories for the specs this package implements
-/// that no ratchet here runs, reported as not run with their subtests counted, so each row
+/// that no ratchet here runs, reported as skipped subtest by subtest, so each row
 /// measures its whole suite: every file less the ones `PortedFiles` reports and the generated
 /// files `SecurityFeaturesConformanceTests` and `CSPGeneratedConformanceTests` run.
 @Suite struct WPTNotRunYetTests {
@@ -48,22 +49,14 @@ import WPTSubtests
     #expect(missing.sorted() == [])
   }
 
-  /// A file the counter finds no subtest in still holds one test; a count that is only a lower
-  /// bound still keeps the row from being complete.
+  /// Every subtest the counter finds is skipped. A file it finds no subtest in still holds one
+  /// test; a count that is only a lower bound still keeps the row from being complete.
   @Test(arguments: files)
-  func reportsAFileNotRunYet(path: String) throws {
+  func reportsAFileNotRunYet(path: String) async throws {
     let file = WPTTestFile(path: path, suiteFolder: Self.suiteFolder)
-    let count = try WPTSubtestCounter().count(file)
     let directory = path.split(separator: "/").first.map(String.init) ?? path
-    try ConformanceResult(
-      name: "wpt \(directory)",
-      area: .networking,
-      suite: "wpt",
-      path: path,
-      passing: 0,
-      total: 0,
-      upstreamTotal: max(1, count.count),
-      expectedFailures: 0
-    ).write()
+    let row = ReportRow(name: "wpt \(directory)", area: .networking, suite: "wpt", path: path)
+    try await ConformanceRunner.Ratchet(row: row, folders: Ratchet.folders)
+      .run(WPTSubtestCases(file: file)) { _ in .skip(.other("not ported")) }
   }
 }

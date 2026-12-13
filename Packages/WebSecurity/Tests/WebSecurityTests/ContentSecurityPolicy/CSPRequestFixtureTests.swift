@@ -48,9 +48,7 @@ import WebURL
       }
     }
     #expect(outcomes.count > 100)
-    try Ratchet(name: nil, suite: "wpt-ported", path: "content-security-policy/requests").check(
-      outcomes)
-    try PortedFiles.report(outcomes)
+    try PortedFiles.check(outcomes)
   }
 
   /// `file: name`, the upstream file first. A group that names a directory (`img-src/`) has

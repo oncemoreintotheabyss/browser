@@ -38,7 +38,7 @@ The html5lib tree-construction tests, `html/syntax/parsing/resources/*.dat` in w
 
 - `HTML5LibTreeConstructionTests.conformance` parses each test into a real `DOMTree`, writes it with `html5libFormat(of:)`, and compares the text with `#document`. Fragment tests parse into a context element of an empty no-quirks HTML document. Parse errors are not compared.
 - `Tests/ExpectedFailures/wpt/html/syntax/parsing/resources/<file>.txt` lists a file's expected failures, one per line. No file means none. The run fails on an unlisted failure and on a listed pass.
-- `DOCUMENTPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. `DOCUMENTPARSER_SHOW_FAILURES=1 script/test` prints each mismatch.
+- The conformance ratchets (this one and `WPTFragmentParsingTests`) are ConformanceRunner's: `CONFORMANCE_RATCHET=tighten script/test` drops the cases that now pass, and `CONFORMANCE_VERBOSE=1` prints each mismatch. The serialization round trip keeps its own lists under `Tests/ExpectedFailures/round-trip/`, which `DOCUMENTPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites and `DOCUMENTPARSER_SHOW_FAILURES=1` explains: it is this package's own check, not an upstream suite.
 - `fragmentsApplyInEveryContext` parses every input of the suite as a fragment in eleven contexts inside a `form` and a `select`. It has no expected trees; a debug build stops if the DOM refuses an insertion.
 - The runs that do not pass are those of the four `scripted_*.dat` files, which need a script to run during parsing, the same as in `HTMLParser`. The four `selectedcontent` tests in `webkit02.dat` that `HTMLParser`'s own recorder cannot pass pass here. No test passes in `HTMLParser`'s recorder and fails through the DOM.
 

@@ -51,15 +51,11 @@ import Testing
     var order: [Int] = []
   }
 
-  /// How many cases may fail; this number may only go down.
-  static let allowedFailures = 0
-
   @Test func bidiTest() throws {
     let path = "ucd/BidiTest.txt"
     let file = try UnicodeConformanceFile(path: path)
     var expectation = Expectation()
-    var total = 0
-    var failures = 0
+    var passes: [Bool] = []
     for line in file.lines {
       if line.hasPrefix("@Levels:") {
         expectation.levels = Self.fields(line).map { UInt8($0) }
@@ -67,29 +63,13 @@ import Testing
         expectation.order = Self.fields(line).compactMap { Int($0) }
       } else if let cases = Self.cases(line) {
         for direction in cases.directions {
-          total += 1
-          if !Self.passes(cases.scalars, direction: direction, expectation: expectation) {
-            failures += 1
-          }
+          passes.append(Self.passes(cases.scalars, direction: direction, expectation: expectation))
         }
       }
     }
-    try #require(total > 700_000, "Suites/ucd is missing or short: run script/bootstrap")
+    try #require(passes.count > 700_000, "Suites/ucd is missing or short: run script/bootstrap")
 
-    try ConformanceResult(
-      name: "Unicode bidi",
-      area: .text,
-      suite: "ucd",
-      path: path,
-      passing: total - failures,
-      total: total,
-      upstreamTotal: total,
-      expectedFailures: Self.allowedFailures
-    ).write()
-    print("BidiTest \(UnicodeConformanceFile.fetchedVersion): \(total - failures) of \(total) pass")
-    if UnicodeConformanceFile.matchesSystemVersion {
-      #expect(failures <= Self.allowedFailures)
-    }
+    try UnicodeRatchet(name: "Unicode bidi", path: path).check(passes)
   }
 
   /// The whitespace-separated values after a line's `@Name:` label.

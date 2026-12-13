@@ -47,11 +47,10 @@ A lexer cannot run test262 the way an engine does, so the suite is used in two w
 - **Tokenize**: every test that is not a negative syntax test (`negative: phase: parse`) must tokenize to the end without a lexical error. Sources flagged `module` are tokenized as Modules. Files with `_FIXTURE` in the name are skipped.
 - **Reject**: in the directories that are about the lexical grammar (`language/comments`, `identifiers`, `line-terminators`, `literals`, `punctuators`, `white-space`, and the Annex B `comments` and `literals`), every negative syntax test must throw a lexical error.
 
-Each has a ratchet in `Tests/ExpectedFailures/<Tokenize or Reject>/`, one list per upstream directory, one file name per line.
+Each runs on ConformanceRunner a directory at a time (`Support/Test262Ratchet.swift`): one row per upstream directory, and one list per directory in `Tests/ExpectedFailures/<Tokenize or Reject>/test262/test/<directory>.txt`, one file name per line. The two checks cover the same directories, so `PackageFolders.keepingLists(under:)` keeps their lists apart.
 A failure that is not listed fails the run, and so does a listed test that no longer fails, so the lists only shrink.
-After a fix, `JSLEXER_RECORD_EXPECTED_FAILURES=1 script/test` rewrites the lists; read the diff before committing it.
-Both write their counts to `.build/conformance/` as `test262 tokenize` and `test262 reject`, with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report.
-Each reports its upstream total, the files its ratchet covers counted from their front matter without tokenizing (`Test262.upstreamTestCount`), which equals the tests run.
+After a fix, `CONFORMANCE_RATCHET=tighten script/test` drops the entries that pass, and `CONFORMANCE_RATCHET=record script/test` rewrites the lists; read the diff before committing it.
+The directories add up to the report's `test262 tokenize` and `test262 reject` rows. Each counts every file its check covers, so its upstream total equals the tests run.
 
 What is on the lists today:
 

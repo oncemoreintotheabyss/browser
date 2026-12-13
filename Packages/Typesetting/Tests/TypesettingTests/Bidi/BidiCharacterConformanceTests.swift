@@ -47,35 +47,16 @@ import Testing
     }
   }
 
-  /// How many cases may fail. Every case passes with ICU's Unicode 17.0
-  /// data; this number may only go down.
-  static let allowedFailures = 0
-
   @Test func bidiCharacterTest() throws {
     let path = "ucd/BidiCharacterTest.txt"
     let file = try UnicodeConformanceFile(path: path)
     let cases = file.lines.compactMap(Case.init)
     try #require(cases.count > 90_000, "Suites/ucd is missing or short: run script/bootstrap")
 
-    let failures = cases.count { !$0.passes }
-    try ConformanceResult(
-      name: "Unicode bidi",
-      area: .text,
-      suite: "ucd",
-      path: path,
-      passing: cases.count - failures,
-      total: cases.count,
-      upstreamTotal: cases.count,
-      expectedFailures: Self.allowedFailures
-    ).write()
-    print(
-      "BidiCharacterTest \(UnicodeConformanceFile.fetchedVersion): \(cases.count - failures) of \(cases.count) pass"
-    )
-    if UnicodeConformanceFile.matchesSystemVersion {
-      #expect(failures <= Self.allowedFailures)
-    } else {
-      // Another Unicode version's character classes: a few cases differ.
-      #expect(Double(failures) / Double(cases.count) < 0.01)
-    }
+    let passes = cases.map(\.passes)
+    let failures = passes.count { !$0 }
+    try UnicodeRatchet(name: "Unicode bidi", path: path).check(passes)
+    // Another Unicode version's character classes: a few cases differ.
+    #expect(Double(failures) / Double(cases.count) < 0.01)
   }
 }

@@ -1,0 +1,1 @@
+- The test262 parse and reject ratchets run on ConformanceRunner, a row per directory, with their lists kept apart.

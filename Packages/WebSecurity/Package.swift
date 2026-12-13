@@ -16,6 +16,8 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../WebURL"),
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     // Tests only: read the generated security-features pages' markup and script.
     .package(path: "../HTMLParser"),
     .package(path: "../JSParser"),
@@ -32,7 +34,9 @@ let package = Package(
     ),
     .testTarget(
       name: "WebSecurityTests",
-      dependencies: ["HTMLParser", "JSParser", "WebSecurity", "WebURL", "WPTSubtests"],
+      dependencies: [
+        "ConformanceRunner", "HTMLParser", "JSParser", "WebSecurity", "WebURL", "WPTSubtests",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

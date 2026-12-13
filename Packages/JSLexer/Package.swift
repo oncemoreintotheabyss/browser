@@ -14,6 +14,9 @@ let package = Package(
       targets: ["JSLexer"]
     )
   ],
+  dependencies: [
+    .package(path: "../ConformanceRunner")
+  ],
   targets: [
     .target(
       name: "JSLexer",
@@ -23,7 +26,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSLexerTests",
-      dependencies: ["JSLexer"],
+      dependencies: ["ConformanceRunner", "JSLexer"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,18 +1,19 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WPTSubtests
 
 /// web-platform-tests reference tests, rendered through every stage with
 /// `PagePipeline` at 800 by 600 and compared pixel by pixel with the
-/// pages they must match (or must not), under a ratchet per upstream
-/// folder. A page with a script is not run, since scripts are not, and
-/// counts only toward the folder's upstream total.
+/// pages they must match (or must not), under a ConformanceRunner ratchet
+/// per upstream folder. A page with a script is skipped, since scripts
+/// are not run.
 ///
 /// The tests expected to fail are listed, one path from the folder per line, in
 /// `Tests/ExpectedFailures/wpt/<folder>.txt`. A test that fails without
 /// being listed fails, and so does a listed test that passes. After
-/// making more pass, run `RENDER_PAGE_TIGHTEN_RATCHET=1 script/test` to
-/// drop them; `RENDER_PAGE_RECORD_RATCHET=1` writes the list of a newly
+/// making more pass, run `CONFORMANCE_RATCHET=tighten script/test` to
+/// drop them; `CONFORMANCE_RATCHET=record` writes the list of a newly
 /// added folder; `RENDER_PAGE_WPT_LOG=<file>` appends each test's result
 /// and time there as it ends. Never add a test to a list by hand.
 struct ReftestConformanceTests {
@@ -26,42 +27,49 @@ struct ReftestConformanceTests {
   func referenceTestsMatchExpectedFailures(folder: String) async throws {
     let directory = Self.suiteRoot.appending(path: folder)
     var tests: [String: Reftest] = [:]
-    var notRun = 0
+    var outcomes: [CaseResult] = []
     // Pages that never finish rendering are not run, and count as failing;
     // each names its issue in the list.
-    let hanging = Self.lines(
-      of: ReferenceImage.packages.appending(
-        path: "RenderPage/Tests/ExpectedFailures/wpt/\(folder).hangs.txt"))
+    let hanging = Self.hanging(in: folder)
     for file in try Self.reftests(in: folder) {
       let name = String(file.path.dropFirst(folder.count + 1))
       // Scripts are not run, so a page with one is not run either.
       guard try file.scripts().isEmpty else {
-        notRun += 1
+        outcomes.append(CaseResult(id: name, outcome: .skip(.needsScripting)))
         continue
       }
       tests[name] = try? Reftest(file: directory.appending(path: name))
     }
-    let total = tests.count
-    let failures = await Self.failures(of: tests.filter { !hanging.contains($0.key) })
-      .union(hanging.intersection(tests.keys))
-    #expect(total > 0, "no reference tests in \(folder); run script/bootstrap")
-    let listFile = ReferenceImage.packages.appending(
-      path: "RenderPage/Tests/ExpectedFailures/wpt/\(folder).txt")
-    let environment = ProcessInfo.processInfo.environment
-    if environment["RENDER_PAGE_RECORD_RATCHET"] != nil { try Self.write(failures, to: listFile) }
-    let listed = Self.lines(of: listFile)
-    try ConformanceResult(
-      name: "wpt css reftests", area: .css, suite: "wpt", path: folder,
-      passing: total - failures.count, total: total, upstreamTotal: total + notRun,
-      expectedFailures: listed.count
-    ).write()
-    #expect(failures.subtracting(listed).sorted() == [], "\(folder): failed without being listed")
-    let unexpectedPasses = listed.subtracting(failures)
-    if environment["RENDER_PAGE_TIGHTEN_RATCHET"] != nil, !unexpectedPasses.isEmpty {
-      try Self.write(listed.intersection(failures), to: listFile)
-    } else {
-      #expect(unexpectedPasses.sorted() == [], "\(folder): listed as failing, and pass")
+    #expect(!tests.isEmpty, "no reference tests in \(folder); run script/bootstrap")
+    let failures = await Self.failures(of: tests.filter { hanging[$0.key] == nil })
+    for name in tests.keys {
+      let outcome: Outcome =
+        if let issue = hanging[name] {
+          .error("never finishes rendering, \(issue)")
+        } else if failures.contains(name) {
+          .fail(expected: "matches its references", actual: "does not")
+        } else {
+          .pass
+        }
+      outcomes.append(CaseResult(id: name, outcome: outcome))
     }
+    let row = ReportRow(name: "wpt css reftests", area: .css, suite: "wpt", path: folder)
+    try Ratchet(row: row).check(outcomes)
+  }
+
+  /// The pages of `folder` that never finish rendering, each with the
+  /// issue its line in `<folder>.hangs.txt` names after it.
+  private static func hanging(in folder: String) -> [String: String] {
+    let file = ReferenceImage.packages.appending(
+      path: "RenderPage/Tests/ExpectedFailures/wpt/\(folder).hangs.txt")
+    let text = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+    var hanging: [String: String] = [:]
+    for line in text.split(separator: "\n") {
+      let words = line.split(separator: " ", maxSplits: 1)
+      guard let name = words.first else { continue }
+      hanging[String(name)] = words.count > 1 ? String(words[1]) : "no issue named"
+    }
+    return hanging
   }
 
   /// The reftests in a folder and the folders inside it, by their paths
@@ -111,14 +119,6 @@ struct ReftestConformanceTests {
     append(line, to: URL(filePath: log))
   }
 
-  /// The first word of each line of a list, which may follow with a
-  /// comment (an issue number); empty when there is no list.
-  private static func lines(of file: URL) -> Set<String> {
-    let text = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
-    return Set(
-      text.split(separator: "\n").compactMap { $0.split(separator: " ").first.map(String.init) })
-  }
-
   private static func append(_ line: String, to file: URL) {
     if !FileManager.default.fileExists(atPath: file.path()) {
       FileManager.default.createFile(atPath: file.path(), contents: nil)
@@ -127,12 +127,5 @@ struct ReftestConformanceTests {
     defer { try? handle.close() }
     _ = try? handle.seekToEnd()
     try? handle.write(contentsOf: Data(line.utf8))
-  }
-
-  private static func write(_ failures: Set<String>, to file: URL) throws {
-    try FileManager.default.createDirectory(
-      at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-    try failures.sorted().map { $0 + "\n" }.joined().write(
-      to: file, atomically: true, encoding: .utf8)
   }
 }

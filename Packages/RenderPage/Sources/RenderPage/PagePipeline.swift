@@ -19,6 +19,12 @@ public struct PagePipeline: Sendable {
   /// Device pixels per CSS pixel.
   public var scale: Double
 
+  /// Whether the page is parsed and styled as scripted, one value for both
+  /// the parser (`noscript`) and the `scripting` media feature (`noscript`
+  /// hidden, `canvas` replaced). Enabled, as web-platform-tests pages and
+  /// the app expect, though no script runs here.
+  static let scripting = MediaScripting.enabled
+
   public init(viewport: Size, scale: Double = 1) {
     self.viewport = viewport
     self.scale = scale
@@ -46,8 +52,10 @@ public struct PagePipeline: Sendable {
       contentType: nil,
       body: Array(try Data(contentsOf: url))
     )
-    let loaded = try DocumentLoader().document(from: response, isLocal: true)
-    let environment = MediaEnvironment(width: viewport.width, height: viewport.height)
+    let documentLoader = DocumentLoader(isScriptingEnabled: Self.scripting != .none)
+    let loaded = try documentLoader.document(from: response, isLocal: true)
+    let environment = MediaEnvironment(
+      width: viewport.width, height: viewport.height, scripting: Self.scripting)
     let loader = FileStylesheetLoader(documentURL: webURL, documentEncoding: loaded.encoding)
     var styled = await StyleResolver.styleDocument(
       loaded.tree.dom,

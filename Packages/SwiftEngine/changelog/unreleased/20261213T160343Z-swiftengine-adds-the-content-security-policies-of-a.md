@@ -1,0 +1,1 @@
+- SwiftEngine adds the Content Security Policies of a document's <meta http-equiv=content-security-policy> elements in its head to its request client.

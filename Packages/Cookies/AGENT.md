@@ -109,11 +109,15 @@ One more expected failure is draft 22 against a newer draft: `domain.sub.html`, 
 
 Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory. Not ported: the rest of the `samesite/`, `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
-`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", and "wpt cookies", under the area "Networking".
+`COOKIES_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines. Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", "wpt cookies", "wpt cookiestore", and "wpt storage-access-api", under the area "Networking".
+
+The `cookiestore` and `storage-access-api` directories are counted, not run: `WPTCookieStoreNotRunYetTests` and `WPTStorageAccessNotRunYetTests` report every test file in them as not run yet, each against its subtests counted by `WPTSubtests`.
 
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **`cookiestore` and `storage-access-api` are counted here, each as its own row** (issue 927). The Cookie Store API is a script interface over this store, and the Storage Access API decides when a third-party context gets its cookies, so both land on this package when they are built. Rejected: folding them into "wpt cookies", which would make that row a mix of three specs.
 
 - **The name prefixes follow draft-ietf-httpbis-layered-cookies, the rest stays on draft 22** (issue 1025). `__Http-` needs `Secure` and `HttpOnly`, so `document.cookie` can never set it. `__Host-Http-` needs that and the `__Host-` rules. A nameless cookie's value may not start with `__Http-`. `__Host-` needs a `Path` attribute whose own value is "/": draft 22 turns `Path=` and a bare `Path` into the default path, so from a page at `/` they used to pass. These are the prefix rules browsers ship and that newer web-platform-tests check, and each is a few lines in the storage model. Rejected: moving everything to layered-cookies now. That draft restructures parsing (paths as segments, a non-ASCII `Path` fails the cookie, an empty `Path` keeps an earlier one) and is still changing, with no numbered revision on 2026-12-12. Re-read it when it settles.
 

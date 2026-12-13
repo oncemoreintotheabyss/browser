@@ -1,0 +1,1 @@
+- The test262, JSONTestSuite, WebAssembly, and wpt ratchets run on ConformanceRunner, test262 a row per directory; not-run tests are reported as skips with reasons.

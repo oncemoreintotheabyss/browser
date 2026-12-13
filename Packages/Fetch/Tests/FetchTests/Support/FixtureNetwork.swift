@@ -53,7 +53,6 @@ final class FixtureNetwork: HTTPNetwork {
       }
       return WPTRedirect.response(
         to: url, origin: request.headerList.get("Origin"), count: count, isPreflight: isPreflight)
-    case "status.py": return WPTStatus.response(to: request)
     default:
       var response = try fileResponse(name: name, for: request)
       WPTPipe.apply(url.query ?? "", to: &response)

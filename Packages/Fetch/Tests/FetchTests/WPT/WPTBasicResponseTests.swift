@@ -7,8 +7,9 @@ import Testing
 /// `response-null-body.any.js`, `mode-no-cors.sub.any.js`, and `response-url.sub.any.js`.
 @Suite struct WPTBasicResponseTests {
   /// `response-null-body.any.js`: a null body status, or `HEAD`, gives no body; with integrity
-  /// metadata, a null body is a network error.
-  @Test func responseNullBody() async throws {
+  /// metadata, a null body is a network error. Against wptserve's `status.py`.
+  @Test(.enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"))
+  func responseNullBody() async throws {
     let status = WPTBasicTests.resources + "status.py?content=hello-world&code="
     var outcomes: [(name: String, passed: Bool)] = []
     for code in [204, 205, 304] {
@@ -37,7 +38,9 @@ import Testing
   }
 
   static func fetch(_ url: String, _ requestInit: WPTRequestInit) async throws -> Response {
-    let page = WPTPage(WPTBasicTests.directory + "response-null-body.any.html")
+    let page = try WPTPage(
+      WPTBasicTests.directory + "response-null-body.any.html",
+      server: try #require(WPTServer.current))
     return await page.fetch(try #require(page.request(url, requestInit)))
   }
 

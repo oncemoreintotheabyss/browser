@@ -21,6 +21,7 @@ let package = Package(
     .package(path: "../QPACK"),
     .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
+    .package(path: "../Zstandard"),
     // Tests only: reading the generated referrer-policy pages' markup.
     .package(path: "../HTMLParser"),
     // Tests only: what opaque-response blocking asks of a script, and the generated
@@ -32,7 +33,9 @@ let package = Package(
   targets: [
     .target(
       name: "Fetch",
-      dependencies: ["Cookies", "HPACK", "MIMESniffing", "QPACK", "WebSecurity", "WebURL"],
+      dependencies: [
+        "Cookies", "HPACK", "MIMESniffing", "QPACK", "WebSecurity", "WebURL", "Zstandard",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

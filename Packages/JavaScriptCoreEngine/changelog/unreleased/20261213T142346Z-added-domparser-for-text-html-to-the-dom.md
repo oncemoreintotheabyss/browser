@@ -1,0 +1,1 @@
+- Added DOMParser for text/html to the DOM bindings.

@@ -39,6 +39,7 @@ final class DOMBindings {
     "CharacterData",
     "Element",
     "Document",
+    "DOMParser",
     "CSSStyleDeclaration",
     "Window",
   ]

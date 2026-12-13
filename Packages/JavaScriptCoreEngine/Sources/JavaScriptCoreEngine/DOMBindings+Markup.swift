@@ -17,5 +17,8 @@ extension DOMBindings {
       self.host.tree.parseFragment(arguments.string(1), into: element)
       return .nothing
     }
+    define("parseHTMLDocument") { arguments in
+      .node(self.host.tree.parseDocument(arguments.string(0)))
+    }
   }
 }

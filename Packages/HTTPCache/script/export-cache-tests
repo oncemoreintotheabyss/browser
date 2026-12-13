@@ -4,15 +4,19 @@
 # Regenerate Tests/Fixtures/cache-tests/ from http-tests/cache-tests at the
 # pinned commit: the suite's tests as JSON, which is what its own
 # test-engine/export.mjs prints, and its license. Run it by hand after changing
-# COMMIT; it needs Node, which the tests and CI do not.
+# COMMIT; it evaluates the suite's modules with the jsc shell that ships with
+# macOS, which the tests and CI do not need.
 #
 #   script/export-cache-tests
 
 require 'English'
 require 'fileutils'
+require 'json'
+require 'tmpdir'
 
 COMMIT = '3942fbfe1f6d23406e55b4120cde61da98080539'
 URL = 'https://github.com/http-tests/cache-tests'
+JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 
 package = File.expand_path('..', __dir__)
 destination = File.join(package, 'Tests', 'Fixtures', 'cache-tests')
@@ -22,10 +26,16 @@ Dir.chdir(package) do
 end
 suite = File.join(package, 'Suites', 'cache-tests')
 
-script = "import tests from './tests/index.mjs'; " \
-         'process.stdout.write(JSON.stringify(tests, null, 2) + "\n")'
-json = IO.popen(['node', '--input-type=module', '-e', script], chdir: suite, &:read)
-abort 'node failed to export the tests' unless $CHILD_STATUS.success?
+# The module imports the suite by absolute path, so it can sit outside the
+# shared suite cache.
+index = File.join(File.realpath(suite), 'tests', 'index.mjs')
+script = "import tests from #{JSON.generate(index)}; print(JSON.stringify(tests, null, 2))\n"
+json = Dir.mktmpdir do |folder|
+  module_path = File.join(folder, 'export.mjs')
+  File.write(module_path, script)
+  IO.popen([JSC, '-m', module_path], &:read)
+end
+abort 'jsc failed to export the tests' unless $CHILD_STATUS.success?
 
 FileUtils.mkdir_p(destination)
 File.write(File.join(destination, 'tests.json'), json)

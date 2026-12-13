@@ -17,7 +17,7 @@ Exposed, all plain data or `@MainActor` protocols:
 - `ScriptSource`: text, URL, and the line it starts on.
 - `ScriptError`: message, URL, line, and column of an uncaught exception.
 - `ConsoleMessage`, `ConsoleLevel`, and `ConsoleSink`, where a realm's `console` output goes.
-- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`).
+- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`), and optionally its `TimerScheduling` (for `setTimeout()` and `setInterval()`: the page's event loop says when a timer is due, the engine keeps and runs the handler).
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`.
 
@@ -28,6 +28,10 @@ None of its own: the engines' packages and the page glue are tested against what
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Timers are scheduled by the page through a small protocol
+
+A realm's `setTimeout()` needs the page's event loop, and `EventLoop` gives an engine its context only while the loop itself runs the engine, which a script run from the parser is not. `TimerScheduling` asks the page only to say when a timer is due; the engine keeps the handler. The app backs it with `EventLoop` (#422); a test runner can back it with a clock of its own. Rejected: making realms `EventLoop` engines now, which needs the page glue to run every script inside the loop first.
 
 ### Bindings reach the page through a host that is lent the tree
 

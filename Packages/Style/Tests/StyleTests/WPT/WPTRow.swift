@@ -12,6 +12,9 @@ struct WPTRow: Sendable {
   /// When the row measures only part of the directory, the start of the
   /// names of the files it measures.
   var fileNamePrefix = ""
+  /// When the row measures only some files of the directory, their paths from the root of
+  /// the checkout.
+  var onlyPaths: Set<String>?
   /// The paths, from the root of the checkout, of the files whose results
   /// the row's ratchet writes, run or not.
   var filesReported: @Sendable () throws -> Set<String>
@@ -49,6 +52,16 @@ struct WPTRow: Sendable {
     Set(try SelectorsLangTests.files().map { "\(SelectorsLangTests.folder)/\($0)" })
   }
 
+  /// The `css/selectors` pages `SelectorsPageTests` runs, which add up with `selectors` to
+  /// one row. `Selectors` leaves them out of its row.
+  static let selectorsPages = WPTRow(
+    name: "wpt css/selectors",
+    directory: "css/selectors",
+    onlyPaths: Set(SelectorsPageTests.files)
+  ) {
+    Set(SelectorsPageTests.files)
+  }
+
   static let values = WPTRow(name: "wpt css-values", directory: MathFunctionTests.folder) {
     Set(MathFunctionTests.files.map { "\(MathFunctionTests.folder)/\($0)" })
   }
@@ -59,6 +72,7 @@ struct WPTRow: Sendable {
     contain,
     selectors,
     selectorsLang,
+    selectorsPages,
     values,
   ]
 
@@ -67,7 +81,9 @@ struct WPTRow: Sendable {
   func testFiles() throws -> Set<String> {
     let testDirectory = WPTTestDirectory(path: directory, suiteFolder: ConformanceRatchet.suite)
     let start = "\(directory)/\(fileNamePrefix)"
-    return Set(try testDirectory.testFiles().map(\.path).filter { $0.hasPrefix(start) })
+    let paths = Set(try testDirectory.testFiles().map(\.path).filter { $0.hasPrefix(start) })
+    guard let onlyPaths else { return paths }
+    return paths.intersection(onlyPaths)
   }
 
   /// Writes a result for each file a ratchet ran, by its cases, with the

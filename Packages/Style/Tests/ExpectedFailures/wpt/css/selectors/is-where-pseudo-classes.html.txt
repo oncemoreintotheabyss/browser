@@ -1,0 +1,1 @@
+:is() combined with pseudo-classes

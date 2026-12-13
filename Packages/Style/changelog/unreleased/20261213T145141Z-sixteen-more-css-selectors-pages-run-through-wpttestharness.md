@@ -1,0 +1,1 @@
+- Sixteen more css/selectors pages run through WPTTestharness, with getComputedStyle answered by Style.

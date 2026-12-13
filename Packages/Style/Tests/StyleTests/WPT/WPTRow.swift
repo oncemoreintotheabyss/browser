@@ -9,6 +9,9 @@ import WPTSubtests
 struct WPTRow: Sendable {
   var name: String
   var directory: String
+  /// When the row measures only part of the directory, the start of the
+  /// names of the files it measures.
+  var fileNamePrefix = ""
   /// The paths, from the root of the checkout, of the files whose results
   /// the row's ratchet writes, run or not.
   var filesReported: @Sendable () throws -> Set<String>
@@ -25,11 +28,25 @@ struct WPTRow: Sendable {
   /// which leaves this directory out. A few `css3-modsel-*.xml` files are
   /// not tests to web-platform-tests (no reference and no script), so
   /// neither the ratchet's count nor this row has them.
+  static let contain = WPTRow(name: "wpt css-contain", directory: "css/css-contain") {
+    Set(ContainParsingTests.files.map { "\(ContainParsingTests.folder)/\($0)" })
+  }
+
   static let selectors = WPTRow(name: "wpt css/selectors", directory: CSS3SelectorsTests.folder) {
     let folder = CSS3SelectorsTests.folder
     let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
     let testFiles = Set(try directory.testFiles().map(\.path))
     return testFiles.intersection(try CSS3SelectorsTests.files().map { "\(folder)/\($0)" })
+  }
+
+  /// The `:lang()` files of `css/selectors/i18n`, which add up with
+  /// `selectors` to one row. The rest of `i18n` is `Selectors`' row.
+  static let selectorsLang = WPTRow(
+    name: "wpt css/selectors",
+    directory: SelectorsLangTests.folder,
+    fileNamePrefix: SelectorsLangTests.fileNamePrefix
+  ) {
+    Set(try SelectorsLangTests.files().map { "\(SelectorsLangTests.folder)/\($0)" })
   }
 
   static let values = WPTRow(name: "wpt css-values", directory: MathFunctionTests.folder) {
@@ -39,15 +56,18 @@ struct WPTRow: Sendable {
   static let all: [WPTRow] = [
     cascade,
     color,
+    contain,
     selectors,
+    selectorsLang,
     values,
   ]
 
-  /// The test files of the directory, as web-platform-tests' manifest
-  /// finds them.
+  /// The test files of the directory the row measures, as
+  /// web-platform-tests' manifest finds them.
   func testFiles() throws -> Set<String> {
-    let directory = WPTTestDirectory(path: directory, suiteFolder: ConformanceRatchet.suite)
-    return Set(try directory.testFiles().map(\.path))
+    let testDirectory = WPTTestDirectory(path: directory, suiteFolder: ConformanceRatchet.suite)
+    let start = "\(directory)/\(fileNamePrefix)"
+    return Set(try testDirectory.testFiles().map(\.path).filter { $0.hasPrefix(start) })
   }
 
   /// Writes a result for each file a ratchet ran, by its cases, with the

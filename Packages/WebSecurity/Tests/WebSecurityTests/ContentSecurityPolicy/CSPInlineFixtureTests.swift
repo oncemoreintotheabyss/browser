@@ -37,9 +37,7 @@ import WebURL
       return Outcome(name: Suite.escaped(testCase.file), passed: blocked == testCase.blocked)
     }
     #expect(outcomes.count == fixture.cases.count)
-    try Ratchet(name: nil, suite: "wpt-ported", path: "content-security-policy/inline").check(
-      outcomes)
-    try PortedFiles.report(outcomes)
+    try PortedFiles.check(outcomes)
   }
 
   static func isBlocked(_ testCase: Case) throws -> Bool {

@@ -53,9 +53,7 @@ import WebURL
       }
     }
     #expect(outcomes.count > 40)
-    try Ratchet(name: nil, suite: "wpt-ported", path: "permissions-policy/header-policy").check(
-      outcomes)
-    try PortedFiles.report(outcomes)
+    try PortedFiles.check(outcomes)
   }
 
   /// The top-level document's `getAllowlistForFeature('fullscreen')`, and its

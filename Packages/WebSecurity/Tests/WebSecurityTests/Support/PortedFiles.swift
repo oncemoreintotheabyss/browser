@@ -1,4 +1,6 @@
+import ConformanceRunner
 import Foundation
+import Testing
 import WPTSubtests
 
 /// The web-platform-tests files whose cases are ported to `Tests/Fixtures/` and run by hand,
@@ -34,30 +36,22 @@ enum PortedFiles {
     name.components(separatedBy: ": ").first ?? name
   }
 
-  /// Writes a result per upstream file of `outcomes`. A file's upstream total is what the
-  /// counter finds in it, or how many cases ran from it when that is more (a case run once per
-  /// delivery, header and `<meta>`).
-  static func report(_ outcomes: [Outcome]) throws {
+  /// Checks and reports `outcomes` a ratchet per upstream file, its list at
+  /// `Tests/ExpectedFailures/wpt/<file>.txt`. The cases keep the fixtures' names, which are not
+  /// upstream's, so each file's are padded with skips up to the subtests the counter finds in
+  /// it (a file can have more cases than that: one run once per delivery, header and `<meta>`).
+  static func check(
+    _ outcomes: [Outcome], sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
     let byFile = Dictionary(grouping: outcomes) { file(named: $0.name) }
-    for (path, fileOutcomes) in byFile {
+    for (path, fileOutcomes) in byFile.sorted(by: { $0.key < $1.key }) {
       let directory = path.split(separator: "/").first.map(String.init) ?? path
-      let passing = fileOutcomes.count { $0.passed }
-      try ConformanceResult(
-        name: "wpt \(directory)",
-        area: .networking,
-        suite: "wpt",
-        path: path,
-        passing: passing,
-        total: fileOutcomes.count,
-        upstreamTotal: max(try upstreamCount(of: path), fileOutcomes.count),
-        expectedFailures: fileOutcomes.count - passing
-      ).write()
+      let file = WPTTestFile(path: path, suiteFolder: WPTNotRunYetTests.suiteFolder)
+      let results = try WPTPortedFile(file: file).padded(
+        fileOutcomes.map(\.result), notPorted: .other("not ported"))
+      try Ratchet(name: "wpt \(directory)", suite: "wpt", path: path)
+        .check(results, sourceLocation: sourceLocation)
     }
-  }
-
-  private static func upstreamCount(of path: String) throws -> Int {
-    let file = WPTTestFile(path: path, suiteFolder: WPTNotRunYetTests.suiteFolder)
-    return try WPTSubtestCounter().count(file).count
   }
 
   private static func collectFiles(in json: Any, into paths: inout Set<String>) {

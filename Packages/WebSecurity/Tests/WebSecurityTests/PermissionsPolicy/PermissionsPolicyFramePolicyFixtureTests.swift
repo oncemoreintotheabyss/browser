@@ -50,9 +50,7 @@ import WebURL
       }
     }
     #expect(outcomes.count > 300)
-    try Ratchet(name: nil, suite: "wpt-ported", path: "permissions-policy/frame-policy").check(
-      outcomes)
-    try PortedFiles.report(outcomes)
+    try PortedFiles.check(outcomes)
   }
 
   static func allowedFeatures(_ testCase: Case, header: String) throws -> [String] {

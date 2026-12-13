@@ -33,7 +33,6 @@ import Testing
           passed: outcome?.violationCount == (isBlocked ? 1 : 0)))
     }
     #expect(outcomes.isEmpty == false)
-    try Ratchet(name: "wpt content-security-policy", suite: "wpt", path: path, runsWholeFile: true)
-      .check(outcomes)
+    try Ratchet(name: "wpt content-security-policy", suite: "wpt", path: path).check(outcomes)
   }
 }

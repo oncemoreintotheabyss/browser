@@ -44,10 +44,7 @@ import WebURL
       }
     }
     #expect(outcomes.count == 18)
-    try Ratchet(
-      name: nil, suite: "wpt-ported", path: "permissions-policy/nested-header-policy"
-    ).check(outcomes)
-    try PortedFiles.report(outcomes)
+    try PortedFiles.check(outcomes)
   }
 
   /// Local `*`, `self`, `()`, then remote `*`, `self`, `()`.

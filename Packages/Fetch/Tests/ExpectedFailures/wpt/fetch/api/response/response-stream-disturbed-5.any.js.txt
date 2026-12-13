@@ -1,0 +1,8 @@
+Getting a body reader after consuming as arrayBuffer (body source: fetch)
+Getting a body reader after consuming as arrayBuffer (body source: string)
+Getting a body reader after consuming as blob (body source: fetch)
+Getting a body reader after consuming as blob (body source: string)
+Getting a body reader after consuming as json (body source: fetch)
+Getting a body reader after consuming as json (body source: string)
+Getting a body reader after consuming as text (body source: fetch)
+Getting a body reader after consuming as text (body source: string)

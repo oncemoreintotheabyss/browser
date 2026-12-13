@@ -1,0 +1,4 @@
+Getting arrayBuffer after getting a locked Response body (body source: fetch)
+Getting blob after getting a locked Response body (body source: fetch)
+Getting json after getting a locked Response body (body source: fetch)
+Getting text after getting a locked Response body (body source: fetch)

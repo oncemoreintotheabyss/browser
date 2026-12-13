@@ -1,0 +1,1 @@
+- The fetch/api/request files that need no server run through WPTTestharness, with WebURL behind the Request class.

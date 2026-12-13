@@ -35,6 +35,7 @@ struct HTTP1ResponseParser: Sendable {
   /// The head being read, from its status line, until its header section is in.
   private var statusLineHead: HTTP1Head?
   private var fieldLines: [[UInt8]] = []
+  private var lineEndings = HTTP1LineEndings()
   private var headSize = 0
   private var head: HTTP1Head?
   private var mustClose = false
@@ -125,11 +126,15 @@ struct HTTP1ResponseParser: Sendable {
   }
 
   /// The head once its empty line has arrived. Empty lines before the status line are skipped
-  /// (RFC 9112 section 2.2).
+  /// (RFC 9112 section 2.2). A connection that closes right after a whole line ends the head,
+  /// as it does in browsers (WPT `fetch/h1-parsing/status-code.window.js`).
   private mutating func readHead(isEndOfStream: Bool) throws(HTTP1Failure) -> HTTP1Head? {
-    while let line = try input.takeLine(limit: limits.headSize - headSize, what: "the head") {
-      headSize += line.count + 1
-      guard var head = statusLineHead else {
+    while let rawLine = try input.takeLineKeepingCR(
+      limit: limits.headSize - headSize, what: "the head")
+    {
+      headSize += rawLine.count + 1
+      let line = try lineEndings.content(of: rawLine)
+      guard statusLineHead != nil else {
         // The status line is checked as soon as it is in, so what is not HTTP fails early.
         if !line.isEmpty { statusLineHead = try HTTP1Head(statusLine: line) }
         continue
@@ -138,19 +143,25 @@ struct HTTP1ResponseParser: Sendable {
         fieldLines.append(line)
         continue
       }
-      head.addFieldLines(fieldLines)
-      statusLineHead = nil
-      fieldLines = []
-      headSize = 0
-      return head
+      return try finishHead()
     }
-    if isEndOfStream {
-      throw .closedEarly(
-        statusLineHead == nil && input.isEmpty
-          ? "the connection closed without a response"
-          : "the connection closed before the headers ended")
-    }
-    return nil
+    guard isEndOfStream else { return nil }
+    if statusLineHead != nil, input.isEmpty { return try finishHead() }
+    throw .closedEarly(
+      statusLineHead == nil && input.isEmpty
+        ? "the connection closed without a response"
+        : "the connection closed before the headers ended")
+  }
+
+  /// The head being read, with its field lines added, and the state for reading the next.
+  private mutating func finishHead() throws(HTTP1Failure) -> HTTP1Head? {
+    guard var head = statusLineHead else { return nil }
+    try head.addFieldLines(fieldLines)
+    statusLineHead = nil
+    fieldLines = []
+    headSize = 0
+    lineEndings = HTTP1LineEndings()
+    return head
   }
 
   /// Up to `limit` bytes, or `nil` when none have arrived yet.

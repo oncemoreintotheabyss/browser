@@ -1,0 +1,1 @@
+intercepting arraybuffer to body readable stream conversion via Object.prototype.then should not be possible

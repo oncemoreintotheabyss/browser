@@ -1,0 +1,4 @@
+Getting arrayBuffer after reading the Response body (body source: fetch)
+Getting blob after reading the Response body (body source: fetch)
+Getting json after reading the Response body (body source: fetch)
+Getting text after reading the Response body (body source: fetch)

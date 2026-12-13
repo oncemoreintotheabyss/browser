@@ -1,2 +1,0 @@
-Default Content-Type for Request with ReadableStream body
-Can override Content-Type for Request with ReadableStream body

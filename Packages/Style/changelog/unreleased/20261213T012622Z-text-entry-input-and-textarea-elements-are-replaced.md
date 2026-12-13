@@ -1,0 +1,1 @@
+- Text-entry input and textarea elements are replaced elements, sized in characters by size, cols, and rows.

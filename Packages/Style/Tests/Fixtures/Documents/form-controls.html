@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Text-entry input elements and textarea elements are replaced elements here, sized in characters of their own font (HTML Standard, sections 15.5.6 and 15.5.16): an input by its size attribute (20 when absent, zero, or not a non-negative integer), a textarea by cols (20) and rows (2). A character is 1ch, and a line is the line height, which is "normal" (1.2 without a text measurer) for form controls. Other input types are not replaced. Each title says what its natural size must be at 16px; the input in the 10px paragraph is half as wide. -->
+<title>Form control sizes</title>
+<p>
+  <input title="160 by 19.2">
+  <input size="60" title="480 by 19.2">
+  <input type="SEARCH" size=" +4x" title="32 by 19.2">
+  <input type="password" size="0" title="160 by 19.2">
+  <input type="email" size="-3" title="160 by 19.2">
+  <input type="text" style="line-height: 30px" title="160 by 30">
+  <input type="unknown" size="2" title="16 by 19.2">
+  <input type="checkbox" size="5" title="not replaced">
+  <input type="hidden" title="not replaced">
+  <textarea title="160 by 38.4">some text</textarea>
+  <textarea cols="60" rows="5" title="480 by 96"></textarea>
+  <textarea cols="0" rows="x" title="160 by 38.4"></textarea>
+  <span size="10" cols="10" title="not replaced">not a form control</span>
+</p>
+<p style="font-size: 10px">
+  <input size="10" title="50 by 12">
+</p>

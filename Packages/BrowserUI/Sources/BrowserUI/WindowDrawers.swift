@@ -1,3 +1,4 @@
+import BrowserData
 import Foundation
 import Observation
 
@@ -72,6 +73,27 @@ final class WindowDrawers {
   /// floats over the page.
   var addressCapsuleInset: CGFloat {
     isOpen(leadingDrawer) ? Self.margin : Self.margin + Self.toggleSize + 8
+  }
+
+  /// The layouts the tabs drawer offers: every one `settings` does not hide.
+  static func offeredLayouts(for settings: DrawerSettings) -> [TabsLayout] {
+    TabsLayout.allCases.filter { !settings.hiddenTabLayouts.contains($0.rawValue) }
+  }
+
+  /// The actions drawer's groups with only the actions `settings` does not
+  /// hide, and no empty groups.
+  static func shownActionGroups(for settings: DrawerSettings) -> [[PageAction]] {
+    PageAction.groups
+      .map { group in group.filter { !settings.hiddenPageActions.contains($0.rawValue) } }
+      .filter { !$0.isEmpty }
+  }
+
+  /// Switches to the first of `layouts` when the layout in use is not one
+  /// of them, as when Settings hides it.
+  func keepLayout(in layouts: [TabsLayout]) {
+    guard !layouts.contains(tabsLayout), let first = layouts.first else { return }
+
+    tabsLayout = first
   }
 
   func isOn(_ action: PageAction) -> Bool {

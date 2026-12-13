@@ -1,0 +1,1 @@
+- Added the tabs drawer's four thumbnail layouts, and Tabs and Actions tabs in Settings to choose layouts, thumbnail styles, actions, and colors.

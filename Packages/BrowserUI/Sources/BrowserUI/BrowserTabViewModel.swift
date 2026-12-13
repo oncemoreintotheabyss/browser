@@ -22,6 +22,10 @@ final class BrowserTabViewModel: Identifiable {
   /// The page this tab shows, made by ``engine``.
   private(set) var page: any Page
 
+  /// The top of the page, for the tabs drawer's thumbnails, or `nil` until
+  /// one has been taken. Taken by `BrowserTabViewModel+Snapshot`.
+  var snapshot: CGImage?
+
   /// What has been typed into the address bar and not yet submitted.
   /// `nil` when the address bar is showing the page's own URL. Suggestions
   /// follow it.

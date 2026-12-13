@@ -52,8 +52,8 @@ struct TabsLayoutSwitcher: View {
         .contentShape(.rect)
     }
     .buttonStyle(.plain)
-    .help(layout.rawValue)
-    .accessibilityLabel(layout.rawValue)
+    .help(layout.title)
+    .accessibilityLabel(layout.title)
     .accessibilityAddTraits(isCurrent ? .isSelected : [])
   }
 

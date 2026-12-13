@@ -1,7 +1,9 @@
+import BrowserData
 import SwiftUI
 
 /// One tab in the tabs drawer, drawn as the drawer's layout says. The
-/// selected tab is highlighted and the others are dimmed.
+/// selected tab is highlighted, and the others are dimmed when Settings
+/// says so.
 struct TabCell: View {
   let tab: BrowserTabViewModel
   let layout: TabsLayout
@@ -11,14 +13,22 @@ struct TabCell: View {
   /// window offers a choice and the tab is off the default engine.
   let showsEngineName: Bool
 
+  let settings: DrawerSettings
+
   var body: some View {
     content
-      .opacity(isSelected ? 1 : 0.5)
+      .opacity(isSelected || !settings.dimsOtherTabs ? 1 : 0.5)
       .contentShape(.rect)
       .help(tab.title)
       .accessibilityElement(children: .ignore)
       .accessibilityLabel(tab.title)
       .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+      // A fresh snapshot each time the page finishes loading, while the
+      // layout shows them.
+      .task(id: [tab.isLoading, layout.showsSnapshots]) {
+        guard layout.showsSnapshots, !tab.isLoading else { return }
+        await tab.refreshSnapshot()
+      }
   }
 
   @ViewBuilder private var content: some View {
@@ -33,10 +43,16 @@ struct TabCell: View {
         .background(selection, in: .rect(cornerRadius: 10))
     case .iconAndTitle:
       iconAndTitle
-    case .portrait, .portraitWithTitle:
-      snapshot(aspectRatio: 3 / 4)
-    case .landscape, .landscapeWithTitle:
-      snapshot(aspectRatio: 4 / 3)
+    case .portrait:
+      TabThumbnail(
+        tab: tab, aspectRatio: 3 / 4, isSelected: isSelected, style: style, isBadged: true)
+    case .landscape:
+      TabThumbnail(
+        tab: tab, aspectRatio: 4 / 3, isSelected: isSelected, style: style, isBadged: true)
+    case .portraitWithTitle:
+      titled(TabThumbnail(tab: tab, aspectRatio: 3 / 4, isSelected: isSelected, style: style))
+    case .landscapeWithTitle:
+      titled(TabThumbnail(tab: tab, aspectRatio: 4 / 3, isSelected: isSelected, style: style))
     }
   }
 
@@ -59,6 +75,29 @@ struct TabCell: View {
     .background(selection, in: .rect(cornerRadius: 6))
   }
 
+  /// `thumbnail` with the tab's icon and title below it, the title cut off
+  /// at the end.
+  private func titled(_ thumbnail: TabThumbnail) -> some View {
+    VStack(spacing: 4) {
+      thumbnail
+      HStack(spacing: 6) {
+        icon(size: 14)
+        Text(tab.title)
+          .font(.caption)
+          .lineLimit(1)
+          .truncationMode(.tail)
+        Spacer(minLength: 0)
+      }
+      .padding(.horizontal, 2)
+    }
+  }
+
+  /// How this tab's snapshot is drawn, as Settings says for the selected
+  /// tab or the others.
+  private var style: ThumbnailStyle {
+    isSelected ? settings.currentThumbnails : settings.otherThumbnails
+  }
+
   /// The highlight behind the selected tab.
   private var selection: some ShapeStyle {
     isSelected ? AnyShapeStyle(.selection) : AnyShapeStyle(.clear)
@@ -67,21 +106,5 @@ struct TabCell: View {
   private func icon(size: CGFloat) -> some View {
     SiteIconView(url: tab.pageURL, size: size)
       .clipShape(.rect(cornerRadius: size / 5))
-  }
-
-  /// The place of the page's snapshot, with the site's icon standing in
-  /// until pages can be snapshotted (issue 1058). Not offered yet.
-  private func snapshot(aspectRatio: CGFloat) -> some View {
-    Color.secondary.opacity(0.15)
-      .aspectRatio(aspectRatio, contentMode: .fit)
-      .overlay { icon(size: 32) }
-      .clipShape(.rect(cornerRadius: 8))
-      .overlay {
-        RoundedRectangle(cornerRadius: 8)
-          .strokeBorder(
-            isSelected ? Color.accentColor : Color.secondary.opacity(0.3),
-            lineWidth: isSelected ? 3 : 1
-          )
-      }
   }
 }

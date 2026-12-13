@@ -1,14 +1,16 @@
+import BrowserData
 import SwiftUI
 
-/// The window's tabs, stacked down a drawer beside the page, with the
-/// layout switcher at the top. A click selects a tab; its context menu
-/// closes it.
+/// The window's tabs, stacked down a drawer beside the page, in one of the
+/// layouts Settings offers, with the layout switcher at the top. A click
+/// selects a tab; its context menu closes it.
 struct TabsDrawer: View {
   let window: BrowserWindowViewModel
+  let settings: DrawerSettings
 
   var body: some View {
     let drawers = window.drawers
-    let layouts = TabsLayout.offered
+    let layouts = WindowDrawers.offeredLayouts(for: settings)
     VStack(spacing: 0) {
       // Nothing to switch between with only one layout.
       if layouts.count > 1 {
@@ -26,6 +28,9 @@ struct TabsDrawer: View {
       }
       .scrollIndicators(.never)
     }
+    .onChange(of: layouts, initial: true) {
+      drawers.keepLayout(in: layouts)
+    }
   }
 
   private func cell(for tab: BrowserTabViewModel, layout: TabsLayout) -> some View {
@@ -34,7 +39,8 @@ struct TabsDrawer: View {
       layout: layout,
       isSelected: tab.id == window.selectedTab?.id,
       showsEngineName: window.offersEngineChoice
-        && tab.engineIdentifier != window.engines.first?.identifier
+        && tab.engineIdentifier != window.engines.first?.identifier,
+      settings: settings
     )
     .onTapGesture { window.selectTab(id: tab.id) }
     .contextMenu {

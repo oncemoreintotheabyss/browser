@@ -1,0 +1,1 @@
+- The css/selectors ratchets run on ConformanceRunner, and the files not run yet report their subtests as skipped.

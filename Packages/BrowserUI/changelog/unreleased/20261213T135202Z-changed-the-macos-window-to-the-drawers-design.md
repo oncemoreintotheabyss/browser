@@ -1,0 +1,1 @@
+- Changed the macOS window to the drawers design: the page under a clear title bar, a floating address capsule, a tabs drawer with three layouts, and a page actions drawer.

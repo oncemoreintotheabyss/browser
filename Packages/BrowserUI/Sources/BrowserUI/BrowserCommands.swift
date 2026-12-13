@@ -83,6 +83,9 @@ public struct BrowserCommands: Commands {
         .disabled(tab == nil)
       Divider()
     }
+    #if os(macOS)
+      DrawerCommands()
+    #endif
     CommandMenu("History") {
       Button("Back", action: goBack)
         .keyboardShortcut("[", modifiers: .command)

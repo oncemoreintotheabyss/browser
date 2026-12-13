@@ -132,6 +132,9 @@ final class BrowserWindowViewModel: Identifiable {
     hasOpenedTab && tabs.isEmpty
   }
 
+  /// The window's drawers beside the page, on macOS.
+  let drawers = WindowDrawers()
+
   /// The sheet the window is showing over its tabs, if any.
   var presentedSheet: BrowserSheet?
 

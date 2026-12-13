@@ -1,3 +1,4 @@
+import ConformanceRunner
 import DOM
 import Foundation
 import Testing
@@ -37,6 +38,7 @@ import WebURL
     return links.lazy.compactMap { dom.attribute("rel", of: $0) }.first
   }
 
+  /// A reftest is one test, named by its path.
   @Test(arguments: reftests)
   func charsetReftest(fileName: String) throws {
     let path = "\(Self.charsetFolder)/\(fileName)"
@@ -46,9 +48,9 @@ import WebURL
     let paragraphs = dom.elements(withTagName: "p", in: loaded.document)
     let test = paragraphs.compactMap { dom.textContent(of: $0) }.first { $0.hasPrefix("Test: ") }
     let tookEffect = test == "Test: ж"
-    try Ratchet(upstreamPath: "wpt/\(path)").check([
-      (name: "\(relation): \(fileName)", passed: tookEffect == (relation == "match"))
-    ])
+    let outcome = WPTConformance.outcome(
+      tookEffect == (relation == "match"), expected: "a \(relation) of its reference")
+    try WPTConformance.checkPorted(path, outcomes: [(name: path, outcome: outcome)])
   }
 
   /// Pages that load each charset reftest in an `iframe` and check the frame's encoding and
@@ -68,10 +70,11 @@ import WebURL
       let source = dom.attribute("src", of: frame) ?? ""
       let child = try WPTDocument.load(
         "\(Self.charsetFolder)/\(source)", parent: ParentDocument(page))
-      return (name: "Check \(source)", passed: Self.framePasses(child, parent: inherited))
+      let passed = Self.framePasses(child, parent: inherited)
+      return (name: "Check \(source)", outcome: WPTConformance.outcome(passed))
     }
     #expect(outcomes.count > 20)
-    try Ratchet(upstreamPath: "wpt/\(Self.charsetFolder)/\(fileName)").check(outcomes)
+    try WPTConformance.checkPorted("\(Self.charsetFolder)/\(fileName)", outcomes: outcomes)
   }
 
   /// Upstream's assertions: a `match` frame is windows-1251 and reads `ж`; a `mismatch` frame
@@ -101,7 +104,7 @@ import WebURL
     let path = "html/syntax/xmldecl/\(fileName)"
     let page = try WPTDocument.load(path)
     let dom = page.tree.dom
-    var outcomes: [(name: String, passed: Bool)] = []
+    var outcomes: [(name: String, outcome: Outcome)] = []
     for division in dom.elements(withTagName: "div", in: page.document) {
       let expectation = dom.attribute("class", of: division) ?? ""
       for frame in dom.elements(withTagName: "iframe", in: division) {
@@ -109,11 +112,15 @@ import WebURL
         let loaded = try? WPTDocument.load("html/syntax/xmldecl/\(source)")
         let passed = loaded != nil && loaded?.encoding == Encoding(label: expectation)
         let fileName = source.split(separator: "/").last.map(String.init) ?? source
-        outcomes.append((name: "Check encoding \(expectation), \(fileName)", passed: passed))
+        outcomes.append(
+          (
+            name: "Check encoding \(expectation), \(fileName)",
+            outcome: WPTConformance.outcome(passed, expected: expectation)
+          ))
       }
     }
     #expect(outcomes.count > 10)
-    try Ratchet(upstreamPath: "wpt/\(path)").check(outcomes)
+    try WPTConformance.checkPorted(path, outcomes: outcomes)
   }
 
   /// The page `xmldecl-3.html` frames, `support/trickle.py`: an XML declaration sent one byte
@@ -124,8 +131,10 @@ import WebURL
   @Test func trickledXMLDeclaration() async throws {
     let url = try #require(WebURL("https://example.test/xmldecl-trickle.htm"))
     let loaded = try await DocumentLoader(transport: FixtureNetwork.transport).load(url)
-    try Ratchet(upstreamPath: "wpt/html/syntax/xmldecl/\(Self.trickledPage)").check([
-      (name: "Check encoding windows-1251, trickle.py", passed: loaded.encoding == .windows1251)
-    ])
+    let outcome = WPTConformance.outcome(
+      loaded.encoding == .windows1251, expected: "windows-1251")
+    try WPTConformance.checkPorted(
+      "html/syntax/xmldecl/\(Self.trickledPage)",
+      outcomes: [(name: "Check encoding windows-1251, trickle.py", outcome: outcome)])
   }
 }

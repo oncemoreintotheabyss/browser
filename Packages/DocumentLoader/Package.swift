@@ -15,6 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
     .package(path: "../Fetch"),
@@ -22,7 +24,7 @@ let package = Package(
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
-    // Tests only: counts the subtests of the files not run yet.
+    // Tests only: names the subtests of the files ported by hand and of the files not run yet.
     .package(path: "../WPTSubtests"),
   ],
   targets: [
@@ -38,7 +40,8 @@ let package = Package(
     .testTarget(
       name: "DocumentLoaderTests",
       dependencies: [
-        "DOM", "DocumentLoader", "DocumentParser", "Fetch", "TextEncoding", "WebURL", "WPTSubtests",
+        "ConformanceRunner", "DOM", "DocumentLoader", "DocumentParser", "Fetch", "TextEncoding",
+        "WebURL", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

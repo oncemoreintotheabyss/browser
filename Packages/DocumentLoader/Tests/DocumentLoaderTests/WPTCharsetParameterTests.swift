@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import TextEncoding
@@ -73,12 +74,12 @@ import WebURL
     )
     let cases = try Self.cases()
     let outcomes =
-      [(name: Self.loadingData, passed: !cases.isEmpty)]
+      [(name: Self.loadingData, outcome: WPTConformance.outcome(!cases.isEmpty))]
       + cases.map { testCase in
-        (name: testCase.input, passed: (try? Self.passes(testCase)) ?? false)
+        let passed = (try? Self.passes(testCase)) ?? false
+        return (name: testCase.input, outcome: WPTConformance.outcome(passed))
       }
-    var ratchet = Ratchet(upstreamPath: "wpt/\(Self.upstreamFile)", runsWholeFile: true)
-    ratchet.row = (name: "wpt mimesniff", area: .networking)
-    try ratchet.check(outcomes)
+    let row = WPTConformance.row(Self.upstreamFile, name: "wpt mimesniff", area: .networking)
+    try WPTConformance.checkPorted(Self.upstreamFile, outcomes: outcomes, row: row)
   }
 }

@@ -37,7 +37,7 @@ Run `script/bootstrap` once, then `script/test`. Each conformance test prints `C
 - `mimesniff/mime-types/charset-parameter.window.js`, read as data: each `text/html` input of `resources/mime-types.json` it makes a test of is the `Content-Type` of `mime-charset.py`'s body (`<meta charset=utf-8>`, copied to `Tests/Fixtures/WPT/`), and the document's encoding must be the case's, or UTF-8. Reported under MIMESniffing's row, "wpt mimesniff".
 - Not run: `html/syntax/charset/xhr.html` (`XMLHttpRequest`, issue 977), reported as not run, and `encoding/` tests that need `XMLHttpRequest`, forms, or encoders.
 
-The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. A missing file means none. The run fails on an unlisted failure and on a listed case that passes. `DOCUMENTLOADER_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines.
+The ratchet is ConformanceRunner's: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. A missing file means none. The run fails on an unlisted failure and on a listed case that passes. `CONFORMANCE_RATCHET=tighten script/test` drops the cases that now pass; ConformanceRunner's `AGENT.md` has the other switches. A web-platform-tests file ported by hand runs over its upstream subtests, found by name with `WPTSubtestCases`, the ones not ported skipped; where `WPTSubtests` finds no named subtest (a reftest, a page that registers its tests once its frames load, or one test named by the page's title, which it does not read), the ported cases are the file's tests. A reftest's one case is named by its path.
 
 The expected failures, and why:
 

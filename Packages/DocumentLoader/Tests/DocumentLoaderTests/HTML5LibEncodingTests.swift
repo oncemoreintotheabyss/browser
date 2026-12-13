@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import TextEncoding
@@ -14,9 +15,15 @@ import WebURL
   static let fileNames = ["test-yahoo-jp.dat", "tests1.dat", "tests2.dat"]
 
   @Test(arguments: fileNames)
+  static func ratchet(_ path: String) -> Ratchet {
+    Ratchet(
+      row: WPTConformance.row(suite: "html5lib-tests", path), folders: WPTConformance.folders)
+  }
+
+  @Test(arguments: fileNames)
   func conformance(fileName: String) throws {
-    let upstreamPath = "html5lib-tests/encoding/\(fileName)"
-    let file = Ratchet.suites.appending(path: upstreamPath)
+    let path = "encoding/\(fileName)"
+    let file = WPTConformance.folders.suites.appending(path: "html5lib-tests/\(path)")
     try #require(
       FileManager.default.fileExists(atPath: file.path()),
       "Suites/html5lib-tests is missing: run script/bootstrap"
@@ -24,20 +31,26 @@ import WebURL
     let cases = try HTML5LibEncodingCase.cases(in: file)
     #expect(!cases.isEmpty)
     let url = try #require(WebURL("https://html5lib.test/"))
-    let outcomes = try cases.map { testCase in
+    let results = try cases.map { testCase in
       let expected = Encoding(label: testCase.expectedLabel)
       // HTML without a `charset`: the cases are documents, and some do not look like markup
       // to MIME sniffing.
       let response = TransportResponse(url: url, contentType: "text/html", body: testCase.data)
       let loaded = try DocumentLoader().document(from: response)
-      return (name: testCase.name, passed: expected != nil && loaded.encoding == expected)
+      let passed = expected != nil && loaded.encoding == expected
+      let outcome: Outcome =
+        passed ? .pass : .fail(expected: testCase.expectedLabel, actual: loaded.encoding.name)
+      return CaseResult(id: testCase.name, outcome: outcome)
     }
-    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
+    try Self.ratchet(path).check(results)
   }
 
   @Test func scriptedIsNotRunYet() throws {
-    let upstreamPath = "html5lib-tests/encoding/scripted/tests1.dat"
-    let cases = try HTML5LibEncodingCase.cases(in: Ratchet.suites.appending(path: upstreamPath))
-    try Ratchet(upstreamPath: upstreamPath).reportNotRunYet(upstreamTotal: cases.count)
+    let path = "encoding/scripted/tests1.dat"
+    let file = WPTConformance.folders.suites.appending(path: "html5lib-tests/\(path)")
+    let results = try HTML5LibEncodingCase.cases(in: file).map { testCase in
+      CaseResult(id: testCase.name, outcome: .skip(.needsFeature("document.write()")))
+    }
+    try Self.ratchet(path).check(results)
   }
 }

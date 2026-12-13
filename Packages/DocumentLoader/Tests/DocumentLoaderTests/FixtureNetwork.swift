@@ -13,7 +13,7 @@ import WebURL
 struct FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
-  static let folder = Ratchet.fixtures.appending(path: "Responses")
+  static let folder = WPTConformance.fixtures.appending(path: "Responses")
 
   /// The loader's real transport, Fetch, over this network.
   static let transport = FetchTransport(fetcher: Fetcher(network: FixtureNetwork()))

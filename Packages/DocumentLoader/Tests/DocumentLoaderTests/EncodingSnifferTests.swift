@@ -7,7 +7,7 @@ import TextEncoding
 /// The steps of the encoding sniffing algorithm, in order, on the files in
 /// `Tests/Fixtures/Sniffing/`.
 @Suite struct EncodingSnifferTests {
-  static let folder = Ratchet.fixtures.appending(path: "Sniffing")
+  static let folder = WPTConformance.fixtures.appending(path: "Sniffing")
 
   static func bytes(_ name: String) throws -> Data {
     try Data(contentsOf: folder.appending(path: name))

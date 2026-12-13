@@ -1,8 +1,6 @@
 import CoreGraphics
 import DOM
 import DisplayList
-import Foundation
-import Images
 import Style
 import StyleOutput
 import WebURL
@@ -21,45 +19,15 @@ struct LocalImages {
   /// Marks `styled`'s `img` elements replaced with what their files hold,
   /// and answers the decoded images by the numbers the tree now names.
   func load(into styled: inout StyledDocument, dom: DOMTree) -> [ImageIdentifier: CGImage] {
-    var images: [ImageIdentifier: CGImage] = [:]
-    var bySource: [String: ReplacedContent] = [:]
+    var files = LocalImageFiles()
     var contents: [NodeID: ReplacedContent] = [:]
     for element in styled.imageElements(in: dom) {
       guard let source = dom.attribute(localName: "src", namespace: nil, of: element),
         let url = WebURL(source, base: base)
       else { continue }
-      let address = url.attributes.href
-      if let known = bySource[address] {
-        contents[element] = known
-        continue
-      }
-      guard let decoded = decode(url) else { continue }
-      let identifier = UInt64(images.count + 1)
-      images[ImageIdentifier(rawValue: identifier)] = decoded.image
-      let content = Self.content(of: decoded, identifier: identifier)
-      bySource[address] = content
-      contents[element] = content
+      contents[element] = files.content(at: url)
     }
     styled.markImages(in: dom) { contents[$0] ?? ReplacedContent() }
-    return images
-  }
-
-  private func decode(_ url: WebURL) -> DecodedImage? {
-    guard url.scheme == "file", let fileURL = URL(string: url.attributes.href),
-      let data = try? Data(contentsOf: fileURL)
-    else { return nil }
-    return try? ImageDecoder().decode(data)
-  }
-
-  /// What the tree records of a decoded image: its natural size (EXIF
-  /// density and orientation applied) and its size in pixels.
-  static func content(of decoded: DecodedImage, identifier: UInt64) -> ReplacedContent {
-    ReplacedContent(
-      image: identifier,
-      naturalWidth: Double(decoded.naturalDimensions.width),
-      naturalHeight: Double(decoded.naturalDimensions.height),
-      pixelWidth: Double(decoded.image.width),
-      pixelHeight: Double(decoded.image.height)
-    )
+    return files.images
   }
 }

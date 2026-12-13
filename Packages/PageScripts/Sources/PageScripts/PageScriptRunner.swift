@@ -17,6 +17,7 @@ public struct PageScriptRunner: ScriptElementHandling {
   private let externalScripts: [String: ScriptSource]
   private let reportError: @MainActor (ScriptError) -> Void
   private let allowsInlineScript: @MainActor (NodeID, String, DOMTree) -> Bool
+  private let document: DocumentHost?
   private var deferredScripts: [ScriptSource] = []
   private var asynchronousScripts: [ScriptSource] = []
 
@@ -24,6 +25,8 @@ public struct PageScriptRunner: ScriptElementHandling {
   /// Uncaught exceptions go to `reportError`. An inline script runs only when
   /// `allowsInlineScript` allows its element and text: the document's Content Security Policy
   /// ("should element's inline behavior be blocked", in "prepare the script element").
+  /// When the realm's bindings reach the page through `document`, the tree being parsed is
+  /// lent to it while each script runs.
   ///
   /// https://w3c.github.io/webappsec-csp/#should-block-inline
   public init(
@@ -33,24 +36,27 @@ public struct PageScriptRunner: ScriptElementHandling {
     reportError: @escaping @MainActor (ScriptError) -> Void,
     allowsInlineScript: @escaping @MainActor (NodeID, String, DOMTree) -> Bool = { _, _, _ in
       true
-    }
+    },
+    document: DocumentHost? = nil
   ) {
     self.realm = realm
     self.documentURL = documentURL
     self.externalScripts = externalScripts
     self.reportError = reportError
     self.allowsInlineScript = allowsInlineScript
+    self.document = document
   }
 
   public mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
+    document?.document = tree.dom.nodeDocument(of: script)
     switch PreparedScript(script, in: tree.dom) {
     case nil:
       break
     case .inline(let text):
       guard allowsInlineScript(script, text, tree.dom) else { break }
-      run(ScriptSource(text: text, url: documentURL, startLine: startLine ?? 1))
+      run(ScriptSource(text: text, url: documentURL, startLine: startLine ?? 1), in: &tree)
     case .blocking(let source):
-      externalScripts[source].map(run)
+      if let blocking = externalScripts[source] { run(blocking, in: &tree) }
     case .deferred(let source):
       deferredScripts += externalScripts[source].map { [$0] } ?? []
     case .asynchronous(let source):
@@ -68,6 +74,19 @@ public struct PageScriptRunner: ScriptElementHandling {
     }
     deferredScripts = []
     asynchronousScripts = []
+  }
+
+  /// ``finishParsing()`` for a runner with a document host: `tree` is the parsed tree,
+  /// lent to the host while the scripts run.
+  public mutating func finishParsing(in tree: inout DocumentTree) {
+    guard let document else { return finishParsing() }
+    document.lending(&tree) { finishParsing() }
+  }
+
+  /// Runs `script` with `tree` lent to the document host, if there is one.
+  private func run(_ script: ScriptSource, in tree: inout DocumentTree) {
+    guard let document else { return run(script) }
+    document.lending(&tree) { run(script) }
   }
 
   private func run(_ script: ScriptSource) {

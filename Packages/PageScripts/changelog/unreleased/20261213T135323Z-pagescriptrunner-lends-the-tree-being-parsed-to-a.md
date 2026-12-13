@@ -1,0 +1,1 @@
+- PageScriptRunner lends the tree being parsed to a realm's DocumentHost while each script runs.

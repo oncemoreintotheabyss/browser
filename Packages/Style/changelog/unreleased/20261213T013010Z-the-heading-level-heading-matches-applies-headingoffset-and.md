@@ -1,0 +1,1 @@
+- The heading level :heading() matches applies headingoffset and headingreset.

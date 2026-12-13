@@ -211,7 +211,7 @@ The HTML rules the standard gives "as presentational hints" (`pre[wrap]`, `cente
 
 ### The user-agent stylesheet is HTML's, with `h1` to `h6` for `:heading`
 
-Written from section 15 of the HTML Standard, only with properties Style parses. The standard now writes the heading rules with `:heading(n)`, which `Selectors` does not support; `h1` to `h6` match the same elements when no `headingoffset` is used.
+Written from section 15 of the HTML Standard, only with properties Style parses. The standard now writes the heading rules with `:heading(n)`; these were written with `h1` to `h6` before `Selectors` had it, and match the same elements when no `headingoffset` is used (issue 1225). `DOMSelectorTree.headingLevel(of:)` applies `headingoffset` and `headingreset` (HTML, section 4.3.11.1), so author `:heading()` rules see the offsets; each offset is held at 9, the highest level, so a chain of large values cannot overflow.
 
 ### Host state comes from `DOMSelectorTree.states`, plus links
 

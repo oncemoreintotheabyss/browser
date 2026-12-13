@@ -15,16 +15,11 @@ struct InputStream: Sendable {
   private var locatedColumn = 1
 
   init(_ text: String) {
-    var scalars = ContiguousArray<Unicode.Scalar>()
-    scalars.reserveCapacity(text.utf8.count)
-    var isAfterCarriageReturn = false
+    var normalizer = NewlineNormalizer(capacity: text.utf8.count)
     for scalar in text.unicodeScalars {
-      let isLineFeedOfPair = isAfterCarriageReturn && scalar == "\n"
-      isAfterCarriageReturn = scalar == "\r"
-      if isLineFeedOfPair { continue }
-      scalars.append(isAfterCarriageReturn ? "\n" : scalar)
+      normalizer.append(scalar)
     }
-    self.scalars = scalars
+    scalars = normalizer.scalars
   }
 
   /// The offset of the current input character: the last one consumed.

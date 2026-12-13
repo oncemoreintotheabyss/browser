@@ -27,7 +27,7 @@ Run `script/bootstrap` once, then `script/test` (in release: see Decisions).
 - Every QIF header list encoded by this encoder and decoded back.
 - `QPACKDecoderStreamTests`: acknowledgments, insert count increments, blocking, cancellation, and the limits.
 
-The ratchet is ConformanceRunner's, with `InteropFiles` as the adapter: `Tests/ExpectedFailures/qifs/<folder>.txt`, one failing file per line (none now). `CONFORMANCE_RATCHET=tighten script/test` drops files that pass from the lists; check the diff.
+The ratchet is ConformanceRunner's, with `InteropFiles` as the adapter: `Tests/ExpectedFailures/qifs/encoded/qpack-06/<folder>.txt`, one failing file per line (none now). `CONFORMANCE_RATCHET=tighten script/test` drops files that pass from the lists; check the diff.
 
 ## Decisions
 

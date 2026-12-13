@@ -30,14 +30,30 @@ extension DOMTree {
     documents[Int(row(of: nodeDocument(of: node)).payload)].origin
   }
 
-  /// Sets the origin of `document`, whose domain is then null. Does nothing
-  /// when it is not a document.
+  /// Sets the origin of `document` to a new origin object, whose domain is
+  /// null, even when `origin` is the same origin as another document's. Does
+  /// nothing when `document` is not a document. To share another document's
+  /// origin, use ``inheritOrigin(from:into:)``.
   ///
   /// https://dom.spec.whatwg.org/#concept-document-origin
   public mutating func setOrigin(_ origin: DocumentOrigin, of document: NodeID) {
     let row = self.row(of: document)
     guard row.kind == .document else { return }
     documents[Int(row.payload)].origin = origin
-    documents[Int(row.payload)].domain = nil
+    documents[Int(row.payload)].originIdentity = OriginIdentity()
+  }
+
+  /// Gives `document` the origin of `source`'s node document: the same origin
+  /// object, so a domain set later through either is the other's too, as for
+  /// an `about:blank` or `srcdoc` document and its creator. Does nothing when
+  /// `document` is not a document.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-sequences.html#determining-the-origin
+  public mutating func inheritOrigin(from source: NodeID, into document: NodeID) {
+    let row = self.row(of: document)
+    guard row.kind == .document else { return }
+    let sourceRecord = documents[Int(self.row(of: nodeDocument(of: source)).payload)]
+    documents[Int(row.payload)].origin = sourceRecord.origin
+    documents[Int(row.payload)].originIdentity = sourceRecord.originIdentity
   }
 }

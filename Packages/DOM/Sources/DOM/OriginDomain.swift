@@ -30,18 +30,20 @@ extension DOMTree {
   ///
   /// https://html.spec.whatwg.org/multipage/browsers.html#concept-origin-domain
   public func domain(of node: NodeID) -> String? {
-    documents[Int(row(of: nodeDocument(of: node)).payload)].domain
+    originDomains[documents[Int(row(of: nodeDocument(of: node)).payload)].originIdentity]
   }
 
-  /// Sets the domain of `document`'s origin, a host serialized. Does nothing
-  /// when it is not a document or its origin is opaque. The `document.domain`
-  /// setter's checks are the caller's.
+  /// Sets the domain of `document`'s origin, a host serialized. Every document
+  /// with the same origin object (one that inherited it, or a clone) has it
+  /// too. Does nothing when `document` is not a document or its origin is
+  /// opaque. The `document.domain` setter's checks are the caller's.
   ///
   /// https://html.spec.whatwg.org/multipage/browsers.html#dom-document-domain
   public mutating func setDomain(_ domain: String, of document: NodeID) {
     let row = self.row(of: document)
-    guard row.kind == .document, case .tuple = documents[Int(row.payload)].origin else { return }
-    documents[Int(row.payload)].domain = domain
+    let record = documents[Int(row.payload)]
+    guard row.kind == .document, case .tuple = record.origin else { return }
+    originDomains[record.originIdentity] = domain
   }
 
   /// Whether `node`'s node document's origin is same origin-domain with

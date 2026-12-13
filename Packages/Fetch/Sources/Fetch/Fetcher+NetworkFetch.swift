@@ -20,9 +20,10 @@ extension Fetcher {
   }
 
   /// "Handle content codings" on every piece of the body as it arrives: codings
-  /// that are not all supported leave the body as it is; data that does not decode is a
-  /// network error, or an error from the body stream once the response has been handed on.
-  /// `Content-Encoding` stays in the header list, as the standard says.
+  /// that are not all supported leave the body as it is; data that does not decode is an
+  /// error from the body when it is read, whether it arrived as bytes or as a stream, so the
+  /// response itself is handed on (#1410). `Content-Encoding` stays in the header list, as the
+  /// standard says.
   ///
   /// https://fetch.spec.whatwg.org/#handle-content-codings
   static func handlingContentCodings(of response: Response) -> Response {
@@ -40,7 +41,8 @@ extension Fetcher {
         decoded.body = .stream(try DecodingBodyReader(stream, codings: codings).stream)
       }
     } catch {
-      return .networkError(NetworkError(.badServerResponse, error.description))
+      let failure = NetworkError(.badServerResponse, error.description)
+      decoded.body = .stream(AsyncThrowingStream { throw failure })
     }
     return decoded
   }

@@ -81,9 +81,11 @@ import WebURL
     #expect(try await empty.body?.allBytes() == [])
   }
 
-  @Test func corruptDataIsANetworkError() async {
+  /// The response is handed on, and reading its body fails, as for a streamed body (#1410).
+  @Test func corruptDataFailsWhenTheBodyIsRead() async {
     let response = await FetcherTests.fetch(.navigation(to: FetcherTests.web("encoded-corrupt")))
-    #expect(response.networkError?.kind == .badServerResponse)
+    #expect(response.status == 200)
+    await #expect(throws: NetworkError.self) { try await response.body?.allBytes() }
   }
 
   @Test func fetchAsksForTheCodingsItDecodes() async throws {

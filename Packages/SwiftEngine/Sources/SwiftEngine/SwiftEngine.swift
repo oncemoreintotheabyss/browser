@@ -13,8 +13,17 @@ public struct SwiftEngine: Engine {
   /// does not stop from loading plain `http`.
   let transport: any HTTPTransport
 
+  /// A `FetchTransport` whose fetcher has no JavaScript syntax check gets JSParser's, for
+  /// opaque-response blocking.
   public init(transport: any HTTPTransport = FetchTransport()) {
-    self.transport = transport
+    guard var fetchTransport = transport as? FetchTransport,
+      fetchTransport.fetcher.javaScriptSyntax == nil
+    else {
+      self.transport = transport
+      return
+    }
+    fetchTransport.fetcher.javaScriptSyntax = JSParserSyntaxCheck()
+    self.transport = fetchTransport
   }
 
   @MainActor

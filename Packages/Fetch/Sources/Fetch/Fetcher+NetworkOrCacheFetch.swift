@@ -3,11 +3,14 @@ import WebURL
 extension Fetcher {
   /// "HTTP-network-or-cache fetch": the request headers the standard adds, cookies, then the
   /// HTTP cache or the network. Authentication entries and prompts and keepalive quotas are
-  /// seams.
+  /// seams. A 421 is fetched once more on a new connection (`isNewConnectionFetch`).
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
-  func httpNetworkOrCacheFetch(_ request: Request) async -> Response {
+  func httpNetworkOrCacheFetch(_ request: Request, isNewConnectionFetch: Bool = false) async
+    -> Response
+  {
     var httpRequest = request
+    httpRequest.forcesNewConnection = isNewConnectionFetch
     Self.appendContentLength(&httpRequest)
     if case .url(let referrer) = httpRequest.referrer {
       httpRequest.headerList.append(name: "Referer", value: referrer.serialized)
@@ -34,6 +37,13 @@ extension Fetcher {
     if includeCredentials { await appendCookie(&httpRequest) }
     var response = await cacheOrNetworkFetch(&httpRequest, includeCredentials: includeCredentials)
     if response.isNetworkError { return response }
+    // Step 17: a body is always bytes here, so it can always be sent again.
+    if response.status == 421, !isNewConnectionFetch {
+      if Task.isCancelled {
+        return .networkError(NetworkError(.cancelled, "the fetch was cancelled"))
+      }
+      return await httpNetworkOrCacheFetch(request, isNewConnectionFetch: true)
+    }
     response.urlList = httpRequest.urlList
     response.requestIncludesCredentials = includeCredentials
     return response

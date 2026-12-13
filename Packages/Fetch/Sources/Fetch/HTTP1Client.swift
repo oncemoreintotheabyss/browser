@@ -36,7 +36,7 @@ struct HTTP1Client: Sendable {
   /// Sends the request once, on a reused connection or a new one.
   func sendOnce(_ request: Request) async throws(NetworkError) -> ProxiedResponse {
     let endpoint = try HTTP1Endpoint(request: request)
-    if request.method.isIdempotent, let reused = pool.take(endpoint) {
+    if request.method.isIdempotent, !request.forcesNewConnection, let reused = pool.take(endpoint) {
       do {
         return try await exchange(request, on: reused, endpoint)
       } catch {

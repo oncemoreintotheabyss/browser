@@ -25,6 +25,7 @@ import WPTSubtests
     "fetch/api/basic/request-headers-nonascii.any.js",
     "fetch/api/basic/request-headers.any.js",
     "fetch/api/basic/request-referrer.any.js",
+    "fetch/api/basic/request-upload-421.any.js",
     "fetch/api/basic/request-upload.any.js",
     "fetch/api/basic/response-null-body.any.js",
     "fetch/api/basic/response-url.sub.any.js",

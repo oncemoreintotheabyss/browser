@@ -1,0 +1,1 @@
+- Layout containment (contain: layout, content, strict) makes a box a stacking context.

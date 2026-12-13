@@ -74,7 +74,8 @@ import TextEncoding
         passed: mimeType?.serialized == testCase.mimeType
       )
     }
-    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
+    // Fetch reports these cases, under the `response.window.js` that reads them.
+    try Ratchet(upstreamPath: upstreamPath, isReported: false).check(outcomes)
   }
 
   @Test func readsTheEssenceAndParameters() throws {

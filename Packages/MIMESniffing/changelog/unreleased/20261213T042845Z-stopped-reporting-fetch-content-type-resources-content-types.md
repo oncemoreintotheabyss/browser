@@ -1,0 +1,1 @@
+- Stopped reporting fetch/content-type/resources/content-types.json as a conformance row of its own; Fetch already counts its cases under response.window.js.

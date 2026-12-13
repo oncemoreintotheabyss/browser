@@ -50,6 +50,7 @@ extension PageScriptInterpreter {
     case "documentElement": return page.documentElement.map { .node($0) } ?? .null
     case "id": return .string(tree.id(of: node) ?? "")
     case "localName": return tree.localName(of: node).map { .string($0) } ?? .null
+    case "outerHTML": return .string(page.outerHTML(of: node))
     case "parentNode": return tree.parent(of: node).map { .node($0) } ?? .null
     case "textContent": return tree.textContent(of: node).map { .string($0) } ?? .null
     case "title": return .string(page.title)

@@ -8,6 +8,8 @@ indirect enum PageScriptExpression {
   /// An operator between two operands: `+`, `-`, `<`, `===`, `&&`, ...
   case binary(String, PageScriptExpression, PageScriptExpression)
   case call(PageScriptExpression, [PageScriptExpression])
+  /// `condition ? then : otherwise`.
+  case conditional(PageScriptExpression, PageScriptExpression, PageScriptExpression)
   /// A function expression or an arrow function. An arrow function with an
   /// expression body has a body of one `return`.
   case function(parameters: [String], body: [PageScriptStatement])
@@ -15,6 +17,8 @@ indirect enum PageScriptExpression {
   case literal(PageScriptValue)
   case member(PageScriptExpression, String)
   case name(String)
+  /// `{name: value, ...}`, with the properties in order.
+  case object([(name: String, value: PageScriptExpression)])
   case template([PageScriptTemplatePart])
   /// `!`, `-`, or `typeof` before an operand.
   case unary(String, PageScriptExpression)

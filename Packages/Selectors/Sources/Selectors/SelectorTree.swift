@@ -112,6 +112,12 @@ public protocol SelectorTree {
   /// The element's directionality, for `:dir()`, or `nil` when the document
   /// language defines none.
   func directionality(of element: Element) -> Directionality?
+
+  /// The element's heading level, for `:heading` and `:heading()`, or `nil`
+  /// when it is not a heading element. In HTML, the digit of `h1` to `h6`,
+  /// raised by the `headingoffset` attributes of its ancestors. A default
+  /// implementation reads the digit and knows no offsets.
+  func headingLevel(of element: Element) -> Int?
 }
 
 /// The directionality of an element: what `:dir()` selects on (Selectors

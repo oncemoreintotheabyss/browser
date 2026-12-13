@@ -16,6 +16,9 @@ extension PageScriptInterpreter {
     case .call(let callee, let arguments):
       let function = try evaluate(callee, in: scope)
       return try call(function, try arguments.map { try evaluate($0, in: scope) })
+    case .conditional(let condition, let then, let otherwise):
+      let branch = try evaluate(condition, in: scope).isTruthy ? then : otherwise
+      return try evaluate(branch, in: scope)
     case .function(let parameters, let body):
       return .function(.closure(parameters: parameters, body: body, scope: scope))
     case .increment(let name, let amount):
@@ -32,6 +35,12 @@ extension PageScriptInterpreter {
       return try property(name, of: evaluate(object, in: scope))
     case .name(let name):
       return try value(named: name, in: scope)
+    case .object(let properties):
+      var object: [String: PageScriptValue] = [:]
+      for property in properties {
+        object[property.name] = try evaluate(property.value, in: scope)
+      }
+      return .object(object)
     case .template(let parts):
       return .string(try parts.map { try text(of: $0, in: scope) }.joined())
     case .unary(let symbol, let operand):

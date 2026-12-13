@@ -11,9 +11,6 @@ import WPTSubtests
 /// ``PageScriptInterpreter``. The subtests are as many as `WPTSubtestCounter`
 /// counts; one that the interpreter does not run to the end, for any
 /// reason, fails.
-///
-/// `heading.html` is not run: it builds its subtests in a loop over its
-/// elements, reading `outerHTML` for their names, and needs `:heading`.
 struct WPTSelectorMatchingTests {
   static let files: [String] = [
     "css/selectors/attribute-selector-escape.html",
@@ -26,6 +23,7 @@ struct WPTSelectorMatchingTests {
     "css/selectors/has-argument-with-explicit-scope.html",
     "css/selectors/has-basic.html",
     "css/selectors/has-relative-argument.html",
+    "css/selectors/heading.html",
     "css/selectors/is-where-basic.html",
     "css/selectors/is-where-not.html",
     "css/selectors/last-child.html",
@@ -36,6 +34,13 @@ struct WPTSelectorMatchingTests {
     "css/selectors/query/query-where.html",
     "css/selectors/selector-after-font-family.html",
     "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
+  ]
+
+  /// The files whose subtests come from a loop over the page's elements,
+  /// which the counter's empty stand-in DOM never enters, with how many
+  /// subtests a browser runs. The interpreter has to run them all.
+  static let subtestsFromMarkup: [String: Int] = [
+    "css/selectors/heading.html": 182
   ]
 
   @Test(arguments: files)
@@ -49,7 +54,12 @@ struct WPTSelectorMatchingTests {
       }
     }
 
-    let results = Self.results(interpreter, counted: try WPTSubtestCounter().count(file))
+    var counted = try WPTSubtestCounter().count(file)
+    if let expected = Self.subtestsFromMarkup[path] {
+      #expect(interpreter.results.count == expected, "\(path): \(interpreter.scriptErrors)")
+      counted = WPTSubtestCount(names: [], isExact: false)
+    }
+    let results = Self.results(interpreter, counted: counted)
     var failures: Set<String> = []
     for (name, failure) in results {
       guard let failure else { continue }

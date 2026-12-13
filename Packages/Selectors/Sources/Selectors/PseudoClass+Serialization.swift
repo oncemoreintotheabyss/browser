@@ -20,6 +20,7 @@ extension PseudoClass {
     case .firstChild: "first-child"
     case .firstOfType: "first-of-type"
     case .has: "has"
+    case .heading: "heading"
     case .matchesAny: "is"
     case .lang: "lang"
     case .lastChild: "last-child"
@@ -48,6 +49,8 @@ extension PseudoClass {
       CSSSerialization.identifier(direction)
     case .has(let selectors):
       selectors.map(\.serialization).joined(separator: ", ")
+    case .heading(let levels):
+      levels.map { $0.map(String.init).joined(separator: ", ") }
     case .matchesAny(let selectors), .not(let selectors), .where(let selectors):
       selectors.serialization
     case .lang(let ranges):

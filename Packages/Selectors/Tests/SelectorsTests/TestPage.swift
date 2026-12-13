@@ -7,15 +7,18 @@ import Selectors
 /// as a browser would before running its scripts, with the selector
 /// queries the DOM offers on it.
 struct TestPage {
-  let tree: DOMTree
+  /// The parsed page, for serializing it.
+  let documentTree: DocumentTree
   let document: NodeID
+
+  var tree: DOMTree { documentTree.dom }
 
   /// Parses the page at `path` in the suite.
   init(path: String, suite: URL) throws {
     let html = try String(contentsOf: suite.appending(path: path), encoding: .utf8)
     var documentTree = DocumentTree()
     document = documentTree.parseDocument(html, isScriptingEnabled: true)
-    tree = documentTree.dom
+    self.documentTree = documentTree
   }
 
   /// The document's title, with white space collapsed: what testharness.js

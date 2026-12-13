@@ -1,0 +1,1 @@
+- Added :heading and :heading(), matched by a new SelectorTree.headingLevel(of:) whose default reads h1 to h6.

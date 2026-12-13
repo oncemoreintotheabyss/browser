@@ -1,0 +1,97 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n.contained { contain: style; }\n.outer::before { content: open-quote; }\n.outer::after { content: close-quote; }\n.open::before { content: open-quote; }\n.close::after { content: close-quote; }\n.no-open::before { content: no-open-quote; }\n.no-close::after { content: no-close-quote; }\n.contents { display: contents; contain: style; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div.outer
+      display: block;
+      div.outer::before
+        "“"
+      span.contained.open
+        contain: style;
+        span.contained.open::before
+          "‘"
+      div.outer::after
+        "”"
+    "\n"
+    div.outer
+      display: block;
+      div.outer::before
+        "“"
+      span.contained.close
+        contain: style;
+        span.contained.close::after
+          "”"
+      div.outer::after
+        "”"
+    "\n"
+    div.outer
+      display: block;
+      div.outer::before
+        "“"
+      span.contained.no-open
+        contain: style;
+        span.contained.no-open::before
+      div.outer::after
+        "”"
+    "\n"
+    div.outer
+      display: block;
+      div.outer::before
+        "“"
+      span.contained.no-close
+        contain: style;
+        span.contained.no-close::after
+      div.outer::after
+        "”"
+    "\n"
+    div.contained
+      contain: style;
+      display: block;
+      div.contained
+        contain: style;
+        display: block;
+        q
+          q::before
+            "“"
+          q::after
+            "”"
+    "\n"
+    div
+      display: block;
+      span.contained.open
+        contain: style;
+        span.contained.open::before
+          "“"
+      q
+        q::before
+          "“"
+        q::after
+          "”"
+    "\n"
+    div.outer
+      display: block;
+      div.outer::before
+        "“"
+      span.contents
+        contain: style;
+        display: contents;
+        span.open
+          span.open::before
+            "‘"
+      div.outer::after
+        "’"
+    "\n\n\n"

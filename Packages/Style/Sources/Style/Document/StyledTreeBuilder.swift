@@ -24,6 +24,8 @@ struct StyledTreeBuilder {
   var quoteDepth = 0
   /// Counters, as the walk meets elements in tree order.
   var counterScopes = CounterScopes()
+  /// The style-contained elements the walk is inside.
+  var styleContainment = StyleContainment()
   /// Computed styles by everything that decides them, for elements without
   /// a `style` attribute: siblings matching the same rules under the same
   /// parent share one computation, and so one set of groups.
@@ -122,6 +124,7 @@ struct StyledTreeBuilder {
     styledNodes[rootElement] = rootNode
     let rootCounters = elementCounters(rootStyle, of: rootElement, parent: nil)
     counterScopes.record(rootCounters.set, node: rootNode.index, parent: nil, hasChildren: true)
+    enterStyleContainment(rootStyle, node: rootNode, creator: rootCounters.creator)
     var steps: [Step] = []
     enter(rootElement, styledNode: rootNode, style: rootStyle, container: nil, steps: &steps)
     while let step = steps.popLast() {
@@ -134,6 +137,7 @@ struct StyledTreeBuilder {
         appendPseudoElement(
           .after, of: element, to: styledNode, style: style, container: container)
         counterScopes.finish(node: styledNode.index)
+        if let depth = styleContainment.leave(node: styledNode.index) { quoteDepth = depth }
         ancestorFilter.pop()
       }
     }
@@ -177,6 +181,7 @@ struct StyledTreeBuilder {
       let counters = elementCounters(style, of: node, parent: parent)
       counterScopes.record(
         counters.set, node: styledNode.index, parent: parent.index, hasChildren: true)
+      enterStyleContainment(style, node: styledNode, creator: counters.creator)
       enter(node, styledNode: styledNode, style: style, container: container, steps: &steps)
     case .cdataSection, .text:
       let styledNode = tree.appendText(

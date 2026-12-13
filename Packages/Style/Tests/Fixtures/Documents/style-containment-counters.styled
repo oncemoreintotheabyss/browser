@@ -1,0 +1,405 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n.contained { contain: style; }\n\n#outer-reset { counter-reset: a 9; }\n#outer-reset + .contained span { counter-increment: a 5; }\n#outer-reset + .contained span::after { content: counter(a); }\n\n#own { contain: style; counter-increment: b; }\n#own::before, #own::after { content: counters(b, \".\") \" \"; }\n#own::after { counter-increment: b 2; }\n\n#set { contain: style; counter-set: c 1; }\n#set::before, #set::after { content: counters(c, \".\") \" \"; }\n#set::after { counter-set: c 2; }\n\n#root-increment { contain: style; counter-increment: d 123; }\n#root-increment span { counter-increment: d 1; }\n#root-increment span::before { content: counter(d); }\n\n.item { contain: style; counter-increment: e; }\n.item::before { content: \"[\" counter(e) \"] \"; }\n\n#siblings .increment { counter-increment: f; }\n#siblings .increment::before { content: counters(f, \"\"); }\n#siblings .reset { counter-reset: f; }\n\n#visible { counter-reset: g 0; }\n#visible .test { counter-increment: g; }\n#visible .test::before { content: counters(g, \".\"); }\n\n#ordinal-pseudo li::before, #ordinal-pseudo li::after { content: counter(list-item); }\n\n#contents { counter-reset: h 0; }\n#contents .box { display: contents; contain: style; }\n#contents span { counter-increment: h; }\n#contents span::before { content: counters(h, \".\"); }\n\n#strict { contain: strict; }\n#content-keyword { contain: content; }\n.keywords { counter-reset: k 0; }\n.keywords span { counter-increment: k; }\n.keywords span::before { content: counters(k, \".\"); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#outer-reset
+      display: block;
+    "\n"
+    div.contained
+      contain: style;
+      display: block;
+      span
+        span::after
+          "5"
+    "\n\n"
+    div#own
+      contain: style;
+      display: block;
+      div#own::before
+        "1 "
+      div#own::after
+        "1.2 "
+    "\n\n"
+    div#set
+      contain: style;
+      display: block;
+      div#set::before
+        "1 "
+      div#set::after
+        "1.2 "
+    "\n\n"
+    div#root-increment
+      contain: style;
+      display: block;
+      "\n  "
+      span
+        span::before
+          "1"
+      "\n  "
+      span
+        span::before
+          "2"
+      "\n"
+    "\n\n"
+    div.item
+      contain: style;
+      display: block;
+      div.item::before
+        "[1] "
+      "A1\n  "
+      div.item
+        contain: style;
+        display: block;
+        div.item::before
+          "[1] "
+        "B1"
+      "\n  "
+      div.item
+        contain: style;
+        display: block;
+        div.item::before
+          "[2] "
+        "B2"
+      "\n"
+    "\n"
+    div.item
+      contain: style;
+      display: block;
+      div.item::before
+        "[2] "
+      "A2"
+    "\n"
+    div.item
+      contain: style;
+      display: block;
+      div.item::before
+        "[3] "
+      "A3"
+    "\n\n"
+    div#siblings
+      display: block;
+      "\n  "
+      div.increment
+        display: block;
+        div.increment::before
+          "1"
+      "\n  "
+      div.contained
+        contain: style;
+        display: block;
+        "\n    "
+        div.increment
+          display: block;
+          div.increment::before
+            "11"
+        "\n    "
+        div.reset
+          display: block;
+        "\n    "
+        div.increment
+          display: block;
+          div.increment::before
+            "11"
+        "\n  "
+      "\n  "
+      div.increment
+        display: block;
+        div.increment::before
+          "2"
+      "\n  "
+      div.contained
+        contain: style;
+        display: block;
+        "\n    "
+        div.increment
+          display: block;
+          div.increment::before
+            "21"
+        "\n    "
+        div.increment
+          display: block;
+          div.increment::before
+            "22"
+        "\n  "
+      "\n  "
+      div.increment
+        display: block;
+        div.increment::before
+          "3"
+      "\n"
+    "\n\n"
+    div#visible
+      display: block;
+      "\n  "
+      span
+        span
+      "\n  "
+      div.contained
+        contain: style;
+        display: block;
+        span.test
+          span.test::before
+            "0.1"
+      "\n"
+    "\n\n"
+    ol#ordinal
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "1. "
+        "A"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "2. "
+        "B"
+      "\n  "
+      div.contained
+        contain: style;
+        display: block;
+        list-style-type: decimal;
+        "\n    "
+        li
+          display: list-item;
+          list-style-type: decimal;
+          text-align: left;
+          li::marker
+            list-style-type: decimal;
+            text-align: left;
+            text-wrap-mode: nowrap;
+            white-space-collapse: preserve;
+            "1. "
+          "X"
+        "\n    "
+        li
+          display: list-item;
+          list-style-type: decimal;
+          text-align: left;
+          li::marker
+            list-style-type: decimal;
+            text-align: left;
+            text-wrap-mode: nowrap;
+            white-space-collapse: preserve;
+            "2. "
+          "Y"
+        "\n  "
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "3. "
+        "C"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "4. "
+        "D"
+      "\n"
+    "\n\n"
+    ol#ordinal-item
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "1. "
+        "A"
+      "\n  "
+      li.contained
+        contain: style;
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li.contained::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "2. "
+        "X"
+      "\n  "
+      li.contained
+        contain: style;
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li.contained::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "3. "
+        "Y"
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "4. "
+        "B"
+      "\n"
+    "\n\n"
+    ol#ordinal-pseudo
+      display: block;
+      list-style-type: decimal;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      padding-left: 40px;
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "10. "
+        li::before
+          list-style-type: decimal;
+          text-align: left;
+          "10"
+        "A"
+        li::after
+          list-style-type: decimal;
+          text-align: left;
+          "10"
+      "\n  "
+      div.contained
+        contain: style;
+        display: block;
+        list-style-type: decimal;
+        "\n    "
+        li
+          display: list-item;
+          list-style-type: decimal;
+          text-align: left;
+          li::marker
+            list-style-type: decimal;
+            text-align: left;
+            text-wrap-mode: nowrap;
+            white-space-collapse: preserve;
+            "1. "
+          li::before
+            list-style-type: decimal;
+            text-align: left;
+            "1"
+          "X"
+          li::after
+            list-style-type: decimal;
+            text-align: left;
+            "1"
+        "\n  "
+      "\n  "
+      li
+        display: list-item;
+        list-style-type: decimal;
+        text-align: left;
+        li::marker
+          list-style-type: decimal;
+          text-align: left;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "11. "
+        li::before
+          list-style-type: decimal;
+          text-align: left;
+          "11"
+        "B"
+        li::after
+          list-style-type: decimal;
+          text-align: left;
+          "11"
+      "\n"
+    "\n\n"
+    div#contents
+      display: block;
+      "\n  "
+      div.box
+        contain: style;
+        display: contents;
+        span
+          span::before
+            "1"
+      "\n"
+    "\n\n"
+    div.keywords
+      display: block;
+      div#strict
+        contain: strict;
+        display: block;
+        span
+          span::before
+            "0.1"
+    "\n"
+    div.keywords
+      display: block;
+      div#content-keyword
+        contain: content;
+        display: block;
+        span
+          span::before
+            "0.1"
+    "\n\n\n"

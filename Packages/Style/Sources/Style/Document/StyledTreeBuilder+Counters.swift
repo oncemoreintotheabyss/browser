@@ -29,20 +29,32 @@ extension StyledTreeBuilder {
         change.name, value: value, isReversed: change.isReversed, creator: counters.creator,
         creatorParent: counters.parent)
     }
+    let boundary = styleContainment.counterBoundary
     var increments = computed.counters.increment
     if isListItem, !increments.contains(where: { $0.name == "list-item" }) {
+      counters.makeChangeable("list-item", boundary: boundary)
       let isReversed = counters.set.innermost("list-item")?.isReversed == true
       increments.append(CounterChange(name: "list-item", value: isReversed ? -1 : 1))
     }
     for change in increments {
-      _ = counters.counter(change.name)
+      counters.makeChangeable(change.name, boundary: boundary)
       _ = counters.set.update(change.name) { $0 = Self.clamped($0, plus: change.value ?? 1) }
     }
     for change in Self.lastOfEachName(computed.counters.set) {
-      _ = counters.counter(change.name)
+      counters.makeChangeable(change.name, boundary: boundary)
       _ = counters.set.update(change.name) { $0 = Self.clamped(change.value ?? 0, plus: 0) }
     }
     return counters
+  }
+
+  /// Starts scoping counters and quotes to an element's subtree, its
+  /// pseudo-elements included, when it contains style (CSS Containment 2,
+  /// section 3.4).
+  mutating func enterStyleContainment(
+    _ computed: ComputedElement, node: StyledNodeID, creator: Int
+  ) {
+    guard StyleContainment.applies(to: computed.style) else { return }
+    styleContainment.enter(node: node.index, creator: creator, quoteDepth: quoteDepth)
   }
 
   /// "If multiple instances of the same counter-name occur in the property

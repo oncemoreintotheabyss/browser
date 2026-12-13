@@ -7,7 +7,7 @@ import Testing
 
 /// A fixture page in a realm with a document, and everything its console printed.
 @MainActor
-private final class DocumentPage {
+final class DocumentPage {
   var messages: [String] = []
   let host: DocumentHost
   private(set) var realm: (any ScriptRealm)!

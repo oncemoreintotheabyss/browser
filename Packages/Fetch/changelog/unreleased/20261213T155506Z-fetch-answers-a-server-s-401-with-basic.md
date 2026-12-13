@@ -1,0 +1,1 @@
+- Fetch answers a server's 401 with Basic credentials from a ServerCredentialProvider or the URL, and keeps those that get through as the origin's authentication entry.

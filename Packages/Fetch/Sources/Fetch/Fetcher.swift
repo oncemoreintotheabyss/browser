@@ -44,6 +44,14 @@ public struct Fetcher: Sendable {
   /// `nil` counts every body that is not JSON as one.
   public var javaScriptSyntax: (any JavaScriptSyntaxChecking)?
 
+  /// Where a server's 401 gets credentials. `nil` never prompts: the 401 is the response,
+  /// unless the URL's credentials answer it.
+  public var serverCredentials: (any ServerCredentialProvider)?
+
+  /// The authentication entries credentials that got through become, sent with later requests
+  /// to the same origin. `nil` keeps none.
+  public var authenticationEntries: AuthenticationEntries?
+
   /// "Mozilla/5.0 (", as the standard strongly encourages, then this engine.
   /// Shaped like Ladybird's: the platform token is frozen to what the major browsers send,
   /// because servers serve broken pages to one they don't recognize, and Chrome's and
@@ -66,9 +74,13 @@ public struct Fetcher: Sendable {
     hstsStore: (any HSTSStore)? = nil,
     httpCache: (any HTTPCachePartition)? = nil,
     corsPreflightCache: CORSPreflightCache? = CORSPreflightCache(),
-    javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil
+    javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil,
+    serverCredentials: (any ServerCredentialProvider)? = nil,
+    authenticationEntries: AuthenticationEntries? = AuthenticationEntries()
   ) {
     self.javaScriptSyntax = javaScriptSyntax
+    self.serverCredentials = serverCredentials
+    self.authenticationEntries = authenticationEntries
     self.network = network
     self.userAgent = userAgent
     self.acceptLanguage = acceptLanguage

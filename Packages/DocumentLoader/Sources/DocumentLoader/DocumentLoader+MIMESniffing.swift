@@ -26,10 +26,28 @@ extension DocumentLoader {
   /// at all is one the caller built from bytes it knows are HTML (`response(for:)` always says
   /// what its bytes are), and is taken as `text/html`.
   static func htmlMIMEType(of response: TransportResponse) throws(LoadingError) -> MIMEType {
-    let metadata = ResourceMetadata(
-      contentType: response.contentType ?? "text/html", isNoSniff: response.isNoSniff)
-    let mimeType = MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata)
+    let mimeType = computedMIMEType(of: response)
     guard mimeType.isHTML else { throw .unsupportedMIMEType(mimeType) }
     return mimeType
+  }
+
+  /// The response's computed MIME type when it is one HTML loads as a text document: a
+  /// JavaScript or JSON MIME type, `text/css`, `text/plain`, or `text/vtt`.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#loading-a-document
+  static func textDocumentMIMEType(of response: TransportResponse) -> MIMEType? {
+    let mimeType = computedMIMEType(of: response)
+    let textEssences: Set<String> = ["text/css", "text/plain", "text/vtt"]
+    guard mimeType.isJavaScript || mimeType.isJSON || textEssences.contains(mimeType.essence)
+    else { return nil }
+    return mimeType
+  }
+
+  /// The MIME type sniffing algorithm's result, with the supplied type extracted from
+  /// `Content-Type`, or `text/html` when there is none.
+  private static func computedMIMEType(of response: TransportResponse) -> MIMEType {
+    let metadata = ResourceMetadata(
+      contentType: response.contentType ?? "text/html", isNoSniff: response.isNoSniff)
+    return MIMETypeSniffer().computedMIMEType(of: response.body, metadata: metadata)
   }
 }

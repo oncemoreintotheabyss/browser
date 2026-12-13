@@ -11,6 +11,26 @@ extension Fetcher {
   {
     var httpRequest = request
     httpRequest.forcesNewConnection = isNewConnectionFetch
+    appendRequestHeaders(&httpRequest)
+    let includeCredentials = Self.includesCredentials(httpRequest)
+    if includeCredentials { await appendCookie(&httpRequest) }
+    var response = await cacheOrNetworkFetch(&httpRequest, includeCredentials: includeCredentials)
+    if response.isNetworkError { return response }
+    // Step 17: a body is always bytes here, so it can always be sent again.
+    if response.status == 421, !isNewConnectionFetch {
+      if Task.isCancelled {
+        return .networkError(NetworkError(.cancelled, "the fetch was cancelled"))
+      }
+      return await httpNetworkOrCacheFetch(request, isNewConnectionFetch: true)
+    }
+    response.urlList = httpRequest.urlList
+    response.requestIncludesCredentials = includeCredentials
+    return response
+  }
+
+  /// The headers added before credentials: `Content-Length`, `Referer`, `Origin`, fetch
+  /// metadata, `User-Agent`, `Accept-Language`, the cache mode's, and `Accept-Encoding`.
+  func appendRequestHeaders(_ httpRequest: inout Request) {
     Self.appendContentLength(&httpRequest)
     if case .url(let referrer) = httpRequest.referrer {
       httpRequest.headerList.append(name: "Referer", value: referrer.serialized)
@@ -33,20 +53,6 @@ extension Fetcher {
       httpRequest.headerList.append(
         name: "Accept-Encoding", value: ContentCoding.acceptEncodingValue)
     }
-    let includeCredentials = Self.includesCredentials(httpRequest)
-    if includeCredentials { await appendCookie(&httpRequest) }
-    var response = await cacheOrNetworkFetch(&httpRequest, includeCredentials: includeCredentials)
-    if response.isNetworkError { return response }
-    // Step 17: a body is always bytes here, so it can always be sent again.
-    if response.status == 421, !isNewConnectionFetch {
-      if Task.isCancelled {
-        return .networkError(NetworkError(.cancelled, "the fetch was cancelled"))
-      }
-      return await httpNetworkOrCacheFetch(request, isNewConnectionFetch: true)
-    }
-    response.urlList = httpRequest.urlList
-    response.requestIncludesCredentials = includeCredentials
-    return response
   }
 
   /// Steps 5 to 9: `Content-Length` for a body, and `0` for a `POST` or `PUT` without one.

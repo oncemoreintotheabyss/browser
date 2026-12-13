@@ -44,6 +44,8 @@ final class DOMBindings {
     "Window",
     "Timers",
     "Headers",
+    "Body",
+    "Response",
   ]
 
   init(host: DocumentHost, context: JSContext) {

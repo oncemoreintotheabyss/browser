@@ -238,6 +238,8 @@
 
   // For Request and Response, which make Headers with a guard of their own.
   bindings.headersState = state;
+  bindings.fillHeaders = fill;
+  bindings.byteString = byteString;
 
   bindings.expose("Headers", Headers);
 })

@@ -2,9 +2,8 @@ import CryptoKit
 import Foundation
 
 /// One results file for the repo's conformance report: the shape `script/conformance` reads,
-/// written to the package's `.build/conformance/`. It carries what
-/// `Templates/Conformance/ConformanceResult.swift` writes, plus the errors, the skips and
-/// their reasons, and the errata applied.
+/// written to the package's `.build/conformance/`: the row, its counts, the errors, the skips
+/// and their reasons, and the errata applied.
 struct ResultRecord: Codable, Equatable {
   var area: String
   /// The cases checked against an erratum's correction instead of upstream's expectation.
@@ -58,7 +57,7 @@ struct ResultRecord: Codable, Equatable {
   /// The name and path with every character other than an ASCII letter or digit as a hyphen,
   /// for people, then a digest of the exact name and path, so that two paths that read the same
   /// that way (`4K+1/a.html` and `4K-1/a.html`) do not overwrite each other's result. The same
-  /// as the template's, so a ported ratchet replaces its old file.
+  /// as the retired `ConformanceResult` template's, so a ported ratchet replaced its old file.
   var fileName: String {
     let text = "\(name) \(path)"
     let readable = String(

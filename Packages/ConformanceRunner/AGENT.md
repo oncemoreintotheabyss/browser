@@ -29,7 +29,7 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 
 ### The record
 
-One JSON file per row and path in `.build/conformance/`, named as `Templates/Conformance/ConformanceResult.swift` names it, so a ported ratchet overwrites its old file. It has the template's fields plus `errata`, `errors`, `skipped`, `skipReasons` (count per reason text), and `spec` when the row names one. `total` is the cases run (pass, fail, error); `passing` the passes; `upstreamTotal` adds the skips.
+One JSON file per row and path in `.build/conformance/`, named after the row's name and path with a digest of both, as the retired `ConformanceResult` template named it. Its fields are `area`, `name`, `package`, `path`, `revision`, `suite`, `passing`, `total`, `expectedFailures`, `upstreamTotal`, `errata`, `errors`, `skipped`, `skipReasons` (count per reason text), and `spec` when the row names one. `total` is the cases run (pass, fail, error); `passing` the passes; `upstreamTotal` adds the skips.
 
 ## Conformance
 

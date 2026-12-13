@@ -74,6 +74,40 @@ public struct TestharnessPage: Sendable {
     return run.results
   }
 
+  /// Runs the page to the harness's completion, or until nothing is left to run, with its
+  /// `fetch()` going to `fetcher`. An answer runs as soon as it comes: the virtual clock
+  /// does not move while a fetch is waiting for one.
+  @MainActor
+  public func run(
+    engine: any PageScriptEngine,
+    selectors: any SelectorParsing,
+    computedStyle: any ComputedStyleReading,
+    headerRules: (any FetchHeaderRules)? = nil,
+    urls: (any URLParsing)? = nil,
+    fetcher: any ResourceFetching
+  ) async throws -> TestharnessResults {
+    let html = try html()
+    let scripts = try PageScriptFiles(page: self).sources(for: html)
+    let timers = VirtualTimers()
+    let fetches = PageFetches(fetcher: fetcher)
+    let host = DocumentHost(
+      selectors: selectors, computedStyle: computedStyle, timers: timers,
+      headerRules: headerRules, urls: urls, fetcher: fetches)
+    let run = PageRun(url: url, engine: engine, host: host)
+    // The host keeps the tree from here on: answers come between awaits, where no one else
+    // could lend it.
+    host.tree = run.parse(html, scripts: scripts)
+    run.fireLoadEvents()
+    while !run.isFinished {
+      if fetches.isBusy {
+        await fetches.deliverNext()
+      } else if !timers.fireNext(limit: Self.timeLimit) {
+        break
+      }
+    }
+    return run.results
+  }
+
   /// "The end" of parsing, for the events a test page waits on: `DOMContentLoaded` at the
   /// document, then `load` at the window. The engine does not fire its own events yet
   /// (issue 421), so the page glue fires them as a script.

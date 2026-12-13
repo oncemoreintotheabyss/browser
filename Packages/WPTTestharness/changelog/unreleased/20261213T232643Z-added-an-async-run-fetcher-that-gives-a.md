@@ -1,0 +1,1 @@
+- Added an async run(…fetcher:) that gives a page's fetch() the fetcher its caller supplies, answering fetches before the virtual clock moves.

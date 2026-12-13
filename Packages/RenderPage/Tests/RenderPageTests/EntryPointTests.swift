@@ -42,6 +42,17 @@ import Testing
     #expect(bitmap.pixel(column: 2, row: 50) == Pixel(red: 0, green: 128, blue: 0))
   }
 
+  @Test func quirksModeHTMLIsLaidOutInQuirksMode() async throws {
+    let input = RenderOptions.Input.html(
+      ReferenceImage.fixtures.appending(path: "quirks/percentage-height.html")
+    )
+    let png = try await PagePipeline(viewport: Size(width: 400, height: 300)).png(of: input)
+    let bitmap = try ReferenceImage.bitmap(png: png, scale: 1)
+    // The page has no doctype, so the box's `height: 100%` resolves against
+    // the viewport through `body` and `html` (Quirks Mode, section 3.5).
+    #expect(bitmap.pixel(column: 2, row: 290) == Pixel(red: 0, green: 128, blue: 0))
+  }
+
   @Test func styledTreeIsLaidOutPaintedAndRasterized() async throws {
     let input = RenderOptions.Input.styledTree(
       packages.appending(path: "StyleOutput/Tests/Fixtures/nested-blocks.json")

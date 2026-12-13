@@ -57,13 +57,21 @@ public struct PagePipeline: Sendable {
       loader: loader
     )
     let images = LocalImages(base: webURL).load(into: &styled, dom: loaded.tree.dom)
-    return StyledPage(tree: styled.tree, images: images)
+    let isQuirksMode = loaded.tree.dom.mode(of: loaded.document) == .quirks
+    return StyledPage(tree: styled.tree, images: images, isQuirksMode: isQuirksMode)
   }
 
   /// Lays out a styled tree in the viewport, measuring text with the
-  /// system's fonts.
-  public func fragmentTree(for styledTree: StyledTree) -> FragmentTree {
-    DocumentLayout(viewport: viewport, textMeasurer: TextMeasurer()).fragmentTree(for: styledTree)
+  /// system's fonts, in quirks mode when `isQuirksMode`. A styled tree
+  /// read from a file does not say its document's mode, so it is laid out
+  /// in no-quirks mode.
+  public func fragmentTree(for styledTree: StyledTree, isQuirksMode: Bool = false) -> FragmentTree {
+    let layout = DocumentLayout(
+      viewport: viewport,
+      textMeasurer: TextMeasurer(),
+      isQuirksMode: isQuirksMode
+    )
+    return layout.fragmentTree(for: styledTree)
   }
 
   /// Paints a fragment tree laid out from `styledTree`.
@@ -86,13 +94,19 @@ public struct PagePipeline: Sendable {
     try bitmap(of: displayList(for: fragmentTree(for: styledTree), styledTree: styledTree))
   }
 
+  /// Every stage from a styled page to a bitmap: laid out in its
+  /// document's mode, and drawn with its images.
+  public func bitmap(of page: StyledPage) throws -> Bitmap {
+    let fragments = fragmentTree(for: page.tree, isQuirksMode: page.isQuirksMode)
+    let list = displayList(for: fragments, styledTree: page.tree)
+    return try bitmap(of: list, images: page.images)
+  }
+
   /// The PNG of the page read from `input`, running the stages after the
   /// one the input came from.
   public func png(of input: RenderOptions.Input) async throws -> Data {
     if case .html(let url) = input {
-      let page = try await styledPage(ofHTMLFile: url)
-      let list = displayList(for: fragmentTree(for: page.tree), styledTree: page.tree)
-      return try PNGEncoder().encode(bitmap(of: list, images: page.images))
+      return try PNGEncoder().encode(bitmap(of: await styledPage(ofHTMLFile: url)))
     }
     return try PNGEncoder().encode(bitmap(of: await displayList(of: input)))
   }

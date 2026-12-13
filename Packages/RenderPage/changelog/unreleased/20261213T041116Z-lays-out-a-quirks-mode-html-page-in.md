@@ -1,0 +1,1 @@
+- Lays out a quirks-mode HTML page in quirks mode.

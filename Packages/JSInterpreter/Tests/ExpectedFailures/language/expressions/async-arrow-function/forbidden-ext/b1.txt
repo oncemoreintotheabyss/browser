@@ -1,2 +1,0 @@
-async-arrow-function-forbidden-ext-direct-access-prop-arguments.js sloppy
-async-arrow-function-forbidden-ext-direct-access-prop-caller.js sloppy

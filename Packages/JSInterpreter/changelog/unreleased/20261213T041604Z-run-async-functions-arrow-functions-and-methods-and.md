@@ -1,0 +1,1 @@
+- Run async functions, arrow functions, and methods, and await, with %AsyncFunction% and %AsyncFunction.prototype%.

@@ -1,4 +1,2 @@
 async-gen-meth-forbidden-ext-direct-access-prop-arguments.js sloppy
 async-gen-meth-forbidden-ext-direct-access-prop-caller.js sloppy
-async-meth-forbidden-ext-direct-access-prop-arguments.js sloppy
-async-meth-forbidden-ext-direct-access-prop-caller.js sloppy

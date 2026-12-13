@@ -1,7 +1,5 @@
 escape-sequence-import.js module
 escape-sequence-meta.js module
-goal-async-function-params-or-body.js sloppy
-goal-async-function-params-or-body.js strict
 goal-async-generator-params-or-body.js sloppy
 goal-async-generator-params-or-body.js strict
 goal-module-nested-function.js module

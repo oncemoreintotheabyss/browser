@@ -1,4 +1,2 @@
 prod-private-async-generator.js sloppy
 prod-private-async-generator.js strict
-prod-private-async-method.js sloppy
-prod-private-async-method.js strict

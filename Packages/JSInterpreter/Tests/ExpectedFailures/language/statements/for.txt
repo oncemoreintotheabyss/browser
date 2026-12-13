@@ -8,8 +8,6 @@ cptn-expr-expr-iter.js sloppy
 cptn-expr-expr-iter.js strict
 cptn-expr-expr-no-iter.js sloppy
 cptn-expr-expr-no-iter.js strict
-head-init-async-of.js sloppy
-head-init-async-of.js strict
 head-init-expr-check-empty-inc-empty-completion.js sloppy
 head-init-expr-check-empty-inc-empty-completion.js strict
 head-init-var-check-empty-inc-empty-completion.js sloppy

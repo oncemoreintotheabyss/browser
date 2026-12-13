@@ -1,4 +1,2 @@
 S11.8.7_A1.js sloppy
 S11.8.7_A1.js strict
-private-field-rhs-await-present.js sloppy
-private-field-rhs-await-present.js strict

@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -6,13 +7,10 @@ import Testing
 /// no expected failures. A failure not on the list fails the run, and so does a listed case
 /// that passes, so the lists only shrink.
 ///
-/// Set `FETCH_UPDATE_EXPECTED_FAILURES` to rewrite the lists instead of checking them; check
-/// that the diff only removes lines.
+/// `CONFORMANCE_RATCHET=tighten` drops the cases that pass from the lists, and
+/// `CONFORMANCE_RATCHET=record` rewrites them; check that the diff only removes lines.
 struct Ratchet {
-  static let expectedFailures = Fixtures.package.appending(path: "Tests/ExpectedFailures")
-
-  static let isUpdating =
-    ProcessInfo.processInfo.environment["FETCH_UPDATE_EXPECTED_FAILURES"] != nil
+  static let folders = PackageFolders(package: Fixtures.package)
 
   /// The upstream file, relative to `Suites/`: `wpt/fetch/data-urls/resources/data-urls.json`.
   let upstreamPath: String
@@ -25,48 +23,38 @@ struct Ratchet {
   /// another package reports.
   var upstreamTotal: Int?
 
-  var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
-
-  /// Checks the outcome of every case of the upstream file, in order, and prints the
-  /// conformance line.
-  func check(_ outcomes: [(name: String, passed: Bool)]) throws {
-    let failures = outcomes.filter { !$0.passed }.map(\.name)
-    print(
-      "CONFORMANCE \(upstreamPath): \(outcomes.count - failures.count)/\(outcomes.count) passing")
-    let expected = read()
-    if isReported {
-      try reportResult(
-        passing: outcomes.count - failures.count, total: outcomes.count, expected: expected)
-    }
-    if Self.isUpdating {
-      try write(failures)
-      return
-    }
-    for name in failures where !expected.contains(name) {
-      Issue.record("\(upstreamPath): unexpected failure: \(name)")
-    }
-    let passing = Set(outcomes.filter(\.passed).map(\.name))
-    for name in expected.sorted() where passing.contains(name) {
-      Issue.record("\(upstreamPath): unexpected pass, remove it from the list: \(name)")
-    }
-  }
-
-  /// The row for the repo's conformance report: "wpt fetch" or "wpt referrer-policy",
-  /// under "Networking".
-  private func reportResult(passing: Int, total: Int, expected: Set<String>) throws {
+  /// Checks the outcome of every case of the upstream file, in order, through ConformanceRunner,
+  /// whose `Ratchet` this shadows in this target. A reported file's tests not run here are
+  /// skipped as `not ported N` up to its upstream total, and a repeated name is numbered:
+  /// `name`, then `name (2)`.
+  func check(
+    _ outcomes: [(name: String, passed: Bool)], sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
     let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
     let path = components.count > 1 ? components[1] : upstreamPath
     let directory = path.split(separator: "/").first.map(String.init) ?? path
-    try ConformanceResult(
-      name: "\(components[0]) \(directory)",
-      area: .networking,
-      suite: components[0],
-      path: path,
-      passing: passing,
-      total: total,
-      upstreamTotal: try upstreamTotal(of: path, total: total),
-      expectedFailures: expected.count
-    ).write()
+    let cases = Self.numbered(outcomes)
+    let total = isReported ? try upstreamTotal(of: path, total: cases.count) : cases.count
+    let skipped = (0..<max(0, total - cases.count)).map { index in
+      CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
+    }
+    let row = ReportRow(
+      name: "\(components[0]) \(directory)", area: .networking, suite: components[0], path: path)
+    var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
+    ratchet.isReported = isReported
+    try ratchet.check(cases + skipped, sourceLocation: sourceLocation)
+  }
+
+  /// The outcomes as cases, in order, a repeated name numbered.
+  static func numbered(_ outcomes: [(name: String, passed: Bool)]) -> [CaseResult] {
+    var seen: [String: Int] = [:]
+    return outcomes.map { name, passed in
+      seen[name, default: 0] += 1
+      let count = seen[name, default: 1]
+      let outcome: Outcome =
+        passed ? .pass : .fail(expected: "what upstream asserts", actual: "something else")
+      return CaseResult(id: count == 1 ? name : "\(name) (\(count))", outcome: outcome)
+    }
   }
 
   /// The tests upstream has in the file: a data file's cases are all of them; a test file
@@ -76,24 +64,6 @@ struct Ratchet {
     guard !path.hasSuffix(".json") else { return total }
     #expect(WPTNotRunYetTests.filesRun.contains(path))
     return max(total, try WPTNotRunYetTests.upstreamTotal(of: path))
-  }
-
-  private func read() -> Set<String> {
-    guard let text = try? String(contentsOf: listURL, encoding: .utf8) else { return [] }
-    return Set(text.split(separator: "\n").map(String.init))
-  }
-
-  private func write(_ failures: [String]) throws {
-    if failures.isEmpty {
-      try? FileManager.default.removeItem(at: listURL)
-      return
-    }
-    try FileManager.default.createDirectory(
-      at: listURL.deletingLastPathComponent(),
-      withIntermediateDirectories: true
-    )
-    try (failures.joined(separator: "\n") + "\n").write(
-      to: listURL, atomically: true, encoding: .utf8)
   }
 
   /// One line per case: control characters and non-ASCII written as `\u{…}`.

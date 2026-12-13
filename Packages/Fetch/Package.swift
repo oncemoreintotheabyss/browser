@@ -15,6 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../Cookies"),
     .package(path: "../HPACK"),
     .package(path: "../MIMESniffing"),
@@ -40,8 +42,8 @@ let package = Package(
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "Cookies", "Fetch", "HPACK", "HTMLParser", "JSParser", "MIMESniffing", "WebSecurity",
-        "WebURL", "WPTSubtests",
+        "ConformanceRunner", "Cookies", "Fetch", "HPACK", "HTMLParser", "JSParser", "MIMESniffing",
+        "WebSecurity", "WebURL", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

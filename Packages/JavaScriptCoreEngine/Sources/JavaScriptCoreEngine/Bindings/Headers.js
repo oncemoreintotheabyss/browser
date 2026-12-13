@@ -16,7 +16,8 @@
 
   // https://webidl.spec.whatwg.org/#es-ByteString
   function byteString(value) {
-    const string = String(value);
+    // ToString, which throws for a symbol where String() would not.
+    const string = `${value}`;
     for (let index = 0; index < string.length; index++) {
       if (string.charCodeAt(index) > 0xFF) {
         throw new TypeError("Not a ByteString: " + JSON.stringify(string));
@@ -115,7 +116,6 @@
     for (const key of Reflect.ownKeys(init)) {
       const descriptor = Reflect.getOwnPropertyDescriptor(init, key);
       if (descriptor === undefined || !descriptor.enumerable) continue;
-      if (typeof key === "symbol") continue;
       entries.push([byteString(key), byteString(init[key])]);
     }
     for (const [name, value] of entries) append(headers, name, value);

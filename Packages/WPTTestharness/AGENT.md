@@ -8,7 +8,9 @@ ConformanceRunner's adapter for web-platform-tests' testharness.js pages (issue 
 
 A test-time tool: a package with a ratchet depends on it from its test target, as on ConformanceRunner.
 
-Not here yet: serving pages (wptserve, issue 1003), so `.any.js` and `.window.js` files, which need the wrapper page the server generates, and pages that need the server's substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.
+A `.any.js` or `.window.js` file runs in a window, in the page the server would wrap it in (`ScriptTestPage`, after wptserve's `any.html` and `window.html` templates: its `META: title` and `META: script` lines, and `self.GLOBAL`); its worker and shadow-realm variants do not.
+
+Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.
 
 ## Contract
 

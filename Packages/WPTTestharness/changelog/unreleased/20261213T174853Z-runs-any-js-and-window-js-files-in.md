@@ -1,0 +1,1 @@
+- Runs .any.js and .window.js files in the window page the server would wrap them in.

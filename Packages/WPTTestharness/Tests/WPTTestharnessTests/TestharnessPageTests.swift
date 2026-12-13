@@ -28,12 +28,15 @@ private struct NoComputedStyle: ComputedStyleReading {
   private static let package = URL(filePath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
-  private func run(_ name: String) throws -> TestharnessResults {
-    let page = TestharnessPage(
+  private func page(_ name: String) -> TestharnessPage {
+    TestharnessPage(
       path: name,
       root: Self.package.appending(path: "Tests/Fixtures/wpt"),
       resources: Self.package.appending(path: "Suites/wpt/resources"))
-    return try page.run(
+  }
+
+  private func run(_ name: String) throws -> TestharnessResults {
+    try page(name).run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle())
   }
 
@@ -69,6 +72,15 @@ private struct NoComputedStyle: ComputedStyleReading {
         CaseResult(id: TestharnessResults.harnessCaseID, outcome: .error("harness timed out")),
       ]
     )
+  }
+
+  @Test func aScriptTestRunsInThePageTheServerWrapsItIn() throws {
+    let results = try run("script-test.any.js")
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.allSatisfy { $0.outcome == .pass }, "\(results.caseResults)")
+    #expect(results.subtests.count == 2)
+    #expect(page("script-test.any.js").url.hasSuffix("/script-test.any.html"))
   }
 
   @Test func anUncaughtExceptionIsAnErrorOfThePage() throws {

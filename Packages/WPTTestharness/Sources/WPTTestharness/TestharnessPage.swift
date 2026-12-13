@@ -36,8 +36,19 @@ public struct TestharnessPage: Sendable {
     self.resources = resources
   }
 
-  /// The page's URL, as a browser running the suite would have it.
-  public var url: String { Self.origin + "/" + path }
+  /// The page's URL, as a browser running the suite would have it. A script test's page is
+  /// the one the server wraps it in.
+  public var url: String {
+    guard ScriptTestPage.isScriptTest(path) else { return Self.origin + "/" + path }
+    return Self.origin + "/" + ScriptTestPage(path: path, source: "").pagePath
+  }
+
+  /// The page's markup: the file, or for a script test the page the server wraps it in.
+  func html() throws -> String {
+    let text = try String(contentsOf: root.appending(path: path), encoding: .utf8)
+    guard ScriptTestPage.isScriptTest(path) else { return text }
+    return ScriptTestPage(path: path, source: text).html
+  }
 
   /// Runs the page to the harness's completion, or until nothing is left to run.
   @MainActor
@@ -46,7 +57,7 @@ public struct TestharnessPage: Sendable {
     selectors: any SelectorParsing,
     computedStyle: any ComputedStyleReading
   ) throws -> TestharnessResults {
-    let html = try String(contentsOf: root.appending(path: path), encoding: .utf8)
+    let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
     let host = DocumentHost(selectors: selectors, computedStyle: computedStyle, timers: timers)

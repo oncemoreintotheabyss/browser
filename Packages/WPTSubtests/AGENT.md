@@ -14,6 +14,8 @@ It does not judge any subtest, and it is a test-time tool: no product code depen
 - `WPTSubtestCounter().count(_:)` gives a `WPTSubtestCount`: the subtests' `names`, and `isExact`, which is false when the count is only a lower bound, with `reasons` saying why.
 - `WPTTestDirectory(path:suiteFolder:)`: a directory of the checkout. `testFiles()` finds its tests as WPT's manifest does (not in `resources`, `support`, or `tools`; not a reference, hidden, or manual; a page that is a testharness.js test or a reftest, or an `.any.js`, `.window.js`, or `.worker.js` script), and `subtestCounts()` counts each.
 
+- `WPTSubtestCases(file:)`: ConformanceRunner's adapter for one file. Its cases are the subtests the counter finds, ID and input the name (escaped to one line for the ID, a repeat numbered); a file with none found is one case named by its path. A ratchet runs a file not run yet as a skip per case, and a hand-ported file as its ported subtests matched by name, the rest skipped. The library depends on ConformanceRunner for this; its tests import only WPTSubtests, so the conformance report does not take this package for one that reports.
+
 The count is for one global scope. An `.any.js` file runs once per scope `globals()` lists, and web-platform-tests counts each run; a caller that counts every scope multiplies.
 
 A caller fetches what the files it counts need: `common` for helpers such as `subset-tests.js`, and `resources` plus `interfaces` for `idlharness` tests, which build their subtests from IDL.

@@ -1,0 +1,1 @@
+- Added setTimeout(), setInterval(), their clearing, and queueMicrotask().

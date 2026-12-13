@@ -1,0 +1,1 @@
+- Replace a canvas only when the environment's scripting is enabled or initial-only; with none it shows its fallback content, as noscript does.

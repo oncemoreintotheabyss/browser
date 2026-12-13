@@ -17,5 +17,7 @@ cd "$(dirname "$0")/.."
 
 # Likewise web-platform-tests' fetch/http-cache: the tests read the export in
 # Tests/Fixtures/wpt-http-cache, the report reads the commit. Keep it equal to
-# COMMIT in script/export-wpt-http-cache, and to Fetch's.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 fetch
+# COMMIT in script/export-wpt-http-cache, and to Fetch's. tools holds wptserve,
+# which script/test runs beside the tests (script/wpt-server) for
+# fetch/api/resources/cache.py.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 fetch tools

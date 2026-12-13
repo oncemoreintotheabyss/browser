@@ -1,0 +1,1 @@
+- HTTPCache runs the request-cache-*.any.js files against wptserve's cache.py and drops its Swift port.

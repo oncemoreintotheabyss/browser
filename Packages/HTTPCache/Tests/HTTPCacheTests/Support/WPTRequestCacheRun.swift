@@ -6,9 +6,9 @@ import WebURL
 
 /// One run of a web-platform-tests `request-cache` test, a port of `request-cache.js`'s
 /// `make_test`: the page fetches one URL once per cache mode, through Fetch with a
-/// `PrivateCache`, from `WPTRequestCacheServer`; then what the server saw is compared with
-/// the validators and cache headers each request was expected to carry. Failure messages
-/// are upstream's.
+/// `PrivateCache`, from wptserve's `fetch/api/request/resources/cache.py`; then what the
+/// server saw (its `querystate`) is compared with the validators and cache headers each
+/// request was expected to carry. Failure messages are upstream's.
 struct WPTRequestCacheRun {
   /// The validator the response carries: an `ETag` (`tag`) or a `Last-Modified` (`date`).
   enum Validator: String {
@@ -26,19 +26,26 @@ struct WPTRequestCacheRun {
   let test: WPTRequestCacheTest
   let validator: Validator
   let page: WebURL
+  /// The page's path on wptserve's other subdomain, for a cross-origin redirect.
+  let crossOriginPage: WebURL
   let clock = TestClock()
-  let server = WPTRequestCacheServer()
+  let network: any HTTPNetwork
   let fetcher: Fetcher
   /// The `ETag` value, or `now` as an HTTP date for `Last-Modified`.
   let identifier: String
   let content = "content-\(UUID().uuidString.lowercased())"
   let uuid = UUID().uuidString.lowercased()
 
-  init(_ test: WPTRequestCacheTest, validator: Validator, page: String) {
+  init(
+    _ test: WPTRequestCacheTest, validator: Validator, page: WebURL, crossOriginPage: WebURL,
+    network: any HTTPNetwork
+  ) {
     self.test = test
     self.validator = validator
-    self.page = WebURL(page)!
-    fetcher = Fetcher(network: server, httpCache: PrivateCache(clock: clock))
+    self.page = page
+    self.crossOriginPage = crossOriginPage
+    self.network = network
+    fetcher = Fetcher(network: network, httpCache: PrivateCache(clock: clock))
     identifier =
       validator == .tag ? "0.\(UInt32.random(in: 1...UInt32.max))" : HTTPDate.format(clock.now())
   }
@@ -56,7 +63,19 @@ struct WPTRequestCacheRun {
       // Let a background revalidation finish, as the time between a page's fetches does.
       for _ in 0..<1_000 { await Task.yield() }
     }
-    try checkServerState()
+    try await checkServerState()
+  }
+
+  /// `server_state`: what `cache.py` recorded for this run's token, one entry per request,
+  /// fetched with `querystate` past the cache; null, when it saw none, is no entries.
+  func serverState() async -> [[String: String]] {
+    let url = WebURL("resources/cache.py?querystate&token=\(uuid)", base: page)!
+    var request = Request(url: url)
+    request.client = RequestClient(creationURL: page)
+    let response = await Fetcher(network: network).fetch(request)
+    let body = (try? await response.body?.allBytes()) ?? []
+    let state = try? JSONDecoder().decode([[String: String]]?.self, from: Data(body))
+    return (state ?? nil) ?? []
   }
 
   /// `make_url`: the script's URL with what the server is to answer, and for a redirect,
@@ -73,10 +92,7 @@ struct WPTRequestCacheRun {
     if test.requestHeaders != nil { path += "&ignore" }
     let sansRedirect = WebURL(path, base: page)!
     guard let redirect = test.redirect else { return sansRedirect }
-    let origin =
-      redirect == "same-origin"
-      ? "http://web-platform.test:8000" : "http://www1.web-platform.test:8000"
-    let target = WebURL(path, base: WebURL(origin + page.path.serialized)!)!
+    let target = WebURL(path, base: redirect == "same-origin" ? page : crossOriginPage)!
     let encoded =
       target.serialized.addingPercentEncoding(withAllowedCharacters: Self.uriComponent) ?? ""
     return WebURL("\(sansRedirect.serialized)&redirect=\(encoded)")!
@@ -129,8 +145,8 @@ struct WPTRequestCacheRun {
   /// Upstream's last check, that no expected header is left that the server saw, cannot fail
   /// (every header the server saw was already deleted from the expected ones), so an expected
   /// header the server did not see passes too, as it does upstream.
-  private func checkServerState() throws(CacheTestFailure) {
-    let seen = server.seen
+  private func checkServerState() async throws(CacheTestFailure) {
+    let seen = await serverState()
     let expected = expectedState()
     try CacheTestFailure.check(
       false, seen.count == expected.count,

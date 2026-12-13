@@ -12,9 +12,8 @@ extension Stylesheet {
 /// be dropped anyway, but leaving them out keeps this readable), rules for
 /// replaced elements and form control internals, and the quirks mode
 /// rules. The standard now writes headings as `:heading` and
-/// `:heading(n)`, which `Selectors` does not support; the rules here use
-/// `h1` to `h6`, which is what those selectors match without
-/// `headingoffset`. Rules the section gives "as presentational hints" are
+/// `:heading(n)`; the rules here still use `h1` to `h6`, which is what
+/// those selectors match without `headingoffset`. Rules the section gives "as presentational hints" are
 /// included in this stylesheet instead of a presentational hint origin.
 enum UserAgentStylesheet {
   static let text = """

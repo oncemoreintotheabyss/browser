@@ -50,7 +50,7 @@ RSpec.describe Conformance::Result do
     end
 
     it 'writes the added fields back only when they are not zero' do
-      plain = described_class.read(File.join(fixtures, 'results/WebURL/wpt-urltestdata.json'))
+      plain = described_class.read(File.join(fixtures, 'results/HTMLParser/wpt-tree-construction.json'))
 
       expect(plain.to_data.keys).not_to include('errata', 'errors', 'skipReasons', 'skipped')
     end

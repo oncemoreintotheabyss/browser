@@ -20,6 +20,8 @@ module Conformance
       **Ran** is how many tests a package runs. **Upstream** is how many the suite has for the spec, run here or not, and the percentages and bars are of that.
       A row whose package does not report its upstream total yet counts only what ran and says *subset*, and an area with such a row has at least the upstream total shown (≥).
       ✅ means every upstream test passes: the spec is done, as of the suite's revision.
+
+      Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
     MARKDOWN
 
     # The snapshots are oldest first, as HistoryFolder reads them.
@@ -46,6 +48,7 @@ module Conformance
       [
         "## Closest to complete\n\n#{closest}",
         "## By package\n\n#{results}",
+        "## Not run yet\n\nThe tests each row found and skipped, by reason.\n\n#{skips}",
         "## History\n\nOne row per change in the counts, newest first.\n\n#{history}"
       ]
     end
@@ -77,14 +80,27 @@ module Conformance
     end
 
     def results
-      rows = @summary.rows.map do |result|
-        source = "`#{[result.suite, result.path].reject(&:empty?).join('/')}`"
-        revision = "`#{result.revision[0, 7]}`"
-        coverage = @summary.row_coverage(result)
-        [result.package, result.name, source, revision, *against_upstream(result, coverage), coverage.status]
+      header = %w[Package Suite Source Revision Passing Ran Errors Skipped Errata Upstream Percent Progress Status]
+      MarkdownTable.new(header, @summary.rows.map { result_row(it) }, numbers: 4..10).to_s
+    end
+
+    def result_row(result)
+      source = "`#{[result.suite, result.path].reject(&:empty?).join('/')}`"
+      revision = "`#{result.revision[0, 7]}`"
+      coverage = @summary.row_coverage(result)
+      [result.package, result.name, source, revision, *against_upstream(result, coverage, runner_counts(result)),
+       coverage.status]
+    end
+
+    def runner_counts(result) = [result.errors, result.skipped, result.errata].map { Conformance.thousands(it) }
+
+    def skips
+      rows = @summary.rows.flat_map do |row|
+        row.skip_reasons.sort.map { |reason, count| [row.package, row.name, reason, Conformance.thousands(count)] }
       end
-      header = %w[Package Suite Source Revision Passing Ran Upstream Percent Progress Status]
-      MarkdownTable.new(header, rows, numbers: 4..7).to_s
+      return "Nothing yet: no row reports a skipped test.\n" if rows.empty?
+
+      MarkdownTable.new(%w[Package Suite Reason Tests], rows, numbers: 3..3).to_s
     end
 
     def history
@@ -92,8 +108,10 @@ module Conformance
       MarkdownTable.new(%w[Date Commit Passing Total Percent], rows, numbers: 2..4).to_s
     end
 
-    def against_upstream(count, coverage)
-      [Conformance.thousands(count.passing), Conformance.thousands(count.total), coverage.upstream_label,
+    # The passing and run counts, any counts that go between them and the
+    # upstream total, then the upstream total and how far along it is.
+    def against_upstream(count, coverage, between = [])
+      [Conformance.thousands(count.passing), Conformance.thousands(count.total), *between, coverage.upstream_label,
        coverage.percent, ProgressBar.new(coverage).to_s]
     end
 

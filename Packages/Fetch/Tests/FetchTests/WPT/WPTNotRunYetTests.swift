@@ -53,6 +53,8 @@ import WPTSubtests
     "fetch/api/cors/cors-redirect-credentials.any.js",
     "fetch/api/cors/cors-redirect-preflight.any.js",
     "fetch/api/cors/cors-redirect.any.js",
+    "fetch/api/credentials/authentication-basic.any.js",
+    "fetch/api/credentials/authentication-redirection.any.js",
     "fetch/api/credentials/cookies.any.js",
     "fetch/api/headers/header-values-last-event-id.any.js",
     "fetch/api/headers/header-values-normalize.any.js",

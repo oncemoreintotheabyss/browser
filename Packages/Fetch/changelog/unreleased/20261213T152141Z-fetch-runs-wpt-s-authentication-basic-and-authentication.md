@@ -1,0 +1,1 @@
+- Fetch runs WPT's authentication-basic and authentication-redirection files against wptserve: 7 more passing.

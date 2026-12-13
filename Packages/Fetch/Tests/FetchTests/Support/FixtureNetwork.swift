@@ -72,8 +72,11 @@ final class FixtureNetwork: HTTPNetwork {
     guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
       let host = request.currentURL.host?.serialized ?? ""
       guard host.hasSuffix("web-platform.test") else { throw NotFound() }
-      let path = request.currentURL.path.serialized
-      return try WPTStaticFile.response(path: path, isHeadRequest: request.method == .head)
+      let url = request.currentURL
+      let status = WPTPipe.status(in: url.query ?? "") ?? 200
+      let isHeadRequest = request.method == .head
+      return try WPTStaticFile.response(
+        path: url.path.serialized, status: status, isHeadRequest: isHeadRequest)
         ?? Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
     }
     // The same HTTP/1.1 parser the real network uses reads the file.

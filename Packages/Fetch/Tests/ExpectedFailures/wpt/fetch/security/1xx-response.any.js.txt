@@ -1,0 +1,1 @@
+Status(101) should be accepted, with removing body.

@@ -90,6 +90,7 @@ import WPTSubtests
     "fetch/metadata/fetch.https.sub.any.js",
     "fetch/metadata/trailing-dot.https.sub.any.js",
     "fetch/nosniff/parsing-nosniff.window.js",
+    "fetch/security/1xx-response.any.js",
   ]
 
   /// The upstream test files another package's ratchet runs and reports in the "wpt fetch"

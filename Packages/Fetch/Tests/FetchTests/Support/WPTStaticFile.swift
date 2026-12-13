@@ -9,7 +9,11 @@ import Foundation
 enum WPTStaticFile {
   /// `nil` when there is no such file, and for a Python handler, which wptserve runs rather
   /// than serves: those the tests need are ported one by one.
-  static func response(path: String, isHeadRequest: Bool = false) throws -> Response? {
+  static func response(
+    path: String,
+    status: Int = 200,
+    isHeadRequest: Bool = false
+  ) throws -> Response? {
     let file = Fixtures.suites.appending(path: "wpt" + path)
     guard file.pathExtension != "py",
       let body = FileManager.default.contents(atPath: file.path(percentEncoded: false))
@@ -30,8 +34,16 @@ enum WPTStaticFile {
         headerList.append(name: String(parts[0]), value: value)
       }
     }
-    return Response(
-      status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
+    guard status != 200 else {
+      return Response(
+        status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
+    }
+    // Another status, given by the `status()` pipe, goes through the parser as it is written,
+    // so an interim 1xx is read as one.
+    var head = "HTTP/1.1 \(status) WPT\r\n"
+    for header in headerList { head += "\(header.name): \(header.value)\r\n" }
+    head += "Content-Length: \(body.count)\r\n\r\n"
+    return try parse(HTTPByte.isomorphicEncode(head) + Array(body), isHeadRequest: isHeadRequest)
   }
 
   /// A response written by hand, as the server closes the connection after it.

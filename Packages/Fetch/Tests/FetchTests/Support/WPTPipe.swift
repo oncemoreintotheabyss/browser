@@ -22,6 +22,14 @@ enum WPTPipe {
     }
   }
 
+  /// The code of a `status(code)` call, which a file served whole takes as its status.
+  static func status(in query: String) -> Int? {
+    let parameters = WPTRedirect.queryParameters(query)
+    guard let pipe = parameters.first(where: { $0.name == "pipe" })?.value else { return nil }
+    let call = calls(in: pipe).last { $0.function == "status" }
+    return call?.arguments.first.flatMap { Int($0) }
+  }
+
   /// The function calls in a pipe, each with its arguments.
   static func calls(in pipe: String) -> [(function: String, arguments: [String])] {
     var calls: [(function: String, arguments: [String])] = []

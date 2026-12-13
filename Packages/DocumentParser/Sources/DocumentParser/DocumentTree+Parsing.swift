@@ -20,10 +20,17 @@ extension DocumentTree {
   /// into a new HTML document in ``dom`` whose body is one `pre` element holding the text, and
   /// returns the document.
   ///
+  /// `contentType` is the document's content type: the MIME type of the response, such as
+  /// `text/css`. The document is an HTML document either way.
+  ///
   /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#read-text
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#initialise-the-document-object
   @discardableResult
-  public mutating func parsePlainTextDocument(_ text: String) -> NodeID {
-    let document = dom.createDocument(language: .html)
+  public mutating func parsePlainTextDocument(
+    _ text: String,
+    contentType: String = "text/plain"
+  ) -> NodeID {
+    let document = dom.createDocument(language: .html, contentType: contentType)
     let builder = HTMLTreeBuilder(plainText: text)
     run(builder, applier: TreeEventApplier(document: document, root: document))
     return document

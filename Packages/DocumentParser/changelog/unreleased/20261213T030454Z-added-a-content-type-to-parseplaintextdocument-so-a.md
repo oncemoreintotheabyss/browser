@@ -1,0 +1,1 @@
+- Added a content type to `parsePlainTextDocument`, so a text document's content type is its MIME type, `text/plain` by default, not `text/html`.

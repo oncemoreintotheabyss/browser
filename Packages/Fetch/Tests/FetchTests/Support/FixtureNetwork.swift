@@ -10,8 +10,7 @@ import WebURL
 /// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
 /// `fetch/api/resources/redirect.py`, and under `/redirect-empty-location.py` its port of
 /// `redirect-empty-location.py`; `/inspect-headers.py` is `WPTInspectHeaders` and
-/// `/preflight.py` `WPTPreflight`, with the network's stash, and
-/// `/preflight-unterminated-body.py` `WPTPreflightUnterminatedBody`, and `/echo-as-json.py` is
+/// `/preflight.py` `WPTPreflight`, with the network's stash, and `/echo-as-json.py` is
 /// `WPTEchoAsJSON`. A file's response takes
 /// `WPTPipe`'s headers. Every request it is sent is kept, in order, in `requests`.
 final class FixtureNetwork: HTTPNetwork {
@@ -40,7 +39,6 @@ final class FixtureNetwork: HTTPNetwork {
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
-    case "preflight-unterminated-body.py": return WPTPreflightUnterminatedBody.response(to: request)
     case "redirect-empty-location.py": return WPTRedirect.emptyLocationResponse(to: url)
     case "redirect.py":
       let count = requests.count {

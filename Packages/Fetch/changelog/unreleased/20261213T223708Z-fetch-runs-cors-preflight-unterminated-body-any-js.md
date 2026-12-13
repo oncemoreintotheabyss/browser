@@ -1,0 +1,1 @@
+- Fetch runs cors-preflight-unterminated-body.any.js against wptserve's handler and drops its Swift port.

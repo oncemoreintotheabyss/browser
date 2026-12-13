@@ -177,11 +177,17 @@ import WebURL
   }
 
   /// `cors-preflight-unterminated-body.any.js`: a preflight response's body is not waited for.
-  @Test func corsPreflightUnterminatedBody() async throws {
-    let page = WPTPage(Self.directory + "cors-preflight-unterminated-body.any.html")
-    let url =
-      WPTPage.remoteOrigin + WPTCORSPreflightTests.resources
-      + "preflight-unterminated-body.py?token=\(UUID().uuidString)"
+  /// Against wptserve's `preflight-unterminated-body.py`.
+  @Test(.enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"))
+  func corsPreflightUnterminatedBody() async throws {
+    let server = try #require(WPTServer.current)
+    let page = try WPTPage(
+      Self.directory + "cors-preflight-unterminated-body.any.html", server: server)
+    let url = try server.url(
+      "http", subdomain: "www1",
+      path: WPTCORSPreflightTests.resources
+        + "preflight-unterminated-body.py?token=\(UUID().uuidString)"
+    ).serialized
     let response = await page.fetch(
       try Self.request(page, url, headers: [("x-preflight-test", "1")]))
     let body = try await response.body?.allBytes() ?? []

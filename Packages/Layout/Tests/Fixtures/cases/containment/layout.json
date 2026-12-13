@@ -1,0 +1,58 @@
+{
+  "description": "Layout containment (CSS Containment 2, section 3.3) makes a box establish an independent formatting context, a containing block for absolutely and fixed positioned descendants, and have no baseline. A block with contain: layout keeps its child's top margin in (10 down, 50 tall); one beside a float keeps off it; one holding only a float is as tall as the float; one holding an absolute and a fixed box places both against its padding box; an inline-block with contain: layout sits on the line by its bottom margin edge.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-contain/contain-layout-formatting-context-margin-001.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "contain": ["layout"], "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 100 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 40, "margin-top": 10 } }
+          ]
+        },
+        { "node": 4, "style": { "display": "block", "float": "left", "height": 20, "width": 20 } },
+        {
+          "node": 5,
+          "style": { "contain": ["layout"], "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "children": [{ "node": 6, "text": "aa" }]
+        },
+        {
+          "node": 7,
+          "style": { "contain": ["layout", "style", "paint"], "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "children": [
+            { "node": 8, "style": { "display": "block", "float": "left", "height": 30, "width": 30 } }
+          ]
+        },
+        {
+          "node": 9,
+          "style": { "contain": ["layout"], "display": "block", "height": 50, "width": 100 },
+          "children": [
+            {
+              "node": 10,
+              "style": { "display": "block", "height": 10, "left": 5, "position": "absolute", "top": 5, "width": 10 }
+            },
+            {
+              "node": 11,
+              "style": { "display": "block", "height": 10, "left": 0, "position": "fixed", "top": 0, "width": 10 }
+            }
+          ]
+        },
+        {
+          "node": 12,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "children": [
+            {
+              "node": 13,
+              "style": { "contain": ["layout"], "display": "inline-block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "height": 20, "width": 20 },
+              "children": [{ "node": 14, "text": "a" }]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

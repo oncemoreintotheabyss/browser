@@ -89,10 +89,14 @@ struct AbsolutePositioning {
       rectangle: Rectangle(origin: .zero, size: viewport),
       direction: tree.root.map { tree.style(of: $0).direction } ?? .leftToRight
     )
-    guard box.style.position != .fixed else { return viewportBlock }
+    let isFixed = box.style.position == .fixed
+    // A box with layout containment holds both kinds (CSS Containment 2,
+    // section 3.3); a positioned one only absolutely positioned boxes.
     let positioned = found.ancestors.last { ancestor in
       guard let node = ancestor.node else { return false }
-      return tree.style(of: node).position != .static
+      let style = tree.style(of: node)
+      if ancestor.kind != .inline, style.containsLayout { return true }
+      return !isFixed && style.position != .static
     }
     guard let positioned, let node = positioned.node else { return viewportBlock }
     let rectangle =

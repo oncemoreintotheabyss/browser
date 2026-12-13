@@ -15,7 +15,9 @@ struct AtomicBaseline {
   var ascent: Double {
     let fragment = block.fragment
     let visible = style.overflowX == .visible && style.overflowY == .visible
-    if visible, let baseline = fragment.lastBaseline {
+    // A box with layout containment "is treated as having no baseline"
+    // (CSS Containment 2, section 3.3).
+    if visible, !style.containsLayout, let baseline = fragment.lastBaseline {
       return fragment.margin.top + baseline
     }
     return fragment.margin.top + fragment.borderBox.size.height + fragment.margin.bottom

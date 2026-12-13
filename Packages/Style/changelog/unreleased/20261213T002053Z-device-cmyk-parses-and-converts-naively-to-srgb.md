@@ -1,0 +1,1 @@
+- device-cmyk() parses and converts naively to sRGB, and color() in a custom color space parses and serializes; a custom color space is invalid since no color profile is loaded.

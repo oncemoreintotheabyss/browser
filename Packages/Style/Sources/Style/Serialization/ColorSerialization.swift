@@ -14,10 +14,15 @@ public enum ColorSerialization {
   ///   `rgba(r, g, b, a)`, with channels from 0 to 255 (section 15.2).
   /// - `lab()`, `lch()`, `oklab()`, and `oklch()` keep their function, and
   ///   `none` for a missing component (sections 15.3 and 15.4).
-  /// - Everything else is `color(<space> c1 c2 c3)` (section 15.5).
+  /// - Everything else is `color(<space> c1 c2 c3)` (section 15.5), and
+  ///   `device-cmyk()` and custom color spaces are `color(<profile> c1 c2
+  ///   ...)` with their components clamped (CSS Color 5, section 11).
   ///
   /// Numbers have at most six decimals. An alpha of 1 is left out.
   public static func serialization(of value: CSSComponentValue) -> String? {
+    if let profiled = ProfiledColor.parse(value) {
+      return modern("color", profiled.components, alpha: profiled.alpha, space: profiled.profile)
+    }
     guard let color = ColorParser.value(value) else { return nil }
     if isLegacy(value) {
       return legacy(color.converted(to: .sRGB))

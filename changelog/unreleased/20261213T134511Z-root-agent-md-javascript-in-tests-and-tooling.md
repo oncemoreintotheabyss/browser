@@ -1,0 +1,1 @@
+- Root AGENT.md: JavaScript in tests and tooling runs in JavaScriptCore, Python only runs wptserve, and a failing test goes on one of three lists (expected failures, upstream errata, support decisions).

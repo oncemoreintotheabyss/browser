@@ -1,0 +1,1 @@
+- Compile async functions, arrow functions, and methods, and await.

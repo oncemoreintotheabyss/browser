@@ -65,7 +65,7 @@ extension FunctionCompiler {
       default: break
       }
     }
-    emit(.return(value))
+    emitFunctionReturn(value)
   }
 
   /// Records the exit, sets the completion kind to its code, and jumps into

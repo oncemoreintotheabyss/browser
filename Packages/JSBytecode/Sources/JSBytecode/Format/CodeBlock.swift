@@ -88,6 +88,9 @@ public struct CodeFlags: OptionSet, Hashable, Sendable {
   public static let usesThis = Self(rawValue: 1 << 2)
   /// A derived class's constructor: `this` is bound by `super()`.
   public static let derived = Self(rawValue: 1 << 3)
+  /// An async function, arrow function, or method: a call returns a
+  /// promise.
+  public static let async = Self(rawValue: 1 << 4)
 }
 
 /// A range of instructions whose exceptions go to `handler`, with the

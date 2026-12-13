@@ -37,6 +37,9 @@ struct FunctionCompiler {
   var isDerivedConstructor = false
   /// The register holding a generator function's generator object.
   var generatorRegister: Register?
+  /// The register holding an async function's record, where its frame
+  /// suspends and its promise is kept.
+  var asyncRegister: Register?
   /// How many `try` blocks with a `catch` enclose the code being compiled:
   /// a call inside one is never in tail position.
   var catchingDepth = 0

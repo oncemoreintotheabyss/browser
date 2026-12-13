@@ -251,6 +251,24 @@ public enum Instruction: Hashable, Sendable {
   /// label with the value in the destination instead.
   case delegateStep(Register, Register, Label)
 
+  // MARK: Async functions
+
+  /// The start of an async function, before its declaration
+  /// instantiation: makes its promise and the record its frame suspends
+  /// in, and keeps the record in the register.
+  case asyncFunctionStart(Register)
+  /// `await`: the first of two registers that receive, on resumption, the
+  /// value or reason and how (0 fulfilled, 1 rejected); the value awaited;
+  /// the async function's record. On the first `await`, returns the
+  /// function's promise to its caller.
+  case await(Register, Register, Register)
+  /// The function's normal end: resolves its promise with the value and
+  /// returns the promise. The record, then the value.
+  case asyncFunctionResolve(Register, Register)
+  /// The function's abrupt end: rejects its promise with the value and
+  /// returns the promise. The record, then the value.
+  case asyncFunctionReject(Register, Register)
+
   // MARK: Iteration
 
   /// GetIterator: three registers from the first (iterator, next method,

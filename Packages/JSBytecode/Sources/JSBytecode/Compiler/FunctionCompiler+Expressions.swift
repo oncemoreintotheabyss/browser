@@ -52,6 +52,8 @@ extension FunctionCompiler {
     case .metaProperty(.newTarget): emit(.loadNewTarget(destination))
     case .yieldExpression(let argument, let isDelegate):
       try compileYield(argument, isDelegate: isDelegate, into: destination, at: node)
+    case .awaitExpression(let argument):
+      try compileAwait(argument, into: destination, at: node)
     default: throw error("\(Self.kindName(tree[node].kind)) is not supported yet", at: node)
     }
   }

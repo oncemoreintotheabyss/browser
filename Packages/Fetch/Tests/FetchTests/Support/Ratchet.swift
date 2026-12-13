@@ -21,6 +21,10 @@ struct Ratchet {
   /// reports are checked here without being counted twice.
   var isReported = true
 
+  /// The tests upstream has for what is run here, when not the whole file's: part of a file
+  /// another package reports.
+  var upstreamTotal: Int?
+
   var listURL: URL { Self.expectedFailures.appending(path: upstreamPath + ".txt") }
 
   /// Checks the outcome of every case of the upstream file, in order, and prints the
@@ -68,6 +72,7 @@ struct Ratchet {
   /// The tests upstream has in the file: a data file's cases are all of them; a test file
   /// ported by hand has its subtests counted by `WPTSubtests`, and must be listed as run.
   private func upstreamTotal(of path: String, total: Int) throws -> Int {
+    if let upstreamTotal { return upstreamTotal }
     guard !path.hasSuffix(".json") else { return total }
     #expect(WPTNotRunYetTests.filesRun.contains(path))
     return max(total, try WPTNotRunYetTests.upstreamTotal(of: path))

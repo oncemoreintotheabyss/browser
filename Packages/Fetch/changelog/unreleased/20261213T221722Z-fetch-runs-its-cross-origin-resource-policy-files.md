@@ -1,0 +1,1 @@
+- Fetch runs its cross-origin-resource-policy files against wptserve's hello.py and redirect.py and drops their Swift port.

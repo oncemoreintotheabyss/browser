@@ -51,6 +51,26 @@ import WebURL
       policies.map { $0.directives.map(\.name) } == [["default-src"], ["img-src"], ["style-src"]])
   }
 
+  /// `pages/meta-referrer.html`: each `<meta name=referrer>` with a policy (legacy values
+  /// mapped, in any case) sets it in turn, over the header's.
+  @Test func theLastMetaReferrerSetsThePolicy() async throws {
+    let document = try await FixtureTransport.document("meta-referrer.html")
+    let headers: HeaderList = [("Referrer-Policy", "unsafe-url")]
+
+    let client = FetchedDocument(document: document, body: [], headers: headers).client
+
+    #expect(client.referrerPolicy == .noReferrer)
+  }
+
+  @Test func withoutAMetaReferrerTheHeaderSetsThePolicy() async throws {
+    let document = try await FixtureTransport.document("meta-policies.html")
+    let headers: HeaderList = [("Referrer-Policy", "unsafe-url")]
+
+    let client = FetchedDocument(document: document, body: [], headers: headers).client
+
+    #expect(client.referrerPolicy == .unsafeURL)
+  }
+
   @Test func everyImageAndStylesheetRequestCarriesTheClient() async throws {
     let fetcher = RecordingSubresourceFetcher()
     let preparation = PagePreparation(

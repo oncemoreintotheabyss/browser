@@ -1,0 +1,1 @@
+- SwiftEngine takes a document's referrer policy from its <meta name=referrer>, over the Referrer-Policy header.

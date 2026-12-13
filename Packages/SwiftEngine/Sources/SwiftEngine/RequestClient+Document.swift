@@ -6,14 +6,16 @@ extension RequestClient {
   /// The client of a top-level document at `url` whose response had `headers`: its CSP list
   /// from the `Content-Security-Policy` and `Content-Security-Policy-Report-Only` field lines,
   /// then `metaPolicies` (from its `<meta http-equiv>` elements), its referrer policy from
-  /// `Referrer-Policy`, and the insecure requests policy its CSP list gives it. Its mixed
+  /// `metaReferrerPolicy` (its `<meta name=referrer>`) or else `Referrer-Policy`, and the
+  /// insecure requests policy its CSP list gives it. Its mixed
   /// content state is a top-level client's of its origin.
   ///
   /// Not yet: a nested document's inherited state.
   ///
   /// https://html.spec.whatwg.org/multipage/browsers.html#creating-a-policy-container-from-a-fetch-response
   static func document(
-    at url: WebURL, headers: HeaderList, metaPolicies: [ContentSecurityPolicy] = []
+    at url: WebURL, headers: HeaderList, metaPolicies: [ContentSecurityPolicy] = [],
+    metaReferrerPolicy: ReferrerPolicy? = nil
   ) -> RequestClient {
     var cspList = CSPList(
       contentSecurityPolicy: fieldLines(named: "Content-Security-Policy", in: headers),
@@ -24,7 +26,7 @@ extension RequestClient {
     cspList.policies += metaPolicies
     return RequestClient(
       creationURL: url,
-      referrerPolicy: ReferrerPolicy(header: headers),
+      referrerPolicy: metaReferrerPolicy ?? ReferrerPolicy(header: headers),
       cspList: cspList,
       insecureRequestsPolicy: InsecureRequestsPolicy(cspList: cspList, url: url)
     )

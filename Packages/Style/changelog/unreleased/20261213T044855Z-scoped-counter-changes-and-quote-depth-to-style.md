@@ -1,0 +1,1 @@
+- Scoped counter changes and quote depth to style-contained subtrees (`contain: style`, `content`, `strict`).

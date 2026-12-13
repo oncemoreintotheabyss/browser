@@ -20,10 +20,17 @@ struct ConformanceRatchet {
   /// such as `url-origin.any.js` or `failure.html` that is run on its own.
   var upstreamFile: String
 
+  /// The web-platform-tests directory the file is in: `url` or `urlpattern`.
+  var directory = "url"
+
+  /// The row of the conformance report the results add up in.
+  var reportName = "wpt url"
+
   /// Where the upstream file is in web-platform-tests: data files are in
-  /// `url/resources`, test files in `url`.
+  /// the directory's `resources`, test files in the directory itself.
   private var reportedPath: String {
-    upstreamFile.hasSuffix(".json") ? "url/resources/\(upstreamFile)" : "url/\(upstreamFile)"
+    upstreamFile.hasSuffix(".json")
+      ? "\(directory)/resources/\(upstreamFile)" : "\(directory)/\(upstreamFile)"
   }
 
   private var expectedFailuresFile: URL {
@@ -43,7 +50,7 @@ struct ConformanceRatchet {
     let passes = Set(results.filter(\.passed).map(\.name))
     print("\(upstreamFile): \(results.count { $0.passed }) of \(results.count) cases pass")
     try ConformanceResult(
-      name: "wpt url",
+      name: reportName,
       area: .urlAndEncoding,
       suite: "wpt",
       path: reportedPath,

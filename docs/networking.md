@@ -4,7 +4,7 @@ URLs, fetching, MIME types, cookies, the HTTP cache, and web security. Packages:
 
 ## What works
 
-- **URLs.** `WebURL` implements the WHATWG URL standard: parsing with base URLs, hosts (IDNA through the system ICU, IPv4, IPv6), percent-encoding, serialization, origins, and the URL interface's setters. Foundation's `URL` matched the standard on only 399 of WPT's 915 cases, which is why the package exists. `FormEncoding` has the standard's `application/x-www-form-urlencoded` parser and serializer and `URLSearchParams` as a Swift value, not yet linked to a URL's query.
+- **URLs.** `WebURL` implements the WHATWG URL standard: parsing with base URLs, hosts (IDNA through the system ICU, IPv4, IPv6), percent-encoding, serialization, origins, and the URL interface's setters. Foundation's `URL` matched the standard on only 399 of WPT's 915 cases, which is why the package exists. It also has the URL Pattern Standard's `URLPattern` as a Swift value: patterns from a string or per component, normalized pattern strings, and `exec` and `test`, with the regular expressions run by the system ICU. `FormEncoding` has the standard's `application/x-www-form-urlencoded` parser and serializer and `URLSearchParams` as a Swift value, not yet linked to a URL's query.
 - **Fetch.** The Fetch standard's request and response model, main fetch, HTTP fetch with its own redirect handling, CORS with the CORS-preflight fetch and its cache, the cross-origin resource policy check, fetch metadata (`Sec-Fetch-*`) headers, subresource integrity, `data:`, `about:blank`, and `file:` URLs, referrer policy, cookies, Content Security Policy, mixed content, and upgrade-insecure-requests (through `WebSecurity`, for a request whose client is given), HSTS (when given a store), and network errors with a reason. It has its own HTTP/1.1, HTTP/2, and HTTP/3 client on Apple's Network framework, HTTP/2 when an `https` server chooses it by ALPN and HTTP/3 over QUIC when a server offers it with `Alt-Svc`, with HPACK and QPACK in packages of their own: RFC 9112's framing with its limits, persistent connections reused per origin and partitioned by top-level site, at most six open to each at once (an idempotent request is retried once when a reused connection turns out to be closed), bodies streamed only as fast as they are read, and `gzip`, `deflate`, and `br` decoded with Apple's Compression framework. Everything above the socket is tested against recorded byte streams, split at every byte. The HTTP cache plugs in through `HTTPCachePartition`, honoring the request's cache mode. It has loaded example.com, danluu.com, and `http://info.cern.ch` in the browser.
 - **MIME types.** One shared MIME type and the MIME Sniffing standard's algorithms, used by the loader and image decoding.
 - **Cookies.** The current cookie draft (RFC 6265bis, draft 22): parsing, storage with the public suffix list, `SameSite`, prefixes, and the Cookie header, in memory or on SQLite. Fetch sends and stores cookies through it when it is given a store.
@@ -23,6 +23,7 @@ The mixed content and upgrade-insecure-requests numbers are their generated file
 | ------------------------------- | ------: | ----: |
 | WPT `url/` (all files)          |   4,870 | 4,877 |
 | WPT URLSearchParams (ported)    |      98 |    98 |
+| WPT `urlpattern/` (run files)   |     743 |   745 |
 | WPT MIME types                  |     958 |   958 |
 | WPT data URLs                   |      72 |    72 |
 | WPT referrer policy             |     212 |   212 |
@@ -49,6 +50,7 @@ The URLSearchParams port covers 98 of the 203 subtests in its files; the rest ne
 - Proxy auto-discovery (WPAD), and `zstd` (the system has no decoder).
 - Proxy authentication works for HTTP proxies that ask for Basic or Digest credentials; CONNECT and SOCKS proxies get no credentials, and Negotiate and NTLM are not answered.
 - An HSTS preload list, authentication, service workers.
+- `URLPattern` is not exposed to scripts yet, and its regular expressions follow ICU where ICU and ECMAScript differ (an optional group that matches the empty string, some syntax ECMAScript rejects).
 - The app does not give Fetch an HSTS store, so HSTS is not enforced in the browser. Navigations carry no client, so CSP's navigation checks do not run, and violations are not reported.
 
 ## Decisions worth knowing

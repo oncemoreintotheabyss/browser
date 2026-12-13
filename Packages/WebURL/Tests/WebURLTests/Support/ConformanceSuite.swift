@@ -14,9 +14,13 @@ enum ConformanceSuite {
     packageDirectory
     .appending(path: "Suites/wpt/url/resources", directoryHint: .isDirectory)
 
+  static let urlPatternResourcesDirectory =
+    packageDirectory
+    .appending(path: "Suites/wpt/urlpattern/resources", directoryHint: .isDirectory)
+
   /// Parses one upstream JSON resource, for example `urltestdata.json`.
-  static func json(named name: String) throws -> Any {
-    let file = resourcesDirectory.appending(path: name, directoryHint: .notDirectory)
+  static func json(named name: String, in directory: URL = resourcesDirectory) throws -> Any {
+    let file = directory.appending(path: name, directoryHint: .notDirectory)
     let bytes = Array(try Data(contentsOf: file))
     // Lone surrogates become U+FFFD, as they do when JavaScript hands the
     // string to `new URL()`.

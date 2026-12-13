@@ -15,6 +15,11 @@ struct CheckLayoutPageTests {
     #expect(outcome == .checked(mismatches: ["div#wide data-expected-width: 60.0, got 70.0"]))
   }
 
+  @Test func loadsImagesFromFilesBesideThePage() async throws {
+    let outcome = try await outcome(of: "images.html")
+    #expect(outcome == .checked(mismatches: ["img#missing data-expected-width: 10.0, got 0.0"]))
+  }
+
   @Test func doesNotRunAPageWithNoChecksInItsMarkup() async throws {
     #expect(try await outcome(of: "no-checks.html") == .notRunYet(.noChecks))
   }

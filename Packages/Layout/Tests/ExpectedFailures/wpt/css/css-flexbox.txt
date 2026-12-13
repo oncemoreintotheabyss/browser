@@ -19,7 +19,6 @@ align-items-baseline-vert-rl-column-horz-table-item.html
 align-self-baseline-with-flex-wrap.html
 flex-aspect-ratio-img-column-011.html
 flex-aspect-ratio-img-column-017.html
-flex-aspect-ratio-img-row-005.html
 flex-aspect-ratio-img-row-013.html
 flex-base-size-ignores-min-max-width-003.html
 flex-basis-009.html
@@ -52,7 +51,6 @@ intrinsic-width-orthogonal-writing-mode.html
 max-width-violation.html
 percentage-heights-003.html
 percentage-heights-013.html
-quirks-auto-block-size-with-percentage-item.html
 svg-root-as-flex-item-006.html
 svg-root-as-flex-item-007.html
 table-as-item-cross-size.html

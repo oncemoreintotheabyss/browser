@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<title>A page whose images take their natural sizes</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/resources/check-layout-th.js"></script>
+<body onload="checkLayout('img')">
+<div style="display: flex">
+  <img id="loaded" src="support/10x10-green.png" data-expected-width="10" data-expected-height="10">
+  <img id="missing" src="support/missing.png" data-expected-width="10">
+</div>
+</body>

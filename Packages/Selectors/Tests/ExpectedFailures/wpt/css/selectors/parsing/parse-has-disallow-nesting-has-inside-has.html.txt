@@ -1,0 +1,1 @@
+".a:has(.b:has(.c))" should be an invalid selector

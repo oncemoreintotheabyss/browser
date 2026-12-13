@@ -1,16 +1,19 @@
+import ConformanceRunner
 import Foundation
+import JavaScriptCoreEngine
 import Testing
 import WPTSubtests
+import WPTTestharness
 
 /// The web-platform-tests `css/selectors` files that check matching with
-/// `querySelector()`, `querySelectorAll()`, `matches()`, or `closest()` on
-/// a page their scripts never change, run from the pinned checkout.
+/// `querySelector()`, `querySelectorAll()`, `matches()`, or `closest()`,
+/// run from the pinned checkout.
 ///
-/// Each page is parsed by `DocumentParser` into a `DOMTree`, and its
-/// scripts, the inline ones and the ones it loads, are run by
-/// ``PageScriptInterpreter``. The subtests are as many as `WPTSubtestCounter`
-/// counts; one that the interpreter does not run to the end, for any
-/// reason, fails.
+/// Each page runs through `WPTTestharness`: parsed by `DocumentParser`, its
+/// scripts run in JavaScriptCore with the DOM bindings, selectors parsed and
+/// matched by this package, and judged by upstream's own `testharness.js`.
+/// A subtest `WPTSubtestCounter` counts that the page never registered (its
+/// script stopped first) fails, so the file's total does not shrink.
 struct WPTSelectorMatchingTests {
   static let files: [String] = [
     "css/selectors/attribute-selector-escape.html",
@@ -36,61 +39,34 @@ struct WPTSelectorMatchingTests {
     "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
   ]
 
-  /// The files whose subtests come from a loop over the page's elements,
-  /// which the counter's empty stand-in DOM never enters, with how many
-  /// subtests a browser runs. The interpreter has to run them all.
-  static let subtestsFromMarkup: [String: Int] = [
-    "css/selectors/heading.html": 182
-  ]
-
+  @MainActor
   @Test(arguments: files)
   func matchingFile(path: String) throws {
-    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
-    let page = try TestPage(path: path, suite: ConformanceRatchet.suite)
-    let interpreter = PageScriptInterpreter(page: page)
-    for script in try file.scripts() {
-      if let source = script.source {
-        interpreter.run(source)
-      }
-    }
-
-    var counted = try WPTSubtestCounter().count(file)
-    if let expected = Self.subtestsFromMarkup[path] {
-      #expect(interpreter.results.count == expected, "\(path): \(interpreter.scriptErrors)")
-      counted = WPTSubtestCount(names: [], isExact: false)
-    }
-    let results = Self.results(interpreter, counted: counted)
+    let page = TestharnessPage(path: path, root: ConformanceRatchet.suite)
+    let results = try page.run(
+      engine: JavaScriptCoreEngine(), selectors: PageSelectors(), computedStyle: NoComputedStyle())
+    let counted = try WPTSubtestCounter().count(
+      WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite))
+    let cases = Self.cases(results, counted: counted)
     var failures: Set<String> = []
-    for (name, failure) in results {
-      guard let failure else { continue }
-      failures.insert(name)
+    for result in cases where result.outcome.isFailure {
+      failures.insert(result.id)
       if ProcessInfo.processInfo.environment["SELECTORS_WPT_VERBOSE"] != nil {
-        print("\(path): \(name): \(failure)")
+        print("\(path): \(result.id): \(result.outcome)")
       }
     }
-    try ConformanceRatchet.check(path: path, cases: results.map(\.name), failures: failures)
+    try ConformanceRatchet.check(path: path, cases: cases.map(\.id), failures: failures)
   }
 
-  /// Every subtest of the file, by name, with why it failed or `nil`.
-  ///
-  /// The counter and the interpreter run the same scripts, so their
-  /// subtests line up in order. The interpreter's names are used where it
-  /// has them: the counter's stand-in DOM is empty, so a name built from an
-  /// element (`target.textContent`, `scope.id`) comes out wrong there. A
-  /// subtest only the counter reached is one the interpreter did not run,
-  /// and fails.
-  static func results(_ interpreter: PageScriptInterpreter, counted: WPTSubtestCount)
-    -> [(name: String, failure: String?)]
-  {
-    let run = interpreter.results
-    #expect(
-      run.count <= counted.count || !counted.isExact,
-      "the interpreter ran more subtests than the counter counts")
-    let notRun = counted.names.dropFirst(run.count).map { name in
-      // testharness.js names a test that has no name after the title.
-      (name: name.isEmpty ? interpreter.page.title : name, failure: "not run" as String?)
+  /// Every case of the file, by a name that fits on one line: the subtests the page ran,
+  /// the harness when it did not complete cleanly, and, as errors, the subtests the
+  /// counter finds beyond those the page registered.
+  static func cases(_ results: TestharnessResults, counted: WPTSubtestCount) -> [CaseResult] {
+    let run = results.caseResults.filter(\.outcome.isRun)
+    let notRegistered = counted.names.dropFirst(results.subtests.count).map { name in
+      CaseResult(id: name, outcome: .error("not registered"))
     }
-    return (run + notRun).map { (lineSafe($0.name), $0.failure) }
+    return (run + notRegistered).map { CaseResult(id: lineSafe($0.id), outcome: $0.outcome) }
   }
 
   /// A subtest's name with line breaks written as `\n`, so that it fits on

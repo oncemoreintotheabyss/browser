@@ -6,8 +6,8 @@ import WebURL
 /// Serves `Tests/Fixtures/pages/` at `https://example.test/`, so no test
 /// touches the network. A file's MIME type comes from its extension; a name
 /// with no file behind it fails the way a host that cannot be found does.
-/// A name ending in `.attachment.html` is served as an attachment named
-/// `saved.html`. A name with `.404.` in it is served with a 404 status. A
+/// A name like `report.attachment.html` is served as an attachment named
+/// `saved` with the same extension. A name with `.404.` in it is served with a 404 status. A
 /// name starting `via-http-` is served as if redirected through the same
 /// path over `http` and back. A name with `.slow.` in it is answered after
 /// `slowDelay`. A name with `.hanging.` in it is answered only after
@@ -25,15 +25,17 @@ struct FixtureTransport: HTTPTransport {
       let name = segments.last,
       let body = FileManager.default.contents(atPath: Fixtures.page(name).path())
     else { throw NetworkError(.cannotFindHost, "\(url.serialized) has no fixture") }
+    let fileExtension = name.split(separator: ".").last.map(String.init) ?? ""
     let contentType =
-      switch name.split(separator: ".").last {
+      switch fileExtension {
+      case "bin": "application/octet-stream"
       case "css": "text/css"
       case "html": "text/html; charset=utf-8"
       case "png": "image/png"
       default: "text/plain"
       }
     let disposition =
-      name.hasSuffix(".attachment.html") ? "attachment; filename=\"saved.html\"" : nil
+      name.contains(".attachment.") ? "attachment; filename=\"saved.\(fileExtension)\"" : nil
     return TransportResponse(
       url: url, contentType: contentType, body: Array(body), contentDisposition: disposition,
       status: name.contains(".404.") ? 404 : 200, urlList: Self.urlList(to: url, name: name))

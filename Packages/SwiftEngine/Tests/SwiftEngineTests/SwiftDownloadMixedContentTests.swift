@@ -36,7 +36,7 @@ import Typesetting
     let started = try startCollecting()
     try await load("https://example.test/first.html")
 
-    try await load("http://example.test/plain.txt")
+    try await load("http://example.test/archive.bin")
 
     #expect(started().map(\.state) == [.blocked("insecure connection")])
     #expect(page.currentURL == URL(string: "https://example.test/first.html"))
@@ -47,7 +47,7 @@ import Typesetting
     let started = try startCollecting()
     try await load("https://example.test/first.html")
 
-    try await load("https://example.test/via-http-plain.txt")
+    try await load("https://example.test/via-http-archive.bin")
 
     #expect(started().map(\.state) == [.blocked("insecure connection")])
   }
@@ -69,7 +69,7 @@ import Typesetting
     defer { try? FileManager.default.removeItem(at: folder) }
     let started = try startCollecting()
     try await load("https://example.test/first.html")
-    try await load("http://example.test/plain.txt")
+    try await load("http://example.test/archive.bin")
     let blocked = try #require(started().first)
 
     blocked.retry()
@@ -83,7 +83,7 @@ import Typesetting
     let started = try startCollecting()
     try await load("http://example.test/first.html")
 
-    page.load(URL(string: "http://example.test/plain.txt")!)
+    page.load(URL(string: "http://example.test/archive.bin")!)
     try await wait { started().first?.state == .finished }
 
     #expect(started().count == 1)

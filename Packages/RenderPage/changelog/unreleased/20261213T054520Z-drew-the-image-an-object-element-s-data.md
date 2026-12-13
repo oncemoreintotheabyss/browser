@@ -1,0 +1,1 @@
+- Drew the image an object element's data names, read from a local file, and kept its fallback content when the file is not an image.

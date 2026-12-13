@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Style containment and counters: CSS Containment 2, section 3.4. Inside a style-contained element, counter-increment and counter-set make a new counter instead of changing one from outside; the element itself still changes it. Cases follow web-platform-tests' css/css-contain counter files. Each title says what the generated text or marker must be. -->
+<style>
+.contained { contain: style; }
+
+#outer-reset { counter-reset: a 9; }
+#outer-reset + .contained span { counter-increment: a 5; }
+#outer-reset + .contained span::after { content: counter(a); }
+
+#own { contain: style; counter-increment: b; }
+#own::before, #own::after { content: counters(b, ".") " "; }
+#own::after { counter-increment: b 2; }
+
+#set { contain: style; counter-set: c 1; }
+#set::before, #set::after { content: counters(c, ".") " "; }
+#set::after { counter-set: c 2; }
+
+#root-increment { contain: style; counter-increment: d 123; }
+#root-increment span { counter-increment: d 1; }
+#root-increment span::before { content: counter(d); }
+
+.item { contain: style; counter-increment: e; }
+.item::before { content: "[" counter(e) "] "; }
+
+#siblings .increment { counter-increment: f; }
+#siblings .increment::before { content: counters(f, ""); }
+#siblings .reset { counter-reset: f; }
+
+#visible { counter-reset: g 0; }
+#visible .test { counter-increment: g; }
+#visible .test::before { content: counters(g, "."); }
+
+#ordinal-pseudo li::before, #ordinal-pseudo li::after { content: counter(list-item); }
+
+#contents { counter-reset: h 0; }
+#contents .box { display: contents; contain: style; }
+#contents span { counter-increment: h; }
+#contents span::before { content: counters(h, "."); }
+
+#strict { contain: strict; }
+#content-keyword { contain: content; }
+.keywords { counter-reset: k 0; }
+.keywords span { counter-increment: k; }
+.keywords span::before { content: counters(k, "."); }
+</style>
+</head>
+<body>
+<div id="outer-reset"></div>
+<div class="contained"><span title="after '5': a new counter, not the outer 9"></span></div>
+
+<div id="own" title="before '1 ', after '1.2 ': the element increments the outer counter, its ::after makes a new one"></div>
+
+<div id="set" title="before '1 ', after '1.2 '"></div>
+
+<div id="root-increment">
+  <span title="before '1'"></span>
+  <span title="before '2'"></span>
+</div>
+
+<div class="item" title="[1]">A1
+  <div class="item" title="[1]">B1</div>
+  <div class="item" title="[2]">B2</div>
+</div>
+<div class="item" title="[2]">A2</div>
+<div class="item" title="[3]">A3</div>
+
+<div id="siblings">
+  <div class="increment" title="1"></div>
+  <div class="contained">
+    <div class="increment" title="11"></div>
+    <div class="reset"></div>
+    <div class="increment" title="11"></div>
+  </div>
+  <div class="increment" title="2"></div>
+  <div class="contained">
+    <div class="increment" title="21"></div>
+    <div class="increment" title="22"></div>
+  </div>
+  <div class="increment" title="3"></div>
+</div>
+
+<div id="visible">
+  <span><span style="counter-reset: g 5"></span></span>
+  <div class="contained"><span class="test" title="0.1"></span></div>
+</div>
+
+<ol id="ordinal">
+  <li title="1.">A</li>
+  <li title="2.">B</li>
+  <div class="contained">
+    <li title="1.">X</li>
+    <li title="2.">Y</li>
+  </div>
+  <li title="3.">C</li>
+  <li title="4.">D</li>
+</ol>
+
+<ol id="ordinal-item">
+  <li title="1.">A</li>
+  <li class="contained" title="2.: the item itself increments the list's counter">X</li>
+  <li class="contained" title="3.">Y</li>
+  <li title="4.">B</li>
+</ol>
+
+<ol id="ordinal-pseudo" start="10">
+  <li title="10A10">A</li>
+  <div class="contained">
+    <li title="1X1">X</li>
+  </div>
+  <li title="11B11">B</li>
+</ol>
+
+<div id="contents">
+  <div class="box"><span title="1: display contents makes no box, so no containment"></span></div>
+</div>
+
+<div class="keywords"><div id="strict"><span title="0.1: strict includes style"></span></div></div>
+<div class="keywords"><div id="content-keyword"><span title="0.1: content includes style"></span></div></div>
+</body>
+</html>

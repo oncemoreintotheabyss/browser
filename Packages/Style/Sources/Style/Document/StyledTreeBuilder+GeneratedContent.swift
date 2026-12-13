@@ -17,6 +17,19 @@ extension StyledTreeBuilder {
       set.instantiate(name, value: 0, isReversed: false, creator: creator, creatorParent: parent)
       return set[set.count - 1]
     }
+
+    /// Makes sure the innermost counter of `name` is one this element may
+    /// change. Inside a style-contained subtree, a counter from outside it
+    /// is not: "create a new counter" instead (CSS Containment 2, section
+    /// 3.4), nested within it.
+    mutating func makeChangeable(_ name: String, boundary: Int?) {
+      guard let boundary else {
+        _ = counter(name)
+        return
+      }
+      if let counter = set.innermost(name), counter.creator > boundary { return }
+      set.instantiate(name, value: 0, isReversed: false, creator: creator, creatorParent: parent)
+    }
   }
 
   /// The text of a `content` list. Quotes nest across the document in tree

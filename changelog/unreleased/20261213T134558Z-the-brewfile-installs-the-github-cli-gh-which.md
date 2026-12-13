@@ -1,0 +1,1 @@
+- The Brewfile installs the GitHub CLI (gh), which script/conformance-artifacts and the everyday workflow need.

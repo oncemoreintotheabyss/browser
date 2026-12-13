@@ -12,6 +12,7 @@ import Testing
 
   @Test(arguments: [
     ("binary.bin", "application/octet-stream"),
+    ("flac-signature.flac", "audio/flac"),
     ("gzip.gz", "application/x-gzip"),
     ("html-bold.html", "text/html"),
     ("html-comment.html", "text/html"),

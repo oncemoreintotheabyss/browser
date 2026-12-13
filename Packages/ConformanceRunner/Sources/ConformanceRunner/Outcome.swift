@@ -26,3 +26,14 @@ public enum Outcome: Equatable, Sendable {
   /// Whether the case ran and did not pass: what an expected-failure list names.
   public var isFailure: Bool { isRun && self != .pass }
 }
+
+extension Outcome: CustomStringConvertible {
+  public var description: String {
+    switch self {
+    case .error(let message): "error: \(message)"
+    case .fail(let expected, let actual): "expected \(expected), got \(actual)"
+    case .pass: "pass"
+    case .skip(let reason): "skipped: \(reason)"
+    }
+  }
+}

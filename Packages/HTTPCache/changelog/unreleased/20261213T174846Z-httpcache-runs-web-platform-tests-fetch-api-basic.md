@@ -1,0 +1,1 @@
+- HTTPCache runs web-platform-tests' fetch/api/basic/conditional-get.any.js through PrivateCache.

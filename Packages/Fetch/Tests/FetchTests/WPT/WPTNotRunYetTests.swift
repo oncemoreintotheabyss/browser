@@ -128,6 +128,7 @@ import WPTSubtests
   /// The upstream test files another package's ratchet runs and reports in the "wpt fetch"
   /// row: `HTTPCache` runs the HTTP cache's, through `PrivateCache`.
   static let filesRunElsewhere: Set<String> = [
+    "fetch/api/basic/conditional-get.any.js",
     "fetch/api/request/request-cache-default-conditional.any.js",
     "fetch/api/request/request-cache-default.any.js",
     "fetch/api/request/request-cache-force-cache.any.js",

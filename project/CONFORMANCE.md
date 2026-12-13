@@ -8,7 +8,7 @@ How a package reports its results is in the root [AGENT.md](../AGENT.md).
 A row whose package does not report its upstream total yet counts only what ran and says *subset*, and an area with such a row has at least the upstream total shown (≥).
 ✅ means every upstream test passes: the spec is done, as of the suite's revision.
 
-Updated 2026-12-13 at commit `cdf913c`.
+Updated 2026-12-13 at commit `72f70fc`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -16,13 +16,13 @@ Updated 2026-12-13 at commit `cdf913c`.
 
 | Area             |   Passing |       Ran |  Upstream | Percent | Progress             |
 | :--------------- | --------: | --------: | --------: | ------: | :------------------- |
-| CSS              |    20,598 |    24,053 |    42,389 |   48.5% | █████████▋░░░░░░░░░░ |
+| CSS              |    20,601 |    24,053 |    42,389 |   48.5% | █████████▋░░░░░░░░░░ |
 | HTML             |    10,928 |    10,950 |    10,954 |   99.7% | ███████████████████▉ |
 | JavaScript       |   139,330 |   160,018 |   281,206 |   49.5% | █████████▉░░░░░░░░░░ |
 | Networking       |    59,650 |    59,749 |    78,880 |   75.6% | ███████████████░░░░░ |
 | Text             |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
 | URL and encoding | 1,149,437 | 1,149,455 | 1,151,102 |   99.8% | ███████████████████▉ |
-| Total            | 2,261,229 | 2,285,511 | 2,445,817 |   92.4% | ██████████████████▍░ |
+| Total            | 2,261,232 | 2,285,511 | 2,445,817 |   92.4% | ██████████████████▍░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -67,7 +67,7 @@ Updated 2026-12-13 at commit `cdf913c`.
 | JSLexer        | test262 reject                         |    320 |   35.3% |
 | WebIDL         | wpt webidl                             |    334 |    0.0% |
 | JSParser       | test262 parse                          |    419 |   98.8% |
-| RenderPage     | wpt css reftests                       |    577 |   49.7% |
+| RenderPage     | wpt css reftests                       |    575 |   49.9% |
 | Style          | wpt css-cascade                        |    642 |    6.8% |
 | WebSecurity    | wpt upgrade-insecure-requests          |    658 |   32.9% |
 | TextEncoding   | wpt encoding                           |    676 |   99.9% |
@@ -78,7 +78,7 @@ Updated 2026-12-13 at commit `cdf913c`.
 | WebSecurity    | wpt mixed-content                      |  1,742 |   23.7% |
 | WebSecurity    | wpt content-security-policy            |  1,817 |   58.9% |
 | Style          | wpt css-color                          |  2,024 |   84.5% |
-| Layout         | wpt css-flexbox                        |  2,545 |    3.4% |
+| Layout         | wpt css-flexbox                        |  2,544 |    3.4% |
 | Style          | css-parsing-tests color                |  2,763 |   65.7% |
 | JSInterpreter  | test262 staging                        |  2,791 |    0.0% |
 | Selectors      | wpt css/selectors                      |  3,798 |   28.8% |
@@ -137,10 +137,10 @@ Updated 2026-12-13 at commit `cdf913c`.
 | JSParser       | test262 parse                          | `test262/test`                                         | `44cb921` |    36,885 |    37,304 |    37,304 |   98.8% | ███████████████████▊ | 419 to go    |
 | JSParser       | test262 reject                         | `test262/test`                                         | `44cb921` |     8,300 |     8,300 |     8,300 |  100.0% | ████████████████████ | ✅            |
 | JSRegExp       | test262 generated RegExp               | `test262/test/built-ins/RegExp`                        | `44cb921` |       583 |       583 |       583 |  100.0% | ████████████████████ | ✅            |
-| Layout         | wpt css-flexbox                        | `wpt/css/css-flexbox`                                  | `81d7e26` |        91 |       194 |     2,636 |    3.4% | ▋░░░░░░░░░░░░░░░░░░░ | 2,545 to go  |
+| Layout         | wpt css-flexbox                        | `wpt/css/css-flexbox`                                  | `81d7e26` |        92 |       194 |     2,636 |    3.4% | ▋░░░░░░░░░░░░░░░░░░░ | 2,544 to go  |
 | MIMESniffing   | wpt mimesniff                          | `wpt/mimesniff`                                        | `81d7e26` |     2,077 |     2,082 |     3,057 |   67.9% | █████████████▌░░░░░░ | 980 to go    |
 | QPACK          | qifs                                   | `qifs/encoded/qpack-06`                                | `da52cd9` |       528 |       528 |       528 |  100.0% | ████████████████████ | ✅            |
-| RenderPage     | wpt css reftests                       | `wpt/css`                                              | `81d7e26` |       572 |     1,045 |     1,149 |   49.7% | █████████▉░░░░░░░░░░ | 577 to go    |
+| RenderPage     | wpt css reftests                       | `wpt/css`                                              | `81d7e26` |       574 |     1,045 |     1,149 |   49.9% | █████████▉░░░░░░░░░░ | 575 to go    |
 | Selectors      | wpt css/selectors                      | `wpt/css/selectors`                                    | `81d7e26` |     1,541 |     1,563 |     5,339 |   28.8% | █████▊░░░░░░░░░░░░░░ | 3,798 to go  |
 | Style          | css-parsing-tests color                | `css-parsing-tests`                                    | `203ce36` |     5,298 |     8,061 |     8,061 |   65.7% | █████████████▏░░░░░░ | 2,763 to go  |
 | Style          | wpt css-cascade                        | `wpt/css/css-cascade`                                  | `81d7e26` |        47 |        47 |       689 |    6.8% | █▎░░░░░░░░░░░░░░░░░░ | 642 to go    |
@@ -170,6 +170,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-13 | `72f70fc` | 2,261,232 | 2,285,511 |   98.9% |
 | 2026-12-13 | `cdf913c` | 2,261,229 | 2,285,511 |   98.9% |
 | 2026-12-12 | `8254c4b` | 2,227,341 | 2,256,436 |   98.7% |
 | 2026-12-12 | `53037ab` | 2,217,505 | 2,255,059 |   98.3% |

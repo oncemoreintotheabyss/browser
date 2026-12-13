@@ -1,0 +1,1 @@
+- Counted web-platform-tests cookiestore and storage-access-api as not run yet, as their own rows.

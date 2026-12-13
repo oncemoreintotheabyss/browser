@@ -16,6 +16,8 @@ extension TypePattern {
     riff(Array("RIFF".utf8), Array("AVI ".utf8), essence: "video/avi"),
     // "RIFF", four bytes, "WAVE".
     riff(Array("RIFF".utf8), Array("WAVE".utf8), essence: "audio/wave"),
+    // "fLaC", the FLAC signature: not in the standard yet, the row whatwg/mimesniff#219 adds.
+    TypePattern(exactly: Array("fLaC".utf8), essence: "audio/flac"),
   ]
 
   /// A four-byte chunk name, four bytes of any value, and a four-byte form type.

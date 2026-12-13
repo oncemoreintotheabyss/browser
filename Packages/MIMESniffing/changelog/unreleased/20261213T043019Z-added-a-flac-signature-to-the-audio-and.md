@@ -1,0 +1,1 @@
+- Added a FLAC signature to the audio and video type patterns, as whatwg/mimesniff#219 proposes; media-sniff.window.js now passes 42 of 42.

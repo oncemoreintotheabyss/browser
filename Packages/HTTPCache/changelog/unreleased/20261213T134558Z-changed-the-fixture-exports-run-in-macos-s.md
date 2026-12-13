@@ -1,0 +1,1 @@
+- The fixture exports run in macOS's `jsc` shell instead of Node.

@@ -1,0 +1,1 @@
+- Added for await, with %AsyncFromSyncIteratorPrototype% for sync iterables.

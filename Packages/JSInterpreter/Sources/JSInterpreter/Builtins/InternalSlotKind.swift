@@ -8,6 +8,9 @@ enum InternalSlotKind: UInt8 {
   /// once done), [[ArrayLikeNextIndex]] in `values[1]`, and its kind in
   /// `values[2]` (0 keys, 1 values, 2 entries).
   case arrayIterator
+  /// An Async-from-Sync Iterator's [[SyncIteratorRecord]]: the iterator in
+  /// `values[0]` and its `next` method in `values[1]`.
+  case asyncFromSyncIterator
   /// An async function's record: its suspended frame, as a generator's
   /// (`GeneratorSlot` naming each value), and its promise.
   case asyncFunction

@@ -6,10 +6,6 @@ expression-yield-star-before-newline.js strict
 named-eval-var-scope-syntax-err.js sloppy
 named-no-strict-reassign-fn-name-in-body-in-eval.js sloppy
 named-strict-error-reassign-fn-name-in-body-in-eval.js strict
-named-yield-promise-reject-next-for-await-of-async-iterator.js sloppy
-named-yield-promise-reject-next-for-await-of-async-iterator.js strict
-named-yield-promise-reject-next-for-await-of-sync-iterator.js sloppy
-named-yield-promise-reject-next-for-await-of-sync-iterator.js strict
 named-yield-promise-reject-next-yield-star-async-iterator.js sloppy
 named-yield-promise-reject-next-yield-star-async-iterator.js strict
 named-yield-promise-reject-next-yield-star-sync-iterator.js sloppy
@@ -126,10 +122,6 @@ named-yield-star-sync-return.js sloppy
 named-yield-star-sync-return.js strict
 named-yield-star-sync-throw.js sloppy
 named-yield-star-sync-throw.js strict
-yield-promise-reject-next-for-await-of-async-iterator.js sloppy
-yield-promise-reject-next-for-await-of-async-iterator.js strict
-yield-promise-reject-next-for-await-of-sync-iterator.js sloppy
-yield-promise-reject-next-for-await-of-sync-iterator.js strict
 yield-promise-reject-next-yield-star-async-iterator.js sloppy
 yield-promise-reject-next-yield-star-async-iterator.js strict
 yield-promise-reject-next-yield-star-sync-iterator.js sloppy

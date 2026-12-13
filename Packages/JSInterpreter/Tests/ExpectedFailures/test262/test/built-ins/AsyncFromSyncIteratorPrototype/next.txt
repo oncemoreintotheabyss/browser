@@ -1,9 +1,3 @@
-absent-value-not-passed.js sloppy
-absent-value-not-passed.js strict
-for-await-iterator-next-rejected-promise-close.js sloppy
-for-await-iterator-next-rejected-promise-close.js strict
-for-await-next-rejected-promise-close.js sloppy
-for-await-next-rejected-promise-close.js strict
 iterator-result-poisoned-done.js sloppy
 iterator-result-poisoned-done.js strict
 iterator-result-poisoned-value.js sloppy

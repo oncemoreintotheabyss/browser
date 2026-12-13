@@ -295,6 +295,26 @@ public enum Instruction: Hashable, Sendable {
   case iteratorClose(Register, Bool)
   /// The rest of an iterator's values, in a new array.
   case iteratorRest(Register, Register)
+  /// GetIterator with the async hint, for `for await`: the same operands
+  /// as `getIterator`. A sync iterator is wrapped
+  /// (CreateAsyncFromSyncIterator).
+  case getAsyncIterator(Register, Register)
+  /// Calls the record's `next` method with no arguments: destination,
+  /// iterator record. The result is not checked; `for await` awaits it
+  /// first.
+  case iteratorNext(Register, Register)
+  /// IteratorComplete and IteratorValue of a result: destination, result;
+  /// jumps to the label when it is done. A result that is not an object is
+  /// a TypeError.
+  case iteratorResultValue(Register, Register, Label)
+  /// The start of AsyncIteratorClose, unless the record is done: marks it
+  /// done and calls the iterator's `return` method, with the result (still
+  /// to be awaited) in the destination. Destination, iterator record;
+  /// jumps to the label when there is no `return` method.
+  case asyncIteratorReturn(Register, Register, Label)
+  /// Throws a TypeError unless the register holds an object: the awaited
+  /// result of an async iterator's `return`.
+  case throwIfNotObject(Register)
   /// Three registers from the first (the keys, the position, the object),
   /// and the object.
   case forInPrepare(Register, Register)

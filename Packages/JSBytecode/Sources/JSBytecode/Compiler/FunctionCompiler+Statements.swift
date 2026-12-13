@@ -28,8 +28,11 @@ extension FunctionCompiler {
     case .forInStatement(let left, let right, let body):
       try compileForIn(node, left, right, body)
     case .forOfStatement(let left, let right, let body, let isAwait):
-      if isAwait { throw error("for await is not supported yet", at: node) }
-      try compileForOf(node, left, right, body)
+      if isAwait {
+        try compileForAwait(node, left, right, body)
+      } else {
+        try compileForOf(node, left, right, body)
+      }
     case .labeledStatement(let label, let body): try compileLabeled(label, body)
     case .breakStatement(let label): try compileBreak(label, at: node)
     case .continueStatement(let label): try compileContinue(label, at: node)

@@ -1,0 +1,43 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = first
+  global function n0
+  f0:
+    normal "first" [async] length 1 parameters 1 registers 16
+      0 nop
+      1 asyncFunctionStart(r4)
+      2 getAsyncIterator(r7, r2)
+      3 iteratorNext(r11, r7)
+      4 await(r12, r11, r4)
+      5 jumpIfFalse(r13, @7)
+      6 throw(r12)
+      7 move(r11, r12)
+      8 iteratorResultValue(r11, r11, @25)
+      9 move(r6, r11)
+      10 jumpIfFalse(r6, @18)
+      11 asyncIteratorReturn(r12, r7, @17)
+      12 await(r13, r12, r4)
+      13 jumpIfFalse(r14, @15)
+      14 throw(r13)
+      15 move(r12, r13)
+      16 throwIfNotObject(r12)
+      17 asyncFunctionResolve(r4, r6)
+      18 jump(@3)
+      19 asyncIteratorReturn(r12, r7, @24)
+      20 await(r14, r12, r4)
+      21 jumpIfFalse(r15, @23)
+      22 throw(r14)
+      23 move(r12, r14)
+      24 throw(r10)
+      25 loadUndefined(r5)
+      26 asyncFunctionResolve(r4, r5)
+      27 asyncFunctionReject(r4, r6)
+      n0 = item
+      handler [9, 18) -> @19 in r10
+      handler [19, 24) -> @24 in r13
+      handler [2, 27) -> @27 in r6

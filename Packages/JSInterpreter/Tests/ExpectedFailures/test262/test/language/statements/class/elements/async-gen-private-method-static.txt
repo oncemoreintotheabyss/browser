@@ -1,7 +1,3 @@
-yield-promise-reject-next-for-await-of-async-iterator.js sloppy
-yield-promise-reject-next-for-await-of-async-iterator.js strict
-yield-promise-reject-next-for-await-of-sync-iterator.js sloppy
-yield-promise-reject-next-for-await-of-sync-iterator.js strict
 yield-promise-reject-next-yield-star-async-iterator.js sloppy
 yield-promise-reject-next-yield-star-async-iterator.js strict
 yield-promise-reject-next-yield-star-sync-iterator.js sloppy

@@ -1,0 +1,1 @@
+- Added for await: getAsyncIterator, iteratorNext, iteratorResultValue, asyncIteratorReturn, and throwIfNotObject.

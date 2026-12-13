@@ -12,8 +12,9 @@ struct ControlEntry {
     case labeledBlock
     /// A `try` with a `finally`, which every exit runs first.
     case finally(FinallyState)
-    /// A `for-of` loop's iterator, which every exit but `continue` closes.
-    case iterator(Register)
+    /// A `for-of` or `for await` loop's iterator, which every exit but
+    /// `continue` closes (awaiting its `return` for `for await`).
+    case iterator(Register, isAsync: Bool)
   }
 
   var kind: Kind

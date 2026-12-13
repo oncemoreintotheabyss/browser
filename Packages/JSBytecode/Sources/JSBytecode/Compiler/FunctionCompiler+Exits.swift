@@ -34,9 +34,9 @@ extension FunctionCompiler {
     var index = controls.count - 1
     while index > target {
       switch controls[index].kind {
-      case .iterator(let record):
+      case .iterator(let record, let isAsync):
         // `continue` to the loop the iterator belongs to keeps it open.
-        if !(isContinue && index == target + 1) { emit(.iteratorClose(record, false)) }
+        if !(isContinue && index == target + 1) { emitIteratorClose(record, isAsync: isAsync) }
       case .finally(var state):
         enterFinally(&state, for: .jump(entry: target, isContinue: isContinue))
         controls[index].kind = .finally(state)
@@ -56,7 +56,7 @@ extension FunctionCompiler {
   mutating func emitReturn(_ value: Register) {
     for index in controls.indices.reversed() {
       switch controls[index].kind {
-      case .iterator(let record): emit(.iteratorClose(record, false))
+      case .iterator(let record, let isAsync): emitIteratorClose(record, isAsync: isAsync)
       case .finally(var state):
         emit(.move(state.completionValue, value))
         enterFinally(&state, for: .return)

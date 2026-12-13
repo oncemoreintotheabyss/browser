@@ -31,12 +31,16 @@ module Conformance
     # The fields as a results file has them, keys sorted; the ones
     # ConformanceRunner adds only when they are not zero.
     def to_data
-      keys = ResultFields::COUNTS.merge(ResultFields::TEXTS).sort
-      data = keys.to_h { |key, name| [key, public_send(name)] }
+      data = ResultFields::COUNTS.merge(ResultFields::TEXTS).transform_values { public_send(it) }
       data['upstreamTotal'] = upstream_total if upstream_total
-      ResultFields::RUNNER_COUNTS.each { |key, name| data[key] = public_send(name) if public_send(name).positive? }
-      data['skipReasons'] = skip_reasons if skip_reasons.any?
-      data.sort.to_h
+      data.merge(runner_data).sort.to_h
+    end
+
+    private
+
+    def runner_data
+      counts = ResultFields::RUNNER_COUNTS.to_h { |key, name| [key, public_send(name)] }.select { _2.positive? }
+      skip_reasons.any? ? counts.merge('skipReasons' => skip_reasons) : counts
     end
   end
 
@@ -54,18 +58,20 @@ module Conformance
 
     def to_h
       result = texts.merge(counts).merge(runner_counts)
-      if result.fetch(:total).zero? && !upstream_total&.positive?
-        invalid('total is zero: was the suite fetched? A file not run yet gives its upstreamTotal.')
-      end
-      invalid('passing is more than total') if result.fetch(:passing) > result.fetch(:total)
-      invalid('errors are more than the tests that did not pass') if result.fetch(:errors) > failing(result)
-
+      check_counts(result)
       result.merge(skip_reasons: skip_reasons(result.fetch(:skipped)), upstream_total:)
     end
 
     private
 
-    def failing(result) = result.fetch(:total) - result.fetch(:passing)
+    def check_counts(result)
+      total, passing = result.values_at(:total, :passing)
+      if total.zero? && !upstream_total&.positive?
+        invalid('total is zero: was the suite fetched? A file not run yet gives its upstreamTotal.')
+      end
+      invalid('passing is more than total') if passing > total
+      invalid('errors are more than the tests that did not pass') if result.fetch(:errors) > total - passing
+    end
 
     def upstream_total
       return nil unless @fields.key?('upstreamTotal')

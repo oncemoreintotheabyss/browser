@@ -8,6 +8,9 @@ module Conformance
   # Every result found in some folders, the report's rows, and totals by area
   # and overall.
   class Summary
+    # The counts a row adds up from its results.
+    SUMMED = %i[errata errors expected_failures passing skipped total].freeze
+
     attr_reader :results
 
     # Reads every results file under the folders, at any depth.
@@ -59,22 +62,19 @@ module Conformance
 
     def row(results)
       results.first.with(
-        errata:            results.sum(&:errata),
-        errors:            results.sum(&:errors),
-        expected_failures: results.sum(&:expected_failures),
-        skip_reasons:      skip_reasons(results),
-        skipped:           results.sum(&:skipped),
-        passing:           results.sum(&:passing),
-        path:              common_path(results.map(&:path)),
-        revision:          results.map(&:revision).uniq.join(' '),
-        total:             results.sum(&:total),
-        upstream_total:    upstream_total(results)
+        **SUMMED.to_h { |count| [count, results.sum(&count)] },
+        path:           common_path(results.map(&:path)),
+        revision:       results.map(&:revision).uniq.join(' '),
+        skip_reasons:   skip_reasons(results),
+        upstream_total: upstream_total(results)
       )
     end
 
     # How many tests of the row each reason skipped.
     def skip_reasons(results)
-      results.map(&:skip_reasons).reduce { |sum, reasons| sum.merge(reasons) { |_reason, first, second| first + second } }
+      results.map(&:skip_reasons).reduce do |sum, reasons|
+        sum.merge(reasons) { |_reason, first, second| first + second }
+      end
     end
 
     def upstream_total(results)

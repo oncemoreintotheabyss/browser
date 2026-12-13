@@ -1,0 +1,1 @@
+- Added objectElements(in:) and markObjects(in:content:), so an object showing an image is a replaced element.

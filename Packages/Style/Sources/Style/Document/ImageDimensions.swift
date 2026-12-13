@@ -1,12 +1,13 @@
 import DOM
 import StyleOutput
 
-/// An `img` element's `width` and `height` attributes as presentational
-/// hints.
+/// An `img` or `object` element's `width` and `height` attributes as
+/// presentational hints.
 ///
 /// [HTML Standard, section 15.4.3](https://html.spec.whatwg.org/multipage/rendering.html#attributes-for-embedded-content-and-images):
 /// "The following elements are expected to treat their width and height
-/// attributes as maps to the dimension properties: [...] img elements"; an
+/// attributes as maps to the dimension properties: [...] img elements;
+/// [...] object elements"; an
 /// attribute that "maps to the dimension property" is parsed with "the
 /// rules for parsing dimension values" and, if that "doesn't generate an
 /// error or return nothing, the user agent is expected to use the parsed

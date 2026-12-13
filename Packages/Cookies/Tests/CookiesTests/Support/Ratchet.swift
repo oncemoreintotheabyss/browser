@@ -1,25 +1,33 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
-/// One case of an upstream test file and whether it passed.
+/// One case of an upstream test file and whether it passed. It shadows ConformanceRunner's
+/// `Outcome` in this target; `result` turns it into a `CaseResult`.
 struct Outcome {
   var name: String
   var passed: Bool
+
+  var result: CaseResult {
+    CaseResult(
+      id: name,
+      outcome: passed ? .pass : .fail(expected: "what upstream asserts", actual: "something else"))
+  }
 }
 
-/// The conformance ratchet: each upstream test file or folder has a list of the cases expected
-/// to fail in `Tests/ExpectedFailures/`, at its path in `Suites/` plus `.txt`. A missing list
-/// means no expected failures. A failure not on the list fails the run, and so does a listed
-/// case that passes, so the lists only shrink.
+/// The conformance ratchet, on ConformanceRunner, whose `Ratchet` this shadows in this target:
+/// each upstream test file or folder has a list of the cases expected to fail in
+/// `Tests/ExpectedFailures/`, at its path in `Suites/` plus `.txt`. A missing list means no
+/// expected failures. A failure not on the list fails the run, and so does a listed case that
+/// passes, so the lists only shrink.
 ///
-/// Set `COOKIES_UPDATE_EXPECTED_FAILURES=1` to rewrite the lists instead of checking them, then
-/// check that the diff only removes lines.
+/// `CONFORMANCE_RATCHET=tighten` drops the cases that pass from the lists, and
+/// `CONFORMANCE_RATCHET=record` rewrites them; check that the diff only removes lines.
 struct Ratchet {
-  static let isUpdating =
-    ProcessInfo.processInfo.environment["COOKIES_UPDATE_EXPECTED_FAILURES"] == "1"
+  static let folders = PackageFolders(package: Suite.package)
 
   /// The row of the repo's conformance report, such as `http-state parser`, or nil for cases
-  /// ported from an upstream file rather than read from it, which are not reported.
+  /// ported from an upstream file rather than read from it, which are checked but not reported.
   let name: String?
 
   /// The suite's folder in `Suites/`, such as `http-state`.
@@ -28,64 +36,32 @@ struct Ratchet {
   /// The upstream file or folder inside the suite, such as `tests/data/parser`.
   let path: String
 
-  /// How many tests upstream has for `path`, run here or not; nil when every one is run.
+  /// How many tests upstream has for `path`, run here or not; nil when every one is run. The
+  /// cases not run are skipped, named `not ported 1`, `not ported 2`, and so on.
   var upstreamTotal: Int?
-
-  private var listURL: URL {
-    Suite.package.appending(path: "Tests/ExpectedFailures/\(suite)/\(path).txt")
-  }
 
   /// Checks every case's outcome and reports the counts.
   func check(_ outcomes: [Outcome], sourceLocation: SourceLocation = #_sourceLocation) throws {
-    let failures = Set(outcomes.filter { !$0.passed }.map(\.name))
-    let passes = Set(outcomes.filter(\.passed).map(\.name))
-    let expected = read()
-    let passing = outcomes.count { $0.passed }
-    print("CONFORMANCE \(suite)/\(path): \(passing) of \(outcomes.count) passing")
-    if let name {
-      try ConformanceResult(
-        name: name,
-        area: .networking,
-        suite: suite,
-        path: path,
-        passing: passing,
-        total: outcomes.count,
-        upstreamTotal: max(upstreamTotal ?? outcomes.count, outcomes.count),
-        expectedFailures: expected.count
-      ).write()
+    let missing = max(0, (upstreamTotal ?? outcomes.count) - outcomes.count)
+    let skipped = (0..<missing).map { index in
+      CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
-
-    if Self.isUpdating {
-      try write(failures)
-      return
-    }
-    for name in failures.subtracting(expected).sorted() {
-      Issue.record("\(suite)/\(path): unexpected failure: \(name)", sourceLocation: sourceLocation)
-    }
-    for name in expected.intersection(passes).sorted() {
-      Issue.record(
-        "\(suite)/\(path): unexpected pass, remove it from the list: \(name)",
-        sourceLocation: sourceLocation
-      )
-    }
+    let row = ReportRow(name: name ?? "not reported", area: .networking, suite: suite, path: path)
+    var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
+    ratchet.isReported = name != nil
+    try ratchet.check(Self.numbered(outcomes) + skipped, sourceLocation: sourceLocation)
   }
 
-  private func read() -> Set<String> {
-    guard let text = try? String(contentsOf: listURL, encoding: .utf8) else { return [] }
-
-    return Set(text.split(separator: "\n").map(String.init))
-  }
-
-  private func write(_ failures: Set<String>) throws {
-    guard !failures.isEmpty else {
-      try? FileManager.default.removeItem(at: listURL)
-      return
+  /// The outcomes as cases, a repeated name numbered as `WPTSubtestCases` numbers a repeated
+  /// subtest: `name`, then `name (2)`. An upstream file can hold the same input twice.
+  static func numbered(_ outcomes: [Outcome]) -> [CaseResult] {
+    var seen: [String: Int] = [:]
+    return outcomes.map { outcome in
+      seen[outcome.name, default: 0] += 1
+      let count = seen[outcome.name, default: 1]
+      let result = outcome.result
+      guard count > 1 else { return result }
+      return CaseResult(id: "\(result.id) (\(count))", outcome: result.outcome)
     }
-    try FileManager.default.createDirectory(
-      at: listURL.deletingLastPathComponent(),
-      withIntermediateDirectories: true
-    )
-    let text = failures.sorted().map { $0 + "\n" }.joined()
-    try text.write(to: listURL, atomically: true, encoding: .utf8)
   }
 }

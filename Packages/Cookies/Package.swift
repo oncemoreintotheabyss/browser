@@ -16,6 +16,8 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../WebURL"),
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     // Tests only: counts the subtests of web-platform-tests' cookie files.
     .package(path: "../WPTSubtests"),
   ],
@@ -32,7 +34,7 @@ let package = Package(
     ),
     .testTarget(
       name: "CookiesTests",
-      dependencies: ["Cookies", "WebURL", "WPTSubtests"],
+      dependencies: ["ConformanceRunner", "Cookies", "WebURL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- Added the Zstandard package: a decode-only Swift wrapper around Meta's libzstd 1.6.0, tested against zstd's golden decompression files.

@@ -1,0 +1,1 @@
+- SwiftEngine gives Fetch JSParser for opaque-response blocking, so a no-cors body that is not a script is blocked.

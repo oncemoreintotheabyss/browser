@@ -1,0 +1,81 @@
+import ConformanceRunner
+import DOM
+import DocumentParser
+import Foundation
+import JavaScriptCoreEngine
+import ScriptEngineInterface
+import Testing
+import WPTTestharness
+
+/// Selectors that never parse: the fixture pages do not use them.
+private struct NoSelectors: SelectorParsing {
+  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
+    throw .syntax
+  }
+}
+
+/// Computed style with no properties.
+private struct NoComputedStyle: ComputedStyleReading {
+  func propertyValue(
+    _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
+  ) -> String {
+    ""
+  }
+}
+
+@MainActor
+@Suite struct TestharnessPageTests {
+  private static let package = URL(filePath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+
+  private func run(_ name: String) throws -> TestharnessResults {
+    let page = TestharnessPage(
+      path: name,
+      root: Self.package.appending(path: "Tests/Fixtures/wpt"),
+      resources: Self.package.appending(path: "Suites/wpt/resources"))
+    return try page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle())
+  }
+
+  @Test func subtestsThatReadThePagePassAndFailOnTheirOwn() throws {
+    let results = try run("dom-checks.html")
+
+    #expect(
+      results.caseResults == [
+        CaseResult(id: "passes without the DOM", outcome: .pass),
+        CaseResult(id: "reads an element by its ID", outcome: .pass),
+        CaseResult(
+          id: "fails",
+          outcome: .fail(
+            expected: "PASS", actual: "assert_equals: expected \"other\" but got \"text\"")),
+      ]
+    )
+  }
+
+  @Test func timersPromisesAndTheLoadEventRun() throws {
+    let results = try run("asynchronous.html")
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.subtests.map(\.status) == [.pass, .pass, .pass])
+  }
+
+  @Test func aSubtestThatNeverFinishesTimesOutWithTheHarness() throws {
+    let results = try run("times-out.html")
+
+    #expect(
+      results.caseResults == [
+        CaseResult(id: "finishes", outcome: .pass),
+        CaseResult(id: "never finishes", outcome: .error("TIMEOUT")),
+        CaseResult(id: TestharnessResults.harnessCaseID, outcome: .error("harness timed out")),
+      ]
+    )
+  }
+
+  @Test func anUncaughtExceptionIsAnErrorOfThePage() throws {
+    let results = try run("missing-api.html")
+
+    #expect(results.subtests.map(\.name) == ["registered before the error"])
+    #expect(results.caseResults.last?.id == TestharnessResults.harnessCaseID)
+    #expect(results.caseResults.last?.outcome.isFailure == true)
+  }
+}

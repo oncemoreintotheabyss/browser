@@ -1,0 +1,57 @@
+import DocumentParser
+import Foundation
+import PageScripts
+import ScriptEngineInterface
+
+/// The external scripts of a test page, read from the checkout as the server would serve
+/// them, by their `src` as written.
+struct PageScriptFiles {
+  let page: TestharnessPage
+
+  /// The path web-platform-tests' server gives its test runner's own report script.
+  static let reportPath = "/resources/testharnessreport.js"
+
+  /// Every external script the page loads that exists, by `src`. A missing one is left
+  /// out, so it fails to load, as a 404 would.
+  func sources(for html: String) throws -> [String: ScriptSource] {
+    var tree = DocumentTree()
+    let document = tree.parseDocument(html)
+    var sources: [String: ScriptSource] = [:]
+    for source in ExternalScripts.sources(in: tree, document: document) {
+      guard let path = servedPath(of: source) else { continue }
+      let url = TestharnessPage.origin + path
+      if path == Self.reportPath {
+        sources[source] = ScriptSource(text: try Self.reportScript(), url: url)
+      } else if let text = try? String(contentsOf: file(at: path), encoding: .utf8) {
+        sources[source] = ScriptSource(text: text, url: url)
+      }
+    }
+    return sources
+  }
+
+  /// The path from the root that `source` names, relative to the page: what a server would
+  /// look up, without the query or fragment. Nil for another origin.
+  func servedPath(of source: String) -> String? {
+    guard let base = URL(string: page.url), let resolved = URL(string: source, relativeTo: base),
+      resolved.absoluteURL.host() == base.host()
+    else { return nil }
+    return resolved.absoluteURL.path(percentEncoded: false)
+  }
+
+  /// The file the server would serve for `path`.
+  private func file(at path: String) -> URL {
+    let resourcesPrefix = "/resources/"
+    if let resources = page.resources, path.hasPrefix(resourcesPrefix) {
+      return resources.appending(path: String(path.dropFirst(resourcesPrefix.count)))
+    }
+    return page.root.appending(path: String(path.dropFirst()))
+  }
+
+  static func reportScript() throws -> String {
+    guard
+      let url = Bundle.module.url(
+        forResource: "testharnessreport", withExtension: "js", subdirectory: "Resources")
+    else { preconditionFailure("No testharnessreport.js in the package's resources") }
+    return try String(contentsOf: url, encoding: .utf8)
+  }
+}

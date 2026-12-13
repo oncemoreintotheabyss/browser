@@ -1,0 +1,1 @@
+- A Request's or Response's body is a ReadableStream, and either can be made from one.

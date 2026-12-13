@@ -1,5 +1,5 @@
 // The Body mixin of Request and Response, for bodies held whole: null, strings, buffer
-// sources, Blob, FormData, and URLSearchParams. Stream bodies are not here yet.
+// sources, Blob, FormData, and URLSearchParams, and for ReadableStream bodies.
 // https://fetch.spec.whatwg.org/#body-mixin
 (function (native, bindings) {
   "use strict";
@@ -11,6 +11,12 @@
   // "Extract a body": its bytes and the type it implies.
   // https://fetch.spec.whatwg.org/#concept-bodyinit-extract
   bindings.extractBody = function (object) {
+    if (bindings.isReadableStream(object)) {
+      if (bindings.isStreamDisturbed(object) || bindings.isStreamLocked(object)) {
+        throw new TypeError("The stream is locked or has been read");
+      }
+      return { bytes: null, stream: object, type: null };
+    }
     const blob = bindings.blobState(object);
     if (blob !== undefined) return { bytes: blob.bytes.slice(), type: blob.type === "" ? null : blob.type };
     const entries = bindings.formDataEntries(object);
@@ -38,10 +44,40 @@
     return { bytes: utf8Encode(`${object}`), type: "text/plain;charset=UTF-8" };
   };
 
-  // Each Request's or Response's body: null, or its bytes, and whether it was read.
+  // Each Request's or Response's body: its bytes when they are known, its stream once there
+  // is one, and whether it was read other than through the stream. A body made from a
+  // ReadableStream has only the stream; a body of bytes gets a stream when a script asks.
   const bodies = new WeakMap();
-  bindings.setBody = (object, bytes) => bodies.set(object, { bytes, used: false });
+  bindings.setBody = (object, bytes, stream = null) => bodies.set(object, { bytes, stream, used: false });
   bindings.bodyOf = (object) => bodies.get(object);
+
+  const hasBody = (body) => body.bytes !== null || body.stream !== null;
+  const isDisturbed = (body) => body.used || (body.stream !== null && bindings.isStreamDisturbed(body.stream));
+
+  // https://fetch.spec.whatwg.org/#body-unusable
+  bindings.isBodyUnusable = (body) =>
+    hasBody(body) && (isDisturbed(body) || (body.stream !== null && bindings.isStreamLocked(body.stream)));
+
+  // A body for another Request or Response: a tee of the stream, or a copy of the bytes.
+  // https://fetch.spec.whatwg.org/#concept-body-clone
+  bindings.cloneBody = function (from, to) {
+    const body = bodies.get(from);
+    if (body.stream === null) {
+      bindings.setBody(to, body.bytes === null ? null : body.bytes.slice());
+      return;
+    }
+    const [mine, theirs] = body.stream.tee();
+    body.stream = mine;
+    bindings.setBody(to, body.bytes === null ? null : body.bytes.slice(), theirs);
+  };
+
+  // A new Request's body taken from its input's, which then counts as read.
+  bindings.takeBody = function (from, to) {
+    const body = bodies.get(from);
+    const stream = body.stream === null ? null : bindings.proxyStream(body.stream);
+    bindings.setBody(to, body.bytes, stream);
+    body.used = true;
+  };
 
   // Each Request's or Response's Headers, whose Content-Type blob() and formData() read.
   const headersOf = new WeakMap();
@@ -72,27 +108,25 @@
   function consume(object, convert) {
     const body = bodies.get(object);
     if (body === undefined) return Promise.reject(new TypeError("Illegal invocation"));
-    if (body.used) return Promise.reject(new TypeError("Body has already been read"));
-    if (body.bytes !== null) body.used = true;
-    try {
-      return Promise.resolve(convert(body.bytes ?? new Uint8Array(0)));
-    } catch (error) {
-      return Promise.reject(error);
-    }
+    if (bindings.isBodyUnusable(body)) return Promise.reject(new TypeError("Body has already been read"));
+    if (!hasBody(body)) return Promise.resolve().then(() => convert(new Uint8Array(0)));
+    if (body.stream !== null) return bindings.readWholeStream(body.stream).then(convert);
+    body.used = true;
+    return Promise.resolve().then(() => convert(body.bytes));
   }
 
   class Body {
-    // Null for no body. A body is a ReadableStream, which the realm does not have yet, so a
-    // body that is there reads as undefined: wrong either way a test checks it.
     get body() {
       const body = bodies.get(this);
       if (body === undefined) throw new TypeError("Illegal invocation");
-      return body.bytes === null ? null : undefined;
+      if (!hasBody(body)) return null;
+      if (body.stream === null) body.stream = bindings.streamOfBytes(body.bytes);
+      return body.stream;
     }
     get bodyUsed() {
       const body = bodies.get(this);
       if (body === undefined) throw new TypeError("Illegal invocation");
-      return body.used;
+      return hasBody(body) && isDisturbed(body);
     }
     arrayBuffer() { return consume(this, (bytes) => bytes.slice().buffer); }
     blob() { return consume(this, (bytes) => blob(this, bytes)); }

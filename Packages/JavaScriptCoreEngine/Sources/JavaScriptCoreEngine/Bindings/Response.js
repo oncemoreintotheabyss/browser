@@ -1,4 +1,4 @@
-// Response, with bodies held whole (see Body.js). `Response.redirect()` needs the page's URL
+// Response, its body held whole or a stream (see Body.js). `Response.redirect()` needs the page's URL
 // parser.
 // https://fetch.spec.whatwg.org/#response-class
 (function (native, bindings) {
@@ -46,7 +46,7 @@
     if (init.headers !== undefined) bindings.fillHeaders(current.headers, init.headers);
     if (body === null) return;
     if (nullBodyStatuses.includes(status)) throw new TypeError("This status has no body");
-    bindings.setBody(response, body.bytes);
+    bindings.setBody(response, body.bytes, body.stream ?? null);
     if (body.type !== null && !current.headers.has("content-type")) {
       current.headers.append("content-type", body.type);
     }
@@ -122,7 +122,7 @@
     clone() {
       const current = state(this);
       const body = bindings.bodyOf(this);
-      if (body.used) throw new TypeError("Body has already been read");
+      if (bindings.isBodyUnusable(body)) throw new TypeError("Body has already been read");
       const copy = make(current.type, bindings.headersState(current.headers).guard);
       const copied = state(copy);
       copied.status = current.status;
@@ -130,7 +130,7 @@
       for (const [name, value] of bindings.headersState(current.headers).list) {
         bindings.headersState(copied.headers).list.push([name, value]);
       }
-      bindings.setBody(copy, body.bytes === null ? null : body.bytes.slice());
+      bindings.cloneBody(this, copy);
       return copy;
     }
   }

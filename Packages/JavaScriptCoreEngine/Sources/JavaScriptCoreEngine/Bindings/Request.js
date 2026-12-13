@@ -1,4 +1,4 @@
-// Request, with bodies held whole (see Body.js). Defined only when the
+// Request, its body held whole or a stream (see Body.js). Defined only when the
 // page gives both header rules and a URL parser.
 // https://fetch.spec.whatwg.org/#request-class
 (function (native, bindings) {
@@ -81,6 +81,13 @@
       throw new TypeError("Forbidden method: " + method);
     }
     return ["DELETE", "GET", "HEAD", "OPTIONS", "POST", "PUT"].includes(upper) ? upper : method;
+  }
+
+  // A body read from a stream cannot go out in a no-cors or navigate request.
+  function checkStreamMode(request, body) {
+    if (body.bytes === null && body.stream !== null && !["same-origin", "cors"].includes(request.mode)) {
+      throw new TypeError("A stream body needs mode same-origin or cors");
+    }
   }
 
   function defaults(url) {
@@ -175,22 +182,29 @@
       }
 
       const inputBody = isRequest ? bindings.bodyOf(input) : undefined;
-      const hasInputBody = inputBody !== undefined && inputBody.bytes !== null;
+      const hasInputBody = inputBody !== undefined && (inputBody.bytes !== null || inputBody.stream !== null);
       const hasInitBody = options.body !== undefined && options.body !== null;
       if ((hasInitBody || hasInputBody) && (request.method === "GET" || request.method === "HEAD")) {
         throw new TypeError("A GET or HEAD request cannot have a body");
       }
       bindings.setBody(this, null);
       if (hasInitBody) {
+        if (request.keepalive && bindings.isReadableStream(options.body)) {
+          throw new TypeError("A keepalive request cannot have a stream body");
+        }
         const extracted = bindings.extractBody(options.body);
-        bindings.setBody(this, extracted.bytes);
+        if (extracted.bytes === null && options.duplex === undefined) {
+          throw new TypeError("A stream body needs duplex: \"half\"");
+        }
+        checkStreamMode(request, extracted);
+        bindings.setBody(this, extracted.bytes, extracted.stream ?? null);
         if (extracted.type !== null && !headers.has("content-type")) {
           headers.append("content-type", extracted.type);
         }
       } else if (hasInputBody) {
-        if (inputBody.used) throw new TypeError("The input's body has already been read");
-        bindings.setBody(this, inputBody.bytes);
-        inputBody.used = true;
+        checkStreamMode(request, inputBody);
+        if (bindings.isBodyUnusable(inputBody)) throw new TypeError("The input's body has already been read");
+        bindings.takeBody(input, this);
       }
     }
 
@@ -219,10 +233,12 @@
     // https://fetch.spec.whatwg.org/#dom-request-clone
     clone() {
       const body = bindings.bodyOf(this);
-      if (body.used) throw new TypeError("Body has already been read");
+      if (bindings.isBodyUnusable(body)) throw new TypeError("Body has already been read");
+      // The copy is made without a body, so that it does not take this one's, then gets a clone.
+      bindings.setBody(this, null);
       const copy = new Request(this);
-      bindings.setBody(copy, body.bytes === null ? null : body.bytes.slice());
-      body.used = false;
+      bindings.setBody(this, body.bytes, body.stream);
+      bindings.cloneBody(this, copy);
       return copy;
     }
   }

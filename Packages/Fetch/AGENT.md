@@ -51,6 +51,7 @@ Run `script/bootstrap` once, then `script/test`. web-platform-tests at `81d7e265
 - Ported from `fetch/api/headers/` at the header list level (`HeaderListTests`): `headers-combine`, `headers-casing`, `headers-normalize`, `headers-errors`, `header-values`. The rest test the JavaScript `Headers` class (guards, iteration, records).
 
 - `mixed-content/spec.src.json` 468 of 468 and `upgrade-insecure-requests/spec.src.json` 492 of 492, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does). `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`). Requests that are "cors" in a browser (`fetch()`, XHR, module scripts) are sent "no-cors" here, as they were while CORS failed closed.
+- `mimesniff/mime-types/parsing.any.js`, the 15 "(Request/Response)" subtests whose input is not a header value (`WPTMIMETypeParsingTests`): 15 of 15, through `WPTRequestInit` and `WPTResponseInit`. `MIMESniffing` runs the file's other subtests and reports its upstream total, so this result's upstream total is its own 15 (the report refuses one below `total`); until #1300 the area counts those 15 twice.
 
 The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths. `FETCH_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines.
 

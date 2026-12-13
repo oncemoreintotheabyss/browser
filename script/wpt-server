@@ -1,0 +1,150 @@
+#!/bin/sh
+# Run a command with web-platform-tests' wptserve answering beside it, then
+# stop the server, whether the command passed or failed:
+#
+#   ../../script/wpt-server swift test
+#
+# Call it from a package folder whose script/bootstrap fetches wpt with `tools`
+# among its folders, so Suites/wpt/tools holds wptserve and its bundled
+# dependencies. Only the server runs, not wptrunner (#1003).
+#
+# Python is a test-only dependency: Xcode's python3 (`xcrun python3`, 3.9.6 on
+# Xcode 27), with wptserve's bundled tools/third_party and no pip install. It
+# never ships in the app (#1347).
+#
+# Ports are picked free for each run, so several test runs on one machine do
+# not collide. The command finds them, and the host names, in the wptserve
+# config named by WPT_SERVER_CONFIG. Servers bind to 127.0.0.1; tests map
+# wptserve's host names there themselves, so /etc/hosts is never touched.
+#
+# The server runs in its own process group. Stopping it sends SIGTERM to
+# wptserve, which shuts its server processes down, then kills whatever is left
+# of the group, so no server outlives its run. An interrupted or terminated
+# run stops the command as well. The command's standard input is /dev/null.
+set -e
+
+if [ "$#" -eq 0 ]; then
+  echo "usage: script/wpt-server <command> [argument...]" >&2
+  exit 1
+fi
+
+tools="$(pwd)/Suites/wpt/tools"
+if [ ! -f "$tools/serve/serve.py" ]; then
+  echo "wpt-server: no wptserve in $tools; add tools to the wpt folders this package's script/bootstrap fetches" >&2
+  exit 1
+fi
+
+if ! python="$(xcrun --find python3 2>/dev/null)"; then
+  echo "wpt-server: Xcode's python3 is missing (xcrun --find python3)" >&2
+  exit 1
+fi
+
+run="$(mktemp -d "${TMPDIR:-/tmp}/wpt-server.XXXXXX")"
+config="$run/config.json"
+log="$run/server.log"
+
+# Five free ports: http twice, https twice, and h2. The operating system picks
+# them; they are released just before wptserve binds them.
+# shellcheck disable=SC2046
+set -- $("$python" -B -I -c '
+import socket
+sockets = [socket.socket() for _ in range(5)]
+for each in sockets:
+    each.bind(("127.0.0.1", 0))
+print(" ".join(str(each.getsockname()[1]) for each in sockets))
+') "$@"
+http="$1"
+http_alternate="$2"
+https="$3"
+https_alternate="$4"
+h2="$5"
+shift 5
+
+cat > "$config" <<JSON
+{
+  "browser_host": "web-platform.test",
+  "alternate_hosts": {"alt": "not-web-platform.test"},
+  "server_host": "127.0.0.1",
+  "check_subdomains": false,
+  "ports": {
+    "dns": [],
+    "h2": [$h2],
+    "http": [$http, $http_alternate],
+    "http-local": [],
+    "http-public": [],
+    "https": [$https, $https_alternate],
+    "https-local": [],
+    "https-public": [],
+    "websocket-h3": [],
+    "webtransport-h3": [],
+    "ws": [],
+    "wss": []
+  }
+}
+JSON
+
+stop() {
+  status=$?
+  trap - EXIT INT TERM
+  if [ -n "$command" ]; then
+    kill -TERM "$command" 2>/dev/null || true
+    wait "$command" 2>/dev/null || true
+  fi
+  if [ -n "$server" ]; then
+    kill -TERM "$server" 2>/dev/null || true
+    waited=0
+    while kill -0 "$server" 2>/dev/null && [ "$waited" -lt 10 ]; do
+      sleep 1
+      waited=$((waited + 1))
+    done
+    kill -KILL -- "-$server" 2>/dev/null || true
+  fi
+  rm -rf "$run"
+  exit "$status"
+}
+command=""
+server=""
+trap stop EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# The server leads a process group of its own, so stopping it can sweep up
+# every process it started. SIGTERM and SIGINT become KeyboardInterrupt, which
+# wptserve answers by shutting its servers down.
+(cd "$run" && exec "$python" -B -I -c '
+import os
+import signal
+import sys
+os.setpgrp()
+signal.signal(signal.SIGINT, signal.default_int_handler)
+signal.signal(signal.SIGTERM, signal.default_int_handler)
+sys.path.insert(0, sys.argv.pop(1))
+import localpaths
+from serve import serve
+sys.exit(serve.main())
+' "$tools" --config "$config") > "$log" 2>&1 &
+server=$!
+
+waited=0
+until curl --silent --output /dev/null "http://127.0.0.1:$http/" \
+  && curl --silent --insecure --output /dev/null "https://127.0.0.1:$https/"; do
+  if ! kill -0 "$server" 2>/dev/null || [ "$waited" -ge 60 ]; then
+    echo "wpt-server: wptserve did not start; its log:" >&2
+    cat "$log" >&2
+    exit 1
+  fi
+  sleep 1
+  waited=$((waited + 1))
+done
+
+echo "wpt-server: wptserve on http $http $http_alternate, https $https $https_alternate, h2 $h2"
+export WPT_SERVER_CONFIG="$config"
+
+# In the background, so a signal to this script reaches its trap at once
+# rather than after the command ends, and the command can be stopped too.
+"$@" &
+command=$!
+status=0
+wait "$command" || status=$?
+command=""
+exit "$status"

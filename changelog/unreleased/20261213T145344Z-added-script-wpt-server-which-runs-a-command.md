@@ -1,0 +1,1 @@
+- Added script/wpt-server, which runs a command beside web-platform-tests' wptserve on free ports and stops the server afterward.

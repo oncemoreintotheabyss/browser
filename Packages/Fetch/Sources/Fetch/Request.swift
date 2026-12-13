@@ -65,6 +65,15 @@ public struct Request: Sendable {
 
   public var usesCORSPreflight = false
 
+  /// Whether a navigation was triggered by user activation: `Sec-Fetch-User`. HTML sets it.
+  ///
+  /// https://w3c.github.io/webappsec-fetch-metadata/#request-user-activation
+  public var userActivation = false
+
+  /// Whether a navigation was explicitly caused by the user through the browser's own interface
+  /// (the address bar, a bookmark), which no site is responsible for: `Sec-Fetch-Site: none`.
+  public var isBrowserInitiated = false
+
   public internal(set) var redirectCount = 0
   public internal(set) var responseTainting: ResponseTainting = .basic
 
@@ -92,11 +101,14 @@ public struct Request: Sendable {
 
   /// A request for a document, as HTML's navigate algorithm makes one: mode "navigate",
   /// credentials "include", destination "document", service workers "none", and an opaque
-  /// origin (a navigation from the address bar). HTML's redirect mode is "manual", with HTML
-  /// following each redirect itself; until there is a navigate algorithm, it is "follow".
+  /// origin, browser-initiated and user-activated (a navigation from the address bar). HTML's
+  /// redirect mode is "manual", with HTML following each redirect itself; until there is a
+  /// navigate algorithm, it is "follow".
   public static func navigation(to url: WebURL, referrer: Referrer = .noReferrer) -> Request {
     var request = Request(url: url)
     request.mode = .navigate
+    request.isBrowserInitiated = true
+    request.userActivation = true
     request.credentialsMode = .include
     request.destination = .document
     request.serviceWorkersMode = .none

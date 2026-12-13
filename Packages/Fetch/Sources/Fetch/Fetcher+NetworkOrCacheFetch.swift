@@ -2,8 +2,8 @@ import WebURL
 
 extension Fetcher {
   /// "HTTP-network-or-cache fetch": the request headers the standard adds, cookies, then the
-  /// HTTP cache or the network. Authentication entries and prompts, Fetch metadata headers,
-  /// and keepalive quotas are seams.
+  /// HTTP cache or the network. Authentication entries and prompts and keepalive quotas are
+  /// seams.
   ///
   /// https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch
   func httpNetworkOrCacheFetch(_ request: Request) async -> Response {
@@ -13,6 +13,7 @@ extension Fetcher {
       httpRequest.headerList.append(name: "Referer", value: referrer.serialized)
     }
     Self.appendOrigin(&httpRequest)
+    Self.appendFetchMetadata(&httpRequest)
     if !httpRequest.headerList.contains("User-Agent") {
       httpRequest.headerList.append(name: "User-Agent", value: userAgent)
     }

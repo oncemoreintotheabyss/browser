@@ -46,6 +46,7 @@ final class DOMBindings {
     "Timers",
     "Blob",
     "FormData",
+    "URLSearchParams",
     "Headers",
     "Body",
     "Response",

@@ -35,7 +35,14 @@
   // UTF-8 decode, without a leading byte order mark, errors as U+FFFD.
   // https://encoding.spec.whatwg.org/#utf-8-decode
   function utf8Decode(bytes) {
-    let index = bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF ? 3 : 0;
+    const hasBOM = bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+    return utf8DecodeWithoutBOM(hasBOM ? bytes.subarray(3) : bytes);
+  }
+
+  // UTF-8 decode that keeps a leading byte order mark as U+FEFF.
+  // https://encoding.spec.whatwg.org/#utf-8-decode-without-bom
+  function utf8DecodeWithoutBOM(bytes) {
+    let index = 0;
     let output = "";
     while (index < bytes.length) {
       const first = bytes[index];
@@ -71,4 +78,5 @@
 
   bindings.utf8Encode = utf8Encode;
   bindings.utf8Decode = utf8Decode;
+  bindings.utf8DecodeWithoutBOM = utf8DecodeWithoutBOM;
 })

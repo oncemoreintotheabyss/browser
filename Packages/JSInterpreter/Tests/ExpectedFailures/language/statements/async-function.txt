@@ -1,4 +1,3 @@
 cptn-decl.js sloppy
 cptn-decl.js strict
 eval-var-scope-syntax-err.js sloppy
-evaluation-mapped-arguments.js sloppy

@@ -58,7 +58,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 34,757 | 46,235 |
+| all | 34,764 | 46,235 |
 
 | test262 `test/annexB` | Passing | Runs |
 |---|---:|---:|
@@ -68,16 +68,16 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 32,293 | 44,709 |
-| expressions | 16,103 | 21,394 |
-| statements | 12,547 | 18,119 |
+| all | 32,319 | 44,709 |
+| expressions | 16,104 | 21,394 |
+| statements | 12,549 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 266 | 281 |
 | asi | 204 | 204 |
 | types | 203 | 211 |
-| arguments-object | 313 | 460 |
+| arguments-object | 336 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
 
@@ -170,7 +170,7 @@ Newest first. What was chosen, what was rejected, and why.
 - **Host functions are a table of Swift functions, numbered in the heap.** Each built-in is a static function of type `HostFunction`, registered once per realm; the heap's host function slot holds its number and a data value (the error constructors keep their kind there). Rejected: closures written inline in the installation code, which the formatter and the linter cannot agree on, and which make installation functions too long.
 - **Arrow functions capture `this` and `new.target` in their function object.** The heap's `FunctionSlots` has `lexicalThis` and `lexicalNewTarget`, set when the arrow is made, and the frame of an arrow starts with them in register 1 and as its `new.target`. Classes will need derived constructors' arrows to read `this` after `super()`, from an environment instead.
 - **Closures use the heap's environments, one per scope with captured bindings.** Each environment is an object row with a parent link and slots, kept in a register while its scope runs; JSBytecode decides which scopes get one. Measured with the closure benchmark: 605 ns to make a closure over a parameter and call it once, of which the environment is one allocation; the function object and its properties cost more.
-- **Arguments objects are unmapped.** Every arguments object is CreateUnmappedArgumentsObject's, even in sloppy functions with simple parameters, where the specification maps indices to the parameters. The mapped exotic object is a later change; test262's `arguments-object` folder tracks it.
+- **A mapped arguments object is made empty and mapped by the code.** The frame's arguments object is made when the frame is pushed, before the parameters' environment exists, so for code flagged `mappedArguments` it is JSHeap's mapped kind with an empty [[ParameterMap]], and the code's `mapArgument` instructions map each index once the parameters are in their slots. No user code runs in between. Every other arguments object is unmapped, with the %ThrowTypeError% `callee`, sloppy functions with non-simple parameters included.
 - **The test262 run is part of `script/test`.** It takes about 40 seconds in a debug build on threads with 256 MB stacks (the parser, the compiler, and nested run loops recurse), well under the minute the task allows. Each run gets a fresh runtime, and the harness files are compiled once and shared.
 - **The front matter is read with a copy of JSParser's YAML subset parser.** A test target cannot depend on another package's test target, and moving the parser into a library for two test targets is a shared change for later. `Test262Metadata` here also reads `includes`.
 

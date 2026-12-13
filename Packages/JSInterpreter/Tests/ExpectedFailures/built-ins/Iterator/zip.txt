@@ -1,4 +1,0 @@
-iterables-iteration.js sloppy
-iterables-iteration.js strict
-padding-iteration.js sloppy
-padding-iteration.js strict

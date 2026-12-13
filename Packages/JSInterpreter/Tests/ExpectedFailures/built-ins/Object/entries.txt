@@ -1,2 +1,0 @@
-observable-operations.js sloppy
-observable-operations.js strict

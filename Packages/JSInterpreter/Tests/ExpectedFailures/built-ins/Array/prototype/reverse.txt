@@ -1,2 +1,0 @@
-length-exceeding-integer-limit-with-proxy.js sloppy
-length-exceeding-integer-limit-with-proxy.js strict

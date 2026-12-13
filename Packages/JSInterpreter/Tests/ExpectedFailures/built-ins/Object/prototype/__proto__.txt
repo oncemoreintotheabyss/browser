@@ -1,6 +1,0 @@
-get-abrupt.js sloppy
-get-abrupt.js strict
-set-abrupt.js sloppy
-set-abrupt.js strict
-set-cycle-shadowed.js sloppy
-set-cycle-shadowed.js strict

@@ -34,8 +34,6 @@ async-method-object.js sloppy
 async-method-object.js strict
 method-computed-property-name.js sloppy
 method-computed-property-name.js strict
-proxy-arrow-function.js sloppy
-proxy-arrow-function.js strict
 proxy-async-function.js sloppy
 proxy-async-function.js strict
 proxy-async-generator-function.js sloppy
@@ -44,15 +42,3 @@ proxy-async-generator-method-definition.js sloppy
 proxy-async-generator-method-definition.js strict
 proxy-async-method-definition.js sloppy
 proxy-async-method-definition.js strict
-proxy-bound-function.js sloppy
-proxy-bound-function.js strict
-proxy-class.js sloppy
-proxy-class.js strict
-proxy-function-expression.js sloppy
-proxy-function-expression.js strict
-proxy-generator-function.js sloppy
-proxy-generator-function.js strict
-proxy-method-definition.js sloppy
-proxy-method-definition.js strict
-proxy-non-callable-throws.js sloppy
-proxy-non-callable-throws.js strict

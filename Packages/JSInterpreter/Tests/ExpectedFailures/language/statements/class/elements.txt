@@ -242,8 +242,6 @@ arrow-body-private-direct-eval-err-contains-newtarget.js sloppy
 arrow-body-private-direct-eval-err-contains-newtarget.js strict
 arrow-body-private-indirect-eval-err-contains-newtarget.js sloppy
 arrow-body-private-indirect-eval-err-contains-newtarget.js strict
-class-field-is-observable-by-proxy.js sloppy
-class-field-is-observable-by-proxy.js strict
 derived-cls-direct-eval-contains-superproperty-1.js sloppy
 derived-cls-direct-eval-contains-superproperty-1.js strict
 derived-cls-direct-eval-contains-superproperty-2.js sloppy
@@ -428,12 +426,6 @@ private-static-method-visible-to-direct-eval.js sloppy
 private-static-method-visible-to-direct-eval.js strict
 private-static-setter-visible-to-direct-eval.js sloppy
 private-static-setter-visible-to-direct-eval.js strict
-privatefield-on-proxy.js sloppy
-privatefield-on-proxy.js strict
-privategetter-on-proxy.js sloppy
-privategetter-on-proxy.js strict
-privatemethods-on-proxy.js sloppy
-privatemethods-on-proxy.js strict
 privatename-not-valid-eval-earlyerr-1.js sloppy
 privatename-not-valid-eval-earlyerr-1.js strict
 privatename-not-valid-eval-earlyerr-2.js sloppy
@@ -450,8 +442,6 @@ privatename-not-valid-eval-earlyerr-7.js sloppy
 privatename-not-valid-eval-earlyerr-7.js strict
 privatename-not-valid-eval-earlyerr-8.js sloppy
 privatename-not-valid-eval-earlyerr-8.js strict
-public-class-field-initialization-is-visible-to-proxy.js sloppy
-public-class-field-initialization-is-visible-to-proxy.js strict
 regular-definitions-rs-static-async-generator-method-privatename-identifier-alt.js sloppy
 regular-definitions-rs-static-async-generator-method-privatename-identifier-alt.js strict
 regular-definitions-rs-static-async-generator-method-privatename-identifier.js sloppy
@@ -638,8 +628,6 @@ same-line-method-rs-static-async-method-privatename-identifier.js sloppy
 same-line-method-rs-static-async-method-privatename-identifier.js strict
 static-field-init-with-this.js sloppy
 static-field-init-with-this.js strict
-static-private-fields-proxy-default-handler-throws.js sloppy
-static-private-fields-proxy-default-handler-throws.js strict
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier-alt.js sloppy
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier-alt.js strict
 wrapped-in-sc-rs-static-async-generator-method-privatename-identifier.js sloppy

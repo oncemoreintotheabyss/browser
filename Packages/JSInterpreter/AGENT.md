@@ -15,6 +15,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request. W
 - `Error`, the six NativeErrors, and `AggregateError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
 - `Reflect`, all thirteen functions.
+- `Proxy` and `Proxy.revocable`, with every trap and its invariant checks, proxies anywhere on a prototype chain, and IsArray and GetFunctionRealm through proxies.
 - `Function` and %GeneratorFunction% (CreateDynamicFunction for normal and generator functions; every generator function's [[Prototype]] is %GeneratorFunction.prototype%) and `Function.prototype` (`apply`, `bind`, `call`, `toString`, @@hasInstance, and the restricted `caller` and `arguments`).
 - `Array` with `from`, `isArray`, `of`, @@species, every method of Array.prototype in ECMA-262 section 23.1.3 (ArraySpeciesCreate where the specification uses it), @@unscopables, and Array Iterators with internal slots.
 - `ArrayBuffer`, resizable, with `isView`, @@species, `resize`, `slice`, `transfer`, `transferToFixedLength`, and the `byteLength`, `detached`, `maxByteLength`, and `resizable` accessors. Its bytes are JSHeap's `ArrayBufferData`. The immutable ArrayBuffer proposal's `immutable`, `sliceToImmutable`, and `transferToImmutable`, with the TypeError every writer (typed array methods in write mode, `set`, `setFromBase64`, `setFromHex`, DataView setters, `transfer`, detaching) throws on an immutable buffer.
@@ -57,25 +58,25 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 | test262 `test/built-ins` | Passing | Runs |
 |---|---:|---:|
-| all | 33,007 | 46,235 |
+| all | 33,911 | 46,235 |
 
 | test262 `test/annexB` | Passing | Runs |
 |---|---:|---:|
-| all | 473 | 1,377 |
+| all | 571 | 1,377 |
 | language | 375 | 895 |
-| built-ins | 98 | 482 |
+| built-ins | 196 | 482 |
 
 | test262 `test/language` | Passing | Runs |
 |---|---:|---:|
-| all | 31,232 | 44,709 |
-| expressions | 15,514 | 21,394 |
-| statements | 12,077 | 18,119 |
+| all | 31,320 | 44,709 |
+| expressions | 15,553 | 21,394 |
+| statements | 12,124 | 18,119 |
 | literals | 988 | 1,041 |
 | identifiers | 535 | 535 |
 | block-scope | 286 | 287 |
 | function-code | 266 | 281 |
 | asi | 204 | 204 |
-| types | 201 | 211 |
+| types | 203 | 211 |
 | arguments-object | 313 | 460 |
 | module-code | 2 | 602 |
 | eval-code | 15 | 454 |
@@ -106,6 +107,7 @@ For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A callable proxy's [[Call]] and [[Construct]] are one host function, run in the caller's realm.** JSHeap gives a proxy of a callable target the slots of the `proxyCall` closure, so calls, `new`, `typeof`, and IsConstructor work unchanged; the function tells [[Construct]] from [[Call]] by its new target, and resets its `builtinCalls` entry to the caller's realm, since a proxy is not a built-in function and its errors and arguments array belong to whoever called it. Rejected: a proxy case in every call path of the run loop and of `callFunction` and `constructFunction`.
 - **A proxy's traps run in the runtime's internal methods.** `InternalMethods.swift` sends a proxy to `Proxy*.swift`, and `get`, `set`, and `hasProperty` follow the heap's `.proxy` answers, so a proxy anywhere on a prototype chain is reached. A proxy forwarding to a proxy recurses in Swift, so each step counts toward `maximumNestedRuns`. The keys an `ownKeys` trap lists are kept alive until the job ends (AddToKeptObjects of an array of them), since atoms are weak and a caller walking the keys may run user code that collects. Rejected: rooting the keys at every caller, two dozen sites each needing a scope.
 
 - **The runtime queues promise jobs; the host takes them.** A job is an object with internal slots of kind `promiseJob`, held by a persistent root until it runs, so the queue survives collections and the EventLoop's `ScriptEngine.Job` can be a `PromiseJob` handle. The glue moves jobs into the HTML microtask queue with `takePendingJobs()` after each call into script, which keeps their order among `queueMicrotask` callbacks. Rejected: a host callback per enqueue, which would have to reach the event loop's context while the runtime is borrowed `inout`. A job's steps count toward `stepLimit` with the script's, so a promise loop with no end stops too.
@@ -141,7 +143,7 @@ Newest first. What was chosen, what was rejected, and why.
 
 - **The Function constructor checks its pieces with JSParser, then compiles a Script.** CreateDynamicFunction builds the specification's source text, then parses `(function (params\n) {})` and `(function () {\nbody\n})` on their own: each must be exactly one parenthesized function expression, so neither piece can close the function early or open a comment the other closes. The whole text is then compiled as `(source)` and run with `runNested`, which keeps the step count, in the running realm's global scope. Rejected: a parse mode for bare parameter lists and function bodies in JSParser (a change to another package for what two extra parses settle). Generator functions made from strings wait for %GeneratorFunction%.
 - **`caller` and `arguments` are only the restricted accessors.** %Function.prototype% gets the %ThrowTypeError% accessors (AddRestrictedFunctionProperties), and sloppy functions get no own `caller` or `arguments`, an implementation extension the specification allows but does not require. test262's tests of that extension (feature `caller`) fail; they used to pass only because `Function.prototype.caller` was missing.
-- **`JSRuntime.addRealm()` makes another realm for an embedder.** test262's `$262.createRealm` uses it, so the cross-realm tests (`proto-from-ctor-realm` and the rest) run. GetFunctionRealm (`functionRealm(of:)`) reads a function's [[Realm]] from its callable slots and follows bound functions; a Proxy joins that loop when Proxy lands. ArraySpeciesCreate compares a constructor with its realm's `.arrayConstructor` intrinsic. Rejected: matching every realm's `Array.prototype.constructor`, which a script can overwrite.
+- **`JSRuntime.addRealm()` makes another realm for an embedder.** test262's `$262.createRealm` uses it, so the cross-realm tests (`proto-from-ctor-realm` and the rest) run. GetFunctionRealm (`functionRealm(of:)`) reads a function's [[Realm]] from its callable slots and follows bound functions and proxies. ArraySpeciesCreate compares a constructor with its realm's `.arrayConstructor` intrinsic. Rejected: matching every realm's `Array.prototype.constructor`, which a script can overwrite.
 - **A built-in runs in its own realm through `builtinCalls`.** `callHost` pushes the function's [[Realm]] with the frame count, and `currentRealmIndex` answers with it until a call from the built-in pushes a frame. Rejected: pushing a bytecode frame per host call (frames carry registers and a code block, and every built-in call would pay for them).
 - **Object operations that call user code live in `ObjectOperations.swift`.** `defineOwnProperty`, `definePropertyOrThrow`, `createDataPropertyOrThrow`, `set` (calling setters), `setOrThrow`, `deletePropertyOrThrow`, and the integrity levels turn the heap's answers into language errors; `forEachValue` iterates from Swift and closes the iterator when its body throws. Built-ins use these rather than the heap's internal methods directly, so a Proxy later needs one place changed. `InternalMethods.swift` has the rest (`getOwnProperty`, `ownPropertyKeys`, `hasProperty`, `delete`, the prototype and extensibility methods, and IsArray), throwing, for any object a script can hand over; objects the engine has just made itself still use the heap's.
 

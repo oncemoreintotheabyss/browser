@@ -79,6 +79,9 @@ enum InternalSlotKind: UInt8 {
   /// A RegExp String Iterator: [[IteratingRegExp]], [[IteratedString]],
   /// [[Global]], [[Unicode]], and [[Done]] in `values[0...4]`.
   case regExpStringIterator
+  /// A Proxy Revocation Function's [[RevocableProxy]] in `values[0]`, null
+  /// once it has revoked the proxy.
+  case revocableProxy
   /// [[SetData]]: keys in `values`, `.empty` for a deleted one, and each
   /// live key's position in `positions`.
   case set

@@ -346,9 +346,3 @@ async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js sloppy
 async-gen-meth-obj-ptrn-rest-skip-non-enumerable.js strict
 async-gen-meth-obj-ptrn-rest-val-obj.js sloppy
 async-gen-meth-obj-ptrn-rest-val-obj.js strict
-object-rest-proxy-get-not-called-on-dontenum-keys.js sloppy
-object-rest-proxy-get-not-called-on-dontenum-keys.js strict
-object-rest-proxy-gopd-not-called-on-excluded-keys.js sloppy
-object-rest-proxy-gopd-not-called-on-excluded-keys.js strict
-object-rest-proxy-ownkeys-returned-keys-order.js sloppy
-object-rest-proxy-ownkeys-returned-keys-order.js strict

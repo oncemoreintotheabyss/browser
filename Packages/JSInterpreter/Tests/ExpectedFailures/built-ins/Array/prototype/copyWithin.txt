@@ -1,4 +1,0 @@
-return-abrupt-from-delete-proxy-target.js sloppy
-return-abrupt-from-delete-proxy-target.js strict
-return-abrupt-from-has-start.js sloppy
-return-abrupt-from-has-start.js strict

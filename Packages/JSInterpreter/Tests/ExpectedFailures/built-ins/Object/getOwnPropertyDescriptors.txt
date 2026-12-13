@@ -1,6 +1,0 @@
-observable-operations.js sloppy
-observable-operations.js strict
-proxy-no-ownkeys-returned-keys-order.js sloppy
-proxy-no-ownkeys-returned-keys-order.js strict
-proxy-undefined-descriptor.js sloppy
-proxy-undefined-descriptor.js strict

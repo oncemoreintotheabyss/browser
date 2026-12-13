@@ -1,2 +1,0 @@
-return-abrupt-from-data-property-using-proxy.js sloppy
-return-abrupt-from-data-property-using-proxy.js strict

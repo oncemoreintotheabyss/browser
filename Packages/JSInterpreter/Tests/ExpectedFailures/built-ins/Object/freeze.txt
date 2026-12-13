@@ -1,8 +1,0 @@
-abrupt-completion.js sloppy
-abrupt-completion.js strict
-proxy-no-ownkeys-returned-keys-order.js sloppy
-proxy-no-ownkeys-returned-keys-order.js strict
-proxy-with-defineProperty-handler.js sloppy
-proxy-with-defineProperty-handler.js strict
-throws-when-false.js sloppy
-throws-when-false.js strict

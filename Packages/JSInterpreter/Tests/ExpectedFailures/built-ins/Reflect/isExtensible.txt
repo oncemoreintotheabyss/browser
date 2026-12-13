@@ -1,2 +1,0 @@
-return-abrupt-from-result.js sloppy
-return-abrupt-from-result.js strict

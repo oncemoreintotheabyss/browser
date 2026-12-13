@@ -1,6 +1,2 @@
 15.4.4.20-5-7.js sloppy
 15.4.4.20-5-7.js strict
-create-proxy.js sloppy
-create-proxy.js strict
-create-revoked-proxy.js sloppy
-create-revoked-proxy.js strict

@@ -1,4 +1,0 @@
-proxy-revoked.js sloppy
-proxy-revoked.js strict
-proxy.js sloppy
-proxy.js strict

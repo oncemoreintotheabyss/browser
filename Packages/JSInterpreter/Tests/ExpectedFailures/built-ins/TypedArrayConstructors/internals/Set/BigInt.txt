@@ -1,4 +1,0 @@
-key-is-canonical-invalid-index-prototype-chain-set.js sloppy
-key-is-canonical-invalid-index-prototype-chain-set.js strict
-key-is-valid-index-prototype-chain-set.js sloppy
-key-is-valid-index-prototype-chain-set.js strict

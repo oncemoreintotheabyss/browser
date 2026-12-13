@@ -1,4 +1,0 @@
-abrupt-completion.js sloppy
-abrupt-completion.js strict
-throws-when-false.js sloppy
-throws-when-false.js strict

@@ -147,6 +147,7 @@ extension JSRuntime {
     installDataViewBuiltins(&context)
     installAtomicsBuiltins(&context)
     installPromiseBuiltins(&context)
+    installProxyBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

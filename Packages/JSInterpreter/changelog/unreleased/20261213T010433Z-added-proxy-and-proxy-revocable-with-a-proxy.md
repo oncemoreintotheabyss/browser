@@ -1,0 +1,1 @@
+- Added Proxy and Proxy.revocable, with a proxy's [[Call]] and [[Construct]] run in the caller's realm, and GetFunctionRealm through proxies.

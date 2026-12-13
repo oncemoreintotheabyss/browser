@@ -1,2 +1,0 @@
-proxy-no-ownkeys-returned-keys-order.js sloppy
-proxy-no-ownkeys-returned-keys-order.js strict

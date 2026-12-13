@@ -1,8 +1,0 @@
-lookup-own-get-err.js sloppy
-lookup-own-get-err.js strict
-lookup-own-proto-err.js sloppy
-lookup-own-proto-err.js strict
-lookup-proto-get-err.js sloppy
-lookup-proto-get-err.js strict
-lookup-proto-proto-err.js sloppy
-lookup-proto-proto-err.js strict

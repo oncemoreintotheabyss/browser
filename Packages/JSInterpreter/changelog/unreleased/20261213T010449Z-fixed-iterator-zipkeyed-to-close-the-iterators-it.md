@@ -1,0 +1,1 @@
+- Fixed Iterator.zipKeyed to close the iterators it opened when reading a key's descriptor throws.

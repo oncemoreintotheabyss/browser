@@ -1,2 +1,0 @@
-abrupt-from-ordinary-has-parent-hasproperty.js sloppy
-abrupt-from-ordinary-has-parent-hasproperty.js strict

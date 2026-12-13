@@ -1,8 +1,0 @@
-source-own-prop-desc-missing.js sloppy
-source-own-prop-desc-missing.js strict
-source-own-prop-error.js sloppy
-source-own-prop-error.js strict
-source-own-prop-keys-error.js sloppy
-source-own-prop-keys-error.js strict
-strings-and-symbol-order-proxy.js sloppy
-strings-and-symbol-order-proxy.js strict

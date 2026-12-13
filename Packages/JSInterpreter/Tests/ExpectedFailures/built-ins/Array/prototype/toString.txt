@@ -1,2 +1,0 @@
-non-callable-join-string-tag.js sloppy
-non-callable-join-string-tag.js strict

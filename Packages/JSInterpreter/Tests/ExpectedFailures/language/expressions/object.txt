@@ -19,13 +19,6 @@ __proto__-permitted-dup.js strict
 cpn-obj-lit-computed-property-name-from-async-arrow-function-expression.js sloppy
 cpn-obj-lit-computed-property-name-from-async-arrow-function-expression.js strict
 cpn-obj-lit-computed-property-name-from-await-expression.js module
-object-spread-proxy-get-not-called-on-dontenum-keys.js sloppy
-object-spread-proxy-get-not-called-on-dontenum-keys.js strict
-object-spread-proxy-no-excluded-keys.js sloppy
-object-spread-proxy-no-excluded-keys.js strict
-object-spread-proxy-ownkeys-returned-keys-order.js sloppy
-object-spread-proxy-ownkeys-returned-keys-order.js strict
-prop-def-id-eval-error-2.js sloppy
 scope-gen-meth-body-lex-distinct.js sloppy
 scope-gen-meth-param-elem-var-close.js sloppy
 scope-gen-meth-param-elem-var-open.js sloppy

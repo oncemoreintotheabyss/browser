@@ -1,0 +1,1 @@
+- WebSecurity counts WPT's trusted-types, sanitizer-api, document-policy, x-frame-options, https-upgrades, and hsts folders as not run yet.

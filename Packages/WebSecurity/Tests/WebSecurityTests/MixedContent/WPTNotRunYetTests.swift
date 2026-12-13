@@ -9,10 +9,16 @@ import WPTSubtests
 @Suite struct WPTNotRunYetTests {
   static let directories = [
     "content-security-policy",
+    "document-policy",
+    "hsts",
+    "https-upgrades",
     "mixed-content",
     "permissions-policy",
+    "sanitizer-api",
     "secure-contexts",
+    "trusted-types",
     "upgrade-insecure-requests",
+    "x-frame-options",
   ]
 
   static let suiteFolder = Suite.url("wpt")

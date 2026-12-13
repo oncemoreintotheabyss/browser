@@ -1,1 +1,1 @@
-// A fixture: the conformance specs only look for this file's name.
+// A fixture: a leftover copy of the retired ConformanceResult template, which no longer opts a package in.

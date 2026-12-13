@@ -12,10 +12,9 @@
 #                                       # fetches w3c/browser-specs' index for each spec's standing
 #   script/conformance --list          # print the opted-in packages as a JSON array
 #
-# Needs only Ruby's standard library. A package opts in by copying
-# Templates/Conformance/ConformanceResult.swift into its tests (see
-# "Conformance results" in AGENT.md), or by depending on ConformanceRunner,
-# which writes its results.
+# Needs only Ruby's standard library. A package opts in by running its
+# ratchets on ConformanceRunner, which writes its results (see "Conformance
+# results" in AGENT.md).
 
 require 'fileutils'
 require 'json'

@@ -36,8 +36,7 @@ struct SelectorsLangTests {
     for file in files {
       results["\(Self.folder)/\(file)"] = try Self.run(Self.directory.appending(path: file))
     }
-    try WPTRow.selectorsLang.report(results)
-    try ConformanceRatchet.check(results)
+    try WPTRow.selectorsLang.check(results)
   }
 
   /// Every case of one page and whether it failed. A page whose script

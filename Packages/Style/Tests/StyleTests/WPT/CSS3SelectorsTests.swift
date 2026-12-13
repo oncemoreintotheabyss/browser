@@ -35,7 +35,7 @@ struct CSS3SelectorsTests {
   }
 
   @Test
-  func css3SelectorsSuiteMatchesExpectedFailures() throws {
+  func css3SelectorsSuiteMatchesExpectedFailures() async throws {
     let directory = ConformanceRatchet.suite.appending(path: Self.folder)
     let files = try Self.files()
     #expect(!files.isEmpty, "run script/bootstrap to fetch web-platform-tests")
@@ -46,7 +46,7 @@ struct CSS3SelectorsTests {
       if let cases = Self.run(directory.appending(path: file)) {
         results[path] = cases
       } else if testFiles.contains(path) {
-        try WPTRow.selectors.reportNotRun(path)
+        try await WPTRow.selectors.reportNotRun(path)
       }
     }
     #expect(Set(results.keys).isSubset(of: testFiles))
@@ -55,8 +55,7 @@ struct CSS3SelectorsTests {
     print(
       "wpt/\(Self.folder)/css3-modsel-*: \(passing) / \(cases.count) passing,"
         + " \(files.count - results.count) of \(files.count) files not run (reftests)")
-    try WPTRow.selectors.report(results)
-    try ConformanceRatchet.check(results)
+    try WPTRow.selectors.check(results)
   }
 
   /// Every case of one file and whether it failed, or nil for a reftest

@@ -45,6 +45,10 @@ struct Box: Hashable, Sendable {
   /// Whether this is the root element's box.
   var isRoot = false
 
+  /// Whether the box is an HTML `fieldset` element's, whose contents HTML
+  /// lays out in an anonymous fieldset content box.
+  var isFieldset = false
+
   /// Whether the box is a flex item: an in-flow child of a flex container,
   /// which lays out its contents in a formatting context of its own.
   var isFlexItem = false

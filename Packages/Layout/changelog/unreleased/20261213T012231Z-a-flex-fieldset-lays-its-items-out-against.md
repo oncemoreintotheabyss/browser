@@ -1,0 +1,1 @@
+- A flex fieldset lays its items out against its height alone, not its min-height or max-height, as its anonymous content box does.

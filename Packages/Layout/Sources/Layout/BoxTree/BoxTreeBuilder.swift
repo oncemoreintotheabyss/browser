@@ -68,6 +68,7 @@ struct BoxTreeBuilder {
       return children.flatMap(boxes)
     case .box, .layoutInternal:
       var box = Box(kind: kind(for: style.display), node: node, style: style)
+      box.isFieldset = tree.elementName(of: node) == "fieldset"
       if box.isOutOfFlow {
         // Out-of-flow boxes are blockified (CSS 2, section 9.7). Style has
         // done it; this holds the line for a tree that did not come from

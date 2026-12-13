@@ -85,6 +85,17 @@ struct BlockHeight: Hashable, Sendable {
     return height
   }
 
+  /// The same `height` with no `min-height` or `max-height`, as a
+  /// fieldset's anonymous content box takes it.
+  ///
+  /// [HTML, section 15.3.13](https://html.spec.whatwg.org/multipage/rendering.html#anonymous-fieldset-content-box)
+  var withoutLimits: BlockHeight {
+    var height = self
+    height.minimum = 0
+    height.maximum = nil
+    return height
+  }
+
   /// The height the box's children resolve their percentage heights
   /// against: known when `height` is not `auto`, and nil otherwise.
   var forChildren: Double? {

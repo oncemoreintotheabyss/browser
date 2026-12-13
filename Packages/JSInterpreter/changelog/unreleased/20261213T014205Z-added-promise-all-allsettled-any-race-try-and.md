@@ -1,0 +1,1 @@
+- Added Promise.all, allSettled, any, race, try, and withResolvers.

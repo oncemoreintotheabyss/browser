@@ -9,8 +9,14 @@ extension JSRuntime {
     let promise = defineConstructor(
       "Promise", 1, prototype: prototype, context, Self.promiseConstructor)
     context.realm.intrinsics[.promiseConstructor] = promise
+    defineMethod(promise, "all", 1, context, Self.promiseAll)
+    defineMethod(promise, "allSettled", 1, context, Self.promiseAllSettled)
+    defineMethod(promise, "any", 1, context, Self.promiseAny)
+    defineMethod(promise, "race", 1, context, Self.promiseRace)
     defineMethod(promise, "reject", 1, context, Self.promiseReject)
     defineMethod(promise, "resolve", 1, context, Self.promiseResolveStatic)
+    defineMethod(promise, "try", 1, context, Self.promiseTry)
+    defineMethod(promise, "withResolvers", 0, context, Self.promiseWithResolvers)
     defineGetter(
       promise, key: .symbol(symbols.species), name: "[Symbol.species]", context, Self.returnThis)
     defineMethod(prototype, "catch", 1, context, Self.promiseCatch)

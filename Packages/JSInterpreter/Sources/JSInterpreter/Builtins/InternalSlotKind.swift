@@ -51,6 +51,12 @@ enum InternalSlotKind: UInt8 {
   /// The record a GetCapabilitiesExecutor function captures: [[Resolve]]
   /// in `values[0]` and [[Reject]] in `values[1]`.
   case promiseCapability
+  /// The record a combinator's element functions share: `CombinatorSlot`
+  /// names each value.
+  case promiseCombinator
+  /// The record one element's functions share: `CombinatorElementSlot`
+  /// names each value.
+  case promiseCombinatorElement
   /// The record Then Finally and Catch Finally functions share: onFinally
   /// in `values[0]` and the constructor in `values[1]`.
   case promiseFinally

@@ -24,3 +24,6 @@ for (const attempt of [
   }
 }
 console.log(errors.join(" "));
+
+const redirect = Response.redirect("next.html", 301);
+console.log(redirect.status, redirect.headers.get("location"));

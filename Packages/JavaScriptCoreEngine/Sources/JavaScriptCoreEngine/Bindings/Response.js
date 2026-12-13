@@ -1,5 +1,5 @@
-// Response, with bodies held whole (see Body.js). `Response.redirect()` needs URL parsing,
-// which the realm does not have yet.
+// Response, with bodies held whole (see Body.js). `Response.redirect()` needs the page's URL
+// parser.
 // https://fetch.spec.whatwg.org/#response-class
 (function (native, bindings) {
   "use strict";
@@ -86,8 +86,17 @@
       return response;
     }
 
-    static redirect() {
-      throw new TypeError("Response.redirect() needs URL parsing, which is not here yet");
+    // https://fetch.spec.whatwg.org/#dom-response-redirect
+    static redirect(url, status = 302) {
+      if (!native.hasURLParsing()) throw new TypeError("This realm cannot parse URLs");
+      const parsed = native.parseURL(`${url}`, native.documentURL());
+      if (parsed.length === 0) throw new TypeError("Invalid URL: " + url);
+      const code = unsignedShort(status);
+      if (![301, 302, 303, 307, 308].includes(code)) throw new RangeError("Not a redirect status");
+      const response = make("default", "immutable");
+      state(response).status = code;
+      bindings.headersState(state(response).headers).list.push(["location", parsed[0]]);
+      return response;
     }
 
     // https://fetch.spec.whatwg.org/#dom-response-json

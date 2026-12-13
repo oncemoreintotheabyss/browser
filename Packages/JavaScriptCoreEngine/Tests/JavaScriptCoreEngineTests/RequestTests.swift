@@ -14,6 +14,7 @@ import Testing
           + "text/plain;charset=UTF-8 1 [object Request]",
         "POST https://example.org/dir/other.html true",
         "TypeError TypeError TypeError TypeError TypeError TypeError",
+        "301 https://example.org/dir/next.html",
         "text hi true true",
       ]
     )

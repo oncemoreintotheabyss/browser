@@ -1,0 +1,1 @@
+- Added Response.redirect(), over the page's URL parser.

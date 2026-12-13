@@ -2,7 +2,7 @@ import DOM
 import DocumentParser
 
 /// The document a window realm's scripts read and change, and what an engine's DOM
-/// bindings need from outside the DOM to do it: selectors and computed style.
+/// bindings need from outside the DOM to do it: selectors, computed style, and timers.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -22,16 +22,22 @@ public final class DocumentHost {
   /// Answers `getComputedStyle()`.
   public let computedStyle: any ComputedStyleReading
 
+  /// Schedules the window's timers. Without one, the realm has no `setTimeout()` or
+  /// `setInterval()`.
+  public let timers: (any TimerScheduling)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
     selectors: any SelectorParsing,
-    computedStyle: any ComputedStyleReading
+    computedStyle: any ComputedStyleReading,
+    timers: (any TimerScheduling)? = nil
   ) {
     self.tree = tree
     self.document = document
     self.selectors = selectors
     self.computedStyle = computedStyle
+    self.timers = timers
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

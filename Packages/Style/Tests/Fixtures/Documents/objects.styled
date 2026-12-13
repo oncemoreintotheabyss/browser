@@ -18,10 +18,13 @@ html
       margin-top: 16px;
       "\n  "
       object
+        height: 20px;
+        width: 40px;
         span
           "fallback"
       "\n  "
       object
+        width: 50%;
         "fallback"
       "\n  "
       object

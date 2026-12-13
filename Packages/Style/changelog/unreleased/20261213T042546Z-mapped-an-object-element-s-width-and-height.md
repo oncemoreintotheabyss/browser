@@ -1,0 +1,1 @@
+- Mapped an object element's width and height attributes to presentational hints.

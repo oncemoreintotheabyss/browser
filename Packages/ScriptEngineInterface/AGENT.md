@@ -12,13 +12,14 @@ Not here: the DOM bindings (each engine has its own, between it and `DOM`), the 
 
 Exposed, all plain data or `@MainActor` protocols:
 
-- `PageScriptEngine`: `makeWindowRealm(console:)` makes a realm for one document.
+- `PageScriptEngine`: `makeWindowRealm(console:document:)` makes a realm for one document; `makeWindowRealm(console:)` makes one with no document.
 - `ScriptRealm`: `runClassicScript(_:) throws(ScriptError)`, "run a classic script" with "rethrow errors" false: an uncaught exception comes back for the caller to report.
 - `ScriptSource`: text, URL, and the line it starts on.
 - `ScriptError`: message, URL, line, and column of an uncaught exception.
 - `ConsoleMessage`, `ConsoleLevel`, and `ConsoleSink`, where a realm's `console` output goes.
+- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`).
 
-Consumed: nothing.
+Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`.
 
 ## Conformance
 
@@ -27,6 +28,10 @@ None of its own: the engines' packages and the page glue are tested against what
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### Bindings reach the page through a host that is lent the tree
+
+A binding called from a script must read and change the tree the page has, but `DocumentTree` is a value and the parser holds it `inout` while a script runs. `DocumentHost` is a `@MainActor` class the realm keeps; `PageScriptRunner` swaps the tree into it for each script and back out (`lending(_:_:)`), so nothing copies the nodes. Selectors and computed style are protocols the page implements with the engines it styles with, so neither this package nor a script engine depends on `Selectors` or `Style`. The seam now depends on `DOM` and `DocumentParser`, as issue 420's design note expected; it still names no type of either script engine. Rejected: a protocol per DOM operation (hundreds of methods, all of them already `DOMTree`'s), and bindings that keep their own copy of the tree.
 
 ### Main actor protocols, plain data across them
 

@@ -13,10 +13,10 @@ Not here: fetching (the caller fetches what `ExternalScripts` lists), the script
 Exposed:
 
 - `ExternalScripts.sources(in:document:)`: the `src` values, as written, of the external classic scripts of a document parsed without scripts, in tree order, each once. The caller resolves and fetches them.
-- `PageScriptRunner`: a `@MainActor` `ScriptElementHandling` for `DocumentTree.parseDocument(_:isScriptingEnabled:scripts:)`, made with a realm, the document's URL, the fetched scripts by `src`, and where to report uncaught exceptions. `finishParsing()` runs the `defer` scripts, then the `async` ones.
+- `PageScriptRunner`: a `@MainActor` `ScriptElementHandling` for `DocumentTree.parseDocument(_:isScriptingEnabled:scripts:)`, made with a realm, the document's URL, the fetched scripts by `src`, and where to report uncaught exceptions. `finishParsing()` runs the `defer` scripts, then the `async` ones. Given the realm's `DocumentHost` (`document:`), it lends the tree being parsed to the host while each script runs and sets the host's document; call `finishParsing(in:)` with the parsed tree then, so the last scripts see it too.
 - `ScriptType`: classic, module, import map, or data block, from `type` and `language`.
 
-Consumed: `DOMTree` and `NodeID` from `DOM`; `DocumentTree` and `ScriptElementHandling` from `DocumentParser`; `ScriptRealm`, `ScriptSource`, and `ScriptError` from `ScriptEngineInterface`.
+Consumed: `DOMTree` and `NodeID` from `DOM`; `DocumentTree` and `ScriptElementHandling` from `DocumentParser`; `ScriptRealm`, `ScriptSource`, `ScriptError`, and `DocumentHost` from `ScriptEngineInterface`.
 
 ## Conformance
 

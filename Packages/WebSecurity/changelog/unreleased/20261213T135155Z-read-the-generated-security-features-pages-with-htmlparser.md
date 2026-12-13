@@ -1,0 +1,1 @@
+- Read the generated security-features pages with HTMLParser and JSParser instead of matching their text; counts are unchanged.

@@ -29,7 +29,8 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     to endpoint: HTTP1Endpoint,
     timeout: Duration,
     applicationProtocols: [String] = [],
-    route: ProxyRoute = .direct
+    route: ProxyRoute = .direct,
+    testServer: TestServerAccess? = nil
   ) async throws(NetworkError) -> NetworkFrameworkTransport {
     if case .forward(let proxy) = route {
       return try await connect(to: proxy, timeout: timeout)
@@ -37,14 +38,20 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     guard let port = NWEndpoint.Port(rawValue: endpoint.port) else {
       throw NetworkError(.blocked, "port \(endpoint.port) is not usable")
     }
-    let parameters = endpoint.isSecure ? tlsParameters(applicationProtocols) : NWParameters.tcp
+    var host = endpointHost(endpoint.host)
+    let tls = NWProtocolTLS.Options()
+    if let testServer, testServer.serves(endpoint.host) {
+      testServer.configure(tls, for: host, queue: testServerQueue)
+      host = "127.0.0.1"
+    }
+    let parameters =
+      endpoint.isSecure ? tlsParameters(tls, applicationProtocols) : NWParameters.tcp
     if let proxy = proxyConfiguration(route) {
       let context = NWParameters.PrivacyContext(description: "Fetch proxy")
       context.proxyConfigurations = [proxy]
       parameters.setPrivacyContext(context)
     }
-    let connection = NWConnection(
-      host: NWEndpoint.Host(endpointHost(endpoint.host)), port: port, using: parameters)
+    let connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: parameters)
     let transport = NetworkFrameworkTransport(
       connection: connection, timeout: timeout, forwardProxy: nil)
     try await transport.start()
@@ -80,8 +87,12 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     }
   }
 
-  private static func tlsParameters(_ applicationProtocols: [String]) -> NWParameters {
-    let tls = NWProtocolTLS.Options()
+  /// Where `TestServerAccess` checks wptserve's certificates.
+  private static let testServerQueue = DispatchQueue(label: "Fetch.TestServerAccess")
+
+  private static func tlsParameters(
+    _ tls: NWProtocolTLS.Options, _ applicationProtocols: [String]
+  ) -> NWParameters {
     for name in applicationProtocols {
       sec_protocol_options_add_tls_application_protocol(tls.securityProtocolOptions, name)
     }

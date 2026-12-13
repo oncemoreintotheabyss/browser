@@ -2,4 +2,6 @@
 set -e
 cd "$(dirname "$0")/.."
 
-swift test
+# Some tests fetch from web-platform-tests' wptserve, run beside them on ports
+# of this run's own.
+../../script/wpt-server swift test

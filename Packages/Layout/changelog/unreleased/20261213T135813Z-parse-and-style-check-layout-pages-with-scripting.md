@@ -1,0 +1,1 @@
+- Parse and style check-layout pages with scripting enabled, one value for both, as the pages expect a browser that scripts.

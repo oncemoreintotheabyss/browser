@@ -14,7 +14,9 @@ import Typesetting
 /// in an 800 by 600 viewport with Typesetting's fake measurer (Ahem's
 /// numbers, which these pages use), and every element with a
 /// `data-expected-*` or `data-offset-*` attribute checked as the script
-/// would check it.
+/// would check it. The page is written for a browser that scripts, so it is
+/// parsed and styled with scripting enabled, one value for both (`noscript`
+/// hidden, `canvas` replaced).
 struct CheckLayoutPage {
   /// The attributes the script checks that this runner checks too.
   static let checkedAttributes = [
@@ -42,7 +44,7 @@ struct CheckLayoutPage {
   func outcome() async throws -> CheckLayoutOutcome {
     let text = try String(contentsOf: file, encoding: .utf8)
     var document = DocumentTree()
-    let root = document.parseDocument(text)
+    let root = document.parseDocument(text, isScriptingEnabled: true)
     let dom = document.dom
     let elements = dom.descendants(of: root).filter { dom.kind(of: $0) == .element }
     guard elements.contains(where: { dom.attributeNames(of: $0).contains(where: Self.isCheck) })
@@ -60,7 +62,7 @@ struct CheckLayoutPage {
     let measurer = FixedWidthTextMeasurer()
     var styled = StyleResolver(
       stylesheets: [.userAgentHTML] + author,
-      environment: MediaEnvironment(width: 800, height: 600),
+      environment: MediaEnvironment(width: 800, height: 600, scripting: .enabled),
       textMeasurer: measurer
     ).style(dom, document: root)
     CheckLayoutImages(file: file, suiteRoot: suiteRoot).load(into: &styled, dom: dom)

@@ -62,7 +62,7 @@ module Conformance
         errata:            results.sum(&:errata),
         errors:            results.sum(&:errors),
         expected_failures: results.sum(&:expected_failures),
-        skip_reasons:      results.map(&:skip_reasons).reduce { |sum, reasons| sum.merge(reasons) { _2 + _3 } },
+        skip_reasons:      skip_reasons(results),
         skipped:           results.sum(&:skipped),
         passing:           results.sum(&:passing),
         path:              common_path(results.map(&:path)),
@@ -70,6 +70,11 @@ module Conformance
         total:             results.sum(&:total),
         upstream_total:    upstream_total(results)
       )
+    end
+
+    # How many tests of the row each reason skipped.
+    def skip_reasons(results)
+      results.map(&:skip_reasons).reduce { |sum, reasons| sum.merge(reasons) { |_reason, first, second| first + second } }
     end
 
     def upstream_total(results)

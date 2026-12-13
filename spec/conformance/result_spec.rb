@@ -51,11 +51,15 @@ RSpec.describe Conformance::Result do
 
     it 'writes the added fields back only when they are not zero' do
       plain = described_class.read(File.join(fixtures, 'results/WebURL/wpt-urltestdata.json'))
-      ported = described_class.read(File.join(fixtures, 'ported/setters-b.json'))
 
       expect(plain.to_data.keys).not_to include('errata', 'errors', 'skipReasons', 'skipped')
-      expect(ported.to_data).to include('skipped' => 2, 'skipReasons' => { 'needs scripting' => 2 })
-      expect(ported.to_data.keys).not_to include('errata', 'errors')
+    end
+
+    it 'writes the added fields that are not zero' do
+      ported = described_class.read(File.join(fixtures, 'ported/setters-b.json'))
+
+      expect(ported.to_data.slice('errata', 'errors', 'skipReasons', 'skipped'))
+        .to eq('skipReasons' => { 'needs scripting' => 2 }, 'skipped' => 2)
     end
 
     it 'reads a result without an upstream total as covering an unknown share of its suite' do

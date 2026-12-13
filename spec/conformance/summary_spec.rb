@@ -60,9 +60,10 @@ RSpec.describe Conformance::Summary do
     it 'adds them up, and the skips of each reason' do
       rows = described_class.load([File.join(fixtures, 'ported')]).rows
 
-      expect(rows.size).to eq(1)
-      expect(rows.first).to have_attributes(
-        errata: 1, errors: 2, skipped: 7, skip_reasons: { 'needs a test server' => 1, 'needs scripting' => 6 }
+      expect(rows).to contain_exactly(
+        have_attributes(
+          errata: 1, errors: 2, skipped: 7, skip_reasons: { 'needs a test server' => 1, 'needs scripting' => 6 }
+        )
       )
     end
   end

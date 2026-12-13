@@ -1,0 +1,1 @@
+- Added FetchHeaderRules, which a DocumentHost may carry so a realm can have a Headers class.

@@ -26,18 +26,23 @@ public final class DocumentHost {
   /// `setInterval()`.
   public let timers: (any TimerScheduling)?
 
+  /// The Fetch Standard's header rules. Without them, the realm has no `Headers` class.
+  public let headerRules: (any FetchHeaderRules)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
     selectors: any SelectorParsing,
     computedStyle: any ComputedStyleReading,
-    timers: (any TimerScheduling)? = nil
+    timers: (any TimerScheduling)? = nil,
+    headerRules: (any FetchHeaderRules)? = nil
   ) {
     self.tree = tree
     self.document = document
     self.selectors = selectors
     self.computedStyle = computedStyle
     self.timers = timers
+    self.headerRules = headerRules
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

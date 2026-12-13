@@ -34,6 +34,8 @@ Consumed: `DocumentLoader` (`response(for:)`, `document(from:isLocal:)`, `decode
 
 Newest first. What was chosen, what was rejected, and why.
 
+- **A text file is still refused** (exit 65), though DocumentLoader can load one as a `pre` document (`loadsTextDocuments`) and the Swift engine's tabs do (issue 1093). The tool prints the tree an HTML parse builds; the `pre` document is the same few nodes for any text, which DocumentLoader's own tests cover, and refusing tells a caller who pointed it at a `.txt` file or a `text/plain` URL that it is not HTML. Rejected: turning the flag on.
+
 - **Input goes through `DocumentLoader`.** Files and URLs are read or fetched with `response(for:)`; a document is parsed with `document(from:isLocal:)`, which sniffs the encoding, decodes, parses, and reparses if a `meta` changes a tentative encoding; a fragment is decoded with `decode(_:isLocal:)` and parsed into its context here. Files and standard input are local, so the loader detects UTF-8 in them; standard input's document URL is `about:blank`.
 - **The encoding goes on a line of its own above the heading**, `#encoding <name> (<confidence>)`, so the existing heading line and the html5lib format stay as they were. The html5lib format has no place for it and prints none.
 - **An argument is a URL when it parses as one and is `http`, `https`, or `file`, or contains `://`**; anything else is a path, so `notes:draft.html` is a file. `ftp://…` is then refused by the loader with a clear message instead of being looked for on disk.

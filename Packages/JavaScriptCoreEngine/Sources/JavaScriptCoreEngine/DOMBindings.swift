@@ -1,0 +1,150 @@
+import DOM
+import Foundation
+import JavaScriptCore
+import ScriptEngineInterface
+
+/// The DOM bindings of one realm: the scripts in `Bindings/` define the interfaces
+/// (`Node`, `Element`, `Document`, ...) in JavaScript, over native functions that read and
+/// change the page's tree through its ``DocumentHost``.
+///
+/// Nodes cross to the scripts as handles, small integers this object hands out once per
+/// node; the scripts keep one wrapper per handle, so a node is the same object every time
+/// a script meets it.
+@MainActor
+final class DOMBindings {
+  let host: DocumentHost
+  let context: JSContext
+
+  /// The functions the binding scripts call, which page scripts never see.
+  let native: JSValue
+
+  /// What the binding scripts share with each other and with Swift.
+  let shared: JSValue
+
+  private var nodes: [NodeID] = []
+  private var handles: [NodeID: Int] = [:]
+
+  /// The binding scripts, in the order they run: an interface comes after the one it
+  /// inherits from and the mixins it includes.
+  static let scripts = [
+    "Interfaces",
+    "DOMException",
+    "DOMStringMap",
+    "Event",
+    "EventTarget",
+    "Node",
+    "NodeList",
+    "ParentNode",
+    "ChildNode",
+    "CharacterData",
+    "Element",
+    "Document",
+    "DOMParser",
+    "CSSStyleDeclaration",
+    "Window",
+  ]
+
+  init(host: DocumentHost, context: JSContext) {
+    self.host = host
+    self.context = context
+    native = JSValue(newObjectIn: context)
+    shared = JSValue(newObjectIn: context)
+  }
+
+  /// Defines the native functions, then runs the binding scripts.
+  func install() {
+    installTreeFunctions()
+    installElementFunctions()
+    installQueryFunctions()
+    installMutationFunctions()
+    installMarkupFunctions()
+    installStyleFunctions()
+    for name in Self.scripts {
+      runBindingScript(named: name)
+    }
+  }
+
+  /// Called before each page script runs: brings the window's named elements up to date.
+  func willRunScript() {
+    shared.invokeMethod("refreshNamedElements", withArguments: [])
+  }
+
+  /// Reports a page script's uncaught exception: an `error` event at the window. The
+  /// console is left to whoever ran the script, who gets the exception thrown.
+  func report(_ exception: JSValue) {
+    shared.invokeMethod("reportException", withArguments: [exception, true])
+  }
+
+  func handle(for node: NodeID) -> Int {
+    if let handle = handles[node] { return handle }
+    nodes.append(node)
+    handles[node] = nodes.count - 1
+    return nodes.count - 1
+  }
+
+  func node(for value: JSValue) -> NodeID? {
+    guard value.isNumber else { return nil }
+    let handle = Int(value.toInt32())
+    return nodes.indices.contains(handle) ? nodes[handle] : nil
+  }
+
+  /// Adds a native function: `body` gets the arguments, and a `DOMError` it throws reaches
+  /// the script as a `DOMException`.
+  func define(
+    _ name: String,
+    _ body: @escaping @MainActor (NativeArguments) throws(DOMError) -> NativeResult
+  ) {
+    // JavaScriptCore calls back on the thread that runs the script, which is the main
+    // actor's: realms are main actor objects.
+    let function: @convention(block) () -> JSValue? = { [unowned self] in
+      var returned: JSValue?
+      MainActor.assumeIsolated {
+        returned = call(body)
+      }
+      return returned
+    }
+    native.setObject(function, forKeyedSubscript: name as NSString)
+  }
+
+  private func call(
+    _ body: @MainActor (NativeArguments) throws(DOMError) -> NativeResult
+  ) -> JSValue? {
+    let values = JSContext.currentArguments() as? [JSValue] ?? []
+    do throws(DOMError) {
+      let result = try body(NativeArguments(values: values, bindings: self))
+      return value(of: result)
+    } catch {
+      throwDOMException(error)
+      return nil
+    }
+  }
+
+  private func value(of result: NativeResult) -> JSValue {
+    switch result {
+    case .boolean(let boolean): JSValue(bool: boolean, in: context)
+    case .node(let node): node.map { JSValue(int32: Int32(handle(for: $0)), in: context) } ?? null
+    case .nodes(let nodes): JSValue(object: nodes.map { handle(for: $0) }, in: context)
+    case .nothing: JSValue(undefinedIn: context)
+    case .number(let number): JSValue(int32: Int32(clamping: number), in: context)
+    case .string(let string): string.map { JSValue(object: $0, in: context) } ?? null
+    case .strings(let strings): JSValue(object: strings, in: context)
+    }
+  }
+
+  private var null: JSValue { JSValue(nullIn: context) }
+
+  private func throwDOMException(_ error: DOMError) {
+    let exception = shared.invokeMethod(
+      "makeDOMException", withArguments: [error.exceptionName, error.exceptionName])
+    context.exception = exception
+  }
+
+  private func runBindingScript(named name: String) {
+    guard
+      let url = Bundle.module.url(forResource: name, withExtension: "js", subdirectory: "Bindings"),
+      let source = try? String(contentsOf: url, encoding: .utf8)
+    else { preconditionFailure("No binding script \(name).js") }
+    let function = context.evaluateScript(source, withSourceURL: url)
+    _ = function?.call(withArguments: [native, shared])
+  }
+}

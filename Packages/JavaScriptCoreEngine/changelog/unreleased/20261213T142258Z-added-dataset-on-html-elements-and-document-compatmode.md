@@ -1,0 +1,1 @@
+- Added dataset on HTML elements and document.compatMode to the DOM bindings.

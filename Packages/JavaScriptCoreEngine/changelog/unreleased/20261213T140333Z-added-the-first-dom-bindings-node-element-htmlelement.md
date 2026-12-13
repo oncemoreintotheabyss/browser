@@ -1,0 +1,1 @@
+- Added the first DOM bindings: Node, Element, HTMLElement, Document, the text nodes, NodeList, HTMLCollection, DOMException, named elements on the window, and getComputedStyle().

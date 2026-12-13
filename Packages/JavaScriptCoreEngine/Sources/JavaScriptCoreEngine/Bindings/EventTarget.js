@@ -1,0 +1,143 @@
+// EventTarget and dispatch, for nodes, the window, and `new EventTarget()`.
+// https://dom.spec.whatwg.org/#interface-eventtarget
+// https://dom.spec.whatwg.org/#concept-event-dispatch
+(function (native, bindings) {
+  "use strict";
+
+  const listenerLists = new WeakMap();
+  const listenersOf = (target) => {
+    let list = listenerLists.get(target);
+    if (list === undefined) {
+      list = [];
+      listenerLists.set(target, list);
+    }
+    return list;
+  };
+
+  // https://dom.spec.whatwg.org/#event-flatten-more
+  function flatten(options) {
+    if (typeof options === "boolean" || options === undefined || options === null) {
+      return { capture: Boolean(options), once: false, passive: false };
+    }
+    return { capture: Boolean(options.capture), once: Boolean(options.once), passive: Boolean(options.passive) };
+  }
+
+  // https://dom.spec.whatwg.org/#get-the-parent: a node's parent, then the window for a
+  // document, except for `load`.
+  function parentOf(target, event) {
+    if (target === globalThis) return null;
+    const isNode = target instanceof bindings.interfaces.Node;
+    if (!isNode) return null;
+    if (target.nodeType === 9) return event.type === "load" ? null : globalThis;
+    return target.parentNode;
+  }
+
+  // "Report the exception": an `error` event at the window, or the console when nothing
+  // listens, unless the caller reports it there itself (`thrownToHost`).
+  // https://html.spec.whatwg.org/multipage/webappapis.html#report-an-exception
+  bindings.reportException = function (error, thrownToHost) {
+    const event = new bindings.interfaces.ErrorEvent("error", { cancelable: true, error,
+      message: String(error && error.message !== undefined ? error.message : error) });
+    let handled = false;
+    if (typeof globalThis.onerror === "function") {
+      handled = globalThis.onerror.call(globalThis, event.message, "", 0, 0, error) === true;
+    }
+    const notCanceled = globalThis.dispatchEvent(event);
+    if (!thrownToHost && !handled && notCanceled && listenersOf(globalThis).every((listener) => listener.type !== "error")) {
+      console.error("Uncaught " + String(error));
+    }
+  };
+
+  // https://dom.spec.whatwg.org/#concept-event-listener-inner-invoke
+  function invoke(target, event, phase) {
+    const state = bindings.eventState(event);
+    state.currentTarget = target;
+    const listeners = listenersOf(target).slice();
+    for (const listener of listeners) {
+      if (listener.removed || listener.type !== state.type) continue;
+      if (phase === 1 && !listener.capture) continue;
+      if (phase === 3 && listener.capture) continue;
+      if (listener.once) removeListener(target, listener);
+      state.inPassiveListener = listener.passive;
+      try {
+        const callback = listener.callback;
+        if (typeof callback === "function") {
+          callback.call(target, event);
+        } else {
+          callback.handleEvent(event);
+        }
+      } catch (error) {
+        bindings.reportException(error);
+      }
+      state.inPassiveListener = false;
+      if (state.stopImmediatePropagation) return;
+    }
+  }
+
+  function removeListener(target, listener) {
+    listener.removed = true;
+    const list = listenersOf(target);
+    const index = list.indexOf(listener);
+    if (index !== -1) list.splice(index, 1);
+  }
+
+  function dispatch(target, event) {
+    const state = bindings.eventState(event);
+    if (state.dispatching) throw bindings.makeDOMException("InvalidStateError", "The event is being dispatched");
+    state.dispatching = true;
+    state.target = target;
+    const path = [];
+    for (let current = target; current !== null; current = parentOf(current, event)) path.push(current);
+    state.path = path;
+    for (let index = path.length - 1; index > 0 && !state.stopPropagation; index -= 1) {
+      state.eventPhase = 1;
+      invoke(path[index], event, 1);
+    }
+    if (!state.stopPropagation) {
+      state.eventPhase = 2;
+      invoke(target, event, 1);
+      if (!state.stopImmediatePropagation) invoke(target, event, 3);
+    }
+    for (let index = 1; index < path.length && state.bubbles && !state.stopPropagation; index += 1) {
+      state.eventPhase = 3;
+      invoke(path[index], event, 3);
+    }
+    state.eventPhase = 0;
+    state.currentTarget = null;
+    state.dispatching = false;
+    state.stopPropagation = false;
+    state.stopImmediatePropagation = false;
+    return !state.canceled;
+  }
+
+  class EventTarget {
+    addEventListener(type, callback, options) {
+      if (callback === null || callback === undefined) return;
+      const { capture, once, passive } = flatten(options);
+      const list = listenersOf(this ?? globalThis);
+      const exists = list.some((listener) =>
+        listener.type === String(type) && listener.callback === callback && listener.capture === capture);
+      if (!exists) list.push({ type: String(type), callback, capture, once, passive, removed: false });
+    }
+    removeEventListener(type, callback, options) {
+      const { capture } = flatten(options);
+      const target = this ?? globalThis;
+      const listener = listenersOf(target).find((candidate) =>
+        candidate.type === String(type) && candidate.callback === callback && candidate.capture === capture);
+      if (listener !== undefined) removeListener(target, listener);
+    }
+    dispatchEvent(event) {
+      if (!(event instanceof bindings.interfaces.Event)) throw new TypeError("dispatchEvent needs an Event");
+      return dispatch(this ?? globalThis, event);
+    }
+  }
+
+  // The window is an EventTarget too.
+  for (const name of ["addEventListener", "removeEventListener", "dispatchEvent"]) {
+    Object.defineProperty(globalThis, name, {
+      value: EventTarget.prototype[name], writable: true, configurable: true, enumerable: true
+    });
+  }
+
+  bindings.expose("EventTarget", EventTarget);
+})

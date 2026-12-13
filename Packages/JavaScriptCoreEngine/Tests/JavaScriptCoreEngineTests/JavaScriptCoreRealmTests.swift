@@ -87,4 +87,14 @@ enum Fixture {
     }
     return ScriptSource(text: text, url: "https://example.org/\(name)", startLine: startLine)
   }
+
+  /// The text of a page under `Tests/Fixtures/Pages`.
+  static func page(_ name: String) -> String {
+    let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let file = folder.appending(path: "Fixtures/Pages/\(name)")
+    guard let text = try? String(contentsOf: file, encoding: .utf8) else {
+      preconditionFailure("No fixture at \(file.path(percentEncoded: false))")
+    }
+    return text
+  }
 }

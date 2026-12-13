@@ -24,6 +24,10 @@ None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measure
 
 Newest first. What was chosen, what was rejected, and why.
 
+### The fetch() classes' companions are plain JavaScript
+
+`Blob`, `File`, `FormData`, `URLSearchParams`, `ReadableStream`, `AbortSignal`, `TextEncoder`, the multipart/form-data codec, and MIME type parsing for `blob()` and `formData()` are binding scripts with no natives (#1451). They work on strings and bytes the realm already has. Rejected: reaching WebURL, FormEncoding, and MIMESniffing through new `DocumentHost` seams, as #975 planned for `URLSearchParams`: a contract change per interface, for algorithms of a few dozen lines. The cost is a second copy of the urlencoded parser and the MIME type parser, checked by the same web-platform-tests through Fetch's harness ratchet. Rules that belong to a package with state or policy (header validity, URL parsing) still come through seams.
+
 ### The window's EventTarget methods are its own properties
 
 Listeners live in the binding scripts (a `WeakMap` from target to its list), so any object can be a target and dispatch is JavaScript, as the rest of the bindings are. The window cannot inherit from `EventTarget.prototype` (its prototype cannot change; see "Named elements are accessors on the global object"), so `addEventListener`, `removeEventListener`, and `dispatchEvent` are copied onto it, and `window instanceof EventTarget` is false.

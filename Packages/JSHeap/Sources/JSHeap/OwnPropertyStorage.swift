@@ -17,7 +17,13 @@ extension JSHeap {
     }
     if let index = key.arrayIndex {
       let elements = objects[object.index].elements
-      return elements == SideTable<ElementStore>.none ? nil : elementStores[elements][index]
+      guard elements != SideTable<ElementStore>.none, var property = elementStores[elements][index]
+      else { return nil }
+      // A mapped arguments object's index (10.4.4.1): the parameter's value.
+      if let mapped = mappedSlot(object, index) {
+        property.value = environmentSlot(mapped.slot, of: mapped.environment)
+      }
+      return property
     }
     if key == lengthKey, isArray(object) {
       let store = elementStores[objects[object.index].elements]
@@ -42,6 +48,9 @@ extension JSHeap {
   {
     if let index = key.arrayIndex {
       setElement(property, of: object, at: index)
+      if !property.isAccessor, let mapped = mappedSlot(object, index) {
+        setEnvironmentSlot(mapped.slot, of: mapped.environment, to: property.value)
+      }
     } else if key == lengthKey, isArray(object) {
       let elements = objects[object.index].elements
       elementStores[elements].length = UInt32(property.value.number ?? 0)

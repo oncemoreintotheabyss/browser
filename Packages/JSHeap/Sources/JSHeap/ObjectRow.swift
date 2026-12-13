@@ -16,6 +16,9 @@ enum ObjectKind: UInt8 {
   /// A TypedArray exotic object (10.4.5): its numeric keys are its
   /// elements, in the buffer its `TypedArrayView` names.
   case typedArray
+  /// A mapped arguments exotic object (10.4.4): indices in its
+  /// `ParameterMap` read and write environment slots.
+  case mappedArguments
   /// Not a language object: an environment the interpreter keeps captured
   /// bindings in. Its parent environment is in `prototype`, and its slots
   /// are the inline and overflow slots, with no shape.
@@ -29,7 +32,7 @@ enum ObjectKind: UInt8 {
   var isCallable: Bool {
     switch self {
     case .boundFunction, .callableProxy, .function, .hostFunction: true
-    case .array, .environment, .ordinary, .proxy, .typedArray: false
+    case .array, .environment, .mappedArguments, .ordinary, .proxy, .typedArray: false
     }
   }
 

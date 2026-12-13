@@ -37,7 +37,8 @@ extension JSHeap {
   }
 
   /// What an exotic object's own side table refers to: a typed array's
-  /// buffer, a proxy's target and handler.
+  /// buffer, a proxy's target and handler, a mapped arguments object's
+  /// environment.
   private func appendExoticReferences(
     of object: JSObject,
     _ kind: ObjectKind,
@@ -49,6 +50,9 @@ extension JSHeap {
     if kind.isProxy, let proxy = proxies[object.index] {
       if let target = proxy.target { worklist.append(.object(target)) }
       if let handler = proxy.handler { worklist.append(.object(handler)) }
+    }
+    if kind == .mappedArguments, let map = parameterMaps[object.index] {
+      worklist.append(.object(map.environment))
     }
   }
 
@@ -63,5 +67,6 @@ extension JSHeap {
     if !arrayBuffers.isEmpty { arrayBuffers[index] = nil }
     if row.kind == .typedArray { typedArrays[index] = nil }
     if row.kind.isProxy { proxies[index] = nil }
+    if row.kind == .mappedArguments { parameterMaps[index] = nil }
   }
 }

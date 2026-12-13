@@ -15,6 +15,12 @@ extension JSHeap {
     case .array: try arrayDefineOwnProperty(object, key, descriptor)
     case .boundFunction, .callableProxy, .environment, .function, .hostFunction, .ordinary, .proxy:
       ordinaryDefineOwnProperty(object, key, descriptor)
+    case .mappedArguments:
+      if let index = key.arrayIndex {
+        mappedArgumentsDefineOwnProperty(object, index, descriptor)
+      } else {
+        ordinaryDefineOwnProperty(object, key, descriptor)
+      }
     case .typedArray:
       if let index = typedArrayIndex(object, key) {
         try typedArrayDefineOwnProperty(object, index, descriptor)

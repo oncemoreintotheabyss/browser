@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../JSRegExp"),
     .package(path: "../WebURL"),
     // Tests only: the ratchet, and the subtests of the files not run yet.
     .package(path: "../ConformanceRunner"),
@@ -23,7 +24,7 @@ let package = Package(
   targets: [
     .target(
       name: "URLPattern",
-      dependencies: ["WebURL"],
+      dependencies: ["JSRegExp", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

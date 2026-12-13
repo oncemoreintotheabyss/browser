@@ -24,9 +24,32 @@ import Testing
     #expect(matcher.exec("\u{1F6B2}") == ["\u{1F6B2}"])
   }
 
+  @Test func matchesAnyCodePointWithASegmentWildcardWithoutDelimiter() throws {
+    let matcher = try PatternRegexpMatcher(source: "^([^]+?)$", ignoresCase: false)
+    #expect(matcher.exec("a/b") == ["a/b"])
+  }
+
+  @Test func neverMatchesAnEmptyClass() throws {
+    let matcher = try PatternRegexpMatcher(source: "^a[]?$", ignoresCase: false)
+    #expect(matcher.exec("a") == [])
+    #expect(matcher.exec("ab") == nil)
+  }
+
+  @Test func leavesAGroupUndefinedWhenItsIterationMatchedEmpty() throws {
+    let matcher = try PatternRegexpMatcher(source: "^(a*)*", ignoresCase: false)
+    #expect(matcher.exec("b") == [nil])
+  }
+
   @Test func rejectsAnInvalidExpression() {
     #expect(throws: URLPatternError.self) {
       try PatternRegexpMatcher(source: "^([a-$", ignoresCase: false)
+    }
+  }
+
+  @Test(arguments: ["\\H", "\\m", "\\", "a++", "(?>a)", "[(]"])
+  func rejectsWhatTheUnicodeSetsFlagRejects(source: String) {
+    #expect(throws: URLPatternError.self) {
+      try PatternRegexpMatcher(source: source, ignoresCase: false)
     }
   }
 }

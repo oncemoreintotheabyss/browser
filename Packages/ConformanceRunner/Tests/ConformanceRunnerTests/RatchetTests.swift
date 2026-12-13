@@ -80,6 +80,14 @@ struct RatchetTests {
     #expect(try ExpectedFailureList(file: file).read() == ["b"])
   }
 
+  @Test func aRowAnotherPackageReportsIsCheckedWithoutARecord() async throws {
+    let folders = Fixtures.packageFolders()
+    var ratchet = Ratchet(row: SampleCase.row, folders: folders, environment: .init())
+    ratchet.isReported = false
+    try await ratchet.run(SampleCase.adapter(folders), Self.uppercase)
+    #expect(!FileManager.default.fileExists(atPath: folders.results.path(percentEncoded: false)))
+  }
+
   @Test func readsTheSwitchesFromTheEnvironment() {
     let environment = RatchetEnvironment(variables: [
       "CI": "true", "CONFORMANCE_RATCHET": "tighten", "CONFORMANCE_VERBOSE": "0",

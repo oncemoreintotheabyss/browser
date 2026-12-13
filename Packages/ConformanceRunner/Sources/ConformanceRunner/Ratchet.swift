@@ -12,6 +12,9 @@ public struct Ratchet: Sendable {
   public var row: ReportRow
   public var folders: PackageFolders
   public var environment: RatchetEnvironment
+  /// Whether the row goes to the conformance report. A file another package already reports
+  /// is checked here without being counted twice.
+  public var isReported = true
 
   public init(row: ReportRow, folders: PackageFolders, environment: RatchetEnvironment = .current) {
     self.row = row
@@ -73,7 +76,9 @@ public struct Ratchet: Sendable {
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)
-    try record(tally, errata: errata, listed: listed.count)
+    if isReported {
+      try record(tally, errata: errata, listed: listed.count)
+    }
     printSummary(tally, results: results)
     let verdict = RatchetVerdict(results: results, listed: listed, isStrict: environment.isStrict)
     try update(list, listed: listed, results: results)

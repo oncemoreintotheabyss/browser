@@ -1,0 +1,1 @@
+- Added upstream errata to the ratchet: Tests/UpstreamErrata/<suite>/<path>.json, checked against the corrected expectation, failing when upstream now agrees, and counted in the record's errata.

@@ -8,13 +8,23 @@ public struct PackageFolders: Sendable {
   public var suites: URL
   /// `Tests/ExpectedFailures/`: one list per upstream file, at `<suite>/<path>.txt`.
   public var expectedFailures: URL
+  /// `Tests/UpstreamErrata/`: one list per upstream file, at `<suite>/<path>.json`.
+  public var upstreamErrata: URL
   /// `.build/conformance/`, where `script/conformance` collects the results.
   public var results: URL
 
-  public init(packageName: String, suites: URL, expectedFailures: URL, results: URL) {
+  /// The folders as given. The errata default to `UpstreamErrata/` beside the expected failures.
+  public init(
+    packageName: String, suites: URL, expectedFailures: URL, upstreamErrata: URL? = nil,
+    results: URL
+  ) {
     self.packageName = packageName
     self.suites = suites
     self.expectedFailures = expectedFailures
+    self.upstreamErrata =
+      upstreamErrata
+      ?? expectedFailures.deletingLastPathComponent().appending(
+        path: "UpstreamErrata", directoryHint: .isDirectory)
     self.results = results
   }
 
@@ -57,5 +67,10 @@ public struct PackageFolders: Sendable {
   /// The expected-failure list of a row: `Tests/ExpectedFailures/<suite>/<path>.txt`.
   public func expectedFailureList(for row: ReportRow) -> URL {
     expectedFailures.appending(path: row.suite).appending(path: row.path + ".txt")
+  }
+
+  /// The upstream errata of a row: `Tests/UpstreamErrata/<suite>/<path>.json`.
+  public func upstreamErrataList(for row: ReportRow) -> URL {
+    upstreamErrata.appending(path: row.suite).appending(path: row.path + ".json")
   }
 }

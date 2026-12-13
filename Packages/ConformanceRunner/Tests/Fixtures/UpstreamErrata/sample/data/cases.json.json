@@ -1,0 +1,10 @@
+[
+  {
+    "id": "c",
+    "upstreamExpects": "C",
+    "correct": "c: the sample's own standard says c stays lowercase.",
+    "evidence": "The sample standard, section 1; two sample engines agree.",
+    "link": "https://example.com/sample/issues/1",
+    "corrected": { "input": "c", "output": "c" }
+  }
+]

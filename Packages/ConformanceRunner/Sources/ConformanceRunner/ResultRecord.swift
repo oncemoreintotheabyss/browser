@@ -3,10 +3,12 @@ import Foundation
 
 /// One results file for the repo's conformance report: the shape `script/conformance` reads,
 /// written to the package's `.build/conformance/`. It carries what
-/// `Templates/Conformance/ConformanceResult.swift` writes, plus the errors, the skips, and
-/// their reasons.
+/// `Templates/Conformance/ConformanceResult.swift` writes, plus the errors, the skips and
+/// their reasons, and the errata applied.
 struct ResultRecord: Codable, Equatable {
   var area: String
+  /// The cases checked against an erratum's correction instead of upstream's expectation.
+  var errata: Int
   var errors: Int
   var expectedFailures: Int
   var name: String
@@ -22,8 +24,12 @@ struct ResultRecord: Codable, Equatable {
   /// Every case the upstream file has: the cases run and the cases skipped.
   var upstreamTotal: Int
 
-  init(row: ReportRow, tally: Tally, expectedFailures: Int, package: String, revision: String) {
+  init(
+    row: ReportRow, tally: Tally, errata: Int = 0, expectedFailures: Int, package: String,
+    revision: String
+  ) {
     area = row.area.rawValue
+    self.errata = errata
     errors = tally.errors
     self.expectedFailures = expectedFailures
     name = row.name

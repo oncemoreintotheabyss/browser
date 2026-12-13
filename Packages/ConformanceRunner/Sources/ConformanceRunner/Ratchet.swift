@@ -29,67 +29,56 @@ public struct Ratchet: Sendable {
 
   /// Runs every case the adapter finds through `body`, then checks and reports the outcomes. A
   /// case whose body throws is an error. An adapter that throws, or finds no case, is one error.
+  ///
+  /// A case with an upstream erratum must fail as upstream states it (passing means upstream
+  /// now agrees, and the erratum should go), and its outcome is that of the corrected case the
+  /// adapter makes from the erratum; without one it is skipped.
   @discardableResult
   public func run<Adapter: SuiteAdapter>(
     _ adapter: Adapter,
     sourceLocation: SourceLocation = #_sourceLocation,
     _ body: (TestCase<Adapter.Input>) async throws -> Outcome
   ) async throws -> [CaseResult] {
-    let results = await outcomes(of: adapter, body)
-    try check(results, sourceLocation: sourceLocation)
-    return results
+    let errata = try UpstreamErrataList(file: folders.upstreamErrataList(for: row)).read()
+    let run = await CaseRunner(row: row, adapter: adapter, errata: errata).run(body)
+    try check(
+      run.results, errata: run.errataApplied, problems: run.problems,
+      sourceLocation: sourceLocation)
+    return run.results
   }
 
   /// Checks and reports outcomes found some other way: for a runner whose cases are only known
-  /// once a page has run. The results must be every case of the row.
+  /// once a page has run. The results must be every case of the row, with any errata already
+  /// applied; `errata` says how many were.
   public func check(
-    _ results: [CaseResult], sourceLocation: SourceLocation = #_sourceLocation
+    _ results: [CaseResult], errata: Int = 0, sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
+    try check(results, errata: errata, problems: [], sourceLocation: sourceLocation)
+  }
+
+  private func check(
+    _ results: [CaseResult], errata: Int, problems: [String], sourceLocation: SourceLocation
   ) throws {
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)
-    try record(tally, listed: listed.count)
+    try record(tally, errata: errata, listed: listed.count)
     printSummary(tally, results: results)
     let verdict = RatchetVerdict(results: results, listed: listed, isStrict: environment.isStrict)
     try update(list, listed: listed, results: results)
     for warning in verdict.warnings {
       print("warning: \(row.path): \(warning)")
     }
-    for problem in verdict.problems(in: environment.mode) {
+    for problem in problems + verdict.problems(in: environment.mode) {
       Issue.record("\(row.path): \(problem)", sourceLocation: sourceLocation)
     }
   }
 
-  private func outcomes<Adapter: SuiteAdapter>(
-    of adapter: Adapter, _ body: (TestCase<Adapter.Input>) async throws -> Outcome
-  ) async -> [CaseResult] {
-    let cases: [TestCase<Adapter.Input>]
-    do {
-      cases = try adapter.cases()
-    } catch {
-      return [CaseResult(id: row.path, outcome: .error("could not read the cases: \(error)"))]
-    }
-    guard !cases.isEmpty else {
-      return [CaseResult(id: row.path, outcome: .error("no cases: was the suite fetched?"))]
-    }
-    var results: [CaseResult] = []
-    for testCase in cases {
-      let outcome: Outcome
-      do {
-        outcome = try await body(testCase)
-      } catch {
-        outcome = .error("\(error)")
-      }
-      results.append(CaseResult(id: testCase.id, outcome: outcome))
-    }
-    return results
-  }
-
-  private func record(_ tally: Tally, listed: Int) throws {
+  private func record(_ tally: Tally, errata: Int, listed: Int) throws {
     let revision = (try? folders.revision(ofSuite: row.suite)) ?? "not fetched"
     try ResultRecord(
-      row: row, tally: tally, expectedFailures: listed, package: folders.packageName,
-      revision: revision
+      row: row, tally: tally, errata: errata, expectedFailures: listed,
+      package: folders.packageName, revision: revision
     ).write(to: folders.results)
   }
 

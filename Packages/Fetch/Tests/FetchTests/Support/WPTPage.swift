@@ -26,10 +26,10 @@ struct WPTPage {
     fetcher = Fetcher(network: network)
   }
 
-  /// The page at `path` on wptserve's main http origin, whose fetches go to wptserve itself;
-  /// `network` is then unused.
-  init(_ path: String, server: WPTServer) throws {
-    url = try server.url("http", path: path)
+  /// The page at `path` on wptserve's main origin for `scheme` (`http`, `https`, or `h2`),
+  /// whose fetches go to wptserve itself; `network` is then unused.
+  init(_ path: String, server: WPTServer, scheme: String = "http") throws {
+    url = try server.url(scheme, path: path)
     network = FixtureNetwork()
     fetcher = Fetcher(network: try server.network())
   }

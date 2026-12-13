@@ -43,6 +43,10 @@ final class DOMBindings {
     "CSSStyleDeclaration",
     "Window",
     "Timers",
+    "Headers",
+    "Body",
+    "Response",
+    "Request",
   ]
 
   init(host: DocumentHost, context: JSContext) {
@@ -61,6 +65,8 @@ final class DOMBindings {
     installMarkupFunctions()
     installStyleFunctions()
     installTimerFunctions()
+    installHeaderFunctions()
+    installURLFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

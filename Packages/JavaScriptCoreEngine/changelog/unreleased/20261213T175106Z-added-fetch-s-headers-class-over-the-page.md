@@ -1,0 +1,1 @@
+- Added Fetch's Headers class over the page's FetchHeaderRules.

@@ -32,6 +32,13 @@ struct NativeArguments {
     return values[index].toBool()
   }
 
+  /// An array of strings.
+  func strings(_ index: Int) -> [String] {
+    guard index < values.count, let length = values[index].forProperty("length")?.toInt32()
+    else { return [] }
+    return (0..<Int(length)).map { values[index].atIndex($0)?.toString() ?? "" }
+  }
+
   /// An array of nodes and strings, as `append()` and `prepend()` take them.
   func nodesOrStrings(_ index: Int) -> [NodeOrString] {
     guard index < values.count, let length = values[index].forProperty("length")?.toInt32()

@@ -12,12 +12,18 @@ final class DocumentPage {
   let host: DocumentHost
   private(set) var realm: (any ScriptRealm)!
 
-  init(_ page: String, timers: (any TimerScheduling)? = nil) {
+  init(
+    _ page: String, timers: (any TimerScheduling)? = nil,
+    headerRules: (any FetchHeaderRules)? = nil, urls: (any URLParsing)? = nil,
+    url: String = "about:blank"
+  ) {
     var tree = DocumentTree()
     let document = tree.parseDocument(Fixture.page(page))
+    tree.dom.setURL(url, of: document)
     host = DocumentHost(
       tree: tree, document: document, selectors: FakeSelectors(),
-      computedStyle: AttributeComputedStyle(), timers: timers)
+      computedStyle: AttributeComputedStyle(), timers: timers, headerRules: headerRules,
+      urls: urls)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

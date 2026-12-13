@@ -38,19 +38,25 @@ final class VirtualTimers: TimerScheduling {
   /// Fires timers until `isFinished` says so, none is left, or the clock passes `limit`
   /// milliseconds.
   func run(until isFinished: () -> Bool, limit: Int) {
-    while !isFinished(), let index = nextIndex(), timers[index].due <= limit {
-      let timer = timers[index]
-      now = timer.due
-      if let interval = timer.interval {
-        sequence += 1
-        timers[index] = Timer(
-          id: timer.id, sequence: sequence, due: now + max(interval, 1), interval: interval,
-          fire: timer.fire)
-      } else {
-        timers.remove(at: index)
-      }
-      timer.fire()
+    while !isFinished(), fireNext(limit: limit) {}
+  }
+
+  /// Fires the next timer due by `limit` milliseconds, moving the clock to it; false when
+  /// there is none.
+  func fireNext(limit: Int) -> Bool {
+    guard let index = nextIndex(), timers[index].due <= limit else { return false }
+    let timer = timers[index]
+    now = timer.due
+    if let interval = timer.interval {
+      sequence += 1
+      timers[index] = Timer(
+        id: timer.id, sequence: sequence, due: now + max(interval, 1), interval: interval,
+        fire: timer.fire)
+    } else {
+      timers.remove(at: index)
     }
+    timer.fire()
+    return true
   }
 
   private func nextIndex() -> Int? {

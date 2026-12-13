@@ -6,6 +6,10 @@ import JSHeap
 /// object made from it carries its own captured values as its data.
 /// Alphabetized.
 enum BuiltinClosure: Hashable {
+  case promiseAllResolveElement
+  case promiseAllSettledRejectElement
+  case promiseAllSettledResolveElement
+  case promiseAnyRejectElement
   case promiseCapabilityExecutor
   case promiseCatchFinally
   case promiseReject
@@ -16,6 +20,10 @@ enum BuiltinClosure: Hashable {
 
   var body: HostFunction {
     switch self {
+    case .promiseAllResolveElement: JSRuntime.promiseAllResolveElement
+    case .promiseAllSettledRejectElement: JSRuntime.promiseAllSettledRejectElement
+    case .promiseAllSettledResolveElement: JSRuntime.promiseAllSettledResolveElement
+    case .promiseAnyRejectElement: JSRuntime.promiseAnyRejectElement
     case .promiseCapabilityExecutor: JSRuntime.promiseCapabilityExecutor
     case .promiseCatchFinally: JSRuntime.promiseCatchFinally
     case .promiseReject: JSRuntime.promiseRejectFunction

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<head>
+<title>Content Security Policies in meta elements</title>
+<meta http-equiv="Content-Security-Policy" content="img-src 'none'; report-uri /report">
+<meta http-equiv="content-security-policy" content="style-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="">
+<meta http-equiv="Content-Security-Policy-Report-Only" content="script-src 'none'">
+<meta name="Content-Security-Policy" content="font-src 'none'">
+</head>
+<body>
+<meta http-equiv="Content-Security-Policy" content="media-src 'none'">
+<p>Only the first two policies, from the head, apply.</p>
+</body>

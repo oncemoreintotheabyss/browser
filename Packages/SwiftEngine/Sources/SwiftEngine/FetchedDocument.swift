@@ -8,8 +8,12 @@ struct FetchedDocument: Sendable {
   var body: [UInt8]
   var headers: HeaderList = []
 
-  /// What the document's requests carry as their client: its policies, from its headers.
-  var client: RequestClient { .document(at: document.url, headers: headers) }
+  /// What the document's requests carry as their client: its policies, from its headers and
+  /// its `<meta http-equiv>` elements.
+  var client: RequestClient {
+    let metaPolicies = MetaContentSecurityPolicies(document: document).policies
+    return .document(at: document.url, headers: headers, metaPolicies: metaPolicies)
+  }
 
   /// The text the loader parsed: the body decoded with the encoding loading settled on.
   var text: String { document.encoding.decode(body) }

@@ -35,6 +35,22 @@ import WebURL
     #expect(!client.insecureRequestsPolicy.upgradesRequests)
   }
 
+  /// `pages/meta-policies.html`: a `meta` in the head with `http-equiv` Content-Security-Policy
+  /// (in any case) and a non-empty `content` adds an enforced policy, without `report-uri`;
+  /// report-only, `name`, and body `meta` elements add none.
+  @Test func metaElementsInTheHeadAddPolicies() async throws {
+    let document = try await FixtureTransport.document("meta-policies.html")
+    let headers: HeaderList = [("Content-Security-Policy", "default-src 'self'")]
+
+    let client = FetchedDocument(document: document, body: [], headers: headers).client
+    let policies = client.cspList.policies
+
+    #expect(policies.map(\.source) == [.header, .meta, .meta])
+    #expect(policies.allSatisfy { $0.disposition == .enforce })
+    #expect(
+      policies.map { $0.directives.map(\.name) } == [["default-src"], ["img-src"], ["style-src"]])
+  }
+
   @Test func everyImageAndStylesheetRequestCarriesTheClient() async throws {
     let fetcher = RecordingSubresourceFetcher()
     let preparation = PagePreparation(

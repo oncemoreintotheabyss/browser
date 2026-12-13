@@ -1,0 +1,65 @@
+import ConformanceRunner
+import DOM
+import DocumentParser
+import Foundation
+import JavaScriptCoreEngine
+import ScriptEngineInterface
+import Testing
+import WPTSubtests
+import WPTTestharness
+
+/// The `fetch/api/headers/` files that test the `Headers` class without a server, run as a
+/// browser would: through `WPTTestharness`, in JavaScriptCore with the DOM bindings and
+/// upstream's `testharness.js`, the class applying this package's header rules
+/// (`PageHeaderRules`). Subtests that build a `Request` or `Response` fail until the bindings
+/// have them. A subtest `WPTSubtestCounter` counts beyond those the page registered fails,
+/// so a file's total does not shrink.
+@Suite struct WPTHeadersClassTests {
+  static let files = [
+    "fetch/api/headers/header-forbidden-compression-dictionary.tentative.any.js",
+    "fetch/api/headers/header-setcookie.any.js",
+    "fetch/api/headers/headers-basic.any.js",
+    "fetch/api/headers/headers-casing.any.js",
+    "fetch/api/headers/headers-combine.any.js",
+    "fetch/api/headers/headers-errors.any.js",
+    "fetch/api/headers/headers-forbidden-override.any.js",
+    "fetch/api/headers/headers-no-cors.any.js",
+    "fetch/api/headers/headers-normalize.any.js",
+    "fetch/api/headers/headers-record.any.js",
+    "fetch/api/headers/headers-structure.any.js",
+  ]
+
+  @MainActor
+  @Test(arguments: files)
+  func file(path: String) throws {
+    let suite = Fixtures.package.appending(path: "Suites/wpt")
+    let results = try TestharnessPage(path: path, root: suite).run(
+      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
+      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules())
+    let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
+    let run = results.caseResults.filter(\.outcome.isRun)
+    let notRegistered = counted.names.dropFirst(results.subtests.count).map {
+      CaseResult(id: $0.isEmpty ? "(unnamed)" : $0, outcome: .error("not registered"))
+    }
+    let outcomes = (run + notRegistered).map {
+      (name: Ratchet.escaped($0.id), passed: !$0.outcome.isFailure)
+    }
+    try Ratchet(upstreamPath: "wpt/" + path).check(outcomes)
+  }
+}
+
+/// No selectors: the fetch() API's pages do not query the document.
+private struct NoPageSelectors: SelectorParsing {
+  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
+    throw .syntax
+  }
+}
+
+/// No computed style: the fetch() API's pages do not read it.
+private struct NoPageComputedStyle: ComputedStyleReading {
+  func propertyValue(
+    _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
+  ) -> String {
+    ""
+  }
+}

@@ -1,0 +1,1 @@
+- The fetch/api/headers files that need no server run through WPTTestharness, against this package's header rules.

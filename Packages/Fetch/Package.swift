@@ -31,6 +31,13 @@ let package = Package(
     .package(path: "../JSParser"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
+    // Tests only: runs the fetch() API's testharness.js files in JavaScriptCore, with this
+    // package's header rules behind the Headers class.
+    .package(path: "../DocumentParser"),
+    .package(path: "../DOM"),
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
@@ -45,8 +52,9 @@ let package = Package(
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "ConformanceRunner", "Cookies", "Fetch", "HPACK", "HTMLParser", "JSParser", "MIMESniffing",
-        "WebSecurity", "WebURL", "WPTSubtests",
+        "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "HPACK", "HTMLParser",
+        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "WebSecurity",
+        "WebURL", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

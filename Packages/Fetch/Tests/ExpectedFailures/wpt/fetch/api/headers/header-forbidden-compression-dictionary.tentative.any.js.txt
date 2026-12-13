@@ -1,0 +1,4 @@
+Available-Dictionary is a forbidden request header name
+Available-Dictionary is allowed in Response headers
+Dictionary-ID is a forbidden request header name
+Dictionary-ID is allowed in Response headers

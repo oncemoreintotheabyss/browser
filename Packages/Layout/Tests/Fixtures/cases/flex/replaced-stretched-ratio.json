@@ -1,0 +1,27 @@
+{
+  "description": "A replaced flex item with a ratio and a definite cross size takes its flex base size from that cross size through the ratio (CSS Flexbox 1, section 9.2, step 3B); a stretched item in a single-line container of definite cross size has one (section 9.8). An image 16 by 16 in a row 40 by 40 is 40 by 40, and so in a column 40 by 40.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-flexbox/image-as-flexitem-size-003.html",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "flex", "height": 40, "width": 40 },
+          "children": [
+            { "node": 3, "style": { "display": "inline", "min-height": 0, "min-width": 0 }, "replaced": { "image": 1, "naturalWidth": 16, "naturalHeight": 16 } }
+          ]
+        },
+        {
+          "node": 4,
+          "style": { "display": "flex", "flex-direction": "column", "height": 40, "width": 40 },
+          "children": [
+            { "node": 5, "style": { "display": "inline", "min-height": 0, "min-width": 0 }, "replaced": { "image": 1, "naturalWidth": 16, "naturalHeight": 16 } }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -27,8 +27,13 @@ extension FlexLayout {
 
   /// A column item's hypothetical cross size, before lines are known: its
   /// `width`, else fit-content (section 9.4, step 7). One that stretches
-  /// takes its line's cross size later (step 11), once lines have theirs.
+  /// takes its line's cross size later (step 11), once lines have theirs,
+  /// unless it is known already (section 9.8): a replaced item's height,
+  /// and so its flex base size, depends on it through its ratio.
   private func columnItemWidth(_ item: FlexItem) -> Double {
+    if item.box.replaced != nil, let stretched = definiteStretchedCrossSize(of: item) {
+      return stretched
+    }
     let style = item.box.style
     let available = max(0, inside.width - item.crossMarginSum - item.edges.horizontal)
     let sizes = ItemWidths(layout: self, item: item)

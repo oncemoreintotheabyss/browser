@@ -19,7 +19,19 @@ struct ItemWidths {
       measurer: layout.blockLayout.measurer,
       definiteHeight: definiteHeight
     )
-    contents = widths.contentSizes(of: Self.unlimited(item.box))
+    contents = widths.contentSizes(
+      of: Self.unlimited(Self.ratioSized(item, height: definiteHeight)))
+  }
+
+  /// A replaced item that stretches to a definite height, with that
+  /// height as its `height`, so its content widths come from it through
+  /// its ratio. Section 9.2, step 3B: "If the flex item has an intrinsic
+  /// aspect ratio, a used flex basis of content, and a definite cross
+  /// size, then the flex base size is calculated from its inner cross size
+  /// and the flex item's intrinsic aspect ratio."
+  private static func ratioSized(_ item: FlexItem, height: Double?) -> Box {
+    guard item.box.replaced != nil, let height else { return item.box }
+    return FlexLayout.replaced(item, width: nil, height: height)
   }
 
   /// A replaced box with `min-width` and `max-width` as `auto` and `none`:

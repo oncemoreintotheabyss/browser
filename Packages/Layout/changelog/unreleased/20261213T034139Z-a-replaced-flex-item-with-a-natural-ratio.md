@@ -1,0 +1,1 @@
+- A replaced flex item with a natural ratio that stretches to a definite cross size takes its flex base size from that size through its ratio.

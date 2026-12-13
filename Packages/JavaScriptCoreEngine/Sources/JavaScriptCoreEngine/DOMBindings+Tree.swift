@@ -13,6 +13,9 @@ extension DOMBindings {
       .number(arguments.node(0).map { Self.nodeType(of: self.host.tree.dom.kind(of: $0)) } ?? 0)
     }
     define("nodeName") { arguments in .string(arguments.node(0).map(self.host.tree.dom.nodeName)) }
+    define("isQuirksMode") { arguments in
+      .boolean(arguments.node(0).flatMap(self.host.tree.dom.mode) == .quirks)
+    }
     define("nodeDocument") { arguments in
       .node(arguments.node(0).map { self.host.tree.dom.nodeDocument(of: $0) })
     }

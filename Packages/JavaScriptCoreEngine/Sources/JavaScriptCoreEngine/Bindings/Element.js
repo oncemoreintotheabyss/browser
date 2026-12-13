@@ -56,6 +56,7 @@
     set dir(value) { this.setAttribute("dir", value); }
     get hidden() { return this.hasAttribute("hidden"); }
     set hidden(value) { this.toggleAttribute("hidden", Boolean(value)); }
+    get dataset() { return bindings.dataset(this); }
   }
 
   bindings.expose("Element", Element);

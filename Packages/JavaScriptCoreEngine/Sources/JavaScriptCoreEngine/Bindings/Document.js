@@ -33,6 +33,7 @@
       return title === undefined ? "" : title.textContent.replace(/[\t\n\f\r ]+/g, " ").trim();
     }
     get defaultView() { return globalThis; }
+    get compatMode() { return native.isQuirksMode(node(this)) ? "BackCompat" : "CSS1Compat"; }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
     getElementsByTagName(name) {

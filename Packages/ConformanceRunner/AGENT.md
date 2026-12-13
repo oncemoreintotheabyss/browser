@@ -14,19 +14,16 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 
 - `Outcome`: `.error(String)`, `.fail(expected:actual:)`, `.pass`, `.skip(SkipReason)`. `Outcome.comparing(expected:actual:)` passes on equal values and fails showing both. `isRun` (not a skip) and `isFailure` (fail or error).
 - `SkipReason`: `.needsFeature(String)`, `.needsScripting`, `.needsTestServer`, `.other(String)`; `description` is the text the report shows. A reason with empty text is not given (`isGiven`).
-- `TestCase<Input>`: a stable `id` and the `input` the package runs. `CaseID.oneLine(_:...)` joins parts with ` | ` and escapes what cannot sit on one line of a list.
+- `TestCase<Input>`: a stable `id` and the `input` the package runs. `CaseID.oneLine(_:...)` joins parts with a spaced vertical bar and escapes what cannot sit on one line of a list.
 - `SuiteAdapter`: `cases() throws -> [TestCase<Input>]`, every case of one upstream file or directory, in suite order, skipped ones included.
-- `JSONDataFile<Entry: Decodable>(file:preparing:id:)`: the adapter for a JSON data file whose top level is an array of cases; strings in the array are comments. Repeated IDs get ` (2)`, ` (3)`, … in suite order.
+- `JSONDataFile<Entry: Decodable>(file:preparing:id:)`: the adapter for a JSON data file whose top level is an array of cases; strings in the array are comments. A repeated ID gets a space and `(2)`, `(3)`, … in suite order.
 - `ReportRow(name:area:suite:path:)`: the report row and the upstream file or directory it measures. `ReportRow.Area` matches the template's areas.
 - `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, and `.build/conformance/` of a package. `PackageFolders(containing: #filePath)` finds the package; `upstream(_:)` is a row's file in its suite; `expectedFailureList(for:)` is `Tests/ExpectedFailures/<suite>/<path>.txt`.
 - `Ratchet(row:)` (for the package of the calling file) or `Ratchet(row:folders:environment:)`.
-  - `run(_:_:)` runs every case of an adapter through an `async throws` closure returning an `Outcome`, then checks. A thrown error is an error outcome; an adapter that throws or finds nothing is one error with the row's path as its ID.
-  - `check(_:)` takes `[CaseResult]` (`id`, `outcome`) found some other way, for a runner whose cases are only known once a page has run. They must be every case of the row.
-  - Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, and (in CI) a skip without a reason.
-- `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`):
-  - `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures.
-  - `CI` (anything but empty, `0`, or `false`) is strict mode.
-  - `CONFORMANCE_VERBOSE=1` prints every failure with its details.
+- `Ratchet.run(_:_:)` runs every case of an adapter through an `async throws` closure returning an `Outcome`, then checks. A thrown error is an error outcome; an adapter that throws or finds nothing is one error with the row's path as its ID.
+- `Ratchet.check(_:)` takes `[CaseResult]` (`id`, `outcome`) found some other way, for a runner whose cases are only known once a page has run. They must be every case of the row.
+- Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, and (in CI) a skip without a reason.
+- `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`). `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures. `CI` (anything but empty, `0`, or `false`) is strict mode. `CONFORMANCE_VERBOSE=1` prints every failure with its details.
 
 ### The record
 

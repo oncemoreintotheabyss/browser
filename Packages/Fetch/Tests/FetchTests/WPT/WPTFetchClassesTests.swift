@@ -12,8 +12,9 @@ import WPTTestharness
 /// server, run as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM
 /// bindings and upstream's `testharness.js`, the classes applying this package's header rules
 /// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`). Subtests that need streams, `Blob`,
-/// `FormData`, or `AbortSignal` fail until the bindings have them. A subtest `WPTSubtestCounter` counts beyond those the page registered
-/// fails, so a file's total does not shrink.
+/// `FormData`, or `AbortSignal` fail until the bindings have them. A subtest
+/// `WPTSubtestCounter` counts beyond those the page registered fails, so a file's total does
+/// not shrink.
 @Suite struct WPTFetchClassesTests {
   static let files = [
     "fetch/api/headers/header-forbidden-compression-dictionary.tentative.any.js",

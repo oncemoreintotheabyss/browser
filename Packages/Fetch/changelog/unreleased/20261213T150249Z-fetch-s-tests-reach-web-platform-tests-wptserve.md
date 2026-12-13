@@ -1,0 +1,1 @@
+- Fetch's tests reach web-platform-tests' wptserve by its host names over http, https, and h2, trusting its test certificate authority in tests only.

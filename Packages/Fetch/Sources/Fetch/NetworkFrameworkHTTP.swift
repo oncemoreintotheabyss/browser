@@ -42,9 +42,20 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
     proxyAuthentication = proxyCredentials.map(ProxyAuthentication.init(provider:))
   }
 
+  /// wptserve's host names and certificate authority; only tests can set it.
+  private var testServer: TestServerAccess?
+
+  /// A network for tests that reaches wptserve by its host names, with no proxies and no
+  /// HTTP/3.
+  init(timeout: Duration, testServer: TestServerAccess) {
+    self.init(timeout: timeout, proxySettings: ProxySettings.none, isHTTP3Enabled: false)
+    self.testServer = testServer
+  }
+
   public func send(_ request: Request) async throws -> Response {
     let settings = await autoConfigurationScripts.resolve(proxySettings ?? .system)
-    let connector = NetworkFrameworkConnector(timeout: timeout, proxySettings: settings)
+    let connector = NetworkFrameworkConnector(
+      timeout: timeout, proxySettings: settings, testServer: testServer)
     // QUIC goes direct: an HTTP proxy cannot carry it.
     let isDirect =
       (try? HTTP1Endpoint(url: request.currentURL)).map { connector.route(for: $0) == .direct }
@@ -68,6 +79,8 @@ struct NetworkFrameworkConnector: HTTP1Connector, ALPNConnector {
   var timeout: Duration
   /// nil for the system's settings, read for each connection.
   var proxySettings: ProxySettings?
+  /// wptserve's host names and certificate authority, in tests.
+  var testServer: TestServerAccess?
 
   func route(for endpoint: HTTP1Endpoint) -> ProxyRoute {
     (proxySettings ?? .system).route(for: endpoint)
@@ -75,7 +88,7 @@ struct NetworkFrameworkConnector: HTTP1Connector, ALPNConnector {
 
   func connect(to endpoint: HTTP1Endpoint) async throws(NetworkError) -> any HTTP1Transport {
     try await NetworkFrameworkTransport.connect(
-      to: endpoint, timeout: timeout, route: route(for: endpoint))
+      to: endpoint, timeout: timeout, route: route(for: endpoint), testServer: testServer)
   }
 
   func connect(offeringHTTP2To endpoint: HTTP1Endpoint) async throws(NetworkError)
@@ -83,7 +96,7 @@ struct NetworkFrameworkConnector: HTTP1Connector, ALPNConnector {
   {
     let transport = try await NetworkFrameworkTransport.connect(
       to: endpoint, timeout: timeout, applicationProtocols: ["h2", "http/1.1"],
-      route: route(for: endpoint))
+      route: route(for: endpoint), testServer: testServer)
     return NegotiatedTransport(transport: transport, isHTTP2: transport.negotiatedProtocol == "h2")
   }
 }

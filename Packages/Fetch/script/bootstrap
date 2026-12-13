@@ -14,4 +14,5 @@ cd "$(dirname "$0")/.."
 # so their files not run yet can have their subtests counted. xhr/resources
 # holds responses some fetch files ask for. mimesniff/mime-types/resources holds
 # the MIME type data whose header value cases Fetch's header check decides.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common fetch mimesniff/mime-types/resources mixed-content referrer-policy resources upgrade-insecure-requests xhr/resources
+# tools holds wptserve, which script/test runs beside the tests (script/wpt-server).
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common fetch mimesniff/mime-types/resources mixed-content referrer-policy resources tools upgrade-insecure-requests xhr/resources

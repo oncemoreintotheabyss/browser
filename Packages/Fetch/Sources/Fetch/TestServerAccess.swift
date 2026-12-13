@@ -1,0 +1,61 @@
+import Foundation
+import Network
+import Security
+import WebURL
+
+/// How tests reach web-platform-tests' wptserve without `/etc/hosts` or the system's trust
+/// store: its host names connect to 127.0.0.1, and its test certificate authority is the only
+/// one trusted for them.
+///
+/// Internal on purpose: only tests (`@testable import Fetch`) can make one, so the app can
+/// never resolve these names locally or trust this authority.
+struct TestServerAccess: Sendable {
+  /// The domains served, such as `web-platform.test`; their subdomains are served too.
+  var domains: [String]
+  /// The certificate authority's certificate, DER-encoded.
+  var certificateAuthority: Data
+
+  /// - Parameter certificateAuthorityPEM: The authority's certificate in PEM; nil when it
+  ///   holds none.
+  init?(domains: [String], certificateAuthorityPEM pem: String) {
+    let body = pem.split(whereSeparator: \.isNewline)
+      .drop { $0 != "-----BEGIN CERTIFICATE-----" }
+      .dropFirst()
+      .prefix { $0 != "-----END CERTIFICATE-----" }
+      .joined()
+    guard let der = Data(base64Encoded: body),
+      SecCertificateCreateWithData(nil, der as CFData) != nil
+    else { return nil }
+    self.domains = domains
+    certificateAuthority = der
+  }
+
+  /// Whether `host` is one of the domains or a subdomain of one.
+  func serves(_ host: WebURL.Host) -> Bool {
+    guard case .domain(let name) = host else { return false }
+    return domains.contains { name == $0 || name.hasSuffix(".\($0)") }
+  }
+
+  /// Sends `host` as the TLS server name, since the connection goes to an address, and
+  /// trusts the certificate authority alone, for that name.
+  func configure(_ tls: NWProtocolTLS.Options, for host: String, queue: DispatchQueue) {
+    let options = tls.securityProtocolOptions
+    sec_protocol_options_set_tls_server_name(options, host)
+    let authority = certificateAuthority
+    sec_protocol_options_set_verify_block(
+      options,
+      { _, trust, complete in
+        complete(Self.evaluate(sec_trust_copy_ref(trust).takeRetainedValue(), host, authority))
+      }, queue)
+  }
+
+  private static func evaluate(_ trust: SecTrust, _ host: String, _ authority: Data) -> Bool {
+    guard let anchor = SecCertificateCreateWithData(nil, authority as CFData) else {
+      return false
+    }
+    SecTrustSetPolicies(trust, SecPolicyCreateSSL(true, host as CFString))
+    SecTrustSetAnchorCertificates(trust, [anchor] as CFArray)
+    SecTrustSetAnchorCertificatesOnly(trust, true)
+    return SecTrustEvaluateWithError(trust, nil)
+  }
+}

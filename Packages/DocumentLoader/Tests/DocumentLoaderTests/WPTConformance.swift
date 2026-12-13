@@ -36,35 +36,12 @@ enum WPTConformance {
     sourceLocation: SourceLocation = #_sourceLocation,
     notPorted reason: SkipReason = .needsScripting
   ) throws {
-    let ported = numbered(outcomes)
     let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
-    let upstream = try WPTSubtestCases(file: file).cases().map(\.id)
+    let matched = try WPTPortedFile(file: file).matched(outcomes, notPorted: reason)
     let ratchet = Ratchet(row: row ?? Self.row(path), folders: folders)
-    // One test with no name is named by the page's title, which WPTSubtests does not read.
-    if upstream == [CaseID.oneLine(path)] || upstream == [""] {
-      let results = ported.map { CaseResult(id: $0.id, outcome: $0.outcome) }
-      try ratchet.check(results, sourceLocation: sourceLocation)
-      return
-    }
-    let outcomes = Dictionary(ported.map { ($0.id, $0.outcome) }) { first, _ in first }
-    let results = upstream.map { id in CaseResult(id: id, outcome: outcomes[id] ?? .skip(reason)) }
-    try ratchet.check(results, sourceLocation: sourceLocation)
-    for (id, _) in ported where !upstream.contains(id) {
+    try ratchet.check(matched.results, sourceLocation: sourceLocation)
+    for id in matched.unknownNames {
       Issue.record("\(path): no upstream subtest is named \(id)", sourceLocation: sourceLocation)
-    }
-  }
-
-  /// The outcomes in order, named by ID, a repeated name numbered as `WPTSubtestCases`
-  /// numbers it.
-  private static func numbered(_ outcomes: [(name: String, outcome: Outcome)]) -> [(
-    id: String, outcome: Outcome
-  )] {
-    var seen: [String: Int] = [:]
-    return outcomes.map { name, outcome in
-      let id = CaseID.oneLine(name)
-      seen[id, default: 0] += 1
-      let count = seen[id, default: 1]
-      return (id: count == 1 ? id : "\(id) (\(count))", outcome: outcome)
     }
   }
 

@@ -17,33 +17,20 @@ URLs, fetching, MIME types, cookies, the HTTP cache, and web security. Packages:
 
 ## Conformance
 
-The mixed content and upgrade-insecure-requests numbers are their generated files whose scenarios run in the top-level document, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
+These suites run:
 
-| Suite                           | Passing | Total |
-| ------------------------------- | ------: | ----: |
-| WPT `url/` (all files)          |   4,870 | 4,877 |
-| WPT URLSearchParams (ported)    |      98 |    98 |
-| WPT `urlpattern/` (run files)   |     743 |   745 |
-| WPT MIME types                  |     958 |   958 |
-| WPT data URLs                   |      72 |    72 |
-| WPT referrer policy             |     212 |   212 |
-| WPT redirect mode               |      60 |    60 |
-| WPT other redirect files        |     271 |   273 |
-| WPT CORS                        |     329 |   330 |
-| WPT credentials (cookies)       |       7 |     7 |
-| WPT basic fetch (ported files)  |     220 |   220 |
-| WPT content encoding            |      22 |    33 |
-| WPT nosniff parsing             |      16 |    16 |
-| WPT response Content-Type       |      80 |    81 |
-| WPT 1xx responses               |       3 |     4 |
-| WPT HTTP/1.1 parsing (fetch)    |     121 |   129 |
-| WPT mixed content               |     542 |   542 |
-| WPT upgrade-insecure-requests   |     324 |   324 |
-| WPT CSP generated files         |   2,480 | 2,480 |
-| http-state cookie parser corpus |     195 |   222 |
-| HTTP caching tests (browser)    |     345 |   387 |
+- WPT `url/` (all files), URLSearchParams (ported), and the `urlpattern/` files that run.
+- WPT MIME types, data URLs, and nosniff parsing.
+- WPT referrer policy.
+- WPT Fetch: redirect mode and the other redirect files, CORS, credentials (cookies), basic fetch (ported files), content encoding, response Content-Type, 1xx responses, and HTTP/1.1 parsing.
+- WPT mixed content and upgrade-insecure-requests: their generated files whose scenarios run in the top-level document, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
+- WPT CSP generated files.
+- The http-state cookie parser corpus.
+- HTTP caching tests (browser).
 
-The URLSearchParams port covers 98 of the 203 subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the two redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure is where the default `Accept` counts toward the safelist's 1,024 bytes, as the standard says; the HTTP/1.1 parsing failures are where the tentative tests call a colon in a reason phrase or a field value an error, and where one response is expected both to fail and to succeed, and RFC 9112 is followed instead; the content encoding failures are `zstd`; the Content-Type failure is a test whose server and data disagree; the 1xx failure wants a 101 returned, which the standard still discusses; the cookie differences are deliberate changes in the draft since RFC 6265. Of the 42 caching failures, 4 are of required behavior (two where a browser cannot give the 504 the suite expects of a proxy, and two where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
+How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/browser/spec/networking/) and, for URLs, its [URL and encoding page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/).
+
+The URLSearchParams port covers part of the subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure is where the default `Accept` counts toward the safelist's 1,024 bytes, as the standard says; the HTTP/1.1 parsing failures are where the tentative tests call a colon in a reason phrase or a field value an error, and where one response is expected both to fail and to succeed, and RFC 9112 is followed instead; the content encoding failures are `zstd`; the Content-Type failure is a test whose server and data disagree; the 1xx failure wants a 101 returned, which the standard still discusses; the cookie differences are deliberate changes in the draft since RFC 6265. A few caching failures are of required behavior (where a browser cannot give the 504 the suite expects of a proxy, and where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 
 ## What does not work yet
 

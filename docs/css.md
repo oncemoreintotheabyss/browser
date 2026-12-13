@@ -14,18 +14,18 @@ From stylesheets to a computed style for every element. Packages: `CSSParser`, `
 
 ## Conformance
 
-| Suite                                      | Passing |  Total |
-| ------------------------------------------ | ------: | -----: |
-| css-tokenizer-tests                        |     291 |    291 |
-| css-parsing-tests (component values, An+B) |     176 |    188 |
-| Selectors: WPT files run from the checkout |   1,218 |  1,381 |
-| WPT `css3-modsel-*`, through the cascade   |     190 |    222 |
-| WPT `css3-selectors-lang-*`, likewise      |      41 |     42 |
-| WPT cascade layer tests                    |      47 |     47 |
-| WPT `css-values` math functions            |   1,181 |  1,303 |
-| WPT `css-color` parsing                    |  11,038 | 11,055 |
-| WPT `css-contain` `contain` parsing        |      42 |     42 |
-| css-parsing-tests colors                   |   5,285 |  8,061 |
+These suites run:
+
+- css-tokenizer-tests.
+- css-parsing-tests: component values, An+B, and colors.
+- Selectors: the WPT files run from the checkout.
+- WPT `css3-modsel-*` and `css3-selectors-lang-*`, through the cascade.
+- WPT cascade layer tests.
+- WPT `css-values` math functions.
+- WPT `css-color` parsing.
+- WPT `css-contain` `contain` parsing.
+
+How many pass is on [the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/).
 
 The css-parsing-tests failures follow a 2021 draft that has since changed. Most of the color failures are Lab and LCH colors out of range, which the files keep and CSS Color 4 clamps.
 

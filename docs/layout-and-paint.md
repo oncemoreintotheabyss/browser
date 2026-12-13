@@ -23,7 +23,7 @@ From a styled tree to pixels. Packages: `Layout`, `Paint`, `DisplayList`, `Raste
 
 ## How it is tested
 
-Layout tests compare exact fragment geometry, using a fake font with fixed metrics, so results do not depend on installed fonts. Raster and the sample pages compare PNGs against reference images with a small tolerance, because antialiasing differs slightly between machines. About 44 layout cases are ported from WPT's CSS 2 tests. There is no ratchet over an upstream suite yet: WPT's layout tests are reference-image tests that need the whole pipeline.
+Layout tests compare exact fragment geometry, using a fake font with fixed metrics, so results do not depend on installed fonts. Raster and the sample pages compare PNGs against reference images with a small tolerance, because antialiasing differs slightly between machines. Some layout cases are ported from WPT's CSS 2 tests. There is no ratchet over an upstream suite yet: WPT's layout tests are reference-image tests that need the whole pipeline.
 
 ## What does not work yet
 

@@ -1,0 +1,1 @@
+- Changed the docs to link to the conformance site instead of listing pass counts, and added a rule against pass counts in docs and AGENT.md files.

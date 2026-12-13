@@ -16,6 +16,6 @@ Every package, placed by the job it does. Our engine is a pipeline: each stage t
 
 ## What the progress numbers mean
 
-[`project/CONFORMANCE.md`](../../project/CONFORMANCE.md) counts how many of the standards' own tests pass. Each area's percentage covers only the suites pointed at it, so a high number can mean "this one part is done", not "this area is done". HTML's 99.7% is the parser alone.
+[`project/CONFORMANCE.md`](../../project/CONFORMANCE.md) counts how many of the standards' own tests pass. Each area's percentage covers only the suites pointed at it, so a high number can mean "this one part is done", not "this area is done". HTML's number is the parser alone. The live numbers are on [the conformance site](https://oncemoreintotheabyss.github.io/browser/spec/).
 
 ![What each area's percentage counts and what it does not](3-conformance.svg)

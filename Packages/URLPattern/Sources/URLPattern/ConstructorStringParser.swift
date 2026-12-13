@@ -1,3 +1,5 @@
+import WebURL
+
 /// Splits a URL pattern written as one string into its components.
 /// https://urlpattern.spec.whatwg.org/#constructor-string-parsing
 ///

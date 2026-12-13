@@ -1,3 +1,4 @@
+import URLPattern
 import WebURL
 
 /// Calls `URLPattern` the way upstream's tests call the JavaScript

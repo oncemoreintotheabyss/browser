@@ -1,0 +1,1 @@
+- Moved URLPattern out of WebURL into its own package.

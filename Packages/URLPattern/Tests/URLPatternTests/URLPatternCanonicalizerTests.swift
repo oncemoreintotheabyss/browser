@@ -1,6 +1,6 @@
 import Testing
 
-@testable import WebURL
+@testable import URLPattern
 
 @Suite struct URLPatternCanonicalizerTests {
   private let canonicalizer = URLPatternCanonicalizer()

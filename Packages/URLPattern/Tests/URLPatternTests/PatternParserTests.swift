@@ -1,6 +1,6 @@
 import Testing
 
-@testable import WebURL
+@testable import URLPattern
 
 @Suite struct PatternParserTests {
   private func parse(_ input: String, options: PatternOptions = .pathname) throws -> [PatternPart] {

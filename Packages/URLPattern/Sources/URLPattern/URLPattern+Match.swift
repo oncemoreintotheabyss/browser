@@ -1,3 +1,5 @@
+import WebURL
+
 extension URLPattern {
   /// Matches a URL string, which may be relative to `baseURL`, or a URL
   /// given as separate components, which take no `baseURL`. Returns nil

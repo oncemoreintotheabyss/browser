@@ -1,4 +1,5 @@
 import Testing
+import URLPattern
 import WebURL
 
 /// Ports of the `urlpattern` test files whose cases are written in the

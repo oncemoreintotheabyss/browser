@@ -1,3 +1,5 @@
+import WebURL
+
 /// A pattern that URLs match or do not, component by component, as the
 /// WHATWG URL Pattern Standard defines it.
 /// https://urlpattern.spec.whatwg.org/

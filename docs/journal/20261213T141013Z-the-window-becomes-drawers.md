@@ -1,0 +1,7 @@
+# The window becomes drawers
+
+The owner sketched new browser chrome in UI Lab, a small SwiftUI app kept outside the repo, over two nights. The first night ended with the address group in the window's toolbar and a button per tab in the title bar; it also found the walls: native window tabs cannot lose their (+), toolbar items never re-measure their width, and `ToolbarSpacer(.fixed)` does nothing in the `.navigation` placement. The second night replaced it with a Drawers window, and that is the design now in the app on macOS (issues 1373 and 1059).
+
+The page runs under a clear title bar that holds only the window buttons. Back, forward, the address field, reload, and new tab are one Liquid Glass capsule floating over the page's bottom-left corner, an ordinary view rather than a toolbar item, so Command-L still focuses it. Tabs live in a drawer beside the page, in seven layouts from small icons to page thumbnails, and the page actions in a drawer on the other side; View › Flip Drawers swaps them. Both drawers are columns that narrow the page, not overlays. Thumbnails needed a new contract call, `Page.snapshot(of:width:)`, which both engines implement for pages that are not on screen.
+
+The port's judgment calls, where the sketch did not map onto the app's real tabs and engines, are listed in issue 1373 for the owner to review. iOS and iPadOS keep the old tab bar for now (issue 1395), and the page actions only switch on and off until each is given a meaning (issue 1398).

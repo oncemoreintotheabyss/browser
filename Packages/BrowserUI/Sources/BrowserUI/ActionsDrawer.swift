@@ -36,8 +36,8 @@ struct ActionsDrawer: View {
         .contentShape(.rect)
     }
     .buttonStyle(.plain)
-    .help(action.rawValue)
-    .accessibilityLabel(action.rawValue)
+    .help(action.title)
+    .accessibilityLabel(action.title)
     .accessibilityAddTraits(isOn ? .isSelected : [])
   }
 }

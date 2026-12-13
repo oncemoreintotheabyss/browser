@@ -1,16 +1,43 @@
 import Foundation
 
-/// How the tabs drawer shows each tab, from densest to roomiest.
+/// How the tabs drawer shows each tab, from densest to roomiest. The raw
+/// value names the layout in the saved settings, so it never changes.
 enum TabsLayout: String, CaseIterable, Identifiable, Sendable {
-  case compactIcon = "Small Icons"
-  case largeIcon = "Large Icons"
-  case iconAndTitle = "Icons and Titles"
-  case portrait = "Portrait Snapshots"
-  case portraitWithTitle = "Portrait Snapshots and Titles"
-  case landscape = "Landscape Snapshots"
-  case landscapeWithTitle = "Landscape Snapshots and Titles"
+  case compactIcon
+  case largeIcon
+  case iconAndTitle
+  case portrait
+  case portraitWithTitle
+  case landscape
+  case landscapeWithTitle
 
   var id: Self { self }
+
+  /// The layout's name, on its switcher button.
+  var title: String {
+    switch self {
+    case .compactIcon: "Small Icons"
+    case .iconAndTitle: "Icons and Titles"
+    case .landscape: "Landscape Snapshots"
+    case .landscapeWithTitle: "Landscape Snapshots and Titles"
+    case .largeIcon: "Large Icons"
+    case .portrait: "Portrait Snapshots"
+    case .portraitWithTitle: "Portrait Snapshots and Titles"
+    }
+  }
+
+  /// The layout's name in Settings.
+  var settingsTitle: String {
+    switch self {
+    case .compactIcon: "Compact favicons"
+    case .iconAndTitle: "Icon and title"
+    case .landscape: "Landscape thumbnail"
+    case .landscapeWithTitle: "Landscape thumbnail and title"
+    case .largeIcon: "Medium favicons"
+    case .portrait: "Portrait thumbnail"
+    case .portraitWithTitle: "Portrait thumbnail and title"
+    }
+  }
 
   /// The layouts the drawer offers. Those that show page snapshots wait
   /// until pages can be snapshotted (issue 1058).

@@ -2,14 +2,15 @@ import SwiftUI
 
 /// Something to do with the current page, in the actions drawer. Each is on
 /// or off; its symbol fills in when it is on. What each one does is still
-/// to come: for now they only switch.
+/// to come: for now they only switch. The raw value names the action in the
+/// saved settings, so it never changes.
 enum PageAction: String, CaseIterable, Identifiable, Sendable {
-  case bookmark = "Bookmark"
-  case favorite = "Like"
-  case flag = "Flag"
-  case readLater = "Read Later"
-  case readerMode = "Reader Mode"
-  case saveOffline = "Archive Offline"
+  case bookmark
+  case favorite
+  case flag
+  case readLater
+  case readerMode
+  case saveOffline
 
   /// The actions drawer's groups, top to bottom.
   static let groups: [[Self]] = [
@@ -31,6 +32,30 @@ enum PageAction: String, CaseIterable, Identifiable, Sendable {
   }
 
   var filledSymbol: String { symbol + ".fill" }
+
+  /// The action's name, on its button.
+  var title: String {
+    switch self {
+    case .bookmark: "Bookmark"
+    case .favorite: "Like"
+    case .flag: "Flag"
+    case .readLater: "Read Later"
+    case .readerMode: "Reader Mode"
+    case .saveOffline: "Archive Offline"
+    }
+  }
+
+  /// The action's name in Settings.
+  var settingsTitle: String {
+    switch self {
+    case .bookmark: "Bookmark"
+    case .favorite: "Like"
+    case .flag: "Flag"
+    case .readLater: "Read later"
+    case .readerMode: "Reader mode"
+    case .saveOffline: "Archive offline"
+    }
+  }
 
   /// The color the symbol is drawn in; `nil` keeps the symbol's own.
   var color: Color? {

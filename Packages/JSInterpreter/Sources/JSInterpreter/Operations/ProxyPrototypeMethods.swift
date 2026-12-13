@@ -13,6 +13,9 @@ extension JSRuntime {
         throw runtime.proxyInvariantError(
           "getPrototypeOf", "the trap returned neither an object nor null")
       }
+      // A caller such as the for-in walk may run user code while it still
+      // needs the prototype, which nothing else may hold.
+      if prototype.isObject { runtime.addToKeptObjects(prototype) }
       if try runtime.isExtensible(target) { return prototype.object }
       guard try runtime.getPrototypeOf(target) == prototype.object else {
         throw runtime.proxyInvariantError(

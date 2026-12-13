@@ -1,0 +1,1 @@
+- Fixed values a proxy's getPrototypeOf and getOwnPropertyDescriptor traps return being collected while later user code runs.

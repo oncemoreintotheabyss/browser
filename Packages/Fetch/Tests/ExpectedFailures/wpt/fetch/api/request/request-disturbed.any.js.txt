@@ -1,10 +1,5 @@
 Request's body: initial state
-(harness)
-Request without body cannot be disturbed
-Check cloning a disturbed request
-Check creating a new request from a disturbed request
 Check creating a new request with a new body from a disturbed request
 Input request used for creating new request became disturbed
 Input request used for creating new request with a new body is not disturbed
-Check consuming a disturbed request
 Request construction failure should not set "bodyUsed"

@@ -1,12 +1,2 @@
-Default Content-Type for Response with Blob body (no type set)
-Default Content-Type for Response with Blob body (empty type)
-Default Content-Type for Response with Blob body (set type)
-Default Content-Type for Response with FormData body
-Default Content-Type for Response with URLSearchParams body
 Default Content-Type for Response with ReadableStream body
-Can override Content-Type for Response with Blob body (no type set)
-Can override Content-Type for Response with Blob body (empty type)
-Can override Content-Type for Response with Blob body (set type)
-Can override Content-Type for Response with FormData body
-Can override Content-Type for Response with URLSearchParams body
 Can override Content-Type for Response with ReadableStream body

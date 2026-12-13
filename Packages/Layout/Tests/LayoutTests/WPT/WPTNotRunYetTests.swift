@@ -9,11 +9,10 @@ import WPTSubtests
   /// The test files not run, one argument each, so that they are counted in parallel:
   /// counting runs each file in JavaScriptCore.
   static let filesNotRun: [String] = {
-    let directory = FlexboxConformanceTests.path
-    let pagesRun = Set(
-      ((try? FlexboxConformanceTests.checkLayoutPages()) ?? []).map { "\(directory)/\($0)" })
+    let ratchet = FlexboxConformanceTests.ratchet
+    let pagesRun = Set(((try? ratchet.pages()) ?? []).map { "\(ratchet.path)/\($0)" })
     let files = try? WPTTestDirectory(
-      path: directory, suiteFolder: FlexboxConformanceTests.suiteRoot
+      path: ratchet.path, suiteFolder: CheckLayoutRatchet.suiteRoot
     ).testFiles()
     return (files ?? []).map(\.path).filter { !pagesRun.contains($0) }
   }()
@@ -26,7 +25,7 @@ import WPTSubtests
   /// that is only a lower bound still keeps the row from being complete.
   @Test(arguments: filesNotRun)
   func reportsAFileNotRunYet(path: String) throws {
-    let file = WPTTestFile(path: path, suiteFolder: FlexboxConformanceTests.suiteRoot)
+    let file = WPTTestFile(path: path, suiteFolder: CheckLayoutRatchet.suiteRoot)
     let count = try WPTSubtestCounter().count(file)
     try ConformanceResult(
       name: "wpt css-flexbox", area: .css, suite: "wpt", path: path,

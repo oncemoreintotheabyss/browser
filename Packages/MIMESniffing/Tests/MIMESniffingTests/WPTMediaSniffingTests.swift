@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -31,10 +32,11 @@ import Testing
     "application/pdf",
   ]
 
-  @Test func audioElementLoads() throws {
-    var outcomes: [(name: String, passed: Bool)] = []
+  @Test func audioElementLoads() async throws {
+    var outcomes: [(name: String, outcome: Outcome)] = []
     for vector in Self.vectors {
-      let resource = Ratchet.suites.appending(path: "wpt/mimesniff/media/resources/\(vector)")
+      let resource = WPTConformance.suiteFolder.appending(
+        path: "mimesniff/media/resources/\(vector)")
       let bytes = try Data(contentsOf: resource)
       for contentType in Self.contentTypes {
         let supplied = MIMEType.extract(fromContentType: contentType)
@@ -42,13 +44,15 @@ import Testing
         outcomes.append(
           (
             name: "\(vector) loads when served with Content-Type \(contentType)",
-            passed: computed?.isAudioOrVideo ?? false
+            outcome: (computed?.isAudioOrVideo ?? false)
+              ? .pass
+              : .fail(expected: "an audio or video type", actual: computed?.serialized ?? "none")
           ))
       }
     }
     #expect(WPTNotRunYetTests.filesRun.contains(Self.upstreamFile))
-    let upstreamTotal = try WPTNotRunYetTests.upstreamTotal(of: Self.upstreamFile)
-    try Ratchet(upstreamPath: "wpt/\(Self.upstreamFile)", upstreamTotal: upstreamTotal)
-      .check(outcomes)
+    try await WPTConformance.runPorted(Self.upstreamFile, outcomes: outcomes) { _ in
+      .needsScripting
+    }
   }
 }

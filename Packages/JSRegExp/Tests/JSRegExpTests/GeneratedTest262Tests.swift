@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -10,38 +11,27 @@ import Testing
     "built-ins/RegExp/unicodeSets/generated",
   ]
 
-  private static let testRoot = ExpectedFailures.packageRoot.appending(path: "Suites/test262/test")
-
   @Test(arguments: directories)
   func directoryPasses(_ directory: String) async throws {
-    let folder = Self.testRoot.appending(path: directory)
+    let folder = ConformanceRows.testRoot.appending(path: directory)
     let files = try FileManager.default.contentsOfDirectory(atPath: folder.path)
       .filter { $0.hasSuffix(".js") }.sorted()
     #expect(!files.isEmpty, "Run script/bootstrap to fetch test262.")
-    let failures = await withTaskGroup(of: (String, String?).self) { group in
+    let results = await withTaskGroup(of: CaseResult.self) { group in
       for file in files {
         group.addTask {
           let source = try? String(contentsOf: folder.appending(path: file), encoding: .utf8)
-          return (file, GeneratedRegExpTest(source: source ?? "").run())
+          let failure = GeneratedRegExpTest(source: source ?? "").run()
+          return CaseResult(
+            id: file, outcome: failure.map { .fail(expected: "pass", actual: $0) } ?? .pass)
         }
       }
-      var failures: [String: String] = [:]
-      for await (file, failure) in group {
-        if let failure { failures[file] = failure }
+      var results: [CaseResult] = []
+      for await result in group {
+        results.append(result)
       }
-      return failures
+      return results.sorted { $0.id < $1.id }
     }
-    try ConformanceResult(
-      name: "test262 generated RegExp",
-      area: .javaScript,
-      suite: "test262",
-      path: "test/\(directory)",
-      passing: files.count - failures.count,
-      total: files.count,
-      upstreamTotal: files.count,
-      expectedFailures: ExpectedFailures.count(in: directory)
-    ).write()
-    try ExpectedFailures.check(failures, in: directory)
-    print("test262 \(directory): \(files.count - failures.count) / \(files.count) passing")
+    try ConformanceRows.checkGenerated(directory, results)
   }
 }

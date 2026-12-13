@@ -15,12 +15,14 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../HTMLParser")
+    // For `WPTSubtestCases`, the adapter ratchets run WPT files through.
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../HTMLParser"),
   ],
   targets: [
     .target(
       name: "WPTSubtests",
-      dependencies: ["HTMLParser"],
+      dependencies: ["ConformanceRunner", "HTMLParser"],
       resources: [
         .process("Resources")
       ],

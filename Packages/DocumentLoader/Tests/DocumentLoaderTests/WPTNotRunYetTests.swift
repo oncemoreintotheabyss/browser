@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import WPTSubtests
@@ -39,7 +40,7 @@ import WPTSubtests
     "html/syntax/parsing-html-fragments/tokenizer-modes-001.html",
   ]
 
-  static let suiteFolder = Ratchet.suites.appending(path: "wpt")
+  static let suiteFolder = WPTConformance.suiteFolder
 
   static func testFiles() throws -> [String] {
     try folders.flatMap { folder in
@@ -49,14 +50,6 @@ import WPTSubtests
 
   static func filesNotRunYet() throws -> [String] {
     try testFiles().filter { !filesRun.contains($0) && !reportedByDocumentParser.contains($0) }
-  }
-
-  /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
-  /// counter finds no subtest in still holds one test; a count that is only a lower bound
-  /// still keeps the row from being complete.
-  static func upstreamTotal(of path: String) throws -> Int {
-    let count = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suiteFolder))
-    return max(1, count.count)
   }
 
   @Test func everyFileRunIsATestFile() throws {
@@ -76,10 +69,13 @@ import WPTSubtests
     #expect(notRunYet.isDisjoint(with: Self.reportedByDocumentParser))
   }
 
-  @Test func reportsEveryFileNotRunYet() throws {
+  /// Each subtest is a skip: these files need their scripts run. A file the counter finds no
+  /// subtest in still holds one test (`WPTSubtestCases` names it by its path).
+  @Test func reportsEveryFileNotRunYet() async throws {
     for path in try Self.filesNotRunYet() {
-      try Ratchet(upstreamPath: "wpt/\(path)").reportNotRunYet(
-        upstreamTotal: try Self.upstreamTotal(of: path))
+      let file = WPTTestFile(path: path, suiteFolder: Self.suiteFolder)
+      let ratchet = Ratchet(row: WPTConformance.row(path), folders: WPTConformance.folders)
+      try await ratchet.run(WPTSubtestCases(file: file)) { _ in .skip(.needsScripting) }
     }
   }
 }

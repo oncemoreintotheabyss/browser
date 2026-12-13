@@ -1,0 +1,1 @@
+- Changed the wpt encoding ratchets to run on ConformanceRunner: files not run yet are skips that need scripting, and the lists move to Tests/ExpectedFailures/wpt/.

@@ -35,7 +35,7 @@ Most of that folder is JavaScript, which this package cannot run. What is used, 
 - JavaScript tests ported by hand live in `Tests/Fixtures/WPT/`, one JSON file per upstream test file, at the same relative path plus `.json`. Each case names the upstream test it came from.
 - The standard's own data files are in `Tests/Fixtures/Spec/` and are the oracle for the generated tables.
 
-The ratchet: `Tests/Fixtures/ExpectedFailures/` mirrors upstream paths, one text file per upstream test file, one failing case name per line. A missing file means no expected failures. The run fails on a failure that is not listed and on a listed case that passes, so the lists only shrink.
+The ratchet is ConformanceRunner's: `Tests/ExpectedFailures/wpt/` mirrors upstream paths, one text file per upstream test file, one failing case name per line. A missing file means no expected failures. The run fails on a failure that is not listed and on a listed case that passes, so the lists only shrink; `CONFORMANCE_RATCHET=tighten` drops the cases that pass.
 
 What is used from `encoding/` so far:
 
@@ -78,7 +78,7 @@ Not ported, because they test the JavaScript binding rather than decoding: attri
 
 Not used, because they need a document loader or a network stack, which this package does not have: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, and `unsupported-labels.window.js`.
 
-Each test prints a line `CONFORMANCE <upstream file>: <passing>/<total> passing`, and writes the counts to `.build/conformance/` under the name `wpt encoding` with `Support/ConformanceResult.swift` (a copy of the repo's template), for the repo's conformance report. The per-case outcome the ratchet checks is `ConformanceCaseResult`.
+Each test hands its `ConformanceCaseResult`s to `ConformanceRatchet`, which checks them with ConformanceRunner's `Ratchet.check` and writes the counts to `.build/conformance/` under the name `wpt encoding`, for the repo's conformance report. `WPTNotRunYetTests` runs every other file through WPTSubtests' `WPTSubtestCases`, each subtest a skip that needs scripting.
 
 ## Status and next steps
 

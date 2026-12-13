@@ -1,1 +1,1 @@
-mismatch: in-script.html
+html/syntax/charset/in-script.html

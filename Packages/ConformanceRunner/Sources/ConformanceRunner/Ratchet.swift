@@ -12,6 +12,9 @@ public struct Ratchet: Sendable {
   public var row: ReportRow
   public var folders: PackageFolders
   public var environment: RatchetEnvironment
+  /// Whether the row goes to the conformance report. A file another package already reports
+  /// is checked here without being counted twice.
+  public var isReported = true
 
   public init(row: ReportRow, folders: PackageFolders, environment: RatchetEnvironment = .current) {
     self.row = row
@@ -44,7 +47,7 @@ public struct Ratchet: Sendable {
     try check(
       run.results, errata: run.errataApplied, problems: run.problems,
       sourceLocation: sourceLocation)
-    return run.results
+    return judged(run.results)
   }
 
   /// Checks and reports outcomes found some other way: for a runner whose cases are only known
@@ -56,13 +59,26 @@ public struct Ratchet: Sendable {
     try check(results, errata: errata, problems: [], sourceLocation: sourceLocation)
   }
 
+  /// The results as this environment judges them: a case that needs the test server is an
+  /// error where the server is meant to be running.
+  func judged(_ results: [CaseResult]) -> [CaseResult] {
+    guard environment.requiresTestServer else { return results }
+    return results.map { result in
+      guard result.outcome == .skip(.needsTestServer) else { return result }
+      return CaseResult(id: result.id, outcome: .error("needs a test server, and none is running"))
+    }
+  }
+
   private func check(
-    _ results: [CaseResult], errata: Int, problems: [String], sourceLocation: SourceLocation
+    _ unjudged: [CaseResult], errata: Int, problems: [String], sourceLocation: SourceLocation
   ) throws {
+    let results = judged(unjudged)
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)
-    try record(tally, errata: errata, listed: listed.count)
+    if isReported {
+      try record(tally, errata: errata, listed: listed.count)
+    }
     printSummary(tally, results: results)
     let verdict = RatchetVerdict(results: results, listed: listed, isStrict: environment.isStrict)
     try update(list, listed: listed, results: results)

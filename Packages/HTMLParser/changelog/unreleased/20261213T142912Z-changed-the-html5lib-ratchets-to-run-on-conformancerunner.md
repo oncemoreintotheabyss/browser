@@ -1,0 +1,1 @@
+- Changed the html5lib ratchets to run on ConformanceRunner; the expected-failure lists moved to Tests/ExpectedFailures.

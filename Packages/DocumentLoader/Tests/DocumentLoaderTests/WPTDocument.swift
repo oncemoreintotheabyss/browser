@@ -10,7 +10,7 @@ import WebURL
 /// `Content-Type` of its `.headers` file if it has one, otherwise as `text/html` with no
 /// `charset`, from an `http` URL (so no UTF-8 detection).
 enum WPTDocument {
-  static let folder = Ratchet.suites.appending(path: "wpt")
+  static let folder = WPTConformance.suiteFolder
 
   /// The test server's origin, and the one `get_host_info().HTTP_REMOTE_ORIGIN` names.
   static let origin = "http://web-platform.test"

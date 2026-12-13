@@ -1,0 +1,1 @@
+- Added Ratchet.isReported, to check a file another package reports without counting it twice.

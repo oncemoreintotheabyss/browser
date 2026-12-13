@@ -1,0 +1,1 @@
+- Changed the hpack-test-case ratchet to run on ConformanceRunner, with the shared CONFORMANCE_RATCHET switch.

@@ -83,11 +83,10 @@ Two suites, both pinned in `script/bootstrap`:
 How they are run:
 
 - `script/bootstrap` fetches the suites. `script/test` runs them along with the unit tests.
-- `Tests/Fixtures/ExpectedFailures/<suite path>/<file>.txt` lists the tests of one upstream file that are expected to fail, one per line. No file means no expected failures.
-- The ratchets are `HTML5LibTokenizerTests` and `HTML5LibTreeConstructionTests`. They fail when a test fails that is not listed, and when a listed test passes. The lists only shrink.
-- After making tests pass, rewrite the lists with `HTMLPARSER_UPDATE_EXPECTED_FAILURES=1 script/test` and check that the diff only removes lines.
-- `HTMLPARSER_SHOW_FAILURES=1 script/test` prints what each failing test produced next to what it expected.
-- The tokenizer ratchet writes one result per upstream file to `.build/conformance/` with `ConformanceResult.swift` (a copy of the repo's template), under the name `html5lib tokenizer`. The tree-construction ratchet writes none: `DocumentParser` reports that row.
+- `Tests/ExpectedFailures/<suite>/<path>.txt` lists the tests of one upstream file that are expected to fail, one per line. No file means no expected failures.
+- The ratchets are `HTML5LibTokenizerTests` and `HTML5LibTreeConstructionTests`, on ConformanceRunner. They fail when a test fails that is not listed, and when a listed test passes. The lists only shrink.
+- After making tests pass, drop them from the lists with `CONFORMANCE_RATCHET=tighten script/test`. `CONFORMANCE_VERBOSE=1 script/test` prints what each failing test produced next to what it expected. ConformanceRunner's `AGENT.md` has the rest of the switches.
+- The tokenizer ratchet reports one result per upstream file under the name `html5lib tokenizer`. The tree-construction ratchet reports none: `DocumentParser` reports that row.
 
 Tokenizer:
 

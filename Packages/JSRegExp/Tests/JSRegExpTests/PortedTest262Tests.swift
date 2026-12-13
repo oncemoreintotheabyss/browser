@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -30,7 +31,8 @@ import Testing
   }
 
   private func load<Case: Decodable>(_ name: String) throws -> [Case] {
-    let url = ExpectedFailures.packageRoot.appending(path: "Tests/Fixtures/test262/\(name)")
+    let fixtures = ConformanceRows.folders.expectedFailures.deletingLastPathComponent()
+    let url = fixtures.appending(path: "Fixtures/test262/\(name)")
     return try JSONDecoder().decode(Fixture<Case>.self, from: Data(contentsOf: url)).cases
   }
 
@@ -45,22 +47,22 @@ import Testing
 
   @Test func matches() throws {
     let cases: [MatchCase] = try load("matches.json")
-    var failures: [String: String] = [:]
-    for (name, testCase) in zip(names(cases.map(\.file)), cases) {
-      if let failure = run(testCase) { failures[name] = failure }
+    let results = zip(names(cases.map(\.file)), cases).map { name, testCase in
+      let failure = run(testCase)
+      let outcome = failure.map { Outcome.fail(expected: "a match as stated", actual: $0) }
+      return CaseResult(id: name, outcome: outcome ?? .pass)
     }
-    try ExpectedFailures.check(failures, in: "test262/matches")
-    print("test262 matches: \(cases.count - failures.count) / \(cases.count) passing")
+    try ConformanceRows.checkPorted("matches", results)
   }
 
   @Test func syntaxErrors() throws {
     let cases: [SyntaxErrorCase] = try load("syntax-errors.json")
-    var failures: [String: String] = [:]
-    for (name, testCase) in zip(names(cases.map(\.file)), cases) where parses(testCase) {
-      failures[name] = "parsed"
+    let results = zip(names(cases.map(\.file)), cases).map { name, testCase in
+      CaseResult(
+        id: name,
+        outcome: parses(testCase) ? .fail(expected: "a SyntaxError", actual: "parsed") : .pass)
     }
-    try ExpectedFailures.check(failures, in: "test262/syntax-errors")
-    print("test262 syntax errors: \(cases.count - failures.count) / \(cases.count) passing")
+    try ConformanceRows.checkPorted("syntax-errors", results)
   }
 
   private func run(_ testCase: MatchCase) -> String? {

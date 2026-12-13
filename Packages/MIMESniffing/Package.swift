@@ -15,9 +15,11 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     // Tests only: web-platform-tests' MIME type data names the encoding a `charset` yields.
     .package(path: "../TextEncoding"),
-    // Tests only: counts the subtests of the files not run yet.
+    // Tests only: names the subtests of the files ported by hand and of the files not run yet.
     .package(path: "../WPTSubtests"),
   ],
   targets: [
@@ -29,7 +31,7 @@ let package = Package(
     ),
     .testTarget(
       name: "MIMESniffingTests",
-      dependencies: ["MIMESniffing", "TextEncoding", "WPTSubtests"],
+      dependencies: ["ConformanceRunner", "MIMESniffing", "TextEncoding", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

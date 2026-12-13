@@ -31,7 +31,7 @@ Run `script/bootstrap` once, then `script/test`. Each conformance test prints `C
 - `mimesniff/media/media-sniff.window.js`, ported as code by `WPTMediaSniffingTests`. Seven audio files, each served with six `Content-Type` values, must load in `<audio>`: the rules for sniffing audio and video specifically, given the file's bytes and the extracted type, must compute an audio or video type. Those rules do not ask what the user agent supports, so the "Audio and video support" seam does not matter here.
 - The pattern tables and signatures are tested against `Tests/Fixtures/Sniffing/`, small files with each signature, written once by a throwaway Ruby script.
 
-The ratchet: `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. `MIMESNIFFING_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines.
+The ratchet is ConformanceRunner's (see its `AGENT.md` for the shared switches; `CONFORMANCE_RATCHET=tighten script/test` drops cases that now pass). `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line. A file ported by hand runs over its upstream subtests, found by name with `WPTSubtestCases`: a subtest with a ported case of the same name has its outcome, and the rest are skipped with a reason. A ported case whose name upstream no longer has fails the test.
 
 ## Seams
 

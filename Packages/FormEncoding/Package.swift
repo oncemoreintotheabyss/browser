@@ -15,7 +15,11 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../WebURL")
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../WebURL"),
+    // Tests only: names the subtests of the files ported by hand.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -26,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "FormEncodingTests",
-      dependencies: ["FormEncoding", "WebURL"],
+      dependencies: ["ConformanceRunner", "FormEncoding", "WebURL", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

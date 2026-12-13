@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -14,21 +15,14 @@ import Testing
   @Test(.timeLimit(.minutes(1)), arguments: files.map(\.name))
   func file(name: String) async throws {
     let file = try #require(Self.files.first { $0.name == name })
-    var outcomes: [(name: String, passed: Bool)] = []
+    var results: [CaseResult] = []
     for test in file.tests {
       for validator in [WPTRequestCacheRun.Validator.tag, .date] {
         let run = WPTRequestCacheRun(test, validator: validator, page: file.page)
-        do {
-          try await run.run()
-          outcomes.append((run.name, true))
-        } catch {
-          if ProcessInfo.processInfo.environment["HTTPCACHE_PRINT_FAILURES"] != nil {
-            print("FAIL \(name): \(run.name): \(error)")
-          }
-          outcomes.append((run.name, false))
-        }
+        let outcome = await ConformanceRows.outcome { try await run.run() }
+        results.append(CaseResult(id: run.name, outcome: outcome))
       }
     }
-    try Ratchet(name: "wpt fetch", suite: "wpt", path: "fetch/api/request/\(name)").check(outcomes)
+    try ConformanceRows.checkWPTFetch("fetch/api/request/\(name)", results)
   }
 }

@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import HTMLParser
 
@@ -36,16 +37,16 @@ struct HTML5LibTreeConstructionCase {
     return reader.finish()
   }
 
-  /// Parses the input with the scripting flag set as given. Returns `nil` when the tree is
-  /// exactly the expected one, and otherwise what was built instead.
-  func mismatch(isScriptingEnabled: Bool) -> String? {
+  /// Parses the input with the scripting flag set as given: it passes when the tree is exactly
+  /// the expected one.
+  func outcome(isScriptingEnabled: Bool) -> Outcome {
     do {
       let builder = makeBuilder(isScriptingEnabled: isScriptingEnabled)
       let recorder = try TreeRecorder.record(builder)
       let actual = HTML5LibTreeSerializer.serialize(recorder.root)
-      return actual == expectedDocument ? nil : "built\n\(actual)\nexpected\n\(expectedDocument)"
+      return .comparing(expected: expectedDocument, actual: actual)
     } catch {
-      return "events could not be applied: \(error)"
+      return .error("events could not be applied: \(error)")
     }
   }
 

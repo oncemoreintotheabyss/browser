@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 import TextEncoding
@@ -20,62 +21,44 @@ import TextEncoding
     var mimeType: String?
   }
 
-  /// The objects of a JSON array that mixes them with strings (section headings).
-  static func cases<Case: Decodable>(_: Case.Type, in upstreamPath: String) throws -> [Case] {
-    let url = Ratchet.suites.appending(path: upstreamPath)
-    try #require(
-      FileManager.default.fileExists(atPath: url.path()),
-      "Suites/wpt is missing: run script/bootstrap"
-    )
-    let elements = try JSONDecoder().decode([Element<Case>].self, from: Data(contentsOf: url))
-    return elements.compactMap(\.value)
-  }
-
-  enum Element<Case: Decodable>: Decodable {
-    case heading
-    case value(Case)
-
-    var value: Case? {
-      if case .value(let value) = self { return value }
-      return nil
-    }
-
-    init(from decoder: any Decoder) throws {
-      let container = try decoder.singleValueContainer()
-      self = (try? container.decode(Case.self)).map(Self.value) ?? .heading
+  static func parsingFile(_ fileName: String) -> JSONDataFile<ParsingCase> {
+    WPTConformance.dataFile(at: "mimesniff/mime-types/resources/\(fileName)") { testCase in
+      CaseID.oneLine(testCase.input)
     }
   }
 
   @Test(arguments: ["mime-types.json", "generated-mime-types.json"])
-  func parsing(fileName: String) throws {
-    let upstreamPath = "wpt/mimesniff/mime-types/resources/\(fileName)"
-    let cases = try Self.cases(ParsingCase.self, in: upstreamPath)
-    #expect(!cases.isEmpty)
-    let outcomes = cases.map { testCase in
-      let mimeType = MIMEType(parsing: testCase.input)
+  func parsing(fileName: String) async throws {
+    let path = "mimesniff/mime-types/resources/\(fileName)"
+    try await WPTConformance.ratchet(path).run(Self.parsingFile(fileName)) { testCase in
+      let mimeType = MIMEType(parsing: testCase.input.input)
       let legacyEncoding = mimeType?["charset"].flatMap { Encoding(label: $0) }
-      let passed =
-        mimeType?.serialized == testCase.output && legacyEncoding?.name == testCase.encoding
-      return (name: Self.escaped(testCase.input), passed: passed)
-    }
-    try Ratchet(upstreamPath: upstreamPath, runsWholeFile: true).check(outcomes)
-  }
-
-  @Test func extraction() throws {
-    let upstreamPath = "wpt/fetch/content-type/resources/content-types.json"
-    let cases = try Self.cases(ExtractionCase.self, in: upstreamPath)
-    #expect(!cases.isEmpty)
-    let outcomes = cases.map { testCase in
-      // A header list's "get" joins the values of every header with the name by ", ".
-      let headerValue = testCase.contentType.joined(separator: ", ")
-      let mimeType = MIMEType.extract(fromContentType: headerValue)
-      return (
-        name: Self.escaped(testCase.contentType.joined(separator: " | ")),
-        passed: mimeType?.serialized == testCase.mimeType
+      return .comparing(
+        expected: Self.parsed(testCase.input.output, encoding: testCase.input.encoding),
+        actual: Self.parsed(mimeType?.serialized, encoding: legacyEncoding?.name)
       )
     }
+  }
+
+  /// A parse result as one line: the serialized type, or failure, and its legacy encoding.
+  static func parsed(_ serialized: String?, encoding: String?) -> String {
+    "\(serialized ?? "(failure)"), encoding \(encoding ?? "(none)")"
+  }
+
+  @Test func extraction() async throws {
+    let path = "fetch/content-type/resources/content-types.json"
+    let file: JSONDataFile<ExtractionCase> = WPTConformance.dataFile(at: path) { testCase in
+      CaseID.oneLine(testCase.contentType.joined(separator: " | "))
+    }
     // Fetch reports these cases, under the `response.window.js` that reads them.
-    try Ratchet(upstreamPath: upstreamPath, isReported: false).check(outcomes)
+    var ratchet = WPTConformance.ratchet(path)
+    ratchet.isReported = false
+    try await ratchet.run(file) { testCase in
+      // A header list's "get" joins the values of every header with the name by ", ".
+      let headerValue = testCase.input.contentType.joined(separator: ", ")
+      let mimeType = MIMEType.extract(fromContentType: headerValue)
+      return .comparing(expected: testCase.input.mimeType, actual: mimeType?.serialized)
+    }
   }
 
   @Test func readsTheEssenceAndParameters() throws {
@@ -86,13 +69,5 @@ import TextEncoding
     #expect(mimeType["charset"] == "Shift_JIS")
     #expect(mimeType["CHARSET"] == "Shift_JIS")
     #expect(mimeType.parameters.map(\.name) == ["charset", "x"])
-  }
-
-  /// One line per case: control characters and non-ASCII written as `\u{…}`.
-  static func escaped(_ text: String) -> String {
-    text.unicodeScalars.map { scalar in
-      (0x20...0x7E).contains(scalar.value)
-        ? String(scalar) : "\\u{\(String(scalar.value, radix: 16, uppercase: true))}"
-    }.joined()
   }
 }

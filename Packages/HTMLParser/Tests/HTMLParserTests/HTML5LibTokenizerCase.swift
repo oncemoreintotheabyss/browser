@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import HTMLParser
 
@@ -54,9 +55,9 @@ struct HTML5LibTokenizerCase {
     self.expectedErrors = try errors.map { try Self.parseError(json: $0) }
   }
 
-  /// Runs the tokenizer from `state`. Returns `nil` when it produces exactly the expected
-  /// tokens and errors, and otherwise what it produced instead.
-  func mismatch(from state: HTMLTokenizerState) -> String? {
+  /// Runs the tokenizer from `state`: it passes when it produces exactly the expected tokens
+  /// and errors.
+  func outcome(from state: HTMLTokenizerState) -> Outcome {
     var tokenizer = inputUnits.map { HTMLTokenizer(utf16: $0) } ?? HTMLTokenizer(input)
     tokenizer.switchState(to: state)
     tokenizer.lastStartTagName = lastStartTagName
@@ -69,12 +70,9 @@ struct HTML5LibTokenizerCase {
     let actualTokens = HTML5LibToken.coalescing(tokens)
     let actualErrors = tokenizer.takeParseErrors()
     if actualTokens != expectedTokens {
-      return "tokens \(actualTokens), expected \(expectedTokens)"
+      return .fail(expected: "tokens \(expectedTokens)", actual: "tokens \(actualTokens)")
     }
-    if actualErrors != expectedErrors {
-      return "errors \(actualErrors), expected \(expectedErrors)"
-    }
-    return nil
+    return .comparing(expected: "errors \(expectedErrors)", actual: "errors \(actualErrors)")
   }
 
   private static func initialState(named name: String) throws -> InitialState {

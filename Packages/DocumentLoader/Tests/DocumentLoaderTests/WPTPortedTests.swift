@@ -1,3 +1,4 @@
+import ConformanceRunner
 import DOM
 import Foundation
 import Testing
@@ -38,7 +39,7 @@ import TextEncoding
     var value: String?
   }
 
-  static let folder = Ratchet.fixtures.appending(path: "WPT")
+  static let folder = WPTConformance.fixtures.appending(path: "WPT")
 
   static let files: [URL] = {
     let enumerator = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)
@@ -59,9 +60,10 @@ import TextEncoding
       "Suites/wpt is missing: run script/bootstrap"
     )
     let outcomes = ported.cases.map { testCase in
-      (name: testCase.name, passed: (try? Self.passes(testCase)) ?? false)
+      let passed = (try? Self.passes(testCase)) ?? false
+      return (name: testCase.name, outcome: WPTConformance.outcome(passed))
     }
-    try Ratchet(upstreamPath: "wpt/\(ported.upstream)").check(outcomes)
+    try WPTConformance.checkPorted(ported.upstream, outcomes: outcomes)
   }
 
   static func passes(_ testCase: Case) throws -> Bool {

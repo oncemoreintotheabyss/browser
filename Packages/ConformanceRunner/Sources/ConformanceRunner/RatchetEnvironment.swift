@@ -7,6 +7,8 @@ import Foundation
 ///   may grow. Check the diff either way.
 /// - `CI` (set to anything but `false` or `0`, as CI services set it) makes a skip without a
 ///   reason a problem rather than a warning.
+/// - `CONFORMANCE_REQUIRE_TEST_SERVER=1` turns a `needsTestServer` skip into an error: set it
+///   where web-platform-tests' server is meant to be running, as CI will once it runs one.
 /// - `CONFORMANCE_VERBOSE=1` prints every failure and error with its details.
 public struct RatchetEnvironment: Sendable {
   public enum Mode: Sendable {
@@ -21,11 +23,16 @@ public struct RatchetEnvironment: Sendable {
   public var mode: Mode
   public var isStrict: Bool
   public var isVerbose: Bool
+  public var requiresTestServer: Bool
 
-  public init(mode: Mode = .check, isStrict: Bool = false, isVerbose: Bool = false) {
+  public init(
+    mode: Mode = .check, isStrict: Bool = false, isVerbose: Bool = false,
+    requiresTestServer: Bool = false
+  ) {
     self.mode = mode
     self.isStrict = isStrict
     self.isVerbose = isVerbose
+    self.requiresTestServer = requiresTestServer
   }
 
   /// The switches as these variables set them.
@@ -34,7 +41,8 @@ public struct RatchetEnvironment: Sendable {
     self.init(
       mode: variables["CONFORMANCE_RATCHET"].flatMap { modes[$0] } ?? .check,
       isStrict: Self.isOn(variables["CI"]),
-      isVerbose: Self.isOn(variables["CONFORMANCE_VERBOSE"])
+      isVerbose: Self.isOn(variables["CONFORMANCE_VERBOSE"]),
+      requiresTestServer: Self.isOn(variables["CONFORMANCE_REQUIRE_TEST_SERVER"])
     )
   }
 

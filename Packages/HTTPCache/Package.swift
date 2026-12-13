@@ -15,6 +15,8 @@ let package = Package(
     )
   ],
   dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../Fetch"),
     .package(path: "../FormEncoding"),
     .package(path: "../WebSecurity"),
@@ -30,7 +32,7 @@ let package = Package(
     ),
     .testTarget(
       name: "HTTPCacheTests",
-      dependencies: ["Fetch", "HTTPCache", "WebURL"],
+      dependencies: ["ConformanceRunner", "Fetch", "HTTPCache", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

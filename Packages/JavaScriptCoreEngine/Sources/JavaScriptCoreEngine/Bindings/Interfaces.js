@@ -16,6 +16,64 @@
     throw new TypeError("Illegal constructor");
   };
 
+  // Gives an interface declared `iterable<K, V>` its entries(), keys(), values(), forEach(),
+  // and @@iterator. `pairsOf(object)` returns the current [key, value] pairs, and throws for
+  // an object that is not one of the interface's.
+  // https://webidl.spec.whatwg.org/#es-iterable
+  bindings.definePairIterable = function (constructor, name, pairsOf) {
+    const iterators = new WeakMap();
+    const iteratorPrototype = Object.create(
+      Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]())),
+      {
+        next: {
+          value: function next() {
+            const iteration = iterators.get(this);
+            if (iteration === undefined) throw new TypeError("Illegal invocation");
+            const current = pairsOf(iteration.target);
+            if (iteration.index >= current.length) return { value: undefined, done: true };
+            const [key, value] = current[iteration.index];
+            iteration.index += 1;
+            if (iteration.kind === "key") return { value: key, done: false };
+            if (iteration.kind === "value") return { value, done: false };
+            return { value: [key, value], done: false };
+          },
+          writable: true, enumerable: true, configurable: true,
+        },
+        [Symbol.toStringTag]: { value: `${name} Iterator`, configurable: true },
+      });
+    const makeIterator = (target, kind) => {
+      pairsOf(target);
+      const iterator = Object.create(iteratorPrototype);
+      iterators.set(iterator, { target, kind, index: 0 });
+      return iterator;
+    };
+    const methods = {
+      entries() { return makeIterator(this, "key+value"); },
+      keys() { return makeIterator(this, "key"); },
+      values() { return makeIterator(this, "value"); },
+      forEach(callback, thisArgument = undefined) {
+        pairsOf(this);
+        if (typeof callback !== "function") throw new TypeError("forEach needs a function");
+        for (let index = 0; index < pairsOf(this).length; index++) {
+          const [key, value] = pairsOf(this)[index];
+          callback.call(thisArgument, value, key, this);
+        }
+      },
+    };
+    for (const method of ["entries", "keys", "values", "forEach"]) {
+      Object.defineProperty(constructor.prototype, method, {
+        value: methods[method], writable: true, enumerable: true, configurable: true,
+      });
+    }
+    Object.defineProperty(constructor.prototype, Symbol.iterator, {
+      value: methods.entries, writable: true, configurable: true,
+    });
+  };
+
+  // A string converted as a USVString: lone surrogates become U+FFFD.
+  // https://webidl.spec.whatwg.org/#es-USVString
+  bindings.usvString = (value) => `${value}`.toWellFormed();
+
   // Copies a mixin's members onto an interface's prototype.
   // https://webidl.spec.whatwg.org/#idl-interface-mixins
   bindings.mixin = function (target, mixin) {

@@ -28,6 +28,7 @@ final class DOMBindings {
   /// inherits from and the mixins it includes.
   static let scripts = [
     "Interfaces",
+    "UTF8",
     "DOMException",
     "DOMStringMap",
     "Event",
@@ -43,6 +44,11 @@ final class DOMBindings {
     "CSSStyleDeclaration",
     "Window",
     "Timers",
+    "Blob",
+    "FormData",
+    "URLSearchParams",
+    "MIMEType",
+    "Multipart",
     "Headers",
     "Body",
     "Response",

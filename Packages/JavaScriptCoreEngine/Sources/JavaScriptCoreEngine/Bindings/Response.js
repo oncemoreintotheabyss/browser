@@ -67,6 +67,7 @@
     bindings.headersState(headers).guard = guard;
     responses.set(response, { type, status: 200, statusText: "", headers });
     bindings.setBody(response, null);
+    bindings.setBodyHeaders(response, headers);
     return response;
   }
 
@@ -77,6 +78,7 @@
       bindings.headersState(headers).guard = "response";
       responses.set(this, { type: "default", status: 200, statusText: "", headers });
       bindings.setBody(this, null);
+      bindings.setBodyHeaders(this, headers);
       initialize(this, options, body === null || body === undefined ? null : bindings.extractBody(body));
     }
 

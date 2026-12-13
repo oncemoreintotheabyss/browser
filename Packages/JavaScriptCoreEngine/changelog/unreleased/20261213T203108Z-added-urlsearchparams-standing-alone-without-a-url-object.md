@@ -1,0 +1,1 @@
+- Added URLSearchParams, standing alone without a URL object.

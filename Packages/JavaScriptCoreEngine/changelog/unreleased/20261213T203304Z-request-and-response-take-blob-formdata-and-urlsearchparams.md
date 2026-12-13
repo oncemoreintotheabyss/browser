@@ -1,0 +1,1 @@
+- Request and Response take Blob, FormData, and URLSearchParams bodies, and read theirs with blob() and formData().

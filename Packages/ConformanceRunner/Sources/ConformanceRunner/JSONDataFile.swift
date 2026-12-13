@@ -34,6 +34,13 @@ public struct JSONDataFile<Entry: Decodable>: SuiteAdapter {
     }
   }
 
+  /// An erratum's `corrected` is the whole case as it should read.
+  public func corrected(_ testCase: TestCase<Entry>, by erratum: Erratum) throws -> TestCase<
+    Entry
+  >? {
+    try erratum.corrected(as: Entry.self).map { TestCase(id: testCase.id, input: $0) }
+  }
+
   private enum Element: Decodable {
     case comment
     case entry(Entry)

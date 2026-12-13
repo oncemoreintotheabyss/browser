@@ -46,7 +46,8 @@ struct ResultRecordTests {
       try JSONSerialization.jsonObject(with: Data(contentsOf: files[0])) as? [String: Any]
     #expect(
       Set(fields?.keys.map { $0 } ?? []) == [
-        "area", "errors", "expectedFailures", "name", "package", "passing", "path", "revision",
+        "area", "errata", "errors", "expectedFailures", "name", "package", "passing", "path",
+        "revision",
         "skipReasons", "skipped", "suite", "total", "upstreamTotal",
       ])
     #expect(fields?["area"] as? String == "Text")

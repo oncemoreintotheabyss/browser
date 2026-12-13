@@ -19,6 +19,18 @@ public protocol SuiteAdapter {
   /// Every case, in the suite's order. Throws when the upstream file is missing or unreadable;
   /// the ratchet reports that as an error.
   func cases() throws -> [TestCase<Input>]
+
+  /// The case as an erratum corrects it, or nil when this format cannot state a correction.
+  /// The default is nil.
+  func corrected(_ testCase: TestCase<Input>, by erratum: Erratum) throws -> TestCase<Input>?
+}
+
+extension SuiteAdapter {
+  public func corrected(_ testCase: TestCase<Input>, by erratum: Erratum) throws -> TestCase<
+    Input
+  >? {
+    nil
+  }
 }
 
 /// Case IDs, which an expected-failure list holds one per line.

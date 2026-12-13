@@ -30,6 +30,7 @@ import WebURL
     ("plain.txt.deflate", [.deflate]),
     ("plain.txt.br", [.brotli]),
     ("plain.txt.gz.br", [.gzip, .brotli]),
+    ("plain.txt.zst", [.zstd]),
   ])
   func decodesWhateverThePieces(name: String, codings: [ContentCoding]) throws {
     let plain = try Self.bytes("plain.txt")
@@ -56,6 +57,7 @@ import WebURL
 
   @Test func onlyKnownCodingsAreSupported() {
     #expect(ContentCoding.supported(["gzip", "BR"]) == [.gzip, .brotli])
+    #expect(ContentCoding.supported(["zstd"]) == [.zstd])
     #expect(ContentCoding.supported(["x-gzip", "identity"]) == [.gzip])
     #expect(ContentCoding.supported(["gzip", "compress"]) == nil)
     #expect(ContentCoding.supported(["identity"]) == nil)
@@ -92,7 +94,7 @@ import WebURL
     ranged.headerList.append(name: "Range", value: "bytes=0-")
     _ = await FetcherTests.fetch(ranged, network: network)
     let sent = network.requests.map { $0.headerList.get("Accept-Encoding") }
-    #expect(sent == ["gzip, deflate, br", "identity"])
+    #expect(sent == ["gzip, deflate, br, zstd", "identity"])
   }
 
   @Test func streamedBodiesAreDecodedAsTheyArrive() async throws {

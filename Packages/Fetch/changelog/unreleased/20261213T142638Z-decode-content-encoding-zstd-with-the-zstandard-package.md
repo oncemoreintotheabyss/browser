@@ -1,0 +1,1 @@
+- Decode Content-Encoding: zstd with the Zstandard package, and offer zstd in Accept-Encoding.

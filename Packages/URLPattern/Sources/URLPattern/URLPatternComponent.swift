@@ -1,3 +1,5 @@
+import WebURL
+
 /// One compiled component of a URL pattern.
 /// https://urlpattern.spec.whatwg.org/#component
 struct URLPatternComponent: Sendable, Hashable {

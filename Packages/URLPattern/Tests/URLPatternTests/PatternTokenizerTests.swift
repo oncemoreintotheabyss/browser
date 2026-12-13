@@ -1,6 +1,6 @@
 import Testing
 
-@testable import WebURL
+@testable import URLPattern
 
 @Suite struct PatternTokenizerTests {
   private func kinds(_ input: String) throws -> [PatternToken.Kind] {

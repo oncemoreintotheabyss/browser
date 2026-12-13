@@ -1,6 +1,6 @@
 import Testing
 
-@testable import WebURL
+@testable import URLPattern
 
 @Suite struct ECMAScriptRegexpTranslatorTests {
   private let translator = ECMAScriptRegexpTranslator()

@@ -1,3 +1,5 @@
+import WebURL
+
 /// Fills in a `URLPattern.Init` from its base URL and, for matching,
 /// canonicalizes its components.
 /// https://urlpattern.spec.whatwg.org/#canon-processing-for-init

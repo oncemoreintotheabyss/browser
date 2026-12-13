@@ -23,7 +23,7 @@ struct ConformanceRatchet {
   /// such as `url-origin.any.js` or `failure.html` that is run on its own.
   var upstreamFile: String
 
-  /// The web-platform-tests directory the file is in: `url` or `urlpattern`.
+  /// The web-platform-tests directory the file is in.
   var directory = "url"
 
   /// The row of the conformance report the results add up in.

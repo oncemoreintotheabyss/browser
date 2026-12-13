@@ -1,4 +1,5 @@
 import Testing
+import URLPattern
 import WebURL
 
 @Suite struct URLPatternTests {

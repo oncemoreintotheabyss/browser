@@ -1,3 +1,5 @@
+import WebURL
+
 extension ConstructorStringParser {
   /// https://urlpattern.spec.whatwg.org/#change-state
   mutating func changeState(to newState: State, skip: Int) {

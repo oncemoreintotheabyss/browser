@@ -1,0 +1,1 @@
+- Added the public URLComponentCanonicalizer and SpecialScheme for the URLPattern package, which moved out.

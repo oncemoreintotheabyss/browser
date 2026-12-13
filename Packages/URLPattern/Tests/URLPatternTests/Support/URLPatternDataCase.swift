@@ -1,4 +1,5 @@
 import Foundation
+import URLPattern
 import WebURL
 
 /// One case of upstream's `urlpatterntestdata.json`, checked the way

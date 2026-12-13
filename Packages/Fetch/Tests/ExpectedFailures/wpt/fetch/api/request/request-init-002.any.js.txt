@@ -1,0 +1,8 @@
+(harness)
+Initialize Request's body with "undefined", undefined
+Initialize Request's body with "null", null
+Initialize Request's body with "", application/octet-binary
+Initialize Request's body with "", multipart/form-data
+Initialize Request's body with "This is a USVString", text/plain;charset=UTF-8
+Initialize Request's body with "hi!", text/plain;charset=UTF-8
+Initialize Request's body with application/x-www-form-urlencoded;charset=UTF-8

@@ -8,11 +8,11 @@ import Testing
 import WPTSubtests
 import WPTTestharness
 
-/// The `fetch/api/` files that test the `Headers` and `Response` classes without a server, run
-/// as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM bindings and
-/// upstream's `testharness.js`, the classes applying this package's header rules
-/// (`PageHeaderRules`). Subtests that need `Request`, streams, or `Blob` fail until the
-/// bindings have them. A subtest `WPTSubtestCounter` counts beyond those the page registered
+/// The `fetch/api/` files that test the `Headers`, `Request`, and `Response` classes without a
+/// server, run as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM
+/// bindings and upstream's `testharness.js`, the classes applying this package's header rules
+/// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`). Subtests that need streams, `Blob`,
+/// `FormData`, or `AbortSignal` fail until the bindings have them. A subtest `WPTSubtestCounter` counts beyond those the page registered
 /// fails, so a file's total does not shrink.
 @Suite struct WPTFetchClassesTests {
   static let files = [
@@ -27,6 +27,18 @@ import WPTTestharness
     "fetch/api/headers/headers-normalize.any.js",
     "fetch/api/headers/headers-record.any.js",
     "fetch/api/headers/headers-structure.any.js",
+    "fetch/api/request/forbidden-method.any.js",
+    "fetch/api/request/request-constructor-init-body-override.any.js",
+    "fetch/api/request/request-consume-empty.any.js",
+    "fetch/api/request/request-consume.any.js",
+    "fetch/api/request/request-disturbed.any.js",
+    "fetch/api/request/request-error.any.js",
+    "fetch/api/request/request-headers.any.js",
+    "fetch/api/request/request-init-002.any.js",
+    "fetch/api/request/request-init-contenttype.any.js",
+    "fetch/api/request/request-init-stream.any.js",
+    "fetch/api/request/request-keepalive.any.js",
+    "fetch/api/request/request-structure.any.js",
     "fetch/api/response/response-consume-empty.any.js",
     "fetch/api/response/response-error.any.js",
     "fetch/api/response/response-init-001.any.js",
@@ -43,7 +55,7 @@ import WPTTestharness
     let suite = Fixtures.package.appending(path: "Suites/wpt")
     let results = try TestharnessPage(path: path, root: suite).run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules())
+      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs())
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {

@@ -1,0 +1,2 @@
+Request has blob method
+Request has formData method

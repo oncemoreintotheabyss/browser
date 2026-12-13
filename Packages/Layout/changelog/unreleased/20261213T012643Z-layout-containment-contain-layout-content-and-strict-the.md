@@ -1,0 +1,1 @@
+- Layout containment (contain: layout, content, and strict): the box establishes a block formatting context, holds its absolutely and fixed positioned descendants, and has no baseline as an inline-block.

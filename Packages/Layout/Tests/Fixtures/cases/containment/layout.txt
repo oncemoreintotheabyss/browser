@@ -1,0 +1,18 @@
+viewport 800x600
+block node=0 (0,0) 800x162
+  block node=1 (0,0) 100x50 margin=[0 700 0 0]
+    block node=2 (0,10) 100x40 margin=[10 0 0 0]
+  block node=3 (0,50) 20x20
+  block node=4 (20,50) 780x10 margin=[0 0 0 20]
+    line (20,50) 780x10 baseline=8
+      text node=5 (20,50) 20x10 baseline=8 "aa"
+  block node=6 (20,60) 780x30 margin=[0 0 0 20]
+    block node=7 (20,60) 30x30
+  block node=8 (0,90) 100x50 margin=[0 700 0 0]
+    block node=9 (5,95) 10x10
+    block node=10 (0,90) 10x10
+  block node=11 (0,140) 800x22
+    line (0,140) 800x22 baseline=20
+      atomicInline node=12 (0,140) 20x20
+        line (0,140) 20x10 baseline=8
+          text node=13 (0,140) 10x10 baseline=8 "a"

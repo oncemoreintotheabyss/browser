@@ -163,6 +163,9 @@ struct Box: Hashable, Sendable {
     // section 17.4 and 17.5).
     if tablePart == .tableCell || tablePart == .tableCaption { return true }
     if style.overflowX != .visible || style.overflowY != .visible { return true }
+    // Layout containment makes an independent formatting context (CSS
+    // Containment 2, section 3.3). A text box carries its parent's style.
+    if style.containsLayout, kind == .block || kind == .atomicInline { return true }
     if case .box(_, let inside, _) = style.display, inside != .flow { return true }
     return false
   }

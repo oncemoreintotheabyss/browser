@@ -1,0 +1,1 @@
+- Changed the default User-Agent to Ladybird's shape: a frozen platform token (Intel Mac OS X 10_15_7, or iPhone on iOS), then Abyss/0.1 and Chrome's and Safari's tokens.

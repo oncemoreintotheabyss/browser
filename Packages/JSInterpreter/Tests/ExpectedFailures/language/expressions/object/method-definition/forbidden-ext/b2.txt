@@ -1,6 +1,3 @@
 async-gen-meth-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
 async-gen-meth-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
 async-gen-meth-forbidden-ext-indirect-access-prop-caller.js sloppy
-async-meth-forbidden-ext-indirect-access-own-prop-caller-get.js sloppy
-async-meth-forbidden-ext-indirect-access-own-prop-caller-value.js sloppy
-async-meth-forbidden-ext-indirect-access-prop-caller.js sloppy

@@ -5,10 +5,12 @@ import JSParser
 /// can take the caller's frame.
 extension FunctionCompiler {
   /// Whether a value returned here leaves the function at once: strict
-  /// code, not a generator, and no `catch` to run, `finally` to run, or
-  /// iterator to close on the way out.
+  /// code, not a generator or an async function, and no `catch` to run,
+  /// `finally` to run, or iterator to close on the way out.
   var returnsInTailPosition: Bool {
-    guard isStrict, code.kind != .generator, catchingDepth == 0 else { return false }
+    guard isStrict, code.kind != .generator, asyncRegister == nil, catchingDepth == 0 else {
+      return false
+    }
     return controls.allSatisfy { entry in
       switch entry.kind {
       case .finally, .iterator: false

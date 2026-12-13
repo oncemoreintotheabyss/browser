@@ -6,6 +6,8 @@ import JSHeap
 /// object made from it carries its own captured values as its data.
 /// Alphabetized.
 enum BuiltinClosure: Hashable {
+  case asyncFunctionAwaitFulfilled
+  case asyncFunctionAwaitRejected
   case promiseAllResolveElement
   case promiseAllSettledRejectElement
   case promiseAllSettledResolveElement
@@ -22,6 +24,8 @@ enum BuiltinClosure: Hashable {
 
   var body: HostFunction {
     switch self {
+    case .asyncFunctionAwaitFulfilled: JSRuntime.asyncFunctionAwaitFulfilled
+    case .asyncFunctionAwaitRejected: JSRuntime.asyncFunctionAwaitRejected
     case .promiseAllResolveElement: JSRuntime.promiseAllResolveElement
     case .promiseAllSettledRejectElement: JSRuntime.promiseAllSettledRejectElement
     case .promiseAllSettledResolveElement: JSRuntime.promiseAllSettledResolveElement

@@ -35,9 +35,7 @@ extension JSRuntime {
       case .lessThan(let destination, let left, let right):
         set(destination, state, try lessThan(value(left, state), value(right, state)))
       case .strictEqual(let destination, let left, let right):
-        set(
-          destination, state,
-          .boolean(heap.isStrictlyEqual(value(left, state), value(right, state))))
+        set(destination, state, strictlyEqual(left, right, state))
       case .increment(let destination, let source):
         set(destination, state, try increment(value(source, state), by: 1))
       case .jump(let label): try jump(to: label, &state)
@@ -65,9 +63,17 @@ extension JSRuntime {
         if let value = try returnFromFrame(value(result, state), &state) { return value }
       case .generatorStart, .yield, .yieldDelegate:
         if let value = try executeGenerator(instruction, &state) { return value }
+      case .asyncFunctionStart, .await, .asyncFunctionResolve, .asyncFunctionReject:
+        if let value = try executeAsyncFunction(instruction, &state) { return value }
       default: try executeOther(instruction, &state)
       }
     }
+  }
+
+  /// IsStrictlyEqual of two registers.
+  @inline(__always)
+  func strictlyEqual(_ left: Register, _ right: Register, _ state: ExecutionState) -> JSValue {
+    .boolean(heap.isStrictlyEqual(value(left, state), value(right, state)))
   }
 
   /// A jump; a jump backwards is a loop's back edge, and a safepoint.

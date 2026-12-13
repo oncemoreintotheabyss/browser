@@ -1,6 +1,0 @@
-proxy-function-async.js sloppy
-proxy-function-async.js strict
-proxy-function.js sloppy
-proxy-function.js strict
-symbol-tag-non-str-proxy-function.js sloppy
-symbol-tag-non-str-proxy-function.js strict

@@ -2,17 +2,7 @@ eval-optional-call.js sloppy
 eval-optional-call.js strict
 iteration-statement-for-await-of.js sloppy
 iteration-statement-for-await-of.js strict
-member-expression-async-identifier.js sloppy
-member-expression-async-identifier.js strict
-member-expression-async-literal.js sloppy
-member-expression-async-literal.js strict
-member-expression-async-this.js sloppy
-member-expression-async-this.js strict
 member-expression.js sloppy
 member-expression.js strict
 optional-call-preserves-this.js sloppy
 optional-call-preserves-this.js strict
-optional-chain-async-optional-chain-square-brackets.js sloppy
-optional-chain-async-optional-chain-square-brackets.js strict
-optional-chain-async-square-brackets.js sloppy
-optional-chain-async-square-brackets.js strict

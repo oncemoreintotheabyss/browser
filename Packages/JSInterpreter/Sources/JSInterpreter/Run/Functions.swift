@@ -31,7 +31,9 @@ extension JSRuntime {
     }
     let realm = realms[Int(code.realm)]
     let functionPrototype =
-      code.kind == .generator ? realm[.generatorFunctionPrototype] : realm.functionPrototype
+      code.isAsync
+      ? realm[.asyncFunctionPrototype]
+      : code.kind == .generator ? realm[.generatorFunctionPrototype] : realm.functionPrototype
     let object = heap.makeFunction(slots, prototype: functionPrototype)
     defineFunctionProperties(object, length: code.block.length, name: code.name)
     if code.kind == .generator {

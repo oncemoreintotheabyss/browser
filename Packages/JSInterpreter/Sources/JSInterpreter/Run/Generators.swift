@@ -34,6 +34,8 @@ enum GeneratorSlot: Int, CaseIterable {
   /// Whether the last yield was `yield*` handing back its inner iterator's
   /// result object as it is.
   case yieldsResult
+  /// An async function's promise; undefined in a generator.
+  case promise
 }
 
 /// Generators: a generator's frame is saved in its internal slots while
@@ -81,23 +83,24 @@ extension JSRuntime {
     return makeObject(prototype: prototype, slots: .generator, values: values)
   }
 
-  /// The value in `slot` of a generator's internal slots, or nil if the
-  /// object is not a generator.
-  private func generatorSlot(_ generator: JSObject, _ slot: GeneratorSlot) -> JSValue? {
+  /// The value in `slot` of a generator's internal slots (or an async
+  /// function's record's), or nil if the object is neither.
+  func generatorSlot(_ generator: JSObject, _ slot: GeneratorSlot) -> JSValue? {
     guard let slots = heap.internalSlots(of: generator),
       slots.kind == InternalSlotKind.generator.rawValue
+        || slots.kind == InternalSlotKind.asyncFunction.rawValue
     else { return nil }
     return slots.values[slot.rawValue]
   }
 
-  private mutating func setGeneratorSlot(
+  mutating func setGeneratorSlot(
     _ generator: JSObject, _ slot: GeneratorSlot, _ value: JSValue
   ) {
     heap.withInternalSlots(of: generator) { $0.values[slot.rawValue] = value }
   }
 
   /// Saves the running frame's registers and position in the generator.
-  private mutating func suspend(_ generator: JSObject, _ state: ExecutionState, resume: Register?) {
+  mutating func suspend(_ generator: JSObject, _ state: ExecutionState, resume: Register?) {
     let count = codes[state.codeID].registerCount
     var cell = generatorSlot(generator, .registers)?.object
     if cell == nil {
@@ -128,7 +131,9 @@ extension JSRuntime {
     with resumption: GeneratorResumption,
     _ sent: JSValue
   ) throws(JSThrow) -> JSValue {
-    guard let generator = generatorValue.object, let state = generatorState(of: generator) else {
+    guard let generator = generatorValue.object, hasSlots(generatorValue, .generator),
+      let state = generatorState(of: generator)
+    else {
       throw makeError(.typeError, "Not a generator")
     }
     switch (state, resumption) {
@@ -174,7 +179,7 @@ extension JSRuntime {
 
   /// Puts the generator's frame back on the register file, with the value
   /// a resumption sends in the registers its `yield` named.
-  private mutating func restoreFrame(
+  mutating func restoreFrame(
     of generator: JSObject,
     resumption: GeneratorResumption,
     sent: JSValue,

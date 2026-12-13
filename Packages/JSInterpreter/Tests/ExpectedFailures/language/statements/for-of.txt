@@ -11,8 +11,6 @@ cptn-expr-itr.js sloppy
 cptn-expr-itr.js strict
 cptn-expr-no-itr.js sloppy
 cptn-expr-no-itr.js strict
-head-await-using-bound-names-fordecl-tdz.js sloppy
-head-await-using-bound-names-fordecl-tdz.js strict
 head-await-using-bound-names-in-stmt.js module
 head-await-using-fresh-binding-per-iteration.js module
 scope-head-var-none.js sloppy

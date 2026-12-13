@@ -8,7 +8,5 @@ derived-class-return-override-finally-super-arrow.js sloppy
 derived-class-return-override-finally-super-arrow.js strict
 derived-class-return-override-for-of-arrow.js sloppy
 derived-class-return-override-for-of-arrow.js strict
-superclass-async-function.js sloppy
-superclass-async-function.js strict
 superclass-async-generator-function.js sloppy
 superclass-async-generator-function.js strict

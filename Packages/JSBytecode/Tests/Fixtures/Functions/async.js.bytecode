@@ -1,0 +1,51 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 createClosure(r4, f1, r2)
+  6 initializeGlobalLexical(n1, r4)
+  7 return(r3)
+  n0 = add
+  n1 = twice
+  global function n0
+  global const n1
+  f0:
+    normal "add" [async] length 1 parameters 2 registers 14
+      0 nop
+      1 asyncFunctionStart(r5)
+      2 move(r6, r2)
+      3 jumpIfNotUndefined(r3, @5)
+      4 loadInteger(r3, 1)
+      5 move(r7, r3)
+      6 move(r11, r6)
+      7 await(r12, r11, r5)
+      8 jumpIfFalse(r13, @10)
+      9 throw(r12)
+      10 move(r10, r12)
+      11 move(r9, r10)
+      12 add(r10, r9, r7)
+      13 asyncFunctionResolve(r5, r10)
+      14 loadUndefined(r8)
+      15 asyncFunctionResolve(r5, r8)
+      16 asyncFunctionReject(r5, r9)
+      n0 = a
+      n1 = b
+      n2 = x
+      handler [2, 16) -> @16 in r9
+  f1:
+    arrow "twice" [async] length 1 parameters 1 registers 10
+      0 nop
+      1 asyncFunctionStart(r4)
+      2 move(r7, r2)
+      3 await(r8, r7, r4)
+      4 jumpIfFalse(r9, @6)
+      5 throw(r8)
+      6 move(r6, r8)
+      7 loadInteger(r7, 2)
+      8 multiply(r5, r6, r7)
+      9 asyncFunctionResolve(r4, r5)
+      10 asyncFunctionReject(r4, r6)
+      n0 = v
+      handler [2, 10) -> @10 in r6

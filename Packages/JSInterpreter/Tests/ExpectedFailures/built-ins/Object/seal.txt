@@ -1,6 +1,2 @@
-seal-asyncarrowfunction.js sloppy
-seal-asyncarrowfunction.js strict
-seal-asyncfunction.js sloppy
-seal-asyncfunction.js strict
 seal-asyncgeneratorfunction.js sloppy
 seal-asyncgeneratorfunction.js strict

@@ -1,6 +1,0 @@
-class-method-returns-promise.js sloppy
-class-method-returns-promise.js strict
-methods-async-super-call-body.js sloppy
-methods-async-super-call-body.js strict
-methods-async-super-call-param.js sloppy
-methods-async-super-call-param.js strict

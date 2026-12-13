@@ -26,8 +26,9 @@ extension FunctionCompiler {
     kind requestedKind: FunctionKind,
     isDerived: Bool = false
   ) throws(JSCompileError) -> FunctionIndex {
-    if function.flags.contains(.async) {
-      throw error("Async functions are not supported yet", at: node)
+    let isAsync = function.flags.contains(.async)
+    if isAsync, function.flags.contains(.generator) {
+      throw error("Async generators are not supported yet", at: node)
     }
     guard let functionScope = analysis.scopes(openedBy: node).last else {
       throw error("A function without a scope", at: node)
@@ -41,6 +42,7 @@ extension FunctionCompiler {
     compiler.code.name =
       function.name.map { Array(tree[$0].nameText(in: tree).utf16) } ?? explicitName ?? []
     if isDerived { compiler.code.flags.insert(.derived) }
+    if isAsync { compiler.code.flags.insert(.async) }
     compiler.isDerivedConstructor = isDerived || (kind == .arrow && isDerivedConstructor)
     try compiler.compileOwnCode(node, function)
     code.functions.append(compiler.code)
@@ -56,12 +58,14 @@ extension FunctionCompiler {
     let positional = hasRest ? parameters.dropLast() : parameters[...]
     code.parameterCount = positional.count
     code.length = positional.prefix { !Self.hasDefault(tree[$0].kind) }.count
-    if code.kind == .normal || code.kind == .classConstructor { code.flags.insert(.constructor) }
+    let isOrdinary = code.kind == .normal && !code.flags.contains(.async)
+    if isOrdinary || code.kind == .classConstructor { code.flags.insert(.constructor) }
     if analysis[functionScope].flags.contains(.usesThis) { code.flags.insert(.usesThis) }
     nextRegister = UInt16(2 + positional.count)
     code.registerCount = max(code.registerCount, Int(nextRegister))
     closureEnvironment = allocate()
     emit(.nop)
+    let asyncStart = startAsyncFunction()
     if code.kind == .classConstructor, !code.flags.contains(.derived) { emit(.initializeFields) }
     let isSimple = function.flags.contains(.simpleParameters)
     if isSimple { placeSimpleParameters(positional) }
@@ -74,6 +78,7 @@ extension FunctionCompiler {
       try bindPattern(target, from: rest, mode: .initialize)
     }
     try compileBody(function)
+    finishAsyncFunction(from: asyncStart)
     finishClosureEnvironment()
   }
 
@@ -188,7 +193,7 @@ extension FunctionCompiler {
     let result = allocate()
     if function.flags.contains(.expressionBody) {
       try compileExpression(function.body, into: result)
-      emit(.return(result))
+      emitFunctionReturn(result)
       return
     }
     guard case .blockStatement(let statements) = tree[function.body].kind else {
@@ -207,7 +212,7 @@ extension FunctionCompiler {
     for statement in tree[statements] { try compileStatement(statement) }
     leaveScopes(mark)
     emit(.loadUndefined(result))
-    emit(.return(result))
+    emitFunctionReturn(result)
   }
 
   /// With parameter expressions, the body's `var`s are a scope of their

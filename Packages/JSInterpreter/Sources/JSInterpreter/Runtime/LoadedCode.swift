@@ -24,6 +24,8 @@ final class LoadedCode {
   let isConstructor: Bool
   /// A derived class's constructor: `super()` binds its `this`.
   let isDerived: Bool
+  /// An async function, arrow function, or method.
+  let isAsync: Bool
   let kind: FunctionKind
   /// The function's `name` when known at compile time, made once.
   var name: JSValue = .undefined
@@ -48,6 +50,7 @@ final class LoadedCode {
     usesThis = block.flags.contains(.usesThis)
     isConstructor = block.flags.contains(.constructor)
     isDerived = block.flags.contains(.derived)
+    isAsync = block.flags.contains(.async)
     kind = block.kind
   }
 }

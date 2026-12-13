@@ -40,8 +40,6 @@ cptn-no-dflt-match-final.js sloppy
 cptn-no-dflt-match-final.js strict
 cptn-no-dflt-no-match.js sloppy
 cptn-no-dflt-no-match.js strict
-scope-lex-async-function.js sloppy
-scope-lex-async-function.js strict
 scope-lex-async-generator.js sloppy
 scope-lex-async-generator.js strict
 scope-var-none-case.js sloppy

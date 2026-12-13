@@ -42,6 +42,8 @@ extension BoxTreeBuilder {
     case .box:
       break
     }
-    return boxes(for: node, style: style).first
+    guard var box = boxes(for: node, style: style).first else { return nil }
+    box.isRenderedLegend = true
+    return box
   }
 }

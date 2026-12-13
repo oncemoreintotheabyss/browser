@@ -55,6 +55,9 @@ struct Box: Hashable, Sendable {
   /// because a struct cannot hold an optional of itself.
   var renderedLegends: [Box] = []
 
+  /// Whether the box is a fieldset's rendered legend.
+  var isRenderedLegend = false
+
   /// Whether the box is a flex item: an in-flow child of a flex container,
   /// which lays out its contents in a formatting context of its own.
   var isFlexItem = false
@@ -173,6 +176,10 @@ struct Box: Hashable, Sendable {
     // Containment 2, section 3.3). A text box carries its parent's style.
     if style.containsLayout, kind == .block || kind == .atomicInline { return true }
     if case .box(_, let inside, _) = style.display, inside != .flow { return true }
+    // HTML, section 15.3.13: a fieldset "is expected to establish a new
+    // block formatting context", and its rendered legend "is expected to
+    // establish a new formatting context for its contents".
+    if isFieldset || isRenderedLegend { return true }
     return false
   }
 }

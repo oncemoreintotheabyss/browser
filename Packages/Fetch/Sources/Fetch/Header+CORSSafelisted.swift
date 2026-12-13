@@ -69,3 +69,18 @@ extension HeaderList {
       .sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
   }
 }
+
+extension Request {
+  /// The CORS-unsafe request-header names of the request's header list, without the `Accept`
+  /// fetch step 12 appended. The standard counts that default toward the 1,024-byte safelist
+  /// value size, so ten 128-byte `Content-Language` values would ask for `accept` too;
+  /// Chromium, Gecko, and WebKit add it out of CORS's sight, and web-platform-tests'
+  /// `cors-preflight-safelist-value-size.any.js` expects that.
+  var corsUnsafeRequestHeaderNames: [String] {
+    guard hasDefaultAccept else { return headerList.corsUnsafeRequestHeaderNames }
+    let pageHeaders = headerList.headers.filter { header in
+      !HTTPByte.caseInsensitiveEquals(header.name, "Accept")
+    }
+    return HeaderList(pageHeaders).corsUnsafeRequestHeaderNames
+  }
+}

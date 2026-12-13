@@ -45,6 +45,7 @@ final class DOMBindings {
     "Window",
     "Timers",
     "Blob",
+    "FormData",
     "Headers",
     "Body",
     "Response",

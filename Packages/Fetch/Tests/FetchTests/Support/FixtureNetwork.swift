@@ -44,6 +44,7 @@ final class FixtureNetwork: HTTPNetwork {
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
     case "hello.py": return WPTCrossOriginResourcePolicy.hello(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
+    case "nosniff.py": return try WPTNosniff.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
     case "preflight-unterminated-body.py": return WPTPreflightUnterminatedBody.response(to: request)
     case "redirect-empty-location.py": return WPTRedirect.emptyLocationResponse(to: url)

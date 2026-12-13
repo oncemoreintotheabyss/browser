@@ -45,6 +45,17 @@ console.log(fromStream.body === source, fromStream.headers.get("content-type"), 
   console.log("clone", mine.value === chunk, theirs.value !== chunk, theirs.value instanceof Uint16Array,
     theirs.value.join(","));
 
+  const guarded = new Response(new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array([111, 107])); controller.close(); },
+  }));
+  Object.prototype.then = (onFulfilled) => {
+    delete Object.prototype.then;
+    onFulfilled({ done: false, value: new Uint8Array([33]) });
+  };
+  const guardedText = await guarded.text();
+  delete Object.prototype.then;
+  console.log("guarded", guardedText);
+
   const bad = new Response(new ReadableStream({ start(controller) { controller.enqueue("not bytes"); } }));
   console.log("bad", await bad.text().catch((error) => error.constructor.name));
 })();

@@ -110,7 +110,17 @@
     if (body === undefined) return Promise.reject(new TypeError("Illegal invocation"));
     if (bindings.isBodyUnusable(body)) return Promise.reject(new TypeError("Body has already been read"));
     if (!hasBody(body)) return Promise.resolve().then(() => convert(new Uint8Array(0)));
-    if (body.stream !== null) return bindings.readWholeStream(body.stream).then(convert);
+    if (body.stream !== null) {
+      return new Promise((resolve, reject) => {
+        bindings.readWholeStream(body.stream, (bytes) => {
+          try {
+            resolve(convert(bytes));
+          } catch (error) {
+            reject(error);
+          }
+        }, reject);
+      });
+    }
     body.used = true;
     return Promise.resolve().then(() => convert(body.bytes));
   }

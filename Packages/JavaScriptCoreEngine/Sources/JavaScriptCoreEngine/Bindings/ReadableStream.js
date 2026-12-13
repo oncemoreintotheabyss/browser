@@ -491,27 +491,27 @@
   };
   // Reads through read requests rather than promises of result objects, so that a page's
   // Object.prototype.then cannot step in.
+  // Calls back with the bytes rather than resolving a promise with them, as a Uint8Array would
+  // look up `then`.
   // https://fetch.spec.whatwg.org/#body-fully-read
-  bindings.readWholeStream = function (object) {
+  bindings.readWholeStream = function (object, success, failure) {
     const reader = readers.get(acquireReader(object));
-    const result = deferred();
     const chunks = [];
     const step = () => read(reader, {
       chunk: (value) => {
         if (!(value instanceof Uint8Array)) {
           const reason = new TypeError("A body chunk must be a Uint8Array");
           cancel(reader.stream, reason);
-          result.reject(reason);
+          failure(reason);
           return;
         }
         chunks.push(value);
         queueMicrotask(step);
       },
-      close: () => result.resolve(bindings.joinBytes(chunks)),
-      error: (reason) => result.reject(reason),
+      close: () => success(bindings.joinBytes(chunks)),
+      error: failure,
     });
     step();
-    return result.promise;
   };
   bindings.proxyStream = function (object) {
     const reader = readers.get(acquireReader(object));

@@ -31,6 +31,7 @@ import Testing
         "texts hi hi true",
         "taken true y x",
         "clone true true true 1,2",
+        "guarded ok",
         "bad TypeError",
       ]
     )

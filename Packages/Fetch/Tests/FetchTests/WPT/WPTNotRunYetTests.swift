@@ -11,6 +11,7 @@ import WPTSubtests
   /// through the data file they read, whose cases are reported instead.
   static let filesRun: Set<String> = [
     "fetch/api/basic/accept-header.any.js",
+    "fetch/api/basic/error-after-response.any.js",
     "fetch/api/basic/header-value-combining.any.js",
     "fetch/api/basic/header-value-null-byte.any.js",
     "fetch/api/basic/http-response-code.any.js",

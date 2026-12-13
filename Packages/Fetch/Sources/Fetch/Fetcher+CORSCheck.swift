@@ -37,6 +37,6 @@ extension Fetcher {
     if request.usesCORSPreflight { return true }
     guard request.isUnsafeRequest else { return false }
     return !request.method.isCORSSafelisted
-      || !request.headerList.corsUnsafeRequestHeaderNames.isEmpty
+      || !request.corsUnsafeRequestHeaderNames.isEmpty
   }
 }

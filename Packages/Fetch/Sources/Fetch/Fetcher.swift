@@ -80,6 +80,7 @@ public struct Fetcher: Sendable {
     Self.populateFromClient(&request)
     if !request.headerList.contains("Accept") {
       request.headerList.append(name: "Accept", value: Self.acceptValue(for: request))
+      request.hasDefaultAccept = true
     }
     return await mainFetch(&request, isRecursive: false)
   }

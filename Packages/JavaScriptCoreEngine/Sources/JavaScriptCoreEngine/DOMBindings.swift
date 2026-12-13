@@ -27,6 +27,7 @@ final class DOMBindings {
   /// The binding scripts, in the order they run: an interface comes after the one it
   /// inherits from and the mixins it includes.
   static let scripts = [
+    "Interfaces",
     "DOMException",
     "Node",
     "NodeList",

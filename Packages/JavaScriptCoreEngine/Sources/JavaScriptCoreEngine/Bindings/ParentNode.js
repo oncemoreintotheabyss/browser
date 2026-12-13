@@ -31,14 +31,5 @@
     }
   }
 
-  // Copies a mixin's members onto an interface's prototype.
-  bindings.mixin = function (target, mixin) {
-    for (const name of Reflect.ownKeys(mixin.prototype)) {
-      if (name === "constructor") continue;
-      Object.defineProperty(target.prototype, name,
-        Object.getOwnPropertyDescriptor(mixin.prototype, name));
-    }
-  };
-
   bindings.ParentNode = ParentNode;
 })

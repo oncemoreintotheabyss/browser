@@ -5,7 +5,6 @@
 
   const handles = new WeakMap();
   const wrappers = new Map();
-  bindings.interfaces = {};
 
   // The handle of a node's wrapper. Anything else is not a node.
   bindings.handle = function (object) {
@@ -26,17 +25,6 @@
     handles.set(wrapper, handle);
     wrappers.set(handle, wrapper);
     return wrapper;
-  };
-
-  // Exposes an interface object on the global, as Web IDL does: writable, configurable,
-  // not enumerable.
-  bindings.expose = function (name, constructor) {
-    bindings.interfaces[name] = constructor;
-    Object.defineProperty(globalThis, name, { value: constructor, writable: true, configurable: true });
-  };
-
-  bindings.illegalConstructor = function () {
-    throw new TypeError("Illegal constructor");
   };
 
   const nodeTypes = {

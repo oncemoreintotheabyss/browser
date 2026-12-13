@@ -50,6 +50,7 @@ import WPTSubtests
     "fetch/api/redirect/redirect-back-to-original-origin.any.js",
     "fetch/api/redirect/redirect-count.any.js",
     "fetch/api/redirect/redirect-empty-location.any.js",
+    "fetch/api/redirect/redirect-location-escape.tentative.any.js",
     "fetch/api/redirect/redirect-location.any.js",
     "fetch/api/redirect/redirect-referrer-override.any.js",
     "fetch/api/redirect/redirect-referrer.any.js",

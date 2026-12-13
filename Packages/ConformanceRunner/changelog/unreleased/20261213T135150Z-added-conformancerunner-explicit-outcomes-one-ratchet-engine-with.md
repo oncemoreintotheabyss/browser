@@ -1,0 +1,1 @@
+- Added ConformanceRunner: explicit outcomes, one ratchet engine with shared tighten and record switches, a result record with error and skip counts, and the JSON data-file adapter.

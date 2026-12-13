@@ -1,0 +1,8 @@
+[
+  "Each case uppercases its input.",
+  { "input": "a", "output": "A" },
+  { "input": "b", "output": "B" },
+  { "input": "c", "output": "C" },
+  "The same input again is a second case.",
+  { "input": "a", "output": "A" }
+]

@@ -1,0 +1,34 @@
+/// Where a ratchet's results go in the repo's conformance report, `project/CONFORMANCE.md`, and
+/// which upstream file or directory they measure.
+public struct ReportRow: Hashable, Sendable {
+  /// The areas the report adds up.
+  public enum Area: String, Sendable {
+    case css = "CSS"
+    case html = "HTML"
+    case javaScript = "JavaScript"
+    case networking = "Networking"
+    case text = "Text"
+    case urlAndEncoding = "URL and encoding"
+  }
+
+  /// The label of the report's row, such as `wpt url`. Results with the same name add up to one
+  /// row, so a suite run file by file reports each file under one name.
+  public var name: String
+
+  public var area: Area
+
+  /// The suite's folder in the package's `Suites/`, such as `wpt`. Its pinned commit is read
+  /// from there.
+  public var suite: String
+
+  /// The upstream file or directory inside the suite, such as
+  /// `url/resources/urltestdata.json`.
+  public var path: String
+
+  public init(name: String, area: Area, suite: String, path: String) {
+    self.name = name
+    self.area = area
+    self.suite = suite
+    self.path = path
+  }
+}

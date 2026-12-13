@@ -14,8 +14,6 @@ struct TokenizerCorpus {
     .deletingLastPathComponent()
 
   let testsFolder: URL
-  let expectedFailuresFolder = Self.packageFolder.appending(
-    path: "Tests/ExpectedFailures/css-tokenizer-tests")
 
   /// - Parameter folder: The upstream folder of tests, `tests` or
   ///   `tests-community`.
@@ -75,30 +73,5 @@ struct TokenizerCorpus {
     }
     offsets.append(utf16Offset)
     return offsets
-  }
-
-  /// The cases of a category that are known to fail: one name per line in
-  /// `Tests/ExpectedFailures/css-tokenizer-tests/<category>.txt`. No file
-  /// means none.
-  func expectedFailures(in category: String) -> Set<String> {
-    let file = expectedFailuresFile(for: category)
-    guard let contents = try? String(contentsOf: file, encoding: .utf8) else { return [] }
-    return Set(contents.split(separator: "\n").map(String.init))
-  }
-
-  /// Writes a category's expected failures, or removes the file when there
-  /// are none left.
-  func writeExpectedFailures(_ names: Set<String>, in category: String) throws {
-    let file = expectedFailuresFile(for: category)
-    if names.isEmpty {
-      try? FileManager.default.removeItem(at: file)
-    } else {
-      let contents = names.sorted().joined(separator: "\n") + "\n"
-      try contents.write(to: file, atomically: true, encoding: .utf8)
-    }
-  }
-
-  private func expectedFailuresFile(for category: String) -> URL {
-    expectedFailuresFolder.appending(path: "\(category).txt")
   }
 }

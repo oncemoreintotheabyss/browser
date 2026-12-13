@@ -38,6 +38,9 @@ final class FixtureNetwork: HTTPNetwork {
       return WPTCrossOriginResourcePolicy.redirect(to: request)
     }
     switch name {
+    case "bad-br-body.py": return WPTBadContentEncoding.response(coding: "br")
+    case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
+    case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
     case "hello.py": return WPTCrossOriginResourcePolicy.hello(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
@@ -59,13 +62,15 @@ final class FixtureNetwork: HTTPNetwork {
   }
 
   /// `Tests/Fixtures/Responses/<name>.asis`, read by `HTTP1ResponseParser`. With no such file,
-  /// a `web-platform.test` host answers 404, as wptserve does, and `fixture.test` fails.
+  /// a `web-platform.test` host serves the suite's file at the URL's path, as wptserve does
+  /// (`WPTStaticFile`), or a 404; `fixture.test` fails.
   private func fileResponse(name: String, for request: Request) throws -> Response {
     let file = Self.folder.appending(path: name + ".asis")
     guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
       let host = request.currentURL.host?.serialized ?? ""
       guard host.hasSuffix("web-platform.test") else { throw NotFound() }
-      return Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
+      return WPTStaticFile.response(path: request.currentURL.path.serialized)
+        ?? Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
     }
     // The same HTTP/1.1 parser the real network uses reads the file.
     var parser = HTTP1ResponseParser(isHeadRequest: request.method == .head)

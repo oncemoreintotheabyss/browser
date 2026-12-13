@@ -19,7 +19,7 @@ Exposed, all `Sendable`:
 - `EncodingSniffer`, `SniffedEncoding`, `Confidence`: the encoding sniffing algorithm on its own, for callers that decode without parsing a document (a fragment, say). `parentEncoding` is what step 6 returns.
 - `ParentDocument`: a frame's container document, its `encoding` and `origin` (`init(_: LoadedDocument)` takes them from a loaded one), passed as `parent:`. `encoding(inheritedBy:)` is step 6 of encoding sniffing: the parent's encoding for a same-origin child, unless it is UTF-16.
 - `MIMEType`: an alias of `MIMESniffing.MIMEType`, which used to live here, so `DocumentLoader.MIMEType` still names it.
-- Text documents: with `loadsTextDocuments: true`, `load` and `document(from:isLocal:)` turn a text file (`text/plain`, `text/css`, JavaScript, JSON, `text/vtt`) into a document whose body is one `pre` element holding its text, instead of `unsupportedMIMEType`. Off by default.
+- Text documents: with `loadsTextDocuments: true`, `load` and `document(from:isLocal:)` turn a text file (`text/plain`, `text/css`, JavaScript, JSON, `text/vtt`) into a document whose body is one `pre` element holding its text, and whose `head` has a `style` element that wraps long lines (`textDocumentStyleSheet`), instead of `unsupportedMIMEType`. Off by default.
 
 Consumed: `DocumentTree` from `DocumentParser`; `HTMLTokenizer` from `HTMLParser`; `DOMTree` reads and `NodeID` from `DOM`; `MIMEType`, `ResourceMetadata`, and `MIMETypeSniffer` from `MIMESniffing`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`; `Fetcher`, `Request`, `Response`, `NetworkError`, and `HTTPNetwork` from `Fetch`. Foundation (`URLSession`, for `URLSessionTransport` only) from the system.
 
@@ -55,6 +55,8 @@ The expected failures, and why:
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+- **A text document wraps its long lines through a `style` element the loader adds to its `head`** (issue 1263): `pre { word-wrap: break-word; white-space: pre-wrap; }`, Chromium's declarations, in the place HTML's "read text" lets a user agent add content. Rejected: a `style` attribute on the `pre`, as Chromium does (the standard sanctions the `head`, not the text's element); the engine adding a user agent sheet (another package, and the loader is where "read text" lives); `DocumentParser` adding it (its plain-text parse is the parser's, styling is the user agent's). Known limit: a response whose CSP blocks inline styles does not wrap, since the sheet is an author `style` element.
 
 - **`charset-parameter.window.js` reports under "wpt mimesniff", Networking** (issue 1110), the row of the folder it is in, with "Loading data…" as a case that passes when `mime-types.json` reads, so the file counts its 42 subtests. Rejected: a "wpt mimesniff/mime-types" row of its own, which would split one upstream folder across two rows. MIMESniffing reports the file as not run yet until it lists it as run (issue 1161).
 

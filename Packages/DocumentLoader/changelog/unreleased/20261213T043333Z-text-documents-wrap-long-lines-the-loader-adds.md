@@ -1,0 +1,1 @@
+- Text documents wrap long lines: the loader adds a style sheet to their head.

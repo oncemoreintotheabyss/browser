@@ -29,7 +29,7 @@ The tokenizer failures look like mistakes in the upstream data. Input with lone 
 
 - Scripts run, but cannot reach the DOM yet (#420), and there are no events (#421), timers (#422), module scripts (#473), or `document.write` (#424). The scripted parsing tests need all of that.
 - Input is parsed whole, not as it arrives from the network.
-- No XML documents. Plain-text documents (a `pre` holding the text) load when a caller asks for them, as the Swift engine's tabs do; their long lines do not wrap yet (#1263), and `HeadlessShell` still refuses them.
+- No XML documents. Plain-text documents (a `pre` holding the text) load when a caller asks for them, as the Swift engine's tabs do; a style sheet in their `head` wraps long lines, and `HeadlessShell` still refuses them.
 - DOM events, live ranges (ranges that follow changes to the tree), shadow trees, live collections, and node iterators.
 - An offset that splits a surrogate pair leaves U+FFFD where the half was, because a Swift `String` cannot hold a lone surrogate.
 

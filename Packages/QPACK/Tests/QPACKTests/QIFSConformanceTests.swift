@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import HPACK
 import QPACK
@@ -18,7 +19,9 @@ import Testing
       .sorted { $0.lastPathComponent < $1.lastPathComponent }
   }
 
-  @Test func decodesWhatEveryEncoderWrote() throws {
+  /// One row, "qifs", adding up a result per encoder's folder, under ConformanceRunner's ratchet
+  /// with its expected failures in `Tests/ExpectedFailures/qifs/encoded/qpack-06/<folder>.txt`.
+  @Test func decodesWhatEveryEncoderWrote() async throws {
     let folders = try Self.encoderFolders()
     #expect(folders.count >= 5)
     // Each QIF is read once, not once per encoded file.
@@ -30,23 +33,23 @@ import Testing
       lists[file.deletingPathExtension().lastPathComponent] = try QIF.lists(file)
     }
     for folder in folders {
-      let files = try FileManager.default.contentsOfDirectory(
-        at: folder, includingPropertiesForKeys: nil
-      )
-      .filter { $0.lastPathComponent.contains(".out.") }
-      .sorted { $0.lastPathComponent < $1.lastPathComponent }
-      let outcomes = try files.map { file in
-        (file.lastPathComponent, try Self.decodes(file, lists: lists))
+      let ratchet = Ratchet(
+        row: ReportRow(
+          name: "qifs", area: .networking, suite: "qifs",
+          path: "encoded/qpack-06/\(folder.lastPathComponent)"))
+      try await ratchet.run(InteropFiles(folder: ratchet.upstream)) { file in
+        try Self.outcome(of: file.input, lists: lists)
       }
-      try Ratchet(folder: "encoded/qpack-06/\(folder.lastPathComponent)").check(outcomes)
     }
   }
 
   /// Whether every header list in the file decodes to its QIF list.
-  static func decodes(_ file: URL, lists: [String: [[HPACKHeaderField]]] = [:]) throws -> Bool {
+  static func outcome(of file: URL, lists: [String: [[HPACKHeaderField]]] = [:]) throws -> Outcome {
     let parts = file.lastPathComponent.components(separatedBy: ".out.")
     let numbers = parts[1].split(separator: ".").compactMap { Int($0) }
-    guard numbers.count == 3 else { return false }
+    guard numbers.count == 3 else {
+      return .error("the name does not give a capacity, a blocked-stream limit, and a mode")
+    }
     let name = parts[0] == "examples" ? "draft-examples" : parts[0]
     let expected = try lists[name] ?? QIF.lists(Paths.suite().appending(path: "qifs/\(name).qif"))
     var decoder = QPACKDecoder(maximumTableCapacity: numbers[0], maximumBlockedStreams: numbers[1])
@@ -64,9 +67,11 @@ import Testing
         }
       }
     } catch {
-      return false
+      return .fail(expected: "every stream decodes", actual: "\(error)")
     }
-    return expected.enumerated().allSatisfy { offset, list in decoded[UInt64(offset + 1)] == list }
+    // A stream that never decoded is nil, so it differs even from an empty list.
+    let actual = expected.indices.map { decoded[UInt64($0 + 1)] }
+    return .comparing(expected: expected.map(Optional.some), actual: actual)
   }
 
   /// Every QIF header list, encoded by this encoder and decoded by a decoder without a table.

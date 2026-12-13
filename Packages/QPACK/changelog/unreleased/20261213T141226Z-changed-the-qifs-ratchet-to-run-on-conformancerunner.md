@@ -1,0 +1,1 @@
+- Changed the qifs ratchet to run on ConformanceRunner, with the shared CONFORMANCE_RATCHET switch.

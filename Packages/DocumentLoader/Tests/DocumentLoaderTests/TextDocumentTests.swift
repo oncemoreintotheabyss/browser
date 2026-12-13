@@ -25,6 +25,19 @@ import TextEncoding
     #expect(loaded.tree.dom.elements(withTagName: "title", in: loaded.document).isEmpty)
   }
 
+  @Test func itsHeadHasAStyleSheetThatWrapsLongLines() async throws {
+    let loaded = try await Self.loader.load(DocumentLoaderTests.web("plain.txt"))
+    let dom = loaded.tree.dom
+    let head = try #require(dom.elements(withTagName: "head", in: loaded.document).first)
+    let styles = dom.elements(withTagName: "style", in: head)
+
+    #expect(
+      styles.map { dom.textContent(of: $0) } == [
+        "pre { word-wrap: break-word; white-space: pre-wrap; }"
+      ]
+    )
+  }
+
   @Test func theDocumentCarriesItsURLAndEncoding() async throws {
     let url = try DocumentLoaderTests.web("charset.txt")
     let loaded = try await Self.loader.load(url)

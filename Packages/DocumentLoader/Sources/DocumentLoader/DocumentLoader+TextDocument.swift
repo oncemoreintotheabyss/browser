@@ -21,6 +21,7 @@ extension DocumentLoader {
     let text = sniffed.encoding.decode(response.body)
     var tree = DocumentTree()
     let document = tree.parsePlainTextDocument(text, contentType: mimeType.essence)
+    Self.addTextDocumentStyle(to: document, in: &tree.dom)
     tree.dom.setURL(response.url.serialized, of: document)
     tree.dom.setEncodingName(sniffed.encoding.name, of: document)
     return LoadedDocument(

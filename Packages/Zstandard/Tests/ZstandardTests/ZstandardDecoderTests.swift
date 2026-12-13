@@ -22,6 +22,16 @@ import Zstandard
     #expect(decoded == (try Fixtures.bytes("plain.txt")))
   }
 
+  @Test func emptyPiecesChangeNothing() throws {
+    let decoder = try ZstandardDecoder()
+    var decoded = try decoder.decode([])
+    decoded += try decoder.decode(try Fixtures.bytes("plain.txt.zst"))
+    decoded += try decoder.decode([])
+    try decoder.finish()
+
+    #expect(decoded == (try Fixtures.bytes("plain.txt")))
+  }
+
   @Test func decodesFramesOneAfterAnother() throws {
     let decoded = try ZstandardDecoder.decompress(try Fixtures.bytes("two-frames.zst"))
 

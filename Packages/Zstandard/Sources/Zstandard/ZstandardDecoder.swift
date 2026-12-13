@@ -47,7 +47,10 @@ public final class ZstandardDecoder {
 
   /// What `bytes` decode to, given everything before them.
   public func decode(_ bytes: [UInt8]) throws(ZstandardError) -> [UInt8] {
-    if !bytes.isEmpty { hasInput = true }
+    // Each call flushes all it can, so no input has nothing to give, and calling the library
+    // with none after a frame's end would begin reading a next frame's header.
+    guard !bytes.isEmpty else { return [] }
+    hasInput = true
     var output: [UInt8] = []
     var chunk = [UInt8](repeating: 0, count: ZSTD_DStreamOutSize())
     let result = bytes.withUnsafeBytes { input in

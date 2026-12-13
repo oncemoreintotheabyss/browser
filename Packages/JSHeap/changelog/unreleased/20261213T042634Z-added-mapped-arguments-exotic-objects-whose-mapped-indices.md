@@ -1,0 +1,1 @@
+- Added mapped arguments exotic objects, whose mapped indices read and write an environment slot.

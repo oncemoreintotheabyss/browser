@@ -10,6 +10,8 @@ extension JSHeap {
     guard let property = ownProperty(of: object, key) else { return true }
     guard property.attributes.contains(.configurable) else { return false }
     removeOwnProperty(of: object, key)
+    // A mapped arguments object's index is unmapped too (10.4.4.5).
+    if let index = key.arrayIndex { unmapArgument(object, index) }
     return true
   }
 }

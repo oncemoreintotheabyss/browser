@@ -1,3 +1,4 @@
+import BrowserData
 import Testing
 
 @testable import BrowserUI
@@ -65,6 +66,37 @@ struct WindowDrawersTests {
     drawers.toggle(.tabs)
 
     #expect(drawers.addressCapsuleInset == 56)
+  }
+
+  @Test
+  func `the drawer offers every layout the settings do not hide`() {
+    let settings = DrawerSettings(hiddenTabLayouts: ["portrait", "landscape"])
+
+    #expect(
+      WindowDrawers.offeredLayouts(for: settings) == [
+        .compactIcon, .largeIcon, .iconAndTitle, .portraitWithTitle, .landscapeWithTitle,
+      ])
+  }
+
+  @Test
+  func `hiding the layout in use falls back to the first still offered`() {
+    drawers.tabsLayout = .portrait
+
+    drawers.keepLayout(in: [.largeIcon, .iconAndTitle])
+
+    #expect(drawers.tabsLayout == .largeIcon)
+
+    drawers.keepLayout(in: [.compactIcon, .largeIcon])
+
+    #expect(drawers.tabsLayout == .largeIcon)
+  }
+
+  @Test
+  func `the drawer shows the actions the settings do not hide, dropping empty groups`() {
+    let settings = DrawerSettings(hiddenPageActions: ["readerMode", "flag", "bookmark"])
+
+    #expect(
+      WindowDrawers.shownActionGroups(for: settings) == [[.favorite, .readLater, .saveOffline]])
   }
 
   @Test

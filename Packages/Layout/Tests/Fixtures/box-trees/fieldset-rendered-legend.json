@@ -1,0 +1,33 @@
+{
+  "description": "A fieldset's rendered legend is its first child box that is a legend element and neither floats nor is absolutely positioned (HTML, section 15.3.13). It is taken out of the children, which go in the anonymous fieldset content box, and blockified. A second legend stays among the children; a floating legend is not the rendered legend, and an inline legend after it is, as a block.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "element": "fieldset",
+          "style": { "display": "block" },
+          "children": [
+            { "node": 3, "element": "legend", "style": { "display": "block" }, "children": [{ "node": 4, "text": "a" }] },
+            { "node": 5, "element": "div", "style": { "display": "block" } },
+            { "node": 6, "element": "legend", "style": { "display": "block" } }
+          ]
+        },
+        {
+          "node": 7,
+          "element": "fieldset",
+          "style": { "display": "block" },
+          "children": [
+            { "node": 8, "element": "legend", "style": { "display": "block", "float": "left" } },
+            { "node": 9, "element": "legend", "style": { "display": "inline" }, "children": [{ "node": 10, "text": "b" }] },
+            { "node": 11, "element": "div", "style": { "display": "block" } }
+          ]
+        }
+      ]
+    }
+  }
+}

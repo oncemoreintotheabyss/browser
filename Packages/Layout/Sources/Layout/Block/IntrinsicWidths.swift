@@ -42,11 +42,15 @@ struct IntrinsicWidths {
       let width = ReplacedSize(of: box, content: content, edges: edges, in: nil).width
       return IntrinsicSizes(minimum: width, maximum: width)
     }
-    if box.style.containsWidth, !box.children.isEmpty {
+    if box.style.containsWidth, !box.children.isEmpty || !box.renderedLegends.isEmpty {
       // Size containment: the widths of the same box with no contents.
       var empty = box
       empty.children = []
+      empty.renderedLegends = []
       return contentSizes(of: empty)
+    }
+    if let legend = box.renderedLegends.first {
+      return fieldsetContentSizes(of: box, legend: legend)
     }
     if box.isFlexContainer { return flexContentSizes(of: box) }
     if box.isGridContainer { return gridContentSizes(of: box) }
@@ -68,6 +72,20 @@ struct IntrinsicWidths {
     return IntrinsicSizes(
       minimum: lineWidth(of: box, available: 0, taking: \.minimum),
       maximum: lineWidth(of: box, available: .infinity, taking: \.maximum)
+    )
+  }
+
+  /// The widths of a fieldset with a rendered legend: the wider of the
+  /// legend's contribution and the anonymous fieldset content box's widths
+  /// ([HTML, section 15.3.13](https://html.spec.whatwg.org/multipage/rendering.html#the-fieldset-and-legend-elements)).
+  private func fieldsetContentSizes(of box: Box, legend: Box) -> IntrinsicSizes {
+    var contents = box
+    contents.renderedLegends = []
+    let own = contentSizes(of: contents)
+    let legendSizes = contribution(of: legend)
+    return IntrinsicSizes(
+      minimum: max(own.minimum, legendSizes.minimum),
+      maximum: max(own.maximum, legendSizes.maximum)
     )
   }
 

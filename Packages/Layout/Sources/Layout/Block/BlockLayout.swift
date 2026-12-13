@@ -37,7 +37,10 @@ struct BlockLayout {
     if let specifiedHeight {
       height.specified = specifiedHeight
     }
-    let adjacency = MarginAdjacency(box: box, edges: edges, height: height)
+    let legend = renderedLegend(of: box, edges: edges, width: width.content)
+    height = height.shortened(by: legend?.spill ?? 0)
+    let contentEdges = legend?.contentEdges(of: edges) ?? edges
+    let adjacency = MarginAdjacency(box: box, edges: contentEdges, height: height)
     let inside = childContainingBlock(
       of: box, width: width.content, height: height.forChildren, in: containingBlock)
     let (marginTop, marginBottom) = Self.verticalMargins(of: box.style, in: containingBlock)
@@ -62,7 +65,7 @@ struct BlockLayout {
         ),
         border: edges.border,
         padding: edges.padding,
-        children: contents.fragments
+        children: (legend.map { [.box($0.fragment)] } ?? []) + contents.fragments
       ),
       marginTop: CollapsingMargin(marginTop),
       marginBottom: CollapsingMargin(marginBottom),
@@ -71,7 +74,7 @@ struct BlockLayout {
     )
     let contentHeight = settleVertically(&result, contents: contents, adjacency: adjacency)
     result.fragment.borderBox.size.width += edges.horizontal
-    result.fragment.borderBox.size.height = contentHeight + edges.vertical
+    result.fragment.borderBox.size.height = contentHeight + contentEdges.vertical
     OutsideMarker(blockLayout: self).place(of: box, in: &result.fragment, containingBlock: inside)
     return result
   }
@@ -90,6 +93,16 @@ struct BlockLayout {
         ? PercentageHeightQuirk.height(
           forChildrenOf: box, forChildren: height, in: containingBlock) : nil
     )
+  }
+
+  /// A fieldset's rendered legend laid out over its top border, or nil
+  /// when the box has none. The legend's containing block is the
+  /// fieldset's content width; its percentage heights are `auto`.
+  private func renderedLegend(of box: Box, edges: BoxEdges, width: Double) -> RenderedLegend? {
+    guard let legend = box.renderedLegends.first else { return nil }
+    let containingBlock = ContainingBlock(width: width, height: nil, direction: box.style.direction)
+    return RenderedLegend(
+      laying: legend, fieldsetEdges: edges, in: containingBlock, blockLayout: self)
   }
 
   /// The used top and bottom margins.

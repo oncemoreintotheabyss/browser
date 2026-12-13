@@ -80,7 +80,11 @@ struct BoxTreeBuilder {
         // Style.
         box.kind = .block
       }
-      box.children = children.flatMap(boxes)
+      if box.isFieldset {
+        (box.renderedLegends, box.children) = fieldsetBoxes(for: children)
+      } else {
+        box.children = children.flatMap(boxes)
+      }
       takeOutsideMarker(from: &box)
       if box.isFlexContainer { return [AnonymousBoxes.wrappingFlexItems(in: box)] }
       if box.isGridContainer { return [AnonymousBoxes.wrappingGridItems(in: box)] }

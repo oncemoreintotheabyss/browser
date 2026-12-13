@@ -1,0 +1,11 @@
+block node=0
+  block node=1
+    block node=2 rendered-legend
+      text node=3 "a"
+    block node=4
+    block node=5
+  block node=6
+    block node=8 rendered-legend
+      text node=9 "b"
+    block node=7 float=left
+    block node=10

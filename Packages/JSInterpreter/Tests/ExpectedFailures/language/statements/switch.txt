@@ -46,6 +46,3 @@ scope-lex-async-generator.js sloppy
 scope-lex-async-generator.js strict
 scope-var-none-case.js sloppy
 scope-var-none-dflt.js sloppy
-tco-case-body-dflt.js strict
-tco-case-body.js strict
-tco-dftl-body.js strict

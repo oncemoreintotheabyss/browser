@@ -1,2 +1,0 @@
-tco-stmt-list.js strict
-tco-stmt.js strict

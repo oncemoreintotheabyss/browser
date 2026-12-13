@@ -6,5 +6,3 @@ cache-identical-source-eval.js sloppy
 cache-identical-source-eval.js strict
 cache-realm.js sloppy
 cache-realm.js strict
-tco-call.js strict
-tco-member.js strict

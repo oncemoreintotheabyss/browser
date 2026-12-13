@@ -173,6 +173,10 @@ public enum Instruction: Hashable, Sendable {
   /// Destination, the first of the callee, `this`, and the arguments, and
   /// the argument count.
   case call(Register, Register, UInt16)
+  /// A `call` in tail position in strict code, followed by a `return` of
+  /// its destination (PrepareForTailCall): the callee may take the
+  /// caller's frame, and then returns to the caller's caller. Same operands.
+  case tailCall(Register, Register, UInt16)
   /// The same, with the arguments in an array in the first argument's place.
   case callWithSpread(Register, Register)
   /// Destination, the first of the constructor, an unused register, and

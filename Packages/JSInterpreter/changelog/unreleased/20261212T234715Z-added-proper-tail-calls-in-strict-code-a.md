@@ -1,0 +1,1 @@
+- Added proper tail calls in strict code: a call in tail position reuses the caller's frame.

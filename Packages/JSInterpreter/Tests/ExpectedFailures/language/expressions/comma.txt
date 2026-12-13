@@ -1,3 +1,2 @@
 S11.14_A1.js sloppy
 S11.14_A1.js strict
-tco-final.js strict

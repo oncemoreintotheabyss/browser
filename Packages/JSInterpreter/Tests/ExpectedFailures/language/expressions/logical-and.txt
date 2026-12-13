@@ -1,3 +1,2 @@
 S11.11.1_A1.js sloppy
 S11.11.1_A1.js strict
-tco-right.js strict

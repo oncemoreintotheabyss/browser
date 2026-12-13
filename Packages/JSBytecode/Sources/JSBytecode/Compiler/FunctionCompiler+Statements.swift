@@ -101,7 +101,9 @@ extension FunctionCompiler {
 
   private mutating func compileReturn(_ argument: JSNodeID?) throws(JSCompileError) {
     let mark = nextRegister
-    if let argument {
+    if let argument, returnsInTailPosition {
+      try compileTailReturn(argument)
+    } else if let argument {
       emitReturn(try compileOperand(argument))
     } else {
       let value = allocate()

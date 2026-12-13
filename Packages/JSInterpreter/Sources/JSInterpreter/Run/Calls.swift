@@ -43,6 +43,44 @@ extension JSRuntime {
     }
   }
 
+  /// `tailCall`: PrepareForTailCall, then the call. An ECMAScript function
+  /// takes the running frame's place, with the callee, `this`, and the
+  /// arguments moved to its base, and returns where the frame would have.
+  /// A [[Construct]] frame must still replace a result that is not an
+  /// object, and other callees run no frame, so those make an ordinary call
+  /// and the `return` after it finishes.
+  ///
+  /// ECMA-262 section 15.10.3:
+  /// <https://tc39.es/ecma262/#sec-preparefortailcall>
+  mutating func tailCall(
+    _ destination: Register,
+    _ first: Register,
+    _ count: Int,
+    _ state: inout ExecutionState
+  ) throws(JSThrow) {
+    let frame = frames[frames.count - 1]
+    let base = state.base + Int(first.index)
+    guard !frame.isConstruct,
+      case .function(let function) = heap.callableSlots(of: heap[register: base]),
+      !function.flags.contains(.classConstructor)
+    else {
+      try call(destination, first, count, &state)
+      return
+    }
+    try safepoint()
+    let window = (0..<(2 + count)).map { heap[register: base + $0] }
+    frames.removeLast()
+    heap.truncateRegisters(to: frame.restoreHeight)
+    let needed = frame.base + window.count
+    if heap.registerCount < needed { heap.pushRegisters(needed - heap.registerCount) }
+    for (offset, value) in window.enumerated() { heap[register: frame.base + offset] = value }
+    try pushFrame(
+      function, base: frame.base, argumentCount: count, returnRegister: frame.returnRegister,
+      newTarget: .undefined)
+    frames[frames.count - 1].restoreHeight = frame.restoreHeight
+    state = loadState()
+  }
+
   /// Starts a frame for an ECMAScript function whose callee, `this`, and
   /// arguments are already in registers from `base`: PrepareForOrdinaryCall,
   /// OrdinaryCallBindThis, and the parts of FunctionDeclarationInstantiation

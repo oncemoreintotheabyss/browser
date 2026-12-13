@@ -181,6 +181,10 @@ extension FunctionCompiler {
   }
 
   private mutating func compileBody(_ function: JSFunction) throws(JSCompileError) {
+    if function.flags.contains(.expressionBody), returnsInTailPosition {
+      try compileTailReturn(function.body)
+      return
+    }
     let result = allocate()
     if function.flags.contains(.expressionBody) {
       try compileExpression(function.body, into: result)

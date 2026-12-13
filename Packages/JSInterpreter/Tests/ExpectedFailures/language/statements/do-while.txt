@@ -10,4 +10,3 @@ cptn-abrupt-empty.js sloppy
 cptn-abrupt-empty.js strict
 cptn-normal.js sloppy
 cptn-normal.js strict
-tco-body.js strict

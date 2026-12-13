@@ -1,0 +1,1 @@
+- Ignore Package.resolved files: remote dependencies are pinned exactly in Package.swift.

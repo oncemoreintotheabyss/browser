@@ -18,6 +18,8 @@ struct ResultRecord: Codable, Equatable {
   var revision: String
   var skipReasons: [String: Int]
   var skipped: Int
+  /// The browser-specs shortname of the spec the row measures; left out of the file when nil.
+  var spec: String?
   var suite: String
   /// The cases run: passing, failing, and errors.
   var total: Int
@@ -39,6 +41,7 @@ struct ResultRecord: Codable, Equatable {
     self.revision = revision
     skipReasons = tally.skipReasons
     skipped = tally.skipped
+    spec = row.spec
     suite = row.suite
     total = tally.total
     upstreamTotal = tally.total + tally.skipped

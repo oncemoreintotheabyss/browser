@@ -17,7 +17,7 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 - `TestCase<Input>`: a stable `id` and the `input` the package runs. `CaseID.oneLine(_:...)` joins parts with a spaced vertical bar and escapes what cannot sit on one line of a list.
 - `SuiteAdapter`: `cases() throws -> [TestCase<Input>]`, every case of one upstream file or directory, in suite order, skipped ones included. `corrected(_:by:)` makes the case an `Erratum` corrects, or nil (the default) when the format cannot state one.
 - `JSONDataFile<Entry: Decodable>(file:preparing:id:)`: the adapter for a JSON data file whose top level is an array of cases; strings in the array are comments. A repeated ID gets a space and `(2)`, `(3)`, … in suite order. An erratum's `corrected` is the whole case as it should read.
-- `ReportRow(name:area:suite:path:)`: the report row and the upstream file or directory it measures. `ReportRow.Area` matches the template's areas.
+- `ReportRow(name:area:suite:path:spec:)`: the report row and the upstream file or directory it measures. `ReportRow.Area` lists the report's areas. `spec`, optional, is the browser-specs shortname of the spec the row measures, which the report uses to show the spec's standing upstream.
 - `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, `Tests/UpstreamErrata/`, and `.build/conformance/` of a package. `PackageFolders(containing: #filePath)` finds the package; `upstream(_:)` is a row's file in its suite; `expectedFailureList(for:)` is `Tests/ExpectedFailures/<suite>/<path>.txt`; `upstreamErrataList(for:)` is `Tests/UpstreamErrata/<suite>/<path>.json`. `keepingLists(under:)` is for two checks of the same files, such as JSLexer's `Tokenize` and `Reject`: each keeps its lists in `Tests/ExpectedFailures/<name>/<suite>/<path>.txt`. `listedPaths(inSuite:)` is every path with a list, for a runner with a row per directory to check the directories that left upstream too.
 - `Erratum`: one entry of an errata list, decoded from JSON: `id`, `upstreamExpects`, `correct`, `evidence`, an optional `link` (the upstream issue or pull request), and an optional `corrected` (a `JSONValue`; `corrected(as:)` decodes it).
 - `Ratchet(row:)` (for the package of the calling file) or `Ratchet(row:folders:environment:)`. Callers import Testing: `run` and `check` take a `SourceLocation`. Set `isReported = false` for a file another package reports: it is checked, and no record is written.
@@ -29,7 +29,7 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 
 ### The record
 
-One JSON file per row and path in `.build/conformance/`, named as `Templates/Conformance/ConformanceResult.swift` names it, so a ported ratchet overwrites its old file. It has the template's fields plus `errata`, `errors`, `skipped`, and `skipReasons` (count per reason text). `total` is the cases run (pass, fail, error); `passing` the passes; `upstreamTotal` adds the skips.
+One JSON file per row and path in `.build/conformance/`, named as `Templates/Conformance/ConformanceResult.swift` names it, so a ported ratchet overwrites its old file. It has the template's fields plus `errata`, `errors`, `skipped`, `skipReasons` (count per reason text), and `spec` when the row names one. `total` is the cases run (pass, fail, error); `passing` the passes; `upstreamTotal` adds the skips.
 
 ## Conformance
 

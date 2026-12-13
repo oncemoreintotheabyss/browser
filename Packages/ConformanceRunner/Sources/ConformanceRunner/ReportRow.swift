@@ -25,10 +25,16 @@ public struct ReportRow: Hashable, Sendable {
   /// `url/resources/urltestdata.json`.
   public var path: String
 
-  public init(name: String, area: Area, suite: String, path: String) {
+  /// The spec the row measures, by its shortname in w3c/browser-specs (`url`, `css-color-4`,
+  /// `ecmascript`), so that the report can show how mature it is upstream. Nil when the row
+  /// does not say.
+  public var spec: String?
+
+  public init(name: String, area: Area, suite: String, path: String, spec: String? = nil) {
     self.name = name
     self.area = area
     self.suite = suite
     self.path = path
+    self.spec = spec
   }
 }

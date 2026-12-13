@@ -242,8 +242,6 @@ flexbox-basic-fieldset-horiz-001.xhtml
 flexbox-basic-fieldset-vert-001.xhtml
 flexbox-basic-iframe-horiz-001.xhtml
 flexbox-basic-iframe-vert-001.xhtml
-flexbox-basic-textarea-horiz-001.xhtml
-flexbox-basic-textarea-vert-001.xhtml
 flexbox-basic-video-horiz-001.xhtml
 flexbox-collapsed-item-baseline-001.html
 flexbox-collapsed-item-horiz-001.html

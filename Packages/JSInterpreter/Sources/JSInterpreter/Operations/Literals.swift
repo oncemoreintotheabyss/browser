@@ -102,18 +102,22 @@ extension JSRuntime {
     for element in try iterateToList(iterable) { try appendElement(array, element) }
   }
 
-  /// CreateUnmappedArgumentsObject. Sloppy mode functions with simple
-  /// parameters should get a mapped one, whose indices alias the
-  /// parameters; that is not done yet.
+  /// CreateUnmappedArgumentsObject, or CreateMappedArgumentsObject with an
+  /// empty [[ParameterMap]], which the code's `mapArgument` instructions
+  /// fill once the parameters are in their environment slots.
   ///
-  /// ECMA-262 section 10.4.4.6: <https://tc39.es/ecma262/#sec-createunmappedargumentsobject>
+  /// ECMA-262 sections 10.4.4.6 and 10.4.4.7:
+  /// <https://tc39.es/ecma262/#sec-createunmappedargumentsobject>
   mutating func makeArgumentsObject(
     _ values: [JSValue],
     callee: JSValue,
-    isStrict: Bool,
+    isMapped: Bool,
     realm: Realm
   ) throws(JSThrow) -> JSObject {
-    let object = heap.makeObject(prototype: realm.objectPrototype)
+    let object =
+      isMapped
+      ? heap.makeMappedArguments(prototype: realm.objectPrototype)
+      : heap.makeObject(prototype: realm.objectPrototype)
     let hidden = PropertyDescriptor.data(
       .number(Double(values.count)), writable: true, enumerable: false, configurable: true)
     _ = try? heap.defineOwnProperty(object, keys.length, hidden)
@@ -123,7 +127,7 @@ extension JSRuntime {
     let iterator = PropertyDescriptor.data(
       .object(realm.arrayValues), writable: true, enumerable: false, configurable: true)
     _ = try? heap.defineOwnProperty(object, .symbol(symbols.iterator), iterator)
-    if isStrict {
+    if !isMapped {
       let thrower = JSValue.object(realm.throwTypeError)
       _ = try? heap.defineOwnProperty(
         object, keys.callee,

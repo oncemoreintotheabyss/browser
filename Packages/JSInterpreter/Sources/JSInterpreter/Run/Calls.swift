@@ -149,7 +149,8 @@ extension JSRuntime {
       let values = (0..<argumentCount).map { heap[register: base + 2 + $0] }
       arguments = .object(
         try makeArgumentsObject(
-          values, callee: heap[register: base], isStrict: code.isStrict, realm: realm))
+          values, callee: heap[register: base],
+          isMapped: code.block.flags.contains(.mappedArguments), realm: realm))
     }
     return (rest, arguments)
   }

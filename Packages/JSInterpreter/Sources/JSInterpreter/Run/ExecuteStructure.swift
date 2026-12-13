@@ -16,6 +16,10 @@ extension JSRuntime {
       if let environment = value(register, state).object {
         set(register, state, .object(heap.copyEnvironment(environment)))
       }
+    case .mapArgument(let arguments, let index, let environment, let slot):
+      if let object = value(arguments, state).object, let scope = value(environment, state).object {
+        heap.mapArgument(object, index: UInt32(index), toSlot: Int(slot), of: scope)
+      }
     case .declareGlobals: try declareGlobals(state)
     case .getGlobalOrUndefined(let destination, let name):
       set(destination, state, try getGlobal(name, state, orUndefined: true))

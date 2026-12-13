@@ -8,7 +8,7 @@ script "" [usesThis] length 0 parameters 0 registers 5
   n0 = f
   global function n0
   f0:
-    normal "f" [constructor] length 0 parameters 0 registers 12
+    normal "f" [constructor, mappedArguments] length 0 parameters 0 registers 12
       arguments in r6
       0 loadClosureEnvironment(r2)
       1 createEnvironment(r5, r2, 1)

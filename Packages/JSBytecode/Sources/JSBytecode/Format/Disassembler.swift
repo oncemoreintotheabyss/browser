@@ -60,6 +60,7 @@ extension CodeBlock {
     if flags.contains(.usesThis) { names.append("usesThis") }
     if flags.contains(.derived) { names.append("derived") }
     if flags.contains(.async) { names.append("async") }
+    if flags.contains(.mappedArguments) { names.append("mappedArguments") }
     return "[" + names.joined(separator: ", ") + "]"
   }
 

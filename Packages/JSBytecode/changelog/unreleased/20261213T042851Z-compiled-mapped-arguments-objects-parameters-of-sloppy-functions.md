@@ -1,0 +1,1 @@
+- Compiled mapped arguments objects: parameters of sloppy functions with simple parameters that use arguments live in environment slots, mapped with mapArgument.

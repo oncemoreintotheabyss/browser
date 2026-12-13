@@ -1,0 +1,1 @@
+- Made arguments objects of sloppy functions with simple parameters mapped, so arguments[i] and the parameter change together; other arguments objects get the throwing callee.

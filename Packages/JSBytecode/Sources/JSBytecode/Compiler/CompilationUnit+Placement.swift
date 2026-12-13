@@ -12,12 +12,16 @@ extension CompilationUnit {
         continue
       }
       var slots: UInt16 = 0
+      let mapsParameters = mapsParameters(scope)
       for bindingID in scope.bindings {
         let binding = analysis[bindingID]
         // The analysis resolves a private name from its class's scope, not
         // the function using it, so it never marks one captured; nearly all
-        // are used by methods and initializers, so all get a slot.
-        if binding.flags.contains(.captured) || binding.kind == .privateName {
+        // are used by methods and initializers, so all get a slot. A mapped
+        // arguments object reads and writes its parameters' slots.
+        if binding.flags.contains(.captured) || binding.kind == .privateName
+          || (mapsParameters && binding.kind == .parameter)
+        {
           placements[Int(bindingID.index)] = .slot(slots)
           slots += 1
         } else if binding.kind == .functionName {
@@ -27,6 +31,22 @@ extension CompilationUnit {
       // A `with` scope's one slot holds its object, for closures made in
       // its body.
       slotCounts[index] = scope.kind == .with ? 1 : Int(slots)
+    }
+  }
+
+  /// Whether the scope is a function's whose arguments object is mapped: a
+  /// sloppy mode function with simple parameters that needs one
+  /// (FunctionDeclarationInstantiation step 22).
+  ///
+  /// ECMA-262 section 10.2.11: <https://tc39.es/ecma262/#sec-functiondeclarationinstantiation>
+  func mapsParameters(_ scope: JSScope) -> Bool {
+    guard scope.flags.contains(.needsArgumentsObject), !scope.flags.contains(.strict) else {
+      return false
+    }
+    switch tree[scope.node].kind {
+    case .functionDeclaration(let function), .functionExpression(let function):
+      return function.flags.contains(.simpleParameters) && !function.flags.contains(.strict)
+    default: return false
     }
   }
 

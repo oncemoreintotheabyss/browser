@@ -1,4 +1,3 @@
-arguments-mapped-aliasing.js sloppy
 cptn-decl-abrupt-empty.js sloppy
 cptn-decl-abrupt-empty.js strict
 cptn-decl-itr.js sloppy

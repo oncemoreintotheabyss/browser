@@ -28,7 +28,7 @@ Run `script/bootstrap` once, then `script/test`.
 - RFC 7541 Appendix C.3 to C.6 (`Tests/Fixtures/rfc7541-appendix-c.json`, extracted from the RFC's text in hpack-test-case's format): decoded, and the Huffman sections (C.4, C.6) encoded byte for byte as the RFC does.
 - `HPACKDecoderErrorTests`: the blocks a decoder must refuse.
 
-The ratchet: `Tests/ExpectedFailures/<folder>.txt`, one failing block per line (none now). `HPACK_UPDATE_EXPECTED_FAILURES=1 script/test` rewrites the lists; check that the diff only removes lines.
+The ratchet is ConformanceRunner's, with `StoryBlocks` as the adapter: `Tests/ExpectedFailures/hpack-test-case/<folder>.txt`, one failing block per line (none now). `CONFORMANCE_RATCHET=tighten script/test` drops blocks that pass from the lists; check the diff.
 
 ## Decisions
 

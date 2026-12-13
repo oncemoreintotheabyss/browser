@@ -10,7 +10,11 @@ extension SelectorParser {
     context: SelectorContext
   ) -> PseudoClass? {
     let arguments = function.value[...]
-    switch function.name.asciiLowercased() {
+    let name = function.name.asciiLowercased()
+    // A forgiving selector list forgives what is not a selector, but its
+    // argument is still an `<any-value>`, which allows no bad token.
+    if name == "is" || name == "where", Self.containsBadToken(arguments) { return nil }
+    switch name {
     case "dir": return Self.parseDirection(arguments)
     case "has": return parseHas(arguments, context: context)
     case "heading": return Self.parseHeadingLevels(arguments)
@@ -56,22 +60,10 @@ extension SelectorParser {
     return valid.count == selectors.count ? .not(SelectorList(valid)) : nil
   }
 
-  /// "Parse as a forgiving selector list" (section 16.1): the selectors of
-  /// the list that are valid. It may be empty.
-  func parseForgivingSelectorList(
-    _ values: ArraySlice<CSSComponentValue>,
-    context: SelectorContext
-  ) -> SelectorList {
-    let selectors = Self.commaSeparatedGroups(of: values).compactMap {
-      parseLogicalArgument($0, context: context)
-    }
-    return SelectorList(selectors)
-  }
-
   /// Parses one `<complex-real-selector>` of the argument of `:is()`,
   /// `:where()`, or `:not()`: no pseudo-elements, and a default namespace
   /// does not limit its subject unless it has a type selector (section 4.2).
-  private func parseLogicalArgument(
+  func parseLogicalArgument(
     _ values: ArraySlice<CSSComponentValue>,
     context: SelectorContext
   ) -> ComplexSelector? {

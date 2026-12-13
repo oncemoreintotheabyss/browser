@@ -62,7 +62,13 @@ public struct SelectorList: Sendable, Hashable {
   /// The complex selectors, in the order they were written.
   public var selectors: [ComplexSelector]
 
-  public init(_ selectors: [ComplexSelector]) {
+  /// The invalid items of a forgiving selector list (the argument of
+  /// `:is()` or `:where()`), kept only to be serialized. They match
+  /// nothing. Empty for every other list.
+  public var forgivenSelectors: [ForgivenSelector]
+
+  public init(_ selectors: [ComplexSelector], forgivenSelectors: [ForgivenSelector] = []) {
     self.selectors = selectors
+    self.forgivenSelectors = forgivenSelectors
   }
 }

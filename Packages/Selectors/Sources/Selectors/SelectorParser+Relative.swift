@@ -10,7 +10,7 @@ extension SelectorParser {
   /// "Parse a relative selector" (section 17.2): a
   /// `<relative-selector-list>` from text.
   public func parseRelativeSelectorList(_ text: String) -> [RelativeSelector]? {
-    parseRelativeSelectorList(Self.componentValues(of: text))
+    reading(text).parseRelativeSelectorList(Self.componentValues(of: text))
   }
 
   /// Parses a `<relative-selector-list>`. One selector that is invalid

@@ -1,3 +1,0 @@
-":has(:is(.a, 123))" should be a valid selector
-":has(:is(:has(*)))" should be a valid selector
-":has(:where(:has(*)))" should be a valid selector

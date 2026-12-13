@@ -15,8 +15,15 @@ public struct SelectorParser: Sendable {
   /// The namespaces a selector may refer to.
   public var namespaces: SelectorNamespaces
 
-  public init(namespaces: SelectorNamespaces = SelectorNamespaces()) {
+  /// The text the component values were parsed from, which their source
+  /// ranges refer to: the stylesheet's. The invalid items of a forgiving
+  /// selector list keep their text from it. Without it they are dropped,
+  /// and serialize as nothing.
+  public var source: String?
+
+  public init(namespaces: SelectorNamespaces = SelectorNamespaces(), source: String? = nil) {
     self.namespaces = namespaces
+    self.source = source
   }
 
   /// Parses a `<selector-list>`, as for a style rule's prelude.
@@ -27,7 +34,14 @@ public struct SelectorParser: Sendable {
   /// "Parse a selector" (section 17.1): a `<selector-list>` from text, as
   /// for `querySelector()`.
   public func parseSelectorList(_ text: String) -> SelectorList? {
-    parseSelectorList(Self.componentValues(of: text))
+    reading(text).parseSelectorList(Self.componentValues(of: text))
+  }
+
+  /// This parser, reading component values parsed from `text`.
+  func reading(_ text: String) -> Self {
+    var parser = self
+    parser.source = text
+    return parser
   }
 
   /// The component values of `text`.

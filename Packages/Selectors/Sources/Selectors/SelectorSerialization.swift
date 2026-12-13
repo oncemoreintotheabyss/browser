@@ -6,9 +6,14 @@ import CSSParser
 extension SelectorList {
   /// "Serialize a group of selectors": the text of the list, as
   /// `selectorText` gives it. Parsing it again gives a list that matches
-  /// the same elements and serializes the same.
+  /// the same elements and serializes the same. The items of a forgiving
+  /// selector list that were invalid are written back as they were.
   public var serialization: String {
-    selectors.map(\.serialization).joined(separator: ", ")
+    var items = selectors.map(\.serialization)
+    for forgiven in forgivenSelectors.sorted(by: { $0.position < $1.position }) {
+      items.insert(forgiven.text, at: min(forgiven.position, items.count))
+    }
+    return items.joined(separator: ", ")
   }
 }
 

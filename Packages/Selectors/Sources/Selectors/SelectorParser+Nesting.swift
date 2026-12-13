@@ -30,7 +30,7 @@ extension SelectorParser {
 
   /// Parses the prelude of a nested style rule from text.
   public func parseNestedSelectorList(_ text: String) -> SelectorList? {
-    parseNestedSelectorList(Self.componentValues(of: text))
+    reading(text).parseNestedSelectorList(Self.componentValues(of: text))
   }
 }
 

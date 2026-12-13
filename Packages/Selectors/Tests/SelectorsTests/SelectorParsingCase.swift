@@ -45,8 +45,7 @@ struct SelectorParsingCase {
   /// to an accepted string, and that string serializes to itself.
   ///
   /// Not checked: `CSS.supports(selector(...))`, which a forgivingly valid
-  /// selector fails. The parser drops what it forgives, so such a selector
-  /// cannot serialize as the tests expect anyway.
+  /// selector fails.
   func problem() -> String? {
     let parser = SelectorParser()
     switch expectation {

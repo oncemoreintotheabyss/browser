@@ -1,0 +1,29 @@
+{
+  "source": "Selectors Level 4, section 16.1, and CSS Syntax Level 3's <any-value>: a forgiving selector list forgives what is not a selector, but not a bad token: an unmatched closing bracket, a bad string, or a bad URL",
+  "cases": [
+    {
+      "selector": ":is([a)",
+      "invalid": true
+    },
+    {
+      "selector": ":where(a, [b)",
+      "invalid": true
+    },
+    {
+      "selector": ":is(a, (b]))",
+      "invalid": true
+    },
+    {
+      "selector": ":is(a, :unknown({)}))",
+      "invalid": true
+    },
+    {
+      "selector": ":is(a, \"b\n\")",
+      "invalid": true
+    },
+    {
+      "selector": ":where(url(a b))",
+      "invalid": true
+    }
+  ]
+}

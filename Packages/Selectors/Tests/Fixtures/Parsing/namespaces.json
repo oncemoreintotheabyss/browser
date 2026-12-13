@@ -141,8 +141,7 @@
       "invalid": true
     },
     {
-      "selector": ":is(foo|a, b)",
-      "serialization": ":is(b)"
+      "selector": ":is(foo|a, b)"
     }
   ]
 }

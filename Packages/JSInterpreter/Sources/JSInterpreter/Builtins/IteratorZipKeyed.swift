@@ -20,8 +20,8 @@ extension JSRuntime {
     var entries: [JSValue] = []
     for key in try runtime.ownPropertyKeys(iterables) {
       try runtime.countStep()
-      guard try runtime.isEnumerableOwnProperty(iterables, key) else { continue }
       do {
+        guard try runtime.isEnumerableOwnProperty(iterables, key) else { continue }
         let value = try runtime.get(iterables, key, receiver: .object(iterables))
         if value.isUndefined { continue }
         _ = runtime.heap.root(value)

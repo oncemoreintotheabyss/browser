@@ -1,2 +1,0 @@
-iterables-iteration-get-own-property-abrupt-completion.js sloppy
-iterables-iteration-get-own-property-abrupt-completion.js strict

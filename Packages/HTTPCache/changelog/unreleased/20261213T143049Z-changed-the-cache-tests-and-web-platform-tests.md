@@ -1,0 +1,1 @@
+- Changed the cache-tests and web-platform-tests ratchets to run on ConformanceRunner.

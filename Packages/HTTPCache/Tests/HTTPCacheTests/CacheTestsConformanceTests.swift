@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
@@ -13,18 +14,11 @@ import Testing
   @Test(.timeLimit(.minutes(1)), arguments: suites.map(\.id))
   func suite(id: String) async throws {
     let suite = try #require(Self.suites.first { $0.id == id })
-    var outcomes: [(name: String, passed: Bool)] = []
+    var results: [CaseResult] = []
     for test in suite.tests where test.isForBrowsers {
-      do {
-        try await CacheTestRun(test).run()
-        outcomes.append((test.id, true))
-      } catch {
-        if ProcessInfo.processInfo.environment["HTTPCACHE_PRINT_FAILURES"] != nil {
-          print("FAIL \(test.id): \(error)")
-        }
-        outcomes.append((test.id, false))
-      }
+      let outcome = await ConformanceRows.outcome { try await CacheTestRun(test).run() }
+      results.append(CaseResult(id: test.id, outcome: outcome))
     }
-    try Ratchet(suiteID: id).check(outcomes)
+    try ConformanceRows.checkCacheTests(id, results)
   }
 }

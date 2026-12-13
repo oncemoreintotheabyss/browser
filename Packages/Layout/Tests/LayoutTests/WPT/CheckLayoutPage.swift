@@ -30,13 +30,29 @@ struct CheckLayoutPage {
     text.contains("check-layout-th.js")
   }
 
-  /// The mismatches, as `element attribute: expected, got`; empty when
-  /// every check holds. A check this runner cannot make is a mismatch.
-  func mismatches() async throws -> [String] {
+  /// Whether an attribute is one of the page's checks.
+  static func isCheck(_ attribute: String) -> Bool {
+    attribute.hasPrefix("data-expected-") || attribute.hasPrefix("data-offset-")
+  }
+
+  /// The page checked, or why it is not run yet: it needs scripting when
+  /// its markup has no checks or its scripts do more than check. A check
+  /// this runner cannot make is a mismatch.
+  func outcome() async throws -> CheckLayoutOutcome {
     let text = try String(contentsOf: file, encoding: .utf8)
     var document = DocumentTree()
     let root = document.parseDocument(text)
     let dom = document.dom
+    let elements = dom.descendants(of: root).filter { dom.kind(of: $0) == .element }
+    guard elements.contains(where: { dom.attributeNames(of: $0).contains(where: Self.isCheck) })
+    else { return .notRunYet(.noChecks) }
+    guard CheckLayoutScripts(dom: dom, root: root).onlyCheck else { return .notRunYet(.scripted) }
+    return .checked(mismatches: await mismatches(in: dom, root: root, elements: elements))
+  }
+
+  /// The mismatches, as `element attribute: expected, got`; empty when
+  /// every check holds.
+  private func mismatches(in dom: DOMTree, root: NodeID, elements: [NodeID]) async -> [String] {
     let loader = SuiteStylesheetLoader(file: file, suiteRoot: suiteRoot)
     let author = await DocumentStylesheets.authorStylesheets(
       in: dom, document: root, loader: loader)
@@ -53,9 +69,8 @@ struct CheckLayoutPage {
     .fragmentTree(for: styled.tree)
     let boxes = PlacedBoxes(fragments: fragments, styled: styled)
     var result: [String] = []
-    for element in dom.descendants(of: root) where dom.kind(of: element) == .element {
-      for attribute in dom.attributeNames(of: element)
-      where attribute.hasPrefix("data-expected-") || attribute.hasPrefix("data-offset-") {
+    for element in elements {
+      for attribute in dom.attributeNames(of: element) where Self.isCheck(attribute) {
         guard let expected = dom.attribute(attribute, of: element).flatMap(Double.init) else {
           continue
         }

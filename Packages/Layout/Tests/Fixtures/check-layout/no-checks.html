@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<title>A page whose script adds every check</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/resources/check-layout-th.js"></script>
+<body>
+<div id="box" style="width: 50px; height: 50px"></div>
+<script>
+document.getElementById("box").dataset.expectedWidth = "50";
+checkLayout("#box");
+</script>
+</body>

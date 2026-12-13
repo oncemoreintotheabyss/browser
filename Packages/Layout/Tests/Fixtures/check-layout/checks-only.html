@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<title>A page whose scripts only check, on load and when fonts are ready</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/resources/check-layout-th.js"></script>
+<script>
+// Checked on load.
+window.onload = function() {
+  checkLayout('.box');
+};
+document.fonts.ready.then(() => { checkLayout("#wide") });
+</script>
+<body onload="checkLayout('.box')">
+<div class="box" style="width: 50px; height: 20px" data-expected-width="50" data-expected-height="20"></div>
+<div id="wide" style="width: 70px; height: 20px" data-expected-width="60"></div>
+</body>

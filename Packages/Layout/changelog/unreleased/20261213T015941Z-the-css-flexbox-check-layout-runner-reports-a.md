@@ -1,0 +1,1 @@
+- The css-flexbox check-layout runner reports a page that needs scripting (no checks in its markup, or scripts that change the page before checking) as not run yet, where it used to pass or fail it.

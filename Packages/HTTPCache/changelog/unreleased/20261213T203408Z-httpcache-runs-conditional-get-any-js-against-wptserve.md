@@ -1,0 +1,1 @@
+- HTTPCache runs conditional-get.any.js against wptserve's cache.py rather than a Swift port of it.

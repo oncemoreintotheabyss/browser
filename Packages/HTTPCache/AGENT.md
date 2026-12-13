@@ -39,7 +39,7 @@ The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixt
 
 The files: `request-cache-default-conditional`, `-default`, `-force-cache`, `-no-cache`, `-no-store`, `-only-if-cached`, and `-reload`.
 
-`fetch/api/basic/conditional-get.any.js` is ported by hand (`WPTConditionalGetTests`), its handler `fetch/api/resources/cache.py` as `WPTConditionalGetServer`: an `ETag`-only response revalidated, the 304's header surfacing on the stored 200. It reports in Fetch's "wpt fetch" row too, and Fetch lists it as run elsewhere. Ported rather than run against wptserve (#1442), like this package's other `fetch/` files: the handler is a dozen lines, and a fake network keeps the test off the network.
+`fetch/api/basic/conditional-get.any.js` is ported by hand (`WPTConditionalGetTests`) and run against wptserve's own `fetch/api/resources/cache.py`, which `script/test` starts beside the tests (`../../script/wpt-server`); `WPTServer` reaches it through Fetch's test-only `TestServerAccess` (`@testable import Fetch`). An `ETag`-only response is revalidated, the 304's header surfacing on the stored 200. It reports in Fetch's "wpt fetch" row too, and Fetch lists it as run elsewhere. Rejected: a Swift port of `cache.py`, as #1368 freezes new stand-ins for the server.
 
 Upstream's server-state check never fails for an expected header the server did not see (its last loop tests headers it has just deleted), so the port lets that pass too, and `force-cache` with `Vary: *` passes without the validators it expects.
 

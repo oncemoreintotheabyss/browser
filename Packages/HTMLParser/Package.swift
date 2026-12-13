@@ -14,6 +14,10 @@ let package = Package(
       targets: ["HTMLParser"]
     )
   ],
+  dependencies: [
+    // Tests only: the conformance ratchets.
+    .package(path: "../ConformanceRunner")
+  ],
   targets: [
     .target(
       name: "HTMLParser",
@@ -23,7 +27,7 @@ let package = Package(
     ),
     .testTarget(
       name: "HTMLParserTests",
-      dependencies: ["HTMLParser"],
+      dependencies: ["ConformanceRunner", "HTMLParser"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

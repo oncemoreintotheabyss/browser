@@ -33,9 +33,11 @@ import Testing
   }
 
   /// `header-value-null-byte.any.js`: a response header value with a NUL byte is a network
-  /// error.
-  @Test func headerValueNullByte() async throws {
-    let page = WPTPage("/fetch/api/basic/header-value-null-byte.any.html")
+  /// error. Against wptserve's `parse-headers.py`.
+  @Test(.enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"))
+  func headerValueNullByte() async throws {
+    let page = try WPTPage(
+      "/fetch/api/basic/header-value-null-byte.any.html", server: try #require(WPTServer.current))
     let url = "../../../xhr/resources/parse-headers.py?my-custom-header=x%00x"
     let response = await page.fetch(try #require(page.request(url)))
     try Ratchet(upstreamPath: "wpt/fetch/api/basic/header-value-null-byte.any.js")

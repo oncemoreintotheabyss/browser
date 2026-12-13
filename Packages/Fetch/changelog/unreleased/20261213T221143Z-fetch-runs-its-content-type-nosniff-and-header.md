@@ -1,0 +1,1 @@
+- Fetch runs its content-type, nosniff, and header-value-null-byte files against wptserve's handlers and drops their Swift ports.

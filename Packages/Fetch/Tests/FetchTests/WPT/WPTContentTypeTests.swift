@@ -5,11 +5,12 @@ import Testing
 
 /// `fetch/content-type/response.window.js` at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78,
 /// over its data, `resources/content-types.json`: the MIME type a body's blob gets from
-/// `Content-Type` headers. The `fetch()` half fetches `content-type.py` through `Fetcher`; the
-/// `Request` and `Response` half appends each value to a header list. A blob's type is "extract
-/// a MIME type" serialized, or empty on failure. The `<iframe>` half needs a page and is not
-/// run.
-@Suite struct WPTContentTypeTests {
+/// `Content-Type` headers. The `fetch()` half fetches wptserve's `content-type.py` through
+/// `Fetcher`; the `Request` and `Response` half appends each value to a header list. A blob's
+/// type is "extract a MIME type" serialized, or empty on failure. The `<iframe>` half needs a
+/// page and is not run.
+@Suite(.enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"))
+struct WPTContentTypeTests {
   private struct Case: Decodable {
     var contentType: [String]
     var mimeType: String
@@ -54,7 +55,8 @@ import Testing
 
   /// `runFetchTest(...)`: the type of the blob of a `fetch()` of `content-type.py`.
   static func fetchedBlobType(_ values: [String], _ isSingleHeader: Bool) async throws -> String? {
-    let page = WPTPage("/fetch/content-type/response.html")
+    let page = try WPTPage(
+      "/fetch/content-type/response.html", server: try #require(WPTServer.current))
     var url = "resources/content-type.py?"
     if isSingleHeader { url += "single_header&" }
     for value in values {

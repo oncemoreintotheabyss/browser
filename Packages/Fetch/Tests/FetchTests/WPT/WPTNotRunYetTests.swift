@@ -20,6 +20,8 @@ import WPTSubtests
   /// The upstream test files whose cases a ratchet here checks: ported by hand, or run
   /// through the data file they read, whose cases are reported instead.
   static let filesRun: Set<String> = [
+    "cors/access-control-expose-headers-parsing.window.js",
+    "cors/cors-safelisted-request-header.any.js",
     "fetch/api/abort/request.any.js",
     "fetch/api/basic/accept-header.any.js",
     "fetch/api/basic/error-after-response.any.js",

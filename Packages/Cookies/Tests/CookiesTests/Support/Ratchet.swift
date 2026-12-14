@@ -40,13 +40,28 @@ struct Ratchet {
   /// cases not run are skipped, named `not ported 1`, `not ported 2`, and so on.
   var upstreamTotal: Int?
 
+  /// The browser-specs shortname of the spec `path` checks: the cookie draft for http-state and
+  /// web-platform-tests' `cookies` folder, the API of the folder for the other two folders, and
+  /// none for the Public Suffix List, which browser-specs does not list.
+  var spec: String? {
+    if suite == "http-state" { return "rfc6265bis" }
+    guard suite == "wpt" else { return nil }
+    switch path.split(separator: "/").first {
+    case "cookies": return "rfc6265bis"
+    case "cookiestore": return "cookiestore"
+    case "storage-access-api": return "storage-access"
+    default: return nil
+    }
+  }
+
   /// Checks every case's outcome and reports the counts.
   func check(_ outcomes: [Outcome], sourceLocation: SourceLocation = #_sourceLocation) throws {
     let missing = max(0, (upstreamTotal ?? outcomes.count) - outcomes.count)
     let skipped = (0..<missing).map { index in
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
-    let row = ReportRow(name: name ?? "not reported", area: .networking, suite: suite, path: path)
+    let row = ReportRow(
+      name: name ?? "not reported", area: .networking, suite: suite, path: path, spec: spec)
     var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
     ratchet.isReported = name != nil
     try ratchet.check(Self.numbered(outcomes) + skipped, sourceLocation: sourceLocation)

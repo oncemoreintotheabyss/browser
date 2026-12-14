@@ -12,8 +12,15 @@ struct PageContentView: View {
 
   @Environment(\.displayScale) private var displayScale
 
-  /// Where the scroll view is scrolled; moved when the page asks.
-  @State private var position = ScrollPosition(edge: .top)
+  /// Where the scroll view is scrolled; moved when the page asks. A new
+  /// view of the same page, as when its tab is selected again, starts where
+  /// the page was scrolled.
+  @State private var position: ScrollPosition
+
+  init(page: SwiftPage) {
+    self.page = page
+    _position = State(initialValue: ScrollPosition(y: page.contentViewScrollOffset))
+  }
 
   /// Whether the page has the keyboard focus, which a click gives it: the
   /// scrolling keys work only then, so they never reach the address bar.

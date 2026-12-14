@@ -1,7 +1,7 @@
 #!/bin/sh
 # Lint what belongs to the repo rather than to one package: its Ruby
 # (Brewfile, Gemfile, scripts), every Markdown file, packages included, and
-# every pending changelog entry.
+# every pending changelog entry, and every package's and app's decisions.
 set -e
 cd "$(dirname "$0")/.."
 
@@ -18,3 +18,6 @@ git ls-files -z '*.md' \
 
 echo "==> changelog entries"
 script/changelog-collect --check
+
+echo "==> decisions"
+script/decision-add --check

@@ -1,0 +1,54 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Start a design decision for a package or an app. Commit the file it prints
+# after writing, under its title, what was chosen, what was rejected, and why.
+#
+#   script/decision-add "Title of the decision"                  # the package or app you are in
+#   script/decision-add --package Fetch "Title of the decision"  # a package by name
+#   script/decision-add --app Browser "Title of the decision"    # an app by name
+#   script/decision-add --check                                  # fail on a malformed decision file
+#
+# Each decision is its own file under decisions/ in the package or app, named
+# by its title, so two pull requests never edit the same file and never
+# conflict. A decision that changes is edited in place, not added again.
+
+require 'optparse'
+require_relative 'lib/changelog/repo'
+require_relative 'lib/decisions/decision'
+
+root = File.expand_path('..', __dir__)
+repo = Changelog::Repo.new(root)
+target = nil
+check = false
+
+parser = OptionParser.new do |options|
+  options.banner = 'usage: script/decision-add [--package Name | --app Name] "Title of the decision" | --check'
+  options.on('--app NAME', 'Add to an app') { target = repo.app(it) }
+  options.on('--check', 'Check every decision file') { check = true }
+  options.on('--package NAME', 'Add to a package') { target = repo.package(it) }
+end
+title = parser.parse(ARGV).join(' ')
+
+if check
+  pattern = "{#{Changelog::Repo::PACKAGES},#{Changelog::Repo::APPS}}/*/#{Decisions::Decision::FOLDER}/*.md"
+  failures = Dir.glob(pattern, base: root).sort.flat_map do |path|
+    Decisions::Decision.problems(File.read(File.join(root, path))).map { "#{path}: a decision file #{it}" }
+  end
+  abort failures.join("\n") unless failures.empty?
+  exit
+end
+
+abort parser.banner if title.strip.empty?
+
+# Without a flag: the package or app whose folder you are in.
+target ||= repo.directory_for(Dir.pwd)
+abort 'run it from a package or app folder, or name one with --package or --app' if target == root
+abort "no such package or app: #{target.delete_prefix("#{root}/")}" unless Dir.exist?(target)
+
+begin
+  path = Decisions::Decision.add(directory: File.join(target, Decisions::Decision::FOLDER), title:)
+  puts path.delete_prefix("#{root}/")
+rescue Decisions::InvalidDecision => e
+  abort e.message
+end

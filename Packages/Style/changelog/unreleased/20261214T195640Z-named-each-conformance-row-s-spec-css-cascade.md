@@ -1,0 +1,1 @@
+- Named each conformance row's spec (css-cascade-4, css-color-4, css-contain-2, css-values-4, selectors-4), so the report shows its standing upstream.

@@ -51,7 +51,8 @@ struct ColorFileTests {
     print("css-parsing-tests/\(name): \(cases.count - failing) / \(cases.count) passing")
     let ratchet = Ratchet(
       row: ReportRow(
-        name: "css-parsing-tests color", area: .css, suite: "css-parsing-tests", path: name),
+        name: "css-parsing-tests color", area: .css, suite: "css-parsing-tests", path: name,
+        spec: "css-color-4"),
       folders: ConformanceRatchet.folders)
     try ratchet.check(cases.map { ConformanceRatchet.result(name: $0.name, failed: $0.failed) })
   }

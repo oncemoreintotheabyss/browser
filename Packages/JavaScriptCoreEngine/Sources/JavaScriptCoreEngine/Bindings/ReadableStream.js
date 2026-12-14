@@ -1,6 +1,6 @@
 // ReadableStream with its default controller and reader, tee(), and async iteration. A
 // "bytes" stream is accepted but runs as a default stream of Uint8Array chunks: there is no
-// BYOB reader, and no pipeTo() or pipeThrough() yet.
+// BYOB reader. pipeTo() and pipeThrough() write to a WritableStream, from WritableStream.js.
 // https://streams.spec.whatwg.org/#rs-class
 (function (native, bindings) {
   "use strict";
@@ -342,6 +342,37 @@
       return acquireReader(this);
     }
 
+    // https://streams.spec.whatwg.org/#rs-pipe-through
+    pipeThrough(transform, options = undefined) {
+      check(streams, this);
+      const writable = transform.writable;
+      const readable = transform.readable;
+      const options_ = pipeOptions(options);
+      if (this.locked) throw new TypeError("The stream is locked");
+      const destination = bindings.writableStreamState(writable);
+      if (destination === undefined) throw new TypeError("The writable is not a WritableStream");
+      if (destination.writer !== undefined) throw new TypeError("The writable is locked");
+      handled(pipe(this, writable, options_));
+      return readable;
+    }
+
+    // https://streams.spec.whatwg.org/#rs-pipe-to
+    pipeTo(destinationObject, options = undefined) {
+      const stream = streams.get(this);
+      if (stream === undefined) return Promise.reject(new TypeError("Illegal invocation"));
+      const destination = bindings.writableStreamState(destinationObject);
+      if (destination === undefined) return Promise.reject(new TypeError("The destination is not a WritableStream"));
+      let options_;
+      try {
+        options_ = pipeOptions(options);
+      } catch (reason) {
+        return Promise.reject(reason);
+      }
+      if (stream.reader !== undefined) return Promise.reject(new TypeError("The stream is locked"));
+      if (destination.writer !== undefined) return Promise.reject(new TypeError("The destination is locked"));
+      return pipe(this, destinationObject, options_);
+    }
+
     tee() {
       check(streams, this);
       return tee(this, false);
@@ -358,6 +389,132 @@
   Object.defineProperty(ReadableStream.prototype, Symbol.asyncIterator, {
     value: ReadableStream.prototype.values, writable: true, configurable: true,
   });
+
+  // https://streams.spec.whatwg.org/#dictdef-streampipeoptions
+  function pipeOptions(options) {
+    if (options !== undefined && options !== null && !isObject(options)) {
+      throw new TypeError("The options must be an object");
+    }
+    const preventAbort = Boolean(options?.preventAbort);
+    const preventCancel = Boolean(options?.preventCancel);
+    const preventClose = Boolean(options?.preventClose);
+    const signal = options?.signal;
+    if (signal !== undefined && !bindings.isAbortSignal(signal)) {
+      throw new TypeError("The signal must be an AbortSignal");
+    }
+    return { preventAbort, preventCancel, preventClose, signal };
+  }
+
+  // https://streams.spec.whatwg.org/#readable-stream-pipe-to
+  function pipe(sourceObject, destinationObject, options) {
+    const { preventAbort, preventCancel, preventClose, signal } = options;
+    const source = streams.get(sourceObject);
+    const destination = bindings.writableStreamState(destinationObject);
+    const reader = readers.get(acquireReader(sourceObject));
+    const writer = bindings.acquireWriter(destinationObject);
+    source.disturbed = true;
+    const result = deferred();
+    let shuttingDown = false;
+    let currentWrite = Promise.resolve();
+
+    const waitForWrites = () => {
+      const write = currentWrite;
+      return write.then(() => (write === currentWrite ? undefined : waitForWrites()));
+    };
+    const finalize = (isError, reason) => {
+      bindings.writerRelease(writer);
+      release(reader);
+      if (isError) result.reject(reason);
+      else result.resolve(undefined);
+    };
+    const destinationWritable = () =>
+      destination.state === "writable" && !bindings.writableCloseQueuedOrInFlight(destination);
+    const shutdown = (action, isError = false, reason = undefined) => {
+      if (shuttingDown) return;
+      shuttingDown = true;
+      const act = () => {
+        if (action === undefined) {
+          finalize(isError, reason);
+          return;
+        }
+        action().then(() => finalize(isError, reason), (thrown) => finalize(true, thrown));
+      };
+      if (destinationWritable()) waitForWrites().then(act);
+      else act();
+    };
+
+    const sourceErrored = (reason) => {
+      if (preventAbort) shutdown(undefined, true, reason);
+      else shutdown(() => bindings.writableAbort(destination, reason), true, reason);
+    };
+    const destinationErrored = (reason) => {
+      if (preventCancel) shutdown(undefined, true, reason);
+      else shutdown(() => cancel(source, reason), true, reason);
+    };
+    const sourceClosed = () => {
+      if (preventClose) {
+        shutdown();
+        return;
+      }
+      shutdown(() => {
+        if (bindings.writableCloseQueuedOrInFlight(destination) || destination.state === "closed") {
+          return Promise.resolve();
+        }
+        if (destination.state === "errored") return Promise.reject(destination.storedError);
+        return bindings.writableClose(destination);
+      });
+    };
+    const destinationClosed = () => {
+      const reason = new TypeError("The destination is closing or closed");
+      if (preventCancel) shutdown(undefined, true, reason);
+      else shutdown(() => cancel(source, reason), true, reason);
+    };
+
+    if (signal !== undefined) {
+      const abortAlgorithm = () => {
+        const reason = signal.reason;
+        shutdown(() => {
+          const actions = [];
+          if (!preventAbort && destination.state === "writable") {
+            actions.push(bindings.writableAbort(destination, reason));
+          }
+          if (!preventCancel && source.state === "readable") actions.push(cancel(source, reason));
+          return Promise.all(actions);
+        }, true, reason);
+      };
+      if (signal.aborted) {
+        abortAlgorithm();
+        return result.promise;
+      }
+      bindings.addAbortAlgorithm(signal, abortAlgorithm);
+    }
+
+    reader.closed.promise.then(() => { if (!shuttingDown) sourceClosed(); },
+      (reason) => { if (!shuttingDown) sourceErrored(reason); });
+    writer.closed.promise.then(undefined, (reason) => { if (!shuttingDown) destinationErrored(reason); });
+
+    if (source.state === "errored") sourceErrored(source.storedError);
+    else if (destination.state === "errored" || destination.state === "erroring") destinationErrored(destination.storedError);
+    else if (source.state === "closed") sourceClosed();
+    else if (!destinationWritable()) destinationClosed();
+
+    const step = () => {
+      if (shuttingDown) return;
+      writer.ready.promise.then(() => {
+        if (shuttingDown) return;
+        read(reader, {
+          chunk: (chunk) => {
+            currentWrite = bindings.writerWrite(writer, chunk).then(undefined, () => {});
+            queueMicrotask(step);
+          },
+          close: () => {},
+          error: () => {},
+        });
+      }, () => {});
+    };
+    step();
+    return result.promise;
+  }
 
   // A copy of a buffer source chunk, as structured cloning makes one; other chunks as they are.
   // https://html.spec.whatwg.org/multipage/structured-data.html#structuredclone
@@ -477,6 +634,7 @@
 
   // For the Body mixin: whether a stream is one, is locked or disturbed, a stream of some
   // bytes, reading one whole, and a stream that reads another.
+  bindings.queuingStrategy = strategyOf;
   bindings.isReadableStream = (object) => streams.has(object);
   bindings.isStreamLocked = (object) => streams.get(object).reader !== undefined;
   bindings.isStreamDisturbed = (object) => streams.get(object).disturbed;

@@ -91,6 +91,15 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass])
   }
 
+  @Test func thePagesFetchesGoToTheFetcherItsCallerGives() async throws {
+    let results = try await page("fetches.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), fetcher: PathEchoFetcher())
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
+  }
+
   @Test func anUncaughtExceptionIsAnErrorOfThePage() throws {
     let results = try run("missing-api.html")
 

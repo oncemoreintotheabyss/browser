@@ -65,30 +65,47 @@ public struct TestharnessPage: Sendable {
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls)
-    var reported: ReportedResults?
-    var errors: [ScriptError] = []
-    let realm = engine.makeWindowRealm(
-      console: { message in
-        if reported == nil { reported = ReportedResults(line: message.text) }
-      },
-      document: host)
-    var runner = PageScriptRunner(
-      realm: realm, documentURL: url, externalScripts: scripts,
-      reportError: { errors.append($0) }, document: host)
-    var tree = DocumentTree()
-    _ = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
-    runner.finishParsing(in: &tree)
+    let run = PageRun(url: url, engine: engine, host: host)
+    var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
-      do throws(ScriptError) {
-        try realm.runClassicScript(ScriptSource(text: Self.loadEvents, url: url))
-      } catch {
-        errors.append(error)
-      }
-      timers.run(until: { reported != nil }, limit: Self.timeLimit)
+      run.fireLoadEvents()
+      timers.run(until: { run.isFinished }, limit: Self.timeLimit)
     }
-    return TestharnessResults(
-      harnessStatus: reported.flatMap { TestharnessResults.HarnessStatus(rawValue: $0.status) },
-      harnessMessage: reported?.message, subtests: reported?.subtests ?? [], scriptErrors: errors)
+    return run.results
+  }
+
+  /// Runs the page to the harness's completion, or until nothing is left to run, with its
+  /// `fetch()` going to `fetcher`. An answer runs as soon as it comes: the virtual clock
+  /// does not move while a fetch is waiting for one.
+  @MainActor
+  public func run(
+    engine: any PageScriptEngine,
+    selectors: any SelectorParsing,
+    computedStyle: any ComputedStyleReading,
+    headerRules: (any FetchHeaderRules)? = nil,
+    urls: (any URLParsing)? = nil,
+    fetcher: any ResourceFetching
+  ) async throws -> TestharnessResults {
+    let html = try html()
+    let scripts = try PageScriptFiles(page: self).sources(for: html)
+    let timers = VirtualTimers()
+    let fetches = PageFetches(fetcher: fetcher)
+    let host = DocumentHost(
+      selectors: selectors, computedStyle: computedStyle, timers: timers,
+      headerRules: headerRules, urls: urls, fetcher: fetches)
+    let run = PageRun(url: url, engine: engine, host: host)
+    // The host keeps the tree from here on: answers come between awaits, where no one else
+    // could lend it.
+    host.tree = run.parse(html, scripts: scripts)
+    run.fireLoadEvents()
+    while !run.isFinished {
+      if fetches.isBusy {
+        await fetches.deliverNext()
+      } else if !timers.fireNext(limit: Self.timeLimit) {
+        break
+      }
+    }
+    return run.results
   }
 
   /// "The end" of parsing, for the events a test page waits on: `DOMContentLoaded` at the

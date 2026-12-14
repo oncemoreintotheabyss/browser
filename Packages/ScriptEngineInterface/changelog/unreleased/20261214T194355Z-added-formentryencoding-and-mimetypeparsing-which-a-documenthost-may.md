@@ -1,0 +1,1 @@
+- Added FormEntryEncoding and MIMETypeParsing, which a DocumentHost may carry so that a realm's URLSearchParams and form and blob bodies use the page's form encodings and MIME type parser.

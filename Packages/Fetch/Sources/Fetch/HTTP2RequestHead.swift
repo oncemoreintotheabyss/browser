@@ -1,8 +1,8 @@
 import HPACK
 
 /// A request's header fields for HTTP/2 (RFC 9113 section 8.3.1): the pseudo-header fields
-/// `:method`, `:scheme`, `:authority`, and `:path` first, then the header list with lowercase
-/// names, without the fields that only mean something to an HTTP/1.1 connection (section
+/// `:method`, `:scheme`, `:authority`, and `:path` first, then the header list with one field per
+/// name, lowercase, without the fields that only mean something to an HTTP/1.1 connection (section
 /// 8.2.2). `Host` becomes `:authority`. `Authorization` and `Proxy-Authorization` are never
 /// indexed (RFC 7541 section 7.1.3).
 ///
@@ -26,7 +26,7 @@ enum HTTP2RequestHead {
       field(":authority", authority),
       field(":path", path),
     ]
-    for header in request.headerList {
+    for header in request.headerList.combinedInOrder() {
       let name = header.name.lowercased()
       guard !connectionSpecificNames.contains(name) else { continue }
       // TE may only say "trailers" (section 8.2.2).

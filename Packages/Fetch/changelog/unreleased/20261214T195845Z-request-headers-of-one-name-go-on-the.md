@@ -1,0 +1,1 @@
+- Request headers of one name go on the wire as one combined line (HTTP/1.1) or field (HTTP/2, HTTP/3), under the first one's name.

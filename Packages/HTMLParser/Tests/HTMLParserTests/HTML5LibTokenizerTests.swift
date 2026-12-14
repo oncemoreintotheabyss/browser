@@ -23,7 +23,7 @@ import Testing
   static func ratchet(_ fileName: String) -> Ratchet {
     let row = ReportRow(
       name: "html5lib tokenizer", area: .html, suite: "html5lib-tests",
-      path: "tokenizer/\(fileName)")
+      path: "tokenizer/\(fileName)", spec: "html")
     return Ratchet(row: row, folders: folders)
   }
 

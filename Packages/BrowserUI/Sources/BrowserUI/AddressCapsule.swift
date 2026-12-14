@@ -25,8 +25,11 @@ struct AddressCapsule: View {
         .padding(.leading, 4)
       ReloadButton(viewModel: tab)
         .frame(width: 36)
-      NewTabButton(viewModel: window)
-        .frame(minWidth: 34)
+      // A plain button: a new tab from here is always on the default engine.
+      Button("New Tab", systemImage: "plus") {
+        window.openTab()
+      }
+      .frame(minWidth: 34)
     }
     .labelStyle(.iconOnly)
     .buttonStyle(.borderless)

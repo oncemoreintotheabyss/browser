@@ -14,9 +14,10 @@ module Conformance
   # `errors` (run, not passing: crashed or checked nothing), `skipped` (not
   # run, each for a reason in `skip_reasons`), and `errata` (tests checked
   # against a corrected expectation because upstream's is wrong); a result
-  # without them has none.
+  # without them has none. It may also name the `spec` it measures, by its
+  # browser-specs shortname.
   Result = Data.define(:area, :errata, :errors, :expected_failures, :name, :package, :passing, :path, :revision,
-                       :skip_reasons, :skipped, :suite, :total, :upstream_total) do
+                       :skip_reasons, :skipped, :spec, :suite, :total, :upstream_total) do
     include Percent
 
     def self.read(file)
@@ -33,6 +34,7 @@ module Conformance
     def to_data
       data = ResultFields::COUNTS.merge(ResultFields::TEXTS).transform_values { public_send(it) }
       data['upstreamTotal'] = upstream_total if upstream_total
+      data['spec'] = spec if spec
       data.merge(runner_data).sort.to_h
     end
 
@@ -59,7 +61,7 @@ module Conformance
     def to_h
       result = texts.merge(counts).merge(runner_counts)
       check_counts(result)
-      result.merge(skip_reasons: skip_reasons(result.fetch(:skipped)), upstream_total:)
+      result.merge(skip_reasons: skip_reasons(result.fetch(:skipped)), spec:, upstream_total:)
     end
 
     private
@@ -79,6 +81,13 @@ module Conformance
       value = @fields.fetch('upstreamTotal')
       invalid('upstreamTotal must be a non-negative integer') unless count?(value)
       invalid('upstreamTotal is less than total') if value < field('total')
+
+      value
+    end
+
+    def spec
+      value = @fields['spec']
+      invalid('spec must be a non-empty string') unless value.nil? || (value.is_a?(String) && !value.empty?)
 
       value
     end

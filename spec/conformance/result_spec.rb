@@ -49,6 +49,18 @@ RSpec.describe Conformance::Result do
       expect { described_class.read(path) }.to raise_error(Conformance::InvalidResult, /errors/)
     end
 
+    it 'reads the spec a result names, and writes it back' do
+      result = described_class.read(File.join(fixtures, 'spec/setters-a.json'))
+
+      expect([result.spec, result.to_data['spec']]).to eq(%w[url url])
+    end
+
+    it 'reads a result without a spec as naming none, and writes none back' do
+      result = described_class.read(File.join(fixtures, 'ported/setters-a.json'))
+
+      expect([result.spec, result.to_data.key?('spec')]).to eq([nil, false])
+    end
+
     it 'writes the added fields back only when they are not zero' do
       plain = described_class.read(File.join(fixtures, 'results/HTMLParser/wpt-tree-construction.json'))
 

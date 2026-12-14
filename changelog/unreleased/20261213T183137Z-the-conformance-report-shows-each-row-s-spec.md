@@ -1,0 +1,1 @@
+- The conformance report shows each row's spec standing upstream, from w3c/browser-specs, for rows that name their spec.

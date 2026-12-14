@@ -4,6 +4,7 @@ require_relative 'chart_set'
 require_relative 'count'
 require_relative 'markdown_table'
 require_relative 'progress_bar'
+require_relative 'spec_index'
 
 module Conformance
   # The committed report, project/CONFORMANCE.md: a chart in total, the totals
@@ -24,9 +25,15 @@ module Conformance
       Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
     MARKDOWN
 
-    # The snapshots are oldest first, as HistoryFolder reads them.
-    def initialize(snapshots:, summary:)
+    STANDING = <<~MARKDOWN
+      How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/browser-specs): who publishes it and its latest status, marked *pending* or *discontinued* when it is not a standard on track.
+    MARKDOWN
+
+    # The snapshots are oldest first, as HistoryFolder reads them. The specs
+    # say how mature each row's spec is.
+    def initialize(snapshots:, summary:, specs: SpecIndex.new([]))
       @snapshots = snapshots
+      @specs = specs
       @summary = summary
     end
 
@@ -48,6 +55,7 @@ module Conformance
       [
         "## Closest to complete\n\n#{closest}",
         "## By package\n\n#{results}",
+        "## Standing upstream\n\n#{STANDING}\n#{standing}",
         "## Not run yet\n\nThe tests each row found and skipped, by reason.\n\n#{skips}",
         "## History\n\nOne row per change in the counts, newest first.\n\n#{history}"
       ]
@@ -93,6 +101,15 @@ module Conformance
     end
 
     def runner_counts(result) = [result.errors, result.skipped, result.errata].map { Conformance.thousands(it) }
+
+    def standing
+      rows = @summary.rows.select(&:spec).map do |row|
+        [row.package, row.name, @specs.link(row.spec), @specs.badge(row.spec) || 'not in browser-specs']
+      end
+      return "Nothing yet: no row names its spec.\n" if rows.empty?
+
+      MarkdownTable.new(%w[Package Suite Spec Standing], rows, numbers: []).to_s
+    end
 
     def skips
       rows = @summary.rows.flat_map do |row|

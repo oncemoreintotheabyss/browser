@@ -41,6 +41,12 @@ Updated 2026-12-03 at commit `abc1234`.
 | HTMLParser | wpt tree construction    | `wpt/html/syntax/parsing/resources`  | `81d7e26` |   3,890 | 3,904 |      0 |       0 |      0 |  ≥ 3,904 |   99.6% | ███████████████████▉ | subset    |
 | WebURL     | wpt urltestdata          | `wpt/url/resources/urltestdata.json` | `81d7e26` |     897 |   900 |      2 |     100 |      1 |    1,000 |   89.7% | █████████████████▉░░ | 103 to go |
 
+## Standing upstream
+
+How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/browser-specs): who publishes it and its latest status, marked *pending* or *discontinued* when it is not a standard on track.
+
+Nothing yet: no row names its spec.
+
 ## Not run yet
 
 The tests each row found and skipped, by reason.

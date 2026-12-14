@@ -66,6 +66,7 @@ module Conformance
         path:           common_path(results.map(&:path)),
         revision:       results.map(&:revision).uniq.join(' '),
         skip_reasons:   skip_reasons(results),
+        spec:           results.filter_map(&:spec).first,
         upstream_total: upstream_total(results)
       )
     end

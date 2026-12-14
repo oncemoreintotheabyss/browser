@@ -40,7 +40,8 @@ import WebIDL
     }
     var ratchet = Ratchet(
       row: ReportRow(
-        name: "wpt interfaces validate", area: .javaScript, suite: "wpt", path: "interfaces"),
+        name: "wpt interfaces validate", area: .javaScript, suite: "wpt", path: "interfaces",
+        spec: "webidl"),
       folders: Suite.folders.keepingLists(under: "Validate"))
     ratchet.isReported = false
     try ratchet.check(outcomes)

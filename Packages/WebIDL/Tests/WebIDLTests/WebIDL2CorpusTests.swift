@@ -20,7 +20,8 @@ import WebIDL
       }
     }
     let row = ReportRow(
-      name: "webidl2.js syntax", area: .javaScript, suite: "webidl2.js", path: "test/syntax/idl")
+      name: "webidl2.js syntax", area: .javaScript, suite: "webidl2.js", path: "test/syntax/idl",
+      spec: "webidl")
     try Suite.check(row, files: files, failing: failing)
   }
 
@@ -46,7 +47,8 @@ import WebIDL
       }
     }
     let row = ReportRow(
-      name: "webidl2.js invalid", area: .javaScript, suite: "webidl2.js", path: "test/invalid/idl")
+      name: "webidl2.js invalid", area: .javaScript, suite: "webidl2.js", path: "test/invalid/idl",
+      spec: "webidl")
     try Suite.check(row, files: files, failing: failing)
   }
 

@@ -25,7 +25,8 @@ import WPTSubtests
     #expect(!files.isEmpty)
     for file in files {
       let ratchet = Ratchet(
-        row: ReportRow(name: Self.row, area: .javaScript, suite: "wpt", path: file.path),
+        row: ReportRow(
+          name: Self.row, area: .javaScript, suite: "wpt", path: file.path, spec: "webidl"),
         folders: Suite.folders)
       try await ratchet.run(WPTSubtestCases(file: file)) { _ in
         .skip(.needsFeature("Web IDL bindings in a script engine"))

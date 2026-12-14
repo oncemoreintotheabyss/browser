@@ -23,7 +23,8 @@ import WebIDL
     }
     print("wpt/interfaces: \(files.count) files, \(definitionCount) definitions parsed")
     let row = ReportRow(
-      name: "wpt interfaces parse", area: .javaScript, suite: "wpt", path: "interfaces")
+      name: "wpt interfaces parse", area: .javaScript, suite: "wpt", path: "interfaces",
+      spec: "webidl")
     try Suite.check(row, files: files, failing: failing)
   }
 }

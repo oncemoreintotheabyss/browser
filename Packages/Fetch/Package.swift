@@ -35,6 +35,7 @@ let package = Package(
     // package's header rules behind the Headers class.
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
+    .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
@@ -52,7 +53,8 @@ let package = Package(
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "HPACK", "HTMLParser",
+        "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
+        "HTMLParser",
         "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "WebSecurity",
         "WebURL", "WPTSubtests", "WPTTestharness",
       ],

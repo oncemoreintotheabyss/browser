@@ -22,7 +22,7 @@ It consumes WebURL (`WebURL`, `URLComponentCanonicalizer`, and `SpecialScheme`) 
 
 The `urlpattern` folder of web-platform-tests, reported under the name `wpt urlpattern`. `URLPatternConformanceTests` runs `urlpatterntestdata.json` as `urlpattern.any.js` does, once for it and once for its `urlpattern.https.any.js` twin, each with its own list of expected failures; `URLPatternPortedConformanceTests` ports the files whose cases are written in the script.
 
-They run `urlpattern.any.js` (`urlpatterntestdata.json`, and its loading subtest), `urlpattern.https.any.js` (the same), `urlpattern-constructor.any.js`, `urlpattern-empty-regexp-group.html`, and `urlpattern-hasregexpgroups.any.js`. How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-urlpattern/).
+They run `urlpattern.any.js` (`urlpatterntestdata.json`, and its loading subtest), `urlpattern.https.any.js` (the same), `urlpattern-constructor.any.js`, `urlpattern-empty-regexp-group.html`, and `urlpattern-hasregexpgroups.any.js`. How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-urlpattern/).
 
 Not run here, and reported as not run yet by `WPTURLPatternNotRunYetTests`: `urlpattern-detached-frame-regexp.html`, which needs the JavaScript bindings and a browsing context (issue 1277), and the two `tentative` pairs, `urlpattern-compare` and `urlpattern-generate`, which test API that is not in the standard (see Decisions).
 

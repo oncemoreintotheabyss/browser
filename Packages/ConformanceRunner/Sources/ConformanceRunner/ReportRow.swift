@@ -4,11 +4,12 @@ public struct ReportRow: Hashable, Sendable {
   /// The areas the report adds up.
   public enum Area: String, Sendable {
     case css = "CSS"
+    case encoding = "Encoding"
     case html = "HTML"
     case javaScript = "JavaScript"
     case networking = "Networking"
     case text = "Text"
-    case urlAndEncoding = "URL and encoding"
+    case url = "URL"
   }
 
   /// The label of the report's row, such as `wpt url`. Results with the same name add up to one

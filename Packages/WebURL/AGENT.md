@@ -39,7 +39,7 @@ This package consumes no other package in the repo (its tests use FormEncoding, 
 
 ### Results
 
-These upstream files run. The test run prints the current line for each file, and [the conformance site's "wpt url" page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-url/) has the numbers.
+These upstream files run. The test run prints the current line for each file, and [the conformance site's "wpt url" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-url/) has the numbers.
 
 - `urltestdata.json` (including `origin`)
 - `urltestdata-javascript-only.json`

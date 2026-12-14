@@ -28,7 +28,7 @@ These suites run:
 - The http-state cookie parser corpus.
 - HTTP caching tests (browser).
 
-How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/browser/spec/networking/) and, for URLs, its [URL and encoding page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/).
+How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/browser/spec/networking/) and, for URLs, its [URL page](https://oncemoreintotheabyss.github.io/browser/spec/url/).
 
 The URLSearchParams port covers part of the subtests in its files; the rest need the JavaScript binding, `FormData`, Fetch's body mixin, or a URL's `searchParams`. The URL failures come from the system's ICU; the redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure is where the default `Accept` counts toward the safelist's 1,024 bytes, as the standard says; the HTTP/1.1 parsing failures are where the tentative tests call a colon in a reason phrase or a field value an error, and where one response is expected both to fail and to succeed, and RFC 9112 is followed instead; the Content-Type failure is a test whose server and data disagree; the 1xx failure wants a 101 returned, which the standard still discusses; the cookie differences are deliberate changes in the draft since RFC 6265. A few caching failures are of required behavior (where a browser cannot give the 504 the suite expects of a proxy, and where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 

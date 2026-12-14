@@ -21,7 +21,7 @@ struct ConformanceRatchet {
   let upstream: String
 
   static func row(_ path: String) -> ReportRow {
-    ReportRow(name: "wpt encoding", area: .urlAndEncoding, suite: "wpt", path: path)
+    ReportRow(name: "wpt encoding", area: .encoding, suite: "wpt", path: path)
   }
 
   func check(_ results: [ConformanceCaseResult], sourceLocation: SourceLocation = #_sourceLocation)

@@ -28,7 +28,7 @@ struct ResultRecordTests {
 
   @Test func namesItsFileAsTheTemplateDoes() {
     let record = ResultRecord(
-      row: ReportRow(name: "wpt url", area: .urlAndEncoding, suite: "wpt", path: "url/a+b.json"),
+      row: ReportRow(name: "wpt url", area: .url, suite: "wpt", path: "url/a+b.json"),
       tally: Tally([]), expectedFailures: 0, package: "WebURL", revision: "1")
     #expect(record.fileName.hasPrefix("wpt-url-url-a-b-json-"))
     #expect(record.fileName.count == "wpt-url-url-a-b-json-".count + 16)

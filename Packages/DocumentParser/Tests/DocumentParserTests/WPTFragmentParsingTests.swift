@@ -44,7 +44,7 @@ import Testing
         outcome: mismatch.map { .fail(expected: "what the page asserts", actual: $0) } ?? .pass)
     }
     let row = ReportRow(
-      name: "wpt \(Self.folderPath)", area: .urlAndEncoding, suite: "wpt",
+      name: "wpt \(Self.folderPath)", area: .html, suite: "wpt",
       path: "\(Self.folderPath)/\(page)")
     let folders = PackageFolders(package: ExpectedFailureList.packageFolder)
     try Ratchet(row: row, folders: folders).check(results)

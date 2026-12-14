@@ -10,23 +10,26 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-14 at commit `7ab8ab4`.
+Updated 2026-12-14 at commit `a6498d0`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
 ## By area
 
-| Area             |   Passing |       Ran |  Upstream | Percent | Progress             |
-| :--------------- | --------: | --------: | --------: | ------: | :------------------- |
-| CSS              |    20,630 |    24,109 |    42,390 |   48.6% | █████████▋░░░░░░░░░░ |
-| HTML             |    10,928 |    10,950 |    10,954 |   99.7% | ███████████████████▉ |
-| JavaScript       |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
-| Networking       |    64,519 |    65,280 |    84,937 |   75.9% | ███████████████▏░░░░ |
-| Text             |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
-| URL and encoding | 1,149,439 | 1,149,455 | 1,151,102 |   99.8% | ███████████████████▉ |
-| Total            | 2,270,061 | 2,291,098 | 2,451,875 |   92.5% | ██████████████████▌░ |
+| Area       |   Passing |       Ran |  Upstream | Percent | Progress             |
+| :--------- | --------: | --------: | --------: | ------: | :------------------- |
+| CSS        |    20,630 |    24,109 |    42,390 |   48.6% | █████████▋░░░░░░░░░░ |
+| Encoding   | 1,139,393 | 1,139,402 | 1,140,088 |   99.9% | ███████████████████▉ |
+| HTML       |    10,955 |    10,977 |    10,982 |   99.7% | ███████████████████▉ |
+| JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
+| Networking |    64,519 |    65,280 |    84,937 |   75.9% | ███████████████▏░░░░ |
+| Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
+| URL        |    10,019 |    10,026 |    10,986 |   91.1% | ██████████████████▏░ |
+| Total      | 2,270,061 | 2,291,098 | 2,451,875 |   92.5% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
+
+![Tests passing in Encoding over time](conformance/charts/encoding.svg)
 
 ![Tests passing in HTML over time](conformance/charts/html.svg)
 
@@ -36,7 +39,7 @@ Updated 2026-12-14 at commit `7ab8ab4`.
 
 ![Tests passing in Text over time](conformance/charts/text.svg)
 
-![Tests passing in URL and encoding over time](conformance/charts/url-and-encoding.svg)
+![Tests passing in URL over time](conformance/charts/url.svg)
 
 ## Closest to complete
 
@@ -266,6 +269,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-14 | `a6498d0` | 2,270,061 | 2,291,098 |   99.0% |
 | 2026-12-14 | `7ab8ab4` | 2,270,061 | 2,291,098 |   99.0% |
 | 2026-12-13 | `72f70fc` | 2,261,232 | 2,285,511 |   98.9% |
 | 2026-12-13 | `cdf913c` | 2,261,229 | 2,285,511 |   98.9% |

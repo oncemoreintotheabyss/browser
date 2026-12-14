@@ -3041,7 +3041,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "html5lib-tests encoding",
       "package": "DocumentLoader",
@@ -3053,7 +3053,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "html5lib-tests encoding",
       "package": "DocumentLoader",
@@ -3065,7 +3065,7 @@
       "upstreamTotal": 59
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "html5lib-tests encoding",
       "package": "DocumentLoader",
@@ -3077,7 +3077,7 @@
       "upstreamTotal": 22
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "html5lib-tests encoding/scripted",
       "package": "DocumentLoader",
@@ -3093,7 +3093,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "DocumentLoader",
@@ -3105,7 +3105,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "DocumentLoader",
@@ -3117,7 +3117,7 @@
       "upstreamTotal": 3
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "DocumentLoader",
@@ -3129,7 +3129,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "DocumentLoader",
@@ -3145,7 +3145,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "DocumentLoader",
@@ -3161,7 +3161,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3173,7 +3173,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3185,7 +3185,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3197,7 +3197,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3209,7 +3209,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3221,7 +3221,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3233,7 +3233,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3245,7 +3245,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3257,7 +3257,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3269,7 +3269,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3281,7 +3281,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3293,7 +3293,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3305,7 +3305,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 1,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3317,7 +3317,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 1,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3329,7 +3329,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3341,7 +3341,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3353,7 +3353,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3365,7 +3365,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3377,7 +3377,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 1,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3389,7 +3389,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3401,7 +3401,7 @@
       "upstreamTotal": 3
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3413,7 +3413,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3425,7 +3425,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3437,7 +3437,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3449,7 +3449,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3461,7 +3461,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3473,7 +3473,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3485,7 +3485,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3497,7 +3497,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3509,7 +3509,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3521,7 +3521,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3533,7 +3533,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3545,7 +3545,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 3,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3557,7 +3557,7 @@
       "upstreamTotal": 22
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 3,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3569,7 +3569,7 @@
       "upstreamTotal": 22
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/charset",
       "package": "DocumentLoader",
@@ -3585,7 +3585,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3601,7 +3601,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3613,7 +3613,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3625,7 +3625,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3637,7 +3637,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3649,7 +3649,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3661,7 +3661,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3673,7 +3673,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3685,7 +3685,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3697,7 +3697,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3709,7 +3709,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3721,7 +3721,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentLoader",
@@ -3733,7 +3733,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/xmldecl",
       "package": "DocumentLoader",
@@ -3745,7 +3745,7 @@
       "upstreamTotal": 40
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/xmldecl",
       "package": "DocumentLoader",
@@ -3757,7 +3757,7 @@
       "upstreamTotal": 47
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt html/syntax/xmldecl",
       "package": "DocumentLoader",
@@ -4525,7 +4525,7 @@
       "upstreamTotal": 96
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentParser",
@@ -4537,7 +4537,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentParser",
@@ -4549,7 +4549,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentParser",
@@ -4561,7 +4561,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "HTML",
       "expectedFailures": 0,
       "name": "wpt html/syntax/parsing-html-fragments",
       "package": "DocumentParser",
@@ -42577,7 +42577,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42593,7 +42593,7 @@
       "upstreamTotal": 105
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42605,7 +42605,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42621,7 +42621,7 @@
       "upstreamTotal": 32
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42633,7 +42633,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42649,7 +42649,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42661,7 +42661,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42673,7 +42673,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42685,7 +42685,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42697,7 +42697,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42709,7 +42709,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42721,7 +42721,7 @@
       "upstreamTotal": 17
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
@@ -42901,7 +42901,7 @@
       "upstreamTotal": 3384
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url a and area",
       "package": "HTMLElements",
@@ -42913,7 +42913,7 @@
       "upstreamTotal": 430
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url a and area",
       "package": "HTMLElements",
@@ -42925,7 +42925,7 @@
       "upstreamTotal": 430
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url a and area",
       "package": "HTMLElements",
@@ -42937,7 +42937,7 @@
       "upstreamTotal": 917
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url a and area",
       "package": "HTMLElements",
@@ -42949,7 +42949,7 @@
       "upstreamTotal": 918
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url a and area",
       "package": "HTMLElements",
@@ -42961,7 +42961,7 @@
       "upstreamTotal": 522
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url a and area",
       "package": "HTMLElements",
@@ -146818,7 +146818,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146830,7 +146830,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146842,7 +146842,7 @@
       "upstreamTotal": 3421
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146854,7 +146854,7 @@
       "upstreamTotal": 6
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146870,7 +146870,7 @@
       "upstreamTotal": 6
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146882,7 +146882,7 @@
       "upstreamTotal": 13
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146898,7 +146898,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146914,7 +146914,7 @@
       "upstreamTotal": 111
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146930,7 +146930,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146946,7 +146946,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146962,7 +146962,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146978,7 +146978,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -146994,7 +146994,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147006,7 +147006,7 @@
       "upstreamTotal": 38
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147018,7 +147018,7 @@
       "upstreamTotal": 12
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147034,7 +147034,7 @@
       "upstreamTotal": 5
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147046,7 +147046,7 @@
       "upstreamTotal": 13457
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147058,7 +147058,7 @@
       "upstreamTotal": 11
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147070,7 +147070,7 @@
       "upstreamTotal": 13457
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147082,7 +147082,7 @@
       "upstreamTotal": 13457
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147094,7 +147094,7 @@
       "upstreamTotal": 7392
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147106,7 +147106,7 @@
       "upstreamTotal": 21269
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147118,7 +147118,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147130,7 +147130,7 @@
       "upstreamTotal": 3431
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147142,7 +147142,7 @@
       "upstreamTotal": 7392
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147154,7 +147154,7 @@
       "upstreamTotal": 7392
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147166,7 +147166,7 @@
       "upstreamTotal": 21269
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147178,7 +147178,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147190,7 +147190,7 @@
       "upstreamTotal": 3431
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147202,7 +147202,7 @@
       "upstreamTotal": 7392
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147214,7 +147214,7 @@
       "upstreamTotal": 7329
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147226,7 +147226,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147238,7 +147238,7 @@
       "upstreamTotal": 7329
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147250,7 +147250,7 @@
       "upstreamTotal": 7329
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147262,7 +147262,7 @@
       "upstreamTotal": 21269
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147274,7 +147274,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147286,7 +147286,7 @@
       "upstreamTotal": 3431
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147298,7 +147298,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147310,7 +147310,7 @@
       "upstreamTotal": 7392
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147322,7 +147322,7 @@
       "upstreamTotal": 21269
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147334,7 +147334,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147346,7 +147346,7 @@
       "upstreamTotal": 3431
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147358,7 +147358,7 @@
       "upstreamTotal": 7392
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147370,7 +147370,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147382,7 +147382,7 @@
       "upstreamTotal": 10
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147394,7 +147394,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147406,7 +147406,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147418,7 +147418,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147430,7 +147430,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147442,7 +147442,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147454,7 +147454,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147466,7 +147466,7 @@
       "upstreamTotal": 7391
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147478,7 +147478,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147490,7 +147490,7 @@
       "upstreamTotal": 21269
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147502,7 +147502,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147514,7 +147514,7 @@
       "upstreamTotal": 3430
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147526,7 +147526,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147538,7 +147538,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147550,7 +147550,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147562,7 +147562,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147574,7 +147574,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147586,7 +147586,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147598,7 +147598,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147610,7 +147610,7 @@
       "upstreamTotal": 21269
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147622,7 +147622,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147634,7 +147634,7 @@
       "upstreamTotal": 3430
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147646,7 +147646,7 @@
       "upstreamTotal": 7393
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147658,7 +147658,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147670,7 +147670,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147682,7 +147682,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147694,7 +147694,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147706,7 +147706,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147718,7 +147718,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147730,7 +147730,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147742,7 +147742,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147754,7 +147754,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147766,7 +147766,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147778,7 +147778,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147790,7 +147790,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147802,7 +147802,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147814,7 +147814,7 @@
       "upstreamTotal": 23097
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147826,7 +147826,7 @@
       "upstreamTotal": 3119
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147838,7 +147838,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147850,7 +147850,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147862,7 +147862,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147874,7 +147874,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147886,7 +147886,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147898,7 +147898,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147910,7 +147910,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147922,7 +147922,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147934,7 +147934,7 @@
       "upstreamTotal": 23097
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147946,7 +147946,7 @@
       "upstreamTotal": 3119
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147958,7 +147958,7 @@
       "upstreamTotal": 17048
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147970,7 +147970,7 @@
       "upstreamTotal": 275
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147982,7 +147982,7 @@
       "upstreamTotal": 254
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -147994,7 +147994,7 @@
       "upstreamTotal": 82
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148006,7 +148006,7 @@
       "upstreamTotal": 49
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148018,7 +148018,7 @@
       "upstreamTotal": 14651
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148030,7 +148030,7 @@
       "upstreamTotal": 14651
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148042,7 +148042,7 @@
       "upstreamTotal": 14651
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148054,7 +148054,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148066,7 +148066,7 @@
       "upstreamTotal": 2472
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148078,7 +148078,7 @@
       "upstreamTotal": 14651
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148090,7 +148090,7 @@
       "upstreamTotal": 14651
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148102,7 +148102,7 @@
       "upstreamTotal": 123
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148114,7 +148114,7 @@
       "upstreamTotal": 14362
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148126,7 +148126,7 @@
       "upstreamTotal": 14362
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148138,7 +148138,7 @@
       "upstreamTotal": 14362
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148150,7 +148150,7 @@
       "upstreamTotal": 21140
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148162,7 +148162,7 @@
       "upstreamTotal": 21291
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148174,7 +148174,7 @@
       "upstreamTotal": 14409
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148186,7 +148186,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148198,7 +148198,7 @@
       "upstreamTotal": 3436
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148210,7 +148210,7 @@
       "upstreamTotal": 6399
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148222,7 +148222,7 @@
       "upstreamTotal": 14362
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148234,7 +148234,7 @@
       "upstreamTotal": 14362
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148246,7 +148246,7 @@
       "upstreamTotal": 14409
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148258,7 +148258,7 @@
       "upstreamTotal": 11183
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148270,7 +148270,7 @@
       "upstreamTotal": 3436
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148282,7 +148282,7 @@
       "upstreamTotal": 14362
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148294,7 +148294,7 @@
       "upstreamTotal": 12
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148310,7 +148310,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148326,7 +148326,7 @@
       "upstreamTotal": 168
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148338,7 +148338,7 @@
       "upstreamTotal": 336
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148354,7 +148354,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148370,7 +148370,7 @@
       "upstreamTotal": 28
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148386,7 +148386,7 @@
       "upstreamTotal": 5
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148402,7 +148402,7 @@
       "upstreamTotal": 12
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148418,7 +148418,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148434,7 +148434,7 @@
       "upstreamTotal": 13
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148450,7 +148450,7 @@
       "upstreamTotal": 11
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148466,7 +148466,7 @@
       "upstreamTotal": 5
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148482,7 +148482,7 @@
       "upstreamTotal": 6
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148498,7 +148498,7 @@
       "upstreamTotal": 22
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148514,7 +148514,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148530,7 +148530,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148546,7 +148546,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148562,7 +148562,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148574,7 +148574,7 @@
       "upstreamTotal": 3
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148590,7 +148590,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148602,7 +148602,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148614,7 +148614,7 @@
       "upstreamTotal": 7168
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148626,7 +148626,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148638,7 +148638,7 @@
       "upstreamTotal": 35
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148650,7 +148650,7 @@
       "upstreamTotal": 3
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148662,7 +148662,7 @@
       "upstreamTotal": 222
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148674,7 +148674,7 @@
       "upstreamTotal": 104
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148686,7 +148686,7 @@
       "upstreamTotal": 16
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148698,7 +148698,7 @@
       "upstreamTotal": 10
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148714,7 +148714,7 @@
       "upstreamTotal": 79
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148730,7 +148730,7 @@
       "upstreamTotal": 7
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148746,7 +148746,7 @@
       "upstreamTotal": 14
     },
     {
-      "area": "URL and encoding",
+      "area": "Encoding",
       "expectedFailures": 0,
       "name": "wpt encoding",
       "package": "TextEncoding",
@@ -148798,7 +148798,7 @@
       "upstreamTotal": 19338
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148814,7 +148814,7 @@
       "upstreamTotal": 26
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148830,7 +148830,7 @@
       "upstreamTotal": 26
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148842,7 +148842,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148858,7 +148858,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148870,7 +148870,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148886,7 +148886,7 @@
       "upstreamTotal": 20
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148898,7 +148898,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -148910,7 +148910,7 @@
       "upstreamTotal": 370
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt urlpattern",
       "package": "URLPattern",
@@ -179526,7 +179526,7 @@
       "upstreamTotal": 10
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179542,7 +179542,7 @@
       "upstreamTotal": 1
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179558,7 +179558,7 @@
       "upstreamTotal": 1207
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179574,7 +179574,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179590,7 +179590,7 @@
       "upstreamTotal": 2
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179606,7 +179606,7 @@
       "upstreamTotal": 6
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179618,7 +179618,7 @@
       "upstreamTotal": 20
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 7,
       "name": "wpt url",
       "package": "WebURL",
@@ -179630,7 +179630,7 @@
       "upstreamTotal": 2675
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179642,7 +179642,7 @@
       "upstreamTotal": 17
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179654,7 +179654,7 @@
       "upstreamTotal": 284
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179666,7 +179666,7 @@
       "upstreamTotal": 261
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179678,7 +179678,7 @@
       "upstreamTotal": 3
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179690,7 +179690,7 @@
       "upstreamTotal": 915
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179702,7 +179702,7 @@
       "upstreamTotal": 431
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179718,7 +179718,7 @@
       "upstreamTotal": 4
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179730,7 +179730,7 @@
       "upstreamTotal": 5
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179742,7 +179742,7 @@
       "upstreamTotal": 320
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179754,7 +179754,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
@@ -179770,7 +179770,7 @@
       "upstreamTotal": 8
     },
     {
-      "area": "URL and encoding",
+      "area": "URL",
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",

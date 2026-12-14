@@ -49,9 +49,8 @@ public struct URLSearchParams: Sendable {
   public init(_ query: String) {
     let scalars = query.unicodeScalars
     let unprefixed = scalars.first == "?" ? String(scalars.dropFirst()) : query
-    list = URLEncodedParser.parse(unprefixed)
+    list = URLEncodedParser.parse(Array(unprefixed.utf8))
   }
-
   /// The number of pairs.
   public var size: Int { list.count }
 

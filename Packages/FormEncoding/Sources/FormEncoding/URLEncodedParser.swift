@@ -2,8 +2,8 @@
 ///
 /// https://url.spec.whatwg.org/#concept-urlencoded-parser
 enum URLEncodedParser {
-  static func parse(_ input: String) -> [URLSearchParams.Pair] {
-    let sequences = Array(input.utf8).split(
+  static func parse(_ input: [UInt8]) -> [URLSearchParams.Pair] {
+    let sequences = input.split(
       separator: UInt8(ascii: "&"), omittingEmptySubsequences: true)
     return sequences.map { sequence in
       let name: ArraySlice<UInt8>

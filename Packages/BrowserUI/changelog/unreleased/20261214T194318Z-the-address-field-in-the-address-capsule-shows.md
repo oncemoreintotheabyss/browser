@@ -1,0 +1,1 @@
+- The address field in the address capsule shows a focus ring again while it has the focus.

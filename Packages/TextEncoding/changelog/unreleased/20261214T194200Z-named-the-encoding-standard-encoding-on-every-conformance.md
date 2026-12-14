@@ -1,0 +1,1 @@
+- Named the Encoding Standard (encoding) on every conformance row, so the report shows its standing upstream.

@@ -1,0 +1,1 @@
+- Named each web-platform-tests row's spec, as its directory's META.yml names it, so the report shows its standing upstream.

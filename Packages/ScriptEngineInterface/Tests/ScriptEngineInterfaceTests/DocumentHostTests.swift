@@ -75,6 +75,38 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(without.urls == nil)
     #expect(with.urls?.parse("https://example.org/", base: nil) == nil)
   }
+
+  @Test func aHostHasFormEncodingsOnlyWhenThePageGivesThem() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), forms: NoForms())
+
+    #expect(without.forms == nil)
+    #expect(with.forms?.parseURLEncoded(Array("a=b".utf8)) == [])
+  }
+
+  @Test func aHostHasAMIMETypeParserOnlyWhenThePageGivesOne() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), mimeTypes: NoMIMETypes())
+
+    #expect(without.mimeTypes == nil)
+    #expect(with.mimeTypes?.extract(fromContentType: "text/plain") == nil)
+  }
+}
+
+/// Form encodings that make nothing: these tests only carry them.
+private struct NoForms: FormEntryEncoding {
+  func parseURLEncoded(_ input: [UInt8]) -> [NameValuePair] { [] }
+  func serializeURLEncoded(_ pairs: [NameValuePair]) -> String { "" }
+  func encodeMultipart(_ entries: [FormDataEntry]) -> MultipartBody {
+    MultipartBody(boundary: "", bytes: [])
+  }
+}
+
+/// A MIME type parser that fails on everything: these tests only carry it.
+private struct NoMIMETypes: MIMETypeParsing {
+  func extract(fromContentType value: String) -> ParsedMIMEType? { nil }
 }
 
 /// A URL parser that fails on everything: these tests only carry it.

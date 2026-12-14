@@ -13,10 +13,11 @@ Events (part of #421): `Event`, `CustomEvent`, `ErrorEvent`, `EventTarget` for n
 Timers: `setTimeout()`, `setInterval()`, and their clearing when the host has a `TimerScheduling`, and `queueMicrotask()` on JavaScriptCore's own microtask queue, which it drains when a call into it returns.
 Fetch's `Headers` class when the host has `FetchHeaderRules` (#1034): the list and the guard are kept in JavaScript, the rules come from the page's Fetch.
 `Response`, with the `Body` mixin for bodies held whole (null, strings, buffer sources, `Blob`, `FormData` as multipart/form-data, `URLSearchParams`) and for `ReadableStream` bodies; `body` is a stream made on first ask, and `Response.redirect()` only with `URLParsing`.
+A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formData()` its `MIMETypeParsing`; without them they throw a `TypeError`.
 `Request` when the host also has `URLParsing`, resolving against the document's URL, its `signal` following the one it is given.
 `Blob` and `File` (#1451), their bytes held whole, without `stream()`.
 `FormData`, not made from a form.
-`URLSearchParams`, standing alone: there is no `URL` object (#975).
+`URLSearchParams` when the host has `FormEntryEncoding`, standing alone: there is no `URL` object (#975).
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, and async iteration: a `"bytes"` stream runs as a default stream, with no BYOB reader.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473); there is no `TransformStream`.
@@ -40,6 +41,7 @@ Consumed: `ScriptEngineInterface`; `DOMTree`, `NodeID`, `DOMError`, and `NodeOrS
 None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measured by web-platform-tests pages through the testharness adapter (#1343).
 Tests in `Tests/JavaScriptCoreEngineTests` run fixture scripts from `Tests/Fixtures/Scripts`, some against the page `Tests/Fixtures/Pages/bindings.html`, and check what they print and throw.
 Their selectors and computed style are fakes (`FakeSelectors.swift`), since the real ones are the page's.
+Their form encodings and MIME type parser are the real ones, FormEncoding and MIMESniffing (test-only dependencies), behind the seams (`PageForms.swift`, `PageMIMETypes.swift`).
 
 ## Decisions
 

@@ -38,7 +38,9 @@ import Testing
   }
 
   @Test func blobFormDataAndSearchParamsBodiesCarryTheirTypes() throws {
-    let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),
+      mimeTypes: PageMIMETypes())
     try page.run("body-kinds.js")
 
     #expect(
@@ -48,5 +50,12 @@ import Testing
         "data",
       ]
     )
+  }
+
+  @Test func withoutFormEncodingsOrAMIMETypeParserFormAndBlobBodiesThrow() throws {
+    let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
+    try page.run("body-without-forms.js")
+
+    #expect(page.messages == ["TypeError TypeError TypeError"])
   }
 }

@@ -51,6 +51,7 @@ final class DOMBindings {
     "WritableStream",
     "Blob",
     "FormData",
+    "Forms",
     "URLSearchParams",
     "MIMEType",
     "Multipart",
@@ -80,6 +81,8 @@ final class DOMBindings {
     installHeaderFunctions()
     installURLFunctions()
     installFetchFunctions()
+    installFormFunctions()
+    installMIMETypeFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

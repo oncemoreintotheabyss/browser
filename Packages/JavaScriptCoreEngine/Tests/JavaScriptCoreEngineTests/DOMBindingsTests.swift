@@ -15,7 +15,8 @@ final class DocumentPage {
   init(
     _ page: String, timers: (any TimerScheduling)? = nil,
     headerRules: (any FetchHeaderRules)? = nil, urls: (any URLParsing)? = nil,
-    fetcher: (any ResourceFetching)? = nil, url: String = "about:blank"
+    fetcher: (any ResourceFetching)? = nil, forms: (any FormEntryEncoding)? = nil,
+    mimeTypes: (any MIMETypeParsing)? = nil, url: String = "about:blank"
   ) {
     var tree = DocumentTree()
     let document = tree.parseDocument(Fixture.page(page))
@@ -23,7 +24,7 @@ final class DocumentPage {
     host = DocumentHost(
       tree: tree, document: document, selectors: FakeSelectors(),
       computedStyle: AttributeComputedStyle(), timers: timers, headerRules: headerRules,
-      urls: urls, fetcher: fetcher)
+      urls: urls, fetcher: fetcher, forms: forms, mimeTypes: mimeTypes)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

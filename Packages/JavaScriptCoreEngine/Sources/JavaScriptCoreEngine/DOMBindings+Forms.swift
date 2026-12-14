@@ -1,0 +1,44 @@
+import ScriptEngineInterface
+
+/// Native functions that encode and parse forms with the page's ``FormEntryEncoding``, for
+/// `URLSearchParams` and the `Body` mixin. A name-value list crosses as one flat array of
+/// strings, name then value for each pair; bytes as a byte string, one code point per byte.
+///
+/// https://url.spec.whatwg.org/#concept-urlencoded
+extension DOMBindings {
+  func installFormFunctions() {
+    define("hasFormEncoding") { _ in .boolean(self.host.forms != nil) }
+    define("parseURLEncoded") { arguments in
+      let bytes = ByteString.bytes(of: arguments.string(0))
+      let pairs = self.host.forms?.parseURLEncoded(bytes) ?? []
+      return .strings(pairs.flatMap { [$0.name, $0.value] })
+    }
+    define("serializeURLEncoded") { arguments in
+      let flat = arguments.strings(0)
+      let pairs = stride(from: 0, to: flat.count - 1, by: 2).map {
+        NameValuePair(name: flat[$0], value: flat[$0 + 1])
+      }
+      return .string(self.host.forms?.serializeURLEncoded(pairs))
+    }
+    // `encodeMultipart(entries)`: five strings per entry, its name, then "string" and the
+    // value, or "file" and the file's name, then its type and its bytes. Answers the
+    // boundary and the body's bytes.
+    define("encodeMultipart") { arguments in
+      let flat = arguments.strings(0)
+      let entries = stride(from: 0, to: flat.count - 4, by: 5).map {
+        Self.formDataEntry(Array(flat[$0..<$0 + 5]))
+      }
+      guard let body = self.host.forms?.encodeMultipart(entries) else { return .strings([]) }
+      return .strings([body.boundary, ByteString.string(of: body.bytes)])
+    }
+  }
+
+  private static func formDataEntry(_ fields: [String]) -> FormDataEntry {
+    guard fields[1] == "file" else {
+      return FormDataEntry(name: fields[0], value: .string(fields[2]))
+    }
+    let bytes = ByteString.bytes(of: fields[4])
+    let file = FormDataEntry.Value.file(name: fields[2], type: fields[3], bytes: bytes)
+    return FormDataEntry(name: fields[0], value: file)
+  }
+}

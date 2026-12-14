@@ -1,65 +1,21 @@
-// URLSearchParams, standing alone: there is no URL object to update yet.
+// URLSearchParams, standing alone: there is no URL object to update yet. Defined only when
+// the page gives form encodings, which parse and serialize its list.
 // https://url.spec.whatwg.org/#interface-urlsearchparams
 (function (native, bindings) {
   "use strict";
 
   const lists = new WeakMap();
 
+  // For the Body mixin, which reads the list of a URLSearchParams body.
+  bindings.urlSearchParamsList = (object) => lists.get(object);
+
+  if (!native.hasFormEncoding()) return;
+
   function list(params) {
     const found = lists.get(params);
     if (found === undefined) throw new TypeError("Illegal invocation");
     return found;
   }
-
-  // https://url.spec.whatwg.org/#percent-decode
-  function percentDecode(bytes) {
-    const output = [];
-    const isHex = (byte) => /[0-9A-Fa-f]/.test(String.fromCharCode(byte));
-    for (let index = 0; index < bytes.length; index++) {
-      const byte = bytes[index];
-      if (byte === 0x25 && index + 2 < bytes.length && isHex(bytes[index + 1]) && isHex(bytes[index + 2])) {
-        output.push(parseInt(String.fromCharCode(bytes[index + 1], bytes[index + 2]), 16));
-        index += 2;
-      } else {
-        output.push(byte);
-      }
-    }
-    return new Uint8Array(output);
-  }
-
-  // https://url.spec.whatwg.org/#concept-urlencoded-parser
-  bindings.parseURLEncoded = function (bytes) {
-    const tuples = [];
-    let start = 0;
-    while (start <= bytes.length) {
-      let end = bytes.indexOf(0x26, start);
-      if (end === -1) end = bytes.length;
-      const sequence = bytes.subarray(start, end);
-      start = end + 1;
-      if (sequence.length === 0) continue;
-      let equals = sequence.indexOf(0x3D);
-      if (equals === -1) equals = sequence.length;
-      const plus = (part) => part.map((byte) => (byte === 0x2B ? 0x20 : byte));
-      const name = plus(sequence.slice(0, equals));
-      const value = plus(sequence.slice(Math.min(equals + 1, sequence.length)));
-      tuples.push([bindings.utf8DecodeWithoutBOM(percentDecode(name)),
-        bindings.utf8DecodeWithoutBOM(percentDecode(value))]);
-    }
-    return tuples;
-  };
-
-  // https://url.spec.whatwg.org/#concept-urlencoded-serializer
-  function encode(string) {
-    let output = "";
-    for (const byte of bindings.utf8Encode(string)) {
-      if (byte === 0x20) output += "+";
-      else if (/[A-Za-z0-9*\-._]/.test(String.fromCharCode(byte))) output += String.fromCharCode(byte);
-      else output += "%" + byte.toString(16).toUpperCase().padStart(2, "0");
-    }
-    return output;
-  }
-  bindings.serializeURLEncoded = (tuples) =>
-    tuples.map(([name, value]) => `${encode(name)}=${encode(value)}`).join("&");
 
   // The init argument: a sequence of pairs, a record, or a string.
   function initialList(init) {
@@ -173,8 +129,6 @@
   Object.defineProperty(URLSearchParams.prototype, Symbol.toStringTag, {
     value: "URLSearchParams", configurable: true,
   });
-
-  bindings.urlSearchParamsList = (object) => lists.get(object);
 
   bindings.expose("URLSearchParams", URLSearchParams);
 })

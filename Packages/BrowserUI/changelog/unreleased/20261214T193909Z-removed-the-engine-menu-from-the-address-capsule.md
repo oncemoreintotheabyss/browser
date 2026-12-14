@@ -1,0 +1,1 @@
+- Removed the engine menu from the address capsule's new tab button; it opens a tab on the default engine.

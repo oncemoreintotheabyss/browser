@@ -1,0 +1,1 @@
+- Replaced the Swift ports of the same-origin fetch/api/basic and redirect files with their runs through WPTTestharness.

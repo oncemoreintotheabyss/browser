@@ -1,0 +1,8 @@
+(harness)
+[keepalive] simple GET request on 'load' [no payload]; setting up
+[keepalive] simple GET request on 'pagehide' [no payload]; setting up
+[keepalive] simple GET request on 'unload' [no payload]; setting up
+[keepalive] simple POST request on 'load' [no payload]; setting up
+[keepalive] simple POST request on 'pagehide' [no payload]; setting up
+[keepalive] simple POST request on 'unload' [no payload]; setting up
+simple keepalive test for web workers;

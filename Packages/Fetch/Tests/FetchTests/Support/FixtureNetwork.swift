@@ -8,8 +8,7 @@ import WebURL
 /// `Tests/Fixtures/Responses/<name>.asis`, a whole HTTP/1.1 response as bytes (status line,
 /// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`.
 /// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
-/// `fetch/api/resources/redirect.py`, and under `/redirect-empty-location.py` its port of
-/// `redirect-empty-location.py`; `/inspect-headers.py` is `WPTInspectHeaders` and
+/// `fetch/api/resources/redirect.py`; `/inspect-headers.py` is `WPTInspectHeaders` and
 /// `/preflight.py` `WPTPreflight`, with the network's stash, and `/echo-as-json.py` is
 /// `WPTEchoAsJSON`. A file's response takes
 /// `WPTPipe`'s headers. Every request it is sent is kept, in order, in `requests`.
@@ -39,7 +38,6 @@ final class FixtureNetwork: HTTPNetwork {
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
     case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
-    case "redirect-empty-location.py": return WPTRedirect.emptyLocationResponse(to: url)
     case "redirect.py":
       let count = requests.count {
         $0.currentURL.path.serialized.hasSuffix("/redirect.py") && $0.method != Method("OPTIONS")

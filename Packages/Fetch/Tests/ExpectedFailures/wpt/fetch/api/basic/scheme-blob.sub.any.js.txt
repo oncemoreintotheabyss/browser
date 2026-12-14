@@ -1,0 +1,19 @@
+(harness)
+Blob content is not sniffed for a content type [image/png]
+Blob content is not sniffed for a content type [text/xml]
+Blob.slice should not sniff the content for a content type
+Fetching URL.createObjectURL(empty_blob) is OK
+Fetching URL.createObjectURL(empty_data_blob) is OK
+Fetching URL.createObjectURL(empty_type_blob) is OK
+Fetching URL.createObjectURL(invalid_type_blob) is OK
+Fetching [DELETE] URL.createObjectURL(blob) is KO
+Fetching [GET] URL.createObjectURL(blob) is OK
+Fetching [GET] blob:http://{{domains[www]}}:{{ports[http][0]}}/ is KO
+Fetching [GET] blob:not-backed-by-a-blob/ is KO
+Fetching [HEAD] URL.createObjectURL(blob) is KO
+Fetching [INVALID] URL.createObjectURL(blob) is KO
+Fetching [OPTIONS] URL.createObjectURL(blob) is KO
+Fetching [POST] URL.createObjectURL(blob) is KO
+Fetching [PUT] URL.createObjectURL(blob) is KO
+Set content type to the empty string for slice with invalid content type
+Set content type to the empty string for slice with no content type 

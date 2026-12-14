@@ -1,0 +1,4 @@
+# The generated RegExp row's upstream total is its files, one test each
+
+A pattern means the same in strict and sloppy code, and the row runs every file in its three directories, so upstream equals ran.
+The rest of `built-ins/RegExp` is not added as unrun files: JSInterpreter's `test262 built-ins` row already counts it, and counting it twice would inflate the JavaScript area.

@@ -1,0 +1,1 @@
+# The insecure requests policy is a value (`InsecureRequestsPolicy`) the caller keeps on its environment and copies into nested browsing contexts, rather than state here, since there are no environments here

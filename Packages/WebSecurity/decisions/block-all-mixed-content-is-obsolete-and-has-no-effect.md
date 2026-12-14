@@ -1,0 +1,1 @@
+# `block-all-mixed-content` is obsolete and has no effect, as the Mixed Content spec now upgrades or blocks everything; the `opt-in` deliveries in `mixed-content/spec.src.json` expect the same results as none

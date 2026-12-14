@@ -1,0 +1,1 @@
+# Identifiers drop one leading underscore, as [Names](https://webidl.spec.whatwg.org/#idl-names) says; `IDLWriter` adds one back when a name would otherwise read as a keyword or starts with an underscore

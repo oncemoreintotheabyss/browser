@@ -1,0 +1,1 @@
+# The `<a>` and `<area>` variants of the upstream tests (`a-element*.html`, `a-element*.xhtml`, `url-setters-a-area.window.js`, the element two thirds of `toascii.window.js`) are run and reported by HTMLElements, which implements `HTMLHyperlinkElementUtils`, as `wpt url a and area`; this package leaves them out of its report so they are not counted twice

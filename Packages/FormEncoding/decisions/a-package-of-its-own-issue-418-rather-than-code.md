@@ -1,0 +1,1 @@
+# A package of its own (issue 418) rather than code in WebURL (whose scope leaves out `application/x-www-form-urlencoded`), Fetch (which sends bodies but does not build them), or an engine package (the encodings are the same for every engine and need no DOM)

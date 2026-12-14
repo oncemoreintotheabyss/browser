@@ -1,0 +1,5 @@
+# Typed arrays are an object kind; their buffers are bytes in a side map
+
+A typed array's numeric keys reach every internal method, through prototype walks too ([[Get]] on an object inheriting from a typed array never looks past it for `"1.5"`), so the kind lives where those walks are: `.typedArray` rows, with the view in a side map keyed by row and each ArrayBuffer's `[UInt8]` in another, both freed with the object.
+The heap knows only what the internal methods need (where the bytes are, whether the buffer is detached, how long it is now); constructing, detaching, resizing, and transferring are the interpreter's, done by changing `ArrayBufferData`.
+Rejected: having the interpreter intercept typed arrays before calling the heap (more than a hundred call sites, and the heap's own prototype walks would still treat a typed array as ordinary); a generic "exotic, ask the interpreter" result from every internal method (the same call sites, each handling a new case, for a kind the heap can answer itself without user code); and the bytes as `InternalSlots` values (a `JSValue` per byte, and the heap would have to interpret slots it promises not to).

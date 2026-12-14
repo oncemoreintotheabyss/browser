@@ -1,0 +1,1 @@
+# The scroll view lives as long as the page; a new document replaces only the canvas inside it (`.id` on the canvas), and the scroll view fills the space it is given (`maxWidth` and `maxHeight` infinite) rather than hugging the canvas, which made the viewport the width of the last rendering

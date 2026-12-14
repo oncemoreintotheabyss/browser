@@ -1,0 +1,3 @@
+# Extended attributes Web IDL defines are checked for where they appear and which syntax they take, from a table with one entry per attribute; the old names Web IDL renamed (`[TreatNullAs]`, `[NamedConstructor]`, `[Constructor]` and the rest, from its sections' old identifiers) are errors naming the replacement; those other specifications define (HTML's `[CEReactions]`, `[HTMLConstructor]`, `[Reflect]` family, `[Serializable]`, `[Transferable]`, and WebGL's `[WebGLHandlesContextLoss]`) are recognized by name only; any other is a warning
+
+Rejected: guessing where other specifications' attributes may appear.

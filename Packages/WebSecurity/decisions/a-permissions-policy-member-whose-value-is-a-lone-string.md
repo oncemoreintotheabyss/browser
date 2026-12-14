@@ -1,0 +1,1 @@
+# A `Permissions-Policy` member whose value is a lone string is read as a one-item list, as the structured header serialization (5.2) allows; the construct algorithm (9.2) alone would give it an empty allowlist

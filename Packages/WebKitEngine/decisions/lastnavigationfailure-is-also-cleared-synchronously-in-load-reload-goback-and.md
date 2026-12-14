@@ -1,0 +1,1 @@
+# `lastNavigationFailure` is also cleared synchronously in `load`, `reload`, `goBack`, and `goForward`, not only when the watcher sees `startedProvisionalNavigation`, so a retry never shows the old failure for a moment

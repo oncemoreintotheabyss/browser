@@ -1,0 +1,1 @@
+# `stringifier DOMString ();` is a syntax error: the current grammar's [StringifierRest](https://webidl.spec.whatwg.org/#prod-StringifierRest) only allows `;` or an attribute. webidl2.js still accepts it; its two syntax cases that use it are expected failures

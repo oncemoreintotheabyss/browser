@@ -1,0 +1,1 @@
+# The pipeline is called directly rather than through RenderPage's `PagePipeline`: the page needs the styled document and fragment tree, not a PNG, and depending on a command-line tool's package for that would be backwards

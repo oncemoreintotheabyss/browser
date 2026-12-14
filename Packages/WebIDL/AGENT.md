@@ -1,38 +1,59 @@
 # WebIDL
 
-Read the repo's root `AGENT.md` first. This file adds what is specific to this package.
+Read the repo's root `AGENT.md` first.
+This file adds what is specific to this package.
 
 ## Scope
 
-A parser and validator for [Web IDL](https://webidl.spec.whatwg.org/), the interface definition language of every web standard, producing a plain-data model of IDL definitions with partials and mixins merged in. It is the base for the JavaScript bindings (the plan's J11 and J12), and for DevTools and documentation. It does not generate bindings and does not depend on the JavaScript engine.
+A parser and validator for [Web IDL](https://webidl.spec.whatwg.org/), the interface definition language of every web standard, producing a plain-data model of IDL definitions with partials and mixins merged in.
+It is the base for the JavaScript bindings (the plan's J11 and J12), and for DevTools and documentation.
+It does not generate bindings and does not depend on the JavaScript engine.
 
-The parser follows the LL(1) grammar of the specification's [IDL grammar](https://webidl.spec.whatwg.org/#idl-grammar) appendix production by production. Each `parse<Production>` method in `Sources/WebIDL/Parser/` cites the production it implements; each file holds one family of productions. Each validation rule in `Sources/WebIDL/Validation/` quotes the sentence of the specification it checks.
+The parser follows the LL(1) grammar of the specification's [IDL grammar](https://webidl.spec.whatwg.org/#idl-grammar) appendix production by production.
+Each `parse<Production>` method in `Sources/WebIDL/Parser/` cites the production it implements; each file holds one family of productions.
+Each validation rule in `Sources/WebIDL/Validation/` quotes the sentence of the specification it checks.
 
 ## Contract
 
 - `IDLParser(source:sourceName:).parse() -> IDLFragment`: the definitions of one IDL source, in source order, and its syntax errors as `IDLDiagnostic`s.
-- `IDLModel(fragments:)`: the definitions of many fragments merged and validated. `interfaces` (`IDLMergedInterface`: the interface's own members, then its partials', then its included mixins', each an `IDLMergedMember` with an `IDLMemberOrigin` saying where it was declared), `interfaceMixins` and `namespaces` (`IDLMergedMemberContainer`), `dictionaries` (partials appended), `enumerations`, `typedefs`, `callbackFunctions`, `callbackInterfaces`, all keyed by identifier, and `diagnostics` (syntax errors, merge errors, validation errors and warnings; `errors` filters the warnings). Helpers: `namedTypeKind(_:)`, `resolvingTypedefs(_:)`, and on `IDLType`: `flattenedMemberTypes`, `numberOfNullableMemberTypes`, `includesNullableType`, `selfAndNestedTypes`.
-- The model, all `Sendable`, `Codable`, `Hashable` plain data: `IDLDefinition` (interface, interface mixin, callback interface, callback function, namespace, dictionary, enumeration, typedef, includes statement), `IDLMember` (constant, attribute, operation, constructor, `stringifier;`, iterable, async iterable, maplike, setlike), `IDLDictionaryMember`, `IDLArgument`, `IDLType` (with nullability and annotations), `IDLExtendedAttribute` (each syntax a case of its `Value`), `IDLConstantValue` (with `integerValue`), `IDLDefaultValue`. Definitions, members, arguments and extended attributes carry a `SourceLocation`.
-- `IDLWriter` writes definitions back as IDL text, one member per line, optionally with each line's source location; `writeFlattened(_:in:)` writes a merged interface with everything it inherits and includes, each group of members headed by where it was declared. The model's types are `CustomStringConvertible` as IDL.
+- `IDLModel(fragments:)`: the definitions of many fragments merged and validated.
+  `interfaces` (`IDLMergedInterface`: the interface's own members, then its partials', then its included mixins', each an `IDLMergedMember` with an `IDLMemberOrigin` saying where it was declared), `interfaceMixins` and `namespaces` (`IDLMergedMemberContainer`), `dictionaries` (partials appended), `enumerations`, `typedefs`, `callbackFunctions`, `callbackInterfaces`, all keyed by identifier, and `diagnostics` (syntax errors, merge errors, validation errors and warnings; `errors` filters the warnings).
+  Helpers: `namedTypeKind(_:)`, `resolvingTypedefs(_:)`, and on `IDLType`: `flattenedMemberTypes`, `numberOfNullableMemberTypes`, `includesNullableType`, `selfAndNestedTypes`.
+- The model, all `Sendable`, `Codable`, `Hashable` plain data: `IDLDefinition` (interface, interface mixin, callback interface, callback function, namespace, dictionary, enumeration, typedef, includes statement), `IDLMember` (constant, attribute, operation, constructor, `stringifier;`, iterable, async iterable, maplike, setlike), `IDLDictionaryMember`, `IDLArgument`, `IDLType` (with nullability and annotations), `IDLExtendedAttribute` (each syntax a case of its `Value`), `IDLConstantValue` (with `integerValue`), `IDLDefaultValue`.
+  Definitions, members, arguments and extended attributes carry a `SourceLocation`.
+- `IDLWriter` writes definitions back as IDL text, one member per line, optionally with each line's source location; `writeFlattened(_:in:)` writes a merged interface with everything it inherits and includes, each group of members headed by where it was declared.
+  The model's types are `CustomStringConvertible` as IDL.
 - `Lexer` and `Token` are public for tools that want the tokens.
 
-It consumes nothing from other packages. Its tests use `WPTSubtests` to count web-platform-tests' subtests.
+It consumes nothing from other packages.
+Its tests use `WPTSubtests` to count web-platform-tests' subtests.
 
 ## Conformance
 
 `script/bootstrap` fetches from two suites:
 
-- web-platform-tests' `interfaces/`, at the commit the other packages pin (`81d7e265`). It holds the IDL of every standard, copied from `@webref/idl`. `WPTInterfacesParseTests` parses every `.idl` file; files that do not parse are listed in `Tests/ExpectedFailures/wpt/interfaces.txt`. `WPTInterfacesValidationTests` merges and validates all of them together, as a browser would see them; every error found is listed, one per line, in `Validate/wpt/interfaces.txt` (kept apart with `keepingLists(under:)`, and not reported, since only the errors are known). Errors rather than files are listed so that one known error in `html.idl` cannot hide a new one.
-- web-platform-tests' `webidl/`, at the same commit: the ECMAScript binding rules (exceptions, conversions, legacy extended attributes). Its tests need generated bindings (#444) and a script engine, so `WPTWebIDLNotRunYetTests` skips every subtest `WPTSubtestCases` finds, in the "wpt webidl" row. `common/` and `resources/` are fetched so the counter can load their helpers.
-- [webidl2.js](https://github.com/w3c/webidl2.js) (MIT licensed) at `f4ceaded`, its `test/syntax` and `test/invalid` folders. `WebIDL2CorpusTests` checks that each file in `test/syntax/idl` parses (`webidl2.js/test/syntax/idl.txt` lists the ones that do not), and that parsing and validating each file in `test/invalid/idl` gives an error on the line webidl2.js's baseline names (`webidl2.js/test/invalid/idl.txt` would list the ones that do not).
+- web-platform-tests' `interfaces/`, at the commit the other packages pin (`81d7e265`).
+  It holds the IDL of every standard, copied from `@webref/idl`.
+  `WPTInterfacesParseTests` parses every `.idl` file; files that do not parse are listed in `Tests/ExpectedFailures/wpt/interfaces.txt`.
+  `WPTInterfacesValidationTests` merges and validates all of them together, as a browser would see them; every error found is listed, one per line, in `Validate/wpt/interfaces.txt` (kept apart with `keepingLists(under:)`, and not reported, since only the errors are known).
+  Errors rather than files are listed so that one known error in `html.idl` cannot hide a new one.
+- web-platform-tests' `webidl/`, at the same commit: the ECMAScript binding rules (exceptions, conversions, legacy extended attributes).
+  Its tests need generated bindings (#444) and a script engine, so `WPTWebIDLNotRunYetTests` skips every subtest `WPTSubtestCases` finds, in the "wpt webidl" row.
+  `common/` and `resources/` are fetched so the counter can load their helpers.
+- [webidl2.js](https://github.com/w3c/webidl2.js) (MIT licensed) at `f4ceaded`, its `test/syntax` and `test/invalid` folders.
+  `WebIDL2CorpusTests` checks that each file in `test/syntax/idl` parses (`webidl2.js/test/syntax/idl.txt` lists the ones that do not), and that parsing and validating each file in `test/invalid/idl` gives an error on the line webidl2.js's baseline names (`webidl2.js/test/invalid/idl.txt` would list the ones that do not).
 
-The ratchets run on ConformanceRunner. After making cases pass, run `CONFORMANCE_RATCHET=tighten script/test` to drop them from the lists. A new failure must be fixed, not listed. `WEBIDL_PRINT_DIAGNOSTICS=1` prints every diagnostic of the WPT and webidl2.js runs.
+The ratchets run on ConformanceRunner.
+After making cases pass, run `CONFORMANCE_RATCHET=tighten script/test` to drop them from the lists.
+A new failure must be fixed, not listed.
+`WEBIDL_PRINT_DIAGNOSTICS=1` prints every diagnostic of the WPT and webidl2.js runs.
 
 ### Known failures
 
 How many pass is on the conformance site's rows for [WPT `interfaces/` parsing](https://oncemoreintotheabyss.github.io/browser/spec/javascript/wpt-interfaces-parse/), [webidl2.js syntax](https://oncemoreintotheabyss.github.io/browser/spec/javascript/webidl2-js-syntax/), and [webidl2.js invalid](https://oncemoreintotheabyss.github.io/browser/spec/javascript/webidl2-js-invalid/).
 
-The files that do not parse, `mediacapture-surface-control.idl` and `webrtc-ice.idl`, declare a `constructor()` in a partial interface, which the grammar does not allow ([PartialInterfaceMember](https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember) has no `Constructor`). The rest of each partial interface is kept.
+The files that do not parse, `mediacapture-surface-control.idl` and `webrtc-ice.idl`, declare a `constructor()` in a partial interface, which the grammar does not allow ([PartialInterfaceMember](https://webidl.spec.whatwg.org/#prod-PartialInterfaceMember) has no `Constructor`).
+The rest of each partial interface is kept.
 
 The validation errors of the merged set are, as far as checked, real departures from the specification's text in the upstream IDL, not bugs here:
 
@@ -54,7 +75,10 @@ The validation errors of the merged set are, as far as checked, real departures 
 | `invalid-attribute-type` | a nullable dictionary attribute |
 | `invalid-annotated-type` | `[EnforceRange]` in a read only attribute |
 
-webidl2.js: every invalid file is rejected on the right line. The valid files that do not parse use syntax the specification has since dropped or never had: `stringifier DOMString ();` (stringifier operations), and extended attributes whose right-hand side is a list of strings or decimals. A syntax error in a member drops only that member, not its definition, so `operation-nameless.webidl`'s stringifier operation does not hide the nameless operations above it. A few invalid files pass on the right line for a different error than webidl2.js reports (an unknown type where webidl2.js names a migration, for example).
+webidl2.js: every invalid file is rejected on the right line.
+The valid files that do not parse use syntax the specification has since dropped or never had: `stringifier DOMString ();` (stringifier operations), and extended attributes whose right-hand side is a list of strings or decimals.
+A syntax error in a member drops only that member, not its definition, so `operation-nameless.webidl`'s stringifier operation does not hide the nameless operations above it.
+A few invalid files pass on the right line for a different error than webidl2.js reports (an unknown type where webidl2.js names a migration, for example).
 
 ### What is checked
 
@@ -66,7 +90,8 @@ Not yet checked: exposure sets being subsets of their interface's or parent's ([
 
 ## Example: `Node` and `Element`
 
-`IDLWriter().writeFlattened(_:in:)` over the whole of WPT's `interfaces/`, as `WPTFlattenedInterfaceTests` checks against `Tests/Fixtures/Flattened/`. `Node`:
+`IDLWriter().writeFlattened(_:in:)` over the whole of WPT's `interfaces/`, as `WPTFlattenedInterfaceTests` checks against `Tests/Fixtures/Flattened/`.
+`Node`:
 
 ```webidl
 [Exposed=Window]
@@ -298,43 +323,30 @@ interface Element : Node {
 
 ## Sketch: the binding generator
 
-For whoever builds Bindings once the interpreter (#207) has an embedding API. Not built; nothing here depends on it.
+For whoever builds Bindings once the interpreter (#207) has an embedding API.
+Not built; nothing here depends on it.
 
-Input: an `IDLModel` over the IDL the browser implements, with no errors but the listed ones. The generator should refuse to run on new errors, and map `WindowProxy` to `Window` and the SVG aliases to their geometry interfaces itself, since the IDL does not.
+Input: an `IDLModel` over the IDL the browser implements, with no errors but the listed ones.
+The generator should refuse to run on new errors, and map `WindowProxy` to `Window` and the SVG aliases to their geometry interfaces itself, since the IDL does not.
 
 Per interface, following [JavaScript binding](https://webidl.spec.whatwg.org/#javascript-binding):
 
-- The [interface object](https://webidl.spec.whatwg.org/#interface-object): a host function that throws unless the interface has constructor operations, in which case it runs [overload resolution](https://webidl.spec.whatwg.org/#js-overloads) over them; its `prototype`, `length`, `name`, its constants, and its static attributes and operations. Skipped for `[LegacyNoInterfaceObject]`; aliased for `[LegacyWindowAlias]`; extra factory functions for `[LegacyFactoryFunction]`.
-- The [interface prototype object](https://webidl.spec.whatwg.org/#interface-prototype-object), whose prototype is the parent interface's (or `%Object.prototype%`), with constants, an accessor pair per attribute ([attributes](https://webidl.spec.whatwg.org/#js-attributes): the getter checks `this` is a platform object implementing the interface, calls the implementation, converts the result; the setter converts the argument, or forwards for `[PutForwards]`, or redefines for `[Replaceable]`), a method per operation identifier ([operations](https://webidl.spec.whatwg.org/#js-operations), with overload resolution when overloaded), `toString` for a stringifier, `toJSON` for `[Default]`, `@@iterator` and friends for iterable, async iterable, maplike and setlike declarations, and `@@unscopables` for `[Unscopable]` members. `[LegacyUnforgeable]` members go on the instance instead. A `[Global]` interface puts its members on the global object itself.
+- The [interface object](https://webidl.spec.whatwg.org/#interface-object): a host function that throws unless the interface has constructor operations, in which case it runs [overload resolution](https://webidl.spec.whatwg.org/#js-overloads) over them; its `prototype`, `length`, `name`, its constants, and its static attributes and operations.
+  Skipped for `[LegacyNoInterfaceObject]`; aliased for `[LegacyWindowAlias]`; extra factory functions for `[LegacyFactoryFunction]`.
+- The [interface prototype object](https://webidl.spec.whatwg.org/#interface-prototype-object), whose prototype is the parent interface's (or `%Object.prototype%`), with constants, an accessor pair per attribute ([attributes](https://webidl.spec.whatwg.org/#js-attributes): the getter checks `this` is a platform object implementing the interface, calls the implementation, converts the result; the setter converts the argument, or forwards for `[PutForwards]`, or redefines for `[Replaceable]`), a method per operation identifier ([operations](https://webidl.spec.whatwg.org/#js-operations), with overload resolution when overloaded), `toString` for a stringifier, `toJSON` for `[Default]`, `@@iterator` and friends for iterable, async iterable, maplike and setlike declarations, and `@@unscopables` for `[Unscopable]` members.
+  `[LegacyUnforgeable]` members go on the instance instead.
+  A `[Global]` interface puts its members on the global object itself.
 - Members are taken from `IDLMergedInterface.members`, whose origins say which partial or mixin each came from; exposure (`[Exposed]`, `[SecureContext]`, `[CrossOriginIsolated]`) is the member's, else its origin's, else the interface's.
-- Conversions, per [JavaScript type mapping](https://webidl.spec.whatwg.org/#js-type-mapping): one Swift function per IDL type kind from a JavaScript value (ToNumber with `[Clamp]`/`[EnforceRange]` for integers, ToString for strings with `[LegacyNullToEmptyString]`, the brand check for interfaces, iterating for sequences, property enumeration for records, the callable check for callback functions, dictionary conversion in member order with defaults, union conversion in the specification's order) and one back. Generate these per type, not per member: the same type appears thousands of times. `IDLModel.resolvingTypedefs(_:)` gives the type to convert to; `IDLConstantValue.integerValue` gives default values.
+- Conversions, per [JavaScript type mapping](https://webidl.spec.whatwg.org/#js-type-mapping): one Swift function per IDL type kind from a JavaScript value (ToNumber with `[Clamp]`/`[EnforceRange]` for integers, ToString for strings with `[LegacyNullToEmptyString]`, the brand check for interfaces, iterating for sequences, property enumeration for records, the callable check for callback functions, dictionary conversion in member order with defaults, union conversion in the specification's order) and one back.
+  Generate these per type, not per member: the same type appears thousands of times.
+  `IDLModel.resolvingTypedefs(_:)` gives the type to convert to; `IDLConstantValue.integerValue` gives default values.
 - Dictionaries become Swift structs, enumerations Swift enums with their string values, callback functions and callback interfaces a wrapper that holds a persistent root to the JavaScript function.
 
 What it needs from the interpreter's embedding API (see `Packages/JSHeap/AGENT.md`, "Contract" and "How the DOM is expected to hold wrappers"): `makeHostFunction` with a function number in the embedder's table and a data value, so one generated table of Swift functions serves every attribute and operation; `makeObject(prototype:)` and `defineOwnProperty` to build interface and prototype objects; `setHostData(_:of:)` and `hostData(of:)` to tie a wrapper to its implementation; the `HostTracer` hook in `collectGarbage(hostTracer:)`; persistent roots for callbacks; weak references for the wrapper cache; and from the interpreter: calling a JavaScript function from Swift, throwing a `TypeError` or `DOMException` into JavaScript, creating and resolving promises, and a realm to hang each interface object on.
 
-DOM wrappers, as `Packages/DOM/AGENT.md` and `Packages/JSHeap/AGENT.md` describe: a wrapper is an ordinary object whose host data is its `NodeID`; the brand check reads the host data and asks `DOMTree` for the node's kind, which gives its most derived interface; Bindings keeps a per-tree table from `NodeID` to a weak reference, so the same node always yields the same object; during a collection the tracer marks every wrapper of a tree whose root was reached. Generated getters such as `Node.parentNode` call `DOMTree` with the `NodeID` and wrap the `NodeID` they get back.
+DOM wrappers, as `Packages/DOM/AGENT.md` and `Packages/JSHeap/AGENT.md` describe: a wrapper is an ordinary object whose host data is its `NodeID`; the brand check reads the host data and asks `DOMTree` for the node's kind, which gives its most derived interface; Bindings keeps a per-tree table from `NodeID` to a weak reference, so the same node always yields the same object; during a collection the tracer marks every wrapper of a tree whose root was reached.
+Generated getters such as `Node.parentNode` call `DOMTree` with the `NodeID` and wrap the `NodeID` they get back.
 
 ## Decisions
 
-Newest first. What was chosen, what was rejected, and why.
-
-- **The conformance report gets the three ratchets that count files**: "wpt interfaces parse", "webidl2.js syntax", and "webidl2.js invalid", under "JavaScript", the area of the language Web IDL binds to. The validation ratchet lists errors, not files, and has no total to report: its 166 errors are departures in upstream's IDL, not failures here.
-- Validation errors in WPT's `interfaces/` are ratcheted one error per line, not one file per line, because `html.idl` and others have a known error that would otherwise hide every new one.
-- Rules are applied as the specification's text says, even where upstream IDL departs from it (`[SameObject]` on `FrozenArray`, `{}` defaulting a `record`, `WindowProxy` as a type). Rejected: loosening rules to match common practice, because the point of the validator is to say where IDL and the specification disagree; the listed errors say what the binding generator must work around.
-- A setter's or deleter's matching getter may be inherited: `HTMLOptionsCollection` has an indexed setter and inherits its indexed getter from `HTMLCollection`, and an object implementing it has both.
-- A default value for a union type is accepted when it suits any of the flattened member types; a string default is accepted for a union with a string or enumeration member. The specification only describes the non-union cases.
-- Extended attributes Web IDL defines are checked for where they appear and which syntax they take, from a table with one entry per attribute; the old names Web IDL renamed (`[TreatNullAs]`, `[NamedConstructor]`, `[Constructor]` and the rest, from its sections' old identifiers) are errors naming the replacement; those other specifications define (HTML's `[CEReactions]`, `[HTMLConstructor]`, `[Reflect]` family, `[Serializable]`, `[Transferable]`, and WebGL's `[WebGLHandlesContextLoss]`) are recognized by name only; any other is a warning. Rejected: guessing where other specifications' attributes may appear.
-- A mixin's members are type-checked once, with the mixin, and an interface's members with the interface; rules about an interface as a whole (duplicates, overloads, stringifiers, special operations) run over the merged interface, mixins included. Diagnostics are deduplicated and sorted by location.
-- The merged model keeps where each member came from (`IDLMemberOrigin`) and each partial's extended attributes, since exposure and secure-context rules apply per partial and per mixin.
-- When definitions conflict, the first fragment's wins and the later one is reported; fragments are taken in the order given (the tests sort WPT's files by name).
-- Distinguishability treats an identifier that names nothing as distinguishable from everything, so an unknown type gives one error, not one per union it is in.
-- `IDLConstantValue.integerValue` gives an `integer` token's value as an `Int128`, which holds every IDL integer type's range; range checks use it.
-- An extended attribute that the grammar accepts but that matches none of the specification's syntaxes (such as `[X=(1.5)]` or `[X=("a", "b")]`) is kept with an `.unrecognized` value and reported as an error with the rule `extended-attribute-syntax`. Its definition still parses. Rejected: a warning, because a binding cannot interpret it; a syntax error that drops the definition, because the grammar accepts it.
-- The extended attribute syntaxes are those the specification now lists: no arguments, argument list, identifier, string, integer, decimal, wildcard, identifier list, integer list, named argument list. The parser first collects an extended attribute's tokens by the generic `ExtendedAttribute` production, as the grammar says, then sorts them into a syntax with a parser over just those tokens.
-- `stringifier DOMString ();` is a syntax error: the current grammar's [StringifierRest](https://webidl.spec.whatwg.org/#prod-StringifierRest) only allows `;` or an attribute. webidl2.js still accepts it; its two syntax cases that use it are expected failures.
-- After a syntax error the parser skips to the `;` that ends the definition (the first one outside brackets) and goes on, so one parse reports an error in each broken definition. A definition with a syntax error is left out of the fragment. A syntax error at the end of the input is placed at the last token, where the missing text belongs.
-- The model keeps numbers as the text they were written with (`.integer("0x1F")`), since an `unsigned long long` constant does not fit an `Int64` and a decimal does not round-trip through `Double`. Converting to the constant's type is the binding's job.
-- Identifiers drop one leading underscore, as [Names](https://webidl.spec.whatwg.org/#idl-names) says; `IDLWriter` adds one back when a name would otherwise read as a keyword or starts with an underscore.
-- Locations point at a definition's or member's identifier, or at its first keyword when it has none (constructors, iterable declarations, `stringifier;`). Columns count Unicode scalar values.
-- The model's types are prefixed `IDL` (`IDLInterface`, `IDLDictionary`, `IDLType`) so they do not collide with Swift's `Dictionary` or with other packages' `Attribute` and `Namespace`.
-- Fixtures are `Tests/Fixtures/<Kind>/name.webidl` with the expected listing next to them (`.tokens` for the lexer, `.parsed` for the parser: the definitions written back with locations, then the diagnostics; `.merged` and `.diagnostics` for the model). `WEBIDL_RECORD_FIXTURES=1` writes a missing listing; `CONFORMANCE_RATCHET=record` writes the expected-failure lists.
+Each decision is its own file in `decisions/`, added with `script/decision-add "Title"`: what was chosen, what was rejected, and why.

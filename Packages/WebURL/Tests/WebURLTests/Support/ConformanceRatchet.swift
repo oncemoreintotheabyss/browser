@@ -59,7 +59,7 @@ struct ConformanceRatchet {
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
     let row = ReportRow(
-      name: reportName, area: .url, suite: "wpt", path: reportedPath)
+      name: reportName, area: .url, suite: "wpt", path: reportedPath, spec: "url")
     try Ratchet(row: row, folders: Self.folders)
       .check(cases + skipped, sourceLocation: sourceLocation)
   }

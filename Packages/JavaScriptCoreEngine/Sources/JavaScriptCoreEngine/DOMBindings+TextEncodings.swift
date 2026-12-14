@@ -25,6 +25,10 @@ extension DOMBindings {
       let bytes = ByteString.bytes(of: arguments.string(1))
       return .string(arguments.textDecoder(0)?.decoder.decode(bytes, stream: arguments.boolean(2)))
     }
+    define("utf8Encode") { arguments in
+      let bytes = self.host.encodings?.utf8Encode(arguments.string(0))
+      return .string(bytes.map(ByteString.string(of:)))
+    }
   }
 }
 

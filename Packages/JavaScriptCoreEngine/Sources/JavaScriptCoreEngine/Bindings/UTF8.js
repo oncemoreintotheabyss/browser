@@ -79,4 +79,19 @@
   bindings.utf8Encode = utf8Encode;
   bindings.utf8Decode = utf8Decode;
   bindings.utf8DecodeWithoutBOM = utf8DecodeWithoutBOM;
+
+  // With the page's text encodings, UTF-8 is theirs, and the copies above are not used.
+  if (!native.hasTextEncodings()) return;
+
+  bindings.utf8Encode = (string) =>
+    bindings.fromByteString(native.utf8Encode(string.toWellFormed()));
+
+  // "UTF-8 decode" is a TextDecoder's, which removes a byte order mark unless it ignores
+  // it; "UTF-8 decode without BOM" one that ignores it.
+  const decodeWith = (ignoreBOM) => (bytes) => {
+    const decoder = native.makeTextDecoder("utf-8", false, ignoreBOM);
+    return native.decodeText(decoder, bindings.toByteString(bytes), false);
+  };
+  bindings.utf8Decode = decodeWith(false);
+  bindings.utf8DecodeWithoutBOM = decodeWith(true);
 })

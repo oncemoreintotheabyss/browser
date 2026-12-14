@@ -8,6 +8,12 @@ extension SwiftPage {
     scrollPosition = position / zoom
   }
 
+  /// Where a new content view starts scrolled, in the view's units: where
+  /// the last one was, so a tab shown again is where it was left.
+  var contentViewScrollOffset: Double {
+    scrollPosition * zoom
+  }
+
   /// Asks the content view to scroll to `position`, limited to how far the
   /// shown page scrolls.
   func scroll(to position: Double) {

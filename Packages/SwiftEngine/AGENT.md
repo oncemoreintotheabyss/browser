@@ -31,6 +31,7 @@ Consumed: `Engine`, `Page`, `NavigationFailure` from EngineInterface; `DocumentL
   A `BandView` shows its picture from the page's `BandImageCache`, keyed by `BandKey` (rendering, band, scale), and asks the cache to draw it off the main actor when it appears; the cache keeps the 24 most recently used pictures of the shown rendering.
   Taps go to `activateLink(at:)` and give the page the keyboard focus, hovering to `hover(at:)`, which sets the pointer.
   It reports its scroll offset (`scrollPositionDidChange(to:)`) and follows the page's `scrollRequest` through a `ScrollPosition`; scrolling keys go to `scroll(_:)` with a `KeyboardScroll`.
+  A new content view of the same page (its tab selected again) starts at `contentViewScrollOffset`, where the last one was scrolled.
 - Each `SessionHistoryEntry` holds a URL, the number of the document that shows it, and the scroll position saved when it was left.
   A commit saves the current position, then scrolls the new document (`SwiftPage+Scrolling`): to the entry's saved position on reload and traversal, else to the URL's fragment (`RenderedPage.scrollPosition(forFragment:)`, through `IndicatedPartFinder` and `HitTester.top(ofAny:)`), else to the top.
   A push to the same URL but for a fragment, and a traversal to an entry of the shown document, only scroll.

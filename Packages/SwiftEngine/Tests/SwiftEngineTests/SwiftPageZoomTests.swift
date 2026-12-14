@@ -40,4 +40,17 @@ import Typesetting
     #expect(page.scrollRequest?.position == 200)
     #expect(page.scrollPosition == 150)
   }
+
+  /// A tab shown again gets a new content view, which starts where the
+  /// last one was scrolled, in the view's zoomed units (issue 1506).
+  @Test func aNewContentViewStartsWhereThePageWasScrolled() async throws {
+    page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
+    page.zoom = 2
+    page.load(URL(string: FixtureTransport.url("tall.html").serialized)!)
+    try await wait { !page.isLoading && page.rendered != nil }
+
+    page.scrollPositionDidChange(to: 300)
+
+    #expect(page.contentViewScrollOffset == 300)
+  }
 }

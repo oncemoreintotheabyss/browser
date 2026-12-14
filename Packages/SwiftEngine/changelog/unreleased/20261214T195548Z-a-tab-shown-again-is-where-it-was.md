@@ -1,0 +1,1 @@
+- A tab shown again is where it was scrolled, rather than at the top.

@@ -1,0 +1,1 @@
+- Added fetch() to pages whose host fetches resources, answering through the page's ResourceFetching.

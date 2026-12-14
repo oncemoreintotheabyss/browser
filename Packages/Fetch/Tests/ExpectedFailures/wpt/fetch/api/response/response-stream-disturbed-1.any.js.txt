@@ -1,4 +1,0 @@
-Getting arrayBuffer after getting the Response body - not disturbed, not locked (body source: fetch)
-Getting blob after getting the Response body - not disturbed, not locked (body source: fetch)
-Getting json after getting the Response body - not disturbed, not locked (body source: fetch)
-Getting text after getting the Response body - not disturbed, not locked (body source: fetch)

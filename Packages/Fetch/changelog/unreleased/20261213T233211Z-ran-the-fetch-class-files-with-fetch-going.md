@@ -1,0 +1,1 @@
+- Ran the fetch() class files with fetch() going to wptserve, and mimesniff/mime-types/parsing.any.js whole, its Blob and File subtests included, through WPTTestharness.

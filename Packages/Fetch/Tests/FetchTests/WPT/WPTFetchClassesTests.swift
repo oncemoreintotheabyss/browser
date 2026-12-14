@@ -9,15 +9,22 @@ import WPTSubtests
 import WPTTestharness
 
 /// The `fetch/api/` files that test the `Headers`, `Request`, and `Response` classes and their
-/// bodies, run as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM
+/// bodies, and those that call `fetch()` on same-origin resources, run as a browser would:
+/// through `WPTTestharness`, in JavaScriptCore with the DOM
 /// bindings and upstream's `testharness.js`, the classes applying this package's header rules
-/// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`). Subtests that call `fetch()`, or
-/// need `TextDecoder`, BYOB readers, or `pipeTo()`, fail until the realm has them. A subtest
-/// `WPTSubtestCounter` counts beyond those the page registered fails, so a file's total does
-/// not shrink.
-@Suite struct WPTFetchClassesTests {
+/// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`), and `fetch()` going to wptserve
+/// through this package's `Fetcher` (`WPTPageFetcher`). Subtests that need `TextDecoder`, BYOB
+/// readers, or `pipeTo()` fail until the realm has them. A subtest `WPTSubtestCounter` counts
+/// beyond those the page registered fails, so a file's total does not shrink.
+@Suite(
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+struct WPTFetchClassesTests {
   static let files = [
     "fetch/api/abort/request.any.js",
+    "fetch/api/basic/historical.any.js",
+    "fetch/api/basic/split-byte-order-mark.any.js",
+    "fetch/api/basic/stream-safe-creation.any.js",
+    "fetch/api/basic/text-utf8.any.js",
     "fetch/api/body/formdata.any.js",
     "fetch/api/body/mime-type.any.js",
     "fetch/api/body/textstream.any.js",
@@ -42,16 +49,20 @@ import WPTTestharness
     "fetch/api/request/request-headers.any.js",
     "fetch/api/request/request-init-002.any.js",
     "fetch/api/request/request-init-contenttype.any.js",
+    "fetch/api/request/request-init-priority.any.js",
     "fetch/api/request/request-init-stream.any.js",
     "fetch/api/request/request-keepalive.any.js",
     "fetch/api/request/request-structure.any.js",
+    "fetch/api/response/json.any.js",
     "fetch/api/response/response-blob-realm.any.js",
+    "fetch/api/response/response-cancel-stream.any.js",
     "fetch/api/response/response-clone.any.js",
     "fetch/api/response/response-consume-empty.any.js",
     "fetch/api/response/response-consume-stream.any.js",
     "fetch/api/response/response-error-from-stream.any.js",
     "fetch/api/response/response-error.any.js",
     "fetch/api/response/response-from-stream.any.js",
+    "fetch/api/response/response-headers-guard.any.js",
     "fetch/api/response/response-init-001.any.js",
     "fetch/api/response/response-init-002.any.js",
     "fetch/api/response/response-init-contenttype.any.js",
@@ -71,11 +82,14 @@ import WPTTestharness
 
   @MainActor
   @Test(arguments: files)
-  func file(path: String) throws {
+  func file(path: String) async throws {
+    let server = try #require(WPTServer.current)
     let suite = Fixtures.package.appending(path: "Suites/wpt")
-    let results = try TestharnessPage(path: path, root: suite).run(
+    let page = TestharnessPage(path: path, root: suite)
+    let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs())
+      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
+      fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {
@@ -85,21 +99,5 @@ import WPTTestharness
       (name: Ratchet.escaped($0.id), passed: !$0.outcome.isFailure)
     }
     try Ratchet(upstreamPath: "wpt/" + path).check(outcomes)
-  }
-}
-
-/// No selectors: the fetch() API's pages do not query the document.
-private struct NoPageSelectors: SelectorParsing {
-  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
-    throw .syntax
-  }
-}
-
-/// No computed style: the fetch() API's pages do not read it.
-private struct NoPageComputedStyle: ComputedStyleReading {
-  func propertyValue(
-    _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
-  ) -> String {
-    ""
   }
 }

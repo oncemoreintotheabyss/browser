@@ -28,7 +28,7 @@ import WebURL
   private func run(_ file: String) async throws -> [CaseResult] {
     let ratchet = Ratchet(
       row: ReportRow(
-        name: "wpt url", area: .url, suite: "wpt", path: "url/resources/\(file)"))
+        name: "wpt url", area: .url, suite: "wpt", path: "url/resources/\(file)", spec: "url"))
     let adapter = JSONDataFile<URLTestCase>(
       file: ratchet.upstream,
       // Lone surrogates become U+FFFD, as they do when JavaScript hands the

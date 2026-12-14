@@ -51,6 +51,13 @@ public struct URLSearchParams: Sendable {
     let unprefixed = scalars.first == "?" ? String(scalars.dropFirst()) : query
     list = URLEncodedParser.parse(Array(unprefixed.utf8))
   }
+
+  /// `bytes` parsed as `application/x-www-form-urlencoded`, with no `?`
+  /// removed: a body's `formData()`. Bytes that are not UTF-8 survive
+  /// until percent-decoding is done, so `%`-escapes can complete them.
+  public init(urlEncoded bytes: [UInt8]) {
+    list = URLEncodedParser.parse(bytes)
+  }
   /// The number of pairs.
   public var size: Int { list.count }
 

@@ -28,6 +28,18 @@ struct URLEncodedParserTests {
     #expect(pairs("??a=b") == [["?a", "b"]])
   }
 
+  @Test func bytesAreParsedWithNoQuestionMarkRemoved() {
+    let params = URLSearchParams(urlEncoded: Array("?a=b".utf8))
+
+    #expect(params.list.map { [$0.name, $0.value] } == [["?a", "b"]])
+  }
+
+  @Test func bytesAreDecodedAsUTF8OnlyAfterPercentDecoding() {
+    let params = URLSearchParams(urlEncoded: [0xE2, 0x25, 0x38, 0x32, 0x25, 0x41, 0x43, 0x3D, 0xFF])
+
+    #expect(params.list.map { [$0.name, $0.value] } == [["\u{20AC}", "\u{FFFD}"]])
+  }
+
   @Test func namesAreComparedByCodePointNotCanonicalEquivalence() {
     var params = URLSearchParams("e\u{301}=1&\u{E9}=2")
     params.delete(name: "\u{E9}")

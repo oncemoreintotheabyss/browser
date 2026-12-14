@@ -17,6 +17,9 @@ struct AddressBar: View {
         // As wide as in the sketch it came from, narrower in a narrow window.
         .textFieldStyle(.plain)
         .frame(minWidth: 120, maxWidth: 315)
+        // Room inside the focus ring, so the text does not touch it.
+        .padding(.horizontal, 8)
+        .background(AddressFocusRing(isFocused: isFocused))
       #else
         .textFieldStyle(.roundedBorder)
         .frame(minWidth: 120, maxWidth: .infinity)

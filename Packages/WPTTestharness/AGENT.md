@@ -18,9 +18,9 @@ Not here yet: serving pages (wptserve, issue 1003), so pages that need the serve
 
 - `TestharnessPage(path:root:resources:)`: a page by its path in a checkout whose root folder is `root`.
   `resources`, when given, is where `/resources/` is, for pages kept outside a checkout (this package's fixtures).
-- `run(engine:selectors:computedStyle:headerRules:urls:forms:mimeTypes:)` runs it to the harness's completion and returns `TestharnessResults`: the harness status and message, each subtest's name, status, and message, and the exceptions page scripts did not catch.
-  `headerRules` and `urls`, when given, are the page's Fetch header rules and URL parser, for the `Headers`, `Response`, and `Request` classes; `forms` and `mimeTypes` its form encodings and MIME type parser, for `URLSearchParams` and form and blob bodies.
-- `run(engine:selectors:computedStyle:headerRules:urls:forms:mimeTypes:fetcher:) async`: the same, with the page's `fetch()` going to the caller's `ResourceFetching` (Fetch's tests back it with Fetch against wptserve).
+- `run(engine:selectors:computedStyle:headerRules:urls:forms:mimeTypes:encodings:)` runs it to the harness's completion and returns `TestharnessResults`: the harness status and message, each subtest's name, status, and message, and the exceptions page scripts did not catch.
+  `headerRules` and `urls`, when given, are the page's Fetch header rules and URL parser, for the `Headers`, `Response`, and `Request` classes; `forms` and `mimeTypes` its form encodings and MIME type parser, for `URLSearchParams` and form and blob bodies; `encodings` its text encodings, for `TextDecoder` and `TextEncoder`.
+- `run(engine:selectors:computedStyle:headerRules:urls:forms:mimeTypes:encodings:fetcher:) async`: the same, with the page's `fetch()` going to the caller's `ResourceFetching` (Fetch's tests back it with Fetch against wptserve).
 - `TestharnessResults.caseResults`: ConformanceRunner `CaseResult`s for `Ratchet.check(_:)`, one per subtest by name, plus `TestharnessResults.harnessCaseID` when the harness errored, timed out, never completed, or a script threw.
 
 The caller supplies the engine (`JavaScriptCoreEngine` today) and the page's `SelectorParsing` and `ComputedStyleReading`, built on `Selectors` and `Style`; this package depends on neither.

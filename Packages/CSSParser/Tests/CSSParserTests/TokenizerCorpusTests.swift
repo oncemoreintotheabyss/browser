@@ -20,7 +20,8 @@ func tokenizerCorpusMatchesExpectedFailures(folder: String) throws {
     }
   }
   let row = ReportRow(
-    name: "css-tokenizer-tests", area: .css, suite: "css-tokenizer-tests", path: folder)
+    name: "css-tokenizer-tests", area: .css, suite: "css-tokenizer-tests", path: folder,
+    spec: "css-syntax-3")
   try Ratchet(row: row, folders: PackageFolders(package: TokenizerCorpus.packageFolder))
     .check(results)
 }

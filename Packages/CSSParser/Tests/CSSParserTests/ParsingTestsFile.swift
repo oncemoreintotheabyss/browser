@@ -36,7 +36,8 @@ struct ParsingTestsFile {
   /// listed in `Tests/ExpectedFailures/css-parsing-tests/<name>.json.txt`.
   var ratchet: Ratchet {
     let row = ReportRow(
-      name: "css-parsing-tests", area: .css, suite: "css-parsing-tests", path: "\(name).json")
+      name: "css-parsing-tests", area: .css, suite: "css-parsing-tests", path: "\(name).json",
+      spec: "css-syntax-3")
     return Ratchet(row: row, folders: PackageFolders(package: TokenizerCorpus.packageFolder))
   }
 }

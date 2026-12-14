@@ -1,0 +1,1 @@
+sec-fetch-storage-access - Cross-site, init: mode=no-cors, credentials=include

@@ -58,6 +58,9 @@ enum NativeResult {
   case nodes([NodeID])
   case nothing
   case number(Int)
+  /// A native object, which the script holds as an opaque wrapper that keeps it alive; nil
+  /// is `null`.
+  case object(NSObject?)
   case string(String?)
   case strings([String])
 }

@@ -1,0 +1,1 @@
+- Added TextDecoder, which decodes every encoding with the page's TextEncodings.

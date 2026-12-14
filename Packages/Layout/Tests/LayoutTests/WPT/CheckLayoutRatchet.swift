@@ -20,6 +20,8 @@ struct CheckLayoutRatchet: SuiteAdapter {
   let name: String
   /// The folder in the checkout, for example `css/css-flexbox`.
   let path: String
+  /// The browser-specs shortname of the spec the row measures, for example `css-flexbox-1`.
+  var spec: String?
   /// The root of the web-platform-tests checkout.
   var suiteRoot = Fixtures.packageFolder.appending(path: "Suites/wpt")
 
@@ -44,7 +46,7 @@ struct CheckLayoutRatchet: SuiteAdapter {
 
   /// Runs every page, reports the row, and checks the failures against the list.
   func run() async throws {
-    let row = ReportRow(name: name, area: .css, suite: "wpt", path: path)
+    let row = ReportRow(name: name, area: .css, suite: "wpt", path: path, spec: spec)
     let ratchet = Ratchet(row: row, folders: PackageFolders(package: Fixtures.packageFolder))
     try await ratchet.run(self) { page in
       let outcome = try await CheckLayoutPage(file: page.input, suiteRoot: suiteRoot).outcome()

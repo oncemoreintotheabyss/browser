@@ -30,26 +30,18 @@ extension DOMBindings {
     let headers = stride(from: 0, to: flat.count - 1, by: 2).map {
       HeaderEntry(name: flat[$0], value: flat[$0 + 1])
     }
+    let body = arguments.optionalString(2).map(ByteString.bytes(of:))
     return ResourceRequest(
-      method: field(0), url: field(1), headers: headers,
-      body: arguments.optionalString(2).map(bytes(of:)), mode: field(2), credentials: field(3),
-      cache: field(4), redirect: field(5), referrer: field(6), referrerPolicy: field(7),
-      integrity: field(8))
+      method: field(0), url: field(1), headers: headers, body: body, mode: field(2),
+      credentials: field(3), cache: field(4), redirect: field(5), referrer: field(6),
+      referrerPolicy: field(7), integrity: field(8))
   }
 
   private static func answerArguments(_ response: ResourceResponse) -> [Any] {
     [
       response.type, response.status, response.statusText,
-      response.headers.flatMap { [$0.name, $0.value] }, byteString(of: response.body),
+      response.headers.flatMap { [$0.name, $0.value] }, ByteString.string(of: response.body),
       response.urlList,
     ]
-  }
-
-  private static func bytes(of byteString: String) -> [UInt8] {
-    byteString.unicodeScalars.map { UInt8(truncatingIfNeeded: $0.value) }
-  }
-
-  private static func byteString(of bytes: [UInt8]) -> String {
-    String(String.UnicodeScalarView(bytes.map { Unicode.Scalar($0) }))
   }
 }

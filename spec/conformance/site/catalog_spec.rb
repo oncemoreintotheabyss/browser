@@ -14,6 +14,7 @@ RSpec.describe Conformance::Site::Catalog do
     areas = catalog.areas.transform_values { it.map(&:name).sort }
 
     expect(areas).to eq(
+      'CSS'        => ['css big', 'css small'],
       'HTML'       => ['html5lib tree'],
       'JavaScript' => ['test262 built-ins', 'webidl2.js syntax'],
       'Networking' => ['wpt fetch', 'wpt referrer-policy']

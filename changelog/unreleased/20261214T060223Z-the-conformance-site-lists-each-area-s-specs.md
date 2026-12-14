@@ -1,0 +1,1 @@
+- The conformance site lists each area's specs by how much of upstream passes, the most first, and checks a finished area on the home page.

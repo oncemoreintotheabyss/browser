@@ -44,6 +44,16 @@ RSpec.describe Conformance::Site::Pages do
     expect(page('html')).to include('<td>✅ <a href="html5lib-tree/">html5lib tree</a>')
   end
 
+  it 'marks a finished area with a check before its name on the home page' do
+    expect(page('.')).to include('<td>✅ <a href="html/">HTML</a>', '<td><a href="networking/">Networking</a>')
+  end
+
+  it 'lists an area’s specs by the share of upstream passing, the most first' do
+    css = page('css')
+
+    expect(css.index('css small')).to be < css.index('css big')
+  end
+
   it 'links each file to its upstream source' do
     revision = '81d7e265a21b36ca4e752e6359d2024d8fffba78'
     link = "https://github.com/web-platform-tests/wpt/blob/#{revision}/fetch/api/one.any.js"

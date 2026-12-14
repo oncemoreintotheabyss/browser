@@ -26,6 +26,16 @@ RSpec.describe Conformance::Site::Tally do
     end
   end
 
+  describe '#share' do
+    it 'is the passing tests over the upstream total' do
+      expect(tally('Alpha/wpt-fetch-one.json').share).to eq(Rational(3, 7))
+    end
+
+    it 'is zero when there are no upstream tests' do
+      expect(described_class.zero.share).to eq(0)
+    end
+  end
+
   describe '#complete?' do
     it 'is true when every upstream test passes' do
       expect(tally('Alpha/wpt-fetch-two.json')).to be_complete

@@ -7,7 +7,7 @@
 <%- areas.each do |area, specs| -%>
 <%- total = totals.fetch(area) -%>
 <tr>
-<td><a href="<%= Conformance::Site.slug(area) %>/"><%= page.h(area) %></a></td>
+<td><%= total.complete? ? '✅ ' : '' %><a href="<%= Conformance::Site.slug(area) %>/"><%= page.h(area) %></a></td>
 <td class="number"><%= page.thousands(total.passing) %></td>
 <td class="number"><%= page.upstream_label(total) %></td>
 <td class="size"><%= page.bar(total) %></td>

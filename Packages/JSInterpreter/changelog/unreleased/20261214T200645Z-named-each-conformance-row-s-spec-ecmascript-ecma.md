@@ -1,0 +1,1 @@
+- Named each conformance row's spec (ecmascript, ecma-402, wasm-core-2, wasm-js-api-2, html), so the report shows its standing upstream; JSONTestSuite names none, as browser-specs lists no JSON standard.

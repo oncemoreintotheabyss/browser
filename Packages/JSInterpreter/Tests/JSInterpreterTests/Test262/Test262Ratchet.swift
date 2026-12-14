@@ -26,7 +26,7 @@ struct Test262Ratchet {
       var ratchet = Ratchet(
         row: ReportRow(
           name: "test262 \(folder)", area: .javaScript, suite: "test262",
-          path: "test/\(directory)"),
+          path: "test/\(directory)", spec: folder == "intl402" ? "ecma-402" : "ecmascript"),
         folders: folders)
       ratchet.isReported = !Test262.isPartial && !outcomes.isEmpty
       try ratchet.check(outcomes, sourceLocation: sourceLocation)

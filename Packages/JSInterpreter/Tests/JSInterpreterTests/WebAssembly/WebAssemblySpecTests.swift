@@ -29,7 +29,8 @@ import Testing
       }
       let ratchet = Ratchet(
         row: ReportRow(
-          name: "WebAssembly spec core", area: .javaScript, suite: "wasm-spec", path: path),
+          name: "WebAssembly spec core", area: .javaScript, suite: "wasm-spec", path: path,
+          spec: "wasm-core-2"),
         folders: folders)
       try ratchet.check(outcomes)
     }

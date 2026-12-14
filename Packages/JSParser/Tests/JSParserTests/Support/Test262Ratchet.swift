@@ -25,7 +25,8 @@ struct Test262Ratchet {
     for path in Set(directories).union(listed).sorted() {
       let outcomes = results[String(path.dropFirst("test/".count))] ?? []
       var ratchet = Ratchet(
-        row: ReportRow(name: name, area: .javaScript, suite: "test262", path: path),
+        row: ReportRow(
+          name: name, area: .javaScript, suite: "test262", path: path, spec: "ecmascript"),
         folders: folders)
       ratchet.isReported = !outcomes.isEmpty
       try ratchet.check(outcomes, sourceLocation: sourceLocation)

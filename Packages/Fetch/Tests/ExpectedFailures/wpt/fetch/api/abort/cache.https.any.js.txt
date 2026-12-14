@@ -1,0 +1,2 @@
+Signals are not stored in the cache API
+Signals are not stored in the cache API, even if they're already aborted

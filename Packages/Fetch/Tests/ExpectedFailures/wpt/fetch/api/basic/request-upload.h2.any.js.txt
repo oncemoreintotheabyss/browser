@@ -1,0 +1,12 @@
+(harness)
+Feature detect for POST with ReadableStream
+Feature detect for POST with ReadableStream, using request object
+Fetch with POST with ReadableStream
+Fetch with POST with ReadableStream on 421 response should return the response and not retry.
+Fetch with POST with empty ReadableStream
+ReadbleStream should be closed on signal.abort
+Streaming upload should fail on a 401 response
+Streaming upload with body containing a String
+Streaming upload with body containing a number
+Streaming upload with body containing null
+Synchronous feature detect fails if feature unsupported

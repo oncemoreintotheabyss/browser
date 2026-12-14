@@ -130,8 +130,11 @@ final class HTTP3TestSession: HTTP3Session {
     stream.deliver(bytes)
     let waiter = state.withLock { state -> CheckedContinuation<(any HTTP3Stream)?, Never>? in
       state.serverStreams.append(stream)
-      defer { state.acceptWaiter = nil }
-      return state.acceptWaiter
+      guard let waiter = state.acceptWaiter else { return nil }
+      // The waiting client takes this stream, so it counts as accepted.
+      state.acceptWaiter = nil
+      state.acceptedCount += 1
+      return waiter
     }
     waiter?.resume(returning: stream)
     return stream

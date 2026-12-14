@@ -29,6 +29,7 @@ final class DOMBindings {
   static let scripts = [
     "Interfaces",
     "UTF8",
+    "ByteStrings",
     "TextEncoder",
     "DOMException",
     "DOMStringMap",

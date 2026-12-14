@@ -1,0 +1,1 @@
+- A response whose buffered body does not decode is handed on, and reading its body fails, rather than being a network error.

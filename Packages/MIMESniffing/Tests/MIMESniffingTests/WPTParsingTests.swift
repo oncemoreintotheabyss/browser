@@ -9,14 +9,15 @@ import Testing
 /// `Content-Type: <input>`, which Fetch's "extract a MIME type" decides: serialized, or empty on
 /// failure.
 ///
-/// Not run here: the "(Blob/File)" half, which needs the File API, and the inputs that are not
-/// header values (a code point above U+00FF, or NUL, LF, or CR), which test that `Request` and
-/// `Response` throw, Fetch's header value check. Inputs with leading or trailing HTTP whitespace
-/// have no "(Request/Response)" test upstream.
+/// Only these subtests are reported here, with an upstream total of their own. Fetch runs the
+/// whole page through WPTTestharness and reports the rest: "Loading data…", the "(Blob/File)"
+/// half, and the "(Request/Response)" subtests whose input is not a header value (a code point
+/// above U+00FF, or NUL, LF, or CR), which test Fetch's header value check. Inputs with leading
+/// or trailing HTTP whitespace have no "(Request/Response)" test upstream.
 @Suite struct WPTParsingTests {
   static let upstreamFile = "mimesniff/mime-types/parsing.any.js"
 
-  @Test func requestAndResponse() async throws {
+  @Test func requestAndResponse() throws {
     var outcomes: [(name: String, outcome: Outcome)] = []
     for fileName in ["mime-types.json", "generated-mime-types.json"] {
       let cases = try MIMETypeTests.parsingFile(fileName).cases().map(\.input)
@@ -30,13 +31,7 @@ import Testing
       }
     }
     #expect(WPTNotRunYetTests.filesRun.contains(Self.upstreamFile))
-    try await WPTConformance.runPorted(Self.upstreamFile, outcomes: outcomes) { name in
-      if name.hasSuffix(" (Blob/File)") { return .needsFeature("the File API") }
-      if name.hasSuffix(" (Request/Response)") {
-        return .other("Fetch's header value check, which Fetch decides")
-      }
-      return .needsScripting
-    }
+    try WPTConformance.checkPortedPart(Self.upstreamFile, outcomes: outcomes)
   }
 
   /// What the file's `isByteCompatible` calls "compatible": no leading or trailing HTTP

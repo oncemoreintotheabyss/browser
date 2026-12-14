@@ -1,0 +1,1 @@
+- Reported only parsing.any.js's ported Request/Response subtests, with an upstream total of their own, since Fetch now runs and reports the rest of the file.

@@ -54,6 +54,26 @@ enum WPTConformance {
     }
   }
 
+  /// Checks and reports only the ported subtests of a file another package runs the rest
+  /// of, so that each subtest counts once: the result's upstream total is the ported ones. A
+  /// ported case upstream has no subtest for fails the test.
+  static func checkPortedPart(
+    _ path: String,
+    outcomes: [(name: String, outcome: Outcome)],
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
+    let ported = numbered(outcomes)
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let results = try WPTSubtestCases(file: file).cases().compactMap { testCase in
+      ported[testCase.id].map { CaseResult(id: testCase.id, outcome: $0) }
+    }
+    let upstream = Set(results.map(\.id))
+    for name in ported.keys.sorted() where !upstream.contains(name) {
+      Issue.record("\(path): no upstream subtest is named \(name)", sourceLocation: sourceLocation)
+    }
+    try ratchet(path).check(results, sourceLocation: sourceLocation)
+  }
+
   /// The outcomes by ID, a repeated name numbered as `WPTSubtestCases` numbers it.
   private static func numbered(_ outcomes: [(name: String, outcome: Outcome)]) -> [String: Outcome]
   {

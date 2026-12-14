@@ -1,0 +1,1 @@
+- Changed CI: a package's Markdown docs (AGENT.md, changelog fragments, decisions) no longer make CI build and test it.

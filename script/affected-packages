@@ -10,8 +10,9 @@
 # Runs on Linux as well as macOS, so CI can work this out without using a
 # macOS runner.
 #
-# A package is affected when a file inside it changed, or when a package it
-# depends on is affected. With --apps the apps in Apps/ are printed instead:
+# A package is affected when a file inside it changed, other than its Markdown
+# docs (see BuildInputs.package_build_input?), or when a package it depends on
+# is affected. With --apps the apps in Apps/ are printed instead:
 # an app is affected when a file inside it changed, or when a package its
 # Xcode project references is affected. A change to one of the repo-level
 # files that package and app jobs read (listed in script/lib/build_inputs.rb)
@@ -47,7 +48,8 @@ def referenced_packages(app_directory)
 end
 
 def affected_packages(packages:, changed:, root:)
-  changed_packages = changed.filter_map { it.split('/')[1] if it.start_with?('Packages/') }.uniq & packages
+  inputs = changed.select { it.start_with?('Packages/') && BuildInputs.package_build_input?(it) }
+  changed_packages = inputs.map { it.split('/')[1] }.uniq & packages
 
   PackageGraph.new(root:).with_dependents(changed_packages)
 end

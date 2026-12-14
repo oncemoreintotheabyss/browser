@@ -23,4 +23,14 @@ module BuildInputs
   module_function
 
   def every_build?(path) = EVERY_BUILD.include?(path)
+
+  # Whether a changed file under Packages/<Name>/ can change that package's
+  # build. Its Markdown docs (AGENT.md, CHANGELOG.md, changelog fragments,
+  # decisions) cannot, and the repo lint job checks them; Markdown under
+  # Sources/ or Tests/ can, since a build or a test may read it.
+  def package_build_input?(path)
+    return true unless path.end_with?('.md')
+
+    %w[Sources Tests].include?(path.split('/')[2])
+  end
 end

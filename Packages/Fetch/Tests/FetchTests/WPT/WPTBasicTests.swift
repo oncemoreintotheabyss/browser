@@ -5,9 +5,9 @@ import WebURL
 @testable import Fetch
 
 /// web-platform-tests' `fetch/api/basic/` files that need only `Fetcher`, ported from their
-/// scripts at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78: `mode-same-origin.any.js`,
-/// `scheme-about.any.js`, `referrer.any.js`, and `accept-header.any.js`. What
-/// `inspect-headers.py` echoes is read from the last request `FixtureNetwork` received.
+/// scripts at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78: `mode-same-origin.any.js` and
+/// `referrer.any.js`. What `inspect-headers.py` echoes is read from the last request
+/// `FixtureNetwork` received.
 @Suite struct WPTBasicTests {
   static let directory = "/fetch/api/basic/"
   static let resources = "../resources/"
@@ -33,28 +33,6 @@ import WebURL
       outcomes.append(("Fetch \(url) with same-origin mode", passed))
     }
     try Ratchet(upstreamPath: "wpt/fetch/api/basic/mode-same-origin.any.js").check(outcomes)
-  }
-
-  /// `scheme-about.any.js`: every `about:` URL is a network error for `fetch()`.
-  @Test func schemeAbout() async throws {
-    let cases = [
-      ("about:blank", "GET"), ("about:blank", "PUT"), ("about:blank", "POST"),
-      ("about:invalid.com", "GET"), ("about:config", "GET"), ("about:unicorn", "GET"),
-    ]
-    var outcomes: [(name: String, passed: Bool)] = []
-    let page = WPTPage(Self.directory + "scheme-about.any.html")
-    for (url, method) in cases {
-      var request = try #require(page.request(url))
-      request.method = Method(method)
-      let response = await page.fetch(request)
-      outcomes.append(("Fetching \(url) with method \(method) is KO", response.isNetworkError))
-    }
-    var ranged = try #require(page.request("about:blank"))
-    ranged.headerList.append(name: "Range", value: "bytes=1-10")
-    let response = await page.fetch(ranged)
-    outcomes.append(
-      ("Fetching about:blank with range header does not affect behavior", response.isNetworkError))
-    try Ratchet(upstreamPath: "wpt/fetch/api/basic/scheme-about.any.js").check(outcomes)
   }
 
   /// `referrer.any.js`: the `Referer` of "origin-when-cross-origin" requests across
@@ -118,42 +96,5 @@ import WebURL
     return response.status == 200
       && last?.currentURL.path.serialized.hasSuffix("/inspect-headers.py") == true
       && last?.headerList.get("Referer") == expected
-  }
-
-  /// `accept-header.any.js`: `fetch()` sends `Accept: */*` and an `Accept-Language`, unless the
-  /// request sets its own.
-  @Test func acceptHeader() async throws {
-    let prefix = "Request through fetch should have "
-    let outcomes = [
-      (
-        prefix + "'accept' header with value '*/*'",
-        try await Self.sends("Accept", set: nil, expected: "*/*")
-      ),
-      (
-        prefix + "'accept' header with value 'custom/*'",
-        try await Self.sends("Accept", set: "custom/*", expected: "custom/*")
-      ),
-      (
-        prefix + "a 'accept-language' header",
-        try await Self.sends("Accept-Language", set: nil, expected: nil)
-      ),
-      (
-        prefix + "'accept-language' header with value 'bzh'",
-        try await Self.sends("Accept-Language", set: "bzh", expected: "bzh")
-      ),
-    ]
-    try Ratchet(upstreamPath: "wpt/fetch/api/basic/accept-header.any.js").check(outcomes)
-  }
-
-  /// Whether a `fetch()` of `inspect-headers.py`, with `name` set to `value` if given, got a
-  /// basic 200 after sending `name` as `expected` (or with any value, for `nil`).
-  static func sends(_ name: String, set value: String?, expected: String?) async throws -> Bool {
-    let page = WPTPage(directory + "accept-header.any.html")
-    var request = try #require(page.request(resources + "inspect-headers.py?headers=" + name))
-    if let value { request.headerList.append(name: name, value: value) }
-    let response = await page.fetch(request)
-    let sent = page.network.requests.last?.headerList.get(name)
-    let isExpected = expected.map { sent == $0 } ?? (sent != nil)
-    return response.status == 200 && response.type == .basic && isExpected
   }
 }

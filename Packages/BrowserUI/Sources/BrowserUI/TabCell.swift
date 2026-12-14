@@ -3,7 +3,7 @@ import SwiftUI
 
 /// One tab in the tabs drawer, drawn as the drawer's layout says. The
 /// selected tab is highlighted, and the others are dimmed when Settings
-/// says so.
+/// says so. While the pointer is over it, a button closes it.
 struct TabCell: View {
   let tab: BrowserTabViewModel
   let layout: TabsLayout
@@ -14,6 +14,9 @@ struct TabCell: View {
   let showsEngineName: Bool
 
   let settings: DrawerSettings
+  let close: () -> Void
+
+  @State private var isHovering = false
 
   var body: some View {
     content
@@ -23,6 +26,16 @@ struct TabCell: View {
       .accessibilityElement(children: .ignore)
       .accessibilityLabel(tab.title)
       .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+      .accessibilityAction(named: "Close Tab", close)
+      // Outside the cell's accessibility element, so the button stays a
+      // button of its own.
+      .overlay(alignment: closeButtonAlignment) {
+        if isHovering {
+          TabCloseButton(action: close)
+            .padding(closeButtonInset)
+        }
+      }
+      .onHover { isHovering = $0 }
       // A fresh snapshot each time the page finishes loading, while the
       // layout shows them.
       .task(id: [tab.isLoading, layout.showsSnapshots]) {
@@ -90,6 +103,20 @@ struct TabCell: View {
       }
       .padding(.horizontal, 2)
     }
+  }
+
+  /// Where the close button sits: at the end of a row, else over the top
+  /// leading corner.
+  private var closeButtonAlignment: Alignment {
+    layout == .iconAndTitle ? .trailing : .topLeading
+  }
+
+  /// How far the close button sits in from the cell's edge: inside a row,
+  /// half over the corner of an icon or a snapshot.
+  private var closeButtonInset: EdgeInsets {
+    layout == .iconAndTitle
+      ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 6)
+      : EdgeInsets(top: -6, leading: -6, bottom: 0, trailing: 0)
   }
 
   /// How this tab's snapshot is drawn, as Settings says for the selected

@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The window's tabs, stacked down a drawer beside the page, in one of the
 /// layouts Settings offers, with the layout switcher at the top. A click
-/// selects a tab; its context menu closes it.
+/// selects a tab; its close button or its context menu closes it.
 struct TabsDrawer: View {
   let window: BrowserWindowViewModel
   let settings: DrawerSettings
@@ -40,7 +40,8 @@ struct TabsDrawer: View {
       isSelected: tab.id == window.selectedTab?.id,
       showsEngineName: window.offersEngineChoice
         && tab.engineIdentifier != window.engines.first?.identifier,
-      settings: settings
+      settings: settings,
+      close: { window.closeTab(id: tab.id) }
     )
     .onTapGesture { window.selectTab(id: tab.id) }
     .contextMenu {

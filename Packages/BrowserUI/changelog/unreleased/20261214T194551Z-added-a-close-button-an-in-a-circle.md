@@ -1,0 +1,1 @@
+- Added a close button, an ✕ in a circle, to each tab in the tabs drawer, shown while the pointer is over the tab.

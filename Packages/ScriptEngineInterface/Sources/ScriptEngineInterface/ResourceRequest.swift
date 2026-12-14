@@ -1,0 +1,68 @@
+/// A request as `fetch()` hands it to the page's ``ResourceFetching``: what the `Request`
+/// constructor made of its input and init.
+///
+/// The modes are the Fetch Standard's values as strings (`"cors"`, `"include"`,
+/// `"manual"`, ...). Header names and values, like the body, are byte strings or bytes.
+///
+/// https://fetch.spec.whatwg.org/#concept-request
+public struct ResourceRequest: Equatable, Sendable {
+  /// The method, normalized: `GET`, `POST`, or another token.
+  public var method: String
+
+  /// The URL, parsed and serialized.
+  public var url: String
+
+  /// The header list, in order.
+  public var headers: [HeaderEntry]
+
+  /// The body's bytes, or nil for a null body.
+  public var body: [UInt8]?
+
+  /// `"same-origin"`, `"no-cors"`, or `"cors"`.
+  public var mode: String
+
+  /// `"omit"`, `"same-origin"`, or `"include"`.
+  public var credentials: String
+
+  /// `"default"`, `"no-store"`, `"reload"`, `"no-cache"`, `"force-cache"`, or
+  /// `"only-if-cached"`.
+  public var cache: String
+
+  /// `"follow"`, `"error"`, or `"manual"`.
+  public var redirect: String
+
+  /// `"client"`, `"no-referrer"`, or a URL.
+  public var referrer: String
+
+  /// A referrer policy, or the empty string for the page's.
+  public var referrerPolicy: String
+
+  /// The integrity metadata, or the empty string.
+  public var integrity: String
+
+  public init(
+    method: String = "GET",
+    url: String,
+    headers: [HeaderEntry] = [],
+    body: [UInt8]? = nil,
+    mode: String = "cors",
+    credentials: String = "same-origin",
+    cache: String = "default",
+    redirect: String = "follow",
+    referrer: String = "client",
+    referrerPolicy: String = "",
+    integrity: String = ""
+  ) {
+    self.method = method
+    self.url = url
+    self.headers = headers
+    self.body = body
+    self.mode = mode
+    self.credentials = credentials
+    self.cache = cache
+    self.redirect = redirect
+    self.referrer = referrer
+    self.referrerPolicy = referrerPolicy
+    self.integrity = integrity
+  }
+}

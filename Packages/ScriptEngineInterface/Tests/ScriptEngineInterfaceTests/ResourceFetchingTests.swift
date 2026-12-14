@@ -1,0 +1,80 @@
+import DOM
+import DocumentParser
+import ScriptEngineInterface
+import Testing
+
+/// A fetcher that answers every request at once with a `200` echoing the request's body.
+@MainActor
+private final class EchoFetcher: ResourceFetching {
+  var requests: [ResourceRequest] = []
+
+  func fetch(
+    _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
+  ) {
+    requests.append(request)
+    completion(
+      ResourceResponse(
+        status: 200, statusText: "OK", headers: [HeaderEntry(name: "x-echo", value: "1")],
+        body: request.body ?? [], urlList: [request.url]))
+  }
+}
+
+/// Selectors that never parse: these tests do not match anything.
+private struct NoSelectors: SelectorParsing {
+  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
+    throw .syntax
+  }
+}
+
+/// Computed style with no properties.
+private struct NoComputedStyle: ComputedStyleReading {
+  func propertyValue(
+    _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
+  ) -> String {
+    ""
+  }
+}
+
+@MainActor
+@Suite struct ResourceFetchingTests {
+  @Test func aHostHasAFetcherOnlyWhenThePageGivesOne() {
+    let without = DocumentHost(selectors: NoSelectors(), computedStyle: NoComputedStyle())
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), fetcher: EchoFetcher())
+
+    #expect(without.fetcher == nil)
+    #expect(with.fetcher != nil)
+  }
+
+  @Test func aRequestIsAGETInModeCORSUnlessToldOtherwise() {
+    let request = ResourceRequest(url: "https://example.org/")
+
+    #expect(request.method == "GET")
+    #expect(request.mode == "cors")
+    #expect(request.credentials == "same-origin")
+    #expect(request.redirect == "follow")
+    #expect(request.body == nil)
+  }
+
+  @Test func theFetcherAnswersThroughTheCompletion() {
+    let fetcher = EchoFetcher()
+    var answered: ResourceResponse?
+    let request = ResourceRequest(method: "POST", url: "https://example.org/", body: [1, 2])
+
+    fetcher.fetch(request) { answered = $0 }
+
+    #expect(answered?.body == [1, 2])
+    #expect(answered?.url == "https://example.org/")
+    #expect(answered?.type == "basic")
+  }
+
+  @Test func aResponseIsRedirectedWhenItsURLListHasMoreThanOneURL() {
+    let direct = ResourceResponse(status: 200, urlList: ["https://example.org/"])
+    let redirected = ResourceResponse(
+      status: 200, urlList: ["https://example.org/", "https://example.org/moved"])
+
+    #expect(direct.isRedirected == false)
+    #expect(redirected.isRedirected)
+    #expect(redirected.url == "https://example.org/moved")
+  }
+}

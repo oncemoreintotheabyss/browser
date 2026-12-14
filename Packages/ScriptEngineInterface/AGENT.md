@@ -17,7 +17,8 @@ Exposed, all plain data or `@MainActor` protocols:
 - `ScriptSource`: text, URL, and the line it starts on.
 - `ScriptError`: message, URL, line, and column of an uncaught exception.
 - `ConsoleMessage`, `ConsoleLevel`, and `ConsoleSink`, where a realm's `console` output goes.
-- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`), and optionally its `TimerScheduling` (for `setTimeout()` and `setInterval()`: the page's event loop says when a timer is due, the engine keeps and runs the handler), and its `FetchHeaderRules` (for the `Headers` class: the Fetch Standard's header name, value, guard, and combining rules, over `HeaderEntry` lists), and its `URLParsing` (for `Request` and `Response.redirect()`: the URL Standard's parser, giving a `ParsedURL`'s `href`, `origin`, and whether it has credentials).
+- `DocumentHost`: the page's `DocumentTree` and `Document` node while scripts can run, which an engine's DOM bindings read and change, with `lending(_:_:)` for whoever holds the tree `inout`; and the page's `SelectorParsing` (for `querySelector()`, `matches()`, `closest()`) and `ComputedStyleReading` (for `getComputedStyle()`), and optionally its `TimerScheduling` (for `setTimeout()` and `setInterval()`: the page's event loop says when a timer is due, the engine keeps and runs the handler), and its `FetchHeaderRules` (for the `Headers` class: the Fetch Standard's header name, value, guard, and combining rules, over `HeaderEntry` lists), and its `URLParsing` (for `Request` and `Response.redirect()`: the URL Standard's parser, giving a `ParsedURL`'s `href`, `origin`, and whether it has credentials), and its `ResourceFetching` (for `fetch()`: the page fetches a `ResourceRequest` and calls back once, as a task, with a `ResourceResponse` or nil for a network error).
+- `ResourceRequest`: method, URL, header list, body bytes (nil for none), and the `Request`'s mode, credentials, cache, redirect, referrer, referrer policy, and integrity, as the Fetch Standard's strings. `ResourceResponse`: type, status, status text, header list, body bytes, and URL list (`url`, `isRedirected`).
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`.
 
@@ -28,6 +29,10 @@ None of its own: the engines' packages and the page glue are tested against what
 ## Decisions
 
 Newest first. What was chosen, what was rejected, and why.
+
+### `fetch()` hands the page plain data and gets a whole response back through a callback
+
+`ResourceFetching` takes the request the `Request` constructor made and answers once, through a completion the page calls as a task of its event loop, as `TimerScheduling` fires timers: the page decides when the response's task runs, so a test runner can run it on a virtual clock. Rejected: an `async` method, whose answer would resume in a task the page cannot order against its timers. The response is already filtered and its body read whole: no streaming bodies, upload streams, or aborting a request in flight yet; an aborted `fetch()` rejects at once and drops the answer when it comes.
 
 ### The `Headers` class applies Fetch's rules through stateless questions
 

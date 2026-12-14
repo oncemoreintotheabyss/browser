@@ -1,0 +1,1 @@
+- Added ResourceFetching, ResourceRequest, and ResourceResponse, which a DocumentHost may carry so a realm's fetch() goes through the page's Fetch.

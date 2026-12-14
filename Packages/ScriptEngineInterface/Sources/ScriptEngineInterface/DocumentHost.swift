@@ -2,7 +2,8 @@ import DOM
 import DocumentParser
 
 /// The document a window realm's scripts read and change, and what an engine's DOM
-/// bindings need from outside the DOM to do it: selectors, computed style, and timers.
+/// bindings need from outside the DOM to do it: selectors, computed style, timers, and the
+/// page's Fetch.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -32,6 +33,9 @@ public final class DocumentHost {
   /// The URL parser. Without it, the realm has no `Request` class.
   public let urls: (any URLParsing)?
 
+  /// The page's Fetch. Without it, the realm has no `fetch()`.
+  public let fetcher: (any ResourceFetching)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -39,7 +43,8 @@ public final class DocumentHost {
     computedStyle: any ComputedStyleReading,
     timers: (any TimerScheduling)? = nil,
     headerRules: (any FetchHeaderRules)? = nil,
-    urls: (any URLParsing)? = nil
+    urls: (any URLParsing)? = nil,
+    fetcher: (any ResourceFetching)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -48,6 +53,7 @@ public final class DocumentHost {
     self.timers = timers
     self.headerRules = headerRules
     self.urls = urls
+    self.fetcher = fetcher
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

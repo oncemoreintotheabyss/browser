@@ -20,7 +20,7 @@ Exposed, all `Sendable` values:
 - `URLEncodedForm(_:)` with `body` (a `String`) and `contentType`.
 - `MultipartForm(_:boundary:)` with `body` (bytes), `boundary`, and `contentType` (`multipart/form-data; boundary=...`); a new random boundary when none is given.
 - `PlainTextForm(_:)` with `body` and `contentType`.
-- `URLSearchParams`: `init()`, `init(_:)` from a query string (one leading `?` removed) or from a list of `URLSearchParams.Pair` (`name`, `value`); `list`, `size`, `serialized`; `append(name:value:)`, `delete(name:value:)`, `get(_:)`, `getAll(_:)`, `has(name:value:)`, `set(name:value:)`, `sort()`.
+- `URLSearchParams`: `init()`, `init(_:)` from a query string (one leading `?` removed) or from a list of `URLSearchParams.Pair` (`name`, `value`), `init(urlEncoded:)` from bytes (nothing removed, for a body); `list`, `size`, `serialized`; `append(name:value:)`, `delete(name:value:)`, `get(_:)`, `getAll(_:)`, `has(name:value:)`, `set(name:value:)`, `sort()`.
   Names and values compare code point by code point.
 
 Consumed: nothing from this repo.

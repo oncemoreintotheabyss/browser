@@ -78,7 +78,7 @@ import Testing
     }
     let row = ReportRow(
       name: "html5lib tree construction", area: .html, suite: "wpt",
-      path: "html/syntax/parsing/resources/\(fileName)")
+      path: "html/syntax/parsing/resources/\(fileName)", spec: "html")
     let folders = PackageFolders(package: ExpectedFailureList.packageFolder)
     try Ratchet(row: row, folders: folders).check(results)
   }

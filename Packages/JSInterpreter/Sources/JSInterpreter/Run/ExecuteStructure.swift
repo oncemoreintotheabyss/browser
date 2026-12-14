@@ -110,7 +110,7 @@ extension JSRuntime {
     case .forInPrepare(let first, let object): try forInPrepare(first, value(object, state), state)
     case .forInNext(let destination, let first, let label):
       if try !forInNext(destination, first, state) { try jump(to: label, &state) }
-    default: try executeClass(instruction, &state)
+    default: try executeAsyncIteration(instruction, &state)
     }
   }
 }

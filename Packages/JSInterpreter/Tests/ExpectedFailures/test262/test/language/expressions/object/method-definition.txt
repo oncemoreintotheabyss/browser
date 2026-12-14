@@ -1,8 +1,4 @@
 async-gen-meth-eval-var-scope-syntax-err.js sloppy
-async-gen-yield-promise-reject-next-for-await-of-async-iterator.js sloppy
-async-gen-yield-promise-reject-next-for-await-of-async-iterator.js strict
-async-gen-yield-promise-reject-next-for-await-of-sync-iterator.js sloppy
-async-gen-yield-promise-reject-next-for-await-of-sync-iterator.js strict
 async-gen-yield-promise-reject-next-yield-star-async-iterator.js sloppy
 async-gen-yield-promise-reject-next-yield-star-async-iterator.js strict
 async-gen-yield-promise-reject-next-yield-star-sync-iterator.js sloppy

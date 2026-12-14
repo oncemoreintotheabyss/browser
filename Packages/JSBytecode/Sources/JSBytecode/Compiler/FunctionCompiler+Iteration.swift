@@ -61,7 +61,7 @@ extension FunctionCompiler {
     let value = allocate()
     let exit = emitJump { .iteratorStep(value, record, $0) }
     let start = here
-    controls.append(ControlEntry(kind: .iterator(record)))
+    controls.append(ControlEntry(kind: .iterator(record, isAsync: false)))
     renewEnvironment(since: scopes)
     try bindForHead(left, from: value)
     try compileStatement(body)

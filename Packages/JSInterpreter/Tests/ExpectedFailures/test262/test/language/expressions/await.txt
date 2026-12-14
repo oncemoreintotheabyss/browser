@@ -1,2 +1,0 @@
-for-await-of-interleaved.js sloppy
-for-await-of-interleaved.js strict

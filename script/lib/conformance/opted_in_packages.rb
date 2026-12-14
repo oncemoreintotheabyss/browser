@@ -2,9 +2,10 @@
 
 module Conformance
   # The packages that report conformance results: those whose tests import
-  # ConformanceRunner, which writes the results for them. A
+  # ConformanceRunner and build a Ratchet, which writes the results for them. A
   # package whose library alone uses ConformanceRunner (an adapter, as in
-  # WPTSubtests) reports nothing, and neither does ConformanceRunner itself.
+  # WPTSubtests) reports nothing, nor does one whose tests only check the
+  # runner's case results (as WPTTestharness's do), nor ConformanceRunner itself.
   # Finding them this way keeps the list out of any shared manifest.
   class OptedInPackages
     def initialize(root:)
@@ -21,12 +22,18 @@ module Conformance
 
     private
 
-    # Whether a Swift file of the package's tests has the line `import ConformanceRunner`.
+    # Whether the package's tests have the line `import ConformanceRunner` and
+    # build a `Ratchet`, in the same file or in different ones.
     def uses_runner?(package)
       return false if package == 'ConformanceRunner'
 
-      Dir.glob("Packages/#{package}/Tests/**/*.swift", base: @root).any? do |file|
-        File.foreach(File.join(@root, file)).any? { it.strip == 'import ConformanceRunner' }
+      lines = test_lines(package)
+      lines.any? { it.strip == 'import ConformanceRunner' } && lines.any? { it.include?('Ratchet(') }
+    end
+
+    def test_lines(package)
+      Dir.glob("Packages/#{package}/Tests/**/*.swift", base: @root).flat_map do |file|
+        File.readlines(File.join(@root, file))
       end
     end
   end

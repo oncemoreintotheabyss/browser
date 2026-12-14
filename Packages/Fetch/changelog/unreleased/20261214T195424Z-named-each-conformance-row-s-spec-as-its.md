@@ -1,0 +1,1 @@
+- Named each conformance row's spec, as its web-platform-tests directory's META.yml names it, so the report shows its standing upstream.

@@ -39,10 +39,29 @@ struct Ratchet {
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
     let row = ReportRow(
-      name: "\(components[0]) \(directory)", area: .networking, suite: components[0], path: path)
+      name: "\(components[0]) \(directory)", area: .networking, suite: components[0], path: path,
+      spec: Self.spec(ofDirectory: directory))
     var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
     ratchet.isReported = isReported
     try ratchet.check(cases + skipped, sourceLocation: sourceLocation)
+  }
+
+  /// The browser-specs shortname of the spec a web-platform-tests directory checks, as its
+  /// `META.yml` names it: CORS is part of Fetch, and server-sent events part of HTML.
+  static func spec(ofDirectory directory: String) -> String? {
+    switch directory {
+    case "beacon": "beacon"
+    case "clear-site-data": "clear-site-data"
+    case "client-hints": "client-hints-infrastructure"
+    case "cors": "fetch"
+    case "eventsource": "html"
+    case "fetch": "fetch"
+    case "mimesniff": "mimesniff"
+    case "referrer-policy": "referrer-policy"
+    case "subresource-integrity": "sri-2"
+    case "xhr": "xhr"
+    default: nil
+    }
   }
 
   /// The outcomes as cases, in order, a repeated name numbered.

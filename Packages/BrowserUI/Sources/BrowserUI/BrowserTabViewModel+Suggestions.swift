@@ -1,12 +1,12 @@
 import Foundation
 
 extension BrowserTabViewModel {
-  /// The suggestions to show under the address bar: none unless something
-  /// has been typed and not submitted.
+  /// The suggestions to show beside the address bar, top to bottom: none
+  /// unless something has been typed and not submitted.
   var visibleSuggestions: [AddressSuggestion] {
     guard typedAddress != nil else { return [] }
 
-    return suggestions?.items ?? []
+    return suggestions?.shownItems ?? []
   }
 
   /// The suggestion the arrow keys have highlighted, which Return opens.
@@ -16,21 +16,21 @@ extension BrowserTabViewModel {
     return suggestions?.highlighted
   }
 
-  /// Moves the highlight to the next suggestion. Returns whether there were
-  /// suggestions to move through, so the key press can be left to the text
-  /// field when there were not.
-  func highlightNextSuggestion() -> Bool {
+  /// Moves the highlight down, for the Down arrow. Returns whether there
+  /// were suggestions to move through, so the key press can be left to the
+  /// text field when there were not.
+  func moveSuggestionHighlightDown() -> Bool {
     guard !visibleSuggestions.isEmpty else { return false }
 
-    suggestions?.highlightNext()
+    suggestions?.moveHighlightDown()
     return true
   }
 
-  /// Moves the highlight to the previous suggestion, or off the list.
-  func highlightPreviousSuggestion() -> Bool {
+  /// Moves the highlight up, for the Up arrow.
+  func moveSuggestionHighlightUp() -> Bool {
     guard !visibleSuggestions.isEmpty else { return false }
 
-    suggestions?.highlightPrevious()
+    suggestions?.moveHighlightUp()
     return true
   }
 

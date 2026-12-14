@@ -1,0 +1,1 @@
+- On macOS the address suggestions show the best at the bottom, next to the address field, and the Up arrow moves into them starting with the best.

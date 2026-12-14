@@ -21,16 +21,17 @@ struct TabSuggestionTests {
   }
 
   @Test
-  func `typing shows suggestions, and Return opens the highlighted one`() async {
+  func `typing shows suggestions, and Return opens the highlighted one`() async throws {
     tab.addressText = "swift"
     let suggested = await eventually { tab.visibleSuggestions.count == 2 }
 
     #expect(suggested)
-    #expect(tab.highlightNextSuggestion())
-    #expect(tab.highlightNextSuggestion())
+    #expect(tab.moveSuggestionHighlightDown())
+    #expect(tab.moveSuggestionHighlightDown())
+    let highlighted = try #require(tab.highlightedSuggestion)
     tab.submitAddress()
 
-    #expect(page.currentURL == forums)
+    #expect(page.currentURL == highlighted.url)
     #expect(tab.visibleSuggestions.isEmpty)
   }
 
@@ -72,7 +73,7 @@ struct TabSuggestionTests {
 
   @Test
   func `the arrow keys are left to the text field when there are no suggestions`() {
-    #expect(!tab.highlightNextSuggestion())
-    #expect(!tab.highlightPreviousSuggestion())
+    #expect(!tab.moveSuggestionHighlightDown())
+    #expect(!tab.moveSuggestionHighlightUp())
   }
 }

@@ -132,7 +132,7 @@ final class BrowserTabViewModel: Identifiable {
     downloads?.connect(page)
     self.page = page
     self.searchProvider = searchProvider
-    suggestions = suggestionStore.map(AddressSuggestions.init(store:))
+    suggestions = suggestionStore.map { AddressSuggestions(store: $0) }
     if let history {
       watchVisits(recordingIn: history, restoredURL: restoredURL)
     }

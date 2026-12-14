@@ -31,10 +31,10 @@ struct AddressBar: View {
         return true
       }
       .onKeyPress(.downArrow) {
-        viewModel.highlightNextSuggestion() ? .handled : .ignored
+        viewModel.moveSuggestionHighlightDown() ? .handled : .ignored
       }
       .onKeyPress(.upArrow) {
-        viewModel.highlightPreviousSuggestion() ? .handled : .ignored
+        viewModel.moveSuggestionHighlightUp() ? .handled : .ignored
       }
       .onKeyPress(.escape) {
         viewModel.dismissSuggestions() ? .handled : .ignored

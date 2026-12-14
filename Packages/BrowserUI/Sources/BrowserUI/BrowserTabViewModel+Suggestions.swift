@@ -1,12 +1,12 @@
 import Foundation
 
 extension BrowserTabViewModel {
-  /// The suggestions to show under the address bar: none unless something
-  /// has been typed and not submitted.
+  /// The suggestions to show beside the address bar, top to bottom: none
+  /// unless something has been typed and not submitted.
   var visibleSuggestions: [AddressSuggestion] {
     guard typedAddress != nil else { return [] }
 
-    return suggestions?.items ?? []
+    return suggestions?.shownItems ?? []
   }
 
   /// The suggestion the arrow keys have highlighted, which Return opens.

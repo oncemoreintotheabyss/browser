@@ -21,16 +21,17 @@ struct TabSuggestionTests {
   }
 
   @Test
-  func `typing shows suggestions, and Return opens the highlighted one`() async {
+  func `typing shows suggestions, and Return opens the highlighted one`() async throws {
     tab.addressText = "swift"
     let suggested = await eventually { tab.visibleSuggestions.count == 2 }
 
     #expect(suggested)
     #expect(tab.moveSuggestionHighlightDown())
     #expect(tab.moveSuggestionHighlightDown())
+    let highlighted = try #require(tab.highlightedSuggestion)
     tab.submitAddress()
 
-    #expect(page.currentURL == forums)
+    #expect(page.currentURL == highlighted.url)
     #expect(tab.visibleSuggestions.isEmpty)
   }
 

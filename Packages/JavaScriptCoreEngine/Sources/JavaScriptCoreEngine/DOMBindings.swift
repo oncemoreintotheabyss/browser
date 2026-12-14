@@ -57,6 +57,7 @@ final class DOMBindings {
     "Body",
     "Response",
     "Request",
+    "Fetch",
   ]
 
   init(host: DocumentHost, context: JSContext) {
@@ -77,6 +78,7 @@ final class DOMBindings {
     installTimerFunctions()
     installHeaderFunctions()
     installURLFunctions()
+    installFetchFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

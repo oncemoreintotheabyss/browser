@@ -9,7 +9,8 @@ import WPTSubtests
 import WPTTestharness
 
 /// The `fetch/api/` files that test the `Headers`, `Request`, and `Response` classes and their
-/// bodies, and those that call `fetch()` on same-origin resources, run as a browser would: through `WPTTestharness`, in JavaScriptCore with the DOM
+/// bodies, and those that call `fetch()` on same-origin resources, run as a browser would:
+/// through `WPTTestharness`, in JavaScriptCore with the DOM
 /// bindings and upstream's `testharness.js`, the classes applying this package's header rules
 /// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`), and `fetch()` going to wptserve
 /// through this package's `Fetcher` (`WPTPageFetcher`). Subtests that need `TextDecoder`, BYOB

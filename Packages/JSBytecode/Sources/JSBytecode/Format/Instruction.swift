@@ -79,6 +79,8 @@ public enum Instruction: Hashable, Sendable {
   /// Throws a TypeError: an assignment to a `const` or a strict mode
   /// assignment to a function expression's name.
   case throwConstantAssignment(NameIndex)
+  /// Throws a TypeError whose message is the string constant.
+  case throwTypeError(ConstantIndex)
   case nop
 
   // MARK: Environments
@@ -258,6 +260,12 @@ public enum Instruction: Hashable, Sendable {
   /// inner iterator is done (or has no `return` for a return), jumps to the
   /// label with the value in the destination instead.
   case delegateStep(Register, Register, Label)
+  /// One step of `yield*` in an async generator: the operands of
+  /// `delegateStep`, the record from `getAsyncIterator`. Calls the inner
+  /// iterator's `next`, `throw`, or `return` with the value sent and puts
+  /// its result, still to be awaited, in the destination; jumps to the
+  /// label when the inner iterator has no `throw` or `return` to call.
+  case asyncDelegateStep(Register, Register, Label)
 
   // MARK: Async functions
 

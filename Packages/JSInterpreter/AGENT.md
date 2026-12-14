@@ -58,7 +58,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 
 How many pass is on the conformance site: [`test/built-ins`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-built-ins/), [`test/language`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-language/), and [`test/annexB`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-annexb/).
 
-Most failures are built-ins that do not exist yet (J-4), then `yield*` in async generators (not compiled yet), then modules and `eval`.
+Most failures are built-ins that do not exist yet (J-4), then modules and `eval`.
 
 JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Suites/JSONTestSuite` for `JSON.parse`, which lives here until JSBuiltins splits out. `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8), decodes it as UTF-8 (`JSONTestRun`), and calls `JSON.parse` with it in a fresh runtime: a `y_` file passes if it parses, an `n_` file if it throws a SyntaxError ([its row](https://oncemoreintotheabyss.github.io/browser/spec/javascript/jsontestsuite/)). Failures go in `Tests/ExpectedFailures/JSONTestSuite/test_parsing.txt`, one file name per line, under the same ratchet and switches as test262.
 

@@ -43,6 +43,8 @@ extension FunctionCompiler {
       case .asyncIteratorReturn(let destination, let record, _):
         .asyncIteratorReturn(destination, record, label)
       case .delegateStep(let destination, let first, _): .delegateStep(destination, first, label)
+      case .asyncDelegateStep(let destination, let first, _):
+        .asyncDelegateStep(destination, first, label)
       case let other: other
       }
   }

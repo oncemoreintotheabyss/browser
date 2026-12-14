@@ -1,0 +1,1 @@
+- Added yield* in async generators.

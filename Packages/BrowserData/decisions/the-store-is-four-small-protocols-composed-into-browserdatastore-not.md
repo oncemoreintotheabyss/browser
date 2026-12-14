@@ -1,0 +1,1 @@
+# The store is four small protocols composed into `BrowserDataStore`, not one large one, so a consumer can ask for only what it uses (a history recorder takes `any HistoryStore`) and each implementation splits into one extension per protocol, within lint's type length limit

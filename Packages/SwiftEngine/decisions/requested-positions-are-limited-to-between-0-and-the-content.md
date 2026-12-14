@@ -1,0 +1,1 @@
+# Requested positions are limited to between 0 and the content height less the viewport height before they are sent, so a restored position on a page that became shorter, or a target near the end, lands where the page really scrolls to, and tests can check the number

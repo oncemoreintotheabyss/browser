@@ -1,0 +1,1 @@
+# Request-shaped inputs (`CSPRequest`, `RequestDestination`, `RequestInitiator`, `ParserMetadata`) are this package's own types with Fetch's raw values, so Fetch depends on this package and not the other way around

@@ -1,0 +1,1 @@
+# A "secure" connection (5.7 step 13, 5.8.3) is an `https` or `wss` URL, or a loopback host (`localhost`, `*.localhost`, `127.0.0.0/8`, `[::1]`), as Secure Contexts' "potentially trustworthy" treats them and as the draft's note suggests

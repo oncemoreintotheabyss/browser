@@ -1,0 +1,1 @@
+# Evaluation, Swift standard library `String(decoding:as: UTF8.self)`: its U+FFFD placement matched the standard on every case tried, but it has no streaming and no fatal mode, so it is used only as an oracle in tests

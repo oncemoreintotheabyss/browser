@@ -1,0 +1,1 @@
+# Checked in the running macOS app with a scratch store: two windows with three tabs were saved on quit and came back as two windows with the same tabs and selection; restored tabs did not add visits; turning off restore, setting a home page, and choosing Bing in Settings were saved and took effect after a relaunch

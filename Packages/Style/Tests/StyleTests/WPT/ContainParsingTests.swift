@@ -30,8 +30,7 @@ struct ContainParsingTests {
         return page.containCase(call)
       }
     }
-    try WPTRow.contain.report(results)
-    try ConformanceRatchet.check(results)
+    try WPTRow.contain.check(results)
   }
 }
 

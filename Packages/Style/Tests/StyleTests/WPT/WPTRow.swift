@@ -1,4 +1,6 @@
+import ConformanceRunner
 import Foundation
+import Testing
 import WPTSubtests
 
 /// A row of the conformance report for web-platform-tests: a directory of
@@ -86,39 +88,38 @@ struct WPTRow: Sendable {
     return paths.intersection(onlyPaths)
   }
 
-  /// Writes a result for each file a ratchet ran, by its cases, with the
-  /// file's subtests as counted by `WPTSubtestCounter` as its upstream
-  /// total when there are more of them than cases run.
-  func report(_ results: [String: [(name: String, failed: Bool)]]) throws {
-    for (path, cases) in results {
-      let passing = cases.count { !$0.failed }
-      try write(
-        path: path,
-        passing: passing,
-        total: cases.count,
-        expectedFailures: ConformanceRatchet.expectedFailureCount(path))
+  /// Checks and reports each file a ratchet ran against its list,
+  /// `Tests/ExpectedFailures/wpt/<path>.txt`. The cases keep the names the
+  /// port gave them, padded with skips up to the file's subtests as
+  /// `WPTSubtestCounter` counts them (`WPTPortedFile.padded`).
+  func check(
+    _ results: [String: [(name: String, failed: Bool)]],
+    sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
+    for (path, cases) in results.sorted(by: { $0.key < $1.key }) {
+      let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+      let ported = ConformanceRatchet.numbered(cases).map {
+        ConformanceRatchet.result(name: $0.name, failed: $0.failed)
+      }
+      let padded = try WPTPortedFile(file: file).padded(
+        ported, notPorted: .other("not ported"))
+      try ratchet(path).check(padded, sourceLocation: sourceLocation)
     }
   }
 
-  /// Writes the result of a test file not run yet.
-  func reportNotRun(_ path: String) throws {
-    try write(path: path, passing: 0, total: 0, expectedFailures: 0)
+  /// Reports a test file not run yet: each subtest the counter finds is
+  /// skipped, and a file it finds none in still holds one test, as a
+  /// reftest does.
+  func reportNotRun(_ path: String) async throws {
+    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+    try await ratchet(path).run(WPTSubtestCases(file: file)) { _ in
+      .skip(.other("not ported: most need rendering or the CSSOM"))
+    }
   }
 
-  /// A file the counter finds no subtest in still holds one test, as a
-  /// reftest does.
-  private func write(path: String, passing: Int, total: Int, expectedFailures: Int) throws {
-    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
-    let counted = try WPTSubtestCounter().count(file).count
-    try ConformanceResult(
-      name: name,
-      area: .css,
-      suite: "wpt",
-      path: path,
-      passing: passing,
-      total: total,
-      upstreamTotal: max(1, total, counted),
-      expectedFailures: expectedFailures
-    ).write()
+  private func ratchet(_ path: String) -> Ratchet {
+    Ratchet(
+      row: ReportRow(name: name, area: .css, suite: "wpt", path: path),
+      folders: ConformanceRatchet.folders)
   }
 }

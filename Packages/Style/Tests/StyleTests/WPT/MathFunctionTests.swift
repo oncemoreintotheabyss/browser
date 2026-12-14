@@ -54,8 +54,7 @@ struct MathFunctionTests {
       results["\(Self.folder)/\(file)"] = cases
     }
     print("wpt/\(Self.folder) math functions: \(passing) / \(total) passing")
-    try WPTRow.values.report(results)
-    try ConformanceRatchet.check(results)
+    try WPTRow.values.check(results)
   }
 }
 

@@ -1,4 +1,5 @@
 import CSSParser
+import ConformanceRunner
 import Foundation
 import Style
 import Testing
@@ -48,17 +49,11 @@ struct ColorFileTests {
     }
     let failing = cases.count { $0.failed }
     print("css-parsing-tests/\(name): \(cases.count - failing) / \(cases.count) passing")
-    try ConformanceResult(
-      name: "css-parsing-tests color",
-      area: .css,
-      suite: "css-parsing-tests",
-      path: name,
-      passing: cases.count - failing,
-      total: cases.count,
-      upstreamTotal: cases.count,
-      expectedFailures: ConformanceRatchet.expectedFailureCount(name, suite: "css-parsing-tests")
-    ).write()
-    try ConformanceRatchet.check([name: cases], suite: "css-parsing-tests")
+    let ratchet = Ratchet(
+      row: ReportRow(
+        name: "css-parsing-tests color", area: .css, suite: "css-parsing-tests", path: name),
+      folders: ConformanceRatchet.folders)
+    try ratchet.check(cases.map { ConformanceRatchet.result(name: $0.name, failed: $0.failed) })
   }
 
   private static func serialization(of input: String) -> String? {

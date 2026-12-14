@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Foundation
 import Selectors
 import Testing
@@ -41,14 +42,11 @@ struct WPTSelectorParsingTests {
     let countedNames = counted.names.filter { !$0.isEmpty }.map { $0.replacing("\n", with: "\\n") }
     #expect(Set(countedNames).subtracting(names).isEmpty, "\(path): subtests not found")
 
-    var failures: Set<String> = []
-    for testCase in cases {
-      guard let problem = testCase.problem() else { continue }
-      failures.insert(testCase.name)
-      if ProcessInfo.processInfo.environment["SELECTORS_WPT_VERBOSE"] != nil {
-        print("\(path): \(testCase.name): \(problem)")
-      }
+    let results = cases.map { testCase in
+      CaseResult(
+        id: testCase.name,
+        outcome: testCase.problem().map { .fail(expected: "pass", actual: $0) } ?? .pass)
     }
-    try ConformanceRatchet.check(path: path, cases: names, failures: failures)
+    try ConformanceRatchet.check(path: path, results: results)
   }
 }

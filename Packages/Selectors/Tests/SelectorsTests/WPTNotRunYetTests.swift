@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Testing
 import WPTSubtests
 
@@ -116,21 +117,10 @@ import WPTSubtests
   }
 
   @Test(arguments: filesNotRun)
-  func reportsAFileNotRunYet(path: String) throws {
-    let count = try WPTSubtestCounter().count(
-      WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite))
-    try ConformanceResult(
-      name: "wpt css/selectors",
-      area: .css,
-      suite: "wpt",
-      path: path,
-      passing: 0,
-      total: 0,
-      // A file the counter finds no subtest in still holds one test; a
-      // count that is only a lower bound still keeps the row from being
-      // complete.
-      upstreamTotal: max(1, count.count),
-      expectedFailures: 0
-    ).write()
+  func reportsAFileNotRunYet(path: String) async throws {
+    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+    try await Ratchet(row: ConformanceRatchet.row(path)).run(WPTSubtestCases(file: file)) { _ in
+      .skip(.other("not ported: reftests, and pages that change or need host state"))
+    }
   }
 }

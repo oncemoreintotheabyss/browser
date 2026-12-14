@@ -56,8 +56,7 @@ struct ColorParsingTests {
       results["\(Self.folder)/\(file)"] = cases
     }
     print("wpt/\(Self.folder): \(passing) / \(total) passing")
-    try WPTRow.color.report(results)
-    try ConformanceRatchet.check(results)
+    try WPTRow.color.check(results)
   }
 }
 

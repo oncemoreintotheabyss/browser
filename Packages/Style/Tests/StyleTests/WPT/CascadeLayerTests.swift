@@ -40,8 +40,7 @@ struct CascadeLayerTests {
     let cases = results.values.flatMap(\.self)
     print("wpt/\(Self.folder)/layer-*: \(cases.count { !$0.failed }) / \(cases.count) passing")
     #expect(Set(results.keys) == Set(Self.files.map { "\(Self.folder)/\($0)" }))
-    try WPTRow.cascade.report(results)
-    try ConformanceRatchet.check(results)
+    try WPTRow.cascade.check(results)
   }
 
   static let green = AbsoluteColor(red: 0, green: 128.0 / 255, blue: 0, alpha: 1)

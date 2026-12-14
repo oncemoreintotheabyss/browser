@@ -47,15 +47,7 @@ struct WPTSelectorMatchingTests {
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(), computedStyle: NoComputedStyle())
     let counted = try WPTSubtestCounter().count(
       WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite))
-    let cases = Self.cases(results, counted: counted)
-    var failures: Set<String> = []
-    for result in cases where result.outcome.isFailure {
-      failures.insert(result.id)
-      if ProcessInfo.processInfo.environment["SELECTORS_WPT_VERBOSE"] != nil {
-        print("\(path): \(result.id): \(result.outcome)")
-      }
-    }
-    try ConformanceRatchet.check(path: path, cases: cases.map(\.id), failures: failures)
+    try ConformanceRatchet.check(path: path, results: Self.cases(results, counted: counted))
   }
 
   /// Every case of the file, by a name that fits on one line: the subtests the page ran,

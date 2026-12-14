@@ -1,0 +1,1 @@
+- ReportRow takes an optional spec, the browser-specs shortname of the spec it measures, and writes it to the record.

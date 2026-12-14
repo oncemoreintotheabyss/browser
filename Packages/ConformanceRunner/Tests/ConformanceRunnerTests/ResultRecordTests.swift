@@ -53,6 +53,21 @@ struct ResultRecordTests {
     #expect(fields?["area"] as? String == "Text")
   }
 
+  @Test func writesTheRowsSpecWhenItNamesOne() throws {
+    let folder = Fixtures.temporaryFolder()
+    var specRow = row
+    specRow.spec = "encoding"
+    let record = ResultRecord(
+      row: specRow, tally: Tally(results), expectedFailures: 2, package: "Sample",
+      revision: "0123abc")
+    try record.write(to: folder)
+    let files = try FileManager.default.contentsOfDirectory(
+      at: folder, includingPropertiesForKeys: nil)
+    let fields =
+      try JSONSerialization.jsonObject(with: Data(contentsOf: files[0])) as? [String: Any]
+    #expect(fields?["spec"] as? String == "encoding")
+  }
+
   @Test func readsTheRevisionFromTheSuiteLink() throws {
     #expect(try Fixtures.packageFolders().revision(ofSuite: "sample") == "0123abc")
   }

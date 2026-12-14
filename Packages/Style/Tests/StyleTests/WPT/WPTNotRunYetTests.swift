@@ -43,7 +43,7 @@ import Testing
   }
 
   @Test(arguments: filesNotRun)
-  func reportsAFileNotRunYet(file: NotRun) throws {
-    try file.row.reportNotRun(file.path)
+  func reportsAFileNotRunYet(file: NotRun) async throws {
+    try await file.row.reportNotRun(file.path)
   }
 }

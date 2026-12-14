@@ -49,8 +49,7 @@ struct SelectorsPageTests {
       }
     }
     let named = [path: cases.map { (name: $0.id, failed: $0.outcome.isFailure) }]
-    try WPTRow.selectorsPages.report(named)
-    try ConformanceRatchet.check(named)
+    try WPTRow.selectorsPages.check(named)
   }
 
   /// Every case of the file, by a name that fits on one line: the subtests the page ran,

@@ -19,6 +19,8 @@ let package = Package(
     ),
   ],
   dependencies: [
+    // For the tests: the conformance ratchets.
+    .package(path: "../ConformanceRunner"),
     .package(path: "../CSSParser"),
     .package(path: "../DOM"),
     // For the command-line tool and the tests: documents are read from
@@ -31,7 +33,6 @@ let package = Package(
     // For the tests: the upstream totals of the web-platform-tests rows.
     .package(path: "../WPTSubtests"),
     // For the tests: css/selectors pages run in JavaScriptCore with testharness.js.
-    .package(path: "../ConformanceRunner"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),

@@ -59,14 +59,14 @@ final class AddressSuggestions {
 
   /// Moves the highlight down one, from none to the first, stopping at the
   /// last.
-  func highlightNext() {
+  func moveHighlightDown() {
     guard !items.isEmpty else { return }
 
     highlightedIndex = min((highlightedIndex ?? -1) + 1, items.count - 1)
   }
 
   /// Moves the highlight up one; above the first, nothing is highlighted.
-  func highlightPrevious() {
+  func moveHighlightUp() {
     guard let highlightedIndex else { return }
 
     self.highlightedIndex = highlightedIndex > 0 ? highlightedIndex - 1 : nil

@@ -26,8 +26,8 @@ struct TabSuggestionTests {
     let suggested = await eventually { tab.visibleSuggestions.count == 2 }
 
     #expect(suggested)
-    #expect(tab.highlightNextSuggestion())
-    #expect(tab.highlightNextSuggestion())
+    #expect(tab.moveSuggestionHighlightDown())
+    #expect(tab.moveSuggestionHighlightDown())
     tab.submitAddress()
 
     #expect(page.currentURL == forums)
@@ -72,7 +72,7 @@ struct TabSuggestionTests {
 
   @Test
   func `the arrow keys are left to the text field when there are no suggestions`() {
-    #expect(!tab.highlightNextSuggestion())
-    #expect(!tab.highlightPreviousSuggestion())
+    #expect(!tab.moveSuggestionHighlightDown())
+    #expect(!tab.moveSuggestionHighlightUp())
   }
 }

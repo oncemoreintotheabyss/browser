@@ -37,13 +37,13 @@ struct AddressSuggestionsTests {
     await suggestions.update(for: "swift")
     #expect(suggestions.highlighted == nil)
 
-    suggestions.highlightNext()
-    suggestions.highlightNext()
-    suggestions.highlightNext()
+    suggestions.moveHighlightDown()
+    suggestions.moveHighlightDown()
+    suggestions.moveHighlightDown()
     #expect(suggestions.highlightedIndex == 1)
 
-    suggestions.highlightPrevious()
-    suggestions.highlightPrevious()
+    suggestions.moveHighlightUp()
+    suggestions.moveHighlightUp()
     #expect(suggestions.highlighted == nil)
   }
 
@@ -51,7 +51,7 @@ struct AddressSuggestionsTests {
   func `new text clears the highlight and clearing empties the list`() async {
     await store.recordVisit(url: swift, title: "Swift", at: time)
     await suggestions.update(for: "swift")
-    suggestions.highlightNext()
+    suggestions.moveHighlightDown()
 
     await suggestions.update(for: "swift.org")
     #expect(suggestions.highlighted == nil)

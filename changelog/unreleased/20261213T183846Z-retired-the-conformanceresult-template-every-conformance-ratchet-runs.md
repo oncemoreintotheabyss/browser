@@ -1,0 +1,1 @@
+- Retired the ConformanceResult template: every conformance ratchet runs on ConformanceRunner, and only packages whose tests import it report results.

@@ -8,11 +8,11 @@ module Conformance
 
   # One results file written by a package's conformance tests: how many tests
   # of one upstream suite file or directory pass. Packages write them with
-  # their copy of Templates/Conformance/ConformanceResult.swift, or with
-  # ConformanceRunner. `upstream_total` is how many tests the suite has for the
-  # spec, run or not; nil when the result does not say. ConformanceRunner adds
-  # `errors` (run, not passing: crashed or checked nothing), `skipped` (not
-  # run, each for a reason in `skip_reasons`), and `errata` (tests checked
+  # ConformanceRunner; older results were written by a template each package
+  # copied. `upstream_total` is how many tests the suite has for the spec, run
+  # or not; nil when the result does not say. ConformanceRunner adds `errors`
+  # (run, not passing: crashed or checked nothing), `skipped` (not run, each
+  # for a reason in `skip_reasons`), and `errata` (tests checked
   # against a corrected expectation because upstream's is wrong); a result
   # without them has none. It may also name the `spec` it measures, by its
   # browser-specs shortname.

@@ -35,11 +35,15 @@ module Conformance
 
       def write_area(spec_folder, area, specs)
         area_folder = File.join(spec_folder, Site.slug(area))
-        page(area_folder, 'area', title: area, depth: 1, area:, specs: specs.sort_by { -it.tally.upstream })
+        page(area_folder, 'area', title: area, depth: 1, area:, specs: by_progress(specs))
         specs.each do |spec|
           page(File.join(area_folder, spec.slug), 'spec', title: spec.name, depth: 2, area:, spec:)
         end
       end
+
+      # The most passing first, by share of upstream; then the larger suite,
+      # then by name, so the order never depends on how results were read.
+      def by_progress(specs) = specs.sort_by { [-it.tally.share, -it.tally.upstream, it.name] }
 
       def page(folder, template, title:, depth:, **locals)
         FileUtils.mkdir_p(folder)

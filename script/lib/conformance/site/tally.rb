@@ -21,6 +21,9 @@ module Conformance
 
       def upstream = passing + failing + not_run
 
+      # The share of upstream tests passing, exact, for ordering.
+      def share = upstream.zero? ? 0 : Rational(passing, upstream)
+
       def complete? = known && failing.zero? && not_run.zero? && passing.positive?
     end
   end

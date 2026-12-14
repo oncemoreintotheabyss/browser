@@ -1,0 +1,1 @@
+- Changed the agent rules: design decisions are files under decisions/, and AGENT.md is written one sentence per line.

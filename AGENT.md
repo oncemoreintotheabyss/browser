@@ -6,7 +6,7 @@ The plan is [project/PLAN.md](project/PLAN.md): components, how they depend on e
 
 [docs/](docs/SYSTEM.md) explains the system for people: a map, a page per area, and a journal. When your work changes what an area page says works or does not work, update that page in the same pull request, and for a milestone or a notable decision add a journal post with `script/journal-add "Title"`: each post is its own file under `docs/journal/`, so two pull requests never conflict.
 
-Packages may add their own `AGENT.md`. Read it before working in that package. Where it conflicts with this file, the package's file wins inside that package.
+Packages may add their own `AGENT.md` and a `decisions/` folder. Read both before working in that package. Where it conflicts with this file, the package's file wins inside that package.
 
 ## Staying out of each other's way
 
@@ -24,7 +24,7 @@ Every piece of work that is not done is an open issue. Not a line in a closing c
 - **Work you discover along the way** that is outside your scope (a bug in another package, a missing feature something needs) becomes a new issue when you find it, with a sentence on why it matters. Do not fix it in your pull request, and do not leave it only in your report.
 - **Your final report** to whoever started you lists the issue numbers you created, not the work itself.
 - **Search before you create** (`gh issue list --search "<words>" --state all`), so the same work is not filed twice; add to an existing open issue instead.
-- **Design notes, decisions, and known limits** still belong in the package `AGENT.md`. A known limit that someone should fix is also an issue.
+- **Design notes, decisions, and known limits** still belong with the package: notes in its `AGENT.md`, decisions and known limits in its `decisions/`. A known limit that someone should fix is also an issue.
 - Shared files (root `script/`, `.github/`, `Templates/`, lint and format config, this file) change in their own PRs, never bundled with package work.
 - Do not add files that every feature must edit. No central registries, no root manifest listing packages.
 - Inside a package, put each spec unit in its own file (one CSS property, one JS builtin, one layout mode). Keep registration tables one entry per line, alphabetized.
@@ -61,7 +61,7 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 - Swift only. SwiftUI only: no AppKit, no UIKit. Swift Testing only: no XCTest.
 - Swift 6 language mode, strict concurrency.
 - `script/lint` runs SwiftLint with `--strict` and its default limits: function body 50 lines, type body 250, file 400, cyclomatic complexity 10 (`case` statements are not counted), identifiers 3 to 70 characters, tuples of at most 2 members. Design for them up front: one concept per file, small functions.
-- Disable a lint rule inline only for a name that something outside this repo dictates (a two-letter keyword, a spec's own term), on the narrowest scope, and record it in your package's Decisions. Never to get an ordinary function past a limit.
+- Disable a lint rule inline only for a name that something outside this repo dictates (a two-letter keyword, a spec's own term), on the narrowest scope, and record it as one of your package's decisions. Never to get an ordinary function past a limit.
 - Targets: macOS 27+ and iOS/iPadOS 27+, Apple Silicon.
 - Use Apple system frameworks for everything that is not the engine itself.
 - A package depends on other packages in this repo by relative path, and only when it truly needs to. Prefer a small protocol over a dependency.
@@ -75,7 +75,8 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 - A test that does not pass goes on one of three lists. **Expected failures** (`Tests/ExpectedFailures/`): we are wrong or incomplete. **Upstream errata** (`Tests/UpstreamErrata/`, #1318): upstream's test is wrong. **Support decisions** (#1352): we chose not to support the feature, linking the decision; "not yet" is the default and needs no entry.
 - An erratum names the test, what upstream expects, what is correct, the corrected expectation where the format allows one, and the upstream pull request or issue. It needs evidence: spec text, two shipping engines agreeing, or an upstream maintainer agreeing. "Our engine does X" is not enough.
 - Anything posted upstream (a pull request, an issue, a comment) goes out under the owner's account. Draft its text in our issue; the owner approves each one before it is posted. Our suite forks stay exact mirrors and are never patched.
-- Record design decisions in a "Decisions" section of your package's `AGENT.md`: what you chose, what you rejected, and why. Decide and move on; do not block on a question.
+- Record each design decision as its own file with `script/decision-add "Title"`, run from your package's or app's folder (or with `--package Name` or `--app Name`): what you chose, what you rejected, and why. Each file sits under the package's `decisions/`, named by its title, so two pull requests never conflict; there is no index to update. A decision that changes is edited in place, and one that no longer holds is deleted. Decide and move on; do not block on a question.
+- Write `AGENT.md` and decision files one sentence per line, so that changing a sentence changes one line.
 - Plain-text administrative files are Markdown with a `.md` extension.
 - Every file ends with a trailing newline, except a fixture whose point is how it ends.
 - A Ruby script in a package is linted by RuboCop and needs its execute bit. `mdl` rejects two headings with the same text in one Markdown file.

@@ -1,0 +1,1 @@
+- Named each conformance row's spec (html, encoding, or mimesniff), so the report shows its standing upstream.

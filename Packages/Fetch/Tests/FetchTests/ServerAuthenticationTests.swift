@@ -70,7 +70,7 @@ struct ServerAuthenticationTests {
 
   @Test func aPromptedCredentialAnswersTheChallenge() async throws {
     let provider = Provider([Self.good])
-    let response = await try Self.fetcher(provider).fetch(try Self.request())
+    let response = try await Self.fetcher(provider).fetch(try Self.request())
 
     #expect(response.status == 200)
     #expect(await Self.body(response) == "Authentication done")
@@ -79,7 +79,7 @@ struct ServerAuthenticationTests {
 
   @Test func aRejectedCredentialIsPromptedForAgain() async throws {
     let provider = Provider([Self.bad, Self.good])
-    let response = await try Self.fetcher(provider).fetch(try Self.request())
+    let response = try await Self.fetcher(provider).fetch(try Self.request())
 
     #expect(response.status == 200)
     #expect(provider.asked.withLock { $0.map(\.rejected) } == [nil, Self.bad])
@@ -87,7 +87,7 @@ struct ServerAuthenticationTests {
 
   @Test func aProviderThatGivesUpLeavesThe401() async throws {
     let provider = Provider([])
-    let response = await try Self.fetcher(provider).fetch(try Self.request())
+    let response = try await Self.fetcher(provider).fetch(try Self.request())
 
     #expect(response.status == 401)
     #expect(provider.askedCount == 1)
@@ -119,7 +119,7 @@ struct ServerAuthenticationTests {
     let provider = Provider([])
     var request = try Self.request(userInfo: "user:password")
     request.usesURLCredentials = true
-    let response = await try Self.fetcher(provider).fetch(request)
+    let response = try await Self.fetcher(provider).fetch(request)
 
     #expect(response.status == 200)
     #expect(provider.askedCount == 0)
@@ -127,7 +127,7 @@ struct ServerAuthenticationTests {
 
   @Test func urlCredentialsWithoutTheFlagArePromptedFor() async throws {
     let provider = Provider([Self.good])
-    let response = await try Self.fetcher(provider).fetch(
+    let response = try await Self.fetcher(provider).fetch(
       try Self.request(userInfo: "user:wrong"))
 
     #expect(response.status == 200)
@@ -137,7 +137,7 @@ struct ServerAuthenticationTests {
   @Test func aNavigationPromptsInItsNavigable() async throws {
     let provider = Provider([Self.good])
     let url = try Self.request().currentURL
-    let response = await try Self.fetcher(provider).fetch(.navigation(to: url))
+    let response = try await Self.fetcher(provider).fetch(.navigation(to: url))
 
     #expect(response.status == 200)
     #expect(provider.askedCount == 1)
@@ -148,7 +148,7 @@ struct ServerAuthenticationTests {
     let server = try #require(WPTServer.current)
     var worker = Self.window(try server.url("http", path: "/"))
     worker.isWindow = false
-    let response = await try Self.fetcher(provider).fetch(try Self.request(from: worker))
+    let response = try await Self.fetcher(provider).fetch(try Self.request(from: worker))
 
     #expect(response.status == 401)
     #expect(provider.askedCount == 0)
@@ -163,7 +163,7 @@ struct ServerAuthenticationTests {
     request.origin = .origin(remote.origin)
     request.mode = .cors
     request.credentialsMode = .include
-    let response = await try Self.fetcher(provider).fetch(request)
+    let response = try await Self.fetcher(provider).fetch(request)
 
     #expect(response.isNetworkError || response.status == 401)
     #expect(provider.askedCount == 0)

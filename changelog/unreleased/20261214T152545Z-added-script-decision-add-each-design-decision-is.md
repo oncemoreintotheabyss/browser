@@ -1,0 +1,1 @@
+- Added script/decision-add: each design decision is its own file under a package's or app's decisions/, checked by script/lint-repo.

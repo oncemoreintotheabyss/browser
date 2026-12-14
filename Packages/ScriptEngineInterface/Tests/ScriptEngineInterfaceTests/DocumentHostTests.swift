@@ -93,6 +93,22 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(without.mimeTypes == nil)
     #expect(with.mimeTypes?.extract(fromContentType: "text/plain") == nil)
   }
+
+  @Test func aHostHasTextEncodingsOnlyWhenThePageGivesThem() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), encodings: NoEncodings())
+
+    #expect(without.encodings == nil)
+    #expect(with.encodings?.makeDecoder(label: "utf-8", fatal: false, ignoreBOM: false) == nil)
+    #expect(with.encodings?.utf8Encode("a") == [])
+  }
+}
+
+/// Text encodings that know no encoding: these tests only carry them.
+private struct NoEncodings: TextEncodings {
+  func makeDecoder(label: String, fatal: Bool, ignoreBOM: Bool) -> (any TextDecoding)? { nil }
+  func utf8Encode(_ input: String) -> [UInt8] { [] }
 }
 
 /// Form encodings that make nothing: these tests only carry them.

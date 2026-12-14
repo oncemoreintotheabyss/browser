@@ -1,0 +1,1 @@
+- script/conformance counts a package as reporting only when its tests build a Ratchet, so an adapter's tests no longer stop the report.

@@ -1,0 +1,1 @@
+- Named each conformance row's spec (rfc6265bis, cookiestore, or storage-access), so the report shows its standing upstream.

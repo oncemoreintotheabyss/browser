@@ -1,7 +1,7 @@
 import WebURL
 
 /// An HTTP/1.1 request message (RFC 9112), as bytes: the request line with the origin-form
-/// target, `Host`, the request's header list, and its body. There is no `Connection` header:
+/// target, `Host`, the request's header list with one line per name, and its body. There is no `Connection` header:
 /// an HTTP/1.1 connection persists unless one side says `close` (RFC 9112 section 9.3).
 /// Without an `Accept-Encoding`, `identity` asks for no content coding: decoding is Fetch's,
 /// which sends the codings it decodes.
@@ -17,7 +17,7 @@ enum HTTP1Request {
     if !request.headerList.contains("Host") {
       headerList.append(name: "Host", value: hostValue(of: url))
     }
-    for header in request.headerList {
+    for header in request.headerList.combinedInOrder() {
       headerList.append(header)
     }
     if !headerList.contains("Accept-Encoding") {

@@ -95,4 +95,38 @@ import WebURL
     ]
     #expect(text == expected.joined(separator: "\r\n"))
   }
+
+  /// Headers of one name go out as one line, under the first one's name, where the first one
+  /// was; `Set-Cookie` is combined too, since sort and combine only keeps it apart for responses.
+  @Test func writesHTTP1RequestHeadersOfOneNameAsOneLine() {
+    var request = Request(url: WebURL("http://example.test/")!)
+    request.headerList = HeaderList([
+      Header(name: "THIS-is-A-test", value: "1"), Header(name: "Accept", value: "*/*"),
+      Header(name: "THIS-IS-A-TEST", value: "2"), Header(name: "Set-Cookie", value: "a"),
+      Header(name: "set-cookie", value: "b"),
+    ])
+    let text = String(decoding: HTTP1Request.bytes(for: request), as: UTF8.self)
+    let expected = [
+      "GET / HTTP/1.1", "Host: example.test", "THIS-is-A-test: 1, 2", "Accept: */*",
+      "Set-Cookie: a, b", "Accept-Encoding: identity", "", "",
+    ]
+    #expect(text == expected.joined(separator: "\r\n"))
+  }
+
+  /// The HTTP/2 and HTTP/3 field list carries one field per name too.
+  @Test func writesHTTP2RequestFieldsOfOneNameAsOneField() {
+    var request = Request(url: WebURL("https://example.test/")!)
+    request.headerList = HeaderList([
+      Header(name: "THIS-is-A-test", value: "1"), Header(name: "Accept", value: "*/*"),
+      Header(name: "THIS-IS-A-TEST", value: "2"),
+    ])
+    let fields = HTTP2RequestHead.fields(for: request).map {
+      String(decoding: $0.name, as: UTF8.self) + ": " + String(decoding: $0.value, as: UTF8.self)
+    }
+    let expected = [
+      ":method: GET", ":scheme: https", ":authority: example.test", ":path: /",
+      "this-is-a-test: 1, 2", "accept: */*", "accept-encoding: identity",
+    ]
+    #expect(fields == expected)
+  }
 }

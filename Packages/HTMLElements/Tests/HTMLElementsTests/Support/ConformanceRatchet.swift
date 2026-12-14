@@ -22,7 +22,7 @@ struct ConformanceRatchet {
   private var ratchet: Ratchet {
     Ratchet(
       row: ReportRow(
-        name: "wpt url a and area", area: .urlAndEncoding, suite: "wpt",
+        name: "wpt url a and area", area: .url, suite: "wpt",
         path: "url/\(upstreamFile)"),
       folders: PackageFolders(package: URLDataFiles.packageDirectory)
     )

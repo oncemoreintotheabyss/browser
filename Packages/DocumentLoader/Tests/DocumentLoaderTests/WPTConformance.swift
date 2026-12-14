@@ -5,8 +5,8 @@ import WPTSubtests
 
 /// The package's conformance ratchets, on ConformanceRunner: each upstream file is held to its
 /// list of expected failures in `Tests/ExpectedFailures/`, at its path in its suite plus
-/// `.txt`, and reported in the row of its suite and folder under "URL and encoding" (see the
-/// package's Decisions), unless it says otherwise.
+/// `.txt`, and reported in the row of its suite and folder under "Encoding", or "HTML" for
+/// fragment parsing (see the package's Decisions), unless it says otherwise.
 enum WPTConformance {
   static let folders = PackageFolders(containing: #filePath)
 
@@ -17,11 +17,18 @@ enum WPTConformance {
 
   /// The row of a file, by its path in its suite: "wpt html/syntax/charset".
   static func row(
-    suite: String = "wpt", _ path: String, name: String? = nil,
-    area: ReportRow.Area = .urlAndEncoding
+    suite: String = "wpt", _ path: String, name: String? = nil, area: ReportRow.Area? = nil
   ) -> ReportRow {
     let folder = path.split(separator: "/").dropLast().joined(separator: "/")
-    return ReportRow(name: name ?? "\(suite) \(folder)", area: area, suite: suite, path: path)
+    return ReportRow(
+      name: name ?? "\(suite) \(folder)", area: area ?? Self.area(of: path), suite: suite,
+      path: path)
+  }
+
+  /// Fragment parsing is HTML's; every other file here checks which encoding a document is
+  /// decoded with.
+  static func area(of path: String) -> ReportRow.Area {
+    path.hasPrefix("html/syntax/parsing-html-fragments/") ? .html : .encoding
   }
 
   /// Checks and reports a web-platform-tests file ported by hand. Each upstream subtest, found

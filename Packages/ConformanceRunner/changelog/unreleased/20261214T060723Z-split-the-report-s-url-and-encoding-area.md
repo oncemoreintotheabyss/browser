@@ -1,0 +1,1 @@
+- Split the report's "URL and encoding" area into "URL" and "Encoding".

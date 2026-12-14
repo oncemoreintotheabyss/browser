@@ -23,7 +23,7 @@ web-platform-tests' `url` folder, the files that drive the URL data through `<a>
 
 `script/bootstrap` fetches `url` at the commit WebURL pins. The ratchet runs on ConformanceRunner: expected failures are in `Tests/ExpectedFailures/wpt/url/<upstream file>.txt`, and `CONFORMANCE_RATCHET=record script/test` rewrites them. Results go to the report as `wpt url a and area`.
 
-How many pass is on [its row on the conformance site](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/wpt-url-a-and-area/).
+How many pass is on [its row on the conformance site](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-url-a-and-area/).
 
 ## Decisions
 

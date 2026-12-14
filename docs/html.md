@@ -23,7 +23,7 @@ These suites run:
 - WPT encoding-sniffing pages.
 - WPT URL tests through `<a>` and `<area>`.
 
-How many pass is on the conformance site's [HTML page](https://oncemoreintotheabyss.github.io/browser/spec/html/) and, for fragments, encodings, and URLs, its [URL and encoding page](https://oncemoreintotheabyss.github.io/browser/spec/url-and-encoding/).
+How many pass is on the conformance site's [HTML page](https://oncemoreintotheabyss.github.io/browser/spec/html/), and for encodings and URLs its [Encoding page](https://oncemoreintotheabyss.github.io/browser/spec/encoding/) and [URL page](https://oncemoreintotheabyss.github.io/browser/spec/url/).
 
 The tokenizer failures look like mistakes in the upstream data. Input with lone surrogates, as a script's string can have, goes through the tokenizer's UTF-16 entry point, which reports each one and tokenizes it as U+FFFD. The tree-construction failures need a script to run during parsing.
 

@@ -12,7 +12,9 @@ enum ConformanceRows {
   /// browser's cache runs (`auth`: every test is for shared caches) has nothing to measure,
   /// and the report refuses a result of none of none, so it is checked without a report.
   static func checkCacheTests(_ suiteID: String, _ results: [CaseResult]) throws {
-    let row = ReportRow(name: "cache-tests", area: .networking, suite: "cache-tests", path: suiteID)
+    let row = ReportRow(
+      name: "cache-tests", area: .networking, suite: "cache-tests", path: suiteID,
+      spec: "rfc9111")
     var ratchet = Ratchet(row: row, folders: folders)
     ratchet.isReported = !results.isEmpty
     try ratchet.check(results)
@@ -21,7 +23,8 @@ enum ConformanceRows {
   /// Checks and reports a web-platform-tests file in Fetch's "wpt fetch" row:
   /// `fetch/http-cache/heuristic.any.js`.
   static func checkWPTFetch(_ path: String, _ results: [CaseResult]) throws {
-    let row = ReportRow(name: "wpt fetch", area: .networking, suite: "wpt", path: path)
+    let row = ReportRow(
+      name: "wpt fetch", area: .networking, suite: "wpt", path: path, spec: "fetch")
     try Ratchet(row: row, folders: folders).check(results)
   }
 

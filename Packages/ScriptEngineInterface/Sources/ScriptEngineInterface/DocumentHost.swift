@@ -3,8 +3,8 @@ import DocumentParser
 
 /// The document a window realm's scripts read and change, and what an engine's DOM
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
-/// page's Fetch, the parsers and encodings of URLs, forms, and MIME types, and the text
-/// encodings.
+/// page's Fetch, the parsers and encodings of URLs, forms, and MIME types, the text
+/// encodings, and the page's cookies.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -49,6 +49,10 @@ public final class DocumentHost {
   /// class.
   public let encodings: (any TextEncodings)?
 
+  /// The page's cookies, behind the Cookie Store API. Without them, the window has no
+  /// `cookieStore`.
+  public let cookieStore: (any CookieStoreAccess)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -60,7 +64,8 @@ public final class DocumentHost {
     fetcher: (any ResourceFetching)? = nil,
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
-    encodings: (any TextEncodings)? = nil
+    encodings: (any TextEncodings)? = nil,
+    cookieStore: (any CookieStoreAccess)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -73,6 +78,7 @@ public final class DocumentHost {
     self.forms = forms
     self.mimeTypes = mimeTypes
     self.encodings = encodings
+    self.cookieStore = cookieStore
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

@@ -21,11 +21,8 @@
     if (blob !== undefined) return { bytes: blob.bytes.slice(), type: blob.type === "" ? null : blob.type };
     const entries = bindings.formDataEntries(object);
     if (entries !== undefined) {
-      const boundary = bindings.makeBoundary();
-      return {
-        bytes: bindings.encodeMultipart(entries, boundary),
-        type: `multipart/form-data; boundary=${boundary}`,
-      };
+      const { boundary, bytes } = bindings.encodeMultipart(entries);
+      return { bytes, type: `multipart/form-data; boundary=${boundary}` };
     }
     const tuples = bindings.urlSearchParamsList(object);
     if (tuples !== undefined) {
@@ -86,7 +83,7 @@
   // https://fetch.spec.whatwg.org/#dom-body-formdata
   function formData(object, bytes) {
     const mimeType = bindings.extractMIMEType(headersOf.get(object));
-    const essence = mimeType === null ? null : `${mimeType.type}/${mimeType.subtype}`;
+    const essence = mimeType === null ? null : mimeType.essence;
     if (essence === "multipart/form-data") {
       const boundary = mimeType.parameters.get("boundary");
       const entries = boundary === undefined ? null : bindings.parseMultipart(bytes, boundary);
@@ -101,7 +98,7 @@
 
   function blob(object, bytes) {
     const mimeType = bindings.extractMIMEType(headersOf.get(object));
-    return bindings.makeBlob(bytes.slice(), mimeType === null ? "" : bindings.serializeMIMEType(mimeType));
+    return bindings.makeBlob(bytes.slice(), mimeType === null ? "" : mimeType.serialized);
   }
 
   // https://fetch.spec.whatwg.org/#concept-body-consume-body

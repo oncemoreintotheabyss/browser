@@ -1,0 +1,1 @@
+- URLSearchParams and form and blob bodies use the page's FormEntryEncoding and MIMETypeParsing; the bindings' own JavaScript urlencoded parser and serializer, multipart encoder, and MIME type parser are gone.

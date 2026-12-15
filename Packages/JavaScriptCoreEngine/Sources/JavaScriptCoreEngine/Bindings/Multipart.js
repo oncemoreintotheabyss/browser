@@ -1,47 +1,10 @@
-// The multipart/form-data encoding of a FormData's entries, and its parser, for the Body
-// mixin.
-// https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart-form-data
+// The multipart/form-data parser, for the Body mixin's formData(). The encoding is
+// FormEncoding's, through the host (Forms.js).
 // https://fetch.spec.whatwg.org/#multipart-form-data-parser
 (function (native, bindings) {
   "use strict";
 
   const ascii = (string) => Uint8Array.from(string, (character) => character.charCodeAt(0));
-
-  // Line breaks as CR LF, as the encoding sends a name or a string value.
-  const crlf = (string) => string.replace(/\r\n|\r|\n/g, "\r\n");
-  const escapeName = (string) =>
-    string.replace(/\n/g, "%0A").replace(/\r/g, "%0D").replace(/"/g, "%22");
-
-  // A boundary: ASCII alphanumerics after a fixed prefix, as browsers make them.
-  bindings.makeBoundary = function () {
-    let boundary = "----formdata-abyss-";
-    for (let index = 0; index < 16; index++) {
-      boundary += Math.floor(Math.random() * 36).toString(36);
-    }
-    return boundary;
-  };
-
-  // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart/form-data-encoding-algorithm
-  bindings.encodeMultipart = function (entries, boundary) {
-    const chunks = [];
-    for (const [name, value] of entries) {
-      let head = `--${boundary}\r\nContent-Disposition: form-data; name="${escapeName(crlf(name))}"`;
-      const file = bindings.fileState(value);
-      let body;
-      if (file === undefined) {
-        head += "\r\n\r\n";
-        body = bindings.utf8Encode(crlf(value));
-      } else {
-        const { bytes, type } = bindings.blobState(value);
-        head += `; filename="${escapeName(file.name)}"\r\n`;
-        head += `Content-Type: ${type === "" ? "application/octet-stream" : type}\r\n\r\n`;
-        body = bytes;
-      }
-      chunks.push(bindings.utf8Encode(head), body, ascii("\r\n"));
-    }
-    chunks.push(ascii(`--${boundary}--\r\n`));
-    return bindings.joinBytes(chunks);
-  };
 
   function startsWith(bytes, position, prefix) {
     if (position + prefix.length > bytes.length) return false;

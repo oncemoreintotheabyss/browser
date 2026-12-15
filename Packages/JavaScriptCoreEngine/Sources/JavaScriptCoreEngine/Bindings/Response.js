@@ -86,9 +86,7 @@
     const isNullBody = type === "opaque" || type === "opaqueredirect" || method === "HEAD"
       || nullBodyStatuses.includes(status);
     if (isNullBody) return response;
-    const bytes = new Uint8Array(body.length);
-    for (let index = 0; index < body.length; index++) bytes[index] = body.charCodeAt(index);
-    bindings.setBody(response, bytes);
+    bindings.setBody(response, bindings.fromByteString(body));
     return response;
   };
 

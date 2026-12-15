@@ -5,7 +5,7 @@ form.append("name", "line\nbreak");
 form.append("file", new Blob(["data"], { type: "text/x" }), "f.txt");
 const fromForm = new Response(form);
 console.log(fromBlob.headers.get("content-type"), fromParams.headers.get("content-type"),
-  /^multipart\/form-data; boundary=-+formdata-abyss-[0-9a-z]+$/.test(fromForm.headers.get("content-type")));
+  /^multipart\/form-data; boundary=-+formdata-[0-9A-Za-z]+$/.test(fromForm.headers.get("content-type")));
 
 const typed = new Response("x", { headers: { "Content-Type": "TEXT/plain;Charset=\"utf-8\", text/html" } });
 Promise.all([

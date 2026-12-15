@@ -3,7 +3,7 @@ import Testing
 @MainActor
 @Suite struct URLSearchParamsTests {
   @Test func searchParamsParseAndSerializeTheURLEncodedFormat() throws {
-    let page = DocumentPage("bindings.html")
+    let page = DocumentPage("bindings.html", forms: PageForms())
     try page.run("url-search-params.js")
 
     #expect(
@@ -15,5 +15,12 @@ import Testing
         "TypeError TypeError TypeError",
       ]
     )
+  }
+
+  @Test func withoutFormEncodingsThereIsNoURLSearchParamsClass() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("no-url-search-params.js")
+
+    #expect(page.messages == ["undefined"])
   }
 }

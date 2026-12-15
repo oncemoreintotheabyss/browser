@@ -7,14 +7,6 @@
 
   if (!native.hasFetcher() || !native.hasHeaderRules() || !native.hasURLParsing()) return;
 
-  const toByteString = (bytes) => {
-    let text = "";
-    for (let start = 0; start < bytes.length; start += 8192) {
-      text += String.fromCharCode.apply(null, bytes.subarray(start, start + 8192));
-    }
-    return text;
-  };
-
   // The referrer as the request holds it: "client", "no-referrer", or a URL.
   const referrerOf = (request) => {
     const referrer = request.referrer;
@@ -28,7 +20,7 @@
       request.redirect, referrerOf(request), request.referrerPolicy, request.integrity];
     const headers = [];
     for (const [name, value] of bindings.headersState(request.headers).list) headers.push(name, value);
-    native.fetch(fields, headers, bytes === null ? null : toByteString(bytes), answer);
+    native.fetch(fields, headers, bytes === null ? null : bindings.toByteString(bytes), answer);
   }
 
   // Reads the request's body whole, then calls `then` with its bytes or null.

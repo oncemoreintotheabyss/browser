@@ -10,6 +10,7 @@ Section numbers in this package refer to that revision.
 This is component P3 in `project/PLAN.md`.
 
 In scope: parsing a `Set-Cookie` header (5.6) with its dates (5.1.1), the storage model (5.7), and the retrieval algorithm that builds the `Cookie` header (5.8).
+Also the algorithms of the [Cookie Store API](https://cookiestore.spec.whatwg.org/), which scripts reach through a script engine's binding.
 The cookie name prefixes follow [draft-ietf-httpbis-layered-cookies](https://httpwg.org/http-extensions/draft-ietf-httpbis-layered-cookies.html) instead (see Decisions).
 
 Not in scope: deciding a request's same-site status from documents and workers (5.2; the caller knows its documents), `document.cookie` itself (HTML), cookie partitioning (CHIPS), and the user's cookie policy.
@@ -21,7 +22,13 @@ Exposed, all `Sendable`:
 - `CookieStore`, the protocol every store implements; every method is `async throws`.
   `receive(setCookie:for:) -> Cookie?` parses one `Set-Cookie` value (5.6) and runs the storage model (5.7), returning the stored cookie, or nil when ignored.
   `cookieString(for:) -> String` is the `Cookie` header value for a request (5.8.3), empty when no cookie applies, and updates last-access-times.
+  `cookieList(for:) -> [Cookie]` is the same retrieval's cookie-list (5.8.3 steps 1 to 4), in its order.
+  `set(_: CookieInit, for:) -> Bool` is the Cookie Store API's "set a cookie" (false for its failure), which `ScriptCookieStore` calls.
   Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
+- `ScriptCookieStore(store:url:baseURL:sameSiteStatus:)`: the [Cookie Store API](https://cookiestore.spec.whatwg.org/) for one global (its creation URL and API base URL), the method steps after argument conversion and the algorithms behind them.
+  `get(name:)`, `get(_: CookieStoreGetOptions)`, `getAll(_:)`, `set(_: CookieInit)`, and `delete(_: CookieStoreDeleteOptions)` throw `ScriptCookieError.securityError` for an opaque origin and `.typeError(_:)` where the method rejects with a `TypeError`.
+  Its names and values are scalar value strings (`CookieInit`, `CookieListItem`), UTF-8 encoded into the store and decoded out of it.
+  Change events and service worker subscriptions are not here yet.
 - `InMemoryCookieStore(clock:publicSuffixList:limits:)`, an actor, for private browsing and other packages' tests.
 - `SQLiteCookieStore(url:clock:publicSuffixList:limits:)`, an actor over one SQLite database file, the persistent store; it throws `SQLiteError` when the file cannot be opened or comes from a newer schema.
   It keeps session cookies until `endSession()`, which the app calls when it decides the session is over (at launch, unless it restores the last session).

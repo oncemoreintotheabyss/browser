@@ -52,6 +52,16 @@ struct StoreKindTests {
   }
 
   @Test(arguments: StoreKind.allCases)
+  func setsAndListsScriptCookies(kind: StoreKind) async throws {
+    let harness = try StoreHarness(kind)
+    let script = StoreHarness.request(url, api: .nonHTTP)
+    #expect(try await harness.store.set(CookieInit(name: "a", value: "1"), for: script))
+    #expect(try await !harness.store.set(CookieInit(name: "a;", value: "1"), for: script))
+    try await harness.set(url, "b=2")
+    #expect(try await harness.store.cookieList(for: script).map(\.name) == ["b", "a"])
+  }
+
+  @Test(arguments: StoreKind.allCases)
   func refusesAnHttpOnlyOverwriteFromScript(kind: StoreKind) async throws {
     let harness = try StoreHarness(kind)
     try await harness.set(url, "a=1; HttpOnly")

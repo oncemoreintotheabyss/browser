@@ -1,0 +1,1 @@
+- Added ScriptCookieStore, the Cookie Store API's get, getAll, set, and delete over a store.

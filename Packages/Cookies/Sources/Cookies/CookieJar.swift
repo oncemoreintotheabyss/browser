@@ -22,8 +22,22 @@ struct CookieJar {
     return try receive(parsed, for: request, at: now, in: table)
   }
 
+  /// The Cookie Store API's "set a cookie": false when it returns failure. A cookie the
+  /// storage model then ignores still counts as set, as that algorithm says.
+  func set(_ cookie: CookieInit, for request: CookieRequest, in table: some CookieTable) throws
+    -> Bool
+  {
+    let now = clock.now()
+    let setting = ScriptCookieSetting(publicSuffixList: publicSuffixList)
+    guard let parsed = setting.setCookie(cookie, url: request.url, now: now) else { return false }
+
+    try receive(parsed, for: request, at: now, in: table)
+    return true
+  }
+
   /// Runs the storage model (5.7) on a parsed cookie, received at `now`. Returns the cookie
   /// stored, or nil when it was ignored.
+  @discardableResult
   func receive(
     _ parsed: SetCookie, for request: CookieRequest, at now: Date, in table: some CookieTable
   ) throws -> Cookie? {

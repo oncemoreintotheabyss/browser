@@ -25,6 +25,14 @@ public actor InMemoryCookieStore: CookieStore {
     try jar.cookieString(for: request, in: table)
   }
 
+  public func cookieList(for request: CookieRequest) throws -> [Cookie] {
+    try jar.cookieList(for: request, in: table)
+  }
+
+  public func set(_ cookie: CookieInit, for request: CookieRequest) throws -> Bool {
+    try jar.set(cookie, for: request, in: table)
+  }
+
   public func cookies() throws -> [Cookie] {
     try jar.cookies(in: table)
   }

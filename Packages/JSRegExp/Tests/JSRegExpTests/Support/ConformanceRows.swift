@@ -15,7 +15,7 @@ enum ConformanceRows {
   static func checkGenerated(_ directory: String, _ results: [CaseResult]) throws {
     let row = ReportRow(
       name: "test262 generated RegExp", area: .javaScript, suite: "test262",
-      path: "test/\(directory)")
+      path: "test/\(directory)", spec: "ecmascript")
     try Ratchet(row: row, folders: folders).check(results)
   }
 
@@ -23,7 +23,8 @@ enum ConformanceRows {
   /// cases are extracts of upstream files, not the files themselves.
   static func checkPorted(_ fixture: String, _ results: [CaseResult]) throws {
     let row = ReportRow(
-      name: "test262 ported RegExp", area: .javaScript, suite: "test262", path: fixture)
+      name: "test262 ported RegExp", area: .javaScript, suite: "test262", path: fixture,
+      spec: "ecmascript")
     var ratchet = Ratchet(row: row, folders: folders)
     ratchet.isReported = false
     try ratchet.check(results)

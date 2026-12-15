@@ -1,0 +1,1 @@
+- Added CSP Embedded Enforcement (the iframe csp attribute, Sec-Required-CSP, Allow-CSP-From, and policy subsumption), and ran WPT content-security-policy/embedded-enforcement.

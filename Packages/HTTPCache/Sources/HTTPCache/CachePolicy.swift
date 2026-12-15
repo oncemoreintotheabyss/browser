@@ -29,13 +29,14 @@ enum CachePolicy {
       || Freshness.heuristicallyCacheable.contains(response.status)
   }
 
-  /// Whether a `POST` response may be stored as the response to a `GET` of its URL: it has
-  /// explicit freshness and a `Content-Location` naming that URL (RFC 9110 section 9.3.3,
-  /// RFC 9111 section 4).
+  /// Whether a `POST` or `PATCH` response may be stored as the response to a `GET` of its
+  /// URL: it has explicit freshness and a `Content-Location` naming that URL (RFC 9110
+  /// section 9.3.3, RFC 5789 section 2, RFC 9111 section 4).
   ///
   /// https://www.rfc-editor.org/rfc/rfc9110#section-9.3.3
+  /// https://www.rfc-editor.org/rfc/rfc5789#section-2
   static func isRepresentationOfItsURL(_ response: Response, for request: Request) -> Bool {
-    guard request.method == .post,
+    guard request.method == .post || request.method == "PATCH",
       let location = response.headerList.get("Content-Location"),
       let url = WebURL(location, base: request.currentURL),
       PrivateCache.primaryKey(url, for: request)

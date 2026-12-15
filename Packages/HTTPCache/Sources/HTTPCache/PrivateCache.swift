@@ -6,9 +6,9 @@ import WebURL
 /// requests with `Authorization` may be stored. It is an `HTTPCachePartition` for Fetch, over
 /// a `CacheStore` in memory or on disk, with a clock passed in.
 ///
-/// Only `GET` responses are stored (and `POST` responses whose `Content-Location` names their
-/// own URL), whole or as the part a 206 holds; a `HEAD` request may be answered from a stored
-/// `GET`, and a 200 response to one freshens it. A request with one range is answered from a
+/// Only `GET` responses are stored (and `POST` or `PATCH` ones whose `Content-Location` names
+/// their own URL), whole or as the part a 206 holds; a `HEAD` request may be answered from a
+/// stored `GET`, and a 200 response to one freshens it. A request with one range is answered from a
 /// stored response that holds its bytes, complete or a stored 206.
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111

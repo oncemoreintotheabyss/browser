@@ -16,10 +16,11 @@ enum HTTP1BodyFraming: Sendable, Equatable {
   ) {
     let response = head.response
     // Rule 1.
-    if isHeadRequest || (100...199).contains(response.status) || response.status == 204
-      || response.status == 304
-    {
-      return (.none, false)
+    if isHeadRequest || (100...199).contains(response.status) { return (.none, false) }
+    if response.status == 204 || response.status == 304 {
+      // A body the head declares may follow it; kept, the connection would hand it to the
+      // next response.
+      return (.none, declaresContent(response.headerList))
     }
     if let codings = response.headerList.getDecodeAndSplit("Transfer-Encoding") {
       let framing = try transferCodingFraming(codings, head: head)
@@ -47,6 +48,14 @@ enum HTTP1BodyFraming: Sendable, Equatable {
       throw .malformed("unsupported transfer coding: \(codings.joined(separator: ", "))")
     }
     return .chunked
+  }
+
+  /// Whether a response with no body says it has one: `Transfer-Encoding`, or a
+  /// `Content-Length` that is not 0.
+  private static func declaresContent(_ headerList: HeaderList) -> Bool {
+    if headerList.contains("Transfer-Encoding") { return true }
+    guard headerList.contains("Content-Length") else { return false }
+    return (try? contentLength(headerList)) != 0
   }
 
   /// Rule 5, as the Fetch standard's "extract a length" replaces it: `Content-Length` values,

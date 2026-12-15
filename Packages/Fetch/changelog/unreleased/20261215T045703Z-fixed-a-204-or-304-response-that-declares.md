@@ -1,0 +1,1 @@
+- Fixed a 204 or 304 response that declares a body leaving that body on the connection for the next response to read.

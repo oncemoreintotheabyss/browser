@@ -1,0 +1,23 @@
+{
+  "description": "A wrapping column 35 tall inside a float, which shrinks to fit it: its items break into two lines, 20 + 10 and 10 + 20, and its max-content width is the sum of the lines' widths with the 5 gap between them, 50 + 5 + 80 = 135, so the float is 135 wide and the second line starts at 55.",
+  "source": "wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-flexbox/inline-flexbox-wrap-vertically-width-calculation.html",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "align-content": "flex-start", "column-gap": 5, "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "float": "left", "height": 35 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "flex-grow": 0, "flex-shrink": 0, "height": 20, "width": 10 } },
+            { "node": 4, "style": { "display": "block", "flex-grow": 0, "flex-shrink": 0, "height": 10, "width": 50 } },
+            { "node": 5, "style": { "display": "block", "flex-grow": 0, "flex-shrink": 0, "height": 10, "width": 80 } },
+            { "node": 6, "style": { "display": "block", "flex-grow": 0, "flex-shrink": 0, "height": 20, "width": 40 } }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -69,8 +69,6 @@ flex-item-compressible-002.html
 flex-minimum-size-003.html
 flex-one-sets-flex-basis-to-zero-px.html
 gap-018.html
-inline-flexbox-wrap-vertically-width-calculation.html
-intrinsic-size/col-wrap-005.html
 intrinsic-size/col-wrap-018.html
 intrinsic-size/col-wrap-019.html
 intrinsic-size/col-wrap-baseline-001.html

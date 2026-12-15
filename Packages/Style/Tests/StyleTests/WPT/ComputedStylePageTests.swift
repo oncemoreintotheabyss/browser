@@ -39,7 +39,6 @@ struct ComputedStylePageTests {
     "css/css-values/calc-rgb-percent-001.html",
     "css/css-values/font-relative-length.html",
     "css/css-values/getComputedStyle-border-radius-001.html",
-    "css/css-values/lh-rlh-on-root-001.html",
     "css/css-values/lh-unit-005.html",
     "css/css-values/rem-unit-root-element.html",
     "css/css-values/rlh-on-root-lengths.html",

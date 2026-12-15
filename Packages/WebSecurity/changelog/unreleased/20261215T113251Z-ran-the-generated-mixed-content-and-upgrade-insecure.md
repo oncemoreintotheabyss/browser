@@ -1,0 +1,1 @@
+- Ran the generated mixed-content and upgrade-insecure-requests files whose scenarios run in frames, srcdoc documents, and workers.

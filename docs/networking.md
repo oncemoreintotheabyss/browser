@@ -23,7 +23,7 @@ These suites run:
 - WPT MIME types, data URLs, and nosniff parsing.
 - WPT referrer policy.
 - WPT Fetch: redirect mode and the other redirect files, CORS, credentials (cookies), basic fetch (ported files), content encoding, response Content-Type, 1xx responses, and HTTP/1.1 parsing.
-- WPT mixed content and upgrade-insecure-requests: their generated files whose scenarios run in the top-level document, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
+- WPT mixed content and upgrade-insecure-requests: their generated files, from the top-level document and from the frames, srcdoc documents, and workers they nest, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
 - WPT CSP generated files.
 - The http-state cookie parser corpus.
 - HTTP caching tests (browser).

@@ -30,6 +30,7 @@ import WPTSubtests
     "cookies/name/name-ctl.html",
     "cookies/name/name.html",
     "cookies/ordering/ordering.sub.html",
+    "cookies/path/match-percent-encoded.https.window.js",
     "cookies/path/match-segment-boundaries.https.window.js",
     "cookies/path/match.html",
     "cookies/path/non-ascii-path-attribute.https.window.js",

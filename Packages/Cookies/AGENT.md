@@ -73,7 +73,7 @@ Cases built by code are ported as code: the four `prefix/__host.header*.html` an
 Their `document.cookie` cases run through the store as `CookieAPI.nonHTTP` in the test page or frame (`WPTPage`); nothing else of the DOM is involved.
 A file that runs a child window's tests (`fetch_tests_from_window`) is ported from the child page and counts the child's cases.
 
-Also ported: `path/non-ascii-path-attribute.https.window.js`, `path/match-segment-boundaries.https.window.js`, the four `.headers` files of `domain/`, and `domain/domain-attribute-idn-host.sub.https.html`.
+Also ported: `path/non-ascii-path-attribute.https.window.js`, `path/match-segment-boundaries.https.window.js`, `path/match-percent-encoded.https.window.js` (by `WPTPathPercentEncodedTests`, without its service worker, which only synthesizes the probed document, so its last subtest, unregistering that worker, is not ported), the four `.headers` files of `domain/`, and `domain/domain-attribute-idn-host.sub.https.html`.
 How many pass, file by file, is on [the conformance site's "wpt cookies" page](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-cookies/).
 
 The `value.html` result counts its transcribed cases; its two size cases pass in `WPTCookieSizeTests`.

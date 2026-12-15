@@ -1,0 +1,1 @@
+- The WPT pages Fetch runs have TextEncoding's encodings, so TextDecoder works in them.

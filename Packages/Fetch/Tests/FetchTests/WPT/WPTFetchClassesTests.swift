@@ -1,12 +1,4 @@
-import ConformanceRunner
-import DOM
-import DocumentParser
-import Foundation
-import JavaScriptCoreEngine
-import ScriptEngineInterface
 import Testing
-import WPTSubtests
-import WPTTestharness
 
 /// The `fetch/api/` files that test the `Headers`, `Request`, and `Response` classes and their
 /// bodies, and those that call `fetch()`, run as a browser would:
@@ -116,22 +108,6 @@ struct WPTFetchClassesTests {
   @MainActor
   @Test(arguments: files)
   func file(path: String) async throws {
-    let server = try #require(WPTServer.current)
-    let suite = Fixtures.package.appending(path: "Suites/wpt")
-    let page = TestharnessPage(path: path, root: suite)
-    let results = try await page.run(
-      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
-      forms: PageForms(), mimeTypes: PageMIMETypes(),
-      fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
-    let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
-    let run = results.caseResults.filter(\.outcome.isRun)
-    let notRegistered = counted.names.dropFirst(results.subtests.count).map {
-      CaseResult(id: $0.isEmpty ? "(unnamed)" : $0, outcome: .error("not registered"))
-    }
-    let outcomes = (run + notRegistered).map {
-      (name: Ratchet.escaped($0.id), passed: !$0.outcome.isFailure)
-    }
-    try Ratchet(upstreamPath: "wpt/" + path).check(outcomes)
+    try await WPTPageRun(path: path).check()
   }
 }

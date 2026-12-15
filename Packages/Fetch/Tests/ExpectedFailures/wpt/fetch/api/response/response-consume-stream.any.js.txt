@@ -2,6 +2,5 @@ Read URLSearchParams response's body as readableStream with mode=byob
 Read array buffer response's body as readableStream with mode=byob
 Read blob response's body as readableStream with mode=byob
 Read form data response's body as readableStream with mode=byob
-Read form data response's body as readableStream with mode=undefined
 Read text response's body as readableStream with mode=byob
 Reading with offset from Response stream

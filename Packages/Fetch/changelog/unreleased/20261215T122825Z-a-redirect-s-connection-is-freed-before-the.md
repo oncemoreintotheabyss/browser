@@ -1,0 +1,1 @@
+- A redirect's connection is freed before the next hop, so a long redirect chain no longer waits for a connection until it times out.

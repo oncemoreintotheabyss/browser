@@ -8,3 +8,5 @@ sync.open("POST", "data.json", false);
 sync.send(document);
 console.log("sync", sync.readyState, sync.status, sync.responseText);
 console.log(events.join(" | "));
+
+console.log("enumerable", Object.keys(XMLHttpRequest.prototype).includes("send"));

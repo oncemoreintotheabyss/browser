@@ -11,6 +11,18 @@
     Object.defineProperty(globalThis, name, { value: constructor, writable: true, configurable: true });
   };
 
+  // Makes an interface's attributes and operations enumerable, as Web IDL defines them;
+  // a class leaves its methods and accessors not enumerable.
+  // https://webidl.spec.whatwg.org/#es-attributes
+  bindings.enumerateMembers = function (constructor) {
+    for (const name of Object.getOwnPropertyNames(constructor.prototype)) {
+      if (name === "constructor") continue;
+      const descriptor = Object.getOwnPropertyDescriptor(constructor.prototype, name);
+      if (descriptor.enumerable || !descriptor.configurable) continue;
+      Object.defineProperty(constructor.prototype, name, { ...descriptor, enumerable: true });
+    }
+  };
+
   // The constructor of an interface that has none for scripts.
   bindings.illegalConstructor = function () {
     throw new TypeError("Illegal constructor");

@@ -483,6 +483,7 @@
     Object.defineProperty(XMLHttpRequest, name, { value, enumerable: true });
     Object.defineProperty(XMLHttpRequest.prototype, name, { value, enumerable: true });
   }
+  bindings.enumerateMembers(XMLHttpRequest);
   bindings.defineEventHandler(XMLHttpRequest, "readystatechange");
   Object.defineProperty(XMLHttpRequest.prototype, Symbol.toStringTag, { value: "XMLHttpRequest", configurable: true });
 

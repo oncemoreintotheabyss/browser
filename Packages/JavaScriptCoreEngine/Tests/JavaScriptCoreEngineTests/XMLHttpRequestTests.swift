@@ -82,6 +82,7 @@ import Testing
       page.messages == [
         "sync 4 200 answered",
         "readystatechange 1 | readystatechange 4 | load | loadend",
+        "enumerable true",
       ]
     )
   }

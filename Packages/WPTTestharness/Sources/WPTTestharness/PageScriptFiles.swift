@@ -19,7 +19,7 @@ struct PageScriptFiles {
     var sources: [String: ScriptSource] = [:]
     for source in ExternalScripts.sources(in: tree, document: document) {
       guard let path = servedPath(of: source) else { continue }
-      let url = TestharnessPage.origin + path
+      let url = page.origin + path
       if path == Self.reportPath {
         sources[source] = ScriptSource(text: try Self.reportScript(), url: url)
       } else if let text = try? String(contentsOf: file(at: path), encoding: .utf8) {

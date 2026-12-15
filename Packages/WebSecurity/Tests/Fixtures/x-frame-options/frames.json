@@ -1,0 +1,99 @@
+{
+  "about": "Cases ported by hand from web-platform-tests at 81d7e265a21b36ca4e752e6359d2024d8fffba78, x-frame-options/*.html. Each file's xfo_simple_tests calls are listed as they are (value, value2, csp, and whether same-origin and cross-origin framing is allowed) and expanded as support/helper.sub.js does, which also names them. Its xfo_test calls are written out as frames: a top-level document at http://web-platform.test:8000 frames the first frame, which frames the next; each frame is same-origin (http://web-platform.test:8000) or cross-origin (http://www.web-platform.test:8000) and sends the X-Frame-Options field lines support/xfo.py sends (support/nested.py sends none). loads says whether every frame is shown. A redirect's own X-Frame-Options (support/redirect.py) is listed as redirectXFrameOptions and never checked, since only the final response is.",
+  "groups": [
+    {
+      "file": "x-frame-options/deny.html",
+      "simple": [
+        {"value": "DENY", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "denY", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "  DENY ", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "DENY", "csp": "default-src 'self'", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "DENY", "csp": "frame-ancestors 'self'", "sameOriginAllowed": true, "crossOriginAllowed": false}
+      ]
+    },
+    {
+      "file": "x-frame-options/get-decode-split.html",
+      "simple": [
+        {"value": ",SAMEORIGIN,,DENY,", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "  SAMEORIGIN,    DENY", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "\u000bDENY", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "\u000cDENY", "sameOriginAllowed": true, "crossOriginAllowed": true}
+      ]
+    },
+    {
+      "file": "x-frame-options/invalid.html",
+      "simple": [
+        {"value": "INVALID", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "ALLOW-FROM https://example.com/", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "ALLOW-FROM=https://example.com/", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "ALLOWALL", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "\"DENY\"", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "DE NY", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "\"SAMEORIGIN\"", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "\"SAMEORIGIN,DENY\"", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "", "sameOriginAllowed": true, "crossOriginAllowed": true}
+      ]
+    },
+    {
+      "file": "x-frame-options/multiple.html",
+      "simple": [
+        {"value": "SAMEORIGIN", "value2": "SAMEORIGIN", "sameOriginAllowed": true, "crossOriginAllowed": false},
+        {"value": "SAMEORIGIN", "value2": "sameOrigin", "sameOriginAllowed": true, "crossOriginAllowed": false},
+        {"value": "SAMEORIGIN", "value2": "DENY", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "SAMEORIGIN", "value2": "INVALID", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "SAMEORIGIN", "value2": "ALLOWALL", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "SAMEORIGIN", "value2": "\"DENY\"", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "SAMEORIGIN", "value2": "", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "DENY", "value2": "DENY", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "DENY", "value2": "INVALID", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "DENY", "value2": "ALLOWALL", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "DENY", "value2": "\"SAMEORIGIN\"", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "ALLOWALL", "value2": "INVALID", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "ALLOWALL", "value2": "", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "allowAll", "value2": "INVALID", "sameOriginAllowed": false, "crossOriginAllowed": false},
+        {"value": "INVALID", "value2": "INVALID", "sameOriginAllowed": true, "crossOriginAllowed": true},
+        {"value": "INVALID", "value2": "", "sameOriginAllowed": true, "crossOriginAllowed": true}
+      ]
+    },
+    {
+      "file": "x-frame-options/redirect.html",
+      "frames": [
+        {
+          "name": "XFO on redirect responses is ignored",
+          "frames": [{"origin": "same", "redirectXFrameOptions": ["DENY"], "xFrameOptions": ["ALLOWALL"]}],
+          "loads": true
+        }
+      ]
+    },
+    {
+      "file": "x-frame-options/sameorigin.sub.html",
+      "simple": [
+        {"value": "SAMEORIGIN", "sameOriginAllowed": true, "crossOriginAllowed": false},
+        {"value": "sameOriGin", "sameOriginAllowed": true, "crossOriginAllowed": false},
+        {"value": "  SAMEORIGIN ", "sameOriginAllowed": true, "crossOriginAllowed": false}
+      ],
+      "frames": [
+        {
+          "name": "SAMEORIGIN allows same-origin nested in same-origin framing",
+          "frames": [{"origin": "same", "xFrameOptions": []}, {"origin": "same", "xFrameOptions": ["SAMEORIGIN"]}],
+          "loads": true
+        },
+        {
+          "name": "SAMEORIGIN blocks cross-origin nested in same-origin framing",
+          "frames": [{"origin": "same", "xFrameOptions": []}, {"origin": "cross", "xFrameOptions": ["SAMEORIGIN"]}],
+          "loads": false
+        },
+        {
+          "name": "SAMEORIGIN blocks same-origin nested in cross-origin framing",
+          "frames": [{"origin": "cross", "xFrameOptions": []}, {"origin": "same", "xFrameOptions": ["SAMEORIGIN"]}],
+          "loads": false
+        },
+        {
+          "name": "SAMEORIGIN blocks cross-origin nested in cross-origin framing",
+          "frames": [{"origin": "cross", "xFrameOptions": []}, {"origin": "cross", "xFrameOptions": ["SAMEORIGIN"]}],
+          "loads": false
+        }
+      ]
+    }
+  ]
+}

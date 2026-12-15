@@ -21,6 +21,8 @@ let package = Package(
     // Tests only: read the generated security-features pages' markup and script.
     .package(path: "../HTMLParser"),
     .package(path: "../JSParser"),
+    // Tests only: Fetch's "get, decode, and split" for the X-Frame-Options values.
+    .package(path: "../MIMESniffing"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
   ],
@@ -35,7 +37,8 @@ let package = Package(
     .testTarget(
       name: "WebSecurityTests",
       dependencies: [
-        "ConformanceRunner", "HTMLParser", "JSParser", "WebSecurity", "WebURL", "WPTSubtests",
+        "ConformanceRunner", "HTMLParser", "JSParser", "MIMESniffing", "WebSecurity", "WebURL",
+        "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

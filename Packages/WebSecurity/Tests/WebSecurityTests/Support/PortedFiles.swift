@@ -15,6 +15,7 @@ enum PortedFiles {
     "permissions-policy/frame-policy.json",
     "permissions-policy/header-policy.json",
     "permissions-policy/nested-header-policy.json",
+    "x-frame-options/frames.json",
   ]
 
   /// Every upstream file a fixture ports cases from. A fixture group may name a directory

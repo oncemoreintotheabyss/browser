@@ -1,0 +1,8 @@
+color: color-mix(in hsl, hwb(180 49.999% 50%), hsl(11 33 44)) computes to color(srgb 0.54754418 0.42088052 0.39244583)
+color: color-mix(in hsl, lch(20 0.0015 180), hsl(11 33 44)) computes to color(srgb 0.36661137 0.28180299 0.26276437)
+color: color-mix(in hsl, oklch(0.2 0.000004 180), hsl(11 33 44)) computes to color(srgb 0.3064557 0.23556316 0.21964851)
+color: color-mix(in hwb, hsl(180 0.001% 50%), hwb(11 33 44)) computes to color(srgb 0.53 0.43608333 0.415)
+color: color-mix(in hwb, lch(20 0.0015 180), hwb(11 33 44)) computes to color(srgb 0.37468787 0.28077121 0.25968787)
+color: color-mix(in hwb, oklch(0.8 0.000004 180), hwb(11 33 44)) computes to color(srgb 0.65160296 0.55768629 0.53660296)
+color: color-mix(in oklch, lch(20 0.0015 180), oklch(0.11 0.33 0.44)) computes to oklch(0.21017241 0.165 0.44)
+color: oklch(from lch(20 0.0015 180) l calc(c * 1000) h) computes to oklch(0.31034483 0 none)

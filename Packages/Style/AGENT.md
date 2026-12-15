@@ -90,9 +90,10 @@ Invalid cases use the property itself when `Style` has it, or one with the same 
 The failures are percentages inside the trigonometric and exponential functions (see Decisions), `sibling-index()`, a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions).
 `script/bootstrap` also fetches `css/css-values`, `css/css-color`, and `css/support`.
 
-**web-platform-tests' color parsing files are run through the cascade.** `ColorParsingTests` reads the `color-computed-*`, `color-valid-*`, and `color-invalid-*` files of `css/css-color/parsing` with `ColorTestReader`, which runs the little JavaScript they use around their helpers (arrays of strings, `for ... of` loops, template literals, `test[0]`).
+**web-platform-tests' color parsing files are run through the cascade.** `ColorParsingTests` reads the `color-*`, `alpha-color-*`, and `relative-color-out-of-gamut.html` files of `css/css-color/parsing` with `ColorTestReader`, which runs the little JavaScript they use around their helpers (arrays of strings, `for ... of` loops, template literals, `test[0]`).
 A computed case passes when the value and the expected value compute to the same sRGB color within 0.006 per component on the file's own page (an expected `lab(...)` is compared by what it maps to, since `StyleOutput` holds sRGB); a valid case when the declaration is kept; an invalid one when it is dropped.
-The failures use container query units (`cqw`) and `sibling-index()`.
+The failures use container query units (`cqw`), `sibling-index()`, `alpha()`, and `contrast-color()`, which `Style` does not parse yet; mix `color-mix()` in `hsl` or `hwb` with an almost achromatic color; or expect a color out of the sRGB gamut, which `StyleOutput` cannot hold.
+`color-layers()` is not parsed, so its invalid cases pass and its valid ones, checked by a helper the reader does not know, are not ported.
 `ColorSampleTests` checks CSS Color 4's own sample values (`Tests/Fixtures/Colors/spec-samples.txt`, each line citing its section) against the sRGB swatches the spec gives.
 
 **The web-platform-tests ratchets report to the conformance report, one row per directory.** `WPTRow` lists the rows: `wpt css-cascade`, `wpt css-color`, `wpt css-contain`, and `wpt css-values` measure their whole directory, and `wpt css/selectors` is Style's share of that suite, `css/selectors/old-tests`, the `css3-selectors-lang-*` files of `css/selectors/i18n`, and the files `SelectorsPageTests` runs (three `WPTRow`s of one name, which add up).

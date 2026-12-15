@@ -10,7 +10,7 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-14 at commit `a6498d0`.
+Updated 2026-12-15 at commit `52ed233`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -22,10 +22,10 @@ Updated 2026-12-14 at commit `a6498d0`.
 | Encoding   | 1,139,393 | 1,139,402 | 1,140,088 |   99.9% | ███████████████████▉ |
 | HTML       |    10,955 |    10,977 |    10,982 |   99.7% | ███████████████████▉ |
 | JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
-| Networking |    64,519 |    65,280 |    84,937 |   75.9% | ███████████████▏░░░░ |
+| Networking |    64,527 |    65,468 |    84,945 |   75.9% | ███████████████▏░░░░ |
 | Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
 | URL        |    10,019 |    10,026 |    10,986 |   91.1% | ██████████████████▏░ |
-| Total      | 2,270,061 | 2,291,098 | 2,451,875 |   92.5% | ██████████████████▌░ |
+| Total      | 2,270,069 | 2,291,286 | 2,451,883 |   92.5% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -136,7 +136,7 @@ Updated 2026-12-14 at commit `a6498d0`.
 | Fetch          | wpt client-hints                       | `wpt/client-hints`                                              | `81d7e26` |         0 |         0 |      0 |     209 |      0 |       209 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 209 to go    |
 | Fetch          | wpt cors                               | `wpt/cors`                                                      | `81d7e26` |        65 |        65 |      0 |     305 |      0 |       370 |   17.5% | ███▌░░░░░░░░░░░░░░░░ | 305 to go    |
 | Fetch          | wpt eventsource                        | `wpt/eventsource`                                               | `81d7e26` |         0 |         0 |      0 |     108 |      0 |       108 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 108 to go    |
-| Fetch          | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |     2,465 |     2,546 |      0 |   3,421 |      0 |     5,967 |   41.3% | ████████▎░░░░░░░░░░░ | 3,502 to go  |
+| Fetch          | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |     2,473 |     2,734 |      0 |   3,241 |      0 |     5,975 |   41.3% | ████████▎░░░░░░░░░░░ | 3,502 to go  |
 | Fetch          | wpt mimesniff                          | `wpt/mimesniff/mime-types/parsing.any.js`                       | `81d7e26` |       369 |       974 |      0 |       0 |      0 |       974 |   37.8% | ███████▌░░░░░░░░░░░░ | 605 to go    |
 | Fetch          | wpt referrer-policy                    | `wpt/referrer-policy`                                           | `81d7e26` |     3,715 |     3,715 |      0 |   5,101 |      0 |     8,816 |   42.1% | ████████▍░░░░░░░░░░░ | 5,101 to go  |
 | Fetch          | wpt subresource-integrity              | `wpt/subresource-integrity`                                     | `81d7e26` |         0 |         0 |      0 |     365 |      0 |       365 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 365 to go    |
@@ -200,7 +200,17 @@ Updated 2026-12-14 at commit `a6498d0`.
 
 How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/browser-specs): who publishes it and its latest status, marked *pending* or *discontinued* when it is not a standard on track.
 
-Nothing yet: no row names its spec.
+| Package      | Suite                  | Spec                                                                              | Standing                           |
+| :----------- | :--------------------- | :-------------------------------------------------------------------------------- | :--------------------------------- |
+| CSSParser    | css-parsing-tests      | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
+| CSSParser    | css-tokenizer-tests    | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
+| Cookies      | http-state dates       | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
+| Cookies      | http-state parser      | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
+| Cookies      | wpt cookies            | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
+| Cookies      | wpt cookiestore        | [cookiestore](https://cookiestore.spec.whatwg.org/)                               | WHATWG Living Standard             |
+| Cookies      | wpt storage-access-api | [storage-access](https://privacycg.github.io/storage-access/)                     | W3C Editor's Draft                 |
+| TextEncoding | wpt encoding           | [encoding](https://encoding.spec.whatwg.org/)                                     | WHATWG Living Standard             |
+| WebURL       | wpt url                | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
 
 ## Not run yet
 
@@ -221,7 +231,7 @@ The tests each row found and skipped, by reason.
 | Fetch          | wpt client-hints                       | not ported                                                     |    209 |
 | Fetch          | wpt cors                               | not ported                                                     |    305 |
 | Fetch          | wpt eventsource                        | not ported                                                     |    108 |
-| Fetch          | wpt fetch                              | not ported                                                     |  3,421 |
+| Fetch          | wpt fetch                              | not ported                                                     |  3,241 |
 | Fetch          | wpt referrer-policy                    | not ported                                                     |  5,101 |
 | Fetch          | wpt subresource-integrity              | not ported                                                     |    365 |
 | Fetch          | wpt xhr                                | not ported                                                     |  1,367 |
@@ -269,6 +279,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-15 | `52ed233` | 2,270,069 | 2,291,286 |   99.0% |
 | 2026-12-14 | `a6498d0` | 2,270,061 | 2,291,098 |   99.0% |
 | 2026-12-14 | `7ab8ab4` | 2,270,061 | 2,291,098 |   99.0% |
 | 2026-12-13 | `72f70fc` | 2,261,232 | 2,285,511 |   98.9% |

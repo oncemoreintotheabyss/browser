@@ -110,6 +110,20 @@ public enum ComputedValueSerialization {
     }
     let rgb = channels.joined(separator: ", ")
     guard color.alpha < 1 else { return "rgb(\(rgb))" }
-    return "rgba(\(rgb), \(number((color.alpha * 1000).rounded() / 1000)))"
+    return "rgba(\(rgb), \(number(alpha(color.alpha))))"
+  }
+
+  /// The alpha as an 8-bit integer, like the channels, then serialized with
+  /// two decimals when two round-trip to it and three otherwise: CSS Color
+  /// 4, section 15.2, "serializing alpha values". `#00800080` has an alpha
+  /// of 0.5, not 0.502.
+  ///
+  /// https://drafts.csswg.org/css-color-4/#serializing-alpha-values
+  static func alpha(_ alpha: Double) -> Double {
+    let integer = (min(max(alpha, 0), 1) * 255).rounded()
+    // Multiplying by 255 and dividing by 100 keeps 2.55's products exact.
+    let hundredths = (integer * 100 / 255).rounded()
+    if (hundredths * 255 / 100).rounded() == integer { return hundredths / 100 }
+    return (integer * 1000 / 255).rounded() / 1000
   }
 }

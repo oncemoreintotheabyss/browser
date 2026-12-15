@@ -1,3 +1,2 @@
 Color function colors
-Hex-alpha colors
 Mixed colors

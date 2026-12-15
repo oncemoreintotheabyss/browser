@@ -56,6 +56,32 @@ enum MathScriptScanner {
     return result
   }
 
+  /// The tokens with each name of a top-level `const name = 'text';`
+  /// replaced by its string after the declaration, in templates too.
+  static func inliningConstants(_ tokens: [TestScriptToken]) -> [TestScriptToken] {
+    var constants: [String: String] = [:]
+    var result: [TestScriptToken] = []
+    var index = 0
+    while index < tokens.count {
+      if tokens[index] == .name("const"), index + 3 < tokens.count,
+        case .name(let name) = tokens[index + 1], tokens[index + 2] == .punctuation("="),
+        case .string(let text) = tokens[index + 3]
+      {
+        constants[name] = text
+        result += tokens[index...(index + 3)]
+        index += 4
+        continue
+      }
+      var token = tokens[index]
+      for (name, text) in constants {
+        token = substituting(name, with: text, in: token)
+      }
+      result.append(token)
+      index += 1
+    }
+    return result
+  }
+
   private struct LiteralLoop {
     var name: String
     var literals: [String]

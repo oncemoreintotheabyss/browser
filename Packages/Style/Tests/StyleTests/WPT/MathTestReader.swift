@@ -57,7 +57,8 @@ struct MathTestReader {
 
   /// The cases of a script.
   static func cases(in script: String) throws -> [TestCase] {
-    let tokens = MathScriptScanner.expandingLoops(try TestScriptTokenizer.tokens(script))
+    let tokens = MathScriptScanner.expandingLoops(
+      MathScriptScanner.inliningConstants(try TestScriptTokenizer.tokens(script)))
     var reader = Self()
     var cases: [TestCase] = []
     for item in MathScriptScanner.topLevel(tokens) {
@@ -72,8 +73,12 @@ struct MathTestReader {
   }
 
   private func testCases(_ call: Call) -> [TestCase] {
-    guard wrappers[call.name] != nil else { return testCase(call).map { [$0] } ?? [] }
-    return wrapped(call, call.arguments.compactMap(\.string))
+    let strings = call.arguments.compactMap(\.string)
+    if wrappers[call.name] != nil { return wrapped(call, strings) }
+    guard let first = testCase(call) else { return [] }
+    // `test_nan` checks the value negated too.
+    guard call.name == "test_nan", let value = strings.first else { return [first] }
+    return [first, equivalent("calc(-1 * \(value))", "calc(NaN)", .number, nil)]
   }
 
   private func testCase(_ call: Call) -> TestCase? {
@@ -144,6 +149,14 @@ struct MathTestReader {
       }
       let tested = Self.substituting(value, into: inner.arguments[1])
       return invalid(property: property, value: tested, template: nil)
+    case "test_computed_value":
+      // `test_computed_value(property, value, computed)`, where the wrapper
+      // works out `computed` from its own second argument.
+      guard strings.count >= 2, inner.arguments.count > 1,
+        let property = inner.arguments[0].string, let type = Self.equivalenceTypes[property]
+      else { return nil }
+      let tested = Self.substituting(value, into: inner.arguments[1])
+      return equivalent(tested, strings[1], type, nil)
     default:
       return nil
     }
@@ -228,7 +241,10 @@ struct MathTestReader {
   ]
 
   private static let equivalenceTypes: [String: ValueType] = [
-    "margin-left": .length, "width": .length, "z-index": .integer,
+    "letter-spacing": .length,
+    "margin-left": .length,
+    "width": .length,
+    "z-index": .integer,
   ]
 
   /// The helpers for special numbers: the value they test, and what it

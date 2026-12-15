@@ -14,6 +14,15 @@ final class ManualFetcher: ResourceFetching {
     completions.append(completion)
   }
 
+  /// What a synchronous request is answered with: nil, a network error, until a test sets it.
+  var synchronousAnswer: ResourceResponse?
+
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    requests.append(request)
+    completions.append { _ in }
+    return synchronousAnswer
+  }
+
   /// Answers the request at `index` with `response`, or with a network error for nil.
   func answer(_ index: Int, with response: ResourceResponse?) {
     completions[index](response)

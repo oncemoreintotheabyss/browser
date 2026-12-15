@@ -11,11 +11,14 @@ private final class EchoFetcher: ResourceFetching {
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
+    completion(fetchSynchronously(request))
+  }
+
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     requests.append(request)
-    completion(
-      ResourceResponse(
-        status: 200, statusText: "OK", headers: [HeaderEntry(name: "x-echo", value: "1")],
-        body: request.body ?? [], urlList: [request.url]))
+    return ResourceResponse(
+      status: 200, statusText: "OK", headers: [HeaderEntry(name: "x-echo", value: "1")],
+      body: request.body ?? [], urlList: [request.url])
   }
 }
 
@@ -66,6 +69,16 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(answered?.body == [1, 2])
     #expect(answered?.url == "https://example.org/")
     #expect(answered?.type == "basic")
+  }
+
+  @Test func theFetcherAnswersASynchronousRequestBeforeReturning() {
+    let fetcher = EchoFetcher()
+    let request = ResourceRequest(method: "POST", url: "https://example.org/", body: [3])
+
+    let answered = fetcher.fetchSynchronously(request)
+
+    #expect(answered?.body == [3])
+    #expect(fetcher.requests == [request])
   }
 
   @Test func aResponseIsRedirectedWhenItsURLListHasMoreThanOneURL() {

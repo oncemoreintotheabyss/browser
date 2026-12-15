@@ -39,10 +39,25 @@ final class WPTPageFetcher: ResourceFetching {
       return
     }
     let fetcher = fetcher
+    let ports = ports
     Task { @MainActor in
       let response = await fetcher.fetch(fetchRequest)
-      completion(await self.resourceResponse(for: response))
+      completion(await Self.resourceResponse(for: response, ports: ports))
     }
+  }
+
+  /// Blocks the main thread until wptserve answers: the fetch runs on a task of its own,
+  /// off the main actor, which `Fetcher` never needs.
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    guard let fetchRequest = self.request(for: request) else { return nil }
+    let fetcher = fetcher
+    let ports = ports
+    let answer = SynchronousAnswer()
+    Task.detached {
+      let response = await fetcher.fetch(fetchRequest)
+      answer.give(await Self.resourceResponse(for: response, ports: ports))
+    }
+    return answer.wait()
   }
 
   private func request(for resource: ResourceRequest) -> Request? {
@@ -72,14 +87,17 @@ final class WPTPageFetcher: ResourceFetching {
     }
   }
 
-  private func resourceResponse(for response: Response) async -> ResourceResponse? {
+  private nonisolated static func resourceResponse(
+    for response: Response, ports: [(usual: Int, run: Int)]
+  ) async -> ResourceResponse? {
     guard !response.isNetworkError else { return nil }
     guard let body = try? await response.body?.allBytes() ?? [] else { return nil }
     return ResourceResponse(
       type: response.type.rawValue, status: response.status,
       statusText: response.statusMessage,
       headers: response.headerList.map { HeaderEntry(name: $0.name, value: $0.value) },
-      body: body, urlList: response.urlList.map { moved($0, toRun: false).serialized })
+      body: body,
+      urlList: response.urlList.map { moved($0, toRun: false, ports: ports).serialized })
   }
 
   private func moved(_ url: WebURL, toRun: Bool) -> WebURL {
@@ -87,7 +105,7 @@ final class WPTPageFetcher: ResourceFetching {
   }
 
   /// `url` with wptserve's usual port moved to this run's, or back.
-  private static func moved(
+  private nonisolated static func moved(
     _ url: WebURL, toRun: Bool, ports: [(usual: Int, run: Int)]
   ) -> WebURL {
     guard let port = url.port.map(Int.init),

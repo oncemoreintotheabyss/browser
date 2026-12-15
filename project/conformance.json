@@ -8,6 +8,7 @@
       "passing": 128,
       "path": "An+B.json",
       "revision": "203ce36bffd617db7f118c551e32794561fb273d",
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 128,
       "upstreamTotal": 128
@@ -24,6 +25,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 13
       },
       "skipped": 13,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 13
@@ -36,6 +38,7 @@
       "passing": 38,
       "path": "component_value_list.json",
       "revision": "203ce36bffd617db7f118c551e32794561fb273d",
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 50,
       "upstreamTotal": 50
@@ -52,6 +55,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 10
       },
       "skipped": 10,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 10
@@ -64,6 +68,7 @@
       "passing": 10,
       "path": "one_component_value.json",
       "revision": "203ce36bffd617db7f118c551e32794561fb273d",
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 10,
       "upstreamTotal": 10
@@ -80,6 +85,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 21
       },
       "skipped": 21,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 21
@@ -96,6 +102,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 14
       },
       "skipped": 14,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 14
@@ -112,6 +119,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 15
       },
       "skipped": 15,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 15
@@ -128,6 +136,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 16
       },
       "skipped": 16,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 16
@@ -144,6 +153,7 @@
         "follows the 2021 draft of CSS Syntax, see Decisions": 28
       },
       "skipped": 28,
+      "spec": "css-syntax-3",
       "suite": "css-parsing-tests",
       "total": 0,
       "upstreamTotal": 28
@@ -156,6 +166,7 @@
       "passing": 287,
       "path": "tests",
       "revision": "0db1d128d02f0e3e38c9271f377eb8d70f280813",
+      "spec": "css-syntax-3",
       "suite": "css-tokenizer-tests",
       "total": 287,
       "upstreamTotal": 287
@@ -168,6 +179,7 @@
       "passing": 4,
       "path": "tests-community",
       "revision": "0db1d128d02f0e3e38c9271f377eb8d70f280813",
+      "spec": "css-syntax-3",
       "suite": "css-tokenizer-tests",
       "total": 4,
       "upstreamTotal": 4
@@ -180,6 +192,7 @@
       "passing": 55,
       "path": "tests/data/dates/bsd-examples.json",
       "revision": "155e45c6168e6de2eb727193010fd12e3c789185",
+      "spec": "rfc6265bis",
       "suite": "http-state",
       "total": 55,
       "upstreamTotal": 55
@@ -192,6 +205,7 @@
       "passing": 15,
       "path": "tests/data/dates/examples.json",
       "revision": "155e45c6168e6de2eb727193010fd12e3c789185",
+      "spec": "rfc6265bis",
       "suite": "http-state",
       "total": 15,
       "upstreamTotal": 15
@@ -204,6 +218,7 @@
       "passing": 195,
       "path": "tests/data/parser",
       "revision": "155e45c6168e6de2eb727193010fd12e3c789185",
+      "spec": "rfc6265bis",
       "suite": "http-state",
       "total": 222,
       "upstreamTotal": 222
@@ -228,6 +243,7 @@
       "passing": 428,
       "path": "cookies/attributes/attributes-ctl.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 429,
       "upstreamTotal": 429
@@ -240,6 +256,7 @@
       "passing": 53,
       "path": "cookies/attributes/domain.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 54,
       "upstreamTotal": 54
@@ -252,6 +269,7 @@
       "passing": 23,
       "path": "cookies/attributes/expires.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 23,
       "upstreamTotal": 23
@@ -264,6 +282,7 @@
       "passing": 8,
       "path": "cookies/attributes/httponly-overwrite.https.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -276,6 +295,7 @@
       "passing": 26,
       "path": "cookies/attributes/invalid.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 26,
       "upstreamTotal": 26
@@ -288,6 +308,7 @@
       "passing": 10,
       "path": "cookies/attributes/max-age.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 10,
       "upstreamTotal": 10
@@ -300,6 +321,7 @@
       "passing": 18,
       "path": "cookies/attributes/path-redirect.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 18,
       "upstreamTotal": 18
@@ -312,6 +334,7 @@
       "passing": 21,
       "path": "cookies/attributes/path.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 21,
       "upstreamTotal": 21
@@ -324,6 +347,7 @@
       "passing": 11,
       "path": "cookies/attributes/secure-non-secure.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 11,
       "upstreamTotal": 11
@@ -336,6 +360,7 @@
       "passing": 9,
       "path": "cookies/attributes/secure.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 9,
       "upstreamTotal": 9
@@ -352,6 +377,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -364,6 +390,7 @@
       "passing": 3,
       "path": "cookies/domain/domain-attribute-host-with-and-without-leading-period.sub.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -376,6 +403,7 @@
       "passing": 3,
       "path": "cookies/domain/domain-attribute-host-with-leading-period.sub.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -388,6 +416,7 @@
       "passing": 6,
       "path": "cookies/domain/domain-attribute-idn-host.sub.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -400,6 +429,7 @@
       "passing": 3,
       "path": "cookies/domain/domain-attribute-matches-host.sub.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -412,6 +442,7 @@
       "passing": 3,
       "path": "cookies/domain/domain-attribute-missing.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -424,6 +455,7 @@
       "passing": 6,
       "path": "cookies/encoding/charset.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -440,6 +472,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -452,6 +485,7 @@
       "passing": 65,
       "path": "cookies/name/name-ctl.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 66,
       "upstreamTotal": 66
@@ -464,6 +498,7 @@
       "passing": 45,
       "path": "cookies/name/name.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 45,
       "upstreamTotal": 45
@@ -480,6 +515,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -492,6 +528,7 @@
       "passing": 4,
       "path": "cookies/ordering/ordering.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -508,6 +545,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -524,6 +562,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -540,6 +579,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -556,6 +596,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -572,6 +613,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -588,6 +630,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -604,6 +647,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -620,6 +664,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -636,6 +681,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -652,6 +698,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -668,6 +715,7 @@
         "not ported": 10
       },
       "skipped": 10,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 10
@@ -680,6 +728,7 @@
       "passing": 6,
       "path": "cookies/path/match-segment-boundaries.https.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -692,6 +741,7 @@
       "passing": 16,
       "path": "cookies/path/match.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -704,6 +754,7 @@
       "passing": 7,
       "path": "cookies/path/non-ascii-path-attribute.https.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 7,
       "upstreamTotal": 7
@@ -716,6 +767,7 @@
       "passing": 7,
       "path": "cookies/prefix/__Host-Http.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 7,
       "upstreamTotal": 7
@@ -728,6 +780,7 @@
       "passing": 7,
       "path": "cookies/prefix/__Http.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 7,
       "upstreamTotal": 7
@@ -740,6 +793,7 @@
       "passing": 18,
       "path": "cookies/prefix/__host.document-cookie.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 18,
       "upstreamTotal": 18
@@ -752,6 +806,7 @@
       "passing": 14,
       "path": "cookies/prefix/__host.document-cookie.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 14,
       "upstreamTotal": 14
@@ -764,6 +819,7 @@
       "passing": 5,
       "path": "cookies/prefix/__host.explicit-path.https.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -776,6 +832,7 @@
       "passing": 26,
       "path": "cookies/prefix/__host.header.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 26,
       "upstreamTotal": 26
@@ -788,6 +845,7 @@
       "passing": 20,
       "path": "cookies/prefix/__host.header.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 20,
       "upstreamTotal": 20
@@ -800,6 +858,7 @@
       "passing": 12,
       "path": "cookies/prefix/__secure.document-cookie.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -812,6 +871,7 @@
       "passing": 12,
       "path": "cookies/prefix/__secure.document-cookie.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -824,6 +884,7 @@
       "passing": 16,
       "path": "cookies/prefix/__secure.header.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -836,6 +897,7 @@
       "passing": 16,
       "path": "cookies/prefix/__secure.header.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -848,6 +910,7 @@
       "passing": 35,
       "path": "cookies/prefix/document-cookie.non-secure.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 35,
       "upstreamTotal": 35
@@ -860,6 +923,7 @@
       "passing": 1,
       "path": "cookies/samesite-none-secure/cookies-without-samesite-must-be-secure.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -876,6 +940,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -892,6 +957,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -908,6 +974,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -924,6 +991,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -940,6 +1008,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -956,6 +1025,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -972,6 +1042,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -988,6 +1059,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -1004,6 +1076,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1020,6 +1093,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1036,6 +1110,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -1052,6 +1127,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1068,6 +1144,7 @@
         "not ported": 21
       },
       "skipped": 21,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 21
@@ -1084,6 +1161,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -1096,6 +1174,7 @@
       "passing": 12,
       "path": "cookies/samesite/multiple-samesite-attributes.https.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -1112,6 +1191,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1128,6 +1208,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1144,6 +1225,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1160,6 +1242,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1176,6 +1259,7 @@
         "not ported": 8
       },
       "skipped": 8,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 8
@@ -1192,6 +1276,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -1208,6 +1293,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -1224,6 +1310,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1240,6 +1327,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1256,6 +1344,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1272,6 +1361,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1284,6 +1374,7 @@
       "passing": 2,
       "path": "cookies/secure/set-from-dom.https.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -1296,6 +1387,7 @@
       "passing": 2,
       "path": "cookies/secure/set-from-dom.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -1308,6 +1400,7 @@
       "passing": 2,
       "path": "cookies/secure/set-from-http.https.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -1320,6 +1413,7 @@
       "passing": 2,
       "path": "cookies/secure/set-from-http.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -1336,6 +1430,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1352,6 +1447,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1364,6 +1460,7 @@
       "passing": 1,
       "path": "cookies/set-and-delete-document-cookie.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -1376,6 +1473,7 @@
       "passing": 14,
       "path": "cookies/size/attributes.www.sub.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 14,
       "upstreamTotal": 14
@@ -1388,6 +1486,7 @@
       "passing": 11,
       "path": "cookies/size/name-and-value.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 11,
       "upstreamTotal": 11
@@ -1404,6 +1503,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1420,6 +1520,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1432,6 +1533,7 @@
       "passing": 65,
       "path": "cookies/value/value-ctl.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 66,
       "upstreamTotal": 66
@@ -1444,6 +1546,7 @@
       "passing": 25,
       "path": "cookies/value/value-overwrite.https.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 25,
       "upstreamTotal": 25
@@ -1456,6 +1559,7 @@
       "passing": 26,
       "path": "cookies/value/value.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 26,
       "upstreamTotal": 26
@@ -1468,6 +1572,7 @@
       "passing": 2,
       "path": "cookies/value/value.html (size)",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "rfc6265bis",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -1484,6 +1589,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1500,6 +1606,7 @@
         "not ported": 5
       },
       "skipped": 5,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -1516,6 +1623,7 @@
         "not ported": 6
       },
       "skipped": 6,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -1532,6 +1640,7 @@
         "not ported": 7
       },
       "skipped": 7,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 7
@@ -1548,6 +1657,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1564,6 +1674,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1580,6 +1691,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1596,6 +1708,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1612,6 +1725,7 @@
         "not ported": 10
       },
       "skipped": 10,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 10
@@ -1628,6 +1742,7 @@
         "not ported": 11
       },
       "skipped": 11,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 11
@@ -1644,6 +1759,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1660,6 +1776,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1676,6 +1793,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1692,6 +1810,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1708,6 +1827,7 @@
         "not ported": 18
       },
       "skipped": 18,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 18
@@ -1724,6 +1844,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1740,6 +1861,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1756,6 +1878,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -1772,6 +1895,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1788,6 +1912,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1804,6 +1929,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1820,6 +1946,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -1836,6 +1963,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1852,6 +1980,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1868,6 +1997,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1884,6 +2014,7 @@
         "not ported": 12
       },
       "skipped": 12,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -1900,6 +2031,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1916,6 +2048,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1932,6 +2065,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -1948,6 +2082,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1964,6 +2099,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -1980,6 +2116,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -1996,6 +2133,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2012,6 +2150,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2028,6 +2167,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2044,6 +2184,7 @@
         "not ported": 54
       },
       "skipped": 54,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 54
@@ -2060,6 +2201,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2076,6 +2218,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2092,6 +2235,7 @@
         "not ported": 10
       },
       "skipped": 10,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 10
@@ -2108,6 +2252,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -2124,6 +2269,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2140,6 +2286,7 @@
         "not ported": 37
       },
       "skipped": 37,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 37
@@ -2156,6 +2303,7 @@
         "not ported": 5
       },
       "skipped": 5,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -2172,6 +2320,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2188,6 +2337,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2204,6 +2354,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -2220,6 +2371,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2236,6 +2388,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2252,6 +2405,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2268,6 +2422,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2284,6 +2439,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2300,6 +2456,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2316,6 +2473,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2332,6 +2490,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2348,6 +2507,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2364,6 +2524,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "cookiestore",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2380,6 +2541,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2396,6 +2558,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2412,6 +2575,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2428,6 +2592,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2444,6 +2609,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2460,6 +2626,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2476,6 +2643,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2492,6 +2660,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -2508,6 +2677,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2524,6 +2694,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2540,6 +2711,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2556,6 +2728,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2572,6 +2745,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2588,6 +2762,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2604,6 +2779,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2620,6 +2796,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2636,6 +2813,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2652,6 +2830,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2668,6 +2847,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2684,6 +2864,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2700,6 +2881,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2716,6 +2898,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -2732,6 +2915,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -2748,6 +2932,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -2764,6 +2949,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2780,6 +2966,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2796,6 +2983,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2812,6 +3000,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2828,6 +3017,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2844,6 +3034,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2860,6 +3051,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2876,6 +3068,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2892,6 +3085,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2908,6 +3102,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2924,6 +3119,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2940,6 +3136,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2956,6 +3153,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2972,6 +3170,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -2988,6 +3187,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -3004,6 +3204,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -3020,6 +3221,7 @@
         "not ported": 3
       },
       "skipped": 3,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -3036,6 +3238,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "storage-access",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -8662,18 +8865,14 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 2,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/abort/cache.https.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 2
-      },
-      "skipped": 2,
       "suite": "wpt",
-      "total": 0,
+      "total": 2,
       "upstreamTotal": 2
     },
     {
@@ -8694,19 +8893,15 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 62,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/abort/general.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 61
-      },
-      "skipped": 61,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 61
+      "total": 62,
+      "upstreamTotal": 62
     },
     {
       "area": "Networking",
@@ -8813,15 +9008,11 @@
       "expectedFailures": 0,
       "name": "wpt fetch",
       "package": "Fetch",
-      "passing": 0,
+      "passing": 6,
       "path": "fetch/api/basic/gc.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 6
-      },
-      "skipped": 6,
       "suite": "wpt",
-      "total": 0,
+      "total": 6,
       "upstreamTotal": 6
     },
     {
@@ -8886,34 +9077,26 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 8,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/basic/keepalive.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 7
-      },
-      "skipped": 7,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 7
+      "total": 8,
+      "upstreamTotal": 8
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 1,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/basic/mediasource.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "suite": "wpt",
-      "total": 0,
+      "total": 1,
       "upstreamTotal": 1
     },
     {
@@ -9070,19 +9253,15 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 12,
       "name": "wpt fetch",
       "package": "Fetch",
-      "passing": 0,
+      "passing": 1,
       "path": "fetch/api/basic/request-upload.h2.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 12
-      },
-      "skipped": 12,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 12
+      "total": 13,
+      "upstreamTotal": 13
     },
     {
       "area": "Networking",
@@ -9122,19 +9301,15 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 19,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/basic/scheme-blob.sub.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 18
-      },
-      "skipped": 18,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 18
+      "total": 19,
+      "upstreamTotal": 19
     },
     {
       "area": "Networking",
@@ -9334,19 +9509,15 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 56,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/cors/cors-keepalive.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 55
-      },
-      "skipped": 55,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 55
+      "total": 56,
+      "upstreamTotal": 56
     },
     {
       "area": "Networking",
@@ -9642,19 +9813,15 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 3,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/credentials/authentication-redirection-stored-credentials.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 2
-      },
-      "skipped": 2,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 2
+      "total": 3,
+      "upstreamTotal": 3
     },
     {
       "area": "Networking",
@@ -10134,35 +10301,27 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 7,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/redirect/redirect-keepalive.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 6
-      },
-      "skipped": 6,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 6
+      "total": 7,
+      "upstreamTotal": 7
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 2,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/redirect/redirect-keepalive.https.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "suite": "wpt",
-      "total": 0,
-      "upstreamTotal": 1
+      "total": 2,
+      "upstreamTotal": 2
     },
     {
       "area": "Networking",
@@ -10193,15 +10352,11 @@
       "expectedFailures": 0,
       "name": "wpt fetch",
       "package": "Fetch",
-      "passing": 14,
+      "passing": 15,
       "path": "fetch/api/redirect/redirect-method.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "suite": "wpt",
-      "total": 14,
+      "total": 15,
       "upstreamTotal": 15
     },
     {
@@ -10282,18 +10437,14 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 5,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/redirect/redirect-upload.h2.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 5
-      },
-      "skipped": 5,
       "suite": "wpt",
-      "total": 0,
+      "total": 5,
       "upstreamTotal": 5
     },
     {
@@ -10406,18 +10557,14 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 1,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/request/multi-globals/construct-in-detached-frame.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "suite": "wpt",
-      "total": 0,
+      "total": 1,
       "upstreamTotal": 1
     },
     {
@@ -10730,18 +10877,14 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 1,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/response/response-arraybuffer-realm.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "suite": "wpt",
-      "total": 0,
+      "total": 1,
       "upstreamTotal": 1
     },
     {
@@ -10802,18 +10945,14 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 0,
+      "expectedFailures": 1,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/response/response-clone-iframe.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "suite": "wpt",
-      "total": 0,
+      "total": 1,
       "upstreamTotal": 1
     },
     {
@@ -146825,6 +146964,7 @@
       "passing": 4,
       "path": "encoding/api-basics.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -146837,6 +146977,7 @@
       "passing": 3421,
       "path": "encoding/api-invalid-label.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3421,
       "upstreamTotal": 3421
@@ -146849,6 +146990,7 @@
       "passing": 6,
       "path": "encoding/api-replacement-encodings.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -146865,6 +147007,7 @@
         "needs scripting": 6
       },
       "skipped": 6,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -146877,6 +147020,7 @@
       "passing": 13,
       "path": "encoding/big5-encoder.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 13,
       "upstreamTotal": 13
@@ -146893,6 +147037,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -146909,6 +147054,7 @@
         "needs scripting": 111
       },
       "skipped": 111,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 111
@@ -146925,6 +147071,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -146941,6 +147088,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -146957,6 +147105,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -146973,6 +147122,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -146989,6 +147139,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -147001,6 +147152,7 @@
       "passing": 38,
       "path": "encoding/iso-2022-jp-decoder.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 38,
       "upstreamTotal": 38
@@ -147013,6 +147165,7 @@
       "passing": 12,
       "path": "encoding/iso-2022-jp-encoder.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -147029,6 +147182,7 @@
         "needs scripting": 5
       },
       "skipped": 5,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -147041,6 +147195,7 @@
       "passing": 13457,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-decode-cseucpkdfmtjapanese.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 13457,
       "upstreamTotal": 13457
@@ -147053,6 +147208,7 @@
       "passing": 11,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-decode-errors.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11,
       "upstreamTotal": 11
@@ -147065,6 +147221,7 @@
       "passing": 13457,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-decode-x-euc-jp.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 13457,
       "upstreamTotal": 13457
@@ -147077,6 +147234,7 @@
       "passing": 13457,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-decode.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 13457,
       "upstreamTotal": 13457
@@ -147089,6 +147247,7 @@
       "passing": 7392,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-form-cseucpkdfmtjapanese.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7392,
       "upstreamTotal": 7392
@@ -147101,6 +147260,7 @@
       "passing": 21269,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-form-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21269,
       "upstreamTotal": 21269
@@ -147113,6 +147273,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-form-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -147125,6 +147286,7 @@
       "passing": 3431,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-form-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3431,
       "upstreamTotal": 3431
@@ -147137,6 +147299,7 @@
       "passing": 7392,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-form-x-euc-jp.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7392,
       "upstreamTotal": 7392
@@ -147149,6 +147312,7 @@
       "passing": 7392,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-form.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7392,
       "upstreamTotal": 7392
@@ -147161,6 +147325,7 @@
       "passing": 21269,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21269,
       "upstreamTotal": 21269
@@ -147173,6 +147338,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -147185,6 +147351,7 @@
       "passing": 3431,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-href-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3431,
       "upstreamTotal": 3431
@@ -147197,6 +147364,7 @@
       "passing": 7392,
       "path": "encoding/legacy-mb-japanese/euc-jp/eucjp-encode-href.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7392,
       "upstreamTotal": 7392
@@ -147209,6 +147377,7 @@
       "passing": 7329,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-decode-csiso2022jp.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7329,
       "upstreamTotal": 7329
@@ -147221,6 +147390,7 @@
       "passing": 8,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-decode-errors.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -147233,6 +147403,7 @@
       "passing": 7329,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-decode.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7329,
       "upstreamTotal": 7329
@@ -147245,6 +147416,7 @@
       "passing": 7329,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-csiso2022jp.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7329,
       "upstreamTotal": 7329
@@ -147257,6 +147429,7 @@
       "passing": 21269,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21269,
       "upstreamTotal": 21269
@@ -147269,6 +147442,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -147281,6 +147455,7 @@
       "passing": 3431,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3431,
       "upstreamTotal": 3431
@@ -147293,6 +147468,7 @@
       "passing": 1,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form-errors-stateful.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -147305,6 +147481,7 @@
       "passing": 7392,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-form.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7392,
       "upstreamTotal": 7392
@@ -147317,6 +147494,7 @@
       "passing": 21269,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21269,
       "upstreamTotal": 21269
@@ -147329,6 +147507,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -147341,6 +147520,7 @@
       "passing": 3431,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3431,
       "upstreamTotal": 3431
@@ -147353,6 +147533,7 @@
       "passing": 7392,
       "path": "encoding/legacy-mb-japanese/iso-2022-jp/iso2022jp-encode-href.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7392,
       "upstreamTotal": 7392
@@ -147365,6 +147546,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-csshiftjis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147377,6 +147559,7 @@
       "passing": 10,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-errors.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 10,
       "upstreamTotal": 10
@@ -147389,6 +147572,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-ms932.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147401,6 +147585,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-ms_kanji.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147413,6 +147598,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-shift-jis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147425,6 +147611,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-sjis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147437,6 +147624,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-windows-31j.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147449,6 +147637,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode-x-sjis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147461,6 +147650,7 @@
       "passing": 7391,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-decode.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7391,
       "upstreamTotal": 7391
@@ -147473,6 +147663,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-csshiftjis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147485,6 +147676,7 @@
       "passing": 21269,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21269,
       "upstreamTotal": 21269
@@ -147497,6 +147689,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -147509,6 +147702,7 @@
       "passing": 3430,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3430,
       "upstreamTotal": 3430
@@ -147521,6 +147715,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-ms932.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147533,6 +147728,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-ms_kanji.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147545,6 +147741,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-shift-jis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147557,6 +147754,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-sjis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147569,6 +147767,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-windows-31j.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147581,6 +147780,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form-x-sjis.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147593,6 +147793,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-form.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147605,6 +147806,7 @@
       "passing": 21269,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-href-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21269,
       "upstreamTotal": 21269
@@ -147617,6 +147819,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-href-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -147629,6 +147832,7 @@
       "passing": 3430,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-href-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3430,
       "upstreamTotal": 3430
@@ -147641,6 +147845,7 @@
       "passing": 7393,
       "path": "encoding/legacy-mb-japanese/shift_jis/sjis-encode-href.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7393,
       "upstreamTotal": 7393
@@ -147653,6 +147858,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-cseuckr.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147665,6 +147871,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-csksc56011987.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147677,6 +147884,7 @@
       "passing": 8,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-errors.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -147689,6 +147897,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-iso-ir-149.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147701,6 +147910,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-korean.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147713,6 +147923,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-ks_c_5601-1987.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147725,6 +147936,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-ks_c_5601-1989.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147737,6 +147949,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-ksc5601.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147749,6 +147962,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-ksc_5601.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147761,6 +147975,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode-windows-949.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147773,6 +147988,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-decode.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147785,6 +148001,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-cseuckr.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147797,6 +148014,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-csksc56011987.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147809,6 +148027,7 @@
       "passing": 23097,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 23097,
       "upstreamTotal": 23097
@@ -147821,6 +148040,7 @@
       "passing": 3119,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3119,
       "upstreamTotal": 3119
@@ -147833,6 +148053,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-iso-ir-149.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147845,6 +148066,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-korean.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147857,6 +148079,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-ks_c_5601-1987.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147869,6 +148092,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-ks_c_5601-1989.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147881,6 +148105,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-ksc5601.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147893,6 +148118,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-ksc_5601.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147905,6 +148131,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form-windows-949.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147917,6 +148144,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-form.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147929,6 +148157,7 @@
       "passing": 23097,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-href-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 23097,
       "upstreamTotal": 23097
@@ -147941,6 +148170,7 @@
       "passing": 3119,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-href-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3119,
       "upstreamTotal": 3119
@@ -147953,6 +148183,7 @@
       "passing": 17048,
       "path": "encoding/legacy-mb-korean/euc-kr/euckr-encode-href.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 17048,
       "upstreamTotal": 17048
@@ -147965,6 +148196,7 @@
       "passing": 275,
       "path": "encoding/legacy-mb-schinese/gb18030/gb18030-decoder.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 275,
       "upstreamTotal": 275
@@ -147977,6 +148209,7 @@
       "passing": 254,
       "path": "encoding/legacy-mb-schinese/gb18030/gb18030-encoder.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 254,
       "upstreamTotal": 254
@@ -147989,6 +148222,7 @@
       "passing": 82,
       "path": "encoding/legacy-mb-schinese/gbk/gbk-decoder.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 82,
       "upstreamTotal": 82
@@ -148001,6 +148235,7 @@
       "passing": 49,
       "path": "encoding/legacy-mb-schinese/gbk/gbk-encoder.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 49,
       "upstreamTotal": 49
@@ -148013,6 +148248,7 @@
       "passing": 14651,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode-big5-hkscs.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14651,
       "upstreamTotal": 14651
@@ -148025,6 +148261,7 @@
       "passing": 14651,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode-cn-big5.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14651,
       "upstreamTotal": 14651
@@ -148037,6 +148274,7 @@
       "passing": 14651,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode-csbig5.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14651,
       "upstreamTotal": 14651
@@ -148049,6 +148287,7 @@
       "passing": 8,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode-errors.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -148061,6 +148300,7 @@
       "passing": 2472,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode-extra.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 2472,
       "upstreamTotal": 2472
@@ -148073,6 +148313,7 @@
       "passing": 14651,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode-x-x-big5.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14651,
       "upstreamTotal": 14651
@@ -148085,6 +148326,7 @@
       "passing": 14651,
       "path": "encoding/legacy-mb-tchinese/big5/big5-decode.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14651,
       "upstreamTotal": 14651
@@ -148097,6 +148339,7 @@
       "passing": 123,
       "path": "encoding/legacy-mb-tchinese/big5/big5-enc-ascii.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 123,
       "upstreamTotal": 123
@@ -148109,6 +148352,7 @@
       "passing": 14362,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-big5-hkscs.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14362,
       "upstreamTotal": 14362
@@ -148121,6 +148365,7 @@
       "passing": 14362,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-cn-big5.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14362,
       "upstreamTotal": 14362
@@ -148133,6 +148378,7 @@
       "passing": 14362,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-csbig5.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14362,
       "upstreamTotal": 14362
@@ -148145,6 +148391,7 @@
       "passing": 21140,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-errors-extBa.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21140,
       "upstreamTotal": 21140
@@ -148157,6 +148404,7 @@
       "passing": 21291,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-errors-extBb.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 21291,
       "upstreamTotal": 21291
@@ -148169,6 +148417,7 @@
       "passing": 14409,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14409,
       "upstreamTotal": 14409
@@ -148181,6 +148430,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -148193,6 +148443,7 @@
       "passing": 3436,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3436,
       "upstreamTotal": 3436
@@ -148205,6 +148456,7 @@
       "passing": 6399,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-errors-pua.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 6399,
       "upstreamTotal": 6399
@@ -148217,6 +148469,7 @@
       "passing": 14362,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form-x-x-big5.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14362,
       "upstreamTotal": 14362
@@ -148229,6 +148482,7 @@
       "passing": 14362,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-form.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14362,
       "upstreamTotal": 14362
@@ -148241,6 +148495,7 @@
       "passing": 14409,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-href-errors-han.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14409,
       "upstreamTotal": 14409
@@ -148253,6 +148508,7 @@
       "passing": 11183,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-href-errors-hangul.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 11183,
       "upstreamTotal": 11183
@@ -148265,6 +148521,7 @@
       "passing": 3436,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-href-errors-misc.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3436,
       "upstreamTotal": 3436
@@ -148277,6 +148534,7 @@
       "passing": 14362,
       "path": "encoding/legacy-mb-tchinese/big5/big5-encode-href.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 14362,
       "upstreamTotal": 14362
@@ -148289,6 +148547,7 @@
       "passing": 12,
       "path": "encoding/replacement-encodings.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -148305,6 +148564,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -148321,6 +148581,7 @@
         "needs scripting": 168
       },
       "skipped": 168,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 168
@@ -148333,6 +148594,7 @@
       "passing": 336,
       "path": "encoding/single-byte-decoder.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 336,
       "upstreamTotal": 336
@@ -148349,6 +148611,7 @@
         "needs scripting": 4
       },
       "skipped": 4,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -148365,6 +148628,7 @@
         "needs scripting": 28
       },
       "skipped": 28,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 28
@@ -148381,6 +148645,7 @@
         "needs scripting": 5
       },
       "skipped": 5,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -148397,6 +148662,7 @@
         "needs scripting": 12
       },
       "skipped": 12,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -148413,6 +148679,7 @@
         "needs scripting": 2
       },
       "skipped": 2,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -148429,6 +148696,7 @@
         "needs scripting": 13
       },
       "skipped": 13,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 13
@@ -148445,6 +148713,7 @@
         "needs scripting": 11
       },
       "skipped": 11,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 11
@@ -148461,6 +148730,7 @@
         "needs scripting": 5
       },
       "skipped": 5,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -148477,6 +148747,7 @@
         "needs scripting": 6
       },
       "skipped": 6,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -148493,6 +148764,7 @@
         "needs scripting": 22
       },
       "skipped": 22,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 22
@@ -148509,6 +148781,7 @@
         "needs scripting": 4
       },
       "skipped": 4,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -148525,6 +148798,7 @@
         "needs scripting": 2
       },
       "skipped": 2,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -148541,6 +148815,7 @@
         "needs scripting": 1
       },
       "skipped": 1,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -148557,6 +148832,7 @@
         "needs scripting": 4
       },
       "skipped": 4,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -148569,6 +148845,7 @@
       "passing": 3,
       "path": "encoding/textdecoder-byte-order-marks.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -148585,6 +148862,7 @@
         "needs scripting": 2
       },
       "skipped": 2,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -148597,6 +148875,7 @@
       "passing": 2,
       "path": "encoding/textdecoder-eof.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -148609,6 +148888,7 @@
       "passing": 7168,
       "path": "encoding/textdecoder-fatal-single-byte.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 7168,
       "upstreamTotal": 7168
@@ -148621,6 +148901,7 @@
       "passing": 8,
       "path": "encoding/textdecoder-fatal-streaming.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -148633,6 +148914,7 @@
       "passing": 35,
       "path": "encoding/textdecoder-fatal.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 35,
       "upstreamTotal": 35
@@ -148645,6 +148927,7 @@
       "passing": 3,
       "path": "encoding/textdecoder-ignorebom.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -148657,6 +148940,7 @@
       "passing": 222,
       "path": "encoding/textdecoder-labels.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 222,
       "upstreamTotal": 222
@@ -148669,6 +148953,7 @@
       "passing": 104,
       "path": "encoding/textdecoder-mistakes.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 104,
       "upstreamTotal": 104
@@ -148681,6 +148966,7 @@
       "passing": 16,
       "path": "encoding/textdecoder-streaming.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -148693,6 +148979,7 @@
       "passing": 10,
       "path": "encoding/textdecoder-utf16-surrogates.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "encoding",
       "suite": "wpt",
       "total": 10,
       "upstreamTotal": 10
@@ -148709,6 +148996,7 @@
         "needs scripting": 79
       },
       "skipped": 79,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 79
@@ -148725,6 +149013,7 @@
         "needs scripting": 7
       },
       "skipped": 7,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 7
@@ -148741,6 +149030,7 @@
         "needs scripting": 14
       },
       "skipped": 14,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 14
@@ -148757,6 +149047,7 @@
         "needs scripting": 158
       },
       "skipped": 158,
+      "spec": "encoding",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 158
@@ -179537,6 +179828,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "url",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -179553,6 +179845,7 @@
         "not ported": 780
       },
       "skipped": 780,
+      "spec": "url",
       "suite": "wpt",
       "total": 427,
       "upstreamTotal": 1207
@@ -179569,6 +179862,7 @@
         "not ported": 8
       },
       "skipped": 8,
+      "spec": "url",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 8
@@ -179585,6 +179879,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "url",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -179601,6 +179896,7 @@
         "not ported": 6
       },
       "skipped": 6,
+      "spec": "url",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -179613,6 +179909,7 @@
       "passing": 20,
       "path": "url/resources/IdnaTestV2-removed.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 20,
       "upstreamTotal": 20
@@ -179625,6 +179922,7 @@
       "passing": 2668,
       "path": "url/resources/IdnaTestV2.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 2675,
       "upstreamTotal": 2675
@@ -179637,6 +179935,7 @@
       "passing": 17,
       "path": "url/resources/percent-encoding.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 17,
       "upstreamTotal": 17
@@ -179649,6 +179948,7 @@
       "passing": 284,
       "path": "url/resources/setters_tests.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 284,
       "upstreamTotal": 284
@@ -179661,6 +179961,7 @@
       "passing": 261,
       "path": "url/resources/toascii.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 261,
       "upstreamTotal": 261
@@ -179673,6 +179974,7 @@
       "passing": 3,
       "path": "url/resources/urltestdata-javascript-only.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -179685,6 +179987,7 @@
       "passing": 915,
       "path": "url/resources/urltestdata.json",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 915,
       "upstreamTotal": 915
@@ -179697,6 +180000,7 @@
       "passing": 431,
       "path": "url/url-origin.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 431,
       "upstreamTotal": 431
@@ -179713,6 +180017,7 @@
         "not ported": 2
       },
       "skipped": 2,
+      "spec": "url",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 4
@@ -179725,6 +180030,7 @@
       "passing": 5,
       "path": "url/url-setters-lone-surrogates.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -179737,6 +180043,7 @@
       "passing": 320,
       "path": "url/url-setters-stripping.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 320,
       "upstreamTotal": 320
@@ -179749,6 +180056,7 @@
       "passing": 8,
       "path": "url/url-statics-canparse.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -179765,6 +180073,7 @@
         "not ported": 1
       },
       "skipped": 1,
+      "spec": "url",
       "suite": "wpt",
       "total": 7,
       "upstreamTotal": 8
@@ -179777,6 +180086,7 @@
       "passing": 1,
       "path": "url/url-tojson.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1

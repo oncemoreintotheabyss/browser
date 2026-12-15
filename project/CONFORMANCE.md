@@ -200,22 +200,23 @@ Updated 2026-12-15 at commit `888716e`.
 
 How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/browser-specs): who publishes it and its latest status, marked *pending* or *discontinued* when it is not a standard on track.
 
-| Package      | Suite                  | Spec                                                                              | Standing                           |
-| :----------- | :--------------------- | :-------------------------------------------------------------------------------- | :--------------------------------- |
-| CSSParser    | css-parsing-tests      | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
-| CSSParser    | css-tokenizer-tests    | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
-| Cookies      | http-state dates       | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
-| Cookies      | http-state parser      | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
-| Cookies      | wpt cookies            | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
-| Cookies      | wpt cookiestore        | [cookiestore](https://cookiestore.spec.whatwg.org/)                               | WHATWG Living Standard             |
-| Cookies      | wpt storage-access-api | [storage-access](https://privacycg.github.io/storage-access/)                     | W3C Editor's Draft                 |
-| HTMLElements | wpt url a and area     | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
-| HTTPCache    | cache-tests            | [rfc9111](https://www.rfc-editor.org/info/rfc9111/)                               | IETF Internet Standard             |
-| HTTPCache    | wpt fetch              | [fetch](https://fetch.spec.whatwg.org/)                                           | WHATWG Living Standard             |
-| Selectors    | wpt css/selectors      | [selectors-4](https://www.w3.org/TR/selectors-4/)                                 | W3C Working Draft                  |
-| TextEncoding | wpt encoding           | [encoding](https://encoding.spec.whatwg.org/)                                     | WHATWG Living Standard             |
-| URLPattern   | wpt urlpattern         | [urlpattern](https://urlpattern.spec.whatwg.org/)                                 | WHATWG Living Standard             |
-| WebURL       | wpt url                | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
+| Package      | Suite                   | Spec                                                                              | Standing                           |
+| :----------- | :---------------------- | :-------------------------------------------------------------------------------- | :--------------------------------- |
+| CSSParser    | css-parsing-tests       | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
+| CSSParser    | css-tokenizer-tests     | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
+| Cookies      | http-state dates        | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
+| Cookies      | http-state parser       | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
+| Cookies      | wpt cookies             | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
+| Cookies      | wpt cookiestore         | [cookiestore](https://cookiestore.spec.whatwg.org/)                               | WHATWG Living Standard             |
+| Cookies      | wpt storage-access-api  | [storage-access](https://privacycg.github.io/storage-access/)                     | W3C Editor's Draft                 |
+| FormEncoding | wpt url URLSearchParams | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
+| HTMLElements | wpt url a and area      | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
+| HTTPCache    | cache-tests             | [rfc9111](https://www.rfc-editor.org/info/rfc9111/)                               | IETF Internet Standard             |
+| HTTPCache    | wpt fetch               | [fetch](https://fetch.spec.whatwg.org/)                                           | WHATWG Living Standard             |
+| Selectors    | wpt css/selectors       | [selectors-4](https://www.w3.org/TR/selectors-4/)                                 | W3C Working Draft                  |
+| TextEncoding | wpt encoding            | [encoding](https://encoding.spec.whatwg.org/)                                     | WHATWG Living Standard             |
+| URLPattern   | wpt urlpattern          | [urlpattern](https://urlpattern.spec.whatwg.org/)                                 | WHATWG Living Standard             |
+| WebURL       | wpt url                 | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
 
 ## Not run yet
 

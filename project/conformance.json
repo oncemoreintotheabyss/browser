@@ -42727,6 +42727,7 @@
         "needs a JavaScript binding, the DOM, FormData, or a Fetch body": 70
       },
       "skipped": 70,
+      "spec": "url",
       "suite": "wpt",
       "total": 35,
       "upstreamTotal": 105
@@ -42739,6 +42740,7 @@
       "passing": 4,
       "path": "url/urlsearchparams-append.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -42755,6 +42757,7 @@
         "needs a JavaScript binding, the DOM, FormData, or a Fetch body": 13
       },
       "skipped": 13,
+      "spec": "url",
       "suite": "wpt",
       "total": 19,
       "upstreamTotal": 32
@@ -42767,6 +42770,7 @@
       "passing": 8,
       "path": "url/urlsearchparams-delete.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -42783,6 +42787,7 @@
         "needs a JavaScript binding, the DOM, FormData, or a Fetch body": 1
       },
       "skipped": 1,
+      "spec": "url",
       "suite": "wpt",
       "total": 7,
       "upstreamTotal": 8
@@ -42795,6 +42800,7 @@
       "passing": 2,
       "path": "url/urlsearchparams-get.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -42807,6 +42813,7 @@
       "passing": 2,
       "path": "url/urlsearchparams-getall.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -42819,6 +42826,7 @@
       "passing": 4,
       "path": "url/urlsearchparams-has.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -42831,6 +42839,7 @@
       "passing": 2,
       "path": "url/urlsearchparams-set.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -42843,6 +42852,7 @@
       "passing": 4,
       "path": "url/urlsearchparams-size.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -42855,6 +42865,7 @@
       "passing": 17,
       "path": "url/urlsearchparams-sort.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 17,
       "upstreamTotal": 17
@@ -42867,6 +42878,7 @@
       "passing": 15,
       "path": "url/urlsearchparams-stringifier.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 15,
       "upstreamTotal": 15

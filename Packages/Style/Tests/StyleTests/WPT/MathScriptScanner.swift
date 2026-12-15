@@ -1,6 +1,7 @@
 /// Finds the top-level helper calls and function declarations of a
 /// web-platform-tests script, for `MathTestReader`. A helper is a function
-/// whose name starts with `test_`.
+/// whose name starts with `test_`, or `computed-testcommon.js`'s
+/// `testComputedValueGreaterOrLowerThan`.
 enum MathScriptScanner {
   enum Item {
     case function(name: String, body: [MathTestReader.Call])
@@ -33,6 +34,83 @@ enum MathScriptScanner {
     return items
   }
 
+  /// The tokens with each `for (let name of [literals]) { body }` replaced
+  /// by its body once per literal, the literal written in place of `name`
+  /// and of `${name}` in templates, so the calls inside read as top-level
+  /// calls with literal arguments. Loops inside loops are expanded too.
+  static func expandingLoops(_ tokens: [TestScriptToken]) -> [TestScriptToken] {
+    var result: [TestScriptToken] = []
+    var index = 0
+    while index < tokens.count {
+      guard let loop = literalLoop(tokens, at: index) else {
+        result.append(tokens[index])
+        index += 1
+        continue
+      }
+      for literal in loop.literals {
+        let body = loop.body.map { substituting(loop.name, with: literal, in: $0) }
+        result += expandingLoops(body)
+      }
+      index = loop.end + 1
+    }
+    return result
+  }
+
+  private struct LiteralLoop {
+    var name: String
+    var literals: [String]
+    var body: [TestScriptToken]
+    var end: Int
+  }
+
+  /// `for (let name of [literals]) { body }` starting at `index`, where each
+  /// literal is a string or a number.
+  private static func literalLoop(_ tokens: [TestScriptToken], at index: Int) -> LiteralLoop? {
+    guard tokens[index] == .name("for"), index + 6 < tokens.count,
+      tokens[index + 1] == .punctuation("("), case .name(let name) = tokens[index + 3],
+      tokens[index + 4] == .name("of"), tokens[index + 5] == .punctuation("[")
+    else { return nil }
+    let listEnd = closing(tokens, from: index + 5)
+    guard listEnd + 2 < tokens.count, tokens[listEnd + 1] == .punctuation(")"),
+      tokens[listEnd + 2] == .punctuation("{")
+    else { return nil }
+    var literals: [String] = []
+    for element in split(Array(tokens[index + 6..<listEnd])) {
+      guard let literal = literal(element) else { return nil }
+      literals.append(literal)
+    }
+    let end = closing(tokens, from: listEnd + 2)
+    return LiteralLoop(
+      name: name, literals: literals, body: Array(tokens[listEnd + 3..<end]), end: end)
+  }
+
+  /// A string or a number, possibly negative, as text.
+  private static func literal(_ tokens: [TestScriptToken]) -> String? {
+    if tokens.count == 1, case .string(let text) = tokens[0] { return text }
+    if tokens.count == 1, case .number(let value) = tokens[0] { return number(value) }
+    if tokens.count == 2, tokens[0] == .punctuation("-"), case .number(let value) = tokens[1] {
+      return number(-value)
+    }
+    return nil
+  }
+
+  /// A number as JavaScript writes it in a template.
+  private static func number(_ value: Double) -> String {
+    value == value.rounded() && abs(value) < 1e15 ? String(Int(value)) : String(value)
+  }
+
+  private static func substituting(
+    _ name: String, with literal: String, in token: TestScriptToken
+  ) -> TestScriptToken {
+    switch token {
+    case .name(name): return .string(literal)
+    case .template(let parts):
+      return .template(
+        parts.map { part in part == .name(name) ? .text(literal) : part })
+    default: return token
+    }
+  }
+
   /// Every helper call in `tokens`, at any depth.
   private static func calls(_ tokens: [TestScriptToken]) -> [MathTestReader.Call] {
     var result: [MathTestReader.Call] = []
@@ -52,7 +130,8 @@ enum MathScriptScanner {
   private static func helperCall(_ tokens: [TestScriptToken], at index: Int)
     -> (MathTestReader.Call, Int)?
   {
-    guard case .name(let name) = tokens[index], name.hasPrefix("test_"),
+    guard case .name(let name) = tokens[index],
+      name.hasPrefix("test_") || name == "testComputedValueGreaterOrLowerThan",
       index + 1 < tokens.count, tokens[index + 1] == .punctuation("(")
     else { return nil }
     let end = closing(tokens, from: index + 1)
@@ -112,6 +191,7 @@ enum MathScriptScanner {
       return isLiteral ? .string(text) : .other(text)
     }
     if tokens.first == .punctuation("{") { return .options(options(tokens)) }
+    if tokens.count == 1, case .name(let name) = tokens[0] { return .other(name) }
     return .other("expression")
   }
 

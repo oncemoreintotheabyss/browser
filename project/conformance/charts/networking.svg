@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Networking: 64,527 of 65,468 tests pass (98.5%) on 2026-12-15">
-<title>Networking: 64,527 of 65,468 tests pass (98.5%) on 2026-12-15</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Networking: 64,526 of 65,468 tests pass (98.5%) on 2026-12-15">
+<title>Networking: 64,526 of 65,468 tests pass (98.5%) on 2026-12-15</title>
 <style>
 text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #666666; }
 .surface { fill: #ffffff; stroke: rgba(11, 11, 11, 0.1); }
@@ -32,11 +32,11 @@ text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Aria
 <text x="48" y="92.0" text-anchor="end">60K</text>
 <line class="grid" x1="56" y1="60.0" x2="512" y2="60.0"/>
 <text x="48" y="64.0" text-anchor="end">80K</text>
-<polygon class="wash" points="147.2,172 147.2,169.3 192.8,97.4 238.4,95.5 284.0,95.5 329.6,88.5 375.2,88.5 420.8,81.7 466.4,81.7 512.0,81.7 512.0,172"/>
-<polyline class="line" points="147.2,169.3 192.8,97.4 238.4,95.5 284.0,95.5 329.6,88.5 375.2,88.5 420.8,81.7 466.4,81.7 512.0,81.7"/>
+<polygon class="wash" points="138.9,172 138.9,169.3 180.4,97.4 221.8,95.5 263.3,95.5 304.7,88.5 346.2,88.5 387.6,81.7 429.1,81.7 470.5,81.7 512.0,81.7 512.0,172"/>
+<polyline class="line" points="138.9,169.3 180.4,97.4 221.8,95.5 263.3,95.5 304.7,88.5 346.2,88.5 387.6,81.7 429.1,81.7 470.5,81.7 512.0,81.7"/>
 <circle class="dot" cx="512.0" cy="81.7" r="4"/>
-<text class="value" x="522.0" y="85.7">64,527</text>
+<text class="value" x="522.0" y="85.7">64,526</text>
 <text x="522.0" y="101.7">98.5% of 65,468</text>
-<text x="147.2" y="192" text-anchor="start">2026-12-04</text>
+<text x="138.9" y="192" text-anchor="start">2026-12-04</text>
 <text x="512.0" y="192" text-anchor="end">2026-12-15</text>
 </svg>

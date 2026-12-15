@@ -127,7 +127,7 @@ struct AbsoluteBoxLayout {
       edges: edges.horizontal,
       staticStart: staticPosition.origin.x - containingBlock.origin.x,
       staticEnd: containingBlockRight - staticPosition.origin.x - staticPosition.size.width,
-      placesFromStaticEnd: style.direction == .rightToLeft,
+      staticAlignment: style.direction == .rightToLeft ? .end : .start,
       endGivesWay: direction == .leftToRight,
       centersWithNegativeMargins: false
     )

@@ -33,10 +33,10 @@ struct AbsoluteAxis {
   /// position at the end.
   var staticEnd: Double
 
-  /// Whether a box whose insets are both `auto` is placed by `staticEnd`
-  /// rather than `staticStart`: across, when the element that establishes
-  /// the static-position containing block is right to left.
-  var placesFromStaticEnd = false
+  /// Which of `staticStart` and `staticEnd` places a box whose insets are
+  /// both `auto`: the end across, when the element that establishes the
+  /// static-position containing block is right to left.
+  var staticAlignment = StaticAlignment.start
 
   /// Whether the end inset gives way when the equation is over-constrained,
   /// rather than the start inset: always down, and across when the
@@ -71,7 +71,7 @@ struct AbsoluteAxis {
   var availableSize: Double {
     let margins = (marginStart ?? 0) + (marginEnd ?? 0)
     let inset =
-      startInset ?? endInset ?? (placesFromStaticEnd ? staticEnd : staticStart)
+      startInset ?? endInset ?? (staticAlignment == .end ? staticEnd : staticStart)
     return containingBlockSize - inset - margins - edges
   }
 
@@ -87,7 +87,7 @@ struct AbsoluteAxis {
       if let startInset {
         return Solution(start: startInset, marginStart: marginStart, marginEnd: marginEnd)
       }
-      let end = endInset ?? (placesFromStaticEnd ? staticEnd : nil)
+      let end = endInset ?? (staticAlignment == .end ? staticEnd : nil)
       guard let end else {
         return Solution(start: staticStart, marginStart: marginStart, marginEnd: marginEnd)
       }

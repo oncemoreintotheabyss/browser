@@ -1,0 +1,1 @@
+- Checked css-parsing-tests' out-of-range Lab and LCH colors as upstream errata, against the serialization CSS Color 4 clamps them to.

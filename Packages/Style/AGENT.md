@@ -103,9 +103,10 @@ The ratchets run on ConformanceRunner, a row per file: the cases keep the port's
 The `css3-modsel-*.xml` files with neither a reference nor a script are not tests to web-platform-tests' manifest, and are not counted.
 
 **css-parsing-tests' color files are run from the pinned checkout.** `script/bootstrap` fetches css-parsing-tests at the commit `CSSParser` uses.
-`ColorFileTests` reads the 13 `color_*.json` files, pairs of an input and `null` or its serialization, and compares `ColorSerialization`'s output with numbers equal to a millionth.
+`ColorFileTests` reads the 13 `color_*.json` files with `ColorPairFile`, a `SuiteAdapter` of pairs of an input and `null` or its serialization, and compares `ColorSerialization`'s output with numbers equal to a millionth.
 The ratchet is the same one, with lists in `Tests/ExpectedFailures/css-parsing-tests/`, and each file is reported to the conformance report as the row `css-parsing-tests color`.
-The failures are `lab()`, `lch()`, `oklab()`, and `oklch()` with a lightness outside its range or a negative chroma, which the files keep and CSS Color 4 clamps at parsed-value time (see Decisions), and `color_functions_5.json`'s `light-dark()`, which is known only when computed (see Decisions).
+`lab()`, `lch()`, `oklab()`, and `oklch()` with a lightness outside its range or a negative chroma, which the files keep and CSS Color 4 clamps at parsed-value time, are upstream errata in `Tests/UpstreamErrata/css-parsing-tests/`, each with the clamped serialization as its corrected expectation (see Decisions).
+The failures are `color_functions_5.json`'s `light-dark()`, which is known only when computed (see Decisions).
 
 **web-platform-tests' `contain` parsing files are run through the cascade.** `ContainParsingTests` reads the `test_computed_value`, `test_valid_value`, and `test_invalid_value` calls of `css/css-contain/parsing/contain-computed.html`, `-valid.html`, and `-invalid.html` with `MathScriptScanner`: a computed case passes when `ComputedValueSerialization` writes the expected value (`strict` and `content` for the kinds they stand for), a valid case when the declaration is kept, an invalid one when it is dropped.
 All cases pass.

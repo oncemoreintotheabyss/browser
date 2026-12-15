@@ -48,7 +48,8 @@ struct WPTSelectorMatchingTests {
     "css/selectors/query/query-is.html",
     "css/selectors/query/query-where.html",
     "css/selectors/selector-after-font-family.html",
-    "css/selectors/selector-placeholder-shown-emptify-placeholder.html",    "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
+    "css/selectors/selector-placeholder-shown-emptify-placeholder.html",
+    "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
   ]
 
   @MainActor

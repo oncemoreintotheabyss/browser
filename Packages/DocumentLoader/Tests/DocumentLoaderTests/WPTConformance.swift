@@ -22,7 +22,20 @@ enum WPTConformance {
     let folder = path.split(separator: "/").dropLast().joined(separator: "/")
     return ReportRow(
       name: name ?? "\(suite) \(folder)", area: area ?? Self.area(of: path), suite: suite,
-      path: path)
+      path: path, spec: spec(suite: suite, path: path))
+  }
+
+  /// The browser-specs shortname of the spec a file checks: html5lib's encoding tests check
+  /// HTML's encoding sniffing algorithm, and a web-platform-tests file checks the spec of its
+  /// top folder.
+  static func spec(suite: String, path: String) -> String? {
+    if suite == "html5lib-tests" { return "html" }
+    switch path.split(separator: "/").first {
+    case "encoding": return "encoding"
+    case "html": return "html"
+    case "mimesniff": return "mimesniff"
+    default: return nil
+    }
   }
 
   /// Fragment parsing is HTML's; every other file here checks which encoding a document is

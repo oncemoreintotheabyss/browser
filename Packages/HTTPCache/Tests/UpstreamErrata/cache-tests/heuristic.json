@@ -1,0 +1,92 @@
+[
+  {
+    "id": "heuristic-delta-10",
+    "upstreamExpects": "Reused after three seconds.",
+    "correct": "Not reused: a heuristic lifetime of a tenth of the time since `Last-Modified` has passed by the time of the second request.",
+    "evidence": "RFC 9111 section 4.2.2: caches are encouraged to use \"no more than some fraction of the interval since that time. A typical setting of this fraction might be 10%.\" Chrome, Firefox, and Safari all do not reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache consider a `Last-Modified` 10 seconds ago heuristically fresh?",
+      "id": "heuristic-delta-10",
+      "kind": "check",
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Last-Modified",
+              -10
+            ],
+            [
+              "Date",
+              0
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "heuristic-delta-30",
+    "upstreamExpects": "Reused after three seconds.",
+    "correct": "Not reused: a heuristic lifetime of a tenth of the time since `Last-Modified` has passed by the time of the second request.",
+    "evidence": "RFC 9111 section 4.2.2: caches are encouraged to use \"no more than some fraction of the interval since that time. A typical setting of this fraction might be 10%.\" Chrome, Firefox, and Safari all do not reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache consider a `Last-Modified` 30 seconds ago heuristically fresh?",
+      "id": "heuristic-delta-30",
+      "kind": "check",
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Last-Modified",
+              -30
+            ],
+            [
+              "Date",
+              0
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "heuristic-delta-5",
+    "upstreamExpects": "Reused after three seconds.",
+    "correct": "Not reused: a heuristic lifetime of a tenth of the time since `Last-Modified` has passed by the time of the second request.",
+    "evidence": "RFC 9111 section 4.2.2: caches are encouraged to use \"no more than some fraction of the interval since that time. A typical setting of this fraction might be 10%.\" Chrome, Firefox, and Safari all do not reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache consider a `Last-Modified` 5 seconds ago heuristically fresh?",
+      "id": "heuristic-delta-5",
+      "kind": "check",
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Last-Modified",
+              -5
+            ],
+            [
+              "Date",
+              0
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  }
+]

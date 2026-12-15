@@ -1,0 +1,70 @@
+[
+  {
+    "id": "HTTP cache uses content after PATCH request with response containing Content-Location and cache-allowing header",
+    "upstreamExpects": "The second request answered from the cache, with the body the server sends by default (the test's uuid), which the cache never received.",
+    "correct": "The second request answered from the cache with the body it stored, `abc`, the PATCH response's.",
+    "evidence": "The test contradicts itself: `http-cache.js` checks a response's body against the uuid when its request names no `response_body` or `expected_response_text`, and the response it expects from the cache is the first one, whose body is `abc`. RFC 9110 section 9.3.3 for POST, and RFC 5789 section 2 for PATCH: a response to the request with explicit freshness and a `Content-Location` that is the target URI can answer a later GET, so its body is the one served.",
+    "corrected": {
+      "name": "HTTP cache uses content after PATCH request with response containing Content-Location and cache-allowing header",
+      "requests": [
+        {
+          "request_method": "PATCH",
+          "request_body": "abc",
+          "response_status": [
+            200,
+            "OK"
+          ],
+          "response_headers": [
+            [
+              "Cache-Control",
+              "private, max-age=1000"
+            ],
+            [
+              "Content-Location",
+              ""
+            ]
+          ],
+          "response_body": "abc"
+        },
+        {
+          "expected_type": "cached",
+          "expected_response_text": "abc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HTTP cache uses content after POST request with response containing Content-Location and cache-allowing header",
+    "upstreamExpects": "The second request answered from the cache, with the body the server sends by default (the test's uuid), which the cache never received.",
+    "correct": "The second request answered from the cache with the body it stored, `abc`, the POST response's.",
+    "evidence": "The test contradicts itself: `http-cache.js` checks a response's body against the uuid when its request names no `response_body` or `expected_response_text`, and the response it expects from the cache is the first one, whose body is `abc`. RFC 9110 section 9.3.3 for POST, and RFC 5789 section 2 for PATCH: a response to the request with explicit freshness and a `Content-Location` that is the target URI can answer a later GET, so its body is the one served.",
+    "corrected": {
+      "name": "HTTP cache uses content after POST request with response containing Content-Location and cache-allowing header",
+      "requests": [
+        {
+          "request_method": "POST",
+          "request_body": "abc",
+          "response_status": [
+            200,
+            "OK"
+          ],
+          "response_headers": [
+            [
+              "Cache-Control",
+              "private, max-age=1000"
+            ],
+            [
+              "Content-Location",
+              ""
+            ]
+          ],
+          "response_body": "abc"
+        },
+        {
+          "expected_type": "cached",
+          "expected_response_text": "abc"
+        }
+      ]
+    }
+  }
+]

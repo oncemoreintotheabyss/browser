@@ -15,13 +15,6 @@ import Testing
   @Test(.timeLimit(.minutes(1)), arguments: files.map(\.name))
   func file(name: String) async throws {
     let file = try #require(Self.files.first { $0.name == name })
-    var results: [CaseResult] = []
-    for test in file.tests {
-      let outcome = await ConformanceRows.outcome {
-        try await WPTHTTPCacheRun(test, page: file.page).run()
-      }
-      results.append(CaseResult(id: test.name, outcome: outcome))
-    }
-    try ConformanceRows.checkWPTFetch("fetch/http-cache/\(name)", results)
+    try await ConformanceRows.runWPTHTTPCache(file)
   }
 }

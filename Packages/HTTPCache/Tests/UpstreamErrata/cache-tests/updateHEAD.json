@@ -1,0 +1,57 @@
+[
+  {
+    "id": "head-410-update",
+    "upstreamExpects": "The stored GET response freshened by a 410 to a HEAD, then reused.",
+    "correct": "Not freshened: only a 200 to a HEAD updates the stored GET response, so it stays stale and is fetched again.",
+    "evidence": "RFC 9111 section 4.3.5: \"When a cache makes an inbound HEAD request for a target URI and receives a 200 (OK) response, the cache SHOULD update or invalidate each of its stored GET responses\"; no other status does. Chrome, Firefox, and Safari do not reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache update stored fields received in a `410` response to a `HEAD`?",
+      "id": "head-410-update",
+      "kind": "check",
+      "depends_on": [
+        "head-200-freshness-update"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=2"
+            ],
+            [
+              "Date",
+              0
+            ],
+            [
+              "Template-A",
+              "1"
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "request_method": "HEAD",
+          "expected_method": "HEAD",
+          "response_status": [
+            410,
+            "Gone"
+          ],
+          "response_headers": [
+            [
+              "Template-A",
+              "2"
+            ],
+            [
+              "Cache-Control",
+              "max-age=1000"
+            ]
+          ]
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  }
+]

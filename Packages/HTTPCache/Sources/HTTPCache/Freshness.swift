@@ -30,14 +30,12 @@ struct Freshness: Sendable, Equatable {
 
   /// Section 4.2.1: `max-age`, else `Expires` minus `Date`, else a heuristic (section 4.2.2):
   /// a tenth of the time since `Last-Modified`, for a status that allows one or a `public`
-  /// response. An invalid or repeated `max-age`, or an invalid `Expires`, is a lifetime of 0.
+  /// response. Of repeated `max-age` directives the first is used; an invalid `max-age`, or an
+  /// invalid `Expires`, is a lifetime of 0.
   static func lifetime(_ headerList: HeaderList, status: Int, date: Date, now: Date) -> Int {
     let cacheControl = CacheControl(headerList)
     if cacheControl.contains("max-age") {
-      guard !cacheControl.duplicated.contains("max-age"),
-        let maxAge = cacheControl.seconds("max-age")
-      else { return 0 }
-      return maxAge
+      return cacheControl.seconds("max-age") ?? 0
     }
     if let expires = headerList.get("Expires") {
       guard let expiry = HTTPDate.parse(expires, now: now) else { return 0 }

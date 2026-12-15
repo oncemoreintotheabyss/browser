@@ -1,0 +1,1 @@
+- Repeated `max-age` directives: the first is used, as RFC 9111 section 4.2.1 allows.

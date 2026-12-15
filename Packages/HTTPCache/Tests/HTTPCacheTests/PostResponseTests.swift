@@ -25,6 +25,17 @@ import Testing
     #expect(try await setup.body() == "response 1")
   }
 
+  /// RFC 5789 section 2: the same holds for a `PATCH` response.
+  @Test func aPatchResponseAnswersALaterGet() async throws {
+    let url = PrivateCacheTests.url.serialized
+    let setup = Self.origin([("Cache-Control", "max-age=100"), ("Content-Location", url)])
+    _ = try await setup.body {
+      $0.method = Method("PATCH")
+      $0.body = Array("12345".utf8)
+    }
+    #expect(try await setup.body() == "response 1")
+  }
+
   @Test func notWithoutContentLocation() async throws {
     let setup = Self.origin([("Cache-Control", "max-age=100")])
     _ = try await setup.body(Self.post)

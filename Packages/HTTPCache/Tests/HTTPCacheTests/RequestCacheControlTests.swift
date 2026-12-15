@@ -30,6 +30,15 @@ import Testing
     #expect(try await setup.body() == "response 2")
   }
 
+  /// RFC 9111 section 5.4 deprecates `Pragma`, and no longer has `Pragma: no-cache` stand in
+  /// for `Cache-Control: no-cache`.
+  @Test func pragmaNoCacheIsIgnored() async throws {
+    let setup = Self.origin("max-age=100")
+    _ = try await setup.body()
+    let body = try await setup.body { $0.headerList.set(name: "Pragma", value: "no-cache") }
+    #expect(body == "response 1")
+  }
+
   @Test func onlyIfCachedWithNothingStoredIsA504() async throws {
     let setup = Self.origin("max-age=100")
     var request = Request.navigation(to: PrivateCacheTests.url)

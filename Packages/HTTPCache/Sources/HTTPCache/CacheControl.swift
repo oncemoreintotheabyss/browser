@@ -2,13 +2,11 @@ import Fetch
 
 /// The directives of a message's `Cache-Control` header fields (RFC 9111 section 5.2), names
 /// lowercased, each with its argument if it has one. A directive given twice keeps its first
-/// occurrence, and `duplicated` says so: RFC 9111 section 4.2.1 treats a response with an
-/// invalid or duplicated freshness directive as stale.
+/// occurrence (RFC 9111 section 4.2.1).
 ///
 /// https://www.rfc-editor.org/rfc/rfc9111#section-5.2
 struct CacheControl: Sendable {
   private var directives: [String: String?] = [:]
-  private(set) var duplicated: Set<String> = []
 
   init(_ headerList: HeaderList) {
     for header in headerList where header.name.lowercased() == "cache-control" {
@@ -19,9 +17,7 @@ struct CacheControl: Sendable {
         let name = parts[0].lowercased()
         guard !name.isEmpty, !name.contains(where: \.isWhitespace) else { continue }
         let argument = parts.count > 1 ? Self.unquoted(parts[1]) : nil
-        if directives.keys.contains(name) {
-          duplicated.insert(name)
-        } else {
+        if !directives.keys.contains(name) {
           directives[name] = .some(argument)
         }
       }

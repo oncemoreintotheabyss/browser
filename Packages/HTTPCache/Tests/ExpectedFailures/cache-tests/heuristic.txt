@@ -1,3 +1,0 @@
-heuristic-delta-5
-heuristic-delta-10
-heuristic-delta-30

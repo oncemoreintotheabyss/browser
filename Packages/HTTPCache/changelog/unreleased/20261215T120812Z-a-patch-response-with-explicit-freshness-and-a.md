@@ -1,0 +1,1 @@
+- A `PATCH` response with explicit freshness and a `Content-Location` naming its URL answers a later `GET`, as a `POST` one does.

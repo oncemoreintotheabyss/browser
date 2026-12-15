@@ -14,11 +14,6 @@ import Testing
   @Test(.timeLimit(.minutes(1)), arguments: suites.map(\.id))
   func suite(id: String) async throws {
     let suite = try #require(Self.suites.first { $0.id == id })
-    var results: [CaseResult] = []
-    for test in suite.tests where test.isForBrowsers {
-      let outcome = await ConformanceRows.outcome { try await CacheTestRun(test).run() }
-      results.append(CaseResult(id: test.id, outcome: outcome))
-    }
-    try ConformanceRows.checkCacheTests(id, results)
+    try await ConformanceRows.runCacheTests(suite)
   }
 }

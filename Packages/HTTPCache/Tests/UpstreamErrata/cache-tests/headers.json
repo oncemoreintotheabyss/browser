@@ -1,0 +1,102 @@
+[
+  {
+    "id": "headers-store-Set-Cookie",
+    "upstreamExpects": "The cached response shows `Cookie: a=c`.",
+    "correct": "The cache stores the field, but the response a page's fetch() gets does not show it.",
+    "evidence": "Fetch standard, \"forbidden response-header name\": `Set-Cookie` and `Set-Cookie2`, which a basic or CORS filtered response leaves out, so a browser runner can never see them. Chrome, Firefox, and Safari all show null (cache-tests' own results).",
+    "corrected": {
+      "name": "HTTP cache must store `Set-Cookie` header field",
+      "id": "headers-store-Set-Cookie",
+      "spec_anchors": [
+        "storing.fields"
+      ],
+      "kind": "required",
+      "depends_on": [
+        "freshness-max-age"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie",
+              "a=c",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ]
+          ],
+          "setup": true,
+          "pause_after": true,
+          "check_body": true
+        },
+        {
+          "expected_type": "cached",
+          "expected_response_headers": [],
+          "expected_response_headers_missing": [
+            "Cookie"
+          ],
+          "setup_tests": [
+            "expected_type"
+          ],
+          "check_body": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "headers-store-Set-Cookie2",
+    "upstreamExpects": "The cached response shows `Cookie2: a=c`.",
+    "correct": "The cache stores the field, but the response a page's fetch() gets does not show it.",
+    "evidence": "Fetch standard, \"forbidden response-header name\": `Set-Cookie` and `Set-Cookie2`, which a basic or CORS filtered response leaves out, so a browser runner can never see them. Chrome, Firefox, and Safari all show null (cache-tests' own results).",
+    "corrected": {
+      "name": "HTTP cache must store `Set-Cookie2` header field",
+      "id": "headers-store-Set-Cookie2",
+      "spec_anchors": [
+        "storing.fields"
+      ],
+      "kind": "required",
+      "depends_on": [
+        "freshness-max-age"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie2",
+              "a=c",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ]
+          ],
+          "setup": true,
+          "pause_after": true,
+          "check_body": true
+        },
+        {
+          "expected_type": "cached",
+          "expected_response_headers": [],
+          "expected_response_headers_missing": [
+            "Cookie2"
+          ],
+          "setup_tests": [
+            "expected_type"
+          ],
+          "check_body": true
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "freshness-max-age-100a",
+    "upstreamExpects": "Reused.",
+    "correct": "Not reused: the response's `max-age` is not an integer, so it is treated as stale.",
+    "evidence": "RFC 9111 section 4.2.1: \"Caches are encouraged to consider responses that have invalid freshness information (e.g., a max-age directive with non-integer content) to be stale.\"",
+    "corrected": {
+      "name": "Does HTTP cache reuse a response with an invalid `Cache-Control: max-age` (trailing alpha)?",
+      "id": "freshness-max-age-100a",
+      "kind": "check",
+      "depends_on": [
+        "freshness-none"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600a",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "freshness-max-age-a100",
+    "upstreamExpects": "Reused.",
+    "correct": "Not reused: the response's `max-age` is not an integer, so it is treated as stale.",
+    "evidence": "RFC 9111 section 4.2.1: \"Caches are encouraged to consider responses that have invalid freshness information (e.g., a max-age directive with non-integer content) to be stale.\"",
+    "corrected": {
+      "name": "Does HTTP cache reuse a response with an invalid `Cache-Control: max-age` (leading alpha)?",
+      "id": "freshness-max-age-a100",
+      "kind": "check",
+      "depends_on": [
+        "freshness-none"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=a3600",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "freshness-max-age-decimal-five",
+    "upstreamExpects": "Reused.",
+    "correct": "Not reused: the response's `max-age` is not an integer, so it is treated as stale.",
+    "evidence": "RFC 9111 section 4.2.1: \"Caches are encouraged to consider responses that have invalid freshness information (e.g., a max-age directive with non-integer content) to be stale.\"",
+    "corrected": {
+      "name": "Does HTTP cache reuse max-age with `3600.5` value?",
+      "id": "freshness-max-age-decimal-five",
+      "kind": "check",
+      "depends_on": [
+        "freshness-none"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600.5",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "freshness-max-age-decimal-zero",
+    "upstreamExpects": "Reused.",
+    "correct": "Not reused: the response's `max-age` is not an integer, so it is treated as stale.",
+    "evidence": "RFC 9111 section 4.2.1: \"Caches are encouraged to consider responses that have invalid freshness information (e.g., a max-age directive with non-integer content) to be stale.\"",
+    "corrected": {
+      "name": "Does HTTP cache reuse max-age with `3600.0` value?",
+      "id": "freshness-max-age-decimal-zero",
+      "kind": "check",
+      "depends_on": [
+        "freshness-none"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600.0",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "freshness-max-age-two-stale-fresh-sameline",
+    "upstreamExpects": "Reused: the second, fresh `max-age` used.",
+    "correct": "Not reused: the first `max-age`, which is stale, used, or the response treated as stale.",
+    "evidence": "RFC 9111 section 4.2.1: \"When there is more than one value present for a given directive (e.g., two Expires header field lines or multiple Cache-Control: max-age directives), either the first occurrence should be used or the response should be considered stale.\" Chrome and Safari do not reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache reuse a response when first `Cache-Control: max-age` is stale, but second is fresh (same line)?",
+      "id": "freshness-max-age-two-stale-fresh-sameline",
+      "kind": "check",
+      "depends_on": [
+        "freshness-none"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=1, max-age=1800",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "freshness-max-age-two-stale-fresh-sepline",
+    "upstreamExpects": "Reused: the second, fresh `max-age` used.",
+    "correct": "Not reused: the first `max-age`, which is stale, used, or the response treated as stale.",
+    "evidence": "RFC 9111 section 4.2.1: \"When there is more than one value present for a given directive (e.g., two Expires header field lines or multiple Cache-Control: max-age directives), either the first occurrence should be used or the response should be considered stale.\" Chrome and Safari do not reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache reuse a response when first `Cache-Control: max-age` is stale, but second is fresh (separate lines)?",
+      "id": "freshness-max-age-two-stale-fresh-sepline",
+      "kind": "check",
+      "depends_on": [
+        "freshness-none"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=1",
+              false
+            ],
+            [
+              "Cache-Control",
+              "max-age=1800",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "not_cached"
+        }
+      ]
+    }
+  }
+]

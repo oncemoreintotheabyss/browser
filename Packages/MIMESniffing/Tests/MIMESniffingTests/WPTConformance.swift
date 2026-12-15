@@ -15,12 +15,16 @@ enum WPTConformance {
     .appending(path: "Fixtures")
 
   /// The row for a file, by its path in web-platform-tests: "wpt mimesniff" for every file of
-  /// the MIME Sniffing Standard's directory, and the folder for any other file.
+  /// the MIME Sniffing Standard's directory, which names the standard by its browser-specs
+  /// shortname, and the folder for any other file.
   static func row(_ path: String) -> ReportRow {
     let spec = WPTNotRunYetTests.directory
     let folder = path.split(separator: "/").dropLast().joined(separator: "/")
-    let name = path.hasPrefix(spec + "/") ? spec : folder
-    return ReportRow(name: "wpt \(name)", area: .networking, suite: "wpt", path: path)
+    let isInSpecDirectory = path.hasPrefix(spec + "/")
+    let name = isInSpecDirectory ? spec : folder
+    return ReportRow(
+      name: "wpt \(name)", area: .networking, suite: "wpt", path: path,
+      spec: isInSpecDirectory ? "mimesniff" : nil)
   }
 
   static func ratchet(_ path: String) -> Ratchet {

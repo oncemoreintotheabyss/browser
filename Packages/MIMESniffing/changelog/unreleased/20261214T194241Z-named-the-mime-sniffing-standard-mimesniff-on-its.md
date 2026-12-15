@@ -1,0 +1,1 @@
+- Named the MIME Sniffing Standard (mimesniff) on its conformance rows, so the report shows its standing upstream.

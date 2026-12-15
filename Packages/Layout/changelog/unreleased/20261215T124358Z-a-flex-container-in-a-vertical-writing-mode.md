@@ -1,0 +1,1 @@
+- A flex container in a vertical writing mode takes its auto width, its block size, from its lines.

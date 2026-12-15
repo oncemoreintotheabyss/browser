@@ -1,0 +1,22 @@
+{
+  "description": "A wrapping vertical-rl row 50 tall with an auto width: its width is its block size, which comes from its contents (CSS Writing Modes 4, section 7.3), not from the containing block. Items 30, 30, and 10 tall break into lines of one and two, 10 and 20 wide, so the container is 30 wide, the first line on the right; the 15-wide item sits at its line's cross start, the right.",
+  "source": "own",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "flex", "flex-wrap": "wrap", "height": 50, "writing-mode": "vertical-rl" },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 30, "width": 10, "writing-mode": "vertical-rl" } },
+            { "node": 4, "style": { "display": "block", "height": 30, "width": 20, "writing-mode": "vertical-rl" } },
+            { "node": 5, "style": { "display": "block", "height": 10, "width": 15, "writing-mode": "vertical-rl" } }
+          ]
+        }
+      ]
+    }
+  }
+}

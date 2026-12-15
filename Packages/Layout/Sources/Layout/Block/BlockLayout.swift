@@ -130,10 +130,26 @@ struct BlockLayout {
   ) -> BlockWidth.Solution {
     let isShrinkToFit = box.kind == .atomicInline || box.isFloat
     let rules = BlockWidth(
-      box: box, edges: edges, containingBlock: containingBlock, measurer: measurer,
-      needsContents: isShrinkToFit || box.isTable)
+      box: Self.sizedByBlockSize(box), edges: edges, containingBlock: containingBlock,
+      measurer: measurer, needsContents: isShrinkToFit || box.isTable)
     if box.isTable { return rules.resolvedTable(isShrinkToFit: isShrinkToFit) }
     return isShrinkToFit ? rules.resolvedShrinkingToFit() : rules.resolved()
+  }
+
+  /// A flex container in a vertical writing mode whose `width` is `auto`,
+  /// with `max-content` as its `width`: its width is its block size, and an
+  /// `auto` block size comes from the contents
+  /// ([CSS Writing Modes 4, section 7.3](https://drafts.csswg.org/css-writing-modes-4/#orthogonal-auto)),
+  /// which for a flex container is the sum of its lines' cross sizes, its
+  /// max-content width (`IntrinsicWidths+Flex`). Block containers in
+  /// vertical writing modes are still laid out as horizontal ones.
+  private static func sizedByBlockSize(_ box: Box) -> Box {
+    guard box.isFlexContainer, box.style.writingMode != .horizontalTopToBottom,
+      box.style.width == .auto
+    else { return box }
+    var box = box
+    box.style.width = .maxContent
+    return box
   }
 
   /// Adds the children's margins that collapse with the box's own to

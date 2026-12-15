@@ -17,6 +17,9 @@ struct FoundPlaceholder {
 
     /// Its padding box, in absolute coordinates.
     var paddingBox: Rectangle
+
+    /// Its content box, in absolute coordinates.
+    var contentBox: Rectangle
   }
 
   var node: StyledNodeID
@@ -93,6 +96,12 @@ struct PlaceholderSearch {
       paddingBox: Rectangle(
         origin: Point(x: origin.x + box.border.left, y: origin.y + box.border.top),
         size: box.paddingBox.size
+      ),
+      contentBox: Rectangle(
+        origin: Point(
+          x: origin.x + box.border.left + box.padding.left,
+          y: origin.y + box.border.top + box.padding.top),
+        size: box.contentBox.size
       )
     )
   }

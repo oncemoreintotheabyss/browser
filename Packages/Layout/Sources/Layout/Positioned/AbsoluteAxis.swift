@@ -30,13 +30,14 @@ struct AbsoluteAxis {
 
   /// The distance from the hypothetical box's end margin edge to the
   /// containing block's end edge, for a box placed from its static
-  /// position at the end.
+  /// position at the end. The two make the static-position rectangle.
   var staticEnd: Double
 
-  /// Whether a box whose insets are both `auto` is placed by `staticEnd`
-  /// rather than `staticStart`: across, when the element that establishes
-  /// the static-position containing block is right to left.
-  var placesFromStaticEnd = false
+  /// Where in the static-position rectangle a box whose insets are both
+  /// `auto` goes: the end across, when the element that establishes the
+  /// static-position containing block is right to left; in a flex
+  /// container, wherever the container would align its only item.
+  var staticAlignment = StaticAlignment.start
 
   /// Whether the end inset gives way when the equation is over-constrained,
   /// rather than the start inset: always down, and across when the
@@ -70,9 +71,25 @@ struct AbsoluteAxis {
   /// position stands in for the inset that is set.
   var availableSize: Double {
     let margins = (marginStart ?? 0) + (marginEnd ?? 0)
+    if startInset == nil, endInset == nil, staticAlignment == .center {
+      return 2 * staticHalfDistance - margins - edges
+    }
     let inset =
-      startInset ?? endInset ?? (placesFromStaticEnd ? staticEnd : staticStart)
+      startInset ?? endInset ?? (staticAlignment == .end ? staticEnd : staticStart)
     return containingBlockSize - inset - margins - edges
+  }
+
+  /// The distance from the containing block's start edge to the center of
+  /// the static-position rectangle, which runs from `staticStart` to
+  /// `staticEnd`.
+  private var staticCenter: Double {
+    staticStart + (containingBlockSize - staticStart - staticEnd) / 2
+  }
+
+  /// The "half distance" of center alignment: the nearer of the
+  /// containing block's edges to the static-position rectangle's center.
+  private var staticHalfDistance: Double {
+    max(0, min(staticCenter, containingBlockSize - staticCenter))
   }
 
   /// The start inset and margins of a box of content size `size`.
@@ -87,7 +104,12 @@ struct AbsoluteAxis {
       if let startInset {
         return Solution(start: startInset, marginStart: marginStart, marginEnd: marginEnd)
       }
-      let end = endInset ?? (placesFromStaticEnd ? staticEnd : nil)
+      if endInset == nil, staticAlignment == .center {
+        let outer = marginStart + edges + size + marginEnd
+        return Solution(
+          start: staticCenter - outer / 2, marginStart: marginStart, marginEnd: marginEnd)
+      }
+      let end = endInset ?? (staticAlignment == .end ? staticEnd : nil)
       guard let end else {
         return Solution(start: staticStart, marginStart: marginStart, marginEnd: marginEnd)
       }

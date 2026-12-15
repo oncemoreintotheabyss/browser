@@ -1,4 +1,3 @@
-abspos/flex-abspos-staticpos-align-content-001.html
 abspos/flex-abspos-staticpos-align-self-001.html
 abspos/flex-abspos-staticpos-align-self-002.html
 abspos/flex-abspos-staticpos-align-self-003.html
@@ -15,20 +14,6 @@ abspos/flex-abspos-staticpos-align-self-vertWM-001.html
 abspos/flex-abspos-staticpos-align-self-vertWM-002.html
 abspos/flex-abspos-staticpos-align-self-vertWM-003.html
 abspos/flex-abspos-staticpos-align-self-vertWM-004.html
-abspos/flex-abspos-staticpos-justify-content-001.html
-abspos/flex-abspos-staticpos-justify-content-002.html
-abspos/flex-abspos-staticpos-justify-content-003.html
-abspos/flex-abspos-staticpos-justify-content-004.html
-abspos/flex-abspos-staticpos-justify-content-005.html
-abspos/flex-abspos-staticpos-justify-content-006.html
-abspos/flex-abspos-staticpos-justify-content-007.html
-abspos/flex-abspos-staticpos-justify-content-008.html
-abspos/flex-abspos-staticpos-justify-content-rtl-001.html
-abspos/flex-abspos-staticpos-justify-content-rtl-002.html
-abspos/flex-abspos-staticpos-justify-content-vertWM-001.html
-abspos/flex-abspos-staticpos-justify-content-vertWM-002.html
-abspos/position-absolute-003.html
-abspos/position-absolute-015.html
 align-items-baseline-column-horz.html
 align-items-baseline-column-vert-lr-flexbox-item.html
 align-items-baseline-column-vert-lr-grid-item.html
@@ -84,8 +69,6 @@ flex-item-compressible-002.html
 flex-minimum-size-003.html
 flex-one-sets-flex-basis-to-zero-px.html
 gap-018.html
-inline-flexbox-wrap-vertically-width-calculation.html
-intrinsic-size/col-wrap-005.html
 intrinsic-size/col-wrap-018.html
 intrinsic-size/col-wrap-019.html
 intrinsic-size/col-wrap-baseline-001.html
@@ -94,7 +77,6 @@ intrinsic-size/row-005.html
 intrinsic-size/row-compat-001.html
 intrinsic-size/row-wrap-001.html
 intrinsic-width-orthogonal-writing-mode.html
-max-width-violation.html
 percentage-heights-003.html
 percentage-heights-013.html
 svg-root-as-flex-item-006.html

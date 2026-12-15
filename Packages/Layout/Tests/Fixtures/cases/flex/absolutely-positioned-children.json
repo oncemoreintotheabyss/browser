@@ -1,0 +1,28 @@
+{
+  "description": "An absolutely positioned child of a flex container is placed as if it were the container's only item, in its content box: centered by justify-content: center and at the bottom by align-items: flex-end in a row, then in a column-reverse at the bottom (the main start) and centered across by its own align-self: center. A third child has left: 0 and keeps its static position only down.",
+  "source": "own",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "align-items": "flex-end", "display": "flex", "height": 50, "justify-content": "center", "padding-bottom": 10, "padding-left": 10, "padding-right": 10, "padding-top": 10, "position": "relative", "width": 100 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 10, "position": "absolute", "width": 20 } }
+          ]
+        },
+        {
+          "node": 4,
+          "style": { "display": "flex", "flex-direction": "column-reverse", "height": 50, "padding-bottom": 10, "padding-left": 10, "padding-right": 10, "padding-top": 10, "position": "relative", "width": 100 },
+          "children": [
+            { "node": 5, "style": { "align-self": "center", "display": "block", "height": 10, "position": "absolute", "width": 20 } },
+            { "node": 6, "style": { "display": "block", "height": 10, "left": 0, "position": "absolute", "width": 20 } }
+          ]
+        }
+      ]
+    }
+  }
+}

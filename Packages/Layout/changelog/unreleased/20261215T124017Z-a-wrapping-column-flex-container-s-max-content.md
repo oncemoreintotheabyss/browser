@@ -1,0 +1,1 @@
+- A wrapping column flex container's max-content width is the sum of its lines' widths.

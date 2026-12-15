@@ -77,15 +77,7 @@ struct FlexLayout {
   /// The contents: fragments relative to the container's border box, whose
   /// content box starts at `contentOrigin`, and the content height.
   func layout(contentOrigin: Point) -> BlockContents {
-    let children = container.children.filter(\.isFlexItem)
-    // `order` sorts the items, stably (section 5.4).
-    let ordered = children.enumerated().sorted {
-      ($0.element.style.order, $0.offset) < ($1.element.style.order, $1.offset)
-    }
-    var items = ordered.map {
-      prepared(FlexItem(box: $0.element, axes: axes, containingBlockWidth: inside.width))
-    }
-    var lines = FlexLines.collect(items: items, axes: axes, space: lineBreakSpace, gap: itemGap)
+    var (items, lines) = lines()
     let mainSize = mainSize(lines: lines, items: items)
     for index in lines.indices {
       FlexibleLengths.resolve(&lines[index], in: &items, axes: axes, space: mainSize, gap: itemGap)
@@ -93,6 +85,35 @@ struct FlexLayout {
     let crossSizes = lineCrossSizes(lines: lines, items: &items)
     let placement = FlexPlacement(
       layout: self, lines: lines, mainSize: mainSize, crossSizes: crossSizes)
-    return placement.place(&items, contentOrigin: contentOrigin)
+    var contents = placement.place(&items, contentOrigin: contentOrigin)
+    contents.fragments += staticPositions(contentOrigin: contentOrigin)
+    return contents
+  }
+
+  /// The items, prepared and in `order`, and the flex lines they are
+  /// collected into (section 9.3, step 5).
+  func lines() -> (items: [FlexItem], lines: [FlexLine]) {
+    let children = container.children.filter(\.isFlexItem)
+    // `order` sorts the items, stably (section 5.4).
+    let ordered = children.enumerated().sorted {
+      ($0.element.style.order, $0.offset) < ($1.element.style.order, $1.offset)
+    }
+    let items = ordered.map {
+      prepared(FlexItem(box: $0.element, axes: axes, containingBlockWidth: inside.width))
+    }
+    let lines = FlexLines.collect(items: items, axes: axes, space: lineBreakSpace, gap: itemGap)
+    return (items, lines)
+  }
+
+  /// A placeholder for each absolutely positioned child, after the items:
+  /// its static position is the container's content box, known only once
+  /// the container is sized, so `AbsolutePositioning` reads it from the
+  /// container's fragment (see ``FlexStaticPosition``).
+  private func staticPositions(contentOrigin: Point) -> [Fragment] {
+    container.children.compactMap { child in
+      guard child.isAbsolutelyPositioned, let node = child.node else { return nil }
+      return StaticPosition.placeholder(
+        for: node, at: Rectangle(origin: contentOrigin, size: .zero))
+    }
   }
 }

@@ -1,0 +1,1 @@
+- Added TextEncodings, which a DocumentHost may carry so that a realm's TextDecoder and TextEncoder use the page's Encoding Standard decoders and UTF-8 encoder.

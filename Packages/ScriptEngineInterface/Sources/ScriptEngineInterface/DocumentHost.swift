@@ -3,7 +3,8 @@ import DocumentParser
 
 /// The document a window realm's scripts read and change, and what an engine's DOM
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
-/// page's Fetch, and the parsers and encodings of URLs, forms, and MIME types.
+/// page's Fetch, the parsers and encodings of URLs, forms, and MIME types, and the text
+/// encodings.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -44,6 +45,10 @@ public final class DocumentHost {
   /// type.
   public let mimeTypes: (any MIMETypeParsing)?
 
+  /// The text encodings. Without them, the realm has no `TextDecoder` or `TextEncoder`
+  /// class.
+  public let encodings: (any TextEncodings)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -54,7 +59,8 @@ public final class DocumentHost {
     urls: (any URLParsing)? = nil,
     fetcher: (any ResourceFetching)? = nil,
     forms: (any FormEntryEncoding)? = nil,
-    mimeTypes: (any MIMETypeParsing)? = nil
+    mimeTypes: (any MIMETypeParsing)? = nil,
+    encodings: (any TextEncodings)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -66,6 +72,7 @@ public final class DocumentHost {
     self.fetcher = fetcher
     self.forms = forms
     self.mimeTypes = mimeTypes
+    self.encodings = encodings
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

@@ -38,6 +38,7 @@ let package = Package(
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
+    .package(path: "../TextEncoding"),
     .package(path: "../WPTTestharness"),
   ],
   targets: [
@@ -55,8 +56,8 @@ let package = Package(
       dependencies: [
         "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
         "HTMLParser",
-        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "WebSecurity",
-        "WebURL", "WPTSubtests", "WPTTestharness",
+        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "TextEncoding",
+        "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

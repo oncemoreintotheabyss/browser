@@ -7,7 +7,8 @@ import WPTTestharness
 /// One web-platform-tests file run whole through `WPTTestharness` against wptserve, and checked
 /// against its expected-failure list: in JavaScriptCore with this package's header rules
 /// (`PageHeaderRules`), `WebURL`'s parser (`PageURLs`), `FormEncoding`'s encodings
-/// (`PageForms`), and `MIMESniffing`'s parser (`PageMIMETypes`), the page's `fetch()` and
+/// (`PageForms`), `MIMESniffing`'s parser (`PageMIMETypes`), and `TextEncoding`'s encodings
+/// (`PageEncodings`), the page's `fetch()` and
 /// `XMLHttpRequest` going to wptserve through this package's `Fetcher` (`WPTPageFetcher`).
 /// A subtest `WPTSubtestCounter` counts beyond those the page registered fails, so a file's
 /// total does not shrink.
@@ -22,7 +23,7 @@ struct WPTPageRun {
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
-      forms: PageForms(), mimeTypes: PageMIMETypes(),
+      forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
       fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)

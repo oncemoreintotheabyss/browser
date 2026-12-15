@@ -1,0 +1,1 @@
+- Added the URL interface's attributes to ParsedURL and its setters to URLParsing, so a realm can have a URL class.

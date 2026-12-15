@@ -18,6 +18,7 @@ final class PathEchoFetcher: ResourceFetching {
 }
 
 /// Foundation's resolution of URLs, enough for a page's `Request` to resolve relative ones.
+/// These pages set no `URL` attribute, so the setters fail.
 struct FoundationURLs: URLParsing {
   func parse(_ input: String, base: String?) -> ParsedURL? {
     let baseURL = base.flatMap { URL(string: $0) }
@@ -25,7 +26,10 @@ struct FoundationURLs: URLParsing {
       let scheme = url.scheme, let host = url.host()
     else { return nil }
     let port = url.port.map { ":\($0)" } ?? ""
-    return ParsedURL(
-      href: url.absoluteString, origin: "\(scheme)://\(host)\(port)", includesCredentials: false)
+    return ParsedURL(href: url.absoluteString, origin: "\(scheme)://\(host)\(port)")
+  }
+
+  func setting(_ attribute: URLAttribute, to value: String, on href: String) -> ParsedURL? {
+    nil
   }
 }

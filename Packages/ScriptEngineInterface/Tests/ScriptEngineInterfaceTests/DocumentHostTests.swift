@@ -128,6 +128,9 @@ private struct NoMIMETypes: MIMETypeParsing {
 /// A URL parser that fails on everything: these tests only carry it.
 private struct NoURLs: URLParsing {
   func parse(_ input: String, base: String?) -> ParsedURL? { nil }
+  func setting(_ attribute: URLAttribute, to value: String, on href: String) -> ParsedURL? {
+    nil
+  }
 }
 
 /// Header rules that accept nothing: these tests only carry them.

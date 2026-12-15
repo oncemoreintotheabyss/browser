@@ -1,0 +1,454 @@
+// XMLHttpRequest, its request sent through the page's fetcher as fetch() sends one, its body
+// answered whole. Header rules, URL parsing, MIME types, and text decoding are the page's.
+// Defined only when the page gives a fetcher, header rules, and a URL parser. A synchronous
+// request throws a NotSupportedError: the page's fetcher only answers later, as a task.
+// https://xhr.spec.whatwg.org/
+(function (native, bindings) {
+  "use strict";
+
+  if (!native.hasFetcher() || !native.hasHeaderRules() || !native.hasURLParsing()) return;
+
+  const { makeDOMException } = bindings;
+  const making = bindings.makingXMLHttpRequestEventTarget;
+  const dispatch = bindings.interfaces.EventTarget.prototype.dispatchEvent;
+  const states = new WeakMap();
+  const failure = Symbol("failure");
+  const responseTypes = ["", "arraybuffer", "blob", "document", "json", "text"];
+  const nullBodyStatuses = [101, 103, 204, 205, 304];
+  const readyStates = { UNSENT: 0, OPENED: 1, HEADERS_RECEIVED: 2, LOADING: 3, DONE: 4 };
+
+  function state(xhr) {
+    const found = states.get(xhr);
+    if (found === undefined) throw new TypeError("Illegal invocation");
+    return found;
+  }
+
+  const flat = (list) => list.flat();
+  const lowercase = (name) => name.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+
+  function fire(target, type) {
+    dispatch.call(target, new bindings.interfaces.Event(type));
+  }
+
+  // https://xhr.spec.whatwg.org/#concept-event-fire-progress
+  function fireProgress(target, type, transmitted, length) {
+    const event = new bindings.interfaces.ProgressEvent(type,
+      { lengthComputable: length !== 0, loaded: transmitted, total: length });
+    dispatch.call(target, event);
+  }
+
+  // https://fetch.spec.whatwg.org/#concept-header-list-combine
+  function combine(list, name, value) {
+    const lowered = lowercase(name);
+    const found = list.find((header) => lowercase(header[0]) === lowered);
+    if (found === undefined) {
+      list.push([name, value]);
+      return;
+    }
+    found[1] = `${found[1]}, ${value}`;
+  }
+
+  function stopTimer(current) {
+    if (current.timer !== null) native.clearTimer(current.timer);
+    current.timer = null;
+  }
+
+  // Ends the fetch in flight, if any: its answer, when it comes, is dropped.
+  function terminate(current) {
+    current.fetch = null;
+    stopTimer(current);
+  }
+
+  // https://xhr.spec.whatwg.org/#request-error-steps
+  function requestError(xhr, current, event, exceptionName) {
+    current.readyState = 4;
+    current.sendFlag = false;
+    current.response = null;
+    terminate(current);
+    if (current.synchronous) throw makeDOMException(exceptionName, `The request failed: ${event}`);
+    fire(xhr, "readystatechange");
+    if (!current.uploadComplete) {
+      current.uploadComplete = true;
+      if (current.uploadListener) {
+        fireProgress(current.upload, event, 0, 0);
+        fireProgress(current.upload, "loadend", 0, 0);
+      }
+    }
+    fireProgress(xhr, event, 0, 0);
+    fireProgress(xhr, "loadend", 0, 0);
+  }
+
+  // Starts the timeout's timer, for what is left of it since the request was sent.
+  function startTimer(xhr, current) {
+    stopTimer(current);
+    if (current.fetch === null || current.timeout === 0 || !native.hasTimers()) return;
+    const fetch = current.fetch;
+    const left = Math.max(0, current.timeout - (Date.now() - current.sentAt));
+    current.timer = native.startTimer(left, false, () => {
+      if (current.fetch !== fetch) return;
+      current.timedOut = true;
+      requestError(xhr, current, "timeout", "TimeoutError");
+    });
+  }
+
+  // The response's MIME type: its Content-Type's, or text/xml.
+  // https://xhr.spec.whatwg.org/#response-mime-type
+  function responseMIMEType(current) {
+    const headers = current.response === null ? [] : current.response.headers;
+    const combined = native.headerListGet(flat(headers), "content-type");
+    const mimeType = combined === null ? null : bindings.extractMIMETypeFromValue(combined);
+    if (mimeType !== null) return mimeType;
+    return { essence: "text/xml", serialized: "text/xml", parameters: new Map() };
+  }
+
+  // https://xhr.spec.whatwg.org/#final-mime-type
+  const finalMIMEType = (current) => current.overrideMIMEType ?? responseMIMEType(current);
+
+  // The charset label of the final MIME type, or null.
+  // https://xhr.spec.whatwg.org/#final-charset
+  function finalCharset(current) {
+    const label = finalMIMEType(current).parameters.get("charset");
+    return label === undefined ? null : label;
+  }
+
+  // Bytes decoded by the page's decoder for `label`, or as UTF-8.
+  function decode(bytes, label) {
+    if (!native.hasTextEncodings()) return bindings.utf8Decode(bytes);
+    const decoder = native.makeTextDecoder(label, false, false) ?? native.makeTextDecoder("utf-8", false, false);
+    return native.decodeText(decoder, bindings.toByteString(bytes), false);
+  }
+
+  // https://xhr.spec.whatwg.org/#text-response
+  function textResponse(current) {
+    if (current.response === null || current.received === null) return "";
+    return decode(current.received, finalCharset(current) ?? "utf-8");
+  }
+
+  // An HTML document from the response; XML needs a parser the page does not have.
+  // https://xhr.spec.whatwg.org/#document-response
+  function documentResponse(current) {
+    if (current.received === null) return null;
+    const essence = finalMIMEType(current).essence;
+    if (essence !== "text/html") return null;
+    if (current.responseType === "") return null;
+    const text = decode(current.received, finalCharset(current) ?? "utf-8");
+    return bindings.wrap(native.parseHTMLDocument(text));
+  }
+
+  // https://xhr.spec.whatwg.org/#json-response
+  function jsonResponse(current) {
+    if (current.received === null) return null;
+    try {
+      return JSON.parse(bindings.utf8Decode(current.received));
+    } catch {
+      return failure;
+    }
+  }
+
+  function responseObject(current) {
+    const bytes = current.received ?? new Uint8Array(0);
+    switch (current.responseType) {
+    case "arraybuffer": return bytes.slice().buffer;
+    case "blob": return bindings.makeBlob(bytes.slice(), finalMIMEType(current).serialized);
+    case "document": return documentResponse(current) ?? failure;
+    case "json": return jsonResponse(current);
+    }
+    return null;
+  }
+
+  // The request body and the Content-Type it implies, as send() extracts them.
+  // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
+  function extract(body) {
+    const isObject = (typeof body === "object" || typeof body === "function") && body !== null;
+    const isBodyObject = isObject && !bindings.isReadableStream(body);
+    return bindings.extractBody(isBodyObject ? body : bindings.usvString(body));
+  }
+
+  // https://xhr.spec.whatwg.org/#handle-response-end-of-body
+  function endOfBody(xhr, current, fetch) {
+    if (!current.sendFlag || current.fetch !== fetch) return;
+    const transmitted = current.received === null ? 0 : current.received.length;
+    fireProgress(xhr, "progress", transmitted, transmitted);
+    current.readyState = 4;
+    current.sendFlag = false;
+    current.fetch = null;
+    fire(xhr, "readystatechange");
+    fireProgress(xhr, "load", transmitted, transmitted);
+    fireProgress(xhr, "loadend", transmitted, transmitted);
+  }
+
+  // https://xhr.spec.whatwg.org/#ref-for-process-response
+  function processResponse(xhr, current, fetch, fields) {
+    const [, status, statusText, headers, body, urlList] = fields;
+    const list = [];
+    for (let index = 0; index + 1 < headers.length; index += 2) list.push([headers[index], headers[index + 1]]);
+    current.response = { status, statusText, headers: list, urlList };
+    current.readyState = 2;
+    fire(xhr, "readystatechange");
+    if (current.fetch !== fetch || current.readyState !== 2) return;
+    if (current.method === "HEAD" || nullBodyStatuses.includes(status)) {
+      endOfBody(xhr, current, fetch);
+      return;
+    }
+    const bytes = bindings.fromByteString(body);
+    current.received = bytes;
+    if (bytes.length > 0) {
+      current.readyState = 3;
+      fire(xhr, "readystatechange");
+      if (current.fetch !== fetch) return;
+      fireProgress(xhr, "progress", bytes.length, bytes.length);
+    }
+    endOfBody(xhr, current, fetch);
+  }
+
+  // https://xhr.spec.whatwg.org/#ref-for-process-request-end-of-body
+  function requestEndOfBody(current, length) {
+    if (current.uploadComplete) return;
+    current.uploadComplete = true;
+    if (!current.uploadListener) return;
+    fireProgress(current.upload, "progress", length, length);
+    fireProgress(current.upload, "load", length, length);
+    fireProgress(current.upload, "loadend", length, length);
+  }
+
+  function startFetch(xhr, current, bytes) {
+    const fetch = {};
+    current.fetch = fetch;
+    current.sentAt = Date.now();
+    startTimer(xhr, current);
+    const fields = [current.method, current.url, "cors", current.withCredentials ? "include" : "same-origin",
+      "default", "follow", "client", "", ""];
+    const answer = (...answered) => {
+      if (current.fetch !== fetch) return;
+      stopTimer(current);
+      if (answered.length === 0) {
+        requestError(xhr, current, "error", "NetworkError");
+        return;
+      }
+      requestEndOfBody(current, bytes === null ? 0 : bytes.length);
+      if (current.fetch !== fetch) return;
+      processResponse(xhr, current, fetch, answered);
+    };
+    native.fetch(fields, flat(current.headers), bytes === null ? null : bindings.toByteString(bytes), answer);
+  }
+
+  class XMLHttpRequest extends bindings.interfaces.XMLHttpRequestEventTarget {
+    constructor() {
+      super(making);
+      states.set(this, {
+        readyState: 0, sendFlag: false, synchronous: false, method: "GET", url: null, headers: [],
+        timeout: 0, withCredentials: false, upload: new bindings.interfaces.XMLHttpRequestUpload(making),
+        uploadComplete: false, uploadListener: false, timedOut: false, response: null, received: null,
+        responseType: "", responseObject: undefined, overrideMIMEType: null, fetch: null, timer: null,
+        sentAt: 0,
+      });
+    }
+
+    get readyState() { return state(this).readyState; }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-open
+    open(method, url, async = true, username = undefined, password = undefined) {
+      const current = state(this);
+      if (arguments.length < 2) throw new TypeError("open() needs a method and a URL");
+      const name = bindings.byteString(method);
+      const input = bindings.usvString(url);
+      const isAsync = arguments.length < 3 ? true : Boolean(async);
+      if (!native.isHeaderName(name)) throw makeDOMException("SyntaxError", `"${name}" is not a method`);
+      if (bindings.isForbiddenMethod(name)) throw makeDOMException("SecurityError", `"${name}" is forbidden`);
+      const parsed = native.parseURL(input, native.documentURL());
+      if (parsed.length === 0) throw makeDOMException("SyntaxError", `"${input}" is not a valid URL`);
+      if (!isAsync && (current.timeout !== 0 || current.responseType !== "")) {
+        throw makeDOMException("InvalidAccessError", "A synchronous request cannot have a timeout or a response type");
+      }
+      terminate(current);
+      Object.assign(current, {
+        sendFlag: false, uploadListener: false, method: bindings.normalizeMethod(name), url: parsed[0],
+        synchronous: !isAsync, headers: [], response: null, received: null, responseObject: undefined,
+      });
+      if (current.readyState !== 1) {
+        current.readyState = 1;
+        fire(this, "readystatechange");
+      }
+    }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-setrequestheader
+    setRequestHeader(name, value) {
+      const current = state(this);
+      if (arguments.length < 2) throw new TypeError("setRequestHeader() needs a name and a value");
+      const headerName = bindings.byteString(name);
+      const headerValue = native.normalizeHeaderValue(bindings.byteString(value));
+      if (current.readyState !== 1 || current.sendFlag) {
+        throw makeDOMException("InvalidStateError", "The request is not open, or already sent");
+      }
+      if (!native.isHeaderName(headerName)) throw makeDOMException("SyntaxError", `"${headerName}" is not a header name`);
+      if (!native.isHeaderValue(headerValue)) throw makeDOMException("SyntaxError", `"${headerValue}" is not a header value`);
+      if (native.isForbiddenRequestHeader(headerName, headerValue)) return;
+      combine(current.headers, headerName, headerValue);
+    }
+
+    get timeout() { return state(this).timeout; }
+    set timeout(value) {
+      const current = state(this);
+      if (current.synchronous) throw makeDOMException("InvalidAccessError", "A synchronous request has no timeout");
+      current.timeout = Number(value) >>> 0;
+      startTimer(this, current);
+    }
+
+    get withCredentials() { return state(this).withCredentials; }
+    set withCredentials(value) {
+      const current = state(this);
+      if ((current.readyState !== 0 && current.readyState !== 1) || current.sendFlag) {
+        throw makeDOMException("InvalidStateError", "The request is already sent");
+      }
+      current.withCredentials = Boolean(value);
+    }
+
+    get upload() { return state(this).upload; }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
+    send(body = null) {
+      const current = state(this);
+      if (current.readyState !== 1 || current.sendFlag) {
+        throw makeDOMException("InvalidStateError", "The request is not open, or already sent");
+      }
+      let bytes = null;
+      if (body !== null && body !== undefined && current.method !== "GET" && current.method !== "HEAD") {
+        const extracted = extract(body);
+        bytes = extracted.bytes;
+        const authorType = native.headerListGet(flat(current.headers), "content-type");
+        if (authorType === null && extracted.type !== null) current.headers.push(["Content-Type", extracted.type]);
+      }
+      current.uploadListener = bindings.hasEventListeners(current.upload);
+      current.uploadComplete = bytes === null;
+      current.timedOut = false;
+      current.sendFlag = true;
+      if (current.synchronous) {
+        requestError(this, current, "error", "NotSupportedError");
+        return;
+      }
+      fireProgress(this, "loadstart", 0, 0);
+      if (!current.uploadComplete && current.uploadListener) {
+        fireProgress(current.upload, "loadstart", 0, bytes.length);
+      }
+      if (current.readyState !== 1 || !current.sendFlag) return;
+      startFetch(this, current, bytes);
+    }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-abort
+    abort() {
+      const current = state(this);
+      terminate(current);
+      const inFlight = (current.readyState === 1 && current.sendFlag) || current.readyState === 2
+        || current.readyState === 3;
+      if (inFlight) requestError(this, current, "abort", "AbortError");
+      if (current.readyState === 4) {
+        current.readyState = 0;
+        current.response = null;
+      }
+    }
+
+    get responseURL() {
+      const response = state(this).response;
+      if (response === null || response.urlList.length === 0) return "";
+      const url = response.urlList[response.urlList.length - 1];
+      const fragment = url.indexOf("#");
+      return fragment === -1 ? url : url.slice(0, fragment);
+    }
+
+    get status() {
+      const response = state(this).response;
+      return response === null ? 0 : response.status;
+    }
+
+    get statusText() {
+      const response = state(this).response;
+      return response === null ? "" : response.statusText;
+    }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-getresponseheader
+    getResponseHeader(name) {
+      const current = state(this);
+      if (arguments.length < 1) throw new TypeError("getResponseHeader() needs a name");
+      const headerName = bindings.byteString(name);
+      if (current.response === null) return null;
+      return native.headerListGet(flat(current.response.headers), headerName);
+    }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-getallresponseheaders
+    getAllResponseHeaders() {
+      const current = state(this);
+      if (current.response === null) return "";
+      const combined = native.headerListSortAndCombine(flat(current.response.headers));
+      let output = "";
+      for (let index = 0; index + 1 < combined.length; index += 2) {
+        output += `${combined[index]}: ${combined[index + 1]}\r\n`;
+      }
+      return output;
+    }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-overridemimetype
+    overrideMimeType(mime) {
+      const current = state(this);
+      if (arguments.length < 1) throw new TypeError("overrideMimeType() needs a MIME type");
+      if (current.readyState === 3 || current.readyState === 4) {
+        throw makeDOMException("InvalidStateError", "The response is already loading");
+      }
+      current.overrideMIMEType = bindings.extractMIMETypeFromValue(`${mime}`)
+        ?? { essence: "application/octet-stream", serialized: "application/octet-stream", parameters: new Map() };
+    }
+
+    get responseType() { return state(this).responseType; }
+    set responseType(value) {
+      const current = state(this);
+      const type = `${value}`;
+      if (!responseTypes.includes(type)) return;
+      if (current.readyState === 3 || current.readyState === 4) {
+        throw makeDOMException("InvalidStateError", "The response is already loading");
+      }
+      if (current.synchronous) {
+        throw makeDOMException("InvalidAccessError", "A synchronous request has no response type");
+      }
+      current.responseType = type;
+    }
+
+    // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-response
+    get response() {
+      const current = state(this);
+      if (current.responseType === "" || current.responseType === "text") {
+        if (current.readyState !== 3 && current.readyState !== 4) return "";
+        return textResponse(current);
+      }
+      if (current.readyState !== 4) return null;
+      if (current.responseObject === undefined) current.responseObject = responseObject(current);
+      return current.responseObject === failure ? null : current.responseObject;
+    }
+
+    get responseText() {
+      const current = state(this);
+      if (current.responseType !== "" && current.responseType !== "text") {
+        throw makeDOMException("InvalidStateError", "The response type is not text");
+      }
+      if (current.readyState !== 3 && current.readyState !== 4) return "";
+      return textResponse(current);
+    }
+
+    get responseXML() {
+      const current = state(this);
+      if (current.responseType !== "" && current.responseType !== "document") {
+        throw makeDOMException("InvalidStateError", "The response type is not a document");
+      }
+      if (current.readyState !== 4) return null;
+      if (current.responseObject === undefined) current.responseObject = documentResponse(current) ?? failure;
+      return current.responseObject === failure ? null : current.responseObject;
+    }
+  }
+
+  for (const [name, value] of Object.entries(readyStates)) {
+    Object.defineProperty(XMLHttpRequest, name, { value, enumerable: true });
+    Object.defineProperty(XMLHttpRequest.prototype, name, { value, enumerable: true });
+  }
+  bindings.defineEventHandler(XMLHttpRequest, "readystatechange");
+  Object.defineProperty(XMLHttpRequest.prototype, Symbol.toStringTag, { value: "XMLHttpRequest", configurable: true });
+
+  bindings.expose("XMLHttpRequest", XMLHttpRequest);
+})

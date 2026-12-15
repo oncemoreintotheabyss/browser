@@ -1,0 +1,28 @@
+import Testing
+
+@MainActor
+@Suite struct LocationTests {
+  @Test func locationReadsTheDocumentsURLThroughThePagesParser() throws {
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), url: "https://example.org:8443/a/b.html?q=1#top")
+    try page.run("location.js")
+
+    #expect(
+      page.messages == [
+        "https://example.org:8443/a/b.html?q=1#top https://example.org:8443 https: "
+          + "example.org:8443 example.org 8443 /a/b.html ?q=1 #top",
+        "https://example.org:8443/a/b.html?q=1#top true true [object Location]",
+        "NotSupportedError NotSupportedError NotSupportedError NotSupportedError "
+          + "NotSupportedError NotSupportedError https://example.org:8443/a/b.html?q=1#top",
+        "TypeError",
+      ]
+    )
+  }
+
+  @Test func withoutAURLParserThereIsNoLocation() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("no-location.js")
+
+    #expect(page.messages == ["undefined undefined"])
+  }
+}

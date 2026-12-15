@@ -59,8 +59,10 @@ Suites, pinned in `script/bootstrap`:
 They run http-state `tests/data/parser`, `tests/data/dates/examples.json`, and `tests/data/dates/bsd-examples.json`, and publicsuffix-list `tests/tests.txt`.
 How many pass is on the conformance site: [http-state parser](https://oncemoreintotheabyss.github.io/browser/spec/networking/http-state-parser/), [http-state dates](https://oncemoreintotheabyss.github.io/browser/spec/networking/http-state-dates/), and [publicsuffix-list](https://oncemoreintotheabyss.github.io/browser/spec/networking/publicsuffix-list/).
 
-The parser tests run as the suite's own server runs them (`HTTPStateParserTests` says how), with a clock fixed at the pinned commit's date.
-All the expected failures, in `Tests/ExpectedFailures/http-state/tests/data/parser.txt`, are places where the corpus expects RFC 6265 and draft 22 says otherwise:
+The parser tests run as the suite's own server runs them (`HTTPStateParserTests` says how), with a clock fixed at the pinned commit's date, through `HTTPStateParserCorpus`, a ConformanceRunner adapter.
+Where the corpus expects RFC 6265 and draft 22 says otherwise, the case is an upstream erratum in `Tests/UpstreamErrata/http-state/tests/data/parser.json`, whose correction is the `-expected` file as draft 22 has it.
+There is no upstream issue to link: http-state has had no commit since 2017.
+The errata:
 
 - A name-value pair without `=`, or with an empty name (`foo`, `=x`, `=a=bar`, `"foo;bar"=baz`): RFC 6265 5.2 ignored the cookie; draft 22 5.6 step 3 makes it a cookie with an empty name, sent as its value alone (5.8.3 step 6), and two such cookies replace each other. 0004, 0021, 0023 to 0028, chromium0009, chromium0010, chromium0012, mozilla0012, mozilla0014 to mozilla0017, name0017, name0023, name0025, name0028, name0031 to name0033.
 - A control character in the value (`AAA=BB` then NUL or CR): the corpus expects the value cut at it; draft 22 5.6 step 1 ignores the whole string. disabled-chromium0022, disabled-chromium0023.

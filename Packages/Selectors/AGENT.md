@@ -80,11 +80,12 @@ What is done with it:
   `WPTSelectorParsingTests` checks that it found as many subtests as `WPTSubtestCounter` counts, and every named one.
   Not checked: `CSS.supports(selector(...))`.
   `parse-has-disallow-nesting-has-inside-has.html`, which also calls `matches()`, is run with the matching files below.
-- **The matching files whose pages do not change are run from the checkout, under the same ratchet.** `WPTSelectorMatchingTests.files` lists them: files that call `querySelector()`, `querySelectorAll()`, `matches()`, or `closest()` on a page their scripts never change.
+- **The matching files are run from the checkout, under the same ratchet.** `WPTSelectorMatchingTests.files` lists them: files that call `querySelector()`, `querySelectorAll()`, `matches()`, or `closest()` and read no computed style.
+  Their scripts may change the page first (create, insert, and remove elements, set attributes) or run while it is still being parsed (`child-indexed-during-parse.html`): the matcher keeps nothing between calls, so there is nothing to invalidate.
   `WPTTestharness` runs each page as a browser would: parsed by `DocumentParser`, its scripts, inline and loaded, run in JavaScriptCore with the DOM bindings and upstream's `testharness.js`, and its selectors parsed and matched by this package (`PageSelectors`).
   A subtest `WPTSubtestCounter` counts beyond those the page registered (its script stopped first) fails, so a file's total does not shrink.
   `test_invalid_selector` needs `insertRule`, which the bindings do not have yet, so that subtest of `parse-has-disallow-nesting-has-inside-has.html` fails.
-  The `:enabled` and `:disabled` subtests of `pseudo-enabled-disabled.html` that check every match pass with no match, since `DOMSelectorTree` knows no form control state.
+  The `:enabled` and `:disabled` subtests of `pseudo-enabled-disabled.html` that check every match pass with no match, since `DOMSelectorTree` knows no form control state, and so do the two of `selector-placeholder-shown-emptify-placeholder.html`, which check that `:placeholder-shown` does not match.
 - **Everything else is ported by hand into fixture files.** Each ported file names the wpt file and commit it came from, and says what was changed to turn a page and a script into a tree and a list.
 - A ported case that this package deliberately does not satisfy carries a `deviation` with the reason, and the test fails if such a case starts passing, so the list of deviations can only shrink.
 - When the Bindings package can run wpt, the ratchet for the rest of `css/selectors` belongs with whatever runs `querySelector` and `selectorText`; decide then.
@@ -95,7 +96,7 @@ What is not ported, and why:
 - `old-tests/css3-modsel-*.xml`, the CSS3 Selectors suite: each observes its selectors through the cascade (`getComputedStyle()` colors after several competing rules), with a dozen different assertion helpers.
   Porting them means working out each winning rule by hand; running them needs a cascade, which is Style's.
   They are the best next source of matching cases once Style can run them.
-- Tests of dynamic changes (`*-invalidation*`, `child-indexed-during-parse`, the second half of `first-of-type` and friends), of focus, hover, and form state decided by the host (`focus-visible-*`, `user-valid`, `modal-pseudo-class`, `open-pseudo`), of shadow trees (`featureless-*`, `is-where-shadow`), reftests, and `.tentative` files.
+- Tests of restyling after dynamic changes (`invalidation/`), which read computed style and so are Style's to run, of focus, hover, and form state decided by the host (`focus-visible-*`, `user-valid`, `modal-pseudo-class`, `open-pseudo`), of shadow trees (`featureless-*`, `is-where-shadow`), reftests, and `.tentative` files.
 
 `CSSParser`'s css-parsing-tests suite has nothing for selectors: its files cover component values, declarations, rules, An+B, and colors.
 

@@ -1,0 +1,1 @@
+- Ran eleven more css/selectors pages from wpt, including ones whose scripts change the DOM before matching.

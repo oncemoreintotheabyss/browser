@@ -209,7 +209,9 @@ How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/b
 | Cookies      | wpt cookies            | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
 | Cookies      | wpt cookiestore        | [cookiestore](https://cookiestore.spec.whatwg.org/)                               | WHATWG Living Standard             |
 | Cookies      | wpt storage-access-api | [storage-access](https://privacycg.github.io/storage-access/)                     | W3C Editor's Draft                 |
+| HTMLElements | wpt url a and area     | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
 | TextEncoding | wpt encoding           | [encoding](https://encoding.spec.whatwg.org/)                                     | WHATWG Living Standard             |
+| URLPattern   | wpt urlpattern         | [urlpattern](https://urlpattern.spec.whatwg.org/)                                 | WHATWG Living Standard             |
 | WebURL       | wpt url                | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
 
 ## Not run yet

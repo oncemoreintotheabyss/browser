@@ -1,0 +1,1 @@
+- Ran the math function files' negated NaN checks and their const-property wrappers.

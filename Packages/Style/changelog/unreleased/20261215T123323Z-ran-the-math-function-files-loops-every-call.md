@@ -1,0 +1,1 @@
+- Ran the math function files' loops, every call of their wrappers, and their infinity checks.

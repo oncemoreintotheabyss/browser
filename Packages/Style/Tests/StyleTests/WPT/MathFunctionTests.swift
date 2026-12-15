@@ -98,6 +98,9 @@ struct MathTestPage {
       return Stylesheet.declarations(ofStyleAttribute: "\(property): \(value)").isEmpty
     case .invalidAs(let value, let type):
       return Stylesheet.declarations(ofStyleAttribute: Self.declaration(value, as: type)).isEmpty
+    case .beyond(let value, let type, let isPositive):
+      guard let actual = resolve(value, as: type) else { return false }
+      return isPositive ? actual >= 1e6 : actual <= -1e6
     }
   }
 

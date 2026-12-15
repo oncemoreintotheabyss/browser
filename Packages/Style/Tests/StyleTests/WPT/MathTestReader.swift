@@ -23,6 +23,10 @@ struct MathTestReader {
     /// value), or as `type`.
     case invalid(value: String, property: String)
     case invalidAs(value: String, type: ValueType)
+    /// The value resolves to at least a million, or at most minus a
+    /// million: `testComputedValueGreaterOrLowerThan` with the file's
+    /// `REALLY_LARGE` or `REALLY_LARGE_NEGATIVE`.
+    case beyond(value: String, type: ValueType, isPositive: Bool)
   }
 
   struct TestCase {
@@ -47,24 +51,34 @@ struct MathTestReader {
     }
   }
 
-  /// The wrappers a file defines, by name, as the first helper call in
-  /// their body.
-  private var wrappers: [String: Call] = [:]
+  /// The wrappers a file defines, by name, as the helper calls in their
+  /// body.
+  private var wrappers: [String: [Call]] = [:]
 
   /// The cases of a script.
   static func cases(in script: String) throws -> [TestCase] {
-    let tokens = try TestScriptTokenizer.tokens(script)
+    let tokens = MathScriptScanner.expandingLoops(
+      MathScriptScanner.inliningConstants(try TestScriptTokenizer.tokens(script)))
     var reader = Self()
     var cases: [TestCase] = []
     for item in MathScriptScanner.topLevel(tokens) {
       switch item {
       case .function(let name, let body):
-        if let call = body.first { reader.wrappers[name] = call }
+        if !body.isEmpty { reader.wrappers[name] = body }
       case .call(let call):
-        if let testCase = reader.testCase(call) { cases.append(testCase) }
+        cases += reader.testCases(call)
       }
     }
     return cases
+  }
+
+  private func testCases(_ call: Call) -> [TestCase] {
+    let strings = call.arguments.compactMap(\.string)
+    if wrappers[call.name] != nil { return wrapped(call, strings) }
+    guard let first = testCase(call) else { return [] }
+    // `test_nan` checks the value negated too.
+    guard call.name == "test_nan", let value = strings.first else { return [first] }
+    return [first, equivalent("calc(-1 * \(value))", "calc(NaN)", .number, nil)]
   }
 
   private func testCase(_ call: Call) -> TestCase? {
@@ -88,14 +102,34 @@ struct MathTestReader {
       guard strings.count == 2 || strings.count == 3 else { return nil }
       guard let type = Self.equivalenceTypes[strings[0]] else { return nil }
       return equivalent(strings[1], strings.count == 3 ? strings[2] : strings[1], type, nil)
+    case "testComputedValueGreaterOrLowerThan":
+      guard strings.count == 2, let type = Self.beyondTypes[strings[0]],
+        call.arguments.count == 3, case .other(let bound) = call.arguments[2],
+        bound.hasPrefix("REALLY_LARGE")
+      else { return nil }
+      let isPositive = bound == "REALLY_LARGE"
+      return TestCase(
+        name: "\(strings[1]) is \(isPositive ? "at least" : "at most") \(bound) in \(strings[0])",
+        check: .beyond(value: strings[1], type: type, isPositive: isPositive))
     default:
-      return wrapped(call, strings)
+      return nil
     }
   }
 
-  /// A call to one of the file's wrappers, read as the call it wraps.
-  private func wrapped(_ call: Call, _ strings: [String]) -> TestCase? {
-    guard let inner = wrappers[call.name], let value = strings.first else { return nil }
+  /// A call to one of the file's wrappers, read as the calls it wraps.
+  private func wrapped(_ call: Call, _ strings: [String]) -> [TestCase] {
+    guard let inners = wrappers[call.name], let value = strings.first else { return [] }
+    return inners.flatMap { inner -> [TestCase] in
+      if wrappers[inner.name] != nil {
+        return wrapped(Call(name: inner.name, arguments: call.arguments), strings)
+      }
+      return wrapped(inner, value: value, strings).map { [$0] } ?? []
+    }
+  }
+
+  /// One call inside a wrapper, its first argument written in terms of the
+  /// wrapper's first parameter, `value`.
+  private func wrapped(_ inner: Call, value: String, _ strings: [String]) -> TestCase? {
     switch inner.name {
     case "test_math_used", "test_math_computed":
       guard strings.count >= 2 else { return nil }
@@ -103,16 +137,48 @@ struct MathTestReader {
         inner.arguments.lazy.compactMap { argument -> [String: String]? in
           if case .options(let options) = argument { options } else { nil }
         }.first ?? [:]
-      return equivalent(value, strings[1], Self.type(of: options), nil)
+      let tested = inner.arguments.first.map { Self.substituting(value, into: $0) } ?? value
+      return equivalent(tested, strings[1], Self.type(of: options), nil)
     case "test_invalid_value":
       guard let property = inner.arguments.first?.string else { return nil }
-      var template: String?
-      if inner.arguments.count > 1, case .other(let text) = inner.arguments[1] {
-        template = text
+      guard inner.arguments.count > 1 else {
+        return invalid(property: property, value: value, template: nil)
       }
-      return invalid(property: property, value: value, template: template)
+      if case .other(let text) = inner.arguments[1], text.contains("rotate(") {
+        return invalid(property: property, value: value, template: text)
+      }
+      let tested = Self.substituting(value, into: inner.arguments[1])
+      return invalid(property: property, value: tested, template: nil)
+    case "test_computed_value":
+      // `test_computed_value(property, value, computed)`, where the wrapper
+      // works out `computed` from its own second argument.
+      guard strings.count >= 2, inner.arguments.count > 1,
+        let property = inner.arguments[0].string, let type = Self.equivalenceTypes[property]
+      else { return nil }
+      let tested = Self.substituting(value, into: inner.arguments[1])
+      return equivalent(tested, strings[1], type, nil)
     default:
-      return wrapped(Call(name: inner.name, arguments: call.arguments), strings)
+      return nil
+    }
+  }
+
+  /// An inner call's argument with the wrapper's parameter in it: the
+  /// parameter itself, or a template around it.
+  private static func substituting(_ value: String, into argument: Argument) -> String {
+    switch argument {
+    case .string(let text): return text
+    case .options: return value
+    case .other(let text):
+      guard text.contains("${") else { return value }
+      var result = ""
+      var rest = Substring(text)
+      while let start = rest.range(of: "${"),
+        let end = rest[start.upperBound...].firstIndex(of: "}")
+      {
+        result += rest[..<start.lowerBound] + value
+        rest = rest[rest.index(after: end)...]
+      }
+      return result + rest
     }
   }
 
@@ -165,8 +231,20 @@ struct MathTestReader {
     "transition-delay": .time
   ]
 
+  /// The properties `testComputedValueGreaterOrLowerThan` is called with,
+  /// by the type they take.
+  private static let beyondTypes: [String: ValueType] = [
+    "animation-duration": .time,
+    "margin-left": .length,
+    "transition-delay": .time,
+    "width": .length,
+  ]
+
   private static let equivalenceTypes: [String: ValueType] = [
-    "margin-left": .length, "width": .length, "z-index": .integer,
+    "letter-spacing": .length,
+    "margin-left": .length,
+    "width": .length,
+    "z-index": .integer,
   ]
 
   /// The helpers for special numbers: the value they test, and what it

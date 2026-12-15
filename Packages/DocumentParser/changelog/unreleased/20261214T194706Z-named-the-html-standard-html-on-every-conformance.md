@@ -1,0 +1,1 @@
+- Named the HTML Standard (html) on every conformance row, so the report shows its standing upstream.

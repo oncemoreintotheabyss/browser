@@ -45,7 +45,7 @@ import Testing
     }
     let row = ReportRow(
       name: "wpt \(Self.folderPath)", area: .html, suite: "wpt",
-      path: "\(Self.folderPath)/\(page)")
+      path: "\(Self.folderPath)/\(page)", spec: "html")
     let folders = PackageFolders(package: ExpectedFailureList.packageFolder)
     try Ratchet(row: row, folders: folders).check(results)
   }

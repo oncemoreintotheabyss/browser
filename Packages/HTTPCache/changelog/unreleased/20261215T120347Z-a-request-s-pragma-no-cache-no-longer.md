@@ -1,0 +1,1 @@
+- A request's `Pragma: no-cache` no longer makes the cache validate: RFC 9111 deprecates `Pragma`.

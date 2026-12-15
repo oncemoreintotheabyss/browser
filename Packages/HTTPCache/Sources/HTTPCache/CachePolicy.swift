@@ -61,8 +61,8 @@ enum CachePolicy {
 
   /// Sections 4.2 and 5.2: whether a stored response must be validated before it is used for
   /// `request`: it is stale and the request's `max-stale` does not cover it; it is older than
-  /// the request's `max-age` or not fresh enough for its `min-fresh`; or `no-cache` in either
-  /// (`Pragma: no-cache` in a request without `Cache-Control`, section 5.4).
+  /// the request's `max-age` or not fresh enough for its `min-fresh`; or `no-cache` in either.
+  /// `Pragma` is not read: section 5.4 deprecates it.
   static func needsValidation(_ freshness: Freshness, response: HeaderList, request: HeaderList)
     -> Bool
   {
@@ -71,12 +71,6 @@ enum CachePolicy {
     // A `no-cache` that names fields only keeps those fields from being reused.
     let isUnqualifiedNoCache = stored.contains("no-cache") && stored.argument("no-cache") == nil
     if isUnqualifiedNoCache || asked.contains("no-cache") { return true }
-    if !request.contains("Cache-Control"),
-      request.getDecodeAndSplit("Pragma")?.contains(where: { $0.lowercased() == "no-cache" })
-        == true
-    {
-      return true
-    }
     if isOlderThanAsked(freshness, asked: asked, stored: stored) { return true }
     if let minFresh = asked.seconds("min-fresh"),
       freshness.lifetime - freshness.currentAge < minFresh

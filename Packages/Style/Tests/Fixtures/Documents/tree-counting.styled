@@ -1,0 +1,62 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#list > p { width: calc(sibling-index() * 10px); z-index: sibling-count(); }\n#list > p::before { content: \"\"; height: calc(sibling-index() * 1px); }\n#custom { --step: sibling-index(); }\n#custom > div { margin-left: calc(var(--step) * 2px); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#list
+      display: block;
+      "\n  text\n  "
+      p
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 16px;
+        width: 10px;
+        z-index: 3;
+        p::before
+          height: 1px;
+      "\n  "
+      "\n  "
+      p
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 16px;
+        width: 20px;
+        z-index: 3;
+        p::before
+          height: 2px;
+      "\n  "
+      p
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 16px;
+        width: 30px;
+        z-index: 3;
+        p::before
+          height: 3px;
+      "\n"
+    "\n"
+    div#custom
+      display: block;
+      "\n  "
+      div
+        display: block;
+        margin-left: 2px;
+      "\n"
+    "\n"
+    div
+      display: block;
+      padding-top: 3px;
+    "\n\n\n"

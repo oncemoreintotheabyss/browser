@@ -23,6 +23,10 @@ extension CalculationParser {
       return parseLogarithm(arguments)
     case "pow":
       return parsePower(arguments)
+    case "sibling-count", "sibling-index":
+      return TreeCounting.value(of: name, arguments: arguments).map {
+        Typed(node: .number($0), type: .number)
+      }
     default:
       guard let function = CalculationNode.UnaryFunction(rawValue: name), arguments.count == 1,
         let argument = parseSum(arguments[0])

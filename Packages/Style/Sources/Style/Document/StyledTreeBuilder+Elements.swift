@@ -23,7 +23,8 @@ extension StyledTreeBuilder {
       element, pseudoElement: nil, matcher: matcher, filter: ancestorFilter)
     let styleAttribute = styleAttributeDeclarations(of: element)
     let hints = PresentationalHints.declarations(of: element, in: matcher.tree.tree)
-    let isCacheable = styleAttribute.isEmpty && hints.isEmpty && !isRoot
+    let isCacheable =
+      styleAttribute.isEmpty && hints.isEmpty && !isRoot && !ruleSet.usesTreeCounting
     let key =
       isCacheable
       ? cacheKey(parent: parent, containerDisplay: container, matches: matches, pseudoElement: nil)
@@ -32,7 +33,7 @@ extension StyledTreeBuilder {
     let matched =
       ruleSet.declarations(of: matches) + ruleSet.presentationalHintDeclarations(hints)
       + ruleSet.styleAttributeDeclarations(styleAttribute)
-    let computer = StyleComputer(
+    var computer = StyleComputer(
       parent: parent,
       root: isRoot ? nil : root,
       environment: resolver.environment,
@@ -41,9 +42,24 @@ extension StyledTreeBuilder {
       fontMetrics: resolver.fontMetrics,
       pageColorSchemes: pageColorSchemes
     )
+    if ruleSet.usesTreeCounting
+      || styleAttribute.contains(where: { RuleSet.usesTreeCounting($0.declaration) })
+    {
+      computer.treeCounting = treeCounting(of: element)
+    }
     let computed = resolver.compute(matched, computer: computer)
     if let key { cache[key] = computed }
     return computed
+  }
+
+  /// The element's index among its parent's element children, from 1, and
+  /// their number.
+  func treeCounting(of element: NodeID) -> TreeCounting {
+    let dom = matcher.tree.tree
+    guard let parent = dom.parent(of: element) else { return .placeholder }
+    let siblings = dom.children(of: parent).filter { dom.kind(of: $0) == .element }
+    let index = (siblings.firstIndex(of: element) ?? 0) + 1
+    return TreeCounting(index: index, count: siblings.count)
   }
 
   /// The declarations of the element's `style` attribute: CSS Style
@@ -80,10 +96,13 @@ extension StyledTreeBuilder {
     let matches = ruleSet.matches(
       element, pseudoElement: selected, matcher: matcher, filter: ancestorFilter)
     guard !matches.entries.isEmpty else { return nil }
-    let key = cacheKey(
-      parent: style, containerDisplay: container, matches: matches, pseudoElement: kind)
-    if let cached = cache[key] { return cached }
-    let computer = StyleComputer(
+    let key =
+      ruleSet.usesTreeCounting
+      ? nil
+      : cacheKey(
+        parent: style, containerDisplay: container, matches: matches, pseudoElement: kind)
+    if let key, let cached = cache[key] { return cached }
+    var computer = StyleComputer(
       parent: style,
       root: root,
       environment: resolver.environment,
@@ -92,8 +111,9 @@ extension StyledTreeBuilder {
       fontMetrics: resolver.fontMetrics,
       pageColorSchemes: pageColorSchemes
     )
+    if ruleSet.usesTreeCounting { computer.treeCounting = treeCounting(of: element) }
     let computed = resolver.compute(ruleSet.declarations(of: matches), computer: computer)
-    cache[key] = computed
+    if let key { cache[key] = computed }
     return computed
   }
 

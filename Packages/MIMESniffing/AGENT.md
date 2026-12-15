@@ -30,7 +30,7 @@ How many pass is on [the conformance site's "wpt mimesniff" page](https://oncemo
 
 - `mimesniff/mime-types/resources/mime-types.json` and `generated-mime-types.json`: parsing, serializing, and the encoding of the `charset` parameter.
 - `mimesniff/mime-types/parsing.any.js`, the "(Request/Response)" tests of the inputs that are header values, run over the same two data files by `WPTParsingTests`: the type of a body whose one header is `Content-Type: <input>` is Fetch's "extract a MIME type", serialized.
-  The failures, `x/x;,=x;bonus=x` and `x/x;x=,;bonus=x`, expect the whole value parsed as one MIME type, but extraction splits a header value at commas outside quotes, so the second half fails to parse and `x/x` is the result.
+  `x/x;,=x;bonus=x` and `x/x;x=,;bonus=x` expect the whole value parsed as one MIME type, but extraction splits a header value at commas outside quotes, so the second half fails to parse and `x/x` is the result: they are upstream errata in `Tests/UpstreamErrata/`, which `WPTParsingTests` applies itself.
   Only these subtests are reported here, with an upstream total of their own (#1300): Fetch runs the page whole through WPTTestharness and reports the rest, "Loading data…", the "(Blob/File)" half, and the inputs that are not header values, whose tests check that `Request` and `Response` throw (Fetch's header value check).
 - `fetch/content-type/resources/content-types.json`: extracting a MIME type from several `Content-Type` headers.
   Checked but not reported: Fetch reports these cases under `response.window.js`, the test file that reads them.

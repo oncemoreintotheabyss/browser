@@ -210,6 +210,9 @@ How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/b
 | Cookies      | wpt cookiestore        | [cookiestore](https://cookiestore.spec.whatwg.org/)                               | WHATWG Living Standard             |
 | Cookies      | wpt storage-access-api | [storage-access](https://privacycg.github.io/storage-access/)                     | W3C Editor's Draft                 |
 | HTMLElements | wpt url a and area     | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
+| HTTPCache    | cache-tests            | [rfc9111](https://www.rfc-editor.org/info/rfc9111/)                               | IETF Internet Standard             |
+| HTTPCache    | wpt fetch              | [fetch](https://fetch.spec.whatwg.org/)                                           | WHATWG Living Standard             |
+| Selectors    | wpt css/selectors      | [selectors-4](https://www.w3.org/TR/selectors-4/)                                 | W3C Working Draft                  |
 | TextEncoding | wpt encoding           | [encoding](https://encoding.spec.whatwg.org/)                                     | WHATWG Living Standard             |
 | URLPattern   | wpt urlpattern         | [urlpattern](https://urlpattern.spec.whatwg.org/)                                 | WHATWG Living Standard             |
 | WebURL       | wpt url                | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |

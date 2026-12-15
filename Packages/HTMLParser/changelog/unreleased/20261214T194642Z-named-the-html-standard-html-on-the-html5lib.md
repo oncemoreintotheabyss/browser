@@ -1,0 +1,1 @@
+- Named the HTML Standard (html) on the html5lib conformance rows, so the report shows its standing upstream.

@@ -77,7 +77,7 @@ import Testing
     // Checked, not reported: DocumentParser reports this suite (see the Decisions).
     let row = ReportRow(
       name: "html5lib tree construction", area: .html, suite: "wpt",
-      path: "html/syntax/parsing/resources/\(fileName)")
+      path: "html/syntax/parsing/resources/\(fileName)", spec: "html")
     var ratchet = Ratchet(row: row, folders: Self.folders)
     ratchet.isReported = false
     try ratchet.check(results)

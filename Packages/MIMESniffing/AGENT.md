@@ -35,7 +35,7 @@ How many pass is on [the conformance site's "wpt mimesniff" page](https://oncemo
 - `fetch/content-type/resources/content-types.json`: extracting a MIME type from several `Content-Type` headers.
   Checked but not reported: Fetch reports these cases under `response.window.js`, the test file that reads them.
 - `mimesniff/mime-types/resources/mime-groups.json`: every group of every type.
-  The failures: `application/font-off` (twice) is in upstream's font group, but the standard's list says `application/font-otf`; the standard wins.
+  `application/font-off` (twice) is in upstream's font group, but the standard's list says `application/font-otf`: they are upstream errata in `Tests/UpstreamErrata/`, checked as `font-otf`.
 - `mimesniff/sniffing/*.window.js`, ported by hand to `Tests/Fixtures/WPT/mimesniff/sniffing/`, one JSON file per upstream file: each case names the resource in `Suites/wpt`, the `Content-Type` wptserve sends with it, and the computed type the test's assertions imply.
   `html.window.js`; `mislabeled-binary-resource.tentative.window.js` (its test that reads a `fetch()` response's header, which sniffing never changes, is not ported); `html-comment.tentative.window.js`, which proposes sniffing `<!--` followed by any byte where the standard requires a tag-terminating byte, and which this package follows, as browsers do (whatwg/mimesniff#205).
 - `mimesniff/media/media-sniff.window.js`, ported as code by `WPTMediaSniffingTests`.

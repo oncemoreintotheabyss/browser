@@ -1,0 +1,1 @@
+- mime-groups.json: `application/font-off` is an upstream erratum, checked as the standard's `application/font-otf`.

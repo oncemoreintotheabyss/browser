@@ -1,0 +1,1 @@
+- When no stored response's `Vary`ing fields match a request, the cache asks the server with a stored one's `ETag`, and serves it on a 304.

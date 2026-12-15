@@ -96,7 +96,10 @@ public struct PrivateCache: HTTPCachePartition {
     // A stored 206 holds only part of the resource: it answers only `Range` requests.
     var entry = entries.last { $0.status != 206 && CachePolicy.matches($0, request) }
     if entry == nil { entry = await noVarySearchEntry(for: request) }
-    guard let entry else { return storedPartToComplete(for: request, among: entries) }
+    guard let entry else {
+      return storedPartToComplete(for: request, among: entries)
+        ?? storedVariantToValidate(for: request, among: entries)
+    }
     let freshness = Freshness(entry, now: clock.now())
     let needsValidation = CachePolicy.needsValidation(
       freshness, response: entry.headerList, request: request.headerList)

@@ -23,13 +23,16 @@ extension PrivateCache {
 
   /// When the request validating a stored response gets no response at all, the cache is
   /// disconnected (RFC 9111 section 4.2.4) and may serve it stale: as stale as it is, or
-  /// within its `stale-if-error` window if it has one.
+  /// within its `stale-if-error` window if it has one. A stored variant whose `Vary`ing fields
+  /// do not match the request, offered only to be validated, is not.
   ///
   /// https://www.rfc-editor.org/rfc/rfc9111#section-4.2.4
   public func responseAfterNetworkError(
     validating storedResponse: StoredResponse, for request: Request
   ) async -> Response? {
-    guard let entry = await entry(withID: storedResponse.key, for: request) else { return nil }
+    guard let entry = await entry(withID: storedResponse.key, for: request),
+      CachePolicy.matches(entry, request)
+    else { return nil }
     return staleResponse(entry, for: request, isDisconnected: true)
   }
 

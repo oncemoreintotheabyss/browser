@@ -159,6 +159,10 @@
   // The request body and the Content-Type it implies, as send() extracts them.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   function extract(body) {
+    if (body instanceof bindings.interfaces.Document) {
+      const markup = native.innerHTML(bindings.handle(body));
+      return { bytes: bindings.utf8Encode(bindings.usvString(markup)), type: "text/html;charset=UTF-8" };
+    }
     const isObject = (typeof body === "object" || typeof body === "function") && body !== null;
     const isBodyObject = isObject && !bindings.isReadableStream(body);
     return bindings.extractBody(isBodyObject ? body : bindings.usvString(body));

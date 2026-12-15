@@ -5,6 +5,6 @@ for (const type of ["loadstart", "progress", "load", "loadend"]) {
   sync.addEventListener(type, () => events.push(type));
 }
 sync.open("POST", "data.json", false);
-sync.send("hi");
+sync.send(document);
 console.log("sync", sync.readyState, sync.status, sync.responseText);
 console.log(events.join(" | "));

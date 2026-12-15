@@ -75,7 +75,8 @@ import Testing
     try page.run("xhr-sync.js")
 
     let request = try #require(fetcher.requests.first)
-    #expect(request.body == Array("hi".utf8))
+    let contentType = request.headers.first { $0.name == "Content-Type" }?.value
+    #expect(contentType == "text/html;charset=UTF-8")
     #expect(fetcher.requests.count == 1)
     #expect(
       page.messages == [

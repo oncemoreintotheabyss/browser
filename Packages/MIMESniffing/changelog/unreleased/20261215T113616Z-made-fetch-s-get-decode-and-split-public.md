@@ -1,0 +1,1 @@
+- Made Fetch's get, decode, and split public as MIMEType.splitHeaderValue(_:).

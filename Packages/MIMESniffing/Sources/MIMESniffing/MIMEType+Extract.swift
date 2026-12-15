@@ -27,7 +27,7 @@ extension MIMEType {
   /// strings, with tabs and spaces trimmed from each piece.
   ///
   /// https://fetch.spec.whatwg.org/#header-value-get-decode-and-split
-  static func splitHeaderValue(_ input: String) -> [String] {
+  public static func splitHeaderValue(_ input: String) -> [String] {
     var parser = MIMETypeParser(untrimmed: input)
     var values: [String] = []
     var temporaryValue: [Unicode.Scalar] = []

@@ -13,13 +13,17 @@ struct AbsoluteBoxLayout {
 
   /// The box's fragment, with its border box in the same coordinates as
   /// `containingBlock` (the containing block's padding box) and
-  /// `staticPosition` (its placeholder). `direction` is the containing
-  /// block's.
+  /// `staticPosition` (its placeholder, or the static-position rectangle).
+  /// `direction` is the containing block's. `staticAlignment`, when given,
+  /// is where in the static-position rectangle the box goes on each axis;
+  /// otherwise it goes at the rectangle's left (right when the box is right
+  /// to left) and top.
   func layout(
     _ box: Box,
     in containingBlock: Rectangle,
     direction: Direction,
-    staticPosition: Rectangle
+    staticPosition: Rectangle,
+    staticAlignment: (horizontal: StaticAlignment, vertical: StaticAlignment)? = nil
   ) -> BoxFragment {
     let inside = ContainingBlock(
       width: containingBlock.size.width,
@@ -27,13 +31,17 @@ struct AbsoluteBoxLayout {
       direction: direction
     )
     let edges = BoxEdges(style: box.style, containingBlockWidth: inside.width)
-    let horizontal = horizontalAxis(
+    var horizontal = horizontalAxis(
       box.style, edges: edges, in: containingBlock, direction: direction,
       staticPosition: staticPosition)
+    var vertical = verticalAxis(
+      box.style, edges: edges, in: containingBlock, staticPosition: staticPosition)
+    if let staticAlignment {
+      horizontal.staticAlignment = staticAlignment.horizontal
+      vertical.staticAlignment = staticAlignment.vertical
+    }
     let width = usedWidth(of: box, edges: edges, in: inside, axis: horizontal)
     let across = horizontal.solved(size: width)
-    let vertical = verticalAxis(
-      box.style, edges: edges, in: containingBlock, staticPosition: staticPosition)
     // Rule 5 of section 10.6.4: "'height' is 'auto', 'top' and 'bottom' are
     // not 'auto', then 'auto' values for 'margin-top' and 'margin-bottom'
     // are set to 0 and solve for 'height'". Otherwise an `auto` height is
@@ -151,7 +159,8 @@ struct AbsoluteBoxLayout {
       marginEnd: style.marginBottom.lengthPercentage?.resolved(against: width),
       edges: edges.vertical,
       staticStart: staticPosition.origin.y - containingBlock.origin.y,
-      staticEnd: 0
+      staticEnd: containingBlock.origin.y + height - staticPosition.origin.y
+        - staticPosition.size.height
     )
   }
 }

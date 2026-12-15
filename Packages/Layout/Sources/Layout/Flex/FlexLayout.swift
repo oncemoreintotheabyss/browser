@@ -93,6 +93,20 @@ struct FlexLayout {
     let crossSizes = lineCrossSizes(lines: lines, items: &items)
     let placement = FlexPlacement(
       layout: self, lines: lines, mainSize: mainSize, crossSizes: crossSizes)
-    return placement.place(&items, contentOrigin: contentOrigin)
+    var contents = placement.place(&items, contentOrigin: contentOrigin)
+    contents.fragments += staticPositions(contentOrigin: contentOrigin)
+    return contents
+  }
+
+  /// A placeholder for each absolutely positioned child, after the items:
+  /// its static position is the container's content box, known only once
+  /// the container is sized, so `AbsolutePositioning` reads it from the
+  /// container's fragment (see ``FlexStaticPosition``).
+  private func staticPositions(contentOrigin: Point) -> [Fragment] {
+    container.children.compactMap { child in
+      guard child.isAbsolutelyPositioned, let node = child.node else { return nil }
+      return StaticPosition.placeholder(
+        for: node, at: Rectangle(origin: contentOrigin, size: .zero))
+    }
   }
 }

@@ -52,11 +52,13 @@ struct AbsolutePositioning {
 
   private func place(_ box: Box, found: FoundPlaceholder, in root: inout BoxFragment) {
     let container = containingBlock(of: box, found: found, root: root)
+    let flex = flexStaticPosition(of: box, found: found)
     var fragment = layout.layout(
       box,
       in: container.rectangle,
       direction: container.direction,
-      staticPosition: found.rectangle
+      staticPosition: flex?.rectangle ?? found.rectangle,
+      staticAlignment: flex?.position.alignment
     )
     fragment.borderBox.origin.x -= container.parent.origin.x
     fragment.borderBox.origin.y -= container.parent.origin.y
@@ -68,6 +70,19 @@ struct AbsolutePositioning {
     let insertion = found.path.count == depth + 1 ? index : index + 1
     root.removeDescendant(at: found.path[...])
     root.insert(.box(fragment), under: container.parent.path[...], at: insertion)
+  }
+
+  /// For a box whose placeholder is a flex container's child, the
+  /// container's content box, which is the static-position rectangle, and
+  /// where in it the box goes (see ``FlexStaticPosition``).
+  private func flexStaticPosition(
+    of box: Box,
+    found: FoundPlaceholder
+  ) -> (rectangle: Rectangle, position: FlexStaticPosition)? {
+    guard let parent = found.ancestors.last, let node = parent.node else { return nil }
+    let style = tree.style(of: node)
+    guard case .box(_, .flex, _) = style.display else { return nil }
+    return (parent.contentBox, FlexStaticPosition(container: style, child: box.style))
   }
 
   /// What a containing block comes to: the fragment the box goes into, the

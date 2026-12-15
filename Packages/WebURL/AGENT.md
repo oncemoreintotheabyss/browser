@@ -59,11 +59,12 @@ The test run prints the current line for each file, and [the conformance site's 
 - `url-origin.any.js` (the origins of both files above, and its loading subtest)
 - `setters_tests.json`
 - `url-setters-stripping.any.js`
-- `url-searchparams.any.js` (the two subtests that link a URL and its query object)
+- `url-searchparams.any.js` (run whole)
 - `url-setters-lone-surrogates.any.js`
 - `url-statics-canparse.any.js`
-- `url-statics-parse.any.js` (all but the object-identity subtest)
+- `url-statics-parse.any.js` (run whole)
 - `url-tojson.any.js`
+- `historical.any.js` (run whole; its `location` subtest only where there is one)
 - `failure.html` (the base argument and `href` subtests, and its loading subtest)
 - `toascii.json` (URL, `host` setter, `hostname` setter)
 - `IdnaTestV2.json`
@@ -75,9 +76,11 @@ The expected failures are listed per upstream file in `Tests/ExpectedFailures/wp
 The IDNA results depend on the ICU of the machine running the tests.
 
 `urltestdata.json` and `urltestdata-javascript-only.json` run through ConformanceRunner's `JSONDataFile` adapter.
+The files marked "run whole" test the JavaScript `URL` class itself: `URLPageTests` runs them through WPTTestharness, in JavaScriptCore, whose `URL` reaches this package through `PageURLs` and whose `URLSearchParams` reaches FormEncoding through `PageForms` (test-only dependencies), and matches their subtests to upstream's by name.
 The other files go through `ConformanceRatchet`, which hands their outcomes to a `Ratchet`: a file's tests not run are skipped as `not ported N` up to its upstream total, and a repeated name is numbered.
 
-Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the two subtests of `url-searchparams.any.js` about the JavaScript objects, which count toward its upstream total, the subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total too, and `idlharness` and the other tests of the JavaScript interface itself.
+Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total, `idlharness.any.js`, which fetches the IDL it tests, and the files that need a browsing context (`data-uri-fragment.html`, `javascript-urls.window.js`).
+`historical.any.js`'s two `structuredClone()` subtests fail: the realm has no `structuredClone()`.
 `WPTNotRunYetTests` reports each of these as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's, less what FormEncoding and HTMLElements report.
 
 ### Foundation measurement

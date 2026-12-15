@@ -1,0 +1,29 @@
+import FormEncoding
+import ScriptEngineInterface
+
+/// `FormEncoding`'s urlencoded parser and serializer and its `multipart/form-data` encoding,
+/// as a page's `URLSearchParams`, which a `URL`'s `searchParams` is, asks for them through
+/// `ScriptEngineInterface`'s seam.
+struct PageForms: FormEntryEncoding {
+  func parseURLEncoded(_ input: [UInt8]) -> [NameValuePair] {
+    URLSearchParams(urlEncoded: input).list.map { NameValuePair(name: $0.name, value: $0.value) }
+  }
+
+  func serializeURLEncoded(_ pairs: [NameValuePair]) -> String {
+    URLSearchParams(pairs.map { URLSearchParams.Pair(name: $0.name, value: $0.value) }).serialized
+  }
+
+  func encodeMultipart(_ entries: [FormDataEntry]) -> MultipartBody {
+    let form = MultipartForm(entries.map(Self.formEntry))
+    return MultipartBody(boundary: form.boundary, bytes: form.body)
+  }
+
+  private static func formEntry(_ entry: FormDataEntry) -> FormEntry {
+    switch entry.value {
+    case .string(let value):
+      FormEntry(name: entry.name, value: value)
+    case .file(let name, let type, let bytes):
+      FormEntry(name: entry.name, file: FormFile(name: name, type: type, bytes: bytes))
+    }
+  }
+}

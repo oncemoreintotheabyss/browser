@@ -1,0 +1,1 @@
+- Named Web IDL (webidl) on every conformance row, so the report shows its standing upstream.

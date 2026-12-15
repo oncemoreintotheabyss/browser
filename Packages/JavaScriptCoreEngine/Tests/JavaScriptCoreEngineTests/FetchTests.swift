@@ -5,7 +5,7 @@ import Testing
 @Suite struct FetchTests {
   private func makePage(fetcher: ManualFetcher?) -> DocumentPage {
     DocumentPage(
-      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(), fetcher: fetcher,
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
       url: "https://example.org/dir/page.html")
   }
 

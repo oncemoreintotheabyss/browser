@@ -4,7 +4,7 @@ import Testing
 @Suite struct RequestTests {
   @Test func requestsResolveTheirURLAndKeepTheirInit() throws {
     let page = DocumentPage(
-      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(),
       url: "https://example.org/dir/page.html")
     try page.run("request.js")
 
@@ -22,7 +22,7 @@ import Testing
 
   @Test func aRequestsSignalFollowsTheOneItIsGiven() throws {
     let page = DocumentPage(
-      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(),
       url: "https://example.org/dir/page.html")
     try page.run("request-signal.js")
 

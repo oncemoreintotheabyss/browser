@@ -13,6 +13,7 @@ import Testing
         "a,b,c,d",
         "x=1&y=2 p=q&r=3 ",
         "TypeError TypeError TypeError",
+        "[[\"\u{FFFD}x\",\"3\"],[\"xx\",\"2\"]]",
       ]
     )
   }

@@ -56,6 +56,7 @@ final class DOMBindings {
     "FormData",
     "Forms",
     "URLSearchParams",
+    "URL",
     "MIMEType",
     "Multipart",
     "Headers",

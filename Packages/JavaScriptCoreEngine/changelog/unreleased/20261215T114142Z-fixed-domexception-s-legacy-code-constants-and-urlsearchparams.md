@@ -1,0 +1,1 @@
+- Fixed DOMException's legacy code constants, and URLSearchParams records whose keys convert to the same string.

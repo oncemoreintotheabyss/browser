@@ -46,7 +46,9 @@ public struct TestharnessPage: Sendable {
   /// The page's markup: the file, or for a script test the page the server wraps it in.
   func html() throws -> String {
     let text = try String(contentsOf: root.appending(path: path), encoding: .utf8)
-    guard ScriptTestPage.isScriptTest(path) else { return text }
+    guard ScriptTestPage.isScriptTest(path) else {
+      return ServerSubstitutions.applies(toPath: path) ? ServerSubstitutions.apply(to: text) : text
+    }
     return ScriptTestPage(path: path, source: text).html
   }
 

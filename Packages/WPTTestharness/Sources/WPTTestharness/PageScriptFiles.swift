@@ -23,7 +23,9 @@ struct PageScriptFiles {
       if path == Self.reportPath {
         sources[source] = ScriptSource(text: try Self.reportScript(), url: url)
       } else if let text = try? String(contentsOf: file(at: path), encoding: .utf8) {
-        sources[source] = ScriptSource(text: text, url: url)
+        let isSubstituted = ServerSubstitutions.applies(toPath: path, source: source)
+        let served = isSubstituted ? ServerSubstitutions.apply(to: text) : text
+        sources[source] = ScriptSource(text: served, url: url)
       }
     }
     return sources

@@ -11,6 +11,9 @@ import WPTSubtests
 struct WPTRow: Sendable {
   var name: String
   var directory: String
+  /// The browser-specs shortname of the spec the row measures: for a CSS
+  /// directory, the current level of its series as browser-specs gives it.
+  var spec: String
   /// When the row measures only part of the directory, the start of the
   /// names of the files it measures.
   var fileNamePrefix = ""
@@ -21,11 +24,14 @@ struct WPTRow: Sendable {
   /// the row's ratchet writes, run or not.
   var filesReported: @Sendable () throws -> Set<String>
 
-  static let cascade = WPTRow(name: "wpt css-cascade", directory: CascadeLayerTests.folder) {
+  static let cascade = WPTRow(
+    name: "wpt css-cascade", directory: CascadeLayerTests.folder, spec: "css-cascade-4"
+  ) {
     Set(CascadeLayerTests.files.map { "\(CascadeLayerTests.folder)/\($0)" })
   }
 
-  static let color = WPTRow(name: "wpt css-color", directory: "css/css-color") {
+  static let color = WPTRow(name: "wpt css-color", directory: "css/css-color", spec: "css-color-4")
+  {
     Set(ColorParsingTests.files.map { "\(ColorParsingTests.folder)/\($0)" })
   }
 
@@ -33,11 +39,15 @@ struct WPTRow: Sendable {
   /// which leaves this directory out. A few `css3-modsel-*.xml` files are
   /// not tests to web-platform-tests (no reference and no script), so
   /// neither the ratchet's count nor this row has them.
-  static let contain = WPTRow(name: "wpt css-contain", directory: "css/css-contain") {
+  static let contain = WPTRow(
+    name: "wpt css-contain", directory: "css/css-contain", spec: "css-contain-2"
+  ) {
     Set(ContainParsingTests.files.map { "\(ContainParsingTests.folder)/\($0)" })
   }
 
-  static let selectors = WPTRow(name: "wpt css/selectors", directory: CSS3SelectorsTests.folder) {
+  static let selectors = WPTRow(
+    name: "wpt css/selectors", directory: CSS3SelectorsTests.folder, spec: "selectors-4"
+  ) {
     let folder = CSS3SelectorsTests.folder
     let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
     let testFiles = Set(try directory.testFiles().map(\.path))
@@ -49,6 +59,7 @@ struct WPTRow: Sendable {
   static let selectorsLang = WPTRow(
     name: "wpt css/selectors",
     directory: SelectorsLangTests.folder,
+    spec: "selectors-4",
     fileNamePrefix: SelectorsLangTests.fileNamePrefix
   ) {
     Set(try SelectorsLangTests.files().map { "\(SelectorsLangTests.folder)/\($0)" })
@@ -59,12 +70,15 @@ struct WPTRow: Sendable {
   static let selectorsPages = WPTRow(
     name: "wpt css/selectors",
     directory: "css/selectors",
+    spec: "selectors-4",
     onlyPaths: Set(SelectorsPageTests.files)
   ) {
     Set(SelectorsPageTests.files)
   }
 
-  static let values = WPTRow(name: "wpt css-values", directory: MathFunctionTests.folder) {
+  static let values = WPTRow(
+    name: "wpt css-values", directory: MathFunctionTests.folder, spec: "css-values-4"
+  ) {
     Set(MathFunctionTests.files.map { "\(MathFunctionTests.folder)/\($0)" })
   }
 
@@ -119,7 +133,7 @@ struct WPTRow: Sendable {
 
   private func ratchet(_ path: String) -> Ratchet {
     Ratchet(
-      row: ReportRow(name: name, area: .css, suite: "wpt", path: path),
+      row: ReportRow(name: name, area: .css, suite: "wpt", path: path, spec: spec),
       folders: ConformanceRatchet.folders)
   }
 }

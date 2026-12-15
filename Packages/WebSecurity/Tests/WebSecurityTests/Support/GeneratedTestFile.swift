@@ -14,6 +14,9 @@ struct GeneratedTestFile {
     var redirection: String
     var sourceScheme: String
     var subresource: String
+    /// The nested contexts the subresource is fetched from, outermost first; empty for the
+    /// top-level document.
+    var sourceContexts: [TestCaseCall.SourceContext] = []
   }
 
   enum ReadError: Error {
@@ -38,14 +41,15 @@ struct GeneratedTestFile {
     }
     guard let call else { throw ReadError.noTestCase(path) }
 
-    scenarios = call.scenarios.map { scenario in
+    scenarios = zip(call.scenarios, call.sourceContextLists).map { scenario, contexts in
       Scenario(
         description: scenario["test_description"] ?? "",
         expectation: scenario["expectation"] ?? "",
         origin: scenario["origin"] ?? "",
         redirection: scenario["redirection"] ?? "",
         sourceScheme: scenario["source_scheme"] ?? "",
-        subresource: scenario["subresource"] ?? ""
+        subresource: scenario["subresource"] ?? "",
+        sourceContexts: contexts
       )
     }
     let headers = try? String(contentsOf: url.appendingPathExtension("headers"), encoding: .utf8)
@@ -56,8 +60,20 @@ struct GeneratedTestFile {
   /// The generated files whose scenarios run in the top-level document: `gen/top.meta/` and
   /// `gen/top.http-rp/`, sorted.
   static func topLevelPaths(in directory: String) throws -> [String] {
+    paths(in: directory, deliveries: ["top.http-rp", "top.meta"])
+  }
+
+  /// Every generated file of a directory, in each of its `gen/` folders (`top.meta`,
+  /// `iframe-inherit.http-rp`, `worker-classic-data.meta`, ...), sorted.
+  static func allPaths(in directory: String) throws -> [String] {
+    let generated = Suite.url("wpt/\(directory)/gen").path(percentEncoded: false)
+    let deliveries = try FileManager.default.contentsOfDirectory(atPath: generated)
+    return paths(in: directory, deliveries: deliveries)
+  }
+
+  private static func paths(in directory: String, deliveries: [String]) -> [String] {
     var paths: [String] = []
-    for delivery in ["top.http-rp", "top.meta"] {
+    for delivery in deliveries {
       let folder = "\(directory)/gen/\(delivery)"
       let root = Suite.url("wpt/\(folder)")
       let enumerator = FileManager.default.enumerator(atPath: root.path(percentEncoded: false))

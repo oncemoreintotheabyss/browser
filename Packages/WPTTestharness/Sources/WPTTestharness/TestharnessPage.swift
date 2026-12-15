@@ -59,14 +59,16 @@ public struct TestharnessPage: Sendable {
     headerRules: (any FetchHeaderRules)? = nil,
     urls: (any URLParsing)? = nil,
     forms: (any FormEntryEncoding)? = nil,
-    mimeTypes: (any MIMETypeParsing)? = nil
+    mimeTypes: (any MIMETypeParsing)? = nil,
+    encodings: (any TextEncodings)? = nil
   ) throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
-      headerRules: headerRules, urls: urls, forms: forms, mimeTypes: mimeTypes)
+      headerRules: headerRules, urls: urls, forms: forms, mimeTypes: mimeTypes,
+      encodings: encodings)
     let run = PageRun(url: url, engine: engine, host: host)
     var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
@@ -88,6 +90,7 @@ public struct TestharnessPage: Sendable {
     urls: (any URLParsing)? = nil,
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
+    encodings: (any TextEncodings)? = nil,
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
     let html = try html()
@@ -97,7 +100,7 @@ public struct TestharnessPage: Sendable {
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, fetcher: fetches, forms: forms,
-      mimeTypes: mimeTypes)
+      mimeTypes: mimeTypes, encodings: encodings)
     let run = PageRun(url: url, engine: engine, host: host)
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.

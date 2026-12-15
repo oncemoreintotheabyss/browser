@@ -1,0 +1,1 @@
+- Added encodings to TestharnessPage.run, the page's text encodings.

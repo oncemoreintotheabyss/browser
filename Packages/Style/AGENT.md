@@ -92,7 +92,7 @@ The failures are percentages inside the trigonometric and exponential functions 
 
 **web-platform-tests' color parsing files are run through the cascade.** `ColorParsingTests` reads the `color-*`, `alpha-color-*`, and `relative-color-out-of-gamut.html` files of `css/css-color/parsing` with `ColorTestReader`, which runs the little JavaScript they use around their helpers (arrays of strings, `for ... of` loops, template literals, `test[0]`).
 A computed case passes when the value and the expected value compute to the same sRGB color within 0.006 per component on the file's own page (an expected `lab(...)` is compared by what it maps to, since `StyleOutput` holds sRGB); a valid case when the declaration is kept; an invalid one when it is dropped.
-The failures use container query units (`cqw`), `sibling-index()`, `alpha()`, and `contrast-color()`, which `Style` does not parse yet; mix `color-mix()` in `hsl` or `hwb` with an almost achromatic color; or expect a color out of the sRGB gamut, which `StyleOutput` cannot hold.
+The failures use container query units (`cqw`), `sibling-index()`, `alpha()`, and `contrast-color()`, which `Style` does not parse yet; use `color-mix()` in `hsl` or `hwb` with an almost achromatic color; or expect a color out of the sRGB gamut, which `StyleOutput` cannot hold.
 `color-layers()` is not parsed, so its invalid cases pass and its valid ones, checked by a helper the reader does not know, are not ported.
 `ColorSampleTests` checks CSS Color 4's own sample values (`Tests/Fixtures/Colors/spec-samples.txt`, each line citing its section) against the sRGB swatches the spec gives.
 

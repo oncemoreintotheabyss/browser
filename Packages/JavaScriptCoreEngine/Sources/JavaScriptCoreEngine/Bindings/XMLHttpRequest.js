@@ -1,7 +1,7 @@
 // XMLHttpRequest, its request sent through the page's fetcher as fetch() sends one, its body
 // answered whole. Header rules, URL parsing, MIME types, and text decoding are the page's.
 // Defined only when the page gives a fetcher, header rules, and a URL parser. A synchronous
-// request fails with a NetworkError: the page's fetcher only answers later, as a task.
+// request throws a NotSupportedError: the page's fetcher only answers later, as a task.
 // https://xhr.spec.whatwg.org/
 (function (native, bindings) {
   "use strict";
@@ -323,7 +323,7 @@
       current.timedOut = false;
       current.sendFlag = true;
       if (current.synchronous) {
-        requestError(this, current, "error", "NetworkError");
+        requestError(this, current, "error", "NotSupportedError");
         return;
       }
       fireProgress(this, "loadstart", 0, 0);

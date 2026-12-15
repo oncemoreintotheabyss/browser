@@ -3,13 +3,11 @@
 (function (native, bindings) {
   "use strict";
 
-  // https://webidl.spec.whatwg.org/#es-unsigned-long-long
-  function unsignedLongLong(value) {
-    const number = Math.trunc(Number(value));
-    if (!Number.isFinite(number)) return 0;
-    const modulo = 2 ** 64;
-    const remainder = number % modulo;
-    return remainder < 0 ? remainder + modulo : remainder;
+  // https://webidl.spec.whatwg.org/#es-double
+  function double(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) throw new TypeError("The value is not a finite number");
+    return number;
   }
 
   class ProgressEvent extends bindings.interfaces.Event {
@@ -22,8 +20,8 @@
       super(type, init ?? {});
       const options = init ?? {};
       this.#lengthComputable = Boolean(options.lengthComputable);
-      this.#loaded = unsignedLongLong(options.loaded ?? 0);
-      this.#total = unsignedLongLong(options.total ?? 0);
+      this.#loaded = double(options.loaded ?? 0);
+      this.#total = double(options.total ?? 0);
     }
 
     get lengthComputable() { return this.#lengthComputable; }

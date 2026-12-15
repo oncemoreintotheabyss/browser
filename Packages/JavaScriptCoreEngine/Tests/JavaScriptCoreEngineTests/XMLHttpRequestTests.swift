@@ -52,6 +52,8 @@ import Testing
         "open SyntaxError",
         "abort 4",
         "after abort 0",
+        "sync NotSupportedError 4",
+        "progress 1.5",
         "readystatechange 1 | loadstart 0 0 false | readystatechange 2 | readystatechange 3 "
           + "| progress 13 13 true | progress 13 13 true | readystatechange 4 | load 13 13 true",
         "done 200 OK https://example.org/dir/data.json application/json",

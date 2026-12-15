@@ -48,3 +48,12 @@ timed.open("GET", "slow");
 timed.timeout = 5;
 timed.ontimeout = (event) => console.log("timeout", event.constructor.name, timed.readyState);
 timed.send();
+
+const sync = new XMLHttpRequest();
+sync.open("GET", "data.json", false);
+try {
+  sync.send();
+} catch (error) {
+  console.log("sync", error.name, sync.readyState);
+}
+console.log("progress", new ProgressEvent("p", { loaded: 1.5, total: -2 }).loaded);

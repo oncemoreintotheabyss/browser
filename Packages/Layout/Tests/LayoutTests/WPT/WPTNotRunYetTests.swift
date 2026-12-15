@@ -29,7 +29,8 @@ import WPTSubtests
   func reportsAFileNotRunYet(path: String) async throws {
     let file = WPTTestFile(
       path: path, suiteFolder: FlexboxConformanceTests.ratchet.suiteRoot)
-    let row = ReportRow(name: "wpt css-flexbox", area: .css, suite: "wpt", path: path)
+    let row = ReportRow(
+      name: "wpt css-flexbox", area: .css, suite: "wpt", path: path, spec: "css-flexbox-1")
     try await Ratchet(row: row).run(WPTSubtestCases(file: file)) { _ in
       .skip(.other("not ported: most are reftests, which RenderPage runs"))
     }

@@ -1,0 +1,1 @@
+- Named Selectors Level 4 (selectors-4) on every conformance row, so the report shows its standing upstream.

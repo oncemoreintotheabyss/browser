@@ -23,7 +23,7 @@ enum ConformanceRatchet {
 
   /// The report row of one upstream file.
   static func row(_ path: String) -> ReportRow {
-    ReportRow(name: "wpt css/selectors", area: .css, suite: "wpt", path: path)
+    ReportRow(name: "wpt css/selectors", area: .css, suite: "wpt", path: path, spec: "selectors-4")
   }
 
   /// Checks the cases of one upstream file, known by name and whether each

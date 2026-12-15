@@ -27,7 +27,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response with its body read whole, and `Response`'s `url` and `redirected` come from its URL list.
 Streamed bodies and aborting a fetch in flight are #1483.
-`XMLHttpRequest`, `XMLHttpRequestUpload`, and `ProgressEvent` when the host has `ResourceFetching` (#1596): requests go through the page's fetcher as `fetch()`'s do, in mode "cors", and the body is answered whole; `responseXML` and a `"document"` response are HTML only, and a synchronous request throws a `NotSupportedError` (see Decisions).
+`XMLHttpRequest`, `XMLHttpRequestUpload`, and `ProgressEvent` when the host has `ResourceFetching` (#1596): requests go through the page's fetcher as `fetch()`'s do, in mode "cors", and the body is answered whole; `responseXML` and a `"document"` response are HTML only, and a synchronous request is answered by the fetcher's `fetchSynchronously` before `send()` returns (see Decisions).
 The window's `cookieStore` and `CookieStore` when the host has `CookieStoreAccess` (#1212): the methods convert their arguments and the page answers, running the method steps and the algorithms (Cookies' `ScriptCookieStore`).
 `[SecureContext]` is the page's to keep, by giving no `CookieStoreAccess` to a non-secure context; `onchange` is kept, but no change event is fired yet.
 

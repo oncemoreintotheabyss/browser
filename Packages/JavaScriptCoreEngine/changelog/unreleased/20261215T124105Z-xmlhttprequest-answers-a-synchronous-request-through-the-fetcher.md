@@ -1,0 +1,1 @@
+- XMLHttpRequest answers a synchronous request through the fetcher's fetchSynchronously, sends a Document body as HTML, and has enumerable members.

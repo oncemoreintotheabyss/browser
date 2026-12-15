@@ -21,6 +21,14 @@ extension DOMBindings {
       }
       return .nothing
     }
+    // `fetchSynchronously(fields, headers, body)`: the answer's fields as `fetch()`'s
+    // `answer` gets them, returned before the call returns; empty for a network error.
+    define("fetchSynchronously") { arguments in
+      guard let fetcher = self.host.fetcher,
+        let response = fetcher.fetchSynchronously(Self.request(arguments))
+      else { return .object(NSArray()) }
+      return .object(Self.answerArguments(response) as NSArray)
+    }
   }
 
   private static func request(_ arguments: NativeArguments) -> ResourceRequest {

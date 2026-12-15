@@ -1,0 +1,200 @@
+[
+  {
+    "id": "304-etag-update-response-Set-Cookie",
+    "upstreamExpects": "The freshened response shows the 304's `Cookie: a=c`.",
+    "correct": "The cache stores the field, but the response a page's fetch() gets does not show it.",
+    "evidence": "Fetch standard, \"forbidden response-header name\": `Set-Cookie` and `Set-Cookie2`, which a basic or CORS filtered response leaves out, so a browser runner can never see them. Chrome, Firefox, and Safari all show null (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache update and return `Set-Cookie` from a `304`?",
+      "id": "304-etag-update-response-Set-Cookie",
+      "spec_anchors": [
+        "freshening.responses"
+      ],
+      "kind": "check",
+      "depends_on": [
+        "304-lm-use-stored-Test-Header"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie",
+              "a=b",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=2"
+            ],
+            [
+              "ETag",
+              "\"avqlgbwrmhcxsni\""
+            ]
+          ],
+          "setup": true,
+          "pause_after": true,
+          "check_body": true
+        },
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie",
+              "a=c",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=2"
+            ],
+            [
+              "ETag",
+              "\"avqlgbwrmhcxsni\""
+            ]
+          ],
+          "expected_type": "etag_validated",
+          "setup_tests": [
+            "expected_type"
+          ],
+          "expected_response_headers": [],
+          "check_body": true,
+          "expected_response_headers_missing": [
+            "Cookie"
+          ]
+        },
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie",
+              "a=c",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=2"
+            ]
+          ],
+          "expected_type": "cached",
+          "setup_tests": [
+            "expected_type"
+          ],
+          "expected_response_headers": [],
+          "check_body": true,
+          "expected_response_headers_missing": [
+            "Cookie"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "304-etag-update-response-Set-Cookie2",
+    "upstreamExpects": "The freshened response shows the 304's `Cookie2: a=c`.",
+    "correct": "The cache stores the field, but the response a page's fetch() gets does not show it.",
+    "evidence": "Fetch standard, \"forbidden response-header name\": `Set-Cookie` and `Set-Cookie2`, which a basic or CORS filtered response leaves out, so a browser runner can never see them. Chrome, Firefox, and Safari all show null (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache update and return `Set-Cookie2` from a `304`?",
+      "id": "304-etag-update-response-Set-Cookie2",
+      "spec_anchors": [
+        "freshening.responses"
+      ],
+      "kind": "check",
+      "depends_on": [
+        "304-lm-use-stored-Test-Header"
+      ],
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie2",
+              "a=b",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=2"
+            ],
+            [
+              "ETag",
+              "\"atmfyrkdwpibung\""
+            ]
+          ],
+          "setup": true,
+          "pause_after": true,
+          "check_body": true
+        },
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie2",
+              "a=c",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=2"
+            ],
+            [
+              "ETag",
+              "\"atmfyrkdwpibung\""
+            ]
+          ],
+          "expected_type": "etag_validated",
+          "setup_tests": [
+            "expected_type"
+          ],
+          "expected_response_headers": [],
+          "check_body": true,
+          "expected_response_headers_missing": [
+            "Cookie2"
+          ]
+        },
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Set-Cookie2",
+              "a=c",
+              true
+            ],
+            [
+              "Cache-Control",
+              "max-age=2"
+            ]
+          ],
+          "expected_type": "cached",
+          "setup_tests": [
+            "expected_type"
+          ],
+          "expected_response_headers": [],
+          "check_body": true,
+          "expected_response_headers_missing": [
+            "Cookie2"
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "other-age-delay",
+    "upstreamExpects": "An `Age` header on the server's response, which took five seconds.",
+    "correct": "No `Age`: the response comes from the server for this request.",
+    "evidence": "RFC 9111 section 5.1: \"The presence of an Age header field implies that the response was not generated or validated by the origin server for this request.\" Chrome, Firefox, and Safari add none (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache insert an `Age` header field when there is delay generating the response?",
+      "id": "other-age-delay",
+      "kind": "check",
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Date",
+              0
+            ]
+          ],
+          "response_pause": 5,
+          "expected_response_headers_missing": [
+            "age"
+          ]
+        }
+      ]
+    }
+  }
+]

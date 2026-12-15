@@ -1,5 +1,0 @@
-stale-503
-stale-close-must-revalidate
-stale-close-no-cache
-stale-warning-stored
-stale-warning-become

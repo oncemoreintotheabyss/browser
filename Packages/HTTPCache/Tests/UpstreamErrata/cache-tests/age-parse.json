@@ -1,0 +1,78 @@
+[
+  {
+    "id": "age-parse-numeric-parameter",
+    "upstreamExpects": "Not reused: the `Age` read as 7200, its parameter dropped.",
+    "correct": "Reused: `Age` is not a non-negative integer, so it is ignored, and the response is fresh.",
+    "evidence": "RFC 9111 section 5.1: \"Age = delta-seconds\"; \"If the field value ... is invalid (e.g., it contains something other than a non-negative integer), a cache SHOULD ignore the field.\" Chrome and Safari reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache should consider a numeric parameter on `Age` header to be valid?",
+      "id": "age-parse-numeric-parameter",
+      "depends_on": [
+        "freshness-max-age-age"
+      ],
+      "kind": "check",
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Age",
+              "7200;foo=111",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "age-parse-parameter",
+    "upstreamExpects": "Not reused: the `Age` read as 7200, its parameter dropped.",
+    "correct": "Reused: `Age` is not a non-negative integer, so it is ignored, and the response is fresh.",
+    "evidence": "RFC 9111 section 5.1: \"Age = delta-seconds\"; \"If the field value ... is invalid (e.g., it contains something other than a non-negative integer), a cache SHOULD ignore the field.\" Chrome and Safari reuse it (cache-tests' own results).",
+    "corrected": {
+      "name": "Does HTTP cache consider an alphabetic parameter on `Age` header to be valid?",
+      "id": "age-parse-parameter",
+      "depends_on": [
+        "freshness-max-age-age"
+      ],
+      "kind": "check",
+      "requests": [
+        {
+          "response_headers": [
+            [
+              "Date",
+              0
+            ],
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Age",
+              "7200;foo=bar",
+              false
+            ]
+          ],
+          "setup": true,
+          "pause_after": true
+        },
+        {
+          "expected_type": "cached"
+        }
+      ]
+    }
+  }
+]

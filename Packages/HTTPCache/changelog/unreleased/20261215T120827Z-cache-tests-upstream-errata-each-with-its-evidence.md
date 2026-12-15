@@ -1,0 +1,1 @@
+- cache-tests: upstream errata, each with its evidence, for the tests that expect what RFC 9111 or the Fetch standard rules out.

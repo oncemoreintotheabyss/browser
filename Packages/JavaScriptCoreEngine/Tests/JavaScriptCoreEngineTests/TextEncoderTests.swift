@@ -14,4 +14,14 @@ import Testing
       ]
     )
   }
+
+  @Test func withTextEncodingsUTF8GoesThroughThePage() throws {
+    let encodings = RecordingEncodings()
+    let page = DocumentPage("bindings.html", encodings: encodings)
+    try page.run("text-encoder-seam.js")
+
+    #expect(page.messages == ["104,239,191,189 2 3 97,195,169,0", "2 b\u{e9}"])
+    #expect(encodings.encoded == ["a\u{e9}\u{1f600}", "h\u{fffd}", "\u{feff}b"])
+    #expect(encodings.decoderLabels == ["utf-8"])
+  }
 }

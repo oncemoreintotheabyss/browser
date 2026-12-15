@@ -21,7 +21,8 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, and async iteration: a `"bytes"` stream runs as a default stream, with no BYOB reader.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473); there is no `TransformStream`.
-`TextEncoder`, which only writes UTF-8; `TextDecoder` needs every encoding and waits for TextEncoding (#808).
+`TextEncoder`, which only writes UTF-8: with the host's `TextEncodings`, UTF-8 encode and decode are theirs for every class, and `UTF8.js`'s copies serve only hosts without them.
+`TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response with its body read whole, and `Response`'s `url` and `redirected` come from its URL list.
 Streamed bodies and aborting a fetch in flight are #1483.
 
@@ -41,7 +42,7 @@ Consumed: `ScriptEngineInterface`; `DOMTree`, `NodeID`, `DOMError`, and `NodeOrS
 None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measured by web-platform-tests pages through the testharness adapter (#1343).
 Tests in `Tests/JavaScriptCoreEngineTests` run fixture scripts from `Tests/Fixtures/Scripts`, some against the page `Tests/Fixtures/Pages/bindings.html`, and check what they print and throw.
 Their selectors and computed style are fakes (`FakeSelectors.swift`), since the real ones are the page's.
-Their form encodings and MIME type parser are the real ones, FormEncoding and MIMESniffing (test-only dependencies), behind the seams (`PageForms.swift`, `PageMIMETypes.swift`).
+Their form encodings, MIME type parser, and text encodings are the real ones, FormEncoding, MIMESniffing, and TextEncoding (test-only dependencies), behind the seams (`PageForms.swift`, `PageMIMETypes.swift`, `PageEncodings.swift`).
 
 ## Decisions
 

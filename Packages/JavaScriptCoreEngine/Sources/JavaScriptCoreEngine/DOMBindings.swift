@@ -30,6 +30,7 @@ final class DOMBindings {
     "Interfaces",
     "UTF8",
     "ByteStrings",
+    "TextDecoder",
     "TextEncoder",
     "DOMException",
     "DOMStringMap",
@@ -83,6 +84,7 @@ final class DOMBindings {
     installFetchFunctions()
     installFormFunctions()
     installMIMETypeFunctions()
+    installTextEncodingFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }
@@ -150,6 +152,7 @@ final class DOMBindings {
     case .nodes(let nodes): JSValue(object: nodes.map { handle(for: $0) }, in: context)
     case .nothing: JSValue(undefinedIn: context)
     case .number(let number): JSValue(int32: Int32(clamping: number), in: context)
+    case .object(let object): object.map { JSValue(object: $0, in: context) } ?? null
     case .string(let string): string.map { JSValue(object: $0, in: context) } ?? null
     case .strings(let strings): JSValue(object: strings, in: context)
     }

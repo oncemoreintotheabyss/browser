@@ -1,0 +1,1 @@
+- Changed TextEncoder and UTF-8 encoding and decoding of bodies to use the page's TextEncodings when the host has them.

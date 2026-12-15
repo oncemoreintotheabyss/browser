@@ -14,6 +14,10 @@
     return list;
   };
 
+  // Whether any event listener is registered on the target, as XMLHttpRequest's upload
+  // listener flag asks.
+  bindings.hasEventListeners = (target) => listenersOf(target).length > 0;
+
   // https://dom.spec.whatwg.org/#event-flatten-more
   function flatten(options) {
     if (typeof options === "boolean" || options === undefined || options === null) {

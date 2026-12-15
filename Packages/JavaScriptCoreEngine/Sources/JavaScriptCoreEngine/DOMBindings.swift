@@ -35,7 +35,9 @@ final class DOMBindings {
     "DOMException",
     "DOMStringMap",
     "Event",
+    "ProgressEvent",
     "EventTarget",
+    "XMLHttpRequestEventTarget",
     "Node",
     "NodeList",
     "ParentNode",
@@ -61,6 +63,7 @@ final class DOMBindings {
     "Response",
     "Request",
     "Fetch",
+    "XMLHttpRequest",
   ]
 
   init(host: DocumentHost, context: JSContext) {

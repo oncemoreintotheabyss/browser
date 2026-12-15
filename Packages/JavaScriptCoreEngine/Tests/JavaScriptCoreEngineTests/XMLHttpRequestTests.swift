@@ -1,0 +1,73 @@
+import ScriptEngineInterface
+import Testing
+
+@MainActor
+@Suite struct XMLHttpRequestTests {
+  private func makePage(fetcher: ManualFetcher?, timers: ManualTimers? = nil) -> DocumentPage {
+    DocumentPage(
+      "bindings.html", timers: timers, headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      fetcher: fetcher, mimeTypes: PageMIMETypes(), url: "https://example.org/dir/page.html")
+  }
+
+  @Test func sendHandsTheRequestToThePageFetcher() throws {
+    let fetcher = ManualFetcher()
+    try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr.js")
+
+    let request = try #require(fetcher.requests.first)
+    let headers = request.headers.map { "\($0.name): \($0.value)" }
+    #expect(request.method == "POST")
+    #expect(request.url == "https://example.org/dir/data.json")
+    #expect(headers == ["X-A: 1, 2", "Content-Type: text/plain;charset=UTF-8"])
+    #expect(request.body == Array("hi".utf8))
+    #expect(request.mode == "cors")
+    #expect(request.credentials == "same-origin")
+    #expect(fetcher.requests[1].method == "GET")
+    #expect(fetcher.requests[1].body == nil)
+  }
+
+  @Test func eventsFollowTheRequestToItsEnd() throws {
+    let fetcher = ManualFetcher()
+    let timers = ManualTimers()
+    let page = makePage(fetcher: fetcher, timers: timers)
+    try page.run("xhr.js")
+    let body = Array(#"{"answer":42}"#.utf8)
+    let response = ResourceResponse(
+      status: 200, statusText: "OK",
+      headers: [
+        HeaderEntry(name: "Content-Type", value: "application/json"),
+        HeaderEntry(name: "X-B", value: "b"),
+      ],
+      body: body, urlList: ["https://example.org/dir/data.json#top"])
+
+    fetcher.answer(0, with: response)
+    fetcher.answer(1, with: response)
+    fetcher.answer(2, with: nil)
+    timers.runAll()
+
+    #expect(
+      page.messages == [
+        "unsent 0 0 \"\" [object XMLHttpRequestUpload]",
+        "open SecurityError",
+        "open SyntaxError",
+        "open SyntaxError",
+        "abort 4",
+        "after abort 0",
+        "readystatechange 1 | loadstart 0 0 false | readystatechange 2 | readystatechange 3 "
+          + "| progress 13 13 true | progress 13 13 true | readystatechange 4 | load 13 13 true",
+        "done 200 OK https://example.org/dir/data.json application/json",
+        "\"content-type: application/json\\r\\nx-b: b\\r\\n\"",
+        "text {\"answer\":42}",
+        "json 42 json",
+        "error error 4 0",
+        "timeout ProgressEvent 4",
+      ]
+    )
+  }
+
+  @Test func aRealmWithoutAFetcherHasNoXMLHttpRequest() throws {
+    let page = makePage(fetcher: nil)
+    try page.run("no-xhr.js")
+
+    #expect(page.messages == ["undefined"])
+  }
+}

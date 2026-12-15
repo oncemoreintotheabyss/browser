@@ -25,6 +25,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response with its body read whole, and `Response`'s `url` and `redirected` come from its URL list.
 Streamed bodies and aborting a fetch in flight are #1483.
+`XMLHttpRequest`, `XMLHttpRequestUpload`, and `ProgressEvent` when the host has `ResourceFetching` (#1596): requests go through the page's fetcher as `fetch()`'s do, in mode "cors", and the body is answered whole; `responseXML` and a `"document"` response are HTML only, and a synchronous request throws a `NotSupportedError` (see Decisions).
 
 Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), the events the engine fires (`load`, input, focus: #421), event handler attributes (`onclick`), `requestAnimationFrame()`, and the app's event loop behind `TimerScheduling` (#422).
 Not here ever: choosing which scripts run, fetching them, or anything that knows about `script` elements; that is the page glue's.

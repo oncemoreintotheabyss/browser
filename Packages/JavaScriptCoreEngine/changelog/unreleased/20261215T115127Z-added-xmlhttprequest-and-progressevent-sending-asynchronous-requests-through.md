@@ -1,0 +1,1 @@
+- Added XMLHttpRequest and ProgressEvent, sending asynchronous requests through the page's fetcher.

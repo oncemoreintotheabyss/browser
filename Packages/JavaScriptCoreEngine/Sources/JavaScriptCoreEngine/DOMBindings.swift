@@ -65,6 +65,7 @@ final class DOMBindings {
     "Request",
     "Fetch",
     "XMLHttpRequest",
+    "CookieStore",
   ]
 
   init(host: DocumentHost, context: JSContext) {
@@ -89,6 +90,7 @@ final class DOMBindings {
     installFormFunctions()
     installMIMETypeFunctions()
     installTextEncodingFunctions()
+    installCookieStoreFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

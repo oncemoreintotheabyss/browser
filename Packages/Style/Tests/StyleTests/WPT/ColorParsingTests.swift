@@ -63,6 +63,11 @@ struct ColorParsingTests {
     "color-valid-rgb.html",
     "color-valid-system-color.html",
     "color-valid.html",
+    "opacity-auto-computed.tentative.html",
+    "opacity-auto-valid.tentative.html",
+    "opacity-computed.html",
+    "opacity-invalid.html",
+    "opacity-valid.html",
     "relative-color-out-of-gamut.html",
   ]
 
@@ -70,6 +75,12 @@ struct ColorParsingTests {
     "background-color": .backgroundColor, "border-bottom-color": .borderBottomColor,
     "border-left-color": .borderLeftColor, "border-right-color": .borderRightColor,
     "border-top-color": .borderTopColor, "color": .color,
+  ]
+
+  /// The other properties of the folder's files, checked by their computed
+  /// values as `ComputedValueSerialization` writes them.
+  static let serializedProperties: [String: StyleProperty] = [
+    "opacity": .opacity
   ]
 
   @Test
@@ -95,6 +106,7 @@ extension MathTestPage {
   /// Whether the case passes; nil when its property is not one `Style`
   /// has.
   func passes(_ check: ColorTestReader.Check) -> Bool? {
+    if let passes = passesAsSerialized(check) { return passes }
     switch check {
     case .computed(let property, let value, let expected),
       .valid(let property, let value, let expected):
@@ -113,6 +125,50 @@ extension MathTestPage {
     case .invalid(let property, let value):
       guard ColorParsingTests.properties[property] != nil else { return nil }
       return Stylesheet.declarations(ofStyleAttribute: "\(property): \(value)").isEmpty
+    }
+  }
+
+  /// Whether a case of a property that is not a color passes, nil for a
+  /// property not in `ColorParsingTests.serializedProperties`: a computed
+  /// case when `ComputedValueSerialization` writes the expected value, a
+  /// valid one when the declaration is kept and computes like the expected
+  /// value, and an invalid one when it is dropped.
+  func passesAsSerialized(_ check: ColorTestReader.Check) -> Bool? {
+    switch check {
+    case .computed(let property, let value, let expected):
+      guard let styleProperty = ColorParsingTests.serializedProperties[property] else {
+        return nil
+      }
+      return serialized(value, property: property, styleProperty) == (expected ?? value)
+    case .valid(let property, let value, let expected):
+      guard let styleProperty = ColorParsingTests.serializedProperties[property] else {
+        return nil
+      }
+      guard let actual = serialized(value, property: property, styleProperty) else {
+        return false
+      }
+      guard let expected else { return true }
+      return actual == serialized(expected, property: property, styleProperty)
+    case .invalid(let property, let value):
+      guard ColorParsingTests.serializedProperties[property] != nil else { return nil }
+      return Stylesheet.declarations(ofStyleAttribute: "\(property): \(value)").isEmpty
+    case .computedOver:
+      return nil
+    }
+  }
+
+  /// `property`'s computed value with `value`, as `getComputedStyle()`
+  /// serializes it, or nil when the declaration is dropped.
+  func serialized(_ value: String, property: String, _ styleProperty: StyleProperty) -> String? {
+    let text = "\(property): \(value)"
+    guard Stylesheet.declarations(ofStyleAttribute: text).count == 1 else { return nil }
+    var styledDOM = dom
+    styledDOM.setAttribute(Attribute(localName: "style", value: text), on: target)
+    let styled = StyleResolver(
+      stylesheets: stylesheets, environment: MediaEnvironment(width: 800, height: 600)
+    ).style(styledDOM, document: document)
+    return styled.style(of: target).map {
+      ComputedValueSerialization.value(of: styleProperty, in: $0)
     }
   }
 

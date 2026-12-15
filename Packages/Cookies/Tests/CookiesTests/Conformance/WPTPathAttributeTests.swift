@@ -119,23 +119,12 @@ struct WPTPathAttributeTests {
 
   private func run(_ testCase: Case, page: WPTPage) async throws -> Bool {
     try await page.receive(
-      bytes: [Self.withRawBytes(testCase.cookie, testCase.rawBytes)],
+      bytes: [WPTPage.withRawBytes(testCase.cookie, testCase.rawBytes)],
       from: "/cookies/resources/cookie.py?set=")
     let name = String(testCase.cookie.prefix { $0 != "=" })
     let atTarget = WPTPage.value(of: name, in: try await page.cookieHeader(for: Self.target))
     let atDefault = WPTPage.value(
       of: name, in: try await page.cookieHeader(for: "/cookies/resources/list.py"))
     return testCase.atTarget.isMet(by: atTarget) && testCase.atDefaultPath.isMet(by: atDefault)
-  }
-
-  /// The cookie's UTF-8 bytes, with the first "ZZ" replaced by `rawBytes`, as an isomorphic
-  /// string.
-  private static func withRawBytes(_ cookie: String, _ rawBytes: [UInt8]) -> String {
-    let isomorphic = WPTPage.isomorphic(cookie)
-    guard !rawBytes.isEmpty, let range = isomorphic.range(of: "ZZ") else { return isomorphic }
-
-    var raw = ""
-    raw.unicodeScalars.append(contentsOf: rawBytes.map { Unicode.Scalar($0) })
-    return isomorphic.replacingCharacters(in: range, with: raw)
   }
 }

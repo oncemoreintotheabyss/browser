@@ -47,6 +47,9 @@ extension Fetcher {
     {
       return .networkError(reason)
     }
+    // The redirect's body is read to its end and dropped, so that its connection is free
+    // for the next hop rather than held until the whole chain returns.
+    _ = try? await internalResponse.body?.allBytes()
     request.redirectCount += 1
     Self.adjustForRedirect(&request, to: locationURL, status: internalResponse.status)
     request.urlList.append(locationURL)

@@ -43297,6 +43297,7 @@
       "passing": 14,
       "path": "age-parse",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 16,
       "upstreamTotal": 16
@@ -43309,6 +43310,7 @@
       "passing": 20,
       "path": "cc-freshness",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 20,
       "upstreamTotal": 20
@@ -43321,6 +43323,7 @@
       "passing": 7,
       "path": "cc-parse",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 15,
       "upstreamTotal": 15
@@ -43333,6 +43336,7 @@
       "passing": 12,
       "path": "cc-request",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 12,
       "upstreamTotal": 12
@@ -43345,6 +43349,7 @@
       "passing": 16,
       "path": "cc-response",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 16,
       "upstreamTotal": 16
@@ -43357,6 +43362,7 @@
       "passing": 4,
       "path": "conditional-inm",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 7,
       "upstreamTotal": 7
@@ -43369,6 +43375,7 @@
       "passing": 2,
       "path": "conditional-lm",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 2,
       "upstreamTotal": 2
@@ -43381,6 +43388,7 @@
       "passing": 8,
       "path": "expires",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 8,
       "upstreamTotal": 8
@@ -43393,6 +43401,7 @@
       "passing": 20,
       "path": "expires-parse",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 20,
       "upstreamTotal": 20
@@ -43405,6 +43414,7 @@
       "passing": 28,
       "path": "headers",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 30,
       "upstreamTotal": 30
@@ -43417,6 +43427,7 @@
       "passing": 24,
       "path": "heuristic",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 27,
       "upstreamTotal": 27
@@ -43429,6 +43440,7 @@
       "passing": 16,
       "path": "invalidation",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 16,
       "upstreamTotal": 16
@@ -43441,6 +43453,7 @@
       "passing": 1,
       "path": "method",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 1,
       "upstreamTotal": 1
@@ -43453,6 +43466,7 @@
       "passing": 14,
       "path": "other",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 15,
       "upstreamTotal": 15
@@ -43465,6 +43479,7 @@
       "passing": 6,
       "path": "partial",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 10,
       "upstreamTotal": 10
@@ -43477,6 +43492,7 @@
       "passing": 4,
       "path": "pragma",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 5,
       "upstreamTotal": 5
@@ -43489,6 +43505,7 @@
       "passing": 7,
       "path": "stale",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 12,
       "upstreamTotal": 12
@@ -43501,6 +43518,7 @@
       "passing": 28,
       "path": "status",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 28,
       "upstreamTotal": 28
@@ -43513,6 +43531,7 @@
       "passing": 19,
       "path": "update304",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 21,
       "upstreamTotal": 21
@@ -43525,6 +43544,7 @@
       "passing": 4,
       "path": "updateHEAD",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 5,
       "upstreamTotal": 5
@@ -43537,6 +43557,7 @@
       "passing": 20,
       "path": "vary",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 20,
       "upstreamTotal": 20
@@ -43549,6 +43570,7 @@
       "passing": 7,
       "path": "vary-parse",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 7,
       "upstreamTotal": 7
@@ -43561,6 +43583,7 @@
       "passing": 74,
       "path": "y2038",
       "revision": "3942fbfe1f6d23406e55b4120cde61da98080539",
+      "spec": "rfc9111",
       "suite": "cache-tests",
       "total": 74,
       "upstreamTotal": 74
@@ -43573,6 +43596,7 @@
       "passing": 1,
       "path": "fetch/api/basic/conditional-get.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -43585,6 +43609,7 @@
       "passing": 40,
       "path": "fetch/api/request/request-cache-default-conditional.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 40,
       "upstreamTotal": 40
@@ -43597,6 +43622,7 @@
       "passing": 8,
       "path": "fetch/api/request/request-cache-default.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -43609,6 +43635,7 @@
       "passing": 16,
       "path": "fetch/api/request/request-cache-force-cache.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -43621,6 +43648,7 @@
       "passing": 4,
       "path": "fetch/api/request/request-cache-no-cache.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -43633,6 +43661,7 @@
       "passing": 8,
       "path": "fetch/api/request/request-cache-no-store.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -43645,6 +43674,7 @@
       "passing": 14,
       "path": "fetch/api/request/request-cache-only-if-cached.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 14,
       "upstreamTotal": 14
@@ -43657,6 +43687,7 @@
       "passing": 12,
       "path": "fetch/api/request/request-cache-reload.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -43669,6 +43700,7 @@
       "passing": 5,
       "path": "fetch/http-cache/304-update.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -43681,6 +43713,7 @@
       "passing": 5,
       "path": "fetch/http-cache/cache-mode.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -43693,6 +43726,7 @@
       "passing": 12,
       "path": "fetch/http-cache/cc-request.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -43705,6 +43739,7 @@
       "passing": 2,
       "path": "fetch/http-cache/credentials.tentative.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -43717,6 +43752,7 @@
       "passing": 17,
       "path": "fetch/http-cache/freshness.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 17,
       "upstreamTotal": 17
@@ -43729,6 +43765,7 @@
       "passing": 17,
       "path": "fetch/http-cache/heuristic.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 17,
       "upstreamTotal": 17
@@ -43741,6 +43778,7 @@
       "passing": 15,
       "path": "fetch/http-cache/invalidate.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 15,
       "upstreamTotal": 15
@@ -43753,6 +43791,7 @@
       "passing": 13,
       "path": "fetch/http-cache/no-vary-search.tentative.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 13,
       "upstreamTotal": 13
@@ -43765,6 +43804,7 @@
       "passing": 5,
       "path": "fetch/http-cache/partial.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 9,
       "upstreamTotal": 9
@@ -43777,6 +43817,7 @@
       "passing": 0,
       "path": "fetch/http-cache/post-patch.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -43789,6 +43830,7 @@
       "passing": 26,
       "path": "fetch/http-cache/status.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 26,
       "upstreamTotal": 26
@@ -43801,6 +43843,7 @@
       "passing": 14,
       "path": "fetch/http-cache/vary.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "fetch",
       "suite": "wpt",
       "total": 14,
       "upstreamTotal": 14
@@ -109338,6 +109381,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109354,6 +109398,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109370,6 +109415,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109386,6 +109432,7 @@
         "not ported: reftests, and pages that change or need host state": 17
       },
       "skipped": 17,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 17
@@ -109402,6 +109449,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109418,6 +109466,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -109430,6 +109479,7 @@
       "passing": 1,
       "path": "css/selectors/attribute-selector-escape.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -109442,6 +109492,7 @@
       "passing": 12,
       "path": "css/selectors/attribute-selectors/attribute-case/cssom.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -109454,6 +109505,7 @@
       "passing": 491,
       "path": "css/selectors/attribute-selectors/attribute-case/semantics.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 491,
       "upstreamTotal": 491
@@ -109466,6 +109518,7 @@
       "passing": 264,
       "path": "css/selectors/attribute-selectors/attribute-case/syntax.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 264,
       "upstreamTotal": 264
@@ -109482,6 +109535,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -109498,6 +109552,7 @@
         "not ported: reftests, and pages that change or need host state": 11
       },
       "skipped": 11,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 11
@@ -109514,6 +109569,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109530,6 +109586,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -109546,6 +109603,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109562,6 +109620,7 @@
         "not ported: reftests, and pages that change or need host state": 57
       },
       "skipped": 57,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 57
@@ -109578,6 +109637,7 @@
         "not ported: reftests, and pages that change or need host state": 8
       },
       "skipped": 8,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 8
@@ -109590,6 +109650,7 @@
       "passing": 8,
       "path": "css/selectors/class-prefix-selector-has-matching.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 8,
       "upstreamTotal": 8
@@ -109606,6 +109667,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -109618,6 +109680,7 @@
       "passing": 5,
       "path": "css/selectors/class-prefix-selector-matching-quirks.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -109630,6 +109693,7 @@
       "passing": 18,
       "path": "css/selectors/class-prefix-selector-matching.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 18,
       "upstreamTotal": 18
@@ -109642,6 +109706,7 @@
       "passing": 6,
       "path": "css/selectors/class-prefix-selector-queryselector.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -109658,6 +109723,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109674,6 +109740,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109690,6 +109757,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -109706,6 +109774,7 @@
         "not ported: reftests, and pages that change or need host state": 20
       },
       "skipped": 20,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 20
@@ -109722,6 +109791,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109738,6 +109808,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109754,6 +109825,7 @@
         "not ported: reftests, and pages that change or need host state": 22
       },
       "skipped": 22,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 22
@@ -109770,6 +109842,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109786,6 +109859,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109802,6 +109876,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109818,6 +109893,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109834,6 +109910,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109850,6 +109927,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109866,6 +109944,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109878,6 +109957,7 @@
       "passing": 4,
       "path": "css/selectors/dir-selector-querySelector.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -109894,6 +109974,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109910,6 +109991,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109926,6 +110008,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109942,6 +110025,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109958,6 +110042,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109974,6 +110059,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -109990,6 +110076,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110006,6 +110093,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110022,6 +110110,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110038,6 +110127,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110054,6 +110144,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110070,6 +110161,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110086,6 +110178,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110102,6 +110195,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110118,6 +110212,7 @@
         "not ported: reftests, and pages that change or need host state": 46
       },
       "skipped": 46,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 46
@@ -110134,6 +110229,7 @@
         "not ported: reftests, and pages that change or need host state": 24
       },
       "skipped": 24,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 24
@@ -110146,6 +110242,7 @@
       "passing": 5,
       "path": "css/selectors/first-child.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -110162,6 +110259,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110178,6 +110276,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110194,6 +110293,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110210,6 +110310,7 @@
         "not ported: reftests, and pages that change or need host state": 9
       },
       "skipped": 9,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 9
@@ -110226,6 +110327,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110242,6 +110344,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110258,6 +110361,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110274,6 +110378,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110290,6 +110395,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110306,6 +110412,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110322,6 +110429,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110338,6 +110446,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110354,6 +110463,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110370,6 +110480,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110386,6 +110497,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110402,6 +110514,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110418,6 +110531,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110434,6 +110548,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110450,6 +110565,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110466,6 +110582,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110482,6 +110599,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110498,6 +110616,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110514,6 +110633,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110530,6 +110650,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110546,6 +110667,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110562,6 +110684,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110578,6 +110701,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110594,6 +110718,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110610,6 +110735,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110626,6 +110752,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110642,6 +110769,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110658,6 +110786,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110674,6 +110803,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110690,6 +110820,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110706,6 +110837,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -110722,6 +110854,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -110738,6 +110871,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110754,6 +110888,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110770,6 +110905,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -110786,6 +110922,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110802,6 +110939,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110818,6 +110956,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110834,6 +110973,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110850,6 +110990,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110866,6 +111007,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110882,6 +111024,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110898,6 +111041,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110914,6 +111058,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110930,6 +111075,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110946,6 +111092,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110962,6 +111109,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110978,6 +111126,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -110994,6 +111143,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111010,6 +111160,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111026,6 +111177,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111042,6 +111194,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111058,6 +111211,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111074,6 +111228,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111090,6 +111245,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111106,6 +111262,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111122,6 +111279,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111138,6 +111296,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111154,6 +111313,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111170,6 +111330,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111186,6 +111347,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111202,6 +111364,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111218,6 +111381,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111234,6 +111398,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111250,6 +111415,7 @@
         "not ported: reftests, and pages that change or need host state": 12
       },
       "skipped": 12,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -111266,6 +111432,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111282,6 +111449,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111298,6 +111466,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111314,6 +111483,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111330,6 +111500,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111346,6 +111517,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111362,6 +111534,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111378,6 +111551,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111394,6 +111568,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111410,6 +111585,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111426,6 +111602,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111442,6 +111619,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111458,6 +111636,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111474,6 +111653,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111490,6 +111670,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111506,6 +111687,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -111522,6 +111704,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111534,6 +111717,7 @@
       "passing": 13,
       "path": "css/selectors/has-argument-with-explicit-scope.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 13,
       "upstreamTotal": 13
@@ -111546,6 +111730,7 @@
       "passing": 18,
       "path": "css/selectors/has-basic.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 18,
       "upstreamTotal": 18
@@ -111562,6 +111747,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111578,6 +111764,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111594,6 +111781,7 @@
         "not ported: reftests, and pages that change or need host state": 12
       },
       "skipped": 12,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -111606,6 +111794,7 @@
       "passing": 35,
       "path": "css/selectors/has-relative-argument.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 35,
       "upstreamTotal": 35
@@ -111622,6 +111811,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111638,6 +111828,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111654,6 +111845,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111670,6 +111862,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111686,6 +111879,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111702,6 +111896,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111718,6 +111913,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111734,6 +111930,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111750,6 +111947,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111766,6 +111964,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111782,6 +111981,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111798,6 +111998,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111814,6 +112015,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111830,6 +112032,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111846,6 +112049,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111862,6 +112066,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111878,6 +112083,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111894,6 +112100,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -111906,6 +112113,7 @@
       "passing": 182,
       "path": "css/selectors/heading.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 182,
       "upstreamTotal": 182
@@ -111922,6 +112130,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111938,6 +112147,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -111954,6 +112164,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -111970,6 +112181,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -111986,6 +112198,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112002,6 +112215,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112018,6 +112232,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112034,6 +112249,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112050,6 +112266,7 @@
         "not ported: reftests, and pages that change or need host state": 31
       },
       "skipped": 31,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 31
@@ -112066,6 +112283,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -112082,6 +112300,7 @@
         "not ported: reftests, and pages that change or need host state": 66
       },
       "skipped": 66,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 66
@@ -112098,6 +112317,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112114,6 +112334,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112130,6 +112351,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112146,6 +112368,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112162,6 +112385,7 @@
         "not ported: reftests, and pages that change or need host state": 14
       },
       "skipped": 14,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 14
@@ -112178,6 +112402,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -112194,6 +112419,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -112210,6 +112436,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -112226,6 +112453,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -112242,6 +112470,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -112258,6 +112487,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112274,6 +112504,7 @@
         "not ported: reftests, and pages that change or need host state": 7
       },
       "skipped": 7,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 7
@@ -112290,6 +112521,7 @@
         "not ported: reftests, and pages that change or need host state": 12
       },
       "skipped": 12,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -112306,6 +112538,7 @@
         "not ported: reftests, and pages that change or need host state": 295
       },
       "skipped": 295,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 295
@@ -112322,6 +112555,7 @@
         "not ported: reftests, and pages that change or need host state": 337
       },
       "skipped": 337,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 337
@@ -112338,6 +112572,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -112354,6 +112589,7 @@
         "not ported: reftests, and pages that change or need host state": 211
       },
       "skipped": 211,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 211
@@ -112370,6 +112606,7 @@
         "not ported: reftests, and pages that change or need host state": 295
       },
       "skipped": 295,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 295
@@ -112386,6 +112623,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -112402,6 +112640,7 @@
         "not ported: reftests, and pages that change or need host state": 12
       },
       "skipped": 12,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -112418,6 +112657,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -112434,6 +112674,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -112450,6 +112691,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -112466,6 +112708,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112482,6 +112725,7 @@
         "not ported: reftests, and pages that change or need host state": 36
       },
       "skipped": 36,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 36
@@ -112498,6 +112742,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -112514,6 +112759,7 @@
         "not ported: reftests, and pages that change or need host state": 19
       },
       "skipped": 19,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 19
@@ -112530,6 +112776,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112546,6 +112793,7 @@
         "not ported: reftests, and pages that change or need host state": 71
       },
       "skipped": 71,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 71
@@ -112562,6 +112810,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -112578,6 +112827,7 @@
         "not ported: reftests, and pages that change or need host state": 9
       },
       "skipped": 9,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 9
@@ -112594,6 +112844,7 @@
         "not ported: reftests, and pages that change or need host state": 10
       },
       "skipped": 10,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 10
@@ -112610,6 +112861,7 @@
         "not ported: reftests, and pages that change or need host state": 37
       },
       "skipped": 37,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 37
@@ -112626,6 +112878,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112642,6 +112895,7 @@
         "not ported: reftests, and pages that change or need host state": 21
       },
       "skipped": 21,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 21
@@ -112658,6 +112912,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112674,6 +112929,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -112690,6 +112946,7 @@
         "not ported: reftests, and pages that change or need host state": 41
       },
       "skipped": 41,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 41
@@ -112706,6 +112963,7 @@
         "not ported: reftests, and pages that change or need host state": 56
       },
       "skipped": 56,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 56
@@ -112722,6 +112980,7 @@
         "not ported: reftests, and pages that change or need host state": 39
       },
       "skipped": 39,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 39
@@ -112738,6 +112997,7 @@
         "not ported: reftests, and pages that change or need host state": 72
       },
       "skipped": 72,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 72
@@ -112754,6 +113014,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -112770,6 +113031,7 @@
         "not ported: reftests, and pages that change or need host state": 26
       },
       "skipped": 26,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 26
@@ -112786,6 +113048,7 @@
         "not ported: reftests, and pages that change or need host state": 26
       },
       "skipped": 26,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 26
@@ -112802,6 +113065,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -112818,6 +113082,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112834,6 +113099,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -112850,6 +113116,7 @@
         "not ported: reftests, and pages that change or need host state": 10
       },
       "skipped": 10,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 10
@@ -112866,6 +113133,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112882,6 +113150,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112898,6 +113167,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112914,6 +113184,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -112930,6 +113201,7 @@
         "not ported: reftests, and pages that change or need host state": 476
       },
       "skipped": 476,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 476
@@ -112946,6 +113218,7 @@
         "not ported: reftests, and pages that change or need host state": 21
       },
       "skipped": 21,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 21
@@ -112962,6 +113235,7 @@
         "not ported: reftests, and pages that change or need host state": 12
       },
       "skipped": 12,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 12
@@ -112978,6 +113252,7 @@
         "not ported: reftests, and pages that change or need host state": 20
       },
       "skipped": 20,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 20
@@ -112994,6 +113269,7 @@
         "not ported: reftests, and pages that change or need host state": 7
       },
       "skipped": 7,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 7
@@ -113010,6 +113286,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113026,6 +113303,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113042,6 +113320,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113058,6 +113337,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113074,6 +113354,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -113090,6 +113371,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113106,6 +113388,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113122,6 +113405,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -113138,6 +113422,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -113154,6 +113439,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -113170,6 +113456,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113186,6 +113473,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113202,6 +113490,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113218,6 +113507,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113234,6 +113524,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113250,6 +113541,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113266,6 +113558,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113282,6 +113575,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113298,6 +113592,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113314,6 +113609,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113330,6 +113626,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113346,6 +113643,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113362,6 +113660,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113378,6 +113677,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113394,6 +113694,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113410,6 +113711,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -113426,6 +113728,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -113442,6 +113745,7 @@
         "not ported: reftests, and pages that change or need host state": 460
       },
       "skipped": 460,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 460
@@ -113458,6 +113762,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -113474,6 +113779,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113490,6 +113796,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113506,6 +113813,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113522,6 +113830,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113538,6 +113847,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113554,6 +113864,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113570,6 +113881,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113586,6 +113898,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113602,6 +113915,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113618,6 +113932,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113634,6 +113949,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113650,6 +113966,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113666,6 +113983,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113682,6 +114000,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113698,6 +114017,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113714,6 +114034,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113730,6 +114051,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113746,6 +114068,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113762,6 +114085,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113778,6 +114102,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113794,6 +114119,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113810,6 +114136,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113826,6 +114153,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113842,6 +114170,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113858,6 +114187,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113874,6 +114204,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113890,6 +114221,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113906,6 +114238,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113922,6 +114255,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113938,6 +114272,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113954,6 +114289,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113970,6 +114306,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -113986,6 +114323,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114002,6 +114340,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114018,6 +114357,7 @@
         "not ported: reftests, and pages that change or need host state": 9
       },
       "skipped": 9,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 9
@@ -114034,6 +114374,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -114050,6 +114391,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -114066,6 +114408,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -114082,6 +114425,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114098,6 +114442,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -114114,6 +114459,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114130,6 +114476,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114146,6 +114493,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114162,6 +114510,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114178,6 +114527,7 @@
         "not ported: reftests, and pages that change or need host state": 7
       },
       "skipped": 7,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 7
@@ -114194,6 +114544,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114210,6 +114561,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114226,6 +114578,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114242,6 +114595,7 @@
         "not ported: reftests, and pages that change or need host state": 102
       },
       "skipped": 102,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 102
@@ -114258,6 +114612,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114274,6 +114629,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114290,6 +114646,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -114306,6 +114663,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114322,6 +114680,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114338,6 +114697,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114354,6 +114714,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114366,6 +114727,7 @@
       "passing": 15,
       "path": "css/selectors/is-where-basic.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 15,
       "upstreamTotal": 15
@@ -114378,6 +114740,7 @@
       "passing": 18,
       "path": "css/selectors/is-where-not.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 18,
       "upstreamTotal": 18
@@ -114394,6 +114757,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114410,6 +114774,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -114426,6 +114791,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114438,6 +114804,7 @@
       "passing": 5,
       "path": "css/selectors/last-child.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 5,
       "upstreamTotal": 5
@@ -114454,6 +114821,7 @@
         "not ported: reftests, and pages that change or need host state": 9
       },
       "skipped": 9,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 9
@@ -114470,6 +114838,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114486,6 +114855,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -114502,6 +114872,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -114518,6 +114889,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -114534,6 +114906,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -114550,6 +114923,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -114562,6 +114936,7 @@
       "passing": 1,
       "path": "css/selectors/missing-right-token.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -114578,6 +114953,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -114594,6 +114970,7 @@
         "not ported: reftests, and pages that change or need host state": 20
       },
       "skipped": 20,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 20
@@ -114610,6 +114987,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114626,6 +115004,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114642,6 +115021,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114658,6 +115038,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114674,6 +115055,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114690,6 +115072,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -114706,6 +115089,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114722,6 +115106,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114738,6 +115123,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114754,6 +115140,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114770,6 +115157,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114786,6 +115174,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114802,6 +115191,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114818,6 +115208,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114834,6 +115225,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114850,6 +115242,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114866,6 +115259,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114882,6 +115276,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114898,6 +115293,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114914,6 +115310,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114930,6 +115327,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114946,6 +115344,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114962,6 +115361,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114978,6 +115378,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -114994,6 +115395,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115010,6 +115412,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115026,6 +115429,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115042,6 +115446,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115058,6 +115463,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115074,6 +115480,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115090,6 +115497,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115106,6 +115514,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115122,6 +115531,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115138,6 +115548,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115154,6 +115565,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115170,6 +115582,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115186,6 +115599,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115202,6 +115616,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -115218,6 +115633,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115234,6 +115650,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115250,6 +115667,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115266,6 +115684,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115282,6 +115701,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -115298,6 +115718,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -115314,6 +115735,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -115326,6 +115748,7 @@
       "passing": 12,
       "path": "css/selectors/parsing/invalid-pseudos.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 12,
       "upstreamTotal": 12
@@ -115338,6 +115761,7 @@
       "passing": 112,
       "path": "css/selectors/parsing/parse-anplusb.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 112,
       "upstreamTotal": 112
@@ -115350,6 +115774,7 @@
       "passing": 16,
       "path": "css/selectors/parsing/parse-attribute.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -115362,6 +115787,7 @@
       "passing": 2,
       "path": "css/selectors/parsing/parse-child.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -115374,6 +115800,7 @@
       "passing": 16,
       "path": "css/selectors/parsing/parse-class-prefix.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 16,
       "upstreamTotal": 16
@@ -115386,6 +115813,7 @@
       "passing": 4,
       "path": "css/selectors/parsing/parse-class.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -115398,6 +115826,7 @@
       "passing": 3,
       "path": "css/selectors/parsing/parse-descendant.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -115410,6 +115839,7 @@
       "passing": 3,
       "path": "css/selectors/parsing/parse-focus-visible.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -115422,6 +115852,7 @@
       "passing": 15,
       "path": "css/selectors/parsing/parse-has-class-prefix.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 15,
       "upstreamTotal": 15
@@ -115434,6 +115865,7 @@
       "passing": 1,
       "path": "css/selectors/parsing/parse-has-disallow-nesting-has-inside-has.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -115446,6 +115878,7 @@
       "passing": 3,
       "path": "css/selectors/parsing/parse-has-forgiving-selector.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -115458,6 +115891,7 @@
       "passing": 4,
       "path": "css/selectors/parsing/parse-has-slotted.tentative.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 23,
       "upstreamTotal": 23
@@ -115470,6 +115904,7 @@
       "passing": 29,
       "path": "css/selectors/parsing/parse-has.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 29,
       "upstreamTotal": 29
@@ -115482,6 +115917,7 @@
       "passing": 28,
       "path": "css/selectors/parsing/parse-heading.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 28,
       "upstreamTotal": 28
@@ -115494,6 +115930,7 @@
       "passing": 3,
       "path": "css/selectors/parsing/parse-id.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -115506,6 +115943,7 @@
       "passing": 45,
       "path": "css/selectors/parsing/parse-is-where.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 45,
       "upstreamTotal": 45
@@ -115518,6 +115956,7 @@
       "passing": 6,
       "path": "css/selectors/parsing/parse-is.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -115530,6 +115969,7 @@
       "passing": 26,
       "path": "css/selectors/parsing/parse-not.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 26,
       "upstreamTotal": 26
@@ -115542,6 +115982,7 @@
       "passing": 32,
       "path": "css/selectors/parsing/parse-part.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 32,
       "upstreamTotal": 32
@@ -115554,6 +115995,7 @@
       "passing": 3,
       "path": "css/selectors/parsing/parse-sibling.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -115566,6 +116008,7 @@
       "passing": 19,
       "path": "css/selectors/parsing/parse-slotted.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 19,
       "upstreamTotal": 19
@@ -115578,6 +116021,7 @@
       "passing": 24,
       "path": "css/selectors/parsing/parse-state.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 24,
       "upstreamTotal": 24
@@ -115590,6 +116034,7 @@
       "passing": 3,
       "path": "css/selectors/parsing/parse-universal.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 3,
       "upstreamTotal": 3
@@ -115602,6 +116047,7 @@
       "passing": 6,
       "path": "css/selectors/parsing/parse-where.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -115618,6 +116064,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115630,6 +116077,7 @@
       "passing": 2,
       "path": "css/selectors/pseudo-enabled-disabled.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 4,
       "upstreamTotal": 4
@@ -115642,6 +116090,7 @@
       "passing": 6,
       "path": "css/selectors/query/query-is.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -115654,6 +116103,7 @@
       "passing": 6,
       "path": "css/selectors/query/query-where.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 6,
       "upstreamTotal": 6
@@ -115670,6 +116120,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115686,6 +116137,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115702,6 +116154,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115718,6 +116171,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -115734,6 +116188,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115750,6 +116205,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115766,6 +116222,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115778,6 +116235,7 @@
       "passing": 1,
       "path": "css/selectors/selector-after-font-family.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -115794,6 +116252,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -115810,6 +116269,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115826,6 +116286,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115842,6 +116303,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115858,6 +116320,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115874,6 +116337,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115890,6 +116354,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115906,6 +116371,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115922,6 +116388,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115938,6 +116405,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -115954,6 +116422,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115970,6 +116439,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -115986,6 +116456,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116002,6 +116473,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116018,6 +116490,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116034,6 +116507,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116050,6 +116524,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116066,6 +116541,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116082,6 +116558,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116098,6 +116575,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116114,6 +116592,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116130,6 +116609,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116146,6 +116626,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116162,6 +116643,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116178,6 +116660,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116194,6 +116677,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116210,6 +116694,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116226,6 +116711,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116242,6 +116728,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116258,6 +116745,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116274,6 +116762,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116290,6 +116779,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116306,6 +116796,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116322,6 +116813,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116338,6 +116830,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116354,6 +116847,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116370,6 +116864,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116386,6 +116881,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116402,6 +116898,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116418,6 +116915,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116430,6 +116928,7 @@
       "passing": 10,
       "path": "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 10,
       "upstreamTotal": 10
@@ -116446,6 +116945,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116462,6 +116962,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116478,6 +116979,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -116494,6 +116996,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116510,6 +117013,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116526,6 +117030,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116542,6 +117047,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116558,6 +117064,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116574,6 +117081,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116590,6 +117098,7 @@
         "not ported: reftests, and pages that change or need host state": 2
       },
       "skipped": 2,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 2
@@ -116606,6 +117115,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -116622,6 +117132,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116638,6 +117149,7 @@
         "not ported: reftests, and pages that change or need host state": 8
       },
       "skipped": 8,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 8
@@ -116654,6 +117166,7 @@
         "not ported: reftests, and pages that change or need host state": 3
       },
       "skipped": 3,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 3
@@ -116670,6 +117183,7 @@
         "not ported: reftests, and pages that change or need host state": 5
       },
       "skipped": 5,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 5
@@ -116686,6 +117200,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116702,6 +117217,7 @@
         "not ported: reftests, and pages that change or need host state": 4
       },
       "skipped": 4,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -116718,6 +117234,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116734,6 +117251,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116750,6 +117268,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116766,6 +117285,7 @@
         "not ported: reftests, and pages that change or need host state": 6
       },
       "skipped": 6,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 6
@@ -116782,6 +117302,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1
@@ -116798,6 +117319,7 @@
         "not ported: reftests, and pages that change or need host state": 1
       },
       "skipped": 1,
+      "spec": "selectors-4",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 1

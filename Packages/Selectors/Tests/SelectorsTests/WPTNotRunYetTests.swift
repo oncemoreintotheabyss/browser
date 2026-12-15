@@ -20,6 +20,8 @@ import WPTSubtests
     "css/selectors/class-prefix-selector-matching-quirks.tentative.html",
     "css/selectors/class-prefix-selector-matching.tentative.html",
     "css/selectors/class-prefix-selector-queryselector.tentative.html",
+    "css/selectors/dir-pseudo-on-bdi-element.html",
+    "css/selectors/dir-selector-auto.html",
     "css/selectors/dir-selector-querySelector.html",
     "css/selectors/first-child.html",
     "css/selectors/first-of-type.html",

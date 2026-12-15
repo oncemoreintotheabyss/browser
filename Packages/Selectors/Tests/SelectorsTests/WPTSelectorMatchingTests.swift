@@ -23,6 +23,8 @@ struct WPTSelectorMatchingTests {
     "css/selectors/class-prefix-selector-matching-quirks.tentative.html",
     "css/selectors/class-prefix-selector-matching.tentative.html",
     "css/selectors/class-prefix-selector-queryselector.tentative.html",
+    "css/selectors/dir-pseudo-on-bdi-element.html",
+    "css/selectors/dir-selector-auto.html",
     "css/selectors/dir-selector-querySelector.html",
     "css/selectors/first-child.html",
     "css/selectors/first-of-type.html",
@@ -46,8 +48,7 @@ struct WPTSelectorMatchingTests {
     "css/selectors/query/query-is.html",
     "css/selectors/query/query-where.html",
     "css/selectors/selector-after-font-family.html",
-    "css/selectors/selector-placeholder-shown-emptify-placeholder.html",
-    "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
+    "css/selectors/selector-placeholder-shown-emptify-placeholder.html",    "css/selectors/selectors-4/lang-singleton-subtag-matching.html",
   ]
 
   @MainActor

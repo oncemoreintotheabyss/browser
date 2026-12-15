@@ -1,0 +1,6 @@
+Local async redirect to remote origin
+Local sync redirect to remote origin
+Remote async redirect to local origin
+Remote async redirect to same remote origin
+Remote sync redirect to local origin
+Remote sync redirect to same remote origin

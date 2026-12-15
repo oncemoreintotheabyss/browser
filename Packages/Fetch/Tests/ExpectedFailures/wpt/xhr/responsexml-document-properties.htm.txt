@@ -1,0 +1,25 @@
+(harness)
+Test document URL properties after redirect
+Test document URL properties of document with <base> after redirect
+URL
+all
+baseURI
+body
+contentType
+cookie
+cookie (after setting it)
+defaultView
+doctype
+documentURI
+domain
+forms should be an object
+images should be an object
+implementation should be an object
+lastModified set to related HTTP header if provided
+lastModified set to time of response if no HTTP header provided
+links should be an object
+location
+readyState
+referrer
+styleSheets should be an object
+title

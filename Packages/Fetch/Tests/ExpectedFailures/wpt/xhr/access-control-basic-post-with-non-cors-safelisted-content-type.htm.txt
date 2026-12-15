@@ -1,0 +1,2 @@
+CORS request with non-safelisted content type sends preflight and fails
+Same-origin request with non-safelisted content type succeeds

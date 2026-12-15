@@ -1,0 +1,2 @@
+(harness)
+XMLHttpRequest: timeout event and cross-origin request

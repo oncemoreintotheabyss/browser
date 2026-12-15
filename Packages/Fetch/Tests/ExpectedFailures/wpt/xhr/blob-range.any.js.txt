@@ -1,0 +1,27 @@
+A blob range request with no end.
+A blob range request with no start.
+A blob range request with no type.
+A simple blob range request with whitespace.
+A simple blob range request.
+Blob content with short content and a large range end
+Blob content with short content and a large range start
+Blob content with short content and a range end matching content length
+Blob content with short content and a range start matching the content length
+Blob range end should be an ASCII digit
+Blob range request with multiple range values
+Blob range request with multiple range values and whitespace
+Blob range request with short range end
+Blob range request with trailing comma
+Blob range should have a dash
+Blob range should include '-'
+Blob range should include '='
+Blob range should include 'bytes='
+Blob range start should be an ASCII digit
+Blob range with incorrect range header
+Blob range with incorrect range header #2
+Blob range with incorrect range header #3
+Blob range with no start or end
+Blob range with no value
+Blob range with whitespace after hyphen
+Blob range with whitespace around equals sign
+Blob range with whitespace before and after hyphen

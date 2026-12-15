@@ -1,0 +1,1 @@
+Response with CORS-safelisted headers

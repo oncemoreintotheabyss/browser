@@ -1,0 +1,14 @@
+sending a BigInt64Array backed by a SharedArrayBuffer
+sending a BigUint64Array backed by a SharedArrayBuffer
+sending a DataView backed by a SharedArrayBuffer
+sending a Float16Array backed by a SharedArrayBuffer
+sending a Float32Array backed by a SharedArrayBuffer
+sending a Float64Array backed by a SharedArrayBuffer
+sending a Int16Array backed by a SharedArrayBuffer
+sending a Int32Array backed by a SharedArrayBuffer
+sending a Int8Array backed by a SharedArrayBuffer
+sending a SharedArrayBuffer
+sending a Uint16Array backed by a SharedArrayBuffer
+sending a Uint32Array backed by a SharedArrayBuffer
+sending a Uint8Array backed by a SharedArrayBuffer
+sending a Uint8ClampedArray backed by a SharedArrayBuffer

@@ -1,0 +1,3 @@
+XMLHttpRequest: abort() during DONE (async)
+XMLHttpRequest: abort() during DONE (sync aborted in readystatechange)
+XMLHttpRequest: abort() during DONE (sync)

@@ -1,0 +1,1 @@
+responseText uses a UTF-16LE byte order mark split across chunks

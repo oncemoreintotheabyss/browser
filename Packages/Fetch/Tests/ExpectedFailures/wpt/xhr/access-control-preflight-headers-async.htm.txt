@@ -1,0 +1,1 @@
+Preflighted async request with custom header

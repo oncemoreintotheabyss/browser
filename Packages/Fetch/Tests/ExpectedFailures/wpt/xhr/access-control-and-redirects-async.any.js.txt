@@ -1,0 +1,7 @@
+Preflighted request is redirected to a response with Access-Control-Allow-Origin=*
+Preflighted request is redirected to a response with Access-Control-Allow-Origin=* and header allowed
+Request is redirect to a bad URL
+Request is redirected to a response with Access-Control-Allow-Origin=*
+Request is redirected to a same-origin resource file
+Request is redirected without CORS headers to a response with Access-Control-Allow-Origin=*
+Request with user info is redirected to a response with Access-Control-Allow-Origin=*

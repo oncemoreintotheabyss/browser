@@ -1,0 +1,4 @@
+XMLHttpRequest: send() - Redirects (no Location header) (301)
+XMLHttpRequest: send() - Redirects (no Location header) (302)
+XMLHttpRequest: send() - Redirects (no Location header) (303)
+XMLHttpRequest: send() - Redirects (no Location header) (307)

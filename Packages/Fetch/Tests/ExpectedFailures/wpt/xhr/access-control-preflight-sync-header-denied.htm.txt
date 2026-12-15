@@ -1,0 +1,2 @@
+(harness)
+Sync request denied at preflight

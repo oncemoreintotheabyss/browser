@@ -89,6 +89,9 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   The failures need `TextDecoder` (#808), BYOB readers, or `pipeTo()` (#1473); `location` (#1550), which `get-host-info.sub.js` reads, and wptserve's substitutions in it (#1482); `URL` (#975); frames; or a streamed `fetch()` (#1483).
   Every page is `http://web-platform.test:8000`, so an `.https.` or `.h2.` file runs over HTTP/1.1 without TLS.
   `abort/general.any.js` is not run: with `location` it fetches `infinite-slow-response.py` and aborts it, and until a fetch in flight can be aborted (#1483) the page waits on that answer forever.
+- The `xhr/` files that need no frames, workers, or XHTML parsing, run whole the same way (`WPTXMLHttpRequestTests`, #1597), through the bindings' `XMLHttpRequest`; a synchronous request goes through `WPTPageFetcher.fetchSynchronously`.
+  Two timeout files are not run, since a page's virtual clock stands still while a fetch is pending (#1663).
+  The failures need `location` (#1550), `URL` (#975), XML documents (#1659), `FormData` from a form (#1660), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), HTTP/2 (#1664), frames, or workers.
 
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does).
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).

@@ -1,0 +1,1 @@
+Basic async cross-origin XHR request

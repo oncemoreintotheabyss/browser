@@ -1,0 +1,1 @@
+Preflight request must not contain any cookie header

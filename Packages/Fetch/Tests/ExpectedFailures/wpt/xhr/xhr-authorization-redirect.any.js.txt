@@ -1,0 +1,4 @@
+(harness)
+getAuthorizationHeaderValue - cross origin redirection
+getAuthorizationHeaderValue - no redirection
+getAuthorizationHeaderValue - same origin redirection

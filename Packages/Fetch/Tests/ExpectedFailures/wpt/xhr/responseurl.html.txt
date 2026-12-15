@@ -1,0 +1,2 @@
+404 response has proper responseURL
+Redirected response has proper responseURL

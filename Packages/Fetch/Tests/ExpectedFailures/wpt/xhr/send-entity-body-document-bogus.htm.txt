@@ -1,0 +1,5 @@
+(harness)
+Serializing documents through XMLHttpRequest: ''
+Serializing documents through XMLHttpRequest: '<test:test test:test="gee" x="\u{FFFD}"/>'
+Serializing documents through XMLHttpRequest: '<test:test test:test="gee"/>'
+Serializing documents through XMLHttpRequest: '<test:test/>'

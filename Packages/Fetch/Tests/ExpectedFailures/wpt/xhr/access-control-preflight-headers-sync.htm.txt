@@ -1,0 +1,1 @@
+Preflighted sync request with custom header

@@ -1,0 +1,5 @@
+(harness)
+Upload events registered on time (http://www1.{{host}}:{{ports[http][0]}}/xhr/resources/corsenabled.py)
+Upload events registered on time (resources/redirect.py?code=307&location=http://www1.{{host}}:{{ports[http][0]}}/xhr/resources/corsenabled.py)
+Upload events registered too late (http://www1.{{host}}:{{ports[http][0]}}/xhr/resources/corsenabled.py)
+Upload events registered too late (resources/redirect.py?code=307&location=http://www1.{{host}}:{{ports[http][0]}}/xhr/resources/corsenabled.py)

@@ -17,9 +17,13 @@ import WPTSubtests
     "xhr",
   ]
 
-  /// The upstream test files whose cases a ratchet here checks: ported by hand, or run
-  /// through the data file they read, whose cases are reported instead.
-  static let filesRun: Set<String> = [
+  /// The upstream test files whose cases a ratchet here checks.
+  static let filesRun = filesRunHere.union(WPTXMLHttpRequestTests.files)
+
+  /// The upstream test files whose cases a ratchet here checks, other than the `xhr/` files:
+  /// ported by hand, run whole, or run through the data file they read, whose cases are
+  /// reported instead.
+  static let filesRunHere: Set<String> = [
     "cors/access-control-expose-headers-parsing.window.js",
     "cors/cors-safelisted-request-header.any.js",
     "fetch/api/abort/cache.https.any.js",

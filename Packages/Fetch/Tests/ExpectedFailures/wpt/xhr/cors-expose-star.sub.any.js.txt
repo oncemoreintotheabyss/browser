@@ -1,0 +1,4 @@
+(harness)
+* can be one of several values
+* for credentialed fetches only matches literally
+Basic Access-Control-Expose-Headers: * support

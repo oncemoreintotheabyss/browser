@@ -1,0 +1,2 @@
+Cross-origin request denied
+Same-origin request accepted

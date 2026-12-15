@@ -1,0 +1,1 @@
+XMLHttpRequest: anonymous mode unsupported

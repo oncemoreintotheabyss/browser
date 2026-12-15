@@ -26,6 +26,7 @@ These suites run:
 - WPT mixed content and upgrade-insecure-requests: their generated files, from the top-level document and from the frames, srcdoc documents, and workers they nest, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
 - WPT CSP generated files.
 - WPT X-Frame-Options (ported).
+- WPT XMLHttpRequest: the `xhr/` files that need no frames, workers, or XHTML, through the JavaScript bindings' `XMLHttpRequest` over Fetch.
 - The http-state cookie parser corpus.
 - HTTP caching tests (browser).
 
@@ -39,6 +40,7 @@ The URLSearchParams files run whole, through the JavaScript bindings' `URLSearch
 - Proxy authentication works for HTTP proxies that ask for Basic or Digest credentials; CONNECT and SOCKS proxies get no credentials, and Negotiate and NTLM are not answered.
 - Server authentication answers Basic only, and remembers credentials per origin rather than per realm and path.
 - An HSTS preload list, service workers.
+- `XMLHttpRequest` has no XML document responses, no `FormData` from a form, and no timeouts in the test pages' virtual clock.
 - `URLPattern` is not exposed to scripts yet, and its regular expressions follow ICU where ICU and ECMAScript differ (an optional group that matches the empty string, some syntax ECMAScript rejects).
 - The app does not give Fetch an HSTS store, so HSTS is not enforced in the browser. Navigations carry no client, so CSP's navigation checks do not run, and violations are not reported.
 

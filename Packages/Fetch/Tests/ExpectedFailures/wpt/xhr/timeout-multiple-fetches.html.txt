@@ -1,0 +1,2 @@
+CORS preflights should not reset the timer
+Redirects should not reset the timer

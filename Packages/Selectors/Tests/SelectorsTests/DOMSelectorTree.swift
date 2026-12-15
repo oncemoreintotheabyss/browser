@@ -158,12 +158,18 @@ struct DOMSelectorTree: SelectorTree {
   }
 
   /// The nearest `dir` attribute that says `ltr` or `rtl`, and left to
-  /// right when there is none. HTML's rule also knows `dir=auto`.
+  /// right when there is none. The attribute's value is ASCII
+  /// case-insensitive. HTML's rule also knows `dir=auto`.
   func directionality(of element: NodeID) -> Directionality? {
-    switch nearestAttribute("dir", from: element) {
-    case "rtl": .rightToLeft
-    default: .leftToRight
+    var candidate: NodeID? = element
+    while let node = candidate {
+      switch tree.attribute(localName: "dir", namespace: nil, of: node)?.lowercased() {
+      case "ltr": return .leftToRight
+      case "rtl": return .rightToLeft
+      default: candidate = parent(of: node)
+      }
     }
+    return .leftToRight
   }
 
   /// The language the element's own attributes say, if they say one.
@@ -174,16 +180,5 @@ struct DOMSelectorTree: SelectorTree {
     let namespace = tree.namespaceURI(of: element)
     guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
     return tree.attribute(localName: "lang", namespace: nil, of: element)
-  }
-
-  private func nearestAttribute(_ name: String, from element: NodeID) -> String? {
-    var candidate: NodeID? = element
-    while let node = candidate {
-      if let value = tree.attribute(localName: name, namespace: nil, of: node) {
-        return value
-      }
-      candidate = parent(of: node)
-    }
-    return nil
   }
 }

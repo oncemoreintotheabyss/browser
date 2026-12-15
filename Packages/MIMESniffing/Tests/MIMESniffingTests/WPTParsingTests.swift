@@ -19,19 +19,33 @@ import Testing
 
   @Test func requestAndResponse() throws {
     var outcomes: [(name: String, outcome: Outcome)] = []
+    var errata = try WPTConformance.errata(Self.upstreamFile)
+    var errataApplied = 0
     for fileName in ["mime-types.json", "generated-mime-types.json"] {
       let cases = try MIMETypeTests.parsingFile(fileName).cases().map(\.input)
       for testCase in cases where Self.isHeaderValue(testCase.input) {
-        let extracted = MIMEType.extract(fromContentType: testCase.input)?.serialized
-        outcomes.append(
-          (
-            name: testCase.input + " (Request/Response)",
-            outcome: .comparing(expected: testCase.output ?? "", actual: extracted ?? "")
-          ))
+        let name = testCase.input + " (Request/Response)"
+        var outcome = Self.outcome(of: testCase)
+        if let erratum = errata.removeValue(forKey: CaseID.oneLine(name)) {
+          #expect(outcome != .pass, "\(name) passes as upstream states it: delete the erratum")
+          outcome =
+            try erratum.corrected(as: MIMETypeTests.ParsingCase.self).map(Self.outcome(of:))
+            ?? .skip(.other("upstream is wrong, and the correction cannot be stated"))
+          errataApplied += 1
+        }
+        outcomes.append((name: name, outcome: outcome))
       }
     }
+    #expect(errata.isEmpty, "Errata that name no case: \(errata.keys.sorted())")
     #expect(WPTNotRunYetTests.filesRun.contains(Self.upstreamFile))
-    try WPTConformance.checkPortedPart(Self.upstreamFile, outcomes: outcomes)
+    try WPTConformance.checkPortedPart(
+      Self.upstreamFile, outcomes: outcomes, errata: errataApplied)
+  }
+
+  /// The type of a body whose one header is `Content-Type: <input>`, against the output.
+  static func outcome(of testCase: MIMETypeTests.ParsingCase) -> Outcome {
+    let extracted = MIMEType.extract(fromContentType: testCase.input)?.serialized
+    return .comparing(expected: testCase.output ?? "", actual: extracted ?? "")
   }
 
   /// What the file's `isByteCompatible` calls "compatible": no leading or trailing HTTP

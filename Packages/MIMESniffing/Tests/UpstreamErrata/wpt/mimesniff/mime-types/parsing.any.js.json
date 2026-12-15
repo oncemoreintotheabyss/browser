@@ -1,0 +1,16 @@
+[
+  {
+    "id": "x/x;,=x;bonus=x (Request/Response)",
+    "upstreamExpects": "The body's type is `x/x;bonus=x`: the header value parsed whole, as one MIME type.",
+    "correct": "`x/x`: Fetch's \"extract a MIME type\" splits the value at the comma, `x/x;` parses as `x/x`, and `=x;bonus=x` is not a MIME type and is skipped.",
+    "evidence": "Fetch standard, \"extract a MIME type\": the values are the result of getting, decoding, and splitting `Content-Type`, which splits at commas outside quoted strings, and a value that fails to parse is skipped. Firefox and Safari give `x/x` (wpt.fyi, 2026-12-14). The data file's `output` is right for parsing the string as one MIME type (the \"(Blob/File)\" half), not for a header.",
+    "corrected": { "input": "x/x;,=x;bonus=x", "output": "x/x" }
+  },
+  {
+    "id": "x/x;x=,;bonus=x (Request/Response)",
+    "upstreamExpects": "The body's type is `x/x;x=\",\";bonus=x`: the header value parsed whole, as one MIME type.",
+    "correct": "`x/x`: Fetch's \"extract a MIME type\" splits the value at the comma, `x/x;x=` parses as `x/x`, and `;bonus=x` is not a MIME type and is skipped.",
+    "evidence": "Fetch standard, \"extract a MIME type\": the values are the result of getting, decoding, and splitting `Content-Type`, which splits at commas outside quoted strings, and a value that fails to parse is skipped. Firefox and Safari give `x/x` (wpt.fyi, 2026-12-14). The data file's `output` is right for parsing the string as one MIME type (the \"(Blob/File)\" half), not for a header.",
+    "corrected": { "input": "x/x;x=,;bonus=x", "output": "x/x" }
+  }
+]

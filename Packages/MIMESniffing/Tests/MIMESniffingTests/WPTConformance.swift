@@ -64,6 +64,7 @@ enum WPTConformance {
   static func checkPortedPart(
     _ path: String,
     outcomes: [(name: String, outcome: Outcome)],
+    errata: Int = 0,
     sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
     let ported = numbered(outcomes)
@@ -75,7 +76,18 @@ enum WPTConformance {
     for name in ported.keys.sorted() where !upstream.contains(name) {
       Issue.record("\(path): no upstream subtest is named \(name)", sourceLocation: sourceLocation)
     }
-    try ratchet(path).check(results, sourceLocation: sourceLocation)
+    try ratchet(path).check(results, errata: errata, sourceLocation: sourceLocation)
+  }
+
+  /// A file's upstream errata, by case ID, from `Tests/UpstreamErrata/`, for a runner that
+  /// applies them itself: one whose cases are known only once they have run.
+  static func errata(_ path: String) throws -> [String: Erratum] {
+    let file = folders.upstreamErrataList(for: row(path))
+    guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else {
+      return [:]
+    }
+    let list = try JSONDecoder().decode([Erratum].self, from: Data(contentsOf: file))
+    return Dictionary(list.map { ($0.id, $0) }) { first, _ in first }
   }
 
   /// The outcomes by ID, a repeated name numbered as `WPTSubtestCases` numbers it.

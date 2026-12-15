@@ -1,0 +1,18 @@
+[
+  {
+    "id": "application/font-off",
+    "upstreamExpects": "`application/font-off` is a font MIME type.",
+    "correct": "`application/font-otf` is; `application/font-off` was a typo in the standard's list, fixed in 2025.",
+    "evidence": "The MIME Sniffing Standard's font MIME type list says `application/font-otf` (whatwg/mimesniff commit 1e18dd2c, \"Update legacy OTF essence\", fixing whatwg/mimesniff#165, where the editors agreed it was a typo and noted that this file copied it).",
+    "link": "https://github.com/whatwg/mimesniff/issues/165",
+    "corrected": { "input": "application/font-otf", "groups": ["font"] }
+  },
+  {
+    "id": "application/font-off;x=x",
+    "upstreamExpects": "`application/font-off;x=x` is a font MIME type.",
+    "correct": "`application/font-otf;x=x` is; `application/font-off` was a typo in the standard's list, fixed in 2025.",
+    "evidence": "The MIME Sniffing Standard's font MIME type list says `application/font-otf` (whatwg/mimesniff commit 1e18dd2c, \"Update legacy OTF essence\", fixing whatwg/mimesniff#165, where the editors agreed it was a typo and noted that this file copied it).",
+    "link": "https://github.com/whatwg/mimesniff/issues/165",
+    "corrected": { "input": "application/font-otf;x=x", "groups": ["font"] }
+  }
+]

@@ -31,14 +31,14 @@ How many pass is on [the conformance site's "wpt mimesniff" page](https://oncemo
 
 - `mimesniff/mime-types/resources/mime-types.json` and `generated-mime-types.json`: parsing, serializing, and the encoding of the `charset` parameter.
 - `mimesniff/mime-types/parsing.any.js`, the "(Request/Response)" tests of the inputs that are header values, run over the same two data files by `WPTParsingTests`: the type of a body whose one header is `Content-Type: <input>` is Fetch's "extract a MIME type", serialized.
-  The failures, `x/x;,=x;bonus=x` and `x/x;x=,;bonus=x`, expect the whole value parsed as one MIME type, but extraction splits a header value at commas outside quotes, so the second half fails to parse and `x/x` is the result.
+  `x/x;,=x;bonus=x` and `x/x;x=,;bonus=x` expect the whole value parsed as one MIME type, but extraction splits a header value at commas outside quotes, so the second half fails to parse and `x/x` is the result: they are upstream errata in `Tests/UpstreamErrata/`, which `WPTParsingTests` applies itself.
   Only these subtests are reported here, with an upstream total of their own (#1300): Fetch runs the page whole through WPTTestharness and reports the rest, "Loading data…", the "(Blob/File)" half, and the inputs that are not header values, whose tests check that `Request` and `Response` throw (Fetch's header value check).
 - `fetch/content-type/resources/content-types.json`: extracting a MIME type from several `Content-Type` headers.
   Checked but not reported: Fetch reports these cases under `response.window.js`, the test file that reads them.
 - `mimesniff/mime-types/resources/mime-groups.json`: every group of every type.
-  The failures: `application/font-off` (twice) is in upstream's font group, but the standard's list says `application/font-otf`; the standard wins.
+  `application/font-off` (twice) is in upstream's font group, but the standard's list says `application/font-otf`: they are upstream errata in `Tests/UpstreamErrata/`, checked as `font-otf`.
 - `mimesniff/sniffing/*.window.js`, ported by hand to `Tests/Fixtures/WPT/mimesniff/sniffing/`, one JSON file per upstream file: each case names the resource in `Suites/wpt`, the `Content-Type` wptserve sends with it, and the computed type the test's assertions imply.
-  `html.window.js`; `mislabeled-binary-resource.tentative.window.js` (its test that reads a `fetch()` response's header, which sniffing never changes, is not ported); `html-comment.tentative.window.js`, which fails: it proposes sniffing `<!--` followed by any byte, and the standard requires a tag-terminating byte.
+  `html.window.js`; `mislabeled-binary-resource.tentative.window.js` (its test that reads a `fetch()` response's header, which sniffing never changes, is not ported); `html-comment.tentative.window.js`, which proposes sniffing `<!--` followed by any byte where the standard requires a tag-terminating byte, and which this package follows, as browsers do (whatwg/mimesniff#205).
 - `mimesniff/media/media-sniff.window.js`, ported as code by `WPTMediaSniffingTests`.
   Seven audio files, each served with six `Content-Type` values, must load in `<audio>`: the rules for sniffing audio and video specifically, given the file's bytes and the extracted type, must compute an audio or video type.
   Those rules do not ask what the user agent supports, so the "Audio and video support" seam does not matter here.

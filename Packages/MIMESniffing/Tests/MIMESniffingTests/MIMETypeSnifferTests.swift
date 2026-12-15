@@ -16,6 +16,7 @@ import Testing
     ("gzip.gz", "application/x-gzip"),
     ("html-bold.html", "text/html"),
     ("html-comment.html", "text/html"),
+    ("html-comment-without-terminator.html", "text/html"),
     ("html-doctype-after-whitespace.html", "text/html"),
     ("html-paragraph-uppercase.html", "text/html"),
     ("mp3-without-id3.mp3", "audio/mpeg"),

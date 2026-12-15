@@ -1,2 +1,0 @@
-application/font-off
-application/font-off;x=x

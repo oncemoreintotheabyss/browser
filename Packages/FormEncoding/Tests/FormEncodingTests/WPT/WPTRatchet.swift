@@ -2,6 +2,7 @@ import ConformanceRunner
 import Foundation
 import Testing
 import WPTSubtests
+import WPTTestharness
 
 /// Holds one ported upstream test file to its list of expected failures, on ConformanceRunner.
 ///
@@ -36,6 +37,33 @@ struct WPTRatchet {
       Issue.record("\(path): no upstream subtest is named \(id)", sourceLocation: sourceLocation)
     }
   }
+
+  /// Holds a file run whole through `WPTTestharness` to its list, as a ported file is held:
+  /// the page's subtests matched to upstream's by name, one the page did not register
+  /// skipped, and the harness's own case added when the harness did not complete cleanly.
+  static func check(
+    _ results: TestharnessResults, path: String, sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let harnessID = TestharnessResults.harnessCaseID
+    let caseResults = results.caseResults
+    let subtests = caseResults.filter { $0.id != harnessID }.map {
+      (name: $0.id, outcome: $0.outcome)
+    }
+    let (matched, unknownNames) = try WPTPortedFile(file: file).matched(
+      subtests, notPorted: notRegistered)
+    let harness = caseResults.filter { $0.id == harnessID }
+    let row = ReportRow(
+      name: "wpt url URLSearchParams", area: .url, suite: "wpt", path: path, spec: "url")
+    try Ratchet(row: row, folders: folders).check(
+      matched + harness, sourceLocation: sourceLocation)
+    for name in unknownNames {
+      Issue.record("\(path): no upstream subtest is named \(name)", sourceLocation: sourceLocation)
+    }
+  }
+
+  /// Why a subtest of a file run whole has no outcome.
+  static let notRegistered = SkipReason.other("not registered by the page")
 
   /// Why a subtest is not ported: each port says what it leaves out.
   static let notPorted = SkipReason.needsFeature(

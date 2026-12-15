@@ -25,21 +25,23 @@ Exposed, all `Sendable` values:
 
 Consumed: nothing from this repo.
 The standard library only.
-The tests use WebURL.
+The tests use WebURL, and to run pages, WPTTestharness, JavaScriptCoreEngine, Fetch, and MIMESniffing.
 
 ## Conformance
 
 The form encodings have no upstream suite that fits: web-platform-tests checks them through `FormData` and form submission in a browser, which needs JavaScript or a running engine.
 Their tests are hand-written from the standards' algorithms, one file per encoding.
 
-`URLSearchParams` and the urlencoded parser run the subtests of web-platform-tests' `url/urlencoded-parser.any.js` and `url/urlsearchparams-*.any.js` that need no JavaScript binding, `FormData`, or Fetch body, ported by hand into `Tests/FormEncodingTests/WPT/`, one file per upstream file.
-The subtests that link a `URLSearchParams` to a URL's `searchParams` go through `LinkedURL`, a copy of WebURL's test helper of that name.
-Each port lists what it leaves out.
-`script/bootstrap` fetches the `url` folder at WebURL's pinned commit so that the tests can find each ported file's upstream subtests and the conformance report can name the commit.
-The ratchet is ConformanceRunner's: a file's cases are its upstream subtests, named by `WPTSubtests` (a test-only dependency), the ported ones run and the rest skipped, and a ported subtest whose name upstream does not have fails the test.
+`URLSearchParams` and the urlencoded parser are measured by web-platform-tests' `url/urlencoded-parser.any.js` and `url/urlsearchparams-*.any.js`, which `URLSearchParamsPageTests` runs whole through WPTTestharness, in JavaScriptCore.
+The page's `URLSearchParams` and form bodies reach this package through `PageForms`, its `URL` reaches WebURL through `PageURLs`, and its `Request` and `Response` reach Fetch's header rules and MIMESniffing's parser through `PageHeaderRules` and `PageMIMETypes`.
+`script/bootstrap` fetches the `url` and `resources` folders at WebURL's pinned commit.
+The ratchet is ConformanceRunner's: a file's cases are its upstream subtests, named by `WPTSubtests`, the page's results matched to them by name, a subtest the page does not register skipped, and the harness's own case added when it does not complete cleanly.
 It reports each file as `wpt url URLSearchParams`; expected failures would go in `Tests/ExpectedFailures/wpt/url/<upstream file>.txt`, and there are none.
 
-How many are ported and how many pass is on [the conformance site's "wpt url URLSearchParams" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-url-urlsearchparams/).
+The subtests that need no binding are also ported by hand into `Tests/FormEncodingTests/WPT/`, one file per upstream file, and checked directly against this package's `URLSearchParams` without being reported.
+The ones that link a `URLSearchParams` to a URL's `searchParams` go through `LinkedURL`, a copy of WebURL's test helper of that name.
+
+How many pass is on [the conformance site's "wpt url URLSearchParams" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-url-urlsearchparams/).
 
 ## Decisions
 

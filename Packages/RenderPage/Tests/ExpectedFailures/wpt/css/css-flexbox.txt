@@ -362,7 +362,6 @@ intrinsic-size/row-010.html
 intrinsic-size/row-wrap-002.tentative.html
 justify-content-sideways-001.html
 multiline-reverse-wrap-baseline.html
-multiline-shrink-to-fit.html
 nested-flex-image-loading-invalidates-intrinsic-sizes.html
 ortho-table-item-001.html
 overflow-top-left.html

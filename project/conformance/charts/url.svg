@@ -30,11 +30,11 @@ text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Aria
 <text x="48" y="101.3" text-anchor="end">10K</text>
 <line class="grid" x1="56" y1="60.0" x2="512" y2="60.0"/>
 <text x="48" y="64.0" text-anchor="end">15K</text>
-<polygon class="wash" points="466.4,172 466.4,97.2 512.0,97.2 512.0,172"/>
-<polyline class="line" points="466.4,97.2 512.0,97.2"/>
+<polygon class="wash" points="429.1,172 429.1,97.2 470.5,97.2 512.0,97.2 512.0,172"/>
+<polyline class="line" points="429.1,97.2 470.5,97.2 512.0,97.2"/>
 <circle class="dot" cx="512.0" cy="97.2" r="4"/>
 <text class="value" x="522.0" y="101.2">10,019</text>
 <text x="522.0" y="117.2">99.9% of 10,026</text>
-<text x="466.4" y="192" text-anchor="start">2026-12-14</text>
+<text x="429.1" y="192" text-anchor="start">2026-12-14</text>
 <text x="512.0" y="192" text-anchor="end">2026-12-15</text>
 </svg>

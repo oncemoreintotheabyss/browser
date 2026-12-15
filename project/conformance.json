@@ -9268,7 +9268,7 @@
       "expectedFailures": 0,
       "name": "wpt fetch",
       "package": "Fetch",
-      "passing": 10,
+      "passing": 11,
       "path": "fetch/api/basic/response-null-body.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
       "suite": "wpt",

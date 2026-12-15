@@ -10,7 +10,7 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-15 at commit `30b6c0a`.
+Updated 2026-12-15 at commit `888716e`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -22,10 +22,10 @@ Updated 2026-12-15 at commit `30b6c0a`.
 | Encoding   | 1,139,393 | 1,139,402 | 1,140,088 |   99.9% | ███████████████████▉ |
 | HTML       |    10,955 |    10,977 |    10,982 |   99.7% | ███████████████████▉ |
 | JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
-| Networking |    64,526 |    65,468 |    84,945 |   75.9% | ███████████████▏░░░░ |
+| Networking |    64,527 |    65,468 |    84,945 |   75.9% | ███████████████▏░░░░ |
 | Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
 | URL        |    10,019 |    10,026 |    10,986 |   91.1% | ██████████████████▏░ |
-| Total      | 2,270,068 | 2,291,286 | 2,451,883 |   92.5% | ██████████████████▌░ |
+| Total      | 2,270,069 | 2,291,286 | 2,451,883 |   92.5% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -100,7 +100,7 @@ Updated 2026-12-15 at commit `30b6c0a`.
 | Layout         | wpt css-flexbox                        |  2,544 |    3.4% |
 | Style          | css-parsing-tests color                |  2,763 |   65.7% |
 | JSInterpreter  | test262 staging                        |  2,791 |    0.0% |
-| Fetch          | wpt fetch                              |  3,503 |   41.3% |
+| Fetch          | wpt fetch                              |  3,502 |   41.3% |
 | Selectors      | wpt css/selectors                      |  3,743 |   29.1% |
 | JSInterpreter  | test262 language                       |  3,961 |   91.1% |
 | Fetch          | wpt referrer-policy                    |  5,101 |   42.1% |
@@ -136,7 +136,7 @@ Updated 2026-12-15 at commit `30b6c0a`.
 | Fetch          | wpt client-hints                       | `wpt/client-hints`                                              | `81d7e26` |         0 |         0 |      0 |     209 |      0 |       209 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 209 to go    |
 | Fetch          | wpt cors                               | `wpt/cors`                                                      | `81d7e26` |        65 |        65 |      0 |     305 |      0 |       370 |   17.5% | ███▌░░░░░░░░░░░░░░░░ | 305 to go    |
 | Fetch          | wpt eventsource                        | `wpt/eventsource`                                               | `81d7e26` |         0 |         0 |      0 |     108 |      0 |       108 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 108 to go    |
-| Fetch          | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |     2,472 |     2,734 |      0 |   3,241 |      0 |     5,975 |   41.3% | ████████▎░░░░░░░░░░░ | 3,503 to go  |
+| Fetch          | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |     2,473 |     2,734 |      0 |   3,241 |      0 |     5,975 |   41.3% | ████████▎░░░░░░░░░░░ | 3,502 to go  |
 | Fetch          | wpt mimesniff                          | `wpt/mimesniff/mime-types/parsing.any.js`                       | `81d7e26` |       369 |       974 |      0 |       0 |      0 |       974 |   37.8% | ███████▌░░░░░░░░░░░░ | 605 to go    |
 | Fetch          | wpt referrer-policy                    | `wpt/referrer-policy`                                           | `81d7e26` |     3,715 |     3,715 |      0 |   5,101 |      0 |     8,816 |   42.1% | ████████▍░░░░░░░░░░░ | 5,101 to go  |
 | Fetch          | wpt subresource-integrity              | `wpt/subresource-integrity`                                     | `81d7e26` |         0 |         0 |      0 |     365 |      0 |       365 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 365 to go    |
@@ -279,6 +279,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-15 | `888716e` | 2,270,069 | 2,291,286 |   99.0% |
 | 2026-12-15 | `30b6c0a` | 2,270,068 | 2,291,286 |   99.0% |
 | 2026-12-15 | `52ed233` | 2,270,069 | 2,291,286 |   99.0% |
 | 2026-12-14 | `a6498d0` | 2,270,061 | 2,291,098 |   99.0% |

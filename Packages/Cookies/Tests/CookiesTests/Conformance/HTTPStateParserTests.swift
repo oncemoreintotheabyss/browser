@@ -1,3 +1,4 @@
+import ConformanceRunner
 import Cookies
 import Foundation
 import Testing
@@ -10,7 +11,12 @@ import WebURL
 /// second request must equal the one `Cookie:` line of the expected file, or be absent when the
 /// file has no such line (or more than one).
 struct HTTPStateParserTests {
-  private static let folder = Suite.url("http-state/tests/data/parser")
+  private static let corpus = HTTPStateParserCorpus(
+    folder: Suite.url("http-state/tests/data/parser"))
+
+  private static let row = ReportRow(
+    name: "http-state parser", area: .networking, suite: "http-state", path: "tests/data/parser",
+    spec: "rfc6265bis")
 
   /// The date of the pinned commit, so that the corpus's fixed `Expires` dates (2019, 2027)
   /// stay in the future and its 2007 and 1980 ones in the past.
@@ -19,31 +25,24 @@ struct HTTPStateParserTests {
   /// Run against both stores: the cases exercise every table operation the algorithms use.
   @Test(arguments: StoreKind.allCases)
   func parser(kind: StoreKind) async throws {
-    let names = try FileManager.default.contentsOfDirectory(
-      atPath: Self.folder.path(percentEncoded: false))
-    let identifiers = names.filter { $0.hasSuffix("-test") }.map { String($0.dropLast(5)) }.sorted()
-    var outcomes: [Outcome] = []
-    for identifier in identifiers {
+    let ratchet = ConformanceRunner.Ratchet(row: Self.row, folders: Ratchet.folders)
+    _ = try await ratchet.run(Self.corpus) { testCase in
       let directory = try TemporaryDirectory()
       let store = try kind.makeStore(clock: FixedClock(date: Self.now), directory: directory)
-      let actual = try await run(identifier, in: store)
-      let expected = try expectedCookie(identifier)
-      outcomes.append(Outcome(name: identifier, passed: actual == expected))
-      if actual != expected {
-        let shown = [actual, expected].map { $0.map(Suite.escaped) ?? "(none)" }
-        print("http-state \(identifier): sent \(shown[0]), expected \(shown[1])")
-      }
+      let actual = try await run(testCase.input, in: store)
+      let expected = expectedCookie(testCase.input.expected)
+      let shown = [actual, expected].map { $0.map(Suite.escaped) ?? "(none)" }
+      return ConformanceRunner.Outcome.comparing(expected: shown[1], actual: shown[0])
     }
-
-    try Ratchet(name: "http-state parser", suite: "http-state", path: "tests/data/parser").check(
-      outcomes)
   }
 
   /// The `Cookie` header of the second request, or nil when it has none.
-  private func run(_ identifier: String, in store: any CookieStore) async throws -> String? {
-    let url = WebURL("http://home.example.org:8888/cookie-parser?\(identifier)")!
-    var location = "/cookie-parser-result?\(identifier)"
-    for (name, value) in try headers(identifier) {
+  private func run(_ input: HTTPStateParserCorpus.Input, in store: any CookieStore) async throws
+    -> String?
+  {
+    let url = WebURL("http://home.example.org:8888/cookie-parser?\(input.identifier)")!
+    var location = "/cookie-parser-result?\(input.identifier)"
+    for (name, value) in headers(input.test) {
       if name.lowercased() == "set-cookie" {
         try await store.receive(setCookie: value, for: navigation(to: url))
       } else if name.lowercased() == "location" {
@@ -60,11 +59,9 @@ struct HTTPStateParserTests {
     CookieRequest(url: url, sameSiteStatus: .sameSite, isTopLevelNavigation: true)
   }
 
-  /// Each line's name and value, split as the server's `(\S+):\s*(.*)` does. Bytes are kept
-  /// as code points (isomorphic), so the corpus's UTF-8 reaches the store as the server sent it.
-  private func headers(_ identifier: String) throws -> [(String, String)] {
-    let text = try isomorphicText(Self.folder.appending(path: "\(identifier)-test"))
-    return text.split(separator: "\n").compactMap { line in
+  /// Each line's name and value, split as the server's `(\S+):\s*(.*)` does.
+  private func headers(_ text: String) -> [(String, String)] {
+    text.split(separator: "\n").compactMap { line in
       guard let colon = line.firstIndex(of: ":") else { return nil }
 
       let value = line[line.index(after: colon)...].drop(while: \.isPythonWhitespace)
@@ -73,17 +70,11 @@ struct HTTPStateParserTests {
   }
 
   /// The server's `re.findall('Cookie:\s*(.*)', data)`, used only when there is one match.
-  private func expectedCookie(_ identifier: String) throws -> String? {
-    let text = try isomorphicText(Self.folder.appending(path: "\(identifier)-expected"))
+  private func expectedCookie(_ text: String) -> String? {
     let matches = text.components(separatedBy: "Cookie:").dropFirst().map { rest in
       String(rest.drop(while: \.isPythonWhitespace).prefix { $0 != "\n" })
     }
     return matches.count == 1 ? matches[0] : nil
-  }
-
-  private func isomorphicText(_ url: URL) throws -> String {
-    let bytes = try Data(contentsOf: url)
-    return String(String.UnicodeScalarView(bytes.map { Unicode.Scalar($0) }))
   }
 }
 

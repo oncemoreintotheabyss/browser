@@ -17,7 +17,8 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `Request` when the host also has `URLParsing`, resolving against the document's URL, its `signal` following the one it is given.
 `Blob` and `File` (#1451), their bytes held whole, without `stream()`.
 `FormData`, not made from a form.
-`URLSearchParams` when the host has `FormEntryEncoding`, standing alone: there is no `URL` object (#975).
+`URLSearchParams` when the host has `FormEntryEncoding`, standing alone or as a `URL`'s `searchParams`, which it updates when its list changes.
+`URL` when the host has both `URLParsing` and `FormEntryEncoding` (#975): each one keeps the attributes the page's parser gave, and its setters hand the page the URL's `href` and get the changed URL back; `webkitURL` names it too.
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, and async iteration: a `"bytes"` stream runs as a default stream, with no BYOB reader.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473); there is no `TransformStream`.
@@ -42,7 +43,7 @@ Consumed: `ScriptEngineInterface`; `DOMTree`, `NodeID`, `DOMError`, and `NodeOrS
 None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measured by web-platform-tests pages through the testharness adapter (#1343).
 Tests in `Tests/JavaScriptCoreEngineTests` run fixture scripts from `Tests/Fixtures/Scripts`, some against the page `Tests/Fixtures/Pages/bindings.html`, and check what they print and throw.
 Their selectors and computed style are fakes (`FakeSelectors.swift`), since the real ones are the page's.
-Their form encodings, MIME type parser, and text encodings are the real ones, FormEncoding, MIMESniffing, and TextEncoding (test-only dependencies), behind the seams (`PageForms.swift`, `PageMIMETypes.swift`, `PageEncodings.swift`).
+Their form encodings, MIME type parser, text encodings, and URL parser are the real ones, FormEncoding, MIMESniffing, TextEncoding, and WebURL (test-only dependencies), behind the seams (`PageForms.swift`, `PageMIMETypes.swift`, `PageEncodings.swift`, `PageURLs.swift`).
 
 ## Decisions
 

@@ -1,5 +1,6 @@
-// URLSearchParams, standing alone: there is no URL object to update yet. Defined only when
-// the page gives form encodings, which parse and serialize its list.
+// URLSearchParams, standing alone or as a URL's query object, which it updates when its
+// list changes (see URL.js). Defined only when the page gives form encodings, which parse
+// and serialize its list.
 // https://url.spec.whatwg.org/#interface-urlsearchparams
 (function (native, bindings) {
   "use strict";
@@ -46,6 +47,32 @@
     return bindings.parseURLEncoded(bindings.utf8Encode(string));
   }
 
+  // The update steps of a URL's query object: what each list that belongs to a URL runs
+  // after it changes, given the list's serialization.
+  const updateSteps = new WeakMap();
+
+  // https://url.spec.whatwg.org/#concept-urlsearchparams-update
+  function update(params) {
+    const steps = updateSteps.get(params);
+    if (steps !== undefined) steps(bindings.serializeURLEncoded(list(params)));
+  }
+
+  // A URL's query, parsed as it is: unlike the constructor's string, one leading "?" is
+  // data, since a query may start with one.
+  const parsedQuery = (query) => bindings.parseURLEncoded(bindings.utf8Encode(query));
+
+  // For URL: a URLSearchParams whose list is its query, and which runs `steps` with the
+  // list's serialization whenever the list changes.
+  bindings.makeURLQueryObject = function (query, steps) {
+    const params = Object.create(URLSearchParams.prototype);
+    lists.set(params, parsedQuery(query));
+    updateSteps.set(params, steps);
+    return params;
+  };
+
+  // For URL: a query object's list, parsed again from the URL's new query.
+  bindings.resetURLQueryObject = (params, query) => lists.set(params, parsedQuery(query));
+
   function needs(count, given, method) {
     if (given < count) throw new TypeError(`URLSearchParams.${method} needs ${count} arguments`);
   }
@@ -65,6 +92,7 @@
     append(name, value) {
       needs(2, arguments.length, "append");
       list(this).push([bindings.usvString(name), bindings.usvString(value)]);
+      update(this);
     }
 
     delete(name, value = undefined) {
@@ -75,6 +103,7 @@
       for (let index = tuples.length - 1; index >= 0; index--) {
         if (matches(tuples[index], key, wanted)) tuples.splice(index, 1);
       }
+      update(this);
     }
 
     get(name) {
@@ -105,12 +134,13 @@
       const first = tuples.findIndex((tuple) => tuple[0] === key);
       if (first === -1) {
         tuples.push(replacement);
-        return;
+      } else {
+        tuples[first] = replacement;
+        for (let index = tuples.length - 1; index > first; index--) {
+          if (tuples[index][0] === key) tuples.splice(index, 1);
+        }
       }
-      tuples[first] = replacement;
-      for (let index = tuples.length - 1; index > first; index--) {
-        if (tuples[index][0] === key) tuples.splice(index, 1);
-      }
+      update(this);
     }
 
     // A stable sort by name, comparing code units.
@@ -121,6 +151,7 @@
         return left[0] < right[0] ? -1 : 1;
       });
       tuples.splice(0, tuples.length, ...sorted);
+      update(this);
     }
 
     toString() { return bindings.serializeURLEncoded(list(this)); }

@@ -43047,6 +43047,7 @@
       "passing": 430,
       "path": "url/a-element-origin-xhtml.xhtml",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 430,
       "upstreamTotal": 430
@@ -43059,6 +43060,7 @@
       "passing": 430,
       "path": "url/a-element-origin.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 430,
       "upstreamTotal": 430
@@ -43071,6 +43073,7 @@
       "passing": 917,
       "path": "url/a-element-xhtml.xhtml",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 917,
       "upstreamTotal": 917
@@ -43083,6 +43086,7 @@
       "passing": 918,
       "path": "url/a-element.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 918,
       "upstreamTotal": 918
@@ -43095,6 +43099,7 @@
       "passing": 522,
       "path": "url/toascii.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 522,
       "upstreamTotal": 522
@@ -43107,6 +43112,7 @@
       "passing": 569,
       "path": "url/url-setters-a-area.window.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "url",
       "suite": "wpt",
       "total": 569,
       "upstreamTotal": 569
@@ -149100,6 +149106,7 @@
         "not ported": 26
       },
       "skipped": 26,
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 26
@@ -149116,6 +149123,7 @@
         "not ported": 26
       },
       "skipped": 26,
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 26
@@ -149128,6 +149136,7 @@
       "passing": 2,
       "path": "urlpattern/urlpattern-constructor.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -149144,6 +149153,7 @@
         "not ported": 4
       },
       "skipped": 4,
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 4
@@ -149156,6 +149166,7 @@
       "passing": 2,
       "path": "urlpattern/urlpattern-empty-regexp-group.html",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 2,
       "upstreamTotal": 2
@@ -149172,6 +149183,7 @@
         "not ported": 20
       },
       "skipped": 20,
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 0,
       "upstreamTotal": 20
@@ -149184,6 +149196,7 @@
       "passing": 1,
       "path": "urlpattern/urlpattern-hasregexpgroups.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 1,
       "upstreamTotal": 1
@@ -149196,6 +149209,7 @@
       "passing": 370,
       "path": "urlpattern/urlpattern.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 370,
       "upstreamTotal": 370
@@ -149208,6 +149222,7 @@
       "passing": 370,
       "path": "urlpattern/urlpattern.https.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "spec": "urlpattern",
       "suite": "wpt",
       "total": 370,
       "upstreamTotal": 370

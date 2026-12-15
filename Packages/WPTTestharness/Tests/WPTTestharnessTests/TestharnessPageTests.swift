@@ -83,6 +83,14 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(page("script-test.any.js").url.hasSuffix("/script-test.any.html"))
   }
 
+  @Test func theServersSubstitutionsApplyWhereTheServerWouldApplyThem() throws {
+    let results = try run("substitutions.sub.any.js")
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.allSatisfy { $0.outcome == .pass }, "\(results.caseResults)")
+    #expect(results.subtests.count == 4)
+  }
+
   @Test func thePagesHeaderRulesReachItsRealm() throws {
     let results = try page("headers.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

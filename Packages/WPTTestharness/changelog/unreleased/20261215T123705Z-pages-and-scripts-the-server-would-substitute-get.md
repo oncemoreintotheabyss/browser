@@ -1,0 +1,1 @@
+- Pages and scripts the server would substitute get wptserve's hosts and ports.

@@ -1,0 +1,1 @@
+revert-rule in !important declaration reverts to later normal rule if the !important rule comes first

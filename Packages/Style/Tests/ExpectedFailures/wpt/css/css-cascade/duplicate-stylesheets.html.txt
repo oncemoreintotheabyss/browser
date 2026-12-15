@@ -1,0 +1,2 @@
+A nested implicitly scoped rule keeps each sheet's own scope root
+Identical implicitly scoped sheets keep their own scope roots

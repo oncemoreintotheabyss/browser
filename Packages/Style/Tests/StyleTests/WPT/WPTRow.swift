@@ -28,11 +28,13 @@ struct WPTRow: Sendable {
     name: "wpt css-cascade", directory: CascadeLayerTests.folder, spec: "css-cascade-4"
   ) {
     Set(CascadeLayerTests.files.map { "\(CascadeLayerTests.folder)/\($0)" })
+      .union(ComputedStylePageTests.files(in: CascadeLayerTests.folder))
   }
 
   static let color = WPTRow(name: "wpt css-color", directory: "css/css-color", spec: "css-color-4")
   {
     Set(ColorParsingTests.files.map { "\(ColorParsingTests.folder)/\($0)" })
+      .union(ComputedStylePageTests.files(in: "css/css-color"))
   }
 
   /// Style's share of `css/selectors`: the rest of it is `Selectors`' row,
@@ -43,6 +45,7 @@ struct WPTRow: Sendable {
     name: "wpt css-contain", directory: "css/css-contain", spec: "css-contain-2"
   ) {
     Set(ContainParsingTests.files.map { "\(ContainParsingTests.folder)/\($0)" })
+      .union(ComputedStylePageTests.files(in: "css/css-contain"))
   }
 
   static let selectors = WPTRow(
@@ -80,6 +83,7 @@ struct WPTRow: Sendable {
     name: "wpt css-values", directory: MathFunctionTests.folder, spec: "css-values-4"
   ) {
     Set(MathFunctionTests.files.map { "\(MathFunctionTests.folder)/\($0)" })
+      .union(ComputedStylePageTests.files(in: MathFunctionTests.folder))
   }
 
   static let all: [WPTRow] = [

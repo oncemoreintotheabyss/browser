@@ -37,7 +37,7 @@ How many pass is on [the conformance site's "wpt mimesniff" page](https://oncemo
 - `mimesniff/mime-types/resources/mime-groups.json`: every group of every type.
   The failures: `application/font-off` (twice) is in upstream's font group, but the standard's list says `application/font-otf`; the standard wins.
 - `mimesniff/sniffing/*.window.js`, ported by hand to `Tests/Fixtures/WPT/mimesniff/sniffing/`, one JSON file per upstream file: each case names the resource in `Suites/wpt`, the `Content-Type` wptserve sends with it, and the computed type the test's assertions imply.
-  `html.window.js`; `mislabeled-binary-resource.tentative.window.js` (its test that reads a `fetch()` response's header, which sniffing never changes, is not ported); `html-comment.tentative.window.js`, which fails: it proposes sniffing `<!--` followed by any byte, and the standard requires a tag-terminating byte.
+  `html.window.js`; `mislabeled-binary-resource.tentative.window.js` (its test that reads a `fetch()` response's header, which sniffing never changes, is not ported); `html-comment.tentative.window.js`, which proposes sniffing `<!--` followed by any byte where the standard requires a tag-terminating byte, and which this package follows, as browsers do (whatwg/mimesniff#205).
 - `mimesniff/media/media-sniff.window.js`, ported as code by `WPTMediaSniffingTests`.
   Seven audio files, each served with six `Content-Type` values, must load in `<audio>`: the rules for sniffing audio and video specifically, given the file's bytes and the extracted type, must compute an audio or video type.
   Those rules do not ask what the user agent supports, so the "Audio and video support" seam does not matter here.

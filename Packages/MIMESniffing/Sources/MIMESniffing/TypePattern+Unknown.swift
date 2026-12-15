@@ -57,15 +57,16 @@ extension TypePattern {
     }
   }
 
-  /// "<!--" followed by a tag-terminating byte, case-sensitive.
-  private static let htmlComment: [TypePattern] = tagTerminatingBytes.map { terminator in
+  /// "<!--", case-sensitive, followed by any byte: the standard asks for a tag-terminating
+  /// byte, but Chrome, Firefox, and Safari do not (whatwg/mimesniff#205).
+  private static let htmlComment: [TypePattern] = [
     TypePattern(
       bytes: BytePattern(
-        pattern: Array("<!--".utf8) + [terminator],
-        mask: Array(repeating: 0xFF, count: 5),
+        pattern: Array("<!--".utf8),
+        mask: Array(repeating: 0xFF, count: 4),
         ignored: whitespaceBytes
       ),
       essence: "text/html"
     )
-  }
+  ]
 }

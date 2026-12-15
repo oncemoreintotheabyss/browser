@@ -1,0 +1,1 @@
+- Content starting with `<!--` is sniffed as HTML whatever byte follows, as Chrome, Firefox, and Safari do (whatwg/mimesniff#205).

@@ -14,6 +14,7 @@ Not here: fetching, reading `Content-Type` or `X-Content-Type-Options` out of a 
 Exposed, all `Sendable`:
 
 - `MIMEType`: `type`, `subtype`, `parameters` (`Parameter`: `name`, `value`), `init?(parsing:)`, `init(type:subtype:parameters:)`, `essence`, a parameter subscript (ASCII case-insensitive name), `serialized` (also `description`), and `extract(fromContentType:)` for the value of a header list's `Content-Type` headers joined by a comma and a space.
+  `splitHeaderValue(_:)` is Fetch's "get, decode, and split" of a header value, public for packages that split other headers and cannot depend on Fetch (WebSecurity's `X-Frame-Options` tests).
 - The groups: `isImage`, `isAudioOrVideo`, `isFont`, `isZIPBased`, `isArchive`, `isXML`, `isHTML`, `isScriptable`, `isJavaScript`, `isJSON`, and `MIMEType.isJavaScriptEssenceMatch(_:)`.
 - `ResourceMetadata`: `suppliedMIMEType`, `checksForApacheBug`, `isNoSniff`; `init(contentType:isNoSniff:)` for a resource retrieved over HTTP.
 - `MIMETypeSniffer`: `computedMIMEType(of:metadata:)` (the MIME type sniffing algorithm, which is also sniffing in a browsing context), `unknownMIMEType(of:sniffsScriptable:)`, `textOrBinary(_:)`, `matchImageTypePattern(_:)`, `matchAudioOrVideoTypePattern(_:)`, `matchFontTypePattern(_:)`, `matchArchiveTypePattern(_:)`, and the context rules `imageMIMEType(of:supplied:)`, `audioOrVideoMIMEType(of:supplied:)`, `fontMIMEType(of:supplied:)`.

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "HTTP cache stores partial content and reuses it",
+    "upstreamExpects": "A 206 with `Content-Range: bytes 4-9/10` and the five-byte body `01234` stored and reused.",
+    "correct": "The same with `Content-Range: bytes 5-9/10`, the range the body is; a cache cannot store a part whose range and body disagree.",
+    "evidence": "RFC 9110 section 14.4: a `Content-Range` of `bytes 4-9/10` is six bytes (both positions are inclusive), but the body `01234` is five. The request is `bytes=-5`, the last five bytes of ten (section 14.1.2), which is `bytes 5-9/10`. cache-tests has the same tests, and the same errata.",
+    "corrected": {
+      "name": "HTTP cache stores partial content and reuses it",
+      "requests": [
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=-5"
+            ]
+          ],
+          "response_status": [
+            206,
+            "Partial Content"
+          ],
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Content-Range",
+              "bytes 5-9/10"
+            ]
+          ],
+          "response_body": "01234",
+          "expected_request_headers": [
+            [
+              "Range",
+              "bytes=-5"
+            ]
+          ]
+        },
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=-5"
+            ]
+          ],
+          "expected_type": "cached",
+          "expected_status": 206,
+          "expected_response_text": "01234"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HTTP cache stores partial response and serves smaller ranges from it (byte-range-spec)",
+    "upstreamExpects": "A 206 with `Content-Range: bytes 4-9/10` and the five-byte body `01234` stored and reused.",
+    "correct": "The same with `Content-Range: bytes 5-9/10`, the range the body is and the range asked for served from it (`123`); a cache cannot store a part whose range and body disagree.",
+    "evidence": "RFC 9110 section 14.4: a `Content-Range` of `bytes 4-9/10` is six bytes (both positions are inclusive), but the body `01234` is five. The request is `bytes=-5`, the last five bytes of ten (section 14.1.2), which is `bytes 5-9/10`. cache-tests has the same tests, and the same errata.",
+    "corrected": {
+      "name": "HTTP cache stores partial response and serves smaller ranges from it (byte-range-spec)",
+      "requests": [
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=-5"
+            ]
+          ],
+          "response_status": [
+            206,
+            "Partial Content"
+          ],
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Content-Range",
+              "bytes 5-9/10"
+            ]
+          ],
+          "response_body": "01234"
+        },
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=6-8"
+            ]
+          ],
+          "expected_type": "cached",
+          "expected_status": 206,
+          "expected_response_text": "123"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HTTP cache stores partial response and serves smaller ranges from it (absent last-byte-pos)",
+    "upstreamExpects": "A 206 with `Content-Range: bytes 4-9/10` and the five-byte body `01234` stored and reused.",
+    "correct": "The same with `Content-Range: bytes 5-9/10`, the range the body is and the range asked for served from it (`1234`); a cache cannot store a part whose range and body disagree.",
+    "evidence": "RFC 9110 section 14.4: a `Content-Range` of `bytes 4-9/10` is six bytes (both positions are inclusive), but the body `01234` is five. The request is `bytes=-5`, the last five bytes of ten (section 14.1.2), which is `bytes 5-9/10`. cache-tests has the same tests, and the same errata.",
+    "corrected": {
+      "name": "HTTP cache stores partial response and serves smaller ranges from it (absent last-byte-pos)",
+      "requests": [
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=-5"
+            ]
+          ],
+          "response_status": [
+            206,
+            "Partial Content"
+          ],
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Content-Range",
+              "bytes 5-9/10"
+            ]
+          ],
+          "response_body": "01234"
+        },
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=6-"
+            ]
+          ],
+          "expected_type": "cached",
+          "expected_status": 206,
+          "expected_response_text": "1234"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HTTP cache stores partial response and serves smaller ranges from it (suffix-byte-range-spec)",
+    "upstreamExpects": "A 206 with `Content-Range: bytes 4-9/10` and the five-byte body `01234` stored and reused.",
+    "correct": "The same with `Content-Range: bytes 5-9/10`, the range the body is; a cache cannot store a part whose range and body disagree.",
+    "evidence": "RFC 9110 section 14.4: a `Content-Range` of `bytes 4-9/10` is six bytes (both positions are inclusive), but the body `01234` is five. The request is `bytes=-5`, the last five bytes of ten (section 14.1.2), which is `bytes 5-9/10`. cache-tests has the same tests, and the same errata.",
+    "corrected": {
+      "name": "HTTP cache stores partial response and serves smaller ranges from it (suffix-byte-range-spec)",
+      "requests": [
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=-5"
+            ]
+          ],
+          "response_status": [
+            206,
+            "Partial Content"
+          ],
+          "response_headers": [
+            [
+              "Cache-Control",
+              "max-age=3600"
+            ],
+            [
+              "Content-Range",
+              "bytes 5-9/10"
+            ]
+          ],
+          "response_body": "01234"
+        },
+        {
+          "request_headers": [
+            [
+              "Range",
+              "bytes=-1"
+            ]
+          ],
+          "expected_type": "cached",
+          "expected_status": 206,
+          "expected_response_text": "4"
+        }
+      ]
+    }
+  }
+]

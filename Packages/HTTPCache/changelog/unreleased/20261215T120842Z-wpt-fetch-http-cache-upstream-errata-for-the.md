@@ -1,0 +1,1 @@
+- wpt fetch/http-cache: upstream errata for the partial tests whose Content-Range disagrees with the body, and for post-patch, which expects a cached response to have a body it never had.

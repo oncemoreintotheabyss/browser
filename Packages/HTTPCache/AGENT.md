@@ -43,12 +43,12 @@ They are: serving stale on a disconnect when `must-revalidate` or `no-cache` for
 web-platform-tests' `fetch/http-cache/*.any.js` (BSD-3-Clause) at `81d7e265a21b36ca4e752e6359d2024d8fffba78`, Fetch's pin, the 12 files that need no frames, popups, or authentication; they report in Fetch's "wpt fetch" row.
 `script/bootstrap` fetches the suite's `fetch` folder for the report's commit; the tests read `Tests/Fixtures/wpt-http-cache/`, each file's tests as its `run_tests()` call receives them, exported by `script/export-wpt-http-cache` (macOS's `jsc` shell, by hand).
 `WPTHTTPCacheTests` runs them as a browser page would: `WPTHTTPCacheRun` ports `http-cache.js` (templates, `fetch()` from the page in "cors" mode, `checkResponse`, the body check, `checkRequests`), and `WPTHTTPCacheServer` ports `resources/http-cache.py` as a fake network, its data given rather than sent in `Test-Requests`.
-The ratchet's lists are `Tests/ExpectedFailures/wpt/fetch/http-cache/<file>.txt`, by subtest name.
+The ratchet's lists are `Tests/ExpectedFailures/wpt/fetch/http-cache/<file>.txt`, by subtest name, and its errata `Tests/UpstreamErrata/wpt/fetch/http-cache/<file>.json`.
 
 The files: `304-update`, `cache-mode`, `cc-request`, `credentials.tentative`, `freshness`, `heuristic`, `invalidate`, `no-vary-search.tentative`, `partial`, `post-patch`, `status`, and `vary`.
 How many pass is on [the conformance site's "wpt fetch" page](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-fetch/).
 
-The failures: the 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, which has no right answer: its second request expects the server's default body from a response it expects from the cache, which holds the first body.
+The errata: the 206 tests whose `Content-Range` disagrees with the body (as in cache-tests); and `post-patch`, whose second request expects the server's default body from a response it expects from the cache, which holds the first body.
 
 The same export holds `fetch/api/request/request-cache-*.any.js`, in `Tests/Fixtures/wpt-request-cache/`, with `now` the test clock's start.
 `WPTRequestCacheTests` runs each test twice, with an `ETag` and with a `Last-Modified`, as upstream does: `WPTRequestCacheRun` ports `request-cache.js`'s `make_test` (one URL fetched once per cache mode, then what the server saw, from its `querystate`), against wptserve's own `resources/cache.py`, which `script/test` starts beside the tests; a cross-origin redirect goes to its `www1` subdomain.

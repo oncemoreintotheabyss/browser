@@ -12,7 +12,8 @@ import WPTTestharness
 /// bodies, and those that call `fetch()`, run as a browser would:
 /// through `WPTTestharness`, in JavaScriptCore with the DOM
 /// bindings and upstream's `testharness.js`, the classes applying this package's header rules
-/// (`PageHeaderRules`) and `WebURL`'s parser (`PageURLs`), and `fetch()` going to wptserve
+/// (`PageHeaderRules`), `WebURL`'s parser (`PageURLs`), `FormEncoding`'s encodings
+/// (`PageForms`), and `MIMESniffing`'s parser (`PageMIMETypes`), and `fetch()` going to wptserve
 /// through this package's `Fetcher` (`WPTPageFetcher`). Subtests that need `TextDecoder`, BYOB
 /// readers, or `pipeTo()` fail until the realm has them, and so do pages that need `location`,
 /// `URL`, frames, or wptserve's substitutions in `get-host-info.sub.js`. Every page is
@@ -121,6 +122,7 @@ struct WPTFetchClassesTests {
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
+      forms: PageForms(), mimeTypes: PageMIMETypes(),
       fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)

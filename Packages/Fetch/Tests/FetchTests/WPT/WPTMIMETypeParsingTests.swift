@@ -30,6 +30,7 @@ struct WPTMIMETypeParsingTests {
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
+      forms: PageForms(), mimeTypes: PageMIMETypes(),
       fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
     var passes: [String: [Bool]] = [:]
     for result in results.caseResults {

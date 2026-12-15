@@ -1,0 +1,1 @@
+- The fetch() classes' web-platform-tests give the page FormEncoding's encodings and MIMESniffing's MIME type parser.

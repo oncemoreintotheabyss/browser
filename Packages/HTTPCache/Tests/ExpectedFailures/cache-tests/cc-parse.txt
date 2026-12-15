@@ -1,5 +1,3 @@
-freshness-max-age-two-fresh-stale-sameline
-freshness-max-age-two-fresh-stale-sepline
 freshness-max-age-two-stale-fresh-sameline
 freshness-max-age-two-stale-fresh-sepline
 freshness-max-age-decimal-zero

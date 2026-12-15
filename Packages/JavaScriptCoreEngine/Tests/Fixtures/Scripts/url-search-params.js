@@ -28,3 +28,6 @@ for (const attempt of [
   }
 }
 console.log(errors.join(" "));
+
+const sameKeys = new URLSearchParams({ "\uD835x": "1", xx: "2", "\uD83Dx": "3" });
+console.log(JSON.stringify([...sameKeys]));

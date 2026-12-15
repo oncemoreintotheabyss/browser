@@ -33,14 +33,17 @@
           return items;
         });
       }
-      const tuples = [];
+      // A record: two keys that convert to the same string are one entry, where the first
+      // was, with the last one's value.
+      // https://webidl.spec.whatwg.org/#es-record
+      const record = new Map();
       for (const key of Reflect.ownKeys(init)) {
         const descriptor = Reflect.getOwnPropertyDescriptor(init, key);
         if (descriptor === undefined || !descriptor.enumerable) continue;
         if (typeof key === "symbol") throw new TypeError("A record key cannot be a symbol");
-        tuples.push([bindings.usvString(key), bindings.usvString(init[key])]);
+        record.set(bindings.usvString(key), bindings.usvString(init[key]));
       }
-      return tuples;
+      return Array.from(record);
     }
     let string = bindings.usvString(init);
     if (string.startsWith("?")) string = string.slice(1);

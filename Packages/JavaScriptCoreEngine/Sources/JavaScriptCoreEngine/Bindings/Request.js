@@ -73,14 +73,19 @@
     return result;
   }
 
+  // https://fetch.spec.whatwg.org/#forbidden-method
+  bindings.isForbiddenMethod = (method) => ["CONNECT", "TRACE", "TRACK"].includes(method.toUpperCase());
+
   // https://fetch.spec.whatwg.org/#concept-method-normalize
+  bindings.normalizeMethod = function (method) {
+    const upper = method.toUpperCase();
+    return ["DELETE", "GET", "HEAD", "OPTIONS", "POST", "PUT"].includes(upper) ? upper : method;
+  };
+
   function normalizedMethod(method) {
     if (!native.isHeaderName(method)) throw new TypeError("Invalid method: " + method);
-    const upper = method.toUpperCase();
-    if (["CONNECT", "TRACE", "TRACK"].includes(upper)) {
-      throw new TypeError("Forbidden method: " + method);
-    }
-    return ["DELETE", "GET", "HEAD", "OPTIONS", "POST", "PUT"].includes(upper) ? upper : method;
+    if (bindings.isForbiddenMethod(method)) throw new TypeError("Forbidden method: " + method);
+    return bindings.normalizeMethod(method);
   }
 
   // A body read from a stream cannot go out in a no-cors or navigate request.

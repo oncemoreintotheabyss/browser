@@ -34,27 +34,20 @@ struct ColorFileTests {
   ]
 
   @Test(arguments: files)
-  func colorFile(name: String) throws {
-    let data = try Data(contentsOf: Self.suite.appending(path: name))
-    let items = try #require(try JSONSerialization.jsonObject(with: data) as? [Any])
-    var cases: [(name: String, failed: Bool)] = []
-    for index in stride(from: 0, to: items.count - 1, by: 2) {
-      let input = try #require(items[index] as? String)
-      let actual = Self.serialization(of: input)
-      let passes = Self.accepts(items[index + 1], actual)
-      if !passes, ProcessInfo.processInfo.environment["STYLE_WPT_VERBOSE"] != nil {
-        print("\(name): \(input): \(actual ?? "invalid"), not \(items[index + 1])")
-      }
-      cases.append((Self.caseName(input), !passes))
-    }
-    let failing = cases.count { $0.failed }
-    print("css-parsing-tests/\(name): \(cases.count - failing) / \(cases.count) passing")
+  func colorFile(name: String) async throws {
     let ratchet = Ratchet(
       row: ReportRow(
         name: "css-parsing-tests color", area: .css, suite: "css-parsing-tests", path: name,
         spec: "css-color-4"),
       folders: ConformanceRatchet.folders)
-    try ratchet.check(cases.map { ConformanceRatchet.result(name: $0.name, failed: $0.failed) })
+    let adapter = ColorPairFile(file: Self.suite.appending(path: name))
+    try await ratchet.run(adapter) { testCase in
+      let actual = Self.serialization(of: testCase.input.input)
+      guard Self.accepts(testCase.input.expected, actual) else {
+        return .fail(expected: "\(testCase.input.expected)", actual: actual ?? "invalid")
+      }
+      return .pass
+    }
   }
 
   private static func serialization(of input: String) -> String? {
@@ -62,15 +55,27 @@ struct ColorFileTests {
     return parser.parseComponentValue().flatMap(ColorSerialization.serialization(of:))
   }
 
-  /// Whether `actual` is what the file expects: nothing for `null`, and
-  /// otherwise the string, or one of the strings of a list.
-  private static func accepts(_ expected: Any, _ actual: String?) -> Bool {
-    switch expected {
-    case let text as String: actual.map { sameSerialization($0, text) } ?? false
-    case let texts as [String]:
-      actual.map { text in texts.contains { sameSerialization(text, $0) } } ?? false
-    default: actual == nil
+  /// Whether `actual` is what the file expects: the string, or one of the
+  /// strings of a list of strings, and otherwise nothing (`null`, and the
+  /// `[null, null]` of an invalid `light-dark()`).
+  private static func accepts(_ expected: JSONValue, _ actual: String?) -> Bool {
+    if case .string(let text) = expected {
+      return actual.map { sameSerialization($0, text) } ?? false
     }
+    if let texts = strings(expected) {
+      return actual.map { text in texts.contains { sameSerialization(text, $0) } } ?? false
+    }
+    return actual == nil
+  }
+
+  /// The strings of a list holding only strings.
+  private static func strings(_ value: JSONValue) -> [String]? {
+    guard case .array(let items) = value else { return nil }
+    let texts = items.compactMap { item -> String? in
+      guard case .string(let text) = item else { return nil }
+      return text
+    }
+    return texts.count == items.count ? texts : nil
   }
 
   /// The same text, or the same text but for numbers that differ by at
@@ -103,13 +108,5 @@ struct ColorFileTests {
     }
     if !word.isEmpty { words.append(word) }
     return words
-  }
-
-  /// The input as a JSON string, so that every case has a name that fits
-  /// on one line of an expected-failure list, the empty input too.
-  private static func caseName(_ input: String) -> String {
-    let data = try? JSONSerialization.data(
-      withJSONObject: input, options: [.fragmentsAllowed, .withoutEscapingSlashes])
-    return data.map { String(decoding: $0, as: UTF8.self) } ?? input
   }
 }

@@ -80,6 +80,12 @@
     Object.defineProperty(DOMException.prototype, constant, { value: code, enumerable: true });
   }
 
+  // Attributes are enumerable, as Web IDL defines them.
+  // https://webidl.spec.whatwg.org/#es-attributes
+  for (const attribute of ["name", "message", "code"]) {
+    Object.defineProperty(DOMException.prototype, attribute, { enumerable: true });
+  }
+
   bindings.makeDOMException = (name, message) => new DOMException(message, name);
   Object.defineProperty(globalThis, "DOMException", {
     value: DOMException, writable: true, configurable: true

@@ -1,0 +1,5 @@
+CookieStore.unsubscribe is idempotent
+cookieStore.subscribe is idempotent
+cookieStore.subscribe with empty option
+cookieStore.subscribe with invalid url path in option
+cookieStore.subscribe without name or url in options

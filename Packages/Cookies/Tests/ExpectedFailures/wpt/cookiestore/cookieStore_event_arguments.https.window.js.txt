@@ -1,0 +1,4 @@
+CookieChangeEvent construction with changed and deleted cookie lists
+CookieChangeEvent construction with changed cookie list
+CookieChangeEvent construction with default arguments
+CookieChangeEvent construction with deleted cookie list

@@ -1,0 +1,7 @@
+(harness)
+CookieStore agrees with document.cookie on encoding non-ASCII cookies
+CookieStore set/overwrite/delete observed by document.cookie
+document.cookie agrees with CookieStore on encoding non-ASCII cookies
+document.cookie duplicate cookie should not be observed by CookieStore
+document.cookie set already-expired cookie should not be observed by CookieStore
+document.cookie set/overwrite/delete observed by CookieStore

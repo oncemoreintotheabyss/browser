@@ -1,0 +1,1 @@
+- Ran web-platform-tests' cookiestore files that run in a window, in JavaScriptCore over ScriptCookieStore.

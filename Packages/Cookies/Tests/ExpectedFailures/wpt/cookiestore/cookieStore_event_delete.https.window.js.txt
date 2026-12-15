@@ -1,0 +1,3 @@
+(harness)
+cookieStore does not fire change events for non-existing expired cookies
+cookieStore fires change event for cookie deleted by cookieStore.delete()

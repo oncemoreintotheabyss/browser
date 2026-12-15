@@ -19,7 +19,7 @@ import Testing
 
   @Test func aBodyIsAStreamThatReadingDisturbs() throws {
     let page = DocumentPage(
-      "bindings.html", headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(),
       url: "https://example.org/dir/page.html")
     try page.run("body-streams.js")
 

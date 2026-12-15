@@ -17,6 +17,19 @@ import Testing
     #expect(call.scenarios.first?["source_context_list"] == nil)
   }
 
+  @Test func readsEachScenariosSourceContexts() throws {
+    let call = try #require(
+      try TestCaseCall(
+        script: script("mixed-content/gen/worker-classic.http-rp/opt-in/fetch.https.html")))
+
+    #expect(call.sourceContextLists.count == call.scenarios.count)
+    let context = try #require(call.sourceContextLists.first?.first)
+    #expect(context.type == "worker-classic")
+    #expect(context.policyDeliveries.first?["deliveryType"] == "http-rp")
+    #expect(context.policyDeliveries.first?["key"] == "mixedContent")
+    #expect(context.policyDeliveries.first?["value"] == "opt-in")
+  }
+
   @Test func isNilForAScriptWithoutTheCall() throws {
     #expect(try TestCaseCall(script: "start();") == nil)
   }

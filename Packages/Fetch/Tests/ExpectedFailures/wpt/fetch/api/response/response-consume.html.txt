@@ -1,0 +1,11 @@
+Consume response's body: from FormData to blob
+Consume response's body: from URLSearchParams to blob
+Consume response's body: from blob to blob
+Consume response's body: from blob with correct multipart type to formData
+Consume response's body: from fetch to blob
+Consume response's body: from multipart form data blob to formData
+Consume response's body: from stream to blob
+Consume response's body: from stream with correct multipart type to formData
+Consume response's body: from text to blob
+Consume response's body: from text with correct multipart type to formData
+Consume response's body: from text with correct multipart type to formData with BOM

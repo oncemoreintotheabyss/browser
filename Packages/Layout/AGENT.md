@@ -117,7 +117,7 @@ The compiler's `Codable`, as in `DisplayList`: a struct is an object keyed by pr
 - `Sources/Layout/Flex/`: flex layout (CSS Flexible Box Layout 1, section 9), reached from `BlockLayout.layoutContents` when the box is a flex container.
   `FlexLayout` runs the steps: `prepared` items (`FlexItem`, with `ItemWidths` and `ItemHeights` for flex base sizes and automatic minimums), `FlexLines`, `FlexibleLengths`, `lineCrossSizes` (`FlexLayout+Cross`, stretching), and `FlexPlacement` with `ContentPlacement` for `justify-content` and `align-content`.
   `FlexAxes` maps main and cross onto the physical axes.
-  `AnonymousBoxes.wrappingFlexItems` makes the items in the box tree; `IntrinsicWidths+Flex` gives a flex container's intrinsic widths.
+  `AnonymousBoxes.wrappingFlexItems` makes the items in the box tree; `IntrinsicWidths+Flex` gives a flex container's intrinsic widths, from a row item's contributions in `IntrinsicWidths+FlexItem`.
 - `Sources/Layout/Grid/`: grid layout (CSS Grid Layout 2, sections 8 to 12), reached from `BlockLayout.layoutContents` when the box is a grid container.
   `GridPlacement` (with `Span` and `Occupancy`) places items, explicitly and by auto-placement; `GridTrackSizing` sizes one axis's tracks; `GridLayout` sizes columns from items' intrinsic contributions, lays each item out at its area's width (`GridItemLayout`), sizes rows from their heights, then stretches or aligns each item; `IntrinsicWidths+Grid` gives a grid container's intrinsic widths; `AnonymousBoxes.wrappingGridItems` makes the items.
 - `Sources/Layout/Table/`: table layout (CSS 2, chapter 17), reached from `BlockLayout.layoutContents` when the box is a table; its width comes from `BlockWidth.resolvedTable`.

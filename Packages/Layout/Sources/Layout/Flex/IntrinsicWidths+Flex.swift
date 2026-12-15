@@ -1,16 +1,19 @@
 extension IntrinsicWidths {
   /// A flex container's min-content and max-content widths (CSS Flexible
-  /// Box Layout 1, section 9.9.1, in its simple form): a row puts its
-  /// items side by side, so its max-content width is the sum of their
-  /// max-content contributions with the gaps, and its min-content width
+  /// Box Layout 1, section 9.9.1, in its Web-compatible form): a row puts
+  /// its items side by side, so its max-content width is the sum of their
+  /// max-content contributions (``flexItemContribution(of:)``) with the
+  /// gaps, and its min-content width
   /// that sum of min-content contributions when it is single-line, the
   /// largest one when it wraps; a column's are the largest contributions,
   /// except that a wrapping column's max-content width is that of its lines
   /// (``columnLinesWidth(of:widest:)``).
   func flexContentSizes(of box: Box) -> IntrinsicSizes {
-    let items = box.children.filter(\.isFlexItem).map(contribution)
-    guard !items.isEmpty else { return .zero }
     let axes = FlexAxes(container: box.style)
+    let items = box.children.filter(\.isFlexItem).map {
+      axes.isMainHorizontal ? flexItemContribution(of: $0) : contribution(of: $0)
+    }
+    guard !items.isEmpty else { return .zero }
     let largest = IntrinsicSizes(
       minimum: items.map(\.minimum).max() ?? 0, maximum: items.map(\.maximum).max() ?? 0)
     guard axes.isMainHorizontal else {

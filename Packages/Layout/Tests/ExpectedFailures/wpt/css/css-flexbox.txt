@@ -75,7 +75,6 @@ intrinsic-size/col-wrap-baseline-001.html
 intrinsic-size/col-wrap-calc-size-001.html
 intrinsic-size/row-005.html
 intrinsic-size/row-compat-001.html
-intrinsic-size/row-wrap-001.html
 intrinsic-width-orthogonal-writing-mode.html
 percentage-heights-003.html
 percentage-heights-013.html

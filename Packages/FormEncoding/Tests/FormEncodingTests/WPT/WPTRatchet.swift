@@ -30,7 +30,7 @@ struct WPTRatchet {
       CaseResult(id: id, outcome: ported[id].map(Self.outcome) ?? .skip(Self.notPorted))
     }
     let row = ReportRow(
-      name: "wpt url URLSearchParams", area: .url, suite: "wpt", path: path)
+      name: "wpt url URLSearchParams", area: .url, suite: "wpt", path: path, spec: "url")
     try Ratchet(row: row, folders: Self.folders).check(results, sourceLocation: sourceLocation)
     for id in ported.keys.sorted() where !upstream.contains(id) {
       Issue.record("\(path): no upstream subtest is named \(id)", sourceLocation: sourceLocation)

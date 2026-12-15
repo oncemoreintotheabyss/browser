@@ -1,0 +1,1 @@
+- Named the URL Standard (url), which defines URLSearchParams, on every conformance row, so the report shows its standing upstream.

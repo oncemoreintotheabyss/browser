@@ -66,6 +66,20 @@ import WebURL
     #expect(connector.transports.count == 2)
   }
 
+  /// A 204 or 304 has no body, but a server that says it has one may send it after the head,
+  /// where the next response on the connection would read it as its own (wptserve's
+  /// `status.py` does). The connection is closed rather than kept.
+  @Test func aNoBodyResponseThatDeclaresContentClosesItsConnection() async throws {
+    let connector = ScriptedConnector([
+      [try Self.respond("no-content-declaring-content")], [try Self.respond("content-length")],
+    ])
+    let client = HTTP1Client(connector: connector)
+    #expect(try await Self.body(client) == "")
+    #expect(try await Self.body(client) == "hello")
+    #expect(connector.transports.count == 2)
+    #expect(connector.transports[0].sent.count == 1)
+  }
+
   @Test func aReusedConnectionTheServerClosedIsRetriedOnce() async throws {
     let connector = ScriptedConnector([
       [try Self.respond("content-length"), .close], [try Self.respond("chunked")],

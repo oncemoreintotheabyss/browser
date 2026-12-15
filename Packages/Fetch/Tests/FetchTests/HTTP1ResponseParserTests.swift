@@ -127,7 +127,8 @@ import Testing
     let notModified = try HTTP1Feed.parseSplitEverywhere("not-modified")
     #expect(notModified.status == 304)
     #expect(notModified.body.isEmpty)
-    #expect(notModified.isPersistent)
+    // Its `Content-Length` declares a body that may yet follow, so the connection closes.
+    #expect(!notModified.isPersistent)
     let head = try HTTP1Feed.parseSplitEverywhere("content-length", isHeadRequest: true)
     #expect(head.body.isEmpty)
   }

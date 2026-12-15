@@ -103,6 +103,13 @@ extension MathTestPage {
       guard let expected else { return true }
       guard let wanted = color(expected, property: property, styleProperty) else { return false }
       return Self.isClose(actual, wanted)
+    case .computedOver(let currentColor, let property, let value, let expected):
+      guard let styleProperty = ColorParsingTests.properties[property] else { return nil }
+      let over = "color: \(currentColor); "
+      guard let actual = color(value, property: property, styleProperty, prefix: over),
+        let wanted = color(expected, property: property, styleProperty, prefix: over)
+      else { return false }
+      return Self.isClose(actual, wanted)
     case .invalid(let property, let value):
       guard ColorParsingTests.properties[property] != nil else { return nil }
       return Stylesheet.declarations(ofStyleAttribute: "\(property): \(value)").isEmpty
@@ -110,12 +117,15 @@ extension MathTestPage {
   }
 
   /// The computed color of `property` with `value`, or nil when the
-  /// declaration is dropped.
-  func color(_ value: String, property: String, _ styleProperty: StyleProperty) -> AbsoluteColor? {
+  /// declaration is dropped. `prefix`, declarations of the same `style`
+  /// attribute before it, sets the target's `color`.
+  func color(
+    _ value: String, property: String, _ styleProperty: StyleProperty, prefix: String = ""
+  ) -> AbsoluteColor? {
     let text = "\(property): \(value)"
     guard Stylesheet.declarations(ofStyleAttribute: text).count == 1 else { return nil }
     var styledDOM = dom
-    styledDOM.setAttribute(Attribute(localName: "style", value: text), on: target)
+    styledDOM.setAttribute(Attribute(localName: "style", value: prefix + text), on: target)
     let styled = StyleResolver(
       stylesheets: stylesheets, environment: MediaEnvironment(width: 800, height: 600)
     ).style(styledDOM, document: document)

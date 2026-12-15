@@ -1,0 +1,1 @@
+- Ran the color parsing files' currentcolor cases, which set the target's color first.

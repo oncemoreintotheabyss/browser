@@ -1,0 +1,3 @@
+bdi element with dir=auto content attribute
+bdi element with invalid dir content attribute
+bdi element without dir content attribute

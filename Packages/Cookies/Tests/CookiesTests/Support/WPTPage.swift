@@ -75,6 +75,18 @@ struct WPTPage {
     return string
   }
 
+  /// The cookie's UTF-8 bytes, with the first "ZZ" replaced by `rawBytes`, as an isomorphic
+  /// string: how `cookie.py` sends a cookie whose query had raw percent-escapes in place of
+  /// "ZZ", since wptserve percent-decodes the query into bytes.
+  static func withRawBytes(_ cookie: String, _ rawBytes: [UInt8]) -> String {
+    let isomorphic = isomorphic(cookie)
+    guard !rawBytes.isEmpty, let range = isomorphic.range(of: "ZZ") else { return isomorphic }
+
+    var raw = ""
+    raw.unicodeScalars.append(contentsOf: rawBytes.map { Unicode.Scalar($0) })
+    return isomorphic.replacingCharacters(in: range, with: raw)
+  }
+
   /// An isomorphic string's bytes decoded as UTF-8, with replacement characters.
   static func text(_ isomorphic: String) -> String {
     let bytes = isomorphic.unicodeScalars.map { UInt8(truncatingIfNeeded: $0.value) }

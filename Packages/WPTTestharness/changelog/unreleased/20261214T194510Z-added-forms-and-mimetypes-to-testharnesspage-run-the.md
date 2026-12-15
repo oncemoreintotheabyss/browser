@@ -1,0 +1,1 @@
+- Added forms and mimeTypes to TestharnessPage.run, the page's form encodings and MIME type parser.

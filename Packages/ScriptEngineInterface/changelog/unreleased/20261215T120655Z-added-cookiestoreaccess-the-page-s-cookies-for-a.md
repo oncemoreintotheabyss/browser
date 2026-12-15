@@ -1,0 +1,1 @@
+- Added CookieStoreAccess, the page's cookies for a realm's cookieStore, carried by a DocumentHost.

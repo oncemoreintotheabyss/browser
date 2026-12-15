@@ -21,6 +21,7 @@ Everything public is a `Sendable`, `Hashable` value type:
   The components are read-only and named as in the standard: `scheme`, `username`, `password`, `host`, `port`, `path`, `query`, `fragment`.
   Also `serialized`, `serialized(excludingFragment:)`, `isSpecial`, `includesCredentials`, `hasOpaquePath`.
 - `WebURL.Host`: `.domain`, `.empty`, `.ipv4`, `.ipv6`, `.opaque`, with `serialized`.
+  `WebURL.Host(parsing:)` runs the host parser as for a special URL, nil on failure, for algorithms that host-parse a bare string.
 - `WebURL.IPv4Address` and `WebURL.IPv6Address`, with `serialized`.
 - `WebURL.Path`: `.opaque` or `.segments`, with `serialized`.
 - `WebURL.QueryEncoding`: the protocol for the parser's optional encoding, which HTML passes for a document in a legacy encoding.

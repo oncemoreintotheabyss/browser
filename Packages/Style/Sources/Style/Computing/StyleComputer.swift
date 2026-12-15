@@ -25,6 +25,9 @@ struct StyleComputer {
   var pageColorSchemes = ColorSchemeValue.normal
   /// The element's used color scheme, once its `color-scheme` is computed.
   var usedColorScheme = ColorScheme.light
+  /// The element's place among its siblings, when something may ask for
+  /// it with `sibling-index()` or `sibling-count()`.
+  var treeCounting: TreeCounting?
 
   /// The root element's font size, line height, and font metrics.
   struct RootFont {
@@ -86,7 +89,8 @@ struct StyleComputer {
         declared, customProperties,
         element: ElementContext(
           currentColor: property == .color ? parent.style.color : style.color,
-          colorScheme: computer.usedColorScheme, lengths: lengths))
+          colorScheme: computer.usedColorScheme, lengths: lengths,
+          treeCounting: treeCounting))
       values[property] = value
       computer.apply(value, to: property, in: &style)
     }

@@ -73,14 +73,17 @@ public enum DeclarationParser {
   }
 
   /// Whether `values` parse once `currentcolor`, the used color scheme,
-  /// and the relative lengths are known.
+  /// the relative lengths, and the element's place among its siblings are
+  /// known.
   private static func parsesForSomeElement(
     _ values: [CSSComponentValue], as definition: PropertyDefinition
   ) -> Bool {
     let parsed = ColorParser.$currentColor.withValue(.black) {
       ColorParser.$colorScheme.withValue(.light) {
         CalculationEvaluator.$relativeLengths.withValue(.placeholder) {
-          parseValue(values, as: definition)
+          TreeCounting.$current.withValue(.placeholder) {
+            parseValue(values, as: definition)
+          }
         }
       }
     }

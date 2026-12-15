@@ -34,6 +34,9 @@ extension StyleComputer {
     /// The relative lengths of math functions that must resolve to a
     /// number.
     var lengths: LengthContext
+    /// The element's place among its siblings, for `sibling-index()` and
+    /// `sibling-count()`; nil when the document's rules use neither.
+    var treeCounting: TreeCounting?
   }
 
   /// A declared value with `var()` substituted and parsed again for its
@@ -57,7 +60,9 @@ extension StyleComputer {
     let reparsed = ColorParser.$currentColor.withValue(element?.currentColor) {
       ColorParser.$colorScheme.withValue(element?.colorScheme) {
         CalculationEvaluator.$relativeLengths.withValue(element?.lengths) {
-          DeclarationParser.parseValue(substituted, as: definition)
+          TreeCounting.$current.withValue(element?.treeCounting) {
+            DeclarationParser.parseValue(substituted, as: definition)
+          }
         }
       }
     }

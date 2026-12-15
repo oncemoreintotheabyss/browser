@@ -51,6 +51,19 @@ public struct RuleSet: Sendable {
     usedStates.contains(state)
   }
 
+  /// Whether any rule calls `sibling-index()` or `sibling-count()`, in a
+  /// value or a custom property: then elements with the same parent and
+  /// rules may differ, and each needs its place among its siblings.
+  private(set) var usesTreeCounting = false
+
+  static func usesTreeCounting(_ declaration: PropertyDeclaration) -> Bool {
+    switch declaration.value {
+    case .unparsed(let unparsed): TreeCounting.isUsed(in: unparsed.values)
+    case .specified(.tokens(let tokens)): TreeCounting.isUsed(in: tokens)
+    default: false
+    }
+  }
+
   /// The number of selectors filed, each once however many buckets hold it.
   public private(set) var selectorCount = 0
 
@@ -97,6 +110,9 @@ public struct RuleSet: Sendable {
           layerCount: count,
           order: ruleIndex
         ))
+      if !usesTreeCounting {
+        usesTreeCounting = rule.declarations.contains { Self.usesTreeCounting($0.declaration) }
+      }
       for selector in rule.selectors.selectors {
         file(selector, rule: ruleIndex)
       }

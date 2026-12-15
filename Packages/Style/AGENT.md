@@ -88,7 +88,7 @@ The other files of the folder are reftests, use the CSSOM, or need `@import`; `r
 Each case is checked on the file's own page with its declaration as `#target`'s `style` attribute: a length as `margin-left` (percentages resolved against the nearest ancestor width in pixels, as layout would), a number or other dimension as `margin-left: calc((value) / 1unit * 1px)`, an integer as `z-index`; equal to six significant digits, as a browser serializes.
 `testComputedValueGreaterOrLowerThan` passes when the value resolves to at least a million, or at most minus a million.
 Invalid cases use the property itself when `Style` has it, or one with the same grammar.
-The failures are percentages inside the trigonometric and exponential functions (see Decisions), `sibling-index()`, a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions).
+The failures are percentages inside the trigonometric and exponential functions (see Decisions), a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions).
 `script/bootstrap` also fetches `css/css-values`, `css/css-color`, and `css/support`.
 
 **web-platform-tests' color parsing files are run through the cascade.** `ColorParsingTests` reads the `color-*`, `alpha-color-*`, and `relative-color-out-of-gamut.html` files of `css/css-color/parsing` with `ColorTestReader`, which runs the little JavaScript they use around their helpers (arrays of strings, `for ... of` loops, template literals, `test[0]`).

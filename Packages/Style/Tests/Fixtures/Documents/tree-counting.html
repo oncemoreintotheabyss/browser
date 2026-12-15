@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- sibling-index() and sibling-count(): CSS Values 5, section 9. Each element's title says what its computed values must be. Text and comments between the elements are not counted. -->
+<style>
+#list > p { width: calc(sibling-index() * 10px); z-index: sibling-count(); }
+#list > p::before { content: ""; height: calc(sibling-index() * 1px); }
+#custom { --step: sibling-index(); }
+#custom > div { margin-left: calc(var(--step) * 2px); }
+</style>
+</head>
+<body>
+<div id="list">
+  text
+  <p title="width 10px, z-index 3, ::before height 1px"></p>
+  <!-- a comment -->
+  <p title="width 20px, z-index 3, ::before height 2px"></p>
+  <p title="width 30px, z-index 3, ::before height 3px"></p>
+</div>
+<div id="custom">
+  <div title="margin-left 2px: the custom property is inherited as written and counted for this element, the first child, not for #custom, the second"></div>
+</div>
+<div style="padding-top: calc(sibling-index() * 1px)" title="padding-top 3px: the third child of body"></div>
+</body>
+</html>

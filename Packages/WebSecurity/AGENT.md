@@ -26,6 +26,7 @@ Content Security Policy Level 3 ([spec](https://w3c.github.io/webappsec-csp/), r
 - `CSPInlineElement` (what an inline check reads from an element: `isScript`, `attributes`, `nonce`, `hadDuplicateAttribute`, `isParserInserted`, `isNonceable`) and `CSPInlineType`.
 - `CSPEffectiveDirective`: `forRequest(destination:initiator:)`, `forInline(_:)`, `fallbackList(_:)`, `shouldExecute(_:_:in:)` (6.8).
 - `CSPViolation` (`policy`, `effectiveDirective`, `resource`, `sample`, and the fields only the caller knows: `url`, `referrer`, `status`, `sourceFile`, `lineNumber`, `columnNumber`; `reportURIEndpoints`, `reportToGroup`) and `CSPViolationReport` (the event's and report body's fields, `stripped(_:)`, `deprecatedSerialization` for `report-uri`).
+- `CSPEmbeddedEnforcement` ([CSP: Embedded Enforcement](https://w3c.github.io/webappsec-cspee/)): `requiredCSP(attribute:containerRequiredCSP:containerOrigin:)` (2.3.1), `isValidAttributeValue(_:containerRequiredCSP:containerOrigin:)` (2.1), `isBlocked(responseURL:responsePolicies:allowCSPFrom:requestOrigin:requiredCSP:)` (5.1), `allowsBlanketEnforcement(responseURL:allowCSPFrom:requestOrigin:)` (5.2), and `policyToEnforce(requiredCSP:responseURL:responsePolicies:)` (HTML integration step 10), on the intersection and subsumption of section 4, which depart from the draft where its algorithms contradict CSP and upstream's tests (see `decisions/`).
 
 Secure Contexts ([spec](https://w3c.github.io/webappsec-secure-contexts/), with HTML's "secure context"), Mixed Content ([spec](https://w3c.github.io/webappsec-mixed-content/)), and Upgrade Insecure Requests ([spec](https://w3c.github.io/webappsec-upgrade-insecure-requests/)):
 
@@ -99,6 +100,7 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 - `<base href>`: `shouldBlockBase(_:)`.
   `eval` and `Function`: `shouldBlockStringCompilation(source:)`.
   WebAssembly compilation: `shouldBlockWasmCompilation()`.
+- CSP Embedded Enforcement, navigating a child navigable: `CSPEmbeddedEnforcement.requiredCSP(attribute:containerRequiredCSP:containerOrigin:)` from the `<iframe>`'s `csp` attribute, sent as `Sec-Required-CSP` and kept in the navigation params; `isBlocked(responseURL:responsePolicies:allowCSPFrom:requestOrigin:requiredCSP:)` beside the `X-Frame-Options` check; `policyToEnforce(requiredCSP:responseURL:responsePolicies:)` added to the new document's CSP list, whose policy container keeps the required CSP for its own frames.
 
 ## Seams
 
@@ -126,6 +128,8 @@ How many pass is on [the conformance site's networking page](https://oncemoreint
 - `permissions-policy/header-policy.json`: checks from `permissions-policy-header-policy-*.https.sub.html`: subframes (a top-level document's header, an `<iframe>`'s `allow`, and its origin) and the document's `getAllowlistForFeature`.
   The failure is `declined`'s, which expects the allowlist in sorted order; it is returned in the header's order, as the spec's algorithm builds it.
 - `permissions-policy/frame-policy.json`: `iframe.permissionsPolicy.allowedFeatures()` checks from `permissions-policy-frame-policy-*.https.sub.html` (header, `src`, `srcdoc`, `allow`, `allowfullscreen`, and `sandbox`), written out from their scripts' loops.
+- `content-security-policy/embedded-enforcement/`: the files whose subtests are a `tests` array (the subsumption files, `required_csp-header*.html`, `required-csp-header-cascade.html`, `allow_csp_from-header.html`), the array read by running the page's inline scripts and its helper in JavaScriptCore with the harness stubbed out (`EmbeddedEnforcementPage`), each test's frame navigated as HTML does (`EmbeddedEnforcementFrame`).
+  The rest need the DOM and frames: `iframe-csp-attribute.html`, `blocked-iframe-are-cross-origin.html`, `change-csp-attribute-and-history-navigation.html`, and `idlharness.window.js`.
 - `permissions-policy/nested-header-policy.json`: checks from `permissions-policy-nested-header-policy-*.https.sub.html` (a frame in a frame, each with its own header).
 - `content-security-policy/inline.json`: inline checks (`unsafe-hashes/`, `script-src/non-nonceable-elements.html`, `script-src/nonce-with-trailing-characters-blocked.html`, `parsing/keyword-source-with-trailing-characters.html`).
 

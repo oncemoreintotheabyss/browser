@@ -6,7 +6,8 @@ import WPTSubtests
 /// The test files of web-platform-tests' directories for the specs this package implements
 /// that no ratchet here runs, reported as skipped subtest by subtest, so each row
 /// measures its whole suite: every file less the ones `PortedFiles` reports and the generated
-/// files `SecurityFeaturesConformanceTests` and `CSPGeneratedConformanceTests` run.
+/// files `SecurityFeaturesConformanceTests` and `CSPGeneratedConformanceTests` run, and the
+/// embedded-enforcement files `EmbeddedEnforcementConformanceTests` runs.
 @Suite struct WPTNotRunYetTests {
   static let directories = [
     "content-security-policy",
@@ -30,6 +31,7 @@ import WPTSubtests
     let run = PortedFiles.paths
       .union(SecurityFeaturesConformanceTests.paths)
       .union(CSPGeneratedConformanceTests.paths)
+      .union(EmbeddedEnforcementConformanceTests.paths)
     return directories.flatMap { directory in
       let files = try? WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
       return (files ?? []).map(\.path).filter { !run.contains($0) }

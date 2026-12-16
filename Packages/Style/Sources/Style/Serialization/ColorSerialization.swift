@@ -30,7 +30,7 @@ public enum ColorSerialization {
   }
 
   private static func serialized(_ value: CSSComponentValue) -> String? {
-    if let profiled = ProfiledColor.parse(value) {
+    if let profiled = ProfiledColor.parse(value) ?? profiledLightDarkChoice(value) {
       return modern("color", profiled.components, alpha: profiled.alpha, space: profiled.profile)
     }
     guard let color = ColorParser.value(value) else { return nil }
@@ -51,6 +51,17 @@ public enum ColorSerialization {
     default:
       return modern("color", color.components, alpha: color.alpha, space: color.space.rawValue)
     }
+  }
+
+  /// The profiled color `light-dark()` picks, which keeps its profile as it
+  /// does on its own; nil when the pick is another color, or nothing.
+  private static func profiledLightDarkChoice(_ value: CSSComponentValue) -> ProfiledColor? {
+    guard case .function(let function) = value, function.name.asciiLowercased() == "light-dark"
+    else { return nil }
+    let choice = ColorParser.lightDarkChoice(function) { argument in
+      ProfiledColor.parse(argument) != nil || ColorParser.value(argument) != nil
+    }
+    return choice.flatMap(ProfiledColor.parse)
   }
 
   /// Whether the color is written in a form whose serialization is the

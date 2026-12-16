@@ -1,0 +1,1 @@
+- Serialized a device-cmyk() or custom color that light-dark() picks as itself, not its sRGB conversion.

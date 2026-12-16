@@ -9274,16 +9274,20 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 62,
+      "expectedFailures": 0,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
       "path": "fetch/api/abort/general.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+      "skipReasons": {
+        "not ported": 61
+      },
+      "skipped": 61,
       "spec": "fetch",
       "suite": "wpt",
-      "total": 62,
-      "upstreamTotal": 62
+      "total": 0,
+      "upstreamTotal": 61
     },
     {
       "area": "Networking",
@@ -9792,10 +9796,10 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 36,
+      "expectedFailures": 0,
       "name": "wpt fetch",
       "package": "Fetch",
-      "passing": 27,
+      "passing": 63,
       "path": "fetch/api/basic/stream-safe-creation.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
       "spec": "fetch",
@@ -9939,10 +9943,10 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 56,
+      "expectedFailures": 41,
       "name": "wpt fetch",
       "package": "Fetch",
-      "passing": 0,
+      "passing": 15,
       "path": "fetch/api/cors/cors-keepalive.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
       "spec": "fetch",
@@ -10790,7 +10794,7 @@
     },
     {
       "area": "Networking",
-      "expectedFailures": 7,
+      "expectedFailures": 6,
       "name": "wpt fetch",
       "package": "Fetch",
       "passing": 0,
@@ -10798,8 +10802,8 @@
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
       "spec": "fetch",
       "suite": "wpt",
-      "total": 7,
-      "upstreamTotal": 7
+      "total": 6,
+      "upstreamTotal": 6
     },
     {
       "area": "Networking",
@@ -189903,16 +189907,12 @@
       "expectedFailures": 2,
       "name": "wpt url",
       "package": "WebURL",
-      "passing": 5,
+      "passing": 6,
       "path": "url/historical.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not registered by the page": 1
-      },
-      "skipped": 1,
       "spec": "url",
       "suite": "wpt",
-      "total": 7,
+      "total": 8,
       "upstreamTotal": 8
     },
     {

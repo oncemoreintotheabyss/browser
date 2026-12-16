@@ -19,6 +19,7 @@ import WPTSubtests
 
   /// The upstream test files whose cases a ratchet here checks.
   static let filesRun = filesRunHere.union(WPTXMLHttpRequestTests.files)
+    .union(WPTCORSPageTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the `xhr/` files:
   /// ported by hand, run whole, or run through the data file they read, whose cases are

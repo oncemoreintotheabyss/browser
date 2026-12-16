@@ -10,7 +10,7 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-16 at commit `c7bc91b`.
+Updated 2026-12-16 at commit `e4057cd`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -24,8 +24,8 @@ Updated 2026-12-16 at commit `c7bc91b`.
 | JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
 | Networking |    67,154 |    68,175 |    84,945 |   79.0% | ███████████████▊░░░░ |
 | Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
-| URL        |    10,019 |    10,026 |    10,986 |   91.1% | ██████████████████▏░ |
-| Total      | 2,276,591 | 2,295,207 | 2,451,899 |   92.8% | ██████████████████▌░ |
+| URL        |    10,111 |    10,120 |    10,986 |   92.0% | ██████████████████▍░ |
+| Total      | 2,276,683 | 2,295,301 | 2,451,899 |   92.8% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -67,7 +67,6 @@ Updated 2026-12-16 at commit `c7bc91b`.
 | Cookies        | wpt storage-access-api                 |     65 |    0.0% |
 | Fetch          | wpt beacon                             |     73 |    0.0% |
 | URLPattern     | wpt urlpattern                         |     76 |   90.7% |
-| FormEncoding   | wpt url URLSearchParams                |     84 |   58.6% |
 | JSInterpreter  | wpt import-maps                        |     92 |    0.0% |
 | Fetch          | wpt eventsource                        |    108 |    0.0% |
 | Style          | wpt css/selectors                      |    125 |   67.5% |
@@ -89,8 +88,8 @@ Updated 2026-12-16 at commit `c7bc91b`.
 | Style          | wpt css-cascade                        |    642 |    6.8% |
 | TextEncoding   | wpt encoding                           |    676 |   99.9% |
 | Style          | wpt css-contain                        |    773 |    5.1% |
+| WebURL         | wpt url                                |    799 |   87.0% |
 | JSInterpreter  | test262 annexB                         |    806 |   41.4% |
-| WebURL         | wpt url                                |    807 |   86.9% |
 | Style          | wpt css-color                          |  1,266 |   90.3% |
 | Fetch          | wpt xhr                                |  1,367 |    0.0% |
 | WebSecurity    | wpt content-security-policy            |  1,490 |   66.3% |
@@ -139,7 +138,7 @@ Updated 2026-12-16 at commit `c7bc91b`.
 | Fetch          | wpt referrer-policy                    | `wpt/referrer-policy`                                           | `81d7e26` |     3,715 |     3,715 |      0 |   5,101 |      0 |     8,816 |   42.1% | ████████▍░░░░░░░░░░░ | 5,101 to go  |
 | Fetch          | wpt subresource-integrity              | `wpt/subresource-integrity`                                     | `81d7e26` |         0 |         0 |      0 |     365 |      0 |       365 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 365 to go    |
 | Fetch          | wpt xhr                                | `wpt/xhr`                                                       | `81d7e26` |         0 |         0 |      0 |   1,367 |      0 |     1,367 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 1,367 to go  |
-| FormEncoding   | wpt url URLSearchParams                | `wpt/url`                                                       | `81d7e26` |       119 |       119 |      0 |      84 |      0 |       203 |   58.6% | ███████████▋░░░░░░░░ | 84 to go     |
+| FormEncoding   | wpt url URLSearchParams                | `wpt/url`                                                       | `81d7e26` |       203 |       203 |      0 |       0 |      0 |       203 |  100.0% | ████████████████████ | ✅            |
 | HPACK          | hpack-test-case                        | `hpack-test-case`                                               | `8a1406e` |    47,142 |    47,142 |      0 |       0 |      0 |    47,142 |  100.0% | ████████████████████ | ✅            |
 | HTMLElements   | wpt url a and area                     | `wpt/url`                                                       | `81d7e26` |     3,786 |     3,786 |      0 |       0 |      0 |     3,786 |  100.0% | ████████████████████ | ✅            |
 | HTMLParser     | html5lib tokenizer                     | `html5lib-tests/tokenizer`                                      | `c5495c5` |     7,030 |     7,046 |      0 |       4 |      0 |     7,050 |   99.7% | ███████████████████▉ | 20 to go     |
@@ -192,7 +191,7 @@ Updated 2026-12-16 at commit `c7bc91b`.
 | WebSecurity    | wpt trusted-types                      | `wpt/trusted-types`                                             | `81d7e26` |         0 |         0 |      0 |   1,872 |      0 |     1,872 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 1,872 to go  |
 | WebSecurity    | wpt upgrade-insecure-requests          | `wpt/upgrade-insecure-requests`                                 | `81d7e26` |       974 |       974 |      0 |       8 |      0 |       982 |   99.1% | ███████████████████▊ | 8 to go      |
 | WebSecurity    | wpt x-frame-options                    | `wpt/x-frame-options`                                           | `81d7e26` |         0 |         0 |      0 |     157 |      0 |       157 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 157 to go    |
-| WebURL         | wpt url                                | `wpt/url`                                                       | `81d7e26` |     5,369 |     5,376 |      0 |     800 |      0 |     6,176 |   86.9% | █████████████████▍░░ | 807 to go    |
+| WebURL         | wpt url                                | `wpt/url`                                                       | `81d7e26` |     5,377 |     5,386 |      0 |     790 |      0 |     6,176 |   87.0% | █████████████████▍░░ | 799 to go    |
 
 ## Standing upstream
 
@@ -296,7 +295,6 @@ The tests each row found and skipped, by reason.
 | Fetch          | wpt referrer-policy                    | not ported                                                     |  5,101 |
 | Fetch          | wpt subresource-integrity              | not ported                                                     |    365 |
 | Fetch          | wpt xhr                                | not ported                                                     |  1,367 |
-| FormEncoding   | wpt url URLSearchParams                | needs a JavaScript binding, the DOM, FormData, or a Fetch body |     84 |
 | HTMLParser     | html5lib tokenizer                     | coercing a DOM into an XML infoset, not the tokenizer's job    |      4 |
 | HTTPCache      | cache-tests                            | upstream is wrong, and the correction cannot be stated         |      2 |
 | JSInterpreter  | WebAssembly spec core                  | needs WebAssembly                                              | 62,811 |
@@ -333,7 +331,8 @@ The tests each row found and skipped, by reason.
 | WebSecurity    | wpt trusted-types                      | not ported                                                     |  1,872 |
 | WebSecurity    | wpt upgrade-insecure-requests          | not ported                                                     |      8 |
 | WebSecurity    | wpt x-frame-options                    | not ported                                                     |    157 |
-| WebURL         | wpt url                                | not ported                                                     |    800 |
+| WebURL         | wpt url                                | not ported                                                     |    789 |
+| WebURL         | wpt url                                | not registered by the page                                     |      1 |
 
 ## History
 
@@ -341,6 +340,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-16 | `e4057cd` | 2,276,683 | 2,295,301 |   99.1% |
 | 2026-12-16 | `c7bc91b` | 2,276,591 | 2,295,207 |   99.1% |
 | 2026-12-15 | `888716e` | 2,270,069 | 2,291,286 |   99.0% |
 | 2026-12-15 | `30b6c0a` | 2,270,068 | 2,291,286 |   99.0% |

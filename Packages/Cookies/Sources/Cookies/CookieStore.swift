@@ -20,6 +20,15 @@ public protocol CookieStore: Sendable {
   /// last-access-time of each cookie in it.
   func cookieString(for request: CookieRequest) async throws -> String
 
+  /// The cookie-list of a retrieval for `request` (5.8.3 steps 1 to 4): the cookies
+  /// `cookieString(for:)` would join, in its order. Updates their last-access-times too.
+  func cookieList(for request: CookieRequest) async throws -> [Cookie]
+
+  /// The Cookie Store API's "set a cookie" with `request`'s URL: checks `cookie` and runs the
+  /// storage model on it. False when that algorithm returns failure; true even when the
+  /// storage model then ignores the cookie, as it says. `ScriptCookieStore` calls it.
+  func set(_ cookie: CookieInit, for request: CookieRequest) async throws -> Bool
+
   /// Every cookie in the store that has not expired, in no particular order.
   func cookies() async throws -> [Cookie]
 

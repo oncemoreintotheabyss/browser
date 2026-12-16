@@ -23,6 +23,16 @@ struct SessionStartingCookieStore: CookieStore {
     return try await store.cookieString(for: request)
   }
 
+  func cookieList(for request: CookieRequest) async throws -> [Cookie] {
+    await sessionStart.value
+    return try await store.cookieList(for: request)
+  }
+
+  func set(_ cookie: CookieInit, for request: CookieRequest) async throws -> Bool {
+    await sessionStart.value
+    return try await store.set(cookie, for: request)
+  }
+
   func cookies() async throws -> [Cookie] {
     await sessionStart.value
     return try await store.cookies()

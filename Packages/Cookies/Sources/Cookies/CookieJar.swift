@@ -19,6 +19,28 @@ struct CookieJar {
       return nil
     }
 
+    return try receive(parsed, for: request, at: now, in: table)
+  }
+
+  /// The Cookie Store API's "set a cookie": false when it returns failure. A cookie the
+  /// storage model then ignores still counts as set, as that algorithm says.
+  func set(_ cookie: CookieInit, for request: CookieRequest, in table: some CookieTable) throws
+    -> Bool
+  {
+    let now = clock.now()
+    let setting = ScriptCookieSetting(publicSuffixList: publicSuffixList)
+    guard let parsed = setting.setCookie(cookie, url: request.url, now: now) else { return false }
+
+    try receive(parsed, for: request, at: now, in: table)
+    return true
+  }
+
+  /// Runs the storage model (5.7) on a parsed cookie, received at `now`. Returns the cookie
+  /// stored, or nil when it was ignored.
+  @discardableResult
+  func receive(
+    _ parsed: SetCookie, for request: CookieRequest, at now: Date, in table: some CookieTable
+  ) throws -> Cookie? {
     let model = CookieStorageModel(publicSuffixList: publicSuffixList)
     guard var cookie = model.newCookie(from: parsed, request: request, now: now) else { return nil }
 
@@ -44,6 +66,13 @@ struct CookieJar {
   /// The cookie-string for a request (5.8.3), and the retrieved cookies'
   /// last-access-time set to now.
   func cookieString(for request: CookieRequest, in table: some CookieTable) throws -> String {
+    let retrieval = CookieRetrieval(publicSuffixList: publicSuffixList)
+    return retrieval.cookieString(try cookieList(for: request, in: table))
+  }
+
+  /// The cookie-list of a retrieval (5.8.3 steps 1 to 4), sorted, with each cookie's
+  /// last-access-time set to now.
+  func cookieList(for request: CookieRequest, in table: some CookieTable) throws -> [Cookie] {
     let now = clock.now()
     return try table.transaction {
       try table.removeExpired(at: now)
@@ -51,7 +80,7 @@ struct CookieJar {
       let cookies = try retrieval.cookies(for: request, in: table)
       try table.updateLastAccessTime(of: cookies.map(\.key), to: now)
 
-      return retrieval.cookieString(cookies)
+      return cookies
     }
   }
 

@@ -1,17 +1,25 @@
 name: CI
 
-# Every check runs on the pull request, and a pull request merges when they
-# pass. There is no merge queue: with few macOS runners its 30-minute check
-# timeout dropped pull requests before their runs started. Each pull request is
-# tested against the main it was based on, so `main` runs again on push to catch
-# two changes that pass apart and fail together.
+# macOS runners are few, so the packages and apps are tested on a developer's
+# Mac, not here (#1692). A pull request's tests are run by script/ci-local,
+# which posts a "local-ci" commit status that the Local CI job waits for; its
+# repo lint runs here, on Linux. `main` is tested after merges by
+# script/backstop-main, on the same Mac. Once a day, and on demand, every
+# package and app runs here on macOS, from a clean machine with the pinned
+# Xcode, to catch what local runs cannot: drift in the toolchain or the suites,
+# and dependencies the affected-packages graph misses. The Conformance
+# workflow reports from those runs.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
 
+# One group per event, so a merge's run never cancels the daily one.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -47,10 +55,14 @@ jobs:
           echo "$apps"
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
 
+  # The daily and on-demand runs only: script/ci-local and
+  # script/backstop-main test pull requests and main.
   package:
     name: ${{ matrix.package }}
     needs: changes
-    if: needs.changes.outputs.packages != '[]'
+    if: >-
+      needs.changes.outputs.packages != '[]' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: xcode-27
     # A crash inside swift test can hang instead of failing.
     timeout-minutes: 20
@@ -84,12 +96,14 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
 
-  # Lint an app and build it for macOS and the iOS simulator, when the app or
-  # a package its Xcode project references changed.
+  # Lint an app and build it for macOS and the iOS simulator, in the daily and
+  # on-demand runs, as for packages.
   app:
     name: ${{ matrix.app }} app
     needs: changes
-    if: needs.changes.outputs.apps != '[]'
+    if: >-
+      needs.changes.outputs.apps != '[]' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: xcode-27
     # A crash inside swift test can hang instead of failing.
     timeout-minutes: 20
@@ -117,11 +131,39 @@ jobs:
       - run: script/lint-repo
       - run: bundle exec rspec
 
+  # A pull request's packages and apps are tested on a developer's Mac by
+  # script/ci-local, which sets the commit status "local-ci" of the pull
+  # request's head commit. Wait for it: pass on success, fail on failure.
+  local:
+    name: Local CI
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      statuses: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "Waiting for script/ci-local's status on $SHA."
+          while true; do
+            state=$(gh api "repos/$REPOSITORY/commits/$SHA/statuses" \
+              --jq '([.[] | select(.context == "local-ci")][0] // empty) | "\(.state): \(.description)"')
+            echo "local-ci: ${state:-none yet}"
+            case "$state" in
+              success:*) exit 0 ;;
+              failure:* | error:*) exit 1 ;;
+            esac
+            sleep 60
+          done
+
   # The one check that branch rules require. Package job names vary per change;
   # this one is always present.
   ci:
     name: CI
-    needs: [app, changes, package, repo]
+    needs: [app, changes, local, package, repo]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -129,11 +171,13 @@ jobs:
           APP: ${{ needs.app.result }}
           CHANGES: ${{ needs.changes.result }}
           EVENT: ${{ github.event_name }}
+          LOCAL: ${{ needs.local.result }}
           PACKAGE: ${{ needs.package.result }}
           REPO: ${{ needs.repo.result }}
         run: |
-          echo "$EVENT: changes: $CHANGES, package: $PACKAGE, app: $APP, repo: $REPO"
+          echo "$EVENT: changes: $CHANGES, local: $LOCAL, package: $PACKAGE, app: $APP, repo: $REPO"
           [ "$REPO" = "success" ]
           [ "$CHANGES" = "success" ]
+          [ "$LOCAL" = "success" ] || [ "$LOCAL" = "skipped" ]
           [ "$APP" = "success" ] || [ "$APP" = "skipped" ]
           [ "$PACKAGE" = "success" ] || [ "$PACKAGE" = "skipped" ]

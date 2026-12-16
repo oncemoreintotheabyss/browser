@@ -19,7 +19,17 @@ public enum ColorSerialization {
   ///   ...)` with their components clamped (CSS Color 5, section 11).
   ///
   /// Numbers have at most six decimals. An alpha of 1 is left out.
-  public static func serialization(of value: CSSComponentValue) -> String? {
+  ///
+  /// Given a `colorScheme`, `light-dark()` and the system colors are known
+  /// too, as they are for an element with that used color scheme.
+  public static func serialization(
+    of value: CSSComponentValue, colorScheme: ColorScheme? = nil
+  ) -> String? {
+    guard let colorScheme else { return serialized(value) }
+    return ColorParser.$colorScheme.withValue(colorScheme) { serialized(value) }
+  }
+
+  private static func serialized(_ value: CSSComponentValue) -> String? {
     if let profiled = ProfiledColor.parse(value) {
       return modern("color", profiled.components, alpha: profiled.alpha, space: profiled.profile)
     }

@@ -1,0 +1,1 @@
+- Added an optional color scheme to ColorSerialization.serialization(of:), which light-dark() needs.

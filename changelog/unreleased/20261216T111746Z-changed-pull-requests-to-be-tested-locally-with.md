@@ -1,0 +1,1 @@
+- Changed pull requests to be tested locally with script/ci-local, main to be backstopped on the laptop with script/backstop-main, and macOS CI to run in full once a day.

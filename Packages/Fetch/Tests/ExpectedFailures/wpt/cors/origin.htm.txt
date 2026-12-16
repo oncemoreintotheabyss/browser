@@ -1,0 +1,7 @@
+Allow origin: *
+Allow origin: [tab]*
+Allow origin: [tab]http://web-platform.test:8000
+Allow origin: _*__
+Allow origin: _http://web-platform.test:8000
+Allow origin: _http://web-platform.test:8000___[tab]_
+Allow origin: http://web-platform.test:8000

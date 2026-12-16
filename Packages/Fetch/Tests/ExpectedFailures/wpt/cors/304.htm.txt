@@ -1,0 +1,4 @@
+A 304 can change Access-Control-Allow-Origin
+A 304 can contract Access-Control-Expose-Headers
+A 304 can expand Access-Control-Expose-Headers
+A 304 response with no CORS headers inherits from the stored response

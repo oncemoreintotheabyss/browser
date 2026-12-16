@@ -10,7 +10,7 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-15 at commit `888716e`.
+Updated 2026-12-16 at commit `c7bc91b`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -18,14 +18,14 @@ Updated 2026-12-15 at commit `888716e`.
 
 | Area       |   Passing |       Ran |  Upstream | Percent | Progress             |
 | :--------- | --------: | --------: | --------: | ------: | :------------------- |
-| CSS        |    20,630 |    24,109 |    42,390 |   48.6% | █████████▋░░░░░░░░░░ |
+| CSS        |    24,525 |    25,323 |    42,406 |   57.8% | ███████████▌░░░░░░░░ |
 | Encoding   | 1,139,393 | 1,139,402 | 1,140,088 |   99.9% | ███████████████████▉ |
 | HTML       |    10,955 |    10,977 |    10,982 |   99.7% | ███████████████████▉ |
 | JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
-| Networking |    64,527 |    65,468 |    84,945 |   75.9% | ███████████████▏░░░░ |
+| Networking |    67,154 |    68,175 |    84,945 |   79.0% | ███████████████▊░░░░ |
 | Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
 | URL        |    10,019 |    10,026 |    10,986 |   91.1% | ██████████████████▏░ |
-| Total      | 2,270,069 | 2,291,286 | 2,451,883 |   92.5% | ██████████████████▌░ |
+| Total      | 2,276,591 | 2,295,207 | 2,451,899 |   92.8% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -47,21 +47,21 @@ Updated 2026-12-15 at commit `888716e`.
 | :------------- | :------------------------------------- | -----: | ------: |
 | DocumentLoader | html5lib-tests encoding/scripted       |      1 |    0.0% |
 | DocumentLoader | wpt html/syntax/parsing-html-fragments |      1 |   91.6% |
+| MIMESniffing   | wpt mimesniff                          |      1 |   99.9% |
 | WebSecurity    | wpt hsts                               |      1 |    0.0% |
+| HTTPCache      | cache-tests                            |      2 |   99.4% |
 | WebIDL         | wpt interfaces parse                   |      2 |   99.4% |
+| Style          | css-parsing-tests color                |      3 |   99.9% |
 | WebIDL         | webidl2.js syntax                      |      4 |   94.1% |
 | DocumentParser | html5lib tree construction             |      6 |   99.8% |
-| HTTPCache      | wpt fetch                              |      6 |   97.5% |
-| MIMESniffing   | wpt mimesniff                          |      6 |   99.7% |
 | WebSecurity    | wpt https-upgrades                     |      6 |    0.0% |
 | DocumentLoader | wpt encoding                           |      8 |   61.9% |
+| WebSecurity    | wpt upgrade-insecure-requests          |      8 |   99.1% |
 | DocumentLoader | wpt html/syntax/charset                |     10 |   87.8% |
 | WebSecurity    | wpt document-policy                    |     19 |    0.0% |
 | HTMLParser     | html5lib tokenizer                     |     20 |   99.7% |
 | JSLexer        | test262 tokenize                       |     20 |   99.9% |
 | JSInterpreter  | wpt ecmascript                         |     21 |    0.0% |
-| Cookies        | http-state parser                      |     27 |   87.8% |
-| HTTPCache      | cache-tests                            |     32 |   91.7% |
 | Fetch          | wpt clear-site-data                    |     40 |    0.0% |
 | WebSecurity    | wpt secure-contexts                    |     50 |    0.0% |
 | Cookies        | wpt storage-access-api                 |     65 |    0.0% |
@@ -72,9 +72,10 @@ Updated 2026-12-15 at commit `888716e`.
 | Fetch          | wpt eventsource                        |    108 |    0.0% |
 | Style          | wpt css/selectors                      |    125 |   67.5% |
 | CSSParser      | css-parsing-tests                      |    129 |   57.7% |
+| Cookies        | wpt cookies                            |    141 |   88.9% |
 | JSInterpreter  | wpt js                                 |    143 |    0.0% |
-| Cookies        | wpt cookies                            |    151 |   88.1% |
 | WebSecurity    | wpt x-frame-options                    |    157 |    0.0% |
+| WebSecurity    | wpt mixed-content                      |    172 |   92.4% |
 | WebSecurity    | wpt permissions-policy                 |    178 |   70.2% |
 | Fetch          | wpt client-hints                       |    209 |    0.0% |
 | Cookies        | wpt cookiestore                        |    259 |    0.0% |
@@ -83,29 +84,26 @@ Updated 2026-12-15 at commit `888716e`.
 | WebIDL         | wpt webidl                             |    334 |    0.0% |
 | Fetch          | wpt subresource-integrity              |    365 |    0.0% |
 | JSParser       | test262 parse                          |    419 |   98.8% |
-| RenderPage     | wpt css reftests                       |    575 |   49.9% |
+| RenderPage     | wpt css reftests                       |    561 |   51.1% |
 | Fetch          | wpt mimesniff                          |    605 |   37.8% |
 | Style          | wpt css-cascade                        |    642 |    6.8% |
-| WebSecurity    | wpt upgrade-insecure-requests          |    658 |   32.9% |
 | TextEncoding   | wpt encoding                           |    676 |   99.9% |
 | Style          | wpt css-contain                        |    773 |    5.1% |
 | JSInterpreter  | test262 annexB                         |    806 |   41.4% |
 | WebURL         | wpt url                                |    807 |   86.9% |
+| Style          | wpt css-color                          |  1,266 |   90.3% |
 | Fetch          | wpt xhr                                |  1,367 |    0.0% |
+| WebSecurity    | wpt content-security-policy            |  1,490 |   66.3% |
 | WebSecurity    | wpt sanitizer-api                      |  1,697 |    0.0% |
-| WebSecurity    | wpt mixed-content                      |  1,742 |   23.7% |
-| WebSecurity    | wpt content-security-policy            |  1,817 |   58.9% |
 | WebSecurity    | wpt trusted-types                      |  1,872 |    0.0% |
-| Style          | wpt css-color                          |  2,024 |   84.5% |
-| Layout         | wpt css-flexbox                        |  2,544 |    3.4% |
-| Style          | css-parsing-tests color                |  2,763 |   65.7% |
+| Layout         | wpt css-flexbox                        |  2,526 |    4.1% |
 | JSInterpreter  | test262 staging                        |  2,791 |    0.0% |
-| Fetch          | wpt fetch                              |  3,502 |   41.3% |
-| Selectors      | wpt css/selectors                      |  3,743 |   29.1% |
+| Fetch          | wpt fetch                              |  3,500 |   41.4% |
+| Selectors      | wpt css/selectors                      |  3,595 |   31.9% |
 | JSInterpreter  | test262 language                       |  3,961 |   91.1% |
 | Fetch          | wpt referrer-policy                    |  5,101 |   42.1% |
 | JSInterpreter  | test262 intl402                        |  6,812 |    0.0% |
-| Style          | wpt css-values                         |  8,442 |   13.0% |
+| Style          | wpt css-values                         |  8,261 |   15.0% |
 | JSInterpreter  | test262 built-ins                      | 12,477 |   73.7% |
 | JSInterpreter  | wpt wasm                               | 46,934 |    0.0% |
 | JSInterpreter  | WebAssembly spec core                  | 62,811 |    0.0% |
@@ -117,9 +115,9 @@ Updated 2026-12-15 at commit `888716e`.
 | CSSParser      | css-parsing-tests                      | `css-parsing-tests`                                             | `203ce36` |       176 |       188 |      0 |     117 |      0 |       305 |   57.7% | ███████████▌░░░░░░░░ | 129 to go    |
 | CSSParser      | css-tokenizer-tests                    | `css-tokenizer-tests`                                           | `0db1d12` |       291 |       291 |      0 |       0 |      0 |       291 |  100.0% | ████████████████████ | ✅            |
 | Cookies        | http-state dates                       | `http-state/tests/data/dates`                                   | `155e45c` |        70 |        70 |      0 |       0 |      0 |        70 |  100.0% | ████████████████████ | ✅            |
-| Cookies        | http-state parser                      | `http-state/tests/data/parser`                                  | `155e45c` |       195 |       222 |      0 |       0 |      0 |       222 |   87.8% | █████████████████▌░░ | 27 to go     |
+| Cookies        | http-state parser                      | `http-state/tests/data/parser`                                  | `155e45c` |       222 |       222 |      0 |       0 |     27 |       222 |  100.0% | ████████████████████ | ✅            |
 | Cookies        | publicsuffix-list                      | `publicsuffix-list/tests/tests.txt`                             | `adbe358` |        78 |        78 |      0 |       0 |      0 |        78 |  100.0% | ████████████████████ | ✅            |
-| Cookies        | wpt cookies                            | `wpt/cookies`                                                   | `81d7e26` |     1,127 |     1,131 |      0 |     147 |      0 |     1,278 |   88.1% | █████████████████▋░░ | 151 to go    |
+| Cookies        | wpt cookies                            | `wpt/cookies`                                                   | `81d7e26` |     1,137 |     1,141 |      0 |     137 |      0 |     1,278 |   88.9% | █████████████████▊░░ | 141 to go    |
 | Cookies        | wpt cookiestore                        | `wpt/cookiestore`                                               | `81d7e26` |         0 |         0 |      0 |     259 |      0 |       259 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 259 to go    |
 | Cookies        | wpt storage-access-api                 | `wpt/storage-access-api`                                        | `81d7e26` |         0 |         0 |      0 |      65 |      0 |        65 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 65 to go     |
 | DocumentLoader | html5lib-tests encoding                | `html5lib-tests/encoding`                                       | `c5495c5` |        82 |        82 |      0 |       0 |      0 |        82 |  100.0% | ████████████████████ | ✅            |
@@ -136,7 +134,7 @@ Updated 2026-12-15 at commit `888716e`.
 | Fetch          | wpt client-hints                       | `wpt/client-hints`                                              | `81d7e26` |         0 |         0 |      0 |     209 |      0 |       209 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 209 to go    |
 | Fetch          | wpt cors                               | `wpt/cors`                                                      | `81d7e26` |        65 |        65 |      0 |     305 |      0 |       370 |   17.5% | ███▌░░░░░░░░░░░░░░░░ | 305 to go    |
 | Fetch          | wpt eventsource                        | `wpt/eventsource`                                               | `81d7e26` |         0 |         0 |      0 |     108 |      0 |       108 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 108 to go    |
-| Fetch          | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |     2,473 |     2,734 |      0 |   3,241 |      0 |     5,975 |   41.3% | ████████▎░░░░░░░░░░░ | 3,502 to go  |
+| Fetch          | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |     2,475 |     2,734 |      0 |   3,241 |      0 |     5,975 |   41.4% | ████████▎░░░░░░░░░░░ | 3,500 to go  |
 | Fetch          | wpt mimesniff                          | `wpt/mimesniff/mime-types/parsing.any.js`                       | `81d7e26` |       369 |       974 |      0 |       0 |      0 |       974 |   37.8% | ███████▌░░░░░░░░░░░░ | 605 to go    |
 | Fetch          | wpt referrer-policy                    | `wpt/referrer-policy`                                           | `81d7e26` |     3,715 |     3,715 |      0 |   5,101 |      0 |     8,816 |   42.1% | ████████▍░░░░░░░░░░░ | 5,101 to go  |
 | Fetch          | wpt subresource-integrity              | `wpt/subresource-integrity`                                     | `81d7e26` |         0 |         0 |      0 |     365 |      0 |       365 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 365 to go    |
@@ -145,8 +143,8 @@ Updated 2026-12-15 at commit `888716e`.
 | HPACK          | hpack-test-case                        | `hpack-test-case`                                               | `8a1406e` |    47,142 |    47,142 |      0 |       0 |      0 |    47,142 |  100.0% | ████████████████████ | ✅            |
 | HTMLElements   | wpt url a and area                     | `wpt/url`                                                       | `81d7e26` |     3,786 |     3,786 |      0 |       0 |      0 |     3,786 |  100.0% | ████████████████████ | ✅            |
 | HTMLParser     | html5lib tokenizer                     | `html5lib-tests/tokenizer`                                      | `c5495c5` |     7,030 |     7,046 |      0 |       4 |      0 |     7,050 |   99.7% | ███████████████████▉ | 20 to go     |
-| HTTPCache      | cache-tests                            | `cache-tests`                                                   | `3942fbf` |       355 |       387 |      0 |       0 |      0 |       387 |   91.7% | ██████████████████▎░ | 32 to go     |
-| HTTPCache      | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |       234 |       240 |      0 |       0 |      0 |       240 |   97.5% | ███████████████████▌ | 6 to go      |
+| HTTPCache      | cache-tests                            | `cache-tests`                                                   | `3942fbf` |       385 |       385 |      0 |       2 |     28 |       387 |   99.4% | ███████████████████▉ | 2 to go      |
+| HTTPCache      | wpt fetch                              | `wpt/fetch`                                                     | `81d7e26` |       240 |       240 |      0 |       0 |      6 |       240 |  100.0% | ████████████████████ | ✅            |
 | JSInterpreter  | JSONTestSuite                          | `JSONTestSuite/test_parsing`                                    | `1ef36fa` |       283 |       283 |      0 |       0 |      0 |       283 |  100.0% | ████████████████████ | ✅            |
 | JSInterpreter  | WebAssembly spec core                  | `wasm-spec/test/core`                                           | `c92c47a` |         0 |         0 |      0 |  62,811 |      0 |    62,811 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 62,811 to go |
 | JSInterpreter  | test262 annexB                         | `test262/test/annexB`                                           | `44cb921` |       571 |     1,377 |      0 |       0 |      0 |     1,377 |   41.4% | ████████▎░░░░░░░░░░░ | 806 to go    |
@@ -163,16 +161,16 @@ Updated 2026-12-15 at commit `888716e`.
 | JSParser       | test262 parse                          | `test262/test`                                                  | `44cb921` |    36,885 |    37,304 |      0 |       0 |      0 |    37,304 |   98.8% | ███████████████████▊ | 419 to go    |
 | JSParser       | test262 reject                         | `test262/test`                                                  | `44cb921` |     8,300 |     8,300 |      0 |       0 |      0 |     8,300 |  100.0% | ████████████████████ | ✅            |
 | JSRegExp       | test262 generated RegExp               | `test262/test/built-ins/RegExp`                                 | `44cb921` |       583 |       583 |      0 |       0 |      0 |       583 |  100.0% | ████████████████████ | ✅            |
-| Layout         | wpt css-flexbox                        | `wpt/css/css-flexbox`                                           | `81d7e26` |        92 |       194 |      0 |   2,442 |      0 |     2,636 |    3.4% | ▋░░░░░░░░░░░░░░░░░░░ | 2,544 to go  |
-| MIMESniffing   | wpt mimesniff                          | `wpt/mimesniff`                                                 | `81d7e26` |     2,077 |     2,082 |      0 |       1 |      0 |     2,083 |   99.7% | ███████████████████▉ | 6 to go      |
+| Layout         | wpt css-flexbox                        | `wpt/css/css-flexbox`                                           | `81d7e26` |       110 |       194 |      0 |   2,442 |      0 |     2,636 |    4.1% | ▊░░░░░░░░░░░░░░░░░░░ | 2,526 to go  |
+| MIMESniffing   | wpt mimesniff                          | `wpt/mimesniff`                                                 | `81d7e26` |     2,082 |     2,082 |      0 |       1 |      4 |     2,083 |   99.9% | ███████████████████▉ | 1 to go      |
 | QPACK          | qifs                                   | `qifs/encoded/qpack-06`                                         | `da52cd9` |       528 |       528 |      0 |       0 |      0 |       528 |  100.0% | ████████████████████ | ✅            |
-| RenderPage     | wpt css reftests                       | `wpt/css`                                                       | `81d7e26` |       574 |     1,045 |      9 |     104 |      0 |     1,149 |   49.9% | █████████▉░░░░░░░░░░ | 575 to go    |
-| Selectors      | wpt css/selectors                      | `wpt/css/selectors`                                             | `81d7e26` |     1,541 |     1,563 |      0 |   3,721 |      0 |     5,284 |   29.1% | █████▊░░░░░░░░░░░░░░ | 3,743 to go  |
-| Style          | css-parsing-tests color                | `css-parsing-tests`                                             | `203ce36` |     5,298 |     8,061 |      0 |       0 |      0 |     8,061 |   65.7% | █████████████▏░░░░░░ | 2,763 to go  |
+| RenderPage     | wpt css reftests                       | `wpt/css`                                                       | `81d7e26` |       588 |     1,045 |      9 |     104 |      0 |     1,149 |   51.1% | ██████████▏░░░░░░░░░ | 561 to go    |
+| Selectors      | wpt css/selectors                      | `wpt/css/selectors`                                             | `81d7e26` |     1,689 |     1,722 |      0 |   3,562 |      0 |     5,284 |   31.9% | ██████▍░░░░░░░░░░░░░ | 3,595 to go  |
+| Style          | css-parsing-tests color                | `css-parsing-tests`                                             | `203ce36` |     8,058 |     8,061 |      0 |       0 |  2,760 |     8,061 |   99.9% | ███████████████████▉ | 3 to go      |
 | Style          | wpt css-cascade                        | `wpt/css/css-cascade`                                           | `81d7e26` |        47 |        47 |      0 |     642 |      0 |       689 |    6.8% | █▎░░░░░░░░░░░░░░░░░░ | 642 to go    |
-| Style          | wpt css-color                          | `wpt/css/css-color`                                             | `81d7e26` |    11,038 |    11,055 |      0 |   2,007 |      0 |    13,062 |   84.5% | ████████████████▉░░░ | 2,024 to go  |
+| Style          | wpt css-color                          | `wpt/css/css-color`                                             | `81d7e26` |    11,796 |    11,929 |      0 |   1,133 |      0 |    13,062 |   90.3% | ██████████████████░░ | 1,266 to go  |
 | Style          | wpt css-contain                        | `wpt/css/css-contain`                                           | `81d7e26` |        42 |        42 |      0 |     773 |      0 |       815 |    5.1% | █░░░░░░░░░░░░░░░░░░░ | 773 to go    |
-| Style          | wpt css-values                         | `wpt/css/css-values`                                            | `81d7e26` |     1,271 |     1,303 |      0 |   8,410 |      0 |     9,713 |   13.0% | ██▌░░░░░░░░░░░░░░░░░ | 8,442 to go  |
+| Style          | wpt css-values                         | `wpt/css/css-values`                                            | `81d7e26` |     1,468 |     1,484 |      0 |   8,245 |      0 |     9,729 |   15.0% | ███░░░░░░░░░░░░░░░░░ | 8,261 to go  |
 | Style          | wpt css/selectors                      | `wpt/css/selectors`                                             | `81d7e26` |       260 |       320 |      0 |      65 |      0 |       385 |   67.5% | █████████████▌░░░░░░ | 125 to go    |
 | TextEncoding   | wpt encoding                           | `wpt/encoding`                                                  | `81d7e26` | 1,139,138 | 1,139,138 |      0 |     676 |      0 | 1,139,814 |   99.9% | ███████████████████▉ | 676 to go    |
 | Typesetting    | Unicode bidi                           | `ucd/ucd`                                                       | `2c268d8` |   861,948 |   861,948 |      0 |       0 |      0 |   861,948 |  100.0% | ████████████████████ | ✅            |
@@ -183,16 +181,16 @@ Updated 2026-12-15 at commit `888716e`.
 | WebIDL         | wpt interfaces parse                   | `wpt/interfaces`                                                | `81d7e26` |       360 |       362 |      0 |       0 |      0 |       362 |   99.4% | ███████████████████▉ | 2 to go      |
 | WebIDL         | wpt webidl                             | `wpt/webidl`                                                    | `81d7e26` |         0 |         0 |      0 |     334 |      0 |       334 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 334 to go    |
 | WebSecurity    | structured-field-tests                 | `structured-field-tests`                                        | `d263143` |     2,162 |     2,162 |      0 |       0 |      0 |     2,162 |  100.0% | ████████████████████ | ✅            |
-| WebSecurity    | wpt content-security-policy            | `wpt/content-security-policy`                                   | `81d7e26` |     2,609 |     2,609 |      0 |   1,817 |      0 |     4,426 |   58.9% | ███████████▊░░░░░░░░ | 1,817 to go  |
+| WebSecurity    | wpt content-security-policy            | `wpt/content-security-policy`                                   | `81d7e26` |     2,936 |     2,936 |      0 |   1,490 |      0 |     4,426 |   66.3% | █████████████▎░░░░░░ | 1,490 to go  |
 | WebSecurity    | wpt document-policy                    | `wpt/document-policy`                                           | `81d7e26` |         0 |         0 |      0 |      19 |      0 |        19 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 19 to go     |
 | WebSecurity    | wpt hsts                               | `wpt/hsts/third-party-subframe-hsts-upgrade.tentative.sub.html` | `81d7e26` |         0 |         0 |      0 |       1 |      0 |         1 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 1 to go      |
 | WebSecurity    | wpt https-upgrades                     | `wpt/https-upgrades/tentative`                                  | `81d7e26` |         0 |         0 |      0 |       6 |      0 |         6 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 6 to go      |
-| WebSecurity    | wpt mixed-content                      | `wpt/mixed-content`                                             | `81d7e26` |       542 |       542 |      0 |   1,742 |      0 |     2,284 |   23.7% | ████▋░░░░░░░░░░░░░░░ | 1,742 to go  |
+| WebSecurity    | wpt mixed-content                      | `wpt/mixed-content`                                             | `81d7e26` |     2,112 |     2,264 |      0 |      20 |      0 |     2,284 |   92.4% | ██████████████████▍░ | 172 to go    |
 | WebSecurity    | wpt permissions-policy                 | `wpt/permissions-policy`                                        | `81d7e26` |       420 |       421 |      0 |     177 |      0 |       598 |   70.2% | ██████████████░░░░░░ | 178 to go    |
 | WebSecurity    | wpt sanitizer-api                      | `wpt/sanitizer-api`                                             | `81d7e26` |         0 |         0 |      0 |   1,697 |      0 |     1,697 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 1,697 to go  |
 | WebSecurity    | wpt secure-contexts                    | `wpt/secure-contexts`                                           | `81d7e26` |         0 |         0 |      0 |      50 |      0 |        50 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 50 to go     |
 | WebSecurity    | wpt trusted-types                      | `wpt/trusted-types`                                             | `81d7e26` |         0 |         0 |      0 |   1,872 |      0 |     1,872 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 1,872 to go  |
-| WebSecurity    | wpt upgrade-insecure-requests          | `wpt/upgrade-insecure-requests`                                 | `81d7e26` |       324 |       324 |      0 |     658 |      0 |       982 |   32.9% | ██████▌░░░░░░░░░░░░░ | 658 to go    |
+| WebSecurity    | wpt upgrade-insecure-requests          | `wpt/upgrade-insecure-requests`                                 | `81d7e26` |       974 |       974 |      0 |       8 |      0 |       982 |   99.1% | ███████████████████▊ | 8 to go      |
 | WebSecurity    | wpt x-frame-options                    | `wpt/x-frame-options`                                           | `81d7e26` |         0 |         0 |      0 |     157 |      0 |       157 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 157 to go    |
 | WebURL         | wpt url                                | `wpt/url`                                                       | `81d7e26` |     5,369 |     5,376 |      0 |     800 |      0 |     6,176 |   86.9% | █████████████████▍░░ | 807 to go    |
 
@@ -200,26 +198,80 @@ Updated 2026-12-15 at commit `888716e`.
 
 How mature each row's spec is, from [w3c/browser-specs](https://github.com/w3c/browser-specs): who publishes it and its latest status, marked *pending* or *discontinued* when it is not a standard on track.
 
-| Package      | Suite                   | Spec                                                                              | Standing                           |
-| :----------- | :---------------------- | :-------------------------------------------------------------------------------- | :--------------------------------- |
-| CSSParser    | css-parsing-tests       | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
-| CSSParser    | css-tokenizer-tests     | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                               | W3C Candidate Recommendation Draft |
-| Cookies      | http-state dates        | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
-| Cookies      | http-state parser       | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
-| Cookies      | wpt cookies             | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis) | IETF Editor's Draft                |
-| Cookies      | wpt cookiestore         | [cookiestore](https://cookiestore.spec.whatwg.org/)                               | WHATWG Living Standard             |
-| Cookies      | wpt storage-access-api  | [storage-access](https://privacycg.github.io/storage-access/)                     | W3C Editor's Draft                 |
-| FormEncoding | wpt url URLSearchParams | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
-| HTMLElements | wpt url a and area      | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
-| HTMLParser   | html5lib tokenizer      | [html](https://html.spec.whatwg.org/multipage/)                                   | WHATWG Living Standard             |
-| HTTPCache    | cache-tests             | [rfc9111](https://www.rfc-editor.org/info/rfc9111/)                               | IETF Internet Standard             |
-| HTTPCache    | wpt fetch               | [fetch](https://fetch.spec.whatwg.org/)                                           | WHATWG Living Standard             |
-| JSLexer      | test262 reject          | [ecmascript](https://tc39.es/ecma262/multipage/)                                  | Ecma International Editor's Draft  |
-| JSLexer      | test262 tokenize        | [ecmascript](https://tc39.es/ecma262/multipage/)                                  | Ecma International Editor's Draft  |
-| Selectors    | wpt css/selectors       | [selectors-4](https://www.w3.org/TR/selectors-4/)                                 | W3C Working Draft                  |
-| TextEncoding | wpt encoding            | [encoding](https://encoding.spec.whatwg.org/)                                     | WHATWG Living Standard             |
-| URLPattern   | wpt urlpattern          | [urlpattern](https://urlpattern.spec.whatwg.org/)                                 | WHATWG Living Standard             |
-| WebURL       | wpt url                 | [url](https://url.spec.whatwg.org/)                                               | WHATWG Living Standard             |
+| Package        | Suite                                  | Spec                                                                               | Standing                                        |
+| :------------- | :------------------------------------- | :--------------------------------------------------------------------------------- | :---------------------------------------------- |
+| CSSParser      | css-parsing-tests                      | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                                | W3C Candidate Recommendation Draft              |
+| CSSParser      | css-tokenizer-tests                    | [css-syntax-3](https://www.w3.org/TR/css-syntax-3/)                                | W3C Candidate Recommendation Draft              |
+| Cookies        | http-state dates                       | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis)  | IETF Editor's Draft                             |
+| Cookies        | http-state parser                      | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis)  | IETF Editor's Draft                             |
+| Cookies        | wpt cookies                            | [rfc6265bis](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis)  | IETF Editor's Draft                             |
+| Cookies        | wpt cookiestore                        | [cookiestore](https://cookiestore.spec.whatwg.org/)                                | WHATWG Living Standard                          |
+| Cookies        | wpt storage-access-api                 | [storage-access](https://privacycg.github.io/storage-access/)                      | W3C Editor's Draft                              |
+| DocumentLoader | html5lib-tests encoding                | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| DocumentLoader | html5lib-tests encoding/scripted       | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| DocumentLoader | wpt encoding                           | [encoding](https://encoding.spec.whatwg.org/)                                      | WHATWG Living Standard                          |
+| DocumentLoader | wpt html/syntax/charset                | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| DocumentLoader | wpt html/syntax/parsing-html-fragments | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| DocumentLoader | wpt html/syntax/xmldecl                | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| DocumentLoader | wpt mimesniff                          | [mimesniff](https://mimesniff.spec.whatwg.org/)                                    | WHATWG Living Standard                          |
+| DocumentParser | html5lib tree construction             | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| DocumentParser | wpt html/syntax/parsing-html-fragments | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| Fetch          | wpt beacon                             | [beacon](https://www.w3.org/TR/beacon/)                                            | W3C Candidate Recommendation Draft              |
+| Fetch          | wpt clear-site-data                    | [clear-site-data](https://www.w3.org/TR/clear-site-data/)                          | W3C Working Draft                               |
+| Fetch          | wpt client-hints                       | [client-hints-infrastructure](https://wicg.github.io/client-hints-infrastructure/) | W3C Draft Community Group Report                |
+| Fetch          | wpt cors                               | [fetch](https://fetch.spec.whatwg.org/)                                            | WHATWG Living Standard                          |
+| Fetch          | wpt eventsource                        | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| Fetch          | wpt fetch                              | [fetch](https://fetch.spec.whatwg.org/)                                            | WHATWG Living Standard                          |
+| Fetch          | wpt mimesniff                          | [mimesniff](https://mimesniff.spec.whatwg.org/)                                    | WHATWG Living Standard                          |
+| Fetch          | wpt referrer-policy                    | [referrer-policy](https://www.w3.org/TR/referrer-policy/)                          | W3C Candidate Recommendation Snapshot           |
+| Fetch          | wpt subresource-integrity              | [sri-2](https://www.w3.org/TR/sri-2/)                                              | W3C Working Draft                               |
+| Fetch          | wpt xhr                                | [xhr](https://xhr.spec.whatwg.org/)                                                | WHATWG Living Standard                          |
+| FormEncoding   | wpt url URLSearchParams                | [url](https://url.spec.whatwg.org/)                                                | WHATWG Living Standard                          |
+| HTMLElements   | wpt url a and area                     | [url](https://url.spec.whatwg.org/)                                                | WHATWG Living Standard                          |
+| HTMLParser     | html5lib tokenizer                     | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| HTTPCache      | cache-tests                            | [rfc9111](https://www.rfc-editor.org/info/rfc9111/)                                | IETF Internet Standard                          |
+| HTTPCache      | wpt fetch                              | [fetch](https://fetch.spec.whatwg.org/)                                            | WHATWG Living Standard                          |
+| JSInterpreter  | WebAssembly spec core                  | [wasm-core-2](https://www.w3.org/TR/wasm-core-2/)                                  | W3C Candidate Recommendation Draft              |
+| JSInterpreter  | test262 annexB                         | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSInterpreter  | test262 built-ins                      | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSInterpreter  | test262 intl402                        | [ecma-402](https://tc39.es/ecma402/)                                               | Ecma International Editor's Draft               |
+| JSInterpreter  | test262 language                       | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSInterpreter  | test262 staging                        | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSInterpreter  | wpt ecmascript                         | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSInterpreter  | wpt import-maps                        | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| JSInterpreter  | wpt js                                 | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSInterpreter  | wpt wasm                               | [wasm-js-api-2](https://www.w3.org/TR/wasm-js-api-2/)                              | W3C Candidate Recommendation Draft              |
+| JSLexer        | test262 reject                         | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSLexer        | test262 tokenize                       | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSParser       | test262 parse                          | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSParser       | test262 reject                         | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| JSRegExp       | test262 generated RegExp               | [ecmascript](https://tc39.es/ecma262/multipage/)                                   | Ecma International Editor's Draft               |
+| Layout         | wpt css-flexbox                        | [css-flexbox-1](https://www.w3.org/TR/css-flexbox-1/)                              | W3C Candidate Recommendation Draft              |
+| MIMESniffing   | wpt mimesniff                          | [mimesniff](https://mimesniff.spec.whatwg.org/)                                    | WHATWG Living Standard                          |
+| Selectors      | wpt css/selectors                      | [selectors-4](https://www.w3.org/TR/selectors-4/)                                  | W3C Working Draft                               |
+| Style          | css-parsing-tests color                | [css-color-4](https://www.w3.org/TR/css-color-4/)                                  | W3C Candidate Recommendation Draft              |
+| Style          | wpt css-cascade                        | [css-cascade-4](https://www.w3.org/TR/css-cascade-4/)                              | W3C Candidate Recommendation Snapshot           |
+| Style          | wpt css-color                          | [css-color-4](https://www.w3.org/TR/css-color-4/)                                  | W3C Candidate Recommendation Draft              |
+| Style          | wpt css-contain                        | [css-contain-2](https://www.w3.org/TR/css-contain-2/)                              | W3C Working Draft                               |
+| Style          | wpt css-values                         | [css-values-4](https://www.w3.org/TR/css-values-4/)                                | W3C Working Draft                               |
+| Style          | wpt css/selectors                      | [selectors-4](https://www.w3.org/TR/selectors-4/)                                  | W3C Working Draft                               |
+| TextEncoding   | wpt encoding                           | [encoding](https://encoding.spec.whatwg.org/)                                      | WHATWG Living Standard                          |
+| URLPattern     | wpt urlpattern                         | [urlpattern](https://urlpattern.spec.whatwg.org/)                                  | WHATWG Living Standard                          |
+| WebIDL         | webidl2.js invalid                     | [webidl](https://webidl.spec.whatwg.org/)                                          | WHATWG Living Standard                          |
+| WebIDL         | webidl2.js syntax                      | [webidl](https://webidl.spec.whatwg.org/)                                          | WHATWG Living Standard                          |
+| WebIDL         | wpt interfaces parse                   | [webidl](https://webidl.spec.whatwg.org/)                                          | WHATWG Living Standard                          |
+| WebIDL         | wpt webidl                             | [webidl](https://webidl.spec.whatwg.org/)                                          | WHATWG Living Standard                          |
+| WebSecurity    | wpt content-security-policy            | [CSP3](https://www.w3.org/TR/CSP3/)                                                | W3C Working Draft                               |
+| WebSecurity    | wpt document-policy                    | [document-policy](https://wicg.github.io/document-policy/)                         | W3C Draft Community Group Report                |
+| WebSecurity    | wpt hsts                               | [rfc6797](https://www.rfc-editor.org/info/rfc6797/)                                | IETF Proposed Standard                          |
+| WebSecurity    | wpt mixed-content                      | [mixed-content](https://www.w3.org/TR/mixed-content/)                              | W3C Candidate Recommendation Draft              |
+| WebSecurity    | wpt permissions-policy                 | [permissions-policy-1](https://www.w3.org/TR/permissions-policy-1/)                | W3C Working Draft                               |
+| WebSecurity    | wpt sanitizer-api                      | [sanitizer-api](https://wicg.github.io/sanitizer-api/)                             | W3C Draft Community Group Report (discontinued) |
+| WebSecurity    | wpt secure-contexts                    | [secure-contexts](https://www.w3.org/TR/secure-contexts/)                          | W3C Candidate Recommendation Draft              |
+| WebSecurity    | wpt trusted-types                      | [trusted-types](https://www.w3.org/TR/trusted-types/)                              | W3C Working Draft                               |
+| WebSecurity    | wpt upgrade-insecure-requests          | [upgrade-insecure-requests](https://www.w3.org/TR/upgrade-insecure-requests/)      | W3C Candidate Recommendation Snapshot           |
+| WebSecurity    | wpt x-frame-options                    | [html](https://html.spec.whatwg.org/multipage/)                                    | WHATWG Living Standard                          |
+| WebURL         | wpt url                                | [url](https://url.spec.whatwg.org/)                                                | WHATWG Living Standard                          |
 
 ## Not run yet
 
@@ -228,7 +280,7 @@ The tests each row found and skipped, by reason.
 | Package        | Suite                                  | Reason                                                         |  Tests |
 | :------------- | :------------------------------------- | :------------------------------------------------------------- | -----: |
 | CSSParser      | css-parsing-tests                      | follows the 2021 draft of CSS Syntax, see Decisions            |    117 |
-| Cookies        | wpt cookies                            | not ported                                                     |    147 |
+| Cookies        | wpt cookies                            | not ported                                                     |    137 |
 | Cookies        | wpt cookiestore                        | not ported                                                     |    259 |
 | Cookies        | wpt storage-access-api                 | not ported                                                     |     65 |
 | DocumentLoader | html5lib-tests encoding/scripted       | needs document.write()                                         |      1 |
@@ -246,6 +298,7 @@ The tests each row found and skipped, by reason.
 | Fetch          | wpt xhr                                | not ported                                                     |  1,367 |
 | FormEncoding   | wpt url URLSearchParams                | needs a JavaScript binding, the DOM, FormData, or a Fetch body |     84 |
 | HTMLParser     | html5lib tokenizer                     | coercing a DOM into an XML infoset, not the tokenizer's job    |      4 |
+| HTTPCache      | cache-tests                            | upstream is wrong, and the correction cannot be stated         |      2 |
 | JSInterpreter  | WebAssembly spec core                  | needs WebAssembly                                              | 62,811 |
 | JSInterpreter  | test262 built-ins                      | slow in a debug build: run by naming it to script/test         |  1,250 |
 | JSInterpreter  | test262 intl402                        | needs Intl                                                     |  6,812 |
@@ -258,27 +311,27 @@ The tests each row found and skipped, by reason.
 | Layout         | wpt css-flexbox                        | not ported: most are reftests, which RenderPage runs           |  2,401 |
 | MIMESniffing   | wpt mimesniff                          | what Fetch sniffs, which Fetch decides                         |      1 |
 | RenderPage     | wpt css reftests                       | needs scripting                                                |    104 |
-| Selectors      | wpt css/selectors                      | not ported: reftests, and pages that change or need host state |  3,721 |
+| Selectors      | wpt css/selectors                      | not ported: reftests, and pages that change or need host state |  3,562 |
 | Style          | wpt css-cascade                        | not ported: most need rendering or the CSSOM                   |    642 |
-| Style          | wpt css-color                          | not ported                                                     |     29 |
-| Style          | wpt css-color                          | not ported: most need rendering or the CSSOM                   |  1,978 |
+| Style          | wpt css-color                          | not ported                                                     |    204 |
+| Style          | wpt css-color                          | not ported: most need rendering or the CSSOM                   |    929 |
 | Style          | wpt css-contain                        | not ported: most need rendering or the CSSOM                   |    773 |
-| Style          | wpt css-values                         | not ported                                                     |    197 |
+| Style          | wpt css-values                         | not ported                                                     |     32 |
 | Style          | wpt css-values                         | not ported: most need rendering or the CSSOM                   |  8,213 |
 | Style          | wpt css/selectors                      | not ported: most need rendering or the CSSOM                   |     65 |
 | TextEncoding   | wpt encoding                           | needs scripting                                                |    676 |
 | URLPattern     | wpt urlpattern                         | not ported                                                     |     76 |
 | WebIDL         | wpt webidl                             | needs Web IDL bindings in a script engine                      |    334 |
-| WebSecurity    | wpt content-security-policy            | not ported                                                     |  1,817 |
+| WebSecurity    | wpt content-security-policy            | not ported                                                     |  1,490 |
 | WebSecurity    | wpt document-policy                    | not ported                                                     |     19 |
 | WebSecurity    | wpt hsts                               | not ported                                                     |      1 |
 | WebSecurity    | wpt https-upgrades                     | not ported                                                     |      6 |
-| WebSecurity    | wpt mixed-content                      | not ported                                                     |  1,742 |
+| WebSecurity    | wpt mixed-content                      | not ported                                                     |     20 |
 | WebSecurity    | wpt permissions-policy                 | not ported                                                     |    177 |
 | WebSecurity    | wpt sanitizer-api                      | not ported                                                     |  1,697 |
 | WebSecurity    | wpt secure-contexts                    | not ported                                                     |     50 |
 | WebSecurity    | wpt trusted-types                      | not ported                                                     |  1,872 |
-| WebSecurity    | wpt upgrade-insecure-requests          | not ported                                                     |    658 |
+| WebSecurity    | wpt upgrade-insecure-requests          | not ported                                                     |      8 |
 | WebSecurity    | wpt x-frame-options                    | not ported                                                     |    157 |
 | WebURL         | wpt url                                | not ported                                                     |    800 |
 
@@ -288,6 +341,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-16 | `c7bc91b` | 2,276,591 | 2,295,207 |   99.1% |
 | 2026-12-15 | `888716e` | 2,270,069 | 2,291,286 |   99.0% |
 | 2026-12-15 | `30b6c0a` | 2,270,068 | 2,291,286 |   99.0% |
 | 2026-12-15 | `52ed233` | 2,270,069 | 2,291,286 |   99.0% |

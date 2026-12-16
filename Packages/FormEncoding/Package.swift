@@ -20,6 +20,17 @@ let package = Package(
     .package(path: "../WebURL"),
     // Tests only: names the subtests of the files ported by hand.
     .package(path: "../WPTSubtests"),
+    // Tests only: runs the urlencoded-parser.any.js and urlsearchparams-*.any.js files in
+    // JavaScriptCore, with this package's encodings, WebURL's parser, Fetch's header rules,
+    // and MIMESniffing's parser behind the URLSearchParams, URL, Request, and Response
+    // classes.
+    .package(path: "../DocumentParser"),
+    .package(path: "../DOM"),
+    .package(path: "../Fetch"),
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../MIMESniffing"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
@@ -30,7 +41,11 @@ let package = Package(
     ),
     .testTarget(
       name: "FormEncodingTests",
-      dependencies: ["ConformanceRunner", "FormEncoding", "WebURL", "WPTSubtests"],
+      dependencies: [
+        "ConformanceRunner", "DocumentParser", "DOM", "Fetch", "FormEncoding",
+        "JavaScriptCoreEngine", "MIMESniffing", "ScriptEngineInterface", "WebURL", "WPTSubtests",
+        "WPTTestharness",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

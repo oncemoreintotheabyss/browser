@@ -3,7 +3,9 @@ import Testing
 
 /// The subtests of web-platform-tests' `url/urlencoded-parser.any.js` and
 /// `url/urlsearchparams-*.any.js` that need no JavaScript binding, DOM,
-/// `FormData`, Fetch body, or link to a URL, ported by hand.
+/// `FormData`, or Fetch body, ported by hand. The files themselves run whole
+/// in `URLSearchParamsPageTests`, which reports them; the ports check this
+/// package's `URLSearchParams` directly.
 @Suite struct URLSearchParamsConformanceTests {
   static let files = [
     URLEncodedParserSubtests.file,
@@ -20,10 +22,12 @@ import Testing
     URLSearchParamsStringifierSubtests.file,
   ]
 
-  @Test(arguments: files) func ratchet(_ file: WPTFile) throws {
+  @Test(arguments: files) func everyPortedSubtestPasses(_ file: WPTFile) {
     #expect(file.subtests.count <= file.upstreamTotal)
     #expect(Set(file.subtests.map(\.name)).count == file.subtests.count)
-    try WPTRatchet(file: file).verify()
+    for subtest in file.subtests {
+      #expect(subtest.passes(), "\(file.name): \(subtest.name)")
+    }
   }
 
   /// Every ported file is a test file of the pinned suite, so a name cannot

@@ -2,10 +2,12 @@
 # Fetch what this package's tests need. Runs on every machine and in CI
 # before the tests, so keep it fast and safe to run twice.
 #
-# The URLSearchParams subtests are ported by hand from web-platform-tests'
-# `url` folder, pinned to the commit WebURL uses; the tests check that each
-# ported file exists there, and the conformance report reads the commit.
+# The URLSearchParams tests come from web-platform-tests' `url` folder,
+# pinned to the commit WebURL uses: the `urlsearchparams-*.any.js` files run
+# whole with upstream's testharness.js from `resources`, and the subtests of
+# `urlencoded-parser.any.js` are ported by hand.
 set -e
 cd "$(dirname "$0")/.."
 
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 url
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 url \
+  resources

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' urlencoded-parser.any.js and urlsearchparams-*.any.js files whole in JavaScriptCore, through the URLSearchParams, URL, Request, and Response bindings.

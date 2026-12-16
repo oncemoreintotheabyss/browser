@@ -16,14 +16,15 @@ import WPTSubtests
     "url/toascii.window.js",
     "url/url-constructor.any.js",
     "url/url-origin.any.js",
-    "url/url-searchparams.any.js",
     "url/url-setters-lone-surrogates.any.js",
     "url/url-setters-stripping.any.js",
     "url/url-setters.any.js",
     "url/url-statics-canparse.any.js",
-    "url/url-statics-parse.any.js",
     "url/url-tojson.any.js",
   ]
+
+  /// The test files `URLPageTests` runs whole in JavaScriptCore.
+  static let runWhole = Set(URLPageTests.files.map { "url/" + $0 })
 
   /// The test files FormEncoding runs and reports, with their whole subtest
   /// counts, as `wpt url URLSearchParams`: counting them here too would
@@ -64,6 +65,7 @@ import WPTSubtests
     let paths = Set(try Self.directory.testFiles().map(\.path))
 
     #expect(Self.runThroughTheirData.isSubset(of: paths))
+    #expect(Self.runWhole.isSubset(of: paths))
     #expect(Self.reportedByFormEncoding.isSubset(of: paths))
     #expect(Self.reportedByHTMLElements.isSubset(of: paths))
   }
@@ -71,6 +73,7 @@ import WPTSubtests
   @Test func reportsEveryOtherTestFile() throws {
     let counter = WPTSubtestCounter()
     let reportedElsewhere = Self.runThroughTheirData
+      .union(Self.runWhole)
       .union(Self.reportedByFormEncoding)
       .union(Self.reportedByHTMLElements)
     for file in try Self.directory.testFiles() where !reportedElsewhere.contains(file.path) {

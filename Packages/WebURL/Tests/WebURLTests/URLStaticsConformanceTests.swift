@@ -1,7 +1,7 @@
 import Testing
 import WebURL
 
-/// Runs upstream's `url-statics-canparse.any.js` and
+/// Runs upstream's `url-statics-canparse.any.js`, and checks the table of
 /// `url-statics-parse.any.js`. `URL.canParse(url, base)` and
 /// `URL.parse(url, base)` succeed exactly when `WebURL(_:base:)` does, after
 /// parsing the base. An `undefined` URL reaches the parser as the string
@@ -41,18 +41,9 @@ import WebURL
     try ConformanceRatchet(upstreamFile: "url-statics-canparse.any.js").verify(results)
   }
 
-  @Test func urlStaticsParseAnyJS() throws {
-    let results = Self.parseCases.map { testCase in
-      ConformanceRatchet.Result(
-        name: "URL.parse\(testCase.name)",
-        passed: (parse(testCase) != nil) == testCase.expected
-      )
-    }
-    #expect(results.count == 7)
-    // Upstream's last subtest checks that two calls return two JavaScript
-    // objects, which is about the binding.
-    try ConformanceRatchet(upstreamFile: "url-statics-parse.any.js")
-      .verify(results, upstreamTotal: results.count + 1)
+  /// The file itself runs whole in `URLPageTests`, which reports it.
+  @Test(arguments: parseCases) func urlStaticsParseAnyJS(_ testCase: Case) {
+    #expect((parse(testCase) != nil) == testCase.expected, "URL.parse\(testCase.name)")
   }
 
   private func parse(_ testCase: Case) -> WebURL? {

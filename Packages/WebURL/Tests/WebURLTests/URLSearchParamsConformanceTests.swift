@@ -1,24 +1,18 @@
 import Testing
 import WebURL
 
-/// Runs the two subtests of upstream's `url-searchparams.any.js` that are
-/// about keeping a URL and its query object in step, over `LinkedURL`. The
-/// other two check the JavaScript objects themselves (the getter's object
-/// identity, the read-only attribute's `TypeError`) and are not run here.
+/// The two subtests of upstream's `url-searchparams.any.js` that are about
+/// keeping a URL and its query object in step, ported over `LinkedURL`: they
+/// check the parser and setters the `URL` class's query object relies on.
+/// The file itself runs whole in `URLPageTests`, which reports it.
 @Suite struct URLSearchParamsConformanceTests {
-  @Test func urlSearchParamsAnyJS() throws {
-    let results = [
-      ConformanceRatchet.Result(
-        name: "URL.searchParams updating, clearing",
-        passed: updatingAndClearing()
-      ),
-      ConformanceRatchet.Result(
-        name: "URL.searchParams and URL.search setters, update propagation",
-        passed: updatePropagation() && updatePropagationOfALeadingQuestionMark()
-      ),
-    ]
-    try ConformanceRatchet(upstreamFile: "url-searchparams.any.js")
-      .verify(results, upstreamTotal: 4)
+  @Test func updatingAndClearingKeepTheURLAndItsQueryObjectInStep() {
+    #expect(updatingAndClearing())
+  }
+
+  @Test func theSearchSetterAndTheQueryObjectUpdateEachOther() {
+    #expect(updatePropagation())
+    #expect(updatePropagationOfALeadingQuestionMark())
   }
 
   @Test func emptyingTheListRemovesTheQuery() throws {

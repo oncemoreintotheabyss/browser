@@ -1,0 +1,1 @@
+- Ran historical.any.js, url-searchparams.any.js, and url-statics-parse.any.js whole in JavaScriptCore, through the URL binding over this package's parser.

@@ -52,7 +52,7 @@ import Testing
         "open SyntaxError",
         "abort 4",
         "after abort 0",
-        "sync NotSupportedError 4",
+        "sync NetworkError 4",
         "progress 1.5",
         "readystatechange 1 | loadstart 0 0 false | readystatechange 2 | readystatechange 3 "
           + "| progress 13 13 true | progress 13 13 true | readystatechange 4 | load 13 13 true",
@@ -62,6 +62,27 @@ import Testing
         "json 42 json",
         "error error 4 0",
         "timeout ProgressEvent 4",
+      ]
+    )
+  }
+
+  @Test func aSynchronousRequestIsAnsweredBeforeSendReturns() throws {
+    let fetcher = ManualFetcher()
+    fetcher.synchronousAnswer = ResourceResponse(
+      status: 200, statusText: "OK", headers: [], body: Array("answered".utf8),
+      urlList: ["https://example.org/dir/data.json"])
+    let page = makePage(fetcher: fetcher)
+    try page.run("xhr-sync.js")
+
+    let request = try #require(fetcher.requests.first)
+    let contentType = request.headers.first { $0.name == "Content-Type" }?.value
+    #expect(contentType == "text/html;charset=UTF-8")
+    #expect(fetcher.requests.count == 1)
+    #expect(
+      page.messages == [
+        "sync 4 200 answered",
+        "readystatechange 1 | readystatechange 4 | load | loadend",
+        "enumerable true",
       ]
     )
   }

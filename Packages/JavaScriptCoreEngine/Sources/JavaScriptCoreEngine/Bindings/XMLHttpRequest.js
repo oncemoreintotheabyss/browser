@@ -1,7 +1,7 @@
 // XMLHttpRequest, its request sent through the page's fetcher as fetch() sends one, its body
 // answered whole. Header rules, URL parsing, MIME types, and text decoding are the page's.
 // Defined only when the page gives a fetcher, header rules, and a URL parser. A synchronous
-// request throws a NotSupportedError: the page's fetcher only answers later, as a task.
+// request waits for the page's fetcher to answer before send() returns.
 // https://xhr.spec.whatwg.org/
 (function (native, bindings) {
   "use strict";
@@ -159,6 +159,10 @@
   // The request body and the Content-Type it implies, as send() extracts them.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   function extract(body) {
+    if (body instanceof bindings.interfaces.Document) {
+      const markup = native.innerHTML(bindings.handle(body));
+      return { bytes: bindings.utf8Encode(bindings.usvString(markup)), type: "text/html;charset=UTF-8" };
+    }
     const isObject = (typeof body === "object" || typeof body === "function") && body !== null;
     const isBodyObject = isObject && !bindings.isReadableStream(body);
     return bindings.extractBody(isBodyObject ? body : bindings.usvString(body));
@@ -168,7 +172,7 @@
   function endOfBody(xhr, current, fetch) {
     if (!current.sendFlag || current.fetch !== fetch) return;
     const transmitted = current.received === null ? 0 : current.received.length;
-    fireProgress(xhr, "progress", transmitted, transmitted);
+    if (!current.synchronous) fireProgress(xhr, "progress", transmitted, transmitted);
     current.readyState = 4;
     current.sendFlag = false;
     current.fetch = null;
@@ -177,20 +181,31 @@
     fireProgress(xhr, "loadend", transmitted, transmitted);
   }
 
-  // https://xhr.spec.whatwg.org/#ref-for-process-response
-  function processResponse(xhr, current, fetch, fields) {
-    const [, status, statusText, headers, body, urlList] = fields;
+  // The response the page's fetcher answered with: its status, status text, header list,
+  // and URL list.
+  function responseOf([, status, statusText, headers, , urlList]) {
     const list = [];
     for (let index = 0; index + 1 < headers.length; index += 2) list.push([headers[index], headers[index + 1]]);
-    current.response = { status, statusText, headers: list, urlList };
+    return { status, statusText, headers: list, urlList };
+  }
+
+  // The answered body's bytes, or null for a null body.
+  function bodyOf(current, [, status, , , body]) {
+    if (current.method === "HEAD" || nullBodyStatuses.includes(status)) return null;
+    return bindings.fromByteString(body);
+  }
+
+  // https://xhr.spec.whatwg.org/#ref-for-process-response
+  function processResponse(xhr, current, fetch, fields) {
+    current.response = responseOf(fields);
     current.readyState = 2;
     fire(xhr, "readystatechange");
     if (current.fetch !== fetch || current.readyState !== 2) return;
-    if (current.method === "HEAD" || nullBodyStatuses.includes(status)) {
+    const bytes = bodyOf(current, fields);
+    if (bytes === null) {
       endOfBody(xhr, current, fetch);
       return;
     }
-    const bytes = bindings.fromByteString(body);
     current.received = bytes;
     if (bytes.length > 0) {
       current.readyState = 3;
@@ -216,8 +231,6 @@
     current.fetch = fetch;
     current.sentAt = Date.now();
     startTimer(xhr, current);
-    const fields = [current.method, current.url, "cors", current.withCredentials ? "include" : "same-origin",
-      "default", "follow", "client", "", ""];
     const answer = (...answered) => {
       if (current.fetch !== fetch) return;
       stopTimer(current);
@@ -229,7 +242,30 @@
       if (current.fetch !== fetch) return;
       processResponse(xhr, current, fetch, answered);
     };
-    native.fetch(fields, flat(current.headers), bytes === null ? null : bindings.toByteString(bytes), answer);
+    native.fetch(requestFields(current), flat(current.headers), bytes === null ? null : bindings.toByteString(bytes), answer);
+  }
+
+  // The request's method, URL, mode, credentials, cache, redirect, referrer, referrer
+  // policy, and integrity, as the page's fetcher takes them.
+  // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
+  const requestFields = (current) => [current.method, current.url, "cors",
+    current.withCredentials ? "include" : "same-origin", "default", "follow", "client", "", ""];
+
+  // A synchronous request: the page's fetcher answers before the call returns.
+  // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
+  function sendSynchronously(xhr, current, bytes) {
+    const fetch = {};
+    current.fetch = fetch;
+    const answered = native.fetchSynchronously(requestFields(current), flat(current.headers),
+      bytes === null ? null : bindings.toByteString(bytes));
+    current.uploadComplete = true;
+    if (answered.length === 0) {
+      requestError(xhr, current, "error", "NetworkError");
+      return;
+    }
+    current.response = responseOf(answered);
+    current.received = bodyOf(current, answered);
+    endOfBody(xhr, current, fetch);
   }
 
   class XMLHttpRequest extends bindings.interfaces.XMLHttpRequestEventTarget {
@@ -323,7 +359,7 @@
       current.timedOut = false;
       current.sendFlag = true;
       if (current.synchronous) {
-        requestError(this, current, "error", "NotSupportedError");
+        sendSynchronously(this, current, bytes);
         return;
       }
       fireProgress(this, "loadstart", 0, 0);
@@ -447,6 +483,7 @@
     Object.defineProperty(XMLHttpRequest, name, { value, enumerable: true });
     Object.defineProperty(XMLHttpRequest.prototype, name, { value, enumerable: true });
   }
+  bindings.enumerateMembers(XMLHttpRequest);
   bindings.defineEventHandler(XMLHttpRequest, "readystatechange");
   Object.defineProperty(XMLHttpRequest.prototype, Symbol.toStringTag, { value: "XMLHttpRequest", configurable: true });
 

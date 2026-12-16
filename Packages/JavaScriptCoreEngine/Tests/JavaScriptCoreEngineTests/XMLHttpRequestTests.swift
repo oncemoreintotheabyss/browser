@@ -5,7 +5,7 @@ import Testing
 @Suite struct XMLHttpRequestTests {
   private func makePage(fetcher: ManualFetcher?, timers: ManualTimers? = nil) -> DocumentPage {
     DocumentPage(
-      "bindings.html", timers: timers, headerRules: FakeHeaderRules(), urls: FakeURLs(),
+      "bindings.html", timers: timers, headerRules: FakeHeaderRules(), urls: PageURLs(),
       fetcher: fetcher, mimeTypes: PageMIMETypes(), url: "https://example.org/dir/page.html")
   }
 

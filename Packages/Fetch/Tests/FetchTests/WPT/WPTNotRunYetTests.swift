@@ -23,7 +23,6 @@ import WPTSubtests
     "cors/access-control-expose-headers-parsing.window.js",
     "cors/cors-safelisted-request-header.any.js",
     "fetch/api/abort/cache.https.any.js",
-    "fetch/api/abort/general.any.js",
     "fetch/api/abort/request.any.js",
     "fetch/api/basic/accept-header.any.js",
     "fetch/api/basic/error-after-response.any.js",

@@ -52,7 +52,9 @@ enum ColorParser {
       }
     case .function(let function):
       switch function.name.asciiLowercased() {
+      case "alpha": AlphaFunction.parse(function)
       case "color-mix": ColorMix.parse(function)
+      case "contrast-color": ContrastColor.parse(function)
       case "device-cmyk": ProfiledColor.deviceCMYK(function)?.naiveSRGB
       case "light-dark": lightDark(function)
       default: ColorFunction.parse(function)

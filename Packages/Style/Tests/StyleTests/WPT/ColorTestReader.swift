@@ -15,6 +15,10 @@ struct ColorTestReader {
     /// The value, set on the property, computes to the same color as the
     /// expected one (or is valid, when there is none).
     case computed(property: String, value: String, expected: String?)
+    /// The same, with `#target`'s `color` set to `currentColor` first, for
+    /// the files' `fuzzy_test_computed_color_using_currentcolor` and
+    /// `test_currentcolor_alpha`.
+    case computedOver(currentColor: String, property: String, value: String, expected: String)
     /// The value parses, to the same color as the expected one if given.
     case valid(property: String, value: String, expected: String?)
     case invalid(property: String, value: String)
@@ -96,8 +100,9 @@ struct ColorTestReader {
   }
 
   private static let helpers: Set<String> = [
-    "fuzzy_test_computed_color", "fuzzy_test_computed_color_property", "fuzzy_test_valid_color",
-    "test_computed_value", "test_invalid_value", "test_valid_value",
+    "fuzzy_test_computed_color", "fuzzy_test_computed_color_property",
+    "fuzzy_test_computed_color_using_currentcolor", "fuzzy_test_valid_color",
+    "test_computed_value", "test_currentcolor_alpha", "test_invalid_value", "test_valid_value",
   ]
 
   /// The case a helper call checks, from its arguments as strings (nil for
@@ -111,6 +116,13 @@ struct ColorTestReader {
     case "fuzzy_test_computed_color":
       guard let value = argument(0) else { return nil }
       check = .computed(property: "color", value: value, expected: argument(1))
+    case "fuzzy_test_computed_color_using_currentcolor", "test_currentcolor_alpha":
+      // Both set `#target`'s color, to the expected color when none is
+      // given, and check `background-color`.
+      guard let value = argument(0), let expected = argument(1) else { return nil }
+      check = .computedOver(
+        currentColor: argument(2) ?? expected, property: "background-color", value: value,
+        expected: expected)
     case "fuzzy_test_valid_color":
       guard let value = argument(0) else { return nil }
       check = .valid(property: "color", value: value, expected: argument(1))
@@ -131,6 +143,8 @@ struct ColorTestReader {
     switch check {
     case .computed(let property, let value, let expected):
       "\(property): \(value) computes to \(expected ?? value)"
+    case .computedOver(let currentColor, let property, let value, let expected):
+      "\(property): \(value) computes to \(expected) with color: \(currentColor)"
     case .valid(let property, let value, let expected):
       "\(property): \(value) is valid as \(expected ?? value)"
     case .invalid(let property, let value):

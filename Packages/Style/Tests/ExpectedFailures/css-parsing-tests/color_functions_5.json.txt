@@ -1,1 +1,0 @@
-"light-dark(device-cmyk(0 81% 81% 30%), color(--valid 0 0 0 0))"

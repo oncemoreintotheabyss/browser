@@ -84,6 +84,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - From the top-level `cors/` directory, the files that only call `fetch()`, against wptserve's own `cors/resources/` handlers (`WPTCORSDirectoryTests`, #1485): `cors-safelisted-request-header.any.js` and `access-control-expose-headers-parsing.window.js`.
 - The top-level `cors/` pages that use `XMLHttpRequest` and need no frames or script elements, run whole as the `xhr/` files are (`WPTCORSPageTests`, #1701).
   `remote-origin.htm`, `image-tainting-in-cross-origin-iframe.sub.html`, and `preflight-cache-partitioning.sub.window.js` need frames; `script-304.html` needs a script element that fetches.
+  `preflight-cache.htm` is not run: its preflight cache entry expires on the wall clock while the page waits on its virtual clock, so it passes or fails by load (#1703).
   The rest use `XMLHttpRequest`, images, or frames (#1445).
 - Ported from `fetch/api/headers/` at the header list level (`HeaderListTests`): `headers-combine`, `headers-casing`, `headers-normalize`, `headers-errors`, `header-values`.
   The rest test the JavaScript `Headers` class (guards, iteration, records).

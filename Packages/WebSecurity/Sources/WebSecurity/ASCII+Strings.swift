@@ -44,6 +44,16 @@ extension ASCII {
     }
   }
 
+  /// ASCII lowercase: `A` to `Z` become `a` to `z`, and every other scalar stays.
+  static func lowercased(_ text: some StringProtocol) -> String {
+    var result = String.UnicodeScalarView()
+    for scalar in text.unicodeScalars {
+      let isUpper = ("A"..."Z").contains(scalar)
+      result.append(isUpper ? Unicode.Scalar(scalar.value + 0x20)! : scalar)
+    }
+    return String(result)
+  }
+
   /// Whether two strings are equal after ASCII lowercasing.
   static func caseInsensitiveEquals(_ first: some StringProtocol, _ second: some StringProtocol)
     -> Bool

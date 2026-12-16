@@ -5,7 +5,7 @@ This file adds what is specific to this package.
 
 ## Scope
 
-The web's security policies as data and algorithms, for Fetch and the document layer to call: Content Security Policy Level 3, Mixed Content and Secure Contexts, HSTS (RFC 6797), and Permissions Policy, with Structured Field Values for HTTP (RFC 9651), which Permissions Policy is written in.
+The web's security policies as data and algorithms, for Fetch and the document layer to call: Content Security Policy Level 3, Mixed Content and Secure Contexts, HTML's `X-Frame-Options`, HSTS (RFC 6797), and Permissions Policy, with Structured Field Values for HTTP (RFC 9651), which Permissions Policy is written in.
 This is component P5 in `project/PLAN.md`.
 
 Not here: fetching, sending violation reports (they are data here), documents, and anything that decides what a page sees in JavaScript.
@@ -34,6 +34,10 @@ Secure Contexts ([spec](https://w3c.github.io/webappsec-secure-contexts/), with 
 - `SecureContext.isSecureContext(_:topLevelCreationURL:trustworthiness:)`, with `Global` `.window`, `.worker(ownerIsSecureContext:)`, or `.worklet`.
 - `MixedContent` (made per client with `init(clientOrigin:ancestorOrigins:userAllowsMixedContent:trustworthiness:)`, which decides `prohibitsMixedSecurityContexts`, 4.3): `isUpgradeable(destination:initiator:)` (3.1), `upgraded(_:destination:initiator:)` (4.1), `shouldBlockRequest(currentURL:destination:isTopLevelNavigation:)` (4.4), `shouldBlockResponse(responseURL:destination:isTopLevelNavigation:)` (4.5), and `shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)` (5.2).
 - `InsecureRequestsPolicy` (`upgradesRequests`, `upgradeInsecureNavigations` of `HostAndPort`), `init(cspList:url:inherited:)` (3.1, 3.3), `upgraded(_:isNavigation:isFormSubmission:targetIsNested:)` (4.1), and `sendsHeader(navigationTo:isPreloadableHSTSHost:trustworthiness:)` (4.1 step 1).
+
+X-Frame-Options ([HTML](https://html.spec.whatwg.org/multipage/document-lifecycle.html#the-x-frame-options-header)):
+
+- `XFrameOptions.allowsFraming(values:cspList:destinationOrigin:containerOrigins:)`: "check a navigation response's adherence to `X-Frame-Options`", given the values got, decoded, and split, the response's CSP list (an enforced `frame-ancestors` replaces the check), and the container documents' origins, nearest first.
 
 HTTP Strict Transport Security ([RFC 6797](https://www.rfc-editor.org/rfc/rfc6797.html)):
 
@@ -86,7 +90,7 @@ The client also gives the request its `InsecureRequestsPolicy` and a `MixedConte
 
 The document owns its `CSPList` (the policy container's), adds `<meta>` policies to it with `ContentSecurityPolicy(parsingMetaContent:)`, fills in each violation's `url`, `referrer`, `status`, and source position, fires `securitypolicyviolation` from `CSPViolationReport`, and queues reports.
 
-- Navigation: `shouldBlockNavigation(_:isFormSubmission:)` on the initiator's list before fetching; `shouldBlockNavigationResponse(at:ancestorOrigins:)` on the response's list before creating the document.
+- Navigation: `shouldBlockNavigation(_:isFormSubmission:)` on the initiator's list before fetching; `shouldBlockNavigationResponse(at:ancestorOrigins:)` on the response's list before creating the document, and for a child navigable `XFrameOptions.allowsFraming(values:cspList:destinationOrigin:containerOrigins:)` with the response's `X-Frame-Options` values.
   "Process a navigate response" and "download the hyperlink" abort when `mixedContent.shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)`.
 - A new document or worker gets `InsecureRequestsPolicy(cspList:url:inherited:)`, inheriting its embedding document's, and answers `isSecureContext` with `SecureContext.isSecureContext(_:topLevelCreationURL:)`.
 - The browser resolves `localhost` and `*.localhost` to loopback, which `Trustworthiness` assumes (let-localhost-be-localhost).
@@ -133,12 +137,14 @@ How many pass is on [the conformance site's networking page](https://oncemoreint
   The rest need the DOM and frames: `iframe-csp-attribute.html`, `blocked-iframe-are-cross-origin.html`, `change-csp-attribute-and-history-navigation.html`, and `idlharness.window.js`.
 - `permissions-policy/nested-header-policy.json`: checks from `permissions-policy-nested-header-policy-*.https.sub.html` (a frame in a frame, each with its own header).
 - `content-security-policy/inline.json`: inline checks (`unsafe-hashes/`, `script-src/non-nonceable-elements.html`, `script-src/nonce-with-trailing-characters-blocked.html`, `parsing/keyword-source-with-trailing-characters.html`).
+- `x-frame-options/frames.json`: every file of `x-frame-options/`, its `xfo_simple_tests` calls expanded and named as `support/helper.sub.js` does and its nested and redirect cases written out as frames, each frame checked with `frame-ancestors` and `XFrameOptions` (`XFrameOptionsConformanceTests`, matched to upstream's subtests by name).
+  The test target splits the field values with MIMESniffing's `splitHeaderValue`, Fetch's "get, decode, and split"; it cannot depend on Fetch, which depends on this package.
 
 The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` and `Outcome` shadow ConformanceRunner's in this target): `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line.
 `CONFORMANCE_RATCHET=tighten script/test` drops the cases that pass, and `CONFORMANCE_RATCHET=record` rewrites the lists; check that the diff only removes lines.
-Results are reported as "structured-field-tests" and as one row per web-platform-tests directory: "wpt content-security-policy", "wpt mixed-content", "wpt permissions-policy", "wpt secure-contexts", and "wpt upgrade-insecure-requests".
-The ported cases are checked and count under the upstream files they came from (`PortedFiles`), keeping the fixtures' names and padded with skips up to each file's counted subtests (`WPTPortedFile.padded`), and every subtest of every other test file of the five directories is skipped (`WPTNotRunYetTests`), so each row measures its whole suite.
-"wpt document-policy", "wpt hsts", "wpt https-upgrades", "wpt sanitizer-api", "wpt trusted-types", and "wpt x-frame-options" are counted the same way, with nothing run yet (#928).
+Results are reported as "structured-field-tests" and as one row per web-platform-tests directory: "wpt content-security-policy", "wpt mixed-content", "wpt permissions-policy", "wpt secure-contexts", "wpt upgrade-insecure-requests", and "wpt x-frame-options".
+The ported cases are checked and count under the upstream files they came from (`PortedFiles`), keeping the fixtures' names and padded with skips up to each file's counted subtests (`WPTPortedFile.padded`), and every subtest of every other test file of the six directories is skipped (`WPTNotRunYetTests`), so each row measures its whole suite.
+"wpt document-policy", "wpt hsts", "wpt https-upgrades", "wpt sanitizer-api", and "wpt trusted-types" are counted the same way, with nothing run yet (#928).
 
 ## Decisions
 

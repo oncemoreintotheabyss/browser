@@ -1,0 +1,1 @@
+- Added HTML's X-Frame-Options check, and ran WPT x-frame-options.

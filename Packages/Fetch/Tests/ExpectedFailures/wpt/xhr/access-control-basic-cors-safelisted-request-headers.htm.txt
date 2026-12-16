@@ -1,1 +1,0 @@
-Request with CORS-safelisted headers

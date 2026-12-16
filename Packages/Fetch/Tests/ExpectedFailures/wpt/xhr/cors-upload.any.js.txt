@@ -1,3 +1,0 @@
-(harness)
-Cross-Origin POST FormData body but no preflight
-Cross-Origin POST with preflight and FormData body

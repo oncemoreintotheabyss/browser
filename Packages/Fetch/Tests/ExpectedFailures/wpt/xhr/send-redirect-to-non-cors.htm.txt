@@ -1,4 +1,0 @@
-XMLHttpRequest: send() - Redirect to cross-origin resource, not CORS-enabled (301)
-XMLHttpRequest: send() - Redirect to cross-origin resource, not CORS-enabled (302)
-XMLHttpRequest: send() - Redirect to cross-origin resource, not CORS-enabled (303)
-XMLHttpRequest: send() - Redirect to cross-origin resource, not CORS-enabled (307)

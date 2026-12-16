@@ -1,6 +1,2 @@
 CORS allow, upload listeners early
-CORS allow, upload listeners late
-CORS allow, upload listeners late with upload object
 CORS deny, upload listeners early
-CORS deny, upload listeners late
-CORS deny, upload listeners late with upload object

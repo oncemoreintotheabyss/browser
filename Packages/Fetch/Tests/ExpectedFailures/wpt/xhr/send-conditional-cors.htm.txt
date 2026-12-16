@@ -1,3 +1,0 @@
-(harness)
-304 with appropriate CORS header
-304 without appropriate CORS header

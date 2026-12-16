@@ -45423,16 +45423,12 @@
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
-      "passing": 35,
+      "passing": 105,
       "path": "url/urlencoded-parser.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "needs a JavaScript binding, the DOM, FormData, or a Fetch body": 70
-      },
-      "skipped": 70,
       "spec": "url",
       "suite": "wpt",
-      "total": 35,
+      "total": 105,
       "upstreamTotal": 105
     },
     {
@@ -45453,16 +45449,12 @@
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
-      "passing": 19,
+      "passing": 32,
       "path": "url/urlsearchparams-constructor.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "needs a JavaScript binding, the DOM, FormData, or a Fetch body": 13
-      },
-      "skipped": 13,
       "spec": "url",
       "suite": "wpt",
-      "total": 19,
+      "total": 32,
       "upstreamTotal": 32
     },
     {
@@ -45483,16 +45475,12 @@
       "expectedFailures": 0,
       "name": "wpt url URLSearchParams",
       "package": "FormEncoding",
-      "passing": 7,
+      "passing": 8,
       "path": "url/urlsearchparams-foreach.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "needs a JavaScript binding, the DOM, FormData, or a Fetch body": 1
-      },
-      "skipped": 1,
       "spec": "url",
       "suite": "wpt",
-      "total": 7,
+      "total": 8,
       "upstreamTotal": 8
     },
     {
@@ -189936,19 +189924,19 @@
     },
     {
       "area": "URL",
-      "expectedFailures": 0,
+      "expectedFailures": 2,
       "name": "wpt url",
       "package": "WebURL",
-      "passing": 0,
+      "passing": 5,
       "path": "url/historical.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
       "skipReasons": {
-        "not ported": 8
+        "not registered by the page": 1
       },
-      "skipped": 8,
+      "skipped": 1,
       "spec": "url",
       "suite": "wpt",
-      "total": 0,
+      "total": 7,
       "upstreamTotal": 8
     },
     {
@@ -190094,16 +190082,12 @@
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
-      "passing": 2,
+      "passing": 4,
       "path": "url/url-searchparams.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 2
-      },
-      "skipped": 2,
       "spec": "url",
       "suite": "wpt",
-      "total": 2,
+      "total": 4,
       "upstreamTotal": 4
     },
     {
@@ -190150,16 +190134,12 @@
       "expectedFailures": 0,
       "name": "wpt url",
       "package": "WebURL",
-      "passing": 7,
+      "passing": 8,
       "path": "url/url-statics-parse.any.js",
       "revision": "81d7e265a21b36ca4e752e6359d2024d8fffba78",
-      "skipReasons": {
-        "not ported": 1
-      },
-      "skipped": 1,
       "spec": "url",
       "suite": "wpt",
-      "total": 7,
+      "total": 8,
       "upstreamTotal": 8
     },
     {

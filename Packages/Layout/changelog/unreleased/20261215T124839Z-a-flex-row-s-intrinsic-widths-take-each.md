@@ -1,0 +1,1 @@
+- A flex row's intrinsic widths take each item's contribution as Flexbox section 9.9.3 has it: the larger of its content size and its width, capped or floored by its flex base size and held within its min and max widths.

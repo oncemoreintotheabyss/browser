@@ -1,0 +1,78 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Test main here, on this Mac, after merges: the check that two pull requests
+# that each passed also pass together.
+#
+#   bundle exec script/backstop-main
+#
+# Tests origin/main in a worktree of its own (backstop/ in the repo's git
+# directory, so no one works in it), against the last commit it passed on,
+# kept on GitHub as refs/backstop/last-green: the packages and apps changed
+# since then, as CI picks them, so merges that came quickly are tested
+# together and none is left out. With no such ref, everything.
+#
+# Sets the commit status "local-main" of the commit it tested. On success it
+# moves refs/backstop/last-green there; on failure it opens an issue, or
+# comments on the open one, since fixing main comes before anything else.
+# Does nothing when main has not moved. Shares a lock with script/ci-local,
+# so builds run one at a time. Meant to run on a schedule (launchd).
+
+require_relative 'lib/local_run'
+
+ROOT = File.expand_path('..', __dir__)
+CONTEXT = 'local-main'
+LAST_GREEN = 'refs/backstop/last-green'
+ISSUE_TITLE = 'main fails the local backstop'
+
+def git(*, directory: ROOT) = LocalRun.capture('git', *, directory:).chomp
+
+def last_green
+  _, status = Open3.capture2e('git', 'fetch', '--quiet', 'origin', "+#{LAST_GREEN}:#{LAST_GREEN}", chdir: ROOT)
+  status.success? ? git('rev-parse', LAST_GREEN) : nil
+end
+
+# The backstop's own worktree, at `sha`.
+def worktree(sha)
+  directory = File.join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), 'backstop')
+  if File.directory?(directory)
+    git('checkout', '--quiet', '--detach', sha, directory:)
+  else
+    git('worktree', 'add', '--quiet', '--detach', directory, sha)
+  end
+  directory
+end
+
+def report_failure(sha, description)
+  body = "`script/backstop-main` failed on #{sha}: #{description}. Fixing main comes first."
+  open = LocalRun.capture('gh', 'issue', 'list', '--state', 'open', '--search', "\"#{ISSUE_TITLE}\" in:title",
+                          '--json', 'number', '--jq', '.[0].number // empty', directory: ROOT).chomp
+  if open.empty?
+    LocalRun.capture('gh', 'issue', 'create', '--title', ISSUE_TITLE, '--label', 'task', '--label', 'tooling',
+                     '--body', body, directory: ROOT)
+  else
+    LocalRun.capture('gh', 'issue', 'comment', open, '--body', body, directory: ROOT)
+  end
+end
+
+git('fetch', '--quiet', 'origin', 'main')
+sha = git('rev-parse', 'origin/main')
+base = last_green
+exit if sha == base
+
+LocalRun.exclusively(directory: ROOT) do
+  directory = worktree(sha)
+  packages, apps = LocalRun.affected(base, directory:)
+  xcode = LocalRun.xcode_version(directory:)
+  LocalRun.post_status(sha, context: CONTEXT, state: 'pending', description: "#{xcode}: testing", directory:)
+  failures = LocalRun.test(packages:, apps:, directory:)
+  description = LocalRun.description(xcode:, packages:, apps:, failures:)
+  if failures.empty?
+    LocalRun.post_status(sha, context: CONTEXT, state: 'success', description:, directory:)
+    git('push', '--quiet', '--force', 'origin', "#{sha}:#{LAST_GREEN}")
+  else
+    LocalRun.post_status(sha, context: CONTEXT, state: 'failure', description:, directory:)
+    report_failure(sha, description)
+  end
+  puts "#{CONTEXT}: #{description}"
+end

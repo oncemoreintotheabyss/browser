@@ -1,0 +1,5 @@
+(harness)
+HttpOnly cookies are not deleted/overwritten
+HttpOnly cookies are not observed
+HttpOnly cookies can not be set by CookieStore
+HttpOnly cookies can not be set by document.cookie

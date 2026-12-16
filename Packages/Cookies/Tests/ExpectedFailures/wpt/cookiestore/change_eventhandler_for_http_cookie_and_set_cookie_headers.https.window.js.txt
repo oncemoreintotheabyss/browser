@@ -1,0 +1,8 @@
+(harness)
+Binary HTTP set/overwrite/delete observed in CookieStore
+CookieStore agreed with HTTP headers agree on encoding non-ASCII cookies
+CookieStore set/overwrite/delete observed in HTTP headers
+HTTP duplicate cookie should not be observed by CookieStore
+HTTP headers agreed with CookieStore on encoding non-ASCII cookies
+HTTP set already-expired cookie should not be observed by CookieStore
+HTTP set/overwrite/delete observed in CookieStore

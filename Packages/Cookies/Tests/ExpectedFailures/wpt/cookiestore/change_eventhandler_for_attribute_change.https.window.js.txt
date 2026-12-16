@@ -1,0 +1,6 @@
+(harness)
+CookieStore change from expires to no expires should be observed
+CookieStore change from no expires to expires should be observed
+CookieStore change of expires only should be observed
+CookieStore change of sameSite only should be observed
+document.cookie change of Secure only should be observed

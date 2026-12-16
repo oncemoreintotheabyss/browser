@@ -106,7 +106,10 @@ The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` 
 `CONFORMANCE_RATCHET=tighten script/test` drops the cases that pass, and `CONFORMANCE_RATCHET=record` rewrites the lists; check that the diff only removes lines.
 Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", "wpt cookies", "wpt cookiestore", and "wpt storage-access-api", under the area "Networking".
 
-The `cookiestore` and `storage-access-api` directories are counted, not run: `WPTCookieStoreNotRunYetTests` and `WPTStorageAccessNotRunYetTests` report every test file in them as skipped, a case per subtest counted by `WPTSubtests`.
+`WPTCookieStoreTests` runs the `cookiestore` files whose globals include the window, whole, through `WPTTestharness` in JavaScriptCore at wptserve's HTTPS origin.
+The page's `cookieStore` is `ScriptCookieStore` over a fresh `InMemoryCookieStore` (`PageCookieStore`), and its `fetch()` to `cookie_helper.py` is answered against the same store (`CookieHelperServer`, standing in for wptserve).
+Subtests only a service worker registers are skipped; the failures left need change events, `document.cookie`, `history`, fragment navigation, or testdriver.
+`WPTCookieStoreNotRunYetTests` reports the other `cookiestore` files as skipped, and `WPTStorageAccessNotRunYetTests` every `storage-access-api` file, a case per subtest counted by `WPTSubtests`.
 
 ## Decisions
 

@@ -1,0 +1,3 @@
+(harness)
+CookieListItem - cookieStore.set with empty string path defaults to current URL
+CookieListItem - cookieStore.set with empty string path in a document whose default path is "/"

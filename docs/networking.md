@@ -27,6 +27,7 @@ These suites run:
 - WPT CSP generated files.
 - WPT X-Frame-Options (ported).
 - The http-state cookie parser corpus.
+- WPT `cookiestore/` files that run in a window, in JavaScriptCore over `Cookies`; change events, service workers, `document.cookie`, and frames are not there yet.
 - HTTP caching tests (browser).
 
 How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/browser/spec/networking/) and, for URLs, its [URL page](https://oncemoreintotheabyss.github.io/browser/spec/url/).

@@ -68,11 +68,20 @@ enum ColorParser {
   /// color in a light used color scheme, the second in a dark one; nil
   /// while the scheme is not known.
   private static func lightDark(_ function: CSSFunction) -> ColorValue? {
+    lightDarkChoice(function) { value($0) != nil }.flatMap(value)
+  }
+
+  /// Which of `light-dark()`'s two arguments the used color scheme picks,
+  /// when both are colors as `isColor` says; nil while the scheme is not
+  /// known.
+  static func lightDarkChoice(
+    _ function: CSSFunction, isColor: (CSSComponentValue) -> Bool
+  ) -> CSSComponentValue? {
     let items = function.value.filter { !$0.isWhitespace }
     guard items.count == 3, items[1].tokenKind == .comma, let colorScheme,
-      let light = value(items[0]), let dark = value(items[2])
+      isColor(items[0]), isColor(items[2])
     else { return nil }
-    return colorScheme == .dark ? dark : light
+    return colorScheme == .dark ? items[2] : items[0]
   }
 
   /// Sections 6.1 to 6.4. A system color needs the used color scheme.

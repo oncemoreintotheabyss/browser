@@ -50,9 +50,13 @@ struct ColorFileTests {
     }
   }
 
+  /// Parsed with a light color scheme, so that `light-dark()` is known: the
+  /// files expect it to serialize as one of its two colors.
   private static func serialization(of input: String) -> String? {
     var parser = CSSSyntaxParser(input)
-    return parser.parseComponentValue().flatMap(ColorSerialization.serialization(of:))
+    return parser.parseComponentValue().flatMap {
+      ColorSerialization.serialization(of: $0, colorScheme: .light)
+    }
   }
 
   /// Whether `actual` is what the file expects: the string, or one of the

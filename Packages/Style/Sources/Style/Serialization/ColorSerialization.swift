@@ -19,8 +19,18 @@ public enum ColorSerialization {
   ///   ...)` with their components clamped (CSS Color 5, section 11).
   ///
   /// Numbers have at most six decimals. An alpha of 1 is left out.
-  public static func serialization(of value: CSSComponentValue) -> String? {
-    if let profiled = ProfiledColor.parse(value) {
+  ///
+  /// Given a `colorScheme`, `light-dark()` and the system colors are known
+  /// too, as they are for an element with that used color scheme.
+  public static func serialization(
+    of value: CSSComponentValue, colorScheme: ColorScheme? = nil
+  ) -> String? {
+    guard let colorScheme else { return serialized(value) }
+    return ColorParser.$colorScheme.withValue(colorScheme) { serialized(value) }
+  }
+
+  private static func serialized(_ value: CSSComponentValue) -> String? {
+    if let profiled = ProfiledColor.parse(value) ?? profiledLightDarkChoice(value) {
       return modern("color", profiled.components, alpha: profiled.alpha, space: profiled.profile)
     }
     guard let color = ColorParser.value(value) else { return nil }
@@ -41,6 +51,17 @@ public enum ColorSerialization {
     default:
       return modern("color", color.components, alpha: color.alpha, space: color.space.rawValue)
     }
+  }
+
+  /// The profiled color `light-dark()` picks, which keeps its profile as it
+  /// does on its own; nil when the pick is another color, or nothing.
+  private static func profiledLightDarkChoice(_ value: CSSComponentValue) -> ProfiledColor? {
+    guard case .function(let function) = value, function.name.asciiLowercased() == "light-dark"
+    else { return nil }
+    let choice = ColorParser.lightDarkChoice(function) { argument in
+      ProfiledColor.parse(argument) != nil || ColorParser.value(argument) != nil
+    }
+    return choice.flatMap(ProfiledColor.parse)
   }
 
   /// Whether the color is written in a form whose serialization is the

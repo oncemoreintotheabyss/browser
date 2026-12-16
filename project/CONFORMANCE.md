@@ -10,7 +10,7 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-16 at commit `befa247`.
+Updated 2026-12-16 at commit `bda003e`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -18,14 +18,14 @@ Updated 2026-12-16 at commit `befa247`.
 
 | Area       |   Passing |       Ran |  Upstream | Percent | Progress             |
 | :--------- | --------: | --------: | --------: | ------: | :------------------- |
-| CSS        |    24,525 |    25,323 |    42,406 |   57.8% | ███████████▌░░░░░░░░ |
+| CSS        |    24,528 |    25,323 |    42,406 |   57.8% | ███████████▌░░░░░░░░ |
 | Encoding   | 1,139,393 | 1,139,402 | 1,140,088 |   99.9% | ███████████████████▉ |
 | HTML       |    10,955 |    10,977 |    10,982 |   99.7% | ███████████████████▉ |
 | JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
 | Networking |    67,362 |    68,269 |    84,943 |   79.3% | ███████████████▊░░░░ |
 | Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
 | URL        |    10,112 |    10,121 |    10,986 |   92.0% | ██████████████████▍░ |
-| Total      | 2,276,892 | 2,295,396 | 2,451,897 |   92.8% | ██████████████████▌░ |
+| Total      | 2,276,895 | 2,295,396 | 2,451,897 |   92.8% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -82,7 +82,7 @@ Updated 2026-12-16 at commit `befa247`.
 | WebIDL         | wpt webidl                             |    334 |    0.0% |
 | Fetch          | wpt subresource-integrity              |    365 |    0.0% |
 | JSParser       | test262 parse                          |    419 |   98.8% |
-| RenderPage     | wpt css reftests                       |    561 |   51.1% |
+| RenderPage     | wpt css reftests                       |    559 |   51.3% |
 | Fetch          | wpt mimesniff                          |    605 |   37.8% |
 | Style          | wpt css-cascade                        |    642 |    6.8% |
 | TextEncoding   | wpt encoding                           |    676 |   99.9% |
@@ -94,7 +94,7 @@ Updated 2026-12-16 at commit `befa247`.
 | WebSecurity    | wpt content-security-policy            |  1,490 |   66.3% |
 | WebSecurity    | wpt sanitizer-api                      |  1,697 |    0.0% |
 | WebSecurity    | wpt trusted-types                      |  1,872 |    0.0% |
-| Layout         | wpt css-flexbox                        |  2,526 |    4.1% |
+| Layout         | wpt css-flexbox                        |  2,525 |    4.2% |
 | JSInterpreter  | test262 staging                        |  2,791 |    0.0% |
 | Fetch          | wpt fetch                              |  3,447 |   42.2% |
 | Selectors      | wpt css/selectors                      |  3,595 |   31.9% |
@@ -159,10 +159,10 @@ Updated 2026-12-16 at commit `befa247`.
 | JSParser       | test262 parse                          | `test262/test`                                                  | `44cb921` |    36,885 |    37,304 |      0 |       0 |      0 |    37,304 |   98.8% | ███████████████████▊ | 419 to go    |
 | JSParser       | test262 reject                         | `test262/test`                                                  | `44cb921` |     8,300 |     8,300 |      0 |       0 |      0 |     8,300 |  100.0% | ████████████████████ | ✅            |
 | JSRegExp       | test262 generated RegExp               | `test262/test/built-ins/RegExp`                                 | `44cb921` |       583 |       583 |      0 |       0 |      0 |       583 |  100.0% | ████████████████████ | ✅            |
-| Layout         | wpt css-flexbox                        | `wpt/css/css-flexbox`                                           | `81d7e26` |       110 |       194 |      0 |   2,442 |      0 |     2,636 |    4.1% | ▊░░░░░░░░░░░░░░░░░░░ | 2,526 to go  |
+| Layout         | wpt css-flexbox                        | `wpt/css/css-flexbox`                                           | `81d7e26` |       111 |       194 |      0 |   2,442 |      0 |     2,636 |    4.2% | ▊░░░░░░░░░░░░░░░░░░░ | 2,525 to go  |
 | MIMESniffing   | wpt mimesniff                          | `wpt/mimesniff`                                                 | `81d7e26` |     2,082 |     2,082 |      0 |       1 |      4 |     2,083 |   99.9% | ███████████████████▉ | 1 to go      |
 | QPACK          | qifs                                   | `qifs/encoded/qpack-06`                                         | `da52cd9` |       528 |       528 |      0 |       0 |      0 |       528 |  100.0% | ████████████████████ | ✅            |
-| RenderPage     | wpt css reftests                       | `wpt/css`                                                       | `81d7e26` |       588 |     1,045 |      9 |     104 |      0 |     1,149 |   51.1% | ██████████▏░░░░░░░░░ | 561 to go    |
+| RenderPage     | wpt css reftests                       | `wpt/css`                                                       | `81d7e26` |       590 |     1,045 |      9 |     104 |      0 |     1,149 |   51.3% | ██████████▎░░░░░░░░░ | 559 to go    |
 | Selectors      | wpt css/selectors                      | `wpt/css/selectors`                                             | `81d7e26` |     1,689 |     1,722 |      0 |   3,562 |      0 |     5,284 |   31.9% | ██████▍░░░░░░░░░░░░░ | 3,595 to go  |
 | Style          | css-parsing-tests color                | `css-parsing-tests`                                             | `203ce36` |     8,058 |     8,061 |      0 |       0 |  2,760 |     8,061 |   99.9% | ███████████████████▉ | 3 to go      |
 | Style          | wpt css-cascade                        | `wpt/css/css-cascade`                                           | `81d7e26` |        47 |        47 |      0 |     642 |      0 |       689 |    6.8% | █▎░░░░░░░░░░░░░░░░░░ | 642 to go    |
@@ -337,6 +337,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-16 | `bda003e` | 2,276,895 | 2,295,396 |   99.1% |
 | 2026-12-16 | `befa247` | 2,276,892 | 2,295,396 |   99.1% |
 | 2026-12-16 | `a3d2bc2` | 2,276,840 | 2,295,458 |   99.1% |
 | 2026-12-16 | `e4057cd` | 2,276,683 | 2,295,301 |   99.1% |

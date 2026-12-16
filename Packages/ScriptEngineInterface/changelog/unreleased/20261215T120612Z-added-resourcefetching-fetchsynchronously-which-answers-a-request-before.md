@@ -1,0 +1,1 @@
+- Added ResourceFetching.fetchSynchronously(_:), which answers a request before it returns.

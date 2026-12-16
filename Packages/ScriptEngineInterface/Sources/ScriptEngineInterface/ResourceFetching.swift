@@ -11,4 +11,11 @@ public protocol ResourceFetching: AnyObject {
   /// Fetches `request` and calls `completion` with the response, or nil for a network error.
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void)
+
+  /// Fetches `request` and returns the response, or nil for a network error, before
+  /// returning: what a synchronous `XMLHttpRequest` waits on. The page's event loop runs no
+  /// task meanwhile.
+  ///
+  /// https://xhr.spec.whatwg.org/#synchronous-flag
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse?
 }

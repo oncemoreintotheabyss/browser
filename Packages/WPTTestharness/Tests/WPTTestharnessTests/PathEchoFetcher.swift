@@ -9,11 +9,16 @@ final class PathEchoFetcher: ResourceFetching {
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
-    let path = URL(string: request.url)?.path() ?? ""
+    let response = fetchSynchronously(request)
     Task { @MainActor in
       await Task.yield()
-      completion(ResourceResponse(status: 200, body: Array(path.utf8), urlList: [request.url]))
+      completion(response)
     }
+  }
+
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    let path = URL(string: request.url)?.path() ?? ""
+    return ResourceResponse(status: 200, body: Array(path.utf8), urlList: [request.url])
   }
 }
 

@@ -35,6 +35,11 @@ final class PageFetches: ResourceFetching {
     }
   }
 
+  /// A synchronous request goes straight to the caller's fetcher: the page waits for it.
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    fetcher.fetchSynchronously(request)
+  }
+
   /// Hands the oldest answer to the realm, waiting for one first when none has come.
   func deliverNext() async {
     if answers.isEmpty, pending > 0 {

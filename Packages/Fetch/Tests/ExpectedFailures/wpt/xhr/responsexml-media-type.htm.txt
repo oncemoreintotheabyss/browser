@@ -1,0 +1,8 @@
+XMLHttpRequest: responseXML MIME type tests ('', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('application', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('application/xhtml+xml', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('bogus', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('bogus+xml', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('image/svg+xml', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('text/xml', should  parse)
+XMLHttpRequest: responseXML MIME type tests ('video/x-awesome+xml', should  parse)

@@ -1,0 +1,2 @@
+(harness)
+errors thrown in XMLHttpRequest's load event (using onload) goes to window.onerror

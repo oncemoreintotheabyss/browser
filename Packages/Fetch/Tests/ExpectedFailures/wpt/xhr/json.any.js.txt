@@ -1,0 +1,4 @@
+Ensure the overrideMimeType() charset (utf-16le) is ignored
+Ensure the overrideMimeType() charset (windows-1252) is ignored
+Ensure the response charset (utf-16le) is ignored
+Ensure the response charset (windows-1252) is ignored

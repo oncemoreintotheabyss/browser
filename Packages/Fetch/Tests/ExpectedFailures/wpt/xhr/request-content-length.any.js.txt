@@ -1,0 +1,1 @@
+Fetched blob: URLs set the Content-Length header

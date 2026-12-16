@@ -1,0 +1,2 @@
+lone surrogate
+percent encode characters

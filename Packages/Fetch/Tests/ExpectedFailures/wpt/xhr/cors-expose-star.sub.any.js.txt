@@ -1,0 +1,1 @@
+* for credentialed fetches only matches literally

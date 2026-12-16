@@ -1,0 +1,2 @@
+(harness)
+open() after window.stop()

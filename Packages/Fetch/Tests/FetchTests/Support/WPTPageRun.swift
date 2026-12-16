@@ -17,14 +17,9 @@ struct WPTPageRun {
   let path: String
 
   func check() async throws {
-    let server = try #require(WPTServer.current)
     let suite = Fixtures.package.appending(path: "Suites/wpt")
     let page = TestharnessPage(path: path, root: suite)
-    let results = try await page.run(
-      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
-      forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-      fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
+    let results = try await page.runAgainstWPTServer()
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {

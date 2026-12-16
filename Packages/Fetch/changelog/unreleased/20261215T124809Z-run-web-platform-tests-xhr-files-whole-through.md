@@ -1,0 +1,1 @@
+- Run web-platform-tests' xhr files whole through WPTTestharness, with XMLHttpRequest over Fetch.

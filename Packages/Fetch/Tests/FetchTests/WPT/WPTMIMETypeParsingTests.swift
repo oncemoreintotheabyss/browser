@@ -24,14 +24,9 @@ struct WPTMIMETypeParsingTests {
 
   @MainActor
   @Test func page() async throws {
-    let server = try #require(WPTServer.current)
     let page = TestharnessPage(
       path: Self.upstreamFile, root: Fixtures.package.appending(path: "Suites/wpt"))
-    let results = try await page.run(
-      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
-      forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-      fetcher: try WPTPageFetcher(pageURL: page.url, server: server))
+    let results = try await page.runAgainstWPTServer()
     var passes: [String: [Bool]] = [:]
     for result in results.caseResults {
       passes[result.id, default: []].append(!result.outcome.isFailure && result.outcome.isRun)

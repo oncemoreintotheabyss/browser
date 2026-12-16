@@ -1,0 +1,1 @@
+XMLHttpRequest: The send() method: event order when synchronous flag is unset

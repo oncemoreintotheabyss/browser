@@ -1,0 +1,5 @@
+(harness)
+Default "sync-xhr" permissions policy ["*"] allows cross-origin iframes.
+Default "sync-xhr" permissions policy ["*"] allows same-origin iframes.
+permissions policy "sync-xhr" can be disabled in cross-origin iframes using "allow" attribute.
+permissions policy "sync-xhr" can be disabled in same-origin iframes using "allow" attribute.

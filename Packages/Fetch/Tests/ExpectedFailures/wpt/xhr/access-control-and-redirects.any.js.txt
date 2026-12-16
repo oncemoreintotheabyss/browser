@@ -1,0 +1,3 @@
+Local sync redirect to remote origin
+Remote sync redirect to local origin
+Remote sync redirect to same remote origin

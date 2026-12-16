@@ -1,0 +1,2 @@
+Request is redirected to a response with Access-Control-Allow-Origin=*
+Request is redirected to a same-origin resource file

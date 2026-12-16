@@ -1,0 +1,47 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Test a pushed branch here, on this Mac, and say so on GitHub: pull requests
+# wait for this instead of macOS runners.
+#
+#   bundle exec script/ci-local
+#   bundle exec script/ci-local --dry-run   # print what it would test
+#
+# Tests the packages and apps the branch affects, as CI picks them
+# (script/affected-packages against where the branch left origin/main), with
+# each package's script/bootstrap and script/cibuild and each app's
+# script/cibuild. Then sets the commit status "local-ci" of HEAD's commit,
+# which the CI workflow's "Local CI" job waits for, to the result: the Xcode
+# that built it, and what passed or failed.
+#
+# HEAD must be committed and pushed, so the status lands on the commit the
+# pull request tests. Shares a lock with script/backstop-main, so builds run
+# one at a time.
+
+require_relative 'lib/local_run'
+
+ROOT = File.expand_path('..', __dir__)
+CONTEXT = 'local-ci'
+
+def git(*) = LocalRun.capture('git', *, directory: ROOT).chomp
+
+git('fetch', '--quiet', 'origin')
+sha = git('rev-parse', 'HEAD')
+base = git('merge-base', 'origin/main', sha)
+packages, apps = LocalRun.affected(base, directory: ROOT)
+puts "Packages: #{packages.join(' ')}", "Apps: #{apps.join(' ')}"
+exit if ARGV.include?('--dry-run')
+
+abort 'Commit your changes first: the status describes a commit.' unless git('status', '--porcelain').empty?
+abort 'Push first: the status goes on the pushed commit.' if git('branch', '--remotes', '--contains', sha).empty?
+
+LocalRun.exclusively(directory: ROOT) do
+  xcode = LocalRun.xcode_version(directory: ROOT)
+  LocalRun.post_status(sha, context: CONTEXT, state: 'pending', description: "#{xcode}: testing", directory: ROOT)
+  failures = LocalRun.test(packages:, apps:, directory: ROOT)
+  description = LocalRun.description(xcode:, packages:, apps:, failures:)
+  state = failures.empty? ? 'success' : 'failure'
+  LocalRun.post_status(sha, context: CONTEXT, state:, description:, directory: ROOT)
+  puts "#{CONTEXT}: #{state}: #{description}"
+  exit(failures.empty?)
+end

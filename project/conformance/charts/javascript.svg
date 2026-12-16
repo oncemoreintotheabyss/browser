@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="JavaScript: 143,259 of 160,018 tests pass (89.5%) on 2026-12-15">
-<title>JavaScript: 143,259 of 160,018 tests pass (89.5%) on 2026-12-15</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="JavaScript: 143,259 of 160,018 tests pass (89.5%) on 2026-12-16">
+<title>JavaScript: 143,259 of 160,018 tests pass (89.5%) on 2026-12-16</title>
 <style>
 text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #666666; }
 .surface { fill: #ffffff; stroke: rgba(11, 11, 11, 0.1); }
@@ -30,11 +30,11 @@ text { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Aria
 <text x="48" y="101.3" text-anchor="end">100K</text>
 <line class="grid" x1="56" y1="60.0" x2="512" y2="60.0"/>
 <text x="48" y="64.0" text-anchor="end">150K</text>
-<polygon class="wash" points="56.0,172 56.0,122.6 94.0,122.6 132.0,122.2 170.0,86.3 208.0,81.6 246.0,74.2 284.0,68.0 322.0,68.0 360.0,65.0 398.0,65.0 436.0,65.0 474.0,65.0 512.0,65.0 512.0,172"/>
-<polyline class="line" points="56.0,122.6 94.0,122.6 132.0,122.2 170.0,86.3 208.0,81.6 246.0,74.2 284.0,68.0 322.0,68.0 360.0,65.0 398.0,65.0 436.0,65.0 474.0,65.0 512.0,65.0"/>
+<polygon class="wash" points="56.0,172 56.0,122.6 91.1,122.6 126.2,122.2 161.2,86.3 196.3,81.6 231.4,74.2 266.5,68.0 301.5,68.0 336.6,65.0 371.7,65.0 406.8,65.0 441.8,65.0 476.9,65.0 512.0,65.0 512.0,172"/>
+<polyline class="line" points="56.0,122.6 91.1,122.6 126.2,122.2 161.2,86.3 196.3,81.6 231.4,74.2 266.5,68.0 301.5,68.0 336.6,65.0 371.7,65.0 406.8,65.0 441.8,65.0 476.9,65.0 512.0,65.0"/>
 <circle class="dot" cx="512.0" cy="65.0" r="4"/>
 <text class="value" x="522.0" y="69.0">143,259</text>
 <text x="522.0" y="85.0">89.5% of 160,018</text>
 <text x="56.0" y="192" text-anchor="start">2026-12-04</text>
-<text x="512.0" y="192" text-anchor="end">2026-12-15</text>
+<text x="512.0" y="192" text-anchor="end">2026-12-16</text>
 </svg>

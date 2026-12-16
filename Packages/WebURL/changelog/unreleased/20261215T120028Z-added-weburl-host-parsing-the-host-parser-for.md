@@ -1,0 +1,1 @@
+- Added WebURL.Host(parsing:), the host parser for a bare string.

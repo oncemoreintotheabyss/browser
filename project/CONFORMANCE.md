@@ -10,7 +10,7 @@ A row whose package does not report its upstream total yet counts only what ran 
 
 Packages that run on ConformanceRunner say more. **Errors** ran and did not pass because the runner or engine crashed or the test checked nothing; they count in **Ran**. **Skipped** were found and not run yet, each for a reason listed under "Not run yet"; they count in **Upstream**. **Errata** are upstream tests that are wrong, checked against a corrected expectation instead.
 
-Updated 2026-12-16 at commit `e4057cd`.
+Updated 2026-12-16 at commit `a3d2bc2`.
 
 ![Tests passing in total over time](conformance/charts/total.svg)
 
@@ -22,10 +22,10 @@ Updated 2026-12-16 at commit `e4057cd`.
 | Encoding   | 1,139,393 | 1,139,402 | 1,140,088 |   99.9% | ███████████████████▉ |
 | HTML       |    10,955 |    10,977 |    10,982 |   99.7% | ███████████████████▉ |
 | JavaScript |   143,259 |   160,018 |   281,206 |   50.9% | ██████████▏░░░░░░░░░ |
-| Networking |    67,154 |    68,175 |    84,945 |   79.0% | ███████████████▊░░░░ |
+| Networking |    67,311 |    68,332 |    84,945 |   79.2% | ███████████████▊░░░░ |
 | Text       |   881,286 |   881,286 |   881,286 |  100.0% | ████████████████████ |
 | URL        |    10,111 |    10,120 |    10,986 |   92.0% | ██████████████████▍░ |
-| Total      | 2,276,683 | 2,295,301 | 2,451,899 |   92.8% | ██████████████████▌░ |
+| Total      | 2,276,840 | 2,295,458 | 2,451,899 |   92.8% | ██████████████████▌░ |
 
 ![Tests passing in CSS over time](conformance/charts/css.svg)
 
@@ -73,7 +73,6 @@ Updated 2026-12-16 at commit `e4057cd`.
 | CSSParser      | css-parsing-tests                      |    129 |   57.7% |
 | Cookies        | wpt cookies                            |    141 |   88.9% |
 | JSInterpreter  | wpt js                                 |    143 |    0.0% |
-| WebSecurity    | wpt x-frame-options                    |    157 |    0.0% |
 | WebSecurity    | wpt mixed-content                      |    172 |   92.4% |
 | WebSecurity    | wpt permissions-policy                 |    178 |   70.2% |
 | Fetch          | wpt client-hints                       |    209 |    0.0% |
@@ -190,7 +189,7 @@ Updated 2026-12-16 at commit `e4057cd`.
 | WebSecurity    | wpt secure-contexts                    | `wpt/secure-contexts`                                           | `81d7e26` |         0 |         0 |      0 |      50 |      0 |        50 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 50 to go     |
 | WebSecurity    | wpt trusted-types                      | `wpt/trusted-types`                                             | `81d7e26` |         0 |         0 |      0 |   1,872 |      0 |     1,872 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 1,872 to go  |
 | WebSecurity    | wpt upgrade-insecure-requests          | `wpt/upgrade-insecure-requests`                                 | `81d7e26` |       974 |       974 |      0 |       8 |      0 |       982 |   99.1% | ███████████████████▊ | 8 to go      |
-| WebSecurity    | wpt x-frame-options                    | `wpt/x-frame-options`                                           | `81d7e26` |         0 |         0 |      0 |     157 |      0 |       157 |    0.0% | ░░░░░░░░░░░░░░░░░░░░ | 157 to go    |
+| WebSecurity    | wpt x-frame-options                    | `wpt/x-frame-options`                                           | `81d7e26` |       157 |       157 |      0 |       0 |      0 |       157 |  100.0% | ████████████████████ | ✅            |
 | WebURL         | wpt url                                | `wpt/url`                                                       | `81d7e26` |     5,377 |     5,386 |      0 |     790 |      0 |     6,176 |   87.0% | █████████████████▍░░ | 799 to go    |
 
 ## Standing upstream
@@ -330,7 +329,6 @@ The tests each row found and skipped, by reason.
 | WebSecurity    | wpt secure-contexts                    | not ported                                                     |     50 |
 | WebSecurity    | wpt trusted-types                      | not ported                                                     |  1,872 |
 | WebSecurity    | wpt upgrade-insecure-requests          | not ported                                                     |      8 |
-| WebSecurity    | wpt x-frame-options                    | not ported                                                     |    157 |
 | WebURL         | wpt url                                | not ported                                                     |    789 |
 | WebURL         | wpt url                                | not registered by the page                                     |      1 |
 
@@ -340,6 +338,7 @@ One row per change in the counts, newest first.
 
 | Date       | Commit    |   Passing |     Total | Percent |
 | :--------- | :-------- | --------: | --------: | ------: |
+| 2026-12-16 | `a3d2bc2` | 2,276,840 | 2,295,458 |   99.1% |
 | 2026-12-16 | `e4057cd` | 2,276,683 | 2,295,301 |   99.1% |
 | 2026-12-16 | `c7bc91b` | 2,276,591 | 2,295,207 |   99.1% |
 | 2026-12-15 | `888716e` | 2,270,069 | 2,291,286 |   99.0% |

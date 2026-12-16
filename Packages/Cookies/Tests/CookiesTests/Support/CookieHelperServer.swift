@@ -31,6 +31,12 @@ final class CookieHelperServer: ResourceFetching {
     }
   }
 
+  /// A network error: the cookiestore pages reach the helper only with `fetch()`, never with a
+  /// synchronous `XMLHttpRequest`, and the store answers only asynchronously.
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    nil
+  }
+
   private static func respond(to request: ResourceRequest, store: any CookieStore) async throws
     -> ResourceResponse
   {

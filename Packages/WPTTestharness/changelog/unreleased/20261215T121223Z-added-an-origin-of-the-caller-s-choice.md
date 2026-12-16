@@ -1,0 +1,1 @@
+- Added an origin of the caller's choice for a page, with wptserve's HTTPS origin for pages that need a secure context.

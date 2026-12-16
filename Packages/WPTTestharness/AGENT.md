@@ -18,11 +18,13 @@ Not here yet: serving pages (wptserve, issue 1003), so pages that need the serve
 
 ## Contract
 
-- `TestharnessPage(path:root:resources:)`: a page by its path in a checkout whose root folder is `root`.
+- `TestharnessPage(path:root:resources:origin:)`: a page by its path in a checkout whose root folder is `root`.
   `resources`, when given, is where `/resources/` is, for pages kept outside a checkout (this package's fixtures).
+  `origin` is the origin of the page's URL: `TestharnessPage.origin` (wptserve's HTTP port) by default, or `TestharnessPage.secureOrigin` (its HTTPS port) for a page that needs a secure context.
 - `run(engine:selectors:computedStyle:headerRules:urls:forms:mimeTypes:encodings:)` runs it to the harness's completion and returns `TestharnessResults`: the harness status and message, each subtest's name, status, and message, and the exceptions page scripts did not catch.
   `headerRules` and `urls`, when given, are the page's Fetch header rules and URL parser, for the `Headers`, `Response`, and `Request` classes; `forms` and `mimeTypes` its form encodings and MIME type parser, for `URLSearchParams` and form and blob bodies; `encodings` its text encodings, for `TextDecoder` and `TextEncoder`.
 - `run(engine:selectors:computedStyle:headerRules:urls:forms:mimeTypes:encodings:fetcher:) async`: the same, with the page's `fetch()` going to the caller's `ResourceFetching` (Fetch's tests back it with Fetch against wptserve).
+  It also takes `cookieStore:`, the caller's `CookieStoreAccess` for the window's `cookieStore`; as with fetches, each answer waits to run as a task of the page's run.
 - `TestharnessResults.caseResults`: ConformanceRunner `CaseResult`s for `Ratchet.check(_:)`, one per subtest by name, plus `TestharnessResults.harnessCaseID` when the harness errored, timed out, never completed, or a script threw.
 
 The caller supplies the engine (`JavaScriptCoreEngine` today) and the page's `SelectorParsing` and `ComputedStyleReading`, built on `Selectors` and `Style`; this package depends on neither.

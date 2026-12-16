@@ -23,24 +23,32 @@ public struct TestharnessPage: Sendable {
   /// pages kept outside the checkout.
   public let resources: URL?
 
-  /// The origin the page's URL is given, as web-platform-tests' server names it.
+  /// The origin a page's URL is given unless its caller says otherwise, as web-platform-tests'
+  /// server names it.
   public static let origin = "http://web-platform.test:8000"
+
+  /// The server's HTTPS origin, for a page that needs a secure context: a `.https.` file.
+  public static let secureOrigin = "https://web-platform.test:8443"
+
+  /// The origin this page's URL is given.
+  public let origin: String
 
   /// How long a page may run, in virtual milliseconds: longer than the harness's own
   /// timeout for a long test, so the harness times out first.
   public static let timeLimit = 300_000
 
-  public init(path: String, root: URL, resources: URL? = nil) {
+  public init(path: String, root: URL, resources: URL? = nil, origin: String = Self.origin) {
     self.path = path
     self.root = root
     self.resources = resources
+    self.origin = origin
   }
 
   /// The page's URL, as a browser running the suite would have it. A script test's page is
   /// the one the server wraps it in.
   public var url: String {
-    guard ScriptTestPage.isScriptTest(path) else { return Self.origin + "/" + path }
-    return Self.origin + "/" + ScriptTestPage(path: path, source: "").pagePath
+    guard ScriptTestPage.isScriptTest(path) else { return origin + "/" + path }
+    return origin + "/" + ScriptTestPage(path: path, source: "").pagePath
   }
 
   /// The page's markup: the file, or for a script test the page the server wraps it in.
@@ -81,8 +89,9 @@ public struct TestharnessPage: Sendable {
   }
 
   /// Runs the page to the harness's completion, or until nothing is left to run, with its
-  /// `fetch()` going to `fetcher`. An answer runs as soon as it comes: the virtual clock
-  /// does not move while a fetch is waiting for one.
+  /// `fetch()` going to `fetcher`, and its `cookieStore`, when given, to `cookieStore`. An
+  /// answer runs as soon as it comes: the virtual clock does not move while a fetch or a
+  /// cookie call is waiting for one.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -93,23 +102,27 @@ public struct TestharnessPage: Sendable {
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
     encodings: (any TextEncodings)? = nil,
+    cookieStore: (any CookieStoreAccess)? = nil,
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher)
+    let cookies = cookieStore.map(PageCookies.init)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, fetcher: fetches, forms: forms,
-      mimeTypes: mimeTypes, encodings: encodings)
+      mimeTypes: mimeTypes, encodings: encodings, cookieStore: cookies)
     let run = PageRun(url: url, engine: engine, host: host)
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(html, scripts: scripts)
     run.fireLoadEvents()
     while !run.isFinished {
-      if fetches.isBusy {
+      if let cookies, cookies.isBusy {
+        await cookies.deliverNext()
+      } else if fetches.isBusy {
         await fetches.deliverNext()
       } else if !timers.fireNext(limit: Self.timeLimit) {
         break

@@ -108,6 +108,21 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
   }
 
+  @Test func thePagesCookieStoreGoesToTheCookiesItsCallerGives() async throws {
+    let page = TestharnessPage(
+      path: "cookies.https.any.js", root: Self.package.appending(path: "Tests/Fixtures/wpt"),
+      resources: Self.package.appending(path: "Suites/wpt/resources"),
+      origin: TestharnessPage.secureOrigin)
+    let results = try await page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), cookieStore: LaterCookies(),
+      fetcher: PathEchoFetcher())
+
+    #expect(page.url == "https://web-platform.test:8443/cookies.https.any.html")
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
+  }
+
   @Test func anUncaughtExceptionIsAnErrorOfThePage() throws {
     let results = try run("missing-api.html")
 

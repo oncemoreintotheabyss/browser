@@ -1,0 +1,1 @@
+- Added cookieStore to the asynchronous run: the page's cookieStore goes to the caller's CookieStoreAccess.

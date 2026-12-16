@@ -1,0 +1,1 @@
+- Ran css-cascade, css-color, css-contain, and css-values pages that check computed style whole in JavaScriptCore.

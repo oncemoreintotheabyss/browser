@@ -1,0 +1,2 @@
+CSS Cascade: 'revert' from mutating inline style 1
+CSS Cascade: 'revert' from mutating inline style 2

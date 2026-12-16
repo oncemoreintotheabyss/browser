@@ -1,0 +1,1 @@
+overflow:inherit on root element should compute to 'visible'.

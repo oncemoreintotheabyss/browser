@@ -1,0 +1,1 @@
+- Serialized a computed color's alpha as CSS Color 4 says, so #00800080 has an alpha of 0.5.

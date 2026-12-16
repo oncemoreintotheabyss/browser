@@ -24,6 +24,7 @@ These suites run:
 - WPT `css-values` math functions.
 - WPT `css-color` parsing.
 - WPT `css-contain` `contain` parsing.
+- WPT `css-cascade`, `css-color`, `css-contain`, and `css-values` pages that check computed style, run whole in JavaScriptCore.
 
 How many pass is on [the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/).
 

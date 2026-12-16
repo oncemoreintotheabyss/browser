@@ -1,0 +1,1 @@
+- Added the window's cookieStore and the CookieStore interface over the page's CookieStoreAccess.

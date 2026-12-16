@@ -1,3 +1,0 @@
-color: alpha(from green / calc(sibling-index() * 0.2)) is valid as alpha(from green / calc(0.2 * sibling-index()))
-color: alpha(from green / sibling-count()) is valid as alpha(from green / sibling-count())
-color: alpha(from green / sibling-index()) is valid as alpha(from green / sibling-index())

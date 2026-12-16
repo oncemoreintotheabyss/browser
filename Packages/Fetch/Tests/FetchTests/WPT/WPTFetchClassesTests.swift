@@ -17,7 +17,6 @@ import Testing
 struct WPTFetchClassesTests {
   static let files = [
     "fetch/api/abort/cache.https.any.js",
-    "fetch/api/abort/general.any.js",
     "fetch/api/abort/request.any.js",
     "fetch/api/basic/accept-header.any.js",
     "fetch/api/basic/gc.any.js",

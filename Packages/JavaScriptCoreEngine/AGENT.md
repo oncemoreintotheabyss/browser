@@ -19,6 +19,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `FormData`, not made from a form.
 `URLSearchParams` when the host has `FormEntryEncoding`, standing alone or as a `URL`'s `searchParams`, which it updates when its list changes.
 `URL` when the host has both `URLParsing` and `FormEntryEncoding` (#975): each one keeps the attributes the page's parser gave, and its setters hand the page the URL's `href` and get the changed URL back; `webkitURL` names it too.
+`Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL; nothing navigates, so its setters, `assign()`, `replace()`, and `reload()` throw `NotSupportedError`.
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, and async iteration: a `"bytes"` stream runs as a default stream, with no BYOB reader.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473); there is no `TransformStream`.

@@ -1,0 +1,1 @@
+- Added Location and window.location, reading the document's URL through the page's URL parser.

@@ -48,6 +48,7 @@ final class DOMBindings {
     "DOMParser",
     "CSSStyleDeclaration",
     "Window",
+    "Location",
     "Timers",
     "AbortSignal",
     "ReadableStream",

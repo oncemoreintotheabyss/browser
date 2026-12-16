@@ -1,3 +1,1 @@
-"light-dark(color(display-p3 0% 0% 0%), color(srgb 0% 0% 0% / 50%))"
 "light-dark(device-cmyk(0 81% 81% 30%), color(--valid 0 0 0 0))"
-"light-dark(white, black)"

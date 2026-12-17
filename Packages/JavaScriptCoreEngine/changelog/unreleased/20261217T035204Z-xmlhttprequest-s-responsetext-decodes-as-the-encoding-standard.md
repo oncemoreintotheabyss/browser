@@ -1,0 +1,1 @@
+- XMLHttpRequest's responseText decodes as the Encoding Standard's decode does: a byte order mark decides the encoding.

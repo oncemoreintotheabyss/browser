@@ -1,0 +1,1 @@
+- Recording or tightening writes results that count the expected-failure list it leaves, so the next check passes.

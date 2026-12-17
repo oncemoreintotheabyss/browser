@@ -65,6 +65,18 @@ struct CommittedResultsTests {
       SampleCase.adapter(lists), Self.skippingA)
   }
 
+  /// So the check after tightening finds the results it wrote unchanged.
+  @Test func tighteningCountsTheListItLeaves() async throws {
+    var folders = Fixtures.packageFolders()
+    folders.expectedFailures = Fixtures.temporaryFolder()
+    try ExpectedFailureList(file: folders.expectedFailureList(for: SampleCase.row)).write([
+      "a", "b",
+    ])
+    try await ratchet(folders, .init(mode: .tighten)).run(
+      SampleCase.adapter(folders), RatchetTests.uppercase)
+    try await ratchet(folders, .init()).run(SampleCase.adapter(folders), RatchetTests.uppercase)
+  }
+
   @Test func theResultsAreBesideTheExpectedFailures() {
     let folders = PackageFolders(package: URL(filePath: "/Packages/Sample"))
     #expect(

@@ -76,13 +76,13 @@ public struct Ratchet: Sendable {
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)
+    let kept = try update(list, listed: listed, results: results)
     var recordProblems: [String] = []
     if isReported {
-      recordProblems = try record(tally, errata: errata, listed: listed.count)
+      recordProblems = try record(tally, errata: errata, listed: kept.count)
     }
     printSummary(tally, results: results)
     let verdict = RatchetVerdict(results: results, listed: listed, isStrict: environment.isStrict)
-    try update(list, listed: listed, results: results)
     for warning in verdict.warnings {
       print("warning: \(row.path): \(warning)")
     }
@@ -108,15 +108,20 @@ public struct Ratchet: Sendable {
     return environment.isStrict ? ["no results committed in Tests/ConformanceResults/"] : []
   }
 
+  /// Rewrites the list when recording or tightening. The list as it stands afterwards, which
+  /// the results count.
   private func update(_ list: ExpectedFailureList, listed: Set<String>, results: [CaseResult])
-    throws
+    throws -> Set<String>
   {
     let failing = Set(results.filter(\.outcome.isFailure).map(\.id))
+    let kept: Set<String>
     switch environment.mode {
-    case .check: return
-    case .record: try list.write(failing)
-    case .tighten: try list.write(listed.intersection(failing))
+    case .check: return listed
+    case .record: kept = failing
+    case .tighten: kept = listed.intersection(failing)
     }
+    try list.write(kept)
+    return kept
   }
 
   private func printSummary(_ tally: Tally, results: [CaseResult]) {

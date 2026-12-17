@@ -93,6 +93,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   Every page is `http://web-platform.test:8000`, so an `.https.` or `.h2.` file runs over HTTP/1.1 without TLS.
   `abort/general.any.js` is not run: with `location` it fetches `infinite-slow-response.py` and aborts it, and until a fetch in flight can be aborted (#1483) the page waits on that answer forever.
 - The `xhr/` files that need no frames, workers, or XHTML parsing, run whole the same way (`WPTXMLHttpRequestTests`, #1597), through the bindings' `XMLHttpRequest`; a synchronous request goes through `WPTPageFetcher.fetchSynchronously`.
+  `access-control-basic-allow-preflight-cache-timeout.any.js` is not run, for the same reason as `cors/preflight-cache.htm` (#1703).
   Two timeout files are not run, since a page's virtual clock stands still while a fetch is pending (#1663).
   The failures need `location` (#1550), `URL` (#975), XML documents (#1659), `FormData` from a form (#1660), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), HTTP/2 (#1664), frames, or workers.
 

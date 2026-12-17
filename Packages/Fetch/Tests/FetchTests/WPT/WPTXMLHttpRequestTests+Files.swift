@@ -1,5 +1,8 @@
 extension WPTXMLHttpRequestTests {
   /// The `xhr/` files that need no frames, workers, or XHTML parsing.
+  /// `access-control-basic-allow-preflight-cache-timeout.any.js` is not run: its preflight cache
+  /// entry expires on the wall clock while the page waits on its virtual clock, so it passes or
+  /// fails by load (#1703).
   static let files = [
     "xhr/abort-after-receive.any.js",
     "xhr/abort-after-send.any.js",
@@ -29,7 +32,6 @@ extension WPTXMLHttpRequestTests {
     "xhr/access-control-basic-allow-non-cors-safelisted-method.any.js",
     "xhr/access-control-basic-allow-preflight-cache-invalidation-by-header.any.js",
     "xhr/access-control-basic-allow-preflight-cache-invalidation-by-method.any.js",
-    "xhr/access-control-basic-allow-preflight-cache-timeout.any.js",
     "xhr/access-control-basic-allow-preflight-cache.any.js",
     "xhr/access-control-basic-allow-star.any.js",
     "xhr/access-control-basic-allow.any.js",

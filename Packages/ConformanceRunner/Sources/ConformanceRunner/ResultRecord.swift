@@ -1,9 +1,9 @@
 import CryptoKit
 import Foundation
 
-/// One results file for the repo's conformance report: the shape `script/conformance` reads,
-/// written to the package's `.build/conformance/`: the row, its counts, the errors, the skips
-/// and their reasons, and the errata applied.
+/// One results file for the conformance site, committed in the package's
+/// `Tests/ConformanceResults/`: the row, its counts, the errors, the skips and their reasons, and
+/// the errata applied.
 struct ResultRecord: Codable, Equatable {
   var area: String
   /// The cases checked against an erratum's correction instead of upstream's expectation.
@@ -51,7 +51,20 @@ struct ResultRecord: Codable, Equatable {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    try encoder.encode(self).write(to: folder.appending(path: "\(fileName).json"), options: .atomic)
+    try encoder.encode(self).write(to: file(in: folder), options: .atomic)
+  }
+
+  /// The record this one's file in the folder holds, or nil when there is no such file.
+  func committed(in folder: URL) throws -> ResultRecord? {
+    let file = file(in: folder)
+    guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else {
+      return nil
+    }
+    return try JSONDecoder().decode(ResultRecord.self, from: Data(contentsOf: file))
+  }
+
+  func file(in folder: URL) -> URL {
+    folder.appending(path: "\(fileName).json")
   }
 
   /// The name and path with every character other than an ASCII letter or digit as a hyphen,

@@ -10,7 +10,8 @@ public struct PackageFolders: Sendable {
   public var expectedFailures: URL
   /// `Tests/UpstreamErrata/`: one list per upstream file, at `<suite>/<path>.json`.
   public var upstreamErrata: URL
-  /// `.build/conformance/`, where `script/conformance` collects the results.
+  /// `Tests/ConformanceResults/`: each row's results, committed beside its expected-failure
+  /// list, where the conformance site reads them.
   public var results: URL
 
   /// The folders as given. The errata default to `UpstreamErrata/` beside the expected failures.
@@ -35,7 +36,7 @@ public struct PackageFolders: Sendable {
       suites: folder.appending(path: "Suites", directoryHint: .isDirectory),
       expectedFailures: folder.appending(
         path: "Tests/ExpectedFailures", directoryHint: .isDirectory),
-      results: folder.appending(path: ".build/conformance", directoryHint: .isDirectory)
+      results: folder.appending(path: "Tests/ConformanceResults", directoryHint: .isDirectory)
     )
   }
 

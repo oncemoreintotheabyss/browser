@@ -87,6 +87,31 @@ import Testing
     )
   }
 
+  /// https://xhr.spec.whatwg.org/#text-response decodes with the Encoding Standard's
+  /// "decode", where a byte order mark wins over the charset (WPT
+  /// `xhr/responsetext-decoding.htm`).
+  @Test(
+    arguments: [
+      ([0xFE, 0xFF, 0x00, 0x41], "\"A\""),
+      ([0xFE, 0xFF, 0xFE, 0xFF], "\"\u{FEFF}\""),
+      ([0xFF, 0xFE, 0x41, 0x00], "\"A\""),
+      ([0xEF, 0xBB, 0xBF, 0x41], "\"A\""),
+    ] as [([UInt8], String)])
+  func aByteOrderMarkDecidesTheTextsEncoding(body: [UInt8], text: String) throws {
+    let fetcher = ManualFetcher()
+    fetcher.synchronousAnswer = ResourceResponse(
+      status: 200, statusText: "OK",
+      headers: [HeaderEntry(name: "Content-Type", value: "text/plain;charset=windows-1252")],
+      body: body, urlList: ["https://example.org/dir/data.txt"])
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
+      url: "https://example.org/dir/page.html")
+    try page.run("xhr-bom.js")
+
+    #expect(page.messages == [text])
+  }
+
   @Test func aRealmWithoutAFetcherHasNoXMLHttpRequest() throws {
     let page = makePage(fetcher: nil)
     try page.run("no-xhr.js")

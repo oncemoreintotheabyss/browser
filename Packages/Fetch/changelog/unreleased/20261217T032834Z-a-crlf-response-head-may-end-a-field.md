@@ -1,0 +1,1 @@
+- A CRLF response head may end a field line in a bare LF, as browsers read it; a bare LF next to the head's end is still rejected.

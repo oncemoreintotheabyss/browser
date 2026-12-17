@@ -88,6 +88,13 @@ import Testing
     #expect(Self.text(feed) == "ok")
   }
 
+  /// As browsers read WPT `cors/resources/cors-headers.asis`.
+  @Test func aFieldLineInACRLFHeadMayEndInABareLineFeed() throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere("bare-lf-field-in-crlf-head")
+    #expect(feed.headers == ["A: 1", "B: 2", "Content-Length: 2"])
+    #expect(Self.text(feed) == "ok")
+  }
+
   @Test func emptyLinesBeforeTheStatusLineAreSkipped() throws {
     let feed = try HTTP1Feed.parseSplitEverywhere("leading-empty-lines")
     #expect(feed.status == 204)
@@ -101,6 +108,7 @@ import Testing
   }
 
   @Test(arguments: [
+    "bare-lf-before-crlf-empty-line", "bare-lf-empty-line-in-crlf-head",
     "field-before-the-first-starts-with-whitespace", "field-name-not-a-token",
     "field-without-colon", "four-digit-status-code", "lone-cr", "mixed-line-endings",
     "nul-in-field-value", "nul-in-reason-phrase",

@@ -10,14 +10,20 @@
 # directory, so no one works in it), against the last commit it passed on,
 # kept on GitHub as refs/backstop/last-green: the packages and apps changed
 # since then, as CI picks them, so merges that came quickly are tested
-# together and none is left out. With no such ref, everything.
+# together and none is left out. With no such ref, everything. Also every
+# package that reports conformance results and has none in the worktree yet,
+# so that the report covers them all.
 #
 # Sets the commit status "local-main" of the commit it tested. On success it
-# moves refs/backstop/last-green there; on failure it opens an issue, or
+# moves refs/backstop/last-green there and publishes the conformance report
+# (script/lib/local_report.rb); on failure it opens an issue, or
 # comments on the open one, since fixing main comes before anything else.
 # Does nothing when main has not moved. Shares a lock with script/ci-local,
 # so builds run one at a time. Meant to run on a schedule (launchd).
 
+require 'fileutils'
+require_relative 'lib/conformance/opted_in_packages'
+require_relative 'lib/local_report'
 require_relative 'lib/local_run'
 
 ROOT = File.expand_path('..', __dir__)
@@ -60,9 +66,20 @@ sha = git('rev-parse', 'origin/main')
 base = last_green
 exit if sha == base
 
+# Removes a package's old results before its tests run, so that a result the
+# tests no longer write does not linger in the report.
+def clear_results(packages, directory:)
+  packages.each do |package|
+    FileUtils.rm_f(Dir.glob(File.join(directory, 'Packages', package, '.build', 'conformance', '*.json')))
+  end
+end
+
 LocalRun.exclusively(directory: ROOT) do
   directory = worktree(sha)
   packages, apps = LocalRun.affected(base, directory:)
+  reporting = Conformance::OptedInPackages.new(root: directory).names
+  packages |= LocalReport.without_results(reporting, root: directory)
+  clear_results(packages & reporting, directory:)
   xcode = LocalRun.xcode_version(directory:)
   LocalRun.post_status(sha, context: CONTEXT, state: 'pending', description: "#{xcode}: testing", directory:)
   failures = LocalRun.test(packages:, apps:, directory:)
@@ -70,6 +87,7 @@ LocalRun.exclusively(directory: ROOT) do
   if failures.empty?
     LocalRun.post_status(sha, context: CONTEXT, state: 'success', description:, directory:)
     git('push', '--quiet', '--force', 'origin', "#{sha}:#{LAST_GREEN}")
+    LocalReport.publish(sha:, packages: reporting, tested: packages & reporting, directory:)
   else
     LocalRun.post_status(sha, context: CONTEXT, state: 'failure', description:, directory:)
     report_failure(sha, description)

@@ -2,7 +2,7 @@ name: Conformance site
 
 # Publish the conformance site to GitHub Pages, under /spec/: pages built by
 # script/conformance-site from project/conformance.json, the results the
-# Conformance workflow commits, and the packages' expected-failure lists.
+# conformance report commits, and the packages' expected-failure lists.
 #
 # It runs when any of those change on main, so the site shows what main has.
 on:

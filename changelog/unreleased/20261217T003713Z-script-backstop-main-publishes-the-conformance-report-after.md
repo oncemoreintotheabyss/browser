@@ -1,0 +1,1 @@
+- script/backstop-main publishes the conformance report after it passes on main; the Conformance workflow now only runs by hand.

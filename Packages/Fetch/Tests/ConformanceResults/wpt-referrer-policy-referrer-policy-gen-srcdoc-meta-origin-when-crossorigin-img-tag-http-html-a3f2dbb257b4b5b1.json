@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt referrer-policy",
+  "package" : "Fetch",
+  "passing" : 0,
+  "path" : "referrer-policy/gen/srcdoc.meta/origin-when-crossorigin/img-tag.http.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported" : 12
+  },
+  "skipped" : 12,
+  "spec" : "referrer-policy",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 12
+}

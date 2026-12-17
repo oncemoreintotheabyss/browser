@@ -1,0 +1,18 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "qifs",
+  "package" : "QPACK",
+  "passing" : 96,
+  "path" : "encoded/qpack-06/quinn",
+  "revision" : "da52cd936b3e34dac7ac12aa8066fc57676af106",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "qifs",
+  "total" : 96,
+  "upstreamTotal" : 96
+}

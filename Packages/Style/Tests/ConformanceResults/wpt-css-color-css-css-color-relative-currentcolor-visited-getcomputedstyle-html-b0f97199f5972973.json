@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-color",
+  "package" : "Style",
+  "passing" : 0,
+  "path" : "css/css-color/relative-currentcolor-visited-getcomputedstyle.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported: most need rendering or the CSSOM" : 1
+  },
+  "skipped" : 1,
+  "spec" : "css-color-4",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

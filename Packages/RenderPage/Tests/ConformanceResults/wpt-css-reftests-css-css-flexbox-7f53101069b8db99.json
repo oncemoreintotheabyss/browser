@@ -1,0 +1,18 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 9,
+  "expectedFailures" : 414,
+  "name" : "wpt css reftests",
+  "package" : "RenderPage",
+  "passing" : 545,
+  "path" : "css/css-flexbox",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs scripting" : 70
+  },
+  "skipped" : 70,
+  "suite" : "wpt",
+  "total" : 959,
+  "upstreamTotal" : 1029
+}

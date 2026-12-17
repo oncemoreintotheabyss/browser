@@ -1,0 +1,19 @@
+{
+  "area" : "HTML",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt html/syntax/parsing-html-fragments",
+  "package" : "DocumentLoader",
+  "passing" : 0,
+  "path" : "html/syntax/parsing-html-fragments/innerHTML-setter-default-namespace.xhtml",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs scripting" : 1
+  },
+  "skipped" : 1,
+  "spec" : "html",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

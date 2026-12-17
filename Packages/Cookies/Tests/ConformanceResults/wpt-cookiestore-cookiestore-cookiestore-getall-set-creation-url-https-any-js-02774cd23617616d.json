@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 1,
+  "name" : "wpt cookiestore",
+  "package" : "Cookies",
+  "passing" : 0,
+  "path" : "cookiestore/cookieStore_getAll_set_creation_url.https.any.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "cookiestore",
+  "suite" : "wpt",
+  "total" : 1,
+  "upstreamTotal" : 1
+}

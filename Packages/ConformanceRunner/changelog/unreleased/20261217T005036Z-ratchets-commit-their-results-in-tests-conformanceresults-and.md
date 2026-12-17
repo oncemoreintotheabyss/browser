@@ -1,0 +1,1 @@
+- Ratchets commit their results in Tests/ConformanceResults/ and fail when a run changes them.

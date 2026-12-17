@@ -76,8 +76,9 @@ public struct Ratchet: Sendable {
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)
+    var recordProblems: [String] = []
     if isReported {
-      try record(tally, errata: errata, listed: listed.count)
+      recordProblems = try record(tally, errata: errata, listed: listed.count)
     }
     printSummary(tally, results: results)
     let verdict = RatchetVerdict(results: results, listed: listed, isStrict: environment.isStrict)
@@ -85,17 +86,26 @@ public struct Ratchet: Sendable {
     for warning in verdict.warnings {
       print("warning: \(row.path): \(warning)")
     }
-    for problem in problems + verdict.problems(in: environment.mode) {
+    for problem in problems + verdict.problems(in: environment.mode) + recordProblems {
       Issue.record("\(row.path): \(problem)", sourceLocation: sourceLocation)
     }
   }
 
-  private func record(_ tally: Tally, errata: Int, listed: Int) throws {
+  /// Writes the row's results over the committed ones. A check whose results differ from them
+  /// is a problem, and so, in strict mode, is a row with none committed: the file is written
+  /// either way, so committing it settles the problem.
+  private func record(_ tally: Tally, errata: Int, listed: Int) throws -> [String] {
     let revision = (try? folders.revision(ofSuite: row.suite)) ?? "not fetched"
-    try ResultRecord(
+    let record = ResultRecord(
       row: row, tally: tally, errata: errata, expectedFailures: listed,
-      package: folders.packageName, revision: revision
-    ).write(to: folders.results)
+      package: folders.packageName, revision: revision)
+    let committed = try record.committed(in: folders.results)
+    try record.write(to: folders.results)
+    guard environment.mode == .check, committed != record else { return [] }
+    if committed != nil {
+      return ["its results changed; commit the updated file in Tests/ConformanceResults/"]
+    }
+    return environment.isStrict ? ["no results committed in Tests/ConformanceResults/"] : []
   }
 
   private func update(_ list: ExpectedFailureList, listed: Set<String>, results: [CaseResult])

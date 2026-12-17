@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 44,
+  "name" : "test262 language",
+  "package" : "JSInterpreter",
+  "passing" : 744,
+  "path" : "test/language/expressions/compound-assignment",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 788,
+  "upstreamTotal" : 788
+}

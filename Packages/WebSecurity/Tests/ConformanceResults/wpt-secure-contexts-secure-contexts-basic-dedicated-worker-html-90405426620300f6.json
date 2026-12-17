@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt secure-contexts",
+  "package" : "WebSecurity",
+  "passing" : 0,
+  "path" : "secure-contexts/basic-dedicated-worker.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported" : 7
+  },
+  "skipped" : 7,
+  "spec" : "secure-contexts",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 7
+}

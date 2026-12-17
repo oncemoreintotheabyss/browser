@@ -1,0 +1,19 @@
+{
+  "area" : "URL",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt url",
+  "package" : "WebURL",
+  "passing" : 427,
+  "path" : "url/failure.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported" : 780
+  },
+  "skipped" : 780,
+  "spec" : "url",
+  "suite" : "wpt",
+  "total" : 427,
+  "upstreamTotal" : 1207
+}

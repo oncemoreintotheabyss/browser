@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt import-maps",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "import-maps/multiple-import-maps/conflict-first-persists.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs a browser host for JavaScript" : 3
+  },
+  "skipped" : 3,
+  "spec" : "html",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 3
+}

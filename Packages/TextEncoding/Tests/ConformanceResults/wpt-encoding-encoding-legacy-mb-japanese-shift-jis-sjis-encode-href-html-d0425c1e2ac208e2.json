@@ -1,0 +1,19 @@
+{
+  "area" : "Encoding",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt encoding",
+  "package" : "TextEncoding",
+  "passing" : 7393,
+  "path" : "encoding/legacy-mb-japanese/shift_jis/sjis-encode-href.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "encoding",
+  "suite" : "wpt",
+  "total" : 7393,
+  "upstreamTotal" : 7393
+}

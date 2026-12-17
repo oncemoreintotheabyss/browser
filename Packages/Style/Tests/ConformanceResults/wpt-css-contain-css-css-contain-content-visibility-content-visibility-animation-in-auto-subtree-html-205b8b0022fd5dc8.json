@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-contain",
+  "package" : "Style",
+  "passing" : 0,
+  "path" : "css/css-contain/content-visibility/content-visibility-animation-in-auto-subtree.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported: most need rendering or the CSSOM" : 5
+  },
+  "skipped" : 5,
+  "spec" : "css-contain-2",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 5
+}

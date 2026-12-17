@@ -5,7 +5,7 @@ This file adds what is specific to this package.
 
 ## Scope
 
-The shared conformance test machinery (component T1, issue 1319): every case ends in one explicit outcome, adapters turn a suite format into cases, and one ratchet engine checks the outcomes against the package's expected-failure list and writes the row record for `project/CONFORMANCE.md`.
+The shared conformance test machinery (component T1, issue 1319): every case ends in one explicit outcome, adapters turn a suite format into cases, and one ratchet engine checks the outcomes against the package's expected-failure list and writes the row record the conformance site reads.
 A package with a ratchet depends on it from its test target only.
 
 It runs no suite of its own and judges nothing: the package supplies the adapter (or uses one from here) and a closure that runs one case against its engine.
@@ -29,7 +29,7 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 - `ReportRow(name:area:suite:path:spec:)`: the report row and the upstream file or directory it measures.
   `ReportRow.Area` lists the report's areas.
   `spec`, optional, is the browser-specs shortname of the spec the row measures, which the report uses to show the spec's standing upstream.
-- `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, `Tests/UpstreamErrata/`, and `.build/conformance/` of a package.
+- `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, `Tests/UpstreamErrata/`, and `Tests/ConformanceResults/` of a package.
   `PackageFolders(containing: #filePath)` finds the package; `upstream(_:)` is a row's file in its suite; `expectedFailureList(for:)` is `Tests/ExpectedFailures/<suite>/<path>.txt`; `upstreamErrataList(for:)` is `Tests/UpstreamErrata/<suite>/<path>.json`.
   `keepingLists(under:)` is for two checks of the same files, such as JSLexer's `Tokenize` and `Reject`: each keeps its lists in `Tests/ExpectedFailures/<name>/<suite>/<path>.txt`.
   `listedPaths(inSuite:)` is every path with a list, for a runner with a row per directory to check the directories that left upstream too.
@@ -42,7 +42,7 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
   A case with an erratum runs twice: as upstream states it, where it must not pass, and as corrected, which gives its outcome; with no correction it is skipped.
 - `Ratchet.check(_:errata:)` takes `[CaseResult]` (`id`, `outcome`) found some other way, for a runner whose cases are only known once a page has run.
   They must be every case of the row, with errata already applied; `errata` is how many.
-- Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, (in CI) a skip without a reason, an erratum whose case passes as upstream states it, and an erratum that names no case.
+- Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, (in CI) a skip without a reason, an erratum whose case passes as upstream states it, an erratum that names no case, results that differ from the committed record, and (in CI) a row with no committed record.
 - `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`).
   `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures.
   `CI` (anything but empty, `0`, or `false`) is strict mode.
@@ -52,9 +52,10 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 
 ### The record
 
-One JSON file per row and path in `.build/conformance/`, named after the row's name and path with a digest of both, as the retired `ConformanceResult` template named it.
+One JSON file per row and path in `Tests/ConformanceResults/`, committed, named after the row's name and path with a digest of both, as the retired `ConformanceResult` template named it.
 Its fields are `area`, `name`, `package`, `path`, `revision`, `suite`, `passing`, `total`, `expectedFailures`, `upstreamTotal`, `errata`, `errors`, `skipped`, `skipReasons` (count per reason text), and `spec` when the row names one.
 `total` is the cases run (pass, fail, error); `passing` the passes; `upstreamTotal` adds the skips.
+Every run writes it, so a check whose results changed fails and leaves the updated file to commit.
 
 ## Conformance
 

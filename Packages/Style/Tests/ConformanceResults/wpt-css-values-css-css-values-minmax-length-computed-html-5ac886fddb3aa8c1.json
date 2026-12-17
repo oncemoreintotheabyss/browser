@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 2,
+  "name" : "wpt css-values",
+  "package" : "Style",
+  "passing" : 78,
+  "path" : "css/css-values/minmax-length-computed.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-values-4",
+  "suite" : "wpt",
+  "total" : 80,
+  "upstreamTotal" : 80
+}

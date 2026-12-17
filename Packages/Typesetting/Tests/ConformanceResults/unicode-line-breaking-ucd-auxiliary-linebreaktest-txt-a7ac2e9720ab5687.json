@@ -1,0 +1,18 @@
+{
+  "area" : "Text",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "Unicode line breaking",
+  "package" : "Typesetting",
+  "passing" : 19338,
+  "path" : "ucd/auxiliary/LineBreakTest.txt",
+  "revision" : "2c268d8a2f669207374dfa5834c1de19efdc22df",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "ucd",
+  "total" : 19338,
+  "upstreamTotal" : 19338
+}

@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css/selectors",
+  "package" : "Style",
+  "passing" : 1,
+  "path" : "css/selectors/i18n/css3-selectors-lang-011.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "selectors-4",
+  "suite" : "wpt",
+  "total" : 1,
+  "upstreamTotal" : 1
+}

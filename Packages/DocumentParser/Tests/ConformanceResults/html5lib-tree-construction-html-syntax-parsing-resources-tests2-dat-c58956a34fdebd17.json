@@ -1,0 +1,19 @@
+{
+  "area" : "HTML",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "html5lib tree construction",
+  "package" : "DocumentParser",
+  "passing" : 126,
+  "path" : "html/syntax/parsing/resources/tests2.dat",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "html",
+  "suite" : "wpt",
+  "total" : 126,
+  "upstreamTotal" : 126
+}

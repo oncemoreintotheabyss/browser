@@ -1,0 +1,18 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "JSONTestSuite",
+  "package" : "JSInterpreter",
+  "passing" : 283,
+  "path" : "test_parsing",
+  "revision" : "1ef36fa01286573e846ac449e8683f8833c5b26a",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "JSONTestSuite",
+  "total" : 283,
+  "upstreamTotal" : 283
+}

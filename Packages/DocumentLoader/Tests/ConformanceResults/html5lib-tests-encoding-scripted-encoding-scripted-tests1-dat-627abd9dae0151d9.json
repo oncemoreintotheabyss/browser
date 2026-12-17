@@ -1,0 +1,19 @@
+{
+  "area" : "Encoding",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "html5lib-tests encoding/scripted",
+  "package" : "DocumentLoader",
+  "passing" : 0,
+  "path" : "encoding/scripted/tests1.dat",
+  "revision" : "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
+  "skipReasons" : {
+    "needs document.write()" : 1
+  },
+  "skipped" : 1,
+  "spec" : "html",
+  "suite" : "html5lib-tests",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

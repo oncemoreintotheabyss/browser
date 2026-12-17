@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "http-state dates",
+  "package" : "Cookies",
+  "passing" : 15,
+  "path" : "tests/data/dates/examples.json",
+  "revision" : "155e45c6168e6de2eb727193010fd12e3c789185",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "rfc6265bis",
+  "suite" : "http-state",
+  "total" : 15,
+  "upstreamTotal" : 15
+}

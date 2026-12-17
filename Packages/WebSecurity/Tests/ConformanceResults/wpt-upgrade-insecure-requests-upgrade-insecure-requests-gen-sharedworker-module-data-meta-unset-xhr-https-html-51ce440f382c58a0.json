@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt upgrade-insecure-requests",
+  "package" : "WebSecurity",
+  "passing" : 6,
+  "path" : "upgrade-insecure-requests/gen/sharedworker-module-data.meta/unset/xhr.https.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "upgrade-insecure-requests",
+  "suite" : "wpt",
+  "total" : 6,
+  "upstreamTotal" : 6
+}

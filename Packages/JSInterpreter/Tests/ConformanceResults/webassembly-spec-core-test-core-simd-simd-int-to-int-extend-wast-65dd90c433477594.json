@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "WebAssembly spec core",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "test/core/simd/simd_int_to_int_extend.wast",
+  "revision" : "c92c47aa986f7e88a1bf355a17aaeeaa401f23ca",
+  "skipReasons" : {
+    "needs WebAssembly" : 252
+  },
+  "skipped" : 252,
+  "spec" : "wasm-core-2",
+  "suite" : "wasm-spec",
+  "total" : 0,
+  "upstreamTotal" : 252
+}

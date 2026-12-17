@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt wasm",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "wasm/jsapi/memory/to-fixed-length-buffer.any.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs a browser host for JavaScript" : 2
+  },
+  "skipped" : 2,
+  "spec" : "wasm-js-api-2",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 2
+}

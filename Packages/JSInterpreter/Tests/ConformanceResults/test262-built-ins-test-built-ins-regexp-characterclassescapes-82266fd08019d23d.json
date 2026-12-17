@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "test262 built-ins",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "test/built-ins/RegExp/CharacterClassEscapes",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+    "slow in a debug build: run by naming it to script/test" : 24
+  },
+  "skipped" : 24,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 0,
+  "upstreamTotal" : 24
+}

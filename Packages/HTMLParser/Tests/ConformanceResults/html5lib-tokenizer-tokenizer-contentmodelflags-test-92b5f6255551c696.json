@@ -1,0 +1,19 @@
+{
+  "area" : "HTML",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "html5lib tokenizer",
+  "package" : "HTMLParser",
+  "passing" : 24,
+  "path" : "tokenizer/contentModelFlags.test",
+  "revision" : "c5495c539ca8a79c3c5107f5f14010bcff9a35d5",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "html",
+  "suite" : "html5lib-tests",
+  "total" : 24,
+  "upstreamTotal" : 24
+}

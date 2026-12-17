@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 1,
+  "name" : "wpt cookies",
+  "package" : "Cookies",
+  "passing" : 65,
+  "path" : "cookies/name/name-ctl.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "rfc6265bis",
+  "suite" : "wpt",
+  "total" : 66,
+  "upstreamTotal" : 66
+}

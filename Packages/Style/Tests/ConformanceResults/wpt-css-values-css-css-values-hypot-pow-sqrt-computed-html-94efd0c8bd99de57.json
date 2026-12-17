@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 6,
+  "name" : "wpt css-values",
+  "package" : "Style",
+  "passing" : 121,
+  "path" : "css/css-values/hypot-pow-sqrt-computed.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-values-4",
+  "suite" : "wpt",
+  "total" : 127,
+  "upstreamTotal" : 127
+}

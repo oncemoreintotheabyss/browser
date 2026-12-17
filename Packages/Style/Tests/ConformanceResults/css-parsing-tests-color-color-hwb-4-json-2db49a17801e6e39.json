@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "css-parsing-tests color",
+  "package" : "Style",
+  "passing" : 500,
+  "path" : "color_hwb_4.json",
+  "revision" : "203ce36bffd617db7f118c551e32794561fb273d",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-color-4",
+  "suite" : "css-parsing-tests",
+  "total" : 500,
+  "upstreamTotal" : 500
+}

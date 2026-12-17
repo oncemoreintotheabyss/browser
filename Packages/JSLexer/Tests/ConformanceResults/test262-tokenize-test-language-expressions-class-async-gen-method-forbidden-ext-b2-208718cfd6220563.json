@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "test262 tokenize",
+  "package" : "JSLexer",
+  "passing" : 3,
+  "path" : "test/language/expressions/class/async-gen-method/forbidden-ext/b2",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 3,
+  "upstreamTotal" : 3
+}

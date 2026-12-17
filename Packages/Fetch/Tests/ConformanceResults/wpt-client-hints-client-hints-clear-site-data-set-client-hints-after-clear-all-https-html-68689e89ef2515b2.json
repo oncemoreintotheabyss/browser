@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt client-hints",
+  "package" : "Fetch",
+  "passing" : 0,
+  "path" : "client-hints/clear-site-data/set-client-hints-after-clear-all.https.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported" : 1
+  },
+  "skipped" : 1,
+  "spec" : "client-hints-infrastructure",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

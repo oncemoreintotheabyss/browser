@@ -1,0 +1,18 @@
+{
+  "area" : "Text",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "Unicode bidi",
+  "package" : "Typesetting",
+  "passing" : 770241,
+  "path" : "ucd/BidiTest.txt",
+  "revision" : "2c268d8a2f669207374dfa5834c1de19efdc22df",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "ucd",
+  "total" : 770241,
+  "upstreamTotal" : 770241
+}

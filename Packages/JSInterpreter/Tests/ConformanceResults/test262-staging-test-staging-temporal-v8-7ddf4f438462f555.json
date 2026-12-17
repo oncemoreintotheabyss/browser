@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "test262 staging",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "test/staging/Temporal/v8",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+    "staging: proposals and tests not yet moved" : 2
+  },
+  "skipped" : 2,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 0,
+  "upstreamTotal" : 2
+}

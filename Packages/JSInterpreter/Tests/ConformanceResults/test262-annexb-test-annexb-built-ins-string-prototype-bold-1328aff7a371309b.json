@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 12,
+  "name" : "test262 annexB",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "test/annexB/built-ins/String/prototype/bold",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 12,
+  "upstreamTotal" : 12
+}

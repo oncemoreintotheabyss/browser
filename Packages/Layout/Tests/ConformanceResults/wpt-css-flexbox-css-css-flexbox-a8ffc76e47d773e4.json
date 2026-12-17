@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 83,
+  "name" : "wpt css-flexbox",
+  "package" : "Layout",
+  "passing" : 111,
+  "path" : "css/css-flexbox",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs scripting" : 41
+  },
+  "skipped" : 41,
+  "spec" : "css-flexbox-1",
+  "suite" : "wpt",
+  "total" : 194,
+  "upstreamTotal" : 235
+}

@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 2,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt mimesniff",
+  "package" : "MIMESniffing",
+  "passing" : 930,
+  "path" : "mimesniff/mime-types/parsing.any.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "mimesniff",
+  "suite" : "wpt",
+  "total" : 930,
+  "upstreamTotal" : 930
+}

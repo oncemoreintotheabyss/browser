@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 7,
+  "name" : "test262 tokenize",
+  "package" : "JSLexer",
+  "passing" : 0,
+  "path" : "test/language/expressions/class/decorator/syntax/valid",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 7,
+  "upstreamTotal" : 7
+}

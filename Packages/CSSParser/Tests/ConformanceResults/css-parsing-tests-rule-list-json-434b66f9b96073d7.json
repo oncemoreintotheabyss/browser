@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "css-parsing-tests",
+  "package" : "CSSParser",
+  "passing" : 0,
+  "path" : "rule_list.json",
+  "revision" : "203ce36bffd617db7f118c551e32794561fb273d",
+  "skipReasons" : {
+    "follows the 2021 draft of CSS Syntax, see Decisions" : 15
+  },
+  "skipped" : 15,
+  "spec" : "css-syntax-3",
+  "suite" : "css-parsing-tests",
+  "total" : 0,
+  "upstreamTotal" : 15
+}

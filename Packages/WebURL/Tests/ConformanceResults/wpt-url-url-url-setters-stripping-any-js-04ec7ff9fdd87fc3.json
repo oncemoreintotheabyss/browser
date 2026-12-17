@@ -1,0 +1,19 @@
+{
+  "area" : "URL",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt url",
+  "package" : "WebURL",
+  "passing" : 320,
+  "path" : "url/url-setters-stripping.any.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "url",
+  "suite" : "wpt",
+  "total" : 320,
+  "upstreamTotal" : 320
+}

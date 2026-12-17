@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 4,
+  "name" : "webidl2.js syntax",
+  "package" : "WebIDL",
+  "passing" : 64,
+  "path" : "test/syntax/idl",
+  "revision" : "f4ceaded4739406321c219bfe889475071b4e34e",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "webidl",
+  "suite" : "webidl2.js",
+  "total" : 68,
+  "upstreamTotal" : 68
+}

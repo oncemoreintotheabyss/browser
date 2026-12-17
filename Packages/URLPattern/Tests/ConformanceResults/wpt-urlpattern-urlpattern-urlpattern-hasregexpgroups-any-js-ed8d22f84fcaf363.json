@@ -1,0 +1,19 @@
+{
+  "area" : "URL",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt urlpattern",
+  "package" : "URLPattern",
+  "passing" : 1,
+  "path" : "urlpattern/urlpattern-hasregexpgroups.any.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "urlpattern",
+  "suite" : "wpt",
+  "total" : 1,
+  "upstreamTotal" : 1
+}

@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "test262 tokenize",
+  "package" : "JSLexer",
+  "passing" : 1,
+  "path" : "test/language/statements/class/strict-mode",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 1,
+  "upstreamTotal" : 1
+}

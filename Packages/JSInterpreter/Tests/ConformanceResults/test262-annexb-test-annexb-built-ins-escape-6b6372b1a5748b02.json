@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 32,
+  "name" : "test262 annexB",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "test/annexB/built-ins/escape",
+  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "ecmascript",
+  "suite" : "test262",
+  "total" : 32,
+  "upstreamTotal" : 32
+}

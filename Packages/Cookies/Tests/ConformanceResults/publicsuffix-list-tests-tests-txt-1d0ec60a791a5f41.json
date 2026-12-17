@@ -1,0 +1,18 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "publicsuffix-list",
+  "package" : "Cookies",
+  "passing" : 78,
+  "path" : "tests/tests.txt",
+  "revision" : "adbe358022d5d7024cbdfbbaa3c5e3f2ceac834c",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "publicsuffix-list",
+  "total" : 78,
+  "upstreamTotal" : 78
+}

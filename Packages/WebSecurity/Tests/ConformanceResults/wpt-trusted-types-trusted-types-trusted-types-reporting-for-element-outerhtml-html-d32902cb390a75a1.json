@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt trusted-types",
+  "package" : "WebSecurity",
+  "passing" : 0,
+  "path" : "trusted-types/trusted-types-reporting-for-Element-outerHTML.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported" : 2
+  },
+  "skipped" : 2,
+  "spec" : "trusted-types",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 2
+}

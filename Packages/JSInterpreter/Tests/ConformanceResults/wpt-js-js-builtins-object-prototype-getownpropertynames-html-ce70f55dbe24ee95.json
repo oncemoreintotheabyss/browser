@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt js",
+  "package" : "JSInterpreter",
+  "passing" : 0,
+  "path" : "js/builtins/Object.prototype.getOwnPropertyNames.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs a browser host for JavaScript" : 4
+  },
+  "skipped" : 4,
+  "spec" : "ecmascript",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 4
+}

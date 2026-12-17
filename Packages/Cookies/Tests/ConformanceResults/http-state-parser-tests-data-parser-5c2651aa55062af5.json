@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 27,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "http-state parser",
+  "package" : "Cookies",
+  "passing" : 222,
+  "path" : "tests/data/parser",
+  "revision" : "155e45c6168e6de2eb727193010fd12e3c789185",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "rfc6265bis",
+  "suite" : "http-state",
+  "total" : 222,
+  "upstreamTotal" : 222
+}

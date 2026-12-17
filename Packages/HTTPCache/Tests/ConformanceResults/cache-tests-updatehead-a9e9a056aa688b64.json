@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 1,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "cache-tests",
+  "package" : "HTTPCache",
+  "passing" : 5,
+  "path" : "updateHEAD",
+  "revision" : "3942fbfe1f6d23406e55b4120cde61da98080539",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "rfc9111",
+  "suite" : "cache-tests",
+  "total" : 5,
+  "upstreamTotal" : 5
+}

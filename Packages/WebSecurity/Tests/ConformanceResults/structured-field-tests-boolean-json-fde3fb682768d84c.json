@@ -1,0 +1,18 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "structured-field-tests",
+  "package" : "WebSecurity",
+  "passing" : 12,
+  "path" : "boolean.json",
+  "revision" : "d2631437ac370a3a231be9f1d71aa8bfbf91a007",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "structured-field-tests",
+  "total" : 12,
+  "upstreamTotal" : 12
+}

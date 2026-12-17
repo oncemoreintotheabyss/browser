@@ -1,0 +1,18 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "hpack-test-case",
+  "package" : "HPACK",
+  "passing" : 3384,
+  "path" : "haskell-http2-static",
+  "revision" : "8a1406e7d14bfcb6c046021f13cc15cfb162726d",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "suite" : "hpack-test-case",
+  "total" : 3384,
+  "upstreamTotal" : 3384
+}

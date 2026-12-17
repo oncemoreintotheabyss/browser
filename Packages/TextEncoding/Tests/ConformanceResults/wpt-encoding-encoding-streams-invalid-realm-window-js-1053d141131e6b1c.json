@@ -1,0 +1,19 @@
+{
+  "area" : "Encoding",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt encoding",
+  "package" : "TextEncoding",
+  "passing" : 0,
+  "path" : "encoding/streams/invalid-realm.window.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "needs scripting" : 4
+  },
+  "skipped" : 4,
+  "spec" : "encoding",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 4
+}

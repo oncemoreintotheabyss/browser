@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 1,
+  "name" : "wpt css/selectors",
+  "package" : "Style",
+  "passing" : 18,
+  "path" : "css/selectors/forgiving-selector-list-comma-in-block.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "selectors-4",
+  "suite" : "wpt",
+  "total" : 19,
+  "upstreamTotal" : 19
+}

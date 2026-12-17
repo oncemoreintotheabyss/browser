@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "css-tokenizer-tests",
+  "package" : "CSSParser",
+  "passing" : 4,
+  "path" : "tests-community",
+  "revision" : "0db1d128d02f0e3e38c9271f377eb8d70f280813",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-syntax-3",
+  "suite" : "css-tokenizer-tests",
+  "total" : 4,
+  "upstreamTotal" : 4
+}

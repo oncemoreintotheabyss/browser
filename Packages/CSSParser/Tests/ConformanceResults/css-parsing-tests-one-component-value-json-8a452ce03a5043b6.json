@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "css-parsing-tests",
+  "package" : "CSSParser",
+  "passing" : 10,
+  "path" : "one_component_value.json",
+  "revision" : "203ce36bffd617db7f118c551e32794561fb273d",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-syntax-3",
+  "suite" : "css-parsing-tests",
+  "total" : 10,
+  "upstreamTotal" : 10
+}

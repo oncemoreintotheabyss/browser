@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-flexbox",
+  "package" : "Layout",
+  "passing" : 0,
+  "path" : "css/css-flexbox/balance/balance-line-count-intrinsic-007.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported: most are reftests, which RenderPage runs" : 1
+  },
+  "skipped" : 1,
+  "spec" : "css-flexbox-1",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

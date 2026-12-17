@@ -1,0 +1,19 @@
+{
+  "area" : "Networking",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt storage-access-api",
+  "package" : "Cookies",
+  "passing" : 0,
+  "path" : "storage-access-api/requestStorageAccess-ABA.sub.https.window.js",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not ported" : 1
+  },
+  "skipped" : 1,
+  "spec" : "storage-access",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

@@ -26,7 +26,7 @@ These suites run:
 - WPT `css-contain` `contain` parsing.
 - WPT `css-cascade`, `css-color`, `css-contain`, and `css-values` pages that check computed style, run whole in JavaScriptCore.
 
-How many pass is on [the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/).
+How many pass is on [the conformance site's CSS page](https://oncemoreintotheabyss.github.io/spec/css/).
 
 The css-parsing-tests failures follow a 2021 draft that has since changed. The color files' Lab and LCH colors out of range, which the files keep and CSS Color 4 clamps, are upstream errata, checked against the clamped serialization.
 

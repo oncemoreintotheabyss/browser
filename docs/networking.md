@@ -32,7 +32,7 @@ These suites run:
 - WPT `cookiestore/` files that run in a window, in JavaScriptCore over `Cookies`; change events, service workers, `document.cookie`, and frames are not there yet.
 - HTTP caching tests (browser).
 
-How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/browser/spec/networking/) and, for URLs, its [URL page](https://oncemoreintotheabyss.github.io/browser/spec/url/).
+How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/spec/networking/) and, for URLs, its [URL page](https://oncemoreintotheabyss.github.io/spec/url/).
 
 The URLSearchParams files run whole, through the JavaScript bindings' `URLSearchParams`, `URL`, `Request`, and `Response`. The URL failures come from the system's ICU; the redirect failures are where Fetch sends `Origin` on a same-origin `POST`, as the standard says; the CORS failure is where the default `Accept` counts toward the safelist's 1,024 bytes, as the standard says; the HTTP/1.1 parsing failures are where the tentative tests call a colon in a reason phrase or a field value an error, and where one response is expected both to fail and to succeed, and RFC 9112 is followed instead; the Content-Type failure is a test whose server and data disagree; the 1xx failure wants a 101 returned, which the standard still discusses. The http-state cases that expect RFC 6265 where the draft changed it are upstream errata, checked against the draft. A few caching failures are of required behavior (where a browser cannot give the 504 the suite expects of a proxy, and where Fetch hides `Set-Cookie` as browsers do); the rest are optional or exploratory.
 

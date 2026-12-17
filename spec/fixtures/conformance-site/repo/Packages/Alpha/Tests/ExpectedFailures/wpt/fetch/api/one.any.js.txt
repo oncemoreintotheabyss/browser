@@ -1,2 +1,0 @@
-redirect follows a 301
-redirect follows a 302

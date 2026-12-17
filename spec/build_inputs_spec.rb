@@ -14,8 +14,8 @@ RSpec.describe BuildInputs do
 
     it 'is false for repo tooling that no package or app job reads', :aggregate_failures do
       %w[
-        Gemfile Gemfile.lock .rubocop.yml .mdl_style.rb .ruby-version .github/workflows/conformance.yml
-        script/conformance script/lib/conformance/report.rb script/lint-repo spec/conformance/report_spec.rb
+        Gemfile Gemfile.lock .rubocop.yml .mdl_style.rb .ruby-version .github/workflows/sync-suite-forks.yml
+        script/changelog-add script/lib/local_run.rb script/lint-repo spec/local_run_spec.rb
         Templates/Package/Package.swift.erb docs/SYSTEM.md README.md
       ].each { expect(described_class.every_build?(it)).to be(false), it }
     end

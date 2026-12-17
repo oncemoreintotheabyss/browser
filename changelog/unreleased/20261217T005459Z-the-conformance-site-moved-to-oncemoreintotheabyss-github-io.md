@@ -1,0 +1,1 @@
+- The conformance site moved to oncemoreintotheabyss.github.io/spec/, built from each package's committed results; project/CONFORMANCE.md, its history and charts, and the Conformance workflows are gone.

@@ -2,7 +2,7 @@
 
 A web browser, a rendering engine, and a JavaScript engine, written in Swift for macOS and iOS/iPadOS on Apple Silicon.
 
-This page is the map; [the drawings](map/README.md) show it as pictures. Each area has its own page with what works, what does not, and why things are the way they are. For the day-by-day story, read the [journal](journal/README.md). For conformance numbers, read [the conformance site](https://oncemoreintotheabyss.github.io/browser/spec/) or [`project/CONFORMANCE.md`](../project/CONFORMANCE.md). For the plan and milestones, read [`project/PLAN.md`](../project/PLAN.md).
+This page is the map; [the drawings](map/README.md) show it as pictures. Each area has its own page with what works, what does not, and why things are the way they are. For the day-by-day story, read the [journal](journal/README.md). For conformance numbers, read [the conformance site](https://oncemoreintotheabyss.github.io/spec/). For the plan and milestones, read [`project/PLAN.md`](../project/PLAN.md).
 
 Every package also has an `AGENT.md` with its contract, its decisions, and its gaps. Those are written for whoever works on the package next; these pages are written for someone who wants to understand the whole.
 

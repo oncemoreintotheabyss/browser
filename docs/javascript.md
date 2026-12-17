@@ -21,7 +21,7 @@ These run:
 - `test/language` and `test/built-ins`, through the interpreter.
 - The generated RegExp property and set tests.
 
-How many pass is on [the conformance site's JavaScript page](https://oncemoreintotheabyss.github.io/browser/spec/javascript/).
+How many pass is on [the conformance site's JavaScript page](https://oncemoreintotheabyss.github.io/spec/javascript/).
 
 The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Most remaining failures are built-ins that do not exist yet (Temporal), then modules and direct `eval`.
 

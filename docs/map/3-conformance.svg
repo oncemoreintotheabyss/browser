@@ -81,7 +81,7 @@
 <text x="240" y="915" font-size="13" fill="#333">rules, run as algorithms.</text>
 <text x="760" y="878" font-size="12" font-weight="700" fill="#9a4a2a">DOESN'T TELL YOU</text>
 <text x="760" y="898" font-size="13" fill="#333">Whether text looks right on screen: fonts, shaping, spacing.</text>
-<a href="https://oncemoreintotheabyss.github.io/browser/spec/">
-<text x="30" y="980" font-size="12" fill="#3a5f8a">The numbers themselves are on the conformance site, oncemoreintotheabyss.github.io/browser/spec/. A ≥ there means some of an area's suite is not counted yet.</text>
+<a href="https://oncemoreintotheabyss.github.io/spec/">
+<text x="30" y="980" font-size="12" fill="#3a5f8a">The numbers themselves are on the conformance site, oncemoreintotheabyss.github.io/spec/. A ≥ there means some of an area's suite is not counted yet.</text>
 </a>
 </svg>

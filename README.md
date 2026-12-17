@@ -54,11 +54,9 @@ The plan is in [project/PLAN.md](project/PLAN.md).
 
 ## Documentation
 
-Start with [docs/SYSTEM.md](docs/SYSTEM.md): how a page gets on screen, every package and its status, and links to a page per area. [docs/journal/](docs/journal/README.md) tells how it was built. Conformance numbers are in [project/CONFORMANCE.md](project/CONFORMANCE.md), with a chart of them over time:
+Start with [docs/SYSTEM.md](docs/SYSTEM.md): how a page gets on screen, every package and its status, and links to a page per area. [docs/journal/](docs/journal/README.md) tells how it was built.
 
-[![Tests passing over time](project/conformance/charts/total.svg)](project/CONFORMANCE.md)
-
-[The conformance site](https://oncemoreintotheabyss.github.io/browser/spec/) drills into the same numbers, area by area, spec by spec, down to each upstream file and every failing test by name.
+[The conformance site](https://oncemoreintotheabyss.github.io/spec/) has the conformance numbers, area by area, spec by spec, down to each upstream file and every failing test by name.
 
 ## Disclaimer
 

@@ -1,5 +1,5 @@
-/// Where a ratchet's results go in the repo's conformance report, `project/CONFORMANCE.md`, and
-/// which upstream file or directory they measure.
+/// Where a ratchet's results go on the conformance site, and which upstream file or directory
+/// they measure.
 public struct ReportRow: Hashable, Sendable {
   /// The areas the report adds up.
   public enum Area: String, Sendable {

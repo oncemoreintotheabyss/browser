@@ -13,6 +13,7 @@ Packages may add their own `AGENT.md` and a `decisions/` folder. Read both befor
 - One task, one package, one worktree, one branch, one PR.
 - Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
 - Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
+- Create the task's branch with `gh issue develop <number> --base main`, never a name of your own: it names the branch after the issue and links the two. Then `git fetch` and `git worktree add ../worktrees/<number> <branch>`.
 - A task issue has the `task` label and its track's label, sits under its component's tracking issue as a sub-issue, and carries the milestone it serves.
 
 ## Work still to do lives in issues

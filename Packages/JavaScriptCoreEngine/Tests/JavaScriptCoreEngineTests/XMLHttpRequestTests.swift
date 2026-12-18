@@ -25,6 +25,13 @@ import Testing
     #expect(fetcher.requests[1].body == nil)
   }
 
+  @Test func anUploadListenerAsksForACORSPreflight() throws {
+    let fetcher = ManualFetcher()
+    try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-upload-listener.js")
+
+    #expect(fetcher.requests.map(\.usesCORSPreflight) == [true, false])
+  }
+
   @Test func eventsFollowTheRequestToItsEnd() throws {
     let fetcher = ManualFetcher()
     let timers = ManualTimers()

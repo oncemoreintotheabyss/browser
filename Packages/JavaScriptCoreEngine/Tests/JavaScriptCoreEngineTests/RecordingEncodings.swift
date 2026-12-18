@@ -12,6 +12,10 @@ final class RecordingEncodings: TextEncodings {
     return PageEncodings().makeDecoder(label: label, fatal: fatal, ignoreBOM: ignoreBOM)
   }
 
+  func decode(_ bytes: [UInt8], fallbackLabel: String) -> String {
+    PageEncodings().decode(bytes, fallbackLabel: fallbackLabel)
+  }
+
   func utf8Encode(_ input: String) -> [UInt8] {
     encoded.append(input)
     return PageEncodings().utf8Encode(input)

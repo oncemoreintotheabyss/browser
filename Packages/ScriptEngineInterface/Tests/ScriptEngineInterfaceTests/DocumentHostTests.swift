@@ -101,6 +101,7 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(without.encodings == nil)
     #expect(with.encodings?.makeDecoder(label: "utf-8", fatal: false, ignoreBOM: false) == nil)
+    #expect(with.encodings?.decode([0x61], fallbackLabel: "utf-8") == "")
     #expect(with.encodings?.utf8Encode("a") == [])
   }
 }
@@ -108,6 +109,7 @@ private struct NoComputedStyle: ComputedStyleReading {
 /// Text encodings that know no encoding: these tests only carry them.
 private struct NoEncodings: TextEncodings {
   func makeDecoder(label: String, fatal: Bool, ignoreBOM: Bool) -> (any TextDecoding)? { nil }
+  func decode(_ bytes: [UInt8], fallbackLabel: String) -> String { "" }
   func utf8Encode(_ input: String) -> [UInt8] { [] }
 }
 

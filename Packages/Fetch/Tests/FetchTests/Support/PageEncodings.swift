@@ -10,6 +10,10 @@ struct PageEncodings: TextEncodings {
       .map(PageDecoder.init)
   }
 
+  func decode(_ bytes: [UInt8], fallbackLabel: String) -> String {
+    (Encoding(label: fallbackLabel) ?? .utf8).decode(bytes)
+  }
+
   func utf8Encode(_ input: String) -> [UInt8] {
     Encoding.utf8Encode(input)
   }

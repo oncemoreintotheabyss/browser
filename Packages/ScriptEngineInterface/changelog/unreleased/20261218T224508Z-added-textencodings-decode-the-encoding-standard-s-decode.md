@@ -1,0 +1,1 @@
+- Added TextEncodings.decode, the Encoding Standard's decode, where a byte order mark overrides the label.

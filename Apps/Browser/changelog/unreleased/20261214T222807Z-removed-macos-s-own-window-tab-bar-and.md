@@ -1,0 +1,1 @@
+- Removed macOS's own window tab bar and its View and Window menu items; the browser's tabs are its own.

@@ -8,6 +8,9 @@ struct BrowserApp: App {
   @State private var model: BrowserModel
 
   init() {
+    #if os(macOS)
+      SystemWindowTabbing().turnOff()
+    #endif
     let launchArguments = LaunchArguments()
     let dataStore = DataStoreLocation(name: launchArguments.dataStoreName).makeStore()
     let storedCookies = CookieStoreLocation(name: launchArguments.dataStoreName).makeStore()

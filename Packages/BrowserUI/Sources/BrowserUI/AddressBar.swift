@@ -19,10 +19,22 @@ struct AddressBar: View {
         .frame(minWidth: 120, maxWidth: 315)
         // Room inside the focus ring, so the text does not touch it.
         .padding(.horizontal, 8)
-        .background(AddressFocusRing(isFocused: isFocused))
+        // The loading fill, with the focus ring drawn over its edge.
+        .background {
+          ZStack {
+            loadingFill
+            AddressFocusRing(isFocused: isFocused)
+          }
+          .clipShape(.capsule)
+          // Taller than the text, still inside the address capsule.
+          .padding(.vertical, -4)
+        }
       #else
         .textFieldStyle(.roundedBorder)
         .frame(minWidth: 120, maxWidth: .infinity)
+        // The rounded border draws an opaque background, so the loading
+        // fill tints the field from over it.
+        .overlay { loadingFill.clipShape(.rect(cornerRadius: 6)) }
       #endif
       .onSubmit(submit)
       .dropDestination(for: URL.self) { urls, _ in
@@ -49,6 +61,10 @@ struct AddressBar: View {
         of: viewModel.isAddressBarFocusRequested, initial: true, focusAndSelectAllIfRequested
       )
       .onChange(of: viewModel.isAddressBarLeaveRequested, leaveIfRequested)
+  }
+
+  private var loadingFill: some View {
+    AddressLoadingFill(progress: viewModel.progress, isLoading: viewModel.isLoading)
   }
 
   /// Gives up the focus, leaving nothing selected, once an address is

@@ -14,10 +14,6 @@ struct BrowserTab: View {
       // A click on the page ends editing the address, and still reaches the
       // page.
       .simultaneousGesture(TapGesture().onEnded(viewModel.leaveAddressBar))
-      // At the top of the safe area, below the title bar the page runs under.
-      .overlay(alignment: .top) {
-        LoadingProgressBar(progress: viewModel.progress, isLoading: viewModel.isLoading)
-      }
       // On macOS the suggestions open above the address capsule instead.
       #if os(iOS)
         .overlay(alignment: .top) {

@@ -357,8 +357,11 @@
         const authorType = native.headerListGet(flat(current.headers), "content-type");
         if (authorType === null && extracted.type !== null) current.headers.push(["Content-Type", extracted.type]);
       }
-      current.uploadListener = bindings.hasEventListeners(current.upload);
       current.uploadComplete = bytes === null;
+      // Only an asynchronous request with a body has upload listeners that count.
+      // https://xhr.spec.whatwg.org/#the-send()-method, step 11.2
+      current.uploadListener = !current.synchronous && !current.uploadComplete
+        && bindings.hasEventListeners(current.upload);
       current.timedOut = false;
       current.sendFlag = true;
       if (current.synchronous) {

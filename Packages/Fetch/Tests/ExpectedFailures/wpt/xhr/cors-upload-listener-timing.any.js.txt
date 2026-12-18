@@ -1,2 +1,0 @@
-CORS allow, upload listeners early
-CORS deny, upload listeners early

@@ -29,7 +29,7 @@ import Testing
     let fetcher = ManualFetcher()
     try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-upload-listener.js")
 
-    #expect(fetcher.requests.map(\.usesCORSPreflight) == [true, false])
+    #expect(fetcher.requests.map(\.usesCORSPreflight) == [true, false, false, false])
   }
 
   @Test func eventsFollowTheRequestToItsEnd() throws {

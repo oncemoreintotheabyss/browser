@@ -1,9 +1,17 @@
-// A request whose upload object has a listener asks for a CORS preflight; one without does not.
-const watched = new XMLHttpRequest();
-watched.upload.addEventListener("progress", () => {});
-watched.open("POST", "https://other.example/upload");
-watched.send("hi");
+// An asynchronous request with a body whose upload object has a listener asks for a CORS
+// preflight. Without a listener, without a body, or synchronous, it does not.
+function send({ listener, body, synchronous }) {
+  const xhr = new XMLHttpRequest();
+  if (listener) xhr.upload.addEventListener("progress", () => {});
+  xhr.open("POST", "https://other.example/upload", !synchronous);
+  try {
+    xhr.send(body);
+  } catch {
+    // The test's fetcher gives a synchronous request no answer: a network error.
+  }
+}
 
-const unwatched = new XMLHttpRequest();
-unwatched.open("POST", "https://other.example/upload");
-unwatched.send("hi");
+send({ listener: true, body: "hi", synchronous: false });
+send({ listener: false, body: "hi", synchronous: false });
+send({ listener: true, body: null, synchronous: false });
+send({ listener: true, body: "hi", synchronous: true });

@@ -1,0 +1,1 @@
+- Added ResourceRequest.usesCORSPreflight, the use-CORS-preflight flag XMLHttpRequest sets.

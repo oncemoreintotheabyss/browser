@@ -75,6 +75,7 @@ final class WPTPageFetcher: ResourceFetching {
     request.referrer = referrer(resource.referrer)
     request.referrerPolicy = ReferrerPolicy(rawValue: resource.referrerPolicy) ?? .none
     request.integrityMetadata = resource.integrity
+    request.usesCORSPreflight = resource.usesCORSPreflight
     request.origin = .origin(pageURL.origin)
     request.client = RequestClient(creationURL: pageURL)
     request.isUnsafeRequest = true

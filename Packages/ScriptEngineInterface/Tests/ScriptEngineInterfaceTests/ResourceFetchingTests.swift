@@ -57,6 +57,7 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(request.credentials == "same-origin")
     #expect(request.redirect == "follow")
     #expect(request.body == nil)
+    #expect(!request.usesCORSPreflight)
   }
 
   @Test func theFetcherAnswersThroughTheCompletion() {

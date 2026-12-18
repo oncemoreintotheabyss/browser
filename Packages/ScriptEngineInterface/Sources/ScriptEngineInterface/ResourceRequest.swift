@@ -40,6 +40,12 @@ public struct ResourceRequest: Equatable, Sendable {
   /// The integrity metadata, or the empty string.
   public var integrity: String
 
+  /// The use-CORS-preflight flag: a preflight goes first even for a request a CORS-safelisted
+  /// one would not need. `XMLHttpRequest` sets it when its upload object has listeners.
+  ///
+  /// https://fetch.spec.whatwg.org/#use-cors-preflight-flag
+  public var usesCORSPreflight: Bool
+
   public init(
     method: String = "GET",
     url: String,
@@ -51,7 +57,8 @@ public struct ResourceRequest: Equatable, Sendable {
     redirect: String = "follow",
     referrer: String = "client",
     referrerPolicy: String = "",
-    integrity: String = ""
+    integrity: String = "",
+    usesCORSPreflight: Bool = false
   ) {
     self.method = method
     self.url = url
@@ -64,5 +71,6 @@ public struct ResourceRequest: Equatable, Sendable {
     self.referrer = referrer
     self.referrerPolicy = referrerPolicy
     self.integrity = integrity
+    self.usesCORSPreflight = usesCORSPreflight
   }
 }

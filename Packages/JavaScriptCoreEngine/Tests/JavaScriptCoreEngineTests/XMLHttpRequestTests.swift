@@ -112,6 +112,23 @@ import Testing
     #expect(page.messages == [text])
   }
 
+  @Test func theTextIsDecodedByThePagesEncodings() throws {
+    let fetcher = ManualFetcher()
+    fetcher.synchronousAnswer = ResourceResponse(
+      status: 200, statusText: "OK",
+      headers: [HeaderEntry(name: "Content-Type", value: "text/plain;charset=windows-1252")],
+      body: [0xFE, 0xFF, 0x00, 0x41], urlList: ["https://example.org/dir/data.txt"])
+    let encodings = RecordingEncodings()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      mimeTypes: PageMIMETypes(), encodings: encodings,
+      url: "https://example.org/dir/page.html")
+    try page.run("xhr-bom.js")
+
+    #expect(page.messages == ["\"A\""])
+    #expect(encodings.fallbackLabels == ["windows-1252"])
+  }
+
   @Test func aRealmWithoutAFetcherHasNoXMLHttpRequest() throws {
     let page = makePage(fetcher: nil)
     try page.run("no-xhr.js")

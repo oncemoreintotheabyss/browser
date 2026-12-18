@@ -25,6 +25,12 @@ extension DOMBindings {
       let bytes = ByteString.bytes(of: arguments.string(1))
       return .string(arguments.textDecoder(0)?.decoder.decode(bytes, stream: arguments.boolean(2)))
     }
+    // `decodeWhole(bytes, fallbackLabel)`: the Encoding Standard's "decode", where a byte
+    // order mark overrides the label, for `XMLHttpRequest`'s text response.
+    define("decodeWhole") { arguments in
+      let bytes = ByteString.bytes(of: arguments.string(0))
+      return .string(self.host.encodings?.decode(bytes, fallbackLabel: arguments.string(1)))
+    }
     define("utf8Encode") { arguments in
       let bytes = self.host.encodings?.utf8Encode(arguments.string(0))
       return .string(bytes.map(ByteString.string(of:)))

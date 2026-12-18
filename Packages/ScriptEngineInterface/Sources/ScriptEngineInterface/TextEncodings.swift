@@ -12,6 +12,13 @@ public protocol TextEncodings {
   /// https://encoding.spec.whatwg.org/#dom-textdecoder
   func makeDecoder(label: String, fatal: Bool, ignoreBOM: Bool) -> (any TextDecoding)?
 
+  /// `bytes` decoded by the Encoding Standard's "decode": a byte order mark at the start
+  /// names the encoding and is dropped, else the encoding `fallbackLabel` names does, else
+  /// UTF-8. Malformed bytes become U+FFFD. What `XMLHttpRequest`'s text response uses.
+  ///
+  /// https://encoding.spec.whatwg.org/#decode
+  func decode(_ bytes: [UInt8], fallbackLabel: String) -> String
+
   /// `input` encoded as UTF-8. The engine has already made it a scalar value string.
   ///
   /// https://encoding.spec.whatwg.org/#utf-8-encode

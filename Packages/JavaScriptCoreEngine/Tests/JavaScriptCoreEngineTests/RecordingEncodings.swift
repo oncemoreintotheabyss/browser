@@ -6,6 +6,8 @@ import ScriptEngineInterface
 final class RecordingEncodings: TextEncodings {
   private(set) var encoded: [String] = []
   private(set) var decoderLabels: [String] = []
+  /// The labels the realm decoded whole texts with, for `XMLHttpRequest`'s text response.
+  private(set) var fallbackLabels: [String] = []
 
   func makeDecoder(label: String, fatal: Bool, ignoreBOM: Bool) -> (any TextDecoding)? {
     decoderLabels.append(label)
@@ -13,7 +15,8 @@ final class RecordingEncodings: TextEncodings {
   }
 
   func decode(_ bytes: [UInt8], fallbackLabel: String) -> String {
-    PageEncodings().decode(bytes, fallbackLabel: fallbackLabel)
+    fallbackLabels.append(fallbackLabel)
+    return PageEncodings().decode(bytes, fallbackLabel: fallbackLabel)
   }
 
   func utf8Encode(_ input: String) -> [UInt8] {

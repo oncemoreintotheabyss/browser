@@ -111,24 +111,12 @@
     return label === undefined ? null : label;
   }
 
-  // The encoding a byte order mark at the start of `bytes` names, or null.
-  // https://encoding.spec.whatwg.org/#bom-sniff
-  function sniffedEncoding(bytes) {
-    if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) return "utf-8";
-    if (bytes[0] === 0xFE && bytes[1] === 0xFF) return "utf-16be";
-    if (bytes[0] === 0xFF && bytes[1] === 0xFE) return "utf-16le";
-    return null;
-  }
-
-  // Bytes decoded by the page's decoders, as the Encoding Standard's "decode" does: a byte
-  // order mark names the encoding, else `label` does, else UTF-8. The decoder for the
-  // encoding the mark names drops the mark.
+  // Bytes decoded by the page's encodings with the Encoding Standard's "decode": a byte order
+  // mark names the encoding, else `label` does, else UTF-8.
   // https://encoding.spec.whatwg.org/#decode
   function decode(bytes, label) {
     if (!native.hasTextEncodings()) return bindings.utf8Decode(bytes);
-    const decoder = native.makeTextDecoder(sniffedEncoding(bytes) ?? label, false, false)
-      ?? native.makeTextDecoder("utf-8", false, false);
-    return native.decodeText(decoder, bindings.toByteString(bytes), false);
+    return native.decodeWhole(bindings.toByteString(bytes), label);
   }
 
   // https://xhr.spec.whatwg.org/#text-response

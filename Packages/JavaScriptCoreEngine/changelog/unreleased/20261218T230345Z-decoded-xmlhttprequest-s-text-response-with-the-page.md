@@ -1,0 +1,1 @@
+- Decoded XMLHttpRequest's text response with the page's TextEncodings, which sniff the byte order mark, instead of a sniff of the bindings' own.

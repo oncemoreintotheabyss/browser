@@ -1,0 +1,1 @@
+- Added a rule to create each task's branch with gh issue develop, so it is named after its issue and linked to it.

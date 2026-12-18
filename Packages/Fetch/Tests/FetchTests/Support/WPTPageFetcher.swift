@@ -26,7 +26,9 @@ final class WPTPageFetcher: ResourceFetching {
       zip(ports, server.ports[scheme] ?? []).map { (usual: $0, run: $1) }
     }
     self.ports = ports
-    fetcher = Fetcher(network: try server.network(), javaScriptSyntax: JSParserSyntaxCheck())
+    fetcher = Fetcher(
+      network: UsualPortsNetwork(network: try server.network(), ports: ports),
+      javaScriptSyntax: JSParserSyntaxCheck())
     let url = try #require(WebURL(pageURL))
     self.pageURL = Self.moved(url, toRun: true, ports: ports)
   }

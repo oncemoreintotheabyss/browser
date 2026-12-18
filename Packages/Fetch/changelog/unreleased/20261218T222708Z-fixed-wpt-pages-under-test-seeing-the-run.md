@@ -1,0 +1,1 @@
+- Fixed WPT pages under test seeing the run's ports in echoed origins, referrers, and redirects.

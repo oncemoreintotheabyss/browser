@@ -1,2 +1,0 @@
-Allow redirect without userinfo (:@ is trimmed during URL parsing)
-Allow redirect without userinfo (@ is trimmed during URL parsing)

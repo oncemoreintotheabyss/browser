@@ -1,0 +1,1 @@
+- Added base64 to run(), passed to the page's DocumentHost for atob() and btoa().

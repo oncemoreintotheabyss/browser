@@ -1,3 +1,5 @@
+import Infra
+
 // The states inside a `<!--` escape in script data.
 extension HTMLTokenizer {
   enum ScriptDataEscapedState: Equatable, Sendable {

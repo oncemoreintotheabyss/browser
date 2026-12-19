@@ -1,3 +1,5 @@
+import Infra
+
 /// What a numeric character reference, such as `&#128;`, stands for: the checks and
 /// replacements of the numeric character reference end state
 /// (https://html.spec.whatwg.org/multipage/parsing.html#numeric-character-reference-end-state).

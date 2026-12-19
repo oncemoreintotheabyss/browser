@@ -16,11 +16,13 @@ let package = Package(
   ],
   dependencies: [
     // Tests only: the conformance ratchets.
-    .package(path: "../ConformanceRunner")
+    .package(path: "../ConformanceRunner"),
+    .package(path: "../Infra"),
   ],
   targets: [
     .target(
       name: "HTMLParser",
+      dependencies: ["Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

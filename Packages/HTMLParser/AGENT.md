@@ -24,7 +24,7 @@ All are `Sendable` value types.
 - `HTMLParseError`: an `HTMLParseErrorCode` (the specification's code, as a string) with a one-based line and column.
 - `HTMLTreeBuilder`, `HTMLTreeEvent`, and the plain data the events carry: see Tree construction.
 
-Consumed from other packages: nothing.
+Consumed from other packages: Infra's code point classes, which are inlinable so the tokenizer's per-code-point tests cost no call.
 
 ## Tree construction
 

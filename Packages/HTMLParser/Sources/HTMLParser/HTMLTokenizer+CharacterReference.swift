@@ -1,3 +1,5 @@
+import Infra
+
 // The states that read a character reference, such as `&amp;` or `&#x20AC;`, on behalf of
 // the state that met the `&`: the return state.
 extension HTMLTokenizer {

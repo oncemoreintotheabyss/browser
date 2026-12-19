@@ -1,3 +1,5 @@
+import Infra
+
 /// The WHATWG HTML tokenizer
 /// (https://html.spec.whatwg.org/multipage/parsing.html#tokenization).
 ///

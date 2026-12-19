@@ -11,14 +11,14 @@ extension String {
   @inlinable
   public func asciiLowercased() -> String {
     guard utf8.contains(where: \.isASCIIUpperAlphaByte) else { return self }
-    return String(decoding: utf8.map(\.asciiLowercasedByte), as: UTF8.self)
+    return String(decoding: utf8.map(\.byteLowercased), as: UTF8.self)
   }
 
   /// https://infra.spec.whatwg.org/#ascii-uppercase
   @inlinable
   public func asciiUppercased() -> String {
     guard utf8.contains(where: \.isASCIILowerAlphaByte) else { return self }
-    return String(decoding: utf8.map(\.asciiUppercasedByte), as: UTF8.self)
+    return String(decoding: utf8.map(\.byteUppercased), as: UTF8.self)
   }
 
   /// Whether this string and `other` are the same once both are ASCII lowercased.
@@ -27,7 +27,7 @@ extension String {
   @inlinable
   public func isASCIICaseInsensitiveMatch(_ other: String) -> Bool {
     utf8.count == other.utf8.count
-      && zip(utf8, other.utf8).allSatisfy { $0.asciiLowercasedByte == $1.asciiLowercasedByte }
+      && zip(utf8, other.utf8).allSatisfy { $0.byteLowercased == $1.byteLowercased }
   }
 
   /// Whether this string and `other` are the same sequence of code points. Swift's `==` is
@@ -46,7 +46,13 @@ extension UInt8 {
 
   @usableFromInline var isASCIILowerAlphaByte: Bool { self >= 0x61 && self <= 0x7A }
 
-  @usableFromInline var asciiLowercasedByte: UInt8 { isASCIIUpperAlphaByte ? self + 0x20 : self }
+  /// This byte, byte-lowercased: 0x41 to 0x5A become 0x61 to 0x7A.
+  ///
+  /// https://infra.spec.whatwg.org/#byte-lowercase
+  @inlinable public var byteLowercased: UInt8 { isASCIIUpperAlphaByte ? self + 0x20 : self }
 
-  @usableFromInline var asciiUppercasedByte: UInt8 { isASCIILowerAlphaByte ? self - 0x20 : self }
+  /// This byte, byte-uppercased: 0x61 to 0x7A become 0x41 to 0x5A.
+  ///
+  /// https://infra.spec.whatwg.org/#byte-uppercase
+  @inlinable public var byteUppercased: UInt8 { isASCIILowerAlphaByte ? self - 0x20 : self }
 }

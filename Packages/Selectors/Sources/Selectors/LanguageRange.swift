@@ -1,3 +1,5 @@
+import Infra
+
 /// Matching the language ranges of `:lang()` against an element's content
 /// language: Selectors Level 4, section 7.2, which uses the extended
 /// filtering of RFC 4647, section 3.3.2, without regard to ASCII case.

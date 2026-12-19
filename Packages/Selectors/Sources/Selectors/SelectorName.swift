@@ -1,3 +1,5 @@
+import Infra
+
 /// A name written in a selector that documents compare in one of two ways:
 /// an element's local name, or an attribute's.
 ///

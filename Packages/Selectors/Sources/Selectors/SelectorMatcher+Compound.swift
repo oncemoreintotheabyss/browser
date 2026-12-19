@@ -1,3 +1,5 @@
+import Infra
+
 extension SelectorMatcher {
   /// Whether the element matches every simple selector of the compound
   /// selector.
@@ -76,7 +78,7 @@ extension SelectorMatcher {
     if id.isIdentical(to: name) {
       return true
     }
-    return tree.isInQuirksModeDocument(element) && id.isEqualIgnoringASCIICase(to: name)
+    return tree.isInQuirksModeDocument(element) && id.isASCIICaseInsensitiveMatch(name)
   }
 
   /// Whether the element is what `:scope` represents: the scoping root, or

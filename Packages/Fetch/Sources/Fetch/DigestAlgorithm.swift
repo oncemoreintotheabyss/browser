@@ -1,4 +1,5 @@
 import CryptoKit
+import Infra
 
 /// A Digest challenge's `algorithm`: the hash its response is made with. The `-sess` variants
 /// are not answered.
@@ -15,9 +16,9 @@ enum DigestAlgorithm: String {
       self = .md5
       return
     }
-    if HTTPByte.caseInsensitiveEquals(name, "MD5") {
+    if name.isASCIICaseInsensitiveMatch("MD5") {
       self = .md5
-    } else if HTTPByte.caseInsensitiveEquals(name, "SHA-256") {
+    } else if name.isASCIICaseInsensitiveMatch("SHA-256") {
       self = .sha256
     } else {
       return nil

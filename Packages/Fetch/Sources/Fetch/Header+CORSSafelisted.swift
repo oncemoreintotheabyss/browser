@@ -1,3 +1,4 @@
+import Infra
 import MIMESniffing
 
 extension Header {
@@ -7,7 +8,7 @@ extension Header {
   /// https://fetch.spec.whatwg.org/#cors-safelisted-request-header
   public var isCORSSafelistedRequestHeader: Bool {
     guard value.unicodeScalars.count <= 128 else { return false }
-    switch HTTPByte.lowercased(name) {
+    switch name.asciiLowercased() {
     case "accept":
       return !value.unicodeScalars.contains(where: Self.isCORSUnsafeRequestHeaderByte)
     case "accept-language", "content-language":
@@ -65,7 +66,7 @@ extension HeaderList {
       }
     }
     if safelistValueSize > 1024 { unsafeNames += potentiallyUnsafeNames }
-    return Set(unsafeNames.map(HTTPByte.lowercased))
+    return Set(unsafeNames.map { $0.asciiLowercased() })
       .sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
   }
 }
@@ -79,7 +80,7 @@ extension Request {
   var corsUnsafeRequestHeaderNames: [String] {
     guard hasDefaultAccept else { return headerList.corsUnsafeRequestHeaderNames }
     let pageHeaders = headerList.headers.filter { header in
-      !HTTPByte.caseInsensitiveEquals(header.name, "Accept")
+      !header.name.isASCIICaseInsensitiveMatch("Accept")
     }
     return HeaderList(pageHeaders).corsUnsafeRequestHeaderNames
   }

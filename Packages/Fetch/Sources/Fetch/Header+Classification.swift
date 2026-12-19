@@ -1,3 +1,5 @@
+import Infra
+
 /// The header classes Fetch names: forbidden and safelisted request-headers, and the lists of
 /// names that redirects and filtered responses act on.
 ///
@@ -8,7 +10,7 @@ extension Header {
   ///
   /// https://fetch.spec.whatwg.org/#forbidden-request-header
   public var isForbiddenRequestHeader: Bool {
-    let lowercasedName = HTTPByte.lowercased(name)
+    let lowercasedName = name.asciiLowercased()
     if Self.forbiddenRequestNames.contains(lowercasedName) { return true }
     if lowercasedName.hasPrefix("proxy-") || lowercasedName.hasPrefix("sec-") { return true }
     if Self.methodOverrideNames.contains(lowercasedName) {
@@ -21,7 +23,7 @@ extension Header {
   ///
   /// https://fetch.spec.whatwg.org/#forbidden-response-header-name
   public static func isForbiddenResponseName(_ name: String) -> Bool {
-    ["set-cookie", "set-cookie2"].contains(HTTPByte.lowercased(name))
+    ["set-cookie", "set-cookie2"].contains(name.asciiLowercased())
   }
 
   /// "Request-body-header name": the headers a redirect that drops the body also drops.
@@ -41,7 +43,7 @@ extension Header {
   ///
   /// https://fetch.spec.whatwg.org/#privileged-no-cors-request-header-name
   public static func isPrivilegedNoCORSName(_ name: String) -> Bool {
-    HTTPByte.lowercased(name) == "range"
+    name.asciiLowercased() == "range"
   }
 
   /// "No-CORS-safelisted request-header".
@@ -49,7 +51,7 @@ extension Header {
   /// https://fetch.spec.whatwg.org/#no-cors-safelisted-request-header
   public var isNoCORSSafelistedRequestHeader: Bool {
     let names = ["accept", "accept-language", "content-language", "content-type"]
-    return names.contains(HTTPByte.lowercased(name)) && isCORSSafelistedRequestHeader
+    return names.contains(name.asciiLowercased()) && isCORSSafelistedRequestHeader
   }
 
   /// "CORS-safelisted response-header name", given the CORS-exposed header-name list.
@@ -60,9 +62,9 @@ extension Header {
       "cache-control", "content-language", "content-length", "content-type", "expires",
       "last-modified", "pragma",
     ]
-    if safelisted.contains(HTTPByte.lowercased(name)) { return true }
+    if safelisted.contains(name.asciiLowercased()) { return true }
     return exposed.contains { exposedName in
-      HTTPByte.caseInsensitiveEquals(exposedName, name) && !isForbiddenResponseName(exposedName)
+      exposedName.isASCIICaseInsensitiveMatch(name) && !isForbiddenResponseName(exposedName)
     }
   }
 

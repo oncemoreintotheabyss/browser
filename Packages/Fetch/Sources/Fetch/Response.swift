@@ -1,3 +1,4 @@
+import Infra
 import MIMESniffing
 import WebURL
 
@@ -93,7 +94,7 @@ public struct Response: Sendable {
     guard let first = headerList.getDecodeAndSplit("X-Content-Type-Options")?.first else {
       return false
     }
-    return HTTPByte.lowercased(first) == "nosniff"
+    return first.asciiLowercased() == "nosniff"
   }
 
   /// A filtered response of `type` over `response`, with the fields that type hides cleared.

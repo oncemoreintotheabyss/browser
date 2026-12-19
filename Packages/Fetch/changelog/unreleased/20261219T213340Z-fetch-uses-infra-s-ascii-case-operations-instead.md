@@ -1,0 +1,1 @@
+- Fetch uses Infra's ASCII case operations instead of HTTPByte's byte-case copies.

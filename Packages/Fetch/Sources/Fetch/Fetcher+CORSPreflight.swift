@@ -1,3 +1,5 @@
+import Infra
+
 extension Fetcher {
   /// HTTP fetch step 4.1's conditions: the CORS-preflight cache has no entry for the
   /// request's method (when it needs one) or for one of its CORS-unsafe header names.
@@ -73,11 +75,11 @@ extension Fetcher {
       return "the CORS-preflight response does not allow \(method.rawValue)"
     }
     let allows = { (name: String) in
-      headerNames.contains { HTTPByte.caseInsensitiveEquals($0, name) }
+      headerNames.contains { $0.isASCIICaseInsensitiveMatch(name) }
     }
     for header in request.headerList
     where Header.corsNonWildcardNames.contains(where: {
-      HTTPByte.caseInsensitiveEquals($0, header.name)
+      $0.isASCIICaseInsensitiveMatch(header.name)
     }) && !allows(header.name) {
       return "the CORS-preflight response does not allow \(header.name)"
     }

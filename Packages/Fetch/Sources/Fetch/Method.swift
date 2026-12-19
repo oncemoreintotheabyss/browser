@@ -1,3 +1,5 @@
+import Infra
+
 /// A request method: a byte sequence matching the `method` token production.
 ///
 /// https://fetch.spec.whatwg.org/#concept-method
@@ -21,7 +23,7 @@ public struct Method: Sendable, Hashable, ExpressibleByStringLiteral, CustomStri
     guard !rawValue.isEmpty, rawValue.unicodeScalars.allSatisfy(HTTPByte.isTokenCodePoint) else {
       return nil
     }
-    let uppercased = HTTPByte.uppercased(rawValue)
+    let uppercased = rawValue.asciiUppercased()
     let normalized = ["DELETE", "GET", "HEAD", "OPTIONS", "POST", "PUT"].contains(uppercased)
     self.init(normalized ? uppercased : rawValue)
   }
@@ -58,6 +60,6 @@ public struct Method: Sendable, Hashable, ExpressibleByStringLiteral, CustomStri
   ///
   /// https://fetch.spec.whatwg.org/#forbidden-method
   public var isForbidden: Bool {
-    ["CONNECT", "TRACE", "TRACK"].contains(HTTPByte.uppercased(rawValue))
+    ["CONNECT", "TRACE", "TRACK"].contains(rawValue.asciiUppercased())
   }
 }

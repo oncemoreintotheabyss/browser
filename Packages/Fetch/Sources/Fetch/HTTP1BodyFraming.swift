@@ -1,3 +1,5 @@
+import Infra
+
 /// How a response's body is delimited (RFC 9112 section 6.3).
 enum HTTP1BodyFraming: Sendable, Equatable {
   /// No body: a response to `HEAD`, a 1xx, 204, or 304.
@@ -42,7 +44,7 @@ enum HTTP1BodyFraming: Sendable, Equatable {
     if head.minorVersion == 0 {
       throw .malformed("an HTTP/1.0 response has Transfer-Encoding")
     }
-    let lowercased = codings.map(HTTPByte.lowercased).filter { $0 != "identity" }
+    let lowercased = codings.map { $0.asciiLowercased() }.filter { $0 != "identity" }
     if lowercased.isEmpty { return .untilClose }
     guard lowercased == ["chunked"] else {
       throw .malformed("unsupported transfer coding: \(codings.joined(separator: ", "))")

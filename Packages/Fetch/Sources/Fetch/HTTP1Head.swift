@@ -80,8 +80,9 @@ struct HTTP1Head: Sendable {
   /// `Connection` has `close`; for HTTP/1.1, otherwise yes; for HTTP/1.0, only with
   /// `keep-alive`.
   var isPersistent: Bool {
-    let options = (response.headerList.getDecodeAndSplit("Connection") ?? []).map(
-      HTTPByte.lowercased)
+    let options = (response.headerList.getDecodeAndSplit("Connection") ?? []).map {
+      $0.asciiLowercased()
+    }
     if options.contains("close") { return false }
     if minorVersion >= 1 { return true }
     return options.contains("keep-alive")

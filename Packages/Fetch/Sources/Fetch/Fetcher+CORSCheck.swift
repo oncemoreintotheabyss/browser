@@ -1,3 +1,5 @@
+import Infra
+
 extension Fetcher {
   /// "CORS check": whether `response`'s `Access-Control-Allow-Origin` (and, for a request
   /// with credentials, `Access-Control-Allow-Credentials`) lets `request`'s origin read it.
@@ -24,7 +26,7 @@ extension Fetcher {
     guard request.credentialsMode != .include, names.contains("*") else { return names }
     var unique: [String] = []
     for header in response.headerList
-    where !unique.contains(where: { HTTPByte.caseInsensitiveEquals($0, header.name) }) {
+    where !unique.contains(where: { $0.isASCIICaseInsensitiveMatch(header.name) }) {
       unique.append(header.name)
     }
     return unique

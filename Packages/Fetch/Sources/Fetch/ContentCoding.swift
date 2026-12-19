@@ -1,3 +1,5 @@
+import Infra
+
 /// The content codings Fetch decodes (RFC 9110 section 8.4.1). Apple's `Compression`
 /// framework decodes raw DEFLATE (`COMPRESSION_ZLIB`, RFC 1951) and Brotli
 /// (`COMPRESSION_BROTLI`, RFC 7932); gzip (RFC 1952) and zlib (RFC 1950), which wrap DEFLATE,
@@ -18,7 +20,7 @@ enum ContentCoding: Sendable, Equatable {
   /// The coding a `Content-Encoding` token names, case-insensitively, or `nil` for one that is
   /// not decoded here. `x-gzip` is gzip (RFC 9110 section 8.4.1.3).
   init?(token: String) {
-    switch HTTPByte.lowercased(token) {
+    switch token.asciiLowercased() {
     case "br": self = .brotli
     case "deflate": self = .deflate
     case "gzip", "x-gzip": self = .gzip
@@ -36,7 +38,7 @@ enum ContentCoding: Sendable, Equatable {
   static func supported(_ values: [String]?) -> [ContentCoding]? {
     guard let values else { return nil }
     var codings: [ContentCoding] = []
-    for value in values where HTTPByte.lowercased(value) != "identity" {
+    for value in values where value.asciiLowercased() != "identity" {
       guard let coding = ContentCoding(token: value) else { return nil }
       codings.append(coding)
     }

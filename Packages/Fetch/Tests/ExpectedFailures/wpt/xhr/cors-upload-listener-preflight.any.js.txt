@@ -1,2 +1,0 @@
-Asynchronous POST with a body and upload listeners forces a CORS-preflight request
-Asynchronous POST with an empty body and upload listeners forces a CORS-preflight request

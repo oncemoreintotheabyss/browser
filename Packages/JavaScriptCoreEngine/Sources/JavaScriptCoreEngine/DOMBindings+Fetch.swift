@@ -11,7 +11,8 @@ extension DOMBindings {
   func installFetchFunctions() {
     define("hasFetcher") { _ in .boolean(self.host.fetcher != nil) }
     // `fetch(fields, headers, body, answer)`: `fields` is the method, URL, mode, credentials,
-    // cache, redirect, referrer, referrer policy, and integrity. `answer` gets the type,
+    // cache, redirect, referrer, referrer policy, integrity, and optionally "true" for the
+    // use-CORS-preflight flag. `answer` gets the type,
     // status, status text, headers, body, and URL list, or nothing for a network error.
     define("fetch") { arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 3 else { return .nothing }
@@ -42,7 +43,7 @@ extension DOMBindings {
     return ResourceRequest(
       method: field(0), url: field(1), headers: headers, body: body, mode: field(2),
       credentials: field(3), cache: field(4), redirect: field(5), referrer: field(6),
-      referrerPolicy: field(7), integrity: field(8))
+      referrerPolicy: field(7), integrity: field(8), usesCORSPreflight: field(9) == "true")
   }
 
   private static func answerArguments(_ response: ResourceResponse) -> [Any] {

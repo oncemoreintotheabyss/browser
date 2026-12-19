@@ -247,10 +247,12 @@
   }
 
   // The request's method, URL, mode, credentials, cache, redirect, referrer, referrer
-  // policy, and integrity, as the page's fetcher takes them.
+  // policy, integrity, and use-CORS-preflight flag (set by the upload listener flag), as the
+  // page's fetcher takes them.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   const requestFields = (current) => [current.method, current.url, "cors",
-    current.withCredentials ? "include" : "same-origin", "default", "follow", "client", "", ""];
+    current.withCredentials ? "include" : "same-origin", "default", "follow", "client", "", "",
+    current.uploadListener ? "true" : ""];
 
   // A synchronous request: the page's fetcher answers before the call returns.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
@@ -355,8 +357,11 @@
         const authorType = native.headerListGet(flat(current.headers), "content-type");
         if (authorType === null && extracted.type !== null) current.headers.push(["Content-Type", extracted.type]);
       }
-      current.uploadListener = bindings.hasEventListeners(current.upload);
       current.uploadComplete = bytes === null;
+      // Only an asynchronous request with a body has upload listeners that count.
+      // https://xhr.spec.whatwg.org/#the-send()-method, step 11.2
+      current.uploadListener = !current.synchronous && !current.uploadComplete
+        && bindings.hasEventListeners(current.upload);
       current.timedOut = false;
       current.sendFlag = true;
       if (current.synchronous) {

@@ -1,0 +1,1 @@
+- XMLHttpRequest asks for a CORS preflight when its upload object has listeners.

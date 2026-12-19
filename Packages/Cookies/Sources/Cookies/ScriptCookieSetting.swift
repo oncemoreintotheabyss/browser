@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 import WebURL
 
 /// The Cookie Store API's "set a cookie" up to the storage model: checks a script's
@@ -20,7 +21,7 @@ struct ScriptCookieSetting {
       return nil
     }
 
-    let lowercasedName = encodedName.asciiLowercased
+    let lowercasedName = encodedName.byteLowercased()
     let parser = SetCookieAttributeParser(defaultPath: CookiePath.defaultPath(of: url), now: now)
     var attributes: [CookieAttribute] = []
     if let domain = cookie.domain {
@@ -56,7 +57,7 @@ struct ScriptCookieSetting {
     guard !value.unicodeScalars.contains(where: isForbidden) else { return false }
     guard !name.contains("=") else { return false }
 
-    let lowercasedValue = Array(value.utf8).asciiLowercased
+    let lowercasedValue = value.utf8.byteLowercased()
     if name.isEmpty {
       guard !value.contains("="), !value.isEmpty else { return false }
       let prefixes = ["__host-", "__host-http-", "__http-", "__secure-"]
@@ -64,7 +65,7 @@ struct ScriptCookieSetting {
         return false
       }
     }
-    let lowercasedName = Array(name.utf8).asciiLowercased
+    let lowercasedName = name.utf8.byteLowercased()
     return !["__host-http-", "__http-"].contains { lowercasedName.starts(with: $0.utf8) }
   }
 
@@ -80,7 +81,7 @@ struct ScriptCookieSetting {
     let encoded = Array(parsed.serialized.utf8)
     guard encoded.count <= CookieLimits.attributeValueOctets else { return nil }
 
-    return .domain(encoded.asciiLowercased)
+    return .domain(encoded.byteLowercased())
   }
 
   /// Step 13: the `Expires` attribute a date-serialized timestamp gives, which is none when no

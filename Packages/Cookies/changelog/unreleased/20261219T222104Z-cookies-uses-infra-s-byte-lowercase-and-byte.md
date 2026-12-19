@@ -1,0 +1,1 @@
+- Cookies uses Infra's byte-lowercase and byte-case-insensitive match instead of its own copies.

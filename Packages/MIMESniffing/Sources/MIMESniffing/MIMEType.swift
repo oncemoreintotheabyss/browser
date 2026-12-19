@@ -1,3 +1,5 @@
+import Infra
+
 /// A MIME type record from the MIME Sniffing Standard: a type, a subtype, and parameters in the
 /// order they came. Type, subtype, and parameter names are ASCII lowercase; values are kept as
 /// written.
@@ -31,7 +33,7 @@ public struct MIMEType: Sendable, Hashable, CustomStringConvertible {
 
   /// The value of the parameter named `name`, matched ASCII case-insensitively.
   public subscript(name: String) -> String? {
-    let lowercasedName = MIMETypeParser.asciiLowercased(name)
+    let lowercasedName = name.asciiLowercased()
     return parameters.first { $0.name == lowercasedName }?.value
   }
 

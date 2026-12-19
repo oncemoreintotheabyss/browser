@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../Infra"),
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
     // Tests only: web-platform-tests' MIME type data names the encoding a `charset` yields.
@@ -25,6 +26,7 @@ let package = Package(
   targets: [
     .target(
       name: "MIMESniffing",
+      dependencies: ["Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

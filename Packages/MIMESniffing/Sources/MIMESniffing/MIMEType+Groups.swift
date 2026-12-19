@@ -1,3 +1,5 @@
+import Infra
+
 /// The MIME type groups, which other standards use to decide how to handle a resource.
 ///
 /// https://mimesniff.spec.whatwg.org/#mime-type-groups
@@ -43,7 +45,7 @@ extension MIMEType {
   ///
   /// https://mimesniff.spec.whatwg.org/#javascript-mime-type-essence-match
   public static func isJavaScriptEssenceMatch(_ string: String) -> Bool {
-    javaScriptEssences.contains(MIMETypeParser.asciiLowercased(string))
+    javaScriptEssences.contains(string.asciiLowercased())
   }
 
   private static let fontEssences: Set<String> = [

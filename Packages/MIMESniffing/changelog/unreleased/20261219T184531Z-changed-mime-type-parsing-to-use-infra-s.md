@@ -1,0 +1,1 @@
+- Changed MIME type parsing to use Infra's ASCII lowercase.

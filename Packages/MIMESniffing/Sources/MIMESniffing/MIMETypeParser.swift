@@ -1,3 +1,5 @@
+import Infra
+
 /// The steps of "parse a MIME type", over the code points of the input.
 ///
 /// https://mimesniff.spec.whatwg.org/#parse-a-mime-type
@@ -26,8 +28,8 @@ struct MIMETypeParser {
     let subtype = Self.trimmingTrailingHTTPWhitespace(collect { $0 != ";" })
     guard !subtype.isEmpty, subtype.allSatisfy(Self.isHTTPTokenCodePoint) else { return nil }
     var mimeType = MIMEType(
-      type: Self.asciiLowercased(Self.string(type)),
-      subtype: Self.asciiLowercased(Self.string(subtype))
+      type: Self.string(type).asciiLowercased(),
+      subtype: Self.string(subtype).asciiLowercased()
     )
     while !isPastEnd {
       guard let parameter = nextParameter() else { continue }
@@ -47,7 +49,7 @@ struct MIMETypeParser {
   private mutating func nextParameter() -> MIMEType.Parameter? {
     position += 1
     _ = collect(while: Self.isHTTPWhitespace)
-    let name = Self.asciiLowercased(Self.string(collect { $0 != ";" && $0 != "=" }))
+    let name = Self.string(collect { $0 != ";" && $0 != "=" }).asciiLowercased()
     if !isPastEnd {
       if input[position] == ";" { return nil }
       position += 1
@@ -99,13 +101,6 @@ struct MIMETypeParser {
     var text = String.UnicodeScalarView()
     text.append(contentsOf: scalars)
     return String(text)
-  }
-
-  static func asciiLowercased(_ text: String) -> String {
-    string(
-      text.unicodeScalars.map { scalar in
-        ("A"..."Z").contains(scalar) ? Unicode.Scalar(UInt8(scalar.value) + 0x20) : scalar
-      })
   }
 
   /// U+000A LF, U+000D CR, U+0009 TAB, or U+0020 SPACE.

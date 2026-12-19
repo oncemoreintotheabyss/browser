@@ -1,2 +1,1 @@
 CORS request with setRequestHeader auth to URL NOT accepting Authorization header
-CORS request with setRequestHeader auth to URL accepting Authorization header

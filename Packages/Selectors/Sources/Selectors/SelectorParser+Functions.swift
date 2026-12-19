@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 
 extension SelectorParser {
   /// Parses a pseudo-class written as a function.

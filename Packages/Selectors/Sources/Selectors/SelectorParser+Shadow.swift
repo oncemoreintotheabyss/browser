@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 
 // The shadow tree selectors: `:host`, `:host()`, and `:host-context()` of
 // CSS Scoping, section 3.2; `::slotted()` of section 3.3; and `::part()` of

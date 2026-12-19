@@ -1,3 +1,5 @@
+import Infra
+
 extension SelectorTree {
   /// No class satisfies anything: the default for a conformer that does
   /// not list its classes.
@@ -17,7 +19,7 @@ extension SelectorMatcher {
     let lowercasing = tree.isInQuirksModeDocument(element)
     return tree.hasClass(
       where: { name in
-        let bytes = name.utf8.lazy.map { lowercasing ? $0.asciiLowercased : $0 }
+        let bytes = name.utf8.lazy.map { lowercasing ? $0.byteLowercased : $0 }
         guard bytes.starts(with: prefix.utf8) else { return false }
         let next = bytes.dropFirst(prefix.utf8.count).first
         return next != nil && next != UInt8(ascii: "-")

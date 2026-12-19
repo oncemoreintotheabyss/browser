@@ -1,0 +1,1 @@
+- Changed ASCII case and identity comparisons to use the Infra package's.

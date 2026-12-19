@@ -39,7 +39,7 @@ Exposed, all `Sendable`, `Hashable` plain data:
   Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, a class test by condition for class prefix selectors (its default answers `false`), attribute lookup (by namespace and local name, and by local name in every namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `hasCustomState`, `language`, `directionality` (`Directionality`), and `headingLevel`, whose default reads `h1` to `h6` and knows no `headingoffset`.
 - `SelectorMatcher<Tree>`: created with a tree and an optional `scope` element; `matches(_:_:)` for a `SelectorList` or a `ComplexSelector`, `matchesOriginatingElement(_:_:)` for a selector with a pseudo-element, and `specificity(of:matching:)` for the most specific selector of a list that matches.
 
-Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization`.
+Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization`; and `Infra`, for ASCII case, ASCII case-insensitive matching, and "identical to".
 The tests also use `DOM`, to prove `SelectorTree` against the real tree, `DocumentParser`, to parse wpt's pages, and `WPTSubtests`, to count wpt's subtests; the library does not.
 
 ### What the Style package should know

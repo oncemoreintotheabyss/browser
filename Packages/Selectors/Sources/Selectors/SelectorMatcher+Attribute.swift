@@ -1,3 +1,5 @@
+import Infra
+
 // Comparing attribute values: Selectors Level 4, sections 6.1 to 6.3.
 
 extension AttributeSelector.Comparison {

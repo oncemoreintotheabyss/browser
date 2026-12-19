@@ -33,6 +33,7 @@ final class DOMBindings {
     "TextDecoder",
     "TextEncoder",
     "DOMException",
+    "Base64",
     "DOMStringMap",
     "Event",
     "ProgressEvent",
@@ -91,6 +92,7 @@ final class DOMBindings {
     installFormFunctions()
     installMIMETypeFunctions()
     installTextEncodingFunctions()
+    installBase64Functions()
     installCookieStoreFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)

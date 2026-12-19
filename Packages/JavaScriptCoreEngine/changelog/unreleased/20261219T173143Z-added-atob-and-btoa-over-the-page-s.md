@@ -1,0 +1,1 @@
+- Added atob() and btoa(), over the page's Base64Encoding.

@@ -1,4 +1,5 @@
 import HPACK
+import Infra
 
 /// A response's header block read as HTTP/2 says (RFC 9113 section 8.3.2): exactly one
 /// `:status` and no other pseudo-header field, pseudo-header fields before the rest, lowercase
@@ -15,8 +16,8 @@ enum HTTP2ResponseHead {
     var status: Int?
     var headerList = HeaderList()
     for field in fields {
-      let name = HTTPByte.isomorphicDecode(field.name)
-      let value = HTTPByte.isomorphicDecode(field.value)
+      let name = field.name.isomorphicDecoded()
+      let value = field.value.isomorphicDecoded()
       guard name == name.lowercased() else { throw malformed(streamID, "an uppercase field name") }
       if name.hasPrefix(":") {
         guard name == ":status", status == nil, headerList.isEmpty,

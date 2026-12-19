@@ -1,3 +1,5 @@
+import Infra
+
 /// A response's status line and header section (RFC 9112 sections 4 and 5).
 struct HTTP1Head: Sendable {
   var majorVersion: Int
@@ -12,7 +14,7 @@ struct HTTP1Head: Sendable {
   ///
   /// https://www.rfc-editor.org/rfc/rfc9112#section-4
   init(statusLine: [UInt8]) throws(HTTP1Failure) {
-    let text = HTTPByte.isomorphicDecode(statusLine)
+    let text = statusLine.isomorphicDecoded()
     let parts = text.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false)
     guard parts.count >= 2, let version = Self.version(parts[0]),
       let status = Self.statusCode(parts[1]),
@@ -57,7 +59,7 @@ struct HTTP1Head: Sendable {
   mutating func addFieldLines(_ lines: [[UInt8]]) throws(HTTP1Failure) {
     var headers: [Header] = []
     for line in lines {
-      let text = HTTPByte.isomorphicDecode(line)
+      let text = line.isomorphicDecoded()
       guard !line.contains(0x00) else { throw .malformed("a NUL in a field line") }
       if let first = text.unicodeScalars.first, HTTPByte.isTabOrSpace(first) {
         guard !headers.isEmpty else { throw .malformed("whitespace before the first field") }

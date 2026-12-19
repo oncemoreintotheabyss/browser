@@ -1,0 +1,1 @@
+- Fetch uses Infra's isomorphic decode and encode and ASCII whitespace instead of its own copies.

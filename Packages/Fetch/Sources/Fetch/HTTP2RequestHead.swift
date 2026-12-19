@@ -1,4 +1,5 @@
 import HPACK
+import Infra
 
 /// A request's header fields for HTTP/2 (RFC 9113 section 8.3.1): the pseudo-header fields
 /// `:method`, `:scheme`, `:authority`, and `:path` first, then the header list with one field per
@@ -43,8 +44,8 @@ enum HTTP2RequestHead {
   static func field(_ name: String, _ value: String, isSensitive: Bool = false) -> HPACKHeaderField
   {
     HPACKHeaderField(
-      name: HTTPByte.isomorphicEncode(name),
-      value: HTTPByte.isomorphicEncode(value),
+      name: name.isomorphicEncoded(),
+      value: value.isomorphicEncoded(),
       isSensitive: isSensitive)
   }
 }

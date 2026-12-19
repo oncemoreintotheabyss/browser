@@ -1,3 +1,5 @@
+import Infra
+
 /// Reads an HTTP/1.1 response message (RFC 9112) as its bytes arrive, a piece at a time: the
 /// head, then the body as it comes, framed by `Transfer-Encoding: chunked`, `Content-Length`,
 /// or the end of the connection. Interim 1xx responses are skipped; 101 is an error, since no
@@ -233,7 +235,7 @@ enum ChunkSize {
     let digits = line.prefix { isHexDigit($0) }
     let rest = line.dropFirst(digits.count).drop { $0 == 0x20 || $0 == 0x09 }
     guard !digits.isEmpty, rest.isEmpty || rest.first == UInt8(ascii: ";"),
-      let size = Int(HTTPByte.isomorphicDecode(digits), radix: 16)
+      let size = Int(digits.isomorphicDecoded(), radix: 16)
     else { throw .malformed("a chunk size is not hexadecimal") }
     return size
   }

@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 
 @testable import Fetch
 
@@ -43,7 +44,7 @@ enum WPTStaticFile {
     var head = "HTTP/1.1 \(status) WPT\r\n"
     for header in headerList { head += "\(header.name): \(header.value)\r\n" }
     head += "Content-Length: \(body.count)\r\n\r\n"
-    return try parse(HTTPByte.isomorphicEncode(head) + Array(body), isHeadRequest: isHeadRequest)
+    return try parse(head.isomorphicEncoded() + Array(body), isHeadRequest: isHeadRequest)
   }
 
   /// A response written by hand, as the server closes the connection after it.

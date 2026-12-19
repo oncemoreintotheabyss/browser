@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 import WebURL
 
 @testable import Fetch
@@ -82,7 +83,7 @@ enum WPTRedirect {
   /// query: bytes, not UTF-8.
   private static func decoded(_ text: String) -> String {
     let bytes = Array(text.replacingOccurrences(of: "+", with: " ").utf8)
-    return HTTPByte.isomorphicDecode(PercentDecoding.decode(bytes))
+    return PercentDecoding.decode(bytes).isomorphicDecoded()
   }
 
   private static func encoded(_ text: String) -> String {

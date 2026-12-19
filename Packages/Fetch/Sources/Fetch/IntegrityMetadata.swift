@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import Infra
 
 /// Subresource Integrity's metadata: the hashes a request's `integrity` gives, and whether a
 /// body matches them.
@@ -44,8 +45,7 @@ enum IntegrityMetadata {
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
   static func parse(_ metadata: String) -> [Item] {
-    let asciiWhitespace: Set<Unicode.Scalar> = ["\t", "\n", "\u{0C}", "\r", " "]
-    return metadata.unicodeScalars.split(whereSeparator: asciiWhitespace.contains).compactMap {
+    metadata.unicodeScalars.split(whereSeparator: \.isASCIIWhitespace).compactMap {
       let expression = $0.split(separator: "?", omittingEmptySubsequences: false)[0]
       let parts = expression.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
       guard let algorithm = Algorithm(token: HTTPByte.string(parts[0])) else { return nil }

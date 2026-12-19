@@ -127,7 +127,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | MIMESniffing | TextEncoding                               | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works      |
 | Cookies      | WebURL                                     | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works      |
 | WebSecurity  | WebURL                                     | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works      |
-| Fetch        | Cookies, MIMESniffing, WebSecurity, WebURL | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial    |
+| Fetch        | Cookies, Infra, MIMESniffing, WebSecurity, WebURL | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial    |
 | HTTPCache    | Fetch, WebURL                              | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works      |
 | ProxyCredentials | Fetch                                  | ours                                         | Proxy passwords: the Keychain, then a sign-in            | partial    |
 
@@ -166,6 +166,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - Fetch
          - Cookies
             - 🍁 WebURL
+         - 🍁 Infra
          - MIMESniffing
             - 🍁 TextEncoding
          - WebSecurity
@@ -185,7 +186,6 @@ Each package nests the packages it depends on. The ones at the top level are wha
 - Images
    - 🍁 DisplayList
    - MIMESniffing ↑
-- 🍁 Infra
 - JSShell
    - JSHeap
       - 🍁 JSNumerics

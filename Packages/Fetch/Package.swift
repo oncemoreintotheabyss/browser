@@ -19,6 +19,7 @@ let package = Package(
     .package(path: "../ConformanceRunner"),
     .package(path: "../Cookies"),
     .package(path: "../HPACK"),
+    .package(path: "../Infra"),
     .package(path: "../MIMESniffing"),
     .package(path: "../QPACK"),
     .package(path: "../WebSecurity"),
@@ -45,7 +46,8 @@ let package = Package(
     .target(
       name: "Fetch",
       dependencies: [
-        "Cookies", "HPACK", "MIMESniffing", "QPACK", "WebSecurity", "WebURL", "Zstandard",
+        "Cookies", "HPACK", "Infra", "MIMESniffing", "QPACK", "WebSecurity", "WebURL",
+        "Zstandard",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

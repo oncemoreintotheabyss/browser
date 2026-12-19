@@ -1,0 +1,1 @@
+- Changed data: URL base64 decoding to use the Infra package's forgiving-base64.

@@ -7,8 +7,8 @@ import WPTTestharness
 /// One web-platform-tests file run whole through `WPTTestharness` against wptserve, and checked
 /// against its expected-failure list: in JavaScriptCore with this package's header rules
 /// (`PageHeaderRules`), `WebURL`'s parser (`PageURLs`), `FormEncoding`'s encodings
-/// (`PageForms`), `MIMESniffing`'s parser (`PageMIMETypes`), and `TextEncoding`'s encodings
-/// (`PageEncodings`), the page's `fetch()` and
+/// (`PageForms`), `MIMESniffing`'s parser (`PageMIMETypes`), `TextEncoding`'s encodings
+/// (`PageEncodings`), and `Infra`'s forgiving-base64 (`PageBase64`), the page's `fetch()` and
 /// `XMLHttpRequest` going to wptserve through this package's `Fetcher` (`WPTPageFetcher`).
 /// A subtest `WPTSubtestCounter` counts beyond those the page registered fails, so a file's
 /// total does not shrink.

@@ -57,7 +57,7 @@ let package = Package(
       name: "FetchTests",
       dependencies: [
         "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
-        "HTMLParser",
+        "HTMLParser", "Infra",
         "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "TextEncoding",
         "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
       ],

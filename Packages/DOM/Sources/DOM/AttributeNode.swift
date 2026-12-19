@@ -1,3 +1,5 @@
+import Infra
+
 /// The data of one `Attr` node. See ``AttributeNodeID`` and the package's
 /// `AGENT.md`, "Attr nodes are a side table".
 struct AttributeNodeRecord: Sendable {

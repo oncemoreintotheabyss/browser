@@ -1,3 +1,5 @@
+import Infra
+
 /// The `Element` attribute methods that work on names alone.
 extension DOMTree {
   /// Adds or removes the attribute whose qualified name is `qualifiedName`, as

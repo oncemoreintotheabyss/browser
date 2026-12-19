@@ -1,3 +1,5 @@
+import Infra
+
 /// The data only element nodes have.
 struct ElementRecord: Sendable {
   var namespace: String?

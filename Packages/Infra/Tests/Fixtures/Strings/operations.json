@@ -1,0 +1,20 @@
+{
+  "asciiLowercase": [["AbC", "abc"], ["K", "K"], ["ÀZ", "Àz"]],
+  "asciiUppercase": [["aBc", "ABC"], ["ß", "ß"], ["ı", "ı"]],
+  "stripLeadingAndTrailingASCIIWhitespace": [
+    ["  a b \n", "a b"], ["\u000B a", "\u000B a"], [" a ", " a "],
+    [" \t\n\f\r ", ""], ["", ""]
+  ],
+  "stripAndCollapseASCIIWhitespace": [["  a \t\n b  ", "a b"], ["a\u000Bb", "a\u000Bb"], ["", ""]],
+  "splitOnASCIIWhitespace": [["  a  b\tc ", ["a", "b", "c"]], ["", []], ["   ", []]],
+  "splitOnCommas": [
+    ["a, b ,c", ["a", "b", "c"]], ["a,,b", ["a", "", "b"]], ["a,", ["a"]], [",", [""]],
+    ["", []], [" , ", ["", ""]]
+  ],
+  "stripNewlines": [["a\r\nb\nc\r", "abc"]],
+  "normalizeNewlines": [["a\r\nb\rc\n\r\r\n", "a\nb\nc\n\n\n"]],
+  "asciiCaseInsensitive": [[["Abc", "aBC"], true], [["K", "k"], false], [["a", "ab"], false]],
+  "codeUnitLessThan": [
+    [["a", "b"], true], [["￿", "😀"], false], [["a", "a"], false], [["a", "ab"], true]
+  ]
+}

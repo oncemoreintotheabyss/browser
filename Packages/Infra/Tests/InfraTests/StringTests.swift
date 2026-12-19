@@ -1,0 +1,66 @@
+import Foundation
+import Testing
+
+@testable import Infra
+
+/// Infra's string operations, against `Tests/Fixtures/Strings/operations.json`.
+struct StringTests {
+  static let file = "Strings/operations.json"
+
+  static let transforms: [(operation: String, apply: @Sendable (String) -> String)] = [
+    ("asciiLowercase", { $0.asciiLowercased() }),
+    ("asciiUppercase", { $0.asciiUppercased() }),
+    ("normalizeNewlines", { $0.normalizingNewlines() }),
+    ("stripAndCollapseASCIIWhitespace", { $0.strippingAndCollapsingASCIIWhitespace() }),
+    ("stripLeadingAndTrailingASCIIWhitespace", { $0.strippingLeadingAndTrailingASCIIWhitespace() }),
+    ("stripNewlines", { $0.strippingNewlines() }),
+  ]
+
+  static let splits: [(operation: String, apply: @Sendable (String) -> [String])] = [
+    ("splitOnASCIIWhitespace", { $0.splitOnASCIIWhitespace() }),
+    ("splitOnCommas", { $0.splitOnCommas() }),
+  ]
+
+  static let comparisons: [(operation: String, apply: @Sendable (String, String) -> Bool)] = [
+    ("asciiCaseInsensitive", { $0.isASCIICaseInsensitiveMatch($1) }),
+    ("codeUnitLessThan", { $0.isCodeUnitLessThan($1) }),
+  ]
+
+  @Test(arguments: transforms.map(\.operation))
+  func transformsEachInput(operation: String) throws {
+    let apply = try #require(Self.transforms.first { $0.operation == operation }).apply
+    for entry in try Fixtures.cases(Self.file, operation: operation) {
+      let input = try #require(entry[0] as? String)
+      #expect(apply(input) == entry[1] as? String, "\(input.debugDescription)")
+    }
+  }
+
+  @Test(arguments: splits.map(\.operation))
+  func splitsEachInput(operation: String) throws {
+    let apply = try #require(Self.splits.first { $0.operation == operation }).apply
+    for entry in try Fixtures.cases(Self.file, operation: operation) {
+      let input = try #require(entry[0] as? String)
+      #expect(apply(input) == entry[1] as? [String], "\(input.debugDescription)")
+    }
+  }
+
+  @Test(arguments: comparisons.map(\.operation))
+  func comparesEachPair(operation: String) throws {
+    let apply = try #require(Self.comparisons.first { $0.operation == operation }).apply
+    for entry in try Fixtures.cases(Self.file, operation: operation) {
+      let pair = try #require(entry[0] as? [String])
+      #expect(apply(pair[0], pair[1]) == entry[1] as? Bool, "\(pair)")
+    }
+  }
+
+  @Test func collectingAdvancesThePositionPastWhatItCollected() {
+    let scalars = "  abc12 x".unicodeScalars
+    var position = scalars.startIndex
+    scalars.skipASCIIWhitespace(from: &position)
+    #expect(scalars.collect(from: &position, while: \.isASCIIAlpha) == "abc")
+    #expect(scalars.collect(from: &position, while: \.isASCIIDigit) == "12")
+    #expect(scalars.collect(from: &position, while: \.isASCIIDigit) == "")
+    scalars.skipASCIIWhitespace(from: &position)
+    #expect(scalars[position] == "x")
+  }
+}

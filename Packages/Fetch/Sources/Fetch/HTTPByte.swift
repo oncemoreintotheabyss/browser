@@ -52,15 +52,4 @@ enum HTTPByte {
     text.append(contentsOf: scalars)
     return String(text)
   }
-
-  /// "Isomorphic decode": each byte becomes the code point of the same value.
-  static func isomorphicDecode(_ bytes: some Sequence<UInt8>) -> String {
-    string(bytes.map { Unicode.Scalar($0) })
-  }
-
-  /// "Isomorphic encode": each code point, which must be U+00FF or below, becomes a byte.
-  /// Code points above are replaced by `?`, which never happens for a valid header.
-  static func isomorphicEncode(_ text: String) -> [UInt8] {
-    text.unicodeScalars.map { $0.value <= 0xFF ? UInt8($0.value) : 0x3F }
-  }
 }

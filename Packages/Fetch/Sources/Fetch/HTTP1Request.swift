@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// An HTTP/1.1 request message (RFC 9112), as bytes: the request line with the origin-form
@@ -28,7 +29,7 @@ enum HTTP1Request {
       head += "\(header.name): \(header.value)\r\n"
     }
     head += "\r\n"
-    return HTTPByte.isomorphicEncode(head) + (request.body ?? [])
+    return head.isomorphicEncoded() + (request.body ?? [])
   }
 
   /// The request line's target: the path and query (origin form), or the whole URL without

@@ -22,7 +22,7 @@ public struct DataURL: Sendable, Hashable {
     let encodedBody = HTTPByte.string(input[(comma + 1)...])
     var body = PercentDecoding.decode(Array(encodedBody.utf8))
     if let base64Start = Self.base64SuffixStart(mimeType) {
-      guard let decoded = ForgivingBase64.decode(HTTPByte.isomorphicDecode(body)) else {
+      guard let decoded = ForgivingBase64.decode(body.isomorphicDecoded()) else {
         return nil
       }
       body = decoded

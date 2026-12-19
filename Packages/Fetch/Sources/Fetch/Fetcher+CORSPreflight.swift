@@ -94,7 +94,7 @@ extension Fetcher {
   /// the cache's limit.
   static func maxAge(_ headerList: HeaderList) -> Int {
     guard case .values(let values) = headerList.extractTokens("Access-Control-Max-Age"),
-      values.count == 1, values[0].allSatisfy(\.isASCIIDigit)
+      values.count == 1, values[0].unicodeScalars.allSatisfy(\.isASCIIDigit)
     else { return 5 }
     // Digits too many for an `Int` are past the limit too.
     let seconds = Int(values[0]) ?? CORSPreflightCache.maxAgeLimit
@@ -109,8 +109,4 @@ extension Fetcher {
     case .values(let values): values
     }
   }
-}
-
-extension Character {
-  fileprivate var isASCIIDigit: Bool { isASCII && isNumber }
 }

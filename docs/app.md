@@ -18,14 +18,13 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 - Interaction on iOS has not been tested: the simulator tools cannot tap or type.
 - Downloads, private windows, find in page, and sync.
 - A change made less than a second before quitting is not saved; SwiftUI has no reliable hook at quit.
-- macOS's own window-tabbing menu items still appear; removing them needs AppKit, which the project does not use.
 - The bundle identifier and signing are placeholders.
 - WebKit and the Swift engine keep separate cookies.
 
 ## Decisions worth knowing
 
 - **Built for iOS as if Apple allows third-party engines.** The project assumes Apple will allow, or be required to allow, non-WebKit rendering and JavaScript engines on iOS. Meanwhile the app can ship on WebKit and JavaScriptCore, because the renderer and the JavaScript engine are each swappable on their own, not just the whole engine per tab.
-- **SwiftUI only**, no AppKit or UIKit. This cost some workarounds: the navigation controls float over the page rather than sitting in the window toolbar, because a text field in the macOS window toolbar never takes keyboard focus.
+- **SwiftUI only**, no AppKit or UIKit. This cost some workarounds: the navigation controls float over the page rather than sitting in the window toolbar, because a text field in the macOS window toolbar never takes keyboard focus. One exception, approved by the owner: on macOS the app turns off the system's own window tabbing (its tab bar and menu items) with AppKit at launch, because SwiftUI has no way to (#1511).
 - **WebKit through its SwiftUI API** (`WebPage`, `WebView`), not `WKWebView`.
 - **History on SQLite** with a full-text index; suggestions take about a millisecond for specific text with 300,000 visits. SwiftData was rejected because its models cannot be shared across threads and it has no full-text index.
 - **Drawing in bands.** The Swift engine draws the page as 1024-pixel bands, off the main actor, cached.

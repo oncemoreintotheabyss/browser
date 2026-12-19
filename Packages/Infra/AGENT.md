@@ -12,10 +12,17 @@ It imports nothing, not even Foundation, and depends on no other package.
 
 ## Contract
 
-Exposed:
+Exposed, as extensions of the standard library's types, each named after the spec's term:
 
+- Code points, on `Unicode.Scalar`: `isASCIIWhitespace`, `isASCIITabOrNewline`, `isC0Control`, `isC0ControlOrSpace`, `isControl`, `isNoncharacter`, `isASCIIDigit`, the hex digits, the alphas, `isASCIIAlphanumeric`, and `asciiLowercased` and `asciiUppercased`.
+  Surrogates are not here: a `Unicode.Scalar` cannot be one, and UTF-16 code units have `UTF16.isLeadSurrogate(_:)`.
+- Strings, on `String`: `asciiLowercased()`, `asciiUppercased()`, `isASCIICaseInsensitiveMatch(_:)`, `strippingLeadingAndTrailingASCIIWhitespace()`, `strippingAndCollapsingASCIIWhitespace()`, `splitOnASCIIWhitespace()`, `splitOnCommas()`, `strippingNewlines()`, `normalizingNewlines()`, and `isCodeUnitLessThan(_:)`.
+- Position variables, on `String.UnicodeScalarView`: `collect(from:while:)` and `skipASCIIWhitespace(from:)`.
+- Bytes, on sequences of `UInt8`: `isomorphicDecoded()`, `byteLowercased()`, `byteUppercased()`, and `isByteCaseInsensitiveMatch(_:)`; and `String.isomorphicEncoded()`.
 - `ForgivingBase64.decode(_:)`: "forgiving-base64 decode", the bytes a string encodes, or nil for failure.
 - `ForgivingBase64.encode(_:)`: "forgiving-base64 encode", bytes as base64 with padding.
+
+A package that imports Infra deletes its own copies of these, so that a name never means two things in one file.
 
 Consumed: nothing.
 

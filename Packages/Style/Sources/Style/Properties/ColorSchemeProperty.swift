@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 
 /// `color-scheme`: CSS Color Adjust 1, section 2.1. Read by Style itself,
 /// for `light-dark()` and the system colors, not by `StyleOutput`.

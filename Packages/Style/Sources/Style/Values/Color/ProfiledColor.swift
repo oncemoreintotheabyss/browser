@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 
 /// A color in a color space that a color profile defines: `device-cmyk()`
 /// (CSS Color 5, section 6) and `color()` in a custom color space named by

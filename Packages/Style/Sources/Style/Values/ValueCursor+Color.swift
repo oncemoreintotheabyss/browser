@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 import StyleOutput
 
 /// `<color>`, CSS Color 4, section 4.1, and CSS Color 5's `color-mix()`

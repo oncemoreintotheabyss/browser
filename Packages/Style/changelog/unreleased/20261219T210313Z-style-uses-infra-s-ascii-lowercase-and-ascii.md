@@ -1,0 +1,1 @@
+- Style uses Infra's ASCII lowercase and ASCII whitespace byte test instead of its own copies.

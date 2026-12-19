@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Selectors
 
 extension RuleSet {
@@ -58,15 +59,9 @@ extension RuleSet {
   /// Split on the UTF-8 bytes, since ASCII white space is never part of
   /// another character.
   static func classNames(_ value: String) -> [String] {
-    value.utf8.split(whereSeparator: isASCIIWhitespace).map {
+    value.utf8.split(whereSeparator: \.isASCIIWhitespaceByte).map {
       String(Substring($0)).asciiLowercased()
     }
-  }
-
-  /// ASCII white space (Infra): tab, line feed, form feed, carriage
-  /// return, and space.
-  static func isASCIIWhitespace(_ byte: UInt8) -> Bool {
-    byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0C || byte == 0x0D
   }
 
   /// Every declaration of the matched rules, with its cascade priority.

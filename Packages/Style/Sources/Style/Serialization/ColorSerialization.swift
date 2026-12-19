@@ -1,5 +1,6 @@
 import CSSParser
 import Foundation
+import Infra
 
 /// A `<color>` as written, serialized as CSS Color 4, section 15,
 /// "Serializing `<color>` Values", says for its declared value: in its own

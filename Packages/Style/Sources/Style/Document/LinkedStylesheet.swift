@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// Which `link` elements bring a stylesheet: the HTML Standard's "Link type
 /// \"stylesheet\"" and "The link element".

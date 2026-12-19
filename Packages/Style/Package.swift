@@ -26,6 +26,7 @@ let package = Package(
     // For the command-line tool and the tests: documents are read from
     // HTML. The library takes a DOMTree and does not depend on it.
     .package(path: "../DocumentParser"),
+    .package(path: "../Infra"),
     .package(path: "../Selectors"),
     .package(path: "../StyleOutput"),
     // Font metrics for the font-relative units, through `TextMeasuring`.
@@ -40,7 +41,7 @@ let package = Package(
   targets: [
     .target(
       name: "Style",
-      dependencies: ["CSSParser", "DOM", "Selectors", "StyleOutput", "Typesetting"],
+      dependencies: ["CSSParser", "DOM", "Infra", "Selectors", "StyleOutput", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

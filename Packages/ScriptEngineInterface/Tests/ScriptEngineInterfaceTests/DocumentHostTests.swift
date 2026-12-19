@@ -105,6 +105,22 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(with.encodings?.decode([0x61], fallbackLabel: "utf-8") == "")
     #expect(with.encodings?.utf8Encode("a") == [])
   }
+
+  @Test func aHostHasBase64OnlyWhenThePageGivesIt() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), base64: NoBase64())
+
+    #expect(without.base64 == nil)
+    #expect(with.base64?.forgivingBase64Decode("YQ==") == nil)
+    #expect(with.base64?.forgivingBase64Encode([0x61]) == "")
+  }
+}
+
+/// Base64 that decodes nothing: these tests only carry it.
+private struct NoBase64: Base64Encoding {
+  func forgivingBase64Decode(_ data: String) -> [UInt8]? { nil }
+  func forgivingBase64Encode(_ data: [UInt8]) -> String { "" }
 }
 
 /// Text encodings that know no encoding: these tests only carry them.

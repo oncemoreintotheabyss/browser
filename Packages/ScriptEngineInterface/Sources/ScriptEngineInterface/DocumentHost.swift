@@ -4,7 +4,7 @@ import DocumentParser
 /// The document a window realm's scripts read and change, and what an engine's DOM
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
 /// page's Fetch, the parsers and encodings of URLs, forms, and MIME types, the text
-/// encodings, and the page's cookies.
+/// encodings, base64, and the page's cookies.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -49,6 +49,9 @@ public final class DocumentHost {
   /// class.
   public let encodings: (any TextEncodings)?
 
+  /// Forgiving-base64. Without it, the window has no `atob()` or `btoa()`.
+  public let base64: (any Base64Encoding)?
+
   /// The page's cookies, behind the Cookie Store API. Without them, the window has no
   /// `cookieStore`.
   public let cookieStore: (any CookieStoreAccess)?
@@ -65,6 +68,7 @@ public final class DocumentHost {
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
     encodings: (any TextEncodings)? = nil,
+    base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil
   ) {
     self.tree = tree
@@ -78,6 +82,7 @@ public final class DocumentHost {
     self.forms = forms
     self.mimeTypes = mimeTypes
     self.encodings = encodings
+    self.base64 = base64
     self.cookieStore = cookieStore
   }
 

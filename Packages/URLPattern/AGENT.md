@@ -22,7 +22,7 @@ The standard's API, `Sendable` and `Hashable`:
   Both throw only where `URLPattern(_:baseURL:options:)` throws for its arguments.
   `match(_:)` matches a `WebURL`, as other standards do.
 
-It consumes WebURL (`WebURL`, `URLComponentCanonicalizer`, and `SpecialScheme`) and JSRegExp (`JSRegExpPattern` and `JSRegExpMatcher`).
+It consumes WebURL (`WebURL`, `URLComponentCanonicalizer`, and `SpecialScheme`), JSRegExp (`JSRegExpPattern` and `JSRegExpMatcher`), and Infra (its code point classes).
 Its tests use WPTSubtests.
 
 ## Conformance

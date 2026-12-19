@@ -1,3 +1,5 @@
+import Infra
+
 /// Converts a part list back to a normalized pattern string.
 /// https://urlpattern.spec.whatwg.org/#converting-part-lists-to-pattern-strings
 struct PatternStringGenerator: Sendable {

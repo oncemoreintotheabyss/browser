@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../Infra"),
     .package(path: "../JSRegExp"),
     .package(path: "../WebURL"),
     // Tests only: the ratchet, and the subtests of the files not run yet.
@@ -24,7 +25,7 @@ let package = Package(
   targets: [
     .target(
       name: "URLPattern",
-      dependencies: ["JSRegExp", "WebURL"],
+      dependencies: ["Infra", "JSRegExp", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

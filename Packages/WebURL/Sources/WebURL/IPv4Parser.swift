@@ -1,3 +1,5 @@
+import Infra
+
 /// The IPv4 parser, the IPv4 number parser, and the ends-in-a-number checker.
 /// https://url.spec.whatwg.org/#concept-ipv4-parser
 struct IPv4Parser: Sendable {

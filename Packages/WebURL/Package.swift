@@ -17,6 +17,7 @@ let package = Package(
   dependencies: [
     .package(path: "../ConformanceRunner"),
     .package(path: "../FormEncoding"),
+    .package(path: "../Infra"),
     .package(path: "../TextEncoding"),
     .package(path: "../WPTSubtests"),
     // Tests only: runs the files that test the URL class itself in JavaScriptCore, with this
@@ -30,6 +31,7 @@ let package = Package(
   targets: [
     .target(
       name: "WebURL",
+      dependencies: ["Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

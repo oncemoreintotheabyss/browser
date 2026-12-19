@@ -1,3 +1,5 @@
+import Infra
+
 extension WebURL {
   /// A URL path. https://url.spec.whatwg.org/#url-path
   public enum Path: Sendable, Hashable {

@@ -1,3 +1,5 @@
+import Infra
+
 extension URLParser {
   /// https://url.spec.whatwg.org/#scheme-start-state
   mutating func runSchemeStartState(_ scalar: Unicode.Scalar?) -> Step {

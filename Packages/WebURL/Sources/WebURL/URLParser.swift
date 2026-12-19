@@ -1,3 +1,5 @@
+import Infra
+
 /// The basic URL parser: a state machine over the input's code points.
 /// https://url.spec.whatwg.org/#concept-basic-url-parser
 ///

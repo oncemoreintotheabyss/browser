@@ -1,0 +1,1 @@
+- Added an inlinable ASCII whitespace test for one UTF-8 byte.

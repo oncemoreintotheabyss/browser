@@ -1,0 +1,1 @@
+- Added Base64Encoding, which a DocumentHost carries for atob() and btoa().

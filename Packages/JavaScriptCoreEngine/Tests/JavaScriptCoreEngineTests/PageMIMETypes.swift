@@ -13,4 +13,13 @@ struct PageMIMETypes: MIMETypeParsing {
     return ParsedMIMEType(
       essence: mimeType.essence, parameters: parameters, serialized: mimeType.serialized)
   }
+
+  func charsetRewrittenToUTF8(inContentType value: String) -> String? {
+    guard var mimeType = MIMEType(parsing: value),
+      let index = mimeType.parameters.firstIndex(where: { $0.name == "charset" }),
+      mimeType.parameters[index].value.lowercased() != "utf-8"
+    else { return nil }
+    mimeType.parameters[index].value = "UTF-8"
+    return mimeType.serialized
+  }
 }

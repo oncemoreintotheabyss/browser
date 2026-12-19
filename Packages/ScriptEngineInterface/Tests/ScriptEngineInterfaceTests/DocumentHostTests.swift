@@ -92,6 +92,7 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(without.mimeTypes == nil)
     #expect(with.mimeTypes?.extract(fromContentType: "text/plain") == nil)
+    #expect(with.mimeTypes?.charsetRewrittenToUTF8(inContentType: "text/plain;charset=a") == nil)
   }
 
   @Test func aHostHasTextEncodingsOnlyWhenThePageGivesThem() {
@@ -125,6 +126,7 @@ private struct NoForms: FormEntryEncoding {
 /// A MIME type parser that fails on everything: these tests only carry it.
 private struct NoMIMETypes: MIMETypeParsing {
   func extract(fromContentType value: String) -> ParsedMIMEType? { nil }
+  func charsetRewrittenToUTF8(inContentType value: String) -> String? { nil }
 }
 
 /// A URL parser that fails on everything: these tests only carry it.

@@ -1,0 +1,1 @@
+- XMLHttpRequest's send() rewrites an author's Content-Type charset to UTF-8 for a string or document body.

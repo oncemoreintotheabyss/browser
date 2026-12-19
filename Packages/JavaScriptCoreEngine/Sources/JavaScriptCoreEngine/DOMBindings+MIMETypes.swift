@@ -16,5 +16,9 @@ extension DOMBindings {
         .flatMap { [$0.key, $0.value] }
       return .strings([mimeType.essence, mimeType.serialized] + parameters)
     }
+    // An author's `Content-Type` with its charset rewritten to UTF-8, or null when it stays.
+    define("charsetRewrittenToUTF8") { arguments in
+      .string(self.host.mimeTypes?.charsetRewrittenToUTF8(inContentType: arguments.string(0)))
+    }
   }
 }

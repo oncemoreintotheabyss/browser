@@ -86,7 +86,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | Package         | Depends on                                                                                                                | Spec                                    | What it does                                       | Status     |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
 | 🍁 WebURL       |                                                                                                                           | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
-| 🍁 TextEncoding |                                                                                                                           | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
+| TextEncoding    | Infra                                                                                                                     | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
 | 🍁 Infra        |                                                                                                                           | WHATWG Infra: living, settled           | The shared primitives: forgiving-base64 so far     | partial    |
 | 🍁 HTMLParser   |                                                                                                                           | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
 | 🍁 DOM          |                                                                                                                           | WHATWG DOM: never ending                | The node tree                                      | works      |
@@ -168,16 +168,17 @@ Each package nests the packages it depends on. The ones at the top level are wha
             - 🍁 WebURL
          - 🍁 Infra
          - MIMESniffing
-            - 🍁 TextEncoding
+            - TextEncoding
+               - 🍁 Infra
          - WebSecurity
             - 🍁 WebURL
          - 🍁 WebURL
       - MIMESniffing ↑
-      - 🍁 TextEncoding
+      - TextEncoding ↑
       - 🍁 WebURL
    - DocumentParser ↑
    - 🍁 DOM
-   - 🍁 TextEncoding
+   - TextEncoding ↑
    - 🍁 WebURL
 - 🍁 HPACK
 - HTTPCache
@@ -200,7 +201,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - 🍁 JSRegExp
 - RenderPage
    - CSSParser
-      - 🍁 TextEncoding
+      - TextEncoding ↑
    - 🍁 DisplayList
    - DocumentLoader ↑
    - 🍁 DOM
@@ -226,7 +227,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - 🍁 StyleOutput
       - Typesetting ↑
    - 🍁 StyleOutput
-   - 🍁 TextEncoding
+   - TextEncoding ↑
    - Typesetting ↑
    - 🍁 WebURL
 - SwiftEngine
@@ -251,7 +252,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - 🍁 ScriptEngineInterface
    - Style ↑
    - 🍁 StyleOutput
-   - 🍁 TextEncoding
+   - TextEncoding ↑
    - Typesetting ↑
    - WebSecurity ↑
    - 🍁 WebURL

@@ -8,7 +8,7 @@ This file adds what is specific to this package.
 The [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/) (plan component E2): the label-to-encoding table, BOM sniffing, the `decode`, `UTF-8 decode`, and `UTF-8 decode without BOM` hooks, and streaming decoders with the standard's exact error handling.
 Encoders too: "get an encoder", "encode", and "encode or fail".
 It does not sniff encodings from content (`<meta charset>` prescan, HTTP `Content-Type`); that belongs to the HTML parser and the loader, which hand this package a label or an `Encoding`.
-It imports nothing, not even Foundation.
+It imports nothing but Infra, not even Foundation.
 
 ## Contract
 
@@ -30,7 +30,7 @@ Exposed, all `Sendable` value types:
   `DecoderErrorMode` chooses between U+FFFD and throwing `DecodingFailure`.
 - `TextDecoder`: the semantics of the JavaScript `TextDecoder` object (byte order mark stripping, `ignoreBOM`, `fatal`, `stream`), for the binding layer to wrap.
 
-Consumed: nothing.
+Consumed: Infra's ASCII whitespace stripping and ASCII lowercase, for labels.
 
 ## Conformance
 

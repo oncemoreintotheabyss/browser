@@ -1,0 +1,1 @@
+- Changed label lookup to use Infra's ASCII whitespace stripping and ASCII lowercase.

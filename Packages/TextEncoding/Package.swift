@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../Infra"),
     // Tests only: the conformance ratchet, and the subtests of the files not run yet.
     .package(path: "../ConformanceRunner"),
     .package(path: "../WPTSubtests"),
@@ -22,6 +23,7 @@ let package = Package(
   targets: [
     .target(
       name: "TextEncoding",
+      dependencies: ["Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

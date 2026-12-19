@@ -13,8 +13,6 @@
     var body: some View {
       Capsule()
         .strokeBorder(Color.accentColor.opacity(0.5), lineWidth: 3)
-        // Taller than the text, still inside the capsule.
-        .padding(.vertical, -4)
         .opacity(isShown ? 1 : 0)
         .allowsHitTesting(false)
     }

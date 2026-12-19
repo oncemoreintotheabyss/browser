@@ -19,11 +19,12 @@ let package = Package(
     .package(path: "../ConformanceRunner"),
     .package(path: "../DOM"),
     .package(path: "../HTMLParser"),
+    .package(path: "../Infra"),
   ],
   targets: [
     .target(
       name: "DocumentParser",
-      dependencies: ["DOM", "HTMLParser"],
+      dependencies: ["DOM", "HTMLParser", "Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

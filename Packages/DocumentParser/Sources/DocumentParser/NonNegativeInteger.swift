@@ -1,10 +1,12 @@
+import Infra
+
 /// The rules for parsing non-negative integers.
 ///
 /// https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-non-negative-integers
 enum NonNegativeInteger {
   /// The value, or nil on an error. A value too large for `Int` saturates.
   static func parse(_ input: String) -> Int? {
-    var scalars = Substring(input).unicodeScalars.drop { isASCIIWhitespace($0) }
+    var scalars = Substring(input).unicodeScalars.drop { $0.isASCIIWhitespace }
     var isNegative = false
     if scalars.first == "-" {
       isNegative = true
@@ -12,7 +14,7 @@ enum NonNegativeInteger {
     } else if scalars.first == "+" {
       scalars = scalars.dropFirst()
     }
-    let digits = scalars.prefix { ("0"..."9").contains($0) }
+    let digits = scalars.prefix { $0.isASCIIDigit }
     guard !digits.isEmpty else { return nil }
     var value = 0
     for digit in digits {
@@ -23,10 +25,5 @@ enum NonNegativeInteger {
     // "-0" parses as zero, which is not negative.
     guard !isNegative || value == 0 else { return nil }
     return value
-  }
-
-  /// https://infra.spec.whatwg.org/#ascii-whitespace
-  private static func isASCIIWhitespace(_ scalar: Unicode.Scalar) -> Bool {
-    scalar == " " || scalar == "\t" || scalar == "\n" || scalar == "\u{0C}" || scalar == "\r"
   }
 }

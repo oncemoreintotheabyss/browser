@@ -1,3 +1,5 @@
+import Infra
+
 extension AuthenticationChallenge {
   /// The challenge to answer among `challenges`: the strongest one answered, as RFC 9110
   /// section 11.6.1 leaves to the client. Digest with SHA-256, then Digest with MD5, then
@@ -15,6 +17,6 @@ extension AuthenticationChallenge {
   /// the request goes again with the new nonce and the same credential (RFC 7616 section 3.3).
   var isStale: Bool {
     guard isScheme("Digest"), let stale = parameters["stale"] else { return false }
-    return HTTPByte.caseInsensitiveEquals(stale, "true")
+    return stale.isASCIICaseInsensitiveMatch("true")
   }
 }

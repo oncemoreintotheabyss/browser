@@ -1,3 +1,5 @@
+import Infra
+
 /// The Digest scheme's answer to a challenge: `Authorization`'s or `Proxy-Authorization`'s value, a hash of the
 /// credential with the challenge's nonce and the request, so the password never crosses the
 /// wire. Only `qop=auth`, or no `qop` at all, is answered; `auth-int` and `userhash` are not.
@@ -67,7 +69,7 @@ struct DigestAuthorization {
     let offered = challenge.parameters["qop"]?.split(separator: ",") ?? []
     return offered.contains { option in
       let token = String(option.filter { $0 != " " && $0 != "\t" })
-      return HTTPByte.caseInsensitiveEquals(token, "auth")
+      return token.isASCIICaseInsensitiveMatch("auth")
     }
   }
 

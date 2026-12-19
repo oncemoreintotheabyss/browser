@@ -1,3 +1,5 @@
+import Infra
+
 /// One challenge of a `WWW-Authenticate` or `Proxy-Authenticate` header: an authentication
 /// scheme, with either parameters or a `token68`.
 ///
@@ -20,7 +22,7 @@ public struct AuthenticationChallenge: Sendable, Hashable {
 
   /// Whether the challenge's scheme is `name`, case-insensitively.
   public func isScheme(_ name: String) -> Bool {
-    HTTPByte.caseInsensitiveEquals(scheme, name)
+    scheme.isASCIICaseInsensitiveMatch(name)
   }
 
   /// The challenges in a header's values, in order. A list element that is neither a

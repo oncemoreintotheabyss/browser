@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 extension Response {
@@ -17,7 +18,7 @@ extension Response {
     guard Status.isRedirect(status) else { return .none }
     // "Extract header list values": `Location` allows one value, and its ABNF is a
     // URI-reference, which the URL parser stands in for.
-    let values = headerList.filter { HTTPByte.caseInsensitiveEquals($0.name, "Location") }
+    let values = headerList.filter { $0.name.isASCIICaseInsensitiveMatch("Location") }
     guard let value = values.first?.value else { return .none }
     guard values.count == 1 else { return .failure }
     guard var location = WebURL(Self.percentEncodingNonASCII(value), base: url) else {

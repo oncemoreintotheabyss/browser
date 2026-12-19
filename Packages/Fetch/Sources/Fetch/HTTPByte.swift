@@ -26,27 +26,6 @@ enum HTTPByte {
     }
   }
 
-  /// `text` with A to Z lowercased: "byte-lowercase".
-  static func lowercased(_ text: String) -> String {
-    string(
-      text.unicodeScalars.map { scalar in
-        ("A"..."Z").contains(scalar) ? Unicode.Scalar(UInt8(scalar.value) + 0x20) : scalar
-      })
-  }
-
-  /// `text` with a to z uppercased: "byte-uppercase".
-  static func uppercased(_ text: String) -> String {
-    string(
-      text.unicodeScalars.map { scalar in
-        ("a"..."z").contains(scalar) ? Unicode.Scalar(UInt8(scalar.value) - 0x20) : scalar
-      })
-  }
-
-  /// "Byte-case-insensitive match".
-  static func caseInsensitiveEquals(_ first: String, _ second: String) -> Bool {
-    lowercased(first) == lowercased(second)
-  }
-
   static func string(_ scalars: some Sequence<Unicode.Scalar>) -> String {
     var text = String.UnicodeScalarView()
     text.append(contentsOf: scalars)

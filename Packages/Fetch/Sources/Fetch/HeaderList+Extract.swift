@@ -1,3 +1,5 @@
+import Infra
+
 /// What "extract header list values" gives: null, failure, or the values.
 ///
 /// https://fetch.spec.whatwg.org/#extract-header-list-values
@@ -17,7 +19,7 @@ extension HeaderList {
   public func extractTokens(_ name: String) -> ExtractedHeaderValues {
     guard contains(name) else { return .absent }
     var values: [String] = []
-    for header in headers where HTTPByte.caseInsensitiveEquals(header.name, name) {
+    for header in headers where header.name.isASCIICaseInsensitiveMatch(name) {
       for element in header.value.split(separator: ",", omittingEmptySubsequences: false) {
         let token = element.trimmingHTTPWhitespace()
         if token.isEmpty { continue }

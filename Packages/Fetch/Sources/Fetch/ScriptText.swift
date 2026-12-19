@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 
 /// A response body as text, for ORB's last step: decoded the way a classic script's is
 /// (a byte order mark first, then the `Content-Type`'s charset, then UTF-8, falling back to
@@ -11,7 +12,7 @@ enum ScriptText {
     }
     if bytes.starts(with: [0xFE, 0xFF]) { return decode(bytes.dropFirst(2), .utf16BigEndian) }
     if bytes.starts(with: [0xFF, 0xFE]) { return decode(bytes.dropFirst(2), .utf16LittleEndian) }
-    switch charset.map(HTTPByte.lowercased) {
+    switch charset?.asciiLowercased() {
     // The Encoding standard's "utf-16" label is UTF-16LE.
     case "utf-16", "utf-16le": return decode(bytes[...], .utf16LittleEndian)
     case "utf-16be": return decode(bytes[...], .utf16BigEndian)

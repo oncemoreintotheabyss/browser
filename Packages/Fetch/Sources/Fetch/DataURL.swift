@@ -44,7 +44,7 @@ public struct DataURL: Sendable, Hashable {
     let base64 = Array("base64".unicodeScalars)
     guard mimeType.count >= base64.count + 1 else { return nil }
     let suffix = mimeType[(mimeType.count - base64.count)...]
-    guard HTTPByte.lowercased(HTTPByte.string(suffix)) == "base64" else { return nil }
+    guard HTTPByte.string(suffix).asciiLowercased() == "base64" else { return nil }
     var index = mimeType.count - base64.count - 1
     while index >= 0, mimeType[index] == " " { index -= 1 }
     guard index >= 0, mimeType[index] == ";" else { return nil }

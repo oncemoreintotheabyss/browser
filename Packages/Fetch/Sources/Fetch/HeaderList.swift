@@ -1,3 +1,5 @@
+import Infra
+
 /// A header list: headers in order, names possibly repeated, matched byte-case-insensitively.
 ///
 /// https://fetch.spec.whatwg.org/#concept-header-list
@@ -22,7 +24,7 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   ///
   /// https://fetch.spec.whatwg.org/#header-list-contains
   public func contains(_ name: String) -> Bool {
-    headers.contains { HTTPByte.caseInsensitiveEquals($0.name, name) }
+    headers.contains { $0.name.isASCIICaseInsensitiveMatch(name) }
   }
 
   /// "Get": the values of every header named `name`, in order, separated by `, `; `nil` when
@@ -30,7 +32,7 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-list-get
   public func get(_ name: String) -> String? {
-    let values = headers.filter { HTTPByte.caseInsensitiveEquals($0.name, name) }.map(\.value)
+    let values = headers.filter { $0.name.isASCIICaseInsensitiveMatch(name) }.map(\.value)
     return values.isEmpty ? nil : values.joined(separator: ", ")
   }
 
@@ -46,7 +48,7 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   /// https://fetch.spec.whatwg.org/#concept-header-list-append
   public mutating func append(_ header: Header) {
     var header = header
-    if let first = headers.first(where: { HTTPByte.caseInsensitiveEquals($0.name, header.name) }) {
+    if let first = headers.first(where: { $0.name.isASCIICaseInsensitiveMatch(header.name) }) {
       header.name = first.name
     }
     headers.append(header)
@@ -60,14 +62,14 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-list-delete
   public mutating func delete(_ name: String) {
-    headers.removeAll { HTTPByte.caseInsensitiveEquals($0.name, name) }
+    headers.removeAll { $0.name.isASCIICaseInsensitiveMatch(name) }
   }
 
   /// "Set": the first header named `name` takes `value` and the others go; or append.
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-list-set
   public mutating func set(name: String, value: String) {
-    guard let index = headers.firstIndex(where: { HTTPByte.caseInsensitiveEquals($0.name, name) })
+    guard let index = headers.firstIndex(where: { $0.name.isASCIICaseInsensitiveMatch(name) })
     else {
       append(name: name, value: value)
       return
@@ -75,7 +77,7 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
     headers[index].value = value
     headers = headers.enumerated()
       .filter { offset, header in
-        offset == index || !HTTPByte.caseInsensitiveEquals(header.name, name)
+        offset == index || !header.name.isASCIICaseInsensitiveMatch(name)
       }
       .map(\.element)
   }
@@ -84,7 +86,7 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-list-combine
   public mutating func combine(name: String, value: String) {
-    guard let index = headers.firstIndex(where: { HTTPByte.caseInsensitiveEquals($0.name, name) })
+    guard let index = headers.firstIndex(where: { $0.name.isASCIICaseInsensitiveMatch(name) })
     else {
       append(name: name, value: value)
       return
@@ -98,12 +100,12 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   /// https://fetch.spec.whatwg.org/#concept-header-list-sort-and-combine
   public func sortedAndCombined() -> HeaderList {
     // "Byte less than": compare the code points, which stand for bytes.
-    let names = Set(headers.map { HTTPByte.lowercased($0.name) })
+    let names = Set(headers.map { $0.name.asciiLowercased() })
       .sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
     var combined = HeaderList()
     for name in names {
       if name == "set-cookie" {
-        for header in headers where HTTPByte.caseInsensitiveEquals(header.name, name) {
+        for header in headers where header.name.isASCIICaseInsensitiveMatch(name) {
           combined.headers.append(Header(name: name, value: header.value))
         }
       } else if let value = get(name) {

@@ -1,3 +1,5 @@
+import Infra
+
 /// Reads one element of a challenge list, already split at commas outside quoted strings: a
 /// parameter (`name = value`, a value being a token or a quoted string) or the start of a
 /// challenge (a scheme, then a parameter, a `token68`, or nothing).
@@ -26,7 +28,7 @@ struct ChallengeElementReader {
       position = start
       return nil
     }
-    return (HTTPByte.lowercased(name), value)
+    return (name.asciiLowercased(), value)
   }
 
   /// The whole element as the start of a challenge; nil when it is not one.

@@ -1,3 +1,4 @@
+import Infra
 import Synchronization
 
 /// The CORS-preflight cache: which methods and header names a server's CORS-preflight
@@ -53,11 +54,11 @@ public final class CORSPreflightCache: Sendable {
   /// non-wildcard request-header name.
   func hasHeaderNameMatch(_ name: String, for request: Request) -> Bool {
     let isWildcardable = !Header.corsNonWildcardNames.contains {
-      HTTPByte.caseInsensitiveEquals($0, name)
+      $0.isASCIICaseInsensitiveMatch(name)
     }
     return matches(request) { entry in
       guard let headerName = entry.headerName else { return false }
-      return HTTPByte.caseInsensitiveEquals(headerName, name)
+      return headerName.isASCIICaseInsensitiveMatch(name)
         || (headerName == "*" && isWildcardable)
     }
   }
@@ -81,7 +82,7 @@ public final class CORSPreflightCache: Sendable {
       for name in headerNames {
         let index = entries.firstIndex {
           Self.matches($0, key, request)
-            && $0.headerName.map { HTTPByte.caseInsensitiveEquals($0, name) } == true
+            && $0.headerName.map { $0.isASCIICaseInsensitiveMatch(name) } == true
         }
         if let index {
           entries[index].until = until

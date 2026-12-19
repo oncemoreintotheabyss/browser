@@ -1,3 +1,4 @@
+import Infra
 import WebSecurity
 
 extension Fetcher {
@@ -21,7 +22,7 @@ extension Fetcher {
     guard let hstsStore else { return }
 
     let values = response.headerList
-      .filter { HTTPByte.caseInsensitiveEquals($0.name, "Strict-Transport-Security") }
+      .filter { $0.name.isASCIICaseInsensitiveMatch("Strict-Transport-Security") }
       .map(\.value)
     guard !values.isEmpty else { return }
 

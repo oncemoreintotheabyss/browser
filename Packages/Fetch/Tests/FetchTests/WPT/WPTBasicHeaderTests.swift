@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import Fetch
@@ -19,7 +20,7 @@ import Testing
         try #require(page.request("/xhr/resources/echo-headers.py", requestInit)))
       let sent =
         page.network.requests.last?.headerList.filter {
-          HTTPByte.caseInsensitiveEquals($0.name, first)
+          $0.name.isASCIICaseInsensitiveMatch(first)
         } ?? []
       let passed =
         !response.isNetworkError && sent.allSatisfy { $0.name == first }

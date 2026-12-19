@@ -1,4 +1,5 @@
 import Cookies
+import Infra
 import WebURL
 
 extension Fetcher {
@@ -46,7 +47,7 @@ extension Fetcher {
     guard let cookieStore else { return }
     let cookieRequest = Self.cookieRequest(for: request)
     for header in response.headerList
-    where HTTPByte.caseInsensitiveEquals(header.name, "Set-Cookie") {
+    where header.name.isASCIICaseInsensitiveMatch("Set-Cookie") {
       _ = try? await cookieStore.receive(setCookie: header.value, for: cookieRequest)
     }
   }

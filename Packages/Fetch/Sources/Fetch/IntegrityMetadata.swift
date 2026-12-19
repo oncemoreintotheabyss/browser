@@ -14,7 +14,7 @@ enum IntegrityMetadata {
     case sha512
 
     init?(token: String) {
-      switch HTTPByte.lowercased(token) {
+      switch token.asciiLowercased() {
       case "sha256": self = .sha256
       case "sha384": self = .sha384
       case "sha512": self = .sha512

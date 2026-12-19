@@ -32,6 +32,19 @@ import Testing
     #expect(fetcher.requests.map(\.usesCORSPreflight) == [true, false, false, false])
   }
 
+  @Test func anAuthorsCharsetBecomesUTF8ForAStringBody() throws {
+    let fetcher = ManualFetcher()
+    try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-content-type-charset.js")
+
+    let types = fetcher.requests.map { request in
+      request.headers.first { $0.name.lowercased() == "content-type" }?.value
+    }
+    #expect(
+      types == [
+        "text/plain;charset=UTF-8", "text/plain;charset=utf-8", "text/plain;charset=latin1",
+      ])
+  }
+
   @Test func eventsFollowTheRequestToItsEnd() throws {
     let fetcher = ManualFetcher()
     let timers = ManualTimers()

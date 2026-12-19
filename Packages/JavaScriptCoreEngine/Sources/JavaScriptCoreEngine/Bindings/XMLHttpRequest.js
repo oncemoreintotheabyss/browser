@@ -169,6 +169,20 @@
     return bindings.extractBody(isBodyObject ? body : bindings.usvString(body));
   }
 
+  const isDocumentOrString = (body) => body instanceof bindings.interfaces.Document
+    || (typeof body !== "object" && typeof body !== "function");
+
+  // An author's Content-Type with a charset other than UTF-8 gets UTF-8, through the page's
+  // MIME type parser and serializer.
+  // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send (step 4.4)
+  function rewriteCharset(headers, authorType) {
+    if (!native.hasMIMETypeParsing()) return;
+    const rewritten = native.charsetRewrittenToUTF8(authorType);
+    if (rewritten === null) return;
+    const header = headers.find(([name]) => lowercase(name) === "content-type");
+    header[1] = rewritten;
+  }
+
   // https://xhr.spec.whatwg.org/#handle-response-end-of-body
   function endOfBody(xhr, current, fetch) {
     if (!current.sendFlag || current.fetch !== fetch) return;
@@ -355,7 +369,11 @@
         const extracted = extract(body);
         bytes = extracted.bytes;
         const authorType = native.headerListGet(flat(current.headers), "content-type");
-        if (authorType === null && extracted.type !== null) current.headers.push(["Content-Type", extracted.type]);
+        if (authorType === null) {
+          if (extracted.type !== null) current.headers.push(["Content-Type", extracted.type]);
+        } else if (isDocumentOrString(body)) {
+          rewriteCharset(current.headers, authorType);
+        }
       }
       current.uploadComplete = bytes === null;
       // Only an asynchronous request with a body has upload listeners that count.

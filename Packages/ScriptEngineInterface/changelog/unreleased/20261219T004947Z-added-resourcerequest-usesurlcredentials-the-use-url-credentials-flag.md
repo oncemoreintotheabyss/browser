@@ -1,0 +1,1 @@
+- Added ResourceRequest.usesURLCredentials, the use-URL-credentials flag XMLHttpRequest sets.

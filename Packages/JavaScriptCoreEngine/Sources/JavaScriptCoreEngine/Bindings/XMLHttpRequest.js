@@ -183,6 +183,14 @@
     header[1] = rewritten;
   }
 
+  // `href` with its user name or password set as the URL Standard's setters set them, which
+  // leave a URL that cannot have credentials as it was.
+  // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-open (step 9)
+  function withURLAttribute(href, attribute, value) {
+    const changed = native.setURLAttribute(href, attribute, bindings.usvString(value));
+    return changed.length === 0 ? href : changed[1];
+  }
+
   // https://xhr.spec.whatwg.org/#handle-response-end-of-body
   function endOfBody(xhr, current, fetch) {
     if (!current.sendFlag || current.fetch !== fetch) return;
@@ -261,12 +269,13 @@
   }
 
   // The request's method, URL, mode, credentials, cache, redirect, referrer, referrer
-  // policy, integrity, and use-CORS-preflight flag (set by the upload listener flag), as the
-  // page's fetcher takes them.
+  // policy, integrity, use-CORS-preflight flag (set by the upload listener flag), and
+  // use-URL-credentials flag (set when the URL includes credentials), as the page's fetcher
+  // takes them.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   const requestFields = (current) => [current.method, current.url, "cors",
     current.withCredentials ? "include" : "same-origin", "default", "follow", "client", "", "",
-    current.uploadListener ? "true" : ""];
+    current.uploadListener ? "true" : "", current.urlHasCredentials ? "true" : ""];
 
   // A synchronous request: the page's fetcher answers before the call returns.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
@@ -313,9 +322,13 @@
       if (!isAsync && (current.timeout !== 0 || current.responseType !== "")) {
         throw makeDOMException("InvalidAccessError", "A synchronous request cannot have a timeout or a response type");
       }
+      let href = parsed[0];
+      if (username !== undefined && username !== null) href = withURLAttribute(href, "username", username);
+      if (password !== undefined && password !== null) href = withURLAttribute(href, "password", password);
       terminate(current);
       Object.assign(current, {
-        sendFlag: false, uploadListener: false, method: bindings.normalizeMethod(name), url: parsed[0],
+        sendFlag: false, uploadListener: false, method: bindings.normalizeMethod(name), url: href,
+        urlHasCredentials: native.parseURL(href, null)[2] === "credentials",
         synchronous: !isAsync, headers: [], response: null, received: null, responseObject: undefined,
       });
       if (current.readyState !== 1) {

@@ -87,6 +87,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | --------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
 | 🍁 WebURL       |                                                                                                                           | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
 | 🍁 TextEncoding |                                                                                                                           | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
+| 🍁 Infra        |                                                                                                                           | WHATWG Infra: living, settled           | The shared primitives: forgiving-base64 so far     | partial    |
 | 🍁 HTMLParser   |                                                                                                                           | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
 | 🍁 DOM          |                                                                                                                           | WHATWG DOM: never ending                | The node tree                                      | works      |
 | DocumentParser  | DOM, HTMLParser                                                                                                           | HTML: never ending                      | HTML into the DOM, and serialization               | works      |
@@ -184,6 +185,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
 - Images
    - 🍁 DisplayList
    - MIMESniffing ↑
+- 🍁 Infra
 - JSShell
    - JSHeap
       - 🍁 JSNumerics

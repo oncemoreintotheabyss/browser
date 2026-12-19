@@ -1,3 +1,5 @@
+import Infra
+
 extension URLParser {
   /// https://url.spec.whatwg.org/#special-authority-slashes-state
   mutating func runSpecialAuthoritySlashesState(_ scalar: Unicode.Scalar?) -> Step {

@@ -40,7 +40,7 @@ For the `URLPattern` package:
   `scheme(_:)`, `hostname(_:)`, `port(_:scheme:)`, and `opaquePath(_:)` return nil where the parser fails; `username(_:)`, `password(_:)`, `path(_:)`, `query(_:)`, and `fragment(_:)` cannot fail.
 - `SpecialScheme`: the special schemes, `init?(_:)` from a scheme, and `defaultPort`.
 
-This package consumes no other package in the repo (its tests use FormEncoding, TextEncoding, and WPTSubtests).
+This package consumes only Infra, for its code point classes (its tests use FormEncoding, TextEncoding, and WPTSubtests).
 It links the system ICU for IDNA.
 
 ## Conformance

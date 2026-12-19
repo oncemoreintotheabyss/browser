@@ -1,3 +1,5 @@
+import Infra
+
 /// The IPv6 parser. https://url.spec.whatwg.org/#concept-ipv6-parser
 ///
 /// The steps follow the standard one for one, including its pointer

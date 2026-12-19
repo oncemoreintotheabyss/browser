@@ -16,5 +16,9 @@
   "asciiCaseInsensitive": [[["Abc", "aBC"], true], [["K", "k"], false], [["a", "ab"], false]],
   "codeUnitLessThan": [
     [["a", "b"], true], [["￿", "😀"], false], [["a", "a"], false], [["a", "ab"], true]
+  ],
+  "identical": [
+    [["a", "a"], true], [["a", "A"], false], [["Ä", "Ä"], false],
+    [["K", "K"], false], [["", ""], true]
   ]
 }

@@ -1,0 +1,1 @@
+- Changed ASCII case operations to work on UTF-8 bytes and be inlinable, and added isIdentical(to:).

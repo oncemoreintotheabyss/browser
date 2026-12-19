@@ -24,6 +24,7 @@ struct StringTests {
   static let comparisons: [(operation: String, apply: @Sendable (String, String) -> Bool)] = [
     ("asciiCaseInsensitive", { $0.isASCIICaseInsensitiveMatch($1) }),
     ("codeUnitLessThan", { $0.isCodeUnitLessThan($1) }),
+    ("identical", { $0.isIdentical(to: $1) }),
   ]
 
   @Test(arguments: transforms.map(\.operation))

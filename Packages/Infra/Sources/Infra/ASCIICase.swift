@@ -1,27 +1,52 @@
 /// Infra's ASCII case operations on strings: only A to Z and a to z change, so letters
 /// outside ASCII, such as the Kelvin sign, keep their case.
 ///
+/// They work on UTF-8 bytes, which gives the same result as working on code points: an ASCII
+/// letter is one byte, and every byte of any other code point is 0x80 or above. They are
+/// inlinable because selector matching and the cascade call them in hot loops.
+///
 /// https://infra.spec.whatwg.org/#ascii-lowercase
 extension String {
   /// https://infra.spec.whatwg.org/#ascii-lowercase
+  @inlinable
   public func asciiLowercased() -> String {
-    guard utf8.contains(where: { $0 >= 0x41 && $0 <= 0x5A }) else { return self }
-    return String(String.UnicodeScalarView(unicodeScalars.map(\.asciiLowercased)))
+    guard utf8.contains(where: \.isASCIIUpperAlphaByte) else { return self }
+    return String(decoding: utf8.map(\.asciiLowercasedByte), as: UTF8.self)
   }
 
   /// https://infra.spec.whatwg.org/#ascii-uppercase
+  @inlinable
   public func asciiUppercased() -> String {
-    guard utf8.contains(where: { $0 >= 0x61 && $0 <= 0x7A }) else { return self }
-    return String(String.UnicodeScalarView(unicodeScalars.map(\.asciiUppercased)))
+    guard utf8.contains(where: \.isASCIILowerAlphaByte) else { return self }
+    return String(decoding: utf8.map(\.asciiUppercasedByte), as: UTF8.self)
   }
 
   /// Whether this string and `other` are the same once both are ASCII lowercased.
   ///
   /// https://infra.spec.whatwg.org/#ascii-case-insensitive
+  @inlinable
   public func isASCIICaseInsensitiveMatch(_ other: String) -> Bool {
-    unicodeScalars.count == other.unicodeScalars.count
-      && zip(unicodeScalars, other.unicodeScalars).allSatisfy {
-        $0.asciiLowercased == $1.asciiLowercased
-      }
+    utf8.count == other.utf8.count
+      && zip(utf8, other.utf8).allSatisfy { $0.asciiLowercasedByte == $1.asciiLowercasedByte }
   }
+
+  /// Whether this string and `other` are the same sequence of code points. Swift's `==` is
+  /// not that: it calls strings equal that are canonically equivalent, such as U+00C4 and
+  /// `A` followed by U+0308.
+  ///
+  /// https://infra.spec.whatwg.org/#string-is
+  @inlinable
+  public func isIdentical(to other: String) -> Bool {
+    utf8.elementsEqual(other.utf8)
+  }
+}
+
+extension UInt8 {
+  @usableFromInline var isASCIIUpperAlphaByte: Bool { self >= 0x41 && self <= 0x5A }
+
+  @usableFromInline var isASCIILowerAlphaByte: Bool { self >= 0x61 && self <= 0x7A }
+
+  @usableFromInline var asciiLowercasedByte: UInt8 { isASCIIUpperAlphaByte ? self + 0x20 : self }
+
+  @usableFromInline var asciiUppercasedByte: UInt8 { isASCIILowerAlphaByte ? self - 0x20 : self }
 }

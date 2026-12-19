@@ -1,0 +1,1 @@
+- DocumentParser uses Infra's ASCII whitespace and digit classes instead of its own copy.

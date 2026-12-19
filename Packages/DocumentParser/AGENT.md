@@ -42,7 +42,7 @@ Its members:
   `serializeHTML(of:isScriptingEnabled:) -> String` writes the node itself too, as `outerHTML` does.
 - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
-Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `DOMTree`, `NodeID`, `Namespace`, `Attribute`, and `DocumentMode` from `DOM`.
+Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `DOMTree`, `NodeID`, `Namespace`, `Attribute`, and `DocumentMode` from `DOM`; code point classes from `Infra`.
 
 `DocumentTree` is a value, like `DOMTree`.
 The DOM package's two usage hazards apply to it unchanged: keep it in one stored property and mutate it there, and do not create nodes inside the arguments of a read.

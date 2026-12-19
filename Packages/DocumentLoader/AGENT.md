@@ -32,7 +32,7 @@ Exposed, all `Sendable`:
 - Text documents: with `loadsTextDocuments: true`, `load` and `document(from:isLocal:)` turn a text file (`text/plain`, `text/css`, JavaScript, JSON, `text/vtt`) into a document whose body is one `pre` element holding its text, and whose `head` has a `style` element that wraps long lines (`textDocumentStyleSheet`), instead of `unsupportedMIMEType`.
   Off by default.
 
-Consumed: `DocumentTree` from `DocumentParser`; `HTMLTokenizer` from `HTMLParser`; `DOMTree` reads and `NodeID` from `DOM`; `MIMEType`, `ResourceMetadata`, and `MIMETypeSniffer` from `MIMESniffing`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`; `Fetcher`, `Request`, `Response`, `NetworkError`, and `HTTPNetwork` from `Fetch`.
+Consumed: `DocumentTree` from `DocumentParser`; `HTMLTokenizer` from `HTMLParser`; isomorphic decode, ASCII whitespace, and ASCII lowercase from `Infra`; `DOMTree` reads and `NodeID` from `DOM`; `MIMEType`, `ResourceMetadata`, and `MIMETypeSniffer` from `MIMESniffing`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`; `Fetcher`, `Request`, `Response`, `NetworkError`, and `HTTPNetwork` from `Fetch`.
 Foundation (`URLSession`, for `URLSessionTransport` only) from the system.
 
 ## Conformance

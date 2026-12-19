@@ -1,3 +1,4 @@
+import Infra
 import TextEncoding
 
 /// The HTML standard's "get an XML encoding": what the prescan falls back to when it runs out
@@ -23,7 +24,7 @@ enum XMLEncodingDeclaration {
     guard let end = bytes[position...].firstIndex(of: quoteMark) else { return nil }
     let potentialEncoding = bytes[position..<end]
     guard !potentialEncoding.contains(where: { $0 <= 0x20 }) else { return nil }
-    guard let encoding = Encoding(label: isomorphicDecoded(potentialEncoding)) else { return nil }
+    guard let encoding = Encoding(label: potentialEncoding.isomorphicDecoded()) else { return nil }
     return encoding == .utf16BE || encoding == .utf16LE ? .utf8 : encoding
   }
 
@@ -41,12 +42,5 @@ enum XMLEncodingDeclaration {
     while position < bytes.count, bytes[position] <= 0x20 {
       position += 1
     }
-  }
-
-  /// Each byte as the code point of the same value.
-  private static func isomorphicDecoded(_ bytes: ArraySlice<UInt8>) -> String {
-    var text = String.UnicodeScalarView()
-    text.append(contentsOf: bytes.map { Unicode.Scalar($0) })
-    return String(text)
   }
 }

@@ -1,3 +1,4 @@
+import Infra
 import TextEncoding
 
 /// The HTML standard's "algorithm for extracting a character encoding from a meta element":
@@ -34,7 +35,7 @@ enum MetaContentCharset {
       return encoding(named: rest[..<closing])
     }
     let rest = scalars[start...]
-    let end = rest.firstIndex { isASCIIWhitespace($0) || $0 == ";" } ?? scalars.count
+    let end = rest.firstIndex { $0.isASCIIWhitespace || $0 == ";" } ?? scalars.count
     return encoding(named: scalars[start..<end])
   }
 
@@ -44,7 +45,7 @@ enum MetaContentCharset {
     var index = start
     while index + word.count <= scalars.count {
       let candidate = scalars[index..<(index + word.count)]
-      if zip(candidate, word).allSatisfy({ asciiLowercased($0) == $1 }) {
+      if zip(candidate, word).allSatisfy({ $0.asciiLowercased == $1 }) {
         return index + word.count
       }
       index += 1
@@ -59,23 +60,8 @@ enum MetaContentCharset {
   }
 
   private static func skipASCIIWhitespace(in scalars: [Unicode.Scalar], at position: inout Int) {
-    while position < scalars.count, isASCIIWhitespace(scalars[position]) {
+    while position < scalars.count, scalars[position].isASCIIWhitespace {
       position += 1
     }
-  }
-
-  /// U+0009 TAB, U+000A LF, U+000C FF, U+000D CR, or U+0020 SPACE.
-  ///
-  /// https://infra.spec.whatwg.org/#ascii-whitespace
-  static func isASCIIWhitespace(_ scalar: Unicode.Scalar) -> Bool {
-    switch scalar {
-    case "\u{09}", "\u{0A}", "\u{0C}", "\u{0D}", "\u{20}": true
-    default: false
-    }
-  }
-
-  private static func asciiLowercased(_ scalar: Unicode.Scalar) -> Unicode.Scalar {
-    guard ("A"..."Z").contains(scalar) else { return scalar }
-    return Unicode.Scalar(UInt8(scalar.value) + 0x20)
   }
 }

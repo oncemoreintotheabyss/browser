@@ -1,0 +1,1 @@
+- DocumentLoader uses Infra's isomorphic decode, ASCII whitespace, and ASCII lowercase instead of its own copies.

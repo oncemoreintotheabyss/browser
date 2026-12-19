@@ -36,4 +36,12 @@ struct ByteTests {
       #expect(match == entry[1] as? Bool, "\(pair)")
     }
   }
+
+  @Test func asciiWhitespaceBytesAreTheUTF8OfASCIIWhitespace() throws {
+    for entry in try Fixtures.cases(Self.file, operation: "asciiWhitespaceByte") {
+      for byte in try Fixtures.bytes(entry[0]) {
+        #expect(byte.isASCIIWhitespaceByte == entry[1] as? Bool, "\(byte)")
+      }
+    }
+  }
 }

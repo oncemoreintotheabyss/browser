@@ -39,3 +39,13 @@ extension String {
     return tokens
   }
 }
+
+extension UInt8 {
+  /// Whether this byte is 0x09, 0x0A, 0x0C, 0x0D, or 0x20: the UTF-8 encoding of an ASCII
+  /// whitespace code point, for splitting a string's `utf8` view without decoding it.
+  ///
+  /// https://infra.spec.whatwg.org/#ascii-whitespace
+  @inlinable public var isASCIIWhitespaceByte: Bool {
+    self == 0x20 || self == 0x09 || self == 0x0A || self == 0x0C || self == 0x0D
+  }
+}

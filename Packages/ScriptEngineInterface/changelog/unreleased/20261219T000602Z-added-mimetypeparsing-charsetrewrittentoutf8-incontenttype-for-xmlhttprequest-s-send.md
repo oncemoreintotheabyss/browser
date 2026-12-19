@@ -1,0 +1,1 @@
+- Added MIMETypeParsing.charsetRewrittenToUTF8(inContentType:), for XMLHttpRequest's send().

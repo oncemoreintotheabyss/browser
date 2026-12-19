@@ -12,6 +12,13 @@ public protocol MIMETypeParsing {
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-extract-mime-type
   func extract(fromContentType value: String) -> ParsedMIMEType?
+
+  /// `value`, an author's `Content-Type`, parsed as a MIME type, with its `charset` parameter
+  /// set to `UTF-8` and serialized again; nil when it does not parse, has no `charset`, or
+  /// its `charset` is already `UTF-8` in any case, so the value stays as it is.
+  ///
+  /// https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send (step 4.4)
+  func charsetRewrittenToUTF8(inContentType value: String) -> String?
 }
 
 /// A parsed MIME type, as far as a realm's classes read it.

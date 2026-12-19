@@ -25,6 +25,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473); there is no `TransformStream`.
 `TextEncoder`, which only writes UTF-8: with the host's `TextEncodings`, UTF-8 encode and decode are theirs for every class, and `UTF8.js`'s copies serve only hosts without them.
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
+`atob()` and `btoa()` when the host has `Base64Encoding` (#1551): the page's forgiving-base64 decodes and encodes, and `Base64.js` throws `InvalidCharacterError` for a failure or a code point above U+00FF.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response with its body read whole, and `Response`'s `url` and `redirected` come from its URL list.
 Streamed bodies and aborting a fetch in flight are #1483.
 `XMLHttpRequest`, `XMLHttpRequestUpload`, and `ProgressEvent` when the host has `ResourceFetching` (#1596): requests go through the page's fetcher as `fetch()`'s do, in mode "cors", and the body is answered whole; `responseXML` and a `"document"` response are HTML only, and a synchronous request is answered by the fetcher's `fetchSynchronously` before `send()` returns (see Decisions).
@@ -48,7 +49,7 @@ Consumed: `ScriptEngineInterface`; `DOMTree`, `NodeID`, `DOMError`, and `NodeOrS
 None of its own: JavaScriptCore is Apple's, and the DOM's conformance is measured by web-platform-tests pages through the testharness adapter (#1343).
 Tests in `Tests/JavaScriptCoreEngineTests` run fixture scripts from `Tests/Fixtures/Scripts`, some against the page `Tests/Fixtures/Pages/bindings.html`, and check what they print and throw.
 Their selectors and computed style are fakes (`FakeSelectors.swift`), since the real ones are the page's.
-Their form encodings, MIME type parser, text encodings, and URL parser are the real ones, FormEncoding, MIMESniffing, TextEncoding, and WebURL (test-only dependencies), behind the seams (`PageForms.swift`, `PageMIMETypes.swift`, `PageEncodings.swift`, `PageURLs.swift`).
+Their form encodings, base64, MIME type parser, text encodings, and URL parser are the real ones, FormEncoding, Infra, MIMESniffing, TextEncoding, and WebURL (test-only dependencies), behind the seams (`PageForms.swift`, `PageBase64.swift`, `PageMIMETypes.swift`, `PageEncodings.swift`, `PageURLs.swift`).
 
 ## Decisions
 

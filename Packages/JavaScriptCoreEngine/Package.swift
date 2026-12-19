@@ -18,9 +18,10 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
     .package(path: "../ScriptEngineInterface"),
-    // Tests only: the page's form encodings, MIME type parser, text encodings, and URL
-    // parser, behind the host's seams.
+    // Tests only: the page's form encodings, base64, MIME type parser, text encodings, and
+    // URL parser, behind the host's seams.
     .package(path: "../FormEncoding"),
+    .package(path: "../Infra"),
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
@@ -39,8 +40,8 @@ let package = Package(
     .testTarget(
       name: "JavaScriptCoreEngineTests",
       dependencies: [
-        "DOM", "DocumentParser", "FormEncoding", "JavaScriptCoreEngine", "MIMESniffing",
-        "ScriptEngineInterface", "TextEncoding", "WebURL",
+        "DOM", "DocumentParser", "FormEncoding", "Infra", "JavaScriptCoreEngine",
+        "MIMESniffing", "ScriptEngineInterface", "TextEncoding", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

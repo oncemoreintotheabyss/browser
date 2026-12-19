@@ -45,6 +45,18 @@ import Testing
       ])
   }
 
+  @Test func openSetsTheUserNameAndPasswordOnTheURL() throws {
+    let fetcher = ManualFetcher()
+    try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-open-credentials.js")
+
+    #expect(
+      fetcher.requests.map(\.url) == [
+        "https://user:pass@example.org/dir/data.txt", "https://a:secret@example.org/data.txt",
+        "https://example.org/dir/data.txt",
+      ])
+    #expect(fetcher.requests.map(\.usesURLCredentials) == [true, true, false])
+  }
+
   @Test func eventsFollowTheRequestToItsEnd() throws {
     let fetcher = ManualFetcher()
     let timers = ManualTimers()

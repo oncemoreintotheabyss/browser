@@ -46,6 +46,12 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://fetch.spec.whatwg.org/#use-cors-preflight-flag
   public var usesCORSPreflight: Bool
 
+  /// The use-URL-credentials flag: a 401 is answered with the user name and password in the
+  /// URL. `XMLHttpRequest` sets it when its URL includes credentials.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-use-url-credentials-flag
+  public var usesURLCredentials: Bool
+
   public init(
     method: String = "GET",
     url: String,
@@ -58,7 +64,8 @@ public struct ResourceRequest: Equatable, Sendable {
     referrer: String = "client",
     referrerPolicy: String = "",
     integrity: String = "",
-    usesCORSPreflight: Bool = false
+    usesCORSPreflight: Bool = false,
+    usesURLCredentials: Bool = false
   ) {
     self.method = method
     self.url = url
@@ -72,5 +79,6 @@ public struct ResourceRequest: Equatable, Sendable {
     self.referrerPolicy = referrerPolicy
     self.integrity = integrity
     self.usesCORSPreflight = usesCORSPreflight
+    self.usesURLCredentials = usesURLCredentials
   }
 }

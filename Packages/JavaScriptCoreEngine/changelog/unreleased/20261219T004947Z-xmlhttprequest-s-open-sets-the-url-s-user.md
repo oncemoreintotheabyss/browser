@@ -1,0 +1,1 @@
+- XMLHttpRequest's open() sets the URL's user name and password, and send() asks Fetch to answer a 401 with them.

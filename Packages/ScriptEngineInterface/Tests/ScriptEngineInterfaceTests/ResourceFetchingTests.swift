@@ -58,6 +58,7 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(request.redirect == "follow")
     #expect(request.body == nil)
     #expect(!request.usesCORSPreflight)
+    #expect(!request.usesURLCredentials)
   }
 
   @Test func theFetcherAnswersThroughTheCompletion() {

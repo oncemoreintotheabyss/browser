@@ -43,7 +43,7 @@ Exposed, all `Sendable`:
 
 Cookie names, values, paths, and `Set-Cookie` and `Cookie` header values are byte strings carried as `String`s whose code points are the bytes, the isomorphic form `Fetch` uses for header values.
 
-Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules).
+Consumed: `WebURL` (URLs, hosts, origins, and its IDNA for the list's Unicode rules) and `Infra` (byte-lowercase and byte-case-insensitive match).
 Foundation and the SDK's `SQLite3` module from the system.
 
 ### For Fetch

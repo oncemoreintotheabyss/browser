@@ -1,3 +1,5 @@
+import Infra
+
 /// The byte-level text operations the cookie algorithms are written in.
 extension Collection<UInt8> {
   /// Without leading and trailing WSP (space and horizontal tab).
@@ -7,20 +9,10 @@ extension Collection<UInt8> {
     return Array(start.reversed().drop(while: isWhitespace).reversed())
   }
 
-  /// With ASCII uppercase letters lowercased; other bytes unchanged.
-  var asciiLowercased: [UInt8] {
-    map { (0x41...0x5A).contains($0) ? $0 + 0x20 : $0 }
-  }
-
-  /// Whether these bytes equal `text` with ASCII letters compared case-insensitively.
-  func equalsIgnoringASCIICase(_ text: String) -> Bool {
-    asciiLowercased == Array(text.utf8).asciiLowercased
-  }
-
   /// Whether these bytes begin with `text`, ASCII letters compared case-insensitively.
   func hasPrefixIgnoringASCIICase(_ text: String) -> Bool {
-    let prefix = Array(text.utf8).asciiLowercased
-    return count >= prefix.count && self.prefix(prefix.count).asciiLowercased == prefix
+    let prefix = text.utf8
+    return count >= prefix.count && self.prefix(prefix.count).isByteCaseInsensitiveMatch(prefix)
   }
 
   /// Whether any byte is a CTL other than horizontal tab: %x00-08 / %x0A-1F / %x7F.

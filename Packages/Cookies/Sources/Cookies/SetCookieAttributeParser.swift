@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 
 /// Turns one cookie-av string into an entry of the cookie-attribute-list:
 /// steps 4 to 7 of parsing the unparsed-attributes and sections 5.6.1 to
@@ -27,7 +28,7 @@ struct SetCookieAttributeParser {
     }
     guard value.count <= CookieLimits.attributeValueOctets else { return nil }
 
-    switch name.asciiLowercased {
+    switch name.byteLowercased() {
     case Array("domain".utf8): return domain(value)
     case Array("expires".utf8): return expires(value)
     case Array("httponly".utf8): return .httpOnly
@@ -66,7 +67,7 @@ struct SetCookieAttributeParser {
   /// 5.6.3
   private func domain(_ value: [UInt8]) -> CookieAttribute {
     let withoutDot = value.first == UInt8(ascii: ".") ? Array(value.dropFirst()) : value
-    return .domain(withoutDot.asciiLowercased)
+    return .domain(withoutDot.byteLowercased())
   }
 
   /// 5.6.4
@@ -79,7 +80,7 @@ struct SetCookieAttributeParser {
   /// 5.6.7
   private func sameSite(_ value: [UInt8]) -> CookieAttribute {
     let enforcement = SameSite.allCases.first {
-      $0 != .default && value.equalsIgnoringASCIICase($0.rawValue)
+      $0 != .default && value.isByteCaseInsensitiveMatch($0.rawValue.utf8)
     }
     return .sameSite(enforcement ?? .default)
   }

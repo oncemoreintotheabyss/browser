@@ -1,3 +1,5 @@
+import Infra
+
 /// The An+B notation of CSS Syntax Level 3, section 6 "The An+B
 /// microsyntax", as used by `:nth-child()` and its relatives.
 ///

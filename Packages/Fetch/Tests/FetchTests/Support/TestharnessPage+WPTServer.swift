@@ -15,7 +15,7 @@ extension TestharnessPage {
         engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
         computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-        fetcher: try WPTPageFetcher(pageURL: url, server: server))
+        base64: PageBase64(), fetcher: try WPTPageFetcher(pageURL: url, server: server))
       await slots.give()
       return results
     } catch {

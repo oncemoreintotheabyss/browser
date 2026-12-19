@@ -14,9 +14,13 @@ let package = Package(
       targets: ["DOM"]
     )
   ],
+  dependencies: [
+    .package(path: "../Infra")
+  ],
   targets: [
     .target(
       name: "DOM",
+      dependencies: ["Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

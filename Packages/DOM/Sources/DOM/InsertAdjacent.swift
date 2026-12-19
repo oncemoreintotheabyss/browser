@@ -1,3 +1,5 @@
+import Infra
+
 /// `Element.insertAdjacentElement()` and `insertAdjacentText()`: inserting
 /// before, at the start of, at the end of, or after an element.
 extension DOMTree {

@@ -1,3 +1,5 @@
+import Infra
+
 /// Finding elements among the descendants of a node. Each lookup returns the
 /// matches as they are right now, in tree order; the live collections scripts
 /// see are built on these by the bindings.

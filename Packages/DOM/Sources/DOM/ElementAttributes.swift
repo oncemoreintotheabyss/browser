@@ -1,3 +1,5 @@
+import Infra
+
 extension DOMTree {
   /// The attributes of the element `node`, in the order they were added.
   /// Empty when `node` is not an element.

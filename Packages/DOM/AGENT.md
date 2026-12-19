@@ -26,7 +26,7 @@ Exposed to other packages:
 - `AttributeNodeID`: a handle naming one `Attr` node, which is not a node of the tree (see "Attr nodes are a side table").
 - Ranges and selection, plain values: `BoundaryPoint`, `BoundaryPointPosition`, `StaticRange`, `TextPart`, `Selection`, `SelectionDirection`; on the tree, `index(of:)`, `length(of:)`, `position(of:relativeTo:)`, `precedes(_:_:)`, `isValid(_: StaticRange)`, `isContained(_:in:)`, `textParts(in:)`, and `string(of:)`.
 
-Consumed from other packages: nothing.
+Consumed from other packages: Infra's code point classes, ASCII case, and splitting on ASCII whitespace.
 
 What each consumer is expected to use:
 

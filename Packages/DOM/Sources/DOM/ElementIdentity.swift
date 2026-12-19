@@ -1,3 +1,5 @@
+import Infra
+
 extension DOMTree {
   /// The ID of the element `node`: the value of its `id` attribute, when it has
   /// one that is not empty. Nil otherwise, and when `node` is not an element.
@@ -100,9 +102,8 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-ordered-set-parser
   static func parseOrderedSet(_ input: String) -> [String] {
     var tokens: [String] = []
-    for token in input.unicodeScalars.split(whereSeparator: NameValidation.isASCIIWhitespace) {
-      let token = String(token)
-      if !tokens.contains(token) { tokens.append(token) }
+    for token in input.splitOnASCIIWhitespace() where !tokens.contains(token) {
+      tokens.append(token)
     }
     return tokens
   }

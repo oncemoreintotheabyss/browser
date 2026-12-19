@@ -1,0 +1,1 @@
+- Made Infra's code point classes inlinable, for tokenizers that call them per code point.

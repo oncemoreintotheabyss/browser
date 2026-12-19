@@ -17,12 +17,13 @@ let package = Package(
   dependencies: [
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
+    .package(path: "../Infra"),
     .package(path: "../TextEncoding"),
   ],
   targets: [
     .target(
       name: "CSSParser",
-      dependencies: ["TextEncoding"],
+      dependencies: ["Infra", "TextEncoding"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

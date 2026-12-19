@@ -1,0 +1,1 @@
+- CSSParser uses Infra's ASCII case operations instead of its own copies.

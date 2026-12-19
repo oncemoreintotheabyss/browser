@@ -1,3 +1,5 @@
+import Infra
+
 extension CSSSyntaxParser {
   /// "Consume a declaration" (section 5.5.6).
   ///
@@ -32,7 +34,7 @@ extension CSSSyntaxParser {
     } else if Self.hasCurlyBracketBlockAmongOtherValues(value) {
       // A top-level `{}`-block is only allowed as the whole value.
       return nil
-    } else if name.isASCIICaseInsensitiveMatch(for: "unicode-range") {
+    } else if name.isASCIICaseInsensitiveMatch("unicode-range") {
       declaration.value = consumeUnicodeRangeValue(in: valueRange)
     }
     return declaration
@@ -80,7 +82,7 @@ extension CSSSyntaxParser {
   /// - Returns: Whether there was one.
   private static func removeImportant(from value: inout [CSSComponentValue]) -> Bool {
     guard case .identifier(let name) = value.last?.tokenKind,
-      name.isASCIICaseInsensitiveMatch(for: "important")
+      name.isASCIICaseInsensitiveMatch("important")
     else { return false }
     // Whitespace is allowed between the `!` and the `important`.
     guard

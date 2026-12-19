@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 
 /// `counter-reset`, `counter-increment`, and `counter-set`: CSS Lists 3,
 /// sections 4.1 and 4.2. They are read by Style itself, not `StyleOutput`.

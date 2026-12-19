@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Selectors
 
 /// `SelectorTree` for a `DOMTree`: what lets `Selectors` match against the
@@ -128,14 +129,9 @@ public struct DOMSelectorTree: SelectorTree {
     guard let classes = tree.attribute(localName: "class", namespace: nil, of: element) else {
       return false
     }
-    return classes.utf8.split(whereSeparator: Self.isASCIIWhitespace).contains {
+    return classes.utf8.split(whereSeparator: \.isASCIIWhitespaceByte).contains {
       condition(Substring($0))
     }
-  }
-
-  @inlinable
-  static func isASCIIWhitespace(_ byte: UInt8) -> Bool {
-    byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0C || byte == 0x0D
   }
 
   @inlinable

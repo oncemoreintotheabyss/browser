@@ -1,4 +1,5 @@
 import CSSParser
+import Infra
 
 /// A position in a declaration's value, for matching it against a
 /// property's grammar.

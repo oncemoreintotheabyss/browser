@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Selectors
 
 /// A counting Bloom filter of the local names, IDs, and classes of the
@@ -31,7 +32,7 @@ struct AncestorFilter {
     if let classes = tree.attribute(localName: "class", namespace: nil, of: element) {
       // Each class hashed from the attribute's bytes, without making a
       // string of it.
-      for name in classes.utf8.split(whereSeparator: RuleSet.isASCIIWhitespace) {
+      for name in classes.utf8.split(whereSeparator: \.isASCIIWhitespaceByte) {
         hashes.append(hash(bytes: name))
       }
     }

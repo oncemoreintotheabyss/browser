@@ -11,7 +11,7 @@ Not here: tokenizing and parsing CSS syntax (`CSSParser`), selectors (`Selectors
 
 ## Contract
 
-Consumed: `CSSParser` (rules, declarations, component values), `Selectors` (selector lists, matching, specificity, bucket keys), `DOM` (`DOMTree`, `NodeID`), `StyleOutput` (`ComputedStyle`, `StyledTree`), and `Typesetting` (`TextMeasuring`, `FontRequest`, `FontMetrics`, `Paragraph`, for font metrics).
+Consumed: `CSSParser` (rules, declarations, component values), `Selectors` (selector lists, matching, specificity, bucket keys), `DOM` (`DOMTree`, `NodeID`), `Infra` (ASCII lowercase, ASCII whitespace bytes), `StyleOutput` (`ComputedStyle`, `StyledTree`), and `Typesetting` (`TextMeasuring`, `FontRequest`, `FontMetrics`, `Paragraph`, for font metrics).
 
 Exposed:
 

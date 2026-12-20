@@ -61,11 +61,11 @@ struct WindowDrawersTests {
 
   @Test
   func `the address capsule clears the leading drawer's toggle when that drawer is closed`() {
-    #expect(drawers.addressCapsuleInset == 12)
+    #expect(drawers.addressCapsuleLeadingInset == 12)
 
     drawers.toggle(.tabs)
 
-    #expect(drawers.addressCapsuleInset == 56)
+    #expect(drawers.addressCapsuleLeadingInset == 56)
   }
 
   @Test

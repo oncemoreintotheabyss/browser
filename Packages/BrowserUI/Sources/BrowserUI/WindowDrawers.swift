@@ -71,7 +71,7 @@ final class WindowDrawers {
   /// How far the address capsule sits from the page's left edge: past the
   /// leading drawer's toggle when that drawer is closed and the toggle
   /// floats over the page.
-  var addressCapsuleInset: CGFloat {
+  var addressCapsuleLeadingInset: CGFloat {
     isOpen(leadingDrawer) ? Self.margin : Self.margin + Self.toggleSize + 8
   }
 

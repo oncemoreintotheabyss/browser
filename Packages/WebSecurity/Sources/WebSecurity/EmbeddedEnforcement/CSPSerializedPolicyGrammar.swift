@@ -1,3 +1,5 @@
+import Infra
+
 /// CSP's `serialized-policy` grammar (section 2.2), for values that are sent as a header.
 ///
 /// https://w3c.github.io/webappsec-csp/#grammardef-serialized-policy
@@ -7,7 +9,7 @@ enum CSPSerializedPolicyGrammar {
   /// separate tokens: the value is reflected in the `Sec-Required-CSP` header, and a header
   /// value holds no CR or LF.
   static func isSerializedPolicy(_ value: String) -> Bool {
-    let segments = value.split(separator: ";", omittingEmptySubsequences: false)
+    let segments = value.strictlySplit(on: ";")
     for (index, segment) in segments.enumerated() {
       let words = segment.split(whereSeparator: { $0 == " " || $0 == "\t" })
       if words.isEmpty, index > 0, segment.allSatisfy({ $0 == " " || $0 == "\t" }) { continue }

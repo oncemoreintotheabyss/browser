@@ -60,7 +60,7 @@ Permissions Policy ([spec](https://w3c.github.io/webappsec-permissions-policy/),
   `PermissionsPolicyDeclaredOrigin.of(documentOrigin:isDocumentOriginSandboxed:sandbox:hasSrcdoc:src:)` (7.2's declared origin).
 - `PermissionsPolicy.Container.potentialViolations(declaredOrigin:allowAttribute:srcAttribute:)` (9.12), returning `PermissionsPolicyPotentialViolation`s (`feature`, `disposition`, `endpoint`, `allowAttribute`, `srcAttribute`; 9.14) to report.
 
-Consumed: `WebURL` (URLs and origins, which Fetch also passes around), Foundation, CryptoKit (hash sources), and the system SQLite (`SQLite3`).
+Consumed: `WebURL` (URLs and origins, which Fetch also passes around), `Infra` (strictly split, code unit prefix and suffix), Foundation, CryptoKit (hash sources), and the system SQLite (`SQLite3`).
 
 ## Integration
 

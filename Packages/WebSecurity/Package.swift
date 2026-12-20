@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../Infra"),
     .package(path: "../WebURL"),
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
@@ -29,7 +30,7 @@ let package = Package(
   targets: [
     .target(
       name: "WebSecurity",
-      dependencies: ["WebURL"],
+      dependencies: ["Infra", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

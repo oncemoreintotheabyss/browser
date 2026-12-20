@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// Secure Contexts' "potentially trustworthy" origins and URLs, with the choices the spec leaves
@@ -56,7 +57,7 @@ public struct Trustworthiness: Sendable, Hashable {
   static func isLocalhost(_ host: WebURL.Host) -> Bool {
     guard case .domain(let domain) = host else { return false }
 
-    let name = domain.hasSuffix(".") ? String(domain.dropLast()) : domain
-    return name == "localhost" || name.hasSuffix(".localhost")
+    let name = ".".isCodeUnitSuffix(of: domain) ? String(domain.dropLast()) : domain
+    return name == "localhost" || ".localhost".isCodeUnitSuffix(of: name)
   }
 }

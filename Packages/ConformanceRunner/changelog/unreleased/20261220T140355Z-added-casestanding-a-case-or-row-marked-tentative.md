@@ -1,0 +1,1 @@
+- Added CaseStanding: a case or row marked tentative or proposal is counted again, by standing, in the record's standings.

@@ -8,7 +8,9 @@ struct DecidedResults {
     let notSupported = Self.notSupported(decisions)
     self.results = results.map { result in
       guard let decision = notSupported[result.id] else { return result }
-      return CaseResult(id: result.id, outcome: .skip(.notSupported(decision: decision)))
+      var decided = result
+      decided.outcome = .skip(.notSupported(decision: decision))
+      return decided
     }
     let ids = Set(results.map(\.id))
     for decision in decisions where !ids.contains(decision.id) {

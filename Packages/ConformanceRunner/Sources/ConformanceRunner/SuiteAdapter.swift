@@ -1,12 +1,14 @@
 /// One case an adapter found: a stable ID, which an expected-failure list names on one line,
-/// and what the package needs to run it.
+/// what the package needs to run it, and its standing when it differs from the row's spec.
 public struct TestCase<Input> {
   public var id: String
   public var input: Input
+  public var standing: CaseStanding?
 
-  public init(id: String, input: Input) {
+  public init(id: String, input: Input, standing: CaseStanding? = nil) {
     self.id = id
     self.input = input
+    self.standing = standing
   }
 }
 

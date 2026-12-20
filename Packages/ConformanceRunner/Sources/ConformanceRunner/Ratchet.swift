@@ -77,7 +77,9 @@ public struct Ratchet: Sendable {
     guard environment.requiresTestServer else { return results }
     return results.map { result in
       guard result.outcome == .skip(.needsTestServer) else { return result }
-      return CaseResult(id: result.id, outcome: .error("needs a test server, and none is running"))
+      var judged = result
+      judged.outcome = .error("needs a test server, and none is running")
+      return judged
     }
   }
 
@@ -87,7 +89,7 @@ public struct Ratchet: Sendable {
   ) throws {
     let decided = DecidedResults(undecided, decisions: decisions)
     let problems = problems + decided.problems
-    let results = judged(decided.results)
+    let results = judged(row.standingOfEachCase(decided.results))
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)

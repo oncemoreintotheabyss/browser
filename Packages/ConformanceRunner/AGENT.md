@@ -19,16 +19,20 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
   `isRun` (not a skip) and `isFailure` (fail or error).
 - `SkipReason`: `.needsFeature(String)`, `.needsScripting`, `.needsTestServer`, `.notSupported(decision:)` (decided against, with where: issue 1352), `.other(String)`; `description` is the text the report shows.
   A reason with empty text is not given (`isGiven`).
-- `TestCase<Input>`: a stable `id` and the `input` the package runs.
+- `TestCase<Input>`: a stable `id`, the `input` the package runs, and an optional `standing`, which its `CaseResult` keeps.
   `CaseID.oneLine(_:...)` joins parts with a spaced vertical bar and escapes what cannot sit on one line of a list.
 - `SuiteAdapter`: `cases() throws -> [TestCase<Input>]`, every case of one upstream file or directory, in suite order, skipped ones included.
   `corrected(_:by:)` makes the case an `Erratum` corrects, or nil (the default) when the format cannot state one.
 - `JSONDataFile<Entry: Decodable>(file:preparing:id:)`: the adapter for a JSON data file whose top level is an array of cases; strings in the array are comments.
   A repeated ID gets a space and `(2)`, `(3)`, … in suite order.
   An erratum's `corrected` is the whole case as it should read.
-- `ReportRow(name:area:suite:path:spec:)`: the report row and the upstream file or directory it measures.
+- `ReportRow(name:area:suite:path:spec:standing:)`: the report row and the upstream file or directory it measures.
   `ReportRow.Area` lists the report's areas.
   `spec`, optional, is the browser-specs shortname of the spec the row measures, which the report uses to show the spec's standing upstream.
+  `standing`, optional, is the standing of every case that gives none of its own.
+- `CaseStanding`: `.proposal` (a test262 feature below stage 4, or `staging/`) or `.tentative` (web-platform-tests' `.tentative.` files and `tentative/` folders), for a case whose standing differs from its row's spec.
+  `CaseStanding(webPlatformTestPath:)` reads a web-platform-tests path; a package passes it as the row's `standing` for a file, or as each case's for a directory.
+  `CaseResult(id:outcome:standing:)` and `TestCase(id:input:standing:)` carry a case's own.
 - `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, `Tests/UpstreamErrata/`, `Tests/SupportDecisions/`, and `Tests/ConformanceResults/` of a package.
   `PackageFolders(containing: #filePath)` finds the package; `upstream(_:)` is a row's file in its suite; `expectedFailureList(for:)` is `Tests/ExpectedFailures/<suite>/<path>.txt`; `upstreamErrataList(for:)` is `Tests/UpstreamErrata/<suite>/<path>.json`; `supportDecisionList(for:)` is `Tests/SupportDecisions/<suite>/<path>.json`.
   `keepingLists(under:)` is for two checks of the same files, such as JSLexer's `Tokenize` and `Reject`: each keeps its lists in `Tests/ExpectedFailures/<name>/<suite>/<path>.txt`.
@@ -58,8 +62,9 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 ### The record
 
 One JSON file per row and path in `Tests/ConformanceResults/`, committed, named after the row's name and path with a digest of both, as the retired `ConformanceResult` template named it.
-Its fields are `area`, `name`, `package`, `path`, `revision`, `suite`, `passing`, `total`, `expectedFailures`, `upstreamTotal`, `errata`, `errors`, `skipped`, `skipReasons` (count per reason text), and `spec` when the row names one.
+Its fields are `area`, `name`, `package`, `path`, `revision`, `suite`, `passing`, `total`, `expectedFailures`, `upstreamTotal`, `errata`, `errors`, `skipped`, `skipReasons` (count per reason text), `spec` when the row names one, and `standings` when any case has a standing.
 `total` is the cases run (pass, fail, error); `passing` the passes; `upstreamTotal` adds the skips.
+`standings` gives, for each standing its cases have (`proposal`, `tentative`), their own `passing`, `total`, and `upstreamTotal`; those cases are in the row's counts too, so the report subtracts them for conformance to the standard.
 Every run writes it, so a check whose results changed fails and leaves the updated file to commit.
 
 ## Conformance

@@ -5,7 +5,7 @@ import Infra
 struct IPv4Parser: Sendable {
   /// Parses an ASCII string such as `192.168.0.1`, `0x7f.1`, or `2130706433`.
   func parse(_ input: String) -> WebURL.IPv4Address? {
-    var parts = input.split(separator: ".", omittingEmptySubsequences: false)
+    var parts = input.strictlySplit(on: ".")
     if parts.last?.isEmpty == true, parts.count > 1 {
       parts.removeLast()
     }
@@ -35,7 +35,7 @@ struct IPv4Parser: Sendable {
   /// host parser treat the whole domain as an IPv4 address.
   /// https://url.spec.whatwg.org/#ends-in-a-number-checker
   func endsInANumber(_ input: String) -> Bool {
-    var parts = input.split(separator: ".", omittingEmptySubsequences: false)
+    var parts = input.strictlySplit(on: ".")
     if parts.last?.isEmpty == true {
       parts.removeLast()
     }
@@ -50,10 +50,10 @@ struct IPv4Parser: Sendable {
   /// leading `0x`. A value too large for 64 bits saturates, which every caller
   /// then rejects as out of range.
   /// https://url.spec.whatwg.org/#ipv4-number-parser
-  func parseNumber(_ input: Substring) -> UInt64? {
+  func parseNumber(_ input: String) -> UInt64? {
     guard !input.isEmpty else { return nil }
 
-    var digits = input
+    var digits = Substring(input)
     var radix: UInt64 = 10
     if digits.count >= 2, digits.hasPrefix("0x") || digits.hasPrefix("0X") {
       digits = digits.dropFirst(2)

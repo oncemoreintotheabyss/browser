@@ -1,0 +1,1 @@
+- WebURL's IPv4 parser and ends-in-a-number checker split on dots with Infra's strictly split instead of their own.

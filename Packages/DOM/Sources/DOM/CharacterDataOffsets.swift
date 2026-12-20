@@ -1,3 +1,5 @@
+import Infra
+
 /// The `CharacterData` methods that take offsets. Offsets and counts are in
 /// UTF-16 code units, as scripts see strings. An offset that would split a
 /// surrogate pair leaves half of it, which a Swift `String` cannot hold, so
@@ -25,8 +27,8 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-cd-substring
   public func substringData(of node: NodeID, offset: Int, count: Int) throws(DOMError) -> String? {
     guard let data = data(of: node) else { return nil }
-    let range = try codeUnitRange(of: data, offset: offset, count: count)
-    return String(decoding: Array(data.utf16[range]), as: UTF16.self)
+    let length = try codeUnitCount(of: data, offset: offset, count: count)
+    return data.codeUnitSubstring(from: offset, length: length)
   }
 
   /// Adds `data` at the end of the data of `node`, as
@@ -84,6 +86,17 @@ extension DOMTree {
     setData(String(decoding: replaced, as: UTF16.self), of: node)
   }
 
+  /// How many code units of `data` from `offset` there are to take: `count`,
+  /// or to the end when the data ends first or `count` is negative.
+  ///
+  /// Throws `indexSize` when `offset` is negative or past the end.
+  func codeUnitCount(of data: String, offset: Int, count: Int) throws(DOMError) -> Int {
+    let length = data.utf16.count
+    guard offset >= 0, offset <= length else { throw .indexSize }
+    let available = length - offset
+    return count < 0 || count > available ? available : count
+  }
+
   /// The code units of `data` from `offset`, `count` of them or to the end.
   ///
   /// Throws `indexSize` when `offset` is negative or past the end.
@@ -92,11 +105,8 @@ extension DOMTree {
     offset: Int,
     count: Int
   ) throws(DOMError) -> Range<String.Index> {
+    let taken = try codeUnitCount(of: data, offset: offset, count: count)
     let units = data.utf16
-    let length = units.count
-    guard offset >= 0, offset <= length else { throw .indexSize }
-    let available = length - offset
-    let taken = count < 0 || count > available ? available : count
     let start = units.index(units.startIndex, offsetBy: offset)
     return start..<units.index(start, offsetBy: taken)
   }

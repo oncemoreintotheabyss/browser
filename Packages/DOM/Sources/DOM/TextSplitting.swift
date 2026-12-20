@@ -1,3 +1,5 @@
+import Infra
+
 /// The `Text` methods beyond `CharacterData`'s: splitting a text node in two,
 /// and reading the run of text nodes it belongs to.
 extension DOMTree {
@@ -14,8 +16,8 @@ extension DOMTree {
   /// https://dom.spec.whatwg.org/#concept-text-split
   public mutating func splitText(_ node: NodeID, at offset: Int) throws(DOMError) -> NodeID? {
     guard kind(of: node).isText, let data = data(of: node) else { return nil }
-    let range = try codeUnitRange(of: data, offset: offset, count: -1)
-    let rest = String(decoding: Array(data.utf16[range]), as: UTF16.self)
+    let length = try codeUnitCount(of: data, offset: offset, count: -1)
+    let rest = data.codeUnitSubstring(from: offset, length: length)
     let newNode = createTextNode(rest, in: node)
     if let parent = parent(of: node) {
       let next = nextSibling(of: node)

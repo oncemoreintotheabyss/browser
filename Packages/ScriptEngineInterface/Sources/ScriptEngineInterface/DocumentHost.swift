@@ -3,8 +3,8 @@ import DocumentParser
 
 /// The document a window realm's scripts read and change, and what an engine's DOM
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
-/// page's Fetch, the parsers and encodings of URLs, forms, and MIME types, the text
-/// encodings, base64, and the page's cookies.
+/// page's Fetch, the parsers and encodings of URLs, URL patterns, forms, and MIME types,
+/// the text encodings, base64, and the page's cookies.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -33,6 +33,9 @@ public final class DocumentHost {
 
   /// The URL parser. Without it, the realm has no `Request` class.
   public let urls: (any URLParsing)?
+
+  /// The URL patterns. Without them, the realm has no `URLPattern` class.
+  public let urlPatterns: (any URLPatternCompiling)?
 
   /// The page's Fetch. Without it, the realm has no `fetch()`.
   public let fetcher: (any ResourceFetching)?
@@ -64,6 +67,7 @@ public final class DocumentHost {
     timers: (any TimerScheduling)? = nil,
     headerRules: (any FetchHeaderRules)? = nil,
     urls: (any URLParsing)? = nil,
+    urlPatterns: (any URLPatternCompiling)? = nil,
     fetcher: (any ResourceFetching)? = nil,
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
@@ -78,6 +82,7 @@ public final class DocumentHost {
     self.timers = timers
     self.headerRules = headerRules
     self.urls = urls
+    self.urlPatterns = urlPatterns
     self.fetcher = fetcher
     self.forms = forms
     self.mimeTypes = mimeTypes

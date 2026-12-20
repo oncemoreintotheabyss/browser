@@ -1,0 +1,1 @@
+- Made FontDaemon public, so every package's font daemon calls share one lock.

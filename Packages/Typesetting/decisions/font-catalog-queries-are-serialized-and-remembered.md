@@ -7,6 +7,7 @@ Locking only the catalog's query was not enough (#617): samples of SwiftEngine's
 With every such call behind the one lock, SwiftEngine's tests ran 150 times without a hang, against 3 hangs in 21 runs before.
 A standalone program making the same calls from a dozen threads did not hang in 350 runs, so the trigger is more than concurrency alone, but serializing the calls removes it.
 Rejected: serializing the tests that touch fonts, since the app styles and draws pages concurrently too.
+`FontDaemon` is public because the lock only works if it is the only one: Raster makes fonts by name too, and a lock of its own would still let its call and one of ours be in flight together.
 `SystemFontCatalog` also keeps each family's faces for the life of the process.
 Known limit: a font installed while the process runs is not seen.
 Add invalidation on `kCTFontManagerRegisteredFontsChangedNotification` when the browser can install fonts.

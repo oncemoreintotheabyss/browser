@@ -20,5 +20,15 @@
   "identical": [
     [["a", "a"], true], [["a", "A"], false], [["Ä", "Ä"], false],
     [["K", "K"], false], [["", ""], true]
+  ],
+  "codeUnitPrefix": [
+    [["ab", "abc"], true], [["abc", "ab"], false], [["", ""], true], [["", "a"], true],
+    [["a", "ba"], false], [["A", "Ä"], true], [["Ä", "Ä"], false],
+    [["😀", "😀a"], true], [["😀", "😁"], false]
+  ],
+  "codeUnitSuffix": [
+    [["bc", "abc"], true], [["abc", "bc"], false], [["", ""], true], [["", "a"], true],
+    [["a", "ab"], false], [["̈", "Ä"], true], [["Ä", "Ä"], false],
+    [["😀", "a😀"], true], [["😀", "😁"], false]
   ]
 }

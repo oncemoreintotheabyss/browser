@@ -25,8 +25,6 @@ import WPTSubtests
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or
   /// run through the data file they read, whose cases are reported instead.
   static let filesRunHere: Set<String> = [
-    "cors/access-control-expose-headers-parsing.window.js",
-    "cors/cors-safelisted-request-header.any.js",
     "fetch/api/basic/error-after-response.any.js",
     "fetch/api/basic/stream-response.any.js",
     "fetch/api/crashtests/huge-fetch.any.js",

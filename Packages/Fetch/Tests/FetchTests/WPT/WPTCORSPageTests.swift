@@ -1,9 +1,9 @@
 import Testing
 
-/// web-platform-tests' top-level `cors/` pages that use `XMLHttpRequest` and need no frames or
-/// script elements, run whole through `WPTTestharness` as `WPTXMLHttpRequestTests` runs `xhr/`:
-/// in JavaScriptCore, where the bindings' `XMLHttpRequest` sends its requests through this
-/// package's `Fetcher` to wptserve (`WPTPageFetcher`). `preflight-cache.htm` is not run: its
+/// web-platform-tests' top-level `cors/` pages that use `XMLHttpRequest` or `fetch()` and need no
+/// frames or script elements, run whole through `WPTTestharness` as `WPTXMLHttpRequestTests`
+/// runs `xhr/`: in JavaScriptCore, where the bindings' `XMLHttpRequest` and `fetch()` send their
+/// requests through this package's `Fetcher` to wptserve (`WPTPageFetcher`). `preflight-cache.htm` is not run: its
 /// preflight cache entry expires on the wall clock while the page waits on its virtual one, so
 /// it passes or fails by load (#1703). A subtest `WPTSubtestCounter` counts
 /// beyond those the page registered fails, so a file's total does not shrink.
@@ -13,9 +13,11 @@ struct WPTCORSPageTests {
   /// The `cors/` pages run here.
   static let files = [
     "cors/304.htm",
+    "cors/access-control-expose-headers-parsing.window.js",
     "cors/basic.htm",
     "cors/client-hint-request-headers-2.tentative.htm",
     "cors/client-hint-request-headers.htm",
+    "cors/cors-safelisted-request-header.any.js",
     "cors/credentials-flag.htm",
     "cors/late-upload-events.htm",
     "cors/origin.htm",

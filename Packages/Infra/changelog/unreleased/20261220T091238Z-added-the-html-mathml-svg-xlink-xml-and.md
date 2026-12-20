@@ -1,0 +1,1 @@
+- Added the HTML, MathML, SVG, XLink, XML, and XMLNS namespaces.

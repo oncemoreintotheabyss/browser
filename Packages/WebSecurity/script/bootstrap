@@ -15,5 +15,7 @@ cd "$(dirname "$0")/.."
 # dimensions common/security-features defines. common and resources are there
 # so the files not run yet can have their subtests counted. document-policy,
 # hsts, https-upgrades, sanitizer-api, trusted-types, and x-frame-options are
-# only counted so far (#928).
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common content-security-policy document-policy hsts https-upgrades mixed-content permissions-policy resources sanitizer-api secure-contexts trusted-types upgrade-insecure-requests x-frame-options
+# only counted so far (#928). interfaces holds the IDL the idlharness files
+# load: without it those files count fewer subtests, whatever other packages
+# fetched.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 common content-security-policy document-policy hsts https-upgrades interfaces mixed-content permissions-policy resources sanitizer-api secure-contexts trusted-types upgrade-insecure-requests x-frame-options

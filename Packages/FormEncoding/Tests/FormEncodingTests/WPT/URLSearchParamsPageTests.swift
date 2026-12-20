@@ -8,8 +8,8 @@ import WPTTestharness
 /// files, run whole as a browser would: through `WPTTestharness`, in JavaScriptCore with its
 /// `URLSearchParams` and `URL` classes over this package's urlencoded parser and serializer
 /// (`PageForms`) and WebURL's parser (`PageURLs`), and its `Request` and `Response` over
-/// Fetch's header rules (`PageHeaderRules`) and MIMESniffing's parser (`PageMIMETypes`),
-/// judged by upstream's `testharness.js`.
+/// Fetch's header rules (`PageHeaderRules`) and MIMESniffing's parser (`PageMIMETypes`), and
+/// UTF-8 from TextEncoding (`PageEncodings`), judged by upstream's `testharness.js`.
 @Suite struct URLSearchParamsPageTests {
   static let files = [
     "urlencoded-parser.any.js",
@@ -34,7 +34,7 @@ import WPTTestharness
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
-      forms: PageForms(), mimeTypes: PageMIMETypes())
+      forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings())
     try WPTRatchet.check(results, path: path)
   }
 }

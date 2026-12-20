@@ -18,4 +18,7 @@ cd "$(dirname "$0")/.."
 # beacon, clear-site-data, client-hints, cors, eventsource,
 # subresource-integrity, and xhr are built on Fetch and counted here, not run
 # yet.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 beacon clear-site-data client-hints common cors eventsource fetch mimesniff/mime-types mixed-content referrer-policy resources subresource-integrity tools upgrade-insecure-requests xhr
+# interfaces holds the IDL the idlharness files load, and permissions-policy
+# the helper xhr/xmlhttprequest-sync-default-permissions-policy loads: without
+# them those files count fewer subtests, whatever other packages fetched.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 beacon clear-site-data client-hints common cors eventsource fetch interfaces mimesniff/mime-types mixed-content permissions-policy referrer-policy resources subresource-integrity tools upgrade-insecure-requests xhr

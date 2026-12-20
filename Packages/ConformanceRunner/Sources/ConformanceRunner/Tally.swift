@@ -6,10 +6,15 @@ struct Tally: Equatable {
   var skipped = 0
   /// How many cases each reason skipped, by the reason's text.
   var skipReasons: [String: Int] = [:]
+  /// The cases whose standing differs from the row's spec, counted again by standing.
+  var standings: [CaseStanding: StandingCounts] = [:]
 
   init(_ results: [CaseResult]) {
     for result in results {
       count(result.outcome)
+      if let standing = result.standing {
+        standings[standing, default: StandingCounts()].count(result.outcome)
+      }
     }
   }
 

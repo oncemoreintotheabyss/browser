@@ -19,6 +19,9 @@ struct ResultRecord: Codable, Equatable {
   var skipped: Int
   /// The browser-specs shortname of the spec the row measures; left out of the file when nil.
   var spec: String?
+  /// The cases whose standing differs from the spec's, by standing (`proposal`, `tentative`),
+  /// also counted in the row's own counts; left out of the file when there are none.
+  var standings: [String: StandingCounts]?
   var suite: String
   /// The cases run: passing, failing, and errors.
   var total: Int
@@ -41,6 +44,9 @@ struct ResultRecord: Codable, Equatable {
     skipReasons = tally.skipReasons
     skipped = tally.skipped
     spec = row.spec
+    standings =
+      tally.standings.isEmpty
+      ? nil : Dictionary(uniqueKeysWithValues: tally.standings.map { ($0.key.rawValue, $0.value) })
     suite = row.suite
     total = tally.total
     upstreamTotal = tally.total + tally.skipped

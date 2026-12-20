@@ -31,11 +31,29 @@ public struct ReportRow: Hashable, Sendable {
   /// does not say.
   public var spec: String?
 
-  public init(name: String, area: Area, suite: String, path: String, spec: String? = nil) {
+  /// The standing of every case of the row whose own standing is not given, when it differs
+  /// from the spec's: for a web-platform-tests file, `CaseStanding(webPlatformTestPath: path)`.
+  public var standing: CaseStanding?
+
+  public init(
+    name: String, area: Area, suite: String, path: String, spec: String? = nil,
+    standing: CaseStanding? = nil
+  ) {
     self.name = name
     self.area = area
     self.suite = suite
     self.path = path
     self.spec = spec
+    self.standing = standing
+  }
+
+  /// The results, each with its standing: its own, else the row's.
+  func standingOfEachCase(_ results: [CaseResult]) -> [CaseResult] {
+    guard let standing else { return results }
+    return results.map { result in
+      var placed = result
+      placed.standing = result.standing ?? standing
+      return placed
+    }
   }
 }

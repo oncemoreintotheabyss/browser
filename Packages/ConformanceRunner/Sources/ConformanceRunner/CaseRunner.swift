@@ -28,13 +28,15 @@ struct CaseRunner<Adapter: SuiteAdapter> {
     for testCase in cases {
       if let decision = notSupported[testCase.id] {
         let outcome = Outcome.skip(.notSupported(decision: decision))
-        run.results.append(CaseResult(id: testCase.id, outcome: outcome))
+        run.results.append(
+          CaseResult(id: testCase.id, outcome: outcome, standing: testCase.standing))
         continue
       }
       let erratum = errataByID[testCase.id]
       let outcome = await self.outcome(
         of: testCase, erratum: erratum, body, problems: &run.problems)
-      run.results.append(CaseResult(id: testCase.id, outcome: outcome))
+      run.results.append(
+        CaseResult(id: testCase.id, outcome: outcome, standing: testCase.standing))
       run.errataApplied += erratum == nil ? 0 : 1
     }
     let ids = Set(cases.map(\.id))

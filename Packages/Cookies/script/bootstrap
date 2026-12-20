@@ -17,5 +17,7 @@ cd "$(dirname "$0")/.."
 # at the commit the repo's other packages pin, so the cache is shared. Some cookies
 # cases are ported; the cookiestore files that run in a window run whole, with the
 # harness in resources; the rest of the test files are counted, not run.
+# interfaces holds the IDL the idlharness files load: without it those files
+# count fewer subtests, whatever other packages fetched.
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 cookies \
-  cookiestore resources storage-access-api
+  cookiestore interfaces resources storage-access-api

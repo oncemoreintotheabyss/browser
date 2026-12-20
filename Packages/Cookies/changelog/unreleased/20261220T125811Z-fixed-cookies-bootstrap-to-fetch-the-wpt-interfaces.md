@@ -1,0 +1,1 @@
+- Fixed Cookies' bootstrap to fetch the WPT interfaces folder its idlharness ratchets read.

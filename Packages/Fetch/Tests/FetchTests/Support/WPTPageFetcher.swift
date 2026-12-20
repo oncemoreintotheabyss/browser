@@ -1,3 +1,4 @@
+import Cookies
 import ScriptEngineInterface
 import Testing
 import WebURL
@@ -28,6 +29,7 @@ final class WPTPageFetcher: ResourceFetching {
     self.ports = ports
     fetcher = Fetcher(
       network: UsualPortsNetwork(network: try server.network(), ports: ports),
+      cookieStore: InMemoryCookieStore(),
       javaScriptSyntax: JSParserSyntaxCheck())
     let url = try #require(WebURL(pageURL))
     self.pageURL = Self.moved(url, toRun: true, ports: ports)

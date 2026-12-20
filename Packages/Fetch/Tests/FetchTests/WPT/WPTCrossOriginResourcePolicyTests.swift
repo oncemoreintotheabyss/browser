@@ -91,12 +91,14 @@ struct WPTCrossOriginResourcePolicyTests {
     let prefix = "Cross-origin no-cors fetch with a 'Cross-Origin-Resource-Policy: same-origin' "
     let remote = hello(notSameSite, "same-origin")
     let final = hello(local, "same-origin")
-    let toRemote = "resources/redirect.py?redirectTo=" + WPTCORSExposeTests.encoded(remote)
+    let toRemote =
+      "resources/redirect.py?redirectTo=" + JavaScriptEscaping.encodeURIComponent(remote)
     let toLocal =
-      notSameSite + "resources/redirect.py?redirectTo=" + WPTCORSExposeTests.encoded(final)
+      notSameSite + "resources/redirect.py?redirectTo="
+      + JavaScriptEscaping.encodeURIComponent(final)
     let fromPolicy =
       notSameSite + "resources/redirect.py?corp=same-origin&redirectTo="
-      + WPTCORSExposeTests.encoded(final)
+      + JavaScriptEscaping.encodeURIComponent(final)
     let blocksRemote = try await !loads(page, toRemote)
     let loadsLocal = try await loads(page, toLocal)
     let loadsFinal = try await loads(page, final)
@@ -166,7 +168,7 @@ struct WPTCrossOriginResourcePolicyTests {
       outcomes.append(
         (
           "Parsing Cross-Origin-Resource-Policy: \(value)",
-          try await Self.loads(page, url + WPTCORSExposeTests.encoded(value))
+          try await Self.loads(page, url + JavaScriptEscaping.encodeURIComponent(value))
         ))
     }
     try Ratchet(upstreamPath: "wpt/fetch/cross-origin-resource-policy/syntax.any.js")

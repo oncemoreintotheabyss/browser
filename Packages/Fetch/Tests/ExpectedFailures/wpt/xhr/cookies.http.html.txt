@@ -1,1 +1,0 @@
-Basic non-cross-site cookie handling in XHR

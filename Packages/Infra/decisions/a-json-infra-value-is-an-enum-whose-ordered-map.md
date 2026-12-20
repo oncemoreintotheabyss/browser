@@ -7,4 +7,5 @@ A string is a `String`, so an escaped lone surrogate parses to U+FFFD, as code u
 Rejected: `[String: InfraValue]`, which loses the order and matches keys by canonical equivalence.
 Rejected: `JSONValue`, which ConformanceRunner already exports, and a bare `OrderedMap`, which another package could export too; the map is nested in `InfraValue` instead.
 Rejected: a third-party ordered dictionary, since Infra depends on nothing.
-Nesting deeper than 2,000 lists and maps fails to parse rather than overflow the stack, the same limit as JSInterpreter's `JSON.parse`.
+Nesting deeper than 512 lists and maps fails to parse rather than overflow the stack: the parser recurses, and 1,000 levels overflowed a test thread's 512 KB stack in a debug build.
+JSInterpreter's `JSON.parse` allows 2,000 on its own deeper stack, so when it moves onto this parser (#1820) the limit becomes the caller's.

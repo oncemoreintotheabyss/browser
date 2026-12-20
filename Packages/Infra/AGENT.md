@@ -20,6 +20,9 @@ Exposed, as extensions of the standard library's types, each named after the spe
   `isCodeUnitPrefix(of:)` and `isCodeUnitSuffix(of:)` are "code unit prefix" and "code unit suffix", the spec's "starts with" and "ends with" with the arguments swapped; use them, not `hasPrefix(_:)` and `hasSuffix(_:)`, which compare by canonical equivalence.
   `codeUnitSubstring(from:length:)`, `codeUnitSubstring(from:to:)`, and `codeUnitSubstring(from:)` count UTF-16 code units, and leave U+FFFD for half of a split surrogate pair; `codePointSubstring` has the same three forms and counts code points.
   The ASCII case operations, `isIdentical(to:)`, and the code unit prefix and suffix work on UTF-8 bytes and are `@inlinable`, since selector matching and the cascade call them in hot loops.
+  `isASCIIString` and `isIsomorphicString` are the "ASCII string" and "isomorphic string" predicates.
+  `asciiEncoded()` is "ASCII encode", and its inverse "ASCII decode" is `asciiDecoded()` on sequences of `UInt8`.
+  "Scalar value string" and "convert" are on `Collection<UInt16>`, where lone surrogates live: `isScalarValueString`, and `convertedToScalarValueString()`, which returns a `String` with U+FFFD for each lone surrogate; on a `String` the first would always be true and the second the identity.
 - Position variables, on `String.UnicodeScalarView`: `collect(from:while:)` and `skipASCIIWhitespace(from:)`.
 - Bytes, on sequences of `UInt8`: `isomorphicDecoded()`, `byteLowercased()`, `byteUppercased()`, `isByteCaseInsensitiveMatch(_:)`, and `isByteLessThan(_:)`, and one byte's `byteLowercased` and `byteUppercased` on `UInt8`; and `String.isomorphicEncoded()`.
 - `ForgivingBase64.decode(_:)`: "forgiving-base64 decode", the bytes a string encodes, or nil for failure.

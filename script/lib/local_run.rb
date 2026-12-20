@@ -10,6 +10,9 @@ module LocalRun
   # GitHub keeps this much of a commit status's description.
   DESCRIPTION_LIMIT = 140
 
+  # How many local runs may build at once (#1812).
+  SLOTS = 2
+
   module_function
 
   # The packages and the apps the changes since `base` affect in the checkout
@@ -49,14 +52,23 @@ module LocalRun
             directory:)
   end
 
-  # Runs the block holding the lock that keeps these scripts' builds from
-  # overlapping, one at a time on this Mac.
-  def exclusively(directory:)
+  # Runs the block holding one of the slots that keep these scripts' builds
+  # from crowding this Mac: at most SLOTS of them at a time.
+  def exclusively(directory:, &)
     common = capture('git', 'rev-parse', '--path-format=absolute', '--git-common-dir', directory:).chomp
-    File.open(File.join(common, 'local-run.lock'), File::RDWR | File::CREAT) do |lock|
-      lock.flock(File::LOCK_EX)
-      yield
-    end
+    paths = Array.new(SLOTS) { File.join(common, "local-run-#{it}.lock") }
+    holding_a_slot(paths, &)
+  end
+
+  # Runs the block holding a lock on one of the files at `paths`, checking
+  # every `wait` seconds while all of them are held. The lock goes when the
+  # block ends, or when the process does.
+  def holding_a_slot(paths, wait: 5)
+    files = paths.map { File.open(it, File::RDWR | File::CREAT) }
+    sleep(wait) until files.any? { it.flock(File::LOCK_EX | File::LOCK_NB) }
+    yield
+  ensure
+    files&.each(&:close)
   end
 
   # The Xcode that `xcodebuild` runs, with its build number.

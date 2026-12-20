@@ -76,6 +76,17 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(with.urls?.parse("https://example.org/", base: nil) == nil)
   }
 
+  @Test func aHostHasURLPatternsOnlyWhenThePageGivesThem() throws {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(), urlPatterns: NoURLPatterns())
+
+    #expect(without.urlPatterns == nil)
+    #expect(throws: URLPatternFailure(message: "no patterns")) {
+      try with.urlPatterns?.compile(.string("/a"), baseURL: nil, ignoreCase: false)
+    }
+  }
+
   @Test func aHostHasFormEncodingsOnlyWhenThePageGivesThem() {
     let without = makeHost()
     let with = DocumentHost(
@@ -143,6 +154,15 @@ private struct NoForms: FormEntryEncoding {
 private struct NoMIMETypes: MIMETypeParsing {
   func extract(fromContentType value: String) -> ParsedMIMEType? { nil }
   func charsetRewrittenToUTF8(inContentType value: String) -> String? { nil }
+}
+
+/// URL patterns that compile nothing: these tests only carry them.
+private struct NoURLPatterns: URLPatternCompiling {
+  func compile(
+    _ input: URLPatternInput, baseURL: String?, ignoreCase: Bool
+  ) throws(URLPatternFailure) -> any CompiledURLPattern {
+    throw URLPatternFailure(message: "no patterns")
+  }
 }
 
 /// A URL parser that fails on everything: these tests only carry it.

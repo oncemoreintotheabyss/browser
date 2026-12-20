@@ -1,0 +1,1 @@
+- Add the URLPatternCompiling seam to DocumentHost, for a realm's URLPattern class.

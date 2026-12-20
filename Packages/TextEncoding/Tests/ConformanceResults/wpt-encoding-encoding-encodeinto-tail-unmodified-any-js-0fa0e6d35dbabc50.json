@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt encoding",
   "package" : "TextEncoding",
-  "passing" : 0,
+  "passing" : 1,
   "path" : "encoding/encodeInto-tail-unmodified.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "needs scripting" : 1
+
   },
-  "skipped" : 1,
+  "skipped" : 0,
   "spec" : "encoding",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 1,
   "upstreamTotal" : 1
 }

@@ -1,0 +1,1 @@
+- Run the encoding web-platform-tests that need only TextDecoder and TextEncoder whole in JavaScriptCore, through WPTTestharness and the TextEncodings seam.

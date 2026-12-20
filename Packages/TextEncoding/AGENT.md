@@ -86,7 +86,11 @@ What is used from `encoding/` so far:
 | `textdecoder-streaming.any.js` | ported: the `ArrayBuffer` half |
 | `textdecoder-utf16-surrogates.any.js` | ported |
 
-Not ported, because they test the JavaScript binding rather than decoding: attribute existence and types, `SharedArrayBuffer` variants, `idlharness`, `textdecoder-arguments`, `textdecoder-copy`, the `TextEncoder` and `encodeInto` tests, and `streams/` (`TextDecoderStream`).
+Run whole, as a browser would, by `WPTPageTests`: `api-surrogates-utf8.any.js`, `encodeInto-tail-unmodified.any.js`, `textdecoder-arguments.any.js`, `textdecoder-copy.any.js`, `textencoder-constructor-non-utf.any.js`, and `textencoder-utf16-surrogates.any.js`.
+They go through WPTTestharness, in JavaScriptCore, whose `TextDecoder` and `TextEncoder` reach this package through ScriptEngineInterface's `TextEncodings` seam (`PageEncodings`), judged by upstream's `testharness.js`.
+`WPTPageRatchet` matches their subtests to WPTSubtests' names.
+
+Not run yet: `encodeInto.any.js` (WPTSubtests names its subtests with lone surrogates differently from `testharness.js`), `idlharness.any.js`, and `streams/` (`TextDecoderStream` and `TextEncoderStream` need `TransformStream`).
 The attribute defaults are covered in `TextDecoderTests.swift`.
 
 Not used, because they need a document loader or a network stack, which this package does not have: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, and `unsupported-labels.window.js`.
@@ -96,7 +100,8 @@ Each test hands its `ConformanceCaseResult`s to `ConformanceRatchet`, which chec
 
 ## Status and next steps
 
-Every encoding in the standard has its decoder, and there are no expected failures.
+Every encoding in the standard has its decoder.
+The expected failures are the bindings', not the decoders': JavaScriptCore has no `SharedArrayBuffer` here, and `TextDecoder.decode()` copies its input before converting its options.
 Every encoding the standard gives an encoder has it.
 
 Next, in rough order of value:

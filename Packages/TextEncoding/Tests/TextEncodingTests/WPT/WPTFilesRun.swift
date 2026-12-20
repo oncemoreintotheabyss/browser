@@ -7,7 +7,9 @@ enum WPTFilesRun {
     "encoding/api-basics.any.js",
     "encoding/api-invalid-label.any.js",
     "encoding/api-replacement-encodings.any.js",
+    "encoding/api-surrogates-utf8.any.js",
     "encoding/big5-encoder.html",
+    "encoding/encodeInto-tail-unmodified.any.js",
     "encoding/iso-2022-jp-decoder.any.js",
     "encoding/iso-2022-jp-encoder.html",
     "encoding/legacy-mb-japanese/euc-jp/eucjp-decode-cseucpkdfmtjapanese.html",
@@ -116,7 +118,9 @@ enum WPTFilesRun {
     "encoding/legacy-mb-tchinese/big5/big5-encode-href.html",
     "encoding/replacement-encodings.any.js",
     "encoding/single-byte-decoder.any.js",
+    "encoding/textdecoder-arguments.any.js",
     "encoding/textdecoder-byte-order-marks.any.js",
+    "encoding/textdecoder-copy.any.js",
     "encoding/textdecoder-eof.any.js",
     "encoding/textdecoder-fatal-single-byte.any.js",
     "encoding/textdecoder-fatal-streaming.any.js",
@@ -126,5 +130,7 @@ enum WPTFilesRun {
     "encoding/textdecoder-mistakes.any.js",
     "encoding/textdecoder-streaming.any.js",
     "encoding/textdecoder-utf16-surrogates.any.js",
+    "encoding/textencoder-constructor-non-utf.any.js",
+    "encoding/textencoder-utf16-surrogates.any.js",
   ]
 }

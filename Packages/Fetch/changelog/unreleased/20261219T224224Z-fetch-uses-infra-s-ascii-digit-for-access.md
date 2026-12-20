@@ -1,0 +1,1 @@
+- Fetch uses Infra's ASCII digit for Access-Control-Max-Age instead of its own.

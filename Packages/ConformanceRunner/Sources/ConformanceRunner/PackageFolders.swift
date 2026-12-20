@@ -10,22 +10,26 @@ public struct PackageFolders: Sendable {
   public var expectedFailures: URL
   /// `Tests/UpstreamErrata/`: one list per upstream file, at `<suite>/<path>.json`.
   public var upstreamErrata: URL
+  /// `Tests/SupportDecisions/`: one list per upstream file, at `<suite>/<path>.json`.
+  public var supportDecisions: URL
   /// `Tests/ConformanceResults/`: each row's results, committed beside its expected-failure
   /// list, where the conformance site reads them.
   public var results: URL
 
-  /// The folders as given. The errata default to `UpstreamErrata/` beside the expected failures.
+  /// The folders as given. The errata default to `UpstreamErrata/`, and the support decisions
+  /// to `SupportDecisions/`, beside the expected failures.
   public init(
     packageName: String, suites: URL, expectedFailures: URL, upstreamErrata: URL? = nil,
-    results: URL
+    supportDecisions: URL? = nil, results: URL
   ) {
     self.packageName = packageName
     self.suites = suites
     self.expectedFailures = expectedFailures
+    let tests = expectedFailures.deletingLastPathComponent()
     self.upstreamErrata =
-      upstreamErrata
-      ?? expectedFailures.deletingLastPathComponent().appending(
-        path: "UpstreamErrata", directoryHint: .isDirectory)
+      upstreamErrata ?? tests.appending(path: "UpstreamErrata", directoryHint: .isDirectory)
+    self.supportDecisions =
+      supportDecisions ?? tests.appending(path: "SupportDecisions", directoryHint: .isDirectory)
     self.results = results
   }
 
@@ -96,5 +100,10 @@ public struct PackageFolders: Sendable {
   /// The upstream errata of a row: `Tests/UpstreamErrata/<suite>/<path>.json`.
   public func upstreamErrataList(for row: ReportRow) -> URL {
     upstreamErrata.appending(path: row.suite).appending(path: row.path + ".json")
+  }
+
+  /// The support decisions of a row: `Tests/SupportDecisions/<suite>/<path>.json`.
+  public func supportDecisionList(for row: ReportRow) -> URL {
+    supportDecisions.appending(path: row.suite).appending(path: row.path + ".json")
   }
 }

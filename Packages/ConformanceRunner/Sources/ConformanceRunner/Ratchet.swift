@@ -43,20 +43,32 @@ public struct Ratchet: Sendable {
     _ body: (TestCase<Adapter.Input>) async throws -> Outcome
   ) async throws -> [CaseResult] {
     let errata = try UpstreamErrataList(file: folders.upstreamErrataList(for: row)).read()
-    let run = await CaseRunner(row: row, adapter: adapter, errata: errata).run(body)
+    let decisions = try supportDecisions()
+    let runner = CaseRunner(
+      row: row, adapter: adapter, errata: errata,
+      notSupported: DecidedResults.notSupported(decisions))
+    let run = await runner.run(body)
     try check(
-      run.results, errata: run.errataApplied, problems: run.problems,
+      run.results, errata: run.errataApplied, problems: run.problems, decisions: decisions,
       sourceLocation: sourceLocation)
     return judged(run.results)
   }
 
   /// Checks and reports outcomes found some other way: for a runner whose cases are only known
   /// once a page has run. The results must be every case of the row, with any errata already
-  /// applied; `errata` says how many were.
+  /// applied; `errata` says how many were. A case the package decided against is reported as
+  /// skipped, whatever its outcome.
   public func check(
     _ results: [CaseResult], errata: Int = 0, sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
-    try check(results, errata: errata, problems: [], sourceLocation: sourceLocation)
+    try check(
+      results, errata: errata, problems: [], decisions: try supportDecisions(),
+      sourceLocation: sourceLocation)
+  }
+
+  /// The row's support decisions, from the package's `Tests/SupportDecisions/`.
+  private func supportDecisions() throws -> [SupportDecision] {
+    try SupportDecisionList(file: folders.supportDecisionList(for: row)).read()
   }
 
   /// The results as this environment judges them: a case that needs the test server is an
@@ -70,9 +82,12 @@ public struct Ratchet: Sendable {
   }
 
   private func check(
-    _ unjudged: [CaseResult], errata: Int, problems: [String], sourceLocation: SourceLocation
+    _ undecided: [CaseResult], errata: Int, problems: [String], decisions: [SupportDecision],
+    sourceLocation: SourceLocation
   ) throws {
-    let results = judged(unjudged)
+    let decided = DecidedResults(undecided, decisions: decisions)
+    let problems = problems + decided.problems
+    let results = judged(decided.results)
     let list = ExpectedFailureList(file: folders.expectedFailureList(for: row))
     let listed = try list.read()
     let tally = Tally(results)

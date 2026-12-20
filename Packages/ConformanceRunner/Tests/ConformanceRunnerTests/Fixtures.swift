@@ -9,15 +9,17 @@ enum Fixtures {
     .appending(path: "Fixtures", directoryHint: .isDirectory)
 
   /// `Suites/sample` links to `Checkouts/0123abc`, as `script/fetch-suite` links a suite. The
-  /// errata are read from the fixture folder named, or from none.
-  static func packageFolders(errata: String = "NoErrata", results: URL = temporaryFolder())
-    -> PackageFolders
-  {
+  /// errata and the support decisions are read from the fixture folders named, or from none.
+  static func packageFolders(
+    errata: String = "NoErrata", decisions: String = "NoSupportDecisions",
+    results: URL = temporaryFolder()
+  ) -> PackageFolders {
     PackageFolders(
       packageName: "Sample",
       suites: folder.appending(path: "LinkedSuites"),
       expectedFailures: folder.appending(path: "ExpectedFailures"),
       upstreamErrata: folder.appending(path: errata),
+      supportDecisions: folder.appending(path: decisions),
       results: results
     )
   }

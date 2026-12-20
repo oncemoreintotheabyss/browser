@@ -12,6 +12,8 @@ struct CaseRunner<Adapter: SuiteAdapter> {
   let row: ReportRow
   let adapter: Adapter
   let errata: [Erratum]
+  /// The cases decided against, with where: they are not run.
+  var notSupported: [String: String] = [:]
 
   func run(_ body: Body) async -> Run {
     let cases: [TestCase<Adapter.Input>]
@@ -24,6 +26,11 @@ struct CaseRunner<Adapter: SuiteAdapter> {
     let errataByID = Dictionary(errata.map { ($0.id, $0) }) { first, _ in first }
     var run = Run()
     for testCase in cases {
+      if let decision = notSupported[testCase.id] {
+        let outcome = Outcome.skip(.notSupported(decision: decision))
+        run.results.append(CaseResult(id: testCase.id, outcome: outcome))
+        continue
+      }
       let erratum = errataByID[testCase.id]
       let outcome = await self.outcome(
         of: testCase, erratum: erratum, body, problems: &run.problems)

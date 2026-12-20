@@ -29,11 +29,15 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 - `ReportRow(name:area:suite:path:spec:)`: the report row and the upstream file or directory it measures.
   `ReportRow.Area` lists the report's areas.
   `spec`, optional, is the browser-specs shortname of the spec the row measures, which the report uses to show the spec's standing upstream.
-- `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, `Tests/UpstreamErrata/`, and `Tests/ConformanceResults/` of a package.
-  `PackageFolders(containing: #filePath)` finds the package; `upstream(_:)` is a row's file in its suite; `expectedFailureList(for:)` is `Tests/ExpectedFailures/<suite>/<path>.txt`; `upstreamErrataList(for:)` is `Tests/UpstreamErrata/<suite>/<path>.json`.
+- `PackageFolders`: `Suites/`, `Tests/ExpectedFailures/`, `Tests/UpstreamErrata/`, `Tests/SupportDecisions/`, and `Tests/ConformanceResults/` of a package.
+  `PackageFolders(containing: #filePath)` finds the package; `upstream(_:)` is a row's file in its suite; `expectedFailureList(for:)` is `Tests/ExpectedFailures/<suite>/<path>.txt`; `upstreamErrataList(for:)` is `Tests/UpstreamErrata/<suite>/<path>.json`; `supportDecisionList(for:)` is `Tests/SupportDecisions/<suite>/<path>.json`.
   `keepingLists(under:)` is for two checks of the same files, such as JSLexer's `Tokenize` and `Reject`: each keeps its lists in `Tests/ExpectedFailures/<name>/<suite>/<path>.txt`.
   `listedPaths(inSuite:)` is every path with a list, for a runner with a row per directory to check the directories that left upstream too.
 - `Erratum`: one entry of an errata list, decoded from JSON: `id`, `upstreamExpects`, `correct`, `evidence`, an optional `link` (the upstream issue or pull request), and an optional `corrected` (a `JSONValue`; `corrected(as:)` decodes it).
+- `SupportDecision`: one entry of a support-decision list, decoded from JSON: `id`, `supported` (`isSupported`), and `decision` (where it was decided: an issue, or a file in the package's `decisions/`).
+  A case decided against (`"supported": false`) is not run, and is reported as `.skip(.notSupported(decision:))`.
+  A case supported ahead of its standard (`"supported": true`) runs as any other; its entry puts the decision on record.
+  "Not yet" is the default and needs no entry.
 - `Ratchet(row:)` (for the package of the calling file) or `Ratchet(row:folders:environment:)`.
   Callers import Testing: `run` and `check` take a `SourceLocation`.
   Set `isReported = false` for a file another package reports: it is checked, and no record is written.
@@ -42,7 +46,8 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
   A case with an erratum runs twice: as upstream states it, where it must not pass, and as corrected, which gives its outcome; with no correction it is skipped.
 - `Ratchet.check(_:errata:)` takes `[CaseResult]` (`id`, `outcome`) found some other way, for a runner whose cases are only known once a page has run.
   They must be every case of the row, with errata already applied; `errata` is how many.
-- Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, (in CI) a skip without a reason, an erratum whose case passes as upstream states it, an erratum that names no case, results that differ from the committed record, and (in CI) a row with no committed record.
+  A case decided against is reported as skipped, whatever its outcome.
+- Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, (in CI) a skip without a reason, an erratum whose case passes as upstream states it, an erratum that names no case, a support decision that names no case, results that differ from the committed record, and (in CI) a row with no committed record.
 - `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`).
   `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures.
   `CI` (anything but empty, `0`, or `false`) is strict mode.

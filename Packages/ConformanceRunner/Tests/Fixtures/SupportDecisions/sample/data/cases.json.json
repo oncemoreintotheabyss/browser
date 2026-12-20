@@ -1,0 +1,12 @@
+[
+  {
+    "id": "a (2)",
+    "supported": false,
+    "decision": "https://example.com/sample/issues/2"
+  },
+  {
+    "id": "c",
+    "supported": true,
+    "decision": "https://example.com/sample/issues/3"
+  }
+]

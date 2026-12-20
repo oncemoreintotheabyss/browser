@@ -24,6 +24,7 @@ let package = Package(
     .package(path: "../EngineInterface"),
     .package(path: "../Fetch"),
     .package(path: "../Images"),
+    .package(path: "../Infra"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../JSParser"),
     .package(path: "../Layout"),
@@ -44,7 +45,7 @@ let package = Package(
       name: "SwiftEngine",
       dependencies: [
         "Cookies", "CSSParser", "DisplayList", "DocumentLoader", "DocumentParser", "DOM",
-        "EngineInterface", "Fetch", "Images", "JavaScriptCoreEngine", "JSParser", "Layout",
+        "EngineInterface", "Fetch", "Images", "Infra", "JavaScriptCoreEngine", "JSParser", "Layout",
         "MIMESniffing", "PageScripts", "Paint", "Raster", "ScriptEngineInterface", "Style",
         "StyleOutput", "TextEncoding", "Typesetting", "WebSecurity", "WebURL",
       ],

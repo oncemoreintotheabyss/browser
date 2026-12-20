@@ -1,0 +1,1 @@
+- SwiftEngine checks a fragment for top with Infra's ASCII case-insensitive match instead of an ASCII check and Unicode lowercasing.

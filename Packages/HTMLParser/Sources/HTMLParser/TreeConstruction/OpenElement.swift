@@ -1,3 +1,5 @@
+import Infra
+
 /// What the tree builder remembers about an element it asked the consumer to create: enough
 /// to answer the questions tree construction asks of the stack of open elements and the list
 /// of active formatting elements, and to create the element again from the same token.

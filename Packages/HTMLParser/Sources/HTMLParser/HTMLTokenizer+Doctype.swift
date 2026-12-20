@@ -1,3 +1,5 @@
+import Infra
+
 // The states that read a DOCTYPE up to its name and the PUBLIC or SYSTEM keyword after it.
 extension HTMLTokenizer {
   enum DoctypeState: Equatable, Sendable {

@@ -1,3 +1,5 @@
+import Infra
+
 // The states that look for the end tag that closes RCDATA or RAWTEXT, such as `</title>`.
 extension HTMLTokenizer {
   enum RawTextState: Equatable, Sendable {

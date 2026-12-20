@@ -1,3 +1,5 @@
+import Infra
+
 // The states that read the attributes of a tag.
 extension HTMLTokenizer {
   enum AttributeState: Equatable, Sendable {

@@ -1,3 +1,5 @@
+import Infra
+
 /// The tokenizer's input stream: the code points of the document after newline normalization
 /// (https://html.spec.whatwg.org/multipage/parsing.html#preprocessing-the-input-stream).
 struct InputStream: Sendable {

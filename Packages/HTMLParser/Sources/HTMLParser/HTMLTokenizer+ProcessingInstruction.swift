@@ -1,3 +1,5 @@
+import Infra
+
 // The states that read a processing instruction, from just after `<?` to its end.
 extension HTMLTokenizer {
   enum ProcessingInstructionState: Equatable, Sendable {

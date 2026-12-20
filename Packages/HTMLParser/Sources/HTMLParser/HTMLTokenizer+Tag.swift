@@ -1,3 +1,5 @@
+import Infra
+
 // The states that recognize a tag and read its name.
 extension HTMLTokenizer {
   enum TagState: Equatable, Sendable {

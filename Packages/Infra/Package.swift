@@ -14,6 +14,10 @@ let package = Package(
       targets: ["Infra"]
     )
   ],
+  dependencies: [
+    // Tests only: Number::toString, which the JSON serializer takes from its caller.
+    .package(path: "../JSNumerics")
+  ],
   targets: [
     .target(
       name: "Infra",
@@ -23,7 +27,7 @@ let package = Package(
     ),
     .testTarget(
       name: "InfraTests",
-      dependencies: ["Infra"],
+      dependencies: ["Infra", "JSNumerics"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

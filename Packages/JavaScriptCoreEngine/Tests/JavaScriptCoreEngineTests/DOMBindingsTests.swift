@@ -16,7 +16,7 @@ final class DocumentPage {
     _ page: String, timers: (any TimerScheduling)? = nil,
     headerRules: (any FetchHeaderRules)? = nil, urls: (any URLParsing)? = nil,
     fetcher: (any ResourceFetching)? = nil, forms: (any FormEntryEncoding)? = nil,
-    mimeTypes: (any MIMETypeParsing)? = nil, encodings: (any TextEncodings)? = nil,
+    mimeTypes: (any MIMETypeParsing)? = nil, encodings: (any TextEncodings)? = PageEncodings(),
     base64: (any Base64Encoding)? = nil, cookieStore: (any CookieStoreAccess)? = nil,
     url: String = "about:blank"
   ) {

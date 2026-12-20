@@ -115,7 +115,7 @@
   // mark names the encoding, else `label` does, else UTF-8.
   // https://encoding.spec.whatwg.org/#decode
   function decode(bytes, label) {
-    if (!native.hasTextEncodings()) return bindings.utf8Decode(bytes);
+    if (!native.hasTextEncodings()) throw new TypeError("This page has no text encodings");
     return native.decodeWhole(bindings.toByteString(bytes), label);
   }
 

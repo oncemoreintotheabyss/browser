@@ -19,7 +19,7 @@ import Testing
   }
 
   @Test func withoutTextEncodingsThereIsNoTextDecoderClass() throws {
-    let page = DocumentPage("bindings.html")
+    let page = DocumentPage("bindings.html", encodings: nil)
     try page.run("no-text-decoder.js")
 
     #expect(page.messages == ["undefined"])

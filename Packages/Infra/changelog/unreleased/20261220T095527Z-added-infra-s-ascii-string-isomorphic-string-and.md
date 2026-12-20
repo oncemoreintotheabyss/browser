@@ -1,0 +1,1 @@
+- Added Infra's ASCII string, isomorphic string, and scalar value string predicates, convert to a scalar value string, and ASCII encode and decode.

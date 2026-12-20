@@ -1,0 +1,1 @@
+- Changed the zstd dependency to the project's fork, oncemoreintotheabyss/zstd, at the same 1.6.0 tag and commit.

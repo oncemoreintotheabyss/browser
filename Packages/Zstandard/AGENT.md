@@ -19,6 +19,7 @@ C stays out of every other package.
 - `ZstandardError`: `corrupt(String)` (libzstd's description), `truncated`, `windowTooLarge`.
 
 Consumed: the `libzstd` product of meta/zstd, pinned exactly to 1.6.0, under its BSD license (it is dual BSD or GPLv2).
+It is built from the project's fork, [oncemoreintotheabyss/zstd](https://github.com/oncemoreintotheabyss/zstd), which `.github/workflows/sync-suite-forks.yml` keeps in step with upstream, new tags included, so the build does not depend on upstream keeping the repository or the tag.
 
 ## Conformance
 

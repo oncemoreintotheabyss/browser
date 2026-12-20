@@ -16,8 +16,9 @@ let package = Package(
   ],
   dependencies: [
     // The reference implementation's C library, decided in issue 1349. Only this package
-    // imports it.
-    .package(url: "https://github.com/meta/zstd", exact: "1.6.0")
+    // imports it. Built from the project's fork of meta/zstd, whose tags the suite-fork sync
+    // keeps in step with upstream (issue 1533).
+    .package(url: "https://github.com/oncemoreintotheabyss/zstd", exact: "1.6.0")
   ],
   targets: [
     .target(

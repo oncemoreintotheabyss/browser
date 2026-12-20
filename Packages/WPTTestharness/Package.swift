@@ -22,6 +22,8 @@ let package = Package(
     .package(path: "../ScriptEngineInterface"),
     // For the tests only: the adapter reaches an engine through ScriptEngineInterface.
     .package(path: "../JavaScriptCoreEngine"),
+    // For the tests only: the UTF-8 that a page's response bodies are read with.
+    .package(path: "../TextEncoding"),
   ],
   targets: [
     .target(
@@ -40,7 +42,7 @@ let package = Package(
       name: "WPTTestharnessTests",
       dependencies: [
         "ConformanceRunner", "DOM", "DocumentParser", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "WPTTestharness",
+        "ScriptEngineInterface", "TextEncoding", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

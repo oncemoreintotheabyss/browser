@@ -1,0 +1,1 @@
+- script/ci-local and script/backstop-main share two build slots instead of one lock, so two local runs build at once; backstop-main still runs one at a time.

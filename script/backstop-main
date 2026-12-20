@@ -15,9 +15,9 @@
 # Sets the commit status "local-main" of the commit it tested. On success it
 # moves refs/backstop/last-green there; on failure it opens an issue, or
 # comments on the open one, since fixing main comes before anything else.
-# Does nothing when main has not moved. Shares a lock with script/ci-local,
-# so builds run one at a time. Run by hand: nothing runs on a schedule on the
-# laptop.
+# Does nothing when main has not moved. Shares two slots with script/ci-local,
+# so at most two builds run at once, and only one backstop. Run by hand:
+# nothing runs on a schedule on the laptop.
 
 require_relative 'lib/local_run'
 
@@ -61,19 +61,24 @@ sha = git('rev-parse', 'origin/main')
 base = last_green
 exit if sha == base
 
-LocalRun.exclusively(directory: ROOT) do
-  directory = worktree(sha)
-  packages, apps = LocalRun.affected(base, directory:)
-  xcode = LocalRun.xcode_version(directory:)
-  LocalRun.post_status(sha, context: CONTEXT, state: 'pending', description: "#{xcode}: testing", directory:)
-  failures = LocalRun.test(packages:, apps:, directory:)
-  description = LocalRun.description(xcode:, packages:, apps:, failures:)
-  if failures.empty?
-    LocalRun.post_status(sha, context: CONTEXT, state: 'success', description:, directory:)
-    git('push', '--quiet', '--force', 'origin', "#{sha}:#{LAST_GREEN}")
-  else
-    LocalRun.post_status(sha, context: CONTEXT, state: 'failure', description:, directory:)
-    report_failure(sha, description)
+# One backstop at a time, since they share a worktree; it also takes one of
+# the slots it shares with script/ci-local.
+backstop_lock = File.join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), 'backstop.lock')
+LocalRun.holding_a_slot([backstop_lock]) do
+  LocalRun.exclusively(directory: ROOT) do
+    directory = worktree(sha)
+    packages, apps = LocalRun.affected(base, directory:)
+    xcode = LocalRun.xcode_version(directory:)
+    LocalRun.post_status(sha, context: CONTEXT, state: 'pending', description: "#{xcode}: testing", directory:)
+    failures = LocalRun.test(packages:, apps:, directory:)
+    description = LocalRun.description(xcode:, packages:, apps:, failures:)
+    if failures.empty?
+      LocalRun.post_status(sha, context: CONTEXT, state: 'success', description:, directory:)
+      git('push', '--quiet', '--force', 'origin', "#{sha}:#{LAST_GREEN}")
+    else
+      LocalRun.post_status(sha, context: CONTEXT, state: 'failure', description:, directory:)
+      report_failure(sha, description)
+    end
+    puts "#{CONTEXT}: #{description}"
   end
-  puts "#{CONTEXT}: #{description}"
 end

@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// What a URL's fragment points at in a document.
 enum IndicatedPart: Equatable {
@@ -25,7 +26,7 @@ struct IndicatedPartFinder: Sendable {
     if let element = potentialIndicatedElement(for: fragment) { return .element(element) }
     let decoded = FragmentDecoding.percentDecoded(fragment)
     if let element = potentialIndicatedElement(for: decoded) { return .element(element) }
-    let isTop = decoded.allSatisfy(\.isASCII) && decoded.lowercased() == "top"
+    let isTop = decoded.isASCIICaseInsensitiveMatch("top")
     return isTop ? .topOfTheDocument : nil
   }
 

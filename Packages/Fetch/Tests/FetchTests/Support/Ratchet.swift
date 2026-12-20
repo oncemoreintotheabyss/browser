@@ -30,20 +30,40 @@ struct Ratchet {
   func check(
     _ outcomes: [(name: String, passed: Bool)], sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
-    let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
-    let path = components.count > 1 ? components[1] : upstreamPath
-    let directory = path.split(separator: "/").first.map(String.init) ?? path
-    let cases = Self.numbered(outcomes)
-    let total = isReported ? try upstreamTotal(of: path, total: cases.count) : cases.count
+    try check(cases: Self.numbered(outcomes), sourceLocation: sourceLocation)
+  }
+
+  /// Checks cases already numbered, `errata` of them with an upstream erratum applied.
+  func check(
+    cases: [CaseResult], errata: Int = 0, sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
+    let row = row()
+    let total = isReported ? try upstreamTotal(of: row.path, total: cases.count) : cases.count
     let skipped = (0..<max(0, total - cases.count)).map { index in
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
-    let row = ReportRow(
-      name: "\(components[0]) \(directory)", area: .networking, suite: components[0], path: path,
-      spec: Self.spec(ofDirectory: directory))
     var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
     ratchet.isReported = isReported
-    try ratchet.check(cases + skipped, sourceLocation: sourceLocation)
+    try ratchet.check(cases + skipped, errata: errata, sourceLocation: sourceLocation)
+  }
+
+  /// The report row of the upstream file: named after its suite and top directory.
+  private func row() -> ReportRow {
+    let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
+    let path = components.count > 1 ? components[1] : upstreamPath
+    let directory = path.split(separator: "/").first.map(String.init) ?? path
+    return ReportRow(
+      name: "\(components[0]) \(directory)", area: .networking, suite: components[0], path: path,
+      spec: Self.spec(ofDirectory: directory))
+  }
+
+  /// The upstream file's errata by case ID, from `Tests/UpstreamErrata/`, at the file's path
+  /// in its suite plus `.json`: none when it has no list.
+  func errata() throws -> [String: Erratum] {
+    let file = Self.folders.upstreamErrataList(for: row())
+    guard FileManager.default.fileExists(atPath: file.path) else { return [:] }
+    let list = try JSONDecoder().decode([Erratum].self, from: Data(contentsOf: file))
+    return Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
   }
 
   /// The browser-specs shortname of the spec a web-platform-tests directory checks, as its

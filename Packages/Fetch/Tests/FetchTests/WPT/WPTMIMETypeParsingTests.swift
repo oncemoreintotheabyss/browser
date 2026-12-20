@@ -16,6 +16,10 @@ import WPTTestharness
 /// which Fetch's header value check decides. `MIMESniffing` ports the other
 /// "(Request/Response)" subtests and reports the file's upstream total, so these count only
 /// themselves. A subtest the page did not register fails, so the count does not shrink.
+///
+/// A "(Blob/File)" subtest with an upstream erratum must fail as upstream states it, and is
+/// judged by the erratum's correction, the File API's type, which the page's `Blob` and
+/// `File` must give (`PageBlobTypes`).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTMIMETypeParsingTests {
@@ -36,8 +40,33 @@ struct WPTMIMETypeParsingTests {
       if passes[name]?.isEmpty == false { passed = passes[name]?.removeFirst() ?? false }
       return (name: Ratchet.escaped(name), passed: passed)
     }
-    try Ratchet(upstreamPath: "wpt/\(Self.upstreamFile)", upstreamTotal: outcomes.count)
-      .check(outcomes)
+    let ratchet = Ratchet(upstreamPath: "wpt/\(Self.upstreamFile)", upstreamTotal: outcomes.count)
+    var errata = try ratchet.errata()
+    var cases = Ratchet.numbered(outcomes)
+    var corrections: [(index: Int, correction: BlobTypeCorrection)] = []
+    for index in cases.indices {
+      guard let erratum = errata.removeValue(forKey: cases[index].id) else { continue }
+      #expect(cases[index].outcome != .pass, "\(cases[index].id) passes: delete its erratum")
+      let decoded = try erratum.corrected(as: BlobTypeCorrection.self)
+      let correction = try #require(decoded)
+      corrections.append((index: index, correction: correction))
+    }
+    #expect(errata.isEmpty, "Errata that name no case: \(errata.keys.sorted())")
+    let types = try PageBlobTypes.types(of: corrections.map(\.correction.input))
+    for (correction, pageTypes) in zip(corrections, types) {
+      let expected = correction.correction.output
+      let outcome = Outcome.comparing(
+        expected: [expected, expected].joined(separator: " "),
+        actual: pageTypes.joined(separator: " "))
+      cases[correction.index] = CaseResult(id: cases[correction.index].id, outcome: outcome)
+    }
+    try ratchet.check(cases: cases, errata: corrections.count)
+  }
+
+  /// An erratum's correction: the type the File API gives a Blob and a File made with `input`.
+  struct BlobTypeCorrection: Decodable {
+    let input: String
+    let output: String
   }
 
   /// The subtests reported here, in the order the page registers them.

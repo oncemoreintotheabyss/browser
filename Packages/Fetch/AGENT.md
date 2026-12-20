@@ -101,6 +101,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).
   Requests that are "cors" in a browser (`fetch()`, XHR, module scripts) are sent "no-cors" here, as they were while CORS failed closed.
 - `mimesniff/mime-types/parsing.any.js`, run whole through `WPTTestharness` with its data files fetched from wptserve (`WPTMIMETypeParsingTests`, #1022), reporting "Loading data…", the "(Blob/File)" subtests, and the "(Request/Response)" subtests whose input is not a header value.
+  The "(Blob/File)" subtests that expect a type parsed as a MIME type are upstream errata (#1504): the File API only lowercases a type of printable ASCII, as every shipping engine does, and parsing it is a proposal (w3c/FileAPI#43); each is checked against the File API's type instead, in a JavaScriptCore realm (`PageBlobTypes`).
   `MIMESniffing` ports the other "(Request/Response)" subtests and reports the file's upstream total, so this result's upstream total is its own subtests (the report refuses one below `total`); until #1300 the area counts them twice.
 
 The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` shadows ConformanceRunner's in this target; a reported file's tests not run here are skipped as `not ported N` up to its upstream total): `Tests/ExpectedFailures/` mirrors upstream paths.

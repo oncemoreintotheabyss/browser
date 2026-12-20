@@ -1,0 +1,1 @@
+- Add URLPattern over the page's URL patterns, through DocumentHost's URLPatternCompiling seam.

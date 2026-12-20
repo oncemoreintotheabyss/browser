@@ -15,7 +15,8 @@ final class DocumentPage {
   init(
     _ page: String, timers: (any TimerScheduling)? = nil,
     headerRules: (any FetchHeaderRules)? = nil, urls: (any URLParsing)? = nil,
-    fetcher: (any ResourceFetching)? = nil, forms: (any FormEntryEncoding)? = nil,
+    urlPatterns: (any URLPatternCompiling)? = nil, fetcher: (any ResourceFetching)? = nil,
+    forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil, encodings: (any TextEncodings)? = PageEncodings(),
     base64: (any Base64Encoding)? = nil, cookieStore: (any CookieStoreAccess)? = nil,
     url: String = "about:blank"
@@ -26,8 +27,8 @@ final class DocumentPage {
     host = DocumentHost(
       tree: tree, document: document, selectors: FakeSelectors(),
       computedStyle: AttributeComputedStyle(), timers: timers, headerRules: headerRules,
-      urls: urls, fetcher: fetcher, forms: forms, mimeTypes: mimeTypes, encodings: encodings,
-      base64: base64, cookieStore: cookieStore)
+      urls: urls, urlPatterns: urlPatterns, fetcher: fetcher, forms: forms, mimeTypes: mimeTypes,
+      encodings: encodings, base64: base64, cookieStore: cookieStore)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

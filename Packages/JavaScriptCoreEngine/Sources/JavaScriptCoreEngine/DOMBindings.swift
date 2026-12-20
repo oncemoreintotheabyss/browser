@@ -59,6 +59,7 @@ final class DOMBindings {
     "Forms",
     "URLSearchParams",
     "URL",
+    "URLPattern",
     "MIMEType",
     "Multipart",
     "Headers",
@@ -88,6 +89,7 @@ final class DOMBindings {
     installTimerFunctions()
     installHeaderFunctions()
     installURLFunctions()
+    installURLPatternFunctions()
     installFetchFunctions()
     installFormFunctions()
     installMIMETypeFunctions()

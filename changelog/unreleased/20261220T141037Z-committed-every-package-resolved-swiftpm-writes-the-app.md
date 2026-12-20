@@ -1,0 +1,1 @@
+- Committed every Package.resolved SwiftPM writes, the app's and each package's that reaches zstd, so the dependency is locked to a commit.

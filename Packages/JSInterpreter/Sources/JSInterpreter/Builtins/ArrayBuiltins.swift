@@ -9,6 +9,7 @@ extension JSRuntime {
     let array = defineConstructor("Array", 1, prototype: prototype, context, Self.arrayConstructor)
     context.realm.intrinsics[.arrayConstructor] = array
     defineMethod(array, "from", 1, context, Self.arrayFrom)
+    defineMethod(array, "fromAsync", 1, context, Self.arrayFromAsync)
     defineMethod(array, "isArray", 1, context, Self.arrayIsArray)
     defineMethod(array, "of", 0, context, Self.arrayOf)
     defineGetter(

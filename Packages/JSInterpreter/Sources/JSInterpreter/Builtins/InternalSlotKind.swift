@@ -4,6 +4,9 @@ import JSHeap
 /// `InternalSlots.kind` numbers them. Alphabetized; the raw values are not
 /// stored anywhere but the heap of a running agent, so they may change.
 enum InternalSlotKind: UInt8 {
+  /// The record Array.fromAsync's promise reactions share:
+  /// `ArrayFromAsyncRecord.values`.
+  case arrayFromAsync
   /// An Array Iterator: [[IteratedArrayLike]] in `values[0]` (`undefined`
   /// once done), [[ArrayLikeNextIndex]] in `values[1]`, and its kind in
   /// `values[2]` (0 keys, 1 values, 2 entries).

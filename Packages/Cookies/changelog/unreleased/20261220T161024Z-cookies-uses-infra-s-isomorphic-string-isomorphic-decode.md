@@ -1,0 +1,1 @@
+- Cookies uses Infra's isomorphic string, isomorphic decode and encode, and ASCII decode, and its own IsomorphicString is gone.

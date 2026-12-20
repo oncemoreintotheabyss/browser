@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 
 /// The storage model of RFC 6265bis (draft-ietf-httpbis-rfc6265bis-22)
 /// section 5.7: what happens when the user agent "receives a cookie".
@@ -26,11 +27,11 @@ struct CookieStorageModel {
     let path = attributes.lastPath ?? CookiePath.defaultPath(of: request.url)
     let expiry = attributes.expiryTime
     let cookie = Cookie(
-      name: IsomorphicString.string(name),
-      value: IsomorphicString.string(value),
+      name: name.isomorphicDecoded(),
+      value: value.isomorphicDecoded(),
       expiryTime: expiry ?? .distantFuture,
       domain: domain,
-      path: IsomorphicString.string(path),
+      path: path.isomorphicDecoded(),
       creationTime: now,
       lastAccessTime: now,
       isPersistent: expiry != nil,
@@ -58,7 +59,7 @@ struct CookieStorageModel {
     var domainAttribute = attributes.lastDomain ?? []
     guard domainAttribute.allSatisfy({ $0 <= 0x7F }) else { return nil }
 
-    let domain = IsomorphicString.string(domainAttribute)
+    let domain = domainAttribute.asciiDecoded()
     if !domain.isEmpty, publicSuffixList.isPublicSuffix(domain) {
       guard domain == host.name else { return nil }
       domainAttribute = []

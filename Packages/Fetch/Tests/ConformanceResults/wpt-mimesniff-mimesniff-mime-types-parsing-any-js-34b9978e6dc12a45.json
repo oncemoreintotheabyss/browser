@@ -1,11 +1,11 @@
 {
   "area" : "Networking",
-  "errata" : 0,
+  "errata" : 605,
   "errors" : 0,
-  "expectedFailures" : 605,
+  "expectedFailures" : 0,
   "name" : "wpt mimesniff",
   "package" : "Fetch",
-  "passing" : 369,
+  "passing" : 974,
   "path" : "mimesniff/mime-types/parsing.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

@@ -1,0 +1,1 @@
+- Count the mimesniff parsing.any.js Blob/File subtests that expect a parsed type as upstream errata, checked against the File API's type.

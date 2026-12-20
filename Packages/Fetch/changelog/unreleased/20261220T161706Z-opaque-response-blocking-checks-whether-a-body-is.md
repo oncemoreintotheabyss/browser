@@ -1,0 +1,1 @@
+- Opaque-response blocking checks whether a body is JSON with Infra's JSON parser instead of Foundation's JSONSerialization.

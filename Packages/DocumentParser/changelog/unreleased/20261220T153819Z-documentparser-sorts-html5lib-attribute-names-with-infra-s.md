@@ -1,0 +1,1 @@
+- DocumentParser sorts html5lib attribute names with Infra's code unit less than instead of its own.

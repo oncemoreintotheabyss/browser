@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// Writing a tree in the format of the html5lib tree-construction tests' `#document`
 /// section: one node per line, each line starting with `| ` and two spaces per level of
@@ -70,9 +71,7 @@ extension DocumentTree {
     let named = dom.attributes(of: element).map { attribute in
       (name: html5libAttributeName(attribute), value: attribute.value)
     }
-    let sorted = named.sorted {
-      Array($0.name.utf16).lexicographicallyPrecedes(Array($1.name.utf16))
-    }
+    let sorted = named.sorted { $0.name.isCodeUnitLessThan($1.name) }
     return sorted.map { "\($0.name)=\"\($0.value)\"" }
   }
 

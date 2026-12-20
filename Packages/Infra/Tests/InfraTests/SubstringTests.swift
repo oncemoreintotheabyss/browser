@@ -3,11 +3,14 @@ import Testing
 
 @testable import Infra
 
-/// Infra's code unit substrings, against `Tests/Fixtures/Strings/operations.json`.
+/// Infra's code point and code unit substrings, against `Tests/Fixtures/Strings/operations.json`.
 struct SubstringTests {
   static let file = "Strings/operations.json"
 
   static let substrings: [(operation: String, apply: @Sendable (String, [Int]) -> String)] = [
+    ("codePointSubstring", { $0.codePointSubstring(from: $1[0], length: $1[1]) }),
+    ("codePointSubstringByPositions", { $0.codePointSubstring(from: $1[0], to: $1[1]) }),
+    ("codePointSubstringToTheEnd", { $0.codePointSubstring(from: $1[0]) }),
     ("codeUnitSubstring", { $0.codeUnitSubstring(from: $1[0], length: $1[1]) }),
     ("codeUnitSubstringByPositions", { $0.codeUnitSubstring(from: $1[0], to: $1[1]) }),
     ("codeUnitSubstringToTheEnd", { $0.codeUnitSubstring(from: $1[0]) }),

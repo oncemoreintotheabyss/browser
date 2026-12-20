@@ -42,5 +42,16 @@
   ],
   "codeUnitSubstringToTheEnd": [
     [["Hello world", 6], "world"], [["", 0], ""], [["abc", 3], ""], [["a😀b", 3], "b"]
+  ],
+  "codePointSubstring": [
+    [["Hello world", 1, 3], "ell"], [["", 0, 0], ""], [["abc", 3, 0], ""],
+    [["👽", 0, 1], "👽"], [["a😀b", 1, 2], "😀b"],
+    [["Äb", 1, 1], "̈"]
+  ],
+  "codePointSubstringByPositions": [
+    [["Hello world", 1, 4], "ell"], [["", 0, 0], ""], [["a😀b", 0, 2], "a😀"]
+  ],
+  "codePointSubstringToTheEnd": [
+    [["Hello world", 6], "world"], [["", 0], ""], [["a😀b", 2], "b"]
   ]
 }

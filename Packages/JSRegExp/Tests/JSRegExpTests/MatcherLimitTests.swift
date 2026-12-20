@@ -11,6 +11,15 @@ import Testing
     }
   }
 
+  @Test func defaultStepLimitIsJavaScriptCoresMatchLimit() throws {
+    #expect(JSRegExpMatcher.defaultStepLimit == 100_000_000)
+    let matcher = JSRegExpMatcher(pattern: try parse("^(a+)+$"))
+    let input = Array((String(repeating: "a", count: 40) + "b").utf16)
+    #expect(throws: JSRegExpStepLimitExceeded(stepLimit: JSRegExpMatcher.defaultStepLimit)) {
+      try matcher.exec(input, lastIndex: 0, stepLimit: JSRegExpMatcher.defaultStepLimit)
+    }
+  }
+
   @Test func stepLimitAllowsOrdinaryMatches() throws {
     let matcher = JSRegExpMatcher(pattern: try parse("b+"))
     let match = try matcher.exec(Array("aaabbb".utf16), lastIndex: 0, stepLimit: 100)

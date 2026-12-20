@@ -3,6 +3,10 @@
 /// Matching is backtracking over code units without `u` or `v`, and over code points with either.
 /// Every index in and out is a UTF-16 code unit index.
 public struct JSRegExpMatcher: Sendable {
+  /// The step limit for a match a page asked for: JavaScriptCore's `matchLimit` (`Yarr.h`),
+  /// 100 million. JavaScriptCore ends a search that reaches it as if nothing matched.
+  public static let defaultStepLimit = 100_000_000
+
   public let pattern: JSRegExpPattern
   private let program: CompiledProgram
 

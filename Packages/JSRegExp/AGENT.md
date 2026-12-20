@@ -33,6 +33,7 @@ It uses the system's ICU for character properties.
   These are the match indices `d` reports.
   `range(ofGroupNamed:in:)` picks the participating group among those that share a name.
 - `JSRegExpStepLimitExceeded` is thrown when a match runs more instructions than the `stepLimit` the embedder passed (nil means no limit).
+  `JSRegExpMatcher.defaultStepLimit` is JavaScriptCore's limit, for patterns from pages.
 
 ### What the `RegExp` built-ins will need
 
@@ -40,8 +41,8 @@ It uses the system's ICU for character properties.
   `source` needs EscapeRegExpPattern, which is not here.
 - `RegExpBuiltinExec`: ToLength of `lastIndex`, then `exec`; on no match with `g` or `y`, set `lastIndex` to 0; on a match with `g` or `y`, set it to `match.range.upperBound`.
   Build the array from `captures` (substrings of the input), `index` from `match.range.lowerBound`, `groups` from `pattern.groupNames` (a duplicated name takes the participating group), and with `d` the `indices` array from the same ranges (MakeMatchIndicesIndexPairArray).
-- A policy for `JSRegExpStepLimitExceeded`: which limit, and what a script sees.
-  Engines differ; nothing in the specification says.
+- A policy for `JSRegExpStepLimitExceeded`: nothing in the specification says.
+  Following Safari, pass `JSRegExpMatcher.defaultStepLimit` and treat the error as no match (see the step limit decision).
 - `Symbol.replace`, `split`, `matchAll` and the rest are built on `exec` with `lastIndex`; AdvanceStringIndex for empty matches is the built-in's job, as in the specification.
 - The JSParser tree keeps a literal's text, so evaluating a literal parses its pattern again; caching the compiled matcher per literal site is the interpreter's choice.
 

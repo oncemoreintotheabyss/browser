@@ -5,10 +5,8 @@ import Synchronization
 /// The fonts installed on the system, as CoreText lists them.
 ///
 /// Every query goes through one lock, one at a time, and its answer is
-/// remembered for the life of the process. The lock is not a nicety:
-/// `CTFontDescriptorCreateMatchingFontDescriptors` asks the system's font
-/// daemon and waits for the reply, and several of those in flight at once
-/// from one process stop being answered (seen on macOS 27.2).
+/// remembered for the life of the process. The query itself asks the
+/// system's font daemon, so it goes through ``FontDaemon`` as well.
 struct SystemFontCatalog: FontCatalog {
   /// Faces by lowercased family name.
   private static let knownFamilies = Mutex<[String: [FontFace]]>([:])
@@ -29,7 +27,9 @@ struct SystemFontCatalog: FontCatalog {
     let attributes = [kCTFontFamilyNameAttribute: name] as CFDictionary
     let query = CTFontDescriptorCreateWithAttributes(attributes)
     let mandatory = Set([kCTFontFamilyNameAttribute as String]) as CFSet
-    let matches = CTFontDescriptorCreateMatchingFontDescriptors(query, mandatory)
+    let matches = FontDaemon.ask {
+      CTFontDescriptorCreateMatchingFontDescriptors(query, mandatory)
+    }
     guard let descriptors = matches as? [CTFontDescriptor] else { return [] }
 
     return descriptors.compactMap(face(from:))

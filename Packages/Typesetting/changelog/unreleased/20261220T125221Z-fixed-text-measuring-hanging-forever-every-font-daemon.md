@@ -1,0 +1,1 @@
+- Fixed text measuring hanging forever: every font daemon query is asked one at a time.

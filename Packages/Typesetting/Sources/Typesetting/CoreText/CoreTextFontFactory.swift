@@ -50,7 +50,7 @@ struct CoreTextFontFactory {
   private func installedDescriptor(postScriptName: String) -> CTFontDescriptor? {
     guard !postScriptName.hasPrefix(".") else { return nil }
 
-    let font = CTFontCreateWithName(postScriptName as CFString, 0, nil)
+    let font = FontDaemon.ask { CTFontCreateWithName(postScriptName as CFString, 0, nil) }
     let foundName = CTFontCopyPostScriptName(font) as String
     guard foundName == postScriptName else { return nil }
 

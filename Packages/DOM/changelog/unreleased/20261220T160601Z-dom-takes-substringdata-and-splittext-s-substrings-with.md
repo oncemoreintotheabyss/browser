@@ -1,0 +1,1 @@
+- DOM takes substringData() and splitText()'s substrings with Infra's code unit substring instead of its own.

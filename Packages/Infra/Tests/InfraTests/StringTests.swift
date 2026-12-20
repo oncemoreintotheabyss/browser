@@ -47,6 +47,14 @@ struct StringTests {
     }
   }
 
+  @Test func strictlySplitsEachInputOnItsDelimiter() throws {
+    for entry in try Fixtures.cases(Self.file, operation: "strictlySplit") {
+      let arguments = try #require(entry[0] as? [String])
+      let delimiter = try #require(arguments[1].unicodeScalars.first)
+      #expect(arguments[0].strictlySplit(on: delimiter) == entry[1] as? [String], "\(arguments)")
+    }
+  }
+
   @Test(arguments: comparisons.map(\.operation))
   func comparesEachPair(operation: String) throws {
     let apply = try #require(Self.comparisons.first { $0.operation == operation }).apply

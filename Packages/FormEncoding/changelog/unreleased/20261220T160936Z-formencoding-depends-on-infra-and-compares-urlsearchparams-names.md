@@ -1,0 +1,1 @@
+- FormEncoding depends on Infra and compares URLSearchParams names and values with its is and sorts them with its code unit less than, instead of its own copies.

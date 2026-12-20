@@ -1,3 +1,5 @@
+import Infra
+
 /// The list behind the URL Standard's `URLSearchParams` interface, with its
 /// operations, as a value. JavaScript bindings wrap it; a URL's query object
 /// keeps one in step with the URL's query.
@@ -25,9 +27,9 @@ public struct URLSearchParams: Sendable {
 
     /// Whether this pair is named `name`, and has `value` when one is given.
     func matches(name: String, value: String? = nil) -> Bool {
-      guard self.name.unicodeScalars.elementsEqual(name.unicodeScalars) else { return false }
+      guard self.name.isIdentical(to: name) else { return false }
       guard let value else { return true }
-      return self.value.unicodeScalars.elementsEqual(value.unicodeScalars)
+      return self.value.isIdentical(to: value)
     }
   }
 
@@ -109,10 +111,10 @@ public struct URLSearchParams: Sendable {
   public mutating func sort() {
     list = list.enumerated()
       .sorted { left, right in
-        let leftName = left.element.name.utf16
-        let rightName = right.element.name.utf16
-        if leftName.elementsEqual(rightName) { return left.offset < right.offset }
-        return leftName.lexicographicallyPrecedes(rightName)
+        let leftName = left.element.name
+        let rightName = right.element.name
+        if leftName.isIdentical(to: rightName) { return left.offset < right.offset }
+        return leftName.isCodeUnitLessThan(rightName)
       }
       .map(\.element)
   }

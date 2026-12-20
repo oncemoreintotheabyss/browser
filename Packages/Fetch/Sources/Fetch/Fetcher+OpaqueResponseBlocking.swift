@@ -1,3 +1,4 @@
+import Infra
 import MIMESniffing
 
 extension Fetcher {
@@ -67,7 +68,8 @@ extension Fetcher {
   ///
   /// https://wicg.github.io/background-fetch/#validate-a-partial-response
   static func isValidPartialResponse(_ response: Response) -> Bool {
-    guard let value = response.headerList.get("Content-Range"), value.hasPrefix("bytes ") else {
+    guard let value = response.headerList.get("Content-Range"), "bytes ".isCodeUnitPrefix(of: value)
+    else {
       return false
     }
     let range = value.dropFirst("bytes ".count).split(separator: "/", maxSplits: 1)

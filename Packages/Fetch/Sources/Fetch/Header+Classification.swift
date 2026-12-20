@@ -12,7 +12,10 @@ extension Header {
   public var isForbiddenRequestHeader: Bool {
     let lowercasedName = name.asciiLowercased()
     if Self.forbiddenRequestNames.contains(lowercasedName) { return true }
-    if lowercasedName.hasPrefix("proxy-") || lowercasedName.hasPrefix("sec-") { return true }
+    let forbiddenPrefixes = ["proxy-", "sec-"]
+    if forbiddenPrefixes.contains(where: { $0.isCodeUnitPrefix(of: lowercasedName) }) {
+      return true
+    }
     if Self.methodOverrideNames.contains(lowercasedName) {
       return HeaderValueSplitter.split(value).contains { Method($0).isForbidden }
     }

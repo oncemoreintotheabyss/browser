@@ -1,0 +1,1 @@
+- Fetch sorts header names with Infra's byte less than, splits integrity metadata with its strictly split, and checks prefixes with its code unit prefix, instead of its own copies.

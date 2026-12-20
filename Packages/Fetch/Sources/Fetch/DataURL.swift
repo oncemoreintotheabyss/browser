@@ -29,7 +29,7 @@ public struct DataURL: Sendable, Hashable {
       mimeType = Array(mimeType[..<base64Start])
     }
     var mimeTypeString = HTTPByte.string(mimeType)
-    if mimeTypeString.hasPrefix(";") { mimeTypeString = "text/plain" + mimeTypeString }
+    if ";".isCodeUnitPrefix(of: mimeTypeString) { mimeTypeString = "text/plain" + mimeTypeString }
     self.mimeType =
       MIMEType(parsing: mimeTypeString)
       ?? MIMEType(

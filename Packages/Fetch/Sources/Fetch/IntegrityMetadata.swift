@@ -46,8 +46,10 @@ enum IntegrityMetadata {
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
   static func parse(_ metadata: String) -> [Item] {
     metadata.unicodeScalars.split(whereSeparator: \.isASCIIWhitespace).compactMap {
-      let expression = $0.split(separator: "?", omittingEmptySubsequences: false)[0]
-      let parts = expression.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
+      let expressionAndOptions = HTTPByte.string($0)
+      let expression = expressionAndOptions.strictlySplit(on: "?")[0]
+      let parts = expression.unicodeScalars.split(
+        separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
       guard let algorithm = Algorithm(token: HTTPByte.string(parts[0])) else { return nil }
       return Item(algorithm: algorithm, value: parts.count > 1 ? HTTPByte.string(parts[1]) : "")
     }

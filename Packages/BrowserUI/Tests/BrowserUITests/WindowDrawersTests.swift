@@ -78,6 +78,19 @@ struct WindowDrawersTests {
   }
 
   @Test
+  func `the page is never narrower than the narrowest address capsule between its insets`() {
+    #expect(AddressCapsule.minimumWidth == 286)
+    // 12 + 286 + 12
+    #expect(drawers.minimumPageWidth == 310)
+
+    drawers.toggle(.tabs)
+    drawers.toggle(.actions)
+
+    // 56 + 286 + 56
+    #expect(drawers.minimumPageWidth == 398)
+  }
+
+  @Test
   func `the drawer offers every layout the settings do not hide`() {
     let settings = DrawerSettings(hiddenTabLayouts: ["portrait", "landscape"])
 

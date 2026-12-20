@@ -82,6 +82,12 @@ final class WindowDrawers {
     addressCapsuleInset(beside: trailingDrawer)
   }
 
+  /// The narrowest the page gets: room for the address capsule at its
+  /// narrowest between its insets, so that it never runs under a toggle.
+  var minimumPageWidth: CGFloat {
+    addressCapsuleLeadingInset + AddressCapsule.minimumWidth + addressCapsuleTrailingInset
+  }
+
   private func addressCapsuleInset(beside drawer: Drawer) -> CGFloat {
     isOpen(drawer) ? Self.margin : Self.margin + Self.toggleSize + 8
   }

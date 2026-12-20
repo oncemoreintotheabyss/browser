@@ -20,6 +20,9 @@ struct DrawerColumns<Page: View>: View {
       column(drawers.leadingDrawer, edge: .leading)
       page
         .overlay(alignment: .bottomLeading) { addressCapsule }
+        // So the window cannot get too narrow for the capsule between the
+        // drawers' toggles.
+        .frame(minWidth: drawers.minimumPageWidth)
       column(drawers.trailingDrawer, edge: .trailing)
     }
     .animation(.spring(duration: 0.2), value: drawers.isOpen(.tabs))

@@ -1,0 +1,49 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Copy to a fork every tag its upstream has and it lacks, each pointing at the
+# same commit. A tag the fork already has is never moved or deleted. Run by
+# .github/workflows/sync-suite-forks.yml after it fast-forwards each fork.
+#
+#   script/sync-fork-tags OWNER/FORK            # copy the missing tags
+#   script/sync-fork-tags --dry-run OWNER/FORK  # only list them
+#
+# Needs `gh`, signed in with write access to the fork's contents, and `git`.
+
+require 'open3'
+require 'optparse'
+require_relative 'lib/fork_tags'
+
+def run(*command)
+  output, status = Open3.capture2(*command)
+  abort "#{command.join(' ')} failed" unless status.success?
+
+  output
+end
+
+def tag_listing(repository) = run('git', 'ls-remote', '--tags', "https://github.com/#{repository}.git")
+
+options = {}
+OptionParser.new do |parser|
+  parser.banner = 'Usage: script/sync-fork-tags [--dry-run] OWNER/FORK'
+  parser.on('--dry-run', 'List the missing tags without copying them')
+end.parse!(into: options)
+fork = ARGV.fetch(0) { abort 'Usage: script/sync-fork-tags [--dry-run] OWNER/FORK' }
+
+upstream = run('gh', 'api', "repos/#{fork}", '--jq', '.parent.full_name').strip
+abort "#{fork} is not a fork" if upstream.empty?
+
+missing = ForkTags.new(upstream: tag_listing(upstream), fork: tag_listing(fork)).missing
+if options[:'dry-run']
+  missing.each { |name, commit| puts "#{fork}: would copy #{name} at #{commit}" }
+  puts "#{fork}: #{missing.length} tags from #{upstream} missing"
+  exit
+end
+
+failed = missing.reject do |name, commit|
+  _, status = Open3.capture2('gh', 'api', '-X', 'POST', "repos/#{fork}/git/refs",
+                             '-f', "ref=refs/tags/#{name}", '-f', "sha=#{commit}")
+  status.success?
+end
+puts "#{fork}: #{missing.length - failed.length} of #{missing.length} missing tags from #{upstream} copied"
+abort "#{fork}: could not copy #{failed.keys.join(', ')}" unless failed.empty?

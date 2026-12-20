@@ -1,7 +1,9 @@
 # Keeps the project's forks of upstream conformance suites in step with
 # upstream, so script/fetch-suite finds new pins in them. Every fork in the
 # organization is synced; a new fork needs no change here. The forks never
-# carry commits of their own, so a sync is always a fast-forward.
+# carry commits of their own, so a sync is always a fast-forward. Upstream's
+# new tags are copied too (script/sync-fork-tags), so a package that pins a
+# fork by release tag can upgrade; a tag the fork has is never moved.
 name: Sync suite forks
 
 on:
@@ -9,13 +11,18 @@ on:
     - cron: "17 6 * * *"
   workflow_dispatch:
 
-permissions: {}
+# Only to check out this repository for script/sync-fork-tags; the forks are
+# written with SUITE_FORKS_TOKEN.
+permissions:
+  contents: read
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Fast-forward every fork from its upstream
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1.347.0
+      - name: Fast-forward every fork from its upstream, and copy its new tags
         env:
           # A fine-grained token for the organization with read and write
           # access to the contents of its repositories. GITHUB_TOKEN can only
@@ -31,6 +38,10 @@ jobs:
               echo "$fork: synced $branch"
             else
               echo "::error::$fork: could not sync $branch"
+              failed=1
+            fi
+            if ! script/sync-fork-tags "$OWNER/$fork"; then
+              echo "::error::$fork: could not copy its new tags"
               failed=1
             fi
           done

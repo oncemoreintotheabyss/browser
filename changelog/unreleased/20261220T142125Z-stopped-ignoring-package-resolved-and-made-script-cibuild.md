@@ -1,0 +1,1 @@
+- Stopped ignoring Package.resolved, and made script/cibuild and script/ci-local fail when a build changes one (script/check-resolved).

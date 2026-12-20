@@ -1,0 +1,15 @@
+#!/bin/sh
+# Fail when a build changed a committed Package.resolved, or wrote one that is
+# not committed. Remote dependencies are locked to the commits those files
+# name (#1522), and SwiftPM rewrites a file that no longer matches its
+# Package.swift instead of failing, so the check comes after the build.
+# Commit the file the build wrote once its change is the one you meant.
+set -e
+cd "$(dirname "$0")/.."
+
+changed=$(git status --porcelain --untracked-files=all -- '*Package.resolved')
+if [ -n "$changed" ]; then
+  echo "The build changed a Package.resolved; commit it if the change is meant:" >&2
+  echo "$changed" >&2
+  exit 1
+fi

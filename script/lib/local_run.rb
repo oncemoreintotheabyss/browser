@@ -26,12 +26,15 @@ module LocalRun
   end
 
   # Bootstraps and builds each package, then builds each app, as CI's package
-  # and app jobs do, one after another. The names of those that failed.
+  # and app jobs do, one after another, each failing when its build changed a
+  # Package.resolved. The names of those that failed.
   def test(packages:, apps:, directory:)
     failed_packages = packages.reject do |package|
       run('script/each-package', 'bootstrap', package, directory:) && run('script/cibuild', package, directory:)
     end
-    failed_apps = apps.reject { |app| run("Apps/#{app}/script/cibuild", directory:) }
+    failed_apps = apps.reject do |app|
+      run("Apps/#{app}/script/cibuild", directory:) && run('script/check-resolved', directory:)
+    end
     failed_packages + failed_apps
   end
 

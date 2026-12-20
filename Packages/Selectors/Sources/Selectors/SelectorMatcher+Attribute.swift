@@ -45,23 +45,22 @@ extension AttributeSelector.Comparison {
     let expected = expectedValue.utf8
     switch matcher {
     case .dashMatch:
-      return value.starts(with: expected)
+      return expectedValue.isCodeUnitPrefix(of: attributeValue)
         && (value.count == expected.count || value.dropFirst(expected.count).first == 0x2D)
     case .equals:
-      return value.elementsEqual(expected)
+      return attributeValue.isIdentical(to: expectedValue)
     case .includes:
       // An empty value, or one with whitespace in it, is no word.
       return !expected.isEmpty
         && value.split(whereSeparator: Self.isWhitespace).contains { $0.elementsEqual(expected) }
     case .prefix:
-      return !expected.isEmpty && value.starts(with: expected)
+      return !expected.isEmpty && expectedValue.isCodeUnitPrefix(of: attributeValue)
     case .substring:
       guard !expected.isEmpty, value.count >= expected.count else { return false }
       let lastStart = value.index(value.endIndex, offsetBy: -expected.count)
       return value.indices.contains { $0 <= lastStart && value[$0...].starts(with: expected) }
     case .suffix:
-      return !expected.isEmpty && value.count >= expected.count
-        && value.suffix(expected.count).elementsEqual(expected)
+      return !expected.isEmpty && expectedValue.isCodeUnitSuffix(of: attributeValue)
     }
   }
 

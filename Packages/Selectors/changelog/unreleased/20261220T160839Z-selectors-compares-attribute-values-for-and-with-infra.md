@@ -1,0 +1,1 @@
+- Selectors compares attribute values for =, ^=, $=, and |= with Infra's is and code unit prefix and suffix instead of its own byte comparisons.

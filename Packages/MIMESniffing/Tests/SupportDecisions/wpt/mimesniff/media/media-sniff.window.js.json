@@ -1,0 +1,32 @@
+[
+  {
+    "id": "flac.flac loads when served with Content-Type ",
+    "supported": true,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/1141, ahead of the standard (https://github.com/whatwg/mimesniff/pull/219)"
+  },
+  {
+    "id": "flac.flac loads when served with Content-Type bogus/mime",
+    "supported": true,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/1141, ahead of the standard (https://github.com/whatwg/mimesniff/pull/219)"
+  },
+  {
+    "id": "flac.flac loads when served with Content-Type application/octet-stream",
+    "supported": true,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/1141, ahead of the standard (https://github.com/whatwg/mimesniff/pull/219)"
+  },
+  {
+    "id": "flac.flac loads when served with Content-Type text/html",
+    "supported": true,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/1141, ahead of the standard (https://github.com/whatwg/mimesniff/pull/219)"
+  },
+  {
+    "id": "flac.flac loads when served with Content-Type audio/ogg; codec=vorbis",
+    "supported": true,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/1141, ahead of the standard (https://github.com/whatwg/mimesniff/pull/219)"
+  },
+  {
+    "id": "flac.flac loads when served with Content-Type application/pdf",
+    "supported": true,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/1141, ahead of the standard (https://github.com/whatwg/mimesniff/pull/219)"
+  }
+]

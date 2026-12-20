@@ -6,12 +6,11 @@ import Testing
 /// bindings and upstream's `testharness.js`, the classes applying this package's header rules
 /// (`PageHeaderRules`), `WebURL`'s parser (`PageURLs`), `FormEncoding`'s encodings
 /// (`PageForms`), and `MIMESniffing`'s parser (`PageMIMETypes`), and `fetch()` going to wptserve
-/// through this package's `Fetcher` (`WPTPageFetcher`). Subtests that need `TextDecoder`, BYOB
-/// readers, or `pipeTo()` fail until the realm has them, and so do pages that need `location`,
-/// `URL`, frames, or wptserve's substitutions in `get-host-info.sub.js`. Every page is
-/// `http://web-platform.test:8000`, so an `.https.` or `.h2.` file runs over HTTP/1.1 without
-/// TLS. A subtest `WPTSubtestCounter` counts beyond those the page registered fails, so a
-/// file's total does not shrink.
+/// through this package's `Fetcher` (`WPTPageFetcher`), which keeps the page's cookies. An
+/// `.https.` page is served over HTTPS and an `.h2.` page over HTTP/2 (`WPTPageRun.origin`).
+/// Subtests that need BYOB readers, frames, or other windows fail until the realm has them. A
+/// subtest `WPTSubtestCounter` counts beyond those the page registered fails, so a file's total
+/// does not shrink.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTFetchClassesTests {
@@ -46,6 +45,7 @@ struct WPTFetchClassesTests {
     "fetch/api/basic/scheme-data.any.js",
     "fetch/api/basic/scheme-others.sub.any.js",
     "fetch/api/basic/split-byte-order-mark.any.js",
+    "fetch/api/basic/status.h2.any.js",
     "fetch/api/basic/stream-safe-creation.any.js",
     "fetch/api/basic/text-utf8.any.js",
     "fetch/api/basic/url-parsing.sub.html",

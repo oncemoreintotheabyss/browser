@@ -1,4 +1,3 @@
-Fetch upload streaming should be accepted on 303
 Fetch upload streaming should fail on 301
 Fetch upload streaming should fail on 302
 Fetch upload streaming should fail on 307

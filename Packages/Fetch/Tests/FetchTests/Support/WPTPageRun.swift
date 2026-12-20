@@ -16,9 +16,18 @@ import WPTTestharness
 struct WPTPageRun {
   let path: String
 
+  /// Where wptserve serves the file, as its name asks: over HTTP/2 for an `.h2.` file, over
+  /// HTTPS for an `.https.` one, and over HTTP otherwise.
+  var origin: String {
+    let name = path.split(separator: "/").last ?? ""
+    if name.contains(".h2.") { return "https://web-platform.test:9000" }
+    if name.contains(".https.") { return TestharnessPage.secureOrigin }
+    return TestharnessPage.origin
+  }
+
   func check() async throws {
     let suite = Fixtures.package.appending(path: "Suites/wpt")
-    let page = TestharnessPage(path: path, root: suite)
+    let page = TestharnessPage(path: path, root: suite, origin: origin)
     let results = try await page.runAgainstWPTServer()
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)

@@ -15,6 +15,13 @@ import Testing
     )
   }
 
+  @Test func withoutTextEncodingsThereIsNoTextEncoderAndNoUTF8() throws {
+    let page = DocumentPage("bindings.html", encodings: nil)
+    try page.run("no-text-encoder.js")
+
+    #expect(page.messages == ["undefined TypeError"])
+  }
+
   @Test func withTextEncodingsUTF8GoesThroughThePage() throws {
     let encodings = RecordingEncodings()
     let page = DocumentPage("bindings.html", encodings: encodings)

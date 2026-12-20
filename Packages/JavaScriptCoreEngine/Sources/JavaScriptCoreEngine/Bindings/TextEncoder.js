@@ -1,7 +1,9 @@
-// TextEncoder, which only ever writes UTF-8: with the page's text encodings, theirs.
+// TextEncoder, which only ever writes UTF-8: the page's text encodings'.
 // https://encoding.spec.whatwg.org/#interface-textencoder
 (function (native, bindings) {
   "use strict";
+
+  if (!native.hasTextEncodings()) return;
 
   const encoders = new WeakSet();
 

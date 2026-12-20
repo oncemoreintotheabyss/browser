@@ -23,7 +23,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, and async iteration: a `"bytes"` stream runs as a default stream, with no BYOB reader.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473); there is no `TransformStream`.
-`TextEncoder`, which only writes UTF-8: with the host's `TextEncodings`, UTF-8 encode and decode are theirs for every class, and `UTF8.js`'s copies serve only hosts without them.
+`TextEncoder`, which only writes UTF-8, when the host has `TextEncodings`: UTF-8 encode and decode are theirs for every class, and without them a string body, a `Blob` part, `text()`, `json()`, or a `URLSearchParams` string throws a `TypeError` (#1560).
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `atob()` and `btoa()` when the host has `Base64Encoding` (#1551): the page's forgiving-base64 decodes and encodes, and `Base64.js` throws `InvalidCharacterError` for a failure or a code point above U+00FF.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response with its body read whole, and `Response`'s `url` and `redirected` come from its URL list.

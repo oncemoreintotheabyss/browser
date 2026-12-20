@@ -1,0 +1,1 @@
+- Delete UTF8.js's JavaScript UTF-8 encoder and decoders: UTF-8 is always the page's TextEncodings, and without them there is no TextEncoder and UTF-8 use throws a TypeError.

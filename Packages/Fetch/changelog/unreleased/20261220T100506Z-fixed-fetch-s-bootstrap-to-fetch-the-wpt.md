@@ -1,0 +1,1 @@
+- Fixed Fetch's bootstrap to fetch the WPT interfaces and permissions-policy folders its ratchets read.

@@ -1,3 +1,4 @@
+import Infra
 public import WebURL
 
 /// The Cookie Store API as one global's scripts use it: the method steps of `CookieStore`'s
@@ -96,6 +97,9 @@ public struct ScriptCookieStore: Sendable {
 
   /// UTF-8 decode without BOM, of a byte string held as code points.
   private static func utf8Decoded(_ isomorphic: String) -> String {
-    String(decoding: IsomorphicString.bytes(isomorphic) ?? [], as: UTF8.self)
+    guard isomorphic.isIsomorphicString else { return "" }
+
+    let bytes = isomorphic.isomorphicEncoded()
+    return String(decoding: bytes, as: UTF8.self)
   }
 }

@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 
 /// A parsed set-cookie-string: the cookie-name, cookie-value, and
 /// cookie-attribute-list that RFC 6265bis (draft-ietf-httpbis-rfc6265bis-22)
@@ -18,7 +19,9 @@ struct SetCookie: Equatable {
   ///     `Path` attribute that is empty or does not start with `/`.
   ///   - now: the current time, for `Max-Age` and the lifetime limit.
   init?(parsing header: String, defaultPath: [UInt8], now: Date) {
-    guard let bytes = IsomorphicString.bytes(header) else { return nil }
+    guard header.isIsomorphicString else { return nil }
+
+    let bytes = header.isomorphicEncoded()
     guard !bytes.containsControlOtherThanTab else { return nil }
 
     let nameValuePair: ArraySlice<UInt8>

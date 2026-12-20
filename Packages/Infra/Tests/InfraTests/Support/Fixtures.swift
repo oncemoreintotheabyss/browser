@@ -28,4 +28,10 @@ enum Fixtures {
   static func bytes(_ value: Any) throws -> [UInt8] {
     try #require(value as? [Int]).map { UInt8($0) }
   }
+
+  /// A JSON array of numbers as UTF-16 code units, which, unlike a JSON string, can hold a
+  /// lone surrogate that Foundation's parser accepts.
+  static func codeUnits(_ value: Any) throws -> [UInt16] {
+    try #require(value as? [Int]).map { UInt16($0) }
+  }
 }

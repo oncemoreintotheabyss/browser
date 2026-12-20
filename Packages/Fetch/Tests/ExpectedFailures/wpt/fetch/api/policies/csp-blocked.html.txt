@@ -1,0 +1,1 @@
+Fetch is blocked by CSP, got a TypeError

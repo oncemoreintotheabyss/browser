@@ -1,0 +1,1 @@
+- Added tag copying to the suite fork sync: each fork gets upstream's new tags at the same commits, and keeps the tags it has.

@@ -22,6 +22,7 @@ Exposed, as extensions of the standard library's types, each named after the spe
 - Bytes, on sequences of `UInt8`: `isomorphicDecoded()`, `byteLowercased()`, `byteUppercased()`, and `isByteCaseInsensitiveMatch(_:)`, and one byte's `byteLowercased` and `byteUppercased` on `UInt8`; and `String.isomorphicEncoded()`.
 - `ForgivingBase64.decode(_:)`: "forgiving-base64 decode", the bytes a string encodes, or nil for failure.
 - `ForgivingBase64.encode(_:)`: "forgiving-base64 encode", bytes as base64 with padding.
+- Namespaces, on `Namespace`, as `String`s: `html`, `mathML`, `svg`, `xlink`, `xml`, and `xmlns`, the spec's HTML, MathML, SVG, XLink, XML, and XMLNS namespaces.
 
 A package that imports Infra deletes its own copies of these, so that a name never means two things in one file.
 

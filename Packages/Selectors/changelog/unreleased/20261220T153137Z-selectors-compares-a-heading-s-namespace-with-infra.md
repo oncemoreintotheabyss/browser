@@ -1,0 +1,1 @@
+- Selectors compares a heading's namespace with Infra's htmlNamespace instead of its own copy of the URL.

@@ -19,6 +19,13 @@ let package = Package(
     // Tests only: the conformance ratchet, and the subtests of the files not run yet.
     .package(path: "../ConformanceRunner"),
     .package(path: "../WPTSubtests"),
+    // Tests only: runs the files that need only TextDecoder and TextEncoder in
+    // JavaScriptCore, with this package's encodings behind those classes.
+    .package(path: "../DocumentParser"),
+    .package(path: "../DOM"),
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
@@ -30,7 +37,10 @@ let package = Package(
     ),
     .testTarget(
       name: "TextEncodingTests",
-      dependencies: ["ConformanceRunner", "TextEncoding", "WPTSubtests"],
+      dependencies: [
+        "ConformanceRunner", "DocumentParser", "DOM", "JavaScriptCoreEngine",
+        "ScriptEngineInterface", "TextEncoding", "WPTSubtests", "WPTTestharness",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

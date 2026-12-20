@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// Matching one source expression's parts against another's, for subsumption and intersection,
@@ -33,8 +34,9 @@ enum CSPPartMatching {
   /// subdomains, and otherwise the hosts are equal, ignoring ASCII case.
   static func hostMatches(_ pattern: String, _ host: String) -> Bool {
     if pattern == "*" { return true }
-    if pattern.hasPrefix("*.") {
-      return host.lowercased().hasSuffix(pattern.dropFirst().lowercased())
+    if "*.".isCodeUnitPrefix(of: pattern) {
+      let remaining = pattern.dropFirst().lowercased()
+      return remaining.isCodeUnitSuffix(of: host.lowercased())
     }
     return ASCII.caseInsensitiveEquals(pattern, host)
   }

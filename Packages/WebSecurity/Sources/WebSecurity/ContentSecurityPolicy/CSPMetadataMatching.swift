@@ -1,3 +1,5 @@
+import Infra
+
 /// Matching a request's nonce and integrity metadata against a source list (sections 6.7.2.3
 /// and 6.7.2.4).
 enum CSPMetadataMatching {
@@ -33,8 +35,7 @@ enum CSPMetadataMatching {
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
   static func integritySources(_ metadata: String) -> [(CSPHashAlgorithm, String)] {
     ASCII.splitOnWhitespace(metadata).compactMap { token in
-      let expression = token.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)[
-        0]
+      let expression = token.strictlySplit(on: "?")[0]
       guard let dash = expression.firstIndex(of: "-") else { return nil }
       guard let algorithm = CSPHashAlgorithm(rawValue: expression[..<dash].lowercased()) else {
         return nil

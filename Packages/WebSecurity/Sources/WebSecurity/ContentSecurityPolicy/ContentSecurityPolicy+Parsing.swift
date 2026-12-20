@@ -1,3 +1,5 @@
+import Infra
+
 extension ContentSecurityPolicy {
   /// Parses a serialized CSP (section 2.2.1). A policy that cannot be parsed has no directives.
   ///
@@ -9,7 +11,7 @@ extension ContentSecurityPolicy {
   /// https://w3c.github.io/webappsec-csp/#parse-serialized-policy
   public init(parsing serialized: String, source: Source, disposition: Disposition) {
     self.init(directives: [], disposition: disposition, source: source)
-    for rawToken in serialized.split(separator: ";", omittingEmptySubsequences: false) {
+    for rawToken in serialized.strictlySplit(on: ";") {
       let token = ASCII.strippingWhitespace(rawToken)
       guard !token.isEmpty, token.unicodeScalars.allSatisfy(\.isASCII),
         !token.unicodeScalars.contains(where: ASCII.isNonWhitespaceControl)

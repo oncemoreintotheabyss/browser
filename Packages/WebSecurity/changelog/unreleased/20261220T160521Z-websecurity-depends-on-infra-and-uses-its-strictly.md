@@ -1,0 +1,1 @@
+- WebSecurity depends on Infra and uses its strictly split and code unit prefix and suffix for CSP, Permissions Policy, and Secure Contexts, instead of Swift's character-based split, hasPrefix, and hasSuffix.

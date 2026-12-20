@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// Matching a URL against a source list (sections 6.7.2.7 to 6.7.2.12).
@@ -114,8 +115,9 @@ enum CSPURLMatching {
     guard case .domain(let domain) = host else { return false }
 
     if pattern == "*" { return true }
-    if pattern.hasPrefix("*.") {
-      return domain.lowercased().hasSuffix(pattern.dropFirst().lowercased())
+    if "*.".isCodeUnitPrefix(of: pattern) {
+      let remaining = pattern.dropFirst().lowercased()
+      return remaining.isCodeUnitSuffix(of: domain.lowercased())
     }
     return ASCII.caseInsensitiveEquals(pattern, domain)
   }
@@ -135,9 +137,9 @@ enum CSPURLMatching {
   static func pathPartMatches(_ pathA: String, _ pathB: String) -> Bool {
     if pathA.isEmpty { return true }
     if pathA == "/", pathB.isEmpty { return true }
-    let exactMatch = !pathA.hasSuffix("/")
-    var listA = pathA.split(separator: "/", omittingEmptySubsequences: false)
-    let listB = pathB.split(separator: "/", omittingEmptySubsequences: false)
+    let exactMatch = !"/".isCodeUnitSuffix(of: pathA)
+    var listA = pathA.strictlySplit(on: "/")
+    let listB = pathB.strictlySplit(on: "/")
     guard listA.count <= listB.count else { return false }
     guard !exactMatch || listA.count == listB.count else { return false }
 

@@ -25,10 +25,14 @@ Exposed, as extensions of the standard library's types, each named after the spe
 - `ForgivingBase64.decode(_:)`: "forgiving-base64 decode", the bytes a string encodes, or nil for failure.
 - `ForgivingBase64.encode(_:)`: "forgiving-base64 encode", bytes as base64 with padding.
 - Namespaces, as static members of `String`: `htmlNamespace`, `mathMLNamespace`, `svgNamespace`, `xlinkNamespace`, `xmlNamespace`, and `xmlnsNamespace`.
+- JSON, on `InfraValue`, an enum of `boolean`, `list`, `null`, `number`, `orderedMap`, and `string`, whose `InfraValue.OrderedMap` keeps its `entries` in order and matches keys by code point: `parseJSONString(_:)` ("parse a JSON string to an Infra value", nil for failure), and `serializeToJSONString(numberToString:)` and `serializeToJSONBytes(numberToString:)`, which take JSNumerics' `numberToString` for finite numbers.
+  Maps come out of both with array-index keys first, as a JavaScript object's properties do.
+  For JSON bytes, decode with TextEncoding's `Encoding.utf8Decode(_:)` and parse the string; the JavaScript-value algorithms are each engine's own `JSON.parse` and `JSON.stringify`.
 
 A package that imports Infra deletes its own copies of these, so that a name never means two things in one file.
 
 Consumed: nothing.
+Its tests use JSNumerics, for the serializer's `numberToString`.
 
 ## Conformance
 

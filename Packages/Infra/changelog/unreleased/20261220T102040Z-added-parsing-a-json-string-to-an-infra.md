@@ -1,0 +1,1 @@
+- Added parsing a JSON string to an Infra value and serializing an Infra value to a JSON string and to JSON bytes, on a new InfraValue type.

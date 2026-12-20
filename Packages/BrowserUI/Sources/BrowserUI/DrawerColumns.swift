@@ -20,6 +20,9 @@ struct DrawerColumns<Page: View>: View {
       column(drawers.leadingDrawer, edge: .leading)
       page
         .overlay(alignment: .bottomLeading) { addressCapsule }
+        // So the window cannot get too narrow for the capsule between the
+        // drawers' toggles.
+        .frame(minWidth: drawers.minimumPageWidth)
       column(drawers.trailingDrawer, edge: .trailing)
     }
     .animation(.spring(duration: 0.2), value: drawers.isOpen(.tabs))
@@ -50,8 +53,8 @@ struct DrawerColumns<Page: View>: View {
       }
       // A fresh capsule for each tab, so focus and selection stay with it.
       .id(tab.id)
-      .padding(.leading, window.drawers.addressCapsuleInset)
-      .padding(.trailing, WindowDrawers.margin)
+      .padding(.leading, window.drawers.addressCapsuleLeadingInset)
+      .padding(.trailing, window.drawers.addressCapsuleTrailingInset)
       .padding(.bottom, WindowDrawers.margin)
     }
   }

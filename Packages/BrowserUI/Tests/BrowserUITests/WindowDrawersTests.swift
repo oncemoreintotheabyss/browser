@@ -61,11 +61,33 @@ struct WindowDrawersTests {
 
   @Test
   func `the address capsule clears the leading drawer's toggle when that drawer is closed`() {
-    #expect(drawers.addressCapsuleInset == 12)
+    #expect(drawers.addressCapsuleLeadingInset == 12)
 
     drawers.toggle(.tabs)
 
-    #expect(drawers.addressCapsuleInset == 56)
+    #expect(drawers.addressCapsuleLeadingInset == 56)
+  }
+
+  @Test
+  func `the address capsule clears the trailing drawer's toggle when that drawer is closed`() {
+    #expect(drawers.addressCapsuleTrailingInset == 12)
+
+    drawers.toggle(.actions)
+
+    #expect(drawers.addressCapsuleTrailingInset == 56)
+  }
+
+  @Test
+  func `the page is never narrower than the narrowest address capsule between its insets`() {
+    #expect(AddressCapsule.minimumWidth == 286)
+    // 12 + 286 + 12
+    #expect(drawers.minimumPageWidth == 310)
+
+    drawers.toggle(.tabs)
+    drawers.toggle(.actions)
+
+    // 56 + 286 + 56
+    #expect(drawers.minimumPageWidth == 398)
   }
 
   @Test

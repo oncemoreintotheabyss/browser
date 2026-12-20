@@ -71,8 +71,25 @@ final class WindowDrawers {
   /// How far the address capsule sits from the page's left edge: past the
   /// leading drawer's toggle when that drawer is closed and the toggle
   /// floats over the page.
-  var addressCapsuleInset: CGFloat {
-    isOpen(leadingDrawer) ? Self.margin : Self.margin + Self.toggleSize + 8
+  var addressCapsuleLeadingInset: CGFloat {
+    addressCapsuleInset(beside: leadingDrawer)
+  }
+
+  /// How far the address capsule stays from the page's right edge: past the
+  /// trailing drawer's toggle when that drawer is closed, so that in a
+  /// narrow window the capsule narrows rather than running under it.
+  var addressCapsuleTrailingInset: CGFloat {
+    addressCapsuleInset(beside: trailingDrawer)
+  }
+
+  /// The narrowest the page gets: room for the address capsule at its
+  /// narrowest between its insets, so that it never runs under a toggle.
+  var minimumPageWidth: CGFloat {
+    addressCapsuleLeadingInset + AddressCapsule.minimumWidth + addressCapsuleTrailingInset
+  }
+
+  private func addressCapsuleInset(beside drawer: Drawer) -> CGFloat {
+    isOpen(drawer) ? Self.margin : Self.margin + Self.toggleSize + 8
   }
 
   /// The layouts the tabs drawer offers: every one `settings` does not hide.

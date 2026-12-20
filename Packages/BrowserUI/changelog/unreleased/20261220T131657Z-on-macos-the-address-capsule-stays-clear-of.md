@@ -1,0 +1,1 @@
+- On macOS the address capsule stays clear of the right drawer's toggle in a narrow window, and the window cannot get too narrow for the capsule between the toggles.

@@ -8,6 +8,16 @@ struct AddressBar: View {
   @FocusState private var isFocused: Bool
   @State private var selection: TextSelection?
 
+  /// The narrowest the text field gets.
+  static let minimumFieldWidth: CGFloat = 120
+
+  /// The room on each side of the text inside the focus ring, on macOS.
+  static let focusRingPadding: CGFloat = 8
+
+  /// The narrowest the address bar gets on macOS: the field and the room
+  /// around it.
+  static let minimumWidth = minimumFieldWidth + 2 * focusRingPadding
+
   var body: some View {
     TextField("Search or enter a web address", text: $viewModel.addressText, selection: $selection)
       .addressInputTraits()
@@ -16,9 +26,9 @@ struct AddressBar: View {
         // Plain inside the address capsule, whose glass is its background.
         // As wide as in the sketch it came from, narrower in a narrow window.
         .textFieldStyle(.plain)
-        .frame(minWidth: 120, maxWidth: 315)
+        .frame(minWidth: Self.minimumFieldWidth, maxWidth: 315)
         // Room inside the focus ring, so the text does not touch it.
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Self.focusRingPadding)
         // The loading fill, with the focus ring drawn over its edge.
         .background {
           ZStack {
@@ -31,7 +41,7 @@ struct AddressBar: View {
         }
       #else
         .textFieldStyle(.roundedBorder)
-        .frame(minWidth: 120, maxWidth: .infinity)
+        .frame(minWidth: Self.minimumFieldWidth, maxWidth: .infinity)
         // The rounded border draws an opaque background, so the loading
         // fill tints the field from over it.
         .overlay { loadingFill.clipShape(.rect(cornerRadius: 6)) }

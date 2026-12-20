@@ -102,7 +102,8 @@ private struct NoComputedStyle: ComputedStyleReading {
   @Test func thePagesFetchesGoToTheFetcherItsCallerGives() async throws {
     let results = try await page("fetches.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), fetcher: PathEchoFetcher())
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      fetcher: PathEchoFetcher())
 
     #expect(results.harnessStatus == .completed)
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
@@ -115,8 +116,8 @@ private struct NoComputedStyle: ComputedStyleReading {
       origin: TestharnessPage.secureOrigin)
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), cookieStore: LaterCookies(),
-      fetcher: PathEchoFetcher())
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      cookieStore: LaterCookies(), fetcher: PathEchoFetcher())
 
     #expect(page.url == "https://web-platform.test:8443/cookies.https.any.html")
     #expect(results.harnessStatus == .completed)

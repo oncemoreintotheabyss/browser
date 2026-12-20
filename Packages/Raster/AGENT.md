@@ -28,7 +28,7 @@ Exposed to other packages:
 - `RasterError`.
 - `DisplayListView`: a SwiftUI view that shows a display list at the display's scale, for the engine adapter to embed.
 
-Consumed from other packages: every public type of `DisplayList` (`../DisplayList`).
+Consumed from other packages: every public type of `DisplayList` (`../DisplayList`), and `FontDaemon` from `Typesetting` (`../Typesetting`), the process's one lock around font daemon calls (see Decisions).
 
 What the CoreGraphics backend does with each command:
 
@@ -40,7 +40,7 @@ What the CoreGraphics backend does with each command:
 - `drawBorder`: the band between the border box and the padding box, whose corners are rounded by the outer radii less the side widths.
   Sides join on the line from the outer corner to the inner corner.
   Every style is drawn (see Decisions for the proportions and their limits).
-- Fonts: an installed face by its PostScript name (anything else found counts as not found), a loaded one from the resources' font data, and `systemUI` from `CTFontCreateUIFontForLanguage(.system)`, italic through its symbolic traits; variations, `wght` among them, are applied to the descriptor.
+- Fonts: an installed face by its PostScript name (anything else found counts as not found; found inside `FontDaemon.ask`), a loaded one from the resources' font data, and `systemUI` from `CTFontCreateUIFontForLanguage(.system)`, italic through its symbolic traits; variations, `wght` among them, are applied to the descriptor.
 - Synthetic styles: a run whose font has `syntheticOblique` is sheared 14 degrees (CSS's default oblique angle) about its baseline; one with `syntheticBold` is filled and stroked in its color with a line 1/24 of the font size wide, which thickens each stroke without moving the glyphs.
 - `drawGlyphRun`: glyph outlines filled with CoreText, gray antialiasing, fractional positions kept.
   A run whose font cannot be found draws nothing.

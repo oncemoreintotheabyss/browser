@@ -15,19 +15,20 @@ let package = Package(
     )
   ],
   dependencies: [
-    .package(path: "../DisplayList")
+    .package(path: "../DisplayList"),
+    .package(path: "../Typesetting"),
   ],
   targets: [
     .target(
       name: "Raster",
-      dependencies: ["DisplayList"],
+      dependencies: ["DisplayList", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "RasterTests",
-      dependencies: ["DisplayList", "Raster"],
+      dependencies: ["DisplayList", "Raster", "Typesetting"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

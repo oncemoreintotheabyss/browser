@@ -116,7 +116,9 @@ jobs:
       - run: brew bundle --file=Brewfile
       - env:
           APP: ${{ matrix.app }}
-        run: Apps/"$APP"/script/cibuild
+        run: |
+          Apps/"$APP"/script/cibuild
+          script/check-resolved
 
   # What belongs to the repo rather than to one package: its Ruby (Brewfile,
   # Gemfile, scripts and their specs) and every Markdown file.

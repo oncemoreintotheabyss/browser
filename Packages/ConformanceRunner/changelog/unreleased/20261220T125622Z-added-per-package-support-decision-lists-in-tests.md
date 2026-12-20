@@ -1,0 +1,1 @@
+- Added per-package support-decision lists in Tests/SupportDecisions/: a case decided against is reported as a not-supported skip and not run.

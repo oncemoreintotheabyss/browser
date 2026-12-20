@@ -1,0 +1,1 @@
+- Found installed fonts through Typesetting's FontDaemon lock, so drawing text on several threads no longer hangs.

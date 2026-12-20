@@ -2,6 +2,7 @@ import CoreGraphics
 import CoreText
 import DisplayList
 import Foundation
+import Typesetting
 
 /// Turns a display list ``Font``, which is plain data, back into a CoreText
 /// font.
@@ -46,8 +47,10 @@ struct FontResolver {
   /// The descriptor of an installed face. `CTFontCreateWithName` answers an
   /// unknown name with a fallback font, in which the run's glyph identifiers
   /// would be wrong, so anything but the face asked for counts as not found.
+  /// It waits on the system's font daemon, so it goes through Typesetting's
+  /// `FontDaemon`, the process's one lock for such calls.
   private func installedDescriptor(postScriptName: String) -> CTFontDescriptor? {
-    let font = CTFontCreateWithName(postScriptName as CFString, 0, nil)
+    let font = FontDaemon.ask { CTFontCreateWithName(postScriptName as CFString, 0, nil) }
     let foundName = CTFontCopyPostScriptName(font) as String
     guard foundName == postScriptName else { return nil }
 

@@ -1,0 +1,15 @@
+{
+  "originHash" : "d38d89e348059bc3672d1b11841b28e7152f42f75af8ee554f5943d4734e7087",
+  "pins" : [
+    {
+      "identity" : "zstd",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/oncemoreintotheabyss/zstd",
+      "state" : {
+        "revision" : "916e8e70b33317d469a41ee837e47317807815c8",
+        "version" : "1.6.0"
+      }
+    }
+  ],
+  "version" : 3
+}

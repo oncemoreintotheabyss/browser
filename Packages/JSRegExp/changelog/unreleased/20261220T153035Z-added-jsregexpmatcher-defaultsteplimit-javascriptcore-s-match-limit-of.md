@@ -1,0 +1,1 @@
+- Added JSRegExpMatcher.defaultStepLimit, JavaScriptCore's match limit of 100 million steps, for patterns that come from pages.

@@ -99,9 +99,9 @@ public struct HeaderList: Sendable, Hashable, Sequence, ExpressibleByArrayLitera
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-list-sort-and-combine
   public func sortedAndCombined() -> HeaderList {
-    // "Byte less than": compare the code points, which stand for bytes.
+    // "Byte less than": the code points stand for bytes.
     let names = Set(headers.map { $0.name.asciiLowercased() })
-      .sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
+      .sorted { $0.isomorphicEncoded().isByteLessThan($1.isomorphicEncoded()) }
     var combined = HeaderList()
     for name in names {
       if name == "set-cookie" {

@@ -67,7 +67,7 @@ extension HeaderList {
     }
     if safelistValueSize > 1024 { unsafeNames += potentiallyUnsafeNames }
     return Set(unsafeNames.map { $0.asciiLowercased() })
-      .sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
+      .sorted { $0.isomorphicEncoded().isByteLessThan($1.isomorphicEncoded()) }
   }
 }
 

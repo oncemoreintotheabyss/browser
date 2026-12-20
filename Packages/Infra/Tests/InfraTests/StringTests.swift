@@ -29,12 +29,26 @@ struct StringTests {
     ("identical", { $0.isIdentical(to: $1) }),
   ]
 
+  static let predicates: [(operation: String, apply: @Sendable (String) -> Bool)] = [
+    ("asciiString", { $0.isASCIIString }),
+    ("isomorphicString", { $0.isIsomorphicString }),
+  ]
+
   @Test(arguments: transforms.map(\.operation))
   func transformsEachInput(operation: String) throws {
     let apply = try #require(Self.transforms.first { $0.operation == operation }).apply
     for entry in try Fixtures.cases(Self.file, operation: operation) {
       let input = try #require(entry[0] as? String)
       #expect(apply(input) == entry[1] as? String, "\(input.debugDescription)")
+    }
+  }
+
+  @Test(arguments: predicates.map(\.operation))
+  func classifiesEachInput(operation: String) throws {
+    let apply = try #require(Self.predicates.first { $0.operation == operation }).apply
+    for entry in try Fixtures.cases(Self.file, operation: operation) {
+      let input = try #require(entry[0] as? String)
+      #expect(apply(input) == entry[1] as? Bool, "\(input.debugDescription)")
     }
   }
 

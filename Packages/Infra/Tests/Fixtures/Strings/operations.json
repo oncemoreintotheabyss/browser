@@ -13,6 +13,8 @@
   ],
   "stripNewlines": [["a\r\nb\nc\r", "abc"]],
   "normalizeNewlines": [["a\r\nb\rc\n\r\r\n", "a\nb\nc\n\n\n"]],
+  "asciiString": [["abc\u007F", true], ["", true], ["é", false], ["a\u0080", false]],
+  "isomorphicString": [["\u0000Aÿ", true], ["", true], ["Ā", false], ["a😀", false]],
   "asciiCaseInsensitive": [[["Abc", "aBC"], true], [["K", "k"], false], [["a", "ab"], false]],
   "codeUnitLessThan": [
     [["a", "b"], true], [["￿", "😀"], false], [["a", "a"], false], [["a", "ab"], true]

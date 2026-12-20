@@ -45,7 +45,7 @@ import WebURL
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
-      forms: PageForms(),
+      forms: PageForms(), encodings: PageEncodings(),
       cookieStore: PageCookieStore(scripts), fetcher: CookieHelperServer(store: store))
     try Self.check(results, path: path)
   }

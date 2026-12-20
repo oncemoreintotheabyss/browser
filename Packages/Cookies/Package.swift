@@ -22,13 +22,14 @@ let package = Package(
     // Tests only: counts the subtests of web-platform-tests' cookie files.
     .package(path: "../WPTSubtests"),
     // Tests only: runs web-platform-tests' cookiestore files in JavaScriptCore, with the
-    // window's cookieStore over this package's ScriptCookieStore, WebURL's parser, and
-    // FormEncoding's URLSearchParams.
+    // window's cookieStore over this package's ScriptCookieStore, WebURL's parser,
+    // FormEncoding's URLSearchParams, and TextEncoding's UTF-8.
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
+    .package(path: "../TextEncoding"),
     .package(path: "../WPTTestharness"),
   ],
   targets: [
@@ -46,7 +47,8 @@ let package = Package(
       name: "CookiesTests",
       dependencies: [
         "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "FormEncoding",
-        "JavaScriptCoreEngine", "ScriptEngineInterface", "WebURL", "WPTSubtests", "WPTTestharness",
+        "JavaScriptCoreEngine", "ScriptEngineInterface", "TextEncoding", "WebURL", "WPTSubtests",
+        "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

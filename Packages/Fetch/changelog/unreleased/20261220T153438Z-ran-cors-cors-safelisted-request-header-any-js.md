@@ -1,0 +1,1 @@
+- Ran cors/cors-safelisted-request-header.any.js and access-control-expose-headers-parsing.window.js whole through WPTTestharness, replacing their Swift ports.

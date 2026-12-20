@@ -69,6 +69,15 @@ struct WindowDrawersTests {
   }
 
   @Test
+  func `the address capsule clears the trailing drawer's toggle when that drawer is closed`() {
+    #expect(drawers.addressCapsuleTrailingInset == 12)
+
+    drawers.toggle(.actions)
+
+    #expect(drawers.addressCapsuleTrailingInset == 56)
+  }
+
+  @Test
   func `the drawer offers every layout the settings do not hide`() {
     let settings = DrawerSettings(hiddenTabLayouts: ["portrait", "landscape"])
 

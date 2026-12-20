@@ -51,7 +51,7 @@ struct DrawerColumns<Page: View>: View {
       // A fresh capsule for each tab, so focus and selection stay with it.
       .id(tab.id)
       .padding(.leading, window.drawers.addressCapsuleLeadingInset)
-      .padding(.trailing, WindowDrawers.margin)
+      .padding(.trailing, window.drawers.addressCapsuleTrailingInset)
       .padding(.bottom, WindowDrawers.margin)
     }
   }

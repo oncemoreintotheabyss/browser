@@ -7,7 +7,8 @@ import WPTTestharness
 /// The files of web-platform-tests' `url` folder that test the `URL` class itself, run whole
 /// as a browser would: through `WPTTestharness`, in JavaScriptCore with its `URL` class over
 /// this package's parser (`PageURLs`) and its `URLSearchParams` over FormEncoding
-/// (`PageForms`), judged by upstream's `testharness.js`.
+/// (`PageForms`) and TextEncoding's UTF-8 (`PageEncodings`), judged by upstream's
+/// `testharness.js`.
 ///
 /// A subtest the page does not register (`historical.any.js` tests `location` only where
 /// there is one) is skipped, and the harness's own case is added when it did not complete
@@ -27,7 +28,8 @@ import WPTTestharness
     let page = TestharnessPage(path: path, root: suiteFolder)
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), urls: PageURLs(), forms: PageForms())
+      computedStyle: NoPageComputedStyle(), urls: PageURLs(), forms: PageForms(),
+      encodings: PageEncodings())
     let harnessID = TestharnessResults.harnessCaseID
     let subtests = results.caseResults.filter { $0.id != harnessID }
     let (matched, unknownNames) = try WPTPortedFile(

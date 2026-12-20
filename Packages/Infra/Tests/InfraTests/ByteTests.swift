@@ -37,6 +37,14 @@ struct ByteTests {
     }
   }
 
+  @Test func byteLessThanOrdersByEachByteThenByLength() throws {
+    for entry in try Fixtures.cases(Self.file, operation: "byteLessThan") {
+      let pair = try #require(entry[0] as? [Any])
+      let lessThan = try Fixtures.bytes(pair[0]).isByteLessThan(Fixtures.bytes(pair[1]))
+      #expect(lessThan == entry[1] as? Bool, "\(pair)")
+    }
+  }
+
   @Test func asciiWhitespaceBytesAreTheUTF8OfASCIIWhitespace() throws {
     for entry in try Fixtures.cases(Self.file, operation: "asciiWhitespaceByte") {
       for byte in try Fixtures.bytes(entry[0]) {

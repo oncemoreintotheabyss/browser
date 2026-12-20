@@ -20,5 +20,43 @@
   "identical": [
     [["a", "a"], true], [["a", "A"], false], [["Ä", "Ä"], false],
     [["K", "K"], false], [["", ""], true]
+  ],
+  "codeUnitPrefix": [
+    [["ab", "abc"], true], [["abc", "ab"], false], [["", ""], true], [["", "a"], true],
+    [["a", "ba"], false], [["A", "Ä"], true], [["Ä", "Ä"], false],
+    [["😀", "😀a"], true], [["😀", "😁"], false]
+  ],
+  "codeUnitSuffix": [
+    [["bc", "abc"], true], [["abc", "bc"], false], [["", ""], true], [["", "a"], true],
+    [["a", "ab"], false], [["̈", "Ä"], true], [["Ä", "Ä"], false],
+    [["😀", "a😀"], true], [["😀", "😁"], false]
+  ],
+  "codeUnitSubstring": [
+    [["Hello world", 1, 3], "ell"], [["", 0, 0], ""], [["abc", 3, 0], ""], [["abc", 0, 3], "abc"],
+    [["a😀b", 1, 2], "😀"], [["a😀b", 3, 1], "b"],
+    [["Äb", 0, 1], "A"]
+  ],
+  "codeUnitSubstringByPositions": [
+    [["Hello world", 1, 4], "ell"], [["", 0, 0], ""], [["abc", 2, 2], ""],
+    [["a😀b", 1, 4], "😀b"]
+  ],
+  "codeUnitSubstringToTheEnd": [
+    [["Hello world", 6], "world"], [["", 0], ""], [["abc", 3], ""], [["a😀b", 3], "b"]
+  ],
+  "codePointSubstring": [
+    [["Hello world", 1, 3], "ell"], [["", 0, 0], ""], [["abc", 3, 0], ""],
+    [["👽", 0, 1], "👽"], [["a😀b", 1, 2], "😀b"],
+    [["Äb", 1, 1], "̈"]
+  ],
+  "codePointSubstringByPositions": [
+    [["Hello world", 1, 4], "ell"], [["", 0, 0], ""], [["a😀b", 0, 2], "a😀"]
+  ],
+  "codePointSubstringToTheEnd": [
+    [["Hello world", 6], "world"], [["", 0], ""], [["a😀b", 2], "b"]
+  ],
+  "strictlySplit": [
+    [["a,,b", ","], ["a", "", "b"]], [["", ","], [""]], [[",", ","], ["", ""]],
+    [["a,", ","], ["a", ""]], [[" a , b ", ","], [" a ", " b "]], [["a b", ","], ["a b"]],
+    [["a😀b", "😀"], ["a", "b"]], [["Ä", "A"], ["", "̈"]]
   ]
 }

@@ -24,6 +24,8 @@ struct StringTests {
   static let comparisons: [(operation: String, apply: @Sendable (String, String) -> Bool)] = [
     ("asciiCaseInsensitive", { $0.isASCIICaseInsensitiveMatch($1) }),
     ("codeUnitLessThan", { $0.isCodeUnitLessThan($1) }),
+    ("codeUnitPrefix", { $0.isCodeUnitPrefix(of: $1) }),
+    ("codeUnitSuffix", { $0.isCodeUnitSuffix(of: $1) }),
     ("identical", { $0.isIdentical(to: $1) }),
   ]
 
@@ -42,6 +44,14 @@ struct StringTests {
     for entry in try Fixtures.cases(Self.file, operation: operation) {
       let input = try #require(entry[0] as? String)
       #expect(apply(input) == entry[1] as? [String], "\(input.debugDescription)")
+    }
+  }
+
+  @Test func strictlySplitsEachInputOnItsDelimiter() throws {
+    for entry in try Fixtures.cases(Self.file, operation: "strictlySplit") {
+      let arguments = try #require(entry[0] as? [String])
+      let delimiter = try #require(arguments[1].unicodeScalars.first)
+      #expect(arguments[0].strictlySplit(on: delimiter) == entry[1] as? [String], "\(arguments)")
     }
   }
 

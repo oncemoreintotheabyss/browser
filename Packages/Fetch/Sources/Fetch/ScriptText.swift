@@ -29,6 +29,6 @@ enum ScriptText {
 
   /// Whether `text` parses as JSON, a bare value such as `1` included.
   static func parsesAsJSON(_ text: String) -> Bool {
-    (try? JSONSerialization.jsonObject(with: Data(text.utf8), options: .fragmentsAllowed)) != nil
+    InfraValue.parseJSONString(text) != nil
   }
 }

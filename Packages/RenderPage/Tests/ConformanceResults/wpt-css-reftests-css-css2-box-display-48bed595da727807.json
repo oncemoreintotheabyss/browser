@@ -12,6 +12,7 @@
     "needs scripting" : 34
   },
   "skipped" : 34,
+  "spec" : "CSS2",
   "suite" : "wpt",
   "total" : 86,
   "upstreamTotal" : 120

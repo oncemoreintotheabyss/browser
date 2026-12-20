@@ -21,6 +21,11 @@ struct ReftestConformanceTests {
     "css/CSS2/box-display",
     "css/css-flexbox",
   ]
+  /// The browser-specs shortname of the spec each folder measures.
+  static let specs = [
+    "css/CSS2/box-display": "CSS2",
+    "css/css-flexbox": "css-flexbox-1",
+  ]
   static let suiteRoot = ReferenceImage.packages.appending(path: "RenderPage/Suites/wpt")
 
   @Test(arguments: folders)
@@ -53,7 +58,8 @@ struct ReftestConformanceTests {
         }
       outcomes.append(CaseResult(id: name, outcome: outcome))
     }
-    let row = ReportRow(name: "wpt css reftests", area: .css, suite: "wpt", path: folder)
+    let row = ReportRow(
+      name: "wpt css reftests", area: .css, suite: "wpt", path: folder, spec: Self.specs[folder])
     try Ratchet(row: row).check(outcomes)
   }
 

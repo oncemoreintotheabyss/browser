@@ -12,6 +12,7 @@
     "needs scripting" : 70
   },
   "skipped" : 70,
+  "spec" : "css-flexbox-1",
   "suite" : "wpt",
   "total" : 959,
   "upstreamTotal" : 1029

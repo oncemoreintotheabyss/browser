@@ -20,6 +20,20 @@ struct ByteTests {
     }
   }
 
+  @Test func asciiDecodeGivesEachASCIIByteAsACodePoint() throws {
+    for entry in try Fixtures.cases(Self.file, operation: "asciiDecode") {
+      let input = try Fixtures.bytes(entry[0])
+      #expect(input.asciiDecoded() == entry[1] as? String, "\(input)")
+    }
+  }
+
+  @Test func asciiEncodeGivesEachASCIICodePointAsAByte() throws {
+    for entry in try Fixtures.cases(Self.file, operation: "asciiEncode") {
+      let input = try #require(entry[0] as? String)
+      #expect(input.asciiEncoded() == (try Fixtures.bytes(entry[1])), "\(input.debugDescription)")
+    }
+  }
+
   @Test(arguments: ["byteLowercase", "byteUppercase"])
   func changesTheCaseOfASCIILetterBytes(operation: String) throws {
     for entry in try Fixtures.cases(Self.file, operation: operation) {

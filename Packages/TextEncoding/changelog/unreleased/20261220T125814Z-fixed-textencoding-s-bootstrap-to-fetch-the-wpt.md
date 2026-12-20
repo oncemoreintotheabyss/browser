@@ -1,0 +1,1 @@
+- Fixed TextEncoding's bootstrap to fetch the WPT interfaces folder its idlharness row reads.

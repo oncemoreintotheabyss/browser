@@ -47,6 +47,7 @@ How many pass is on [the conformance site's "wpt mimesniff" page](https://oncemo
 
 The ratchet is ConformanceRunner's (see its `AGENT.md` for the shared switches; `CONFORMANCE_RATCHET=tighten script/test` drops cases that now pass).
 `Tests/ExpectedFailures/` mirrors upstream paths, one text file per upstream file, one failing case per line.
+`Tests/SupportDecisions/` mirrors them too: `media-sniff.window.js`'s FLAC cases are supported ahead of the standard (issue 1141).
 A file ported by hand runs over its upstream subtests, found by name with `WPTSubtestCases`: a subtest with a ported case of the same name has its outcome, and the rest are skipped with a reason.
 A ported case whose name upstream no longer has fails the test.
 

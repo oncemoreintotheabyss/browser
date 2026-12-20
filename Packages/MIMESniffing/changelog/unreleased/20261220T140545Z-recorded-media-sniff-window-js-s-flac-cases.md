@@ -1,0 +1,1 @@
+- Recorded media-sniff.window.js's FLAC cases as supported ahead of the standard, in Tests/SupportDecisions/.

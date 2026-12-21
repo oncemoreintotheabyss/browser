@@ -1,0 +1,1 @@
+- A tail call through a bound function or a Proxy lets the function behind it take the caller's frame.

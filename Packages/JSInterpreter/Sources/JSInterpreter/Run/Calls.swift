@@ -46,6 +46,8 @@ extension JSRuntime {
   /// `tailCall`: PrepareForTailCall, then the call. An ECMAScript function
   /// takes the running frame's place, with the callee, `this`, and the
   /// arguments moved to its base, and returns where the frame would have.
+  /// A bound function or a Proxy is followed to the function it calls
+  /// (`tailCallee(_:)`), which takes the frame's place in turn.
   /// A [[Construct]] frame must still replace a result that is not an
   /// object, and other callees run no frame, so those make an ordinary call
   /// and the `return` after it finishes.
@@ -58,25 +60,56 @@ extension JSRuntime {
     _ count: Int,
     _ state: inout ExecutionState
   ) throws(JSThrow) {
-    let frame = frames[frames.count - 1]
     let base = state.base + Int(first.index)
-    guard !frame.isConstruct,
-      case .function(let function) = heap.callableSlots(of: heap[register: base]),
-      !function.flags.contains(.classConstructor)
-    else {
+    guard !frames[frames.count - 1].isConstruct, isTailCallable(heap[register: base]) else {
       try call(destination, first, count, &state)
       return
     }
     try safepoint()
-    let window = (0..<(2 + count)).map { heap[register: base + $0] }
+    let pending = PendingCall(
+      callee: heap[register: base], this: heap[register: base + 1],
+      arguments: (0..<count).map { heap[register: base + 2 + $0] })
+    let resolved = try tailCallee(pending)
+    guard case .function(let function) = heap.callableSlots(of: resolved.callee),
+      !function.flags.contains(.classConstructor)
+    else {
+      heap[register: state.base + Int(destination.index)] = try callFunction(
+        resolved.callee, this: resolved.this, arguments: resolved.arguments)
+      return
+    }
+    try replaceFrame(with: function, resolved, &state)
+  }
+
+  /// Whether a tail call to `callee` can replace the frame: an ECMAScript
+  /// function that is not a class constructor, or a bound function or a
+  /// Proxy, which may lead to one.
+  private mutating func isTailCallable(_ callee: JSValue) -> Bool {
+    switch heap.callableSlots(of: callee) {
+    case .function(let function): !function.flags.contains(.classConstructor)
+    case .bound: true
+    case .host(let host): host.function == closureNumber(.proxyCall)
+    case nil: false
+    }
+  }
+
+  /// Pops the running frame and starts `function` in its place, with the
+  /// call's callee, `this`, and arguments at the frame's base, returning
+  /// where the frame would have.
+  private mutating func replaceFrame(
+    with function: FunctionSlots,
+    _ pending: PendingCall,
+    _ state: inout ExecutionState
+  ) throws(JSThrow) {
+    let frame = frames[frames.count - 1]
+    let window = [pending.callee, pending.this] + pending.arguments
     frames.removeLast()
     heap.truncateRegisters(to: frame.restoreHeight)
     let needed = frame.base + window.count
     if heap.registerCount < needed { heap.pushRegisters(needed - heap.registerCount) }
     for (offset, value) in window.enumerated() { heap[register: frame.base + offset] = value }
     try pushFrame(
-      function, base: frame.base, argumentCount: count, returnRegister: frame.returnRegister,
-      newTarget: .undefined)
+      function, base: frame.base, argumentCount: pending.arguments.count,
+      returnRegister: frame.returnRegister, newTarget: .undefined)
     frames[frames.count - 1].restoreHeight = frame.restoreHeight
     state = loadState()
   }

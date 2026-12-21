@@ -17,12 +17,13 @@ let package = Package(
   dependencies: [
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
+    .package(path: "../Infra"),
     .package(path: "../ScriptEngineInterface"),
   ],
   targets: [
     .target(
       name: "PageScripts",
-      dependencies: ["DOM", "DocumentParser", "ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "Infra", "ScriptEngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

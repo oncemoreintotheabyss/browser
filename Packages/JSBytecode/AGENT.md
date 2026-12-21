@@ -20,6 +20,7 @@ Regular expression literals compile to `newRegularExpression`, which the interpr
 Exposed to `Packages/JSInterpreter/`:
 
 - `JSCompiler.compileScript(source:)`, and `compileScript(_:analysis:source:)` for a tree already parsed.
+- `JSCompiler.compileIndirectEval(_:analysis:source:)`: a Script tree as indirect eval code, whose lexical declarations (and in strict mode all of them) are its own and whose `globals` (`isEval` set) are only its sloppy mode `var` and function names.
   Both return a `CodeBlock` or throw (`JSSyntaxError` from the parser, `JSCompileError` from the compiler).
 - `CodeBlock`: `kind` (`FunctionKind`), `name`, `flags` (`CodeFlags`: strict, constructor, uses `this`, derived, async, mapped arguments), `length`, `parameterCount`, `registerCount`, `instructions`, `constants` (`Constant`: a Number, a string's code units, or a BigInt literal's digits and radix, which the interpreter turns into a value with JSNumerics' `bigIntLiteralValue`), `names`, `templates` (`TemplateStrings`, one per tagged template site), nested `functions`, `handlers` (`ExceptionHandler`, innermost first), `lineTable`, `argumentsRegister`, `restRegister`, and a Script's `globals` (`GlobalDeclarations`).
 - `Instruction`: one enum case per operation, operands first the destination; `Register`, `Label`, `ConstantIndex`, `NameIndex`, `FunctionIndex`.

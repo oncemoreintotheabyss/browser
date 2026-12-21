@@ -39,6 +39,9 @@ extension CodeBlock {
   }
 
   private func appendGlobals(to lines: inout [String], indent: String) {
+    if globals.isEval {
+      lines.append("\(indent)  indirect eval")
+    }
     if !globals.variables.isEmpty {
       lines.append(
         "\(indent)  global var \(globals.variables.map(\.description).joined(separator: " "))")

@@ -7,13 +7,16 @@ extension CompilationUnit {
   /// expression's name is the callee itself unless captured.
   mutating func placeBindings() {
     for (index, scope) in analysis.scopes.enumerated() {
-      if scope.kind == .script || scope.kind == .module {
+      if scope.kind == .module || (scope.kind == .script && !isEval) {
         for binding in scope.bindings { placements[Int(binding.index)] = .global }
         continue
       }
+      if scope.kind == .script {
+        placeGlobalEvalBindings(of: scope)
+      }
       var slots: UInt16 = 0
       let mapsParameters = mapsParameters(scope)
-      for bindingID in scope.bindings {
+      for bindingID in scope.bindings where placements[Int(bindingID.index)] != .global {
         let binding = analysis[bindingID]
         // The analysis resolves a private name from its class's scope, not
         // the function using it, so it never marks one captured; nearly all
@@ -31,6 +34,22 @@ extension CompilationUnit {
       // A `with` scope's one slot holds its object, for closures made in
       // its body.
       slotCounts[index] = scope.kind == .with ? 1 : Int(slots)
+    }
+  }
+
+  /// Indirect eval code's top level: in sloppy mode its `var` and function
+  /// bindings are the global object's (EvalDeclarationInstantiation with the
+  /// global environment as varEnv); its lexical bindings, and in strict mode
+  /// all of them, are in its own environment and placed as a block's are.
+  ///
+  /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
+  private mutating func placeGlobalEvalBindings(of scope: JSScope) {
+    guard !scope.flags.contains(.strict) else { return }
+    for bindingID in scope.bindings {
+      switch analysis[bindingID].kind {
+      case .var, .function: placements[Int(bindingID.index)] = .global
+      default: break
+      }
     }
   }
 

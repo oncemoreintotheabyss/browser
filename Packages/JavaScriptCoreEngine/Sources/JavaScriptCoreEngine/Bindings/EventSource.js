@@ -5,6 +5,8 @@
   "use strict";
 
   if (bindings.fetch === undefined) return;
+  // Called without a this, as fetch() rejects any this but the window.
+  const fetch = bindings.fetch;
 
   const sources = new WeakMap();
   const readyStates = { CONNECTING: 0, OPEN: 1, CLOSED: 2 };
@@ -79,7 +81,7 @@
       headers,
       signal: source.controller.signal,
     });
-    bindings.fetch(request).then((response) => {
+    fetch(request).then((response) => {
       if (source.readyState === readyStates.CLOSED) return;
       if (response.status !== 200 || !isEventStream(response)) {
         fail(object);

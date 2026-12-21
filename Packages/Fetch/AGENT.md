@@ -102,7 +102,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `File-lastModified.html` is not run: it waits for `Date.now()` to pass the page's virtual clock (#1907).
 - The `eventsource/` `.any.js` and `.window.js` files run whole the same way (`WPTEventSourceTests`, #2061), reported as "wpt eventsource", through the bindings' `EventSource`.
   `event-data.any.js` is not run: its stream never ends, and a test page's fetch answers with the body whole (#1911).
-  The `retry` files fail because the page's virtual clock outruns `Date` (#1907).
+  Nor are the three `format-field-retry` files: they time a reconnection with `Date`, which the page's virtual clock outruns, so they pass or fail by chance (#1907).
 
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does).
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).

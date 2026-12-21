@@ -38,6 +38,7 @@ final class DOMBindings {
     "DOMException",
     "Base64",
     "DOMStringMap",
+    "DOMTokenList",
     "Event",
     "ProgressEvent",
     "EventTarget",

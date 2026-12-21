@@ -1,0 +1,1 @@
+- Test pages' fetch() streams its response bodies from wptserve and an abort closes the connection.

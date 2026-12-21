@@ -6,6 +6,8 @@ import JSHeap
 /// object made from it carries its own captured values as its data.
 /// Alphabetized.
 enum BuiltinClosure: Hashable {
+  case arrayFromAsyncFulfilled
+  case arrayFromAsyncRejected
   case asyncFromSyncIteratorClose
   case asyncFromSyncIteratorUnwrap
   case asyncFunctionAwaitFulfilled
@@ -28,6 +30,8 @@ enum BuiltinClosure: Hashable {
 
   var body: HostFunction {
     switch self {
+    case .arrayFromAsyncFulfilled: JSRuntime.arrayFromAsyncFulfilled
+    case .arrayFromAsyncRejected: JSRuntime.arrayFromAsyncRejected
     case .asyncFromSyncIteratorClose: JSRuntime.asyncFromSyncIteratorClose
     case .asyncFromSyncIteratorUnwrap: JSRuntime.asyncFromSyncIteratorUnwrap
     case .asyncFunctionAwaitFulfilled: JSRuntime.asyncFunctionAwaitFulfilled

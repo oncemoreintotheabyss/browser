@@ -104,6 +104,8 @@ The failures use container query units (`cqw`), which `Style` does not parse yet
 **The web-platform-tests ratchets report to the conformance report, one row per directory.** `WPTRow` lists the rows: `wpt css-cascade`, `wpt css-color`, `wpt css-contain`, and `wpt css-values` measure their whole directory, and `wpt css/selectors` is Style's share of that suite, `css/selectors/old-tests`, the `css3-selectors-lang-*` files of `css/selectors/i18n`, and the files `SelectorsPageTests` runs (three `WPTRow`s of one name, which add up).
 `Selectors`' row of the same name leaves out `old-tests`, and the `:lang()` files once #1149 lands.
 `script/bootstrap` also fetches `common` and `resources`, the scripts `WPTSubtests` runs to count subtests, so a clean checkout counts as the shared cache does.
+`ConformanceRatchet.fetchedFolders` repeats the bootstrap's folder list, and `WPTSubtests` reads scripts only from those folders, so a helper another package fetches into the shared cache does not change Style's counts; keep the two lists the same.
+Files that load scripts from folders not fetched (`web-animations`, `html/resources`, and others) count as a lower bound.
 The ratchets run on ConformanceRunner, a row per file: the cases keep the port's names and are padded with skips up to the file's subtests as `WPTSubtests` counts them (`WPTPortedFile.padded`; a color file checks only the properties `Style` has, and the math files skip what `MathTestReader` cannot read).
 `WPTNotRunYetTests` skips every subtest of every other test file of each directory; `CSS3SelectorsTests` reports the reftests it does not run itself.
 The `css3-modsel-*.xml` files with neither a reference nor a script are not tests to web-platform-tests' manifest, and are not counted.

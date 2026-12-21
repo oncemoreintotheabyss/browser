@@ -1,0 +1,161 @@
+import CSSParser
+import Foundation
+import ScriptEngineInterface
+import Style
+
+/// `element.style` and `CSS.supports()` for a page run through `WPTTestharness`, answered by
+/// this package's `DeclarationParser`.
+///
+/// Style has no serializer of specified values, so a declaration's value is kept as it was
+/// written, trimmed: `getPropertyValue()` gives what a script set, which is right only where
+/// that is already the canonical serialization. A longhand set by a shorthand keeps the
+/// shorthand's text, and the block serializes it back as the shorthand while all of its
+/// longhands still have it, so that the `style` attribute keeps what was set.
+final class PageStyleDeclarations: StyleDeclarationParsing {
+  /// The shorthand each longhand and value came from, as parsed so far.
+  private var shorthands: [Key: String] = [:]
+
+  private struct Key: Hashable {
+    var property: String
+    var value: String
+  }
+
+  func declarations(in text: String) -> [StyleDeclaration] {
+    var parser = CSSSyntaxParser(text)
+    var result: [StyleDeclaration] = []
+    for declaration in parser.parseDeclarationList() {
+      let value = Self.valueText(of: declaration, in: text)
+      for parsed in parse(declaration, value: value) {
+        result.removeAll { $0.property == parsed.property }
+        result.append(parsed)
+      }
+    }
+    return result
+  }
+
+  func declarations(setting property: String, to value: String) -> [StyleDeclaration]? {
+    let text = "\(property): \(value)"
+    var parser = CSSSyntaxParser(text)
+    let parsed = parser.parseDeclarationList()
+    guard parsed.count == 1, let declaration = parsed.first, !declaration.isImportant,
+      Self.sameName(declaration.name, property)
+    else { return nil }
+    let declarations = parse(declaration, value: value.trimmingCharacters(in: .whitespaces))
+    return declarations.isEmpty ? nil : declarations
+  }
+
+  func longhands(of property: String) -> [String] {
+    if property.hasPrefix("--") { return [property] }
+    var parser = CSSSyntaxParser("\(property): initial")
+    let parsed = parser.parseDeclarationList()
+    guard parsed.count == 1, let declaration = parsed.first,
+      Self.sameName(declaration.name, property)
+    else { return [] }
+    return DeclarationParser.parse(declaration).map(\.property.name)
+  }
+
+  func value(of property: String, in declarations: [StyleDeclaration]) -> String {
+    let longhands = longhands(of: property)
+    let found = longhands.compactMap { longhand in
+      declarations.first { $0.property == longhand }
+    }
+    guard found.count == longhands.count, let first = found.first,
+      found.allSatisfy({ $0.value == first.value && $0.isImportant == first.isImportant })
+    else { return "" }
+    if longhands.count == 1, !property.hasPrefix("--"),
+      shorthands[Self.key(first)] != nil, !parses(first.property, first.value)
+    {
+      return ""
+    }
+    return first.value
+  }
+
+  func serialize(_ declarations: [StyleDeclaration]) -> String {
+    var written: Set<String> = []
+    var items: [String] = []
+    for declaration in declarations where !written.contains(declaration.property) {
+      let name = shorthandName(of: declaration, in: declarations) ?? declaration.property
+      written.formUnion(longhands(of: name))
+      let priority = declaration.isImportant ? " !important" : ""
+      items.append("\(name): \(declaration.value)\(priority);")
+    }
+    return items.joined(separator: " ")
+  }
+
+  func supports(property: String, value: String) -> Bool {
+    declarations(setting: property, to: value) != nil
+  }
+
+  /// `CSS.supports(conditionText)`: the condition as an `@supports` rule's, or, failing
+  /// that, inside parentheses, as CSS Conditional 4 allows a bare declaration.
+  func supports(condition: String) -> Bool {
+    Self.ruleApplies(condition) || Self.ruleApplies("(\(condition))")
+  }
+
+  private static func ruleApplies(_ condition: String) -> Bool {
+    let sheet = Stylesheet(parsing: "@supports \(condition) { a { color: red } }", origin: .author)
+    return !sheet.items.isEmpty
+  }
+
+  /// The declarations `declaration` gives, its value as `value`, each remembered with the
+  /// shorthand it came from.
+  private func parse(_ declaration: CSSDeclaration, value: String) -> [StyleDeclaration] {
+    let longhands = DeclarationParser.parse(declaration)
+    let result = longhands.map {
+      StyleDeclaration(
+        property: $0.property.name, value: value, isImportant: declaration.isImportant)
+    }
+    let name = declaration.name.hasPrefix("--") ? declaration.name : declaration.name.lowercased()
+    if result.count > 1 || result.first?.property != name {
+      for item in result { shorthands[Self.key(item)] = name }
+    }
+    return result
+  }
+
+  /// The shorthand to write `declaration` as: the one it came from, when it does not parse as
+  /// its own longhand and every longhand of the shorthand still has its value.
+  private func shorthandName(
+    of declaration: StyleDeclaration, in declarations: [StyleDeclaration]
+  ) -> String? {
+    guard let name = shorthands[Self.key(declaration)],
+      !parses(declaration.property, declaration.value)
+    else { return nil }
+    let complete = longhands(of: name).allSatisfy { longhand in
+      declarations.contains {
+        $0.property == longhand && $0.value == declaration.value
+          && $0.isImportant == declaration.isImportant
+      }
+    }
+    return complete ? name : nil
+  }
+
+  private func parses(_ property: String, _ value: String) -> Bool {
+    declarations(setting: property, to: value) != nil
+  }
+
+  private static func key(_ declaration: StyleDeclaration) -> Key {
+    Key(property: declaration.property, value: declaration.value)
+  }
+
+  private static func sameName(_ parsed: String, _ property: String) -> Bool {
+    property.hasPrefix("--") ? parsed == property : parsed.lowercased() == property.lowercased()
+  }
+
+  /// A declaration's value as written: its source after the colon, trimmed, without
+  /// `!important`.
+  private static func valueText(of declaration: CSSDeclaration, in text: String) -> String {
+    if let original = declaration.originalText {
+      return original.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    let bytes = Array(text.utf8)
+    let range = declaration.sourceRange.clamped(to: 0..<bytes.count)
+    let source = String(decoding: bytes[range], as: UTF8.self)
+    guard let colon = source.firstIndex(of: ":") else { return "" }
+    let afterColon = source[source.index(after: colon)...]
+    var value = afterColon.trimmingCharacters(in: .whitespacesAndNewlines)
+    if declaration.isImportant, let bang = value.lastIndex(of: "!") {
+      value = value[..<bang].trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    return value
+  }
+}

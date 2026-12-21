@@ -2,18 +2,18 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 59,
   "name" : "wpt css-values",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 160,
   "path" : "css/css-values/round-function.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 6
+
   },
-  "skipped" : 6,
+  "skipped" : 0,
   "spec" : "css-values-4",
   "suite" : "wpt",
-  "total" : 0,
-  "upstreamTotal" : 6
+  "total" : 219,
+  "upstreamTotal" : 219
 }

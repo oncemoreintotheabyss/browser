@@ -1,0 +1,6 @@
+Property font-feature-settings value '"swsh" calc(1em / 1px)'
+Property font-palette value 'ident("--test-" calc(1em / 1px))'
+Property font-size-adjust value 'calc(1em / 1px)'
+Property font-variant-alternates value 'stylistic(ident("test-" calc(1em / 1px)))'
+Property font-variation-settings value '"xhgt" calc(1em / 1px)'
+Property font-width value 'calc(1em / 1px * 1%)'

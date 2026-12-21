@@ -13,6 +13,21 @@ enum ConformanceRatchet {
   /// The pinned web-platform-tests checkout that `script/bootstrap` fetches.
   static let suite = Fixtures.packageFolder.appending(path: "Suites/wpt")
 
+  /// The folders of web-platform-tests `script/bootstrap` fetches, the only ones `WPTSubtests`
+  /// reads scripts from, so the counts do not depend on what other packages fetch into the
+  /// shared cache. Keep it the same as the bootstrap's list.
+  static let fetchedFolders = [
+    "common",
+    "css/css-cascade",
+    "css/css-color",
+    "css/css-contain",
+    "css/css-values",
+    "css/selectors",
+    "css/support",
+    "interfaces",
+    "resources",
+  ]
+
   /// The cases in order, a repeated name numbered as `WPTSubtestCases`
   /// numbers a repeated subtest: `name`, then `name (2)`. A file can check
   /// the same value twice.

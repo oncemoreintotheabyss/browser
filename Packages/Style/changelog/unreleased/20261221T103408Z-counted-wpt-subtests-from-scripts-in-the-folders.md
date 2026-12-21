@@ -1,0 +1,1 @@
+- Counted WPT subtests from scripts in the folders script/bootstrap fetches only.

@@ -52,7 +52,9 @@ struct WPTRow: Sendable {
     name: "wpt css/selectors", directory: CSS3SelectorsTests.folder, spec: "selectors-4"
   ) {
     let folder = CSS3SelectorsTests.folder
-    let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
+    let directory = WPTTestDirectory(
+      path: folder, suiteFolder: ConformanceRatchet.suite,
+      fetchedFolders: ConformanceRatchet.fetchedFolders)
     let testFiles = Set(try directory.testFiles().map(\.path))
     return testFiles.intersection(try CSS3SelectorsTests.files().map { "\(folder)/\($0)" })
   }
@@ -99,7 +101,9 @@ struct WPTRow: Sendable {
   /// The test files of the directory the row measures, as
   /// web-platform-tests' manifest finds them.
   func testFiles() throws -> Set<String> {
-    let testDirectory = WPTTestDirectory(path: directory, suiteFolder: ConformanceRatchet.suite)
+    let testDirectory = WPTTestDirectory(
+      path: directory, suiteFolder: ConformanceRatchet.suite,
+      fetchedFolders: ConformanceRatchet.fetchedFolders)
     let start = "\(directory)/\(fileNamePrefix)"
     let paths = Set(try testDirectory.testFiles().map(\.path).filter { $0.hasPrefix(start) })
     guard let onlyPaths else { return paths }
@@ -115,7 +119,9 @@ struct WPTRow: Sendable {
     sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
     for (path, cases) in results.sorted(by: { $0.key < $1.key }) {
-      let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+      let file = WPTTestFile(
+        path: path, suiteFolder: ConformanceRatchet.suite,
+        fetchedFolders: ConformanceRatchet.fetchedFolders)
       let ported = ConformanceRatchet.numbered(cases).map {
         ConformanceRatchet.result(name: $0.name, failed: $0.failed)
       }
@@ -129,7 +135,9 @@ struct WPTRow: Sendable {
   /// skipped, and a file it finds none in still holds one test, as a
   /// reftest does.
   func reportNotRun(_ path: String) async throws {
-    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+    let file = WPTTestFile(
+      path: path, suiteFolder: ConformanceRatchet.suite,
+      fetchedFolders: ConformanceRatchet.fetchedFolders)
     try await ratchet(path).run(WPTSubtestCases(file: file)) { _ in
       .skip(.other("not ported: most need rendering or the CSSOM"))
     }

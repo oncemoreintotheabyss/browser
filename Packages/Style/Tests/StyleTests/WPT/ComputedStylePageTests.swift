@@ -58,7 +58,9 @@ struct ComputedStylePageTests {
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: PageComputedStyle())
     let counted = try WPTSubtestCounter().count(
-      WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite))
+      WPTTestFile(
+        path: path, suiteFolder: ConformanceRatchet.suite,
+        fetchedFolders: ConformanceRatchet.fetchedFolders))
     let cases = SelectorsPageTests.cases(results, counted: counted)
     if CSS3SelectorsTests.isVerbose {
       for result in cases where result.outcome.isFailure {

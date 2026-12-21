@@ -3,7 +3,8 @@ import WPTPageFetching
 
 /// web-platform-tests' `streams/` files, run whole through `WPTTestharness` as
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
-/// `ReadableStream` (byte streams and BYOB readers included), `WritableStream`, and `pipeTo()`
+/// `ReadableStream` (byte streams and BYOB readers included), `WritableStream`, `TransformStream`,
+/// the queuing strategies, and `pipeTo()`
 /// are a body's streams. The files whose every subtest needs transfers, frames, or workers are
 /// not run yet (`WPTNotRunYetTests` counts them).
 @Suite(
@@ -16,11 +17,13 @@ struct WPTStreamsTests {
     "streams/piping/error-propagation-backward.any.js",
     "streams/piping/error-propagation-forward.any.js",
     "streams/piping/flow-control.any.js",
+    "streams/piping/general-addition.any.js",
     "streams/piping/general.any.js",
     "streams/piping/multiple-propagation.any.js",
     "streams/piping/pipe-through.any.js",
     "streams/piping/then-interception.any.js",
     "streams/piping/throwing-options.any.js",
+    "streams/piping/transform-streams.any.js",
     "streams/queuing-strategies.any.js",
     "streams/readable-byte-streams/bad-buffers-and-views.any.js",
     "streams/readable-byte-streams/construct-byob-request.any.js",
@@ -37,6 +40,8 @@ struct WPTStreamsTests {
     "streams/readable-streams/bad-strategies.any.js",
     "streams/readable-streams/bad-underlying-sources.any.js",
     "streams/readable-streams/cancel.any.js",
+    "streams/readable-streams/constructor.any.js",
+    "streams/readable-streams/count-queuing-strategy-integration.any.js",
     "streams/readable-streams/crashtests/garbage-collection.any.js",
     "streams/readable-streams/default-reader.any.js",
     "streams/readable-streams/floating-point-total-queue-size.any.js",
@@ -48,11 +53,24 @@ struct WPTStreamsTests {
     "streams/readable-streams/reentrant-strategies.any.js",
     "streams/readable-streams/tee.any.js",
     "streams/readable-streams/templated.any.js",
+    "streams/transform-streams/backpressure.any.js",
+    "streams/transform-streams/cancel.any.js",
+    "streams/transform-streams/errors.any.js",
+    "streams/transform-streams/flush.any.js",
+    "streams/transform-streams/general.any.js",
+    "streams/transform-streams/lipfuzz.any.js",
+    "streams/transform-streams/patched-global.any.js",
+    "streams/transform-streams/properties.any.js",
+    "streams/transform-streams/reentrant-strategies.any.js",
+    "streams/transform-streams/strategies.any.js",
+    "streams/transform-streams/terminate.any.js",
     "streams/writable-streams/aborting.any.js",
     "streams/writable-streams/bad-strategies.any.js",
     "streams/writable-streams/bad-underlying-sinks.any.js",
+    "streams/writable-streams/byte-length-queuing-strategy.any.js",
     "streams/writable-streams/close.any.js",
     "streams/writable-streams/constructor.any.js",
+    "streams/writable-streams/count-queuing-strategy.any.js",
     "streams/writable-streams/crashtests/garbage-collection.any.js",
     "streams/writable-streams/error.any.js",
     "streams/writable-streams/floating-point-total-queue-size.any.js",

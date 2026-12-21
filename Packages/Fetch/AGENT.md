@@ -97,7 +97,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `access-control-basic-allow-preflight-cache-timeout.any.js` is not run, for the same reason as `cors/preflight-cache.htm` (#1703).
   Two timeout files are not run, since a page's virtual clock stands still while a fetch is pending (#1663).
   The failures need `location` (#1550), `URL` (#975), XML documents (#1659), `FormData` from a form (#1660), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), frames, or workers.
-- The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `ReadableStream`, `WritableStream`, `pipeTo()`) and need no frames, workers, `FileReader`, `blob:` URLs, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
+- The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo()`) and need no frames, workers, `FileReader`, `blob:` URLs, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
   The bindings have byte streams with BYOB readers (#1473) and the queuing strategy classes (#1981).
   `File-lastModified.html` is not run: it waits for `Date.now()` to pass the page's virtual clock (#1907).
 

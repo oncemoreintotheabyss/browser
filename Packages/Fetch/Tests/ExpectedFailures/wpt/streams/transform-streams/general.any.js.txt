@@ -1,0 +1,2 @@
+methods should not not have .apply() or .call() called
+terminate() should abort writable immediately after readable.cancel()

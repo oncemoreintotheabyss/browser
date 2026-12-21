@@ -165,6 +165,7 @@ struct WPTFetchClassesTests {
     "fetch/api/response/response-stream-with-broken-then.any.js",
     "fetch/content-type/formdata.any.js",
     "fetch/content-type/multipart-malformed.any.js",
+    "fetch/range/blob.any.js",
     "fetch/range/data.any.js",
   ]
 

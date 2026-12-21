@@ -1,0 +1,34 @@
+# After a merge that changes committed conformance results, asks the
+# conformance site (oncemoreintotheabyss.github.io) to rebuild now rather than
+# at its next hourly run, which GitHub often skips for hours. The site's cron
+# stays as a backstop, and the site skips a deploy when nothing changed.
+name: Conformance site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Packages/*/Tests/ConformanceResults/**"
+  workflow_dispatch:
+
+# The site repo is reached with SITE_DISPATCH_TOKEN, not GITHUB_TOKEN.
+permissions: {}
+
+jobs:
+  dispatch:
+    name: Rebuild the site
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          # A fine-grained token for the organization with read and write
+          # access to the contents of oncemoreintotheabyss.github.io, which
+          # a repository_dispatch to it needs. GITHUB_TOKEN can only reach
+          # this repository.
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::SITE_DISPATCH_TOKEN is not set; the site rebuilds at its next hourly run."
+            exit 0
+          fi
+          gh api repos/oncemoreintotheabyss/oncemoreintotheabyss.github.io/dispatches \
+            -f event_type=conformance-results

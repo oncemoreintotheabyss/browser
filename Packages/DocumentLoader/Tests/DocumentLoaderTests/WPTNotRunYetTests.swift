@@ -44,7 +44,9 @@ import WPTSubtests
 
   static func testFiles() throws -> [String] {
     try folders.flatMap { folder in
-      try WPTTestDirectory(path: folder, suiteFolder: suiteFolder).testFiles().map(\.path)
+      try WPTTestDirectory(
+        path: folder, suiteFolder: suiteFolder, fetchedFolders: WPTConformance.fetchedFolders
+      ).testFiles().map(\.path)
     }
   }
 
@@ -53,8 +55,10 @@ import WPTSubtests
   }
 
   @Test func everyFileRunIsATestFile() throws {
-    let encoding = try WPTTestDirectory(path: "encoding", suiteFolder: Self.suiteFolder)
-      .testFiles().map(\.path)
+    let encoding = try WPTTestDirectory(
+      path: "encoding", suiteFolder: Self.suiteFolder,
+      fetchedFolders: WPTConformance.fetchedFolders
+    ).testFiles().map(\.path)
     let paths = Set(try Self.testFiles() + encoding)
 
     #expect(Self.filesRun.count >= 30)
@@ -73,7 +77,8 @@ import WPTSubtests
   /// subtest in still holds one test (`WPTSubtestCases` names it by its path).
   @Test func reportsEveryFileNotRunYet() async throws {
     for path in try Self.filesNotRunYet() {
-      let file = WPTTestFile(path: path, suiteFolder: Self.suiteFolder)
+      let file = WPTTestFile(
+        path: path, suiteFolder: Self.suiteFolder, fetchedFolders: WPTConformance.fetchedFolders)
       let ratchet = Ratchet(row: WPTConformance.row(path), folders: WPTConformance.folders)
       try await ratchet.run(WPTSubtestCases(file: file)) { _ in .skip(.needsScripting) }
     }

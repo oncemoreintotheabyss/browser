@@ -7,8 +7,7 @@ import WPTSubtests
 /// suite.
 @Suite struct WPTURLPatternNotRunYetTests {
   /// The test files `URLPatternPageTests` and `URLPatternServedPageTests`
-  /// run whole, and those `URLPatternTentativeConformanceTests` runs
-  /// through the data file they read.
+  /// run whole.
   static let runHere: Set<String> = [
     "urlpattern/urlpattern-compare.tentative.any.js",
     "urlpattern/urlpattern-compare.tentative.https.any.js",

@@ -1,0 +1,1 @@
+- Fixed docs/SYSTEM.md's package tables and dependency graph to match every package's manifest, and added the packages it left out.

@@ -65,79 +65,86 @@ JSInterpreter on JSHeap (NaN-boxed values, mark-sweep garbage collector)
 
 ## Packages
 
-Every component is its own Swift package under `Packages/`, grouped here by the tracks in [`project/PLAN.md`](../project/PLAN.md). "Depends on" lists only this repo's packages; 🍁 marks a leaf, a package that depends on none of them. "Spec" says whether the standard behind a package is finite (it can be finished), living but settled (it rarely changes), or never ending (it keeps growing), or whether the package is the project's own design.
+Every component is its own Swift package under `Packages/`, grouped here by the tracks in [`project/PLAN.md`](../project/PLAN.md). "Depends on" lists only this repo's packages, as the library and executable targets in each `Package.swift` use them (test-only dependencies are left out); 🍁 marks a leaf, a package that depends on none of them. "Spec" says whether the standard behind a package is finite (it can be finished), living but settled (it rarely changes), or never ending (it keeps growing), or whether the package is the project's own design.
 
 Status: **works** means it does its job for the pages and programs tried so far; **partial** means a known large part is missing; **groundwork** means built and tested but not used by anything yet.
 
 ### App
 
-| Package                  | Depends on                                                                                                                                                                                                                                                      | Spec                          | What it does                                                   | Status  |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------- | ------- |
-| 🍁 EngineInterface       |                                                                                                                                                                                                                                                                 | ours                          | The protocol every engine implements; the app talks only to it | works   |
-| 🍁 ScriptEngineInterface |                                                                                                                                                                                                                                                                 | ours                          | The seam between the rendering engine and a JavaScript engine  | works   |
-| 🍁 BrowserData           |                                                                                                                                                                                                                                                                 | ours                          | History, bookmarks, sessions, settings on SQLite               | works   |
-| BrowserUI                | BrowserData, EngineInterface                                                                                                                                                                                                                                    | ours                          | Windows, tabs, address bar, menus, settings                    | works   |
-| WebKitEngine             | EngineInterface                                                                                                                                                                                                                                                 | ours, wrapping WebKit         | WebKit behind `EngineInterface`                                | works   |
-| JavaScriptCoreEngine     | ScriptEngineInterface                                                                                                                                                                                                                                           | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | partial |
-| SwiftEngine              | Cookies, CSSParser, DisplayList, DocumentLoader, DocumentParser, DOM, EngineInterface, Fetch, JavaScriptCoreEngine, Layout, MIMESniffing, PageScripts, Paint, Raster, ScriptEngineInterface, Style, StyleOutput, TextEncoding, Typesetting, WebSecurity, WebURL | ours, the glue                | The project's own engine behind `EngineInterface`              | partial |
+| Package               | Depends on                                                                                                                                                                                                                                                                               | Spec                          | What it does                                                   | Status  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------- | ------- |
+| 🍁 EngineInterface    |                                                                                                                                                                                                                                                                                          | ours                          | The protocol every engine implements; the app talks only to it | works   |
+| ScriptEngineInterface | DocumentParser, DOM                                                                                                                                                                                                                                                                      | ours                          | The seam between the rendering engine and a JavaScript engine  | works   |
+| 🍁 BrowserData        |                                                                                                                                                                                                                                                                                          | ours                          | History, bookmarks, sessions, settings on SQLite               | works   |
+| BrowserUI             | BrowserData, EngineInterface                                                                                                                                                                                                                                                             | ours                          | Windows, tabs, address bar, menus, settings                    | works   |
+| WebKitEngine          | EngineInterface                                                                                                                                                                                                                                                                          | ours, wrapping WebKit         | WebKit behind `EngineInterface`                                | works   |
+| JavaScriptCoreEngine  | DocumentParser, DOM, ScriptEngineInterface                                                                                                                                                                                                                                               | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | partial |
+| SwiftEngine           | Cookies, CSSParser, DisplayList, DocumentLoader, DocumentParser, DOM, EngineInterface, Fetch, Images, Infra, JavaScriptCoreEngine, JSParser, Layout, MIMESniffing, PageScripts, Paint, Raster, ScriptEngineInterface, Style, StyleOutput, TextEncoding, Typesetting, WebSecurity, WebURL | ours, the glue                | The project's own engine behind `EngineInterface`              | partial |
 
 ### Rendering engine
 
-| Package         | Depends on                                                                                                                | Spec                                    | What it does                                       | Status     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
-| 🍁 WebURL       |                                                                                                                           | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
-| TextEncoding    | Infra                                                                                                                     | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
-| 🍁 Infra        |                                                                                                                           | WHATWG Infra: living, settled           | Shared strings, bytes, JSON, base64, namespaces    | works      |
-| 🍁 HTMLParser   |                                                                                                                           | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
-| 🍁 DOM          |                                                                                                                           | WHATWG DOM: never ending                | The node tree                                      | works      |
-| DocumentParser  | DOM, HTMLParser                                                                                                           | HTML: never ending                      | HTML into the DOM, and serialization               | works      |
-| 🍁 FormEncoding |                                                                                                                           | HTML form submission: finite            | Form bodies; urlencoded parser; URLSearchParams    | works      |
-| CSSParser       | TextEncoding                                                                                                              | CSS Syntax 3: living, settled           | CSS Syntax: tokenizer and parser                   | works      |
-| Selectors       | CSSParser, DOM                                                                                                            | Selectors 4 and 5: never ending         | Selector parsing, specificity, matching            | works      |
-| 🍁 StyleOutput  |                                                                                                                           | ours, the contract from Style to Layout | The styled tree                                    | works      |
-| Style           | CSSParser, DocumentParser, DOM, Selectors, StyleOutput, Typesetting                                                       | every CSS property: never ending        | Cascade and computed values                        | partial    |
-| Typesetting     | DisplayList                                                                                                               | ours, on CoreText                       | Fonts, shaping, bidi, line breaking                | works      |
-| Layout          | DisplayList, StyleOutput, Typesetting                                                                                     | CSS layout modules: never ending        | Box tree, block and inline layout, floats          | partial    |
-| 🍁 DisplayList  |                                                                                                                           | ours, the contract from Paint to Raster | Plain-data drawing commands                        | works      |
-| Paint           | DisplayList, Layout, StyleOutput, Typesetting                                                                             | ours, following CSS painting order      | Fragment tree to display list                      | partial    |
-| Raster          | DisplayList                                                                                                               | ours, on CoreGraphics                   | Display list to pixels                             | works      |
-| Images          | DisplayList, MIMESniffing                                                                                                 | image formats through ImageIO: finite   | Image sniffing and decoding                        | works      |
-| 🍁 EventLoop    |                                                                                                                           | HTML event loop: never ending           | The HTML event loop                                | groundwork |
-| DocumentLoader  | DocumentParser, DOM, Fetch, MIMESniffing, TextEncoding, WebURL                                                            | HTML loading: never ending              | Bytes to a parsed document, with encoding sniffing | works      |
-| PageScripts     | DocumentParser, DOM, ScriptEngineInterface                                                                                | HTML scripting: never ending            | Which `script` elements run, and when              | partial    |
-| RenderPage      | CSSParser, DisplayList, DocumentLoader, DOM, Layout, Paint, Raster, Style, StyleOutput, TextEncoding, Typesetting, WebURL | ours, the pipeline                      | Command-line tool: HTML in, PNG out                | works      |
+| Package        | Depends on                                                                                                                        | Spec                                    | What it does                                       | Status     |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
+| WebURL         | Infra                                                                                                                             | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
+| TextEncoding   | Infra                                                                                                                             | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
+| 🍁 Infra       |                                                                                                                                   | WHATWG Infra: living, settled           | Shared strings, bytes, JSON, base64, namespaces    | works      |
+| HTMLParser     | Infra                                                                                                                             | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
+| DOM            | Infra                                                                                                                             | WHATWG DOM: never ending                | The node tree                                      | works      |
+| DocumentParser | DOM, HTMLParser, Infra                                                                                                            | HTML: never ending                      | HTML into the DOM, and serialization               | works      |
+| FormEncoding   | Infra                                                                                                                             | HTML form submission: finite            | Form bodies; urlencoded parser; URLSearchParams    | works      |
+| CSSParser      | Infra, TextEncoding                                                                                                               | CSS Syntax 3: living, settled           | CSS Syntax: tokenizer and parser                   | works      |
+| Selectors      | CSSParser, Infra                                                                                                                  | Selectors 4 and 5: never ending         | Selector parsing, specificity, matching            | works      |
+| 🍁 StyleOutput |                                                                                                                                   | ours, the contract from Style to Layout | The styled tree                                    | works      |
+| Style          | CSSParser, DocumentParser, DOM, Infra, Selectors, StyleOutput, Typesetting                                                        | every CSS property: never ending        | Cascade and computed values                        | partial    |
+| Typesetting    | DisplayList                                                                                                                       | ours, on CoreText                       | Fonts, shaping, bidi, line breaking                | works      |
+| Layout         | DisplayList, StyleOutput, Typesetting                                                                                             | CSS layout modules: never ending        | Box tree, block and inline layout, floats          | partial    |
+| 🍁 DisplayList |                                                                                                                                   | ours, the contract from Paint to Raster | Plain-data drawing commands                        | works      |
+| Paint          | DisplayList, Layout, StyleOutput, Typesetting                                                                                     | ours, following CSS painting order      | Fragment tree to display list                      | partial    |
+| Raster         | DisplayList, Typesetting                                                                                                          | ours, on CoreGraphics                   | Display list to pixels                             | works      |
+| Images         | DisplayList, MIMESniffing                                                                                                         | image formats through ImageIO: finite   | Image sniffing and decoding                        | works      |
+| 🍁 EventLoop   |                                                                                                                                   | HTML event loop: never ending           | The HTML event loop                                | groundwork |
+| DocumentLoader | DocumentParser, DOM, Fetch, HTMLParser, Infra, MIMESniffing, TextEncoding, WebURL                                                 | HTML loading: never ending              | Bytes to a parsed document, with encoding sniffing | works      |
+| PageScripts    | DocumentParser, DOM, ScriptEngineInterface                                                                                        | HTML scripting: never ending            | Which `script` elements run, and when              | partial    |
+| RenderPage     | CSSParser, DisplayList, DocumentLoader, DOM, Images, Layout, Paint, Raster, Style, StyleOutput, TextEncoding, Typesetting, WebURL | ours, the pipeline                      | Command-line tool: HTML in, PNG out                | works      |
+| HTMLElements   | DOM, TextEncoding, WebURL                                                                                                         | HTML: never ending                      | Element rules over the DOM: hyperlinks, base URL   | groundwork |
+| URLPattern     | Infra, JSRegExp, WebURL                                                                                                           | WHATWG URL Pattern: living, settled     | URL patterns: parsing and matching                 | groundwork |
 
 ### JavaScript engine
 
-| Package       | Depends on                                         | Spec                                  | What it does                              | Status     |
-| ------------- | -------------------------------------------------- | ------------------------------------- | ----------------------------------------- | ---------- |
-| 🍁 JSLexer    |                                                    | ECMAScript: grows yearly, slowly here | The lexical grammar                       | works      |
-| 🍁 JSRegExp   |                                                    | ECMAScript: grows yearly              | Regular expression parser and matcher     | works      |
-| 🍁 JSNumerics |                                                    | number conversion, BigInt: finite     | Numeric conversions                       | works      |
-| JSParser      | JSLexer, JSRegExp                                  | ECMAScript: grows yearly              | Syntax tree, early errors, scope analysis | works      |
-| JSBytecode    | JSParser                                           | ours                                  | Bytecode and compiler                     | partial    |
-| JSHeap        | JSNumerics                                         | ours, shaped by ECMAScript            | Values, objects, garbage collector        | works      |
-| JSInterpreter | JSBytecode, JSHeap, JSNumerics, JSParser, JSRegExp | ECMAScript: grows yearly              | The interpreter and its built-ins         | partial    |
-| 🍁 WebIDL     |                                                    | Web IDL: living, small                | Web IDL parser and the web platform's IDL | groundwork |
+| Package       | Depends on                                                | Spec                                  | What it does                              | Status     |
+| ------------- | --------------------------------------------------------- | ------------------------------------- | ----------------------------------------- | ---------- |
+| 🍁 JSLexer    |                                                           | ECMAScript: grows yearly, slowly here | The lexical grammar                       | works      |
+| 🍁 JSRegExp   |                                                           | ECMAScript: grows yearly              | Regular expression parser and matcher     | works      |
+| 🍁 JSNumerics |                                                           | number conversion, BigInt: finite     | Numeric conversions                       | works      |
+| JSParser      | Infra, JSLexer, JSRegExp                                  | ECMAScript: grows yearly              | Syntax tree, early errors, scope analysis | works      |
+| JSBytecode    | JSParser                                                  | ours                                  | Bytecode and compiler                     | partial    |
+| JSHeap        | JSNumerics                                                | ours, shaped by ECMAScript            | Values, objects, garbage collector        | works      |
+| JSInterpreter | Infra, JSBytecode, JSHeap, JSNumerics, JSParser, JSRegExp | ECMAScript: grows yearly              | The interpreter and its built-ins         | partial    |
+| 🍁 WebIDL     |                                                           | Web IDL: living, small                | Web IDL parser and the web platform's IDL | groundwork |
 
 ### Networking
 
-| Package      | Depends on                                 | Spec                                         | What it does                                             | Status     |
-| ------------ | ------------------------------------------ | -------------------------------------------- | -------------------------------------------------------- | ---------- |
-| MIMESniffing | TextEncoding                               | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works      |
-| Cookies      | WebURL                                     | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works      |
-| WebSecurity  | WebURL                                     | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works      |
-| Fetch        | Cookies, Infra, MIMESniffing, WebSecurity, WebURL | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial    |
-| HTTPCache    | Fetch, WebURL                              | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works      |
-| ProxyCredentials | Fetch                                  | ours                                         | Proxy passwords: the Keychain, then a sign-in            | partial    |
+| Package          | Depends on                                                                 | Spec                                         | What it does                                             | Status  |
+| ---------------- | -------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------- | ------- |
+| MIMESniffing     | Infra                                                                      | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works   |
+| Cookies          | Infra, WebURL                                                              | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works   |
+| WebSecurity      | Infra, JSNumerics, WebURL                                                  | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works   |
+| Fetch            | Cookies, HPACK, Infra, MIMESniffing, QPACK, WebSecurity, WebURL, Zstandard | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial |
+| HTTPCache        | Fetch, FormEncoding, WebSecurity, WebURL                                   | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works   |
+| ProxyCredentials | Fetch                                                                      | ours                                         | Proxy passwords: the Keychain, then a sign-in            | partial |
+| 🍁 HPACK         |                                                                            | RFC 7541: finite                             | HTTP/2 header compression                                | works   |
+| QPACK            | HPACK                                                                      | RFC 9204: finite                             | HTTP/3 field compression                                 | works   |
+| 🍁 Zstandard     |                                                                            | RFC 8878: finite                             | Zstandard decoding, on Meta's libzstd                    | works   |
 
 ### Tooling
 
-| Package       | Depends on                                                | Spec | What it does                                        | Status |
-| ------------- | --------------------------------------------------------- | ---- | --------------------------------------------------- | ------ |
-| HeadlessShell | DocumentLoader, DocumentParser, DOM, TextEncoding, WebURL | ours | Command-line tool printing the DOM of a file or URL | works  |
-| JSShell       | JSHeap, JSInterpreter                                     | ours | REPL and script runner                              | works  |
-| WPTSubtests   | HTMLParser                                                | ours | Counts a web-platform-tests file's subtests         | works  |
+| Package              | Depends on                                                                 | Spec | What it does                                          | Status |
+| -------------------- | -------------------------------------------------------------------------- | ---- | ----------------------------------------------------- | ------ |
+| HeadlessShell        | DocumentLoader, DocumentParser, DOM, TextEncoding, WebURL                  | ours | Command-line tool printing the DOM of a file or URL   | works  |
+| JSShell              | JSHeap, JSInterpreter                                                      | ours | REPL and script runner                                | works  |
+| WPTSubtests          | ConformanceRunner, HTMLParser                                              | ours | Counts a web-platform-tests file's subtests           | works  |
+| 🍁 ConformanceRunner |                                                                            | ours | Outcomes, suite adapters, and the conformance ratchet | works  |
+| WPTTestharness       | ConformanceRunner, DocumentParser, DOM, PageScripts, ScriptEngineInterface | ours | Runs a web-platform-tests testharness.js page         | works  |
 
 The app itself is `Apps/Browser`, a thin Xcode project over `BrowserUI` and the engines.
 
@@ -156,55 +163,78 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - 🍁 BrowserData
    - 🍁 EngineInterface
 - 🍁 EventLoop
-- 🍁 FormEncoding
 - HeadlessShell
    - DocumentLoader
       - DocumentParser
-         - 🍁 DOM
-         - 🍁 HTMLParser
-      - 🍁 DOM
+         - DOM
+            - 🍁 Infra
+         - HTMLParser
+            - 🍁 Infra
+         - 🍁 Infra
+      - DOM ↑
       - Fetch
          - Cookies
-            - 🍁 WebURL
+            - 🍁 Infra
+            - WebURL
+               - 🍁 Infra
+         - 🍁 HPACK
          - 🍁 Infra
          - MIMESniffing
-            - TextEncoding
-               - 🍁 Infra
+            - 🍁 Infra
+         - QPACK
+            - 🍁 HPACK
          - WebSecurity
-            - 🍁 WebURL
-         - 🍁 WebURL
+            - 🍁 Infra
+            - 🍁 JSNumerics
+            - WebURL ↑
+         - WebURL ↑
+         - 🍁 Zstandard
+      - HTMLParser ↑
+      - 🍁 Infra
       - MIMESniffing ↑
-      - TextEncoding ↑
-      - 🍁 WebURL
+      - TextEncoding
+         - 🍁 Infra
+      - WebURL ↑
    - DocumentParser ↑
-   - 🍁 DOM
+   - DOM ↑
    - TextEncoding ↑
-   - 🍁 WebURL
-- 🍁 HPACK
+   - WebURL ↑
+- HTMLElements
+   - DOM ↑
+   - TextEncoding ↑
+   - WebURL ↑
 - HTTPCache
    - Fetch ↑
-   - 🍁 WebURL
-- Images
-   - 🍁 DisplayList
-   - MIMESniffing ↑
+   - FormEncoding
+      - 🍁 Infra
+   - WebSecurity ↑
+   - WebURL ↑
 - JSShell
    - JSHeap
       - 🍁 JSNumerics
    - JSInterpreter
+      - 🍁 Infra
       - JSBytecode
          - JSParser
+            - 🍁 Infra
             - 🍁 JSLexer
             - 🍁 JSRegExp
       - JSHeap ↑
       - 🍁 JSNumerics
       - JSParser ↑
       - 🍁 JSRegExp
+- ProxyCredentials
+   - Fetch ↑
 - RenderPage
    - CSSParser
+      - 🍁 Infra
       - TextEncoding ↑
    - 🍁 DisplayList
    - DocumentLoader ↑
-   - 🍁 DOM
+   - DOM ↑
+   - Images
+      - 🍁 DisplayList
+      - MIMESniffing ↑
    - Layout
       - 🍁 DisplayList
       - 🍁 StyleOutput
@@ -217,47 +247,67 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - Typesetting ↑
    - Raster
       - 🍁 DisplayList
+      - Typesetting ↑
    - Style
       - CSSParser ↑
       - DocumentParser ↑
-      - 🍁 DOM
+      - DOM ↑
+      - 🍁 Infra
       - Selectors
          - CSSParser ↑
-         - 🍁 DOM
+         - 🍁 Infra
       - 🍁 StyleOutput
       - Typesetting ↑
    - 🍁 StyleOutput
    - TextEncoding ↑
    - Typesetting ↑
-   - 🍁 WebURL
+   - WebURL ↑
 - SwiftEngine
    - Cookies ↑
    - CSSParser ↑
    - 🍁 DisplayList
    - DocumentLoader ↑
    - DocumentParser ↑
-   - 🍁 DOM
+   - DOM ↑
    - 🍁 EngineInterface
    - Fetch ↑
+   - Images ↑
+   - 🍁 Infra
    - JavaScriptCoreEngine
-      - 🍁 ScriptEngineInterface
+      - DocumentParser ↑
+      - DOM ↑
+      - ScriptEngineInterface
+         - DocumentParser ↑
+         - DOM ↑
+   - JSParser ↑
    - Layout ↑
    - MIMESniffing ↑
    - PageScripts
       - DocumentParser ↑
-      - 🍁 DOM
-      - 🍁 ScriptEngineInterface
+      - DOM ↑
+      - ScriptEngineInterface ↑
    - Paint ↑
    - Raster ↑
-   - 🍁 ScriptEngineInterface
+   - ScriptEngineInterface ↑
    - Style ↑
    - 🍁 StyleOutput
    - TextEncoding ↑
    - Typesetting ↑
    - WebSecurity ↑
-   - 🍁 WebURL
+   - WebURL ↑
+- URLPattern
+   - 🍁 Infra
+   - 🍁 JSRegExp
+   - WebURL ↑
 - 🍁 WebIDL
 - WebKitEngine
    - 🍁 EngineInterface
 - WPTSubtests
-   - 🍁 HTMLParser
+   - 🍁 ConformanceRunner
+   - HTMLParser ↑
+- WPTTestharness
+   - 🍁 ConformanceRunner
+   - DocumentParser ↑
+   - DOM ↑
+   - PageScripts ↑
+   - ScriptEngineInterface ↑

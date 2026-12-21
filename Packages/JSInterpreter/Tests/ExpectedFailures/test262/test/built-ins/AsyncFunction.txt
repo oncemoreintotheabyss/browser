@@ -1,2 +1,0 @@
-proto-from-ctor-realm.js sloppy
-proto-from-ctor-realm.js strict

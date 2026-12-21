@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 7,
+  "expectedFailures" : 3,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 28,
+  "passing" : 32,
   "path" : "test/language/comments/hashbang",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

@@ -10,6 +10,7 @@ extension JSRuntime {
     defineConstant(global, "NaN", .number(.nan))
     defineConstant(global, "Infinity", .number(.infinity))
     defineConstant(global, "undefined", .undefined)
+    defineMethod(global, "eval", 1, context, Self.indirectEval)
     defineMethod(global, "print", 1, context, Self.print)
   }
 

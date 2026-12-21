@@ -21,11 +21,9 @@ S13.2.2_A13.js sloppy
 S13.2.2_A14.js sloppy
 S13_A14_T1.js sloppy
 cptn-decl.js sloppy
-cptn-decl.js strict
 eval-var-scope-syntax-err.js sloppy
 name-eval-stricteval.js sloppy
 name-unicode.js sloppy
-name-unicode.js strict
 param-eval-stricteval.js sloppy
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy

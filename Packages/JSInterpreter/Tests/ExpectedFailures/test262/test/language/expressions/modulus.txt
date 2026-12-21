@@ -1,2 +1,1 @@
 S11.5.3_A1.js sloppy
-S11.5.3_A1.js strict

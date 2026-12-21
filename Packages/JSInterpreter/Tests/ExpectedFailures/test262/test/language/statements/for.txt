@@ -1,5 +1,4 @@
 S12.6.3_A5.js sloppy
-S12.6.3_A5.js strict
 cptn-decl-expr-iter.js sloppy
 cptn-decl-expr-iter.js strict
 cptn-decl-expr-no-iter.js sloppy

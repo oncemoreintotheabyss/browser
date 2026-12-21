@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 5,
+  "expectedFailures" : 4,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 5,
+  "passing" : 6,
   "path" : "test/language/expressions/arrow-function/arrow",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

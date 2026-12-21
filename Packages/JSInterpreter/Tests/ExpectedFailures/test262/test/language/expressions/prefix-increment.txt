@@ -1,3 +1,2 @@
 S11.4.4_A6_T3.js sloppy
 S11.4.4_A6_T3.js strict
-eval-nostrict.js sloppy

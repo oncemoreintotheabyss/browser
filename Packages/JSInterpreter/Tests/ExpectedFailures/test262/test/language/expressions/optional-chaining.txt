@@ -1,4 +1,2 @@
-eval-optional-call.js sloppy
-eval-optional-call.js strict
 optional-call-preserves-this.js sloppy
 optional-call-preserves-this.js strict

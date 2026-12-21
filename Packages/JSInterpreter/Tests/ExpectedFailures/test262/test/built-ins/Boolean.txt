@@ -1,2 +1,1 @@
 S9.2_A1_T1.js sloppy
-S9.2_A1_T1.js strict

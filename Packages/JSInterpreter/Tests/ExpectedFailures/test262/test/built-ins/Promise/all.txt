@@ -1,2 +1,0 @@
-ctx-non-ctor.js sloppy
-ctx-non-ctor.js strict

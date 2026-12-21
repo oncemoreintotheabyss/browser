@@ -1,8 +1,4 @@
 cache-differing-expressions-eval.js sloppy
-cache-differing-expressions-eval.js strict
 cache-eval-inner-function.js sloppy
 cache-eval-inner-function.js strict
 cache-identical-source-eval.js sloppy
-cache-identical-source-eval.js strict
-cache-realm.js sloppy
-cache-realm.js strict

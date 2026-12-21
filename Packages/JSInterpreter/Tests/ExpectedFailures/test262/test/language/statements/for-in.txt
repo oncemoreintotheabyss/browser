@@ -1,11 +1,7 @@
 S12.6.4_A3.1.js sloppy
-S12.6.4_A3.1.js strict
 S12.6.4_A3.js sloppy
-S12.6.4_A3.js strict
 S12.6.4_A4.1.js sloppy
-S12.6.4_A4.1.js strict
 S12.6.4_A4.js sloppy
-S12.6.4_A4.js strict
 cptn-decl-abrupt-empty.js sloppy
 cptn-decl-abrupt-empty.js strict
 cptn-decl-itr.js sloppy

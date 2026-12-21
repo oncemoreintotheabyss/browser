@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 25,
+  "expectedFailures" : 21,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 132,
+  "passing" : 136,
   "path" : "test/language/statements/for-in",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

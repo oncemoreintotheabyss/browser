@@ -1,6 +1,3 @@
 line-separator-eval.js sloppy
-line-separator-eval.js strict
 mongolian-vowel-separator-eval.js sloppy
-mongolian-vowel-separator-eval.js strict
 paragraph-separator-eval.js sloppy
-paragraph-separator-eval.js strict

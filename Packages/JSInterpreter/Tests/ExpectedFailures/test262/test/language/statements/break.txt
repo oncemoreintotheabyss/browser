@@ -1,2 +1,1 @@
 S12.8_A7.js sloppy
-S12.8_A7.js strict

@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 32,
+  "expectedFailures" : 16,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 102,
+  "passing" : 118,
   "path" : "test/language/white-space",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

@@ -1,5 +1,3 @@
-eval-body-proto-realm.js sloppy
-eval-body-proto-realm.js strict
 eval-var-scope-syntax-err.js sloppy
 named-no-strict-reassign-fn-name-in-body-in-eval.js sloppy
 named-strict-error-reassign-fn-name-in-body-in-eval.js strict

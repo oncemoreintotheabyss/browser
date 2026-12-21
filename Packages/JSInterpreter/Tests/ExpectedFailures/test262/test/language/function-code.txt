@@ -1,15 +1,6 @@
 10.4.3-1-17-s.js strict
-10.4.3-1-17gs.js strict
 10.4.3-1-18gs.js sloppy
-10.4.3-1-19-s.js strict
-10.4.3-1-19gs.js strict
-10.4.3-1-20-s.js sloppy
-10.4.3-1-20gs.js sloppy
 10.4.3-1-63-s.js sloppy
-10.4.3-1-63-s.js strict
 10.4.3-1-63gs.js sloppy
-10.4.3-1-63gs.js strict
-10.4.3-1-82-s.js sloppy
-10.4.3-1-82gs.js sloppy
 eval-param-env-with-computed-key.js sloppy
 eval-param-env-with-prop-initializer.js sloppy

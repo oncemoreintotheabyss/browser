@@ -47,7 +47,9 @@ enum PortedFiles {
     let byFile = Dictionary(grouping: outcomes) { file(named: $0.name) }
     for (path, fileOutcomes) in byFile.sorted(by: { $0.key < $1.key }) {
       let directory = path.split(separator: "/").first.map(String.init) ?? path
-      let file = WPTTestFile(path: path, suiteFolder: WPTNotRunYetTests.suiteFolder)
+      let file = WPTTestFile(
+        path: path, suiteFolder: WPTNotRunYetTests.suiteFolder,
+        fetchedFolders: WPTNotRunYetTests.fetchedFolders)
       let results = try WPTPortedFile(file: file).padded(
         fileOutcomes.map(\.result), notPorted: .other("not ported"))
       try Ratchet(name: "wpt \(directory)", suite: "wpt", path: path)

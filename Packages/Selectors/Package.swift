@@ -41,7 +41,7 @@ let package = Package(
     .testTarget(
       name: "SelectorsTests",
       dependencies: [
-        "ConformanceRunner", "DOM", "DocumentParser", "JavaScriptCoreEngine",
+        "ConformanceRunner", "DOM", "DocumentParser", "Infra", "JavaScriptCoreEngine",
         "ScriptEngineInterface", "Selectors", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [

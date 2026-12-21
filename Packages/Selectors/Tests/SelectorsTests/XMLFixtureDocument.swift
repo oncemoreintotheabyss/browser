@@ -1,5 +1,6 @@
 import DOM
 import Foundation
+import Infra
 import Selectors
 
 /// A `DOMTree` built from an XML fixture file, so that the trees selectors
@@ -137,7 +138,7 @@ struct XMLFixtureDocument {
       if parts.count == 2 {
         attribute.prefix = parts[0]
         attribute.localName = parts[1]
-        attribute.namespace = parts[0] == "xml" ? Namespace.xml : namespace(ofPrefix: parts[0])
+        attribute.namespace = parts[0] == "xml" ? .xmlNamespace : namespace(ofPrefix: parts[0])
       }
       fixture.tree.setAttribute(attribute, on: element)
     }

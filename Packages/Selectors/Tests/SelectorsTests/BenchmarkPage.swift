@@ -1,5 +1,6 @@
 import DOM
 import Foundation
+import Infra
 
 /// A page-shaped `DOMTree` for the matching benchmark: a header, a
 /// navigation list, and a main part of sections holding articles holding
@@ -65,7 +66,7 @@ struct BenchmarkPage {
   /// Appends an element with `classes` classes drawn from the pool, and
   /// now and then an ID, a `data-kind`, or, for a link, an `href`.
   private mutating func append(_ name: String, to parent: NodeID, classes: Int = 0) -> NodeID {
-    let element = tree.createElement(localName: name, namespace: Namespace.html, in: document)
+    let element = tree.createElement(localName: name, namespace: .htmlNamespace, in: document)
     if classes > 0 {
       let names = (0..<classes).map { _ in "c\(random(Self.classCount))" }
       let value = names.joined(separator: " ")

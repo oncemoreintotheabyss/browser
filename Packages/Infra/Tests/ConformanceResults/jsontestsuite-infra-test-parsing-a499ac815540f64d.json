@@ -1,0 +1,20 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "JSONTestSuite Infra",
+  "package" : "Infra",
+  "passing" : 283,
+  "path" : "test_parsing",
+  "revision" : "1ef36fa01286573e846ac449e8683f8833c5b26a",
+  "skipReasons" : {
+    "either outcome is allowed; Infra accepts" : 32,
+    "either outcome is allowed; Infra rejects" : 3
+  },
+  "skipped" : 35,
+  "spec" : "infra",
+  "suite" : "JSONTestSuite",
+  "total" : 283,
+  "upstreamTotal" : 318
+}

@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "nativejson-benchmark",
+  "package" : "Infra",
+  "passing" : 34,
+  "path" : "data/jsonchecker",
+  "revision" : "478d5727c2a4048e835a29c65adecc7d795360d5",
+  "skipReasons" : {
+    "excluded upstream: RFC 8259 allows it" : 2
+  },
+  "skipped" : 2,
+  "spec" : "infra",
+  "suite" : "nativejson-benchmark",
+  "total" : 34,
+  "upstreamTotal" : 36
+}

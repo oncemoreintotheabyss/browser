@@ -39,6 +39,7 @@ Its tests use `WPTSubtests` to count web-platform-tests' subtests.
   Errors rather than files are listed so that one known error in `html.idl` cannot hide a new one.
 - web-platform-tests' `webidl/`, at the same commit: the ECMAScript binding rules (exceptions, conversions, legacy extended attributes).
   Its tests need generated bindings (#444) and a script engine, so `WPTWebIDLNotRunYetTests` skips every subtest `WPTSubtestCases` finds, in the "wpt webidl" row.
+  Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTWebIDLNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
   `common/` and `resources/` are fetched so the counter can load their helpers.
 - [webidl2.js](https://github.com/w3c/webidl2.js) (MIT licensed) at `f4ceaded`, its `test/syntax` and `test/invalid` folders.
   `WebIDL2CorpusTests` checks that each file in `test/syntax/idl` parses (`webidl2.js/test/syntax/idl.txt` lists the ones that do not), and that parsing and validating each file in `test/invalid/idl` gives an error on the line webidl2.js's baseline names (`webidl2.js/test/invalid/idl.txt` would list the ones that do not).

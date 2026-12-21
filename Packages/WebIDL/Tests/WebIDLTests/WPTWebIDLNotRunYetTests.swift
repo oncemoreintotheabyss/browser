@@ -12,8 +12,13 @@ import WPTSubtests
   static let row = "wpt webidl"
   static let suiteFolder = Suite.root.appending(path: "wpt")
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = ["common", "interfaces", "resources", "webidl"]
+
   static func testFiles() throws -> [WPTTestFile] {
-    try WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
+    try WPTTestDirectory(path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
+      .testFiles()
   }
 
   /// A file's cases are the subtests counted by running it in JavaScriptCore. A file the

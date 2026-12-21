@@ -15,6 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
+    .package(path: "../Infra"),
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
     .package(path: "../WebURL"),
@@ -36,6 +37,7 @@ let package = Package(
   targets: [
     .target(
       name: "FormEncoding",
+      dependencies: ["Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

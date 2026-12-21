@@ -72,10 +72,11 @@
   }
 
   // The Response fetch() resolves with, from the page's answer: its type, status, status
-  // text, flat header list, body as a byte string, and URL list. Its headers are immutable.
-  // An opaque response, a null body status, and a HEAD request's response have a null body.
+  // text, flat header list, and URL list, and `stream`, its body as it arrives. Its headers
+  // are immutable. An opaque response, a null body status, and a HEAD request's response
+  // have a null body, and leave `stream` unused.
   // https://fetch.spec.whatwg.org/#fetch-method
-  bindings.makeFetchedResponse = function ([type, status, statusText, headers, body, urlList], method) {
+  bindings.makeFetchedResponse = function ([type, status, statusText, headers, urlList], method, stream) {
     const response = make(type, "immutable");
     const current = state(response);
     current.status = status;
@@ -86,7 +87,7 @@
     const isNullBody = type === "opaque" || type === "opaqueredirect" || method === "HEAD"
       || nullBodyStatuses.includes(status);
     if (isNullBody) return response;
-    bindings.setBody(response, bindings.fromByteString(body));
+    bindings.setBody(response, null, stream);
     return response;
   };
 

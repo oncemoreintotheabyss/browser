@@ -22,6 +22,7 @@ extension DOMBindings {
       }
       return .nothing
     }
+    installStreamedFetchFunctions()
     // `fetchSynchronously(fields, headers, body)`: the answer's fields as `fetch()`'s
     // `answer` gets them, returned before the call returns; empty for a network error.
     define("fetchSynchronously") { arguments in
@@ -32,7 +33,7 @@ extension DOMBindings {
     }
   }
 
-  private static func request(_ arguments: NativeArguments) -> ResourceRequest {
+  static func request(_ arguments: NativeArguments) -> ResourceRequest {
     let fields = arguments.strings(0)
     let field = { (index: Int) in index < fields.count ? fields[index] : "" }
     let flat = arguments.strings(1)

@@ -1,0 +1,1 @@
+- Left url/idlharness.any.js to Fetch, which runs and reports it, so it is counted once.

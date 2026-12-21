@@ -55,6 +55,12 @@ import WPTSubtests
     "url/url-setters-a-area.window.js",
   ]
 
+  /// The test files Fetch runs and reports in the "wpt url" row: they fetch from wptserve,
+  /// which this package's tests cannot reach, since Fetch depends on WebURL.
+  static let reportedByFetch: Set<String> = [
+    "url/idlharness.any.js"
+  ]
+
   static let directory = WPTTestDirectory(
     path: "url",
     suiteFolder: ConformanceSuite.packageDirectory.appending(
@@ -68,6 +74,7 @@ import WPTSubtests
     #expect(Self.runWhole.isSubset(of: paths))
     #expect(Self.reportedByFormEncoding.isSubset(of: paths))
     #expect(Self.reportedByHTMLElements.isSubset(of: paths))
+    #expect(Self.reportedByFetch.isSubset(of: paths))
   }
 
   @Test func reportsEveryOtherTestFile() throws {
@@ -76,6 +83,7 @@ import WPTSubtests
       .union(Self.runWhole)
       .union(Self.reportedByFormEncoding)
       .union(Self.reportedByHTMLElements)
+      .union(Self.reportedByFetch)
     for file in try Self.directory.testFiles() where !reportedElsewhere.contains(file.path) {
       // A file the counter finds no subtest in still holds one test; a
       // count that is only a lower bound still keeps the row from being

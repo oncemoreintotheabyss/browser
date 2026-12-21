@@ -182,7 +182,8 @@ Tests that need it use `.enabled(if: WPTServer.isAvailable)`: skipped under a pl
   A Digest 407 with `stale=true` is answered again with the same credential, without asking.
   Digest (RFC 7616) answers `qop=auth` or no `qop`; rejected for now: `auth-int` (it hashes the body, which streams), the `-sess` algorithms, `userhash`, and `username*` for non-ASCII user names.
   Not done: CONNECT and SOCKS credentials, and Negotiate and NTLM.
-- **`blob:` URLs** need a blob URL store: a network error for now.
+- **`blob:` URLs** are fetched from the request's `blobURLEntry`, which whoever parsed the URL resolves against its blob URL store and sets (`WebURL` cannot carry the entry): a `GET` reads the whole blob, or the one range a `Range` header asks for (206); no entry, another method, or a range it cannot satisfy is a network error.
+  Nothing sets the entry yet: the page's store and the bindings that hand it over are #2076.
 
 ## Decisions
 

@@ -1,0 +1,1 @@
+- Added scheme fetch for blob: URLs, reading the request's blob URL entry whole or by its Range header.

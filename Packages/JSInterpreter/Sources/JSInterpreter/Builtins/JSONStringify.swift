@@ -1,3 +1,4 @@
+import Infra
 import JSHeap
 import JSNumerics
 
@@ -115,7 +116,7 @@ extension JSRuntime {
   {
     if value.isNull { return Array("null".utf16) }
     if let boolean = value.boolean { return Array((boolean ? "true" : "false").utf16) }
-    if let string = value.string { return Self.quoteJSONString(heap.codeUnits(of: string)) }
+    if let string = value.string { return heap.codeUnits(of: string).quotedJSONString() }
     if let number = value.number {
       return number.isFinite ? Array(numberToString(number).utf16) : Array("null".utf16)
     }
@@ -150,7 +151,7 @@ extension JSRuntime {
     var members: [[UInt16]] = []
     for key in keys {
       guard let text = try serializeJSONProperty(&state, key, object) else { continue }
-      let name = Self.quoteJSONString(heap.codeUnits(of: try toString(keyValue(key))))
+      let name = heap.codeUnits(of: try toString(keyValue(key))).quotedJSONString()
       let separator: [UInt16] = state.gap.isEmpty ? [0x3A] : [0x3A, 0x20]
       members.append(name + separator + text)
     }
@@ -185,33 +186,5 @@ extension JSRuntime {
     let stepback = Array(state.indent.dropLast(state.gap.count))
     return [open, 0x0A] + state.indent + Array(members.joined(separator: separator)) + [0x0A]
       + stepback + [close]
-  }
-
-  /// QuoteJSONString ( value ): quotes, the short escapes, `\u` for other
-  /// control characters and lone surrogates.
-  ///
-  /// ECMA-262 section 25.5.2.3: <https://tc39.es/ecma262/#sec-quotejsonstring>
-  static func quoteJSONString(_ units: some Collection<UInt16>) -> [UInt16] {
-    let units = Array(units)
-    var result: [UInt16] = [0x22]
-    var position = 0
-    while position < units.count {
-      let (codePoint, count) = codePoint(in: units, at: position)
-      position += count
-      switch codePoint {
-      case 0x08: result += Array("\\b".utf16)
-      case 0x09: result += Array("\\t".utf16)
-      case 0x0A: result += Array("\\n".utf16)
-      case 0x0C: result += Array("\\f".utf16)
-      case 0x0D: result += Array("\\r".utf16)
-      case 0x22: result += Array("\\\"".utf16)
-      case 0x5C: result += Array("\\\\".utf16)
-      case 0..<0x20, 0xD800...0xDFFF:
-        let hex = String(codePoint, radix: 16)
-        result += Array(("\\u" + String(repeating: "0", count: 4 - hex.count) + hex).utf16)
-      default: result += units[(position - count)..<position]
-      }
-    }
-    return result + [0x22]
   }
 }

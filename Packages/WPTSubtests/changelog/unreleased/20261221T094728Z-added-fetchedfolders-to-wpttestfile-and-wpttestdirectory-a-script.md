@@ -1,0 +1,1 @@
+- Added fetchedFolders to WPTTestFile and WPTTestDirectory: a script outside the folders a package fetched is read as missing, so its counts no longer depend on what other packages fetch.

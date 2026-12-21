@@ -46,6 +46,33 @@ import WPTSubtests
     #expect(scripts.first?.source == nil)
   }
 
+  @Test func aScriptOutsideTheFetchedFoldersHasNoSourceThoughTheCheckoutHasIt() throws {
+    let file = WPTTestFile(
+      path: "example/data.any.js", suiteFolder: WPTSubtestCounterTests.suiteFolder,
+      fetchedFolders: ["example"])
+    let scripts = try file.scripts()
+
+    #expect(scripts.map(\.path) == ["common/subset-tests.js", "example/data.any.js"])
+    #expect(scripts[0].source == nil)
+    #expect(scripts[1].source != nil)
+  }
+
+  @Test func aScriptInsideTheFetchedFoldersIsRead() throws {
+    let file = WPTTestFile(
+      path: "example/data.any.js", suiteFolder: WPTSubtestCounterTests.suiteFolder,
+      fetchedFolders: ["common", "example"])
+
+    #expect(try file.scripts().allSatisfy { $0.source != nil })
+  }
+
+  @Test func aFolderNameIsNotAPrefixOfAnother() throws {
+    let file = WPTTestFile(
+      path: "example/data.any.js", suiteFolder: WPTSubtestCounterTests.suiteFolder,
+      fetchedFolders: ["comm", "example"])
+
+    #expect(try file.scripts()[0].source == nil)
+  }
+
   @Test func readsAPageInTheEncodingItsByteOrderMarkNames() throws {
     #expect(try file("encodings/utf-16le.html").kind() == .testharness)
   }

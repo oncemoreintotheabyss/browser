@@ -32,6 +32,8 @@ The count is for one global scope.
 An `.any.js` file runs once per scope `globals()` lists, and web-platform-tests counts each run; a caller that counts every scope multiplies.
 
 A caller fetches what the files it counts need: `common` for helpers such as `subset-tests.js`, and `resources` plus `interfaces` for `idlharness` tests, which build their subtests from IDL.
+It passes the folders its `script/bootstrap` fetches as `fetchedFolders` to `WPTTestFile` or `WPTTestDirectory`, so that a file outside them is read as missing even when another package has put it in the shared cache.
+A caller that passes none reads every folder, and its counts can change when another package fetches more.
 
 ## Conformance
 

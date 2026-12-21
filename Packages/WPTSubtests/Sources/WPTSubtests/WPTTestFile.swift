@@ -10,9 +10,16 @@ public struct WPTTestFile: Sendable {
   /// `/common/subset-tests.js` start from.
   public var suiteFolder: URL
 
-  public init(path: String, suiteFolder: URL) {
+  /// The folders of the checkout the package fetched, as its `script/bootstrap` names them, or
+  /// `nil` for every folder. The checkout is a cache other packages fetch into too, so a file
+  /// outside these folders is read as missing even when the cache has it: a count then never
+  /// depends on what other packages fetched.
+  public var fetchedFolders: [String]?
+
+  public init(path: String, suiteFolder: URL, fetchedFolders: [String]? = nil) {
     self.path = path
     self.suiteFolder = suiteFolder
+    self.fetchedFolders = fetchedFolders
   }
 
   /// Scripts the stand-in harness replaces, so they are never run.
@@ -69,8 +76,9 @@ public struct WPTTestFile: Sendable {
   }
 
   /// The text of a file in the suite folder: UTF-16 where a byte order mark says so, as a few
-  /// encoding tests are, and UTF-8 otherwise.
+  /// encoding tests are, and UTF-8 otherwise. Throws for a file outside the fetched folders.
   func text(_ suitePath: String) throws -> String {
+    guard isFetched(suitePath) else { throw NotFetched(path: suitePath) }
     let data = try Data(contentsOf: suiteFolder.appending(path: suitePath))
     if data.starts(with: [0xFF, 0xFE]) {
       return String(data: data.dropFirst(2), encoding: .utf16LittleEndian) ?? ""
@@ -79,6 +87,19 @@ public struct WPTTestFile: Sendable {
       return String(data: data.dropFirst(2), encoding: .utf16BigEndian) ?? ""
     }
     return String(decoding: data, as: UTF8.self)
+  }
+
+  /// Whether a path in the suite folder is inside one of the fetched folders.
+  func isFetched(_ suitePath: String) -> Bool {
+    guard let fetchedFolders else { return true }
+    return fetchedFolders.contains { folder in
+      suitePath == folder || suitePath.hasPrefix(folder + "/")
+    }
+  }
+
+  /// A file outside the folders the package fetched.
+  struct NotFetched: Error {
+    var path: String
   }
 
   /// A reference from this file resolved to a path in the suite folder, or `nil` for one on

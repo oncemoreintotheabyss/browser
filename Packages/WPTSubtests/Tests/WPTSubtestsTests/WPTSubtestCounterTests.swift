@@ -58,6 +58,15 @@ import WPTSubtests
     #expect(!count.isExact)
   }
 
+  @Test func aScriptOutsideTheFetchedFoldersMakesALowerBound() throws {
+    let file = WPTTestFile(
+      path: "example/data.any.js", suiteFolder: Self.suiteFolder, fetchedFolders: ["example"])
+    let count = try WPTSubtestCounter().count(file)
+
+    #expect(!count.isExact)
+    #expect(count.reasons.contains("did not find common/subset-tests.js"))
+  }
+
   @Test func aLoopOverTheStandInsEndsInALowerBound() throws {
     let count = try count("loops/stand-in-loop.window.js")
     #expect(count.names.contains("before the loop"))

@@ -21,4 +21,6 @@ cd "$(dirname "$0")/.."
 # interfaces holds the IDL the idlharness files load, and permissions-policy
 # the helper xhr/xmlhttprequest-sync-default-permissions-policy loads: without
 # them those files count fewer subtests, whatever other packages fetched.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 beacon clear-site-data client-hints common cors eventsource fetch interfaces mimesniff/mime-types mixed-content permissions-policy referrer-policy resources subresource-integrity tools upgrade-insecure-requests xhr
+# FileAPI and streams test Blob and ReadableStream, a body's types, as the page
+# bindings implement them.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 FileAPI beacon clear-site-data client-hints common cors eventsource fetch interfaces mimesniff/mime-types mixed-content permissions-policy referrer-policy resources streams subresource-integrity tools upgrade-insecure-requests xhr

@@ -1,11 +1,13 @@
 import Testing
 import WPTSubtests
 
-/// The rest of web-platform-tests' `fetch` and `referrer-policy` directories, and the
-/// directories of the standards built on Fetch: every test file no ratchet here runs, reported
-/// as not run yet with its subtests counted, so each directory's row measures its whole suite.
+/// The rest of web-platform-tests' `fetch` and `referrer-policy` directories, the directories
+/// of the standards built on Fetch, and those of a body's types (`FileAPI`, `streams`): every
+/// test file no ratchet here runs, reported as not run yet with its subtests counted, so each
+/// directory's row measures its whole suite.
 @Suite struct WPTNotRunYetTests {
   static let directories = [
+    "FileAPI",
     "beacon",
     "clear-site-data",
     "client-hints",
@@ -13,6 +15,7 @@ import WPTSubtests
     "eventsource",
     "fetch",
     "referrer-policy",
+    "streams",
     "subresource-integrity",
     "xhr",
   ]
@@ -20,6 +23,7 @@ import WPTSubtests
   /// The upstream test files whose cases a ratchet here checks.
   static let filesRun = filesRunHere.union(WPTXMLHttpRequestTests.files)
     .union(WPTCORSPageTests.files).union(WPTFetchClassesTests.files)
+    .union(WPTFileAPITests.files).union(WPTStreamsTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or

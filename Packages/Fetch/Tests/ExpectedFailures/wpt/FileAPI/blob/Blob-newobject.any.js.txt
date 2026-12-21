@@ -1,0 +1,1 @@
+Blob.stream() returns [NewObject]

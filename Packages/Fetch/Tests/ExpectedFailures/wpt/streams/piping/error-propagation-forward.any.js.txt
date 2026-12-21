@@ -1,0 +1,8 @@
+Errors must be propagated forward: becomes errored after one chunk; dest never desires chunks; preventAbort = false; fulfilled abort promise
+Errors must be propagated forward: becomes errored after one chunk; dest never desires chunks; preventAbort = false; rejected abort promise
+Errors must be propagated forward: becomes errored after one chunk; dest never desires chunks; preventAbort = true
+Errors must be propagated forward: becomes errored while empty; dest never desires chunks; preventAbort = false; fulfilled abort promise
+Errors must be propagated forward: becomes errored while empty; dest never desires chunks; preventAbort = false; rejected abort promise
+Errors must be propagated forward: becomes errored while empty; dest never desires chunks; preventAbort = true
+Errors must be propagated forward: shutdown must not occur until the final write completes; becomes errored after first write
+Errors must be propagated forward: shutdown must not occur until the final write completes; becomes errored after first write; preventAbort = true

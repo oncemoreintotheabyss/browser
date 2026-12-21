@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt eventsource",
   "package" : "Fetch",
-  "passing" : 0,
+  "passing" : 1,
   "path" : "eventsource/eventsource-constructor-document-domain.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 1
+
   },
-  "skipped" : 1,
+  "skipped" : 0,
   "spec" : "html",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 1,
   "upstreamTotal" : 1
 }

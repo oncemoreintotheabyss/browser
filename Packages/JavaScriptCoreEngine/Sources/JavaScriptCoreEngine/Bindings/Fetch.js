@@ -112,5 +112,6 @@
     });
   }
 
+  bindings.fetch = fetch;
   Object.defineProperty(globalThis, "fetch", { value: fetch, writable: true, configurable: true, enumerable: true });
 })

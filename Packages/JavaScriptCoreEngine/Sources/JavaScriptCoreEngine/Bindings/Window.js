@@ -4,6 +4,18 @@
 (function (native, bindings) {
   "use strict";
 
+  // [Global=Window, Exposed=Window] interface Window : EventTarget. Its members stay on the
+  // global itself. The global cannot change its prototype, but the prototype of its
+  // JavaScriptCore class (WindowGlobal) can, so Window.prototype goes under that.
+  class Window extends bindings.interfaces.EventTarget {
+    constructor() {
+      bindings.illegalConstructor();
+    }
+  }
+  Object.defineProperty(Window.prototype, Symbol.toStringTag, { value: "Window", configurable: true });
+  bindings.expose("Window", Window);
+  Object.setPrototypeOf(Object.getPrototypeOf(globalThis), Window.prototype);
+
   // [LegacyUnforgeable] readonly attribute Document document.
   Object.defineProperty(globalThis, "document", {
     get() { return bindings.wrap(native.document()); },

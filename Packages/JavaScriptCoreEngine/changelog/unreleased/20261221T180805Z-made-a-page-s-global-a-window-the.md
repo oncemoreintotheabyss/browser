@@ -1,0 +1,1 @@
+- Made a page's global a Window: the Window interface, inheriting EventTarget, is in the global's prototype chain.

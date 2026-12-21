@@ -12,6 +12,22 @@ enum WindowGlobal {
     define("frames", as: global, on: global, isWritable: true)
   }
 
+  /// The global object's class, named `Window`. A global made with a class has the class's
+  /// prototype object under it, and that object, unlike the global, which is an immutable
+  /// prototype exotic object, lets `Window.js` put `Window.prototype` under it.
+  @MainActor private static let windowClass: JSClassRef = "Window".withCString { name in
+    var definition = kJSClassDefinitionEmpty
+    definition.className = name
+    return JSClassCreate(&definition)
+  }
+
+  /// A context whose global is a `Window`, in `group` beside the engine's other realms.
+  @MainActor static func makeContext(sharing group: JSContextGroupRef) -> JSContext {
+    let reference = JSGlobalContextCreateInGroup(group, windowClass)
+    defer { JSGlobalContextRelease(reference) }
+    return JSContext(jsGlobalContextRef: reference)
+  }
+
   private static func define(
     _ name: String,
     as value: JSValue,

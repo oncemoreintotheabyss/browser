@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Testing
 
 @testable import HTMLElements
@@ -15,14 +16,14 @@ import Testing
   init() throws {
     document = tree.createDocument(language: .html)
     tree.setURL("https://example.com/dir/page.html", of: document)
-    let html = tree.createElement(localName: "html", namespace: Namespace.html, in: document)
-    head = tree.createElement(localName: "head", namespace: Namespace.html, in: document)
+    let html = tree.createElement(localName: "html", namespace: .htmlNamespace, in: document)
+    head = tree.createElement(localName: "head", namespace: .htmlNamespace, in: document)
     _ = try tree.append(html, to: document)
     _ = try tree.append(head, to: html)
   }
 
   mutating func appendBase(href: String?) throws -> NodeID {
-    let base = tree.createElement(localName: "base", namespace: Namespace.html, in: document)
+    let base = tree.createElement(localName: "base", namespace: .htmlNamespace, in: document)
     if let href {
       tree.setAttribute(Attribute(localName: "href", value: href), on: base)
     }
@@ -47,14 +48,14 @@ import Testing
   }
 
   @Test mutating func aBaseInAnotherNamespaceDoesNotCount() throws {
-    let base = tree.createElement(localName: "base", namespace: Namespace.svg, in: document)
+    let base = tree.createElement(localName: "base", namespace: .svgNamespace, in: document)
     tree.setAttribute(Attribute(localName: "href", value: "https://example.org/"), on: base)
     _ = try tree.append(base, to: head)
     #expect(tree.baseURL(of: document).serialized == "https://example.com/dir/page.html")
   }
 
   @Test mutating func aDetachedBaseDoesNotCount() {
-    let base = tree.createElement(localName: "base", namespace: Namespace.html, in: document)
+    let base = tree.createElement(localName: "base", namespace: .htmlNamespace, in: document)
     tree.setAttribute(Attribute(localName: "href", value: "https://example.org/"), on: base)
     #expect(tree.baseURL(of: document).serialized == "https://example.com/dir/page.html")
   }

@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import WebURL
 
 extension DOMTree {
@@ -50,7 +51,7 @@ extension DOMTree {
   func firstBaseElementWithHref(in document: NodeID) -> NodeID? {
     var next = following(document, within: document)
     while let node = next {
-      if localName(of: node) == "base", namespaceURI(of: node) == Namespace.html,
+      if localName(of: node) == "base", namespaceURI(of: node) == .htmlNamespace,
         attribute(localName: "href", namespace: nil, of: node) != nil
       {
         return node

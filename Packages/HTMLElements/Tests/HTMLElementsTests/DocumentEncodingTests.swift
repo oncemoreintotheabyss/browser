@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Testing
 
 @testable import HTMLElements
@@ -15,7 +16,7 @@ import Testing
   init() {
     document = tree.createDocument(language: .html)
     tree.setURL("https://example.com/dir/page.html", of: document)
-    let anchor = tree.createElement(localName: "a", namespace: Namespace.html, in: document)
+    let anchor = tree.createElement(localName: "a", namespace: .htmlNamespace, in: document)
     link = HTMLHyperlinkElementUtils(anchor)
   }
 
@@ -46,7 +47,7 @@ import Testing
 
   @Test mutating func theBaseElementsHrefIsEncodedInTheDocumentsEncoding() throws {
     tree.setEncodingName("windows-1252", of: document)
-    let base = tree.createElement(localName: "base", namespace: Namespace.html, in: document)
+    let base = tree.createElement(localName: "base", namespace: .htmlNamespace, in: document)
     tree.setAttribute(Attribute(localName: "href", value: "/base?\u{E9}"), on: base)
     _ = try tree.append(base, to: document)
     #expect(tree.baseURL(of: document).serialized == "https://example.com/base?%E9")

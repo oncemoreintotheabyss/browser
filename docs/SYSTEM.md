@@ -106,7 +106,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | DocumentLoader | DocumentParser, DOM, Fetch, HTMLParser, Infra, MIMESniffing, TextEncoding, WebURL                                                 | HTML loading: never ending              | Bytes to a parsed document, with encoding sniffing | works      |
 | PageScripts    | DocumentParser, DOM, ScriptEngineInterface                                                                                        | HTML scripting: never ending            | Which `script` elements run, and when              | partial    |
 | RenderPage     | CSSParser, DisplayList, DocumentLoader, DOM, Images, Layout, Paint, Raster, Style, StyleOutput, TextEncoding, Typesetting, WebURL | ours, the pipeline                      | Command-line tool: HTML in, PNG out                | works      |
-| HTMLElements   | DOM, TextEncoding, WebURL                                                                                                         | HTML: never ending                      | Element rules over the DOM: hyperlinks, base URL   | groundwork |
+| HTMLElements   | DOM, Infra, TextEncoding, WebURL                                                                                                  | HTML: never ending                      | Element rules over the DOM: hyperlinks, base URL   | groundwork |
 | URLPattern     | Infra, JSRegExp, WebURL                                                                                                           | WHATWG URL Pattern: living, settled     | URL patterns: parsing and matching                 | groundwork |
 
 ### JavaScript engine
@@ -203,6 +203,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - WebURL ↑
 - HTMLElements
    - DOM ↑
+   - 🍁 Infra
    - TextEncoding ↑
    - WebURL ↑
 - HTTPCache

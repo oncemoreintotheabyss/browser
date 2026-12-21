@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Testing
 
 @testable import HTMLElements
@@ -14,7 +15,7 @@ import Testing
   init() {
     document = tree.createDocument(language: .html)
     tree.setURL("https://example.com/dir/page.html", of: document)
-    let anchor = tree.createElement(localName: "a", namespace: Namespace.html, in: document)
+    let anchor = tree.createElement(localName: "a", namespace: .htmlNamespace, in: document)
     link = HTMLHyperlinkElementUtils(anchor)
   }
 

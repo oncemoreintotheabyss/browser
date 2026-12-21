@@ -25,9 +25,13 @@ let package = Package(
     // package's patterns behind its URLPattern class.
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
+    // Tests only: a page's fetch() to wptserve, for the files that fetch their data, and the
+    // decoders its response.json() asks for.
+    .package(path: "../Fetch"),
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
+    .package(path: "../TextEncoding"),
     .package(path: "../WPTTestharness"),
   ],
   targets: [
@@ -42,7 +46,8 @@ let package = Package(
       name: "URLPatternTests",
       dependencies: [
         "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "URLPattern", "WebURL", "WPTSubtests", "WPTTestharness",
+        "ScriptEngineInterface", "TextEncoding", "URLPattern", "WebURL",
+        .product(name: "WPTPageFetching", package: "Fetch"), "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

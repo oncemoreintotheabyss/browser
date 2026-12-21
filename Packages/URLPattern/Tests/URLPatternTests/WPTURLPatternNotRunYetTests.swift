@@ -2,14 +2,14 @@ import Testing
 import WPTSubtests
 
 /// Web-platform-tests' `urlpattern` directory, for the URL Pattern Standard:
-/// every test file that no data-driven ratchet here runs is reported as not
-/// run yet with its subtests counted, so the "wpt urlpattern" row measures
-/// the whole suite.
+/// every test file that no ratchet here runs is reported as not run yet
+/// with its subtests counted, so the "wpt urlpattern" row measures the whole
+/// suite.
 @Suite struct WPTURLPatternNotRunYetTests {
-  /// The test files `URLPatternConformanceTests` and
-  /// `URLPatternTentativeConformanceTests` run through the data file they
-  /// read, and those `URLPatternPageTests` runs whole.
-  static let runThroughTheirData: Set<String> = [
+  /// The test files `URLPatternPageTests` and `URLPatternServedPageTests`
+  /// run whole, and those `URLPatternTentativeConformanceTests` runs
+  /// through the data file they read.
+  static let runHere: Set<String> = [
     "urlpattern/urlpattern-compare.tentative.any.js",
     "urlpattern/urlpattern-compare.tentative.https.any.js",
     "urlpattern/urlpattern-constructor.any.js",
@@ -26,10 +26,10 @@ import WPTSubtests
       path: "Suites/wpt", directoryHint: .isDirectory)
   )
 
-  @Test func everyFileRunThroughItsDataIsATestFile() throws {
+  @Test func everyFileRunHereIsATestFile() throws {
     let paths = Set(try Self.directory.testFiles().map(\.path))
 
-    #expect(Self.runThroughTheirData.isSubset(of: paths))
+    #expect(Self.runHere.isSubset(of: paths))
   }
 
   @Test func reportsEveryOtherTestFile() throws {
@@ -37,7 +37,7 @@ import WPTSubtests
     let counter = WPTSubtestCounter()
 
     #expect(!files.isEmpty)
-    for file in files where !Self.runThroughTheirData.contains(file.path) {
+    for file in files where !Self.runHere.contains(file.path) {
       // A file the counter finds no subtest in still holds one test; a
       // count that is only a lower bound still keeps the row from being
       // complete.

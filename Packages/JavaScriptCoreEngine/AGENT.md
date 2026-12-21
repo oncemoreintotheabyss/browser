@@ -13,7 +13,7 @@ The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `Document
 Events (part of #421): `Event`, `CustomEvent`, `ErrorEvent`, `EventTarget` for nodes, the window, and `new EventTarget()`, with dispatch through the tree to the window, and "report an exception" as an `error` event at the window.
 Timers: `setTimeout()`, `setInterval()`, and their clearing when the host has a `TimerScheduling`, and `queueMicrotask()` on JavaScriptCore's own microtask queue, which it drains when a call into it returns.
 Fetch's `Headers` class when the host has `FetchHeaderRules` (#1034): the list and the guard are kept in JavaScript, the rules come from the page's Fetch.
-`Response`, with the `Body` mixin for bodies held whole (null, strings, buffer sources, `Blob`, `FormData` as multipart/form-data, `URLSearchParams`) and for `ReadableStream` bodies; `body` is a stream made on first ask, and `Response.redirect()` only with `URLParsing`.
+`Response`, with the `Body` mixin for bodies held whole (null, strings, buffer sources, `Blob`, `FormData` as multipart/form-data, `URLSearchParams`) and for `ReadableStream` bodies; `body` is a stream made on first ask, `textStream()` (proposed, #2086) pipes it through a `TextDecoderStream`, and `Response.redirect()` only with `URLParsing`.
 A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formData()` its `MIMETypeParsing`; without them they throw a `TypeError`.
 `Request` when the host also has `URLParsing`, resolving against the document's URL, its `signal` following the one it is given.
 `Blob` and `File` (#1451), their bytes held whole, without `stream()`.

@@ -1,0 +1,1 @@
+- Run SampleTests in parallel again, now that Typesetting and Raster ask the font daemon one question at a time.

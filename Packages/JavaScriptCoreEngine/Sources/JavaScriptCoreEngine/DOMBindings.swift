@@ -73,6 +73,7 @@ final class DOMBindings {
     "Fetch",
     "XMLHttpRequest",
     "CookieStore",
+    "StructuredClone",
   ]
 
   init(host: DocumentHost, context: JSContext) {

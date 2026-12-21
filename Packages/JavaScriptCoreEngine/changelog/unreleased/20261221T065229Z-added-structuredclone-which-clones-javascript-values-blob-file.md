@@ -1,0 +1,1 @@
+- Added structuredClone(), which clones JavaScript values, Blob, File, and DOMException, and throws DataCloneError for other platform objects.

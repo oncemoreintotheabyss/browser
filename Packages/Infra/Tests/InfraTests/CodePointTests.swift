@@ -1,10 +1,11 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 @testable import Infra
 
-/// Infra's classes of code points, against `Tests/Fixtures/CodePoints/classes.json`: each
-/// case is a code point and the names of every class it belongs to.
+/// Infra's classes of code points, against `Tests/Fixtures/infra/CodePoints/classes.json`, a
+/// home-grown row: each case is a code point and the names of every class it belongs to.
 struct CodePointTests {
   static let classes: [(name: String, contains: @Sendable (Unicode.Scalar) -> Bool)] = [
     ("asciiAlpha", { $0.isASCIIAlpha }),
@@ -24,13 +25,15 @@ struct CodePointTests {
   ]
 
   @Test func eachCodePointIsInExactlyItsClasses() throws {
-    for entry in try Fixtures.cases("CodePoints/classes.json") {
+    let path = "CodePoints/classes.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let value = try #require(entry[0] as? Int)
       let scalar = try #require(Unicode.Scalar(UInt32(value)))
       let expected = try #require(entry[1] as? [String])
       let actual = Self.classes.filter { $0.contains(scalar) }.map(\.name)
-      #expect(actual == expected, "U+\(String(value, radix: 16, uppercase: true))")
+      return .comparing(expected: expected, actual: actual)
     }
+    try HomeGrownRow.check(path, results)
   }
 
   @Test func asciiCaseChangesOnlyASCIILetters() {

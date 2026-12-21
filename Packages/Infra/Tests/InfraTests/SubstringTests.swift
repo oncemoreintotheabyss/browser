@@ -1,29 +1,30 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 @testable import Infra
 
-/// Infra's code point and code unit substrings, against `Tests/Fixtures/Strings/operations.json`.
+/// Infra's code point and code unit substrings, against
+/// `Tests/Fixtures/infra/Strings/operations.json`, checked in `StringTests`' row.
 struct SubstringTests {
-  static let file = "Strings/operations.json"
-
-  static let substrings: [(operation: String, apply: @Sendable (String, [Int]) -> String)] = [
-    ("codePointSubstring", { $0.codePointSubstring(from: $1[0], length: $1[1]) }),
-    ("codePointSubstringByPositions", { $0.codePointSubstring(from: $1[0], to: $1[1]) }),
-    ("codePointSubstringToTheEnd", { $0.codePointSubstring(from: $1[0]) }),
-    ("codeUnitSubstring", { $0.codeUnitSubstring(from: $1[0], length: $1[1]) }),
-    ("codeUnitSubstringByPositions", { $0.codeUnitSubstring(from: $1[0], to: $1[1]) }),
-    ("codeUnitSubstringToTheEnd", { $0.codeUnitSubstring(from: $1[0]) }),
+  static let substrings: [String: @Sendable (String, [Int]) -> String] = [
+    "codePointSubstring": { $0.codePointSubstring(from: $1[0], length: $1[1]) },
+    "codePointSubstringByPositions": { $0.codePointSubstring(from: $1[0], to: $1[1]) },
+    "codePointSubstringToTheEnd": { $0.codePointSubstring(from: $1[0]) },
+    "codeUnitSubstring": { $0.codeUnitSubstring(from: $1[0], length: $1[1]) },
+    "codeUnitSubstringByPositions": { $0.codeUnitSubstring(from: $1[0], to: $1[1]) },
+    "codeUnitSubstringToTheEnd": { $0.codeUnitSubstring(from: $1[0]) },
   ]
 
-  @Test(arguments: substrings.map(\.operation))
-  func takesEachSubstring(operation: String) throws {
-    let apply = try #require(Self.substrings.first { $0.operation == operation }).apply
-    for entry in try Fixtures.cases(Self.file, operation: operation) {
-      let arguments = try #require(entry[0] as? [Any])
-      let input = try #require(arguments[0] as? String)
-      let numbers = try arguments.dropFirst().map { try #require($0 as? Int) }
-      #expect(apply(input, numbers) == entry[1] as? String, "\(arguments)")
+  /// Each case is `[[input, numbers...], substring]`.
+  static var checks: [String: HomeGrownRow.Check] {
+    substrings.mapValues { apply in
+      { entry in
+        let arguments = try #require(entry[0] as? [Any])
+        let input = try #require(arguments[0] as? String)
+        let numbers = try arguments.dropFirst().map { try #require($0 as? Int) }
+        return .comparing(expected: entry[1] as? String, actual: apply(input, numbers))
+      }
     }
   }
 

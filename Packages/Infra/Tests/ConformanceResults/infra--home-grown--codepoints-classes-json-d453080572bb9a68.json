@@ -1,0 +1,20 @@
+{
+  "area" : "Infra",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "homeGrown" : true,
+  "name" : "Infra (home-grown)",
+  "package" : "Infra",
+  "passing" : 31,
+  "path" : "CodePoints/classes.json",
+  "revision" : "home-grown",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "infra",
+  "suite" : "infra",
+  "total" : 31,
+  "upstreamTotal" : 31
+}

@@ -1,26 +1,32 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 @testable import Infra
 
-/// Infra's forgiving-base64 decode and encode, against `Tests/Fixtures/ForgivingBase64`.
+/// Infra's forgiving-base64 decode and encode, against `Tests/Fixtures/infra/ForgivingBase64`,
+/// each file a home-grown row.
 struct ForgivingBase64Tests {
   /// Each case is `[input, bytes]`, with null bytes for failure.
   @Test func decodesEachInputInTheFixtures() throws {
-    for entry in try Fixtures.cases("ForgivingBase64/decode.json") {
+    let path = "ForgivingBase64/decode.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let input = try #require(entry[0] as? String)
       let expected = entry[1] is NSNull ? nil : try Fixtures.bytes(entry[1])
-      #expect(ForgivingBase64.decode(input) == expected, "\(input.debugDescription)")
+      return .comparing(expected: expected, actual: ForgivingBase64.decode(input))
     }
+    try HomeGrownRow.check(path, results)
   }
 
   /// Each case is `[bytes, output]`.
   @Test func encodesEachInputInTheFixtures() throws {
-    for entry in try Fixtures.cases("ForgivingBase64/encode.json") {
+    let path = "ForgivingBase64/encode.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let input = try Fixtures.bytes(entry[0])
       let expected = try #require(entry[1] as? String)
-      #expect(ForgivingBase64.encode(input) == expected, "\(input)")
+      return .comparing(expected: expected, actual: ForgivingBase64.encode(input))
     }
+    try HomeGrownRow.check(path, results)
   }
 
   @Test func decodingWhatItEncodesGivesTheBytesBack() {

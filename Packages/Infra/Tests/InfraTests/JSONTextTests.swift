@@ -1,32 +1,41 @@
+import ConformanceRunner
 import Testing
 
 @testable import Infra
 
 /// The JSON text parser and QuoteJSONString as other value builders use them, against
-/// `Tests/Fixtures/JSON`.
+/// `Tests/Fixtures/infra/JSON`, each file a home-grown row.
 struct JSONTextTests {
   /// Each case is `[input, events]`, the calls a `RecordingJSONBuilder` records.
   @Test func callsTheBuilderInSourceOrder() throws {
-    for entry in try Fixtures.cases("JSON/build.json") {
+    let path = "JSON/build.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let input = try #require(entry[0] as? String)
       let expected = try #require(entry[1] as? [String])
       var builder = RecordingJSONBuilder()
       try builder.parseJSONText(input.utf16, maximumDepth: 10)
-      #expect(builder.events == expected, "\(input.debugDescription)")
+      return .comparing(expected: expected, actual: builder.events)
     }
+    try HomeGrownRow.check(path, results)
   }
 
   /// Each case is `[input, message, position]`.
   @Test func reportsWhyAndWhereATextIsNotJSON() throws {
-    for entry in try Fixtures.cases("JSON/failures.json") {
+    let path = "JSON/failures.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let input = try #require(entry[0] as? String)
       let message = try #require(entry[1] as? String)
       let position = try #require(entry[2] as? Int)
+      let expected = JSONTextFailure(message: message, position: position)
       var builder = RecordingJSONBuilder()
-      #expect(throws: JSONTextFailure(message: message, position: position)) {
+      do {
         try builder.parseJSONText(input.utf16, maximumDepth: 10)
+        return .fail(expected: String(describing: expected), actual: "parses")
+      } catch {
+        return .comparing(expected: expected, actual: error as? JSONTextFailure)
       }
     }
+    try HomeGrownRow.check(path, results)
   }
 
   @Test func failsPastTheCallersDepth() {
@@ -53,11 +62,13 @@ struct JSONTextTests {
 
   /// Each case is `[code units, quoted]`.
   @Test func quotesEachStringInTheFixtures() throws {
-    for entry in try Fixtures.cases("JSON/quote.json") {
+    let path = "JSON/quote.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let units = try Fixtures.codeUnits(entry[0])
       let expected = try #require(entry[1] as? String)
-      #expect(units.quotedJSONString() == Array(expected.utf16), "\(units)")
+      return .comparing(expected: Array(expected.utf16), actual: units.quotedJSONString())
     }
+    try HomeGrownRow.check(path, results)
   }
 }
 

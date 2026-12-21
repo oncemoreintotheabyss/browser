@@ -35,7 +35,7 @@ import Testing
   /// and rows of one name add up on the conformance site.
   static func row(path: String) -> ReportRow {
     ReportRow(
-      name: "JSONTestSuite Infra", area: .javaScript, suite: "JSONTestSuite", path: path,
+      name: "JSONTestSuite Infra", area: .infra, suite: "JSONTestSuite", path: path,
       spec: "infra")
   }
 

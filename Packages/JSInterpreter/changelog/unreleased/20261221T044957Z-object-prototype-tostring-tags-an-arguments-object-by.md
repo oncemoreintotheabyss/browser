@@ -1,0 +1,1 @@
+- Object.prototype.toString tags an arguments object by its [[ParameterMap]] slot, not by an own callee property.

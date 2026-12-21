@@ -54,6 +54,9 @@ enum InternalSlotKind: UInt8 {
   case mapIterator
   /// [[NumberData]] in `values[0]`.
   case numberData
+  /// An arguments object's [[ParameterMap]]: no values. A mapped arguments object's map is
+  /// JSHeap's; an unmapped one's is undefined.
+  case parameterMap
   /// A Private Name: its description in `values[0]`, what it names in
   /// `values[1]` (`PrivateElementKind`), a method or getter in `values[2]`
   /// and a setter in `values[3]`, and the objects that have the element as

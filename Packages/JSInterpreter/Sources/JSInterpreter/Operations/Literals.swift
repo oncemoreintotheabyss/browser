@@ -118,6 +118,8 @@ extension JSRuntime {
       isMapped
       ? heap.makeMappedArguments(prototype: realm.objectPrototype)
       : heap.makeObject(prototype: realm.objectPrototype)
+    heap.setInternalSlots(
+      InternalSlots(kind: InternalSlotKind.parameterMap.rawValue, values: []), of: object)
     let hidden = PropertyDescriptor.data(
       .number(Double(values.count)), writable: true, enumerable: false, configurable: true)
     _ = try? heap.defineOwnProperty(object, keys.length, hidden)

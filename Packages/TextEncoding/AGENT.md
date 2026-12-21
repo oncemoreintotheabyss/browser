@@ -97,6 +97,7 @@ Not used, because they need a document loader or a network stack, which this pac
 
 Each test hands its `ConformanceCaseResult`s to `ConformanceRatchet`, which checks them with ConformanceRunner's `Ratchet.check` and writes the counts to `.build/conformance/` under the name `wpt encoding`, for the repo's conformance report.
 `WPTNotRunYetTests` runs every other file through WPTSubtests' `WPTSubtestCases`, each subtest a skip that needs scripting.
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 
 ## Status and next steps
 

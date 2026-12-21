@@ -28,7 +28,8 @@ enum WPTPageRatchet {
       WPTFilesRun.paths.contains(path),
       "\(path) is run: list it in WPTFilesRun, so it is not reported as not run yet",
       sourceLocation: sourceLocation)
-    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let file = WPTTestFile(
+      path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let harnessID = TestharnessResults.harnessCaseID
     let caseResults = results.caseResults
     let subtests = caseResults.filter { $0.id != harnessID }.map {

@@ -7,9 +7,14 @@ import WPTSubtests
 /// ratchet here runs, reported as not run yet with its subtests counted, so
 /// the "wpt encoding" row measures the whole suite.
 @Suite struct WPTNotRunYetTests {
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = ["common", "encoding", "interfaces", "resources"]
+
   static let directory = WPTTestDirectory(
     path: "encoding",
-    suiteFolder: Fixtures.packageRoot.appending(path: "Suites/wpt", directoryHint: .isDirectory)
+    suiteFolder: Fixtures.packageRoot.appending(path: "Suites/wpt", directoryHint: .isDirectory),
+    fetchedFolders: fetchedFolders
   )
 
   /// Files about decoding a document, which DocumentLoader ports and reports in its own

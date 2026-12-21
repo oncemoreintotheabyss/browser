@@ -13,7 +13,8 @@ import WPTSubtests
     let ratchet = FlexboxConformanceTests.ratchet
     let pagesRun = Set(((try? ratchet.pages()) ?? []).map { "\(ratchet.path)/\($0)" })
     let files = try? WPTTestDirectory(
-      path: ratchet.path, suiteFolder: ratchet.suiteRoot
+      path: ratchet.path, suiteFolder: ratchet.suiteRoot,
+      fetchedFolders: CheckLayoutRatchet.fetchedFolders
     ).testFiles()
     return (files ?? []).map(\.path).filter { !pagesRun.contains($0) }
   }()
@@ -28,7 +29,8 @@ import WPTSubtests
   @Test(arguments: filesNotRun)
   func reportsAFileNotRunYet(path: String) async throws {
     let file = WPTTestFile(
-      path: path, suiteFolder: FlexboxConformanceTests.ratchet.suiteRoot)
+      path: path, suiteFolder: FlexboxConformanceTests.ratchet.suiteRoot,
+      fetchedFolders: CheckLayoutRatchet.fetchedFolders)
     let row = ReportRow(
       name: "wpt css-flexbox", area: .css, suite: "wpt", path: path, spec: "css-flexbox-1")
     try await Ratchet(row: row).run(WPTSubtestCases(file: file)) { _ in

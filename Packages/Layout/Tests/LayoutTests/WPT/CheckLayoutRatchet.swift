@@ -16,6 +16,29 @@ import WPTSubtests
 /// `CONFORMANCE_VERBOSE=1` to print each failing page's mismatches. Never add a page to the list
 /// by hand.
 struct CheckLayoutRatchet: SuiteAdapter {
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = [
+    "common",
+    "css/CSS2/abspos",
+    "css/CSS2/box-display",
+    "css/CSS2/floats",
+    "css/CSS2/floats-clear",
+    "css/CSS2/linebox",
+    "css/CSS2/margin-padding-clear",
+    "css/CSS2/normal-flow",
+    "css/CSS2/positioning",
+    "css/CSS2/text",
+    "css/css-flexbox",
+    "css/css-lists",
+    "css/css-text/line-breaking",
+    "css/css-text/overflow-wrap",
+    "css/css-text/white-space",
+    "css/css-text/word-break",
+    "css/support",
+    "resources",
+  ]
+
   /// The conformance report's row, for example "wpt css-flexbox".
   let name: String
   /// The folder in the checkout, for example `css/css-flexbox`.

@@ -1,7 +1,0 @@
-Async iterator instances should have the correct list of properties
-next() that succeeds; next() that reports an error(); next() [no awaiting]
-next() that succeeds; next() that reports an error(); return() [no awaiting]
-next() that succeeds; return() [no awaiting]
-return(); next() [no awaiting]
-return(); next() with delayed cancel() [no awaiting]
-return(); return() [no awaiting]

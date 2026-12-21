@@ -372,6 +372,11 @@
       }, (reason) => controllerError(controller, reason));
     }
 
+    // https://streams.spec.whatwg.org/#rs-from
+    static from(asyncIterable) {
+      return fromIterable(asyncIterable);
+    }
+
     get locked() { return check(streams, this).reader !== undefined; }
 
     cancel(reason = undefined) {
@@ -395,12 +400,17 @@
     // https://streams.spec.whatwg.org/#rs-pipe-through
     pipeThrough(transform, options = undefined) {
       check(streams, this);
+      // The ReadableWritablePair dictionary's members, converted in order.
+      if (transform !== undefined && transform !== null && !isObject(transform)) {
+        throw new TypeError("The transform must be an object");
+      }
+      const readable = transform?.readable;
+      if (!streams.has(readable)) throw new TypeError("The readable is not a ReadableStream");
       const writable = transform.writable;
-      const readable = transform.readable;
-      const options_ = pipeOptions(options);
-      if (this.locked) throw new TypeError("The stream is locked");
       const destination = bindings.writableStreamState(writable);
       if (destination === undefined) throw new TypeError("The writable is not a WritableStream");
+      const options_ = pipeOptions(options);
+      if (this.locked) throw new TypeError("The stream is locked");
       if (destination.writer !== undefined) throw new TypeError("The writable is locked");
       handled(pipe(this, writable, options_));
       return readable;
@@ -441,6 +451,76 @@
   Object.defineProperty(ReadableStream.prototype, Symbol.asyncIterator, {
     value: ReadableStream.prototype.values, writable: true, configurable: true,
   });
+
+  // https://tc39.es/ecma262/#sec-getmethod
+  function getMethod(object, key) {
+    const value = object[key];
+    if (value === undefined || value === null) return undefined;
+    if (typeof value !== "function") throw new TypeError(`${String(key)} must be a function`);
+    return value;
+  }
+
+  function iteratorRecord(object, method) {
+    const iterator = method.call(object);
+    if (!isObject(iterator)) throw new TypeError("The iterator must be an object");
+    return { iterator, next: iterator.next };
+  }
+
+  // https://tc39.es/ecma262/#sec-createasyncfromsynciterator
+  function asyncFromSync(record) {
+    const continuing = (step) => {
+      try {
+        const result = step();
+        if (!isObject(result)) throw new TypeError("The iterator result must be an object");
+        const done = Boolean(result.done);
+        return Promise.resolve(result.value).then((value) => ({ value, done }));
+      } catch (reason) {
+        return Promise.reject(reason);
+      }
+    };
+    const iterator = {
+      next: () => continuing(() => record.next.call(record.iterator)),
+      return: (value) => continuing(() => {
+        const method = getMethod(record.iterator, "return");
+        return method === undefined ? { value, done: true } : method.call(record.iterator, value);
+      }),
+    };
+    return { iterator, next: iterator.next };
+  }
+
+  // https://tc39.es/ecma262/#sec-getiterator with kind async
+  function asyncIteratorRecord(iterable) {
+    const method = getMethod(iterable, Symbol.asyncIterator);
+    if (method !== undefined) return iteratorRecord(iterable, method);
+    const syncMethod = getMethod(iterable, Symbol.iterator);
+    if (syncMethod === undefined) throw new TypeError("The object is not iterable");
+    return asyncFromSync(iteratorRecord(iterable, syncMethod));
+  }
+
+  // https://streams.spec.whatwg.org/#readable-stream-from-iterable
+  // from() takes an async_iterable<any>, so a primitive such as a string throws.
+  function fromIterable(asyncIterable) {
+    if (!isObject(asyncIterable)) throw new TypeError("The iterable must be an object");
+    const record = asyncIteratorRecord(asyncIterable);
+    const source = {
+      pull(controllerObject) {
+        const controller = controllers.get(controllerObject);
+        return Promise.resolve(record.next.call(record.iterator)).then((result) => {
+          if (!isObject(result)) throw new TypeError("The iterator result must be an object");
+          if (result.done) controllerClose(controller);
+          else controllerEnqueue(controller, result.value);
+        });
+      },
+      cancel(reason) {
+        const method = getMethod(record.iterator, "return");
+        if (method === undefined) return undefined;
+        return Promise.resolve(method.call(record.iterator, reason)).then((result) => {
+          if (!isObject(result)) throw new TypeError("The iterator's return() must give an object");
+        });
+      },
+    };
+    return new ReadableStream(source, { highWaterMark: 0 });
+  }
 
   // https://streams.spec.whatwg.org/#dictdef-streampipeoptions
   function pipeOptions(options) {
@@ -636,47 +716,65 @@
 
   // https://streams.spec.whatwg.org/#rs-asynciterator
   const iterations = new WeakMap();
-  const asyncIteratorPrototype = Object.create(
-    Object.getPrototypeOf(Object.getPrototypeOf(async function* () {}).prototype), {
-      next: {
-        value: function next() {
-          const iteration = iterations.get(this);
-          if (iteration === undefined) return Promise.reject(new TypeError("Illegal invocation"));
-          if (iteration.done || iteration.reader.stream === undefined) {
-            return Promise.resolve({ value: undefined, done: true });
-          }
-          return readPromise(iteration.reader).then((result) => {
-            if (result.done) {
-              iteration.done = true;
-              release(iteration.reader);
-            }
-            return result;
-          }, (reason) => {
-            iteration.done = true;
-            release(iteration.reader);
-            throw reason;
-          });
-        },
-        writable: true, configurable: true,
-      },
-      return: {
-        value: function returnMethod(value) {
-          const iteration = iterations.get(this);
-          if (iteration === undefined) return Promise.reject(new TypeError("Illegal invocation"));
-          iteration.done = true;
-          const { reader } = iteration;
-          if (reader.stream === undefined) return Promise.resolve({ value, done: true });
-          if (!iteration.preventCancel) {
-            const result = cancel(reader.stream, value);
-            release(reader);
-            return result.then(() => ({ value, done: true }));
-          }
-          release(reader);
-          return Promise.resolve({ value, done: true });
-        },
-        writable: true, configurable: true,
-      },
+  // https://streams.spec.whatwg.org/#ref-for-dfn-get-the-next-iteration-result
+  function nextIterationResult(iteration) {
+    return readPromise(iteration.reader).then((result) => {
+      if (result.done) release(iteration.reader);
+      return result;
+    }, (reason) => {
+      release(iteration.reader);
+      throw reason;
     });
+  }
+
+  // https://streams.spec.whatwg.org/#ref-for-asynchronous-iterator-return
+  function iterationReturn(iteration, value) {
+    const { reader } = iteration;
+    if (reader.stream === undefined) return Promise.resolve(undefined);
+    if (iteration.preventCancel) {
+      release(reader);
+      return Promise.resolve(undefined);
+    }
+    const result = cancel(reader.stream, value);
+    release(reader);
+    return result;
+  }
+
+  // https://webidl.spec.whatwg.org/#es-asynchronous-iterator-prototype-object: each call waits
+  // for the one before it to settle (the iterator's ongoing promise).
+  const asyncIteratorPrototype = Object.setPrototypeOf({
+    next() {
+      const iteration = iterations.get(this);
+      if (iteration === undefined) return Promise.reject(new TypeError("Illegal invocation"));
+      const nextSteps = () => {
+        if (iteration.done) return Promise.resolve({ value: undefined, done: true });
+        return nextIterationResult(iteration).then((result) => {
+          iteration.ongoing = undefined;
+          if (result.done) iteration.done = true;
+          return result;
+        }, (reason) => {
+          iteration.ongoing = undefined;
+          iteration.done = true;
+          throw reason;
+        });
+      };
+      const ongoing = iteration.ongoing;
+      iteration.ongoing = ongoing === undefined ? nextSteps() : ongoing.then(nextSteps, nextSteps);
+      return iteration.ongoing;
+    },
+    return(value) {
+      const iteration = iterations.get(this);
+      if (iteration === undefined) return Promise.reject(new TypeError("Illegal invocation"));
+      const returnSteps = () => {
+        if (iteration.done) return Promise.resolve(undefined);
+        iteration.done = true;
+        return iterationReturn(iteration, value);
+      };
+      const ongoing = iteration.ongoing;
+      iteration.ongoing = ongoing === undefined ? returnSteps() : ongoing.then(returnSteps, returnSteps);
+      return iteration.ongoing.then(() => ({ value, done: true }));
+    },
+  }, Object.getPrototypeOf(Object.getPrototypeOf(async function* () {}).prototype));
 
   for (const [constructor, tag] of [
     [ReadableStream, "ReadableStream"],

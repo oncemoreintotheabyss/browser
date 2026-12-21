@@ -1,8 +1,0 @@
-pipeThrough should brand-check readable and not allow '0'
-pipeThrough should brand-check readable and not allow 'NaN'
-pipeThrough should brand-check readable and not allow 'ReadableStream'
-pipeThrough should brand-check readable and not allow '[object ReadableStream]'
-pipeThrough should brand-check readable and not allow 'null'
-pipeThrough should brand-check readable and not allow 'true'
-pipeThrough should brand-check readable and not allow 'undefined'
-pipeThrough() should throw if readable/writable getters throw

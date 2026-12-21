@@ -56,6 +56,7 @@ final class DOMBindings {
     "Timers",
     "AbortSignal",
     "ReadableStream",
+    "ReadableByteStream",
     "WritableStream",
     "TransformStream",
     "Blob",

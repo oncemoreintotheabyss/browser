@@ -29,7 +29,9 @@ import WPTSubtests
 
   @Test(arguments: paths)
   func encodes(path: String) throws {
-    let file = WPTTestFile(path: path, suiteFolder: WPTNotRunYetTests.directory.suiteFolder)
+    let file = WPTTestFile(
+      path: path, suiteFolder: WPTNotRunYetTests.directory.suiteFolder,
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let count = try WPTSubtestCounter().count(file)
     #expect(count.isExact, "\(path): \(count.reasons)")
     let encoding = try #require(Encoding(label: try Self.charset(of: path)))

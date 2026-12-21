@@ -32,7 +32,8 @@ import WebURL
       )
     }
     let file = WPTTestFile(
-      path: "url/failure.html", suiteFolder: WPTNotRunYetTests.directory.suiteFolder)
+      path: "url/failure.html", suiteFolder: WPTNotRunYetTests.directory.suiteFolder,
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let upstreamTotal = try WPTSubtestCounter().count(file).count
     try ConformanceRatchet(upstreamFile: "failure.html")
       .verify([loading] + baseResults + hrefResults, upstreamTotal: upstreamTotal)

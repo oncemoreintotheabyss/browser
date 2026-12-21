@@ -61,10 +61,15 @@ import WPTSubtests
     "url/idlharness.any.js"
   ]
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = ["common", "interfaces", "resources", "url"]
+
   static let directory = WPTTestDirectory(
     path: "url",
     suiteFolder: ConformanceSuite.packageDirectory.appending(
-      path: "Suites/wpt", directoryHint: .isDirectory)
+      path: "Suites/wpt", directoryHint: .isDirectory),
+    fetchedFolders: fetchedFolders
   )
 
   @Test func everyFileRunThroughItsDataIsATestFile() throws {

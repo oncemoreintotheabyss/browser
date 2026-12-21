@@ -19,13 +19,17 @@ enum WPTRatchet {
   /// The web-platform-tests checkout `script/bootstrap` links.
   static let suiteFolder = folders.suites.appending(path: "wpt", directoryHint: .isDirectory)
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = ["resources", "url"]
+
   /// Why a subtest has no outcome.
   static let notRegistered = SkipReason.other("not registered by the page")
 
   static func check(
     _ results: TestharnessResults, path: String, sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
-    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
     let harnessID = TestharnessResults.harnessCaseID
     let caseResults = results.caseResults
     let subtests = caseResults.filter { $0.id != harnessID }.map {

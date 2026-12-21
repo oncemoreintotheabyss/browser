@@ -16,7 +16,9 @@ let package = Package(
   ],
   dependencies: [
     // Tests only: Number::toString, which the JSON serializer takes from its caller.
-    .package(path: "../JSNumerics")
+    .package(path: "../JSNumerics"),
+    // Tests only: the ratchet for JSONTestSuite and nativejson-benchmark.
+    .package(path: "../ConformanceRunner"),
   ],
   targets: [
     .target(
@@ -27,7 +29,7 @@ let package = Package(
     ),
     .testTarget(
       name: "InfraTests",
-      dependencies: ["Infra", "JSNumerics"],
+      dependencies: ["ConformanceRunner", "Infra", "JSNumerics"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

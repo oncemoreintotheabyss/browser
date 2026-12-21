@@ -39,13 +39,21 @@ Exposed, as extensions of the standard library's types, each named after the spe
 A package that imports Infra deletes its own copies of these, so that a name never means two things in one file.
 
 Consumed: nothing.
-Its tests use JSNumerics, for the serializer's `numberToString`.
+Its tests use JSNumerics, for the serializer's `numberToString`, and ConformanceRunner, for the JSON suites' ratchets.
 
 ## Conformance
 
 Infra has no conformance suite of its own: web-platform-tests' `infra` folder tests the harness, not this standard.
 Its algorithms are tested here against data files in `Tests/Fixtures/`, one per algorithm, in the shape web-platform-tests uses for shared data (`fetch/data-urls/resources/base64.json`), so that they can be proposed upstream.
 Upstream, they are measured through the suites of the standards that use them.
+
+The JSON parser and serializer are also measured against two JSON suites, which `script/bootstrap` fetches from the project's forks:
+
+- JSONTestSuite's `test_parsing` (`y_` files must parse, `n_` files must fail, and an `i_` file is skipped with what the parser did as the reason) and `test_transform` (every file must parse), reported as the row `JSONTestSuite Infra`, apart from JSInterpreter's `JSONTestSuite` row for its `JSON.parse`.
+- nativejson-benchmark's `data/jsonchecker` (`pass` files must parse, `fail` files must fail, the two upstream marks `_EXCLUDE` skipped) and `data/roundtrip` (parse, then serialize, gives the text back), reported as the row `nativejson-benchmark`.
+
+Each file is read as bytes and UTF-8 decoded first (see Decisions).
+The roundtrip files whose numbers Number::toString writes differently are support decisions, not failures.
 
 ## Decisions
 

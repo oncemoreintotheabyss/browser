@@ -1,0 +1,1 @@
+- Measured Infra's JSON parser and serializer against JSONTestSuite and nativejson-benchmark's conformance data.

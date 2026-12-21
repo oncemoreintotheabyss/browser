@@ -1,0 +1,19 @@
+{
+  "area" : "JavaScript",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "nativejson-benchmark",
+  "package" : "Infra",
+  "passing" : 20,
+  "path" : "data/roundtrip",
+  "revision" : "478d5727c2a4048e835a29c65adecc7d795360d5",
+  "skipReasons" : {
+    "not supported, as decided in decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md" : 7
+  },
+  "skipped" : 7,
+  "spec" : "infra",
+  "suite" : "nativejson-benchmark",
+  "total" : 20,
+  "upstreamTotal" : 27
+}

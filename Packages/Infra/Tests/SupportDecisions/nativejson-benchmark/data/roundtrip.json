@@ -1,0 +1,37 @@
+[
+  {
+    "id": "roundtrip13.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  },
+  {
+    "id": "roundtrip14.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  },
+  {
+    "id": "roundtrip18.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  },
+  {
+    "id": "roundtrip19.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  },
+  {
+    "id": "roundtrip20.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  },
+  {
+    "id": "roundtrip21.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  },
+  {
+    "id": "roundtrip27.json",
+    "supported": false,
+    "decision": "decisions/nativejson-benchmark-s-roundtrip-numbers-are-written-as-javascript-writes.md"
+  }
+]

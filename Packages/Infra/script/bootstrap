@@ -9,3 +9,13 @@
 # It appears at Suites/html5lib-tests in this package.
 set -e
 cd "$(dirname "$0")/.."
+
+# JSONTestSuite's test_parsing and test_transform measure the JSON parser, at the commit
+# JSInterpreter pins, its latest, last pushed in November 2024.
+../../script/fetch-suite JSONTestSuite https://github.com/nst/JSONTestSuite 1ef36fa01286573e846ac449e8683f8833c5b26a \
+  test_parsing test_transform
+
+# nativejson-benchmark's conformance data: jsonchecker's pass and fail files, and roundtrip's
+# texts that parse and serialize back unchanged. Its latest commit, of October 2022.
+../../script/fetch-suite nativejson-benchmark https://github.com/miloyip/nativejson-benchmark 478d5727c2a4048e835a29c65adecc7d795360d5 \
+  data/jsonchecker data/roundtrip

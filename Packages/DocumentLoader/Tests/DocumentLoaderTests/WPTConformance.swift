@@ -12,6 +12,13 @@ enum WPTConformance {
 
   static let suiteFolder = folders.suites.appending(path: "wpt")
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = [
+    "encoding", "html/syntax/charset", "html/syntax/parsing-html-fragments",
+    "html/syntax/xmldecl", "mimesniff/mime-types",
+  ]
+
   static let fixtures = folders.expectedFailures.deletingLastPathComponent()
     .appending(path: "Fixtures")
 
@@ -56,7 +63,7 @@ enum WPTConformance {
     sourceLocation: SourceLocation = #_sourceLocation,
     notPorted reason: SkipReason = .needsScripting
   ) throws {
-    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
     let matched = try WPTPortedFile(file: file).matched(outcomes, notPorted: reason)
     let ratchet = Ratchet(row: row ?? Self.row(path), folders: folders)
     try ratchet.check(matched.results, sourceLocation: sourceLocation)

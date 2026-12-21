@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// An `<iframe>`'s declared origin (Permissions Policy 7.2): the origin of the document the
@@ -19,7 +20,7 @@ public enum PermissionsPolicyDeclaredOrigin {
   ) -> WebURL.Origin {
     if isDocumentOriginSandboxed { return .opaque }
     if let sandbox {
-      let keywords = ASCII.splitOnWhitespace(sandbox).map { $0.lowercased() }
+      let keywords = sandbox.splitOnASCIIWhitespace().map { $0.asciiLowercased() }
       if !keywords.contains("allow-same-origin") { return .opaque }
     }
     if hasSrcdoc { return documentOrigin }

@@ -99,8 +99,8 @@ enum CSPURLMatching {
   ///
   /// https://w3c.github.io/webappsec-csp/#match-schemes
   static func schemePartMatches(_ pattern: String, _ scheme: String) -> Bool {
-    let pattern = pattern.lowercased()
-    let scheme = scheme.lowercased()
+    let pattern = pattern.asciiLowercased()
+    let scheme = scheme.asciiLowercased()
     switch pattern {
     case scheme: return true
     case "http": return scheme == "https"
@@ -116,10 +116,10 @@ enum CSPURLMatching {
 
     if pattern == "*" { return true }
     if "*.".isCodeUnitPrefix(of: pattern) {
-      let remaining = pattern.dropFirst().lowercased()
-      return remaining.isCodeUnitSuffix(of: domain.lowercased())
+      let remaining = String(pattern.dropFirst()).asciiLowercased()
+      return remaining.isCodeUnitSuffix(of: domain.asciiLowercased())
     }
-    return ASCII.caseInsensitiveEquals(pattern, domain)
+    return pattern.isASCIICaseInsensitiveMatch(domain)
   }
 
   /// https://w3c.github.io/webappsec-csp/#match-ports

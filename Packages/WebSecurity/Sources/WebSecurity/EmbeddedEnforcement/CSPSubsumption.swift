@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// CSP Embedded Enforcement's subsumption of a CSP list and of a policy (sections 4.2.1 and
@@ -93,7 +94,7 @@ enum CSPSubsumption {
 
   /// `A` subsumes `B` when `B` is at least as sandboxed: it allows nothing `A` does not.
   private static func sandboxSubsumes(_ valueA: [String], _ valueB: [String]) -> Bool {
-    let allowedA = Set(valueA.map { $0.lowercased() })
-    return valueB.allSatisfy { allowedA.contains($0.lowercased()) }
+    let allowedA = Set(valueA.map { $0.asciiLowercased() })
+    return valueB.allSatisfy { allowedA.contains($0.asciiLowercased()) }
   }
 }

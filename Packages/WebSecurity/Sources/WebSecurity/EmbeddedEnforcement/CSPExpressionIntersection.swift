@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// CSP Embedded Enforcement's intersection of two `scheme-source` or `host-source` expressions
@@ -59,7 +60,7 @@ enum CSPExpressionIntersection {
     }
 
     if sourceA.hasWildcardHost, sourceB.hasWildcardHost,
-      !ASCII.caseInsensitiveEquals(sourceA.host, sourceB.host)
+      !sourceA.host.isASCIICaseInsensitiveMatch(sourceB.host)
     {
       return false
     }

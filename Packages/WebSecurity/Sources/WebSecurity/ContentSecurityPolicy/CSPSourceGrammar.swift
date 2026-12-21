@@ -1,13 +1,15 @@
+import Infra
+
 /// The productions of the source list grammar that are more than a keyword.
 ///
 /// https://w3c.github.io/webappsec-csp/#framework-directive-source-list
 enum CSPSourceGrammar {
   /// `scheme` from RFC 3986 section 3.1: a letter, then letters, digits, `+`, `-`, and `.`.
   static func isScheme(_ text: some StringProtocol) -> Bool {
-    guard let first = text.unicodeScalars.first, ASCII.isAlpha(first) else { return false }
+    guard let first = text.unicodeScalars.first, first.isASCIIAlpha else { return false }
 
     return text.unicodeScalars.dropFirst().allSatisfy { scalar in
-      ASCII.isAlpha(scalar) || ASCII.isDigit(scalar) || "+-.".unicodeScalars.contains(scalar)
+      scalar.isASCIIAlphanumeric || "+-.".unicodeScalars.contains(scalar)
     }
   }
 
@@ -17,7 +19,7 @@ enum CSPSourceGrammar {
     guard !body.isEmpty, text.unicodeScalars.count - body.count <= 2 else { return false }
 
     return body.allSatisfy { scalar in
-      ASCII.isAlpha(scalar) || ASCII.isDigit(scalar) || "+/-_".unicodeScalars.contains(scalar)
+      scalar.isASCIIAlphanumeric || "+/-_".unicodeScalars.contains(scalar)
     }
   }
 
@@ -57,13 +59,13 @@ enum CSPSourceGrammar {
     return !labels.isEmpty
       && labels.allSatisfy { label in
         !label.isEmpty
-          && label.unicodeScalars.allSatisfy { ASCII.isAlpha($0) || ASCII.isDigit($0) || $0 == "-" }
+          && label.unicodeScalars.allSatisfy { $0.isASCIIAlphanumeric || $0 == "-" }
       }
   }
 
   /// `1*DIGIT / "*"`.
   static func isPortPart(_ port: Substring) -> Bool {
-    port == "*" || (!port.isEmpty && port.unicodeScalars.allSatisfy(ASCII.isDigit))
+    port == "*" || (!port.isEmpty && port.unicodeScalars.allSatisfy(\.isASCIIDigit))
   }
 
   /// RFC 3986's `path-absolute`, without `;` or `,`: `/`, then segments of `pchar`, the first
@@ -76,8 +78,8 @@ enum CSPSourceGrammar {
     while index < scalars.count {
       let scalar = scalars[index]
       if scalar == "%" {
-        guard index + 2 < scalars.count, ASCII.isHexDigit(scalars[index + 1]),
-          ASCII.isHexDigit(scalars[index + 2])
+        guard index + 2 < scalars.count, scalars[index + 1].isASCIIHexDigit,
+          scalars[index + 2].isASCIIHexDigit
         else { return false }
 
         index += 3
@@ -92,7 +94,7 @@ enum CSPSourceGrammar {
 
   /// `pchar` and `/`, less `;` and `,`, and less `%`, which starts a percent-encoded byte.
   private static func isPathCharacter(_ scalar: Unicode.Scalar) -> Bool {
-    ASCII.isAlpha(scalar) || ASCII.isDigit(scalar)
+    scalar.isASCIIAlphanumeric
       || "-._~!$&'()*+=:@/".unicodeScalars.contains(scalar)
   }
 }

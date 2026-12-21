@@ -1,0 +1,1 @@
+- Fixed WebSecurity to lowercase and compare keywords, hosts, and attributes by ASCII case, as the standards say, rather than by Unicode case.

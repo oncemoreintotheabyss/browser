@@ -18,7 +18,7 @@ public enum PermissionsPolicyDirective {
   ) -> [String: PermissionsPolicyAllowlist] {
     var directive: [String: PermissionsPolicyAllowlist] = [:]
     for declaration in value.strictlySplit(on: ";") {
-      let tokens = ASCII.splitOnWhitespace(declaration)
+      let tokens = declaration.splitOnASCIIWhitespace()
       guard let name = tokens.first, let feature = registry.feature(named: name),
         directive[feature.name] == nil
       else { continue }
@@ -64,11 +64,11 @@ public enum PermissionsPolicyDirective {
     var allowlist = PermissionsPolicyAllowlist()
     if targets.isEmpty { allowlist.srcOrigin = targetOrigin }
     for element in targets {
-      if element.lowercased() == "'self'" {
+      if element.asciiLowercased() == "'self'" {
         allowlist.selfOrigin = containerOrigin
         continue
       }
-      if let targetOrigin, element.lowercased() == "'src'" {
+      if let targetOrigin, element.asciiLowercased() == "'src'" {
         allowlist.srcOrigin = targetOrigin
         continue
       }

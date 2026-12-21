@@ -1,3 +1,5 @@
+import Infra
+
 /// One source expression of a source list.
 ///
 /// https://w3c.github.io/webappsec-csp/#framework-directive-source-list
@@ -32,7 +34,7 @@ public enum CSPSourceExpression: Sendable, Hashable {
 
   /// A keyword, nonce source, or hash source; the grammar's quoted strings are case-insensitive.
   private static func quoted(_ token: String) -> CSPSourceExpression? {
-    let lowercased = token.lowercased()
+    let lowercased = token.asciiLowercased()
     if let keyword = CSPKeyword(rawValue: lowercased) {
       return .keyword(keyword)
     }
@@ -41,7 +43,7 @@ public enum CSPSourceExpression: Sendable, Hashable {
     let inner = token.dropFirst().dropLast()
     guard let dash = inner.firstIndex(of: "-") else { return nil }
 
-    let prefix = inner[..<dash].lowercased()
+    let prefix = String(inner[..<dash]).asciiLowercased()
     let value = String(inner[inner.index(after: dash)...])
     guard CSPSourceGrammar.isBase64Value(value) else { return nil }
 

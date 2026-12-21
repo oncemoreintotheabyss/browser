@@ -1,3 +1,5 @@
+import Infra
+
 /// What an inline check reads from the element: the document layer builds one from its
 /// element.
 public struct CSPInlineElement: Sendable, Hashable {
@@ -44,13 +46,15 @@ public struct CSPInlineElement: Sendable, Hashable {
   ///
   /// https://w3c.github.io/webappsec-csp/#is-element-nonceable
   public var isNonceable: Bool {
-    guard attributes.contains(where: { $0.name.lowercased() == "nonce" }) else { return false }
+    guard attributes.contains(where: { $0.name.asciiLowercased() == "nonce" }) else {
+      return false
+    }
 
     if isScript {
       let markers = ["<link", "<script", "<style"]
       let suspicious = attributes.contains { attribute in
-        let name = attribute.name.lowercased()
-        let value = attribute.value.lowercased()
+        let name = attribute.name.asciiLowercased()
+        let value = attribute.value.asciiLowercased()
         return markers.contains { name.contains($0) || value.contains($0) }
       }
       if suspicious { return false }

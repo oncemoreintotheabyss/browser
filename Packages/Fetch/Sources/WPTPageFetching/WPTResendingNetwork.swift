@@ -20,14 +20,24 @@ struct WPTResendingNetwork: HTTPNetwork {
   func send(_ request: Request) async throws -> Response {
     var attempt = 0
     while true {
+      let start = ContinuousClock.now
       do {
         return try await network.send(request)
-      } catch let error as NetworkError
-        where Self.mayResend(request, after: error) && attempt < resends
-      {
+      } catch {
+        let resending =
+          (error as? NetworkError).map { Self.mayResend(request, after: $0) } == true
+          && attempt < resends
+        WPTNetworkLog.failure(
+          error, sending: request, after: Self.seconds(since: start), resending: resending)
+        guard resending else { throw error }
         attempt += 1
       }
     }
+  }
+
+  private static func seconds(since start: ContinuousClock.Instant) -> Double {
+    let elapsed = ContinuousClock.now - start
+    return Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18
   }
 
   /// Whether `request` may go out again after `error`.

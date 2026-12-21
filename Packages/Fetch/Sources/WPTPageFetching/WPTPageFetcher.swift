@@ -132,10 +132,13 @@ public final class WPTPageFetcher: ResourceFetching {
   private nonisolated static func resourceResponse(
     for response: Response, ports: [(usual: Int, run: Int)]
   ) async -> ResourceResponse? {
-    guard var resource = head(for: response, ports: ports),
-      let body = try? await response.body?.allBytes() ?? []
-    else { return nil }
-    resource.body = body
+    guard var resource = head(for: response, ports: ports) else { return nil }
+    do {
+      resource.body = try await response.body?.allBytes() ?? []
+    } catch {
+      WPTNetworkLog.bodyFailure(error, url: response.url?.serialized)
+      return nil
+    }
     return resource
   }
 

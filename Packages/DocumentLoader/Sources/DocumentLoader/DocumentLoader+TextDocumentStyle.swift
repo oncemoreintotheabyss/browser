@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// The style sheet a text document gets in its `head`, so that long lines wrap instead of
 /// running off the right edge: the user agent sheet gives `pre` `white-space: pre`.
@@ -12,7 +13,7 @@ extension DocumentLoader {
 
   static func addTextDocumentStyle(to document: NodeID, in dom: inout DOMTree) {
     guard let head = dom.elements(withTagName: "head", in: document).first else { return }
-    let style = dom.createElement(localName: "style", namespace: Namespace.html, in: document)
+    let style = dom.createElement(localName: "style", namespace: .htmlNamespace, in: document)
     let text = dom.createTextNode(textDocumentStyleSheet, in: document)
     _ = try? dom.append(text, to: style)
     _ = try? dom.append(style, to: head)

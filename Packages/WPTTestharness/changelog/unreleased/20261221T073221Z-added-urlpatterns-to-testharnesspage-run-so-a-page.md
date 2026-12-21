@@ -1,0 +1,1 @@
+- Added urlPatterns: to TestharnessPage.run, so a page's URLPattern class can be given a pattern compiler.

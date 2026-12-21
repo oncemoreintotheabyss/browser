@@ -99,6 +99,14 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass])
   }
 
+  @Test func thePagesURLPatternsReachItsRealm() throws {
+    let results = try page("url-patterns.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urlPatterns: FixedURLPatterns())
+
+    #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
+  }
+
   @Test func thePagesFetchesGoToTheFetcherItsCallerGives() async throws {
     let results = try await page("fetches.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

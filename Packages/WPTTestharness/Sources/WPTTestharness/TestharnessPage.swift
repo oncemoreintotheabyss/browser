@@ -68,6 +68,7 @@ public struct TestharnessPage: Sendable {
     computedStyle: any ComputedStyleReading,
     headerRules: (any FetchHeaderRules)? = nil,
     urls: (any URLParsing)? = nil,
+    urlPatterns: (any URLPatternCompiling)? = nil,
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
     encodings: (any TextEncodings)? = nil,
@@ -78,8 +79,8 @@ public struct TestharnessPage: Sendable {
     let timers = VirtualTimers()
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
-      headerRules: headerRules, urls: urls, forms: forms, mimeTypes: mimeTypes,
-      encodings: encodings, base64: base64)
+      headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, forms: forms,
+      mimeTypes: mimeTypes, encodings: encodings, base64: base64)
     let run = PageRun(url: url, engine: engine, host: host)
     var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
@@ -100,6 +101,7 @@ public struct TestharnessPage: Sendable {
     computedStyle: any ComputedStyleReading,
     headerRules: (any FetchHeaderRules)? = nil,
     urls: (any URLParsing)? = nil,
+    urlPatterns: (any URLPatternCompiling)? = nil,
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil,
     encodings: (any TextEncodings)? = nil,
@@ -114,8 +116,9 @@ public struct TestharnessPage: Sendable {
     let cookies = cookieStore.map(PageCookies.init)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
-      headerRules: headerRules, urls: urls, fetcher: fetches, forms: forms,
-      mimeTypes: mimeTypes, encodings: encodings, base64: base64, cookieStore: cookies)
+      headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
+      forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
+      cookieStore: cookies)
     let run = PageRun(url: url, engine: engine, host: host)
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.

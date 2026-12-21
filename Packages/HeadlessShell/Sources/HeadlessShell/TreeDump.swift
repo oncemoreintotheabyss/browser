@@ -1,6 +1,7 @@
 import DOM
 import DocumentLoader
 import DocumentParser
+import Infra
 import TextEncoding
 
 /// Parses a response as the options say and writes the resulting tree.
@@ -63,9 +64,9 @@ struct TreeDump {
 
   /// `td` is an HTML element; `svg path` and `math mi` are in those namespaces.
   static func contextName(_ name: String) -> (namespace: String, localName: String) {
-    if name.hasPrefix("svg ") { return (Namespace.svg, String(name.dropFirst(4))) }
-    if name.hasPrefix("math ") { return (Namespace.mathML, String(name.dropFirst(5))) }
-    return (Namespace.html, name)
+    if name.hasPrefix("svg ") { return (.svgNamespace, String(name.dropFirst(4))) }
+    if name.hasPrefix("math ") { return (.mathMLNamespace, String(name.dropFirst(5))) }
+    return (.htmlNamespace, name)
   }
 
   static func modeName(_ mode: DocumentMode) -> String {

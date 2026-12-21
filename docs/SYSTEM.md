@@ -140,7 +140,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 
 | Package              | Depends on                                                                 | Spec | What it does                                          | Status |
 | -------------------- | -------------------------------------------------------------------------- | ---- | ----------------------------------------------------- | ------ |
-| HeadlessShell        | DocumentLoader, DocumentParser, DOM, TextEncoding, WebURL                  | ours | Command-line tool printing the DOM of a file or URL   | works  |
+| HeadlessShell        | DocumentLoader, DocumentParser, DOM, Infra, TextEncoding, WebURL           | ours | Command-line tool printing the DOM of a file or URL   | works  |
 | JSShell              | JSHeap, JSInterpreter                                                      | ours | REPL and script runner                                | works  |
 | JSONBenchmark        | Infra, JSHeap, JSInterpreter, JSNumerics                                   | ours | Times JSON parsers and serializers against each other | works  |
 | WPTSubtests          | ConformanceRunner, HTMLParser                                              | ours | Counts a web-platform-tests file's subtests           | works  |
@@ -198,6 +198,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - WebURL ↑
    - DocumentParser ↑
    - DOM ↑
+   - 🍁 Infra
    - TextEncoding ↑
    - WebURL ↑
 - HTMLElements

@@ -1,13 +1,13 @@
 import ScriptEngineInterface
 
-/// The page's fetches, sent to the fetcher the page's caller gives: each answer is held
-/// until the page's run hands it to the realm as a task, so that answers and timers run one
-/// at a time, in an order the run chooses.
+/// The page's fetches, sent to the fetcher the page's caller gives: each answer, and each
+/// answer to a read of a streamed body, is held until the page's run hands it to the realm as
+/// a task, so that answers and timers run one at a time, in an order the run chooses.
 @MainActor
 final class PageFetches: ResourceFetching {
   private struct Answer {
-    let completion: @MainActor (ResourceResponse?) -> Void
-    let response: ResourceResponse?
+    let owner: ObjectIdentifier?
+    let deliver: @MainActor () -> Void
   }
 
   private let fetcher: any ResourceFetching
@@ -19,19 +19,15 @@ final class PageFetches: ResourceFetching {
     self.fetcher = fetcher
   }
 
-  /// Whether a fetch is waiting for its answer, or an answer for its task.
+  /// Whether a fetch or a body read is waiting for its answer, or an answer for its task.
   var isBusy: Bool { pending > 0 || !answers.isEmpty }
 
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
-    pending += 1
+    let wait = startWaiting()
     fetcher.fetch(request) { [weak self] response in
-      guard let self else { return }
-      pending -= 1
-      answers.append(Answer(completion: completion, response: response))
-      waiting?.resume()
-      waiting = nil
+      self?.answered(wait, owner: nil) { completion(response) }
     }
   }
 
@@ -40,13 +36,63 @@ final class PageFetches: ResourceFetching {
     fetcher.fetchSynchronously(request)
   }
 
+  func fetchStreaming(
+    _ request: ResourceRequest,
+    completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
+  ) -> any ResourceFetchCancelling {
+    let fetch = PageStreamedFetch(fetches: self)
+    let wait = startWaiting()
+    fetch.wait = wait
+    fetch.inner = fetcher.fetchStreaming(request) { [weak self] response in
+      guard let self else { return }
+      fetch.wait = nil
+      answered(wait, owner: ObjectIdentifier(fetch)) {
+        completion(response.map { fetch.wrapping($0, fetches: self) })
+      }
+    }
+    return fetch
+  }
+
   /// Hands the oldest answer to the realm, waiting for one first when none has come.
   func deliverNext() async {
     if answers.isEmpty, pending > 0 {
       await withCheckedContinuation { waiting = $0 }
     }
     guard !answers.isEmpty else { return }
-    let answer = answers.removeFirst()
-    answer.completion(answer.response)
+    answers.removeFirst().deliver()
+  }
+
+  /// Counts one more answer to wait for, and returns the token its arrival gives back.
+  func startWaiting() -> PendingAnswer {
+    pending += 1
+    return PendingAnswer()
+  }
+
+  /// Queues an answer that has come, unless its wait was given up.
+  func answered(
+    _ wait: PendingAnswer, owner: ObjectIdentifier?, deliver: @escaping @MainActor () -> Void
+  ) {
+    guard stopWaiting(wait) else { return }
+    answers.append(Answer(owner: owner, deliver: deliver))
+    waiting?.resume()
+    waiting = nil
+  }
+
+  /// Gives up a wait whose answer will not be wanted, once: false when it already ended.
+  @discardableResult
+  func stopWaiting(_ wait: PendingAnswer) -> Bool {
+    guard !wait.isOver else { return false }
+    wait.isOver = true
+    pending -= 1
+    if pending == 0, answers.isEmpty {
+      waiting?.resume()
+      waiting = nil
+    }
+    return true
+  }
+
+  /// Drops the answers of a cancelled fetch that are queued but not yet run.
+  func dropAnswers(of owner: ObjectIdentifier) {
+    answers.removeAll { $0.owner == owner }
   }
 }

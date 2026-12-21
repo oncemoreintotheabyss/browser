@@ -1,0 +1,1 @@
+- DOM uses Infra's namespaces; Namespace now forwards to them.

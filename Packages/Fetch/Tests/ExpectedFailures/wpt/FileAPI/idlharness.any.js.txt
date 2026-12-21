@@ -1,11 +1,3 @@
-Blob interface: new Blob(["TEST"]) must inherit property "stream()" with the proper type
-Blob interface: new Blob(["TEST"]) must inherit property "textStream()" with the proper type
-Blob interface: new File(["myFileBits"], "myFileName") must inherit property "stream()" with the proper type
-Blob interface: new File(["myFileBits"], "myFileName") must inherit property "textStream()" with the proper type
-Blob interface: operation arrayBuffer()
-Blob interface: operation stream()
-Blob interface: operation text()
-Blob interface: operation textStream()
 FileList interface object length
 FileList interface object name
 FileList interface: attribute length

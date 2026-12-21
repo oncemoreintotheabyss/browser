@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 5,
+  "expectedFailures" : 1,
   "name" : "wpt FileAPI",
   "package" : "Fetch",
-  "passing" : 68,
+  "passing" : 72,
   "path" : "FileAPI/blob/Blob-constructor.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

@@ -21,6 +21,7 @@ struct WPTFileAPITests {
     "FileAPI/blob/Blob-slice.any.js",
     "FileAPI/blob/Blob-stream.any.js",
     "FileAPI/blob/Blob-text.any.js",
+    "FileAPI/blob/Blob-textStream.any.js",
     "FileAPI/file/File-constructor-endings.any.js",
     "FileAPI/file/File-constructor.any.js",
     "FileAPI/file/send-file-formdata-controls.any.js",

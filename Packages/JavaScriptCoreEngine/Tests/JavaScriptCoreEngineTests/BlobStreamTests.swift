@@ -6,6 +6,6 @@ import Testing
     let page = DocumentPage("bindings.html")
     try page.run("blob-stream.js")
 
-    #expect(page.messages == ["PASS Uint8Array true"])
+    #expect(page.messages == ["PASS Uint8Array true", "text h\u{e9}"])
   }
 }

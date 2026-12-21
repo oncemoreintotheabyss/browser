@@ -268,7 +268,8 @@
       readers.set(this, reader);
     }
 
-    get closed() { return checkDefaultReader(this).closed.promise; }
+    // A promise attribute's getter rejects for a wrong this, as Web IDL has it.
+    get closed() { return defaultReaderOf(this)?.closed.promise ?? Promise.reject(new TypeError("Illegal invocation")); }
 
     read() {
       const reader = defaultReaderOf(this);

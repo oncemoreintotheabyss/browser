@@ -321,8 +321,9 @@
       writers.set(this, writer);
     }
 
-    get closed() { return check(writers, this).closed.promise; }
-    get ready() { return check(writers, this).ready.promise; }
+    // A promise attribute's getter rejects for a wrong this, as Web IDL has it.
+    get closed() { return writers.get(this)?.closed.promise ?? Promise.reject(new TypeError("Illegal invocation")); }
+    get ready() { return writers.get(this)?.ready.promise ?? Promise.reject(new TypeError("Illegal invocation")); }
 
     get desiredSize() {
       const { stream } = check(writers, this);

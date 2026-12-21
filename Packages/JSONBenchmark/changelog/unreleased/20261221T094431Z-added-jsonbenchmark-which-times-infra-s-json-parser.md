@@ -1,0 +1,1 @@
+- Added JSONBenchmark, which times Infra's JSON parser and serializer against Foundation, JavaScriptCore, and JSInterpreter on nativejson-benchmark's data.

@@ -1,0 +1,1 @@
+{"name": "café ☕", "numbers": [0, -1.5, 3e10, 12345], "nested": {"empty": [], "flag": true, "nothing": null}, "escapes": "line\nbreak \"quoted\""}

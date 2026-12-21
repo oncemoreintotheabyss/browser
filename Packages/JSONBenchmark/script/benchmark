@@ -1,0 +1,8 @@
+#!/bin/sh
+# Time JSON parsing and serializing on nativejson-benchmark's data, in a release build. Not
+# part of the test run; heavy, so run it while nobody is at the keyboard.
+set -e
+cd "$(dirname "$0")/.."
+
+../../script/ensure-bootstrapped
+swift run --configuration release json-benchmark "$@"

@@ -1,5 +1,6 @@
 import DOM
 import DocumentLoader
+import Infra
 import WebSecurity
 
 /// The Content Security Policies a document's `<meta http-equiv="Content-Security-Policy">`
@@ -28,6 +29,6 @@ struct MetaContentSecurityPolicies {
   }
 
   private func isHTML(_ localName: String, _ node: NodeID, in tree: DOMTree) -> Bool {
-    tree.localName(of: node) == localName && tree.namespaceURI(of: node) == Namespace.html
+    tree.localName(of: node) == localName && tree.namespaceURI(of: node) == .htmlNamespace
   }
 }

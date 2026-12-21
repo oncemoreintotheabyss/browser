@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// The title of an HTML document, as `document.title` reads it.
 ///
@@ -22,7 +23,7 @@ struct DocumentTitle {
   /// document (in tree order), if there is one, or null otherwise."
   private var titleElement: NodeID? {
     tree.descendants(of: document).first { node in
-      tree.localName(of: node) == "title" && tree.namespaceURI(of: node) == Namespace.html
+      tree.localName(of: node) == "title" && tree.namespaceURI(of: node) == .htmlNamespace
     }
   }
 

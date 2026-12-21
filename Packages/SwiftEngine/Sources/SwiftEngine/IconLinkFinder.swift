@@ -2,6 +2,7 @@ import DOM
 import DocumentLoader
 import EngineInterface
 import Foundation
+import Infra
 import WebURL
 
 /// The icons a document names: its HTML `link` elements whose `rel` names
@@ -16,7 +17,7 @@ struct IconLinkFinder {
     let tree = document.tree.dom
     let resolver = LinkResolver(tree: tree, document: document.document, documentURL: document.url)
     return tree.descendants(of: document.document).compactMap { node in
-      guard tree.localName(of: node) == "link", tree.namespaceURI(of: node) == Namespace.html,
+      guard tree.localName(of: node) == "link", tree.namespaceURI(of: node) == .htmlNamespace,
         let rel = tree.attribute("rel", of: node), IconLink.isIconRel(rel),
         let href = tree.attribute("href", of: node),
         let url = WebURL(href, base: resolver.baseURL).flatMap({ URL(string: $0.serialized) })

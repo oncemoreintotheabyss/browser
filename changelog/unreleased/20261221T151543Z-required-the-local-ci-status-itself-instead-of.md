@@ -1,0 +1,1 @@
+- Required the local-ci status itself instead of a CI job that waits for it.

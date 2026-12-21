@@ -50,6 +50,34 @@ final class WPTPageFetcher: ResourceFetching {
     }
   }
 
+  /// Answers with the head as soon as `Fetcher` has it, and the body read from the
+  /// connection only as the page reads it. Cancelling cancels the fetch's task, or drops the
+  /// body, either of which closes the connection.
+  func fetchStreaming(
+    _ request: ResourceRequest,
+    completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
+  ) -> any ResourceFetchCancelling {
+    let streamed = WPTStreamedFetch()
+    guard let fetchRequest = self.request(for: request) else {
+      completion(nil)
+      return streamed
+    }
+    let fetcher = fetcher
+    let ports = ports
+    streamed.task = Task { @MainActor in
+      let response = await fetcher.fetch(fetchRequest)
+      guard !Task.isCancelled else { return }
+      guard let head = Self.head(for: response, ports: ports) else {
+        completion(nil)
+        return
+      }
+      let body = WPTStreamedBody(response.body)
+      streamed.body = body
+      completion(StreamedResourceResponse(head: head, body: body))
+    }
+    return streamed
+  }
+
   /// Blocks the main thread until wptserve answers: the fetch runs on a task of its own,
   /// off the main actor, which `Fetcher` never needs.
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
@@ -96,13 +124,22 @@ final class WPTPageFetcher: ResourceFetching {
   private nonisolated static func resourceResponse(
     for response: Response, ports: [(usual: Int, run: Int)]
   ) async -> ResourceResponse? {
+    guard var resource = head(for: response, ports: ports),
+      let body = try? await response.body?.allBytes() ?? []
+    else { return nil }
+    resource.body = body
+    return resource
+  }
+
+  /// The response as the page sees it, without its body: nil for a network error.
+  nonisolated static func head(
+    for response: Response, ports: [(usual: Int, run: Int)]
+  ) -> ResourceResponse? {
     guard !response.isNetworkError else { return nil }
-    guard let body = try? await response.body?.allBytes() ?? [] else { return nil }
     return ResourceResponse(
       type: response.type.rawValue, status: response.status,
       statusText: response.statusMessage,
       headers: response.headerList.map { HeaderEntry(name: $0.name, value: $0.value) },
-      body: body,
       urlList: response.urlList.map { moved($0, toRun: false, ports: ports).serialized })
   }
 

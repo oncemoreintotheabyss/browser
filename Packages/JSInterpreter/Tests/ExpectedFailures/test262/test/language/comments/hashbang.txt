@@ -1,7 +1,3 @@
-eval-indirect.js sloppy
-eval-indirect.js strict
 eval.js sloppy
-eval.js strict
 module.js module
 no-line-separator.js sloppy
-no-line-separator.js strict

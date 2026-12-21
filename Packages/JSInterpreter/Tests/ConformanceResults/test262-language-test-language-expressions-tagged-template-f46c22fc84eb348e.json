@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 8,
+  "expectedFailures" : 4,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 40,
+  "passing" : 44,
   "path" : "test/language/expressions/tagged-template",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

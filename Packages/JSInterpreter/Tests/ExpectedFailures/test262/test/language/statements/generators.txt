@@ -1,5 +1,4 @@
 cptn-decl.js sloppy
-cptn-decl.js strict
 eval-var-scope-syntax-err.js sloppy
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy

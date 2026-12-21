@@ -1,2 +1,0 @@
-create-target-is-not-a-constructor.js sloppy
-create-target-is-not-a-constructor.js strict

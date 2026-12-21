@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 1,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 9,
+  "passing" : 10,
   "path" : "test/language/expressions/comma",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

@@ -103,9 +103,11 @@ extension JSRuntime {
   {
     let global = realm(state).globalObject
     let existing = heap.getOwnProperty(global, key)
+    // Eval code's functions are deletable: CreateGlobalFunctionBinding with D true.
+    let deletable = codes[state.codeID].block.globals.isEval
     let descriptor =
       existing == nil || existing?.configurable == true
-      ? PropertyDescriptor.data(value, writable: true, enumerable: true, configurable: false)
+      ? PropertyDescriptor.data(value, writable: true, enumerable: true, configurable: deletable)
       : PropertyDescriptor(value: value)
     do {
       try heap.defineOwnProperty(global, key, descriptor)

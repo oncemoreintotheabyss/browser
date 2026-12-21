@@ -1,2 +1,0 @@
-arguments-realm.js sloppy
-arguments-realm.js strict

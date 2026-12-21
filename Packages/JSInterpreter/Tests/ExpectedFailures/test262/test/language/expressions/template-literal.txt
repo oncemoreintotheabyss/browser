@@ -1,2 +1,1 @@
 mongolian-vowel-separator-eval.js sloppy
-mongolian-vowel-separator-eval.js strict

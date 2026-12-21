@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 15,
+  "expectedFailures" : 6,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 266,
+  "passing" : 275,
   "path" : "test/language/function-code",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

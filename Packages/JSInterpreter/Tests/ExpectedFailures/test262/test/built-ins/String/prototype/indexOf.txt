@@ -1,2 +1,1 @@
 S15.5.4.7_A3_T2.js sloppy
-S15.5.4.7_A3_T2.js strict

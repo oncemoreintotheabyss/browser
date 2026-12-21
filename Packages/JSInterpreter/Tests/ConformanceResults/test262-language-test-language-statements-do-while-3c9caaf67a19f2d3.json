@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 12,
+  "expectedFailures" : 9,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 58,
+  "passing" : 61,
   "path" : "test/language/statements/do-while",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

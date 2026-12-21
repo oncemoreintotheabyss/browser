@@ -1,0 +1,1 @@
+- Added the global eval function, as indirect eval.

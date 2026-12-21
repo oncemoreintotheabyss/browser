@@ -1,2 +1,1 @@
 invalid-lone-surrogate-groupname.js sloppy
-invalid-lone-surrogate-groupname.js strict

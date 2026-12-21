@@ -36,6 +36,18 @@ struct Shell: ~Copyable {
     }
   }
 
+  /// Runs the promise jobs the last input queued, and the jobs they queue, as a host does
+  /// after each script. A job's uncaught exception is written to the output; what stops the
+  /// jobs altogether is returned, shown like an uncaught exception.
+  mutating func runPendingJobs() -> String? {
+    do {
+      try runtime.runPendingJobs()
+      return nil
+    } catch {
+      return "Uncaught \(runtime.display(error.value))"
+    }
+  }
+
   /// Whether a syntax error says the input ended too soon, so a REPL should
   /// keep reading lines.
   static func isAtEnd(_ message: String, of source: String) -> Bool {

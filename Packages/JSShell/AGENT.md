@@ -17,6 +17,7 @@ Packages/JSShell/script/run file.js    # run a file; exit 1 if it throws
 
 An executable, not a library: nothing depends on it.
 `Shell` (in `Sources/JSShell/Shell.swift`) is the part the tests drive: `evaluate(_:)` returns a value as a console shows it, an error (`Uncaught ...` or `SyntaxError: ...`), or `incomplete` when the input stopped in the middle of something and the REPL should read another line.
+`runPendingJobs()` then runs the promise jobs the input queued, as a host does after each script, and returns what stopped them, if anything.
 
 Consumed: `Packages/JSHeap/` and `Packages/JSInterpreter/`, by relative path.
 

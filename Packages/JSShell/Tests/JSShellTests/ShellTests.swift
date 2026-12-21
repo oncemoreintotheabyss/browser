@@ -34,4 +34,23 @@ import Testing
     _ = shell.evaluate("print('a', 1, true); print([1, 2])")
     #expect(lines.all == ["a 1 true", "1,2"])
   }
+
+  @Test func promiseJobsRunAfterTheInput() {
+    final class Lines { var all: [String] = [] }
+    let lines = Lines()
+    var shell = Shell { lines.all.append($0) }
+    #expect(shell.evaluate("Promise.resolve(1).then(print); 2") == .value("2"))
+    #expect(lines.all.isEmpty)
+    #expect(shell.runPendingJobs() == nil)
+    #expect(lines.all == ["1"])
+  }
+
+  @Test func promiseJobsRunAfterAnInputThatThrows() {
+    final class Lines { var all: [String] = [] }
+    let lines = Lines()
+    var shell = Shell { lines.all.append($0) }
+    _ = shell.evaluate("Promise.resolve('queued').then(print); throw 1")
+    #expect(shell.runPendingJobs() == nil)
+    #expect(lines.all == ["queued"])
+  }
 }

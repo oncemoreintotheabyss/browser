@@ -11,11 +11,16 @@ func runFile(_ path: String) -> Int32 {
     return 2
   }
   var shell = Shell { print($0) }
+  var status: Int32 = 0
   if case .error(let message) = shell.evaluate(source) {
     FileHandle.standardError.write(Data((message + "\n").utf8))
-    return 1
+    status = 1
   }
-  return 0
+  if let message = shell.runPendingJobs() {
+    FileHandle.standardError.write(Data((message + "\n").utf8))
+    status = 1
+  }
+  return status
 }
 
 func runREPL() {
@@ -31,6 +36,7 @@ func runREPL() {
     case .value(let text): print(text)
     case .error(let message): print(message)
     }
+    if let message = shell.runPendingJobs() { print(message) }
     pending = ""
   }
 }

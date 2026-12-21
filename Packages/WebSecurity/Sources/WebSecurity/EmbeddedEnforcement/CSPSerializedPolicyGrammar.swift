@@ -21,7 +21,7 @@ enum CSPSerializedPolicyGrammar {
   }
 
   private static func isDirectiveName(_ name: Substring) -> Bool {
-    name.unicodeScalars.allSatisfy { ASCII.isAlpha($0) || ASCII.isDigit($0) || $0 == "-" }
+    name.unicodeScalars.allSatisfy { $0.isASCIIAlphanumeric || $0 == "-" }
   }
 
   private static func isDirectiveValueToken(_ token: Substring) -> Bool {

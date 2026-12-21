@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// HTML's `X-Frame-Options` check, which the document layer runs on a navigation response
@@ -29,8 +30,8 @@ public enum XFrameOptions {
     guard !overridden else { return true }
 
     var options: [String] = []
-    for value in values ?? [] where !options.contains(ASCII.lowercased(value)) {
-      options.append(ASCII.lowercased(value))
+    for value in values ?? [] where !options.contains(value.asciiLowercased()) {
+      options.append(value.asciiLowercased())
     }
     let known: Set = ["deny", "allowall", "sameorigin"]
     if options.count > 1 {

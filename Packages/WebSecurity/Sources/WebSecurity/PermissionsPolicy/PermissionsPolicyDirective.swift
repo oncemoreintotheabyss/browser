@@ -18,7 +18,7 @@ public enum PermissionsPolicyDirective {
   ) -> [String: PermissionsPolicyAllowlist] {
     var directive: [String: PermissionsPolicyAllowlist] = [:]
     for declaration in value.strictlySplit(on: ";") {
-      let tokens = ASCII.splitOnWhitespace(declaration)
+      let tokens = declaration.splitOnASCIIWhitespace()
       guard let name = tokens.first, let feature = registry.feature(named: name),
         directive[feature.name] == nil
       else { continue }

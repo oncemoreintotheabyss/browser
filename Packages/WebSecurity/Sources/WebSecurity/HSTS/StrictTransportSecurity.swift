@@ -1,3 +1,5 @@
+import Infra
+
 /// A parsed `Strict-Transport-Security` field value (RFC 6797 section 6.1): `max-age`, required,
 /// and `includeSubDomains`. Directive names are case-insensitive, values may be quoted, unknown
 /// directives are ignored, and a field with a repeated directive or any text that does not
@@ -50,7 +52,7 @@ public struct StrictTransportSecurity: Sendable, Hashable {
 
   /// `delta-seconds = 1*DIGIT`, capped at `greatestMaxAge`.
   static func deltaSeconds(_ text: String) -> Int64? {
-    guard !text.isEmpty, text.unicodeScalars.allSatisfy(ASCII.isDigit) else { return nil }
+    guard !text.isEmpty, text.unicodeScalars.allSatisfy(\.isASCIIDigit) else { return nil }
 
     let digits = text.drop { $0 == "0" }
     guard digits.count <= 10, let seconds = Int64(digits.isEmpty ? "0" : digits) else {

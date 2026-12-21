@@ -1,3 +1,5 @@
+import Infra
+
 /// The grammar of RFC 6797 section 6.1, with RFC 9110's `token`, `quoted-string`, and `OWS`:
 ///
 ///     [ directive ] *( ";" [ directive ] )
@@ -86,7 +88,7 @@ struct STSDirectiveParser {
 
   /// `tchar`: https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.2
   static func isTokenCharacter(_ scalar: Unicode.Scalar) -> Bool {
-    ASCII.isAlpha(scalar) || ASCII.isDigit(scalar)
+    scalar.isASCIIAlphanumeric
       || "!#$%&'*+-.^_`|~".unicodeScalars.contains(scalar)
   }
 

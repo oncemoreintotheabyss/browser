@@ -12,17 +12,22 @@ extension ContentSecurityPolicy {
   public init(parsing serialized: String, source: Source, disposition: Disposition) {
     self.init(directives: [], disposition: disposition, source: source)
     for rawToken in serialized.strictlySplit(on: ";") {
-      let token = ASCII.strippingWhitespace(rawToken)
+      let token = rawToken.strippingLeadingAndTrailingASCIIWhitespace()
       guard !token.isEmpty, token.unicodeScalars.allSatisfy(\.isASCII),
-        !token.unicodeScalars.contains(where: ASCII.isNonWhitespaceControl)
+        !token.unicodeScalars.contains(where: Self.isNonWhitespaceControl)
       else { continue }
 
-      let words = ASCII.splitOnWhitespace(token)
+      let words = token.splitOnASCIIWhitespace()
       let name = words[0].lowercased()
       guard !contains(name) else { continue }
 
       directives.append(CSPDirective(name: name, value: Array(words.dropFirst())))
     }
+  }
+
+  /// A C0 control or delete that is not ASCII whitespace.
+  private static func isNonWhitespaceControl(_ scalar: Unicode.Scalar) -> Bool {
+    (scalar.isC0Control || scalar == "\u{7F}") && !scalar.isASCIIWhitespace
   }
 
   /// Parses each serialized CSP in a `Content-Security-Policy` or

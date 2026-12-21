@@ -34,7 +34,7 @@ enum CSPMetadataMatching {
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
   static func integritySources(_ metadata: String) -> [(CSPHashAlgorithm, String)] {
-    ASCII.splitOnWhitespace(metadata).compactMap { token in
+    metadata.splitOnASCIIWhitespace().compactMap { token in
       let expression = token.strictlySplit(on: "?")[0]
       guard let dash = expression.firstIndex(of: "-") else { return nil }
       guard let algorithm = CSPHashAlgorithm(rawValue: expression[..<dash].lowercased()) else {

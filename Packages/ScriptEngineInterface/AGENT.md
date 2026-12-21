@@ -24,6 +24,7 @@ Exposed, all plain data or `@MainActor` protocols:
 - `ResourceRequest`: method, URL, header list, body bytes (nil for none), and the `Request`'s mode, credentials, cache, redirect, referrer, referrer policy, and integrity, as the Fetch Standard's strings, and the use-CORS-preflight and use-URL-credentials flags `XMLHttpRequest` sets.
   `ResourceResponse`: type, status, status text, header list, body bytes, and URL list (`url`, `isRedirected`).
   `ResourceFetching.fetchSynchronously(_:)` answers before it returns, for a synchronous `XMLHttpRequest`: the page's event loop runs no task meanwhile.
+  `ResourceFetching.fetchStreaming(_:completion:)` answers with a `StreamedResourceResponse`, the head (its `body` empty) and a `ResourceBodyReading` the engine reads a `ResourceBodyPiece` at a time (bytes, the end, or a failure) and can cancel, and returns a `ResourceFetchCancelling` for an abort; its default answers through `fetch`, the body as one piece.
 - `CookieStoreAccess`, which a `DocumentHost` optionally carries as `cookieStore` (for the window's `cookieStore`, the Cookie Store API): `get`, `getAll`, `set`, and `delete` take the converted `CookieStoreQuery`, `ScriptCookieInit`, or `ScriptCookieDeletion` and call back once, as a task, with the `ScriptCookie`s or a `CookieStoreRejection` (`securityError` or `typeError`).
   The page runs the method steps and the algorithms (Cookies' `ScriptCookieStore`); the engine only converts arguments and settles promises.
 

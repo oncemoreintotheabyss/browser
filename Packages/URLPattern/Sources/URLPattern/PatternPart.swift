@@ -1,3 +1,5 @@
+import Infra
+
 /// One piece of a parsed pattern string: fixed text, or one matching group
 /// with an optional fixed prefix and suffix, and a modifier.
 /// https://urlpattern.spec.whatwg.org/#part
@@ -38,6 +40,11 @@ struct PatternPart: Sendable, Hashable {
   var name = ""
   var prefix = ""
   var suffix = ""
+
+  /// Whether the group was named in the pattern, not numbered by the parser.
+  var hasCustomName: Bool {
+    name.unicodeScalars.first?.isASCIIDigit == false
+  }
 }
 
 /// Settings that change how a pattern string is parsed and matched.

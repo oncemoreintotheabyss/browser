@@ -1,0 +1,1 @@
+- Added the proposed URLPattern.compareComponent() and generate(), and ran web-platform-tests' tentative urlpattern-compare and urlpattern-generate files.

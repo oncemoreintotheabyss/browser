@@ -19,6 +19,7 @@ The standard's API, `Sendable` and `Hashable`:
   `hasRegExpGroups`.
 - `exec(_:baseURL:)` returns a `URLPattern.Result` (`inputs`, and a `ComponentResult` per component: its `input` and its `groups`, an ordered list of `Group`s whose `value` is nil for a group that took no part) or nil.
   `test(_:baseURL:)` is whether it matched.
+- Proposed, not in the standard (see Decisions): `URLPattern.compareComponent(_:_:_:)`, -1, 0, or 1 for how specific one `URLPattern.Component` of two patterns is, and `generate(_:groups:)`, the component's pattern with its named groups filled in, or a `URLPatternError`.
   Both throw only where `URLPattern(_:baseURL:options:)` throws for its arguments.
   `match(_:)` matches a `WebURL`, as other standards do.
 
@@ -33,7 +34,9 @@ The `urlpattern` folder of web-platform-tests, reported under the name `wpt urlp
 They run `urlpattern.any.js` (`urlpatterntestdata.json`, and its loading subtest), `urlpattern.https.any.js` (the same), `urlpattern-constructor.any.js`, `urlpattern-empty-regexp-group.html`, and `urlpattern-hasregexpgroups.any.js`.
 How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-urlpattern/).
 
-Not run here, and reported as not run yet by `WPTURLPatternNotRunYetTests`: `urlpattern-detached-frame-regexp.html`, which needs the JavaScript bindings and a browsing context (issue 1277), and the two `tentative` pairs, `urlpattern-compare` and `urlpattern-generate`, which test API that is not in the standard (see Decisions).
+`URLPatternTentativeConformanceTests` runs the `tentative` files for the proposed API, `urlpattern-compare.tentative.any.js`, its `.https` twin, and `urlpattern-generate.tentative.any.js`, through their data files.
+
+Not run here, and reported as not run yet by `WPTURLPatternNotRunYetTests`: `urlpattern-detached-frame-regexp.html`, which needs the JavaScript bindings and a browsing context (issue 1277).
 
 `script/bootstrap` fetches the suite.
 Every ratchet runs on ConformanceRunner, with expected failures per upstream file in `Tests/ExpectedFailures/wpt/` at the file's path in web-platform-tests (no file while none fail); `CONFORMANCE_RATCHET=tighten` or `record` updates them.

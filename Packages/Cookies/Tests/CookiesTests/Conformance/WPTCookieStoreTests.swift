@@ -21,7 +21,10 @@ import WebURL
   /// The test files that run in a window: `.window.js` files and `.any.js` files whose
   /// globals include the window.
   static func filesRun() throws -> [String] {
-    try WPTTestDirectory(path: directory, suiteFolder: Suite.url("wpt")).testFiles()
+    try WPTTestDirectory(
+      path: directory, suiteFolder: Suite.url("wpt"),
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders
+    ).testFiles()
       .filter { $0.path.hasSuffix(".js") }
       .filter { try $0.globals().contains("window") }
       .map(\.path)
@@ -51,7 +54,8 @@ import WebURL
   }
 
   private static func check(_ results: TestharnessResults, path: String) throws {
-    let file = WPTTestFile(path: path, suiteFolder: Suite.url("wpt"))
+    let file = WPTTestFile(
+      path: path, suiteFolder: Suite.url("wpt"), fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let harnessID = TestharnessResults.harnessCaseID
     let subtests = results.caseResults.filter { $0.id != harnessID }.map {
       (name: $0.id, outcome: $0.outcome)

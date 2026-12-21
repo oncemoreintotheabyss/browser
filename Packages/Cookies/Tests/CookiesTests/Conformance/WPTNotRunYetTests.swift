@@ -63,15 +63,23 @@ import WPTSubtests
 
   static let suiteFolder = Suite.url("wpt")
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = [
+    "cookies", "cookiestore", "interfaces", "resources", "storage-access-api",
+  ]
+
   static func testFiles() throws -> [WPTTestFile] {
-    try WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
+    try WPTTestDirectory(path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
+      .testFiles()
   }
 
   /// The subtests upstream has in a file, counted by running it in JavaScriptCore. A file the
   /// counter finds no subtest in still holds one test; a count that is only a lower bound
   /// still keeps the row from being complete.
   static func upstreamTotal(of path: String) throws -> Int {
-    let count = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suiteFolder))
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
+    let count = try WPTSubtestCounter().count(file)
     return max(1, count.count)
   }
 

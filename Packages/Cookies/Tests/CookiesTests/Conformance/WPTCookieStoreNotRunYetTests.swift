@@ -8,7 +8,10 @@ import WPTSubtests
 /// "wpt cookiestore" row measures the whole suite.
 @Suite struct WPTCookieStoreNotRunYetTests {
   @Test func reportsEveryTestFileNotRun() throws {
-    let files = try WPTTestDirectory(path: "cookiestore", suiteFolder: Suite.url("wpt")).testFiles()
+    let files = try WPTTestDirectory(
+      path: "cookiestore", suiteFolder: Suite.url("wpt"),
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders
+    ).testFiles()
     let run = Set(try WPTCookieStoreTests.filesRun())
 
     #expect(!files.isEmpty)

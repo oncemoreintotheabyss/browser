@@ -50,6 +50,15 @@ struct JSONTextTests {
       try builder.parseJSONText("[1,2,3]".utf16, maximumDepth: 10)
     }
   }
+
+  /// Each case is `[code units, quoted]`.
+  @Test func quotesEachStringInTheFixtures() throws {
+    for entry in try Fixtures.cases("JSON/quote.json") {
+      let units = try Fixtures.codeUnits(entry[0])
+      let expected = try #require(entry[1] as? String)
+      #expect(units.quotedJSONString() == Array(expected.utf16), "\(units)")
+    }
+  }
 }
 
 /// A builder whose lists hold at most two elements.

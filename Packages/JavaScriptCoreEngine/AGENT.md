@@ -17,6 +17,7 @@ Fetch's `Headers` class when the host has `FetchHeaderRules` (#1034): the list a
 A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formData()` its `MIMETypeParsing`; without them they throw a `TypeError`.
 `Request` when the host also has `URLParsing`, resolving against the document's URL, its `signal` following the one it is given.
 `Blob` and `File` (#1451), their bytes held whole, without `stream()`.
+`FileReader` (#2049) over a blob's bytes as one chunk, each step a task on the page's timers (a zero `setTimeout`); `readAsText()` decodes through the host's `TextEncodings` and `readAsDataURL()` encodes through its `Base64Encoding`.
 `FormData`, not made from a form.
 `URLSearchParams` when the host has `FormEntryEncoding`, standing alone or as a `URL`'s `searchParams`, which it updates when its list changes.
 `URL` when the host has both `URLParsing` and `FormEntryEncoding` (#975): each one keeps the attributes the page's parser gave, and its setters hand the page the URL's `href` and get the changed URL back; `webkitURL` names it too.

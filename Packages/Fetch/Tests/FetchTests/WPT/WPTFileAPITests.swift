@@ -1,10 +1,10 @@
 import Testing
 import WPTPageFetching
 
-/// web-platform-tests' `FileAPI/` files that test `Blob` and `File`, a body's types, run whole
+/// web-platform-tests' `FileAPI/` files that test `Blob`, `File`, and `FileReader`, run whole
 /// through `WPTTestharness` as `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where
 /// the bindings' `Blob`, `File`, and `FormData` apply this package's header rules and
-/// `FormEncoding`'s encodings. The files whose every subtest needs `FileReader`, `blob:` URLs,
+/// `FormEncoding`'s encodings. The files whose every subtest needs `blob:` URLs,
 /// frames, or workers are not run yet (`WPTNotRunYetTests` counts them), nor is
 /// `File-lastModified.html`, which waits for `Date.now()` to pass a page's virtual clock (#1907).
 @Suite(
@@ -25,8 +25,22 @@ struct WPTFileAPITests {
     "FileAPI/file/send-file-formdata-punctuation.any.js",
     "FileAPI/file/send-file-formdata-utf-8.any.js",
     "FileAPI/file/send-file-formdata.any.js",
+    "FileAPI/fileReader.any.js",
     "FileAPI/historical.https.html",
     "FileAPI/idlharness.any.js",
+    "FileAPI/reading-data-section/Determining-Encoding.any.js",
+    "FileAPI/reading-data-section/FileReader-event-handler-attributes.any.js",
+    "FileAPI/reading-data-section/FileReader-multiple-reads.any.js",
+    "FileAPI/reading-data-section/filereader_abort.any.js",
+    "FileAPI/reading-data-section/filereader_error.any.js",
+    "FileAPI/reading-data-section/filereader_events.any.js",
+    "FileAPI/reading-data-section/filereader_readAsArrayBuffer.any.js",
+    "FileAPI/reading-data-section/filereader_readAsBinaryString.any.js",
+    "FileAPI/reading-data-section/filereader_readAsDataURL.any.js",
+    "FileAPI/reading-data-section/filereader_readAsText.any.js",
+    "FileAPI/reading-data-section/filereader_readAsText_blob_type_charset.any.js",
+    "FileAPI/reading-data-section/filereader_readystate.any.js",
+    "FileAPI/reading-data-section/filereader_result.any.js",
     "FileAPI/unicode.any.js",
   ]
 

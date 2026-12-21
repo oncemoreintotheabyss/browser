@@ -62,6 +62,7 @@ final class DOMBindings {
     "WritableStream",
     "TransformStream",
     "Blob",
+    "FileReader",
     "FormData",
     "Forms",
     "URLSearchParams",

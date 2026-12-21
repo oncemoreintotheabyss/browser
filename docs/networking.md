@@ -28,7 +28,7 @@ These suites run:
 - WPT X-Frame-Options (ported).
 - WPT XMLHttpRequest: the `xhr/` files that need no frames, workers, or XHTML, through the JavaScript bindings' `XMLHttpRequest` over Fetch.
 - WPT CORS: the top-level `cors/` pages that use `XMLHttpRequest` and need no frames, the same way.
-- WPT File API and Streams: the `FileAPI/` `Blob` and `File` files and the `streams/` readable, writable, byte-stream, transform-stream, queuing-strategy, and piping files that need no frames, workers, `FileReader`, or `blob:` URLs, the same way, through the bindings' `Blob`, `File`, `ReadableStream`, `WritableStream`, and `TransformStream`.
+- WPT File API and Streams: the `FileAPI/` `Blob` and `File` files and the `streams/` readable, writable, byte-stream, transform-stream, queuing-strategy, and piping files that need no frames, workers, or `blob:` URLs, the same way, through the bindings' `Blob`, `File`, `ReadableStream`, `WritableStream`, and `TransformStream`.
 - The http-state cookie parser corpus.
 - WPT `cookiestore/` files that run in a window, in JavaScriptCore over `Cookies`; change events, service workers, `document.cookie`, and frames are not there yet.
 - HTTP caching tests (browser).

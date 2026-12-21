@@ -174,10 +174,8 @@ struct ConstructorStringParser {
 
   /// https://urlpattern.spec.whatwg.org/#compute-protocol-matches-a-special-scheme-flag
   private mutating func computeProtocolMatchesASpecialScheme() throws(URLPatternError) {
-    let canonicalizer = URLPatternCanonicalizer()
     let component = try URLPatternComponent(
-      makeComponentString(), options: .default,
-      encodingCallback: canonicalizer.canonicalizeProtocol)
+      makeComponentString(), options: .default, encoding: .protocol)
     if component.matchesASpecialScheme {
       protocolMatchesASpecialScheme = true
     }

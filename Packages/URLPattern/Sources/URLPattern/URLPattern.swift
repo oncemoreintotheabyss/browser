@@ -28,43 +28,31 @@ public struct URLPattern: Sendable, Hashable {
     options: Options = Options()
   ) throws(URLPatternError) {
     let patterns = try ComponentPatterns(input, baseURL: baseURL)
-    let canonicalizer = URLPatternCanonicalizer()
     protocolComponent = try URLPatternComponent(
-      patterns.protocol, options: .default, encodingCallback: canonicalizer.canonicalizeProtocol)
+      patterns.protocol, options: .default, encoding: .protocol)
     usernameComponent = try URLPatternComponent(
-      patterns.username, options: .default, encodingCallback: canonicalizer.canonicalizeUsername)
+      patterns.username, options: .default, encoding: .username)
     passwordComponent = try URLPatternComponent(
-      patterns.password, options: .default, encodingCallback: canonicalizer.canonicalizePassword)
-    let isIPv6Address = Self.isIPv6Address(patterns.hostname)
+      patterns.password, options: .default, encoding: .password)
     hostnameComponent = try URLPatternComponent(
       patterns.hostname, options: .hostname,
-      encodingCallback: { value throws(URLPatternError) in
-        isIPv6Address
-          ? try canonicalizer.canonicalizeIPv6Hostname(value)
-          : try canonicalizer.canonicalizeHostname(value)
-      })
-    portComponent = try URLPatternComponent(
-      patterns.port, options: .default,
-      encodingCallback: { value throws(URLPatternError) in
-        try canonicalizer.canonicalizePort(value)
-      })
+      encoding: Self.isIPv6Address(patterns.hostname) ? .ipv6Hostname : .hostname)
+    portComponent = try URLPatternComponent(patterns.port, options: .default, encoding: .port)
     var compileOptions = PatternOptions.default
     compileOptions.ignoreCase = options.ignoreCase
     if protocolComponent.matchesASpecialScheme {
       var pathCompileOptions = PatternOptions.pathname
       pathCompileOptions.ignoreCase = options.ignoreCase
       pathnameComponent = try URLPatternComponent(
-        patterns.pathname, options: pathCompileOptions,
-        encodingCallback: canonicalizer.canonicalizePathname)
+        patterns.pathname, options: pathCompileOptions, encoding: .pathname)
     } else {
       pathnameComponent = try URLPatternComponent(
-        patterns.pathname, options: compileOptions,
-        encodingCallback: canonicalizer.canonicalizeOpaquePathname)
+        patterns.pathname, options: compileOptions, encoding: .opaquePathname)
     }
     searchComponent = try URLPatternComponent(
-      patterns.search, options: compileOptions, encodingCallback: canonicalizer.canonicalizeSearch)
+      patterns.search, options: compileOptions, encoding: .search)
     hashComponent = try URLPatternComponent(
-      patterns.hash, options: compileOptions, encodingCallback: canonicalizer.canonicalizeHash)
+      patterns.hash, options: compileOptions, encoding: .hash)
   }
 
   /// https://urlpattern.spec.whatwg.org/#hostname-pattern-is-an-ipv6-address

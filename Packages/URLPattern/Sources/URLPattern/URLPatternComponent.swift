@@ -9,20 +9,28 @@ struct URLPatternComponent: Sendable, Hashable {
   let groupNames: [String]
   /// Whether a group has a regular expression of the pattern's own.
   let hasRegExpGroups: Bool
+  /// The part list the pattern string parsed to.
+  let parts: [PatternPart]
+  let options: PatternOptions
+  /// The encoding callback the component was compiled with.
+  let encoding: URLPatternEncoding
 
   /// https://urlpattern.spec.whatwg.org/#compile-a-component
   init(
     _ input: String,
     options: PatternOptions,
-    encodingCallback: @escaping PatternEncodingCallback
+    encoding: URLPatternEncoding
   ) throws(URLPatternError) {
-    let parts = try PatternParser.parse(
-      input, options: options, encodingCallback: encodingCallback)
+    parts = try PatternParser.parse(
+      input, options: options,
+      encodingCallback: { value throws(URLPatternError) in try encoding.encode(value) })
     let generated = PatternRegexpGenerator(options: options).generate(parts)
     regexp = try PatternRegexpMatcher(source: generated.source, ignoresCase: options.ignoreCase)
     groupNames = generated.groupNames
     patternString = PatternStringGenerator(options: options).generate(parts)
     hasRegExpGroups = parts.contains { $0.kind == .regexp }
+    self.options = options
+    self.encoding = encoding
   }
 
   /// Matches `input`, and makes the component's match result.

@@ -5,7 +5,8 @@ import WebURL
 @testable import Fetch
 @testable import WPTPageFetching
 
-/// A test page's request goes out again only when its connection was never made (#1886).
+/// A test page's request goes out again only when its connection failed before the server
+/// could answer it (#1886).
 @Suite struct WPTResendingNetworkTests {
   /// Fails with each of `failures` in turn, then answers 200.
   final class FailingNetwork: HTTPNetwork {
@@ -41,6 +42,33 @@ import WebURL
       try await WPTResendingNetwork(network: network).send(Self.request)
     }
     #expect(network.sends.load(ordering: .relaxed) == 3)
+  }
+
+  @Test func aFailedHandshakeIsSentAgain() async throws {
+    let network = FailingNetwork([NetworkError(.secureConnectionFailed, "handshake")])
+    let response = try await WPTResendingNetwork(network: network).send(Self.request)
+    #expect(response.status == 200)
+    #expect(network.sends.load(ordering: .relaxed) == 2)
+  }
+
+  @Test func aSafeRequestWhoseConnectionWasLostIsSentAgain() async throws {
+    let network = FailingNetwork([
+      NetworkError(.connectionLost, "the connection closed before the headers ended"),
+      NetworkError(.timedOut, "Operation timed out"),
+    ])
+    let response = try await WPTResendingNetwork(network: network).send(Self.request)
+    #expect(response.status == 200)
+    #expect(network.sends.load(ordering: .relaxed) == 3)
+  }
+
+  @Test func anUnsafeRequestWhoseConnectionWasLostIsNotSentAgain() async throws {
+    var request = Self.request
+    request.method = Method("POST")
+    let network = FailingNetwork([NetworkError(.connectionLost, "reset")])
+    await #expect(throws: NetworkError.self) {
+      try await WPTResendingNetwork(network: network).send(request)
+    }
+    #expect(network.sends.load(ordering: .relaxed) == 1)
   }
 
   @Test func aResponseThatNeverCameIsNotSentAgain() async throws {

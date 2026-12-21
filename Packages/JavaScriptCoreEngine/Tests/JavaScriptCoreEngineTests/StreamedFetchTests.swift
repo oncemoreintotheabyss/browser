@@ -1,0 +1,59 @@
+import ScriptEngineInterface
+import Testing
+
+@MainActor
+@Suite struct StreamedFetchTests {
+  private func makePage(fetcher: StreamingFetcher) throws -> DocumentPage {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    try page.run("fetch-stream.js")
+    return page
+  }
+
+  @Test func aResponseBodyIsReadAPieceAtATimeAsItsStreamPulls() throws {
+    let fetcher = StreamingFetcher()
+    let page = try makePage(fetcher: fetcher)
+    let body = fetcher.fetches[0].body
+
+    fetcher.answer(0)
+    #expect(body.reads.count == 1)
+    body.give(.bytes([1, 2]))
+    body.give(.bytes([3]))
+    body.give(.end)
+
+    #expect(
+      page.messages == ["early AbortError", "answered false", "piece 1,2", "piece 3", "done"])
+  }
+
+  @Test func abortingAfterTheAnswerErrorsTheBodyAndCancelsIt() throws {
+    let fetcher = StreamingFetcher()
+    let page = try makePage(fetcher: fetcher)
+    let forever = fetcher.fetches[1]
+
+    fetcher.answer(1)
+    try page.run("fetch-stream-abort.js")
+
+    #expect(page.messages.contains("forever answered"))
+    #expect(page.messages.contains("body AbortError"))
+    #expect(forever.body.isCancelled)
+  }
+
+  @Test func abortingBeforeTheAnswerCancelsTheFetch() throws {
+    let fetcher = StreamingFetcher()
+    let page = try makePage(fetcher: fetcher)
+
+    #expect(fetcher.fetches[2].isCancelled)
+    #expect(page.messages.contains("early AbortError"))
+  }
+
+  @Test func aNullBodyCancelsTheBodyThePageAnsweredWith() throws {
+    let fetcher = StreamingFetcher()
+    let page = try makePage(fetcher: fetcher)
+
+    fetcher.answer(3)
+
+    #expect(fetcher.fetches[3].body.isCancelled)
+    #expect(page.messages.contains("head null"))
+  }
+}

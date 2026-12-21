@@ -1,6 +1,8 @@
 // fetch(), through the page's Fetch: the request is made as the Request constructor makes it,
-// its body read whole, and the page's answer becomes a Response. Defined only when the page
-// gives a fetcher, header rules, and a URL parser.
+// its body read whole, and the page's answer becomes a Response whose body is read from the
+// page as its stream pulls. Aborting the request's signal cancels the fetch, or errors the
+// response's body and cancels the rest of it. Defined only when the page gives a fetcher,
+// header rules, and a URL parser.
 // https://fetch.spec.whatwg.org/#fetch-method
 (function (native, bindings) {
   "use strict";
@@ -14,13 +16,14 @@
     return referrer === "" ? "no-referrer" : referrer;
   };
 
-  // Sends the request with its body's bytes, or null for a null body.
+  // Sends the request with its body's bytes, or null for a null body, and returns the
+  // fetch's ID.
   function send(request, bytes, answer) {
     const fields = [request.method, request.url, request.mode, request.credentials, request.cache,
       request.redirect, referrerOf(request), request.referrerPolicy, request.integrity];
     const headers = [];
     for (const [name, value] of bindings.headersState(request.headers).list) headers.push(name, value);
-    native.fetch(fields, headers, bytes === null ? null : bindings.toByteString(bytes), answer);
+    return native.fetchStreaming(fields, headers, bytes === null ? null : bindings.toByteString(bytes), answer);
   }
 
   // Reads the request's body whole, then calls `then` with its bytes or null.
@@ -33,6 +36,35 @@
     then(body.bytes);
   }
 
+  // The response's body as the page reads it, a piece each time the stream pulls, and a
+  // function that errors it, for an abort.
+  function bodyStream(id) {
+    let controller;
+    const answered = (kind, bytes) => {
+      try {
+        if (kind === "bytes") controller.enqueue(bindings.fromByteString(bytes));
+        else if (kind === "end") controller.close();
+        else controller.error(new TypeError("The response body could not be read"));
+      } catch {
+        // The stream was errored or cancelled meanwhile.
+      }
+    };
+    const stream = new bindings.interfaces.ReadableStream({
+      type: "bytes",
+      start(given) { controller = given; },
+      pull() {
+        return new Promise((resolve) => {
+          native.readBody(id, (...piece) => {
+            answered(...piece);
+            resolve();
+          });
+        });
+      },
+      cancel() { native.cancelFetch(id); },
+    });
+    return { stream, error: (reason) => controller.error(reason) };
+  }
+
   function fetch(input, init = undefined) {
     return new Promise((resolve, reject) => {
       const request = new bindings.interfaces.Request(input, init);
@@ -42,21 +74,37 @@
         return;
       }
       let settled = false;
+      let id = null;
+      let body = null;
       const settle = (action, value) => {
         if (settled) return;
         settled = true;
         action(value);
       };
-      bindings.addAbortAlgorithm(signal, () => settle(reject, signal.reason));
-      const answer = (...fields) => {
+      // https://fetch.spec.whatwg.org/#abort-fetch
+      bindings.addAbortAlgorithm(signal, () => {
+        settle(reject, signal.reason);
+        if (body !== null) body.error(signal.reason);
+        if (id !== null) native.cancelFetch(id);
+      });
+      const answer = (answeredID, ...fields) => {
+        id = answeredID;
+        if (settled) {
+          native.cancelFetch(answeredID);
+          return;
+        }
         if (fields.length === 0) {
           settle(reject, new TypeError("Failed to fetch"));
           return;
         }
-        settle(resolve, bindings.makeFetchedResponse(fields, request.method));
+        const made = bodyStream(answeredID);
+        const response = bindings.makeFetchedResponse(fields, request.method, made.stream);
+        if (bindings.bodyOf(response).stream === made.stream) body = made;
+        else native.cancelFetch(answeredID);
+        settle(resolve, response);
       };
       readBody(request, (bytes) => {
-        if (!settled) send(request, bytes, answer);
+        if (!settled) id = send(request, bytes, answer);
       }, (reason) => settle(reject, reason));
     });
   }

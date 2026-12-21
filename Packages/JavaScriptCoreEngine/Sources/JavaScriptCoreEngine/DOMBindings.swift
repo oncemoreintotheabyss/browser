@@ -21,6 +21,9 @@ final class DOMBindings {
   /// What the binding scripts share with each other and with Swift.
   let shared: JSValue
 
+  /// The realm's streamed fetches in flight and their bodies.
+  let streamedFetches = StreamedFetches()
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 

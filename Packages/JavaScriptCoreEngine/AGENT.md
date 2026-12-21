@@ -27,8 +27,8 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `TextEncoder`, which only writes UTF-8, when the host has `TextEncodings`: UTF-8 encode and decode are theirs for every class, and without them a string body, a `Blob` part, `text()`, `json()`, or a `URLSearchParams` string throws a `TypeError` (#1560).
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `atob()` and `btoa()` when the host has `Base64Encoding` (#1551): the page's forgiving-base64 decodes and encodes, and `Base64.js` throws `InvalidCharacterError` for a failure or a code point above U+00FF.
-`fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response with its body read whole, and `Response`'s `url` and `redirected` come from its URL list.
-Streamed bodies and aborting a fetch in flight are #1483.
+`fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response through `fetchStreaming`, and `Response`'s `url` and `redirected` come from its URL list.
+The response's body is a stream that reads the page's body a piece at a time as it pulls (#1483); aborting the request's signal cancels the fetch in flight, or errors the body with the signal's reason and cancels the rest of it.
 `XMLHttpRequest`, `XMLHttpRequestUpload`, and `ProgressEvent` when the host has `ResourceFetching` (#1596): requests go through the page's fetcher as `fetch()`'s do, in mode "cors", and the body is answered whole; `responseXML` and a `"document"` response are HTML only, and a synchronous request is answered by the fetcher's `fetchSynchronously` before `send()` returns (see Decisions).
 Its text response is decoded by the host's `TextEncodings.decode`, so a byte order mark overrides the charset there, not in the bindings.
 The window's `cookieStore` and `CookieStore` when the host has `CookieStoreAccess` (#1212): the methods convert their arguments and the page answers, running the method steps and the algorithms (Cookies' `ScriptCookieStore`).

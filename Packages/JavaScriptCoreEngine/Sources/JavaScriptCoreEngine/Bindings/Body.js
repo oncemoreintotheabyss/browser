@@ -141,6 +141,19 @@
     formData() { return consume(this, (bytes) => formData(this, bytes)); }
     json() { return consume(this, (bytes) => JSON.parse(utf8Decode(bytes))); }
     text() { return consume(this, utf8Decode); }
+
+    // The body's stream decoded as UTF-8, whatever Content-Type says; a null body is an
+    // empty stream, and the body stays unread. A proposal, which web-platform-tests'
+    // fetch/api/body/textstream.any.js tests.
+    textStream() {
+      const body = bodies.get(this);
+      if (body === undefined) throw new TypeError("Illegal invocation");
+      if (bindings.isBodyUnusable(body)) throw new TypeError("Body has already been read");
+      if (!hasBody(body)) return new bindings.interfaces.ReadableStream({ start(controller) { controller.close(); } });
+      const decoded = this.body.pipeThrough(new bindings.interfaces.TextDecoderStream());
+      body.used = true;
+      return decoded;
+    }
   }
   bindings.Body = Body;
 })

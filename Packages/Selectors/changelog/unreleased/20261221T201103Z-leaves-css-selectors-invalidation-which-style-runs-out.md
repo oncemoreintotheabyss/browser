@@ -1,0 +1,1 @@
+- Leaves css/selectors/invalidation, which Style runs, out of its share of the row.

@@ -2,10 +2,10 @@ import ConformanceRunner
 import Testing
 import WPTSubtests
 
-/// The rest of web-platform-tests' `css/css-flexbox`: every test file that is not one of the
-/// check-layout pages `FlexboxConformanceTests` runs (mostly reftests, which need rendering),
-/// reported as skipped subtest by subtest, so the "wpt css-flexbox" row measures the
-/// whole suite.
+/// The rest of web-platform-tests' `css/css-flexbox`: every test file that is neither one of
+/// the check-layout pages `FlexboxConformanceTests` runs nor a reftest, which RenderPage runs
+/// and reports in its "wpt css reftests" row, reported as skipped subtest by subtest, so that
+/// the two rows measure the whole suite once between them.
 @Suite struct WPTNotRunYetTests {
   /// The test files not run, one argument each, so that they are counted in parallel:
   /// counting runs each file in JavaScriptCore.
@@ -16,7 +16,8 @@ import WPTSubtests
       path: ratchet.path, suiteFolder: ratchet.suiteRoot,
       fetchedFolders: CheckLayoutRatchet.fetchedFolders
     ).testFiles()
-    return (files ?? []).map(\.path).filter { !pagesRun.contains($0) }
+    return (files ?? []).filter { (try? $0.kind()) != .reftest }.map(\.path)
+      .filter { !pagesRun.contains($0) }
   }()
 
   @Test func findsTheTestFiles() {
@@ -34,7 +35,7 @@ import WPTSubtests
     let row = ReportRow(
       name: "wpt css-flexbox", area: .css, suite: "wpt", path: path, spec: "css-flexbox-1")
     try await Ratchet(row: row).run(WPTSubtestCases(file: file)) { _ in
-      .skip(.other("not ported: most are reftests, which RenderPage runs"))
+      .skip(.other("not ported: scripted pages and crash tests"))
     }
   }
 }

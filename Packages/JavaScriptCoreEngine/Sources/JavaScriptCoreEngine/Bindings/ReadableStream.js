@@ -703,8 +703,10 @@
       if (canceled[1 - index]) cancelPromise.resolve(cancel(stream, reasons));
       return cancelPromise.promise;
     };
-    branches.push(new ReadableStream({ pull, cancel: cancelBranch(0) }, { highWaterMark: 0 }));
-    branches.push(new ReadableStream({ pull, cancel: cancelBranch(1) }, { highWaterMark: 0 }));
+    // Each branch with the high-water mark of 1 that CreateReadableStream gives, so that it
+    // pulls a chunk before anyone reads it.
+    branches.push(new ReadableStream({ pull, cancel: cancelBranch(0) }));
+    branches.push(new ReadableStream({ pull, cancel: cancelBranch(1) }));
     reader.closed.promise.catch((reason) => {
       branches.forEach((branch) => controllerError(streams.get(branch).controller, reason));
       if (!canceled[0] || !canceled[1]) cancelPromise.resolve(undefined);

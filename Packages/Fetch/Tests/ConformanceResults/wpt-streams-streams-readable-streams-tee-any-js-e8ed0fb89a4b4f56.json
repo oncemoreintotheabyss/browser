@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 14,
+  "expectedFailures" : 0,
   "name" : "wpt streams",
   "package" : "Fetch",
-  "passing" : 13,
+  "passing" : 26,
   "path" : "streams/readable-streams/tee.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "streams",
   "suite" : "wpt",
-  "total" : 27,
-  "upstreamTotal" : 27
+  "total" : 26,
+  "upstreamTotal" : 26
 }

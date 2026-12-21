@@ -8,7 +8,14 @@ import Testing
 /// and report through script, ported by hand to `Tests/Fixtures/WPT/`: each case names the
 /// resource, the `Content-Type` the test server sends with it (`null` where the test deletes
 /// it), and the computed MIME type the assertions imply.
+///
+/// Fetch runs `mislabeled-binary-resource.tentative.window.js`'s `fetch()` subtest and reports
+/// it under this row (#1632), so here that file reports only the subtests ported, and each
+/// counts once.
 @Suite struct WPTSniffingTests {
+  static let partlyRunByFetch =
+    "mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js"
+
   struct PortedFile: Decodable {
     var upstream: String
     var cases: [PortedCase]
@@ -38,8 +45,10 @@ import Testing
       return (name: testCase.name, outcome: outcome)
     }
     #expect(WPTNotRunYetTests.filesRun.contains(ported.upstream))
-    try await WPTConformance.runPorted(ported.upstream, outcomes: outcomes) { name in
-      name.hasPrefix("Fetch: ") ? .other("what Fetch sniffs, which Fetch decides") : .needsScripting
+    if ported.upstream == Self.partlyRunByFetch {
+      try WPTConformance.checkPortedPart(ported.upstream, outcomes: outcomes)
+      return
     }
+    try await WPTConformance.runPorted(ported.upstream, outcomes: outcomes) { _ in .needsScripting }
   }
 }

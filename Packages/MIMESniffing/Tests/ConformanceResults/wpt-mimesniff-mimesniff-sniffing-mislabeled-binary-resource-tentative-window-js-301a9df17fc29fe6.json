@@ -9,11 +9,11 @@
   "path" : "mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "what Fetch sniffs, which Fetch decides" : 1
+
   },
-  "skipped" : 1,
+  "skipped" : 0,
   "spec" : "mimesniff",
   "suite" : "wpt",
   "total" : 3,
-  "upstreamTotal" : 4
+  "upstreamTotal" : 3
 }

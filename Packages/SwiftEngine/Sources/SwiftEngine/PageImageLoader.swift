@@ -4,6 +4,7 @@ import DocumentLoader
 import Fetch
 import Foundation
 import Images
+import Infra
 import StyleOutput
 import WebURL
 
@@ -49,7 +50,7 @@ struct PageImageLoader {
   /// What `node` asks to load: an `img`'s `src`, or an `object`'s `data` when it is not empty,
   /// resolved against `base`.
   private static func source(of node: NodeID, in dom: DOMTree, base: WebURL) -> ImageSource? {
-    guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == Namespace.html else {
+    guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == .htmlNamespace else {
       return nil
     }
     let element: ImageSource.Element

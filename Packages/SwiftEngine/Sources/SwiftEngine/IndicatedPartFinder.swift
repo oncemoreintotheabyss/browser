@@ -38,7 +38,7 @@ struct IndicatedPartFinder: Sendable {
       return identified
     }
     return nodes.first { node in
-      tree.localName(of: node) == "a" && tree.namespaceURI(of: node) == Namespace.html
+      tree.localName(of: node) == "a" && tree.namespaceURI(of: node) == .htmlNamespace
         && tree.attribute("name", of: node) == fragment
     }
   }

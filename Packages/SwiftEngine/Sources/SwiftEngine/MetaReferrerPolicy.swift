@@ -1,6 +1,7 @@
 import DOM
 import DocumentLoader
 import Fetch
+import Infra
 
 /// The referrer policy a document's `<meta name="referrer">` elements set: each one with a
 /// non-empty `content` that is a referrer policy (after HTML's legacy values are mapped) sets
@@ -24,7 +25,7 @@ struct MetaReferrerPolicy {
     let tree = document.tree.dom
     var policy: ReferrerPolicy?
     for node in tree.descendants(of: document.document) {
-      guard tree.localName(of: node) == "meta", tree.namespaceURI(of: node) == Namespace.html,
+      guard tree.localName(of: node) == "meta", tree.namespaceURI(of: node) == .htmlNamespace,
         tree.attribute("name", of: node)?.lowercased() == "referrer",
         let content = tree.attribute("content", of: node)?.lowercased(), !content.isEmpty,
         let value = ReferrerPolicy(rawValue: Self.legacyValues[content] ?? content)

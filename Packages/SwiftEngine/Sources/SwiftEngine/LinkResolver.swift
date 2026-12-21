@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import WebSecurity
 import WebURL
 
@@ -72,6 +73,6 @@ struct LinkResolver: Sendable {
   }
 
   private static func isHTMLElement(_ node: NodeID, named name: String, in tree: DOMTree) -> Bool {
-    tree.localName(of: node) == name && tree.namespaceURI(of: node) == Namespace.html
+    tree.localName(of: node) == name && tree.namespaceURI(of: node) == .htmlNamespace
   }
 }

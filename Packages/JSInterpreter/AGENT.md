@@ -107,6 +107,7 @@ WebAssembly has no package yet (J13), so its suites are reported here as skipped
 
 The same test reports web-platform-tests' `js`, `ecmascript`, and `import-maps` (JavaScript in a browser host) as "wpt js", "wpt ecmascript", and "wpt import-maps", not run yet.
 `import-maps` belongs to JSModules (J10), which has no package yet; its row moves there when it does.
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 
 ## Benchmark
 

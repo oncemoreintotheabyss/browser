@@ -1,0 +1,1 @@
+- Rebuilt the conformance site after each merge that changes conformance results.

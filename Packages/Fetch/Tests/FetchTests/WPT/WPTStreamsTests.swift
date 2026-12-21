@@ -21,6 +21,7 @@ struct WPTStreamsTests {
     "streams/piping/pipe-through.any.js",
     "streams/piping/then-interception.any.js",
     "streams/piping/throwing-options.any.js",
+    "streams/queuing-strategies.any.js",
     "streams/readable-byte-streams/bad-buffers-and-views.any.js",
     "streams/readable-byte-streams/construct-byob-request.any.js",
     "streams/readable-byte-streams/crashtests/tee-locked-stream.any.js",

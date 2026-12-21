@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 3,
+  "expectedFailures" : 0,
   "name" : "wpt streams",
   "package" : "Fetch",
-  "passing" : 33,
+  "passing" : 36,
   "path" : "streams/piping/error-propagation-backward.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

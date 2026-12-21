@@ -1,1 +1,0 @@
-Piping from a ReadableStream from which lots of chunks are synchronously readable

@@ -55,6 +55,7 @@ final class DOMBindings {
     "Location",
     "Timers",
     "AbortSignal",
+    "QueuingStrategy",
     "ReadableStream",
     "ReadableByteStream",
     "WritableStream",

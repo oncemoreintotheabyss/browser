@@ -6,7 +6,7 @@ import WPTSubtests
 import WPTTestharness
 
 /// The files of web-platform-tests' `urlpattern` folder that fetch their cases from
-/// `resources/` and test only the standard's API, run whole as `URLPatternPageTests` runs the
+/// `resources/`, run whole as `URLPatternPageTests` runs the
 /// others, with the page's `fetch()` going to this run's wptserve through Fetch's
 /// `WPTPageFetcher`, under Fetch's header rules (`PageHeaderRules`) (#1931).
 ///
@@ -14,6 +14,9 @@ import WPTTestharness
 @Suite(.enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"))
 struct URLPatternServedPageTests {
   static let files = [
+    "urlpattern-compare.tentative.any.js",
+    "urlpattern-compare.tentative.https.any.js",
+    "urlpattern-generate.tentative.any.js",
     "urlpattern.any.js",
     "urlpattern.https.any.js",
   ]

@@ -1,0 +1,1 @@
+- The tentative compareComponent() and generate() files run whole, in place of their Swift data driver.

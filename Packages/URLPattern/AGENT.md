@@ -29,13 +29,11 @@ Its tests use WPTSubtests, WPTTestharness with JavaScriptCoreEngine to run pages
 ## Conformance
 
 The `urlpattern` folder of web-platform-tests, reported under the name `wpt urlpattern`.
-The files for the standard's API run whole, through WPTTestharness in JavaScriptCore with this package behind the page's `URLPattern` class.
+Every file runs whole, through WPTTestharness in JavaScriptCore with this package behind the page's `URLPattern` class.
 `URLPatternPageTests` runs the files whose cases are written in the script: `urlpattern-constructor.any.js`, `urlpattern-empty-regexp-group.html`, and `urlpattern-hasregexpgroups.any.js`.
-`URLPatternServedPageTests` runs the files that `fetch()` their data file from `resources/`: `urlpattern.any.js` and its `urlpattern.https.any.js` twin.
+`URLPatternServedPageTests` runs the files that `fetch()` their data file from `resources/`: `urlpattern.any.js`, its `urlpattern.https.any.js` twin, and the `tentative` files for the proposed `compareComponent()` and `generate()`, `urlpattern-compare.tentative.any.js`, its `.https` twin, and `urlpattern-generate.tentative.any.js`.
 Their `fetch()` goes to this run's wptserve through Fetch's `WPTPageFetcher`, so `script/test` runs the tests under `../../script/wpt-server`, and the suite skips itself under a plain `swift test`.
 How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-urlpattern/).
-
-`URLPatternTentativeConformanceTests` runs the `tentative` files for the proposed API, `urlpattern-compare.tentative.any.js`, its `.https` twin, and `urlpattern-generate.tentative.any.js`, through their data files in Swift, since the page's `URLPattern` class has no `compareComponent()` or `generate()` yet (issue 1977).
 
 Not run here, and reported as not run yet by `WPTURLPatternNotRunYetTests`: `urlpattern-detached-frame-regexp.html`, which needs the JavaScript bindings and a browsing context (issue 1277).
 

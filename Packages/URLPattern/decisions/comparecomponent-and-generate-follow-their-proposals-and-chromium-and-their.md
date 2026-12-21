@@ -5,5 +5,5 @@ Neither is in the URL Pattern Standard, so their behavior comes from the proposa
 `compareComponent()` compares part lists part by part: by kind, then modifier, then prefix, value, and suffix by UTF-8 bytes, with a missing part counted as empty fixed text.
 `generate()` fills only named segment wildcards with no modifier, encodes each value with the component's encoding callback, and rejects a value whose encoding holds the component's delimiter, as Chromium does until the proposal settles it.
 A component keeps its part list, options, and which encoding callback compiled it (`URLPatternEncoding`), rather than a closure, so that `URLPattern` stays `Hashable`.
-`URLPatternTentativeConformanceTests` runs `urlpattern-compare.tentative.any.js`, its `.https` twin, and `urlpattern-generate.tentative.any.js` through their data files.
+`URLPatternServedPageTests` runs `urlpattern-compare.tentative.any.js`, its `.https` twin, and `urlpattern-generate.tentative.any.js` whole, through the page's `URLPattern` class (#1977).
 Rejected: leaving the files not run because the API is not standard, which kept the row from ever being complete.

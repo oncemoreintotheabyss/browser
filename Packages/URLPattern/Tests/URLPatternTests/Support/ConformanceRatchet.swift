@@ -28,12 +28,8 @@ struct ConformanceRatchet {
   /// The row of the conformance report the results add up in.
   var reportName = "wpt urlpattern"
 
-  /// Where the upstream file is in web-platform-tests: data files are in
-  /// the directory's `resources`, test files in the directory itself.
-  private var reportedPath: String {
-    upstreamFile.hasSuffix(".json")
-      ? "\(directory)/resources/\(upstreamFile)" : "\(directory)/\(upstreamFile)"
-  }
+  /// Where the upstream file is in web-platform-tests.
+  private var reportedPath: String { "\(directory)/\(upstreamFile)" }
 
   /// Checks `results` against the expected failures. `upstreamTotal` is how
   /// many subtests the upstream file has, when some of them are not run:
@@ -61,21 +57,5 @@ struct ConformanceRatchet {
       name: reportName, area: .url, suite: "wpt", path: reportedPath, spec: "urlpattern")
     try Ratchet(row: row, folders: Self.folders)
       .check(cases + skipped, sourceLocation: sourceLocation)
-  }
-
-  /// Makes a case name that fits on one line of an expected-failures file:
-  /// everything outside printable ASCII, and the backslash, is written as a
-  /// `\u{...}` escape.
-  static func caseName(_ parts: String...) -> String {
-    let joined = parts.joined(separator: " | ")
-    var name = ""
-    for scalar in joined.unicodeScalars {
-      if (0x20...0x7E).contains(scalar.value), scalar != "\\" {
-        name.unicodeScalars.append(scalar)
-      } else {
-        name += "\\u{\(String(scalar.value, radix: 16, uppercase: true))}"
-      }
-    }
-    return name
   }
 }

@@ -38,14 +38,32 @@ module LocalRun
     failed_packages + failed_apps
   end
 
-  # The one line a commit status shows: what passed or what failed, and the
-  # Xcode that built it.
-  def description(xcode:, packages:, apps:, failures:)
+  # The one line a commit status shows: what passed or what failed, the Xcode
+  # that built it, and the main it was merged with, when it was.
+  def description(xcode:, packages:, apps:, failures:, merged_with: nil)
     text = if failures.any? then "#{xcode}: failed in #{failures.join(', ')}"
            elsif packages.empty? && apps.empty? then "#{xcode}: nothing affected"
            else "#{xcode}: #{count(packages, 'package')} and #{count(apps, 'app')} passed"
            end
+    text += ", merged with main #{merged_with}" if merged_with
     text.length > DESCRIPTION_LIMIT ? "#{text[0, DESCRIPTION_LIMIT - 1]}…" : text
+  end
+
+  # A checkout of `sha` merged into `main` at `path`, made there the first
+  # time and reused after, so that its build products stay. The checkout is
+  # detached: the branch itself is never rewritten. The path, or nil when the
+  # two do not merge cleanly.
+  def merged_checkout(path, sha:, main:, directory:)
+    if File.directory?(path)
+      capture('git', 'checkout', '--quiet', '--force', '--detach', main, directory: path)
+    else
+      capture('git', 'worktree', 'add', '--quiet', '--detach', path, main, directory:)
+    end
+    _, status = Open3.capture2e('git', 'merge', '--quiet', '--no-edit', sha, chdir: path)
+    return path if status.success?
+
+    Open3.capture2e('git', 'merge', '--abort', chdir: path)
+    nil
   end
 
   # Sets the commit status `context` of `sha` on GitHub.
@@ -56,7 +74,8 @@ module LocalRun
   end
 
   # Runs the block holding one of the slots that keep these scripts' builds
-  # from crowding this Mac: at most SLOTS of them at a time.
+  # from crowding this Mac: at most SLOTS of them at a time. The block gets
+  # the slot's number.
   def exclusively(directory:, &)
     common = capture('git', 'rev-parse', '--path-format=absolute', '--git-common-dir', directory:).chomp
     paths = Array.new(SLOTS) { File.join(common, "local-run-#{it}.lock") }
@@ -64,12 +83,13 @@ module LocalRun
   end
 
   # Runs the block holding a lock on one of the files at `paths`, checking
-  # every `wait` seconds while all of them are held. The lock goes when the
-  # block ends, or when the process does.
+  # every `wait` seconds while all of them are held, and gives it the index of
+  # the one it holds. The lock goes when the block ends, or when the process
+  # does.
   def holding_a_slot(paths, wait: 5)
     files = paths.map { File.open(it, File::RDWR | File::CREAT) }
-    sleep(wait) until files.any? { it.flock(File::LOCK_EX | File::LOCK_NB) }
-    yield
+    sleep(wait) until (slot = files.index { it.flock(File::LOCK_EX | File::LOCK_NB) })
+    yield slot
   ensure
     files&.each(&:close)
   end

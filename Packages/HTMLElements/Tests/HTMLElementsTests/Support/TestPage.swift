@@ -1,5 +1,6 @@
 import DOM
 import HTMLElements
+import Infra
 import Testing
 
 /// The document a ported test page sets up: an HTML or XHTML document at the
@@ -16,9 +17,9 @@ struct TestPage {
       ? tree.createDocument(language: .xml, contentType: "application/xhtml+xml")
       : tree.createDocument(language: .html)
     tree.setURL("http://web-platform.test:8000/url/\(path)", of: document)
-    let html = tree.createElement(localName: "html", namespace: Namespace.html, in: document)
-    let head = tree.createElement(localName: "head", namespace: Namespace.html, in: document)
-    base = tree.createElement(localName: "base", namespace: Namespace.html, in: document)
+    let html = tree.createElement(localName: "html", namespace: .htmlNamespace, in: document)
+    let head = tree.createElement(localName: "head", namespace: .htmlNamespace, in: document)
+    base = tree.createElement(localName: "base", namespace: .htmlNamespace, in: document)
     _ = try tree.append(html, to: document)
     _ = try tree.append(head, to: html)
     _ = try tree.append(base, to: head)
@@ -31,7 +32,7 @@ struct TestPage {
 
   /// `document.createElement(localName)` with its `href` attribute set.
   mutating func link(_ localName: String, href: String) -> HTMLHyperlinkElementUtils {
-    let element = tree.createElement(localName: localName, namespace: Namespace.html, in: document)
+    let element = tree.createElement(localName: localName, namespace: .htmlNamespace, in: document)
     let link = HTMLHyperlinkElementUtils(element)
     link.setHref(href, in: &tree)
     return link

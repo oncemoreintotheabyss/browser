@@ -17,20 +17,21 @@ let package = Package(
   dependencies: [
     .package(path: "../ConformanceRunner"),
     .package(path: "../DOM"),
+    .package(path: "../Infra"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
   ],
   targets: [
     .target(
       name: "HTMLElements",
-      dependencies: ["DOM", "TextEncoding", "WebURL"],
+      dependencies: ["DOM", "Infra", "TextEncoding", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "HTMLElementsTests",
-      dependencies: ["ConformanceRunner", "DOM", "HTMLElements", "WebURL"],
+      dependencies: ["ConformanceRunner", "DOM", "HTMLElements", "Infra", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

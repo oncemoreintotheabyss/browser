@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Testing
 
 @testable import HTMLElements
@@ -41,7 +42,7 @@ import Testing
   @Test mutating func aBaseElementResolvesAgainstIt() throws {
     tree.setURL("about:srcdoc", of: document)
     tree.setAboutBaseURL("https://example.com/dir/page.html", of: document)
-    let base = tree.createElement(localName: "base", namespace: Namespace.html, in: document)
+    let base = tree.createElement(localName: "base", namespace: .htmlNamespace, in: document)
     tree.setAttribute(Attribute(localName: "href", value: "other/"), on: base)
     _ = try tree.append(base, to: document)
     #expect(tree.baseURL(of: document).serialized == "https://example.com/dir/other/")

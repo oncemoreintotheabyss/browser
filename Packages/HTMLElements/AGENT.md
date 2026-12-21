@@ -17,7 +17,7 @@ Exposed:
 - `HTMLHyperlinkElementUtils`: a value naming one `a` or `area` element, with the mixin's getters (`href(in:)`, `origin(in:)`, `protocol(in:)`, `username(in:)`, `password(in:)`, `host(in:)`, `hostname(in:)`, `port(in:)`, `pathname(in:)`, `search(in:)`, `hash(in:)`) taking the `DOMTree`, the setters (`setHref(_:in:)` and the rest) taking it `inout`, and `url(in:)` for the parsed `WebURL`.
 - On `DOMTree`: `baseURL(of:)`, the document base URL of a node's node document.
 
-Consumed: `DOMTree`, `NodeID`, `Attribute`, `Namespace` from DOM, including the document's URL as a string (`url(of:)`) its encoding's name (`encodingName(of:)`), and its about base URL (`aboutBaseURL(of:)`); `WebURL`, `WebURL.Attributes`, and `WebURL.QueryEncoding` from WebURL; `Encoding` and `StreamingEncoder` from TextEncoding.
+Consumed: the namespaces (`.htmlNamespace` and the rest) from Infra; `DOMTree`, `NodeID`, and `Attribute` from DOM, including the document's URL as a string (`url(of:)`) its encoding's name (`encodingName(of:)`), and its about base URL (`aboutBaseURL(of:)`); `WebURL`, `WebURL.Attributes`, and `WebURL.QueryEncoding` from WebURL; `Encoding` and `StreamingEncoder` from TextEncoding.
 
 ## Conformance
 

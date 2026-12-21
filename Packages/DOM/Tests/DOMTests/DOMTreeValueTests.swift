@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -78,7 +79,7 @@ import Testing
     let element = try tree.createElement("DIV", in: fixture.body)
     #expect(tree.nodeDocument(of: element) == fixture.document)
     #expect(tree.localName(of: element) == "div")
-    #expect(tree.namespaceURI(of: element) == Namespace.html)
+    #expect(tree.namespaceURI(of: element) == String.htmlNamespace)
     let text = tree.createTextNode("text", in: element)
     #expect(tree.nodeDocument(of: text) == fixture.document)
     #expect(throws: DOMError.notSupported) {

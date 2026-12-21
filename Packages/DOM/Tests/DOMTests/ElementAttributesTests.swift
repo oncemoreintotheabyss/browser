@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -88,8 +89,8 @@ import Testing
       QualifiedNameCase("a", "xml:bb", .namespace),
       QualifiedNameCase("a", "xmlns:bb", .namespace),
       QualifiedNameCase("a", "xmlns", .namespace),
-      QualifiedNameCase(Namespace.xmlns, "a:xmlns", .namespace),
-      QualifiedNameCase(Namespace.xmlns, "b:foo", .namespace),
+      QualifiedNameCase(String.xmlnsNamespace, "a:xmlns", .namespace),
+      QualifiedNameCase(String.xmlnsNamespace, "b:foo", .namespace),
     ])
   mutating func setAttributeNSRejectsMismatchedNamespace(row: QualifiedNameCase) throws {
     let element = try tree.createElement("foo", in: document)
@@ -108,10 +109,10 @@ import Testing
   // be allowed as qualified name in the XMLNS namespace"
   @Test(
     arguments: [
-      QualifiedNameCase(Namespace.xml, "a:bb"),
+      QualifiedNameCase(String.xmlNamespace, "a:bb"),
       QualifiedNameCase("ns", "a:xmlns"),
-      QualifiedNameCase(Namespace.xmlns, "xmlns:a"),
-      QualifiedNameCase(Namespace.xmlns, "xmlns"),
+      QualifiedNameCase(String.xmlnsNamespace, "xmlns:a"),
+      QualifiedNameCase(String.xmlnsNamespace, "xmlns"),
     ])
   mutating func setAttributeNSAccepts(row: QualifiedNameCase) throws {
     let qualifiedName = row.qualifiedName
@@ -184,12 +185,14 @@ import Testing
     let element = try tree.createElement("div", in: document)
     tree.setAttribute(Attribute(localName: "a=b", value: "1"), on: element)
     tree.setAttribute(
-      Attribute(localName: "href", value: "#", namespace: Namespace.xlink, prefix: "xlink"),
+      Attribute(localName: "href", value: "#", namespace: String.xlinkNamespace, prefix: "xlink"),
       on: element
     )
     tree.setAttribute(Attribute(localName: "a=b", value: "2"), on: element)
     #expect(
-      summary(of: element) == [["a=b", "2", nil, nil], ["href", "#", Namespace.xlink, "xlink"]])
+      summary(of: element) == [
+        ["a=b", "2", nil, nil], ["href", "#", String.xlinkNamespace, "xlink"],
+      ])
     #expect(tree.attribute("xlink:href", of: element) == "#")
   }
 

@@ -27,14 +27,14 @@ let package = Package(
     ),
     .executableTarget(
       name: "DOMBenchmark",
-      dependencies: ["DOM"],
+      dependencies: ["DOM", "Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "DOMTests",
-      dependencies: ["DOM"],
+      dependencies: ["DOM", "Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

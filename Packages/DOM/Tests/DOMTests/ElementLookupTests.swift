@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -98,7 +99,7 @@ import Testing
   // tagName never matches in HTML Documents"
   @Test mutating func uppercaseHTMLElementNeverMatches() throws {
     let element = try tree.createElement(
-      qualifiedName: "I", namespace: Namespace.html, in: document)
+      qualifiedName: "I", namespace: String.htmlNamespace, in: document)
     try tree.append(element, to: fixture.body)
     #expect(tree.localName(of: element) == "I")
     #expect(tree.elements(withTagName: "I", in: document).isEmpty)
@@ -139,7 +140,7 @@ import Testing
 
     let prefixed = try tree.createElement(
       qualifiedName: "test:aÇ",
-      namespace: Namespace.html,
+      namespace: String.htmlNamespace,
       in: document
     )
     try tree.append(prefixed, to: fixture.body)
@@ -172,7 +173,7 @@ import Testing
   @Test mutating func xmlDocumentsMatchExactly() throws {
     let xml = tree.createDocument(language: .xml)
     let root = try tree.append(
-      tree.createElement(qualifiedName: "Root", namespace: Namespace.html, in: xml),
+      tree.createElement(qualifiedName: "Root", namespace: String.htmlNamespace, in: xml),
       to: xml
     )
     #expect(tree.elements(withTagName: "Root", in: xml) == [root])
@@ -194,13 +195,14 @@ import Testing
         == [fixture.body, plain, other]
     )
     #expect(
-      tree.elements(withLocalName: "body", namespace: Namespace.html, in: document)
+      tree.elements(withLocalName: "body", namespace: String.htmlNamespace, in: document)
         == [fixture.body]
     )
     #expect(tree.elements(withLocalName: "body", namespace: "", in: document) == [plain])
     #expect(tree.elements(withLocalName: "body", namespace: nil, in: document) == [plain])
     #expect(tree.elements(withLocalName: "*", namespace: "test", in: document) == [other])
-    #expect(tree.elements(withLocalName: "BODY", namespace: Namespace.html, in: document).isEmpty)
+    #expect(
+      tree.elements(withLocalName: "BODY", namespace: String.htmlNamespace, in: document).isEmpty)
     #expect(tree.elements(withLocalName: "te:body", namespace: "test", in: document).isEmpty)
   }
 

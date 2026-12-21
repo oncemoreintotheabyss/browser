@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -33,7 +34,7 @@ import Testing
   }
 
   mutating func element(_ name: String) -> NodeID {
-    tree.createElement(localName: name, namespace: Namespace.html, in: document)
+    tree.createElement(localName: name, namespace: String.htmlNamespace, in: document)
   }
 
   // ParentNode-append.html: "append() without any argument", "with one

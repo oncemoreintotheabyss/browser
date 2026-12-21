@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -88,17 +89,18 @@ import Testing
     tree.startRecordingChanges()
     try tree.setAttribute("id", "a", on: div)
     try tree.setAttribute("id", "b", on: div)
-    tree.setAttribute(Attribute(localName: "href", value: "x", namespace: Namespace.xlink), on: div)
+    tree.setAttribute(
+      Attribute(localName: "href", value: "x", namespace: String.xlinkNamespace), on: div)
     tree.removeAttribute("id", from: div)
     tree.removeAttribute("missing", from: div)
-    tree.removeAttribute(localName: "href", namespace: Namespace.xlink, from: div)
+    tree.removeAttribute(localName: "href", namespace: String.xlinkNamespace, from: div)
     #expect(
       tree.takeChanges() == [
         .attributeSet(div, localName: "id", namespace: nil, oldValue: nil),
         .attributeSet(div, localName: "id", namespace: nil, oldValue: "a"),
-        .attributeSet(div, localName: "href", namespace: Namespace.xlink, oldValue: nil),
+        .attributeSet(div, localName: "href", namespace: String.xlinkNamespace, oldValue: nil),
         .attributeRemoved(div, localName: "id", namespace: nil, oldValue: "b"),
-        .attributeRemoved(div, localName: "href", namespace: Namespace.xlink, oldValue: "x"),
+        .attributeRemoved(div, localName: "href", namespace: String.xlinkNamespace, oldValue: "x"),
       ]
     )
   }

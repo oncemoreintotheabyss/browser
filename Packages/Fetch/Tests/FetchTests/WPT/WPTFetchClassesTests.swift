@@ -94,6 +94,7 @@ struct WPTFetchClassesTests {
     "fetch/api/headers/headers-normalize.any.js",
     "fetch/api/headers/headers-record.any.js",
     "fetch/api/headers/headers-structure.any.js",
+    "fetch/api/idlharness.https.any.js",
     "fetch/api/policies/csp-blocked.html",
     "fetch/api/policies/referrer-no-referrer.html",
     "fetch/api/policies/referrer-origin-when-cross-origin.html",

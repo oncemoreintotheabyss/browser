@@ -26,6 +26,7 @@ struct WPTFileAPITests {
     "FileAPI/file/send-file-formdata-utf-8.any.js",
     "FileAPI/file/send-file-formdata.any.js",
     "FileAPI/historical.https.html",
+    "FileAPI/idlharness.any.js",
     "FileAPI/unicode.any.js",
   ]
 

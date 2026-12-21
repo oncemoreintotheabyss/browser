@@ -689,7 +689,7 @@
       setUpBYOBReader(this, check(streams, streamObject));
     }
 
-    get closed() { return checkBYOBReader(this).closed.promise; }
+    get closed() { return byobReaderOf(this)?.closed.promise ?? Promise.reject(new TypeError("Illegal invocation")); }
 
     // https://streams.spec.whatwg.org/#byob-reader-read
     read(view, options = undefined) {

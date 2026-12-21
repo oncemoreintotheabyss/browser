@@ -1,0 +1,1 @@
+- Made stream readers' and writers' promise attributes reject for a wrong this, fetch() reject for a wrong this or no input, and Response.redirect() throw without a URL.

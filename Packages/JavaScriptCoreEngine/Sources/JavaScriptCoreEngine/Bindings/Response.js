@@ -110,6 +110,7 @@
 
     // https://fetch.spec.whatwg.org/#dom-response-redirect
     static redirect(url, status = 302) {
+      if (arguments.length < 1) throw new TypeError("redirect() needs a URL");
       if (!native.hasURLParsing()) throw new TypeError("This realm cannot parse URLs");
       const parsed = native.parseURL(`${url}`, native.documentURL());
       if (parsed.length === 0) throw new TypeError("Invalid URL: " + url);

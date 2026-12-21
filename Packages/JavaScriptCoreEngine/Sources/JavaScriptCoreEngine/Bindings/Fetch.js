@@ -66,6 +66,9 @@
   }
 
   function fetch(input, init = undefined) {
+    // An operation of the [Global] Window: any other this, or no input, rejects.
+    if (this !== undefined && this !== null && this !== globalThis) return Promise.reject(new TypeError("Illegal invocation"));
+    if (arguments.length < 1) return Promise.reject(new TypeError("fetch() needs an input"));
     return new Promise((resolve, reject) => {
       const request = new bindings.interfaces.Request(input, init);
       const signal = request.signal;

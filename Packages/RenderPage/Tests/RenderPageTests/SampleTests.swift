@@ -5,12 +5,9 @@ import RenderPage
 import StyleOutput
 import Testing
 
-// Serialized until #617: too many font queries in flight at once hang the
-// system's font daemon.
-
 /// The sample pages through every stage, from their HTML and from their
 /// styled trees, compared with their reference images.
-@Suite(.serialized) struct SampleTests {
+@Suite struct SampleTests {
   struct Sample: Sendable, CustomTestStringConvertible {
     var name: String
     var scale: Double

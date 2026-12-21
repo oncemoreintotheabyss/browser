@@ -1,0 +1,16 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+#
+# To use an upstream conformance suite, pin it to a commit here:
+#
+#   ../../script/fetch-suite html5lib-tests https://github.com/html5lib/html5lib-tests <commit>
+#
+# It appears at Suites/html5lib-tests in this package.
+set -e
+cd "$(dirname "$0")/.."
+
+# nativejson-benchmark's data: canada.json (numbers), citm_catalog.json (objects), and
+# twitter.json (strings and Unicode), at its latest commit, of October 2022, as Infra pins it.
+../../script/fetch-suite nativejson-benchmark https://github.com/miloyip/nativejson-benchmark 478d5727c2a4048e835a29c65adecc7d795360d5 \
+  data

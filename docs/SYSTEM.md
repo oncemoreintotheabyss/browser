@@ -142,6 +142,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | -------------------- | -------------------------------------------------------------------------- | ---- | ----------------------------------------------------- | ------ |
 | HeadlessShell        | DocumentLoader, DocumentParser, DOM, TextEncoding, WebURL                  | ours | Command-line tool printing the DOM of a file or URL   | works  |
 | JSShell              | JSHeap, JSInterpreter                                                      | ours | REPL and script runner                                | works  |
+| JSONBenchmark        | Infra, JSHeap, JSInterpreter, JSNumerics                                   | ours | Times JSON parsers and serializers against each other | works  |
 | WPTSubtests          | ConformanceRunner, HTMLParser                                              | ours | Counts a web-platform-tests file's subtests           | works  |
 | 🍁 ConformanceRunner |                                                                            | ours | Outcomes, suite adapters, and the conformance ratchet | works  |
 | WPTTestharness       | ConformanceRunner, DocumentParser, DOM, PageScripts, ScriptEngineInterface | ours | Runs a web-platform-tests testharness.js page         | works  |
@@ -209,7 +210,8 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - 🍁 Infra
    - WebSecurity ↑
    - WebURL ↑
-- JSShell
+- JSONBenchmark
+   - 🍁 Infra
    - JSHeap
       - 🍁 JSNumerics
    - JSInterpreter
@@ -223,6 +225,10 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - 🍁 JSNumerics
       - JSParser ↑
       - 🍁 JSRegExp
+   - 🍁 JSNumerics
+- JSShell
+   - JSHeap ↑
+   - JSInterpreter ↑
 - ProxyCredentials
    - Fetch ↑
 - RenderPage

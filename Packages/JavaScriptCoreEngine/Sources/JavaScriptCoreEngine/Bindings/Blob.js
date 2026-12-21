@@ -1,9 +1,10 @@
-// Blob and File, their bytes held whole. stream() is not here yet.
+// Blob and File, their bytes held whole.
 // https://w3c.github.io/FileAPI/#blob-section
 (function (native, bindings) {
   "use strict";
 
   const blobs = new WeakMap();
+  const chunkSize = 65536;
   const files = new WeakMap();
 
   function state(blob) {
@@ -98,6 +99,26 @@
       const to = relative(end, bytes.length, bytes.length);
       const type = contentType === undefined ? "" : normalizedType(`${contentType}`);
       return bindings.makeBlob(bytes.slice(from, Math.max(to, from)), type);
+    }
+
+    // https://w3c.github.io/FileAPI/#blob-get-stream: a byte stream that hands out the bytes
+    // in chunks as it is pulled.
+    stream() {
+      const { bytes } = state(this);
+      let offset = 0;
+      return new bindings.interfaces.ReadableStream({
+        type: "bytes",
+        pull(controller) {
+          if (offset >= bytes.length) {
+            controller.close();
+            controller.byobRequest?.respond(0);
+            return;
+          }
+          const chunk = bytes.slice(offset, offset + chunkSize);
+          offset += chunk.length;
+          controller.enqueue(chunk);
+        },
+      });
     }
 
     text() { return this.bytes().then(bindings.utf8Decode); }

@@ -19,6 +19,7 @@ struct WPTFileAPITests {
     "FileAPI/blob/Blob-newobject.any.js",
     "FileAPI/blob/Blob-slice-overflow.any.js",
     "FileAPI/blob/Blob-slice.any.js",
+    "FileAPI/blob/Blob-stream.any.js",
     "FileAPI/blob/Blob-text.any.js",
     "FileAPI/file/File-constructor-endings.any.js",
     "FileAPI/file/File-constructor.any.js",

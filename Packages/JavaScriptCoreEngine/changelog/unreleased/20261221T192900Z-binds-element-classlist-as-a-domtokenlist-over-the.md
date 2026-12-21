@@ -1,0 +1,1 @@
+- Binds Element.classList as a DOMTokenList over the class attribute.

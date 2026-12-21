@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -40,7 +41,7 @@ import Testing
     let div = try tree.createElement("div", in: document)
     let svgTemplate = try tree.createElement(
       qualifiedName: "template",
-      namespace: Namespace.svg,
+      namespace: String.svgNamespace,
       in: document
     )
     #expect(tree.templateContents(of: div) == nil)
@@ -69,7 +70,7 @@ import Testing
     let xml = tree.createDocument(language: .xml)
     let template = try tree.createElement(
       qualifiedName: "template",
-      namespace: Namespace.html,
+      namespace: String.htmlNamespace,
       in: xml
     )
     let contents = try #require(tree.templateContents(of: template))

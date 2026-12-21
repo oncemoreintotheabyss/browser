@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// The row arena with the element data `DOMTree` keeps: names as strings and
 /// attributes as ``Attribute`` values, stored as `Storage` says. Comparing two
@@ -33,7 +34,7 @@ struct NamedRowArena<Storage: AttributeStorage>: Candidate {
       case .close:
         current = rows[Int(current)].parent
       case .open(let name, let className):
-        let record = storage.addElement(localName: names[Int(name)], namespace: Namespace.html)
+        let record = storage.addElement(localName: names[Int(name)], namespace: .htmlNamespace)
         let classAttribute = Attribute(localName: "class", value: classNames[Int(className)])
         storage.append(classAttribute, toElementAt: record)
         let node = create(Row(payload: record, isElement: true))

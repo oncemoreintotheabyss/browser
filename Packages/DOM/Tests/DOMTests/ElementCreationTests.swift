@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -44,7 +45,7 @@ import Testing
     #expect(tree.tagName(of: element) == Self.asciiUppercase(name))
     #expect(tree.nodeName(of: element) == Self.asciiUppercase(name))
     #expect(tree.prefix(of: element) == nil)
-    #expect(tree.namespaceURI(of: element) == Namespace.html)
+    #expect(tree.namespaceURI(of: element) == String.htmlNamespace)
     #expect(tree.nodeDocument(of: element) == document)
   }
 
@@ -69,7 +70,7 @@ import Testing
     #expect(tree.localName(of: element) == name)
     #expect(tree.tagName(of: element) == name)
     #expect(tree.prefix(of: element) == nil)
-    #expect(tree.namespaceURI(of: element) == Namespace.html)
+    #expect(tree.namespaceURI(of: element) == String.htmlNamespace)
   }
 
   // Document-createElement.html, "createElement(...) in ... document" for invalid names
@@ -198,7 +199,7 @@ import Testing
     for (qualifiedName, tagName) in [("I", "I"), ("i", "I"), ("x:b", "X:B")] {
       let element = try tree.createElement(
         qualifiedName: qualifiedName,
-        namespace: Namespace.html,
+        namespace: String.htmlNamespace,
         in: document
       )
       #expect(tree.tagName(of: element) == tagName)
@@ -212,7 +213,7 @@ import Testing
     for qualifiedName in ["svg", "SVG", "s:svg", "s:SVG", "textPath"] {
       let element = try tree.createElement(
         qualifiedName: qualifiedName,
-        namespace: Namespace.svg,
+        namespace: String.svgNamespace,
         in: document
       )
       #expect(tree.tagName(of: element) == qualifiedName)
@@ -229,7 +230,8 @@ import Testing
   @Test func createElementWithoutValidationKeepsTheNameAsGiven() {
     var tree = DOMTree()
     let document = tree.createDocument(language: .html)
-    let element = tree.createElement(localName: "a=b", namespace: Namespace.html, in: document)
+    let element = tree.createElement(
+      localName: "a=b", namespace: String.htmlNamespace, in: document)
     #expect(tree.localName(of: element) == "a=b")
     #expect(tree.tagName(of: element) == "A=B")
     let text = tree.createTextNode("", in: document)

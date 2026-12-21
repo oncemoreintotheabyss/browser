@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -15,7 +16,7 @@ import Testing
 
   // "Adopting an Element called 'x<' should work."
   @Test mutating func adoptingAnElementInTheTree() throws {
-    let element = tree.createElement(localName: "x<", namespace: Namespace.html, in: document)
+    let element = tree.createElement(localName: "x<", namespace: String.htmlNamespace, in: document)
     let child = try tree.append(tree.createTextNode("text", in: document), to: element)
     try tree.append(element, to: fixture.body)
     #expect(try tree.adopt(element, into: document) == element)
@@ -65,7 +66,7 @@ import Testing
     for (qualifiedName, uppercased) in [("div", "DIV"), ("foo:div", "FOO:DIV")] {
       let element = try tree.createElement(
         qualifiedName: qualifiedName,
-        namespace: Namespace.html,
+        namespace: String.htmlNamespace,
         in: xml
       )
       #expect(tree.tagName(of: element) == qualifiedName)

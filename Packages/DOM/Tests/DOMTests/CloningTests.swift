@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -54,7 +55,7 @@ import Testing
     #expect(tree.attributes(of: copy).count == 2)
     try tree.setAttribute("a", "changed", on: copy)
     #expect(tree.attribute("a", of: element) == "b")
-    for namespace in [Namespace.html, "http://www.example.com/"] {
+    for namespace in [String.htmlNamespace, "http://www.example.com/"] {
       let namespaced = try tree.createElement(
         qualifiedName: "foo:div",
         namespace: namespace,
@@ -180,7 +181,8 @@ import Testing
   // ownerDocument (createDocument without prefix)"
   @Test mutating func importedElementTakesTheDocumentsCase() throws {
     let xml = tree.createDocument(language: .xml)
-    let element = try tree.createElement(qualifiedName: "div", namespace: Namespace.html, in: xml)
+    let element = try tree.createElement(
+      qualifiedName: "div", namespace: String.htmlNamespace, in: xml)
     #expect(tree.tagName(of: element) == "div")
     let imported = try tree.importNode(element, into: document, subtree: true)
     #expect(tree.tagName(of: imported) == "DIV")

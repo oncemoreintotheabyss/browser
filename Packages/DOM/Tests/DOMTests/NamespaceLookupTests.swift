@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -40,18 +41,18 @@ import Testing
     #expect(tree.lookupNamespaceURI(nil, of: element) == nil)
     #expect(tree.lookupNamespaceURI("", of: element) == nil)
     #expect(tree.lookupNamespaceURI("fooNamespace", of: element) == nil)
-    #expect(tree.lookupNamespaceURI("xml", of: element) == Namespace.xml)
-    #expect(tree.lookupNamespaceURI("xmlns", of: element) == Namespace.xmlns)
+    #expect(tree.lookupNamespaceURI("xml", of: element) == String.xmlNamespace)
+    #expect(tree.lookupNamespaceURI("xmlns", of: element) == String.xmlnsNamespace)
     #expect(tree.lookupNamespaceURI("prefix", of: element) == "fooNamespace")
     #expect(tree.isDefaultNamespace(nil, of: element))
     #expect(tree.isDefaultNamespace("", of: element))
     #expect(!tree.isDefaultNamespace("fooNamespace", of: element))
-    #expect(!tree.isDefaultNamespace(Namespace.xmlns, of: element))
+    #expect(!tree.isDefaultNamespace(String.xmlnsNamespace, of: element))
 
     try declareBarAndBaz(on: element)
     #expect(tree.lookupNamespaceURI(nil, of: element) == "bazURI")
     #expect(tree.lookupNamespaceURI("", of: element) == "bazURI")
-    #expect(tree.lookupNamespaceURI("xmlns", of: element) == Namespace.xmlns)
+    #expect(tree.lookupNamespaceURI("xmlns", of: element) == String.xmlnsNamespace)
     #expect(tree.lookupNamespaceURI("bar", of: element) == "barURI")
     #expect(!tree.isDefaultNamespace(nil, of: element))
     #expect(!tree.isDefaultNamespace("", of: element))
@@ -77,7 +78,7 @@ import Testing
     try tree.append(child, to: element)
     #expect(tree.lookupNamespaceURI(nil, of: child) == "childNamespace")
     #expect(tree.lookupNamespaceURI("", of: child) == "childNamespace")
-    #expect(tree.lookupNamespaceURI("xmlns", of: child) == Namespace.xmlns)
+    #expect(tree.lookupNamespaceURI("xmlns", of: child) == String.xmlnsNamespace)
     #expect(tree.lookupNamespaceURI("prefix", of: child) == "fooNamespace")
     #expect(!tree.isDefaultNamespace(nil, of: child))
     #expect(!tree.isDefaultNamespace("bazURI", of: child))
@@ -89,13 +90,13 @@ import Testing
   @Test mutating func documents() throws {
     try declareBarAndBaz(on: fixture.documentElement)
     let document = fixture.document
-    #expect(tree.lookupNamespaceURI(nil, of: document) == Namespace.html)
-    #expect(tree.lookupNamespaceURI("", of: document) == Namespace.html)
+    #expect(tree.lookupNamespaceURI(nil, of: document) == String.htmlNamespace)
+    #expect(tree.lookupNamespaceURI("", of: document) == String.htmlNamespace)
     #expect(tree.lookupNamespaceURI("prefix", of: document) == nil)
     #expect(tree.lookupNamespaceURI("bar", of: document) == "barURI")
     #expect(!tree.isDefaultNamespace(nil, of: document))
     #expect(!tree.isDefaultNamespace("bazURI", of: document))
-    #expect(tree.isDefaultNamespace(Namespace.html, of: document))
+    #expect(tree.isDefaultNamespace(String.htmlNamespace, of: document))
 
     // "Document without documentElement has no namespace URI matching …"
     let empty = tree.createDocument(language: .xml)
@@ -114,8 +115,8 @@ import Testing
     #expect(tree.lookupNamespaceURI("xml", of: attribute) == nil)
     #expect(tree.lookupNamespaceURI("xmlns", of: attribute) == nil)
     try tree.setAttributeNode(attribute, on: fixture.body)
-    #expect(tree.lookupNamespaceURI("xml", of: attribute) == Namespace.xml)
-    #expect(tree.lookupNamespaceURI("xmlns", of: attribute) == Namespace.xmlns)
+    #expect(tree.lookupNamespaceURI("xml", of: attribute) == String.xmlNamespace)
+    #expect(tree.lookupNamespaceURI("xmlns", of: attribute) == String.xmlnsNamespace)
   }
 
   // Node-lookupPrefix.xhtml, built by hand: <html xmlns:x="test"> holding
@@ -133,14 +134,14 @@ import Testing
     let instruction = tree.createProcessingInstruction(
       uncheckedTarget: "test", data: "test", in: document)
     let text = tree.createTextNode("TEST", in: document)
-    let empty = tree.createElement(localName: "x", namespace: Namespace.html, in: document)
+    let empty = tree.createElement(localName: "x", namespace: String.htmlNamespace, in: document)
     for child in [comment, instruction, text, empty] {
       try tree.append(child, to: outerX)
     }
 
     #expect(tree.lookupPrefix("test", of: document) == "x")
     #expect(tree.lookupPrefix(nil, of: document) == nil)
-    #expect(tree.lookupPrefix(Namespace.html, of: outerX) == nil)
+    #expect(tree.lookupPrefix(String.htmlNamespace, of: outerX) == nil)
     #expect(tree.lookupPrefix("something", of: outerX) == nil)
     #expect(tree.lookupPrefix(nil, of: outerX) == nil)
     #expect(tree.lookupPrefix("test", of: outerX) == "t")
@@ -154,12 +155,12 @@ import Testing
   private mutating func declareBarAndBaz(on element: NodeID) throws {
     try tree.setAttribute(
       qualifiedName: "xmlns:bar",
-      namespace: Namespace.xmlns,
+      namespace: String.xmlnsNamespace,
       value: "barURI",
       on: element
     )
     try tree.setAttribute(
-      qualifiedName: "xmlns", namespace: Namespace.xmlns, value: "bazURI", on: element)
+      qualifiedName: "xmlns", namespace: String.xmlnsNamespace, value: "bazURI", on: element)
   }
 
   /// An XHTML element that binds `prefix` to "test".
@@ -168,10 +169,11 @@ import Testing
     declaring prefix: String,
     in document: NodeID
   ) throws -> NodeID {
-    let element = tree.createElement(localName: localName, namespace: Namespace.html, in: document)
+    let element = tree.createElement(
+      localName: localName, namespace: String.htmlNamespace, in: document)
     try tree.setAttribute(
       qualifiedName: "xmlns:\(prefix)",
-      namespace: Namespace.xmlns,
+      namespace: String.xmlnsNamespace,
       value: "test",
       on: element
     )

@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// Not a candidate design but the real thing: `DOMTree` driven through its
 /// public API, the way other packages will use it. It does more work per node
@@ -31,7 +32,7 @@ struct PublicAPITree: Candidate {
       case .open(let name, let className):
         let element = tree.createElement(
           localName: Self.names[Int(name)],
-          namespace: Namespace.html,
+          namespace: .htmlNamespace,
           in: document
         )
         let classAttribute = Attribute(localName: "class", value: Self.classNames[Int(className)])

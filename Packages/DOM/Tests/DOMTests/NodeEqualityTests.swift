@@ -1,3 +1,4 @@
+import Infra
 import Testing
 
 @testable import DOM
@@ -144,11 +145,11 @@ import Testing
     let fixture = try HTMLDocumentFixture(in: &tree)
     let other = tree.createDocument(language: .xml)
     let doctype = tree.createDocumentType(name: "html", in: other)
-    let html = tree.createElement(localName: "html", namespace: Namespace.html, in: other)
-    let head = tree.createElement(localName: "head", namespace: Namespace.html, in: other)
-    let title = tree.createElement(localName: "title", namespace: Namespace.html, in: other)
+    let html = tree.createElement(localName: "html", namespace: String.htmlNamespace, in: other)
+    let head = tree.createElement(localName: "head", namespace: String.htmlNamespace, in: other)
+    let title = tree.createElement(localName: "title", namespace: String.htmlNamespace, in: other)
     let text = tree.createTextNode("title", in: other)
-    let body = tree.createElement(localName: "body", namespace: Namespace.html, in: other)
+    let body = tree.createElement(localName: "body", namespace: String.htmlNamespace, in: other)
     try tree.append(doctype, to: other)
     try tree.append(html, to: other)
     try tree.append(head, to: html)

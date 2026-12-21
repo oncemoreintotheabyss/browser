@@ -22,12 +22,11 @@ Exposed to other packages:
   It says nothing about how nodes are stored.
 - `DocumentOrigin` and `OpaqueOriginID`: a document's origin, compared with `==` for same origin.
   On the tree, the origin's domain, `domain(of:)` and `setDomain(_:of:)`, and `isSameOriginDomain(_:as:in:)` for "same origin-domain".
-- `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `Namespace`, `DOMError`, `DOMChange`: plain values.
+- `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `DOMError`, `DOMChange`: plain values.
 - `AttributeNodeID`: a handle naming one `Attr` node, which is not a node of the tree (see "Attr nodes are a side table").
 - Ranges and selection, plain values: `BoundaryPoint`, `BoundaryPointPosition`, `StaticRange`, `TextPart`, `Selection`, `SelectionDirection`; on the tree, `index(of:)`, `length(of:)`, `position(of:relativeTo:)`, `precedes(_:_:)`, `isValid(_: StaticRange)`, `isContained(_:in:)`, `textParts(in:)`, and `string(of:)`.
 
-Consumed from other packages: Infra's code point classes, ASCII case, splitting on ASCII whitespace, and namespaces.
-`Namespace` only forwards to Infra's namespaces, for the packages that still reach them through DOM; it goes once they use Infra's.
+Consumed from other packages: Infra's code point classes, ASCII case, splitting on ASCII whitespace, and namespaces (`.htmlNamespace` and the rest), which callers import from Infra too.
 
 What each consumer is expected to use:
 

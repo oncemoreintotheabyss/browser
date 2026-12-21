@@ -1,4 +1,5 @@
 import Testing
+import WPTPageFetching
 
 /// The `fetch/api/` files that test the `Headers`, `Request`, and `Response` classes and their
 /// bodies, and those that call `fetch()`, run as a browser would:

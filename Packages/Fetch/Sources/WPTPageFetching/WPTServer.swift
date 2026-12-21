@@ -1,19 +1,17 @@
+import Fetch
 import Foundation
-import Testing
 import WebURL
-
-@testable import Fetch
 
 /// web-platform-tests' wptserve as `script/wpt-server` runs it beside this test run: its
 /// host names and the ports picked for the run, read from the config `WPT_SERVER_CONFIG`
 /// names. nil when the tests run without it (a plain `swift test`).
-struct WPTServer: Decodable {
+public struct WPTServer: Decodable, Sendable {
   /// `web-platform.test`.
-  var browserHost: String
+  public var browserHost: String
   /// The alternate hosts by name; `alt` is `not-web-platform.test`.
-  var alternateHosts: [String: String]
+  public var alternateHosts: [String: String]
   /// The ports by protocol: `http`, `https`, and `h2`.
-  var ports: [String: [Int]]
+  public var ports: [String: [Int]]
 
   enum CodingKeys: String, CodingKey {
     case alternateHosts = "alternate_hosts"
@@ -21,7 +19,7 @@ struct WPTServer: Decodable {
     case ports
   }
 
-  static let current: WPTServer? = {
+  public static let current: WPTServer? = {
     guard let path = ProcessInfo.processInfo.environment["WPT_SERVER_CONFIG"],
       let data = FileManager.default.contents(atPath: path)
     else { return nil }
@@ -30,33 +28,35 @@ struct WPTServer: Decodable {
 
   /// Whether tests that need wptserve run: when it is there, and always in CI (GitHub
   /// Actions sets `CI`), where it must be.
-  static var isAvailable: Bool {
+  public static var isAvailable: Bool {
     current != nil || ProcessInfo.processInfo.environment["CI"] != nil
   }
 
-  /// wptserve's test certificate authority, which signs its certificate for every host.
-  static let certificateAuthority = Fixtures.suites.appending(path: "wpt/tools/certs/cacert.pem")
-
   /// The URL of `path` on `subdomain` of `host` (the browser host by default), over the
   /// first port wptserve serves `scheme` on.
-  func url(
+  public func url(
     _ scheme: String, subdomain: String? = nil, host: String? = nil, path: String
   ) throws -> WebURL {
     let domain = [subdomain, host ?? browserHost].compactMap(\.self).joined(separator: ".")
-    let port = try #require(ports[scheme]?.first, "wptserve has no \(scheme) port")
+    guard let port = ports[scheme]?.first else {
+      throw WPTServerError("wptserve has no \(scheme) port")
+    }
     let urlScheme = scheme == "h2" ? "https" : scheme
-    return try #require(WebURL("\(urlScheme)://\(domain):\(port)\(path)"))
+    guard let url = WebURL("\(urlScheme)://\(domain):\(port)\(path)") else {
+      throw WPTServerError("\(urlScheme)://\(domain):\(port)\(path) is not a URL")
+    }
+    return url
   }
 
   /// A real network that reaches wptserve by its host names and trusts its certificate
-  /// authority for them.
-  func network() throws -> NetworkFrameworkHTTP {
-    let pem = try String(contentsOf: Self.certificateAuthority, encoding: .utf8)
-    let access = try #require(
-      TestServerAccess(
-        domains: [browserHost] + alternateHosts.values.sorted(),
-        certificateAuthorityPEM: pem),
-      "tools/certs/cacert.pem is not a certificate")
+  /// authority, `tools/certs/cacert.pem` in `wptFolder` (the caller's `Suites/wpt`), for them.
+  public func network(wptFolder: URL) throws -> NetworkFrameworkHTTP {
+    let authority = wptFolder.appending(path: "tools/certs/cacert.pem")
+    let pem = try String(contentsOf: authority, encoding: .utf8)
+    guard
+      let access = TestServerAccess(
+        domains: [browserHost] + alternateHosts.values.sorted(), certificateAuthorityPEM: pem)
+    else { throw WPTServerError("tools/certs/cacert.pem is not a certificate") }
     return NetworkFrameworkHTTP(timeout: .seconds(10), testServer: access)
   }
 }

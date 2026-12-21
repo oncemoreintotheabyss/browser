@@ -2,6 +2,7 @@ import ConformanceRunner
 import Foundation
 import JavaScriptCoreEngine
 import Testing
+import WPTPageFetching
 import WPTTestharness
 
 @testable import Fetch

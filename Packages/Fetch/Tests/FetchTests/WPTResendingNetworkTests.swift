@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import WPTPageFetching
 
 /// A test page's request goes out again only when its connection was never made (#1886).
 @Suite struct WPTResendingNetworkTests {

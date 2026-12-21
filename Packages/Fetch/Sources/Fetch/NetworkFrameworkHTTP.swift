@@ -47,7 +47,7 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
 
   /// A network for tests that reaches wptserve by its host names, with no proxies and no
   /// HTTP/3.
-  init(timeout: Duration, testServer: TestServerAccess) {
+  package init(timeout: Duration, testServer: TestServerAccess) {
     self.init(timeout: timeout, proxySettings: ProxySettings.none, isHTTP3Enabled: false)
     self.testServer = testServer
   }

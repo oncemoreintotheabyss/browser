@@ -1,4 +1,5 @@
 import Testing
+import WPTPageFetching
 
 /// web-platform-tests' `streams/` files, run whole through `WPTTestharness` as
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'

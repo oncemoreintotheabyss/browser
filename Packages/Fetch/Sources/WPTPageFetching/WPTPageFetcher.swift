@@ -1,9 +1,8 @@
 import Cookies
+import Fetch
+import Foundation
 import ScriptEngineInterface
-import Testing
 import WebURL
-
-@testable import Fetch
 
 /// A test page's `fetch()`, for pages run through `WPTTestharness`: each request goes
 /// through one `Fetcher` (so the page's fetches share a CORS-preflight cache) to wptserve, from
@@ -13,30 +12,38 @@ import WebURL
 /// server listens on ports of its own (`WPTServer`): each URL's port is moved to this run's
 /// on the way out, and back on the way in, so the page sees the ports it expects.
 @MainActor
-final class WPTPageFetcher: ResourceFetching {
+public final class WPTPageFetcher: ResourceFetching {
   private let fetcher: Fetcher
   private let pageURL: WebURL
 
   /// wptserve's usual ports and this run's, in pairs.
   private let ports: [(usual: Int, run: Int)]
 
-  /// A fetcher for the page at `pageURL` (`TestharnessPage.url`), against `server`.
-  init(pageURL: String, server: WPTServer) throws {
+  /// A fetcher for the page at `pageURL` (`TestharnessPage.url`), against `server`, trusting
+  /// the certificate authority in `wptFolder` (the caller's `Suites/wpt`). `javaScriptSyntax`
+  /// is what opaque-response blocking asks whether a body parses as a script; without one,
+  /// every body that is not JSON counts as a script.
+  public init(
+    pageURL: String,
+    server: WPTServer,
+    wptFolder: URL,
+    javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil
+  ) throws {
     let usual = ["http": [8000, 8001], "https": [8443, 8444], "h2": [9000]]
     let ports = usual.flatMap { scheme, ports in
       zip(ports, server.ports[scheme] ?? []).map { (usual: $0, run: $1) }
     }
     self.ports = ports
+    let network = try server.network(wptFolder: wptFolder)
     fetcher = Fetcher(
-      network: UsualPortsNetwork(
-        network: WPTResendingNetwork(network: try server.network()), ports: ports),
+      network: UsualPortsNetwork(network: WPTResendingNetwork(network: network), ports: ports),
       cookieStore: InMemoryCookieStore(),
-      javaScriptSyntax: JSParserSyntaxCheck())
-    let url = try #require(WebURL(pageURL))
+      javaScriptSyntax: javaScriptSyntax)
+    guard let url = WebURL(pageURL) else { throw WPTServerError("\(pageURL) is not a URL") }
     self.pageURL = Self.moved(url, toRun: true, ports: ports)
   }
 
-  func fetch(
+  public func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
     guard let fetchRequest = self.request(for: request) else {
@@ -54,7 +61,7 @@ final class WPTPageFetcher: ResourceFetching {
   /// Answers with the head as soon as `Fetcher` has it, and the body read from the
   /// connection only as the page reads it. Cancelling cancels the fetch's task, or drops the
   /// body, either of which closes the connection.
-  func fetchStreaming(
+  public func fetchStreaming(
     _ request: ResourceRequest,
     completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
   ) -> any ResourceFetchCancelling {
@@ -81,7 +88,7 @@ final class WPTPageFetcher: ResourceFetching {
 
   /// Blocks the main thread until wptserve answers: the fetch runs on a task of its own,
   /// off the main actor, which `Fetcher` never needs.
-  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+  public func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     guard let fetchRequest = self.request(for: request) else { return nil }
     let fetcher = fetcher
     let ports = ports

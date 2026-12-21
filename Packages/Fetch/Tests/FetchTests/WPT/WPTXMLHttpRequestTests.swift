@@ -1,4 +1,5 @@
 import Testing
+import WPTPageFetching
 
 /// web-platform-tests' `xhr/` files that need no frames, workers, or XHTML parsing, run whole
 /// through `WPTTestharness` as `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore,

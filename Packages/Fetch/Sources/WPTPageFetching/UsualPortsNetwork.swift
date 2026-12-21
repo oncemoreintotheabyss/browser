@@ -1,6 +1,5 @@
+import Fetch
 import WebURL
-
-@testable import Fetch
 
 /// wptserve as a page expects to see it: `WPTPageFetcher` moves each URL to this run's ports,
 /// so the request's origin carries the run's port too. This network writes the `Origin` and

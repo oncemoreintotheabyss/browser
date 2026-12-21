@@ -91,6 +91,15 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.subtests.count == 4)
   }
 
+  @Test func theWebIDLParserIsTheScriptTheServerRewritesItsPathTo() throws {
+    let results = try run("webidl-parser.any.js")
+
+    #expect(
+      results.caseResults == [
+        CaseResult(id: "the server's WebIDL parser is loaded", outcome: .pass)
+      ])
+  }
+
   @Test func thePagesHeaderRulesReachItsRealm() throws {
     let results = try page("headers.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

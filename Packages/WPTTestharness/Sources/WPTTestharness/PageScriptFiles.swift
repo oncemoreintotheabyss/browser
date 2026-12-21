@@ -40,8 +40,14 @@ struct PageScriptFiles {
     return resolved.absoluteURL.path(percentEncoded: false)
   }
 
+  /// The paths wptserve serves another file for (`rewrites` in `tools/serve/serve.py`).
+  static let rewrites = [
+    "/resources/WebIDLParser.js": "/resources/webidl2/lib/webidl2.js"
+  ]
+
   /// The file the server would serve for `path`.
-  private func file(at path: String) -> URL {
+  private func file(at requested: String) -> URL {
+    let path = Self.rewrites[requested] ?? requested
     let resourcesPrefix = "/resources/"
     if let resources = page.resources, path.hasPrefix(resourcesPrefix) {
       return resources.appending(path: String(path.dropFirst(resourcesPrefix.count)))

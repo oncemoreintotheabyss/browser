@@ -1,0 +1,1 @@
+- Pages load /resources/WebIDLParser.js from the file wptserve rewrites that path to, so idlharness files can run.

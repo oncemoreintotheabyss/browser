@@ -1,0 +1,1 @@
+- Added Blob.stream(), a byte stream of the blob's bytes, and textStream().

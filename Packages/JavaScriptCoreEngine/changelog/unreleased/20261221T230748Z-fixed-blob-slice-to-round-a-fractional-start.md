@@ -1,0 +1,1 @@
+- Fixed Blob.slice() to round a fractional start or end to the nearest integer, a tie to the even one, and Blob's promise methods to reject a wrong this rather than throw.

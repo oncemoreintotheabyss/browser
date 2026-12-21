@@ -1,5 +1,1 @@
-Arguments should be evaluated from left to right.
-Changes to the blobParts array should be reflected in the returned Blob (pop).
-Changes to the blobParts array should be reflected in the returned Blob (unshift).
-Getters and value conversions should happen in order until an exception is thrown.
 Passing a FrozenArray as the blobParts array should work (FrozenArray<MessagePort>).

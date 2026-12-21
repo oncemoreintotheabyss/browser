@@ -1,9 +1,10 @@
-// Blob and File, their bytes held whole. stream() is not here yet.
+// Blob and File, their bytes held whole.
 // https://w3c.github.io/FileAPI/#blob-section
 (function (native, bindings) {
   "use strict";
 
   const blobs = new WeakMap();
+  const chunkSize = 65536;
   const files = new WeakMap();
 
   function state(blob) {
@@ -12,19 +13,31 @@
     return found;
   }
 
+  // A copy of the blob's bytes, or a rejection for anything else: the promise operations
+  // reject rather than throw, and do not call methods a script may have replaced.
+  function bytesRead(blob) {
+    try {
+      return Promise.resolve(state(blob).bytes.slice());
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
+
   // A type is kept lowercased, or dropped when it has a character outside U+0020 to U+007E.
   function normalizedType(type) {
     return /^[\x20-\x7E]*$/.test(type) ? type.toLowerCase() : "";
   }
 
+  // Each element converted as it is iterated, so that a conversion sees the changes the ones
+  // before it made.
   // https://webidl.spec.whatwg.org/#es-sequence
-  function sequence(value, what) {
+  function blobPartSequence(value, what) {
     if ((typeof value !== "object" && typeof value !== "function") || value === null) {
       throw new TypeError(`${what} must be a sequence`);
     }
     const iterator = value[Symbol.iterator];
     if (typeof iterator !== "function") throw new TypeError(`${what} must be iterable`);
-    return Array.from({ [Symbol.iterator]: () => iterator.call(value) });
+    return Array.from({ [Symbol.iterator]: () => iterator.call(value) }, blobPart);
   }
 
   // BlobPropertyBag, and FilePropertyBag's lastModified when `isFile`.
@@ -44,22 +57,21 @@
     return { endings, lastModified, type: normalizedType(type) };
   }
 
+  // A BlobPart as Web IDL converts the union (BufferSource or Blob or USVString): the bytes
+  // of a buffer or blob, copied now, or a string, whose line endings wait for the options.
+  function blobPart(part) {
+    if (blobs.has(part)) return blobs.get(part).bytes;
+    if (part instanceof ArrayBuffer) return new Uint8Array(part.slice(0));
+    if (ArrayBuffer.isView(part)) return new Uint8Array(new Uint8Array(part.buffer, part.byteOffset, part.byteLength));
+    return `${part}`;
+  }
+
   // https://w3c.github.io/FileAPI/#process-blob-parts
   function processParts(parts, endings) {
-    const chunks = [];
-    for (const part of parts) {
-      if (blobs.has(part)) {
-        chunks.push(blobs.get(part).bytes);
-      } else if (part instanceof ArrayBuffer) {
-        chunks.push(new Uint8Array(part.slice(0)));
-      } else if (ArrayBuffer.isView(part)) {
-        chunks.push(new Uint8Array(new Uint8Array(part.buffer, part.byteOffset, part.byteLength)));
-      } else {
-        let string = `${part}`;
-        if (endings === "native") string = string.replace(/\r\n|\r/g, "\n");
-        chunks.push(bindings.utf8Encode(string));
-      }
-    }
+    const chunks = parts.map((part) => {
+      if (typeof part !== "string") return part;
+      return bindings.utf8Encode(endings === "native" ? part.replace(/\r\n|\r/g, "\n") : part);
+    });
     return bindings.joinBytes(chunks);
   }
 
@@ -74,16 +86,28 @@
     return bytes;
   };
 
+  // A [Clamp] long long: NaN is 0, and a fraction rounds to the nearest integer, a tie to the
+  // even one. Past 2^53 every number is already an integer.
+  // https://webidl.spec.whatwg.org/#abstract-opdef-converttoint
+  function clampedInteger(value) {
+    const number = Number(value);
+    if (Number.isNaN(number)) return 0;
+    const floor = Math.floor(number);
+    const fraction = number - floor;
+    if (fraction > 0.5 || (fraction === 0.5 && floor % 2 !== 0)) return floor + 1;
+    return floor === 0 ? 0 : floor;
+  }
+
   // Where a slice() argument lands in a blob of `size` bytes.
   function relative(value, size, fallback) {
     if (value === undefined) return fallback;
-    const number = Math.trunc(Number(value)) || 0;
+    const number = clampedInteger(value);
     return number < 0 ? Math.max(size + number, 0) : Math.min(number, size);
   }
 
   class Blob {
     constructor(blobParts = undefined, options = undefined) {
-      const parts = blobParts === undefined ? [] : sequence(blobParts, "blobParts");
+      const parts = blobParts === undefined ? [] : blobPartSequence(blobParts, "blobParts");
       const bag = propertyBag(options, false);
       blobs.set(this, { bytes: processParts(parts, bag.endings), type: bag.type });
     }
@@ -100,22 +124,42 @@
       return bindings.makeBlob(bytes.slice(from, Math.max(to, from)), type);
     }
 
-    text() { return this.bytes().then(bindings.utf8Decode); }
-    arrayBuffer() { return this.bytes().then((bytes) => bytes.buffer); }
-    bytes() {
-      try {
-        return Promise.resolve(state(this).bytes.slice());
-      } catch (error) {
-        return Promise.reject(error);
-      }
+    // https://w3c.github.io/FileAPI/#blob-get-stream: a byte stream that hands out the bytes
+    // in chunks as it is pulled.
+    stream() {
+      const { bytes } = state(this);
+      let offset = 0;
+      return new bindings.interfaces.ReadableStream({
+        type: "bytes",
+        pull(controller) {
+          if (offset >= bytes.length) {
+            controller.close();
+            controller.byobRequest?.respond(0);
+            return;
+          }
+          const chunk = bytes.slice(offset, offset + chunkSize);
+          offset += chunk.length;
+          controller.enqueue(chunk);
+        },
+      });
     }
+
+    // The stream decoded as UTF-8. A proposal, which web-platform-tests'
+    // FileAPI/blob/Blob-textStream.any.js tests.
+    textStream() {
+      return Blob.prototype.stream.call(this).pipeThrough(new bindings.interfaces.TextDecoderStream());
+    }
+
+    text() { return bytesRead(this).then(bindings.utf8Decode); }
+    arrayBuffer() { return bytesRead(this).then((bytes) => bytes.buffer); }
+    bytes() { return bytesRead(this); }
   }
   Object.defineProperty(Blob.prototype, Symbol.toStringTag, { value: "Blob", configurable: true });
 
   class File extends Blob {
     constructor(fileBits, fileName, options = undefined) {
       if (arguments.length < 2) throw new TypeError("File needs bits and a name");
-      const bits = sequence(fileBits, "fileBits");
+      const bits = blobPartSequence(fileBits, "fileBits");
       const name = `${fileName}`;
       const bag = propertyBag(options, true);
       super([], { type: bag.type });

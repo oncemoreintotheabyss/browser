@@ -78,7 +78,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | 🍁 BrowserData        |                                                                                                                                                                                                                                                                                          | ours                          | History, bookmarks, sessions, settings on SQLite               | works   |
 | BrowserUI             | BrowserData, EngineInterface                                                                                                                                                                                                                                                             | ours                          | Windows, tabs, address bar, menus, settings                    | works   |
 | WebKitEngine          | EngineInterface                                                                                                                                                                                                                                                                          | ours, wrapping WebKit         | WebKit behind `EngineInterface`                                | works   |
-| JavaScriptCoreEngine  | DocumentParser, DOM, ScriptEngineInterface                                                                                                                                                                                                                                               | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | partial |
+| JavaScriptCoreEngine  | DocumentParser, DOM, Infra, ScriptEngineInterface                                                                                                                                                                                                                                        | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | partial |
 | SwiftEngine           | Cookies, CSSParser, DisplayList, DocumentLoader, DocumentParser, DOM, EngineInterface, Fetch, Images, Infra, JavaScriptCoreEngine, JSParser, Layout, MIMESniffing, PageScripts, Paint, Raster, ScriptEngineInterface, Style, StyleOutput, TextEncoding, Typesetting, WebSecurity, WebURL | ours, the glue                | The project's own engine behind `EngineInterface`              | partial |
 
 ### Rendering engine
@@ -284,6 +284,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - JavaScriptCoreEngine
       - DocumentParser ↑
       - DOM ↑
+      - 🍁 Infra
       - ScriptEngineInterface
          - DocumentParser ↑
          - DOM ↑

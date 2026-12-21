@@ -1,0 +1,1 @@
+- Ran the fetch() subtest of web-platform-tests' mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js, reported under "wpt mimesniff".

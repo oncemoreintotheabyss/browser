@@ -35,11 +35,28 @@ exit if ARGV.include?('--dry-run')
 abort 'Commit your changes first: the status describes a commit.' unless git('status', '--porcelain').empty?
 abort 'Push first: the status goes on the pushed commit.' if git('branch', '--remotes', '--contains', sha).empty?
 
-LocalRun.exclusively(directory: ROOT) do
+# The branch is tested merged into main as it is now, as CI would merge it, in
+# a checkout each slot keeps in the git directory (ci-local-<slot>/, so no one
+# works in it) and reuses, so its build products stay warm. The branch itself
+# is never rewritten, and a file a failed run rewrote, such as a conformance
+# result, is left in that checkout, not in yours; the next run resets it.
+LocalRun.exclusively(directory: ROOT) do |slot|
+  git('fetch', '--quiet', 'origin')
+  main = git('rev-parse', 'origin/main')
+  behind = git('rev-list', '--count', "#{base}..#{main}").to_i
+  puts "The branch is #{behind} commits behind origin/main; testing it merged with #{main[0, 7]}." if behind.positive?
+  merged_with = main[0, 7] if behind.positive?
+  path = File.join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), "ci-local-#{slot}")
   xcode = LocalRun.xcode_version(directory: ROOT)
+  unless (checkout = LocalRun.merged_checkout(path, sha:, main:, directory: ROOT))
+    description = "Does not merge cleanly with main #{main[0, 7]}: rebase the branch"
+    LocalRun.post_status(sha, context: CONTEXT, state: 'failure', description:, directory: ROOT)
+    abort "#{CONTEXT}: failure: #{description}"
+  end
+  packages, apps = LocalRun.affected(main, directory: checkout)
   LocalRun.post_status(sha, context: CONTEXT, state: 'pending', description: "#{xcode}: testing", directory: ROOT)
-  failures = LocalRun.test(packages:, apps:, directory: ROOT)
-  description = LocalRun.description(xcode:, packages:, apps:, failures:)
+  failures = LocalRun.test(packages:, apps:, directory: checkout)
+  description = LocalRun.description(xcode:, packages:, apps:, failures:, merged_with:)
   state = failures.empty? ? 'success' : 'failure'
   LocalRun.post_status(sha, context: CONTEXT, state:, description:, directory: ROOT)
   puts "#{CONTEXT}: #{state}: #{description}"

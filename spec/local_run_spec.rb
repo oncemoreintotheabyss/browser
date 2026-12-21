@@ -28,11 +28,80 @@ RSpec.describe LocalRun do
       expect(description).to eq('Xcode 27.2 (27C5050): nothing affected')
     end
 
+    it 'names the main it merged the branch with' do
+      description = described_class.description(
+        xcode: 'Xcode 27.2 (27C5050)', packages: %w[Fetch], apps: [], failures: [], merged_with: 'abc1234'
+      )
+
+      expect(description).to eq('Xcode 27.2 (27C5050): 1 package and 0 apps passed, merged with main abc1234')
+    end
+
     it 'fits in a commit status, which holds 140 characters' do
       failures = Array.new(30) { "Package#{it}" }
       description = described_class.description(xcode: 'Xcode 27.2 (27C5050)', packages: failures, apps: [], failures:)
 
       expect(description.length).to be <= 140
+    end
+  end
+
+  describe '.merged_checkout' do
+    let(:directory) { Dir.mktmpdir }
+    let(:repository) { File.join(directory, 'repository') }
+    let(:checkout) { File.join(directory, 'checkout') }
+
+    def git(*) = described_class.capture('git', *, directory: repository).chomp
+
+    def commit(file, text)
+      File.write(File.join(repository, file), text)
+      git('add', '.')
+      git('commit', '--quiet', '-m', "Write #{file}")
+      git('rev-parse', 'HEAD')
+    end
+
+    before do
+      FileUtils.mkdir_p(repository)
+      git('init', '--quiet', '--initial-branch', 'main')
+      git('config', 'user.email', 'test@example.com')
+      git('config', 'user.name', 'Test')
+      commit('shared.txt', "one\n")
+    end
+
+    after { FileUtils.remove_entry(directory) }
+
+    def branch_and_main(branch_file, main_file)
+      git('checkout', '--quiet', '-b', 'branch')
+      branch = commit(branch_file, "branch\n")
+      git('checkout', '--quiet', 'main')
+      [branch, commit(main_file, "main\n")]
+    end
+
+    context 'when main moved on and the branch merges cleanly' do
+      let!(:shas) { branch_and_main('branch.txt', 'main.txt') }
+      let!(:result) { described_class.merged_checkout(checkout, sha: shas[0], main: shas[1], directory: repository) }
+
+      it 'checks out the merge' do
+        expect(Dir.children(result)).to include('branch.txt', 'main.txt')
+      end
+
+      it 'leaves the branch alone' do
+        expect(git('rev-parse', 'branch')).to eq(shas[0])
+      end
+    end
+
+    it 'reuses the checkout the next time' do
+      main = git('rev-parse', 'HEAD')
+      described_class.merged_checkout(checkout, sha: main, main:, directory: repository)
+      File.write(File.join(checkout, 'kept.txt'), 'a build product')
+
+      described_class.merged_checkout(checkout, sha: main, main:, directory: repository)
+
+      expect(Dir.children(checkout)).to include('kept.txt')
+    end
+
+    it 'says when the branch does not merge cleanly' do
+      branch, main = branch_and_main('shared.txt', 'shared.txt')
+
+      expect(described_class.merged_checkout(checkout, sha: branch, main:, directory: repository)).to be_nil
     end
   end
 
@@ -58,6 +127,14 @@ RSpec.describe LocalRun do
       end
 
       expect(third).to be_nil
+    end
+
+    it 'says which slot it holds' do
+      slots = described_class.holding_a_slot(paths, wait: 0.01) do |outer|
+        described_class.holding_a_slot(paths, wait: 0.01) { |inner| [outer, inner] }
+      end
+
+      expect(slots).to eq([0, 1])
     end
 
     it 'frees its slot when it finishes' do

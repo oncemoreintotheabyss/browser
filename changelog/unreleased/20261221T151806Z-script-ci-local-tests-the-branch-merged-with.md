@@ -1,0 +1,1 @@
+- script/ci-local tests the branch merged with current main, in a checkout each slot keeps and reuses.

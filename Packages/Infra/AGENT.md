@@ -44,7 +44,7 @@ Its tests use JSNumerics, for the serializer's `numberToString`, and Conformance
 ## Conformance
 
 Infra has no conformance suite of its own: web-platform-tests' `infra` folder tests the harness, not this standard.
-Its algorithms are tested here against data files in `Tests/Fixtures/`, one per algorithm, in the shape web-platform-tests uses for shared data (`fetch/data-urls/resources/base64.json`), so that they can be proposed upstream.
+Its algorithms are tested here against data files in `Tests/Fixtures/infra/`, one per algorithm, in the shape web-platform-tests uses for shared data (`fetch/data-urls/resources/base64.json`), so that they can be proposed upstream.
 Upstream, they are measured through the suites of the standards that use them.
 
 The JSON parser and serializer are also measured against two JSON suites, which `script/bootstrap` fetches from the project's forks:

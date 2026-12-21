@@ -3,7 +3,7 @@ import Testing
 @testable import Infra
 
 /// The JSON text parser and QuoteJSONString as other value builders use them, against
-/// `Tests/Fixtures/JSON`.
+/// `Tests/Fixtures/infra/JSON`.
 struct JSONTextTests {
   /// Each case is `[input, events]`, the calls a `RecordingJSONBuilder` records.
   @Test func callsTheBuilderInSourceOrder() throws {

@@ -3,8 +3,8 @@ import Testing
 
 @testable import Infra
 
-/// Infra's classes of code points, against `Tests/Fixtures/CodePoints/classes.json`: each
-/// case is a code point and the names of every class it belongs to.
+/// Infra's classes of code points, against `Tests/Fixtures/infra/CodePoints/classes.json`:
+/// each case is a code point and the names of every class it belongs to.
 struct CodePointTests {
   static let classes: [(name: String, contains: @Sendable (Unicode.Scalar) -> Bool)] = [
     ("asciiAlpha", { $0.isASCIIAlpha }),

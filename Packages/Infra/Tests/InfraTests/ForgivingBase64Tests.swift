@@ -3,7 +3,7 @@ import Testing
 
 @testable import Infra
 
-/// Infra's forgiving-base64 decode and encode, against `Tests/Fixtures/ForgivingBase64`.
+/// Infra's forgiving-base64 decode and encode, against `Tests/Fixtures/infra/ForgivingBase64`.
 struct ForgivingBase64Tests {
   /// Each case is `[input, bytes]`, with null bytes for failure.
   @Test func decodesEachInputInTheFixtures() throws {

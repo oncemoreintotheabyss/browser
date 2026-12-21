@@ -4,7 +4,7 @@ import Testing
 
 @testable import Infra
 
-/// Infra's JSON parsing and serializing, against `Tests/Fixtures/JSON`.
+/// Infra's JSON parsing and serializing, against `Tests/Fixtures/infra/JSON`.
 struct JSONTests {
   /// Each case is `[input, value]`, the value tagged (`TaggedInfraValue`), or null for failure.
   @Test func parsesEachInputInTheFixtures() throws {

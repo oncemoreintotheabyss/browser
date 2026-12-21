@@ -3,7 +3,8 @@ import Testing
 
 @testable import Infra
 
-/// Infra's code point and code unit substrings, against `Tests/Fixtures/Strings/operations.json`.
+/// Infra's code point and code unit substrings, against
+/// `Tests/Fixtures/infra/Strings/operations.json`.
 struct SubstringTests {
   static let file = "Strings/operations.json"
 

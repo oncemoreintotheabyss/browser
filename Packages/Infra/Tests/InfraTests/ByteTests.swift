@@ -3,7 +3,7 @@ import Testing
 
 @testable import Infra
 
-/// Infra's byte operations, against `Tests/Fixtures/Bytes/operations.json`.
+/// Infra's byte operations, against `Tests/Fixtures/infra/Bytes/operations.json`.
 struct ByteTests {
   static let file = "Bytes/operations.json"
 

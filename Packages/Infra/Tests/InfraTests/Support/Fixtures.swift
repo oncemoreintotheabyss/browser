@@ -3,14 +3,15 @@ import Testing
 
 /// Locations of test data, found relative to this file.
 enum Fixtures {
-  /// `Tests/Fixtures`, the data committed with the package.
+  /// `Tests/Fixtures/infra`, the data committed with the package: the home-grown tests'
+  /// suite folder.
   static let root: URL = URL(filePath: #filePath)
     .deletingLastPathComponent()
     .deletingLastPathComponent()
     .deletingLastPathComponent()
-    .appending(path: "Fixtures")
+    .appending(path: "Fixtures/infra")
 
-  /// The JSON array in the fixture file at `path`, inside `Tests/Fixtures`.
+  /// The JSON array in the fixture file at `path`, inside `Tests/Fixtures/infra`.
   static func cases(_ path: String) throws -> [[Any]] {
     let data = try Data(contentsOf: root.appending(path: path))
     return try #require(try JSONSerialization.jsonObject(with: data) as? [[Any]])

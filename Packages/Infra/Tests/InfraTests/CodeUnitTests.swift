@@ -3,7 +3,8 @@ import Testing
 
 @testable import Infra
 
-/// Infra's operations on UTF-16 code units, against `Tests/Fixtures/CodeUnits/operations.json`.
+/// Infra's operations on UTF-16 code units, against
+/// `Tests/Fixtures/infra/CodeUnits/operations.json`.
 struct CodeUnitTests {
   static let file = "CodeUnits/operations.json"
 

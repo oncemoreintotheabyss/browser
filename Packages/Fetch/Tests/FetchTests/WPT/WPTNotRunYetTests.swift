@@ -23,7 +23,7 @@ import WPTSubtests
   /// The upstream test files whose cases a ratchet here checks.
   static let filesRun = filesRunHere.union(WPTXMLHttpRequestTests.files)
     .union(WPTCORSPageTests.files).union(WPTFetchClassesTests.files)
-    .union(WPTFileAPITests.files).union(WPTStreamsTests.files)
+    .union(WPTFileAPITests.files).union(WPTStreamsTests.files).union(WPTURLPageTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or
@@ -125,7 +125,9 @@ import WPTSubtests
   }
 
   @Test func everyFileRunIsATestFile() throws {
-    let paths = Set(try Self.testFiles())
+    // The url/ files run here go in the "wpt url" row, whose other files WebURL counts.
+    let urlFiles = try WPTTestDirectory(path: "url", suiteFolder: Self.suiteFolder).testFiles()
+    let paths = Set(try Self.testFiles()).union(urlFiles.map(\.path))
 
     #expect(!Self.filesNotRun.isEmpty)
     #expect(Self.filesRun.subtracting(paths).isEmpty)

@@ -1,0 +1,4 @@
+ReadableStreamBYOBReader interface: attribute closed
+ReadableStreamDefaultReader interface: attribute closed
+WritableStreamDefaultWriter interface: attribute closed
+WritableStreamDefaultWriter interface: attribute ready

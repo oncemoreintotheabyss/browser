@@ -1,0 +1,67 @@
+Blob interface: new Blob(["TEST"]) must inherit property "stream()" with the proper type
+Blob interface: new Blob(["TEST"]) must inherit property "textStream()" with the proper type
+Blob interface: new File(["myFileBits"], "myFileName") must inherit property "stream()" with the proper type
+Blob interface: new File(["myFileBits"], "myFileName") must inherit property "textStream()" with the proper type
+Blob interface: operation arrayBuffer()
+Blob interface: operation stream()
+Blob interface: operation text()
+Blob interface: operation textStream()
+FileList interface object length
+FileList interface object name
+FileList interface: attribute length
+FileList interface: existence and properties of interface object
+FileList interface: existence and properties of interface prototype object
+FileList interface: existence and properties of interface prototype object's "constructor" property
+FileList interface: existence and properties of interface prototype object's @@unscopables property
+FileList interface: operation item(unsigned long)
+FileReader interface object length
+FileReader interface object name
+FileReader interface: attribute error
+FileReader interface: attribute onabort
+FileReader interface: attribute onerror
+FileReader interface: attribute onload
+FileReader interface: attribute onloadend
+FileReader interface: attribute onloadstart
+FileReader interface: attribute onprogress
+FileReader interface: attribute readyState
+FileReader interface: attribute result
+FileReader interface: calling readAsArrayBuffer(Blob) on new FileReader() with too few arguments must throw TypeError
+FileReader interface: calling readAsBinaryString(Blob) on new FileReader() with too few arguments must throw TypeError
+FileReader interface: calling readAsDataURL(Blob) on new FileReader() with too few arguments must throw TypeError
+FileReader interface: calling readAsText(Blob, optional DOMString) on new FileReader() with too few arguments must throw TypeError
+FileReader interface: constant DONE on interface object
+FileReader interface: constant DONE on interface prototype object
+FileReader interface: constant EMPTY on interface object
+FileReader interface: constant EMPTY on interface prototype object
+FileReader interface: constant LOADING on interface object
+FileReader interface: constant LOADING on interface prototype object
+FileReader interface: existence and properties of interface object
+FileReader interface: existence and properties of interface prototype object
+FileReader interface: existence and properties of interface prototype object's "constructor" property
+FileReader interface: existence and properties of interface prototype object's @@unscopables property
+FileReader interface: new FileReader() must inherit property "DONE" with the proper type
+FileReader interface: new FileReader() must inherit property "EMPTY" with the proper type
+FileReader interface: new FileReader() must inherit property "LOADING" with the proper type
+FileReader interface: new FileReader() must inherit property "abort()" with the proper type
+FileReader interface: new FileReader() must inherit property "error" with the proper type
+FileReader interface: new FileReader() must inherit property "onabort" with the proper type
+FileReader interface: new FileReader() must inherit property "onerror" with the proper type
+FileReader interface: new FileReader() must inherit property "onload" with the proper type
+FileReader interface: new FileReader() must inherit property "onloadend" with the proper type
+FileReader interface: new FileReader() must inherit property "onloadstart" with the proper type
+FileReader interface: new FileReader() must inherit property "onprogress" with the proper type
+FileReader interface: new FileReader() must inherit property "readAsArrayBuffer(Blob)" with the proper type
+FileReader interface: new FileReader() must inherit property "readAsBinaryString(Blob)" with the proper type
+FileReader interface: new FileReader() must inherit property "readAsDataURL(Blob)" with the proper type
+FileReader interface: new FileReader() must inherit property "readAsText(Blob, optional DOMString)" with the proper type
+FileReader interface: new FileReader() must inherit property "readyState" with the proper type
+FileReader interface: new FileReader() must inherit property "result" with the proper type
+FileReader interface: operation abort()
+FileReader interface: operation readAsArrayBuffer(Blob)
+FileReader interface: operation readAsBinaryString(Blob)
+FileReader interface: operation readAsDataURL(Blob)
+FileReader interface: operation readAsText(Blob, optional DOMString)
+FileReader must be primary interface of new FileReader()
+Stringification of new FileReader()
+URL interface: operation createObjectURL((Blob or MediaSource))
+URL interface: operation revokeObjectURL(DOMString)

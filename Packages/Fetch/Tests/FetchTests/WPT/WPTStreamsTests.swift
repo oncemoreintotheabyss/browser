@@ -11,6 +11,7 @@ import WPTPageFetching
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTStreamsTests {
   static let files = [
+    "streams/idlharness.any.js",
     "streams/piping/abort.any.js",
     "streams/piping/close-propagation-backward.any.js",
     "streams/piping/close-propagation-forward.any.js",

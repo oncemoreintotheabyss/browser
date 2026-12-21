@@ -21,4 +21,16 @@ import Testing
       ]
     )
   }
+
+  @Test func aTransferredBufferMovesToTheClone() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("structured-clone-transfer.js")
+
+    #expect(
+      page.messages == [
+        "2,3 1 4 true 0",
+        "DataCloneError TypeError DataCloneError DataCloneError",
+      ]
+    )
+  }
 }

@@ -2,7 +2,8 @@
 // JavaScript values HTML lists and the serializable platform objects the bindings have
 // (Blob, File, DOMException). Any other platform object, a function, a symbol, or a
 // SharedArrayBuffer throws a DataCloneError DOMException, as does anything that cannot be
-// told apart from an ordinary object without a brand check it lacks.
+// told apart from an ordinary object without a brand check it lacks. An ArrayBuffer in the
+// transfer list is detached once the clone has a copy of it.
 // https://html.spec.whatwg.org/multipage/structured-data.html#structured-cloning
 (function (native, bindings) {
   "use strict";
@@ -19,6 +20,8 @@
   const bufferLength = getter(ArrayBuffer.prototype, "byteLength");
   const bufferResizable = getter(ArrayBuffer.prototype, "resizable");
   const bufferMaximumLength = getter(ArrayBuffer.prototype, "maxByteLength");
+  const bufferDetached = getter(ArrayBuffer.prototype, "detached");
+  const bufferTransfer = ArrayBuffer.prototype.transfer;
   const sharedBufferLength =
     typeof SharedArrayBuffer === "function" ? getter(SharedArrayBuffer.prototype, "byteLength") : null;
   const regExpSource = getter(RegExp.prototype, "source");
@@ -188,16 +191,50 @@
     return copy;
   }
 
+  // The options' transfer list: a sequence<object>.
+  // https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializeoptions
+  function transferList(options) {
+    if (options === undefined || options === null) return [];
+    if (typeof options !== "object" && typeof options !== "function") {
+      throw new TypeError("The options must be an object");
+    }
+    const transfer = options.transfer;
+    if (transfer === undefined) return [];
+    if (typeof transfer !== "object" && typeof transfer !== "function") {
+      throw new TypeError("transfer must be a sequence");
+    }
+    const list = [...transfer];
+    for (const entry of list) {
+      if (typeof entry !== "object" && typeof entry !== "function") {
+        throw new TypeError("transfer must hold objects");
+      }
+    }
+    return list;
+  }
+
+  // Checks the transfer list, and gives each ArrayBuffer in it a copy that the value's clone
+  // uses wherever the value refers to it. ArrayBuffers are the only transferables there are.
+  // https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializewithtransfer
+  function prepareTransfers(list, memory) {
+    for (const transferable of list) {
+      if (has(sharedBufferLength, transferable)) throw dataCloneError("A SharedArrayBuffer");
+      if (!has(bufferLength, transferable)) throw dataCloneError("An object that is not transferable");
+      if (memory.has(transferable)) throw dataCloneError("A buffer listed twice");
+      if (bufferDetached.call(transferable)) throw dataCloneError("A detached ArrayBuffer");
+      cloneBuffer(transferable, memory);
+    }
+  }
+
   // https://html.spec.whatwg.org/multipage/structured-data.html#dom-structuredclone
   function structuredClone(value, options = undefined) {
     if (arguments.length < 1) throw new TypeError("structuredClone needs a value");
-    if (options !== undefined && options !== null && typeof options === "object") {
-      const transfer = options.transfer;
-      if (transfer !== undefined && [...transfer].length > 0) {
-        throw bindings.makeDOMException("DataCloneError", "Transferring is not supported.");
-      }
-    }
-    return clone(value, new Map());
+    const list = transferList(options);
+    const memory = new Map();
+    prepareTransfers(list, memory);
+    const copy = clone(value, memory);
+    // Transferring detaches the original: what it held is the clone's now.
+    for (const transferable of list) bufferTransfer.call(transferable);
+    return copy;
   }
 
   Object.defineProperty(globalThis, "structuredClone", {

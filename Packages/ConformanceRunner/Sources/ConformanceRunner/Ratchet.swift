@@ -112,7 +112,7 @@ public struct Ratchet: Sendable {
   /// is a problem, and so, in strict mode, is a row with none committed: the file is written
   /// either way, so committing it settles the problem.
   private func record(_ tally: Tally, errata: Int, listed: Int) throws -> [String] {
-    let revision = (try? folders.revision(ofSuite: row.suite)) ?? "not fetched"
+    let revision = folders.revision(of: row)
     let record = ResultRecord(
       row: row, tally: tally, errata: errata, expectedFailures: listed,
       package: folders.packageName, revision: revision)

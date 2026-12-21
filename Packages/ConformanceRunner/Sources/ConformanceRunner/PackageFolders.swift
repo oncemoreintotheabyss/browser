@@ -15,12 +15,14 @@ public struct PackageFolders: Sendable {
   /// `Tests/ConformanceResults/`: each row's results, committed beside its expected-failure
   /// list, where the conformance site reads them.
   public var results: URL
+  /// `Tests/Fixtures/`, where a home-grown row's tests are, at `<suite>/<path>`.
+  public var fixtures: URL
 
-  /// The folders as given. The errata default to `UpstreamErrata/`, and the support decisions
-  /// to `SupportDecisions/`, beside the expected failures.
+  /// The folders as given. The errata default to `UpstreamErrata/`, the support decisions to
+  /// `SupportDecisions/`, and the fixtures to `Fixtures/`, beside the expected failures.
   public init(
     packageName: String, suites: URL, expectedFailures: URL, upstreamErrata: URL? = nil,
-    supportDecisions: URL? = nil, results: URL
+    supportDecisions: URL? = nil, results: URL, fixtures: URL? = nil
   ) {
     self.packageName = packageName
     self.suites = suites
@@ -31,6 +33,7 @@ public struct PackageFolders: Sendable {
     self.supportDecisions =
       supportDecisions ?? tests.appending(path: "SupportDecisions", directoryHint: .isDirectory)
     self.results = results
+    self.fixtures = fixtures ?? tests.appending(path: "Fixtures", directoryHint: .isDirectory)
   }
 
   /// The folders of the package at `folder`.
@@ -87,9 +90,17 @@ public struct PackageFolders: Sendable {
     return URL(filePath: destination).lastPathComponent
   }
 
-  /// A file or directory inside a suite.
+  /// A file or directory inside a suite, or, for a home-grown row, inside `Tests/Fixtures/`.
   public func upstream(_ row: ReportRow) -> URL {
-    suites.appending(path: row.suite).appending(path: row.path)
+    let folder = row.isHomeGrown ? fixtures : suites
+    return folder.appending(path: row.suite).appending(path: row.path)
+  }
+
+  /// The revision a row's record names: its suite's pinned one, `home-grown` for a home-grown
+  /// row, or `not fetched` when the suite is not there.
+  func revision(of row: ReportRow) -> String {
+    if row.isHomeGrown { return "home-grown" }
+    return (try? revision(ofSuite: row.suite)) ?? "not fetched"
   }
 
   /// The expected-failure list of a row: `Tests/ExpectedFailures/<suite>/<path>.txt`.

@@ -35,9 +35,14 @@ public struct ReportRow: Hashable, Sendable {
   /// from the spec's: for a web-platform-tests file, `CaseStanding(webPlatformTestPath: path)`.
   public var standing: CaseStanding?
 
+  /// Whether the row measures tests written in this repo rather than an upstream suite's. A
+  /// home-grown row's `suite` is a folder in the package's `Tests/Fixtures/`, it has no pinned
+  /// commit, and the site marks it so that nobody takes it for an upstream suite.
+  public var isHomeGrown: Bool
+
   public init(
     name: String, area: Area, suite: String, path: String, spec: String? = nil,
-    standing: CaseStanding? = nil
+    standing: CaseStanding? = nil, isHomeGrown: Bool = false
   ) {
     self.name = name
     self.area = area
@@ -45,6 +50,7 @@ public struct ReportRow: Hashable, Sendable {
     self.path = path
     self.spec = spec
     self.standing = standing
+    self.isHomeGrown = isHomeGrown
   }
 
   /// The results, each with its standing: its own, else the row's.

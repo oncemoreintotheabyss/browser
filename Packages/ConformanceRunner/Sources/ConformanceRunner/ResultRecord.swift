@@ -10,6 +10,9 @@ struct ResultRecord: Codable, Equatable {
   var errata: Int
   var errors: Int
   var expectedFailures: Int
+  /// True for a row of tests written in this repo, which the site marks; left out of the file
+  /// for an upstream suite's row.
+  var homeGrown: Bool?
   var name: String
   var package: String
   var passing: Int
@@ -36,6 +39,7 @@ struct ResultRecord: Codable, Equatable {
     self.errata = errata
     errors = tally.errors
     self.expectedFailures = expectedFailures
+    homeGrown = row.isHomeGrown ? true : nil
     name = row.name
     self.package = package
     passing = tally.passing

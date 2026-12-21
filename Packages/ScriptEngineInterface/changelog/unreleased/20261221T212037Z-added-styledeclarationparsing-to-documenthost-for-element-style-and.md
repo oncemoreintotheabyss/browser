@@ -1,0 +1,1 @@
+- Added StyleDeclarationParsing to DocumentHost, for element.style and CSS.supports().

@@ -27,6 +27,8 @@ Exposed, all plain data or `@MainActor` protocols:
   `ResourceFetching.fetchStreaming(_:completion:)` answers with a `StreamedResourceResponse`, the head (its `body` empty) and a `ResourceBodyReading` the engine reads a `ResourceBodyPiece` at a time (bytes, the end, or a failure) and can cancel, and returns a `ResourceFetchCancelling` for an abort; its default answers through `fetch`, the body as one piece.
 - `CookieStoreAccess`, which a `DocumentHost` optionally carries as `cookieStore` (for the window's `cookieStore`, the Cookie Store API): `get`, `getAll`, `set`, and `delete` take the converted `CookieStoreQuery`, `ScriptCookieInit`, or `ScriptCookieDeletion` and call back once, as a task, with the `ScriptCookie`s or a `CookieStoreRejection` (`securityError` or `typeError`).
   The page runs the method steps and the algorithms (Cookies' `ScriptCookieStore`); the engine only converts arguments and settles promises.
+- `StyleDeclarationParsing`, which a `DocumentHost` optionally carries as `styleDeclarations` (for `element.style` and `CSS.supports()`): a block's text as `StyleDeclaration`s (longhand or custom property, serialized value, `isImportant`), the declarations setting one property gives (nil when invalid), a property's longhands, `getPropertyValue()` over a block, the block serialized, and both forms of `CSS.supports()`.
+  The engine keeps the declarations in the element's `style` attribute and rewrites it after each change, so the attribute is the only state.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`.
 

@@ -126,6 +126,29 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(with.base64?.forgivingBase64Decode("YQ==") == nil)
     #expect(with.base64?.forgivingBase64Encode([0x61]) == "")
   }
+
+  @Test func aHostHasStyleDeclarationsOnlyWhenThePageGivesThem() {
+    let without = makeHost()
+    let with = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      styleDeclarations: NoStyleDeclarations())
+
+    #expect(without.styleDeclarations == nil)
+    #expect(with.styleDeclarations?.declarations(in: "color: red") == [])
+    #expect(with.styleDeclarations?.declarations(setting: "color", to: "red") == nil)
+    #expect(with.styleDeclarations?.supports(condition: "(color: red)") == false)
+  }
+}
+
+/// Style declarations that support no property: these tests only carry them.
+private struct NoStyleDeclarations: StyleDeclarationParsing {
+  func declarations(in text: String) -> [StyleDeclaration] { [] }
+  func declarations(setting property: String, to value: String) -> [StyleDeclaration]? { nil }
+  func longhands(of property: String) -> [String] { [] }
+  func value(of property: String, in declarations: [StyleDeclaration]) -> String { "" }
+  func serialize(_ declarations: [StyleDeclaration]) -> String { "" }
+  func supports(property: String, value: String) -> Bool { false }
+  func supports(condition: String) -> Bool { false }
 }
 
 /// Base64 that decodes nothing: these tests only carry it.

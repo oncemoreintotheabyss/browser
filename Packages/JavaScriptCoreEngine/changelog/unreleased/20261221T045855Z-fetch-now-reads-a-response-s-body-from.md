@@ -1,0 +1,1 @@
+- fetch() now reads a response's body from the page as its stream pulls, and aborting its signal cancels the fetch in flight or the rest of its body.

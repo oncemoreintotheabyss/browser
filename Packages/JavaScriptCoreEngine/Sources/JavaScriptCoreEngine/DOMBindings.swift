@@ -95,6 +95,7 @@ final class DOMBindings {
     installMutationFunctions()
     installMarkupFunctions()
     installStyleFunctions()
+    installStyleDeclarationFunctions()
     installTimerFunctions()
     installHeaderFunctions()
     installURLFunctions()

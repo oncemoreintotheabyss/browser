@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="target"></div>
+<script>
+test(() => {
+  const target = document.getElementById("target");
+  target.style.color = "red";
+  assert_equals(target.getAttribute("style"), "fixed");
+}, "the page's style declarations give its elements a style");
+</script>

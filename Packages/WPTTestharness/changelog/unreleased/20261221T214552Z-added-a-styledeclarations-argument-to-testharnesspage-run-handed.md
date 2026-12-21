@@ -1,0 +1,1 @@
+- Added a styleDeclarations argument to TestharnessPage.run, handed to the page's host.

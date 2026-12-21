@@ -1,0 +1,1 @@
+- WPTPageFetching exports PageHeaderRules, Fetch's header rules for a test page's fetch() classes.

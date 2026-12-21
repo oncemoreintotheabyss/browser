@@ -1,0 +1,80 @@
+import Testing
+
+@testable import Infra
+
+/// The JSON text parser and QuoteJSONString as other value builders use them, against
+/// `Tests/Fixtures/JSON`.
+struct JSONTextTests {
+  /// Each case is `[input, events]`, the calls a `RecordingJSONBuilder` records.
+  @Test func callsTheBuilderInSourceOrder() throws {
+    for entry in try Fixtures.cases("JSON/build.json") {
+      let input = try #require(entry[0] as? String)
+      let expected = try #require(entry[1] as? [String])
+      var builder = RecordingJSONBuilder()
+      try builder.parseJSONText(input.utf16, maximumDepth: 10)
+      #expect(builder.events == expected, "\(input.debugDescription)")
+    }
+  }
+
+  /// Each case is `[input, message, position]`.
+  @Test func reportsWhyAndWhereATextIsNotJSON() throws {
+    for entry in try Fixtures.cases("JSON/failures.json") {
+      let input = try #require(entry[0] as? String)
+      let message = try #require(entry[1] as? String)
+      let position = try #require(entry[2] as? Int)
+      var builder = RecordingJSONBuilder()
+      #expect(throws: JSONTextFailure(message: message, position: position)) {
+        try builder.parseJSONText(input.utf16, maximumDepth: 10)
+      }
+    }
+  }
+
+  @Test func failsPastTheCallersDepth() {
+    var builder = RecordingJSONBuilder()
+    #expect(throws: JSONTextFailure(message: "JSON nested too deeply", position: 2)) {
+      try builder.parseJSONText("[[[]]]".utf16, maximumDepth: 2)
+    }
+  }
+
+  @Test func parsesNestingDeeperThanAThreadStackHolds() throws {
+    let depth = 100_000
+    let text = String(repeating: "[", count: depth) + String(repeating: "]", count: depth)
+    var builder = RecordingJSONBuilder()
+    try builder.parseJSONText(text.utf16, maximumDepth: depth)
+    #expect(builder.events.count == 3 * depth - 1)
+  }
+
+  @Test func reportsTheBuildersFailureWhereTheListEnds() {
+    var builder = ShortListBuilder()
+    #expect(throws: JSONTextFailure(message: "Array too long", position: 7)) {
+      try builder.parseJSONText("[1,2,3]".utf16, maximumDepth: 10)
+    }
+  }
+
+  /// Each case is `[code units, quoted]`.
+  @Test func quotesEachStringInTheFixtures() throws {
+    for entry in try Fixtures.cases("JSON/quote.json") {
+      let units = try Fixtures.codeUnits(entry[0])
+      let expected = try #require(entry[1] as? String)
+      #expect(units.quotedJSONString() == Array(expected.utf16), "\(units)")
+    }
+  }
+}
+
+/// A builder whose lists hold at most two elements.
+private struct ShortListBuilder: JSONValueBuilder {
+  func makeBoolean(_ boolean: Bool, source: Range<Int>) {}
+  func makeNull(source: Range<Int>) {}
+  func makeNumber(_ number: Double, source: Range<Int>) {}
+  func makeString(_ units: [UInt16], source: Range<Int>) {}
+  func beginList() -> Int { 0 }
+  func append(_ element: Void, to list: inout Int) { list += 1 }
+
+  func endList(_ list: Int) throws(JSONBuildFailure) {
+    guard list <= 2 else { throw JSONBuildFailure(message: "Array too long") }
+  }
+
+  func beginMap() {}
+  func set(_ key: [UInt16], to value: Void, in map: inout Void) {}
+  func endMap(_ map: Void) {}
+}

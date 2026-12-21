@@ -1,0 +1,1 @@
+- Exposed Infra's JSON text parser to other value builders through JSONValueBuilder, with failure messages and positions, and QuoteJSONString over UTF-16 code units.

@@ -1,0 +1,20 @@
+[
+  ["", "Unexpected end of JSON input", 0],
+  ["  ", "Unexpected end of JSON input", 2],
+  ["x", "Unexpected token", 0],
+  ["tru", "Unexpected token", 3],
+  ["1 2", "Unexpected text after the JSON value", 2],
+  ["-", "No number after minus sign", 1],
+  ["1.", "Unterminated fractional number", 2],
+  ["1e", "Exponent part is missing a number", 2],
+  ["\"abc", "Unterminated string in JSON", 4],
+  ["\"\u0001\"", "Bad control character in string literal", 2],
+  ["\"\\x\"", "Bad escaped character", 3],
+  ["\"\\u12\"", "Bad Unicode escape", 3],
+  ["\"\\u+123\"", "Bad Unicode escape", 3],
+  ["[1", "Unexpected end of JSON input", 2],
+  ["[1 2]", "Expected ',' or ']'", 4],
+  ["{1: 2}", "Expected a property name", 1],
+  ["{\"a\" 1}", "Unexpected token", 5],
+  ["{\"a\": 1 \"b\"}", "Expected ',' or '}'", 9]
+]

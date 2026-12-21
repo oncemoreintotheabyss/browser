@@ -1,33 +1,41 @@
 /// The JSON text grammar (ECMA-404, as `JSON.parse` reads it), from UTF-16 code units into
-/// Infra values. It is the repo's one JSON parser.
+/// whatever values a `JSONValueBuilder` makes. It is the repo's one JSON parser.
+///
+/// It keeps the lists and maps it is inside on a stack of its own rather than recursing, so
+/// that deep nesting costs heap, not the caller's thread stack.
 ///
 /// https://tc39.es/ecma262/#sec-json.parse
 struct JSONTextParser {
   let units: [UInt16]
+  let maximumDepth: Int
   var position = 0
-  var depth = 0
 
-  /// Deeper nesting of lists and maps than this fails rather than overflow the stack.
-  static let maximumDepth = 512
-
-  /// The text is not JSON.
-  struct Failure: Error {}
-
-  init(_ units: [UInt16]) {
+  init(_ units: [UInt16], maximumDepth: Int) {
     self.units = units
+    self.maximumDepth = maximumDepth
   }
 
   /// The one value of the whole text, with only white space around it.
-  mutating func parseText() throws(Failure) -> InfraValue {
-    let value = try parseValue()
-    skipWhiteSpace()
-    guard position == units.count else { throw Failure() }
-    return value
+  mutating func parseText<Builder: JSONValueBuilder & ~Copyable>(
+    _ builder: inout Builder
+  ) throws(JSONTextFailure) -> Builder.Value {
+    var open: OpenContainers<Builder> = []
+    while true {
+      guard let value = try parseValue(&builder, opening: &open) else { continue }
+      guard let whole = try complete(value, &builder, open: &open) else { continue }
+      skipWhiteSpace()
+      guard position == units.count else { throw failure("Unexpected text after the JSON value") }
+      return whole
+    }
   }
 
   /// The code unit at the position, or nil at the end.
   var current: UInt16? {
     position < units.count ? units[position] : nil
+  }
+
+  func failure(_ message: String) -> JSONTextFailure {
+    JSONTextFailure(message: message, position: position)
   }
 
   mutating func skipWhiteSpace() {
@@ -36,95 +44,40 @@ struct JSONTextParser {
     }
   }
 
-  /// Moves past `unit`, which must be next.
-  mutating func expect(_ unit: UInt16) throws(Failure) {
-    guard current == unit else { throw Failure() }
-    position += 1
+  mutating func expect(_ literal: String) throws(JSONTextFailure) {
+    for unit in literal.utf16 {
+      guard current == unit else { throw failure("Unexpected token") }
+      position += 1
+    }
   }
 
-  private mutating func expect(_ literal: String) throws(Failure) {
-    for unit in literal.utf16 { try expect(unit) }
-  }
-
-  private mutating func parseValue() throws(Failure) -> InfraValue {
+  /// The next value, or nil where it is a list or map that `open` now holds, unfinished.
+  private mutating func parseValue<Builder: JSONValueBuilder & ~Copyable>(
+    _ builder: inout Builder,
+    opening open: inout OpenContainers<Builder>
+  ) throws(JSONTextFailure) -> Builder.Value? {
     skipWhiteSpace()
-    guard let unit = current else { throw Failure() }
+    guard let unit = current else { throw failure("Unexpected end of JSON input") }
+    let start = position
     switch unit {
-    case 0x7B: return .orderedMap(try parseOrderedMap())
-    case 0x5B: return .list(try parseList())
-    case 0x22: return .string(try parseString())
+    case 0x7B: return try openMap(&builder, open: &open)
+    case 0x5B: return try openList(&builder, open: &open)
+    case 0x22:
+      let string = try parseString()
+      return builder.makeString(string, source: start..<position)
     case 0x74:
       try expect("true")
-      return .boolean(true)
+      return builder.makeBoolean(true, source: start..<position)
     case 0x66:
       try expect("false")
-      return .boolean(false)
+      return builder.makeBoolean(false, source: start..<position)
     case 0x6E:
       try expect("null")
-      return .null
-    case 0x2D, 0x30...0x39: return .number(try parseNumber())
-    default: throw Failure()
-    }
-  }
-
-  /// Moves past the `[` or `{` that opens a list or map, counting the nesting.
-  private mutating func enter() throws(Failure) {
-    depth += 1
-    guard depth <= Self.maximumDepth else { throw Failure() }
-    position += 1
-    skipWhiteSpace()
-  }
-
-  private mutating func parseList() throws(Failure) -> [InfraValue] {
-    try enter()
-    defer { depth -= 1 }
-    var elements: [InfraValue] = []
-    if current == 0x5D {
-      position += 1
-      return elements
-    }
-    while true {
-      elements.append(try parseValue())
-      skipWhiteSpace()
-      if current == 0x5D {
-        position += 1
-        return elements
-      }
-      try expect(0x2C)
-    }
-  }
-
-  /// An object's members as a map. A key that comes again replaces the earlier value where it
-  /// stands, and array indices come first, as `JSON.parse` leaves an object's properties.
-  private mutating func parseOrderedMap() throws(Failure) -> InfraValue.OrderedMap {
-    try enter()
-    defer { depth -= 1 }
-    var entries: [InfraValue.OrderedMap.Entry] = []
-    var indexOfKey: [[UInt8]: Int] = [:]
-    if current == 0x7D {
-      position += 1
-      return InfraValue.OrderedMap(uniqueEntries: entries)
-    }
-    while true {
-      skipWhiteSpace()
-      guard current == 0x22 else { throw Failure() }
-      let key = try parseString()
-      skipWhiteSpace()
-      try expect(0x3A)
-      let value = try parseValue()
-      if let index = indexOfKey[Array(key.utf8)] {
-        entries[index].value = value
-      } else {
-        indexOfKey[Array(key.utf8)] = entries.count
-        entries.append(InfraValue.OrderedMap.Entry(key: key, value: value))
-      }
-      skipWhiteSpace()
-      if current == 0x7D {
-        position += 1
-        let map = InfraValue.OrderedMap(uniqueEntries: entries)
-        return InfraValue.OrderedMap(uniqueEntries: map.entriesInPropertyOrder)
-      }
-      try expect(0x2C)
+      return builder.makeNull(source: start..<position)
+    case 0x2D, 0x30...0x39:
+      let number = try parseNumber()
+      return builder.makeNumber(number, source: start..<position)
+    default: throw failure("Unexpected token")
     }
   }
 }

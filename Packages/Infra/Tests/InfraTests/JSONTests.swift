@@ -37,7 +37,7 @@ struct JSONTests {
   }
 
   @Test func parsesNestingUpToItsLimitAndFailsPastIt() {
-    let limit = JSONTextParser.maximumDepth
+    let limit = InfraValue.maximumJSONDepth
     let deepest = String(repeating: "[", count: limit) + String(repeating: "]", count: limit)
     let tooDeep = "[" + deepest + "]"
     let value = InfraValue.parseJSONString(deepest)

@@ -32,7 +32,7 @@ struct PatternStringGenerator: Sendable {
   private func group(
     _ part: PatternPart, previousPart: PatternPart?, nextPart: PatternPart?
   ) -> String {
-    let hasCustomName = part.name.unicodeScalars.first?.isASCIIDigit == false
+    let hasCustomName = part.hasCustomName
     let needsGrouping = needsGrouping(part, previousPart: previousPart, nextPart: nextPart)
     var result = needsGrouping ? "{" : ""
     result += escaper.patternString(part.prefix)
@@ -83,8 +83,7 @@ struct PatternStringGenerator: Sendable {
     if !part.suffix.isEmpty || (!part.prefix.isEmpty && part.prefix != options.prefixCodePoint) {
       return true
     }
-    let hasCustomName = part.name.unicodeScalars.first?.isASCIIDigit == false
-    if hasCustomName, part.kind == .segmentWildcard, part.modifier == .none, let nextPart,
+    if part.hasCustomName, part.kind == .segmentWildcard, part.modifier == .none, let nextPart,
       nextPart.prefix.isEmpty, nextPart.suffix.isEmpty
     {
       // The next part would otherwise read as more of this group's name.

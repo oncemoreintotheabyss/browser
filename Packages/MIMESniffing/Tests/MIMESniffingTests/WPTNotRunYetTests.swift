@@ -20,7 +20,10 @@ import WPTSubtests
   ]
 
   static func testFiles() throws -> [WPTTestFile] {
-    try WPTTestDirectory(path: directory, suiteFolder: WPTConformance.suiteFolder).testFiles()
+    try WPTTestDirectory(
+      path: directory, suiteFolder: WPTConformance.suiteFolder,
+      fetchedFolders: WPTConformance.fetchedFolders
+    ).testFiles()
   }
 
   @Test func everyFileRunIsATestFile() throws {

@@ -28,6 +28,7 @@ The test target uses `TextEncoding` to name the encoding a `charset` parameter y
 
 Run `script/bootstrap` once, then `script/test`.
 Each conformance test prints `CONFORMANCE <upstream file>: <passing>/<total> passing`. web-platform-tests at commit `81d7e265a21b36ca4e752e6359d2024d8fffba78`, the one `DocumentParser`, `DocumentLoader`, and `Images` pin.
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTConformance.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 How many pass is on [the conformance site's "wpt mimesniff" page](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-mimesniff/).
 
 - `mimesniff/mime-types/resources/mime-types.json` and `generated-mime-types.json`: parsing, serializing, and the encoding of the `charset` parameter.

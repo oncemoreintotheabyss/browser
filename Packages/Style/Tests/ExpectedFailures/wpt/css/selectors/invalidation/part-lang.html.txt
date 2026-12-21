@@ -1,0 +1,3 @@
+(harness)
+::part():lang() invalidation
+::part():lang() invalidation from setAttribute

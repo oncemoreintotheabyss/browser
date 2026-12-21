@@ -1,0 +1,1 @@
+CSS Selectors Invalidation: subject :has() invalidation with display: none anchor element

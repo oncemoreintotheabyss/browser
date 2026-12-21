@@ -1,0 +1,2 @@
+Added placeholder text
+Set placeholder text to empty string

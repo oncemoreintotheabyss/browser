@@ -1,0 +1,31 @@
+(harness)
+Append div to #ancestor: #adjacent_heading_1
+Append div to #ancestor: #has_adjacent_heading_1
+Append div to #ancestor: #has_heading_1
+Append div to #ancestor: #has_heading_1_2
+Append div to #ancestor: #has_heading_2
+Append div to #ancestor: #has_heading_3
+Insert h1 adjacent to #sibling: #adjacent_heading_1
+Insert h1 adjacent to #sibling: #has_adjacent_heading_1
+Insert h1 adjacent to #sibling: #has_heading_1
+Insert h1 adjacent to #sibling: #has_heading_1_2
+Insert h1 adjacent to #sibling: #has_heading_2
+Insert h1 adjacent to #sibling: #has_heading_3
+Remove h1 adjacent to #sibling: #adjacent_heading_1
+Remove h1 adjacent to #sibling: #has_adjacent_heading_1
+Remove h1 adjacent to #sibling: #has_heading_1
+Remove h1 adjacent to #sibling: #has_heading_1_2
+Remove h1 adjacent to #sibling: #has_heading_2
+Remove h1 adjacent to #sibling: #has_heading_3
+Remove h1_replacement from #ancestor: #adjacent_heading_1
+Remove h1_replacement from #ancestor: #has_adjacent_heading_1
+Remove h1_replacement from #ancestor: #has_heading_1
+Remove h1_replacement from #ancestor: #has_heading_1_2
+Remove h1_replacement from #ancestor: #has_heading_2
+Remove h1_replacement from #ancestor: #has_heading_3
+Replace div with h1 in #ancestor: #adjacent_heading_1
+Replace div with h1 in #ancestor: #has_adjacent_heading_1
+Replace div with h1 in #ancestor: #has_heading_1
+Replace div with h1 in #ancestor: #has_heading_1_2
+Replace div with h1 in #ancestor: #has_heading_2
+Replace div with h1 in #ancestor: #has_heading_3

@@ -1,0 +1,8 @@
+Hidden after inserting empty element into #child
+Hidden again after clearing text from #child
+Hidden again after removing all children from #child
+Initially hidden because #child is :empty
+Visible after inserting non-empty element into #child
+Visible after inserting text into #child
+Visible after inserting text into empty #child
+Visible again after inserting text into empty #child

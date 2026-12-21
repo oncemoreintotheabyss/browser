@@ -1,0 +1,3 @@
+Test :muted pseudo-class
+Test :playing pseudo-class
+Test :seeking pseudo-class

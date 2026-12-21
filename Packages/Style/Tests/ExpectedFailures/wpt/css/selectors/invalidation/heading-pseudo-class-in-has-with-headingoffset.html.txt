@@ -1,0 +1,5 @@
+h1.headingOffset = 1: #has_heading_1
+h1.headingOffset = 1: #has_heading_2
+h1.headingReset = true: #has_heading_1
+h1.headingReset = true: #has_heading_1_2
+h1.headingReset = true: #has_heading_3

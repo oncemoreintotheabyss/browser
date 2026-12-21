@@ -1,0 +1,40 @@
+(harness)
+Initial (h1 slotted into slot_a): #has_heading_1
+Initial (h1 slotted into slot_a): #has_heading_3
+Initial (h1 slotted into slot_a): #has_heading_5
+Re-insert slot_a: #has_heading_1
+Re-insert slot_a: #has_heading_3
+Re-insert slot_a: #has_heading_5
+Reset slot names: #has_heading_1
+Reset slot names: #has_heading_3
+Reset slot names: #has_heading_5
+ancestor with headingoffset removed: #has_heading_1
+ancestor with headingoffset removed: #has_heading_3
+ancestor with headingoffset removed: #has_heading_5
+ancestor[headingoffset=2]: #has_heading_1
+ancestor[headingoffset=2]: #has_heading_3
+ancestor[headingoffset=2]: #has_heading_5
+ancestor[headingoffset=4]: #has_heading_1
+ancestor[headingoffset=4]: #has_heading_3
+ancestor[headingoffset=4]: #has_heading_5
+h1.slot = 'a': #has_heading_1
+h1.slot = 'a': #has_heading_3
+h1.slot = 'a': #has_heading_5
+h1.slot = 'b' with ancestor[headingoffset=2]: #has_heading_1
+h1.slot = 'b' with ancestor[headingoffset=2]: #has_heading_3
+h1.slot = 'b' with ancestor[headingoffset=2]: #has_heading_5
+h1.slot = 'b': #has_heading_1
+h1.slot = 'b': #has_heading_3
+h1.slot = 'b': #has_heading_5
+h1.slot = 'nonexistent': #has_heading_1
+h1.slot = 'nonexistent': #has_heading_3
+h1.slot = 'nonexistent': #has_heading_5
+slotA.name = 'c': #has_heading_1
+slotA.name = 'c': #has_heading_3
+slotA.name = 'c': #has_heading_5
+slotA.remove(): #has_heading_1
+slotA.remove(): #has_heading_3
+slotA.remove(): #has_heading_5
+slotB.name = 'a': #has_heading_1
+slotB.name = 'a': #has_heading_3
+slotB.name = 'a': #has_heading_5

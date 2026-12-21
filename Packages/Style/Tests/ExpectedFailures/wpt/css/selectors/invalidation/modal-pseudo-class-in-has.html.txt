@@ -1,0 +1,5 @@
+:modal pseudo-class invalidation with requestFullscreen + exitFullscreen
+:modal pseudo-class invalidation with requestFullscreen + remove
+:modal pseudo-class invalidation with showModal + close
+:modal pseudo-class invalidation with showModal + remove
+:modal pseudo-class is not active with dialog.show()

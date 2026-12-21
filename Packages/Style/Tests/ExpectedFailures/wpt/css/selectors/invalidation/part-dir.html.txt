@@ -1,0 +1,3 @@
+(harness)
+::part():dir() invalidation
+::part():dir() invalidation from setAttribute

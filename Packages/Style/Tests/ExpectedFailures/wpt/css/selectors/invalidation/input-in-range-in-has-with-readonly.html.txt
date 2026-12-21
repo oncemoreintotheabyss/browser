@@ -1,0 +1,4 @@
+:in-range in :has() invalidation when removing readonly
+:in-range in :has() invalidation when setting readonly
+:out-of-range in :has() invalidation when removing readonly
+:out-of-range in :has() invalidation when setting readonly

@@ -1,0 +1,5 @@
+(harness)
+After adding 'a' to #host: Check #subject1 color
+After adding 'a' to #host: Check #subject2 color
+Before adding 'a' to #host: Check #subject1 color
+Before adding 'a' to #host: Check #subject2 color

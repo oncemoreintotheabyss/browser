@@ -1,0 +1,10 @@
+(harness)
+:open pseudo-class invalidation with details.open = true/false
+:open pseudo-class invalidation with dialog.open = true/false
+:open pseudo-class invalidation with dialog.show() + dialog.close()
+:open pseudo-class invalidation with dialog.show() + dialog.open = false
+:open pseudo-class invalidation with dialog.show() + dialog.requestClose()
+:open pseudo-class invalidation with dialog.showModal() + dialog.close()
+:open pseudo-class invalidation with dialog.showModal() + dialog.open = false
+:open pseudo-class invalidation with dialog.showModal() + dialog.requestClose()
+:open pseudo-class invalidation with select.showPicker()

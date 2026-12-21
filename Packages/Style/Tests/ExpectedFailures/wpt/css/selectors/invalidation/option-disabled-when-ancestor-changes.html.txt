@@ -1,0 +1,4 @@
+optgroup :disabled and :has(optgroup:disabled) invalidate when ancestor fieldset disabled toggles
+optgroup :disabled and :has(optgroup:disabled) invalidate when ancestor select disabled toggles
+option :disabled and :has(option:disabled) invalidate when ancestor fieldset disabled toggles
+option :disabled and :has(option:disabled) invalidate when ancestor select disabled toggles

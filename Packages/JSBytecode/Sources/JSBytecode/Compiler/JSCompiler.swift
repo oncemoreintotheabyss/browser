@@ -23,6 +23,30 @@ public enum JSCompiler {
     return compiler.code
   }
 
+  /// Compiles a Script parsed from indirect eval's argument: PerformEval
+  /// with `direct` false. It runs like a Script, with the global object as
+  /// `this`, but its lexical declarations (and in strict mode all of them)
+  /// are its own, and its sloppy mode `var` and function declarations are
+  /// deletable global bindings (`GlobalDeclarations.isEval`).
+  ///
+  /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
+  public static func compileIndirectEval(
+    _ tree: JSSyntaxTree,
+    analysis: JSScopeAnalysis,
+    source: String
+  ) throws(JSCompileError) -> CodeBlock {
+    guard case .program(let body, .script, let isStrict) = tree[tree.root].kind else {
+      throw JSCompileError(message: "Not a script", offset: 0)
+    }
+    let unit = CompilationUnit(tree: tree, analysis: analysis, source: source, isEval: true)
+    var compiler = FunctionCompiler(
+      unit: unit, kind: .script, functionScope: analysis.rootScope, outerScopes: [],
+      isStrict: isStrict)
+    compiler.code.globals.isEval = true
+    try compiler.compileScriptBody(body)
+    return compiler.code
+  }
+
   /// Parses and compiles the source text of a Script: the usual way in.
   public static func compileScript(source: String) throws -> CodeBlock {
     let tree = try JSParser(source: source, sourceType: .script).parse()
@@ -41,16 +65,24 @@ extension FunctionCompiler {
     let result = allocate()
     completion = result
     emit(.loadUndefined(result))
+    // Eval code's own bindings; a Script's are all global, so it enters none.
+    let mark = enterScopes(openedBy: tree.root)
+    for binding in analysis[analysis.rootScope].bindings
+    where analysis[binding].kind == .var && unit.placement(of: binding) != .global {
+      try initializeToUndefined(binding, at: tree.root)
+    }
     declareGlobals()
     if !code.globals.isEmpty { emit(.declareGlobals) }
     try hoistFunctions(in: tree[body])
     for statement in tree[body] { try compileStatement(statement) }
     emit(.return(result))
+    leaveScopes(mark)
     finishClosureEnvironment()
   }
 
   private mutating func declareGlobals() {
-    for bindingID in analysis[analysis.rootScope].bindings {
+    for bindingID in analysis[analysis.rootScope].bindings
+    where unit.placement(of: bindingID) == .global {
       let binding = analysis[bindingID]
       let bindingName = name(binding.name)
       switch binding.kind {

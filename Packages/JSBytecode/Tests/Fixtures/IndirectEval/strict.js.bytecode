@@ -1,0 +1,29 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 8
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 createEnvironment(r5, r2, 1)
+  3 loadUndefined(r6)
+  4 setSlot(r5, 0, 0, r6)
+  5 createClosure(r6, f0, r5)
+  6 move(r4, r6)
+  7 loadConstant(r3, c0)
+  8 loadInteger(r6, 1)
+  9 setSlot(r5, 0, 0, r6)
+  10 move(r6, r4)
+  11 loadUndefined(r7)
+  12 call(r3, r6, 0)
+  13 return(r3)
+  c0 = "use strict"
+  n0 = counter
+  n1 = next
+  indirect eval
+  f0:
+    normal "next" [strict, constructor] length 0 parameters 0 registers 7
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r5, r2, 0, 0)
+      2 loadInteger(r6, 1)
+      3 add(r4, r5, r6)
+      4 return(r4)
+      5 loadUndefined(r3)
+      6 return(r3)
+      n0 = counter

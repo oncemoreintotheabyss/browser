@@ -1,8 +1,10 @@
 import Foundation
 import JSBytecode
+import JSParser
 import Testing
 
-/// Each `.js` file under `Tests/Fixtures/` is a Script; the `.bytecode` file
+/// Each `.js` file under `Tests/Fixtures/` is a Script, or under
+/// `Tests/Fixtures/IndirectEval/` indirect eval code; the `.bytecode` file
 /// beside it is its expected disassembly. Run with
 /// `JSBYTECODE_RECORD_FIXTURES=1` to write missing expectations, then read
 /// them before committing.
@@ -22,7 +24,8 @@ import Testing
     let source = try String(
       contentsOf: Self.fixtures.appending(path: relativePath), encoding: .utf8)
     let expectedURL = Self.fixtures.appending(path: relativePath + ".bytecode")
-    let actual = try JSCompiler.compileScript(source: source).disassembly()
+    let isIndirectEval = relativePath.hasPrefix("IndirectEval/")
+    let actual = try Self.compile(source, isIndirectEval: isIndirectEval).disassembly()
     guard let expected = try? String(contentsOf: expectedURL, encoding: .utf8) else {
       if ProcessInfo.processInfo.environment["JSBYTECODE_RECORD_FIXTURES"] == "1" {
         try actual.write(to: expectedURL, atomically: true, encoding: .utf8)
@@ -32,5 +35,12 @@ import Testing
       return
     }
     #expect(actual == expected)
+  }
+
+  private static func compile(_ source: String, isIndirectEval: Bool) throws -> CodeBlock {
+    guard isIndirectEval else { return try JSCompiler.compileScript(source: source) }
+    let tree = try JSParser(source: source, sourceType: .script).parse()
+    return try JSCompiler.compileIndirectEval(
+      tree, analysis: JSScopeAnalysis(tree: tree), source: source)
   }
 }

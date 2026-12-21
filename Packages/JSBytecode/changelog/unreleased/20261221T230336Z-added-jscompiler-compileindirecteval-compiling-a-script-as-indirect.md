@@ -1,0 +1,1 @@
+- Added JSCompiler.compileIndirectEval, compiling a Script as indirect eval code.

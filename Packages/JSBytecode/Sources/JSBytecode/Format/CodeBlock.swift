@@ -116,9 +116,16 @@ public struct ExceptionHandler: Hashable, Sendable {
 
 /// The names a Script declares at its top level, which
 /// GlobalDeclarationInstantiation checks and creates before the script runs.
+/// For indirect eval code, only its `var` and function names, which
+/// EvalDeclarationInstantiation creates as deletable bindings of the global
+/// object; its lexical declarations are the eval's own.
 ///
 /// ECMA-262 section 16.1.7: <https://tc39.es/ecma262/#sec-globaldeclarationinstantiation>
+/// ECMA-262 section 19.2.1.3: <https://tc39.es/ecma262/#sec-evaldeclarationinstantiation>
 public struct GlobalDeclarations: Hashable, Sendable {
+  /// Whether these are indirect eval code's: bindings are configurable, and
+  /// a `var` name a global lexical declaration has is a SyntaxError.
+  public var isEval = false
   /// `var` names, functions excluded.
   public var variables: [NameIndex] = []
   /// Functions declared at the top level, each once.

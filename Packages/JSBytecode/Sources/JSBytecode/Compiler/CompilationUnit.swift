@@ -37,9 +37,14 @@ struct CompilationUnit {
   /// The start offsets of every assignment and update, sorted.
   var assignmentStarts: [UInt32] = []
 
-  init(tree: JSSyntaxTree, analysis: JSScopeAnalysis, source: String) {
+  /// Whether the tree is indirect eval code: its top-level lexical
+  /// declarations, and in strict mode all of them, are its own, not global.
+  let isEval: Bool
+
+  init(tree: JSSyntaxTree, analysis: JSScopeAnalysis, source: String, isEval: Bool = false) {
     self.tree = tree
     self.analysis = analysis
+    self.isEval = isEval
     lines = SourceLines(source)
     placements = Array(repeating: .register, count: analysis.bindings.count)
     slotCounts = Array(repeating: 0, count: analysis.scopes.count)

@@ -48,11 +48,13 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
   Callers import Testing: `run` and `check` take a `SourceLocation`.
   Set `isReported = false` for a file another package reports: it is checked, and no record is written.
 - `Ratchet.run(_:_:)` runs every case of an adapter through an `async throws` closure returning an `Outcome`, then checks.
+  A case that fails without being listed is run once more first; if it then passes, it passes with a warning naming it as flaky.
   A thrown error is an error outcome; an adapter that throws or finds nothing is one error with the row's path as its ID.
   A case with an erratum runs twice: as upstream states it, where it must not pass, and as corrected, which gives its outcome; with no correction it is skipped.
 - `Ratchet.check(_:errata:)` takes `[CaseResult]` (`id`, `outcome`) found some other way, for a runner whose cases are only known once a page has run.
   They must be every case of the row, with errata already applied; `errata` is how many.
   A case decided against is reported as skipped, whatever its outcome.
+  `check(_:errata:sourceLocation:retryingWith:)`, async, takes a closure that runs the row again: called once when a case failed without being listed, its outcomes stand in for those cases' where they pass.
 - Both write the record before checking and record a Swift Testing issue for each problem: an unlisted failure or error, a listed case that passes, is skipped, or names no case, an ID used twice, (in CI) a skip without a reason, an erratum whose case passes as upstream states it, an erratum that names no case, a support decision that names no case, results that differ from the committed record, and (in CI) a row with no committed record.
 - `RatchetEnvironment`: the shared switches, read from the environment (`.current`) or given (`init(mode:isStrict:isVerbose:)`).
   `CONFORMANCE_RATCHET=tighten` drops cases that no longer fail from the list; `CONFORMANCE_RATCHET=record` rewrites the list from the current failures.

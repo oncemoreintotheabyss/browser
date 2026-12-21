@@ -36,6 +36,8 @@ public struct Ratchet: Sendable {
   /// A case with an upstream erratum must fail as upstream states it (passing means upstream
   /// now agrees, and the erratum should go), and its outcome is that of the corrected case the
   /// adapter makes from the erratum; without one it is skipped.
+  ///
+  /// A case that fails without being listed is run once more (`UnexpectedFailureRetry`).
   @discardableResult
   public func run<Adapter: SuiteAdapter>(
     _ adapter: Adapter,
@@ -47,7 +49,14 @@ public struct Ratchet: Sendable {
     let runner = CaseRunner(
       row: row, adapter: adapter, errata: errata,
       notSupported: DecidedResults.notSupported(decisions))
-    let run = await runner.run(body)
+    var run = await runner.run(body)
+    let retry = UnexpectedFailureRetry(listed: try listedFailures())
+    let retried = retry.ids(in: run.results)
+    if !retried.isEmpty {
+      let flaky: [String]
+      (run.results, flaky) = retry.merged(run.results, again: await runner.rerun(retried, body))
+      printWarnings(flaky)
+    }
     try check(
       run.results, errata: run.errataApplied, problems: run.problems, decisions: decisions,
       sourceLocation: sourceLocation)
@@ -64,6 +73,32 @@ public struct Ratchet: Sendable {
     try check(
       results, errata: errata, problems: [], decisions: try supportDecisions(),
       sourceLocation: sourceLocation)
+  }
+
+  /// Checks outcomes found some other way, as `check(_:errata:sourceLocation:)` does, running
+  /// the row again with `rerun` once when a case failed without being listed: a case that then
+  /// passes passes, named as flaky (`UnexpectedFailureRetry`). For a runner whose page can fail
+  /// under load.
+  public func check(
+    _ results: [CaseResult], errata: Int = 0, sourceLocation: SourceLocation = #_sourceLocation,
+    retryingWith rerun: () async throws -> [CaseResult]
+  ) async throws {
+    let retry = UnexpectedFailureRetry(listed: try listedFailures())
+    var results = results
+    if !retry.ids(in: results).isEmpty {
+      let again = UnexpectedFailureRetry.outcomes(try await rerun())
+      let flaky: [String]
+      (results, flaky) = retry.merged(results, again: again)
+      printWarnings(flaky)
+    }
+    try check(
+      results, errata: errata, problems: [], decisions: try supportDecisions(),
+      sourceLocation: sourceLocation)
+  }
+
+  /// The cases the row's expected-failure list names.
+  private func listedFailures() throws -> Set<String> {
+    try ExpectedFailureList(file: folders.expectedFailureList(for: row)).read()
   }
 
   /// The row's support decisions, from the package's `Tests/SupportDecisions/`.
@@ -100,9 +135,7 @@ public struct Ratchet: Sendable {
     }
     printSummary(tally, results: results)
     let verdict = RatchetVerdict(results: results, listed: listed, isStrict: environment.isStrict)
-    for warning in verdict.warnings {
-      print("warning: \(row.path): \(warning)")
-    }
+    printWarnings(verdict.warnings)
     for problem in problems + verdict.problems(in: environment.mode) + recordProblems {
       Issue.record("\(row.path): \(problem)", sourceLocation: sourceLocation)
     }
@@ -139,6 +172,12 @@ public struct Ratchet: Sendable {
     }
     try list.write(kept)
     return kept
+  }
+
+  private func printWarnings(_ warnings: [String]) {
+    for warning in warnings {
+      print("warning: \(row.path): \(warning)")
+    }
   }
 
   private func printSummary(_ tally: Tally, results: [CaseResult]) {

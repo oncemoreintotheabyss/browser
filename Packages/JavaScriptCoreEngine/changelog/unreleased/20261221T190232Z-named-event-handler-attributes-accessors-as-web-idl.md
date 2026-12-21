@@ -1,0 +1,1 @@
+- Named event handler attributes' accessors as Web IDL does and made them throw for an object of another interface.

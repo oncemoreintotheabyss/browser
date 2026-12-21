@@ -34,11 +34,3 @@ FormData must be primary interface of new FormData(form)
 FormData must be primary interface of new FormData(form, submitter)
 Stringification of new FormData(form)
 Stringification of new FormData(form, submitter)
-XMLHttpRequest interface: attribute onreadystatechange
-XMLHttpRequestEventTarget interface: attribute onabort
-XMLHttpRequestEventTarget interface: attribute onerror
-XMLHttpRequestEventTarget interface: attribute onload
-XMLHttpRequestEventTarget interface: attribute onloadend
-XMLHttpRequestEventTarget interface: attribute onloadstart
-XMLHttpRequestEventTarget interface: attribute onprogress
-XMLHttpRequestEventTarget interface: attribute ontimeout

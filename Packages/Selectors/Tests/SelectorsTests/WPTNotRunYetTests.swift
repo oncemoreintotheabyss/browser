@@ -85,6 +85,7 @@ import WPTSubtests
     "css/selectors/hash-collision.html",
     "css/selectors/i18n/css3-selectors-lang-",
     "css/selectors/i18n/lang-pseudo-class-empty-attribute.xhtml",
+    "css/selectors/invalidation/",
     "css/selectors/is-nested.html",
     "css/selectors/is-specificity.html",
     "css/selectors/is-where-error-recovery.html",

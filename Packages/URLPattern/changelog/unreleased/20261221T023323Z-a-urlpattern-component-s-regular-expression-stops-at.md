@@ -1,0 +1,1 @@
+- A URLPattern component's regular expression stops at JSRegExp's default step limit and counts as no match, so a page's pattern cannot hang a thread.

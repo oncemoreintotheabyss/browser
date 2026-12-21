@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import StyleOutput
 
 extension StyledDocument {
@@ -14,7 +15,7 @@ extension StyledDocument {
   /// character here is `1ch` and a line the used line height, `normal`
   /// taken from `metrics`.
   mutating func markFormControls(in dom: DOMTree, metrics: (ComputedStyle) -> FontMetrics) {
-    for element in nodes where dom.namespaceURI(of: element) == Namespace.html {
+    for element in nodes where dom.namespaceURI(of: element) == .htmlNamespace {
       guard let size = Self.formControlSize(of: element, in: dom),
         let styled = styledNode(for: element)
       else { continue }

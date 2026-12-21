@@ -1,5 +1,6 @@
 import CSSParser
 import DOM
+import Infra
 
 /// The stylesheets a document brings itself: its `style` elements, in tree
 /// order.
@@ -97,7 +98,7 @@ public enum DocumentStylesheets {
   ) -> String? {
     guard tree.localName(of: node) == "style" else { return nil }
     let namespace = tree.namespaceURI(of: node)
-    guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
+    guard namespace == .htmlNamespace || namespace == .svgNamespace else { return nil }
     if let type = tree.attribute(localName: "type", namespace: nil, of: node),
       !type.isEmpty, type.lowercased() != "text/css"
     {

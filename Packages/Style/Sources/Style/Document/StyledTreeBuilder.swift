@@ -153,7 +153,7 @@ struct StyledTreeBuilder {
   /// (HTML, section 4.2.5.4).
   static func pageColorSchemes(in dom: DOMTree, document: NodeID) -> ColorSchemeValue {
     for node in dom.descendants(of: document)
-    where dom.localName(of: node) == "meta" && dom.namespaceURI(of: node) == Namespace.html {
+    where dom.localName(of: node) == "meta" && dom.namespaceURI(of: node) == .htmlNamespace {
       guard dom.attribute("name", of: node)?.asciiLowercased() == "color-scheme",
         let content = dom.attribute("content", of: node),
         let schemes = ColorSchemeProperty.parse(content: content)

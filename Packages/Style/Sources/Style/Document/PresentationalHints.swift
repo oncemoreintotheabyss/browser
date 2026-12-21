@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// The attribute mappings of the HTML Standard, section 15.3.7 ("Lists"),
 /// that need parsing and so cannot be user-agent rules: `li value` as
@@ -6,7 +7,7 @@ import DOM
 /// `counter-reset` of `list-item`.
 enum PresentationalHints {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
-    guard dom.namespaceURI(of: element) == Namespace.html else { return [] }
+    guard dom.namespaceURI(of: element) == .htmlNamespace else { return [] }
     switch dom.localName(of: element) {
     case "img", "object":
       return ImageDimensions.declarations(of: element, in: dom)
@@ -55,7 +56,7 @@ enum PresentationalHints {
     var items: [NodeID] = []
     var pending = Array(dom.children(of: list).reversed())
     while let node = pending.popLast() {
-      guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == Namespace.html else {
+      guard dom.kind(of: node) == .element, dom.namespaceURI(of: node) == .htmlNamespace else {
         continue
       }
       let name = dom.localName(of: node)

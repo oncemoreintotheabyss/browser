@@ -150,7 +150,7 @@ public struct DOMSelectorTree: SelectorTree {
 
   @inlinable
   public func isHTMLElementInHTMLDocument(_ element: NodeID) -> Bool {
-    tree.namespaceURI(of: element) == Namespace.html
+    tree.namespaceURI(of: element) == .htmlNamespace
       && tree.isHTMLDocument(tree.nodeDocument(of: element))
   }
 
@@ -165,7 +165,7 @@ public struct DOMSelectorTree: SelectorTree {
     if states[element]?.contains(state) == true { return true }
     switch state {
     case .anyLink, .link:
-      guard tree.namespaceURI(of: element) == Namespace.html else { return false }
+      guard tree.namespaceURI(of: element) == .htmlNamespace else { return false }
       let name = tree.localName(of: element)
       return (name == "a" || name == "area")
         && tree.attribute(localName: "href", namespace: nil, of: element) != nil
@@ -173,7 +173,7 @@ public struct DOMSelectorTree: SelectorTree {
       return isChecked(element)
     case .defined:
       return !(tree.localName(of: element) ?? "").contains("-")
-        || tree.namespaceURI(of: element) != Namespace.html
+        || tree.namespaceURI(of: element) != .htmlNamespace
     default:
       return false
     }
@@ -219,7 +219,7 @@ public struct DOMSelectorTree: SelectorTree {
   /// `selected`. The embedder passes `.checked` in `states` once a user
   /// has changed one.
   private func isChecked(_ element: NodeID) -> Bool {
-    guard tree.namespaceURI(of: element) == Namespace.html else { return false }
+    guard tree.namespaceURI(of: element) == .htmlNamespace else { return false }
     switch tree.localName(of: element) {
     case "input":
       let type = tree.attribute(localName: "type", namespace: nil, of: element)?.lowercased()
@@ -233,11 +233,11 @@ public struct DOMSelectorTree: SelectorTree {
   }
 
   private func declaredLanguage(of element: NodeID) -> String? {
-    if let value = tree.attribute(localName: "lang", namespace: Namespace.xml, of: element) {
+    if let value = tree.attribute(localName: "lang", namespace: .xmlNamespace, of: element) {
       return value
     }
     let namespace = tree.namespaceURI(of: element)
-    guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
+    guard namespace == .htmlNamespace || namespace == .svgNamespace else { return nil }
     return tree.attribute(localName: "lang", namespace: nil, of: element)
   }
 }

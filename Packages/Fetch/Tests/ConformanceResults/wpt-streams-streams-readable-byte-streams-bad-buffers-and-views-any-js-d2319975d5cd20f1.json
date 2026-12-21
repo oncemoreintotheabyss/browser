@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt streams",
   "package" : "Fetch",
-  "passing" : 0,
+  "passing" : 24,
   "path" : "streams/readable-byte-streams/bad-buffers-and-views.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 24
+
   },
-  "skipped" : 24,
+  "skipped" : 0,
   "spec" : "streams",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 24,
   "upstreamTotal" : 24
 }

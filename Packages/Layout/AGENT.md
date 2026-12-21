@@ -151,6 +151,7 @@ The ratchet is ConformanceRunner's (`CheckLayoutRatchet` is its adapter): the pa
 Each `img` takes the natural size of the file its `src` names in the checkout (`CheckLayoutImages`, decoded with Images); a `data:` URL, an `object`, and SVG are not loaded.
 Most failures are vertical writing modes and `last baseline` (all that is left of `abspos/`).
 Results go to the conformance report as "wpt css-flexbox" under CSS.
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`CheckLayoutRatchet.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 DocumentParser, DOM, Images, JSLexer, and Style are dependencies of the test target only.
 
 For everything else, until then:

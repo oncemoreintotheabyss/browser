@@ -28,7 +28,8 @@ final class WPTPageFetcher: ResourceFetching {
     }
     self.ports = ports
     fetcher = Fetcher(
-      network: UsualPortsNetwork(network: try server.network(), ports: ports),
+      network: UsualPortsNetwork(
+        network: WPTResendingNetwork(network: try server.network()), ports: ports),
       cookieStore: InMemoryCookieStore(),
       javaScriptSyntax: JSParserSyntaxCheck())
     let url = try #require(WebURL(pageURL))

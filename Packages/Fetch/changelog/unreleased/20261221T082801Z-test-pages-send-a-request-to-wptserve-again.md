@@ -1,0 +1,1 @@
+- Test pages send a request to wptserve again when its connection was never made, so a stalled connect under load no longer fails a whole page.

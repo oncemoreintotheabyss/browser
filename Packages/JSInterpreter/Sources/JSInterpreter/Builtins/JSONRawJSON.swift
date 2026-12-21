@@ -18,11 +18,10 @@ extension JSRuntime {
     if first == 0x7B || first == 0x5B {
       throw runtime.makeError(.syntaxError, "JSON.rawJSON: the text is an object or an array")
     }
-    var parser = JSONParser(units)
     do {
-      _ = try parser.parseText(&runtime)
+      _ = try runtime.parseJSONText(units, keepsRecords: false)
     } catch {
-      throw runtime.makeError(.syntaxError, "JSON.rawJSON: \(error.message)")
+      throw runtime.makeError(.syntaxError, "JSON.rawJSON: \(error)")
     }
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }

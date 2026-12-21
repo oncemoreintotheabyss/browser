@@ -17,24 +17,23 @@ extension JSRuntime {
   /// ECMA-262 section 25.5.1: <https://tc39.es/ecma262/#sec-json.parse>
   static func jsonParse(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow) -> JSValue {
     let units = try runtime.stringUnits(runtime.argument(call, 0))
-    var parser = JSONParser(units)
     let reviver = runtime.argument(call, 1)
-    parser.keepsRecords = runtime.heap.isCallable(reviver)
-    let value: JSValue
+    let keepsRecords = runtime.heap.isCallable(reviver)
+    let parsed: JSONParsedText
     do {
-      value = try parser.parseText(&runtime)
+      parsed = try runtime.parseJSONText(units, keepsRecords: keepsRecords)
     } catch {
-      throw runtime.makeError(.syntaxError, "JSON.parse: \(error.message)")
+      throw runtime.makeError(.syntaxError, "JSON.parse: \(error)")
     }
-    guard parser.keepsRecords else { return value }
+    guard keepsRecords else { return parsed.value }
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
-    for recordValue in parser.recordValues { _ = runtime.heap.root(recordValue) }
+    for recordValue in parsed.recordValues { _ = runtime.heap.root(recordValue) }
     let root = runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype)
     _ = runtime.heap.root(.object(root))
     let emptyKey = runtime.heap.propertyKey(runtime.heap.makeString(""))
-    try runtime.createDataPropertyOrThrow(root, emptyKey, value)
-    return try runtime.internalizeJSONProperty(root, emptyKey, reviver, parser.record)
+    try runtime.createDataPropertyOrThrow(root, emptyKey, parsed.value)
+    return try runtime.internalizeJSONProperty(root, emptyKey, reviver, parsed.record)
   }
 
   /// InternalizeJSONProperty ( holder, name, reviver, parseRecord ): the

@@ -1,0 +1,1 @@
+- JSON.parse, JSON.rawJSON, and JSON.stringify read and quote JSON with Infra's parser and QuoteJSONString; JSInterpreter's own copies are gone.

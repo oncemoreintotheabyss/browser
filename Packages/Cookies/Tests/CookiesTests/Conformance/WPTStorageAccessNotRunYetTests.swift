@@ -8,8 +8,10 @@ import WPTSubtests
 /// subtests counted, and the "wpt storage-access-api" row measures the whole suite.
 @Suite struct WPTStorageAccessNotRunYetTests {
   @Test func reportsEveryTestFile() throws {
-    let files = try WPTTestDirectory(path: "storage-access-api", suiteFolder: Suite.url("wpt"))
-      .testFiles()
+    let files = try WPTTestDirectory(
+      path: "storage-access-api", suiteFolder: Suite.url("wpt"),
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders
+    ).testFiles()
 
     #expect(!files.isEmpty)
     for file in files {

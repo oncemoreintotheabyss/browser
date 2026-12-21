@@ -1,0 +1,1 @@
+- Added home-grown rows: ReportRow(isHomeGrown:) reads its tests from Tests/Fixtures/ and marks its record homeGrown.

@@ -1,0 +1,1 @@
+- Added the Infra area for rows that measure the Infra Standard.

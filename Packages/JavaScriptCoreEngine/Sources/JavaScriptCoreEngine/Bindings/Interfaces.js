@@ -5,22 +5,30 @@
 
   bindings.interfaces = {};
 
-  // Exposes an interface object on the global: writable, configurable, not enumerable.
+  // Exposes an interface object on the global: writable, configurable, not enumerable. Its
+  // members defined by then become enumerable.
   bindings.expose = function (name, constructor) {
     bindings.interfaces[name] = constructor;
     Object.defineProperty(globalThis, name, { value: constructor, writable: true, configurable: true });
+    bindings.enumerateMembers(constructor);
   };
 
-  // Makes an interface's attributes and operations enumerable, as Web IDL defines them;
-  // a class leaves its methods and accessors not enumerable.
+  function enumerateOwn(object, skipped) {
+    for (const name of Object.getOwnPropertyNames(object)) {
+      if (skipped.includes(name)) continue;
+      const descriptor = Object.getOwnPropertyDescriptor(object, name);
+      if (descriptor.enumerable || !descriptor.configurable) continue;
+      Object.defineProperty(object, name, { ...descriptor, enumerable: true });
+    }
+  }
+
+  // Makes an interface's attributes and operations, regular and static, enumerable, as Web IDL
+  // defines them; a class leaves its methods and accessors not enumerable. Symbol-keyed
+  // members, such as @@iterator, stay as they are.
   // https://webidl.spec.whatwg.org/#es-attributes
   bindings.enumerateMembers = function (constructor) {
-    for (const name of Object.getOwnPropertyNames(constructor.prototype)) {
-      if (name === "constructor") continue;
-      const descriptor = Object.getOwnPropertyDescriptor(constructor.prototype, name);
-      if (descriptor.enumerable || !descriptor.configurable) continue;
-      Object.defineProperty(constructor.prototype, name, { ...descriptor, enumerable: true });
-    }
+    enumerateOwn(constructor.prototype, ["constructor"]);
+    enumerateOwn(constructor, ["length", "name", "prototype"]);
   };
 
   // The constructor of an interface that has none for scripts.

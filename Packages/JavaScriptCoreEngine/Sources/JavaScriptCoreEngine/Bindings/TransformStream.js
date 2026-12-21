@@ -300,8 +300,6 @@
     get writable() { return check(streams, this).writable; }
   }
 
-  bindings.enumerateMembers(TransformStream);
-  bindings.enumerateMembers(TransformStreamDefaultController);
   for (const [constructor, tag] of [
     [TransformStream, "TransformStream"],
     [TransformStreamDefaultController, "TransformStreamDefaultController"],

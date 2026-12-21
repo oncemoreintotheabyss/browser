@@ -28,7 +28,6 @@
     get loaded() { return this.#loaded; }
     get total() { return this.#total; }
   }
-  bindings.enumerateMembers(ProgressEvent);
   Object.defineProperty(ProgressEvent.prototype, Symbol.toStringTag, { value: "ProgressEvent", configurable: true });
 
   bindings.expose("ProgressEvent", ProgressEvent);

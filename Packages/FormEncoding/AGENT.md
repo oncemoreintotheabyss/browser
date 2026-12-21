@@ -36,6 +36,7 @@ Their tests are hand-written from the standards' algorithms, one file per encodi
 The page's `URLSearchParams` and form bodies reach this package through `PageForms`, its `URL` reaches WebURL through `PageURLs`, and its `Request` and `Response` reach Fetch's header rules and MIMESniffing's parser through `PageHeaderRules` and `PageMIMETypes`.
 `script/bootstrap` fetches the `url` and `resources` folders at WebURL's pinned commit.
 The ratchet is ConformanceRunner's: a file's cases are its upstream subtests, named by `WPTSubtests`, the page's results matched to them by name, a subtest the page does not register skipped, and the harness's own case added when it does not complete cleanly.
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTRatchet.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 It reports each file as `wpt url URLSearchParams`; expected failures would go in `Tests/ExpectedFailures/wpt/url/<upstream file>.txt`, and there are none.
 
 The subtests that need no binding are also ported by hand into `Tests/FormEncodingTests/WPT/`, one file per upstream file, and checked directly against this package's `URLSearchParams` without being reported.

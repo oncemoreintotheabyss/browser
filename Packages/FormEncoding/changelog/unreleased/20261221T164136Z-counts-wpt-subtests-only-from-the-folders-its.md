@@ -1,0 +1,1 @@
+- Counts WPT subtests only from the folders its bootstrap fetches.

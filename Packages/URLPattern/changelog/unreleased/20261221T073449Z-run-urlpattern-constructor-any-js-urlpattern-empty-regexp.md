@@ -1,0 +1,1 @@
+- Run urlpattern-constructor.any.js, urlpattern-empty-regexp-group.html, and urlpattern-hasregexpgroups.any.js whole in JavaScriptCore, replacing their Swift ports.

@@ -24,12 +24,13 @@ The standard's API, `Sendable` and `Hashable`:
   `match(_:)` matches a `WebURL`, as other standards do.
 
 It consumes WebURL (`WebURL`, `URLComponentCanonicalizer`, and `SpecialScheme`), JSRegExp (`JSRegExpPattern` and `JSRegExpMatcher`), and Infra (its code point classes).
-Its tests use WPTSubtests.
+Its tests use WPTSubtests, and WPTTestharness with JavaScriptCoreEngine to run pages whole.
 
 ## Conformance
 
 The `urlpattern` folder of web-platform-tests, reported under the name `wpt urlpattern`.
-`URLPatternConformanceTests` runs `urlpatterntestdata.json` as `urlpattern.any.js` does, once for it and once for its `urlpattern.https.any.js` twin, each with its own list of expected failures; `URLPatternPortedConformanceTests` ports the files whose cases are written in the script.
+`URLPatternConformanceTests` runs `urlpatterntestdata.json` as `urlpattern.any.js` does, once for it and once for its `urlpattern.https.any.js` twin, each with its own list of expected failures.
+`URLPatternPageTests` runs the files whose cases are written in the script whole, through WPTTestharness in JavaScriptCore with this package behind the page's `URLPattern` class.
 
 They run `urlpattern.any.js` (`urlpatterntestdata.json`, and its loading subtest), `urlpattern.https.any.js` (the same), `urlpattern-constructor.any.js`, `urlpattern-empty-regexp-group.html`, and `urlpattern-hasregexpgroups.any.js`.
 How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-urlpattern/).

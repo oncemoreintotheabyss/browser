@@ -63,5 +63,10 @@ struct FakeStyleDeclarations: StyleDeclarationParsing {
     declarations(setting: property, to: value) != nil
   }
 
-  func supports(condition: String) -> Bool { false }
+  /// Only `(property: value)`.
+  func supports(condition: String) -> Bool {
+    guard condition.hasPrefix("("), condition.hasSuffix(")") else { return false }
+    let declaration = declarations(in: String(condition.dropFirst().dropLast()))
+    return declaration.count == 1
+  }
 }

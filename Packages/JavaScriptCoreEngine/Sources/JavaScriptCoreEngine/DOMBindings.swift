@@ -53,6 +53,7 @@ final class DOMBindings {
     "Document",
     "DOMParser",
     "CSSStyleDeclaration",
+    "CSS",
     "Window",
     "Location",
     "Timers",

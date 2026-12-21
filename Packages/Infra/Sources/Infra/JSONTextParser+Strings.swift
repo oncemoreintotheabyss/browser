@@ -1,24 +1,24 @@
 extension JSONTextParser {
-  /// A string literal, without its quotes and with its escapes decoded. A lone surrogate, which
-  /// only an escape can give, becomes U+FFFD.
-  mutating func parseString() throws(Failure) -> String {
+  /// A string literal's code units, without its quotes and with its escapes decoded. A lone
+  /// surrogate, which only an escape can give, is kept.
+  mutating func parseString() throws(JSONTextFailure) -> [UInt16] {
     position += 1
     var result: [UInt16] = []
     while let unit = current {
       position += 1
       switch unit {
-      case 0x22: return String(decoding: result, as: UTF16.self)
+      case 0x22: return result
       case 0x5C: result.append(try parseEscape())
-      case 0x00..<0x20: throw Failure()
+      case 0x00..<0x20: throw failure("Bad control character in string literal")
       default: result.append(unit)
       }
     }
-    throw Failure()
+    throw failure("Unterminated string in JSON")
   }
 
   /// The code unit an escape after its `\` stands for.
-  private mutating func parseEscape() throws(Failure) -> UInt16 {
-    guard let unit = current else { throw Failure() }
+  private mutating func parseEscape() throws(JSONTextFailure) -> UInt16 {
+    guard let unit = current else { throw failure("Bad escaped character") }
     position += 1
     switch unit {
     case 0x22, 0x2F, 0x5C: return unit
@@ -28,20 +28,21 @@ extension JSONTextParser {
     case 0x72: return 0x0D
     case 0x74: return 0x09
     case 0x75: return try parseHexadecimalCodeUnit()
-    default: throw Failure()
+    default: throw failure("Bad escaped character")
     }
   }
 
   /// The four hex digits of a `\u` escape.
-  private mutating func parseHexadecimalCodeUnit() throws(Failure) -> UInt16 {
+  private mutating func parseHexadecimalCodeUnit() throws(JSONTextFailure) -> UInt16 {
+    guard position + 4 <= units.count else { throw failure("Bad Unicode escape") }
     var value: UInt16 = 0
-    for _ in 0..<4 {
-      guard let unit = current, unit < 0x80,
-        let digit = Unicode.Scalar(UInt8(unit)).hexadecimalDigitValue
-      else { throw Failure() }
+    for unit in units[position..<position + 4] {
+      guard unit < 0x80, let digit = Unicode.Scalar(UInt8(unit)).hexadecimalDigitValue else {
+        throw failure("Bad Unicode escape")
+      }
       value = value << 4 | digit
-      position += 1
     }
+    position += 4
     return value
   }
 }

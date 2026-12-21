@@ -6,11 +6,15 @@ import WPTSubtests
 /// run yet with its subtests counted, so the "wpt urlpattern" row measures
 /// the whole suite.
 @Suite struct WPTURLPatternNotRunYetTests {
-  /// The test files `URLPatternConformanceTests` runs through the data file
-  /// they read, and those `URLPatternPortedConformanceTests` ports.
+  /// The test files `URLPatternConformanceTests` and
+  /// `URLPatternTentativeConformanceTests` run through the data file they
+  /// read, and those `URLPatternPortedConformanceTests` ports.
   static let runThroughTheirData: Set<String> = [
+    "urlpattern/urlpattern-compare.tentative.any.js",
+    "urlpattern/urlpattern-compare.tentative.https.any.js",
     "urlpattern/urlpattern-constructor.any.js",
     "urlpattern/urlpattern-empty-regexp-group.html",
+    "urlpattern/urlpattern-generate.tentative.any.js",
     "urlpattern/urlpattern-hasregexpgroups.any.js",
     "urlpattern/urlpattern.any.js",
     "urlpattern/urlpattern.https.any.js",

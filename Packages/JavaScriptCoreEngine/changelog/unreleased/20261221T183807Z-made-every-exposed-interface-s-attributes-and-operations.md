@@ -1,0 +1,1 @@
+- Made every exposed interface's attributes and operations, regular and static, enumerable, as Web IDL defines them.

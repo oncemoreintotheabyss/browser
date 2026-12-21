@@ -30,14 +30,6 @@ FormData interface: new FormData(form, submitter) must inherit property "getAll(
 FormData interface: new FormData(form, submitter) must inherit property "has(USVString)" with the proper type
 FormData interface: new FormData(form, submitter) must inherit property "set(USVString, Blob, optional USVString)" with the proper type
 FormData interface: new FormData(form, submitter) must inherit property "set(USVString, USVString)" with the proper type
-FormData interface: operation append(USVString, Blob, optional USVString)
-FormData interface: operation append(USVString, USVString)
-FormData interface: operation delete(USVString)
-FormData interface: operation get(USVString)
-FormData interface: operation getAll(USVString)
-FormData interface: operation has(USVString)
-FormData interface: operation set(USVString, Blob, optional USVString)
-FormData interface: operation set(USVString, USVString)
 FormData must be primary interface of new FormData(form)
 FormData must be primary interface of new FormData(form, submitter)
 Stringification of new FormData(form)

@@ -1,0 +1,1 @@
+- Ratchet runs an unexpected failure once more and fails only if it fails again.

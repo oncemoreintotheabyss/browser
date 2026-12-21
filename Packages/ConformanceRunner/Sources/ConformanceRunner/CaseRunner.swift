@@ -46,6 +46,19 @@ struct CaseRunner<Adapter: SuiteAdapter> {
     return run
   }
 
+  /// Runs the cases with these IDs again, as `run` runs them, for their outcomes by ID.
+  func rerun(_ ids: Set<String>, _ body: Body) async -> [String: Outcome] {
+    guard let cases = try? adapter.cases() else { return [:] }
+    let errataByID = Dictionary(errata.map { ($0.id, $0) }) { first, _ in first }
+    var outcomes: [String: Outcome] = [:]
+    var problems: [String] = []
+    for testCase in cases where ids.contains(testCase.id) && notSupported[testCase.id] == nil {
+      outcomes[testCase.id] = await outcome(
+        of: testCase, erratum: errataByID[testCase.id], body, problems: &problems)
+    }
+    return outcomes
+  }
+
   private func failedDiscovery(_ message: String) -> Run {
     Run(results: [CaseResult(id: row.path, outcome: .error(message))])
   }

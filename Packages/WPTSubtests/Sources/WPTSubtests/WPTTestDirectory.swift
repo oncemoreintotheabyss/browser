@@ -12,9 +12,14 @@ public struct WPTTestDirectory: Sendable {
   /// The root of the checkout.
   public var suiteFolder: URL
 
-  public init(path: String, suiteFolder: URL) {
+  /// The folders the package fetched, which its files read their scripts from, or `nil` for
+  /// every folder: `WPTTestFile.fetchedFolders`.
+  public var fetchedFolders: [String]?
+
+  public init(path: String, suiteFolder: URL, fetchedFolders: [String]? = nil) {
     self.path = path
     self.suiteFolder = suiteFolder
+    self.fetchedFolders = fetchedFolders
   }
 
   /// Folders whose files are never tests, wherever they are.
@@ -31,11 +36,13 @@ public struct WPTTestDirectory: Sendable {
   /// test nor a reftest is something a test opens, not a test. Manual tests,
   /// which a person runs, are left out.
   public func testFiles() throws -> [WPTTestFile] {
-    try candidatePaths().sorted().map { WPTTestFile(path: $0, suiteFolder: suiteFolder) }
-      .filter { file in
-        if file.path.hasSuffix(".js") { return true }
-        return try file.kind() != .other
-      }
+    try candidatePaths().sorted().map {
+      WPTTestFile(path: $0, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
+    }
+    .filter { file in
+      if file.path.hasSuffix(".js") { return true }
+      return try file.kind() != .other
+    }
   }
 
   /// Each test file's subtests, by its path.

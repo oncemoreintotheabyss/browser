@@ -29,4 +29,14 @@ import WPTSubtests
     #expect(counts["example/reftest.html"]?.count == 1)
     #expect(counts["example/nested/deeper.window.js"]?.names == ["a test in a nested folder"])
   }
+
+  @Test func itsFilesReadOnlyFromTheFetchedFolders() throws {
+    let fetched = WPTTestDirectory(
+      path: "example", suiteFolder: WPTSubtestCounterTests.suiteFolder,
+      fetchedFolders: ["example"])
+    let counts = try fetched.subtestCounts()
+
+    #expect(counts["example/data.any.js"]?.isExact == false)
+    #expect(counts["example/sync.any.js"]?.isExact == true)
+  }
 }

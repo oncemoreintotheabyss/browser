@@ -1,6 +1,7 @@
 import DOM
 import DocumentParser
 import Foundation
+import Infra
 
 /// One test from an html5lib tree-construction `.dat` file. The format is described in
 /// `Suites/wpt/html/syntax/parsing/resources/README.md`.
@@ -64,12 +65,12 @@ struct HTML5LibTreeConstructionCase {
   /// The context element a `#document-fragment` line names: `td`, `svg path`, `math mi`.
   private static func context(named name: String) -> (namespace: String, localName: String) {
     if name.hasPrefix("svg ") {
-      return (Namespace.svg, String(name.dropFirst(4)))
+      return (String.svgNamespace, String(name.dropFirst(4)))
     }
     if name.hasPrefix("math ") {
-      return (Namespace.mathML, String(name.dropFirst(5)))
+      return (String.mathMLNamespace, String(name.dropFirst(5)))
     }
-    return (Namespace.html, name)
+    return (String.htmlNamespace, name)
   }
 }
 

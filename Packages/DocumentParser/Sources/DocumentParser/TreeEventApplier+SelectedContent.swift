@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// Keeping `selectedcontent` elements a copy of their `select`'s selected option while
 /// parsing. https://html.spec.whatwg.org/multipage/form-elements.html#the-selectedcontent-element
@@ -123,7 +124,7 @@ extension TreeEventApplier {
     if dom.isHTMLElement(node, namedOneOf: ["embed", "frame", "iframe", "object", "script"]) {
       return true
     }
-    return dom.kind(of: node) == .element && dom.namespaceURI(of: node) == Namespace.svg
+    return dom.kind(of: node) == .element && dom.namespaceURI(of: node) == .svgNamespace
       && dom.localName(of: node) == "script"
   }
 }

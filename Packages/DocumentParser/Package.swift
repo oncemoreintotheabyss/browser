@@ -38,7 +38,7 @@ let package = Package(
     ),
     .testTarget(
       name: "DocumentParserTests",
-      dependencies: ["ConformanceRunner", "DOM", "DocumentParser", "HTMLParser"],
+      dependencies: ["ConformanceRunner", "DOM", "DocumentParser", "HTMLParser", "Infra"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

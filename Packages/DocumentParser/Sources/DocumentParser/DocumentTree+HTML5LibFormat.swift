@@ -59,8 +59,8 @@ extension DocumentTree {
   private func html5libTagName(of element: NodeID) -> String {
     let localName = dom.localName(of: element) ?? ""
     switch dom.namespaceURI(of: element) {
-    case Namespace.mathML: return "math \(localName)"
-    case Namespace.svg: return "svg \(localName)"
+    case String.mathMLNamespace: return "math \(localName)"
+    case String.svgNamespace: return "svg \(localName)"
     default: return localName
     }
   }
@@ -77,9 +77,9 @@ extension DocumentTree {
 
   private func html5libAttributeName(_ attribute: Attribute) -> String {
     switch attribute.namespace {
-    case Namespace.xlink: "xlink \(attribute.localName)"
-    case Namespace.xml: "xml \(attribute.localName)"
-    case Namespace.xmlns: "xmlns \(attribute.localName)"
+    case String.xlinkNamespace: "xlink \(attribute.localName)"
+    case String.xmlNamespace: "xml \(attribute.localName)"
+    case String.xmlnsNamespace: "xmlns \(attribute.localName)"
     default: attribute.localName
     }
   }

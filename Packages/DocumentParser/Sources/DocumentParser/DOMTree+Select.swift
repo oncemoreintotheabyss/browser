@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// What the `select` element's algorithms read from the tree: its list of options, which
 /// option is selected, and its nearest ancestor `select`.
@@ -11,12 +12,12 @@ import DOM
 /// https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element
 extension DOMTree {
   func isHTMLElement(_ node: NodeID, named localName: String) -> Bool {
-    kind(of: node) == .element && namespaceURI(of: node) == Namespace.html
+    kind(of: node) == .element && namespaceURI(of: node) == String.htmlNamespace
       && self.localName(of: node) == localName
   }
 
   func isHTMLElement(_ node: NodeID, namedOneOf localNames: Set<String>) -> Bool {
-    guard kind(of: node) == .element, namespaceURI(of: node) == Namespace.html,
+    guard kind(of: node) == .element, namespaceURI(of: node) == String.htmlNamespace,
       let localName = localName(of: node)
     else { return false }
     return localNames.contains(localName)

@@ -1,21 +1,22 @@
 import DOM
 import HTMLParser
+import Infra
 
 /// Converts between the parser's namespace enums and the DOM's namespace strings.
 enum NamespaceMapping {
   static func uri(of namespace: HTMLNamespace) -> String {
     switch namespace {
-    case .html: Namespace.html
-    case .mathML: Namespace.mathML
-    case .svg: Namespace.svg
+    case .html: .htmlNamespace
+    case .mathML: .mathMLNamespace
+    case .svg: .svgNamespace
     }
   }
 
   static func uri(of namespace: HTMLAttributeNamespace) -> String {
     switch namespace {
-    case .xlink: Namespace.xlink
-    case .xml: Namespace.xml
-    case .xmlns: Namespace.xmlns
+    case .xlink: .xlinkNamespace
+    case .xml: .xmlNamespace
+    case .xmlns: .xmlnsNamespace
     }
   }
 
@@ -23,18 +24,18 @@ enum NamespaceMapping {
   /// creates elements in.
   static func elementNamespace(_ uri: String?) -> HTMLNamespace? {
     switch uri {
-    case Namespace.html: .html
-    case Namespace.mathML: .mathML
-    case Namespace.svg: .svg
+    case String.htmlNamespace: .html
+    case String.mathMLNamespace: .mathML
+    case String.svgNamespace: .svg
     default: nil
     }
   }
 
   static func attributeNamespace(_ uri: String?) -> HTMLAttributeNamespace? {
     switch uri {
-    case Namespace.xlink: .xlink
-    case Namespace.xml: .xml
-    case Namespace.xmlns: .xmlns
+    case String.xlinkNamespace: .xlink
+    case String.xmlNamespace: .xml
+    case String.xmlnsNamespace: .xmlns
     default: nil
     }
   }

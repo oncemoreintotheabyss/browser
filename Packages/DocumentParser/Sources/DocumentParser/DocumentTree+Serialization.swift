@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// The HTML fragment serialization algorithm: what `innerHTML` returns for an element of an
 /// HTML document. https://html.spec.whatwg.org/multipage/parsing.html#serialising-html-fragments
@@ -119,7 +120,8 @@ extension DocumentTree {
 
   private func tagName(of element: NodeID) -> String {
     switch dom.namespaceURI(of: element) {
-    case Namespace.html, Namespace.mathML, Namespace.svg: dom.localName(of: element) ?? ""
+    case String.htmlNamespace, String.mathMLNamespace, String.svgNamespace:
+      dom.localName(of: element) ?? ""
     default: dom.tagName(of: element) ?? ""
     }
   }
@@ -136,10 +138,10 @@ extension DocumentTree {
   private static func serializedName(of attribute: Attribute) -> String {
     switch attribute.namespace {
     case nil: attribute.localName
-    case Namespace.xml: "xml:\(attribute.localName)"
-    case Namespace.xmlns where attribute.localName == "xmlns": "xmlns"
-    case Namespace.xmlns: "xmlns:\(attribute.localName)"
-    case Namespace.xlink: "xlink:\(attribute.localName)"
+    case String.xmlNamespace: "xml:\(attribute.localName)"
+    case String.xmlnsNamespace where attribute.localName == "xmlns": "xmlns"
+    case String.xmlnsNamespace: "xmlns:\(attribute.localName)"
+    case String.xlinkNamespace: "xlink:\(attribute.localName)"
     default: attribute.qualifiedName
     }
   }

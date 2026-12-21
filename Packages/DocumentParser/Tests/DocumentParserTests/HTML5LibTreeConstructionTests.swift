@@ -2,6 +2,7 @@ import ConformanceRunner
 import DOM
 import DocumentParser
 import Foundation
+import Infra
 import Testing
 
 /// The conformance ratchet, on ConformanceRunner: every html5lib tree-construction test,
@@ -25,17 +26,17 @@ import Testing
 
   /// Context elements that start a fragment parser in each of its different ways.
   static let contexts: [(namespace: String, localName: String)] = [
-    (Namespace.html, "body"),
-    (Namespace.html, "colgroup"),
-    (Namespace.html, "frameset"),
-    (Namespace.html, "head"),
-    (Namespace.html, "html"),
-    (Namespace.html, "select"),
-    (Namespace.html, "table"),
-    (Namespace.html, "template"),
-    (Namespace.html, "tr"),
-    (Namespace.mathML, "mi"),
-    (Namespace.svg, "svg"),
+    (String.htmlNamespace, "body"),
+    (String.htmlNamespace, "colgroup"),
+    (String.htmlNamespace, "frameset"),
+    (String.htmlNamespace, "head"),
+    (String.htmlNamespace, "html"),
+    (String.htmlNamespace, "select"),
+    (String.htmlNamespace, "table"),
+    (String.htmlNamespace, "template"),
+    (String.htmlNamespace, "tr"),
+    (String.mathMLNamespace, "mi"),
+    (String.svgNamespace, "svg"),
   ]
 
   /// Every input of the suite, parsed as a fragment into a real element in every kind of

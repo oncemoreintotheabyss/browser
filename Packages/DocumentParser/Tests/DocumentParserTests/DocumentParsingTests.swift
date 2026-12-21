@@ -1,5 +1,6 @@
 import DOM
 import DocumentParser
+import Infra
 import Testing
 
 @Suite struct DocumentParsingTests {
@@ -60,10 +61,10 @@ import Testing
     let document = tree.parseDocument("<svg viewbox='0 0 1 1'><a xlink:href=x></a></svg>")
 
     let svg = tree.dom.elements(withTagName: "svg", in: document)[0]
-    #expect(tree.dom.namespaceURI(of: svg) == Namespace.svg)
+    #expect(tree.dom.namespaceURI(of: svg) == .svgNamespace)
     #expect(tree.dom.attribute(localName: "viewBox", namespace: nil, of: svg) == "0 0 1 1")
     let link = tree.dom.children(of: svg)[0]
-    #expect(tree.dom.attribute(localName: "href", namespace: Namespace.xlink, of: link) == "x")
+    #expect(tree.dom.attribute(localName: "href", namespace: .xlinkNamespace, of: link) == "x")
   }
 
   @Test func parsesNoscriptByTheScriptingFlag() {

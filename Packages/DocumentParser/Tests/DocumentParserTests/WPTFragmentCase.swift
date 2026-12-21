@@ -1,6 +1,7 @@
 import DOM
 import DocumentParser
 import Foundation
+import Infra
 
 /// One subtest of a web-platform-tests page that sets `innerHTML` and reads the result, ported
 /// to a fixture in `Tests/Fixtures/WPT/<upstream path>.json`.
@@ -72,7 +73,7 @@ struct WPTFragmentCase: Decodable {
     in document: NodeID
   ) -> NodeID? {
     if let localName = context.create {
-      return tree.dom.createElement(localName: localName, namespace: Namespace.html, in: document)
+      return tree.dom.createElement(localName: localName, namespace: .htmlNamespace, in: document)
     }
     guard let id = context.id else { return nil }
     return tree.dom.element(withID: id, in: root) ?? tree.dom.element(withID: id, in: document)

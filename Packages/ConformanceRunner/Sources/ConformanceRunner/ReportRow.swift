@@ -6,6 +6,7 @@ public struct ReportRow: Hashable, Sendable {
     case css = "CSS"
     case encoding = "Encoding"
     case html = "HTML"
+    case infra = "Infra"
     case javaScript = "JavaScript"
     case networking = "Networking"
     case text = "Text"

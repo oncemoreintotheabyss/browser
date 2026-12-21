@@ -8,6 +8,10 @@ struct HomeGrownRowTests {
     name: "home-grown infra", area: .text, suite: "infra", path: "json/cases.json",
     isHomeGrown: true)
 
+  @Test func infraHasAnAreaOfItsOwn() {
+    #expect(ReportRow.Area.infra.rawValue == "Infra")
+  }
+
   @Test func aRowIsUpstreamUnlessMarked() {
     #expect(!SampleCase.row.isHomeGrown)
     #expect(row.isHomeGrown)

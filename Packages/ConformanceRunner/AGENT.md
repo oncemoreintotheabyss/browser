@@ -29,7 +29,7 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
 - `ReportRow(name:area:suite:path:spec:standing:isHomeGrown:)`: the report row and the upstream file or directory it measures.
   `isHomeGrown` marks a row of tests written in this repo: its `suite` is a folder in the package's `Tests/Fixtures/`, its record's `revision` is `home-grown`, and its record says `homeGrown`, so the site can mark it.
   Once its tests are upstreamed, the row moves to the upstream suite and drops the mark.
-  `ReportRow.Area` lists the report's areas.
+  `ReportRow.Area` lists the report's areas; `infra` is for the Infra Standard's rows.
   `spec`, optional, is the browser-specs shortname of the spec the row measures, which the report uses to show the spec's standing upstream.
   `standing`, optional, is the standing of every case that gives none of its own.
 - `CaseStanding`: `.proposal` (a test262 feature below stage 4, or `staging/`) or `.tentative` (web-platform-tests' `.tentative.` files and `tentative/` folders), for a case whose standing differs from its row's spec.

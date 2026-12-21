@@ -3,10 +3,9 @@ import WPTPageFetching
 
 /// web-platform-tests' `streams/` files, run whole through `WPTTestharness` as
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
-/// `ReadableStream`, `WritableStream`, and `pipeTo()` are a body's streams. Byte streams with
-/// BYOB readers and `TransformStream` fail until the bindings have them (#1473). The files
-/// whose every subtest needs those, transfers, frames, or workers are not run yet
-/// (`WPTNotRunYetTests` counts them).
+/// `ReadableStream` (byte streams and BYOB readers included), `WritableStream`, and `pipeTo()`
+/// are a body's streams. The files whose every subtest needs transfers, frames, or workers are
+/// not run yet (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTStreamsTests {
@@ -22,8 +21,14 @@ struct WPTStreamsTests {
     "streams/piping/pipe-through.any.js",
     "streams/piping/then-interception.any.js",
     "streams/piping/throwing-options.any.js",
+    "streams/readable-byte-streams/bad-buffers-and-views.any.js",
+    "streams/readable-byte-streams/construct-byob-request.any.js",
     "streams/readable-byte-streams/crashtests/tee-locked-stream.any.js",
+    "streams/readable-byte-streams/enqueue-with-detached-buffer.any.js",
     "streams/readable-byte-streams/general.any.js",
+    "streams/readable-byte-streams/non-transferable-buffers.any.js",
+    "streams/readable-byte-streams/patched-global.any.js",
+    "streams/readable-byte-streams/read-min.any.js",
     "streams/readable-byte-streams/respond-after-enqueue.any.js",
     "streams/readable-byte-streams/tee.any.js",
     "streams/readable-byte-streams/templated.any.js",

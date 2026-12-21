@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt streams",
   "package" : "Fetch",
-  "passing" : 0,
+  "passing" : 16,
   "path" : "streams/readable-byte-streams/construct-byob-request.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 16
+
   },
-  "skipped" : 16,
+  "skipped" : 0,
   "spec" : "streams",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 16,
   "upstreamTotal" : 16
 }

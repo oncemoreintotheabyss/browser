@@ -1,0 +1,1 @@
+- A CSP violation report's deprecated serialization keeps the spec's key order, through Infra's JSON serializer instead of Foundation's sorted dictionary.

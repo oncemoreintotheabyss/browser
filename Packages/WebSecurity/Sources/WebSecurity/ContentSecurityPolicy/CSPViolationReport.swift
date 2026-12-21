@@ -1,4 +1,6 @@
 import Foundation
+import Infra
+import JSNumerics
 import WebURL
 
 /// What "report a violation" sends and fires (section 5.5), as data. The caller fires the
@@ -60,24 +62,25 @@ public struct CSPViolationReport: Sendable, Hashable, Codable {
   ///
   /// https://w3c.github.io/webappsec-csp/#deprecated-serialize-violation
   public var deprecatedSerialization: Data {
-    var body: [String: Any] = [
-      "document-uri": documentURL,
-      "referrer": referrer,
-      "blocked-uri": blockedURL,
-      "effective-directive": effectiveDirective,
-      "violated-directive": effectiveDirective,
-      "original-policy": originalPolicy,
-      "disposition": disposition,
-      "status-code": statusCode,
-      "script-sample": sample,
+    var body: InfraValue.OrderedMap = [
+      "document-uri": .string(documentURL),
+      "referrer": .string(referrer),
+      "blocked-uri": .string(blockedURL),
+      "effective-directive": .string(effectiveDirective),
+      "violated-directive": .string(effectiveDirective),
+      "original-policy": .string(originalPolicy),
+      "disposition": .string(disposition),
+      "status-code": .number(Double(statusCode)),
+      "script-sample": .string(sample),
     ]
     if let sourceFile {
-      body["source-file"] = sourceFile
-      body["line-number"] = lineNumber
-      body["column-number"] = columnNumber
+      body["source-file"] = .string(sourceFile)
+      body["line-number"] = .number(Double(lineNumber))
+      body["column-number"] = .number(Double(columnNumber))
     }
-    let object: [String: Any] = ["csp-report": body]
-    return (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])) ?? Data()
+    let report: InfraValue.OrderedMap = ["csp-report": .orderedMap(body)]
+    let bytes = InfraValue.orderedMap(report).serializeToJSONBytes { numberToString($0) }
+    return Data(bytes)
   }
 }
 

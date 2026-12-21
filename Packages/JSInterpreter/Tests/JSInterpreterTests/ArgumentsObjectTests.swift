@@ -24,6 +24,19 @@ import Testing
           + ".get } f()", "function"
       ),
       ("function f(a) { return arguments.callee === f } f()", "true"),
+      (
+        "function f() { return Object.prototype.toString.call(arguments) } f()",
+        "[object Arguments]"
+      ),
+      (
+        "function f() { 'use strict'; return Object.prototype.toString.call(arguments) } f()",
+        "[object Arguments]"
+      ),
+      (
+        "function f() { delete arguments.callee; return Object.prototype.toString.call(arguments) }"
+          + " f()", "[object Arguments]"
+      ),
+      ("Object.prototype.toString.call({ callee: 1 })", "[object Object]"),
     ] as [(String, String)])
   func arguments(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)

@@ -169,12 +169,12 @@ extension JSRuntime {
   private mutating func builtinTag(of object: JSObject) throws(JSThrow) -> String {
     if try isArray(.object(object)) { return "Array" }
     if heap.isCallable(.object(object)) { return "Function" }
-    if heap.getOwnProperty(object, keys.callee) != nil { return "Arguments" }
     switch heap.internalSlots(of: object).flatMap({ InternalSlotKind(rawValue: $0.kind) }) {
     case .booleanData: return "Boolean"
     case .dateValue: return "Date"
     case .errorData: return "Error"
     case .numberData: return "Number"
+    case .parameterMap: return "Arguments"
     case .regExp: return "RegExp"
     case .stringData: return "String"
     default: return "Object"

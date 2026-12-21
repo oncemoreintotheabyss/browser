@@ -1,0 +1,1 @@
+- String.prototype.isWellFormed and toWellFormed use Infra's scalar value string check and convert.

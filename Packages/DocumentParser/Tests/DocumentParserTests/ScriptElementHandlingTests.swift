@@ -1,6 +1,7 @@
 import DOM
 import DocumentParser
 import Foundation
+import Infra
 import Testing
 
 /// Records each script the parser pauses at, with what the document held at that moment.
@@ -33,7 +34,7 @@ private struct AppendingScripts: ScriptElementHandling {
   mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
     let document = tree.dom.nodeDocument(of: script)
     guard let parent = tree.dom.parent(of: script) else { return }
-    let paragraph = tree.dom.createElement(localName: "p", namespace: Namespace.html, in: document)
+    let paragraph = tree.dom.createElement(localName: "p", namespace: .htmlNamespace, in: document)
     tree.dom.setAttribute(Attribute(localName: "id", value: "added"), on: paragraph)
     _ = try? tree.dom.append(paragraph, to: parent)
   }

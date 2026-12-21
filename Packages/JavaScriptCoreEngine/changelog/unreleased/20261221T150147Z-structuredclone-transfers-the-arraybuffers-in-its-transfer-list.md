@@ -1,0 +1,1 @@
+- structuredClone() transfers the ArrayBuffers in its transfer list.

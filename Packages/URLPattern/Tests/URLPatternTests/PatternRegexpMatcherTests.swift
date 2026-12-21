@@ -9,6 +9,17 @@ import Testing
     #expect(matcher.exec("ab c") == nil)
   }
 
+  @Test func stopsAtJSRegExpsDefaultStepLimit() throws {
+    let matcher = try PatternRegexpMatcher(source: "^(a+)+$", ignoresCase: false)
+    #expect(matcher.stepLimit == 100_000_000)
+  }
+
+  @Test func treatsReachingTheStepLimitAsNoMatch() throws {
+    let matcher = try PatternRegexpMatcher(source: "^(a+)+$", ignoresCase: false, stepLimit: 10_000)
+    let input = String(repeating: "a", count: 40) + "b"
+    #expect(matcher.exec(input) == nil)
+  }
+
   @Test func returnsNoCapturesForAnExpressionWithoutGroups() throws {
     let matcher = try PatternRegexpMatcher(source: "^\\/foo$", ignoresCase: false)
     #expect(matcher.exec("/foo") == [])

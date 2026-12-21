@@ -1,5 +1,6 @@
 import DOM
 import DocumentParser
+import Infra
 
 /// Writes a tree as an indented outline, one node per line, two spaces per level: elements
 /// as start tags with their attributes in order, text in quotes with escapes so it stays on
@@ -53,9 +54,9 @@ struct TreeOutline {
     let localName = dom.localName(of: element) ?? ""
     let name: String
     switch dom.namespaceURI(of: element) {
-    case Namespace.html: name = localName
-    case Namespace.mathML: name = "math:\(localName)"
-    case Namespace.svg: name = "svg:\(localName)"
+    case String.htmlNamespace: name = localName
+    case String.mathMLNamespace: name = "math:\(localName)"
+    case String.svgNamespace: name = "svg:\(localName)"
     default: name = dom.tagName(of: element) ?? localName
     }
     let attributes = dom.attributes(of: element).map {

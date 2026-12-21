@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 78,
+  "expectedFailures" : 4,
   "name" : "wpt streams",
   "package" : "Fetch",
-  "passing" : 23,
+  "passing" : 97,
   "path" : "streams/readable-byte-streams/general.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

@@ -1,1 +1,0 @@
-byobRequest.respond() after enqueue() with double read should not crash

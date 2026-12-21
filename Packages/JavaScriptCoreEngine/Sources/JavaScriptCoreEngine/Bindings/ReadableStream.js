@@ -1,6 +1,7 @@
 // ReadableStream with its default controller and reader, tee(), and async iteration. A
-// "bytes" stream is accepted but runs as a default stream of Uint8Array chunks: there is no
-// BYOB reader. pipeTo() and pipeThrough() write to a WritableStream, from WritableStream.js.
+// "bytes" stream's controller, BYOB reader, and tee are ReadableByteStream.js's, through
+// bindings.readableStreams. pipeTo() and pipeThrough() write to a WritableStream, from
+// WritableStream.js.
 // https://streams.spec.whatwg.org/#rs-class
 (function (native, bindings) {
   "use strict";
@@ -32,12 +33,17 @@
 
   const isObject = (value) => (typeof value === "object" && value !== null) || typeof value === "function";
 
+  // A reader's pending requests: read requests for a default reader, read-into requests for a
+  // BYOB reader.
+  const pendingRequests = (reader) => (reader.isBYOB ? reader.readIntoRequests : reader.readRequests);
+
   // https://streams.spec.whatwg.org/#readable-stream-close
   function close(stream) {
     stream.state = "closed";
     const reader = stream.reader;
     if (reader === undefined) return;
     reader.closed.resolve(undefined);
+    if (reader.isBYOB) return;
     const requests = reader.readRequests.splice(0);
     for (const request of requests) request.close();
   }
@@ -50,7 +56,7 @@
     if (reader === undefined) return;
     reader.closed.reject(reason);
     handled(reader.closed.promise);
-    const requests = reader.readRequests.splice(0);
+    const requests = pendingRequests(reader).splice(0);
     for (const request of requests) request.error(reason);
   }
 
@@ -60,12 +66,12 @@
     if (stream.state === "closed") return Promise.resolve(undefined);
     if (stream.state === "errored") return Promise.reject(stream.storedError);
     close(stream);
-    const controller = stream.controller;
-    controller.queue = [];
-    controller.queueTotalSize = 0;
-    const result = controller.cancelAlgorithm(reason);
-    clearAlgorithms(controller);
-    return result.then(() => undefined);
+    const reader = stream.reader;
+    if (reader !== undefined && reader.isBYOB) {
+      const requests = reader.readIntoRequests.splice(0);
+      for (const request of requests) request.close(undefined);
+    }
+    return stream.controller.cancelSteps(reason).then(() => undefined);
   }
 
   function clearAlgorithms(controller) {
@@ -141,6 +147,34 @@
     callPullIfNeeded(controller);
   }
 
+  // https://streams.spec.whatwg.org/#rs-default-controller-private-pull
+  function pullSteps(controller, request) {
+    const stream = controller.stream;
+    if (controller.queue.length > 0) {
+      const { chunk, size } = controller.queue.shift();
+      controller.queueTotalSize = Math.max(0, controller.queueTotalSize - size);
+      if (controller.closeRequested && controller.queue.length === 0) {
+        clearAlgorithms(controller);
+        close(stream);
+      } else {
+        callPullIfNeeded(controller);
+      }
+      request.chunk(chunk);
+    } else {
+      stream.reader.readRequests.push(request);
+      callPullIfNeeded(controller);
+    }
+  }
+
+  // https://streams.spec.whatwg.org/#rs-default-controller-private-cancel
+  function cancelSteps(controller, reason) {
+    controller.queue = [];
+    controller.queueTotalSize = 0;
+    const result = controller.cancelAlgorithm(reason);
+    clearAlgorithms(controller);
+    return result;
+  }
+
   // https://streams.spec.whatwg.org/#readable-stream-default-reader-read
   function read(reader, request) {
     const stream = reader.stream;
@@ -150,21 +184,7 @@
     } else if (stream.state === "errored") {
       request.error(stream.storedError);
     } else {
-      const controller = stream.controller;
-      if (controller.queue.length > 0) {
-        const { chunk, size } = controller.queue.shift();
-        controller.queueTotalSize = Math.max(0, controller.queueTotalSize - size);
-        if (controller.closeRequested && controller.queue.length === 0) {
-          clearAlgorithms(controller);
-          close(stream);
-        } else {
-          callPullIfNeeded(controller);
-        }
-        request.chunk(chunk);
-      } else {
-        reader.readRequests.push(request);
-        callPullIfNeeded(controller);
-      }
+      stream.controller.pullSteps(request);
     }
   }
 
@@ -178,7 +198,9 @@
     return result.promise;
   }
 
-  // https://streams.spec.whatwg.org/#readable-stream-reader-generic-release
+  // https://streams.spec.whatwg.org/#readable-stream-reader-generic-release, then erroring the
+  // reader's pending requests as releasing a default or BYOB reader does.
+  // https://streams.spec.whatwg.org/#abstract-opdef-readablestreamdefaultreaderrelease
   function release(reader) {
     const stream = reader.stream;
     const reason = new TypeError("The reader's lock was released");
@@ -189,9 +211,10 @@
       reader.closed.reject(reason);
     }
     handled(reader.closed.promise);
+    stream.controller.releaseSteps();
     stream.reader = undefined;
     reader.stream = undefined;
-    const requests = reader.readRequests.splice(0);
+    const requests = pendingRequests(reader).splice(0);
     for (const request of requests) request.error(reason);
   }
 
@@ -219,11 +242,23 @@
     }
   }
 
+  // A default reader's record, or undefined for any other object.
+  const defaultReaderOf = (object) => {
+    const reader = readers.get(object);
+    return reader !== undefined && !reader.isBYOB ? reader : undefined;
+  };
+
+  function checkDefaultReader(object) {
+    const reader = defaultReaderOf(object);
+    if (reader === undefined) throw new TypeError("Illegal invocation");
+    return reader;
+  }
+
   class ReadableStreamDefaultReader {
     constructor(streamObject) {
       const stream = check(streams, streamObject);
       if (stream.reader !== undefined) throw new TypeError("The stream is locked");
-      const reader = { stream, readRequests: [], closed: deferred() };
+      const reader = { stream, isBYOB: false, readRequests: [], closed: deferred() };
       stream.reader = reader;
       if (stream.state === "closed") reader.closed.resolve(undefined);
       if (stream.state === "errored") {
@@ -233,22 +268,22 @@
       readers.set(this, reader);
     }
 
-    get closed() { return check(readers, this).closed.promise; }
+    get closed() { return checkDefaultReader(this).closed.promise; }
 
     read() {
-      const reader = readers.get(this);
+      const reader = defaultReaderOf(this);
       if (reader === undefined) return Promise.reject(new TypeError("Illegal invocation"));
       if (reader.stream === undefined) return Promise.reject(new TypeError("The reader is released"));
       return readPromise(reader);
     }
 
     releaseLock() {
-      const reader = check(readers, this);
+      const reader = checkDefaultReader(this);
       if (reader.stream !== undefined) release(reader);
     }
 
     cancel(reason = undefined) {
-      const reader = readers.get(this);
+      const reader = defaultReaderOf(this);
       if (reader === undefined) return Promise.reject(new TypeError("Illegal invocation"));
       if (reader.stream === undefined) return Promise.reject(new TypeError("The reader is released"));
       return cancel(reader.stream, reason);
@@ -274,6 +309,13 @@
     return value;
   }
 
+  // https://streams.spec.whatwg.org/#initialize-readable-stream
+  function initialize(object) {
+    const stream = { state: "readable", reader: undefined, storedError: undefined, disturbed: false };
+    streams.set(object, stream);
+    return stream;
+  }
+
   class ReadableStream {
     // https://streams.spec.whatwg.org/#rs-constructor
     constructor(underlyingSource = undefined, strategy = undefined) {
@@ -281,17 +323,24 @@
         throw new TypeError("The underlying source must be an object");
       }
       const source = underlyingSource ?? {};
+      const autoAllocateChunkSize = bindings.autoAllocateChunkSize(source.autoAllocateChunkSize);
       const cancelMethod = method(source, "cancel");
       const pullMethod = method(source, "pull");
       const startMethod = method(source, "start");
       const type = source.type === undefined ? undefined : `${source.type}`;
       if (type !== undefined && type !== "bytes") throw new TypeError(`"${type}" is not a stream type`);
       const { highWaterMark, size } = strategyOf(strategy, type === "bytes" ? 0 : 1);
-      if (type === "bytes" && strategy?.size !== undefined) throw new RangeError("A byte stream has no size");
-      const stream = { state: "readable", reader: undefined, storedError: undefined, disturbed: false };
-      streams.set(this, stream);
+      const stream = initialize(this);
+      if (type === "bytes") {
+        if (strategy?.size !== undefined) throw new RangeError("A byte stream has no size");
+        bindings.setUpByteStreamFromSource(stream, source, {
+          cancelMethod, pullMethod, startMethod, highWaterMark, autoAllocateChunkSize,
+        });
+        return;
+      }
       const controllerObject = new ReadableStreamDefaultController(making);
       const controller = {
+        isByteController: false,
         stream, queue: [], queueTotalSize: 0, started: false, closeRequested: false,
         pullAgain: false, pulling: false, highWaterMark, sizeAlgorithm: size,
         pullAlgorithm: () => {
@@ -310,6 +359,9 @@
             return Promise.reject(thrown);
           }
         },
+        pullSteps: (request) => pullSteps(controller, request),
+        cancelSteps: (reason) => cancelSteps(controller, reason),
+        releaseSteps: () => {},
       };
       stream.controller = controller;
       controllers.set(controllerObject, controller);
@@ -335,11 +387,9 @@
         throw new TypeError("The options must be an object");
       }
       const mode = options?.mode;
-      if (mode !== undefined) {
-        if (`${mode}` !== "byob") throw new TypeError(`"${mode}" is not a reader mode`);
-        throw new TypeError("BYOB readers are not supported");
-      }
-      return acquireReader(this);
+      if (mode === undefined) return acquireReader(this);
+      if (`${mode}` !== "byob") throw new TypeError(`"${mode}" is not a reader mode`);
+      return new bindings.interfaces.ReadableStreamBYOBReader(this);
     }
 
     // https://streams.spec.whatwg.org/#rs-pipe-through
@@ -373,8 +423,10 @@
       return pipe(this, destinationObject, options_);
     }
 
+    // https://streams.spec.whatwg.org/#readable-stream-tee
     tee() {
-      check(streams, this);
+      const stream = check(streams, this);
+      if (stream.controller.isByteController) return bindings.byteStreamTee(this);
       return tee(this, false);
     }
 
@@ -578,7 +630,9 @@
     });
     return branches;
   }
-  bindings.teeForClone = (streamObject) => tee(streamObject, true);
+  bindings.teeForClone = (streamObject) =>
+    streams.get(streamObject).controller.isByteController
+      ? bindings.byteStreamTee(streamObject) : tee(streamObject, true);
 
   // https://streams.spec.whatwg.org/#rs-asynciterator
   const iterations = new WeakMap();
@@ -698,6 +752,21 @@
     if (!canCloseOrEnqueue(controller) || !controller.started) return true;
     if (stream.reader !== undefined && stream.reader.readRequests.length > 0) return false;
     return !(desiredSize(controller) > 0);
+  };
+
+  // For ReadableByteStream.js: the stream and reader records, the algorithms every stream
+  // shares, and a way to set up a stream with a controller of its own.
+  bindings.readableStreams = {
+    streams, readers, making, check, deferred, handled, isObject, method,
+    close, error, cancel, read, release, readPromise, desiredSize, canCloseOrEnqueue,
+    initialize,
+    // A new ReadableStream, its record handed to setUp to give it a controller, as
+    // CreateReadableByteStream makes one without running the constructor.
+    create(setUp) {
+      const object = Object.create(ReadableStream.prototype);
+      setUp(initialize(object));
+      return object;
+    },
   };
 
   bindings.expose("ReadableStream", ReadableStream);

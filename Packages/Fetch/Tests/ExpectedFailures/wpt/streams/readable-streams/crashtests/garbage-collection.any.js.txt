@@ -1,1 +1,0 @@
-Garbage-collecting a stream with a pending BYOB read should not crash

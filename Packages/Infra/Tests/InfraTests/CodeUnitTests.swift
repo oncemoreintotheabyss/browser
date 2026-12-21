@@ -1,24 +1,30 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 @testable import Infra
 
 /// Infra's operations on UTF-16 code units, against
-/// `Tests/Fixtures/infra/CodeUnits/operations.json`.
+/// `Tests/Fixtures/infra/CodeUnits/operations.json`, a home-grown row.
 struct CodeUnitTests {
   static let file = "CodeUnits/operations.json"
 
-  @Test func aScalarValueStringHasNoLoneSurrogate() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "scalarValueString") {
+  static let checks: [String: HomeGrownRow.Check] = [
+    // Converting replaces each lone surrogate with U+FFFD.
+    "convertToScalarValueString": { entry in
       let input = try Fixtures.codeUnits(entry[0])
-      #expect(input.isScalarValueString == entry[1] as? Bool, "\(input)")
-    }
-  }
+      return .comparing(
+        expected: entry[1] as? String, actual: input.convertedToScalarValueString())
+    },
+    // A scalar value string has no lone surrogate.
+    "scalarValueString": { entry in
+      let input = try Fixtures.codeUnits(entry[0])
+      return .comparing(expected: entry[1] as? Bool, actual: input.isScalarValueString)
+    },
+  ]
 
-  @Test func convertingReplacesEachLoneSurrogateWithUFFFD() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "convertToScalarValueString") {
-      let input = try Fixtures.codeUnits(entry[0])
-      #expect(input.convertedToScalarValueString() == entry[1] as? String, "\(input)")
-    }
+  @Test func checksEachOperationInTheFixtures() throws {
+    let results = try HomeGrownRow.results(ofOperationsIn: Self.file, checks: Self.checks)
+    try HomeGrownRow.check(Self.file, results)
   }
 }

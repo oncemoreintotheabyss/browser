@@ -25,6 +25,14 @@ enum Fixtures {
     return try #require(operations[operation] as? [[Any]])
   }
 
+  /// The names of the operations in a fixture file at `path` that maps each operation's name
+  /// to its cases, sorted.
+  static func operations(_ path: String) throws -> [String] {
+    let data = try Data(contentsOf: root.appending(path: path))
+    let operations = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+    return operations.keys.sorted()
+  }
+
   /// A JSON array of numbers as bytes.
   static func bytes(_ value: Any) throws -> [UInt8] {
     try #require(value as? [Int]).map { UInt8($0) }

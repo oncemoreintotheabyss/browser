@@ -1,69 +1,67 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 @testable import Infra
 
-/// Infra's byte operations, against `Tests/Fixtures/infra/Bytes/operations.json`.
+/// Infra's byte operations, against `Tests/Fixtures/infra/Bytes/operations.json`, a home-grown
+/// row.
 struct ByteTests {
   static let file = "Bytes/operations.json"
 
-  @Test func isomorphicDecodeGivesEachByteAsACodePoint() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "isomorphicDecode") {
-      #expect(try Fixtures.bytes(entry[0]).isomorphicDecoded() == entry[1] as? String)
-    }
-  }
-
-  @Test func isomorphicEncodeGivesEachCodePointAsAByte() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "isomorphicEncode") {
+  static let checks: [String: HomeGrownRow.Check] = [
+    // Each ASCII byte as a code point.
+    "asciiDecode": { entry in
+      .comparing(expected: entry[1] as? String, actual: try Fixtures.bytes(entry[0]).asciiDecoded())
+    },
+    // Each ASCII code point as a byte.
+    "asciiEncode": { entry in
       let input = try #require(entry[0] as? String)
-      #expect(input.isomorphicEncoded() == (try Fixtures.bytes(entry[1])))
-    }
-  }
-
-  @Test func asciiDecodeGivesEachASCIIByteAsACodePoint() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "asciiDecode") {
-      let input = try Fixtures.bytes(entry[0])
-      #expect(input.asciiDecoded() == entry[1] as? String, "\(input)")
-    }
-  }
-
-  @Test func asciiEncodeGivesEachASCIICodePointAsAByte() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "asciiEncode") {
-      let input = try #require(entry[0] as? String)
-      #expect(input.asciiEncoded() == (try Fixtures.bytes(entry[1])), "\(input.debugDescription)")
-    }
-  }
-
-  @Test(arguments: ["byteLowercase", "byteUppercase"])
-  func changesTheCaseOfASCIILetterBytes(operation: String) throws {
-    for entry in try Fixtures.cases(Self.file, operation: operation) {
-      let input = try Fixtures.bytes(entry[0])
-      let output = operation == "byteLowercase" ? input.byteLowercased() : input.byteUppercased()
-      #expect(output == (try Fixtures.bytes(entry[1])), "\(input)")
-    }
-  }
-
-  @Test func byteCaseInsensitiveMatchIgnoresOnlyASCIICase() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "byteCaseInsensitive") {
+      return .comparing(expected: try Fixtures.bytes(entry[1]), actual: input.asciiEncoded())
+    },
+    // The UTF-8 of ASCII whitespace: every byte of the list is, or every one is not.
+    "asciiWhitespaceByte": { entry in
+      let bytes = try Fixtures.bytes(entry[0])
+      let expected = try #require(entry[1] as? Bool)
+      return .comparing(
+        expected: bytes.map { _ in expected }, actual: bytes.map(\.isASCIIWhitespaceByte))
+    },
+    // Only ASCII case is ignored.
+    "byteCaseInsensitive": { entry in
       let pair = try #require(entry[0] as? [Any])
       let match = try Fixtures.bytes(pair[0]).isByteCaseInsensitiveMatch(Fixtures.bytes(pair[1]))
-      #expect(match == entry[1] as? Bool, "\(pair)")
-    }
-  }
-
-  @Test func byteLessThanOrdersByEachByteThenByLength() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "byteLessThan") {
+      return .comparing(expected: entry[1] as? Bool, actual: match)
+    },
+    // Ordered by each byte, then by length.
+    "byteLessThan": { entry in
       let pair = try #require(entry[0] as? [Any])
       let lessThan = try Fixtures.bytes(pair[0]).isByteLessThan(Fixtures.bytes(pair[1]))
-      #expect(lessThan == entry[1] as? Bool, "\(pair)")
-    }
-  }
+      return .comparing(expected: entry[1] as? Bool, actual: lessThan)
+    },
+    "byteLowercase": { entry in
+      .comparing(
+        expected: try Fixtures.bytes(entry[1]),
+        actual: try Fixtures.bytes(entry[0]).byteLowercased())
+    },
+    "byteUppercase": { entry in
+      .comparing(
+        expected: try Fixtures.bytes(entry[1]),
+        actual: try Fixtures.bytes(entry[0]).byteUppercased())
+    },
+    // Each byte as a code point.
+    "isomorphicDecode": { entry in
+      .comparing(
+        expected: entry[1] as? String, actual: try Fixtures.bytes(entry[0]).isomorphicDecoded())
+    },
+    // Each code point as a byte.
+    "isomorphicEncode": { entry in
+      let input = try #require(entry[0] as? String)
+      return .comparing(expected: try Fixtures.bytes(entry[1]), actual: input.isomorphicEncoded())
+    },
+  ]
 
-  @Test func asciiWhitespaceBytesAreTheUTF8OfASCIIWhitespace() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "asciiWhitespaceByte") {
-      for byte in try Fixtures.bytes(entry[0]) {
-        #expect(byte.isASCIIWhitespaceByte == entry[1] as? Bool, "\(byte)")
-      }
-    }
+  @Test func checksEachOperationInTheFixtures() throws {
+    let results = try HomeGrownRow.results(ofOperationsIn: Self.file, checks: Self.checks)
+    try HomeGrownRow.check(Self.file, results)
   }
 }

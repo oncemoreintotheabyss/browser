@@ -46,6 +46,8 @@ Its tests use JSNumerics, for the serializer's `numberToString`, and Conformance
 Infra has no conformance suite of its own: web-platform-tests' `infra` folder tests the harness, not this standard.
 Its algorithms are tested here against data files in `Tests/Fixtures/infra/`, one per algorithm, in the shape web-platform-tests uses for shared data (`fetch/data-urls/resources/base64.json`), so that they can be proposed upstream.
 Upstream, they are measured through the suites of the standards that use them.
+Each data file is a home-grown row, `Infra (home-grown)` (`HomeGrownRow`), checked under the ratchet with its cases named by operation and place in the list; a file that maps operations to cases needs a check for every operation it has.
+Every row reports under the Infra area.
 
 The JSON parser and serializer are also measured against two JSON suites, which `script/bootstrap` fetches from the project's forks:
 

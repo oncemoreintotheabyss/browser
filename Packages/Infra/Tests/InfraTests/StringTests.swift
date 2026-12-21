@@ -1,81 +1,80 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 @testable import Infra
 
-/// Infra's string operations, against `Tests/Fixtures/infra/Strings/operations.json`.
+/// Infra's string operations, against `Tests/Fixtures/infra/Strings/operations.json`, a
+/// home-grown row with `SubstringTests`' operations.
 struct StringTests {
   static let file = "Strings/operations.json"
 
-  static let transforms: [(operation: String, apply: @Sendable (String) -> String)] = [
-    ("asciiLowercase", { $0.asciiLowercased() }),
-    ("asciiUppercase", { $0.asciiUppercased() }),
-    ("normalizeNewlines", { $0.normalizingNewlines() }),
-    ("stripAndCollapseASCIIWhitespace", { $0.strippingAndCollapsingASCIIWhitespace() }),
-    ("stripLeadingAndTrailingASCIIWhitespace", { $0.strippingLeadingAndTrailingASCIIWhitespace() }),
-    ("stripNewlines", { $0.strippingNewlines() }),
+  static let transforms: [String: @Sendable (String) -> String] = [
+    "asciiLowercase": { $0.asciiLowercased() },
+    "asciiUppercase": { $0.asciiUppercased() },
+    "normalizeNewlines": { $0.normalizingNewlines() },
+    "stripAndCollapseASCIIWhitespace": { $0.strippingAndCollapsingASCIIWhitespace() },
+    "stripLeadingAndTrailingASCIIWhitespace": { $0.strippingLeadingAndTrailingASCIIWhitespace() },
+    "stripNewlines": { $0.strippingNewlines() },
   ]
 
-  static let splits: [(operation: String, apply: @Sendable (String) -> [String])] = [
-    ("splitOnASCIIWhitespace", { $0.splitOnASCIIWhitespace() }),
-    ("splitOnCommas", { $0.splitOnCommas() }),
+  static let splits: [String: @Sendable (String) -> [String]] = [
+    "splitOnASCIIWhitespace": { $0.splitOnASCIIWhitespace() },
+    "splitOnCommas": { $0.splitOnCommas() },
   ]
 
-  static let comparisons: [(operation: String, apply: @Sendable (String, String) -> Bool)] = [
-    ("asciiCaseInsensitive", { $0.isASCIICaseInsensitiveMatch($1) }),
-    ("codeUnitLessThan", { $0.isCodeUnitLessThan($1) }),
-    ("codeUnitPrefix", { $0.isCodeUnitPrefix(of: $1) }),
-    ("codeUnitSuffix", { $0.isCodeUnitSuffix(of: $1) }),
-    ("identical", { $0.isIdentical(to: $1) }),
+  static let comparisons: [String: @Sendable (String, String) -> Bool] = [
+    "asciiCaseInsensitive": { $0.isASCIICaseInsensitiveMatch($1) },
+    "codeUnitLessThan": { $0.isCodeUnitLessThan($1) },
+    "codeUnitPrefix": { $0.isCodeUnitPrefix(of: $1) },
+    "codeUnitSuffix": { $0.isCodeUnitSuffix(of: $1) },
+    "identical": { $0.isIdentical(to: $1) },
   ]
 
-  static let predicates: [(operation: String, apply: @Sendable (String) -> Bool)] = [
-    ("asciiString", { $0.isASCIIString }),
-    ("isomorphicString", { $0.isIsomorphicString }),
+  static let predicates: [String: @Sendable (String) -> Bool] = [
+    "asciiString": { $0.isASCIIString },
+    "isomorphicString": { $0.isIsomorphicString },
   ]
 
-  @Test(arguments: transforms.map(\.operation))
-  func transformsEachInput(operation: String) throws {
-    let apply = try #require(Self.transforms.first { $0.operation == operation }).apply
-    for entry in try Fixtures.cases(Self.file, operation: operation) {
-      let input = try #require(entry[0] as? String)
-      #expect(apply(input) == entry[1] as? String, "\(input.debugDescription)")
+  /// Every operation of the file: these, and `SubstringTests`'.
+  static var checks: [String: HomeGrownRow.Check] {
+    var checks = SubstringTests.checks
+    for (operation, apply) in transforms {
+      checks[operation] = { entry in
+        let input = try #require(entry[0] as? String)
+        return .comparing(expected: entry[1] as? String, actual: apply(input))
+      }
     }
-  }
-
-  @Test(arguments: predicates.map(\.operation))
-  func classifiesEachInput(operation: String) throws {
-    let apply = try #require(Self.predicates.first { $0.operation == operation }).apply
-    for entry in try Fixtures.cases(Self.file, operation: operation) {
-      let input = try #require(entry[0] as? String)
-      #expect(apply(input) == entry[1] as? Bool, "\(input.debugDescription)")
+    for (operation, apply) in splits {
+      checks[operation] = { entry in
+        let input = try #require(entry[0] as? String)
+        return .comparing(expected: entry[1] as? [String], actual: apply(input))
+      }
     }
-  }
-
-  @Test(arguments: splits.map(\.operation))
-  func splitsEachInput(operation: String) throws {
-    let apply = try #require(Self.splits.first { $0.operation == operation }).apply
-    for entry in try Fixtures.cases(Self.file, operation: operation) {
-      let input = try #require(entry[0] as? String)
-      #expect(apply(input) == entry[1] as? [String], "\(input.debugDescription)")
+    for (operation, apply) in comparisons {
+      checks[operation] = { entry in
+        let pair = try #require(entry[0] as? [String])
+        return .comparing(expected: entry[1] as? Bool, actual: apply(pair[0], pair[1]))
+      }
     }
-  }
-
-  @Test func strictlySplitsEachInputOnItsDelimiter() throws {
-    for entry in try Fixtures.cases(Self.file, operation: "strictlySplit") {
+    for (operation, apply) in predicates {
+      checks[operation] = { entry in
+        let input = try #require(entry[0] as? String)
+        return .comparing(expected: entry[1] as? Bool, actual: apply(input))
+      }
+    }
+    checks["strictlySplit"] = { entry in
       let arguments = try #require(entry[0] as? [String])
       let delimiter = try #require(arguments[1].unicodeScalars.first)
-      #expect(arguments[0].strictlySplit(on: delimiter) == entry[1] as? [String], "\(arguments)")
+      return .comparing(
+        expected: entry[1] as? [String], actual: arguments[0].strictlySplit(on: delimiter))
     }
+    return checks
   }
 
-  @Test(arguments: comparisons.map(\.operation))
-  func comparesEachPair(operation: String) throws {
-    let apply = try #require(Self.comparisons.first { $0.operation == operation }).apply
-    for entry in try Fixtures.cases(Self.file, operation: operation) {
-      let pair = try #require(entry[0] as? [String])
-      #expect(apply(pair[0], pair[1]) == entry[1] as? Bool, "\(pair)")
-    }
+  @Test func checksEachOperationInTheFixtures() throws {
+    let results = try HomeGrownRow.results(ofOperationsIn: Self.file, checks: Self.checks)
+    try HomeGrownRow.check(Self.file, results)
   }
 
   @Test func collectingAdvancesThePositionPastWhatItCollected() {

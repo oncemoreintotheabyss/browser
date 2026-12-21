@@ -1,28 +1,38 @@
+import ConformanceRunner
 import Foundation
 import JSNumerics
 import Testing
 
 @testable import Infra
 
-/// Infra's JSON parsing and serializing, against `Tests/Fixtures/infra/JSON`.
+/// Infra's JSON parsing and serializing, against `Tests/Fixtures/infra/JSON`, each file a
+/// home-grown row.
 struct JSONTests {
   /// Each case is `[input, value]`, the value tagged (`TaggedInfraValue`), or null for failure.
   @Test func parsesEachInputInTheFixtures() throws {
-    for entry in try Fixtures.cases("JSON/parse.json") {
+    let path = "JSON/parse.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let input = try #require(entry[0] as? String)
       let expected = entry[1] is NSNull ? nil : try TaggedInfraValue.value(entry[1])
-      #expect(InfraValue.parseJSONString(input) == expected, "\(input.debugDescription)")
+      return .comparing(expected: expected, actual: InfraValue.parseJSONString(input))
     }
+    try HomeGrownRow.check(path, results)
   }
 
-  /// Each case is `[value, output]`, the value tagged (`TaggedInfraValue`).
+  /// Each case is `[value, output]`, the value tagged (`TaggedInfraValue`), serialized both to
+  /// a string and to bytes.
   @Test func serializesEachValueInTheFixtures() throws {
-    for entry in try Fixtures.cases("JSON/serialize.json") {
+    let path = "JSON/serialize.json"
+    let results = HomeGrownRow.results(try Fixtures.cases(path)) { entry in
       let value = try TaggedInfraValue.value(entry[0])
       let expected = try #require(entry[1] as? String)
-      #expect(value.serializeToJSONString { numberToString($0) } == expected, "\(value)")
-      #expect(value.serializeToJSONBytes { numberToString($0) } == Array(expected.utf8))
+      let string = value.serializeToJSONString { numberToString($0) }
+      let bytes = value.serializeToJSONBytes { numberToString($0) }
+      let expectedBytes = Array(expected.utf8)
+      return .comparing(
+        expected: [expectedBytes, expectedBytes], actual: [Array(string.utf8), bytes])
     }
+    try HomeGrownRow.check(path, results)
   }
 
   /// Each case's input is parsed, serialized, and parsed again, which must give the same value.

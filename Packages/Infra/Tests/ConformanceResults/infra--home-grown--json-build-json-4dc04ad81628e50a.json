@@ -1,0 +1,20 @@
+{
+  "area" : "Infra",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "homeGrown" : true,
+  "name" : "Infra (home-grown)",
+  "package" : "Infra",
+  "passing" : 9,
+  "path" : "JSON/build.json",
+  "revision" : "home-grown",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "infra",
+  "suite" : "infra",
+  "total" : 9,
+  "upstreamTotal" : 9
+}

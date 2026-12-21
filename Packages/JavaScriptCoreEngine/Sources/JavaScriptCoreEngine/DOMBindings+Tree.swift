@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// Native functions that read the tree's shape: which node is where, and what kind it is.
 ///
@@ -77,7 +78,7 @@ extension DOMBindings {
     case .processingInstruction: return "ProcessingInstruction"
     case .text: return "Text"
     case .element:
-      return dom.namespaceURI(of: node) == Namespace.html ? "HTMLElement" : "Element"
+      return dom.namespaceURI(of: node) == .htmlNamespace ? "HTMLElement" : "Element"
     }
   }
 

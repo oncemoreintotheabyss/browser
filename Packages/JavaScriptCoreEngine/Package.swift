@@ -17,11 +17,11 @@ let package = Package(
   dependencies: [
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
-    .package(path: "../ScriptEngineInterface"),
-    // Tests only: the page's form encodings, base64, MIME type parser, text encodings, URL
-    // parser, and URL patterns, behind the host's seams.
-    .package(path: "../FormEncoding"),
     .package(path: "../Infra"),
+    .package(path: "../ScriptEngineInterface"),
+    // Tests only: the page's form encodings, MIME type parser, text encodings, URL parser, and
+    // URL patterns, behind the host's seams.
+    .package(path: "../FormEncoding"),
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../URLPattern"),
@@ -30,7 +30,7 @@ let package = Package(
   targets: [
     .target(
       name: "JavaScriptCoreEngine",
-      dependencies: ["DOM", "DocumentParser", "ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "Infra", "ScriptEngineInterface"],
       resources: [
         .copy("Bindings")
       ],

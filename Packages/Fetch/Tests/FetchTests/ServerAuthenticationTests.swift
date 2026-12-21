@@ -1,5 +1,6 @@
 import Synchronization
 import Testing
+import WPTPageFetching
 import WebURL
 
 @testable import Fetch

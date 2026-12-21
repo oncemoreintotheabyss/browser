@@ -1,4 +1,5 @@
 import Testing
+import WPTPageFetching
 
 /// web-platform-tests' `FileAPI/` files that test `Blob` and `File`, a body's types, run whole
 /// through `WPTTestharness` as `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where

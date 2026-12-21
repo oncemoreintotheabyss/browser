@@ -7,9 +7,9 @@ import WebURL
 /// store: its host names connect to 127.0.0.1, and its test certificate authority is the only
 /// one trusted for them.
 ///
-/// Internal on purpose: only tests (`@testable import Fetch`) can make one, so the app can
-/// never resolve these names locally or trust this authority.
-struct TestServerAccess: Sendable {
+/// Package access on purpose: only this package's targets (its tests and `WPTPageFetching`)
+/// can make one, so the app can never resolve these names locally or trust this authority.
+package struct TestServerAccess: Sendable {
   /// The domains served, such as `web-platform.test`; their subdomains are served too.
   var domains: [String]
   /// The certificate authority's certificate, DER-encoded.
@@ -17,7 +17,7 @@ struct TestServerAccess: Sendable {
 
   /// - Parameter certificateAuthorityPEM: The authority's certificate in PEM; nil when it
   ///   holds none.
-  init?(domains: [String], certificateAuthorityPEM pem: String) {
+  package init?(domains: [String], certificateAuthorityPEM pem: String) {
     let body = pem.split(whereSeparator: \.isNewline)
       .drop { $0 != "-----BEGIN CERTIFICATE-----" }
       .dropFirst()

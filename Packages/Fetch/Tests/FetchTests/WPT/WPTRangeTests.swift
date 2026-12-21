@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import WPTPageFetching
 
 @testable import Fetch
 

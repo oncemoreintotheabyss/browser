@@ -1,4 +1,4 @@
-@testable import Fetch
+import Fetch
 
 /// Sends a test page's request again when its connection to wptserve was never made.
 ///

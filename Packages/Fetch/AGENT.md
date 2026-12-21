@@ -43,6 +43,12 @@ Exposed, all `Sendable`:
 - `HTTPNetwork`: the protocol under "HTTP-network fetch", `send(_ request: Request) async throws -> Response`, which must not follow redirects.
   `NetworkFrameworkHTTP` is the real one (`timeout`), speaking HTTP/2 to an `https` server that chooses `h2` by ALPN and HTTP/1.1 otherwise; a thrown `NetworkError` keeps its kind.
 
+Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
+
+- `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
+- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through, by way of a `Fetcher` (see Conformance).
+- `WPTServerError`, what they throw.
+
 Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), `WebSecurity` (`CSPList`, `CSPRequest`, `InsecureRequestsPolicy`, `MixedContent`, `HSTSStore`), `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`), `HPACK` (HTTP/2 header compression), `Infra` (forgiving-base64, isomorphic decode and encode, ASCII whitespace), and `Zstandard` (`ZstandardDecoder`, for `zstd`).
 Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), Compression (DEFLATE and Brotli), and Network.framework from the system.
 

@@ -12,7 +12,13 @@ let package = Package(
     .library(
       name: "Fetch",
       targets: ["Fetch"]
-    )
+    ),
+    // Test support for other packages: a WPTTestharness page fetcher that reaches the run's
+    // wptserve through Fetcher.
+    .library(
+      name: "WPTPageFetching",
+      targets: ["WPTPageFetching"]
+    ),
   ],
   dependencies: [
     // Tests only: the conformance ratchets.
@@ -38,6 +44,7 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
+    // WPTPageFetching and the tests: what a page fetches through.
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../TextEncoding"),
     .package(path: "../WPTTestharness"),
@@ -53,13 +60,20 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    .target(
+      name: "WPTPageFetching",
+      dependencies: ["Cookies", "Fetch", "ScriptEngineInterface", "WebURL"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
     .testTarget(
       name: "FetchTests",
       dependencies: [
         "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
         "HTMLParser", "Infra",
         "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "TextEncoding",
-        "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
+        "WebSecurity", "WebURL", "WPTPageFetching", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

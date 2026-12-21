@@ -1,4 +1,5 @@
 import Testing
+import WPTPageFetching
 
 /// web-platform-tests' top-level `cors/` pages that use `XMLHttpRequest` or `fetch()` and need no
 /// frames or script elements, run whole through `WPTTestharness` as `WPTXMLHttpRequestTests`

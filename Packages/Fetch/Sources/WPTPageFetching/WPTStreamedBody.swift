@@ -1,6 +1,5 @@
+import Fetch
 import ScriptEngineInterface
-
-@testable import Fetch
 
 /// A response's body as a test page reads it: read from `Fetcher`'s body stream ahead of the
 /// page, up to `bufferLimit` bytes, as a browser's network layer reads into a buffer, so a

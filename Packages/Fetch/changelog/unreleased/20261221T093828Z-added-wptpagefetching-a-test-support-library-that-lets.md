@@ -1,0 +1,1 @@
+- Added WPTPageFetching, a test-support library that lets other packages' WPTTestharness pages fetch from wptserve through Fetcher.

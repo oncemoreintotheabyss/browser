@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import WPTPageFetching
 import WebURL
 
 /// `makeRequestURL(key, origins)` from web-platform-tests' `fetch/metadata/resources/helper.sub.js`

@@ -1,0 +1,1 @@
+- Reported only the ported subtests of mislabeled-binary-resource.tentative.window.js, whose fetch() subtest Fetch now reports.

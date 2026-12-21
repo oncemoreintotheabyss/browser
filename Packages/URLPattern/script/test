@@ -3,4 +3,6 @@ set -e
 cd "$(dirname "$0")/.."
 
 ../../script/ensure-bootstrapped
-swift test
+# Some page files fetch their data from web-platform-tests' wptserve, run beside the
+# tests on ports of this run's own.
+../../script/wpt-server swift test

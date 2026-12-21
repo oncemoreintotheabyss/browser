@@ -1,0 +1,1 @@
+- urlpattern.any.js and its https twin run whole, fetching their data from wptserve, in place of the Swift data driver.

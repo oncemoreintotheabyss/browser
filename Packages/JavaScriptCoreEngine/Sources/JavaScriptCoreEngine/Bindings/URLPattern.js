@@ -113,6 +113,51 @@
     get hasRegExpGroups() {
       return native.urlPatternHasRegExpGroups(pattern(this));
     }
+
+    // Proposed, not in the standard: which of two patterns' component is more specific.
+    // https://github.com/whatwg/urlpattern/issues/61
+    static compareComponent(component, left, right) {
+      const name = componentName(component);
+      const compiled = [left, right].map((value) =>
+        pattern(patterns.has(value) ? value : new URLPattern(value)));
+      return native.compareURLPatternComponent(name, compiled[0], compiled[1]);
+    }
+
+    // Proposed, not in the standard: the component's pattern with its named groups filled in.
+    // https://github.com/whatwg/urlpattern/issues/73
+    generate(component, groups) {
+      const compiled = pattern(this);
+      const name = componentName(component);
+      const record = stringRecord(groups);
+      const answer = native.generateURLPattern(compiled, name, record.names, record.values);
+      if (answer[0] === "error") throw new TypeError(answer[1]);
+      return answer[1];
+    }
+  }
+
+  // A URLPatternComponent enumeration value.
+  // https://webidl.spec.whatwg.org/#es-enumeration
+  function componentName(value) {
+    const name = `${value}`;
+    if (!components.includes(name)) throw new TypeError(`"${name}" is not a URL pattern component`);
+    return name;
+  }
+
+  // A record<USVString, USVString>: an object's own enumerable string keys and their values.
+  // https://webidl.spec.whatwg.org/#es-record
+  function stringRecord(value) {
+    if (value === undefined || value === null) return { names: [], values: [] };
+    if (!isObject(value)) throw new TypeError("groups must be an object");
+    const names = [];
+    const values = [];
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string") continue;
+      const descriptor = Reflect.getOwnPropertyDescriptor(value, key);
+      if (descriptor === undefined || !descriptor.enumerable) continue;
+      names.push(bindings.usvString(key));
+      values.push(bindings.usvString(value[key]));
+    }
+    return { names, values };
   }
 
   for (const name of components) {

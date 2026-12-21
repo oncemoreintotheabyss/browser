@@ -42,6 +42,32 @@ extension DOMBindings {
         return .strings(["error", error.message])
       }
     }
+    installProposedURLPatternFunctions()
+  }
+
+  /// The proposed `compareComponent()` and `generate()`, not in the standard.
+  private func installProposedURLPatternFunctions() {
+    // `compareURLPatternComponent(component, left, right)`: -1, 0, or 1.
+    define("compareURLPatternComponent") { arguments in
+      guard let component = URLPatternComponent(rawValue: arguments.string(0)),
+        let left = arguments.urlPattern(1)?.pattern, let right = arguments.urlPattern(2)?.pattern
+      else { return .number(0) }
+      return .number(left.compareComponent(component, with: right))
+    }
+    // `generateURLPattern(pattern, component, names, values)`: `["ok", generated]`, or
+    // `["error", message]` for a `TypeError`.
+    define("generateURLPattern") { arguments in
+      guard let pattern = arguments.urlPattern(0)?.pattern,
+        let component = URLPatternComponent(rawValue: arguments.string(1))
+      else { return .strings(["error", "Not a URL pattern component"]) }
+      let groups = Dictionary(
+        zip(arguments.strings(2), arguments.strings(3)), uniquingKeysWith: { _, last in last })
+      do throws(URLPatternFailure) {
+        return .strings(["ok", try pattern.generate(component, groups: groups)])
+      } catch {
+        return .strings(["error", error.message])
+      }
+    }
   }
 }
 

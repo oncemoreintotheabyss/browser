@@ -15,23 +15,15 @@ import WPTTestharness
 struct InvalidationPageTests {
   static let folder = "css/selectors/invalidation"
 
-  /// The folder's testharness files, as web-platform-tests' manifest finds them, but those
-  /// `tooSlow` names. Its reftests need rendering, and are reported as not run yet.
+  /// The folder's testharness files, as web-platform-tests' manifest finds them. Its reftests
+  /// need rendering, and are reported as not run yet.
   static let files: [String] = {
     let directory = WPTTestDirectory(
       path: folder, suiteFolder: ConformanceRatchet.suite,
       fetchedFolders: ConformanceRatchet.fetchedFolders)
     let testFiles = (try? directory.testFiles()) ?? []
-    return testFiles.filter { (try? $0.kind()) == .testharness }.map(\.path)
-      .filter { !tooSlow.contains($0) }.sorted()
+    return testFiles.filter { (try? $0.kind()) == .testharness }.map(\.path).sorted()
   }()
-
-  /// Files that do not finish in a minute, reported as not run yet: `has-complexity.html`
-  /// styles a page of 50,000 elements under `:has()` rules, which it checks are not matched
-  /// in quadratic time.
-  static let tooSlow: Set<String> = [
-    "css/selectors/invalidation/has-complexity.html"
-  ]
 
   @Test func findsTheTestFiles() {
     #expect(Self.files.count > 50, "run script/bootstrap to fetch web-platform-tests")

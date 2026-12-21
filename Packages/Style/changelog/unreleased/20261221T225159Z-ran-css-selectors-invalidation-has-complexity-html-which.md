@@ -1,0 +1,1 @@
+- Ran css/selectors/invalidation/has-complexity.html, which finishes now that :has() is answered once per anchor.

@@ -63,6 +63,8 @@ final class DOMBindings {
     "ReadableByteStream",
     "WritableStream",
     "TransformStream",
+    "TextDecoderStream",
+    "TextEncoderStream",
     "Blob",
     "FileReader",
     "FormData",

@@ -33,6 +33,7 @@ They read views and buffers through the intrinsics the script captured when it r
 `ByteLengthQueuingStrategy` and `CountQueuingStrategy` (#1981), each realm's size functions shared by its strategies.
 `TransformStream` with its default controller, built on the public `ReadableStream` and `WritableStream` constructors and the controllers they hand back (#1917).
 `TextEncoder`, which only writes UTF-8, when the host has `TextEncodings`: UTF-8 encode and decode are theirs for every class, and without them a string body, a `Blob` part, `text()`, `json()`, or a `URLSearchParams` string throws a `TypeError` (#1560).
+`TextDecoderStream` and `TextEncoderStream` (#1846), `TransformStream`s over a `TextDecoder` of their own and over UTF-8 encoding, the encoder holding a high surrogate that ends a chunk for the next.
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `atob()` and `btoa()` when the host has `Base64Encoding` (#1551): the page's forgiving-base64 decodes and encodes, and `Base64.js` throws `InvalidCharacterError` for a failure or a code point above U+00FF.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response through `fetchStreaming`, and `Response`'s `url` and `redirected` come from its URL list.

@@ -33,7 +33,9 @@ import WebURL
         ? .pass : .fail(expected: "\(testCase.loads)", actual: "\(!testCase.loads)")
       return (name: testCase.name, outcome: outcome)
     }
-    let file = WPTTestFile(path: path, suiteFolder: WPTNotRunYetTests.suiteFolder)
+    let file = WPTTestFile(
+      path: path, suiteFolder: WPTNotRunYetTests.suiteFolder,
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let matched = try WPTPortedFile(file: file).matched(outcomes, notPorted: .other("not ported"))
     #expect(matched.unknownNames == [])
     try Ratchet(name: "wpt x-frame-options", suite: "wpt", path: path).check(matched.results)

@@ -145,6 +145,8 @@ The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` 
 Results are reported as "structured-field-tests" and as one row per web-platform-tests directory: "wpt content-security-policy", "wpt mixed-content", "wpt permissions-policy", "wpt secure-contexts", "wpt upgrade-insecure-requests", and "wpt x-frame-options".
 The ported cases are checked and count under the upstream files they came from (`PortedFiles`), keeping the fixtures' names and padded with skips up to each file's counted subtests (`WPTPortedFile.padded`), and every subtest of every other test file of the six directories is skipped (`WPTNotRunYetTests`), so each row measures its whole suite.
 "wpt document-policy", "wpt hsts", "wpt https-upgrades", "wpt sanitizer-api", and "wpt trusted-types" are counted the same way, with nothing run yet (#928).
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`), so a count never depends on folders another package put in the shared suite cache.
+A file whose helper lies outside them counts as a lower bound, as if the helper were missing.
 
 ## Decisions
 

@@ -25,6 +25,26 @@ import WPTSubtests
 
   static let suiteFolder = Suite.url("wpt")
 
+  /// The folders of web-platform-tests `script/bootstrap` fetches, the only ones `WPTSubtests`
+  /// reads scripts from, so the counts do not depend on what other packages fetch into the
+  /// shared cache. Keep it the same as the bootstrap's list.
+  static let fetchedFolders = [
+    "common",
+    "content-security-policy",
+    "document-policy",
+    "hsts",
+    "https-upgrades",
+    "interfaces",
+    "mixed-content",
+    "permissions-policy",
+    "resources",
+    "sanitizer-api",
+    "secure-contexts",
+    "trusted-types",
+    "upgrade-insecure-requests",
+    "x-frame-options",
+  ]
+
   /// The test files, one argument each, so that they are counted in parallel: counting runs
   /// each file in JavaScriptCore.
   static let files: [String] = {
@@ -33,7 +53,9 @@ import WPTSubtests
       .union(CSPGeneratedConformanceTests.paths)
       .union(EmbeddedEnforcementConformanceTests.paths)
     return directories.flatMap { directory in
-      let files = try? WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
+      let files = try? WPTTestDirectory(
+        path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders
+      ).testFiles()
       return (files ?? []).map(\.path).filter { !run.contains($0) }
     }
   }()
@@ -55,7 +77,8 @@ import WPTSubtests
   /// test; a count that is only a lower bound still keeps the row from being complete.
   @Test(arguments: files)
   func reportsAFileNotRunYet(path: String) async throws {
-    let file = WPTTestFile(path: path, suiteFolder: Self.suiteFolder)
+    let file = WPTTestFile(
+      path: path, suiteFolder: Self.suiteFolder, fetchedFolders: Self.fetchedFolders)
     let directory = path.split(separator: "/").first.map(String.init) ?? path
     let row = ReportRow(
       name: "wpt \(directory)", area: .networking, suite: "wpt", path: path,

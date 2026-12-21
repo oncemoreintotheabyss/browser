@@ -1,0 +1,1 @@
+- Added ResourceFetching.fetchStreaming: a response's head, its body read a piece at a time, and a fetch the engine can cancel.

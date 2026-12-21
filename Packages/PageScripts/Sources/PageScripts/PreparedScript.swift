@@ -1,4 +1,5 @@
 import DOM
+import Infra
 
 /// A parser-inserted `script` element after "prepare the script element": what it runs and
 /// when, or nothing when it does not run.
@@ -20,7 +21,7 @@ enum PreparedScript: Equatable {
   /// Prepares an HTML `script` element; nil when it does not run. `source` is the `src`
   /// attribute's value as written, for the caller to resolve.
   init?(_ script: NodeID, in dom: DOMTree) {
-    guard dom.namespaceURI(of: script) == Namespace.html else { return nil }
+    guard dom.namespaceURI(of: script) == .htmlNamespace else { return nil }
     let source = dom.attribute("src", of: script)
     let text = Self.childTextContent(of: script, in: dom)
     // Step 13: no src and no text.

@@ -30,7 +30,9 @@ import WPTTestharness
     let harnessID = TestharnessResults.harnessCaseID
     let subtests = results.caseResults.filter { $0.id != harnessID }
     let (matched, unknownNames) = try WPTPortedFile(
-      file: WPTTestFile(path: path, suiteFolder: suiteFolder)
+      file: WPTTestFile(
+        path: path, suiteFolder: suiteFolder,
+        fetchedFolders: WPTURLPatternNotRunYetTests.fetchedFolders)
     ).matched(subtests.map { (name: $0.id, outcome: $0.outcome) }, notPorted: Self.notRegistered)
     let harness = results.caseResults.filter { $0.id == harnessID }
     let row = ReportRow(

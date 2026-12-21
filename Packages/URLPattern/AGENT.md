@@ -36,6 +36,7 @@ Their `fetch()` goes to this run's wptserve through Fetch's `WPTPageFetcher`, so
 How many pass is on [the conformance site's "wpt urlpattern" page](https://oncemoreintotheabyss.github.io/browser/spec/url/wpt-urlpattern/).
 
 Not run here, and reported as not run yet by `WPTURLPatternNotRunYetTests`: `urlpattern-detached-frame-regexp.html`, which needs the JavaScript bindings and a browsing context (issue 1277).
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTURLPatternNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 
 `script/bootstrap` fetches the suite.
 Every ratchet runs on ConformanceRunner, with expected failures per upstream file in `Tests/ExpectedFailures/wpt/` at the file's path in web-platform-tests (no file while none fail); `CONFORMANCE_RATCHET=tighten` or `record` updates them.

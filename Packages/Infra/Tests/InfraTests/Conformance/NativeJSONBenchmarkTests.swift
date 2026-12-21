@@ -31,7 +31,7 @@ import Testing
 
   static func row(path: String) -> ReportRow {
     ReportRow(
-      name: "nativejson-benchmark", area: .javaScript, suite: "nativejson-benchmark", path: path,
+      name: "nativejson-benchmark", area: .infra, suite: "nativejson-benchmark", path: path,
       spec: "infra")
   }
 

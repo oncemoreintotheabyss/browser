@@ -7,6 +7,7 @@ This file adds what is specific to this package.
 
 The system's JavaScriptCore behind `ScriptEngineInterface`'s `PageScriptEngine` (milestone E-13, issue #419): the bootstrap script engine that runs page scripts until the project's own engine replaces it.
 A realm is a `JSContext` with `window`, `self`, and `frames` naming its global object, and a `console`.
+With a document, the global is a `Window`, an `EventTarget` (#2035; see its decision).
 
 The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMException`, the window's `document`, `parent`, `top`, `opener`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`.
 Events (part of #421): `Event`, `CustomEvent`, `ErrorEvent`, `EventTarget` for nodes, the window, and `new EventTarget()`, with dispatch through the tree to the window, and "report an exception" as an `error` event at the window.

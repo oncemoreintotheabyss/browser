@@ -11,8 +11,8 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// The DOM bindings over the page's document, if the realm has one.
   private let bindings: DOMBindings?
 
-  init(virtualMachine: JSVirtualMachine, console: @escaping ConsoleSink, document: DocumentHost?) {
-    let context: JSContext = JSContext(virtualMachine: virtualMachine)
+  init(contextGroup: JSContextGroupRef, console: @escaping ConsoleSink, document: DocumentHost?) {
+    let context = WindowGlobal.makeContext(sharing: contextGroup)
     self.context = context
     bindings = document.map { DOMBindings(host: $0, context: context) }
     WindowGlobal.install(in: context)

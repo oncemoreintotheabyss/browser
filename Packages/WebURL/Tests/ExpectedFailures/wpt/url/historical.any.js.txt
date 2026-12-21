@@ -1,2 +1,0 @@
-URL: no structured serialize/deserialize support
-URLSearchParams: no structured serialize/deserialize support

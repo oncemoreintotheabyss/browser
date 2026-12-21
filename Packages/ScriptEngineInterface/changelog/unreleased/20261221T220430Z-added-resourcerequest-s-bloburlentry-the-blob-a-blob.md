@@ -1,0 +1,1 @@
+- Added ResourceRequest's blobURLEntry, the blob a blob: URL named when the page parsed it.

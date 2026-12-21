@@ -59,6 +59,7 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(request.body == nil)
     #expect(!request.usesCORSPreflight)
     #expect(!request.usesURLCredentials)
+    #expect(request.blobURLEntry == nil)
   }
 
   @Test func theFetcherAnswersThroughTheCompletion() {

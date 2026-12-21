@@ -275,7 +275,8 @@
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   const requestFields = (current) => [current.method, current.url, "cors",
     current.withCredentials ? "include" : "same-origin", "default", "follow", "client", "", "",
-    current.uploadListener ? "true" : "", current.urlHasCredentials ? "true" : ""];
+    current.uploadListener ? "true" : "", current.urlHasCredentials ? "true" : "",
+    ...(current.blobURLEntry ? bindings.blobURLEntryFields(current.blobURLEntry) : [])];
 
   // A synchronous request: the page's fetcher answers before the call returns.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
@@ -329,6 +330,7 @@
       Object.assign(current, {
         sendFlag: false, uploadListener: false, method: bindings.normalizeMethod(name), url: href,
         urlHasCredentials: native.parseURL(href, null)[2] === "credentials",
+        blobURLEntry: bindings.resolveBlobURL?.(href) ?? null,
         synchronous: !isAsync, headers: [], response: null, received: null, responseObject: undefined,
       });
       if (current.readyState !== 1) {

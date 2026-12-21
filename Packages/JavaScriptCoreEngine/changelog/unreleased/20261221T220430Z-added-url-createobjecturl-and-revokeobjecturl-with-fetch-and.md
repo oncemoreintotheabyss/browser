@@ -1,0 +1,1 @@
+- Added URL.createObjectURL() and revokeObjectURL(), with fetch() and XMLHttpRequest reading a blob: URL's blob.

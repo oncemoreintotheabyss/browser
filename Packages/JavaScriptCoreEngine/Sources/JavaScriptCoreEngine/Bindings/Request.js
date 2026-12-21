@@ -118,6 +118,7 @@
         if (parsed === null) throw new TypeError("Invalid URL: " + input);
         if (parsed.includesCredentials) throw new TypeError("The URL has credentials");
         request = defaults(parsed.href);
+        request.blobURLEntry = bindings.resolveBlobURL?.(parsed.href) ?? null;
         fallbackMode = "cors";
       } else {
         const original = state(input);
@@ -248,6 +249,8 @@
     }
   }
   bindings.mixin(Request, bindings.Body);
+  // The blob URL entry the request's URL resolved to when it was parsed, or null.
+  bindings.requestBlobURLEntry = (request) => state(request).blobURLEntry ?? null;
   Object.defineProperty(Request.prototype, Symbol.toStringTag, { value: "Request", configurable: true });
 
   bindings.expose("Request", Request);

@@ -97,7 +97,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `access-control-basic-allow-preflight-cache-timeout.any.js` is not run, for the same reason as `cors/preflight-cache.htm` (#1703).
   Two timeout files are not run, since a page's virtual clock stands still while a fetch is pending (#1663).
   The failures need `location` (#1550), `URL` (#975), XML documents (#1659), `FormData` from a form (#1660), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), frames, or workers.
-- The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `FileReader`, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo()`) and need no frames, workers, `blob:` URLs, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
+- The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `FileReader`, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo()`) and need no frames, workers, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
   The bindings have byte streams with BYOB readers (#1473) and the queuing strategy classes (#1981).
   `File-lastModified.html` is not run: it waits for `Date.now()` to pass the page's virtual clock (#1907).
 - The `eventsource/` `.any.js` and `.window.js` files run whole the same way (`WPTEventSourceTests`, #2061), reported as "wpt eventsource", through the bindings' `EventSource`.
@@ -183,7 +183,7 @@ Tests that need it use `.enabled(if: WPTServer.isAvailable)`: skipped under a pl
   Digest (RFC 7616) answers `qop=auth` or no `qop`; rejected for now: `auth-int` (it hashes the body, which streams), the `-sess` algorithms, `userhash`, and `username*` for non-ASCII user names.
   Not done: CONNECT and SOCKS credentials, and Negotiate and NTLM.
 - **`blob:` URLs** are fetched from the request's `blobURLEntry`, which whoever parsed the URL resolves against its blob URL store and sets (`WebURL` cannot carry the entry): a `GET` reads the whole blob, or the one range a `Range` header asks for (206); no entry, another method, or a range it cannot satisfy is a network error.
-  Nothing sets the entry yet: the page's store and the bindings that hand it over are #2076.
+  A page's `ResourceRequest` carries the entry its realm's store resolved (#2076), which `WPTPageFetcher` hands over, moving the port of the URL a blob URL holds as it moves every other URL's.
 
 ## Decisions
 

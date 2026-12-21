@@ -52,6 +52,12 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://fetch.spec.whatwg.org/#concept-request-use-url-credentials-flag
   public var usesURLCredentials: Bool
 
+  /// The blob a `blob:` URL named when the page parsed it, which the fetcher reads in its
+  /// place, or nil: a URL whose blob was never made or was revoked names none.
+  ///
+  /// https://url.spec.whatwg.org/#concept-url-blob-entry
+  public var blobURLEntry: ResourceBlob?
+
   public init(
     method: String = "GET",
     url: String,
@@ -65,7 +71,8 @@ public struct ResourceRequest: Equatable, Sendable {
     referrerPolicy: String = "",
     integrity: String = "",
     usesCORSPreflight: Bool = false,
-    usesURLCredentials: Bool = false
+    usesURLCredentials: Bool = false,
+    blobURLEntry: ResourceBlob? = nil
   ) {
     self.method = method
     self.url = url
@@ -80,5 +87,6 @@ public struct ResourceRequest: Equatable, Sendable {
     self.integrity = integrity
     self.usesCORSPreflight = usesCORSPreflight
     self.usesURLCredentials = usesURLCredentials
+    self.blobURLEntry = blobURLEntry
   }
 }

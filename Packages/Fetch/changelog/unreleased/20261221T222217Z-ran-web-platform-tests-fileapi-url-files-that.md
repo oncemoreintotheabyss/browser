@@ -1,0 +1,1 @@
+- Ran web-platform-tests' FileAPI/url/ files that fetch blob: URLs, which WPTPageFetcher now hands to Fetch with their blob.

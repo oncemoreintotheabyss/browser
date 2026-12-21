@@ -9,7 +9,7 @@
   "path" : "css/css-flexbox/parsing/flex-invalid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most are reftests, which RenderPage runs" : 30
+    "not ported: scripted pages and crash tests" : 30
   },
   "skipped" : 30,
   "spec" : "css-flexbox-1",

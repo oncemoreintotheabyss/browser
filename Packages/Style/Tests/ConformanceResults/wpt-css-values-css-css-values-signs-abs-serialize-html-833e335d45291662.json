@@ -9,7 +9,7 @@
   "path" : "css/css-values/signs-abs-serialize.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 16
+    "not ported" : 16
   },
   "skipped" : 16,
   "spec" : "css-values-4",

@@ -1,0 +1,7 @@
+sign(-1cqw) is -1 as <integer>
+sign(-1cqw) is 0 as <integer>
+sign(-1em) is 0 as <integer>
+sign(10px - 1em) is 0 as <integer>
+sign(1cqw) is 0 as <integer>
+sign(1cqw) is 1 as <integer>
+sign(1em) is 0 as <integer>

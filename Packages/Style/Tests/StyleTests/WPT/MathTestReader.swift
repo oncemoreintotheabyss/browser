@@ -45,6 +45,8 @@ struct MathTestReader {
     case options([String: String])
     /// A template literal with `${...}` in it, or any other expression.
     case other(String)
+    /// `name || 'fallback'`: a parameter, or a string when it is not given.
+    case orDefault(name: String, fallback: String)
 
     var string: String? {
       if case .string(let text) = self { text } else { nil }
@@ -55,6 +57,9 @@ struct MathTestReader {
   /// body.
   private var wrappers: [String: [Call]] = [:]
 
+  /// The wrappers' parameter names, by wrapper name.
+  private var parameters: [String: [String]] = [:]
+
   /// The cases of a script.
   static func cases(in script: String) throws -> [TestCase] {
     let tokens = MathScriptScanner.expandingLoops(
@@ -63,8 +68,9 @@ struct MathTestReader {
     var cases: [TestCase] = []
     for item in MathScriptScanner.topLevel(tokens) {
       switch item {
-      case .function(let name, let body):
+      case .function(let name, let parameters, let body):
         if !body.isEmpty { reader.wrappers[name] = body }
+        reader.parameters[name] = parameters
       case .call(let call):
         cases += reader.testCases(call)
       }
@@ -82,6 +88,9 @@ struct MathTestReader {
   }
 
   private func testCase(_ call: Call) -> TestCase? {
+    if let read = SerializationCallReader.read(call) {
+      return equivalent(read.value, read.expected, read.type, nil)
+    }
     let strings = call.arguments.compactMap(\.string)
     if let value = strings.first, let (tested, expected) = Self.special(call.name, value) {
       return equivalent(tested, expected, .number, nil)
@@ -123,8 +132,28 @@ struct MathTestReader {
       if wrappers[inner.name] != nil {
         return wrapped(Call(name: inner.name, arguments: call.arguments), strings)
       }
+      if SerializationCallReader.helpers.contains(inner.name) {
+        return serialization(inner, in: call).map { [$0] } ?? []
+      }
       return wrapped(inner, value: value, strings).map { [$0] } ?? []
     }
+  }
+
+  /// A serialization check inside a wrapper, its arguments bound to the wrapper call's by
+  /// the wrapper's parameter names.
+  private func serialization(_ inner: Call, in call: Call) -> TestCase? {
+    let names = parameters[call.name] ?? []
+    var bindings: [String: Argument] = [:]
+    for (name, argument) in zip(names, call.arguments) where !name.isEmpty {
+      bindings[name] = argument
+    }
+    let options =
+      call.arguments.lazy.compactMap { argument -> [String: String]? in
+        if case .options(let options) = argument { options } else { nil }
+      }.first ?? [:]
+    guard let read = SerializationCallReader.read(inner, bindings: bindings, options: options)
+    else { return nil }
+    return equivalent(read.value, read.expected, read.type, nil)
   }
 
   /// One call inside a wrapper, its first argument written in terms of the
@@ -167,7 +196,7 @@ struct MathTestReader {
   private static func substituting(_ value: String, into argument: Argument) -> String {
     switch argument {
     case .string(let text): return text
-    case .options: return value
+    case .options, .orDefault: return value
     case .other(let text):
       guard text.contains("${") else { return value }
       var result = ""

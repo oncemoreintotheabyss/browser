@@ -1,0 +1,2 @@
+calc(1px * progress(abs(10%), (10% - 10%), 100% / 10)) is 1px as <length>
+calc(1px * progress(no-clamp abs(10%), (10% - 10%), 100% / 10)) is 1px as <length>

@@ -4,7 +4,9 @@
 /// `testComputedValueGreaterOrLowerThan`.
 enum MathScriptScanner {
   enum Item {
-    case function(name: String, body: [MathTestReader.Call])
+    /// A function declaration: its parameters' names (empty for a destructured one) and the
+    /// helper calls in its body.
+    case function(name: String, parameters: [String], body: [MathTestReader.Call])
     case call(MathTestReader.Call)
   }
 
@@ -14,12 +16,17 @@ enum MathScriptScanner {
     var index = 0
     while index < tokens.count {
       let token = tokens[index]
-      if depth == 0, token == .name("function"), index + 1 < tokens.count,
-        case .name(let name) = tokens[index + 1],
-        let bodyStart = tokens[index...].firstIndex(of: .punctuation("{"))
+      // The body starts after the parameter list, which may hold a `{` of its own
+      // (`{prop}={}`).
+      if depth == 0, token == .name("function"), index + 2 < tokens.count,
+        case .name(let name) = tokens[index + 1], tokens[index + 2] == .punctuation("("),
+        let bodyStart = tokens[closing(tokens, from: index + 2)...].firstIndex(
+          of: .punctuation("{"))
       {
         let bodyEnd = closing(tokens, from: bodyStart)
-        items.append(.function(name: name, body: calls(Array(tokens[bodyStart + 1..<bodyEnd]))))
+        let body = calls(Array(tokens[bodyStart + 1..<bodyEnd]))
+        let parameters = parameterNames(Array(tokens[(index + 2)..<bodyStart]))
+        items.append(.function(name: name, parameters: parameters, body: body))
         index = bodyEnd + 1
         continue
       }
@@ -137,6 +144,16 @@ enum MathScriptScanner {
     }
   }
 
+  /// The names of a function's parameters, from the tokens between its name and its body:
+  /// each parameter's leading name, or an empty name for a destructured one.
+  private static func parameterNames(_ tokens: [TestScriptToken]) -> [String] {
+    guard tokens.first == .punctuation("(") else { return [] }
+    let end = closing(tokens, from: 0)
+    return split(Array(tokens[1..<end])).map { parameter in
+      if case .name(let name)? = parameter.first { name } else { "" }
+    }
+  }
+
   /// Every helper call in `tokens`, at any depth.
   private static func calls(_ tokens: [TestScriptToken]) -> [MathTestReader.Call] {
     var result: [MathTestReader.Call] = []
@@ -218,6 +235,11 @@ enum MathScriptScanner {
     }
     if tokens.first == .punctuation("{") { return .options(options(tokens)) }
     if tokens.count == 1, case .name(let name) = tokens[0] { return .other(name) }
+    if tokens.count == 3, case .name(let name) = tokens[0], tokens[1] == .punctuation("||"),
+      case .string(let fallback) = tokens[2]
+    {
+      return .orDefault(name: name, fallback: fallback)
+    }
     return .other("expression")
   }
 

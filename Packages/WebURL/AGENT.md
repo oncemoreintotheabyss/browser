@@ -82,6 +82,7 @@ The other files go through `ConformanceRatchet`, which hands their outcomes to a
 
 Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the subtests of `failure.html` that need a browsing context (XHR, `sendBeacon()`, `Location`, `window.open()`), which count toward its upstream total, `idlharness.any.js`, which fetches the IDL it tests from wptserve, so Fetch runs and reports it in the "wpt url" row (#1608), and the files that need a browsing context (`data-uri-fragment.html`, `javascript-urls.window.js`).
 `WPTNotRunYetTests` reports each of these as not run yet, with its subtests counted by `WPTSubtests`, so the `wpt url` row's upstream total is the whole `url` directory's, less what FormEncoding and HTMLElements report.
+Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 
 ### Foundation measurement
 

@@ -4,8 +4,9 @@
 // from a candidate for its subject, and then its first compound selector
 // has to be related to the anchor. The candidates are every element the
 // subject could be: below the anchor, or after it and below those.
-// Nothing is cached, so the cost is the size of that part of the tree for
-// each anchor.
+// The matcher remembers each anchor's answer (`RelativeMatchCache`), so the
+// cost is the size of that part of the tree once per anchor and selector
+// list, however many elements ask about the anchor.
 
 extension SelectorMatcher {
   /// Whether any of the relative selectors matches some element when

@@ -35,7 +35,7 @@ Exposed, all `Sendable`, `Hashable` plain data:
 - `SelectorSpecificity`: `identifiers`, `classes`, `types` (the specification's A, B, C), `Comparable`.
   `ComplexSelector.specificity` computes it; `SelectorList.maximumSpecificity` is what `:is()` uses, not what a style rule uses.
 - `SelectorBucketKey` and `ComplexSelector.bucketKey`: the ID, classes, and local name the selector's subject must have, for filing rules into buckets.
-- `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it.
+- `SelectorTree`: the protocol a tree conforms to so that selectors can be matched against it; its `Element` is `Hashable`, so that a matcher can remember what `:has()` answered for an anchor.
   Elements only: parent, previous and next sibling, first child, `isRoot`, `isEmpty`, local name, namespace, ID, class test, a class test by condition for class prefix selectors (its default answers `false`), attribute lookup (by namespace and local name, and by local name in every namespace), whether the element is an HTML element in an HTML document, quirks mode, and what only the host knows: `hasState`, `hasCustomState`, `language`, `directionality` (`Directionality`), and `headingLevel`, whose default reads `h1` to `h6` and knows no `headingoffset`.
 - `SelectorMatcher<Tree>`: created with a tree and an optional `scope` element; `matches(_:_:)` for a `SelectorList` or a `ComplexSelector`, `matchesOriginatingElement(_:_:)` for a selector with a pseudo-element, and `specificity(of:matching:)` for the most specific selector of a list that matches.
 

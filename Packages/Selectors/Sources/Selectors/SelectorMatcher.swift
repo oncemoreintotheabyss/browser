@@ -18,7 +18,13 @@ public struct SelectorMatcher<Tree: SelectorTree> {
   /// selector `&` where it was not replaced (section 8.4, and CSS Nesting,
   /// section 4). When `nil` they represent the root of the document, as
   /// `:root` does.
-  public var scope: Element?
+  public var scope: Element? {
+    didSet { relativeMatches = RelativeMatchCache() }
+  }
+
+  /// What `:has()` has answered so far, which depends on `scope`.
+  @usableFromInline
+  var relativeMatches = RelativeMatchCache<Element>()
 
   @inlinable
   public init(tree: Tree, scope: Element? = nil) {

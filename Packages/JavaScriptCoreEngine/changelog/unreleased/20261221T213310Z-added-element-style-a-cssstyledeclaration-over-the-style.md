@@ -1,0 +1,1 @@
+- Added element.style, a CSSStyleDeclaration over the style attribute, when the page has style declarations.

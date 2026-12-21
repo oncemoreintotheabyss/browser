@@ -1,0 +1,25 @@
+const outer = document.getElementById("outer");
+const style = outer.style;
+console.log(style === outer.style, style.length, JSON.stringify(style.cssText), outer.hasAttribute("style"));
+style.color = "red";
+style.setProperty("margin", "1px", "important");
+style.backgroundColor = "lime";
+console.log(outer.getAttribute("style"));
+console.log(style.length, style[0], style.item(5), JSON.stringify(style.item(6)), style.color, style["background-color"]);
+console.log(style.margin, style.getPropertyPriority("margin"), style.getPropertyPriority("color"), style.getPropertyValue("COLOR"));
+style.setProperty("color", "invalid");
+style.setProperty("color", "blue", "bogus");
+style.setProperty("unknown", "1");
+console.log(style.color, "color" in style, "unknown" in style, "0" in style, "6" in style, style.unknown);
+console.log(style.removeProperty("margin"), style.length, outer.getAttribute("style"));
+style.marginTop = "";
+style.color = "";
+console.log(JSON.stringify(style.cssText));
+outer.setAttribute("style", "float: left; --accent: teal");
+console.log(style.cssFloat, style.getPropertyValue("--accent"), style.length);
+outer.style = "color: green; bogus: 1";
+console.log(style.cssText, style.parentRule);
+const computed = getComputedStyle(outer);
+let error = "none";
+try { computed.color = "red"; } catch (caught) { error = caught.name; }
+console.log(error, "color" in computed, "unknown" in computed);

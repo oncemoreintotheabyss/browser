@@ -4,9 +4,10 @@ import WPTPageFetching
 /// web-platform-tests' `FileAPI/` files that test `Blob`, `File`, and `FileReader`, run whole
 /// through `WPTTestharness` as `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where
 /// the bindings' `Blob`, `File`, and `FormData` apply this package's header rules and
-/// `FormEncoding`'s encodings. The files whose every subtest needs `blob:` URLs,
-/// frames, or workers are not run yet (`WPTNotRunYetTests` counts them), nor is
-/// `File-lastModified.html`, which waits for `Date.now()` to pass a page's virtual clock (#1907).
+/// `FormEncoding`'s encodings, and `blob:` URLs are the realm's blob URL store's. The files
+/// whose every subtest needs frames or workers are not run yet (`WPTNotRunYetTests` counts
+/// them), nor is `File-lastModified.html`, which waits for `Date.now()` to pass a page's
+/// virtual clock (#1907).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTFileAPITests {
@@ -42,6 +43,9 @@ struct WPTFileAPITests {
     "FileAPI/reading-data-section/filereader_readystate.any.js",
     "FileAPI/reading-data-section/filereader_result.any.js",
     "FileAPI/unicode.any.js",
+    "FileAPI/url/url-format.any.js",
+    "FileAPI/url/url-with-fetch.any.js",
+    "FileAPI/url/url-with-xhr.any.js",
   ]
 
   @MainActor

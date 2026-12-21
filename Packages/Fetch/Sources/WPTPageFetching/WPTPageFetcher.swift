@@ -113,6 +113,9 @@ public final class WPTPageFetcher: ResourceFetching {
     request.integrityMetadata = resource.integrity
     request.usesCORSPreflight = resource.usesCORSPreflight
     request.usesURLCredentials = resource.usesURLCredentials
+    request.blobURLEntry = resource.blobURLEntry.map {
+      BlobURLEntry(bytes: $0.bytes, type: $0.type)
+    }
     request.origin = .origin(pageURL.origin)
     request.client = RequestClient(creationURL: pageURL)
     request.isUnsafeRequest = true
@@ -169,10 +172,17 @@ public final class WPTPageFetcher: ResourceFetching {
     Self.moved(url, toRun: toRun, ports: ports)
   }
 
-  /// `url` with wptserve's usual port moved to this run's, or back.
+  /// `url` with wptserve's usual port moved to this run's, or back. A `blob:` URL has no
+  /// port, but its origin is the URL its path holds, which moves.
   private nonisolated static func moved(
     _ url: WebURL, toRun: Bool, ports: [(usual: Int, run: Int)]
   ) -> WebURL {
+    if url.scheme == "blob", let inner = WebURL(url.path.serialized), inner.port != nil {
+      let query = url.query.map { "?" + $0 } ?? ""
+      let fragment = url.fragment.map { "#" + $0 } ?? ""
+      let serialized = moved(inner, toRun: toRun, ports: ports).serialized + query + fragment
+      return WebURL("blob:" + serialized) ?? url
+    }
     guard let port = url.port.map(Int.init),
       let pair = ports.first(where: { (toRun ? $0.usual : $0.run) == port })
     else { return url }

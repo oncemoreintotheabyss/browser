@@ -68,6 +68,7 @@ final class DOMBindings {
     "Forms",
     "URLSearchParams",
     "URL",
+    "BlobURLStore",
     "URLPattern",
     "MIMEType",
     "Multipart",

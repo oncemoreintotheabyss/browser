@@ -16,11 +16,17 @@
     return referrer === "" ? "no-referrer" : referrer;
   };
 
+  const blobURLEntryFields = (request) => {
+    const entry = bindings.requestBlobURLEntry(request);
+    return entry === null ? [] : bindings.blobURLEntryFields(entry);
+  };
+
   // Sends the request with its body's bytes, or null for a null body, and returns the
   // fetch's ID.
   function send(request, bytes, answer) {
     const fields = [request.method, request.url, request.mode, request.credentials, request.cache,
-      request.redirect, referrerOf(request), request.referrerPolicy, request.integrity];
+      request.redirect, referrerOf(request), request.referrerPolicy, request.integrity, "", "",
+      ...blobURLEntryFields(request)];
     const headers = [];
     for (const [name, value] of bindings.headersState(request.headers).list) headers.push(name, value);
     return native.fetchStreaming(fields, headers, bytes === null ? null : bindings.toByteString(bytes), answer);

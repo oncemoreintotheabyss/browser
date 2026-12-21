@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import StyleOutput
 
 extension StyledDocument {
@@ -9,7 +10,7 @@ extension StyledDocument {
   /// before ``markObjects(in:content:)``.
   public func objectElements(in dom: DOMTree) -> [NodeID] {
     nodes.filter { node in
-      dom.kind(of: node) == .element && dom.namespaceURI(of: node) == Namespace.html
+      dom.kind(of: node) == .element && dom.namespaceURI(of: node) == .htmlNamespace
         && dom.localName(of: node) == "object"
         && dom.attribute(localName: "data", namespace: nil, of: node)?.isEmpty == false
         && styledNode(for: node) != nil

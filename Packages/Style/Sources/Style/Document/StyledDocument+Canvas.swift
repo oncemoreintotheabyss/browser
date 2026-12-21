@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import StyleOutput
 
 extension StyledDocument {
@@ -24,7 +25,7 @@ extension StyledDocument {
     guard scripting != .none else { return }
 
     for element in nodes
-    where dom.localName(of: element) == "canvas" && dom.namespaceURI(of: element) == Namespace.html
+    where dom.localName(of: element) == "canvas" && dom.namespaceURI(of: element) == .htmlNamespace
     {
       guard let styled = styledNode(for: element) else { continue }
       let width = Self.canvasDimension("width", of: element, in: dom) ?? 300

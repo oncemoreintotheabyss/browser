@@ -1,5 +1,6 @@
 import DOM
 import Foundation
+import Infra
 
 /// A `DOMTree` built from an XML file by Foundation's `XMLParser`, as an
 /// XML document: what a browser builds for an `.xml` or `.xht` file served
@@ -100,7 +101,7 @@ struct XMLDocumentReader {
         attribute.localName = parts[1]
         attribute.namespace =
           parts[0] == "xml"
-          ? Namespace.xml : prefixes.last { $0.prefix == parts[0] }?.namespace
+          ? .xmlNamespace : prefixes.last { $0.prefix == parts[0] }?.namespace
       }
       reader.tree.setAttribute(attribute, on: element)
     }

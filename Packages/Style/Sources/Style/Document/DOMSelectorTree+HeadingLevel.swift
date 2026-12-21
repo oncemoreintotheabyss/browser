@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Selectors
 
 extension DOMSelectorTree {
@@ -7,7 +8,7 @@ extension DOMSelectorTree {
   /// the digit of an `h1` to `h6`, plus its computed heading offset, and
   /// never more than 9.
   public func headingLevel(of element: NodeID) -> Int? {
-    guard tree.namespaceURI(of: element) == Namespace.html else { return nil }
+    guard tree.namespaceURI(of: element) == .htmlNamespace else { return nil }
     let digit: Int
     switch tree.localName(of: element) {
     case "h1": digit = 1
@@ -30,7 +31,7 @@ extension DOMSelectorTree {
     var offset = 0
     var candidate: NodeID? = element
     while let node = candidate {
-      guard tree.namespaceURI(of: node) == Namespace.html else {
+      guard tree.namespaceURI(of: node) == .htmlNamespace else {
         candidate = parent(of: node)
         continue
       }

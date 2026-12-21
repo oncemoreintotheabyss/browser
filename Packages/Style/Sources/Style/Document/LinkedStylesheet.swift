@@ -10,7 +10,7 @@ enum LinkedStylesheet {
   /// alternative stylesheet and off until chosen; that is not `disabled`;
   /// whose `href` is not empty; and whose `type`, if given, is `text/css`.
   static func href(of element: NodeID, in tree: DOMTree) -> String? {
-    guard tree.localName(of: element) == "link", tree.namespaceURI(of: element) == Namespace.html,
+    guard tree.localName(of: element) == "link", tree.namespaceURI(of: element) == .htmlNamespace,
       let rel = tree.attribute(localName: "rel", namespace: nil, of: element),
       let href = tree.attribute(localName: "href", namespace: nil, of: element),
       !href.isEmpty,

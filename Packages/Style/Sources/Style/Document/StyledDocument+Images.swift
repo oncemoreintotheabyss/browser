@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import StyleOutput
 
 extension StyledDocument {
@@ -7,7 +8,7 @@ extension StyledDocument {
   /// loads their images first.
   public func imageElements(in dom: DOMTree) -> [NodeID] {
     nodes.filter { node in
-      dom.kind(of: node) == .element && dom.namespaceURI(of: node) == Namespace.html
+      dom.kind(of: node) == .element && dom.namespaceURI(of: node) == .htmlNamespace
         && dom.localName(of: node) == "img" && styledNode(for: node) != nil
     }
   }

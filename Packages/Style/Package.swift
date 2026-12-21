@@ -63,7 +63,7 @@ let package = Package(
     .testTarget(
       name: "StyleTests",
       dependencies: [
-        "ConformanceRunner", "CSSParser", "DocumentParser", "DOM", "JavaScriptCoreEngine",
+        "ConformanceRunner", "CSSParser", "DocumentParser", "DOM", "Infra", "JavaScriptCoreEngine",
         "ScriptEngineInterface", "Selectors", "Style", "StyleOutput", "StyleTool", "Typesetting",
         "WPTSubtests", "WPTTestharness",
       ],

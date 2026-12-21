@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Selectors
 import StyleOutput
 
@@ -7,7 +8,7 @@ extension StyledTreeBuilder {
   /// HTML's element-specific rendering; nil in any other namespace.
   func htmlElementName(of element: NodeID) -> String? {
     let document = matcher.tree.tree
-    guard document.namespaceURI(of: element) == Namespace.html else { return nil }
+    guard document.namespaceURI(of: element) == .htmlNamespace else { return nil }
     return document.localName(of: element)
   }
 
@@ -71,7 +72,7 @@ extension StyledTreeBuilder {
     }
     if let policy, !policy.allowsStyleAttribute(element, value: text, in: dom) { return [] }
     switch dom.namespaceURI(of: element) {
-    case Namespace.html, Namespace.mathML, Namespace.svg:
+    case String.htmlNamespace, String.mathMLNamespace, String.svgNamespace:
       return Stylesheet.declarations(ofStyleAttribute: text)
     default:
       return []

@@ -1,4 +1,5 @@
 import DOM
+import Infra
 import Selectors
 
 /// `SelectorTree` for the real `DOMTree`.
@@ -122,7 +123,7 @@ struct DOMSelectorTree: SelectorTree {
   // MARK: Document
 
   func isHTMLElementInHTMLDocument(_ element: NodeID) -> Bool {
-    tree.namespaceURI(of: element) == Namespace.html
+    tree.namespaceURI(of: element) == .htmlNamespace
       && tree.isHTMLDocument(tree.nodeDocument(of: element))
   }
 
@@ -174,11 +175,11 @@ struct DOMSelectorTree: SelectorTree {
 
   /// The language the element's own attributes say, if they say one.
   private func declaredLanguage(of element: NodeID) -> String? {
-    if let value = tree.attribute(localName: "lang", namespace: Namespace.xml, of: element) {
+    if let value = tree.attribute(localName: "lang", namespace: .xmlNamespace, of: element) {
       return value
     }
     let namespace = tree.namespaceURI(of: element)
-    guard namespace == Namespace.html || namespace == Namespace.svg else { return nil }
+    guard namespace == .htmlNamespace || namespace == .svgNamespace else { return nil }
     return tree.attribute(localName: "lang", namespace: nil, of: element)
   }
 }

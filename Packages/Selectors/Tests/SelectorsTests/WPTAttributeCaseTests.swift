@@ -1,5 +1,6 @@
 import DOM
 import Foundation
+import Infra
 import Selectors
 import Testing
 
@@ -112,7 +113,7 @@ struct WPTAttributeCaseTests {
     var tree = DOMTree()
     let document = tree.createDocument(language: mode.language)
     tree.setMode(mode.documentMode, of: document)
-    let div = tree.createElement(localName: "div", namespace: Namespace.html, in: document)
+    let div = tree.createElement(localName: "div", namespace: .htmlNamespace, in: document)
     _ = try? tree.append(div, to: document)
     for attribute in entry.elements.dropFirst() {
       let parts = attribute.elements.compactMap(\.text)

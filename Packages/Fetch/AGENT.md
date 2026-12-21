@@ -87,6 +87,9 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `access-control-basic-allow-preflight-cache-timeout.any.js` is not run, for the same reason as `cors/preflight-cache.htm` (#1703).
   Two timeout files are not run, since a page's virtual clock stands still while a fetch is pending (#1663).
   The failures need `location` (#1550), `URL` (#975), XML documents (#1659), `FormData` from a form (#1660), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), frames, or workers.
+- The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `ReadableStream`, `WritableStream`, `pipeTo()`) and need no frames, workers, `FileReader`, `blob:` URLs, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
+  Most streams failures need byte streams with BYOB readers or `TransformStream` (#1473).
+  `File-lastModified.html` is not run: it waits for `Date.now()` to pass the page's virtual clock (#1907).
 
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does).
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).

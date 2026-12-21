@@ -28,6 +28,12 @@ struct ReftestConformanceTests {
   ]
   static let suiteRoot = ReferenceImage.packages.appending(path: "RenderPage/Suites/wpt")
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that what
+  /// other packages fetched into the shared cache does not change what is found.
+  static let fetchedFolders = [
+    "css/CSS2/box-display", "css/CSS2/support", "css/css-flexbox", "css/reference", "css/support",
+  ]
+
   @Test(arguments: folders)
   func referenceTestsMatchExpectedFailures(folder: String) async throws {
     let directory = Self.suiteRoot.appending(path: folder)
@@ -82,7 +88,8 @@ struct ReftestConformanceTests {
   /// from the folder, found as WPT's manifest finds them: the same pages
   /// Layout's not-run-yet count sees as reftests.
   static func reftests(in folder: String) throws -> [WPTTestFile] {
-    try WPTTestDirectory(path: folder, suiteFolder: suiteRoot).testFiles()
+    try WPTTestDirectory(path: folder, suiteFolder: suiteRoot, fetchedFolders: fetchedFolders)
+      .testFiles()
       .filter { try $0.kind() == .reftest }
   }
 

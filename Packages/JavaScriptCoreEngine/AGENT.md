@@ -23,7 +23,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
 `Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL; nothing navigates, so its setters, `assign()`, `replace()`, and `reload()` throw `NotSupportedError`.
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
-`ReadableStream` with its default controller and reader, `tee()`, and async iteration.
+`ReadableStream` with its default controller and reader, `tee()`, async iteration (each call waiting on the one before, as Web IDL's ongoing promise), and `ReadableStream.from()` (#2032).
 A `"bytes"` stream has a `ReadableByteStreamController`, with its `ReadableStreamBYOBRequest` and `autoAllocateChunkSize`, a `ReadableStreamBYOBReader`, and the byte stream tee (#1473), in `ReadableByteStream.js` over `ReadableStream.js`'s stream and reader records; a page's `fetch()` body is one.
 They read views and buffers through the intrinsics the script captured when it ran, so a page that patches `ArrayBuffer` or the typed arrays does not change them.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473).

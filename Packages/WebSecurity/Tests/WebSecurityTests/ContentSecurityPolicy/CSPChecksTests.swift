@@ -163,4 +163,19 @@ import WebURL
     #expect(body["violated-directive"] as? String == "img-src")
     #expect(CSPViolationReport.stripped(Self.url("data:text/plain,x")) == "data")
   }
+
+  @Test func deprecatedSerializationKeepsTheSpecificationsKeyOrder() throws {
+    let list = Self.list("img-src 'none'; report-uri /csp", at: "https://a.example/")
+    let request = CSPRequest(url: Self.url("https://b.example/i.png"), destination: .image)
+    var violation = try #require(list.shouldBlock(request).violations.first)
+    violation.url = Self.url("https://a.example/page")
+    let report = CSPViolationReport(violation)
+    let text = String(decoding: report.deprecatedSerialization, as: UTF8.self)
+    let expectedStart =
+      #"{"csp-report":{"document-uri":"https://a.example/page","referrer":"","#
+      + #""blocked-uri":"https://b.example/i.png","effective-directive":"img-src","#
+      + #""violated-directive":"img-src","original-policy":"img-src 'none'; report-uri /csp","#
+      + #""disposition":"enforce","status-code":"#
+    #expect(text.hasPrefix(expectedStart), "\(text)")
+  }
 }

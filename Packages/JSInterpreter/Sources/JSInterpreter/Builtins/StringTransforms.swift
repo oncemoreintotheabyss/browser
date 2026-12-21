@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 import JSHeap
 import JSNumerics
 
@@ -130,16 +131,16 @@ extension JSRuntime {
     -> JSValue
   {
     let units = try runtime.thisStringUnits(call, "String.prototype.isWellFormed")
-    return .boolean(wellFormedSegments(units).allSatisfy(\.isWellFormed))
+    return .boolean(units.isScalarValueString)
   }
 
-  /// String.prototype.toWellFormed ( ): each lone surrogate becomes U+FFFD.
+  /// String.prototype.toWellFormed ( ): each lone surrogate becomes U+FFFD, as Infra's
+  /// convert to a scalar value string makes it.
   static func stringToWellFormed(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
     let units = try runtime.thisStringUnits(call, "String.prototype.toWellFormed")
-    let segments = wellFormedSegments(units)
-    return runtime.stringValue(segments.flatMap { $0.isWellFormed ? $0.units : [0xFFFD] })
+    return runtime.stringValue(Array(units.convertedToScalarValueString().utf16))
   }
 
   /// String.prototype.normalize ( [ form ] ), with Foundation's

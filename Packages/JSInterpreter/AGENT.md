@@ -65,7 +65,7 @@ What exists:
 - `output` is where `print` writes.
   `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
 
-Consumed: `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
+Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isWellFormed` and `toWellFormed`), `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
 
 ## Conformance
 

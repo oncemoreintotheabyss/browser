@@ -86,11 +86,11 @@ What is used from `encoding/` so far:
 | `textdecoder-streaming.any.js` | ported: the `ArrayBuffer` half |
 | `textdecoder-utf16-surrogates.any.js` | ported |
 
-Run whole, as a browser would, by `WPTPageTests`: `api-surrogates-utf8.any.js`, `encodeInto-tail-unmodified.any.js`, `textdecoder-arguments.any.js`, `textdecoder-copy.any.js`, `textencoder-constructor-non-utf.any.js`, and `textencoder-utf16-surrogates.any.js`.
+Run whole, as a browser would, by `WPTPageTests`: `api-surrogates-utf8.any.js`, `encodeInto-tail-unmodified.any.js`, `textdecoder-arguments.any.js`, `textdecoder-copy.any.js`, `textencoder-constructor-non-utf.any.js`, `textencoder-utf16-surrogates.any.js`, and the `streams/*.any.js` files, through the bindings' `TextDecoderStream` and `TextEncoderStream` (#1846).
 They go through WPTTestharness, in JavaScriptCore, whose `TextDecoder` and `TextEncoder` reach this package through ScriptEngineInterface's `TextEncodings` seam (`PageEncodings`), judged by upstream's `testharness.js`.
 `WPTPageRatchet` matches their subtests to WPTSubtests' names.
 
-Not run yet: `encodeInto.any.js` (WPTSubtests names its subtests with lone surrogates differently from `testharness.js`), `idlharness.any.js`, and `streams/` (`TextDecoderStream` and `TextEncoderStream` need `TransformStream`).
+Not run yet: `encodeInto.any.js` (WPTSubtests names its subtests with lone surrogates differently from `testharness.js`), `idlharness.any.js`, and `streams/realms.window.js` and `streams/invalid-realm.window.js`, which need frames.
 The attribute defaults are covered in `TextDecoderTests.swift`.
 
 Not used, because they need a document loader or a network stack, which this package does not have: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, and `unsupported-labels.window.js`.
@@ -109,8 +109,7 @@ Next, in rough order of value:
 
 1. A fast path for runs of ASCII in `StreamingDecoder`, and for UTF-8 in general.
    The decoders go one byte at a time through an existential, which is correct and slow.
-2. `TextDecoderStream` and `TextEncoderStream` semantics, once the Streams package exists.
-3. When a loader exists: run the document-level tests listed above against it.
+2. When a loader exists: run the document-level tests listed above against it.
 
 Generated code: `Sources/TextEncoding/Generated/` is written by `script/generate-tables` (Ruby; run it as `rv run script/generate-tables`).
 Never edit those files by hand.

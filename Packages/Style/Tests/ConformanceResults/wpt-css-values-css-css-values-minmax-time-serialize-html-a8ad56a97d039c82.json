@@ -9,7 +9,7 @@
   "path" : "css/css-values/minmax-time-serialize.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 22
+    "not ported" : 22
   },
   "skipped" : 22,
   "spec" : "css-values-4",

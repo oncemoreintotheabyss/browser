@@ -18,4 +18,27 @@ public protocol ResourceFetching: AnyObject {
   ///
   /// https://xhr.spec.whatwg.org/#synchronous-flag
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse?
+
+  /// Fetches `request` and calls `completion` once, as a task, with the response's head and
+  /// its body to read as it arrives, or nil for a network error; returns the fetch, for the
+  /// engine to cancel when the request's signal aborts.
+  ///
+  /// A page that only answers whole bodies need not implement it: the default answers
+  /// through ``fetch(_:completion:)``, with the body as one piece, and its cancel drops the
+  /// answer when it comes.
+  func fetchStreaming(
+    _ request: ResourceRequest,
+    completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
+  ) -> any ResourceFetchCancelling
+}
+
+extension ResourceFetching {
+  public func fetchStreaming(
+    _ request: ResourceRequest,
+    completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
+  ) -> any ResourceFetchCancelling {
+    let fetch = WholeBodyFetch(completion: completion)
+    self.fetch(request) { fetch.answer($0) }
+    return fetch
+  }
 }

@@ -1,15 +1,3 @@
-/// A list or map the parser has begun and not yet ended, and for a map, the key whose value
-/// comes next.
-enum JSONOpenContainer<ListBuilder, MapBuilder> {
-  case list(ListBuilder)
-  case map(MapBuilder, key: [UInt16])
-}
-
-/// The lists and maps the parser is inside, innermost last.
-typealias OpenContainers<Builder: JSONValueBuilder & ~Copyable> = [JSONOpenContainer<
-  Builder.ListBuilder, Builder.MapBuilder
->]
-
 extension JSONTextParser {
   /// Moves past a `[`. An empty list is made at once; otherwise `open` holds it, waiting for
   /// its first element, and the result is nil.
@@ -20,7 +8,7 @@ extension JSONTextParser {
     try enter(below: open.count)
     let list = builder.beginList()
     guard current == 0x5D else {
-      open.append(.list(list))
+      open.push(list: list)
       return nil
     }
     position += 1
@@ -37,7 +25,7 @@ extension JSONTextParser {
     let map = builder.beginMap()
     guard current == 0x7D else {
       let key = try parseKey()
-      open.append(.map(map, key: key))
+      open.push(map: map, key: key)
       return nil
     }
     position += 1
@@ -53,23 +41,20 @@ extension JSONTextParser {
     open: inout OpenContainers<Builder>
   ) throws(JSONTextFailure) -> Builder.Value? {
     var value = value
-    while let container = open.popLast() {
-      switch container {
-      case .list(var list):
-        builder.append(value, to: &list)
-        guard try passEnd(0x5D) else {
-          open.append(.list(list))
-          return nil
-        }
-        value = try end(list, &builder)
-      case .map(var map, let key):
-        builder.set(key, to: value, in: &map)
+    while let kind = open.innermost {
+      switch kind {
+      case .list:
+        builder.append(value, to: &open.lists[open.lists.count - 1])
+        guard try passEnd(0x5D) else { return nil }
+        value = try end(open.popList(), &builder)
+      case .map:
+        let key = open.keys[open.keys.count - 1]
+        builder.set(key, to: value, in: &open.maps[open.maps.count - 1])
         guard try passEnd(0x7D) else {
-          let next = try parseKey()
-          open.append(.map(map, key: next))
+          open.keys[open.keys.count - 1] = try parseKey()
           return nil
         }
-        value = builder.endMap(map)
+        value = builder.endMap(open.popMap())
       }
     }
     return value

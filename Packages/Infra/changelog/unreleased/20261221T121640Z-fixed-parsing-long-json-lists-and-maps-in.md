@@ -1,0 +1,1 @@
+- Fixed parsing long JSON lists and maps in time that grew with the square of their length.

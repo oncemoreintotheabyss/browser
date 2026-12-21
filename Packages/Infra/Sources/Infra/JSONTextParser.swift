@@ -19,7 +19,7 @@ struct JSONTextParser {
   mutating func parseText<Builder: JSONValueBuilder & ~Copyable>(
     _ builder: inout Builder
   ) throws(JSONTextFailure) -> Builder.Value {
-    var open: OpenContainers<Builder> = []
+    var open = OpenContainers<Builder>()
     while true {
       guard let value = try parseValue(&builder, opening: &open) else { continue }
       guard let whole = try complete(value, &builder, open: &open) else { continue }

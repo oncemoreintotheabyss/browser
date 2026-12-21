@@ -1,5 +1,0 @@
-Closing must be propagated forward: becomes closed asynchronously; dest never desires chunks; preventClose = true
-Closing must be propagated forward: becomes closed asynchronously; dest never desires chunks; preventClose omitted; fulfilled close promise
-Closing must be propagated forward: becomes closed asynchronously; dest never desires chunks; preventClose omitted; rejected close promise
-Closing must be propagated forward: shutdown must not occur until the final write completes; becomes closed after first write
-Closing must be propagated forward: shutdown must not occur until the final write completes; becomes closed after first write; preventClose = true

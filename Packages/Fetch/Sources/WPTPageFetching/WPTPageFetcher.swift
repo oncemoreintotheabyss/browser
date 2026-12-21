@@ -53,8 +53,7 @@ public final class WPTPageFetcher: ResourceFetching {
     let fetcher = fetcher
     let ports = ports
     Task { @MainActor in
-      let response = await fetcher.fetch(fetchRequest)
-      completion(await Self.resourceResponse(for: response, ports: ports))
+      completion(await Self.wholeResponse(fetcher, fetchRequest, ports: ports))
     }
   }
 
@@ -94,8 +93,7 @@ public final class WPTPageFetcher: ResourceFetching {
     let ports = ports
     let answer = SynchronousAnswer()
     Task.detached {
-      let response = await fetcher.fetch(fetchRequest)
-      answer.give(await Self.resourceResponse(for: response, ports: ports))
+      answer.give(await Self.wholeResponse(fetcher, fetchRequest, ports: ports))
     }
     return answer.wait()
   }
@@ -129,17 +127,30 @@ public final class WPTPageFetcher: ResourceFetching {
     }
   }
 
-  private nonisolated static func resourceResponse(
-    for response: Response, ports: [(usual: Int, run: Int)]
+  /// The response with its body read whole: nil for a network error, or for a body that
+  /// fails. A safe request whose body stalled goes out once more (#1886): under load,
+  /// wptserve can send a response's head and then nothing for longer than the timeout, and
+  /// an `.h2.` page's requests all share the connection that stalls.
+  private nonisolated static func wholeResponse(
+    _ fetcher: Fetcher, _ request: Request, ports: [(usual: Int, run: Int)]
   ) async -> ResourceResponse? {
-    guard var resource = head(for: response, ports: ports) else { return nil }
-    do {
-      resource.body = try await response.body?.allBytes() ?? []
-    } catch {
-      WPTNetworkLog.bodyFailure(error, url: response.url?.serialized)
-      return nil
+    for attempt in 0...1 {
+      let response = await fetcher.fetch(request)
+      guard var resource = head(for: response, ports: ports) else { return nil }
+      do {
+        resource.body = try await response.body?.allBytes() ?? []
+        return resource
+      } catch {
+        WPTNetworkLog.bodyFailure(error, url: response.url?.serialized)
+        guard attempt == 0, request.method.isSafe, isStall(error) else { return nil }
+      }
     }
-    return resource
+    return nil
+  }
+
+  /// Whether a body failed because nothing arrived within the timeout.
+  nonisolated static func isStall(_ error: any Error) -> Bool {
+    (error as? NetworkError)?.kind == .timedOut
   }
 
   /// The response as the page sees it, without its body: nil for a network error.

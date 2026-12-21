@@ -1,0 +1,1 @@
+- A test page's safe request goes out once more when its body stalls after its head.

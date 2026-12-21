@@ -39,4 +39,20 @@ public protocol CompiledURLPattern {
   func match(
     _ input: URLPatternInput, baseURL: String?
   ) throws(URLPatternFailure) -> URLPatternMatch?
+
+  /// Proposed, not in the standard: -1, 0, or 1 for whether `component`'s pattern is less
+  /// specific than, as specific as, or more specific than `other`'s, as the static
+  /// `URLPattern.compareComponent()` answers. `other` was made by the same compiler.
+  ///
+  /// https://github.com/whatwg/urlpattern/issues/61
+  func compareComponent(_ component: URLPatternComponent, with other: any CompiledURLPattern)
+    -> Int
+
+  /// Proposed, not in the standard: `component`'s pattern with its named groups filled in
+  /// from `groups`, as `generate()` answers. Throws where it cannot: the script's `TypeError`.
+  ///
+  /// https://github.com/whatwg/urlpattern/issues/73
+  func generate(
+    _ component: URLPatternComponent, groups: [String: String]
+  ) throws(URLPatternFailure) -> String
 }

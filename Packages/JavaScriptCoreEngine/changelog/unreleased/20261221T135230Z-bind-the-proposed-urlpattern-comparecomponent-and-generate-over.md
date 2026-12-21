@@ -1,0 +1,1 @@
+- Bind the proposed URLPattern.compareComponent() and generate() over the page's URL patterns.

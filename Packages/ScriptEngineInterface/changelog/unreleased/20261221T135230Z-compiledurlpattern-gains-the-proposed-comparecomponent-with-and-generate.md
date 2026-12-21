@@ -1,0 +1,1 @@
+- CompiledURLPattern gains the proposed compareComponent(_:with:) and generate(_:groups:).

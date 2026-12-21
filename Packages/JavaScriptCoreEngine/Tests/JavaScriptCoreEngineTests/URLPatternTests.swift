@@ -20,6 +20,13 @@ import Testing
     )
   }
 
+  @Test func theProposedCompareComponentAndGenerateAreThePages() throws {
+    let page = DocumentPage("bindings.html", urlPatterns: PageURLPatterns())
+    try page.run("url-pattern-proposed.js")
+
+    #expect(page.messages == ["1 -1 0", "/foo/%F0%9F%8D%85", "TypeError TypeError"])
+  }
+
   @Test func withoutURLPatternsThereIsNoURLPatternClass() throws {
     let page = DocumentPage("bindings.html")
     try page.run("no-url-pattern.js")

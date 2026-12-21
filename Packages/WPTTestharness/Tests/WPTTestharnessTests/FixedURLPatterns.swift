@@ -23,4 +23,16 @@ struct FixedPattern: CompiledURLPattern {
   ) throws(URLPatternFailure) -> URLPatternMatch? {
     nil
   }
+
+  func compareComponent(_ component: URLPatternComponent, with other: any CompiledURLPattern)
+    -> Int
+  {
+    0
+  }
+
+  func generate(
+    _ component: URLPatternComponent, groups: [String: String]
+  ) throws(URLPatternFailure) -> String {
+    "/fixed"
+  }
 }

@@ -4,7 +4,7 @@ import ScriptEngineInterface
 /// Native functions behind `element.style`: the page's ``StyleDeclarationParsing`` parses
 /// and serializes, and the element's `style` attribute is the only place the declarations
 /// are kept. Each function reads the attribute, and one that changes the declarations
-/// writes their serialization back.
+/// writes their serialization back. `CSS.supports()` asks the same parser.
 ///
 /// https://drafts.csswg.org/cssom/#the-elementcssinlinestyle-mixin
 extension DOMBindings {
@@ -32,6 +32,15 @@ extension DOMBindings {
         return .string("")
       }
       return .string(parser.serialize(self.styleDeclarations(of: element)))
+    }
+    // `CSS.supports(property, value)` and `CSS.supports(conditionText)`.
+    define("supportsProperty") { arguments in
+      .boolean(
+        self.host.styleDeclarations?.supports(
+          property: arguments.string(0), value: arguments.string(1)) ?? false)
+    }
+    define("supportsCondition") { arguments in
+      .boolean(self.host.styleDeclarations?.supports(condition: arguments.string(0)) ?? false)
     }
     installStyleDeclarationMutations()
   }

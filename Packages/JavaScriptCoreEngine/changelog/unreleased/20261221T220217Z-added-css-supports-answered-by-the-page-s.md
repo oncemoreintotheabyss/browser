@@ -1,0 +1,1 @@
+- Added CSS.supports(), answered by the page's style declarations.

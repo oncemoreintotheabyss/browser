@@ -76,8 +76,10 @@ struct Ratchet {
     case "cors": "fetch"
     case "eventsource": "html"
     case "fetch": "fetch"
+    case "FileAPI": "FileAPI"
     case "mimesniff": "mimesniff"
     case "referrer-policy": "referrer-policy"
+    case "streams": "streams"
     case "subresource-integrity": "sri-2"
     case "xhr": "xhr"
     default: nil

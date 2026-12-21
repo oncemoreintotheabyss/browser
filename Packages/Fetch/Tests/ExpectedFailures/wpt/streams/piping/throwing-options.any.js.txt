@@ -1,0 +1,4 @@
+pipeThrough should stop after getting preventAbort throws
+pipeThrough should stop after getting preventCancel throws
+pipeThrough should stop after getting preventClose throws
+pipeThrough should stop after getting signal throws

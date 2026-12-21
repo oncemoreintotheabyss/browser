@@ -1,0 +1,65 @@
+import Testing
+
+/// web-platform-tests' `streams/` files, run whole through `WPTTestharness` as
+/// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
+/// `ReadableStream`, `WritableStream`, and `pipeTo()` are a body's streams. Byte streams with
+/// BYOB readers and `TransformStream` fail until the bindings have them (#1473). The files
+/// whose every subtest needs those, transfers, frames, or workers are not run yet
+/// (`WPTNotRunYetTests` counts them).
+@Suite(
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+struct WPTStreamsTests {
+  static let files = [
+    "streams/piping/abort.any.js",
+    "streams/piping/close-propagation-backward.any.js",
+    "streams/piping/close-propagation-forward.any.js",
+    "streams/piping/error-propagation-backward.any.js",
+    "streams/piping/error-propagation-forward.any.js",
+    "streams/piping/flow-control.any.js",
+    "streams/piping/general.any.js",
+    "streams/piping/multiple-propagation.any.js",
+    "streams/piping/pipe-through.any.js",
+    "streams/piping/then-interception.any.js",
+    "streams/piping/throwing-options.any.js",
+    "streams/readable-byte-streams/crashtests/tee-locked-stream.any.js",
+    "streams/readable-byte-streams/general.any.js",
+    "streams/readable-byte-streams/respond-after-enqueue.any.js",
+    "streams/readable-byte-streams/tee.any.js",
+    "streams/readable-byte-streams/templated.any.js",
+    "streams/readable-streams/async-iterator.any.js",
+    "streams/readable-streams/bad-strategies.any.js",
+    "streams/readable-streams/bad-underlying-sources.any.js",
+    "streams/readable-streams/cancel.any.js",
+    "streams/readable-streams/crashtests/garbage-collection.any.js",
+    "streams/readable-streams/default-reader.any.js",
+    "streams/readable-streams/floating-point-total-queue-size.any.js",
+    "streams/readable-streams/from.any.js",
+    "streams/readable-streams/garbage-collection.any.js",
+    "streams/readable-streams/general.any.js",
+    "streams/readable-streams/patched-global.any.js",
+    "streams/readable-streams/read-task-handling.window.js",
+    "streams/readable-streams/reentrant-strategies.any.js",
+    "streams/readable-streams/tee.any.js",
+    "streams/readable-streams/templated.any.js",
+    "streams/writable-streams/aborting.any.js",
+    "streams/writable-streams/bad-strategies.any.js",
+    "streams/writable-streams/bad-underlying-sinks.any.js",
+    "streams/writable-streams/close.any.js",
+    "streams/writable-streams/constructor.any.js",
+    "streams/writable-streams/crashtests/garbage-collection.any.js",
+    "streams/writable-streams/error.any.js",
+    "streams/writable-streams/floating-point-total-queue-size.any.js",
+    "streams/writable-streams/garbage-collection.any.js",
+    "streams/writable-streams/general.any.js",
+    "streams/writable-streams/properties.any.js",
+    "streams/writable-streams/reentrant-strategy.any.js",
+    "streams/writable-streams/start.any.js",
+    "streams/writable-streams/write.any.js",
+  ]
+
+  @MainActor
+  @Test(arguments: files)
+  func file(path: String) async throws {
+    try await WPTPageRun(path: path).check()
+  }
+}

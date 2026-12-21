@@ -1,0 +1,3 @@
+(reason: 'error1: error1') all pending writes should complete on abort
+(reason: 'null') all pending writes should complete on abort
+(reason: 'undefined') all pending writes should complete on abort

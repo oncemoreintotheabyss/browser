@@ -687,6 +687,19 @@
     }, { highWaterMark: 0 });
   };
 
+  // For TransformStream: a stream's state and stored error, and whether its controller can
+  // close or enqueue and has backpressure.
+  // https://streams.spec.whatwg.org/#readable-stream-default-controller-has-backpressure
+  bindings.readableStreamState = (object) => streams.get(object);
+  bindings.readableCanCloseOrEnqueue = (controllerObject) => canCloseOrEnqueue(controllers.get(controllerObject));
+  bindings.readableHasBackpressure = function (controllerObject) {
+    const controller = controllers.get(controllerObject);
+    const stream = controller.stream;
+    if (!canCloseOrEnqueue(controller) || !controller.started) return true;
+    if (stream.reader !== undefined && stream.reader.readRequests.length > 0) return false;
+    return !(desiredSize(controller) > 0);
+  };
+
   bindings.expose("ReadableStream", ReadableStream);
   bindings.expose("ReadableStreamDefaultController", ReadableStreamDefaultController);
   bindings.expose("ReadableStreamDefaultReader", ReadableStreamDefaultReader);

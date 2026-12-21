@@ -57,6 +57,7 @@ final class DOMBindings {
     "AbortSignal",
     "ReadableStream",
     "WritableStream",
+    "TransformStream",
     "Blob",
     "FormData",
     "Forms",

@@ -11,6 +11,10 @@ enum WPTConformance {
 
   static let suiteFolder = folders.suites.appending(path: "wpt")
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = ["fetch/content-type/resources", "mimesniff"]
+
   static let fixtures = folders.expectedFailures.deletingLastPathComponent()
     .appending(path: "Fixtures")
 
@@ -48,7 +52,7 @@ enum WPTConformance {
     notPorted reason: (String) -> SkipReason
   ) async throws {
     let ported = numbered(outcomes)
-    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
     let results = try await ratchet(path).run(WPTSubtestCases(file: file)) { testCase in
       ported[testCase.id] ?? .skip(reason(testCase.input))
     }
@@ -68,7 +72,7 @@ enum WPTConformance {
     sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
     let ported = numbered(outcomes)
-    let file = WPTTestFile(path: path, suiteFolder: suiteFolder)
+    let file = WPTTestFile(path: path, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders)
     let results = try WPTSubtestCases(file: file).cases().compactMap { testCase in
       ported[testCase.id].map { CaseResult(id: testCase.id, outcome: $0) }
     }

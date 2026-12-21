@@ -13,7 +13,9 @@ extension SelectorMatcher {
     case .firstOfType:
       !hasSiblingOfSameType(element, fromEnd: false)
     case .has(let selectors):
-      matchesAny(selectors, anchoredAt: element)
+      relativeMatches.answer(selectors, anchoredAt: element) {
+        matchesAny(selectors, anchoredAt: element)
+      }
     case .host, .hostContext:
       // Only an element of a shadow tree sees its host, and no tree here
       // has shadow trees yet.

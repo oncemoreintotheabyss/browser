@@ -16,9 +16,9 @@
 /// comments) skips them in the sibling and child reads. An element is
 /// never a pseudo-element.
 public protocol SelectorTree {
-  /// What names an element. It should be small and cheap to copy and
-  /// compare: a row number, not a reference.
-  associatedtype Element: Equatable
+  /// What names an element. It should be small and cheap to copy, compare,
+  /// and hash: a row number, not a reference.
+  associatedtype Element: Hashable
 
   // MARK: Structure
 

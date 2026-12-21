@@ -1,0 +1,1 @@
+- A matcher answers :has() once per anchor, so matching many elements below one anchor is no longer quadratic.

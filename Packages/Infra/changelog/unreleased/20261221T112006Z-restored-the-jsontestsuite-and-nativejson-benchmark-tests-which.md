@@ -1,0 +1,1 @@
+- Restored the JSONTestSuite and nativejson-benchmark tests, which were never committed.

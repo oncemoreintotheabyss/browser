@@ -1,0 +1,2 @@
+(harness)
+Descendant :hover and :hover:active when an ancestor class changes

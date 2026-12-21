@@ -1,0 +1,40 @@
+(harness)
+Before set disabled on , testing 
+Before set disabled on , testing  (2)
+Before set disabled on , testing  (3)
+Before set disabled on , testing  (4)
+Before set disabled on , testing  (5)
+Before set disabled on , testing  (6)
+Before set disabled on , testing  (7)
+Before set disabled on , testing  (8)
+Before setting value of , testing 
+Before setting value of , testing  (2)
+Before setting value of , testing  (3)
+Before setting value of , testing  (4)
+Clear value of , testing 
+Clear value of , testing  (2)
+Clear value of , testing  (3)
+Clear value of , testing  (4)
+Reset select
+Set checked on checkbox, testing subject
+Set disabled on , testing 
+Set disabled on , testing  (2)
+Set disabled on , testing  (3)
+Set disabled on , testing  (4)
+Set disabled on , testing  (5)
+Set disabled on , testing  (6)
+Set disabled on , testing  (7)
+Set disabled on , testing  (8)
+Set select on 
+Set value of , testing 
+Set value of , testing  (2)
+Set value of , testing  (3)
+Set value of , testing  (4)
+Unset disabled on , testing 
+Unset disabled on , testing  (2)
+Unset disabled on , testing  (3)
+Unset disabled on , testing  (4)
+Unset disabled on , testing  (5)
+Unset disabled on , testing  (6)
+Unset disabled on , testing  (7)
+Unset disabled on , testing  (8)

@@ -1,0 +1,26 @@
+(harness)
+Add .ancestor to #shadow_child:has(.descendant)
+Add .child to #shadow_child
+Add .child to #shadow_child:has(.descendant)
+Add .child to #shadow_descendant
+Add .descendant to #shadow_child
+Add .descendant to #shadow_descendant
+Add .descendant to #shadow_descendant.grand_child
+Add .grand_child to #shadow_descendant
+Add .host_context to #host
+Insert #child_in_middle.descendant before #shadow_child
+Insert #first_child.descendant to shadow root
+Insert #grand_child.descendant before #shadow_descendant
+Insert #last_child.descendant to shadow root
+Remove #child_in_middle.descendant from shadow root
+Remove #first_child.descendant from shadow root
+Remove #grand_child.descendant from shadow tree
+Remove #last_child.descendant from shadow root
+Remove .ancestor from #shadow_child:has(.descendant)
+Remove .child from #shadow_child
+Remove .child from #shadow_child:has(.descendant)
+Remove .child from #shadow_descendant
+Remove .descendant from #shadow_child
+Remove .descendant from #shadow_descendant
+Remove .descendant from #shadow_descendant.grand_child
+Remove .grand_child from #shadow_descendant

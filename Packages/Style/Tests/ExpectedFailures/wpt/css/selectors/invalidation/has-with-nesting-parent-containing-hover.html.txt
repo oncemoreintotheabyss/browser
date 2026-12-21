@@ -1,0 +1,1 @@
+CSS Selector Invalidation: :has() with nesting parent containing :hover

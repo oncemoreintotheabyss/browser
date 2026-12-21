@@ -1,0 +1,2 @@
+(harness)
+color after wiping #child to remove .descendant: div#.color

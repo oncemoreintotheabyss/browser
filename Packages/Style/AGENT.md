@@ -81,6 +81,10 @@ The remaining failures are `::first-line` and `::first-letter`, interaction (`:h
 Same ratchet.
 The failures read custom properties, which `ComputedStyle` does not carry; use `document.styleSheets` or `CSSStyleSheet`, which the bindings do not have; are XHTML, which the adapter parses as HTML; or need `:placeholder-shown` and the `:is()` pseudo-class combinations of `is-where-pseudo-classes.html`.
 
+**The `css/selectors/invalidation` pages run the same way.** `InvalidationPageTests` runs each testharness file of the folder: its script changes the DOM and reads `getComputedStyle()`, and `PageComputedStyle` styles the whole page on each read, so the files test which elements match after a change, not how little is restyled.
+The folder's reftests, and `has-complexity.html`, whose 50,000 elements under `:has()` rules do not finish in a minute (`InvalidationPageTests.tooSlow`), are reported as not run yet.
+They add up with the other `css/selectors` rows (`WPTRow.selectorsInvalidation`), and `Selectors` leaves the folder out of its row.
+
 **Pages of the other directories that check the cascade and computed values run the same way.** `ComputedStylePageTests` runs the `css-cascade`, `css-color`, `css-contain`, and `css-values` files it lists through `WPTTestharness`, each reported to its directory's row.
 A file is listed when its page runs and its passes test something `Style` does; a file whose subtests would pass only because a feature is missing (a custom property or an unsupported function reading as empty, an `@scope` rule that never applies, an assignment to an element's `style` that the bindings ignore, as in `lh-rlh-on-root-001.html`) waits for the feature.
 

@@ -1,0 +1,1 @@
+CSS Selectors Invalidation: user-action pseudo classes in :has() argument

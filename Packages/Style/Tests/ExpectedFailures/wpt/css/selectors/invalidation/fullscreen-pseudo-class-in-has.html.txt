@@ -1,0 +1,2 @@
+:fullscreen pseudo-class invalidation with requestFullscreen + exitFullscreen
+:fullscreen pseudo-class invalidation with requestFullscreen + remove

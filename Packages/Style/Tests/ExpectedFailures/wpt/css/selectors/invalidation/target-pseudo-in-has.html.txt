@@ -1,0 +1,1 @@
+CSS Selectors Invalidation: :target pseudo-class in :has() argument

@@ -1,0 +1,1 @@
+- Runs the css/selectors/invalidation pages through getComputedStyle.

@@ -1,0 +1,2 @@
+Test :has(:buffering) invalidation
+Test :has(:stalled) invalidation

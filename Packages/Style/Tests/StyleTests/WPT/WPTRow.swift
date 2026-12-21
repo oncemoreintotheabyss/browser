@@ -81,6 +81,16 @@ struct WPTRow: Sendable {
     Set(SelectorsPageTests.files)
   }
 
+  /// `css/selectors/invalidation`, which `InvalidationPageTests` runs and which adds up with
+  /// `selectors` to one row. `Selectors` leaves the folder out of its row.
+  static let selectorsInvalidation = WPTRow(
+    name: "wpt css/selectors",
+    directory: InvalidationPageTests.folder,
+    spec: "selectors-4"
+  ) {
+    Set(InvalidationPageTests.files)
+  }
+
   static let values = WPTRow(
     name: "wpt css-values", directory: MathFunctionTests.folder, spec: "css-values-4"
   ) {
@@ -93,6 +103,7 @@ struct WPTRow: Sendable {
     color,
     contain,
     selectors,
+    selectorsInvalidation,
     selectorsLang,
     selectorsPages,
     values,

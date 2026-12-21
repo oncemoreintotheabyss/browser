@@ -1,0 +1,10 @@
+:checked & :indeterminate invalidation on <input>
+:default invalidation with input[type=checkbox] and assignment to .checked
+:default invalidation with input[type=radio]
+:disabled invalidation
+:indeterminate invalidation on <progress>
+:out-of-range invalidation
+:placeholder-shown invalidation
+:read-only invalidation
+:required invalidation
+:valid invalidation

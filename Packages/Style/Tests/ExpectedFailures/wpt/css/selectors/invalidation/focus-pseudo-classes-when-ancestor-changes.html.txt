@@ -1,0 +1,5 @@
+Descendant :focus when an ancestor class changes
+Descendant :focus-within when an ancestor class changes
+Descendant :is(:focus, .other) when an ancestor class changes
+Descendant :not(:focus) when an ancestor class changes
+Sibling :focus when a preceding sibling class changes

@@ -1,0 +1,25 @@
+URL interface: attribute hash
+URL interface: attribute host
+URL interface: attribute hostname
+URL interface: attribute href
+URL interface: attribute origin
+URL interface: attribute password
+URL interface: attribute pathname
+URL interface: attribute port
+URL interface: attribute protocol
+URL interface: attribute search
+URL interface: attribute searchParams
+URL interface: attribute username
+URL interface: operation canParse(USVString, optional USVString)
+URL interface: operation parse(USVString, optional USVString)
+URL interface: operation toJSON()
+URL interface: stringifier
+URLSearchParams interface: attribute size
+URLSearchParams interface: operation append(USVString, USVString)
+URLSearchParams interface: operation delete(USVString, optional USVString)
+URLSearchParams interface: operation get(USVString)
+URLSearchParams interface: operation getAll(USVString)
+URLSearchParams interface: operation has(USVString, optional USVString)
+URLSearchParams interface: operation set(USVString, USVString)
+URLSearchParams interface: operation sort()
+URLSearchParams interface: stringifier

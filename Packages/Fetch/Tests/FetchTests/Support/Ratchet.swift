@@ -52,8 +52,10 @@ struct Ratchet {
     let components = upstreamPath.split(separator: "/", maxSplits: 1).map(String.init)
     let path = components.count > 1 ? components[1] : upstreamPath
     let directory = path.split(separator: "/").first.map(String.init) ?? path
+    // The url/ files run here add up with WebURL's in the URL area.
+    let area: ReportRow.Area = directory == "url" ? .url : .networking
     return ReportRow(
-      name: "\(components[0]) \(directory)", area: .networking, suite: components[0], path: path,
+      name: "\(components[0]) \(directory)", area: area, suite: components[0], path: path,
       spec: Self.spec(ofDirectory: directory))
   }
 
@@ -81,6 +83,7 @@ struct Ratchet {
     case "referrer-policy": "referrer-policy"
     case "streams": "streams"
     case "subresource-integrity": "sri-2"
+    case "url": "url"
     case "xhr": "xhr"
     default: nil
     }

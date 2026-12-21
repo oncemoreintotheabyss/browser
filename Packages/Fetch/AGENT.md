@@ -90,6 +90,8 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   A page is served from `http://web-platform.test:8000`, an `.https.` page from `https://web-platform.test:8443`, and an `.h2.` page over HTTP/2 from `https://web-platform.test:9000` (`WPTPageRun.origin`).
   `fetch()` streams: `WPTPageFetcher.fetchStreaming` answers with the head, reads the body ahead of the page into a buffer of up to 1 MB (`WPTStreamedBody`), as a browser's network layer does, so a body the page never reads still frees its connection, and an abort cancels the fetch or its body, closing the connection (#1911).
   `abort/general.any.js` is not run: its no-cors subtest fetches `infinite-slow-response.py` cross-origin, ORB waits for that body's end, and the page waits on the answer forever (#1947).
+- `url/idlharness.any.js`, run whole the same way (`WPTURLPageTests`, #1608) and reported in the "wpt url" row: it fetches its IDL from wptserve, and WebURL, which runs the rest of `url/`, cannot depend on Fetch (a test target in WebURL that does links WebURL twice).
+  Its failures are the bindings' members not being enumerable (#1963).
 - The `xhr/` files that need no frames, workers, or XHTML parsing, run whole the same way (`WPTXMLHttpRequestTests`, #1597), through the bindings' `XMLHttpRequest`; a synchronous request goes through `WPTPageFetcher.fetchSynchronously`.
   `access-control-basic-allow-preflight-cache-timeout.any.js` is not run, for the same reason as `cors/preflight-cache.htm` (#1703).
   Two timeout files are not run, since a page's virtual clock stands still while a fetch is pending (#1663).

@@ -31,6 +31,10 @@ Exposed, as extensions of the standard library's types, each named after the spe
 - JSON, on `InfraValue`, an enum of `boolean`, `list`, `null`, `number`, `orderedMap`, and `string`, whose `InfraValue.OrderedMap` keeps its `entries` in order and matches keys by code point: `parseJSONString(_:)` ("parse a JSON string to an Infra value", nil for failure), and `serializeToJSONString(numberToString:)` and `serializeToJSONBytes(numberToString:)`, which take JSNumerics' `numberToString` for finite numbers.
   Maps come out of both with array-index keys first, as a JavaScript object's properties do.
   For JSON bytes, decode with TextEncoding's `Encoding.utf8Decode(_:)` and parse the string; the JavaScript-value algorithms are each engine's own `JSON.parse` and `JSON.stringify`.
+- The JSON text grammar, for an engine's `JSON.parse` to build its own values with no `InfraValue` between: a type conforming to `JSONValueBuilder` (which may be noncopyable) calls `parseJSONText(_:maximumDepth:)` on UTF-16 code units.
+  The builder makes each primitive from its source range (strings as code units, lone surrogates kept), and begins, fills, and ends each list and map; `endList(_:)` may throw a `JSONBuildFailure`.
+  A text that is not JSON throws a `JSONTextFailure`, with a message and the code unit position.
+- QuoteJSONString, on `Collection<UInt16>`: `quotedJSONString()`, which escapes lone surrogates as `\uXXXX`.
 
 A package that imports Infra deletes its own copies of these, so that a name never means two things in one file.
 

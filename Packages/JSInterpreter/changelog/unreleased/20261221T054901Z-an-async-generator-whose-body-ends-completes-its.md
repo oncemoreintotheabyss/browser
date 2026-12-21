@@ -1,0 +1,1 @@
+- An async generator whose body ends completes its requests' iterator results in the realm of the context that resumed it.

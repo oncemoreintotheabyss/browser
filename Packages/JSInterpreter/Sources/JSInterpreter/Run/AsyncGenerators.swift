@@ -82,14 +82,32 @@ extension JSRuntime {
 
   /// The steps of AsyncGeneratorStart after the body ends: completes the
   /// oldest request with what the body returned or threw, then the rest.
+  /// The specification takes the generator's context off the stack first,
+  /// so they run in the realm of the context that resumed the generator.
   ///
   /// ECMA-262 section 27.6.3.3: <https://tc39.es/ecma262/#sec-asyncgeneratorstart>
   mutating func finishAsyncGenerator(
     _ generator: JSObject, isThrow: Bool, _ value: JSValue
   ) throws(JSThrow) {
+    builtinCalls.append(BuiltinCall(frameCount: frames.count, realm: UInt32(callerRealmIndex)))
+    defer { builtinCalls.removeLast() }
     setGeneratorState(generator, .drainingQueue)
     try completeStep(generator, isThrow: isThrow, value, done: true)
     try drainQueue(generator)
+  }
+
+  /// The realm of the execution context below the running frame: the
+  /// built-in that pushed the frame, or the frame below it, or the main
+  /// realm when the frame was run from Swift.
+  var callerRealmIndex: Int {
+    let below = frames.count - 1
+    if let builtin = builtinCalls.last(where: { $0.frameCount <= below }),
+      builtin.frameCount == below
+    {
+      return Int(builtin.realm)
+    }
+    guard below > 0 else { return 0 }
+    return Int(codes[frames[below - 1].codeID].realm)
   }
 
   /// AsyncGeneratorDrainQueue: settles the requests a finished generator

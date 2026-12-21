@@ -17,7 +17,7 @@ It resolves names for the compiler (`JSScopeAnalysis`): see "Scope analysis".
 
 Everything public is in `Sources/JSParser/` and is a `Sendable` value type.
 JSBytecode (J3) is the consumer.
-JSParser consumes JSLexer (J1), and JSRegExp (J7) for the early errors of regular expression literals.
+JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular expression literals, and Infra for the scalar value string check (ECMA-262's IsStringWellFormedUnicode).
 
 - `JSParser(source:sourceType:).parse()` returns a `JSSyntaxTree` or throws a `JSSyntaxError` for the first error.
 - `JSSyntaxTree` is flat.

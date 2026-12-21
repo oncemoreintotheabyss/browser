@@ -1,3 +1,4 @@
+import Infra
 import JSLexer
 
 /// What is checked once the whole program has been parsed.
@@ -93,26 +94,11 @@ extension JSParser {
   /// ModuleExportName: an identifier name, or a string literal without lone surrogates.
   mutating func parseModuleExportName() throws(JSSyntaxError) -> JSNodeID {
     guard case .stringLiteral(let literal) = token.kind else { return try parseIdentifierName() }
-    if !Self.isWellFormedUnicode(literal.value) {
+    // IsStringWellFormedUnicode is Infra's scalar value string.
+    if !literal.value.isScalarValueString {
       throw syntaxError("A module export name must be well-formed Unicode")
     }
     return try parseLiteralPropertyKey()
-  }
-
-  static func isWellFormedUnicode(_ codeUnits: [UInt16]) -> Bool {
-    var index = 0
-    while index < codeUnits.count {
-      let codeUnit = codeUnits[index]
-      if UTF16.isTrailSurrogate(codeUnit) { return false }
-      if UTF16.isLeadSurrogate(codeUnit) {
-        guard index + 1 < codeUnits.count, UTF16.isTrailSurrogate(codeUnits[index + 1]) else {
-          return false
-        }
-        index += 1
-      }
-      index += 1
-    }
-    return true
   }
 
   /// The string after `from`, or the whole of `import "module"`.

@@ -1,0 +1,1 @@
+- JSParser checks that a module export name is well-formed Unicode with Infra's scalar value string check, and its own copy is gone.

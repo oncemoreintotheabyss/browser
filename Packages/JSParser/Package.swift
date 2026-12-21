@@ -17,13 +17,14 @@ let package = Package(
   dependencies: [
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
+    .package(path: "../Infra"),
     .package(path: "../JSLexer"),
     .package(path: "../JSRegExp"),
   ],
   targets: [
     .target(
       name: "JSParser",
-      dependencies: ["JSLexer", "JSRegExp"],
+      dependencies: ["Infra", "JSLexer", "JSRegExp"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

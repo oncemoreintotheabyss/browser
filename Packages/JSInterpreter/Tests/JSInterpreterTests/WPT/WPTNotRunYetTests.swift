@@ -8,6 +8,12 @@ import WPTSubtests
   static let suiteFolder = Test262.packageRoot.appending(
     path: "Suites/wpt", directoryHint: .isDirectory)
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = [
+    "common", "ecmascript", "import-maps", "interfaces", "js", "resources", "wasm",
+  ]
+
   @Test func reportsECMAScript() async throws {
     try await Self.report(directory: "ecmascript", row: "wpt ecmascript", spec: "ecmascript")
   }
@@ -31,7 +37,9 @@ import WPTSubtests
   /// the row from being complete. `spec` is the browser-specs shortname of the spec the row
   /// measures.
   static func report(directory: String, row: String, spec: String) async throws {
-    let files = try WPTTestDirectory(path: directory, suiteFolder: suiteFolder).testFiles()
+    let files = try WPTTestDirectory(
+      path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders
+    ).testFiles()
     let folders = PackageFolders(package: Test262.packageRoot)
 
     #expect(!files.isEmpty, "Run script/bootstrap to fetch web-platform-tests.")

@@ -1,0 +1,1 @@
+- Test pages resend a request whose TLS handshake failed, and a GET or HEAD whose connection was lost, to ride out wptserve stalls under load.

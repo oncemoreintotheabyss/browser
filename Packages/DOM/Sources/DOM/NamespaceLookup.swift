@@ -1,3 +1,5 @@
+import Infra
+
 /// Finding the namespace a prefix is bound to, and a prefix bound to a
 /// namespace, from the elements' own names and their `xmlns` attributes.
 ///
@@ -68,12 +70,12 @@ extension DOMTree {
   private func locateNamespace(_ prefix: String?, from start: NodeID?) -> String? {
     var current = start
     while let element = current, let payload = elementPayload(of: element) {
-      if prefix == "xml" { return Namespace.xml }
-      if prefix == "xmlns" { return Namespace.xmlns }
+      if prefix == "xml" { return .xmlNamespace }
+      if prefix == "xmlns" { return .xmlnsNamespace }
       let record = elements[payload]
       if let namespace = record.namespace, record.prefix == prefix { return namespace }
       let declaration = attributeSlots(ofElementAt: payload).first {
-        guard $0.namespace == Namespace.xmlns else { return false }
+        guard $0.namespace == .xmlnsNamespace else { return false }
         guard let prefix else { return $0.prefix == nil && $0.localName == "xmlns" }
         return $0.prefix == "xmlns" && $0.localName == prefix
       }

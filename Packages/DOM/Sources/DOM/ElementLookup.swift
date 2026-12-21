@@ -30,7 +30,7 @@ extension DOMTree {
     }
     let lowercased = qualifiedName.asciiLowercased()
     return descendantElements(of: root) { element in
-      element.qualifiedName == (element.namespace == Namespace.html ? lowercased : qualifiedName)
+      element.qualifiedName == (element.namespace == .htmlNamespace ? lowercased : qualifiedName)
     }
   }
 

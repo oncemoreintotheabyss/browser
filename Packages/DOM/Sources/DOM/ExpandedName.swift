@@ -1,3 +1,5 @@
+import Infra
+
 /// A namespace, a prefix, and a local name: what a qualified name means once
 /// its prefix is bound to a namespace.
 struct ExpandedName: Hashable, Sendable {
@@ -39,10 +41,10 @@ struct ExpandedName: Hashable, Sendable {
       guard NameValidation.isValidElementLocalName(localName) else { throw .invalidCharacter }
     }
     if prefix != nil, namespace == nil { throw .namespace }
-    if prefix == "xml", namespace != Namespace.xml { throw .namespace }
+    if prefix == "xml", namespace != .xmlNamespace { throw .namespace }
     let namesXMLNS = qualifiedName == "xmlns" || prefix == "xmlns"
-    if namesXMLNS, namespace != Namespace.xmlns { throw .namespace }
-    if namespace == Namespace.xmlns, !namesXMLNS { throw .namespace }
+    if namesXMLNS, namespace != .xmlnsNamespace { throw .namespace }
+    if namespace == .xmlnsNamespace, !namesXMLNS { throw .namespace }
     self.namespace = namespace
     self.prefix = prefix
     self.localName = localName

@@ -43,7 +43,7 @@ extension DOMTree {
     }
     // Counting first is cheaper than comparing strings, and rules out nearly
     // every element.
-    if localName.utf8.count == 8, localName == "template", namespace == Namespace.html {
+    if localName.utf8.count == 8, localName == "template", namespace == .htmlNamespace {
       establishTemplateContents(of: element)
     }
     return element
@@ -65,7 +65,7 @@ extension DOMTree {
     let isXHTML = contentType(of: document) == "application/xhtml+xml"
     return createElement(
       localName: isHTML ? localName.asciiLowercased() : localName,
-      namespace: isHTML || isXHTML ? Namespace.html : nil,
+      namespace: isHTML || isXHTML ? .htmlNamespace : nil,
       in: document
     )
   }
@@ -128,7 +128,7 @@ extension DOMTree {
   /// Whether `node` is in the HTML namespace and its node document is an HTML
   /// document: the condition under which names are matched case-insensitively.
   func isHTMLElementInHTMLDocument(_ node: NodeID) -> Bool {
-    elementRecord(of: node)?.namespace == Namespace.html && isHTMLDocument(nodeDocument(of: node))
+    elementRecord(of: node)?.namespace == .htmlNamespace && isHTMLDocument(nodeDocument(of: node))
   }
 
   func elementRecord(of node: NodeID) -> ElementRecord? {

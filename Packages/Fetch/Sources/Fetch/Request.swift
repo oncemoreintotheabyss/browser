@@ -92,6 +92,12 @@ public struct Request: Sendable {
   /// https://fetch.spec.whatwg.org/#concept-request-window
   public var traversableForUserPrompts: TraversableForUserPrompts = .client
 
+  /// The blob URL entry a `blob:` URL resolved to when it was parsed, which its scheme fetch
+  /// reads: the URL's in the standard, which `WebURL` cannot carry, so the request holds it.
+  ///
+  /// https://url.spec.whatwg.org/#concept-url-blob-entry
+  public var blobURLEntry: BlobURLEntry?
+
   /// The credential the provider gave for a 401, which an authentication fetch sends in
   /// place of the URL's: the standard sets it as the current URL's user name and password,
   /// which `WebURL` cannot set, and which would then show in the response's URL.

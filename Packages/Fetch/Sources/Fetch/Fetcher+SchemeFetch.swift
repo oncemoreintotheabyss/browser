@@ -3,8 +3,8 @@ import UniformTypeIdentifiers
 import WebURL
 
 extension Fetcher {
-  /// "Scheme fetch": `about:blank`, `data:`, `file:`, and HTTP(S). `blob:` URLs need a blob
-  /// URL store, which does not exist yet: a network error, as for any other scheme.
+  /// "Scheme fetch": `about:blank`, `blob:` (from the request's blob URL entry), `data:`,
+  /// `file:`, and HTTP(S).
   ///
   /// https://fetch.spec.whatwg.org/#scheme-fetch
   func schemeFetch(_ request: inout Request) async -> Response {
@@ -19,6 +19,8 @@ extension Fetcher {
         headerList: [("Content-Type", "text/html;charset=utf-8")],
         body: .bytes([])
       )
+    case "blob":
+      return Self.blobFetch(request)
     case "data":
       guard let dataURL = DataURL(url) else {
         return .networkError("the data: URL processor failed")

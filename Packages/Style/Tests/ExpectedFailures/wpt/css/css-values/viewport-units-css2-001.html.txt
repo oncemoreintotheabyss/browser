@@ -1,0 +1,88 @@
+vh length applied to border-spacing
+vh length applied to border-spacing: getComputedStyle returns a non-zero px-based value
+vh length applied to border-top-width
+vh length applied to bottom
+vh length applied to font-size
+vh length applied to height
+vh length applied to left
+vh length applied to letter-spacing
+vh length applied to line-height
+vh length applied to margin-top
+vh length applied to max-height
+vh length applied to max-width
+vh length applied to min-height
+vh length applied to min-width
+vh length applied to padding-top
+vh length applied to right
+vh length applied to text-indent
+vh length applied to text-indent: getComputedStyle returns a non-zero px-based value
+vh length applied to top
+vh length applied to vertical-align
+vh length applied to width
+vh length applied to word-spacing
+vmax length applied to border-spacing
+vmax length applied to border-spacing: getComputedStyle returns a non-zero px-based value
+vmax length applied to border-top-width
+vmax length applied to bottom
+vmax length applied to font-size
+vmax length applied to height
+vmax length applied to left
+vmax length applied to letter-spacing
+vmax length applied to line-height
+vmax length applied to margin-top
+vmax length applied to max-height
+vmax length applied to max-width
+vmax length applied to min-height
+vmax length applied to min-width
+vmax length applied to padding-top
+vmax length applied to right
+vmax length applied to text-indent
+vmax length applied to text-indent: getComputedStyle returns a non-zero px-based value
+vmax length applied to top
+vmax length applied to vertical-align
+vmax length applied to width
+vmax length applied to word-spacing
+vmin length applied to border-spacing
+vmin length applied to border-spacing: getComputedStyle returns a non-zero px-based value
+vmin length applied to border-top-width
+vmin length applied to bottom
+vmin length applied to font-size
+vmin length applied to height
+vmin length applied to left
+vmin length applied to letter-spacing
+vmin length applied to line-height
+vmin length applied to margin-top
+vmin length applied to max-height
+vmin length applied to max-width
+vmin length applied to min-height
+vmin length applied to min-width
+vmin length applied to padding-top
+vmin length applied to right
+vmin length applied to text-indent
+vmin length applied to text-indent: getComputedStyle returns a non-zero px-based value
+vmin length applied to top
+vmin length applied to vertical-align
+vmin length applied to width
+vmin length applied to word-spacing
+vw length applied to border-spacing
+vw length applied to border-spacing: getComputedStyle returns a non-zero px-based value
+vw length applied to border-top-width
+vw length applied to bottom
+vw length applied to font-size
+vw length applied to height
+vw length applied to left
+vw length applied to letter-spacing
+vw length applied to line-height
+vw length applied to margin-top
+vw length applied to max-height
+vw length applied to max-width
+vw length applied to min-height
+vw length applied to min-width
+vw length applied to padding-top
+vw length applied to right
+vw length applied to text-indent
+vw length applied to text-indent: getComputedStyle returns a non-zero px-based value
+vw length applied to top
+vw length applied to vertical-align
+vw length applied to width
+vw length applied to word-spacing

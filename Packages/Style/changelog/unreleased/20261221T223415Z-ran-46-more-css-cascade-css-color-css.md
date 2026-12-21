@@ -1,0 +1,1 @@
+- Ran 46 more css-cascade, css-color, css-contain, and css-values pages whole, with element.style and CSS.supports() answered by DeclarationParser.

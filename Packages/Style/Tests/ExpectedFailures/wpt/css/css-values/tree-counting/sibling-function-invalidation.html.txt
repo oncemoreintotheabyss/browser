@@ -1,0 +1,8 @@
+5 siblings after removal
+5th sibling after removal
+::first-letter sibling-count() and sibling-index() after removal
+::first-letter sibling-count() and sibling-index() initially
+::first-line sibling-count() and sibling-index() after removal
+::first-line sibling-count() and sibling-index() initially
+Initially 6 siblings
+Initially 6th sibling

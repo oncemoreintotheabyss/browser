@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// The checks HTML runs for navigations, `<base>`, and WebRTC (sections 4.2.4, 4.2.5, 4.3, and
@@ -98,7 +99,7 @@ extension CSPList {
         return false
       }
 
-      return !(directive.value.count == 1 && directive.value[0].lowercased() == "'allow'")
+      return !(directive.value.count == 1 && directive.value[0].asciiLowercased() == "'allow'")
     }
   }
 }

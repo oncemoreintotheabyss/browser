@@ -1,3 +1,5 @@
+import Infra
+
 /// Subsumption of the Trusted Types directives, `require-trusted-types-for` and
 /// `trusted-types`, which CSP Embedded Enforcement does not define. This follows the tentative
 /// web-platform-tests (`subsumption_algorithm-trusted_types.tentative.html`): a required
@@ -14,7 +16,7 @@ struct CSPTrustedTypesSubsumption {
 
     init(_ value: [String]) {
       for token in value {
-        switch token.lowercased() {
+        switch token.asciiLowercased() {
         case "*": allowsAnyName = true
         case "'allow-duplicates'": allowsDuplicates = true
         case "'none'": continue
@@ -74,6 +76,6 @@ struct CSPTrustedTypesSubsumption {
   }
 
   private static func requiresForScript(_ value: [String]) -> Bool {
-    value.contains { $0.lowercased() == "'script'" }
+    value.contains { $0.asciiLowercased() == "'script'" }
   }
 }

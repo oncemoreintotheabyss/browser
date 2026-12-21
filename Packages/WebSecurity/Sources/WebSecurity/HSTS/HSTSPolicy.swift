@@ -1,4 +1,5 @@
 import Foundation
+import Infra
 import WebURL
 
 /// RFC 6797's user agent processing model (section 8), written once against `HSTSTable` for
@@ -99,7 +100,7 @@ struct HSTSPolicy: Sendable {
   static func domainName(_ host: WebURL.Host?) -> String? {
     guard case .domain(let domain) = host else { return nil }
 
-    let name = domain.lowercased()
+    let name = domain.asciiLowercased()
     let trimmed = name.hasSuffix(".") ? String(name.dropLast()) : name
     return trimmed.isEmpty ? nil : trimmed
   }

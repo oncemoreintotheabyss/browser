@@ -20,7 +20,7 @@ public enum PermissionsPolicyDeclaredOrigin {
   ) -> WebURL.Origin {
     if isDocumentOriginSandboxed { return .opaque }
     if let sandbox {
-      let keywords = sandbox.splitOnASCIIWhitespace().map { $0.lowercased() }
+      let keywords = sandbox.splitOnASCIIWhitespace().map { $0.asciiLowercased() }
       if !keywords.contains("allow-same-origin") { return .opaque }
     }
     if hasSrcdoc { return documentOrigin }

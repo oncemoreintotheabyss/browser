@@ -18,7 +18,7 @@ extension ContentSecurityPolicy {
       else { continue }
 
       let words = token.splitOnASCIIWhitespace()
-      let name = words[0].lowercased()
+      let name = words[0].asciiLowercased()
       guard !contains(name) else { continue }
 
       directives.append(CSPDirective(name: name, value: Array(words.dropFirst())))

@@ -1,3 +1,4 @@
+import Infra
 import WebURL
 
 /// CSP Embedded Enforcement's source expression subsumption (section 4.2.4): does expression
@@ -40,9 +41,8 @@ enum CSPExpressionSubsumption {
     }
     guard sourceA.hasWildcardHost else { return false }
 
-    // Directives are ASCII once parsed, so lowercasing is ASCII lowercasing.
-    let hostA = sourceA.host.dropFirst(2).lowercased()
-    let hostB = sourceB.host.dropFirst(2).lowercased()
+    let hostA = String(sourceA.host.dropFirst(2)).asciiLowercased()
+    let hostB = String(sourceB.host.dropFirst(2)).asciiLowercased()
     return sourceA.host == "*" || hostB == hostA || hostB.hasSuffix("." + hostA)
   }
 

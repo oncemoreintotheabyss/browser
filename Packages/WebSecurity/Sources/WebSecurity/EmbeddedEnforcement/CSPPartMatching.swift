@@ -7,8 +7,8 @@ enum CSPPartMatching {
   /// The expression's scheme: its own, or for a `host-source` without one, the origin's.
   static func scheme(of expression: CSPSourceExpression, origin: WebURL.Origin) -> String? {
     switch expression {
-    case .scheme(let scheme): scheme.lowercased()
-    case .host(let source): source.scheme.map { $0.lowercased() } ?? originScheme(origin)
+    case .scheme(let scheme): scheme.asciiLowercased()
+    case .host(let source): source.scheme.map { $0.asciiLowercased() } ?? originScheme(origin)
     default: nil
     }
   }
@@ -35,10 +35,10 @@ enum CSPPartMatching {
   static func hostMatches(_ pattern: String, _ host: String) -> Bool {
     if pattern == "*" { return true }
     if "*.".isCodeUnitPrefix(of: pattern) {
-      let remaining = pattern.dropFirst().lowercased()
-      return remaining.isCodeUnitSuffix(of: host.lowercased())
+      let remaining = String(pattern.dropFirst()).asciiLowercased()
+      return remaining.isCodeUnitSuffix(of: host.asciiLowercased())
     }
-    return ASCII.caseInsensitiveEquals(pattern, host)
+    return pattern.isASCIICaseInsensitiveMatch(host)
   }
 
   /// `port-part` match between two `host-source`s with their schemes: a wildcard matches every

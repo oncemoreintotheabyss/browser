@@ -37,9 +37,8 @@ enum CSPMetadataMatching {
     metadata.splitOnASCIIWhitespace().compactMap { token in
       let expression = token.strictlySplit(on: "?")[0]
       guard let dash = expression.firstIndex(of: "-") else { return nil }
-      guard let algorithm = CSPHashAlgorithm(rawValue: expression[..<dash].lowercased()) else {
-        return nil
-      }
+      let algorithmName = String(expression[..<dash]).asciiLowercased()
+      guard let algorithm = CSPHashAlgorithm(rawValue: algorithmName) else { return nil }
 
       return (algorithm, String(expression[expression.index(after: dash)...]))
     }

@@ -29,7 +29,7 @@ public struct StrictTransportSecurity: Sendable, Hashable {
     var maxAge: Int64?
     var includeSubDomains = false
     for (name, value) in directives {
-      let lowercased = name.lowercased()
+      let lowercased = name.asciiLowercased()
       guard seen.insert(lowercased).inserted else { return nil }
 
       switch lowercased {

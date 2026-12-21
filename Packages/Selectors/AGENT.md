@@ -75,6 +75,7 @@ What is done with it:
   A case that fails without being listed fails the test, and so does a listed case that passes.
   `CONFORMANCE_RATCHET=tighten script/test` drops cases that now pass from the lists, and `CONFORMANCE_VERBOSE=1` prints each failure.
   Each file is a result under the name `wpt css/selectors` in the repo's conformance report; `WPTNotRunYetTests` reports every other file's subtests as skipped.
+  Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`ConformanceRatchet.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 - **The 24 files of `css/selectors/parsing/` are run from the checkout, under the same ratchet.** Their subtests are calls to helpers with literal arguments: `css/support/parsing-testcommon.js`'s `test_valid_selector`, `test_valid_forgiving_selector`, and `test_invalid_selector`, and helpers two files declare (`parse-anplusb.html`'s, which `run_tests_on_anplusb_selector` calls with a pseudo-class name, and `parse-is-where.html`'s `assert_valid`).
   `TestScript` reads the calls without running the script, expanding calls to functions the script declares; `SelectorParsingCase` does what each helper does, with `SelectorParser` in place of `querySelector` and `insertRule`.
   `WPTSelectorParsingTests` checks that it found as many subtests as `WPTSubtestCounter` counts, and every named one.

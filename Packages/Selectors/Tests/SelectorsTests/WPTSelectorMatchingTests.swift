@@ -59,7 +59,9 @@ struct WPTSelectorMatchingTests {
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(), computedStyle: NoComputedStyle())
     let counted = try WPTSubtestCounter().count(
-      WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite))
+      WPTTestFile(
+        path: path, suiteFolder: ConformanceRatchet.suite,
+        fetchedFolders: ConformanceRatchet.fetchedFolders))
     try ConformanceRatchet.check(path: path, results: Self.cases(results, counted: counted))
   }
 

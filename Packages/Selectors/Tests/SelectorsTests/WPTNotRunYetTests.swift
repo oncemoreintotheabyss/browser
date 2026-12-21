@@ -98,7 +98,8 @@ import WPTSubtests
   ]
 
   static let directory = WPTTestDirectory(
-    path: "css/selectors", suiteFolder: ConformanceRatchet.suite)
+    path: "css/selectors", suiteFolder: ConformanceRatchet.suite,
+    fetchedFolders: ConformanceRatchet.fetchedFolders)
 
   /// The test files not run, one argument each, so that they are counted in
   /// parallel: counting runs each file in JavaScriptCore.
@@ -131,7 +132,9 @@ import WPTSubtests
 
   @Test(arguments: filesNotRun)
   func reportsAFileNotRunYet(path: String) async throws {
-    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+    let file = WPTTestFile(
+      path: path, suiteFolder: ConformanceRatchet.suite,
+      fetchedFolders: ConformanceRatchet.fetchedFolders)
     try await Ratchet(row: ConformanceRatchet.row(path)).run(WPTSubtestCases(file: file)) { _ in
       .skip(.other("not ported: reftests, and pages that change or need host state"))
     }

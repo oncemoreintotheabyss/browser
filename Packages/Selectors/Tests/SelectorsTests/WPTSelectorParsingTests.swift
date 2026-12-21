@@ -14,7 +14,9 @@ struct WPTSelectorParsingTests {
   static let folder = "css/selectors/parsing"
 
   static let files: [String] = {
-    let directory = WPTTestDirectory(path: folder, suiteFolder: ConformanceRatchet.suite)
+    let directory = WPTTestDirectory(
+      path: folder, suiteFolder: ConformanceRatchet.suite,
+      fetchedFolders: ConformanceRatchet.fetchedFolders)
     // A file with a `test()` that queries its page is run with the
     // matching files instead.
     return ((try? directory.testFiles()) ?? []).map(\.path)
@@ -27,7 +29,9 @@ struct WPTSelectorParsingTests {
 
   @Test(arguments: files)
   func parsingFile(path: String) throws {
-    let file = WPTTestFile(path: path, suiteFolder: ConformanceRatchet.suite)
+    let file = WPTTestFile(
+      path: path, suiteFolder: ConformanceRatchet.suite,
+      fetchedFolders: ConformanceRatchet.fetchedFolders)
     let script = try file.scripts().filter { $0.path == path }.compactMap(\.source)
       .joined(separator: "\n")
     let cases = TestScript(script).helperCalls(SelectorParsingCase.helpers)

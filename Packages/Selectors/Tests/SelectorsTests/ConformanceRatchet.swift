@@ -21,6 +21,10 @@ enum ConformanceRatchet {
   /// The pinned web-platform-tests checkout that `script/bootstrap` fetches.
   static let suite = packageFolder.appending(path: "Suites/wpt")
 
+  /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
+  /// counts do not depend on what other packages fetched into the shared cache.
+  static let fetchedFolders = ["common", "css/selectors", "css/support", "resources"]
+
   /// The report row of one upstream file.
   static func row(_ path: String) -> ReportRow {
     ReportRow(name: "wpt css/selectors", area: .css, suite: "wpt", path: path, spec: "selectors-4")

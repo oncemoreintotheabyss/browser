@@ -58,9 +58,9 @@ final class StreamingFetcher: ResourceFetching {
   }
 
   /// Answers the fetch at `index` with a `200` from its URL, its body read by the test.
-  func answer(_ index: Int) {
+  func answer(_ index: Int, type: String = "basic") {
     let fetch = fetches[index]
-    let head = ResourceResponse(status: 200, urlList: [fetch.request.url])
+    let head = ResourceResponse(type: type, status: 200, urlList: [fetch.request.url])
     fetch.completion?(StreamedResourceResponse(head: head, body: fetch.body))
   }
 }

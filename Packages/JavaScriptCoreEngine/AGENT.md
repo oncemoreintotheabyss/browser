@@ -28,7 +28,8 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `URLPattern` when the host has `URLPatternCompiling` (#1277): each one keeps the page's compiled pattern, which gives its getters and matches for `test()` and `exec()`; the bindings convert the IDL's overloads and union and build the `URLPatternResult`.
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
 `NodeFilter`, `NodeIterator`, and `document.createNodeIterator()` (#1877); an iterator is not moved when a node it points at is removed.
-`Performance` and `window.performance` with `now()`, `timeOrigin`, and `toJSON()` (#1877), read from the wall clock to the millisecond; no timeline.
+`Performance` and `window.performance` with `now()`, `timeOrigin`, and `toJSON()` (#1877), read from the wall clock to the millisecond.
+Its timeline holds a `PerformanceResourceTiming` entry for each `fetch()` and `sendBeacon()` that got a response, marked when the response comes (a beacon's body is never read), with `getEntries()`, `getEntriesByType()`, and `getEntriesByName()` (#2166); the network's own times are zero, and there are no other entry types, no observers, and no buffer limit.
 `Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL; nothing navigates, so its setters, `assign()`, `replace()`, and `reload()` throw `NotSupportedError`.
 `window.open()` when the host has `URLParsing` (#2111): it parses its URL against the document's, throwing `SyntaxError` on failure, and then opens nothing and returns null, as for a blocked popup (see Decisions).
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.

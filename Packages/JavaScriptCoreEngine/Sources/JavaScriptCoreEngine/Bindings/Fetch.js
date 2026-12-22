@@ -75,6 +75,12 @@
     // An operation of the [Global] Window: any other this, or no input, rejects.
     if (this !== undefined && this !== null && this !== globalThis) return Promise.reject(new TypeError("Illegal invocation"));
     if (arguments.length < 1) return Promise.reject(new TypeError("fetch() needs an input"));
+    return start(input, init, "fetch");
+  }
+
+  // fetch()'s steps, its resource timing entry marked with `initiatorType`.
+  function start(input, init, initiatorType) {
+    const startTime = bindings.performanceNow?.();
     return new Promise((resolve, reject) => {
       const request = new bindings.interfaces.Request(input, init);
       const signal = request.signal;
@@ -106,6 +112,9 @@
           settle(reject, new TypeError("Failed to fetch"));
           return;
         }
+        // https://fetch.spec.whatwg.org/#finalize-and-report-timing, when the response comes
+        // rather than when its body ends: a body no one reads, a beacon's, may never end.
+        if (startTime !== undefined) bindings.markResourceTiming(request.url, initiatorType, startTime);
         const made = bodyStream(answeredID);
         const response = bindings.makeFetchedResponse(fields, request.method, made.stream);
         // An opaque response's body is only hidden: its fetch goes on until it ends or the
@@ -121,5 +130,7 @@
   }
 
   bindings.fetch = fetch;
+  // A fetch another API starts, such as sendBeacon(), with its own initiator type.
+  bindings.fetchAs = (request, initiatorType) => start(request, undefined, initiatorType);
   Object.defineProperty(globalThis, "fetch", { value: fetch, writable: true, configurable: true, enumerable: true });
 })

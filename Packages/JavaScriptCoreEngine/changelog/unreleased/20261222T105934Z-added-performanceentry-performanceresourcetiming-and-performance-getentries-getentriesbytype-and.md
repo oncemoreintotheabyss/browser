@@ -1,0 +1,1 @@
+- Added PerformanceEntry, PerformanceResourceTiming, and performance.getEntries(), getEntriesByType(), and getEntriesByName(), with an entry for each fetch() and sendBeacon() that gets a response.

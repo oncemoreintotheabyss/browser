@@ -14,8 +14,6 @@ await-using-Symbol.asyncDispose-allows-promiselike-return-value.js sloppy
 await-using-Symbol.asyncDispose-allows-promiselike-return-value.js strict
 await-using-allows-null-initializer.js sloppy
 await-using-allows-null-initializer.js strict
-await-using-allows-undefined-initializer.js sloppy
-await-using-allows-undefined-initializer.js strict
 await-using-does-not-imply-await-if-not-evaluated.js sloppy
 await-using-does-not-imply-await-if-not-evaluated.js strict
 await-using-implies-await-if-evaluated.js sloppy

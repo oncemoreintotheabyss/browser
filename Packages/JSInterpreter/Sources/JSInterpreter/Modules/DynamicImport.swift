@@ -12,7 +12,7 @@ extension JSRuntime {
       set(destination, state, .object(promise))
     case .loadImportMeta(let destination):
       set(destination, state, try importMeta(state))
-    default: preconditionFailure("Unhandled instruction \(instruction)")
+    default: try executeDisposal(instruction, &state)
     }
   }
 

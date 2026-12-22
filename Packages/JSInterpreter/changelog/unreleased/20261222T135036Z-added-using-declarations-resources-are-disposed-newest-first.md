@@ -1,0 +1,1 @@
+- Added using declarations: resources are disposed, newest first, when their block, loop iteration, or function ends, with errors chained in SuppressedErrors.

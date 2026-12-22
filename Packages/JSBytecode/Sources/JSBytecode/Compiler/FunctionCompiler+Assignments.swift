@@ -9,8 +9,8 @@ enum AssignmentTarget {
   case withIdentifier(JSNodeID, object: Register)
   case property(object: Register, name: NameIndex)
   case indexed(object: Register, key: Register)
-  /// `super[key]`, with the key already a property key.
-  case superProperty(key: Register)
+  /// `super[key]`, with the base GetSuperBase found.
+  case superProperty(base: Register, key: Register)
   /// `object.#name`, with the Private Name in a register.
   case privateMember(object: Register, name: Register)
 }
@@ -27,10 +27,8 @@ extension FunctionCompiler {
     case .parenthesizedExpression(let inner): return try evaluateTarget(inner)
     case .memberExpression(let object, let property, let isComputed, _):
       if Self.isSuper(tree[object].kind) {
-        let key = allocate()
-        try compilePropertyKey(
-          property, fixedKey: isComputed ? nil : staticKey(property), into: key)
-        return .superProperty(key: key)
+        let (base, key) = try evaluateSuperReference(property, isComputed: isComputed)
+        return .superProperty(base: base, key: key)
       }
       let base = allocate()
       try compileExpression(object, into: base)
@@ -47,6 +45,9 @@ extension FunctionCompiler {
     }
   }
 
+  /// Reads a target that is written next. A computed key is converted once,
+  /// before the read: GetValue makes the reference's name a property key,
+  /// and PutValue uses it.
   mutating func readTarget(_ target: AssignmentTarget, into destination: Register)
     throws(JSCompileError)
   {
@@ -55,8 +56,12 @@ extension FunctionCompiler {
     case .withIdentifier(let node, let object):
       try readDynamic(node, object: object, into: destination, orUndefined: false)
     case .property(let object, let name): emit(.getProperty(destination, object, name))
-    case .indexed(let object, let key): emit(.getIndexed(destination, object, key))
-    case .superProperty(let key): emit(.getSuperProperty(destination, key))
+    case .indexed(let object, let key):
+      emit(.toReferenceKey(key, key, object))
+      emit(.getIndexed(destination, object, key))
+    case .superProperty(let base, let key):
+      emit(.toReferenceKey(key, key, base))
+      emit(.getSuperProperty(destination, base, key))
     case .privateMember(let object, let name): emit(.getPrivate(destination, object, name))
     }
   }
@@ -70,7 +75,7 @@ extension FunctionCompiler {
       try writeDynamic(node, object: object, from: value, mode: mode)
     case .property(let object, let name): emit(.setProperty(object, name, value))
     case .indexed(let object, let key): emit(.setIndexed(object, key, value))
-    case .superProperty(let key): emit(.setSuperProperty(key, value))
+    case .superProperty(let base, let key): emit(.setSuperProperty(base, key, value))
     case .privateMember(let object, let name): emit(.setPrivate(object, name, value))
     }
   }

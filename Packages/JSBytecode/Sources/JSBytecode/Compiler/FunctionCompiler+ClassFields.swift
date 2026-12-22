@@ -110,10 +110,27 @@ extension FunctionCompiler {
     into destination: Register
   ) throws(JSCompileError) {
     let mark = nextRegister
-    let key = allocate()
-    try compilePropertyKey(property, fixedKey: isComputed ? nil : staticKey(property), into: key)
-    emit(.getSuperProperty(destination, key))
+    let (base, key) = try evaluateSuperReference(property, isComputed: isComputed)
+    emit(.getSuperProperty(destination, base, key))
     release(to: mark)
+  }
+
+  /// The steps of SuperProperty's evaluation in their order: GetThisBinding,
+  /// the key's expression, then GetSuperBase (in MakeSuperPropertyReference).
+  /// The key is converted later, by GetValue or PutValue.
+  mutating func evaluateSuperReference(_ property: JSNodeID, isComputed: Bool)
+    throws(JSCompileError) -> (base: Register, key: Register)
+  {
+    if isDerivedConstructor { emit(.checkInitialized(.this, name(Array("this".utf16)))) }
+    let base = allocate()
+    let key = allocate()
+    if !isComputed, let fixedKey = staticKey(property) {
+      loadString(fixedKey, into: key)
+    } else {
+      try compileExpression(property, into: key)
+    }
+    emit(.getSuperBase(base))
+    return (base, key)
   }
 }
 

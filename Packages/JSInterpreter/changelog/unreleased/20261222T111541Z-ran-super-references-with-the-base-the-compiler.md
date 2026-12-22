@@ -1,0 +1,1 @@
+- Ran super references with the base the compiler finds, and failed a sloppy mode super assignment silently.

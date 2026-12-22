@@ -1,6 +1,0 @@
-lgcl-and-assignment-operator-topropertykey-once.js sloppy
-lgcl-and-assignment-operator-topropertykey-once.js strict
-lgcl-nullish-assignment-operator-topropertykey-once.js sloppy
-lgcl-nullish-assignment-operator-topropertykey-once.js strict
-lgcl-or-assignment-operator-topropertykey-once.js sloppy
-lgcl-or-assignment-operator-topropertykey-once.js strict

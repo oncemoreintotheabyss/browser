@@ -1,2 +1,0 @@
-target-super-computed-reference.js sloppy
-target-super-computed-reference.js strict

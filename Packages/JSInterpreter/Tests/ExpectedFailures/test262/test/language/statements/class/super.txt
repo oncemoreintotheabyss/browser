@@ -1,2 +1,0 @@
-in-constructor-superproperty-evaluation.js sloppy
-in-constructor-superproperty-evaluation.js strict

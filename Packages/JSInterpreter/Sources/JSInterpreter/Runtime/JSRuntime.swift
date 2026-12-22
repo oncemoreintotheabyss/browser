@@ -54,6 +54,9 @@ public struct JSRuntime: ~Copyable {
   /// The waiters of every location's waiter list, oldest first: only
   /// `Atomics.waitAsync` adds any, since no other agent can wait.
   var atomicsWaiters: [AtomicsWaiter] = []
+  /// The functions the host asked to call later (`enqueueTimeout`), in the
+  /// order it asked.
+  var timeoutCallbacks: [TimeoutCallback] = []
   /// Compiled regular expressions, one per distinct source and flags; a
   /// RegExp object's internal slots hold its matcher's position here.
   var regExpMatchers = RegExpMatcherTable()

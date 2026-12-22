@@ -6,7 +6,7 @@ extension JSRuntime {
   /// async mode. A result object whose `async` is false and whose `value`
   /// is "not-equal", or "timed-out" for a zero timeout; otherwise `async`
   /// is true and `value` a promise that `Atomics.notify` settles with
-  /// "ok". A timeout never settles it yet: the runtime has no timeout jobs.
+  /// "ok", or a timeout job with "timed-out" (`runDueTimeoutJobs`).
   ///
   /// ECMA-262 section 25.4.14: <https://tc39.es/ecma262/#sec-atomics.waitasync>
   static func atomicsWaitAsync(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
@@ -29,7 +29,8 @@ extension JSRuntime {
       AtomicsWaiter(
         buffer: runtime.heap.makePersistentRoot(.object(buffer)),
         byteIndex: byteIndex,
-        promise: runtime.heap.makePersistentRoot(.object(promise))))
+        promise: runtime.heap.makePersistentRoot(.object(promise)),
+        deadline: runtime.timeoutDeadline(afterMilliseconds: milliseconds)))
     return try runtime.waitResult(isAsync: true, .object(promise))
   }
 
@@ -63,13 +64,28 @@ extension JSRuntime {
       }
     }
     atomicsWaiters = waiting
-    for waiter in woken {
+    settle(woken, "ok")
+    return woken.count
+  }
+
+  /// The timeout jobs of `Atomics.waitAsync` due by `now`: each waiter
+  /// still in its list leaves it, its promise fulfilled with "timed-out".
+  ///
+  /// ECMA-262 section 25.4.3.14: <https://tc39.es/ecma262/#sec-dowait>
+  mutating func timeOutWaiters(dueBy now: ContinuousClock.Instant) {
+    let due = atomicsWaiters.filter { $0.deadline.map { $0 <= now } ?? false }
+    atomicsWaiters.removeAll { $0.deadline.map { $0 <= now } ?? false }
+    settle(due, "timed-out")
+  }
+
+  /// Fulfills the waiters' promises with `result` and lets go of them.
+  private mutating func settle(_ waiters: [AtomicsWaiter], _ result: String) {
+    for waiter in waiters {
       if let promise = heap.value(of: waiter.promise).object {
-        fulfillPromise(promise, .string(heap.makeString("ok")))
+        fulfillPromise(promise, .string(heap.makeString(result)))
       }
       heap.releasePersistentRoot(waiter.buffer)
       heap.releasePersistentRoot(waiter.promise)
     }
-    return woken.count
   }
 }

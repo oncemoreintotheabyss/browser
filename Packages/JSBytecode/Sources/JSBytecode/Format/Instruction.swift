@@ -213,6 +213,9 @@ public enum Instruction: Hashable, Sendable {
   /// direct eval (PerformEval with `direct` true) of the first argument in
   /// the scope the site describes. Operands as `call`, then the site.
   case directEval(Register, Register, UInt16, DirectEvalSiteIndex)
+  /// The same with spread arguments: operands as `callWithSpread`, then
+  /// the site. Never in tail position.
+  case directEvalWithSpread(Register, Register, DirectEvalSiteIndex)
   /// Destination, the first of the constructor, an unused register, and
   /// the arguments, and the argument count.
   case construct(Register, Register, UInt16)

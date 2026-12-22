@@ -5,12 +5,11 @@ import JSParser
 /// see in an environment slot, so its site lists them by name.
 extension FunctionCompiler {
   /// Whether a call is a direct eval candidate: its callee is the name
-  /// `eval`, maybe in parentheses, it is not `eval?.()`, and it has no
-  /// spread argument (which runs as an ordinary call for now).
+  /// `eval`, maybe in parentheses, and it is not `eval?.()`.
   ///
   /// ECMA-262 section 13.3.6.1: <https://tc39.es/ecma262/#sec-function-calls-runtime-semantics-evaluation>
-  func isDirectEvalCall(callee: JSNodeID, isOptional: Bool, hasSpread: Bool) -> Bool {
-    guard !isOptional, !hasSpread else { return false }
+  func isDirectEvalCall(callee: JSNodeID, isOptional: Bool) -> Bool {
+    guard !isOptional else { return false }
     var inner = callee
     while case .parenthesizedExpression(let expression) = tree[inner].kind { inner = expression }
     guard case .identifier(let nameID) = tree[inner].kind else { return false }

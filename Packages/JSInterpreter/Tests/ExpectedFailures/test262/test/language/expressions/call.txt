@@ -1,6 +1,0 @@
-eval-spread-empty-leading.js sloppy
-eval-spread-empty-leading.js strict
-eval-spread-empty-trailing.js sloppy
-eval-spread-empty-trailing.js strict
-eval-spread.js sloppy
-eval-spread.js strict

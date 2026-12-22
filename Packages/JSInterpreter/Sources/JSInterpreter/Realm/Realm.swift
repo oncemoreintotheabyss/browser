@@ -29,8 +29,6 @@ struct Realm {
   /// The global declarative record's bindings, as properties of an object
   /// no script can reach.
   var lexicals: JSObject
-  /// [[VarNames]]: names `var` and function declarations of scripts bound.
-  var varNames: Set<PropertyKey> = []
   /// The intrinsics the built-ins' installers make, rather than CreateRealm.
   var intrinsics: [Intrinsic: JSObject] = [:]
 

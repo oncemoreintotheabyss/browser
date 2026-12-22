@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 5,
+  "expectedFailures" : 0,
   "name" : "test262 annexB",
   "package" : "JSInterpreter",
-  "passing" : 155,
+  "passing" : 160,
   "path" : "test/annexB/language/eval-code/indirect",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

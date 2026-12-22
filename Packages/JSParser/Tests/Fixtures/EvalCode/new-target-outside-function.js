@@ -1,0 +1,2 @@
+// eval options:
+new.target;

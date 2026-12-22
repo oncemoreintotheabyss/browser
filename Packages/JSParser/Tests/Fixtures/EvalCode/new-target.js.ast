@@ -1,0 +1,4 @@
+program [0..<39] sourceType=script isStrict=false
+  body:
+    expressionStatement [27..<38] isDirective=false
+      expression: metaProperty [27..<37] value=new.target

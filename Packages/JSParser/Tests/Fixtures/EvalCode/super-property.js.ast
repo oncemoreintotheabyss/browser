@@ -1,0 +1,6 @@
+program [0..<51] sourceType=script isStrict=false
+  body:
+    expressionStatement [42..<50] isDirective=false
+      expression: memberExpression [42..<49] isComputed=false isOptional=false
+        object: superExpression [42..<47]
+        property: identifier [48..<49] name=x

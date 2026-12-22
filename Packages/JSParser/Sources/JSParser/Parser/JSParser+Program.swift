@@ -4,7 +4,7 @@ import JSLexer
 extension JSParser {
   mutating func parseProgram() throws(JSSyntaxError) -> JSSyntaxTree {
     try advance()
-    context = isModule ? [.await, .strict] : []
+    context = isModule ? [.await, .strict] : evalOptions?.context ?? []
     pushScope(isModule ? .module : .function)
     let mark = scratch.count
     _ = try parseDirectivePrologue()

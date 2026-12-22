@@ -37,9 +37,18 @@ struct JSScopeAnalyzer {
   /// The interned name `arguments`, if the source uses it as an identifier.
   let argumentsName: JSNameID?
 
+  /// The name `arguments` the parser interns before it reads the source, so
+  /// it is the first entry of `names` with that text: for a function with a
+  /// direct `eval`, whose code may use the arguments object though the
+  /// source never names it.
+  let internedArgumentsName: JSNameID?
+
   init(tree: JSSyntaxTree) {
     self.tree = tree
     argumentsName = Self.identifierName("arguments", in: tree)
+    internedArgumentsName = tree.names.firstIndex(of: "arguments").map {
+      JSNameID(index: UInt32($0))
+    }
   }
 
   mutating func analyze() {

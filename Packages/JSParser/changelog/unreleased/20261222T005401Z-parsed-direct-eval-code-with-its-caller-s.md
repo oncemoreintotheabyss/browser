@@ -1,0 +1,1 @@
+- Parsed direct eval code with its caller's strictness and what its function allows (JSEvalOptions), and gave every function with a direct eval an arguments binding.

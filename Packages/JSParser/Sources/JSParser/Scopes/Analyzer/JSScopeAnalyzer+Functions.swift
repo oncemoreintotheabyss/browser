@@ -71,7 +71,8 @@ extension JSScopeAnalyzer {
   /// When the parameters contain expressions, the body's declarations are in a `functionBody` scope
   /// and cannot be found here, which is what the specification asks.
   private mutating func declareArguments(in functionScope: JSScopeID) {
-    guard let argumentsName else {
+    let hasDirectEval = self[functionScope].flags.contains(.directEval)
+    guard let argumentsName = argumentsName ?? (hasDirectEval ? internedArgumentsName : nil) else {
       argumentsObjectScopes.append(functionScope)
       return
     }

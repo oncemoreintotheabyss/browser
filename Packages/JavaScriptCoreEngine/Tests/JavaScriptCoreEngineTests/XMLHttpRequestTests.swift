@@ -144,6 +144,26 @@ import Testing
     #expect(page.messages == [text])
   }
 
+  /// https://xhr.spec.whatwg.org/#dom-xmlhttprequest-getallresponseheaders sorts by the
+  /// legacy-uppercased name, so `_` sorts after letters (WPT `xhr/getallresponseheaders.htm`).
+  @Test func allResponseHeadersSortByTheirUppercasedNames() throws {
+    let fetcher = ManualFetcher()
+    let headers = [
+      ("foo-TEST", "1"), ("FOO-test", "2"), ("__Custom", "token"), ("ALSO-here", "Mr. PB"),
+      ("ewok", "lego"),
+    ]
+    fetcher.synchronousAnswer = ResourceResponse(
+      status: 200, statusText: "OK", headers: headers.map { HeaderEntry(name: $0, value: $1) },
+      body: [], urlList: ["https://example.org/dir/headers.asis"])
+    let page = makePage(fetcher: fetcher)
+    try page.run("xhr-all-headers.js")
+
+    #expect(
+      page.messages == [
+        #""also-here: Mr. PB\r\newok: lego\r\nfoo-test: 1, 2\r\n__custom: token\r\n""#
+      ])
+  }
+
   @Test func theTextIsDecodedByThePagesEncodings() throws {
     let fetcher = ManualFetcher()
     fetcher.synchronousAnswer = ResourceResponse(

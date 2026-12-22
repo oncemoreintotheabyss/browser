@@ -1,0 +1,1 @@
+- getAllResponseHeaders() sorts by the legacy-uppercased header name.

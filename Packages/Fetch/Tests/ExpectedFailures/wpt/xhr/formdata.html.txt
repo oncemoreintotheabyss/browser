@@ -1,2 +1,1 @@
-Newly created FormData contains entries added to "formData" IDL attribute of FormDataEvent.
 |new FormData()| in formdata event handler should throw

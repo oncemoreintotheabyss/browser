@@ -1,0 +1,1 @@
+- Counted xhr/formdata.html's FormDataEvent subtest, with the populateForm() helper it loads.

@@ -66,12 +66,16 @@
     const { bytes, type } = blobState;
     queueTask(object, generation, () => fire(object, "loadstart"));
     if (bytes.length > 0) queueTask(object, generation, () => fire(object, "progress"));
-    queueTask(object, generation, () => {
+    // A microtask checkpoint follows each listener, so a promise `load` resolves settles
+    // before `loadend` fires.
+    queueTask(object, generation, () => bindings.runTaskSteps((function* () {
       reader.readyState = readyStates.DONE;
       reader.result = packaged(bytes, kind, label, type);
-      fire(object, "load");
-      if (reader.readyState !== readyStates.LOADING) fire(object, "loadend");
-    });
+      yield* bindings.dispatchSteps(object, new bindings.interfaces.ProgressEvent("load"));
+      if (reader.readyState !== readyStates.LOADING) {
+        yield* bindings.dispatchSteps(object, new bindings.interfaces.ProgressEvent("loadend"));
+      }
+    })()));
   }
 
   class FileReader extends bindings.interfaces.EventTarget {

@@ -18,8 +18,8 @@ extension DOMBindings {
     define("fetch") { arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 3 else { return .nothing }
       let answer = arguments.values[3]
-      fetcher.fetch(Self.request(arguments)) { response in
-        _ = answer.call(withArguments: response.map(Self.answerArguments) ?? [])
+      fetcher.fetch(Self.request(arguments)) { [weak self] response in
+        self?.callFromHost(answer, withArguments: response.map(Self.answerArguments) ?? [])
       }
       return .nothing
     }

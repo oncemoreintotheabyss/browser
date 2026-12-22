@@ -14,7 +14,7 @@ extension DOMBindings {
       let id = timers.startTimer(
         timeout: max(Int(arguments.values[0].toInt32()), 0),
         isRepeating: arguments.boolean(1),
-        fire: { _ = run.call(withArguments: []) }
+        fire: { [weak self] in self?.callFromHost(run, withArguments: []) }
       )
       return .number(Int(id))
     }

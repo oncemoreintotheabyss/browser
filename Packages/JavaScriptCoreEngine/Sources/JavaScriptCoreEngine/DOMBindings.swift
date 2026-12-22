@@ -31,6 +31,7 @@ final class DOMBindings {
   /// inherits from and the mixins it includes.
   static let scripts = [
     "Interfaces",
+    "HostTasks",
     "UTF8",
     "ByteStrings",
     "TextDecoder",

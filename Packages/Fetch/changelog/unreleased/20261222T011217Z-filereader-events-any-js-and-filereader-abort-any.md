@@ -1,0 +1,1 @@
+- filereader_events.any.js and filereader_abort.any.js's reused-reader case pass, with a microtask checkpoint after each listener.

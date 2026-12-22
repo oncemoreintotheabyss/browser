@@ -1,0 +1,1 @@
+- A microtask checkpoint now follows each listener of FileReader's load and loadend events.

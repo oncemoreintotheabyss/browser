@@ -5,10 +5,10 @@ import WebURL
 /// Runs the parts of upstream's `failure.html` that are about the URL parser
 /// alone. For each case of `urltestdata.json` that fails with no base, it
 /// checks that the input cannot serve as a base, and that setting `href` to
-/// it fails and leaves the URL as it was. Fetch runs and reports the XHR
-/// subtests (#2040). The file's other subtests (`sendBeacon()`, `Location`,
-/// `window.open()`) need a browsing context and are counted in its upstream
-/// total but not run.
+/// it fails and leaves the URL as it was. Fetch runs and reports the XHR,
+/// `sendBeacon()`, and `window.open()` subtests (#2040, #2121). The
+/// `Location` subtests need frames and are counted in its upstream total but
+/// not run.
 @Suite struct URLFailureConformanceTests {
   static let original = "http://user:pass@example.com:8080/path?query#fragment"
 
@@ -35,9 +35,12 @@ import WebURL
     let file = WPTTestFile(
       path: "url/failure.html", suiteFolder: WPTNotRunYetTests.directory.suiteFolder,
       fetchedFolders: WPTNotRunYetTests.fetchedFolders)
-    // Fetch runs the XHR subtests against wptserve and reports them in this row (#2040).
+    // Fetch runs these subtests against wptserve and reports them in this row (#2040, #2121).
+    let reportedByFetch = ["XHR: ", "sendBeacon(): ", "window.open(): "]
     let upstreamNames = try WPTSubtestCounter().count(file).names
-    let upstreamTotal = upstreamNames.filter { !$0.hasPrefix("XHR: ") }.count
+    let upstreamTotal = upstreamNames.filter { name in
+      !reportedByFetch.contains { name.hasPrefix($0) }
+    }.count
     try ConformanceRatchet(upstreamFile: "failure.html")
       .verify([loading] + baseResults + hrefResults, upstreamTotal: upstreamTotal)
   }

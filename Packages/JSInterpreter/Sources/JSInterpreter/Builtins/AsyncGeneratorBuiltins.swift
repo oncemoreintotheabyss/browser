@@ -9,6 +9,7 @@ extension JSRuntime {
     let iterator = heap.makeObject(prototype: context.realm.objectPrototype)
     _ = heap.makePersistentRoot(.object(iterator))
     context.realm.intrinsics[.asyncIteratorPrototype] = iterator
+    defineMethod(iterator, symbol: symbols.asyncDispose, 0, context, Self.asyncIteratorDispose)
     defineMethod(iterator, symbol: symbols.asyncIterator, 0, context, Self.returnThis)
     let prototype = heap.makeObject(prototype: iterator)
     _ = heap.makePersistentRoot(.object(prototype))

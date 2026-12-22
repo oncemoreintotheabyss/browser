@@ -1,0 +1,1 @@
+- Added AsyncIterator.prototype[Symbol.asyncDispose].

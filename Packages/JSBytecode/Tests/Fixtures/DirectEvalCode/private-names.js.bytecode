@@ -1,0 +1,31 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 8
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 move(r4, r1)
+  3 getSlot(r5, r2, 1, 1)
+  4 getPrivate(r3, r4, r5)
+  5 move(r4, r1)
+  6 getSlot(r5, r2, 1, 1)
+  7 hasPrivate(r3, r5, r4)
+  8 loadEmpty(r5)
+  9 createClass(r4, f0, r2)
+  10 loadConstant(r6, c0)
+  11 createClosure(r7, f1, r2)
+  12 defineClassMethod(r5, r6, r7, 0)
+  13 move(r3, r4)
+  14 return(r3)
+  c0 = "read"
+  indirect eval
+  f0:
+    classConstructor "" [strict, constructor] length 0 parameters 0 registers 5
+      0 initializeFields
+      1 loadUndefined(r2)
+      2 return(r2)
+  f1:
+    method "read" [strict] length 1 parameters 1 registers 7
+      0 loadClosureEnvironment(r3)
+      1 getSlot(r6, r3, 1, 1)
+      2 getPrivate(r5, r2, r6)
+      3 return(r5)
+      4 loadUndefined(r4)
+      5 return(r4)

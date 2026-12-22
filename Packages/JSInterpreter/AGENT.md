@@ -21,6 +21,8 @@ What exists:
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
 - `DisposableStack` with `adopt`, `defer`, `dispose` (also @@dispose), `disposed`, `move`, and `use`, on DisposeCapability Records (`DisposeCapability.swift`) that `using` declarations are to share.
   A capability is an object no script can reach, its resources in internal slots.
+- `AsyncDisposableStack` with `adopt`, `defer`, `disposeAsync` (also @@asyncDispose), `disposed`, `move`, and `use`.
+  Its DisposeResources awaits from promise reactions over an `AsyncDisposeRecord` (`AsyncDisposeResources.swift`), as Array.fromAsync does.
 - `Reflect`, all thirteen functions.
 - Annex B's `escape` and `unescape`.
 - `Proxy` and `Proxy.revocable`, with every trap and its invariant checks, proxies anywhere on a prototype chain, and IsArray and GetFunctionRealm through proxies.

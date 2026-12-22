@@ -87,27 +87,32 @@ extension JSRuntime {
     let (_, capability) = try runtime.pendingDisposableStack(call, "adopt")
     let value = runtime.argument(call, 0)
     let onDispose = try runtime.callableArgument(call, 1, "DisposableStack.prototype.adopt")
-    let scope = runtime.heap.openRootScope()
-    defer { runtime.heap.closeRootScope(scope) }
-    let record = runtime.heap.makeObject(prototype: nil)
-    let slots = InternalSlots(
-      kind: InternalSlotKind.disposableStackAdopt.rawValue, values: [value, onDispose])
-    runtime.heap.setInternalSlots(slots, of: record)
-    _ = runtime.heap.root(.object(record))
-    let closure = runtime.makeClosure(
-      .disposableStackAdoptCallback, length: 0, data: .object(record))
+    let closure = runtime.makeAdoptClosure(value: value, onDispose: onDispose)
     runtime.appendDisposableResource(capability, value: .undefined, method: .object(closure))
     return value
   }
 
-  /// The closure `adopt` makes: calls onDispose with the value.
+  /// The closure `adopt` adds to the stack: it calls onDispose with the
+  /// value.
+  mutating func makeAdoptClosure(value: JSValue, onDispose: JSValue) -> JSObject {
+    let scope = heap.openRootScope()
+    defer { heap.closeRootScope(scope) }
+    let record = heap.makeObject(prototype: nil)
+    let slots = InternalSlots(
+      kind: InternalSlotKind.disposableStackAdopt.rawValue, values: [value, onDispose])
+    heap.setInternalSlots(slots, of: record)
+    _ = heap.root(.object(record))
+    return makeClosure(.disposableStackAdoptCallback, length: 0, data: .object(record))
+  }
+
+  /// The closure `adopt` makes, which AsyncDisposableStack's `adopt` makes
+  /// too: calls onDispose with the value and returns what it returns.
   static func disposableStackAdoptCallback(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
     guard let record = call.data.object, let values = runtime.heap.internalSlots(of: record)?.values
     else { return .undefined }
-    _ = try runtime.callFunction(values[1], this: .undefined, arguments: [values[0]])
-    return .undefined
+    return try runtime.callFunction(values[1], this: .undefined, arguments: [values[0]])
   }
 
   /// DisposableStack.prototype.defer ( onDispose ).

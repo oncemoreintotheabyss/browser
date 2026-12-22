@@ -8,6 +8,9 @@ import JSHeap
 enum BuiltinClosure: Hashable {
   case arrayFromAsyncFulfilled
   case arrayFromAsyncRejected
+  case asyncDisposeFromSyncMethod
+  case asyncDisposeResourcesFulfilled
+  case asyncDisposeResourcesRejected
   case asyncFromSyncIteratorClose
   case asyncFromSyncIteratorUnwrap
   case asyncFunctionAwaitFulfilled
@@ -38,6 +41,9 @@ enum BuiltinClosure: Hashable {
     switch self {
     case .arrayFromAsyncFulfilled: JSRuntime.arrayFromAsyncFulfilled
     case .arrayFromAsyncRejected: JSRuntime.arrayFromAsyncRejected
+    case .asyncDisposeFromSyncMethod: JSRuntime.asyncDisposeFromSyncMethod
+    case .asyncDisposeResourcesFulfilled: JSRuntime.asyncDisposeResourcesFulfilled
+    case .asyncDisposeResourcesRejected: JSRuntime.asyncDisposeResourcesRejected
     case .asyncFromSyncIteratorClose: JSRuntime.asyncFromSyncIteratorClose
     case .asyncFromSyncIteratorUnwrap: JSRuntime.asyncFromSyncIteratorUnwrap
     case .asyncFunctionAwaitFulfilled: JSRuntime.asyncFunctionAwaitFulfilled

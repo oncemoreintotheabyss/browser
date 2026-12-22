@@ -34,10 +34,72 @@ extension JSRuntime {
     appendDisposableResource(capability, value: value, method: method)
   }
 
+  /// AddDisposableResource ( disposeCapability, V, hint [ , method ] ) for
+  /// the async-dispose hint: a null or undefined value is kept with no
+  /// method, so disposing awaits once for it; otherwise the value must be
+  /// an Object with a callable @@asyncDispose, or else @@dispose.
+  ///
+  /// ECMA-262 section 7.5.3: <https://tc39.es/ecma262/#sec-adddisposableresource>
+  mutating func addAsyncDisposableResource(_ capability: JSObject, _ value: JSValue)
+    throws(JSThrow)
+  {
+    if value.isNullish {
+      appendDisposableResource(capability, value: .undefined, method: .undefined, isAsync: true)
+      return
+    }
+    guard value.isObject else {
+      throw makeError(.typeError, "\(display(value)) is not an object and cannot be disposed")
+    }
+    let method = try asyncDisposeMethod(value)
+    if method.isUndefined {
+      throw makeError(
+        .typeError, "\(display(value)) has no Symbol.asyncDispose or Symbol.dispose method")
+    }
+    appendDisposableResource(capability, value: value, method: method, isAsync: true)
+  }
+
+  /// GetDisposeMethod ( V, async-dispose ): @@asyncDispose, or else
+  /// @@dispose wrapped in a closure that returns a promise.
+  ///
+  /// ECMA-262 section 7.5.5: <https://tc39.es/ecma262/#sec-getdisposemethod>
+  private mutating func asyncDisposeMethod(_ value: JSValue) throws(JSThrow) -> JSValue {
+    let asyncMethod = try getMethod(value, .symbol(symbols.asyncDispose))
+    if !asyncMethod.isUndefined { return asyncMethod }
+    let method = try getMethod(value, .symbol(symbols.dispose))
+    if method.isUndefined { return method }
+    return .object(makeClosure(.asyncDisposeFromSyncMethod, length: 0, data: method))
+  }
+
+  /// The closure GetDisposeMethod wraps a @@dispose method in: calls it
+  /// with this `this`, and returns a promise resolved with undefined, or
+  /// rejected with what it threw.
+  static func asyncDisposeFromSyncMethod(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    let constructor = JSValue.object(runtime.currentRealm[.promiseConstructor])
+    let capability = try runtime.newPromiseCapability(constructor)
+    for value in capability.values { _ = runtime.heap.root(value) }
+    do throws(JSThrow) {
+      _ = try runtime.callFunction(call.data, this: call.this, arguments: [])
+    } catch {
+      _ = try runtime.callFunction(capability.reject, this: .undefined, arguments: [error.value])
+      return capability.promise
+    }
+    _ = try runtime.callFunction(capability.resolve, this: .undefined, arguments: [.undefined])
+    return capability.promise
+  }
+
   /// AddDisposableResource with a method of its own: the value is
   /// undefined, and the method is called with it as `this`.
-  mutating func appendDisposableResource(_ capability: JSObject, value: JSValue, method: JSValue) {
-    heap.withInternalSlots(of: capability) { $0.values += [value, method, .false] }
+  mutating func appendDisposableResource(
+    _ capability: JSObject,
+    value: JSValue,
+    method: JSValue,
+    isAsync: Bool = false
+  ) {
+    heap.withInternalSlots(of: capability) { $0.values += [value, method, .boolean(isAsync)] }
   }
 
   /// DisposeResources ( disposeCapability, completion ) for sync-dispose

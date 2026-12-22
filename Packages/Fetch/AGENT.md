@@ -114,6 +114,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 
 The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` shadows ConformanceRunner's in this target; a reported file's tests not run here are skipped as `not ported N` up to its upstream total): `Tests/ExpectedFailures/` mirrors upstream paths.
 `CONFORMANCE_RATCHET=tighten script/test` drops the cases that pass, and `CONFORMANCE_RATCHET=record` rewrites the lists; check that the diff only removes lines.
+A page run whose subtest fails without being listed runs once more, and a subtest that then passes passes with a `Flaky:` warning (`WPTPageRun`, #2014).
 
 `HTTP2Connection` is tested against `HTTP2TestServer`, a fake server that reads the client's frames and header blocks and answers as each test scripts; `HTTPClient` with `FakeALPNConnector`.
 Frames are tested against `Tests/Fixtures/HTTP2/server-frames.hex`, split at every byte.

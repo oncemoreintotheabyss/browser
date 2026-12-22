@@ -43,6 +43,10 @@ extension FunctionCompiler {
       unit: unit, kind: .method, functionScope: scope, outerScopes: environmentChain(),
       isStrict: true)
     if analysis[scope].flags.contains(.usesThis) { compiler.code.flags.insert(.usesThis) }
+    compiler.directEvalAllowances = [.newTarget, .superProperty]
+    if case .propertyDefinition = tree[element].kind {
+      compiler.directEvalAllowances.insert(.forbidsArguments)
+    }
     compiler.closureEnvironment = compiler.allocate()
     compiler.emit(.nop)
     _ = compiler.enterScopes(openedBy: element)

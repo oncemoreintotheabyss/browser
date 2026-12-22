@@ -17,12 +17,49 @@ public struct DirectEvalSite: Hashable, Sendable {
   /// Whether the call is in tail position in strict code, so that, when the
   /// callee is not %eval%, it is a `tailCall`.
   public var isInTailPosition = false
+  /// Whether the caller's variable environment is the global environment:
+  /// sloppy mode eval code's `var` and function declarations are then
+  /// global bindings, as indirect eval's are.
+  public var declaresVariablesGlobally: Bool
+  /// What the caller's function lets eval code use (PerformEval's
+  /// inFunction, inMethod, inDerivedConstructor, and
+  /// inClassFieldInitializer).
+  public var allowances: DirectEvalAllowances
 
-  public init(isStrict: Bool, environment: Register, scopes: [DirectEvalScope]) {
+  public init(
+    isStrict: Bool,
+    environment: Register,
+    scopes: [DirectEvalScope],
+    declaresVariablesGlobally: Bool = false,
+    allowances: DirectEvalAllowances = []
+  ) {
     self.isStrict = isStrict
     self.environment = environment
     self.scopes = scopes
+    self.declaresVariablesGlobally = declaresVariablesGlobally
+    self.allowances = allowances
   }
+}
+
+/// What eval code may contain, from the function a direct eval is in (an
+/// arrow function's are its enclosing function's).
+///
+/// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
+public struct DirectEvalAllowances: OptionSet, Hashable, Sendable {
+  public let rawValue: UInt8
+
+  public init(rawValue: UInt8) {
+    self.rawValue = rawValue
+  }
+
+  /// `new.target`: inside a function.
+  public static let newTarget = Self(rawValue: 1 << 0)
+  /// `super.name`: inside a method, or a class field initializer.
+  public static let superProperty = Self(rawValue: 1 << 1)
+  /// `super(...)`: inside a derived class's constructor.
+  public static let superCall = Self(rawValue: 1 << 2)
+  /// `arguments` is an early error: inside a class field initializer.
+  public static let forbidsArguments = Self(rawValue: 1 << 3)
 }
 
 /// One environment on a direct eval site's chain.

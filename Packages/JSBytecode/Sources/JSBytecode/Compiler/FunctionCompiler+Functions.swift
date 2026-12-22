@@ -41,6 +41,10 @@ extension FunctionCompiler {
     if isDerived { compiler.code.flags.insert(.derived) }
     if isAsync { compiler.code.flags.insert(.async) }
     compiler.isDerivedConstructor = isDerived || (kind == .arrow && isDerivedConstructor)
+    compiler.directEvalAllowances =
+      kind == .arrow
+      ? directEvalAllowances
+      : Self.directEvalAllowances(of: requestedKind, isDerived: isDerived)
     try compiler.compileOwnCode(node, function)
     code.functions.append(compiler.code)
     return FunctionIndex(UInt32(code.functions.count - 1))

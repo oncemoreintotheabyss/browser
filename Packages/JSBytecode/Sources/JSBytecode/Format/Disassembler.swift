@@ -89,8 +89,21 @@ extension CodeBlock {
       }
       return "{" + (scope.isWith ? ["with"] : bindings).joined(separator: ", ") + "}"
     }
-    let mode = (site.isStrict ? "strict" : "sloppy") + (site.isInTailPosition ? " tail" : "")
-    return ([mode + " in \(site.environment):"] + scopes).joined(separator: " ")
+    var words = [site.isStrict ? "strict" : "sloppy"]
+    if site.isInTailPosition { words.append("tail") }
+    if site.declaresVariablesGlobally { words.append("global") }
+    words += allowanceNames(site.allowances)
+    return ([words.joined(separator: " ") + " in \(site.environment):"] + scopes)
+      .joined(separator: " ")
+  }
+
+  private static func allowanceNames(_ allowances: DirectEvalAllowances) -> [String] {
+    var names: [String] = []
+    if allowances.contains(.newTarget) { names.append("newTarget") }
+    if allowances.contains(.superProperty) { names.append("superProperty") }
+    if allowances.contains(.superCall) { names.append("superCall") }
+    if allowances.contains(.forbidsArguments) { names.append("forbidsArguments") }
+    return names
   }
 
   private static func quoted(_ units: [UInt16]) -> String {

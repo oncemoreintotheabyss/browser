@@ -24,8 +24,7 @@ import Testing
     let source = try String(
       contentsOf: Self.fixtures.appending(path: relativePath), encoding: .utf8)
     let expectedURL = Self.fixtures.appending(path: relativePath + ".bytecode")
-    let isIndirectEval = relativePath.hasPrefix("IndirectEval/")
-    let actual = try Self.compile(source, isIndirectEval: isIndirectEval).disassembly()
+    let actual = try Self.compile(source, at: relativePath).disassembly()
     guard let expected = try? String(contentsOf: expectedURL, encoding: .utf8) else {
       if ProcessInfo.processInfo.environment["JSBYTECODE_RECORD_FIXTURES"] == "1" {
         try actual.write(to: expectedURL, atomically: true, encoding: .utf8)
@@ -37,10 +36,41 @@ import Testing
     #expect(actual == expected)
   }
 
-  private static func compile(_ source: String, isIndirectEval: Bool) throws -> CodeBlock {
-    guard isIndirectEval else { return try JSCompiler.compileScript(source: source) }
+  private static func compile(_ source: String, at relativePath: String) throws -> CodeBlock {
+    if relativePath.hasPrefix("DirectEvalCode/") { return try compileDirectEval(source) }
+    guard relativePath.hasPrefix("IndirectEval/") else {
+      return try JSCompiler.compileScript(source: source)
+    }
     let tree = try JSParser(source: source, sourceType: .script).parse()
     return try JSCompiler.compileIndirectEval(
       tree, analysis: JSScopeAnalysis(tree: tree), source: source)
   }
+
+  /// A fixture under `DirectEvalCode/` is a Script with one `eval(...)`
+  /// call, then a line `// eval code:`, then the eval code, compiled
+  /// against that call's site.
+  private static func compileDirectEval(_ source: String) throws -> CodeBlock {
+    let parts = source.split(separator: "// eval code:\n", maxSplits: 1)
+    let caller = try JSCompiler.compileScript(source: String(parts[0]))
+    guard let site = Self.directEvalSites(in: caller).first, parts.count == 2 else {
+      throw FixtureError(message: "A direct eval fixture needs one eval call and eval code")
+    }
+    let evalSource = String(parts[1])
+    let options = JSEvalOptions(
+      isStrict: site.isStrict, allowsNewTarget: site.allowances.contains(.newTarget),
+      allowsSuperProperty: site.allowances.contains(.superProperty),
+      allowsSuperCall: site.allowances.contains(.superCall),
+      forbidsArguments: site.allowances.contains(.forbidsArguments))
+    let tree = try JSParser(source: evalSource, sourceType: .script, evalOptions: options).parse()
+    return try JSCompiler.compileDirectEval(
+      tree, analysis: JSScopeAnalysis(tree: tree), source: evalSource, site: site)
+  }
+
+  private static func directEvalSites(in code: CodeBlock) -> [DirectEvalSite] {
+    code.directEvalSites + code.functions.flatMap { directEvalSites(in: $0) }
+  }
+}
+
+struct FixtureError: Error {
+  var message: String
 }

@@ -39,8 +39,12 @@ extension FunctionCompiler {
     guard let reference = analysis.reference(at: node) else {
       throw error("An identifier that is not a reference", at: node)
     }
-    let nameIndex = name(ofIdentifier: node)
     guard let binding = reference.binding else {
+      if let outer = outerBinding(ofIdentifier: node) {
+        readOuter(outer, into: destination)
+        return
+      }
+      let nameIndex = name(ofIdentifier: node)
       emit(
         orUndefined
           ? .getGlobalOrUndefined(destination, nameIndex) : .getGlobal(destination, nameIndex))
@@ -111,6 +115,10 @@ extension FunctionCompiler {
       throw error("An identifier that is not a reference", at: node)
     }
     guard let binding = reference.binding else {
+      if let outer = outerBinding(ofIdentifier: node) {
+        writeOuter(outer, from: value)
+        return
+      }
       emit(.setGlobal(name(ofIdentifier: node), value))
       return
     }

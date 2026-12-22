@@ -21,9 +21,13 @@ Exposed to `Packages/JSInterpreter/`:
 
 - `JSCompiler.compileScript(source:)`, and `compileScript(_:analysis:source:)` for a tree already parsed.
 - `JSCompiler.compileIndirectEval(_:analysis:source:)`: a Script tree as indirect eval code, whose lexical declarations (and in strict mode all of them) are its own and whose `globals` (`isEval` set) are only its sloppy mode `var` and function names.
-  Both return a `CodeBlock` or throw (`JSSyntaxError` from the parser, `JSCompileError` from the compiler).
+- `JSCompiler.compileDirectEval(_:analysis:source:site:)`: a Script tree as direct eval code at a `DirectEvalSite`, strict if it or its caller is; names its own scopes do not declare reach the caller's bindings through the slots the site lists, past the caller's `with` objects, then the global environment.
+  It runs as an arrow function made at the call would: its [[Environment]] is the environment in the site's register.
+  Sloppy `var` and function declarations are global when the site's `declaresVariablesGlobally` is set and refused (#2106) otherwise.
+  All three return a `CodeBlock` or throw (`JSSyntaxError` from the parser, `JSCompileError` from the compiler).
 - `CodeBlock`: `kind` (`FunctionKind`), `name`, `flags` (`CodeFlags`: strict, constructor, uses `this`, derived, async, mapped arguments), `length`, `parameterCount`, `registerCount`, `instructions`, `constants` (`Constant`: a Number, a string's code units, or a BigInt literal's digits and radix, which the interpreter turns into a value with JSNumerics' `bigIntLiteralValue`), `names`, `templates` (`TemplateStrings`, one per tagged template site), nested `functions`, `handlers` (`ExceptionHandler`, innermost first), `lineTable`, `argumentsRegister`, `restRegister`, a Script's `globals` (`GlobalDeclarations`), and `directEvalSites`.
 - `DirectEvalSite`: for each `directEval` instruction (a call written `eval(...)`, not optional and without spread), the caller's strictness, the register holding its innermost environment, and that environment chain's scopes innermost first (`DirectEvalScope`: a `with`, or the `DirectEvalBinding`s in its slots, each a name, a slot, and a `DirectEvalBindingKind`).
+  Also whether the call is in tail position, whether the caller's variable environment is global, and `DirectEvalAllowances`: what the caller's function lets eval code contain, for `JSEvalOptions`.
 - `Instruction`: one enum case per operation, operands first the destination; `Register`, `Label`, `ConstantIndex`, `NameIndex`, `FunctionIndex`.
   Each case's comment names what it does; the interpreter cites the specification.
 - `LineTable` and `SourceLocation`: the source line and column (UTF-16) of each instruction.

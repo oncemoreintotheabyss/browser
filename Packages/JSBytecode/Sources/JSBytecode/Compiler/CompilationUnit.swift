@@ -40,11 +40,21 @@ struct CompilationUnit {
   /// Whether the tree is indirect eval code: its top-level lexical
   /// declarations, and in strict mode all of them, are its own, not global.
   let isEval: Bool
+  /// For direct eval code, what its caller can see: names no scope of the
+  /// tree declares are looked for there before the global environment.
+  let directEvalSite: DirectEvalSite?
 
-  init(tree: JSSyntaxTree, analysis: JSScopeAnalysis, source: String, isEval: Bool = false) {
+  init(
+    tree: JSSyntaxTree,
+    analysis: JSScopeAnalysis,
+    source: String,
+    isEval: Bool = false,
+    directEvalSite: DirectEvalSite? = nil
+  ) {
     self.tree = tree
     self.analysis = analysis
-    self.isEval = isEval
+    self.isEval = isEval || directEvalSite != nil
+    self.directEvalSite = directEvalSite
     lines = SourceLines(source)
     placements = Array(repeating: .register, count: analysis.bindings.count)
     slotCounts = Array(repeating: 0, count: analysis.scopes.count)

@@ -47,6 +47,45 @@ public enum JSCompiler {
     return compiler.code
   }
 
+  /// Compiles a Script parsed from a direct eval's argument: PerformEval
+  /// with `direct` true, at `site`. It runs as an arrow function made at the
+  /// call would, with the caller's `this` and the environment in the
+  /// site's register as its [[Environment]]; names its own scopes do not
+  /// declare are looked for in the site's scopes, then globally. It is
+  /// strict if it says so or its caller is.
+  ///
+  /// Sloppy mode `var` and function declarations are global bindings when
+  /// the caller's variable environment is global; in a function they are
+  /// not supported yet (#2106).
+  ///
+  /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
+  public static func compileDirectEval(
+    _ tree: JSSyntaxTree,
+    analysis: JSScopeAnalysis,
+    source: String,
+    site: DirectEvalSite
+  ) throws(JSCompileError) -> CodeBlock {
+    guard case .program(let body, .script, let isStrict) = tree[tree.root].kind else {
+      throw JSCompileError(message: "Not a script", offset: 0)
+    }
+    let unit = CompilationUnit(tree: tree, analysis: analysis, source: source, directEvalSite: site)
+    let strict = isStrict || site.isStrict
+    if !strict, !site.declaresVariablesGlobally,
+      analysis[analysis.rootScope].bindings.contains(where: { unit.placement(of: $0) == .global })
+    {
+      throw JSCompileError(
+        message: "Var declarations of sloppy direct eval in a function are not supported yet",
+        offset: 0)
+    }
+    var compiler = FunctionCompiler(
+      unit: unit, kind: .script, functionScope: analysis.rootScope, outerScopes: [],
+      isStrict: strict)
+    compiler.directEvalAllowances = site.allowances
+    compiler.code.globals.isEval = true
+    try compiler.compileScriptBody(body)
+    return compiler.code
+  }
+
   /// Parses and compiles the source text of a Script: the usual way in.
   public static func compileScript(source: String) throws -> CodeBlock {
     let tree = try JSParser(source: source, sourceType: .script).parse()

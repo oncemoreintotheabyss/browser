@@ -138,7 +138,8 @@ extension FunctionCompiler {
   mutating func unresolvedGlobalName(_ node: JSNodeID) throws(JSCompileError) -> NameIndex? {
     let inner = unparenthesized(node)
     guard case .identifier = tree[inner].kind, let reference = analysis.reference(at: inner),
-      reference.binding == nil, try withScopes(of: inner) == nil
+      reference.binding == nil, try withScopes(of: inner) == nil,
+      outerBinding(ofIdentifier: inner) == nil
     else { return nil }
     return name(ofIdentifier: inner)
   }
@@ -173,10 +174,8 @@ extension FunctionCompiler {
     case .identifier:
       if let scopes = try withScopes(of: inner) {
         try compileDynamicDelete(inner, through: scopes, into: destination)
-      } else if let global = try unresolvedGlobalName(inner) {
-        emit(.deleteGlobal(destination, global))
       } else {
-        emit(.loadBoolean(destination, false))
+        compileStaticDelete(inner, into: destination)
       }
     default:
       try compileDiscarded(argument)

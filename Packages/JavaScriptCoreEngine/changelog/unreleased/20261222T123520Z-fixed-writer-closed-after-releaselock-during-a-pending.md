@@ -1,0 +1,1 @@
+- Fixed writer.closed after releaseLock() during a pending abort, and pipeTo() no longer writes a chunk inside the enqueue() that hands it over.

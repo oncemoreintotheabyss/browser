@@ -258,16 +258,15 @@
   }
 
   // https://streams.spec.whatwg.org/#writable-stream-default-writer-release
+  // https://streams.spec.whatwg.org/#writable-stream-default-writer-ensure-closed-promise-rejected
+  // goes by whether the promise is still pending, not by the stream's state: an abort whose
+  // sink has not answered leaves the stream errored and the promise pending.
   function release(writer) {
     const stream = writer.stream;
     const reason = new TypeError("The writer's lock was released");
     ensureReadyRejected(writer, reason);
-    if (stream.state === "writable" || stream.state === "erroring") {
-      writer.closed.reject(reason);
-    } else {
-      writer.closed = deferred();
-      writer.closed.reject(reason);
-    }
+    if (writer.closed.settled) writer.closed = deferred();
+    writer.closed.reject(reason);
     rejected(writer.closed);
     stream.writer = undefined;
     writer.stream = undefined;

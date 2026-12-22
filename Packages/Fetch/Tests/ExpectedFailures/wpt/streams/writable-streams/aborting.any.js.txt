@@ -1,1 +1,0 @@
-releaseLock() during delayed async abort() should reject the writer.closed promise

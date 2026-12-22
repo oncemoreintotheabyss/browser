@@ -70,6 +70,22 @@
       const event = state(this);
       if (event.cancelable && !event.inPassiveListener) event.canceled = true;
     }
+
+    // https://dom.spec.whatwg.org/#dom-event-initevent
+    initEvent(type, bubbles = false, cancelable = false) {
+      if (arguments.length === 0) throw new TypeError("initEvent() needs a type");
+      const event = state(this);
+      if (event.dispatching) return;
+      // https://dom.spec.whatwg.org/#concept-event-initialize
+      event.stopPropagation = false;
+      event.stopImmediatePropagation = false;
+      event.canceled = false;
+      event.isTrusted = false;
+      event.target = null;
+      event.type = String(type);
+      event.bubbles = Boolean(bubbles);
+      event.cancelable = Boolean(cancelable);
+    }
   }
 
   for (const [name, value] of Object.entries(phases)) {

@@ -1,0 +1,1 @@
+- Fixed the page's clock losing a millisecond across network waits, so a timer's wait never reads short.

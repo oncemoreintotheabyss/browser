@@ -61,6 +61,7 @@ final class DOMBindings {
     "CSSStyleDeclaration",
     "CSS",
     "Window",
+    "EventHandlers",
     "Performance",
     "Location",
     "WindowOpen",

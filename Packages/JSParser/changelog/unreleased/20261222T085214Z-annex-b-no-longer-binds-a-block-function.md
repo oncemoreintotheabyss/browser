@@ -1,0 +1,1 @@
+- Annex B no longer binds a block function named arguments with var inside a function, so arguments stays the arguments object.

@@ -1,11 +1,15 @@
 /// Annex B.3.2: in sloppy mode code, a function declared directly in a block is also bound with
 /// `var` in the enclosing function or Script, if replacing the declaration with `var` of the same
-/// name would be no early error and the name is not a parameter.
+/// name would be no early error and the name is not a parameter. In a function, a block function
+/// named `arguments` is not bound with `var` either (B.3.2.1).
 extension JSScopeAnalyzer {
   mutating func applyAnnexBFunctionHoisting() {
     for candidate in annexBCandidates where !repeatedFunctionBindings.contains(candidate.binding) {
       let name = self[candidate.binding].name
       guard let variableScope = annexBVariableScope(for: name, outside: candidate.block) else {
+        continue
+      }
+      if name == argumentsName, [.function, .functionBody].contains(self[variableScope].kind) {
         continue
       }
       if let existing = binding(named: name, in: variableScope) {

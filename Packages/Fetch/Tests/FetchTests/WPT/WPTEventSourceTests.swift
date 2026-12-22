@@ -4,10 +4,9 @@ import WPTPageFetching
 /// web-platform-tests' `eventsource/` files, run whole through `WPTTestharness` as
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
 /// `EventSource` reads its event stream through `fetch()` going to wptserve. The `.htm` files,
-/// which open other windows, the worker folders, `event-data.any.js`, whose stream never ends
-/// while a test page's fetch answers with the body whole (#1911), and
-/// `format-field-retry-bogus-2.any.js`, which allows 250 ms of real time for a reconnection
-/// the virtual clock times (#2159), are not run yet (`WPTNotRunYetTests` counts them).
+/// which open other windows, the worker folders, and `event-data.any.js`, whose stream never
+/// ends while a test page's fetch answers with the body whole (#1911), are not run yet
+/// (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTEventSourceTests {
@@ -43,6 +42,7 @@ struct WPTEventSourceTests {
     "eventsource/format-field-id-redirect.any.js",
     "eventsource/format-field-id.any.js",
     "eventsource/format-field-parsing.any.js",
+    "eventsource/format-field-retry-bogus-2.any.js",
     "eventsource/format-field-retry-bogus.any.js",
     "eventsource/format-field-retry-empty.any.js",
     "eventsource/format-field-retry.any.js",

@@ -1,0 +1,14 @@
+const frame = document.createElement("iframe");
+frame.srcdoc = "<p>first";
+window.frameLoads = 0;
+frame.addEventListener("load", () => { frameLoads += 1; });
+document.body.appendChild(frame);
+frame.src = "ignored.html";
+frame.removeAttribute("srcdoc");
+frame.src = "";
+const removed = document.createElement("iframe");
+removed.src = "about:blank";
+document.body.appendChild(removed);
+removed.src = "gone.html";
+removed.remove();
+console.log(frameLoads, frame.srcdoc === "");

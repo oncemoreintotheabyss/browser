@@ -4,7 +4,8 @@ import DocumentParser
 /// The document a window realm's scripts read and change, and what an engine's DOM
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
 /// page's Fetch, the parsers and encodings of URLs, URL patterns, forms, and MIME types,
-/// the text encodings, base64, the page's cookies, and its style declarations.
+/// the text encodings, base64, the page's cookies, its style declarations, and the
+/// documents of its iframes.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -63,6 +64,10 @@ public final class DocumentHost {
   /// realm has no `CSS.supports()`.
   public let styleDeclarations: (any StyleDeclarationParsing)?
 
+  /// Loads the documents an iframe's `src` and `srcdoc` name. Without it, every iframe's
+  /// window keeps its initial about:blank document.
+  public let frames: (any FrameLoading)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -78,7 +83,8 @@ public final class DocumentHost {
     encodings: (any TextEncodings)? = nil,
     base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil,
-    styleDeclarations: (any StyleDeclarationParsing)? = nil
+    styleDeclarations: (any StyleDeclarationParsing)? = nil,
+    frames: (any FrameLoading)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -95,6 +101,7 @@ public final class DocumentHost {
     self.base64 = base64
     self.cookieStore = cookieStore
     self.styleDeclarations = styleDeclarations
+    self.frames = frames
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

@@ -29,6 +29,45 @@ import Testing
     #expect(fetcher.requests.map(\.url) == ["https://example.org/dir/beacon"])
   }
 
+  @Test func anIframesSrcIsLoadedByThePageIntoANewWindowThatFiresItsLoad() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-src.js")
+
+    #expect(frames.sources == [.url("https://example.org/dir/child.html")])
+    #expect(page.messages == ["https://example.org/dir/child.html 0 about:blank"])
+
+    let loaded = try frames.load(
+      0, page: "bindings.html", url: "https://example.org/dir/child.html",
+      script: "frame-child.js")
+    try page.run("frame-src-loaded.js")
+
+    #expect(loaded)
+    #expect(page.messages.last == "child https://example.org/dir/child.html true true null true 1")
+  }
+
+  @Test func aNavigationTheIframeAbandonedLoadsNothing() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-renavigate.js")
+
+    #expect(
+      frames.sources == [
+        .srcdoc("<p>first"), .srcdoc("<p>first"), .url("https://example.org/dir/ignored.html"),
+        .url("https://example.org/dir/gone.html"),
+      ])
+    var loaded: [Bool] = []
+    for index in frames.navigations.indices {
+      loaded.append(
+        try frames.load(
+          index, page: "bindings.html", url: "about:srcdoc", script: "frame-child.js"))
+    }
+    #expect(loaded == [false, false, false, false])
+    #expect(page.messages == ["0 true"])
+  }
+
   @Test func objectsMadeInOneRealmPassAnotherRealmsBrandChecks() throws {
     let fetcher = ManualFetcher()
     let page = DocumentPage(

@@ -1,4 +1,5 @@
 import DOM
+import ScriptEngineInterface
 
 /// Native functions for the windows of the document's iframes, and the steps that keep them
 /// in step with the tree after a mutation.
@@ -12,17 +13,72 @@ extension DOMBindings {
     define("frameCount") { _ in .number(self.childWindows.count) }
   }
 
-  /// Gives each newly connected iframe its window and fires its `load`, as HTML's iframe
-  /// post-connection steps do for an iframe with no `src`, and detaches the windows of
-  /// iframes no longer connected. Every mutation that can connect or remove an element calls
-  /// this.
+  /// Gives each newly connected iframe its window and processes its attributes, as HTML's
+  /// iframe post-connection steps do, and detaches the windows of iframes no longer
+  /// connected. Every mutation that can connect or remove an element calls this.
   ///
   /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element:html-element-post-connection-steps
   func updateFrames() {
     let added = childWindows.update(host: host, parent: context.globalObject)
     for element in added {
-      shared.invokeMethod("fireFrameLoad", withArguments: [handle(for: element)])
+      processFrameAttributes(of: element, isInitialInsertion: true)
     }
+  }
+
+  /// Navigates a connected iframe's window again when its `src` is set or its `srcdoc` set or
+  /// removed.
+  ///
+  /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element:process-the-iframe-attributes-2
+  func frameAttributeChanged(_ name: String, of element: NodeID, isRemoval: Bool) {
+    guard childWindows.window(of: element) != nil else { return }
+    guard name == "srcdoc" || (name == "src" && !isRemoval) else { return }
+    processFrameAttributes(of: element, isInitialInsertion: false)
+  }
+
+  /// Navigates the iframe's window to its `srcdoc` or `src` through the page's
+  /// ``FrameLoading``. An iframe whose URL is about:blank, or whose page loads no frames,
+  /// keeps its initial about:blank document, and fires its `load` on first insertion.
+  ///
+  /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#process-the-iframe-attributes
+  private func processFrameAttributes(of element: NodeID, isInitialInsertion: Bool) {
+    let source = frameSource(of: element)
+    guard let frames = host.frames, source != .url("about:blank") else {
+      childWindows.endNavigation(of: element)
+      if isInitialInsertion { fireFrameLoad(at: element) }
+      return
+    }
+    let number = childWindows.beginNavigation(of: element)
+    let navigation = FrameNavigation(
+      makeWindow: { [weak self] in
+        guard let self, childWindows.isCurrent(number, of: element) else { return nil }
+        return childWindows.replaceWindow(
+          of: element, host: host, parent: context.globalObject)
+      },
+      finish: { [weak self] in
+        guard let self, childWindows.isCurrent(number, of: element) else { return }
+        childWindows.endNavigation(of: element)
+        fireFrameLoad(at: element)
+      })
+    frames.loadFrame(source, navigation: navigation)
+  }
+
+  /// The iframe's `srcdoc`, or its `src` resolved against its document's base URL: about:blank
+  /// when it has none, or it is empty or does not parse.
+  ///
+  /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#shared-attribute-processing-steps-for-iframe-and-frame-elements
+  private func frameSource(of element: NodeID) -> FrameSource {
+    let dom = host.tree.dom
+    if let srcdoc = dom.attribute("srcdoc", of: element) { return .srcdoc(srcdoc) }
+    guard let src = dom.attribute("src", of: element), !src.isEmpty,
+      let document = host.document
+    else { return .url("about:blank") }
+    guard let urls = host.urls else { return .url(src) }
+    let base = Self.baseURL(of: document, in: dom)
+    return .url(urls.parse(src, base: base)?.href ?? "about:blank")
+  }
+
+  private func fireFrameLoad(at element: NodeID) {
+    shared.invokeMethod("fireFrameLoad", withArguments: [handle(for: element)])
   }
 
   /// Detaches the window: it has no parent or top, and its iframes' windows are detached too.

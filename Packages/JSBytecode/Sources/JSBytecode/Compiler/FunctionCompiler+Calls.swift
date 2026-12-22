@@ -72,9 +72,12 @@ extension FunctionCompiler {
     }
     try compileArguments(arguments, from: first.advanced(by: 2), spread: hasSpread)
     noteLocation(of: node)
-    if hasSpread {
+    let isDirectEval = isDirectEvalCall(callee: callee, isOptional: isOptional)
+    if hasSpread, isDirectEval {
+      emit(.directEvalWithSpread(destination, first, directEvalSite()))
+    } else if hasSpread {
       emit(.callWithSpread(destination, first))
-    } else if isDirectEvalCall(callee: callee, isOptional: isOptional, hasSpread: hasSpread) {
+    } else if isDirectEval {
       emit(.directEval(destination, first, UInt16(arguments.count), directEvalSite()))
     } else {
       emit(.call(destination, first, UInt16(arguments.count)))

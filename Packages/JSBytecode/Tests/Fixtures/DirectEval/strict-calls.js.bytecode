@@ -21,11 +21,11 @@ script "" [strict, usesThis] length 0 parameters 0 registers 9
   19 loadConstant(r8, c3)
   20 appendElement(r7, r8)
   21 appendSpread(r6, r7)
-  22 callWithSpread(r3, r4)
+  22 directEvalWithSpread(r3, r4, e0)
   23 getGlobal(r4, n0)
   24 loadUndefined(r5)
   25 loadConstant(r6, c4)
-  26 directEval(r3, r4, 1, e0)
+  26 directEval(r3, r4, 1, e1)
   27 return(r3)
   c0 = "use strict"
   c1 = "1"
@@ -34,3 +34,4 @@ script "" [strict, usesThis] length 0 parameters 0 registers 9
   c4 = "4"
   n0 = eval
   e0 = strict in r2:
+  e1 = strict in r2:

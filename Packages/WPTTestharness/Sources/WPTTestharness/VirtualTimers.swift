@@ -20,6 +20,9 @@ final class VirtualTimers: TimerScheduling {
   /// Milliseconds since the page started.
   private(set) var now = 0
 
+  /// Told the clock's new time, in milliseconds, each time it moves, before the timer fires.
+  var onAdvance: (@MainActor (Int) -> Void)?
+
   func startTimer(timeout: Int, isRepeating: Bool, fire: @escaping @MainActor () -> Void) -> Int32 {
     let id = nextID
     nextID += 1
@@ -46,7 +49,10 @@ final class VirtualTimers: TimerScheduling {
   func fireNext(limit: Int) -> Bool {
     guard let index = nextIndex(), timers[index].due <= limit else { return false }
     let timer = timers[index]
-    now = timer.due
+    if timer.due != now {
+      now = timer.due
+      onAdvance?(now)
+    }
     if let interval = timer.interval {
       sequence += 1
       timers[index] = Timer(

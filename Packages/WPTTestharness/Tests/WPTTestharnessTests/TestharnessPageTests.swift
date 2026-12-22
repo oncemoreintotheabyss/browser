@@ -62,6 +62,13 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.subtests.map(\.status) == [.pass, .pass, .pass])
   }
 
+  @Test func thePagesClockMovesWithItsTimers() throws {
+    let results = try run("virtual-clock.html")
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass])
+  }
+
   @Test func aSubtestThatNeverFinishesTimesOutWithTheHarness() throws {
     let results = try run("times-out.html")
 

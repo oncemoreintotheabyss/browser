@@ -14,6 +14,8 @@ enum BuiltinClosure: Hashable {
   case asyncFunctionAwaitRejected
   case asyncGeneratorAwaitReturnFulfilled
   case asyncGeneratorAwaitReturnRejected
+  case moduleAsyncFulfilled
+  case moduleAsyncRejected
   case promiseAllResolveElement
   case promiseAllSettledRejectElement
   case promiseAllSettledResolveElement
@@ -38,6 +40,8 @@ enum BuiltinClosure: Hashable {
     case .asyncFunctionAwaitRejected: JSRuntime.asyncFunctionAwaitRejected
     case .asyncGeneratorAwaitReturnFulfilled: JSRuntime.asyncGeneratorAwaitReturnFulfilled
     case .asyncGeneratorAwaitReturnRejected: JSRuntime.asyncGeneratorAwaitReturnRejected
+    case .moduleAsyncFulfilled: JSRuntime.moduleAsyncFulfilled
+    case .moduleAsyncRejected: JSRuntime.moduleAsyncRejected
     case .promiseAllResolveElement: JSRuntime.promiseAllResolveElement
     case .promiseAllSettledRejectElement: JSRuntime.promiseAllSettledRejectElement
     case .promiseAllSettledResolveElement: JSRuntime.promiseAllSettledResolveElement

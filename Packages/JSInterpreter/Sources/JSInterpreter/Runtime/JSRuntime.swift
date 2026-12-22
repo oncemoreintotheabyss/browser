@@ -63,6 +63,16 @@ public struct JSRuntime: ~Copyable {
   /// HostPromiseRejectionTracker, if the host wants to hear of rejections
   /// no handler saw.
   public var promiseRejectionTracker: PromiseRejectionTracker?
+  /// HostLoadImportedModule: without one, a module that imports another
+  /// fails to load.
+  public var moduleLoader: ModuleLoader?
+  /// Every module loaded, by number, and their numbers by key: the host's
+  /// module map, so that a key always names the same module.
+  var modules: [ModuleRecord] = []
+  var moduleNumbers: [String: Int] = [:]
+  /// How many modules have become async: the count
+  /// IncrementModuleAsyncEvaluationCount keeps.
+  var asyncEvaluationCount = 0
 
   public init(policy: CollectionPolicy = .standard) {
     var heap = JSHeap(policy: policy)
@@ -122,28 +132,23 @@ public struct JSRuntime: ~Copyable {
     }
   }
 
-  /// Runs a compiled Module in a realm, with `this` undefined, and returns
-  /// the promise of its evaluation: it settles once the module's body,
-  /// top-level `await`s included, has finished, when the embedder runs
-  /// the pending jobs.
-  public mutating func runModule(_ code: CodeBlock, realm: Int = 0) throws(JSThrow) -> JSValue {
+  /// Loads, links, and evaluates a compiled Module in a realm, as the
+  /// module with `key` in the module map, and returns the promise of its
+  /// evaluation: it settles once the module's body and its dependencies',
+  /// top-level `await`s included, have finished, when the embedder runs the
+  /// pending jobs. Loading the modules it imports, through `moduleLoader`,
+  /// and linking them throw (a SyntaxError for an import that resolves to
+  /// nothing).
+  public mutating func runModule(_ code: CodeBlock, key: String = "", realm: Int = 0)
+    throws(JSThrow) -> JSValue
+  {
     stepsTaken = 0
     isInterrupted = false
     defer { clearKeptObjects() }
-    guard let declarations = code.module else {
-      throw makeError(.typeError, "Not a module")
-    }
-    if !declarations.requestedModules.isEmpty {
-      throw JSThrow(.string(heap.makeString("Importing modules is not supported yet")))
-    }
-    let codeID = load(code, realm: UInt32(realm))
-    let environment = makeModuleEnvironment(codeID, declarations)
-    let slots = FunctionSlots(
-      code: UInt32(codeID), realm: UInt32(realm), environment: .object(environment),
-      flags: [.strict])
-    let module = heap.makeFunction(slots, prototype: realms[realm].functionPrototype)
-    return try callCode(
-      slots, callee: .object(module), this: .undefined, arguments: [], newTarget: .undefined)
+    let module = try addModule(code, key: key, realm: realm)
+    try loadRequestedModules(module)
+    try link(module)
+    return .object(evaluate(module))
   }
 
   /// Runs a compiled Script in a realm.

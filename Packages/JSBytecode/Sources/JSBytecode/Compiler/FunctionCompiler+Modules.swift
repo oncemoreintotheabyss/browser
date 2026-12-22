@@ -158,7 +158,8 @@ extension FunctionCompiler {
   }
 
   /// One `local as exported` of `export { ... }`: a re-export when it has a
-  /// `from`, or when its local name is an import that is not a namespace.
+  /// `from`, or when its local name is an import (of the namespace too, as
+  /// `export * as` would be).
   private func declareExport(
     _ specifier: JSNodeID,
     from request: Int?,
@@ -175,12 +176,10 @@ extension FunctionCompiler {
     guard let binding = analysis.reference(at: local)?.binding,
       case .slot(let slot) = unit.placement(of: binding)
     else { throw error("An export of a name the module does not declare", at: local) }
-    if let entry = module.importEntries.first(where: { $0.slot == slot }),
-      let importName = entry.importName
-    {
+    if let entry = module.importEntries.first(where: { $0.slot == slot }) {
       module.indirectExports.append(
         ModuleIndirectExport(
-          exportName: exportName, request: entry.request, importName: importName))
+          exportName: exportName, request: entry.request, importName: entry.importName))
       return
     }
     module.localExports.append(ModuleLocalExport(exportName: exportName, slot: slot))

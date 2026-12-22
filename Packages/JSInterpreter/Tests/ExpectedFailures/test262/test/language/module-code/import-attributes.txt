@@ -1,5 +1,3 @@
-allow-nlt-before-with.js module
-import-attribute-empty.js module
 import-attribute-key-identifiername.js module
 import-attribute-key-string-double.js module
 import-attribute-key-string-single.js module

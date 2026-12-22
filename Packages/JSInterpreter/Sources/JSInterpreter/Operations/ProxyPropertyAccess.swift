@@ -4,7 +4,8 @@ import JSHeap
 extension JSRuntime {
   /// ECMA-262 section 10.5.7: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p>
   mutating func proxyHasProperty(_ proxy: JSObject, _ key: PropertyKey) throws(JSThrow) -> Bool {
-    try withProxyTrap(proxy, "has") { runtime, proxyTrap throws(JSThrow) in
+    if let handler = namespaceHandler(proxy) { return namespaceHasProperty(proxy, handler, key) }
+    return try withProxyTrap(proxy, "has") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.hasProperty(target, key) }
       let result = runtime.toBoolean(try runtime.callTrap(trap, proxyTrap, [runtime.keyValue(key)]))
@@ -25,7 +26,8 @@ extension JSRuntime {
   mutating func proxyGet(_ proxy: JSObject, _ key: PropertyKey, receiver: JSValue)
     throws(JSThrow) -> JSValue
   {
-    try withProxyTrap(proxy, "get") { runtime, proxyTrap throws(JSThrow) in
+    if let handler = namespaceHandler(proxy) { return try namespaceGet(proxy, handler, key) }
+    return try withProxyTrap(proxy, "get") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else {
         return try runtime.get(target, key, receiver: receiver)
@@ -57,7 +59,9 @@ extension JSRuntime {
     _ value: JSValue,
     receiver: JSValue
   ) throws(JSThrow) -> Bool {
-    try withProxyTrap(proxy, "set") { runtime, proxyTrap throws(JSThrow) in
+    // A module namespace's [[Set]] always fails.
+    if namespaceHandler(proxy) != nil { return false }
+    return try withProxyTrap(proxy, "set") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else {
         return try runtime.set(target, key, value, receiver: receiver)
@@ -85,7 +89,8 @@ extension JSRuntime {
 
   /// ECMA-262 section 10.5.10: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-delete-p>
   mutating func proxyDelete(_ proxy: JSObject, _ key: PropertyKey) throws(JSThrow) -> Bool {
-    try withProxyTrap(proxy, "deleteProperty") { runtime, proxyTrap throws(JSThrow) in
+    if let handler = namespaceHandler(proxy) { return namespaceDelete(proxy, handler, key) }
+    return try withProxyTrap(proxy, "deleteProperty") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.delete(target, key) }
       let result = try runtime.callTrap(trap, proxyTrap, [runtime.keyValue(key)])

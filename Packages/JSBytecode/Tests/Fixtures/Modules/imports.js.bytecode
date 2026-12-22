@@ -24,8 +24,8 @@ script "" [strict, async] length 0 parameters 0 registers 8
   import "value" from m1 in s1
   import "other" from m1 in s2
   import * from m1 in s3
-  export "namespace" from s3
   export "reexported" from "value" of m1
+  export "namespace" from * of m1
   export "name" from "name" of m3
   export "all" from * of m4
   export * from m4

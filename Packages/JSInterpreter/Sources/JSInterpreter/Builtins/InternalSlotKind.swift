@@ -52,6 +52,10 @@ enum InternalSlotKind: UInt8 {
   /// next position in its entries in `values[1]`, and its kind in
   /// `values[2]` (0 keys, 1 values, 2 entries).
   case mapIterator
+  /// The hidden handler of a module namespace: the module's number in
+  /// `values[0]`, then its export names in order; each name is also a
+  /// property holding its binding's import cell.
+  case moduleNamespace
   /// [[NumberData]] in `values[0]`.
   case numberData
   /// An arguments object's [[ParameterMap]]: no values. A mapped arguments object's map is

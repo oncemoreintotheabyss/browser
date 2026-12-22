@@ -1,0 +1,1 @@
+- `export { ns }` of a namespace import is a re-export of the namespace, as ParseModule makes it.

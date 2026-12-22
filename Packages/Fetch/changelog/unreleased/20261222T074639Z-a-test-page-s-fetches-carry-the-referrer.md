@@ -1,0 +1,1 @@
+- A test page's fetches carry the referrer policy of its <meta name="referrer">.

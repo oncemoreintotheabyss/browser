@@ -32,7 +32,7 @@ let package = Package(
     .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
     .package(path: "../Zstandard"),
-    // Tests only: reading the generated referrer-policy pages' markup.
+    // WPTPageFetching and the tests: reading a test page's markup.
     .package(path: "../HTMLParser"),
     // Tests only: what opaque-response blocking asks of a script, and the generated
     // referrer-policy pages' `TestCase` calls.
@@ -62,7 +62,9 @@ let package = Package(
     ),
     .target(
       name: "WPTPageFetching",
-      dependencies: ["Cookies", "Fetch", "ScriptEngineInterface", "WebSecurity", "WebURL"],
+      dependencies: [
+        "Cookies", "Fetch", "HTMLParser", "ScriptEngineInterface", "WebSecurity", "WebURL",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

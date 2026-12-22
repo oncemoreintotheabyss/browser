@@ -23,14 +23,15 @@ struct WPTPageHeaders {
   }
 
   /// The page's client for its fetches, at `pageURL`, with the referrer policy and the CSP
-  /// list its headers give it.
-  func client(pageURL: WebURL) -> RequestClient {
+  /// list its headers give it; a `<meta name="referrer">`'s `metaReferrerPolicy`, parsed
+  /// after the headers, replaces theirs.
+  func client(pageURL: WebURL, metaReferrerPolicy: ReferrerPolicy? = nil) -> RequestClient {
     let cspList = CSPList(
       contentSecurityPolicy: values("Content-Security-Policy"),
       contentSecurityPolicyReportOnly: values("Content-Security-Policy-Report-Only"),
       responseURL: pageURL)
-    return RequestClient(
-      creationURL: pageURL, referrerPolicy: ReferrerPolicy(header: headerList), cspList: cspList)
+    let referrerPolicy = metaReferrerPolicy ?? ReferrerPolicy(header: headerList)
+    return RequestClient(creationURL: pageURL, referrerPolicy: referrerPolicy, cspList: cspList)
   }
 
   private func values(_ name: String) -> [String] {

@@ -1,8 +1,7 @@
 import JSHeap
 import JSNumerics
 
-/// The Atomics object (ECMA-262 section 25.4), without the functions that
-/// wait or wake: `wait`, `waitAsync`, and `notify`.
+/// The Atomics object (ECMA-262 section 25.4), without `waitAsync`.
 extension JSRuntime {
   mutating func installAtomicsBuiltins(_ context: inout RealmContext) {
     let atomics = heap.makeObject(prototype: context.realm.objectPrototype)
@@ -15,10 +14,12 @@ extension JSRuntime {
     defineMethod(atomics, "exchange", 3, context, Self.atomicReadModifyWrite("exchange") { $1 })
     defineMethod(atomics, "isLockFree", 1, context, Self.atomicsIsLockFree)
     defineMethod(atomics, "load", 2, context, Self.atomicsLoad)
+    defineMethod(atomics, "notify", 3, context, Self.atomicsNotify)
     defineMethod(atomics, "or", 3, context, Self.atomicReadModifyWrite("or") { $0 | $1 })
     defineMethod(atomics, "pause", 0, context, Self.atomicsPause)
     defineMethod(atomics, "store", 3, context, Self.atomicsStore)
     defineMethod(atomics, "sub", 3, context, Self.atomicReadModifyWrite("sub") { $0 &- $1 })
+    defineMethod(atomics, "wait", 4, context, Self.atomicsWait)
     defineMethod(atomics, "xor", 3, context, Self.atomicReadModifyWrite("xor") { $0 ^ $1 })
   }
 

@@ -1,17 +1,9 @@
-bad-range.js sloppy
-bad-range.js strict
 false-for-timeout-agent.js sloppy
 false-for-timeout-agent.js strict
-false-for-timeout.js sloppy
-false-for-timeout.js strict
 nan-for-timeout.js sloppy
 nan-for-timeout.js strict
-negative-index-throws.js sloppy
-negative-index-throws.js strict
 negative-timeout-agent.js sloppy
 negative-timeout-agent.js strict
-negative-timeout.js sloppy
-negative-timeout.js strict
 no-spurious-wakeup-no-operation.js sloppy
 no-spurious-wakeup-no-operation.js strict
 no-spurious-wakeup-on-add.js sloppy
@@ -30,8 +22,6 @@ no-spurious-wakeup-on-sub.js sloppy
 no-spurious-wakeup-on-sub.js strict
 no-spurious-wakeup-on-xor.js sloppy
 no-spurious-wakeup-on-xor.js strict
-out-of-range-index-throws.js sloppy
-out-of-range-index-throws.js strict
 value-not-equal.js sloppy
 value-not-equal.js strict
 waiterlist-block-indexedposition-wake.js sloppy

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "cannot-suspend-throws.js sloppy",
+    "supported": false,
+    "decision": "decisions/the-main-agent-can-block.md"
+  },
+  {
+    "id": "cannot-suspend-throws.js strict",
+    "supported": false,
+    "decision": "decisions/the-main-agent-can-block.md"
+  }
+]

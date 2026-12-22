@@ -1,0 +1,1 @@
+- Added Atomics.notify and Atomics.wait for the one agent.

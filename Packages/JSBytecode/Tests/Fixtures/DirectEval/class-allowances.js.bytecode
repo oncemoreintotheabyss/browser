@@ -40,22 +40,23 @@ script "" [usesThis] length 0 parameters 0 registers 15
       1 loadUndefined(r2)
       2 return(r2)
   f1:
-    classConstructor "Derived" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 10
-      arguments in r4
+    classConstructor "Derived" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 11
+      arguments in r5
+      this cell in r3
       0 loadClosureEnvironment(r2)
-      1 createEnvironment(r3, r2, 1)
-      2 setSlot(r3, 0, 0, r4)
-      3 superCall(r6, r7, 0)
-      4 getGlobal(r7, n1)
-      5 loadUndefined(r8)
-      6 loadConstant(r9, c0)
-      7 directEval(r6, r7, 1, e0)
-      8 loadUndefined(r5)
-      9 return(r5)
+      1 createEnvironment(r4, r2, 1)
+      2 setSlot(r4, 0, 0, r5)
+      3 superCall(r7, r8, 0)
+      4 getGlobal(r8, n1)
+      5 loadUndefined(r9)
+      6 loadConstant(r10, c0)
+      7 directEval(r7, r8, 1, e0)
+      8 loadUndefined(r6)
+      9 return(r6)
       c0 = "2"
       n0 = arguments
       n1 = eval
-      e0 = strict newTarget superProperty superCall in r3: {arguments 0 variable} {Derived 0 constant}
+      e0 = strict newTarget superProperty superCall in r4: {arguments 0 variable} {Derived 0 constant}
   f2:
     method "" [strict, usesThis] length 0 parameters 0 registers 7
       0 loadClosureEnvironment(r2)

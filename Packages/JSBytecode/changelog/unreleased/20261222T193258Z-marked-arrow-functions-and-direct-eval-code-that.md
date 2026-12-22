@@ -1,0 +1,1 @@
+- Marked arrow functions and direct eval code that share a derived constructor's this binding, and gave the constructor a register for its cell.

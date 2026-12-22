@@ -104,6 +104,12 @@ public enum JSCompiler {
       unit: unit, kind: .script, functionScope: analysis.rootScope, outerScopes: [],
       isStrict: strict)
     compiler.directEvalAllowances = site.allowances
+    // Only a derived constructor, or an arrow function in one, allows
+    // `super()`: eval code there shares the constructor's `this`.
+    if site.allowances.contains(.superCall) {
+      compiler.isDerivedConstructor = true
+      compiler.code.flags.insert(.sharesThis)
+    }
     compiler.code.globals.isEval = true
     try compiler.compileScriptBody(body)
     return compiler.code

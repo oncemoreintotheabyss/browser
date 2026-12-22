@@ -12,8 +12,7 @@ extension CodeBlock {
     lines.append(
       "\(indent)\(kind.rawValue) \"\(title)\" \(flagNames) length \(length) parameters "
         + "\(parameterCount) registers \(registerCount)")
-    if let argumentsRegister { lines.append("\(indent)  arguments in \(argumentsRegister)") }
-    if let restRegister { lines.append("\(indent)  rest in \(restRegister)") }
+    appendRegisters(to: &lines, indent: indent)
     for (position, instruction) in instructions.enumerated() {
       lines.append("\(indent)  \(position) \(Self.text(of: instruction))")
     }
@@ -60,6 +59,13 @@ extension CodeBlock {
     }
   }
 
+  /// The registers set aside for the interpreter to fill.
+  private func appendRegisters(to lines: inout [String], indent: String) {
+    if let argumentsRegister { lines.append("\(indent)  arguments in \(argumentsRegister)") }
+    if let restRegister { lines.append("\(indent)  rest in \(restRegister)") }
+    if let thisCellRegister { lines.append("\(indent)  this cell in \(thisCellRegister)") }
+  }
+
   private var flagNames: String {
     var names: [String] = []
     if flags.contains(.strict) { names.append("strict") }
@@ -68,6 +74,7 @@ extension CodeBlock {
     if flags.contains(.derived) { names.append("derived") }
     if flags.contains(.async) { names.append("async") }
     if flags.contains(.mappedArguments) { names.append("mappedArguments") }
+    if flags.contains(.sharesThis) { names.append("sharesThis") }
     return "[" + names.joined(separator: ", ") + "]"
   }
 

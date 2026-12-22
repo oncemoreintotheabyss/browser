@@ -41,6 +41,9 @@ extension FunctionCompiler {
     if isDerived { compiler.code.flags.insert(.derived) }
     if isAsync { compiler.code.flags.insert(.async) }
     compiler.isDerivedConstructor = isDerived || (kind == .arrow && isDerivedConstructor)
+    if kind == .arrow, isDerivedConstructor, analysis[functionScope].flags.contains(.usesThis) {
+      compiler.code.flags.insert(.sharesThis)
+    }
     compiler.directEvalAllowances =
       kind == .arrow
       ? directEvalAllowances
@@ -72,6 +75,7 @@ extension FunctionCompiler {
     nextRegister = UInt16(2 + positional.count)
     code.registerCount = max(code.registerCount, Int(nextRegister))
     closureEnvironment = allocate()
+    if code.flags.contains(.derived), innerCodeUsesThis() { code.thisCellRegister = allocate() }
     emit(.nop)
     let asyncStart = startAsyncFunction()
     if code.kind == .classConstructor, !code.flags.contains(.derived) { emit(.initializeFields) }

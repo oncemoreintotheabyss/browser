@@ -1,0 +1,1 @@
+- Added Element's insertAdjacentHTML() and Document's getElementsByName().

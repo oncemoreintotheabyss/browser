@@ -1,0 +1,1 @@
+- Ran url/failure.html's XMLHttpRequest subtests against wptserve, reported in the wpt url row.

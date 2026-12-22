@@ -44,8 +44,23 @@
     configurable: true
   });
 
+  // The window's child windows by index, in the tree order of their iframes: one getter per
+  // index, which the bindings add and remove as the count changes.
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#accessing-other-browsing-contexts
+  let indexed = 0;
+  bindings.refreshFrameIndices = function (count) {
+    for (let index = indexed; index < count; index += 1) {
+      Object.defineProperty(globalThis, index, {
+        get() { return native.frameAt(index) ?? undefined; },
+        enumerable: true,
+        configurable: true
+      });
+    }
+    for (let index = count; index < indexed; index += 1) delete globalThis[index];
+    indexed = count;
+  };
+
   // [Replaceable] readonly attribute unsigned long length: the window's child windows.
-  // Indexed access to them (`window[0]`) is not modelled.
   // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-length
   Object.defineProperty(globalThis, "length", {
     get() { return native.frameCount?.() ?? 0; },

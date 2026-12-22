@@ -56,6 +56,7 @@ final class DOMBindings {
     "CSS",
     "Window",
     "Location",
+    "WindowOpen",
     "Timers",
     "AbortSignal",
     "QueuingStrategy",

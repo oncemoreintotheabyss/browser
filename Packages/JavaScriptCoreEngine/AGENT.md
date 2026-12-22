@@ -25,6 +25,7 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `URLPattern` when the host has `URLPatternCompiling` (#1277): each one keeps the page's compiled pattern, which gives its getters and matches for `test()` and `exec()`; the bindings convert the IDL's overloads and union and build the `URLPatternResult`.
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
 `Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL; nothing navigates, so its setters, `assign()`, `replace()`, and `reload()` throw `NotSupportedError`.
+`window.open()` when the host has `URLParsing` (#2111): it parses its URL against the document's, throwing `SyntaxError` on failure, and then opens nothing and returns null, as for a blocked popup (see Decisions).
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, async iteration (each call waiting on the one before, as Web IDL's ongoing promise), and `ReadableStream.from()` (#2032).
 A `"bytes"` stream has a `ReadableByteStreamController`, with its `ReadableStreamBYOBRequest` and `autoAllocateChunkSize`, a `ReadableStreamBYOBReader`, and the byte stream tee (#1473), in `ReadableByteStream.js` over `ReadableStream.js`'s stream and reader records; a page's `fetch()` body is one.

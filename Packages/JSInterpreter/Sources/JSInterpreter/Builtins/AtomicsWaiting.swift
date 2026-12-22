@@ -6,8 +6,9 @@ import JSNumerics
 /// the one agent this runtime has: no other agent can change a value it
 /// waits on or notify it.
 extension JSRuntime {
-  /// Atomics.notify ( typedArray, index, count ): the number of agents
-  /// woken. No agent can be waiting on a location, so that is 0.
+  /// Atomics.notify ( typedArray, index, count ): the number of waiters
+  /// woken. The only waiters are the `Atomics.waitAsync` ones of this
+  /// agent.
   ///
   /// ECMA-262 section 25.4.15: <https://tc39.es/ecma262/#sec-atomics.notify>
   static func atomicsNotify(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
@@ -15,10 +16,15 @@ extension JSRuntime {
   {
     let typedArray = try runtime.validateIntegerTypedArray(
       runtime.argument(call, 0), "Atomics.notify", waitable: true)
-    _ = try runtime.validateAtomicAccess(typedArray, runtime.argument(call, 1))
+    let byteIndex = try runtime.validateAtomicAccess(typedArray, runtime.argument(call, 1))
     let count = runtime.argument(call, 2)
-    if !count.isUndefined { _ = toIntegerOrInfinity(try runtime.toNumber(count)) }
-    return .number(0)
+    let limit =
+      count.isUndefined ? .infinity : max(toIntegerOrInfinity(try runtime.toNumber(count)), 0)
+    guard let view = runtime.heap.typedArrayView(of: typedArray),
+      runtime.heap.arrayBufferData(of: view.buffer)?.isShared == true
+    else { return .number(0) }
+    let woken = runtime.notifyWaiters(on: view.buffer, at: byteIndex, limit: limit)
+    return .number(Double(woken))
   }
 
   /// Atomics.wait ( typedArray, index, value, timeout ): DoWait in sync
@@ -46,7 +52,7 @@ extension JSRuntime {
 
   /// DoWait's steps 1 to 4: an Int32Array or BigInt64Array on a shared
   /// buffer, and the byte index of the element.
-  private mutating func validateWait(_ call: HostCall, _ method: String) throws(JSThrow)
+  mutating func validateWait(_ call: HostCall, _ method: String) throws(JSThrow)
     -> (JSObject, Int)
   {
     let typedArray = try validateIntegerTypedArray(argument(call, 0), method, waitable: true)
@@ -60,7 +66,7 @@ extension JSRuntime {
 
   /// DoWait's steps 8 and 9: the timeout in milliseconds, +∞ for NaN, and
   /// at least 0.
-  private mutating func waitTimeout(_ timeout: JSValue) throws(JSThrow) -> Double {
+  mutating func waitTimeout(_ timeout: JSValue) throws(JSThrow) -> Double {
     let number = try toNumber(timeout)
     if number.isNaN { return .infinity }
     return max(number, 0)

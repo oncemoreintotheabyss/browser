@@ -1,0 +1,1 @@
+- navigator.sendBeacon() returns false for a URL the page blocks as mixed content.

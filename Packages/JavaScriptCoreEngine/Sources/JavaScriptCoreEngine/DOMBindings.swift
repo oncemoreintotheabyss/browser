@@ -82,6 +82,7 @@ final class DOMBindings {
     "InputValueSanitization",
     "FormEntryList",
     "FormData",
+    "FormDataEvent",
     "Forms",
     "URLSearchParams",
     "URL",

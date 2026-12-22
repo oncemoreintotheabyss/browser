@@ -27,4 +27,6 @@ cd "$(dirname "$0")/.."
 # bindings implement them.
 # url holds idlharness.any.js, which needs a page that fetches from wptserve, so it runs
 # here and is reported in the "wpt url" row.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 FileAPI beacon clear-site-data client-hints common cors eventsource fetch interfaces mimesniff/mime-types mimesniff/sniffing mixed-content permissions-policy referrer-policy resources streams subresource-integrity tools upgrade-insecure-requests url xhr
+# html/semantics/forms/form-submission-0/resources holds the populateForm()
+# helper xhr/formdata.html loads.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 FileAPI beacon clear-site-data client-hints common cors eventsource fetch html/semantics/forms/form-submission-0/resources interfaces mimesniff/mime-types mimesniff/sniffing mixed-content permissions-policy referrer-policy resources streams subresource-integrity tools upgrade-insecure-requests url xhr

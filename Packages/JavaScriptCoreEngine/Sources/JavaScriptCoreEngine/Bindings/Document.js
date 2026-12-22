@@ -42,6 +42,14 @@
     getElementsByClassName(names) {
       return bindings.htmlCollection(native.getElementsByClassName(node(this), String(names)));
     }
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-getelementsbyname
+    getElementsByName(elementName) {
+      if (arguments.length < 1) throw new TypeError("getElementsByName needs 1 argument");
+      const name = String(elementName);
+      const named = native.getElementsByTagName(node(this), "*").filter((handle) =>
+        native.namespaceURI(handle) === "http://www.w3.org/1999/xhtml" && native.getAttribute(handle, "name") === name);
+      return bindings.nodeList(named);
+    }
     createElement(localName) { return wrap(native.createElement(node(this), String(localName))); }
     createElementNS(namespace, qualifiedName) {
       const namespaceOrNull = namespace === null || namespace === undefined ? null : String(namespace);

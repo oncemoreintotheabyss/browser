@@ -64,7 +64,9 @@
           throw bindings.makeDOMException("NotFoundError", "The submitter is not in the form");
         }
       }
-      lists.set(this, bindings.constructEntryList(formHandle, submitterHandle));
+      const entries = bindings.constructEntryList(formHandle, submitterHandle);
+      if (entries === null) throw bindings.makeDOMException("InvalidStateError", "The form is building its entry list");
+      lists.set(this, entries);
     }
 
     append(name, value, filename = undefined) {

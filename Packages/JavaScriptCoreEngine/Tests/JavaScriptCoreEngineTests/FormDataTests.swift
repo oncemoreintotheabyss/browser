@@ -32,4 +32,19 @@ import Testing
       ]
     )
   }
+
+  @Test func buildingAFormsEntryListFiresFormdataAtTheForm() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("formdata-event.js")
+
+    #expect(
+      page.messages == [
+        "kept,yes|added,by listener",
+        "FormDataEvent true false true / kept,yes / nested:InvalidStateError / document:3",
+        "2",
+        "true true false [object FormDataEvent]",
+        "TypeError TypeError TypeError",
+      ]
+    )
+  }
 }

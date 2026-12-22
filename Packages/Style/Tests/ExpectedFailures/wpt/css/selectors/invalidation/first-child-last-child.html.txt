@@ -1,2 +1,0 @@
-Adding multiple nodes at once should invalidate :first-child correctly.
-Adding multiple nodes at once should invalidate :last-child correctly.

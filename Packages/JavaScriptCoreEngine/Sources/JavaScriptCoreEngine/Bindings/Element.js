@@ -46,6 +46,43 @@
     get innerHTML() { return native.innerHTML(node(this)); }
     set innerHTML(value) { native.setInnerHTML(node(this), value === null ? "" : String(value)); }
     get outerHTML() { return native.outerHTML(node(this)); }
+
+    // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-insertadjacenthtml
+    insertAdjacentHTML(position, string) {
+      if (arguments.length < 2) throw new TypeError("insertAdjacentHTML needs 2 arguments");
+      const where = String(position).replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+      const markup = String(string);
+      const parent = this.parentNode;
+      let context;
+      if (where === "beforebegin" || where === "afterend") {
+        context = parent;
+        if (context === null || context.nodeType === 9) {
+          throw bindings.makeDOMException("NoModificationAllowedError", "The element has no parent element");
+        }
+      } else if (where === "afterbegin" || where === "beforeend") {
+        context = this;
+      } else {
+        throw bindings.makeDOMException("SyntaxError", `"${where}" is not a position`);
+      }
+      const fragment = adjacentFragment(context, markup);
+      if (where === "beforebegin") parent.insertBefore(fragment, this);
+      else if (where === "afterbegin") this.insertBefore(fragment, this.firstChild);
+      else if (where === "beforeend") this.appendChild(fragment);
+      else parent.insertBefore(fragment, this.nextSibling);
+    }
+  }
+
+  // The fragment `markup` parses to in the context of `context`, as the fragment parsing
+  // algorithm gives it: parsed into a shallow copy of the context, so the context itself does
+  // not change.
+  function adjacentFragment(context, markup) {
+    const document = context.ownerDocument;
+    const isHTMLRoot = context.localName === "html" && context.namespaceURI === "http://www.w3.org/1999/xhtml";
+    const copy = context.nodeType !== 1 || isHTMLRoot ? document.createElement("body") : context.cloneNode(false);
+    copy.innerHTML = markup;
+    const fragment = document.createDocumentFragment();
+    while (copy.firstChild !== null) fragment.appendChild(copy.firstChild);
+    return fragment;
   }
   bindings.mixin(Element, bindings.ParentNode);
   bindings.mixin(Element, bindings.ChildNode);

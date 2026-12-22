@@ -112,7 +112,7 @@
     static redirect(url, status = 302) {
       if (arguments.length < 1) throw new TypeError("redirect() needs a URL");
       if (!native.hasURLParsing()) throw new TypeError("This realm cannot parse URLs");
-      const parsed = native.parseURL(`${url}`, native.documentURL());
+      const parsed = native.parseURL(`${url}`, native.documentBaseURL());
       if (parsed.length === 0) throw new TypeError("Invalid URL: " + url);
       const code = unsignedShort(status);
       if (![301, 302, 303, 307, 308].includes(code)) throw new RangeError("Not a redirect status");

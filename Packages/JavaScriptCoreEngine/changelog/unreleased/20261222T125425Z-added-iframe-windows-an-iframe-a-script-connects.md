@@ -1,0 +1,1 @@
+- Added iframe windows: an iframe a script connects gets an about:blank window with its own realm, fires load, and is detached on removal.

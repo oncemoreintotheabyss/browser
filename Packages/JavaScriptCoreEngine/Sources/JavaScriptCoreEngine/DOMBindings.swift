@@ -24,6 +24,9 @@ final class DOMBindings {
   /// The realm's streamed fetches in flight and their bodies.
   let streamedFetches = StreamedFetches()
 
+  /// The windows of the document's iframes.
+  let childWindows: ChildWindows
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 
@@ -51,6 +54,7 @@ final class DOMBindings {
     "ChildNode",
     "CharacterData",
     "Element",
+    "HTMLIFrameElement",
     "Document",
     "NodeIterator",
     "DOMParser",
@@ -92,9 +96,10 @@ final class DOMBindings {
     "StructuredClone",
   ]
 
-  init(host: DocumentHost, context: JSContext) {
+  init(host: DocumentHost, context: JSContext, childWindows: ChildWindows) {
     self.host = host
     self.context = context
+    self.childWindows = childWindows
     native = JSValue(newObjectIn: context)
     shared = JSValue(newObjectIn: context)
   }
@@ -105,6 +110,7 @@ final class DOMBindings {
     installElementFunctions()
     installQueryFunctions()
     installMutationFunctions()
+    installFrameFunctions()
     installMarkupFunctions()
     installStyleFunctions()
     installStyleDeclarationFunctions()

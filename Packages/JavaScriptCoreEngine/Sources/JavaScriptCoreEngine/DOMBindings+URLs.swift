@@ -1,3 +1,4 @@
+import DOM
 import ScriptEngineInterface
 
 /// Native functions that parse URLs and set their attributes with the page's
@@ -10,6 +11,10 @@ extension DOMBindings {
     define("hasURLParsing") { _ in .boolean(self.host.urls != nil) }
     define("documentURL") { _ in
       .string(self.host.document.map { self.host.tree.dom.url(of: $0) } ?? "about:blank")
+    }
+    define("documentBaseURL") { _ in
+      guard let document = self.host.document else { return .string("about:blank") }
+      return .string(Self.baseURL(of: document, in: self.host.tree.dom))
     }
     // The URL as `[href, origin, "credentials" or ""]`, or nothing when parsing fails.
     define("parseURL") { arguments in
@@ -36,6 +41,17 @@ extension DOMBindings {
         attribute, to: arguments.string(2), on: arguments.string(0))
       return .strings(changed.map { Self.attributes(of: $0) } ?? [])
     }
+  }
+
+  /// The URL that `document`'s relative URLs resolve against: its about base URL, which it
+  /// took from its creator, when it is about:blank or about:srcdoc and has one, and its URL
+  /// otherwise. `base` elements are not read.
+  ///
+  /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#fallback-base-url
+  static func baseURL(of document: NodeID, in dom: DOMTree) -> String {
+    let url = dom.url(of: document)
+    guard url == "about:blank" || url == "about:srcdoc" else { return url }
+    return dom.aboutBaseURL(of: document) ?? url
   }
 
   /// A URL's attributes as one flat array of strings, each name then its value.

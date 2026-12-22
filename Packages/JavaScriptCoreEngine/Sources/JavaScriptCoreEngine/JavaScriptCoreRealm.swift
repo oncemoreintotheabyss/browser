@@ -11,17 +11,32 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// The DOM bindings over the page's document, if the realm has one.
   private let bindings: DOMBindings?
 
-  init(contextGroup: JSContextGroupRef, console: @escaping ConsoleSink, document: DocumentHost?) {
+  /// A realm whose window is an iframe's when `parent` is the global object of the window
+  /// that holds the iframe, and a top-level window's otherwise.
+  init(
+    contextGroup: JSContextGroupRef,
+    console: @escaping ConsoleSink,
+    document: DocumentHost?,
+    parent: JSValue? = nil
+  ) {
     let context = WindowGlobal.makeContext(sharing: contextGroup)
     self.context = context
-    bindings = document.map { DOMBindings(host: $0, context: context) }
+    let childWindows = ChildWindows(contextGroup: contextGroup, console: console)
+    bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
     WindowGlobal.install(in: context)
     ConsoleObject.install(in: context, sink: console)
     if let bindings {
       bindings.install()
+      if let parent { bindings.shared.setValue(parent, forProperty: "parentWindow") }
     } else {
       context.globalObject.setObject(NSNull(), forKeyedSubscript: "document" as NSString)
     }
+  }
+
+  /// Detaches the window from the iframe that held it: it has no parent or top any more,
+  /// and its own iframes lose their windows too. Its scripts still run.
+  func detach() {
+    bindings?.detach()
   }
 
   /// Evaluates through the C API, the only one that takes the line the source starts on, so

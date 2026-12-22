@@ -55,6 +55,7 @@ extension DOMBindings {
     define("setTextContent") { arguments in
       guard let node = arguments.node(0) else { return .nothing }
       self.host.tree.dom.setTextContent(arguments.optionalString(1) ?? "", of: node)
+      self.updateFrames()
       return .nothing
     }
     define("data") { arguments in .string(arguments.node(0).flatMap(self.host.tree.dom.data)) }
@@ -78,7 +79,10 @@ extension DOMBindings {
     case .processingInstruction: return "ProcessingInstruction"
     case .text: return "Text"
     case .element:
-      return dom.namespaceURI(of: node) == .htmlNamespace ? "HTMLElement" : "Element"
+      guard dom.namespaceURI(of: node) == .htmlNamespace else { return "Element" }
+      guard dom.localName(of: node) == "iframe" else { return "HTMLElement" }
+      childWindows.mayHaveFrames = true
+      return "HTMLIFrameElement"
     }
   }
 

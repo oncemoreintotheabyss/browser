@@ -101,7 +101,7 @@
   // another origin, which failed CORS or cannot be told apart from it.
   function isFutile(url) {
     if (!url.startsWith("http:") && !url.startsWith("https:")) return true;
-    return native.parseURL(url)[1] !== native.parseURL(native.documentURL())[1];
+    return native.parseURL(url)[1] !== native.parseURL(native.documentBaseURL())[1];
   }
 
   // Reads the body as it arrives, then reestablishes the connection at its end.
@@ -186,7 +186,7 @@
     constructor(url, eventSourceInitDict = undefined) {
       if (arguments.length === 0) throw new TypeError("EventSource needs a URL");
       super();
-      const parsed = native.parseURL(`${url}`, native.documentURL());
+      const parsed = native.parseURL(`${url}`, native.documentBaseURL());
       if (parsed.length === 0) throw bindings.makeDOMException("SyntaxError", `"${url}" is not a valid URL`);
       const withCredentials = Boolean((eventSourceInitDict ?? {}).withCredentials);
       sources.set(this, {

@@ -43,12 +43,15 @@ final class PageRun {
   /// Parses `html`, running its scripts, and returns the tree.
   func parse(_ html: String, scripts: [String: ScriptSource]) -> DocumentTree {
     guard let realm else { return DocumentTree() }
-    var runner = PageScriptRunner(
-      realm: realm, documentURL: url, externalScripts: scripts,
-      reportError: { [weak self] in self?.errors.append($0) }, document: host)
+    var runner = DocumentScripts(
+      runner: PageScriptRunner(
+        realm: realm, documentURL: url, externalScripts: scripts,
+        reportError: { [weak self] in self?.errors.append($0) }, document: host),
+      aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls))
     var tree = DocumentTree()
-    _ = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
-    runner.finishParsing(in: &tree)
+    let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
+    runner.prepare(document, in: &tree)
+    runner.runner.finishParsing(in: &tree)
     return tree
   }
 

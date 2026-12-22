@@ -1,0 +1,1 @@
+- A page's document and each iframe's have the origin of their URL, opaque for a data: URL.

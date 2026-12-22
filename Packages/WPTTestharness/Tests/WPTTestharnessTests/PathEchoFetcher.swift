@@ -28,13 +28,14 @@ final class PathEchoFetcher: ResourceFetching {
 }
 
 /// Foundation's resolution of URLs, enough for a page's `Request` to resolve relative ones.
-/// These pages set no `URL` attribute, so the setters fail.
+/// These pages set no `URL` attribute, so the setters fail. A URL with no host, such as a
+/// `data:` URL, has an opaque origin.
 struct FoundationURLs: URLParsing {
   func parse(_ input: String, base: String?) -> ParsedURL? {
     let baseURL = base.flatMap { URL(string: $0) }
-    guard let url = URL(string: input, relativeTo: baseURL)?.absoluteURL,
-      let scheme = url.scheme, let host = url.host()
+    guard let url = URL(string: input, relativeTo: baseURL)?.absoluteURL, let scheme = url.scheme
     else { return nil }
+    guard let host = url.host() else { return ParsedURL(href: url.absoluteString, origin: "null") }
     let port = url.port.map { ":\($0)" } ?? ""
     return ParsedURL(href: url.absoluteString, origin: "\(scheme)://\(host)\(port)")
   }

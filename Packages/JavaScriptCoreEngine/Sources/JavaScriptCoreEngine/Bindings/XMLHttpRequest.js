@@ -165,9 +165,21 @@
       const markup = native.innerHTML(bindings.handle(body));
       return { bytes: bindings.utf8Encode(bindings.usvString(markup)), type: "text/html;charset=UTF-8" };
     }
-    const isObject = (typeof body === "object" || typeof body === "function") && body !== null;
-    const isBodyObject = isObject && !bindings.isReadableStream(body);
-    return bindings.extractBody(isBodyObject ? body : bindings.usvString(body));
+    return bindings.extractBody(body);
+  }
+
+  const isBodyObject = (value) => bindings.blobState(value) !== undefined
+    || bindings.formDataEntries(value) !== undefined
+    || bindings.urlSearchParamsList(value) !== undefined
+    || value instanceof ArrayBuffer || ArrayBuffer.isView(value);
+
+  // send()'s argument as Web IDL converts it to `(Document or XMLHttpRequestBodyInit)?`,
+  // before the method's steps run: anything else becomes a string, through its toString.
+  // https://webidl.spec.whatwg.org/#es-union
+  function convertBody(body) {
+    if (body === null || body === undefined) return null;
+    if (body instanceof bindings.interfaces.Document || isBodyObject(body)) return body;
+    return bindings.usvString(body);
   }
 
   // The standard rewrites the charset for a document or string body; Blink, Gecko, and WebKit
@@ -379,13 +391,14 @@
     get upload() { return state(this).upload; }
 
     // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
-    send(body = null) {
+    send(argument = null) {
       const current = state(this);
+      const body = convertBody(argument);
       if (current.readyState !== 1 || current.sendFlag) {
         throw makeDOMException("InvalidStateError", "The request is not open, or already sent");
       }
       let bytes = null;
-      if (body !== null && body !== undefined && current.method !== "GET" && current.method !== "HEAD") {
+      if (body !== null && current.method !== "GET" && current.method !== "HEAD") {
         const extracted = extract(body);
         bytes = extracted.bytes;
         const authorType = native.headerListGet(flat(current.headers), "content-type");

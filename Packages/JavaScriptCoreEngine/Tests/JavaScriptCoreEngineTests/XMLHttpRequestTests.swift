@@ -47,6 +47,17 @@ import Testing
       ])
   }
 
+  /// Web IDL converts send()'s argument before the method's steps (WPT
+  /// `xhr/send-data-unexpected-tostring.htm`).
+  @Test func sendConvertsItsArgumentBeforeCheckingTheRequestsState() throws {
+    let fetcher = ManualFetcher()
+    let page = makePage(fetcher: fetcher, timers: ManualTimers())
+    try page.run("xhr-send-conversion.js")
+
+    #expect(page.messages == ["InvalidStateError"])
+    #expect(fetcher.requests.map(\.body) == [Array("inner".utf8)])
+  }
+
   @Test func openSetsTheUserNameAndPasswordOnTheURL() throws {
     let fetcher = ManualFetcher()
     try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-open-credentials.js")

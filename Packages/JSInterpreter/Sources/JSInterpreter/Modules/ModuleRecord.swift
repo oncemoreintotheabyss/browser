@@ -22,6 +22,9 @@ struct ModuleRecord {
   var dfsIndex = 0
   var dfsAncestorIndex = 0
   var namespace: JSObject?
+  /// The deferred namespace (`import defer * as ns`), a namespace object of
+  /// its own that evaluates the module when first used.
+  var deferredNamespace: JSObject?
   /// [[EvaluationError]]: what its evaluation threw, if it threw.
   var evaluationError: JSValue?
   /// [[CycleRoot]].

@@ -8,7 +8,9 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 10.5.11: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys>
   mutating func proxyOwnPropertyKeys(_ proxy: JSObject) throws(JSThrow) -> [PropertyKey] {
-    if let handler = namespaceHandler(proxy) { return namespaceOwnPropertyKeys(proxy, handler) }
+    if let handler = namespaceHandler(proxy) {
+      return try namespaceOwnPropertyKeys(proxy, handler)
+    }
     return try withProxyTrap(proxy, "ownKeys") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.ownPropertyKeys(target) }

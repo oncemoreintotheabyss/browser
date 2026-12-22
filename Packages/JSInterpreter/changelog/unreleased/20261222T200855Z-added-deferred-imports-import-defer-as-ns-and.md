@@ -1,0 +1,1 @@
+- Added deferred imports: import defer * as ns and import.defer() link the module, evaluate only its asynchronous dependencies, and give a deferred namespace that evaluates it on first use.

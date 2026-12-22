@@ -4,7 +4,9 @@ import JSHeap
 extension JSRuntime {
   /// ECMA-262 section 10.5.7: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p>
   mutating func proxyHasProperty(_ proxy: JSObject, _ key: PropertyKey) throws(JSThrow) -> Bool {
-    if let handler = namespaceHandler(proxy) { return namespaceHasProperty(proxy, handler, key) }
+    if let handler = namespaceHandler(proxy) {
+      return try namespaceHasProperty(proxy, handler, key)
+    }
     return try withProxyTrap(proxy, "has") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.hasProperty(target, key) }
@@ -89,7 +91,7 @@ extension JSRuntime {
 
   /// ECMA-262 section 10.5.10: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-delete-p>
   mutating func proxyDelete(_ proxy: JSObject, _ key: PropertyKey) throws(JSThrow) -> Bool {
-    if let handler = namespaceHandler(proxy) { return namespaceDelete(proxy, handler, key) }
+    if let handler = namespaceHandler(proxy) { return try namespaceDelete(proxy, handler, key) }
     return try withProxyTrap(proxy, "deleteProperty") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.delete(target, key) }

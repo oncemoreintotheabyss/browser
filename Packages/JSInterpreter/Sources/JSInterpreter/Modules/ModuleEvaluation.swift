@@ -70,7 +70,8 @@ extension JSRuntime {
     return index
   }
 
-  /// InnerModuleEvaluation's loop over the modules this one requests:
+  /// InnerModuleEvaluation's loop over the modules this one requests (for
+  /// a deferred request, the asynchronous modules its graph holds):
   /// evaluates each, and counts the async ones it must wait for.
   private mutating func evaluateRequestedModules(
     _ module: Int,
@@ -78,7 +79,7 @@ extension JSRuntime {
     _ start: Int
   ) throws(JSThrow) -> Int {
     var index = start
-    for requested in modules[module].requested {
+    for requested in evaluationList(of: module) {
       index = try innerModuleEvaluation(requested, &stack, index)
       var required = requested
       if modules[required].status == .evaluating {

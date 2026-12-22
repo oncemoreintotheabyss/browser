@@ -1,2 +1,0 @@
-import-attributes.js module
-valid-defer-namespace.js module

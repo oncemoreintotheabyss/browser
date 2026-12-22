@@ -27,7 +27,8 @@ extension JSRuntime {
         }
         cell = importCell(for: binding)
       } else {
-        cell = namespaceCell(imported)
+        let isDeferred = declarations.requestedModules[entry.request].isDeferred
+        cell = namespaceCell(imported, isDeferred: isDeferred)
       }
       heap.setEnvironmentSlot(Int(entry.slot), of: environment, to: .object(cell))
     }
@@ -54,14 +55,14 @@ extension JSRuntime {
     switch binding {
     case .slot(let module, let slot):
       makeImportCell(environment: modules[module].environment, slot: Int(slot))
-    case .namespace(let module): namespaceCell(module)
+    case .namespace(let module, let isDeferred): namespaceCell(module, isDeferred: isDeferred)
     }
   }
 
   /// A cell for a module's namespace object: it points at a one-slot
   /// environment holding the namespace.
-  mutating func namespaceCell(_ module: Int) -> JSObject {
-    let namespace = moduleNamespace(module)
+  mutating func namespaceCell(_ module: Int, isDeferred: Bool = false) -> JSObject {
+    let namespace = moduleNamespace(module, isDeferred: isDeferred)
     let holder = heap.makeEnvironment(parent: nil, slotCount: 1, initialValue: .object(namespace))
     return makeImportCell(environment: holder, slot: 0)
   }

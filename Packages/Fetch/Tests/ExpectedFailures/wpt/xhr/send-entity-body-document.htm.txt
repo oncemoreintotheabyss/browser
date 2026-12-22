@@ -1,4 +1,3 @@
-(harness)
 HTML document, invalid UTF-8
 HTML document, shift-jis
 XML document, windows-1252

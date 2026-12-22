@@ -126,4 +126,13 @@ import Testing
     #expect(bodies.dropFirst(2).first?.contains("name=\"a\"\r\n\r\nb\r\n") == true)
     #expect(bodies.last == "x=y")
   }
+
+  @Test func signalsAndEventsOfOneRealmWorkInAnother() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(),
+      url: "https://example.org/dir/page.html")
+    try page.run("frame-signals.js")
+
+    #expect(page.messages == ["true stop true ping parent:abort child:abort:true"])
+  }
 }

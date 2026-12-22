@@ -144,7 +144,7 @@
       if (listener !== undefined) removeListener(target, listener);
     }
     dispatchEvent(event) {
-      if (!(event instanceof bindings.interfaces.Event)) throw new TypeError("dispatchEvent needs an Event");
+      if (!bindings.isEvent(event)) throw new TypeError("dispatchEvent needs an Event");
       return dispatch(this ?? globalThis, event);
     }
   }

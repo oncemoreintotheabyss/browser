@@ -3,8 +3,10 @@
 (function (native, bindings) {
   "use strict";
 
-  const signals = new WeakMap();
-  const controllers = new WeakMap();
+  // Shared by every realm, so a signal passes another realm's brand checks: a frame's fetch
+  // can follow its parent's signal (#2282).
+  const signals = bindings.sharedWeakMap("abortSignals");
+  const controllers = bindings.sharedWeakMap("abortControllers");
   const making = Symbol("making an AbortSignal");
 
   function state(signal) {

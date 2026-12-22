@@ -59,4 +59,18 @@ public struct WPTServer: Decodable, Sendable {
     else { throw WPTServerError("tools/certs/cacert.pem is not a certificate") }
     return NetworkFrameworkHTTP(timeout: .seconds(10), testServer: access)
   }
+
+  /// The proxy auto-configuration file at `path` (a script test's `// META: pac=`), as
+  /// wptserve serves it over `http`, its substitutions made.
+  public func proxyAutoConfiguration(
+    path: String, wptFolder: URL
+  ) async throws -> ProxyAutoConfiguration {
+    let url = try url("http", path: path)
+    let response = try await network(wptFolder: wptFolder).send(Request(url: url))
+    let body = try await response.body?.allBytes() ?? []
+    guard response.status == 200, let script = String(validating: body, as: UTF8.self) else {
+      throw WPTServerError("\(url) is not a proxy auto-configuration file")
+    }
+    return ProxyAutoConfiguration(script: script)
+  }
 }

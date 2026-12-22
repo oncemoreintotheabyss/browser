@@ -33,7 +33,7 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     testServer: TestServerAccess? = nil
   ) async throws(NetworkError) -> NetworkFrameworkTransport {
     if case .forward(let proxy) = route {
-      return try await connect(to: proxy, timeout: timeout)
+      return try await connect(to: proxy, timeout: timeout, testServer: testServer)
     }
     guard let port = NWEndpoint.Port(rawValue: endpoint.port) else {
       throw NetworkError(.blocked, "port \(endpoint.port) is not usable")
@@ -58,14 +58,17 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     return transport
   }
 
-  /// A TCP connection to an HTTP proxy that forwards `http` requests.
-  private static func connect(to proxy: ProxyServer, timeout: Duration) async throws(NetworkError)
-    -> NetworkFrameworkTransport
-  {
+  /// A TCP connection to an HTTP proxy that forwards `http` requests. In tests, wptserve can
+  /// be the proxy, reached by its host name as any of its endpoints is.
+  private static func connect(
+    to proxy: ProxyServer, timeout: Duration, testServer: TestServerAccess?
+  ) async throws(NetworkError) -> NetworkFrameworkTransport {
     guard let port = NWEndpoint.Port(rawValue: proxy.port) else {
       throw NetworkError(.blocked, "proxy port \(proxy.port) is not usable")
     }
-    let connection = NWConnection(host: NWEndpoint.Host(proxy.host), port: port, using: .tcp)
+    let isTestServer = testServer?.serves(name: proxy.host) ?? false
+    let host = isTestServer ? "127.0.0.1" : proxy.host
+    let connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: .tcp)
     let transport = NetworkFrameworkTransport(
       connection: connection, timeout: timeout, forwardProxy: proxy)
     try await transport.start()

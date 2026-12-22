@@ -34,7 +34,6 @@ import WPTSubtests
     "fetch/api/basic/error-after-response.any.js",
     "fetch/api/basic/stream-response.any.js",
     "fetch/api/crashtests/huge-fetch.any.js",
-    "fetch/api/request/request-bad-port.any.js",
     "fetch/content-encoding/br/bad-br-body.https.any.js",
     "fetch/content-encoding/br/big-br-body.https.any.js",
     "fetch/content-encoding/br/br-body.https.any.js",

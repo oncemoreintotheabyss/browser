@@ -63,6 +63,7 @@ extension JSRuntime {
     switch instruction {
     case .loadBoolean(let destination, let boolean): set(destination, state, .boolean(boolean))
     case .checkInitialized(let register, let name): try checkInitialized(register, name, state)
+    case .getImport(let register, let name): try getImport(register, name, state)
     case .instanceOf(let destination, let left, let right):
       set(destination, state, .boolean(try instanceOf(value(left, state), value(right, state))))
     case .hasProperty(let destination, let key, let object):

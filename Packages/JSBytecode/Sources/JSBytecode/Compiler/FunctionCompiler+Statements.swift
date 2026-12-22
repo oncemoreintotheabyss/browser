@@ -42,6 +42,9 @@ extension FunctionCompiler {
       try compileTry(block, handler, finalizer)
     case .classDeclaration(let parts): try compileClassDeclaration(node, parts)
     case .withStatement(let object, let body): try compileWith(node, object, body)
+    case .importDeclaration, .exportNamedDeclaration, .exportAllDeclaration, .exportDeclaration,
+      .exportDefaultDeclaration:
+      try compileModuleItem(node)
     default: throw error("\(Self.kindName(tree[node].kind)) is not supported yet", at: node)
     }
   }

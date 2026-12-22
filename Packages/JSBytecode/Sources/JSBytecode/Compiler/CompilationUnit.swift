@@ -45,6 +45,9 @@ struct CompilationUnit {
   /// slot of its environment that holds the object of the `var`s and
   /// functions eval code declares there.
   var evalVariablesSlots: [JSScopeID: UInt16] = [:]
+  /// The module environment's slot for `*default*`, the binding of a
+  /// default export with no name of its own.
+  var defaultExportSlot: UInt16?
 
   /// Whether the tree is indirect eval code: its top-level lexical
   /// declarations, and in strict mode all of them, are its own, not global.

@@ -1,0 +1,1 @@
+- Compiled import and export declarations: a Module's code block lists its requests, import and export entries, and environment slots in `ModuleDeclarations`, and reads imports with `getImport`.

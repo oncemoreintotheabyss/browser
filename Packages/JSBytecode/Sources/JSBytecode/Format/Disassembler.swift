@@ -35,6 +35,7 @@ extension CodeBlock {
       lines.append("\(indent)  e\(index) = \(Self.text(of: site))")
     }
     appendGlobals(to: &lines, indent: indent)
+    if let module { module.appendDisassembly(to: &lines, indent: indent) }
     for (index, function) in functions.enumerated() {
       lines.append("\(indent)  f\(index):")
       function.appendDisassembly(to: &lines, indent: indent + "    ")

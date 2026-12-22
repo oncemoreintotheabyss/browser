@@ -86,7 +86,11 @@ extension FunctionCompiler {
         throw error("A binding outside its scope", at: node)
       }
       emit(.getSlot(destination, access.environment, access.hops, access.slot))
-      if checked { emit(.checkInitialized(destination, bindingName)) }
+      if analysis[binding].kind == .import {
+        emit(.getImport(destination, bindingName))
+      } else if checked {
+        emit(.checkInitialized(destination, bindingName))
+      }
     }
   }
 
@@ -167,7 +171,10 @@ extension FunctionCompiler {
     throws(JSCompileError) -> Bool
   {
     let kind = analysis[binding].kind
-    guard kind == .const || kind == .functionName || kind == .className else { return false }
+    switch kind {
+    case .const, .functionName, .className, .import: break
+    default: return false
+    }
     let bindingName = name(analysis[binding].name)
     if checked {
       let mark = nextRegister

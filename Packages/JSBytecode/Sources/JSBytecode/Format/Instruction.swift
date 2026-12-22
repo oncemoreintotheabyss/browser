@@ -23,6 +23,11 @@ public enum Instruction: Hashable, Sendable {
   case loadClosureEnvironment(Register)
   /// Throws a ReferenceError naming the binding if the register is empty.
   case checkInitialized(Register, NameIndex)
+  /// GetBindingValue of a Module's import binding: the register holds the
+  /// binding's slot, a cell naming the exporting module's environment and
+  /// slot; replaces it with that binding's value, or throws a ReferenceError
+  /// naming the binding if it is uninitialized.
+  case getImport(Register, NameIndex)
 
   // MARK: Operators
 

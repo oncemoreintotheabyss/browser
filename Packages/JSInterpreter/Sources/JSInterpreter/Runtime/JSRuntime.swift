@@ -106,8 +106,7 @@ public struct JSRuntime: ~Copyable {
     }
   }
 
-  /// Parses and compiles a Module that imports and exports nothing (see
-  /// `JSCompiler.compileModule`).
+  /// Parses and compiles a Module (see `JSCompiler.compileModule`).
   public static func compileModule(_ source: String) throws(JSEvaluationError) -> CodeBlock {
     let tree: JSSyntaxTree
     do {
@@ -131,10 +130,20 @@ public struct JSRuntime: ~Copyable {
     stepsTaken = 0
     isInterrupted = false
     defer { clearKeptObjects() }
+    guard let declarations = code.module else {
+      throw makeError(.typeError, "Not a module")
+    }
+    if !declarations.requestedModules.isEmpty {
+      throw JSThrow(.string(heap.makeString("Importing modules is not supported yet")))
+    }
     let codeID = load(code, realm: UInt32(realm))
-    let module = FunctionSlots(code: UInt32(codeID), realm: UInt32(realm), flags: [.strict])
+    let environment = makeModuleEnvironment(codeID, declarations)
+    let slots = FunctionSlots(
+      code: UInt32(codeID), realm: UInt32(realm), environment: .object(environment),
+      flags: [.strict])
+    let module = heap.makeFunction(slots, prototype: realms[realm].functionPrototype)
     return try callCode(
-      module, callee: .undefined, this: .undefined, arguments: [], newTarget: .undefined)
+      slots, callee: .object(module), this: .undefined, arguments: [], newTarget: .undefined)
   }
 
   /// Runs a compiled Script in a realm.

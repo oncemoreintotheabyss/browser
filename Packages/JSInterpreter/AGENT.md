@@ -56,6 +56,7 @@ What exists:
   `evaluateScript(_:realm:)` parses, compiles, and runs a Script and returns its completion value, or throws `JSEvaluationError` (`.syntax`, `.unsupported` for what the compiler cannot do yet, `.uncaught` with the thrown value).
   `compile(_:)` and `run(_:realm:)` do the two halves.
   Top-level declarations persist between scripts in a realm.
+  `compileModule(_:)` and `runModule(_:realm:)` compile a Module and run it in a module environment of its own, made and filled first (InitializeEnvironment), returning the promise of its evaluation; a Module that requests another module throws, until loading and linking arrive.
 - `display(_:)` shows a value the way a console does, without running user code.
   `string(of:)` and `property(_:of:)` are ToString and GetValue for embedders.
 - Host functions: `HostFunction` is `(inout JSRuntime, HostCall) throws(JSThrow) -> JSValue`.
@@ -82,7 +83,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
   Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`).
   A construct the compiler does not support fails the run; it never counts as a SyntaxError.
   A `module` run compiles the test as a Module (`JSRuntime.compileModule`) and runs it (`runModule`); one with `phase: parse` passes if parsing throws a SyntaxError, and one with `phase: runtime` if the evaluation's promise is rejected with the expected type.
-  A module that imports or exports anything, or uses `import()` or `import.meta`, fails to compile until the rest of J-7 (#441) lands.
+  A module that uses `import()` or `import.meta` fails to compile, and one that imports from another module throws when run, until the rest of J-7 (#441) lands.
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
 - The ratchets run on ConformanceRunner a directory at a time (`Test262Ratchet`): each directory is a row of its own, and the directories of a folder add up to its row in `project/CONFORMANCE.md`.
   The expected failures are in `Tests/ExpectedFailures/test262/test/<directory>.txt`, one run per line (`file.js mode`).

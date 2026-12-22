@@ -1,0 +1,1 @@
+- Added HTMLFormElement's submit() and requestSubmit() and SubmitEvent: submitting fires submit and formdata and builds the entry list.

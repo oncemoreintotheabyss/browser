@@ -1,1 +1,0 @@
-|new FormData()| in formdata event handler should throw

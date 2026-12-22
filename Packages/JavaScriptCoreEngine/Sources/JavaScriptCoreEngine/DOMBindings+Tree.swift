@@ -80,9 +80,15 @@ extension DOMBindings {
     case .text: return "Text"
     case .element:
       guard dom.namespaceURI(of: node) == .htmlNamespace else { return "Element" }
-      guard dom.localName(of: node) == "iframe" else { return "HTMLElement" }
-      childWindows.mayHaveFrames = true
-      return "HTMLIFrameElement"
+      switch dom.localName(of: node) {
+      case "form":
+        return "HTMLFormElement"
+      case "iframe":
+        childWindows.mayHaveFrames = true
+        return "HTMLIFrameElement"
+      default:
+        return "HTMLElement"
+      }
     }
   }
 

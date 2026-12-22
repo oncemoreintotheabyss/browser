@@ -33,6 +33,20 @@ import Testing
     )
   }
 
+  @Test func submittingAFormFiresSubmitUnlessFromSubmitThenBuildsItsEntryList() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("form-submission.js")
+
+    #expect(
+      page.messages == [
+        "[object HTMLFormElement] formdata:kept,yes",
+        "submit:SubmitEvent:none:true:true:true formdata:kept,yes",
+        "submit:SubmitEvent:go:true:true:true",
+        "TypeError NotFoundError go null",
+      ]
+    )
+  }
+
   @Test func buildingAFormsEntryListFiresFormdataAtTheForm() throws {
     let page = DocumentPage("bindings.html")
     try page.run("formdata-event.js")

@@ -1,0 +1,1 @@
+- Fixed a derived constructor's own catch catching the error [[Construct]] throws for its result.

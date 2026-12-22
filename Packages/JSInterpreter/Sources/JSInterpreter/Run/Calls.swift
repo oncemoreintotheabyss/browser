@@ -205,9 +205,17 @@ extension JSRuntime {
   {
     var value = result
     if let frame = frames.last, frame.isConstruct, !value.isObject {
-      // Throws, if it does, from the constructor's own frame.
       let this = heap[register: frame.base + 1]
-      value = codes[frame.codeID].isDerived ? try derivedConstructorResult(value, this: this) : this
+      do {
+        value =
+          codes[frame.codeID].isDerived ? try derivedConstructorResult(value, this: this) : this
+      } catch {
+        // [[Construct]] checks the result after the body is left, so no
+        // handler of the constructor's own may catch it: unwinding starts
+        // past its last instruction, outside every handler's range.
+        state.next = state.instructions.count + 1
+        throw error
+      }
     }
     let frame = frames.removeLast()
     heap.truncateRegisters(to: frame.restoreHeight)

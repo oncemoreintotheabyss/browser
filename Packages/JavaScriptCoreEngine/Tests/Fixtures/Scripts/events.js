@@ -31,3 +31,8 @@ const target = new EventTarget();
 target.addEventListener("custom", { handleEvent(event) { console.log("handled", event.type, event.detail); } });
 target.dispatchEvent(new CustomEvent("custom", { detail: "x" }));
 console.log(named instanceof EventTarget, typeof Event.BUBBLING_PHASE);
+
+const legacy = new Event("before");
+legacy.preventDefault();
+legacy.initEvent("after", true, true);
+console.log("initEvent", legacy.type, legacy.bubbles, legacy.cancelable, legacy.defaultPrevented);

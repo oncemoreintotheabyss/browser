@@ -120,6 +120,7 @@ final class DocumentPage {
         "stopped false",
         "handled custom x",
         "true number",
+        "initEvent after true true false",
       ]
     )
   }

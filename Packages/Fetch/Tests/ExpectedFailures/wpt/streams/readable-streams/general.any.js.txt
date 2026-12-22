@@ -1,1 +1,0 @@
-ReadableStream can't be constructed with garbage

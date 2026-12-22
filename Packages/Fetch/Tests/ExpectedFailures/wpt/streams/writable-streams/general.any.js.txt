@@ -1,1 +1,0 @@
-methods should not not have .apply() or .call() called

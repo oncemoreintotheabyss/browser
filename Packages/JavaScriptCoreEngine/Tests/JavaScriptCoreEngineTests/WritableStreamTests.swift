@@ -18,4 +18,19 @@ import Testing
       ]
     )
   }
+
+  @Test func theStrategyIsConvertedFirstAndASinksMethodsAreCalledDirectly() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("stream-arguments.js")
+
+    #expect(
+      page.messages == [
+        "null source TypeError",
+        "readable order strategy",
+        "writable order strategy",
+        "size first TypeError",
+        "written a",
+      ]
+    )
+  }
 }

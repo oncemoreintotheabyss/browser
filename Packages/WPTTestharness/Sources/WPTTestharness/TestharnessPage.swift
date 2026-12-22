@@ -124,7 +124,11 @@ public struct TestharnessPage: Sendable {
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       cookieStore: cookies, styleDeclarations: styleDeclarations)
     let run = PageRun(url: url, engine: engine, host: host)
-    timers.onAdvance = { run.advanceClock(to: $0) }
+    let offset = PageClockOffset()
+    offset.onChange = { run.advanceClock(to: $0) }
+    timers.onAdvance = { offset.timersSkipped(to: $0) }
+    fetches.onWaited = { offset.waitedForNetwork($0) }
+    cookies?.onWaited = { offset.waitedForNetwork($0) }
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(html, scripts: scripts)

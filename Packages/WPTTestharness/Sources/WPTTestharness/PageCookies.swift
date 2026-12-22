@@ -43,10 +43,15 @@ final class PageCookies: CookieStoreAccess {
     cookies.delete(options, completion: held(completion))
   }
 
+  /// Told how long the run waited for an answer, after the wait and before the answer runs.
+  var onWaited: (@MainActor (Duration) -> Void)?
+
   /// Hands the oldest answer to the realm, waiting for one first when none has come.
   func deliverNext() async {
     if answers.isEmpty, pending > 0 {
+      let start = ContinuousClock.now
       await withCheckedContinuation { waiting = $0 }
+      onWaited?(ContinuousClock.now - start)
     }
     guard !answers.isEmpty else { return }
     answers.removeFirst()()

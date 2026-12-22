@@ -16,6 +16,26 @@
     return referrer === "" ? "no-referrer" : referrer;
   };
 
+  // The most body bytes this window's keepalive requests in flight may carry together, and
+  // how many they carry now: a request is in flight until its response's body ends, or until
+  // its response comes when the page cannot read that body.
+  // https://fetch.spec.whatwg.org/#http-network-or-cache-fetch
+  const keepaliveQuota = 65536;
+  let keepaliveBytesInFlight = 0;
+
+  bindings.keepaliveRoomFor = (size) => keepaliveBytesInFlight + size <= keepaliveQuota;
+
+  // Counts `size` bytes as in flight, and returns the function that stops counting them.
+  function reserveKeepalive(size) {
+    keepaliveBytesInFlight += size;
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      keepaliveBytesInFlight -= size;
+    };
+  }
+
   const blobURLEntryFields = (request) => {
     const entry = bindings.requestBlobURLEntry(request);
     return entry === null ? [] : bindings.blobURLEntryFields(entry);
@@ -43,10 +63,12 @@
   }
 
   // The response's body as the page reads it, a piece each time the stream pulls, and a
-  // function that errors it, for an abort.
-  function bodyStream(id) {
+  // function that errors it, for an abort. `ended` is called once the body ends, fails, or
+  // is cancelled.
+  function bodyStream(id, ended) {
     let controller;
     const answered = (kind, bytes) => {
+      if (kind !== "bytes") ended();
       try {
         if (kind === "bytes") controller.enqueue(bindings.fromByteString(bytes));
         else if (kind === "end") controller.close();
@@ -66,9 +88,18 @@
           });
         });
       },
-      cancel() { native.cancelFetch(id); },
+      cancel() {
+        ended();
+        native.cancelFetch(id);
+      },
     });
-    return { stream, error: (reason) => controller.error(reason) };
+    return {
+      stream,
+      error: (reason) => {
+        ended();
+        controller.error(reason);
+      },
+    };
   }
 
   function fetch(input, init = undefined) {
@@ -100,6 +131,7 @@
       let settled = false;
       let id = null;
       let body = null;
+      let releaseKeepalive = () => {};
       const settle = (action, value) => {
         if (settled) return;
         settled = true;
@@ -110,6 +142,7 @@
         settle(reject, signal.reason);
         if (body !== null) body.error(signal.reason);
         if (id !== null) native.cancelFetch(id);
+        releaseKeepalive();
       });
       const answer = (answeredID, ...fields) => {
         id = answeredID;
@@ -118,22 +151,34 @@
           return;
         }
         if (fields.length === 0) {
+          releaseKeepalive();
           settle(reject, new TypeError("Failed to fetch"));
           return;
         }
         // https://fetch.spec.whatwg.org/#finalize-and-report-timing, when the response comes
-        // rather than when its body ends: a body no one reads, a beacon's, may never end.
+        // rather than when its body ends: a body no one reads may never end.
         if (startTime !== undefined) bindings.markResourceTiming(request.url, initiatorType, startTime);
-        const made = bodyStream(answeredID);
+        const made = bodyStream(answeredID, () => releaseKeepalive());
         const response = bindings.makeFetchedResponse(fields, request.method, made.stream);
         // An opaque response's body is only hidden: its fetch goes on until it ends or the
         // signal aborts it. Any other null body has nothing to read.
         if (bindings.bodyOf(response).stream === made.stream) body = made;
         else if (response.type !== "opaque") native.cancelFetch(answeredID);
+        if (body === null) releaseKeepalive();
         settle(resolve, response);
       };
       readBody(request, (bytes) => {
-        if (!settled) id = send(request, bytes, answer);
+        if (settled) return;
+        // https://fetch.spec.whatwg.org/#http-network-or-cache-fetch: a keepalive body that
+        // would take the requests in flight over the quota is a network error.
+        if (request.keepalive && bytes !== null) {
+          if (!bindings.keepaliveRoomFor(bytes.length)) {
+            settle(reject, new TypeError("The keepalive request's body is over the quota"));
+            return;
+          }
+          releaseKeepalive = reserveKeepalive(bytes.length);
+        }
+        id = send(request, bytes, answer);
       }, (reason) => settle(reject, reason));
     });
   }

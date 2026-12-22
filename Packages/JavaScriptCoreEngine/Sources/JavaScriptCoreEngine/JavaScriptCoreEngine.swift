@@ -11,16 +11,21 @@ public final class JavaScriptCoreEngine: PageScriptEngine {
   private let virtualMachine: JSVirtualMachine
   private let contextGroup: JSContextGroupRef
 
+  /// What every realm's bindings share, made in the engine's first context.
+  private let agent: JSValue
+
   public init() {
     virtualMachine = JSVirtualMachine()
     let first: JSContext = JSContext(virtualMachine: virtualMachine)
     contextGroup = JSContextGetGroup(first.jsGlobalContextRef)
+    agent = JSValue(newObjectIn: first)
   }
 
   public func makeWindowRealm(
     console: @escaping ConsoleSink,
     document: DocumentHost?
   ) -> any ScriptRealm {
-    JavaScriptCoreRealm(contextGroup: contextGroup, console: console, document: document)
+    JavaScriptCoreRealm(
+      contextGroup: contextGroup, agent: agent, console: console, document: document)
   }
 }

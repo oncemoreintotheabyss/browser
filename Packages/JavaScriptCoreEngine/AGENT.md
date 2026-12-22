@@ -33,7 +33,9 @@ Its timeline holds a `PerformanceResourceTiming` entry for each `fetch()` and `s
 `Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL; nothing navigates, so its setters, `assign()`, `replace()`, and `reload()` throw `NotSupportedError`.
 `window.open()` when the host has `URLParsing` (#2111): it parses its URL against the document's, throwing `SyntaxError` on failure, and then opens nothing and returns null, as for a blocked popup (see Decisions).
 `HTMLIFrameElement` with `contentWindow` and `contentDocument` (#2217): an `iframe` connected to the document by a script's mutation gets a window (`ChildWindows`), a realm of its own in the engine's context group over a new `DocumentHost` holding an about:blank document in the creator's origin, with the creator's base URL as its about base URL and the creator host's services, and its `load` fires then; removing it detaches the window, whose `parent` and `top` become null.
-The window's `length` counts them; `window[0]`, `src`, `srcdoc`, iframes the parser inserts (#2221), and objects of one realm passing another's brand checks (#2218) are not there yet.
+The window's `length` counts them; `window[0]`, `src`, `srcdoc`, and iframes the parser inserts (#2221) are not there yet.
+Every realm of an engine shares one agent object (`bindings.sharedWeakMap(name)`), where `Blob`, `File`, `FormData`, and `URLSearchParams` keep their objects' state, so one realm's objects pass another realm's brand checks (#2218); an `ArrayBuffer` of any realm is recognized by its `byteLength` getter (`bindings.isArrayBuffer`).
+The other interfaces still keep their state per realm.
 URLs resolve against the document's base URL (`documentBaseURL`), which for an about:blank document is its about base URL.
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.
 `ReadableStream` with its default controller and reader, `tee()`, async iteration (each call waiting on the one before, as Web IDL's ongoing promise), and `ReadableStream.from()` (#2032).

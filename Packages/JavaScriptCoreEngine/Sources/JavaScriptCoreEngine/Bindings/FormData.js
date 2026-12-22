@@ -4,7 +4,7 @@
 (function (native, bindings) {
   "use strict";
 
-  const lists = new WeakMap();
+  const lists = bindings.sharedWeakMap("formDataLists");
 
   function list(formData) {
     const found = lists.get(formData);

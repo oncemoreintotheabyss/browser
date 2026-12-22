@@ -28,4 +28,20 @@ import Testing
     #expect(page.messages == ["about:blank true"])
     #expect(fetcher.requests.map(\.url) == ["https://example.org/dir/beacon"])
   }
+
+  @Test func objectsMadeInOneRealmPassAnotherRealmsBrandChecks() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      forms: PageForms(), url: "https://example.org/dir/page.html")
+    try page.run("frame-bodies.js")
+
+    #expect(page.messages == ["true true true true 2 5"])
+    let bodies = fetcher.requests.map { String(decoding: $0.body ?? [], as: UTF8.self) }
+    #expect(bodies.count == 4)
+    #expect(bodies.first == "hi")
+    #expect(bodies.dropFirst().first == "blob")
+    #expect(bodies.dropFirst(2).first?.contains("name=\"a\"\r\n\r\nb\r\n") == true)
+    #expect(bodies.last == "x=y")
+  }
 }

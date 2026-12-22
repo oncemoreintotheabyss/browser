@@ -686,7 +686,7 @@
   // A copy of a buffer source chunk, as structured cloning makes one; other chunks as they are.
   // https://html.spec.whatwg.org/multipage/structured-data.html#structuredclone
   function cloneChunk(chunk) {
-    if (chunk instanceof ArrayBuffer) return chunk.slice(0);
+    if (bindings.isArrayBuffer(chunk)) return chunk.slice(0);
     if (chunk instanceof DataView) return new DataView(chunk.buffer.slice(0), chunk.byteOffset, chunk.byteLength);
     if (ArrayBuffer.isView(chunk)) return new chunk.constructor(chunk.buffer.slice(0), chunk.byteOffset, chunk.length);
     return chunk;

@@ -12,20 +12,24 @@ final class JavaScriptCoreRealm: ScriptRealm {
   private let bindings: DOMBindings?
 
   /// A realm whose window is an iframe's when `parent` is the global object of the window
-  /// that holds the iframe, and a top-level window's otherwise.
+  /// that holds the iframe, and a top-level window's otherwise. `agent` is the object every
+  /// realm of the engine shares, where the bindings keep what makes an object a platform
+  /// object of its interface, so that one realm's objects pass another's brand checks.
   init(
     contextGroup: JSContextGroupRef,
+    agent: JSValue,
     console: @escaping ConsoleSink,
     document: DocumentHost?,
     parent: JSValue? = nil
   ) {
     let context = WindowGlobal.makeContext(sharing: contextGroup)
     self.context = context
-    let childWindows = ChildWindows(contextGroup: contextGroup, console: console)
+    let childWindows = ChildWindows(contextGroup: contextGroup, agent: agent, console: console)
     bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
     WindowGlobal.install(in: context)
     ConsoleObject.install(in: context, sink: console)
     if let bindings {
+      bindings.shared.setValue(agent, forProperty: "agent")
       bindings.install()
       if let parent { bindings.shared.setValue(parent, forProperty: "parentWindow") }
     } else {

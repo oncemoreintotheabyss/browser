@@ -13,7 +13,12 @@ import Testing
     ("new Proxy(function (a) { return a * 2 }, {})(4)", "8"),
     ("new Proxy(() => 1, { apply(t, self, args) { return args.length + self } }).call(5, 1)", "6"),
     ("new (new Proxy(function () { this.x = 3 }, {}))().x", "3"),
-    ("new (new Proxy(function () {}, { construct(t, a) { return { n: a[0] } } }))(9).n", "9"),
+    // Flat, not one nested expression: on a test thread's stack in a debug
+    // build, the parser's stack guard trips on nesting this deep (#1254).
+    (
+      "var h = { construct(t, a) { return { n: a[0] } } };"
+        + "var P = new Proxy(function () {}, h); new P(9).n", "9"
+    ),
     ("try { new (new Proxy(() => 1, {}))() } catch (e) { e instanceof TypeError }", "true"),
     (
       "var P = new Proxy(function () {}, { construct: () => 1 });"

@@ -26,7 +26,12 @@ extension JSParser {
     let mark = scratch.count
     var hasClause = true
     if case .stringLiteral = token.kind { hasClause = false }
-    if hasClause {
+    let phase: JSImportPhase = isDeferPhase ? .defer : .evaluation
+    if phase == .defer {
+      try advance()
+      try parseNamespaceImport()
+      try expectKeyword(.from)
+    } else if hasClause {
       try parseImportClause()
       try expectKeyword(.from)
     }
@@ -34,8 +39,30 @@ extension JSParser {
     let attributes = try parseImportAttributes()
     try consumeSemicolon()
     let kind = JSNodeKind.importDeclaration(
-      specifiers: finishList(from: mark), source: source, attributes: attributes)
+      specifiers: finishList(from: mark), source: source, attributes: attributes, phase: phase)
     return makeNode(kind, from: start)
+  }
+
+  /// Whether the token after `import` is `defer`, written without escapes,
+  /// followed by `*`: the deferred import evaluation proposal's
+  /// `import defer NameSpaceImport`. Otherwise `defer` is an ordinary
+  /// default binding.
+  ///
+  /// <https://tc39.es/proposal-defer-import-eval/#sec-imports>
+  private var isDeferPhase: Bool {
+    guard case .identifierName(let name) = token.kind, name.name == "defer", !name.containsEscape,
+      case .punctuator(.multiply) = peekToken()?.kind
+    else { return false }
+    return true
+  }
+
+  /// NameSpaceImport: `* as name`.
+  private mutating func parseNamespaceImport() throws(JSSyntaxError) {
+    let start = startOffset
+    try expect(.multiply)
+    try expectKeyword(.as)
+    let local = try parseImportedBinding()
+    scratch.append(makeNode(.importNamespaceSpecifier(local: local), from: start))
   }
 
   /// ImportClause: a default binding, a namespace, named imports, or a default and one of the others.
@@ -46,11 +73,8 @@ extension JSParser {
       scratch.append(makeNode(.importDefaultSpecifier(local: local), from: start))
       guard try eat(.comma) else { return }
     }
-    let start = startOffset
-    if try eat(.multiply) {
-      try expectKeyword(.as)
-      let local = try parseImportedBinding()
-      scratch.append(makeNode(.importNamespaceSpecifier(local: local), from: start))
+    if isPunctuator(.multiply) {
+      try parseNamespaceImport()
       return
     }
     try expect(.leftBrace)

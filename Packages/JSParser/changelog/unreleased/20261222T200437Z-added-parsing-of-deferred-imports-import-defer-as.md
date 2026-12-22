@@ -1,0 +1,1 @@
+- Added parsing of deferred imports: import defer * as ns declarations and import.defer() calls, with the phase defer.

@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 parse",
   "package" : "JSParser",
-  "passing" : 1,
+  "passing" : 3,
   "path" : "test/language/import/import-defer/errors/module-throws",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

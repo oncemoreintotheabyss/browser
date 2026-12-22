@@ -1,4 +1,0 @@
-exotic-object-behavior.js module
-identity.js module
-json-module.js module
-to-string-tag.js module

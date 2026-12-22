@@ -76,18 +76,25 @@ extension JSParser {
     return makeNode(.superExpression, from: start)
   }
 
-  /// `import(source)`, `import(source, options)`, `import.source(source)`, or `import.meta`.
+  /// `import(source)`, `import(source, options)`, the same with `import.defer`,
+  /// `import.source(source)`, or `import.meta`.
   private mutating func parseImportExpression() throws(JSSyntaxError) -> JSNodeID {
     let start = startOffset
     try advance()
+    var phase = JSImportPhase.evaluation
     if try eat(.dot) {
-      if isSourcePhase { return try parseImportSourceCall(from: start) }
-      guard isKeyword(.meta) else { throw unexpectedToken() }
-      guard isModule else {
-        throw syntaxError("'import.meta' is only allowed in a module", at: start)
+      if isPhaseName("source") { return try parseImportSourceCall(from: start) }
+      if isPhaseName("defer") {
+        phase = .defer
+        try advance()
+      } else {
+        guard isKeyword(.meta) else { throw unexpectedToken() }
+        guard isModule else {
+          throw syntaxError("'import.meta' is only allowed in a module", at: start)
+        }
+        try advance()
+        return makeNode(.metaProperty(.importMeta), from: start)
       }
-      try advance()
-      return makeNode(.metaProperty(.importMeta), from: start)
     }
     try expect(.leftParenthesis)
     let source = try parseAssignmentAllowingIn()
@@ -98,13 +105,16 @@ extension JSParser {
     }
     try expect(.rightParenthesis)
     return makeNode(
-      .importExpression(source: source, options: options, phase: .evaluation), from: start)
+      .importExpression(source: source, options: options, phase: phase), from: start)
   }
 
-  /// Whether the token after `import.` is `source`, written without escapes.
-  private var isSourcePhase: Bool {
+  /// Whether the token after `import.` is `phase` (`source` or `defer`),
+  /// written without escapes.
+  ///
+  /// Deferred import evaluation: <https://tc39.es/proposal-defer-import-eval/#sec-import-calls>
+  private func isPhaseName(_ phase: String) -> Bool {
     guard case .identifierName(let name) = token.kind else { return false }
-    return name.name == "source" && !name.containsEscape
+    return name.name == phase && !name.containsEscape
   }
 
   /// `import.source(source)`, after `import.`: one argument, no options and no

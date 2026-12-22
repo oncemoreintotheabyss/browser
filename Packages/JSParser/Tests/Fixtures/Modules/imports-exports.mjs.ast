@@ -1,10 +1,10 @@
 program [0..<339] sourceType=module isStrict=true
   body:
-    importDeclaration [0..<11]
+    importDeclaration [0..<11] phase=evaluation
       specifiers: []
       source: stringLiteral [7..<10] value="a"
       attributes: []
-    importDeclaration [12..<38]
+    importDeclaration [12..<38] phase=evaluation
       specifiers:
         importDefaultSpecifier [19..<20]
           local: identifier [19..<20] name=b
@@ -12,7 +12,7 @@ program [0..<339] sourceType=module isStrict=true
           local: identifier [27..<28] name=c
       source: stringLiteral [34..<37] value="b"
       attributes: []
-    importDeclaration [39..<106]
+    importDeclaration [39..<106] phase=evaluation
       specifiers:
         importDefaultSpecifier [46..<47]
           local: identifier [46..<47] name=d

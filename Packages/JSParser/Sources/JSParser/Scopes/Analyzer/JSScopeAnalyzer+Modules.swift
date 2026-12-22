@@ -14,7 +14,7 @@ extension JSScopeAnalyzer {
         guard case .exportSpecifier(let local, _) = tree[specifier].kind else { continue }
         reference(local, access: .read)
       }
-    case .importDeclaration(let specifiers, _, _):
+    case .importDeclaration(let specifiers, _, _, _):
       for specifier in tree[specifiers] {
         declareImport(specifier)
       }

@@ -1,0 +1,14 @@
+script "" [strict, async] length 0 parameters 0 registers 6
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 loadConstant(r5, c0)
+  3 importSourceCall(r4, r5)
+  4 setSlot(r2, 0, 0, r4)
+  5 loadUndefined(r4)
+  6 asyncFunctionResolve(r3, r4)
+  7 asyncFunctionReject(r3, r5)
+  c0 = "./other.js"
+  n0 = source
+  handler [2, 7) -> @7 in r5
+  module slots 1
+  export "source" from s0

@@ -15,7 +15,7 @@ Compiled: every expression and statement of ECMA-262 except those listed under "
 Not yet (each throws a `JSCompileError` naming it, so it is visible in test262 failures): `delete super.x`.
 A statement list (a block, a function body, a static block, a module, a `switch`'s clauses, a `for` head, or a `for-of` iteration) with a `using` declaration keeps a DisposeCapability in a register (`newDisposeCapability`), adds each value to it (`addDisposableResource`), and disposes it on every way out as a `finally` block would run (`disposeResources`, or `disposeResourcesAfterThrow` for a throw).
 With an `await using` among them, values with the async-dispose hint go in with `addAsyncDisposableResource`, and `disposeResourcesAsync` or `disposeResourcesAsyncAfterThrow` gives a promise the code awaits, or undefined when the capability is empty, so that nothing is awaited.
-`import()` compiles to `importCall` and `import.meta` to `loadImportMeta`, both left to the interpreter.
+`import()` compiles to `importCall`, `import.source()` to `importSourceCall`, and `import.meta` to `loadImportMeta`, all left to the interpreter.
 A Module compiles with `JSCompiler.compileModule`: strict, `this` undefined, and always run as an async function's body, so top-level `await` works and its evaluation is a promise.
 Its top-level bindings, imports included, all live in the module environment, which is the code's [[Environment]]: the interpreter makes and fills it before the body runs, from `CodeBlock.module`.
 An import is read with `getImport` after `getSlot`, and assigning to one throws a TypeError.

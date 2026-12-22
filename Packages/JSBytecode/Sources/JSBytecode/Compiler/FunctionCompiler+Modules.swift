@@ -65,12 +65,14 @@ extension FunctionCompiler {
 
   static let defaultName = Array("default".utf16)
 
-  /// `new.target`, `import.meta`, or `import(...)`.
+  /// `new.target`, `import.meta`, `import(...)`, or `import.source(...)`.
   mutating func compileMetaOrImport(_ node: JSNodeID, into destination: Register)
     throws(JSCompileError)
   {
     switch tree[node].kind {
-    case .importExpression(let source, let options):
+    case .importExpression(let source, _, .source):
+      try compileImportSourceCall(source, into: destination)
+    case .importExpression(let source, let options, .evaluation):
       try compileImportCall(source, options, into: destination)
     case .metaProperty(.newTarget): emit(.loadNewTarget(destination))
     default: emit(.loadImportMeta(destination))
@@ -96,6 +98,20 @@ extension FunctionCompiler {
       emit(.loadUndefined(optionsValue))
     }
     emit(.importCall(destination, specifier, optionsValue))
+    release(to: mark)
+  }
+
+  /// `import.source(specifier)`: the specifier evaluated, then
+  /// EvaluateImportCall's own steps with phase source in one instruction.
+  ///
+  /// Source phase imports: <https://tc39.es/proposal-source-phase-imports/#sec-import-call-runtime-semantics-evaluation>
+  private mutating func compileImportSourceCall(_ source: JSNodeID, into destination: Register)
+    throws(JSCompileError)
+  {
+    let mark = nextRegister
+    let specifier = allocate()
+    try compileExpression(source, into: specifier)
+    emit(.importSourceCall(destination, specifier))
     release(to: mark)
   }
 

@@ -79,13 +79,8 @@ extension FunctionCompiler {
   mutating func compileVariableDeclaration(_ kind: JSVariableKind, _ declarations: JSNodeList)
     throws(JSCompileError)
   {
-    if kind == .awaitUsing {
-      throw error(
-        "await using declarations are not supported yet",
-        at: tree[declarations].first ?? tree.root)
-    }
-    if kind == .using {
-      try compileUsingDeclaration(declarations)
+    if kind == .using || kind == .awaitUsing {
+      try compileUsingDeclaration(kind, declarations)
       return
     }
     for declarator in tree[declarations] {

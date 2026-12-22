@@ -12,17 +12,14 @@ extension FunctionCompiler {
     try compileExpression(discriminant, into: value)
     let scopes = enterScopes(openedBy: node)
     let clauses = Array(tree[cases])
-    try hoistFunctions(
-      in: clauses.flatMap { clause -> [JSNodeID] in
-        guard case .switchCase(_, let consequent) = tree[clause].kind else { return [] }
-        return Array(tree[consequent])
-      })
-    let declaresUsing = clauses.contains { clause in
-      guard case .switchCase(_, let consequent) = tree[clause].kind else { return false }
-      return self.declaresUsing(Array(tree[consequent]))
+    let statements = clauses.flatMap { clause -> [JSNodeID] in
+      guard case .switchCase(_, let consequent) = tree[clause].kind else { return [] }
+      return Array(tree[consequent])
     }
-    if declaresUsing {
-      try compileDisposing { compiler throws(JSCompileError) in
+    try hoistFunctions(in: statements)
+    if declaresUsing(statements) {
+      try compileDisposing(isAsync: declaresAwaitUsing(statements)) {
+        compiler throws(JSCompileError) in
         try compiler.compileCaseBlock(clauses, value, labels: labels)
       }
     } else {

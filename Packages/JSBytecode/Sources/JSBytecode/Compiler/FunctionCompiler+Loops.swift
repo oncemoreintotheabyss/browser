@@ -56,7 +56,8 @@ extension FunctionCompiler {
     pendingLabels = labels
     if let initializer, isUsingDeclaration(initializer) {
       // The head's resources are disposed when the whole loop ends.
-      try compileDisposing { compiler throws(JSCompileError) in
+      try compileDisposing(isAsync: isAwaitUsingDeclaration(initializer)) {
+        compiler throws(JSCompileError) in
         try compiler.compileForLoop(scopes, initializer, test, update, body)
       }
     } else {
@@ -146,11 +147,8 @@ extension FunctionCompiler {
     guard let declarator = tree[declarations].first,
       case .variableDeclarator(let target, _) = tree[declarator].kind
     else { return }
-    if kind == .using {
-      guard let capability = disposeCapabilities.last else {
-        throw error("A using declaration outside a statement list", at: left)
-      }
-      emit(.addDisposableResource(capability, value))
+    if kind == .using || kind == .awaitUsing {
+      try emitAddDisposableResource(kind, value, at: left)
     }
     try bindPattern(target, from: value, mode: kind == .var ? .assign : .initialize)
   }

@@ -1,0 +1,105 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 createClosure(r4, f1, r2)
+  6 defineGlobalFunction(n1, r4)
+  7 return(r3)
+  n0 = open
+  n1 = each
+  global function n0 n1
+  f0:
+    normal "open" [async] length 1 parameters 1 registers 15
+      0 nop
+      1 asyncFunctionStart(r4)
+      2 newDisposeCapability(r7)
+      3 move(r10, r2)
+      4 addAsyncDisposableResource(r7, r10)
+      5 move(r5, r10)
+      6 move(r12, r5)
+      7 getProperty(r11, r12, n2)
+      8 call(r10, r11, 0)
+      9 move(r9, r10)
+      10 loadInteger(r8, 2)
+      11 jump(@15)
+      12 loadInteger(r8, 0)
+      13 jump(@15)
+      14 loadInteger(r8, 1)
+      15 loadInteger(r11, 1)
+      16 strictEqual(r12, r8, r11)
+      17 jumpIfFalse(r12, @24)
+      18 disposeResourcesAsyncAfterThrow(r10, r7, r9)
+      19 await(r13, r10, r4)
+      20 jumpIfFalse(r14, @22)
+      21 throw(r13)
+      22 move(r10, r13)
+      23 throw(r9)
+      24 disposeResourcesAsync(r10, r7)
+      25 jumpIfUndefined(r10, @30)
+      26 await(r13, r10, r4)
+      27 jumpIfFalse(r14, @29)
+      28 throw(r13)
+      29 move(r10, r13)
+      30 loadInteger(r10, 1)
+      31 strictEqual(r11, r8, r10)
+      32 jumpIfFalse(r11, @34)
+      33 throw(r9)
+      34 loadInteger(r10, 2)
+      35 strictEqual(r11, r8, r10)
+      36 jumpIfFalse(r11, @38)
+      37 asyncFunctionResolve(r4, r9)
+      38 loadUndefined(r6)
+      39 asyncFunctionResolve(r4, r6)
+      40 asyncFunctionReject(r4, r7)
+      n0 = resource
+      n1 = handle
+      n2 = read
+      handler [3, 12) -> @14 in r9
+      handler [2, 40) -> @40 in r7
+  f1:
+    normal "each" [async] length 1 parameters 1 registers 20
+      0 nop
+      1 asyncFunctionStart(r4)
+      2 getIterator(r7, r2)
+      3 iteratorStep(r11, r7, @35)
+      4 newDisposeCapability(r12)
+      5 addAsyncDisposableResource(r12, r11)
+      6 move(r6, r11)
+      7 move(r17, r6)
+      8 getProperty(r16, r17, n1)
+      9 call(r15, r16, 0)
+      10 loadInteger(r13, 0)
+      11 jump(@13)
+      12 loadInteger(r13, 1)
+      13 loadInteger(r16, 1)
+      14 strictEqual(r17, r13, r16)
+      15 jumpIfFalse(r17, @22)
+      16 disposeResourcesAsyncAfterThrow(r15, r12, r14)
+      17 await(r18, r15, r4)
+      18 jumpIfFalse(r19, @20)
+      19 throw(r18)
+      20 move(r15, r18)
+      21 throw(r14)
+      22 disposeResourcesAsync(r15, r12)
+      23 jumpIfUndefined(r15, @28)
+      24 await(r18, r15, r4)
+      25 jumpIfFalse(r19, @27)
+      26 throw(r18)
+      27 move(r15, r18)
+      28 loadInteger(r15, 1)
+      29 strictEqual(r16, r13, r15)
+      30 jumpIfFalse(r16, @32)
+      31 throw(r14)
+      32 jump(@3)
+      33 iteratorClose(r7, true)
+      34 throw(r10)
+      35 loadUndefined(r5)
+      36 asyncFunctionResolve(r4, r5)
+      37 asyncFunctionReject(r4, r6)
+      n0 = resource
+      n1 = read
+      handler [5, 10) -> @12 in r14
+      handler [4, 32) -> @33 in r10
+      handler [2, 37) -> @37 in r6

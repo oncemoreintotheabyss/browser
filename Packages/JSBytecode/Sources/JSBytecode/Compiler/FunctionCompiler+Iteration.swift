@@ -65,7 +65,8 @@ extension FunctionCompiler {
     renewEnvironment(since: scopes)
     if isUsingDeclaration(left) {
       // Each iteration's resource is disposed when its body ends.
-      try compileDisposing { compiler throws(JSCompileError) in
+      try compileDisposing(isAsync: isAwaitUsingDeclaration(left)) {
+        compiler throws(JSCompileError) in
         try compiler.bindForHead(left, from: value)
         try compiler.compileStatement(body)
       }

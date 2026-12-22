@@ -1,0 +1,1 @@
+- PageFetches asks the page's fetcher whether a URL is blocked as mixed content.

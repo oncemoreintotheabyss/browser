@@ -206,6 +206,10 @@ extension JSRuntime {
         heap[register: base + offset] = heap.environmentSlot(offset, of: cell)
       }
     }
+    // An async arrow function's `this` may have been bound while it waited.
+    if let cell = sharedThisCell(codeID: codeID, base: base) {
+      heap[register: base + 1] = thisValue(in: cell)
+    }
     let resume = generatorSlot(generator, .resume)?.number ?? -1
     if wasStarted, resume >= 0 {
       heap[register: base + Int(resume)] = sent

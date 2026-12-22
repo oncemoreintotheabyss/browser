@@ -67,14 +67,14 @@ extension JSRuntime {
     var slots = FunctionSlots(
       code: UInt32(codeID), realm: UInt32(state.realm),
       environment: value(site.environment, state), flags: [.strict, .lexicalThis])
-    slots.lexicalThis = value(.this, state)
+    slots.lexicalThis = lexicalThis(forCode: codeID, state)
     slots.lexicalNewTarget = frames[frames.count - 1].newTarget
     if case .function(let caller) = heap.callableSlots(of: value(.callee, state)) {
       slots.homeObject = caller.homeObject
     }
     let function = heap.makeFunction(slots, prototype: realms[state.realm].functionPrototype)
     return try callCode(
-      slots, callee: .object(function), this: slots.lexicalThis, arguments: [],
+      slots, callee: .object(function), this: value(.this, state), arguments: [],
       newTarget: .undefined)
   }
 

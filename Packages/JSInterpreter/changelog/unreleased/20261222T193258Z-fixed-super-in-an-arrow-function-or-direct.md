@@ -1,0 +1,1 @@
+- Fixed super() in an arrow function or direct eval code binding the derived constructor's this, and this read after super() in arrows made before it.

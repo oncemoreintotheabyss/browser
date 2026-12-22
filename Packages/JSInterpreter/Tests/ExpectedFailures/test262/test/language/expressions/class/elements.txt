@@ -1,2 +1,0 @@
-fields-run-once-on-double-super.js sloppy
-fields-run-once-on-double-super.js strict

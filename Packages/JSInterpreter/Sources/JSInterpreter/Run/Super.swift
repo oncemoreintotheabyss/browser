@@ -5,12 +5,17 @@ import JSHeap
 extension JSRuntime {
   /// SuperCall: Construct the constructor's [[Prototype]] with the frame's
   /// `new.target`, bind `this` to the result, and initialize the fields.
+  /// In an arrow function or eval code, the constructor and its `this` are
+  /// in the this cell it shares.
   ///
   /// ECMA-262 section 13.3.7.1: <https://tc39.es/ecma262/#sec-super-keyword-runtime-semantics-evaluation>
   mutating func superCall(_ arguments: [JSValue], _ state: ExecutionState) throws(JSThrow)
     -> JSValue
   {
-    let activeFunction = value(.callee, state)
+    let cell = thisCell(of: frames[frames.count - 1])
+    let activeFunction =
+      cell.map { heap.environmentSlot(Self.thisCellConstructorSlot, of: $0) }
+      ?? value(.callee, state)
     guard let function = activeFunction.object,
       let superConstructor = heap.getPrototypeOf(function),
       heap.isConstructor(.object(superConstructor))
@@ -20,9 +25,11 @@ extension JSRuntime {
     let newTarget = frames[frames.count - 1].newTarget
     let result = try constructFunction(
       .object(superConstructor), arguments: arguments, newTarget: newTarget)
-    if !value(.this, state).isEmpty {
+    let boundThis = cell.map { thisValue(in: $0) } ?? value(.this, state)
+    if !boundThis.isEmpty {
       throw makeError(.referenceError, "Super constructor may only be called once")
     }
+    if let cell { bindThis(result, in: cell) }
     set(.this, state, result)
     try initializeFields(of: activeFunction, on: result)
     return result

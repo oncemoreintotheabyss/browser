@@ -1,5 +1,1 @@
-lexical-super-call-from-within-constructor.js sloppy
-lexical-super-call-from-within-constructor.js strict
-lexical-supercall-from-immediately-invoked-arrow.js sloppy
-lexical-supercall-from-immediately-invoked-arrow.js strict
 scope-param-rest-elem-var-open.js sloppy

@@ -27,6 +27,9 @@ final class LoadedCode {
   let isConstructor: Bool
   /// A derived class's constructor: `super()` binds its `this`.
   let isDerived: Bool
+  /// An arrow function or direct eval code in a derived class's
+  /// constructor: its lexical `this` is the constructor's this cell.
+  let sharesThis: Bool
   /// An async function, arrow function, or method.
   let isAsync: Bool
   let kind: FunctionKind
@@ -53,6 +56,7 @@ final class LoadedCode {
     usesThis = block.flags.contains(.usesThis)
     isConstructor = block.flags.contains(.constructor)
     isDerived = block.flags.contains(.derived)
+    sharesThis = block.flags.contains(.sharesThis)
     isAsync = block.flags.contains(.async)
     kind = block.kind
   }

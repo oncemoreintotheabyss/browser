@@ -1,10 +1,6 @@
-11.2.3-3_5.js sloppy
-eval-err-args.js sloppy
-eval-realm-indirect.js sloppy
 eval-spread-empty-leading.js sloppy
 eval-spread-empty-leading.js strict
 eval-spread-empty-trailing.js sloppy
 eval-spread-empty-trailing.js strict
 eval-spread.js sloppy
 eval-spread.js strict
-tco-non-eval-function-dynamic.js sloppy

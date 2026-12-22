@@ -16,7 +16,10 @@ extension CompilationUnit {
       }
       var slots: UInt16 = 0
       let mapsParameters = mapsParameters(scope)
-      for bindingID in scope.bindings where placements[Int(bindingID.index)] != .global {
+      for bindingID in scope.bindings
+      where placements[Int(bindingID.index)] != .global
+        && placements[Int(bindingID.index)] != .callerVariable
+      {
         let binding = analysis[bindingID]
         // The analysis resolves a private name from its class's scope, not
         // the function using it, so it never marks one captured; nearly all
@@ -30,6 +33,12 @@ extension CompilationUnit {
         } else if binding.kind == .functionName {
           placements[Int(bindingID.index)] = .callee
         }
+      }
+      // A function with a sloppy direct eval keeps the eval's `var`s in an
+      // object in one more slot.
+      if scope.flags.contains(.sloppyDirectEval), scope.kind != .script {
+        evalVariablesSlots[JSScopeID(index: UInt32(index))] = slots
+        slots += 1
       }
       // A `with` scope's one slot holds its object, for closures made in
       // its body.
@@ -45,9 +54,11 @@ extension CompilationUnit {
   /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
   private mutating func placeGlobalEvalBindings(of scope: JSScope) {
     guard !scope.flags.contains(.strict), directEvalSite?.isStrict != true else { return }
+    let placement: BindingPlacement =
+      directEvalSite?.declaresVariablesGlobally == false ? .callerVariable : .global
     for bindingID in scope.bindings {
       switch analysis[bindingID].kind {
-      case .var, .function: placements[Int(bindingID.index)] = .global
+      case .var, .function: placements[Int(bindingID.index)] = placement
       default: break
       }
     }

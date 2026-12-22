@@ -1,5 +1,4 @@
 prop-dot-obj-ref-non-strict.js sloppy
-prop-dot-obj-val-from-eval.js sloppy
 prop-expr-getsuperbase-before-topropertykey-getvalue.js sloppy
 prop-expr-getsuperbase-before-topropertykey-getvalue.js strict
 prop-expr-getsuperbase-before-topropertykey-putvalue-compound-assign.js sloppy
@@ -9,7 +8,6 @@ prop-expr-getsuperbase-before-topropertykey-putvalue-increment.js strict
 prop-expr-getsuperbase-before-topropertykey-putvalue.js sloppy
 prop-expr-getsuperbase-before-topropertykey-putvalue.js strict
 prop-expr-obj-ref-non-strict.js sloppy
-prop-expr-obj-val-from-eval.js sloppy
 prop-expr-uninitialized-this-getvalue.js sloppy
 prop-expr-uninitialized-this-getvalue.js strict
 prop-expr-uninitialized-this-putvalue-compound-assign.js sloppy

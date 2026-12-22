@@ -56,7 +56,8 @@ public enum JSCompiler {
   ///
   /// Sloppy mode `var` and function declarations are global bindings when
   /// the caller's variable environment is global; in a function they are
-  /// not supported yet (#2106).
+  /// the caller's binding of the name, or a property of the eval variables
+  /// object in its variable environment.
   ///
   /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
   public static func compileDirectEval(
@@ -70,13 +71,6 @@ public enum JSCompiler {
     }
     let unit = CompilationUnit(tree: tree, analysis: analysis, source: source, directEvalSite: site)
     let strict = isStrict || site.isStrict
-    if !strict, !site.declaresVariablesGlobally,
-      analysis[analysis.rootScope].bindings.contains(where: { unit.placement(of: $0) == .global })
-    {
-      throw JSCompileError(
-        message: "Var declarations of sloppy direct eval in a function are not supported yet",
-        offset: 0)
-    }
     var compiler = FunctionCompiler(
       unit: unit, kind: .script, functionScope: analysis.rootScope, outerScopes: [],
       isStrict: strict)
@@ -112,6 +106,7 @@ extension FunctionCompiler {
     }
     declareGlobals()
     if !code.globals.isEmpty { emit(.declareGlobals) }
+    declareCallerVariables()
     try hoistFunctions(in: tree[body])
     for statement in tree[body] { try compileStatement(statement) }
     emit(.return(result))

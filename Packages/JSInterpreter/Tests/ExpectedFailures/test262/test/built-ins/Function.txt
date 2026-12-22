@@ -1,6 +1,5 @@
 15.3.5.4_2-12gs.js sloppy
 15.3.5.4_2-14gs.js sloppy
-15.3.5.4_2-57gs.js sloppy
 15.3.5.4_2-75gs.js sloppy
 15.3.5.4_2-76gs.js sloppy
 15.3.5.4_2-77gs.js sloppy

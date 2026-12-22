@@ -11,6 +11,11 @@ enum BindingPlacement: Hashable {
   case global
   /// A named function expression's own name, read from the callee register.
   case callee
+  /// A sloppy direct eval's `var` or function declared in its caller's
+  /// variable environment inside a function, found by name: the caller's
+  /// binding of that name, or the property eval code added to the
+  /// environment's eval variables object.
+  case callerVariable
 }
 
 /// What the compiler knows about the whole tree before compiling any of it:
@@ -36,6 +41,10 @@ struct CompilationUnit {
   var declarationEnds: [JSNodeID: UInt32] = [:]
   /// The start offsets of every assignment and update, sorted.
   var assignmentStarts: [UInt32] = []
+  /// For the variable scope of a function with a sloppy direct eval, the
+  /// slot of its environment that holds the object of the `var`s and
+  /// functions eval code declares there.
+  var evalVariablesSlots: [JSScopeID: UInt16] = [:]
 
   /// Whether the tree is indirect eval code: its top-level lexical
   /// declarations, and in strict mode all of them, are its own, not global.

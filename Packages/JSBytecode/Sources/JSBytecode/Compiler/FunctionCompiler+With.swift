@@ -34,21 +34,18 @@ extension FunctionCompiler {
   /// the caller's `with` scopes up to the one that has the name.
   func withScopes(of node: JSNodeID) throws(JSCompileError) -> [WithScope]? {
     guard let reference = analysis.reference(at: node) else { return nil }
+    let isOuter = reference.binding.map { unit.placement(of: $0) == .callerVariable } ?? true
     var scopes: [WithScope] = []
     if reference.isDynamic {
-      let bindingScope = reference.binding.map { analysis[$0].scope }
+      let bindingScope = isOuter ? nil : reference.binding.map { analysis[$0].scope }
       var current: JSScopeID? = reference.scope
       while let scope = current, scope != bindingScope {
-        if analysis[scope].flags.contains(.sloppyDirectEval),
-          analysis[scope].kind != .script || !unit.rootDeclaresVariablesGlobally
-        {
-          throw error("Direct eval is not supported yet", at: node)
-        }
+        if unit.evalVariablesSlots[scope] != nil { scopes.append(.evalVariables(scope)) }
         if analysis[scope].kind == .with { scopes.append(.local(scope)) }
         current = analysis[scope].parent
       }
     }
-    if reference.binding == nil, case .identifier(let nameID) = tree[node].kind {
+    if isOuter, case .identifier(let nameID) = tree[node].kind {
       scopes += outerWithScopes(named: Array(tree.name(nameID).utf16))
     }
     return scopes.isEmpty ? nil : scopes
@@ -56,11 +53,18 @@ extension FunctionCompiler {
 
   /// ResolveBinding through the `with` objects: a new register holding the
   /// object that has the binding, or undefined if none has.
-  mutating func resolveWithObject(_ node: JSNodeID, through scopes: [WithScope])
-    throws(JSCompileError) -> Register
-  {
+  ///
+  /// With `thisValue`, also the `this` a function found there is called
+  /// with (WithBaseObject): the object if it is a `with` statement's,
+  /// undefined otherwise.
+  mutating func resolveWithObject(
+    _ node: JSNodeID,
+    through scopes: [WithScope],
+    thisValue: Register? = nil
+  ) throws(JSCompileError) -> Register {
     let object = allocate()
     emit(.loadUndefined(object))
+    if let thisValue { emit(.loadUndefined(thisValue)) }
     let bindingName = name(ofIdentifier: node)
     var found: [Int] = []
     for (position, scope) in scopes.enumerated() {
@@ -69,9 +73,10 @@ extension FunctionCompiler {
       }
       let mark = nextRegister
       let candidate = allocate()
-      emit(.getSlot(candidate, environment.environment, environment.hops, 0))
+      emit(.getSlot(candidate, environment.environment, environment.hops, environment.slot))
       emit(.resolveWithBinding(object, candidate, bindingName))
       release(to: mark)
+      if let thisValue, scope.isWith { emit(.move(thisValue, object)) }
       if position < scopes.count - 1 {
         found.append(emitJump { .jumpIfNotUndefined(object, $0) })
       }
@@ -144,6 +149,12 @@ extension FunctionCompiler {
     switch scope {
     case .local(let scope): environmentAccess(of: scope)
     case .outer(let depth): outerAccess(depth: depth, slot: 0)
+    case .evalVariables(let scope):
+      environmentAccess(of: scope).map {
+        SlotAccess(
+          environment: $0.environment, hops: $0.hops, slot: unit.evalVariablesSlots[scope] ?? 0)
+      }
+    case .outerEvalVariables(let depth, let slot): outerAccess(depth: depth, slot: slot)
     }
   }
 

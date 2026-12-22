@@ -99,9 +99,9 @@ extension FunctionCompiler {
         // `this` (WithBaseObject); the resolved register is undefined
         // otherwise.
         let mark = nextRegister
-        let object = try resolveWithObject(inner, through: scopes)
+        let object = try resolveWithObject(
+          inner, through: scopes, thisValue: first.advanced(by: 1))
         try readDynamic(inner, object: object, into: first, orUndefined: false)
-        emit(.move(first.advanced(by: 1), object))
         release(to: mark)
         return
       }

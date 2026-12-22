@@ -68,10 +68,16 @@ public struct DirectEvalScope: Hashable, Sendable {
   /// a name may be a property of the object.
   public var isWith: Bool
   public var bindings: [DirectEvalBinding]
+  /// For the variable environment of a function with a sloppy direct eval,
+  /// the slot holding the object of the `var`s and functions eval code
+  /// declared there (`evalVariables`), which a name is looked for in when
+  /// no binding of the scope has it.
+  public var evalVariablesSlot: UInt16?
 
-  public init(isWith: Bool, bindings: [DirectEvalBinding]) {
+  public init(isWith: Bool, bindings: [DirectEvalBinding], evalVariablesSlot: UInt16? = nil) {
     self.isWith = isWith
     self.bindings = bindings
+    self.evalVariablesSlot = evalVariablesSlot
   }
 }
 

@@ -1,2 +1,0 @@
-eval-param-env-with-computed-key.js sloppy
-eval-param-env-with-prop-initializer.js sloppy

@@ -109,6 +109,14 @@ public enum Instruction: Hashable, Sendable {
   case getWithBinding(Register, Register, NameIndex)
   /// SetMutableBinding of a `with` statement's object: object, name, value.
   case setWithBinding(Register, NameIndex, Register)
+  /// The eval variables object of a function with a sloppy direct eval:
+  /// destination, environment, how many parents to go up, slot. Made (with
+  /// no prototype) and stored in the slot the first time.
+  case evalVariables(Register, Register, UInt16, UInt16)
+  /// EvalDeclarationInstantiation's CreateMutableBinding(name, true) and
+  /// InitializeBinding to undefined in an eval variables object, unless it
+  /// has the name already: object, name.
+  case declareEvalVariable(Register, NameIndex)
 
   // MARK: Globals
 

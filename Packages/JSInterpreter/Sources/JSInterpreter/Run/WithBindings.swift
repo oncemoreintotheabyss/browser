@@ -19,8 +19,38 @@ extension JSRuntime {
       set(destination, state, result)
     case .setWithBinding(let object, let name, let source):
       try setWithBinding(value(object, state), key(name, state), value(source, state), state)
+    case .evalVariables(let destination, let environment, let hops, let slot):
+      set(destination, state, evalVariables(value(environment, state), hops: hops, slot: slot))
+    case .declareEvalVariable(let object, let name):
+      try declareEvalVariable(value(object, state), key(name, state))
     default: preconditionFailure("Unhandled instruction \(instruction)")
     }
+  }
+
+  /// The object holding the `var`s and functions sloppy direct eval code
+  /// declared in a function's variable environment, made the first time:
+  /// its bindings are asked like a `with` object's, and with no prototype
+  /// it has only them.
+  private mutating func evalVariables(_ environment: JSValue, hops: UInt16, slot: UInt16)
+    -> JSValue
+  {
+    let current = slotValue(environment, hops: hops, slot: slot)
+    if current.isObject { return current }
+    let object = JSValue.object(heap.makeObject(prototype: nil))
+    setSlotValue(environment, hops: hops, slot: slot, object)
+    return object
+  }
+
+  /// CreateMutableBinding ( N, true ) and InitializeBinding ( N, undefined )
+  /// of EvalDeclarationInstantiation, for a name the object does not have.
+  ///
+  /// ECMA-262 section 19.2.1.3: <https://tc39.es/ecma262/#sec-evaldeclarationinstantiation>
+  private mutating func declareEvalVariable(_ variables: JSValue, _ key: PropertyKey)
+    throws(JSThrow)
+  {
+    guard let object = variables.object, try !hasOwnProperty(object, key) else { return }
+    _ = try defineOwnProperty(
+      object, key, .data(.undefined, writable: true, enumerable: true, configurable: true))
   }
 
   /// HasBinding ( N ), with @@unscopables.

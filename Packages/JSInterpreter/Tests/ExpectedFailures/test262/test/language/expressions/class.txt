@@ -6,10 +6,3 @@ cpn-class-expr-accessors-computed-property-name-from-await-expression.js module
 cpn-class-expr-computed-property-name-from-await-expression.js module
 cpn-class-expr-fields-computed-property-name-from-await-expression.js module
 cpn-class-expr-fields-methods-computed-property-name-from-await-expression.js module
-private-getter-brand-check-multiple-evaluations-of-class-eval.js sloppy
-private-method-brand-check-multiple-evaluations-of-class-eval.js sloppy
-private-setter-brand-check-multiple-evaluations-of-class-eval.js sloppy
-private-static-field-multiple-evaluations-of-class-direct-eval.js sloppy
-private-static-getter-multiple-evaluations-of-class-direct-eval.js sloppy
-private-static-method-brand-check-multiple-evaluations-of-class-direct-eval.js sloppy
-private-static-setter-multiple-evaluations-of-class-direct-eval.js sloppy

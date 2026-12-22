@@ -87,7 +87,8 @@ extension CodeBlock {
       let bindings = scope.bindings.map {
         "\(String(decoding: $0.name, as: UTF16.self)) \($0.slot) \($0.kind.rawValue)"
       }
-      return "{" + (scope.isWith ? ["with"] : bindings).joined(separator: ", ") + "}"
+      let variables = scope.evalVariablesSlot.map { ["eval variables \($0)"] } ?? []
+      return "{" + (scope.isWith ? ["with"] : bindings + variables).joined(separator: ", ") + "}"
     }
     var words = [site.isStrict ? "strict" : "sloppy"]
     if site.isInTailPosition { words.append("tail") }

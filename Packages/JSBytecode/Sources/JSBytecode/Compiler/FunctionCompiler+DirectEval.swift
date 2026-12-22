@@ -17,10 +17,12 @@ extension FunctionCompiler {
     return tree.name(nameID) == "eval"
   }
 
-  /// Records what a direct eval at this point can see.
+  /// Records what a direct eval at this point can see: the scopes of this
+  /// tree, then, in direct eval code, its own caller's.
   mutating func directEvalSite() -> DirectEvalSiteIndex {
     let environment = currentEnvironment()
-    let scopes = environmentChain().map { describeForDirectEval($0) }
+    let scopes =
+      environmentChain().map { describeForDirectEval($0) } + (unit.directEvalSite?.scopes ?? [])
     code.directEvalSites.append(
       DirectEvalSite(
         isStrict: isStrict, environment: environment, scopes: scopes,
@@ -62,7 +64,8 @@ extension FunctionCompiler {
       bindings.append(
         DirectEvalBinding(name: Array(tree.name(binding.name).utf16), slot: slot, kind: kind))
     }
-    return DirectEvalScope(isWith: false, bindings: bindings)
+    return DirectEvalScope(
+      isWith: false, bindings: bindings, evalVariablesSlot: unit.evalVariablesSlots[scope])
   }
 
   /// How eval code may use a binding of each kind. A parameter is checked:

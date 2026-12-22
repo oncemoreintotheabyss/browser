@@ -22,7 +22,3 @@ private-static-method-visible-to-direct-eval.js sloppy
 private-static-method-visible-to-direct-eval.js strict
 private-static-setter-visible-to-direct-eval.js sloppy
 private-static-setter-visible-to-direct-eval.js strict
-privatename-not-valid-eval-earlyerr-5.js sloppy
-privatename-not-valid-eval-earlyerr-6.js sloppy
-privatename-not-valid-eval-earlyerr-7.js sloppy
-privatename-not-valid-eval-earlyerr-8.js sloppy

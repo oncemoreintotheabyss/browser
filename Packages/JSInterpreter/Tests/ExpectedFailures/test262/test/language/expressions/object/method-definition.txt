@@ -1,4 +1,3 @@
 async-gen-meth-eval-var-scope-syntax-err.js sloppy
-async-meth-eval-var-scope-syntax-err.js sloppy
 gen-meth-eval-var-scope-syntax-err.js sloppy
 meth-eval-var-scope-syntax-err.js sloppy

@@ -31,6 +31,9 @@ extension CodeBlock {
         "\(indent)  handler [\(handler.start), \(handler.end)) -> \(handler.handler) in "
           + "\(handler.register)")
     }
+    for (index, site) in directEvalSites.enumerated() {
+      lines.append("\(indent)  e\(index) = \(Self.text(of: site))")
+    }
     appendGlobals(to: &lines, indent: indent)
     for (index, function) in functions.enumerated() {
       lines.append("\(indent)  f\(index):")
@@ -75,6 +78,19 @@ extension CodeBlock {
     let cooked = template.cooked.map { $0.map { quoted($0) } ?? "undefined" }
     let raw = template.raw.map { quoted($0) }
     return "cooked [\(cooked.joined(separator: ", "))] raw [\(raw.joined(separator: ", "))]"
+  }
+
+  /// `strict in r4: {a 0 variable, b 1 lexical} {with}`: the environment
+  /// register, then each scope innermost first.
+  static func text(of site: DirectEvalSite) -> String {
+    let scopes = site.scopes.map { scope in
+      let bindings = scope.bindings.map {
+        "\(String(decoding: $0.name, as: UTF16.self)) \($0.slot) \($0.kind.rawValue)"
+      }
+      return "{" + (scope.isWith ? ["with"] : bindings).joined(separator: ", ") + "}"
+    }
+    let mode = (site.isStrict ? "strict" : "sloppy") + (site.isInTailPosition ? " tail" : "")
+    return ([mode + " in \(site.environment):"] + scopes).joined(separator: " ")
   }
 
   private static func quoted(_ units: [UInt16]) -> String {

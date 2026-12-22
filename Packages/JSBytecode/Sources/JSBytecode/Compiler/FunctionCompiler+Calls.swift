@@ -74,6 +74,8 @@ extension FunctionCompiler {
     noteLocation(of: node)
     if hasSpread {
       emit(.callWithSpread(destination, first))
+    } else if isDirectEvalCall(callee: callee, isOptional: isOptional, hasSpread: hasSpread) {
+      emit(.directEval(destination, first, UInt16(arguments.count), directEvalSite()))
     } else {
       emit(.call(destination, first, UInt16(arguments.count)))
     }

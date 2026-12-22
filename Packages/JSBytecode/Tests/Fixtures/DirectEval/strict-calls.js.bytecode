@@ -1,0 +1,36 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 9
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 loadConstant(r3, c0)
+  3 loadInteger(r4, 0)
+  4 getGlobal(r4, n0)
+  5 loadUndefined(r5)
+  6 loadConstant(r6, c1)
+  7 call(r3, r4, 1)
+  8 getGlobal(r4, n0)
+  9 loadUndefined(r5)
+  10 jumpIfNullish(r4, @14)
+  11 loadConstant(r6, c2)
+  12 call(r3, r4, 1)
+  13 jump(@15)
+  14 loadUndefined(r3)
+  15 getGlobal(r4, n0)
+  16 loadUndefined(r5)
+  17 newArray(r6)
+  18 newArray(r7)
+  19 loadConstant(r8, c3)
+  20 appendElement(r7, r8)
+  21 appendSpread(r6, r7)
+  22 callWithSpread(r3, r4)
+  23 getGlobal(r4, n0)
+  24 loadUndefined(r5)
+  25 loadConstant(r6, c4)
+  26 directEval(r3, r4, 1, e0)
+  27 return(r3)
+  c0 = "use strict"
+  c1 = "1"
+  c2 = "2"
+  c3 = "3"
+  c4 = "4"
+  n0 = eval
+  e0 = strict in r2:

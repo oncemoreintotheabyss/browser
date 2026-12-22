@@ -9,7 +9,7 @@ script "" [usesThis] length 0 parameters 0 registers 7
   7 getGlobal(r4, n2)
   8 loadUndefined(r5)
   9 loadConstant(r6, c0)
-  10 call(r3, r4, 1)
+  10 directEval(r3, r4, 1, e0)
   11 getGlobal(r4, n1)
   12 loadUndefined(r5)
   13 call(r3, r4, 0)
@@ -23,6 +23,7 @@ script "" [usesThis] length 0 parameters 0 registers 7
   n2 = eval
   n3 = missing
   n4 = added
+  e0 = sloppy in r2:
   global var n0
   global function n1
   f0:

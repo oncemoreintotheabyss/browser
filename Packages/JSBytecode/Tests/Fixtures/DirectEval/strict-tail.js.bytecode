@@ -1,0 +1,26 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 loadConstant(r3, c0)
+  6 return(r3)
+  c0 = "use strict"
+  n0 = tail
+  global function n0
+  f0:
+    normal "tail" [strict, constructor, usesThis] length 1 parameters 1 registers 10
+      0 loadClosureEnvironment(r3)
+      1 createEnvironment(r4, r3, 1)
+      2 setSlot(r4, 0, 0, r2)
+      3 getGlobal(r7, n1)
+      4 loadUndefined(r8)
+      5 getSlot(r9, r4, 0, 0)
+      6 directEval(r6, r7, 1, e0)
+      7 return(r6)
+      8 loadUndefined(r5)
+      9 return(r5)
+      n0 = value
+      n1 = eval
+      e0 = strict tail in r4: {value 0 lexical}

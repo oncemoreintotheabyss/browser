@@ -186,6 +186,10 @@ public enum Instruction: Hashable, Sendable {
   case tailCall(Register, Register, UInt16)
   /// The same, with the arguments in an array in the first argument's place.
   case callWithSpread(Register, Register)
+  /// A `call` written `eval(...)`: if the callee is the realm's %eval%, a
+  /// direct eval (PerformEval with `direct` true) of the first argument in
+  /// the scope the site describes. Operands as `call`, then the site.
+  case directEval(Register, Register, UInt16, DirectEvalSiteIndex)
   /// Destination, the first of the constructor, an unused register, and
   /// the arguments, and the argument count.
   case construct(Register, Register, UInt16)

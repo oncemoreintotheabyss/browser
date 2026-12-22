@@ -1,0 +1,31 @@
+script "" [usesThis] length 0 parameters 0 registers 12
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 loadInteger(r4, 1)
+  4 initializeGlobalLexical(n0, r4)
+  5 createEnvironment(r4, r2, 1)
+  6 loadInteger(r5, 2)
+  7 setSlot(r4, 0, 0, r5)
+  8 newObject(r5)
+  9 toObject(r5, r5)
+  10 loadUndefined(r3)
+  11 createEnvironment(r6, r4, 1)
+  12 setSlot(r6, 0, 0, r5)
+  13 loadUndefined(r10)
+  14 getSlot(r11, r6, 0, 0)
+  15 resolveWithBinding(r10, r11, n2)
+  16 jumpIfUndefined(r10, @19)
+  17 getWithBinding(r7, r10, n2)
+  18 jump(@20)
+  19 getGlobal(r7, n2)
+  20 move(r8, r10)
+  21 loadConstant(r9, c0)
+  22 directEval(r3, r7, 1, e0)
+  23 return(r3)
+  c0 = "outer + inner"
+  n0 = outer
+  n1 = inner
+  n2 = eval
+  e0 = sloppy in r6: {with} {inner 0 lexical}
+  global let n0

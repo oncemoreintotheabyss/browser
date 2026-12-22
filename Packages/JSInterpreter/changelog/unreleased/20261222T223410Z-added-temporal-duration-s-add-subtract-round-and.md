@@ -1,0 +1,1 @@
+- Added Temporal.Duration's add, subtract, round, and total for durations without years, months, or weeks.

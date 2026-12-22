@@ -34,7 +34,8 @@ extension JSRuntime {
 
   /// GetTemporalRelativeToOption, until the date types exist: nothing when
   /// the option is absent, a TypeError for a property bag without a
-  /// year, a month, or a day, and an Error saying so for anything else.
+  /// year, a month, or a day or for a primitive other than a string, and
+  /// an Error saying so for anything else.
   ///
   /// Temporal section 7.5.4: <https://tc39.es/proposal-temporal/#sec-temporal-gettemporalrelativetooption>
   mutating func rejectRelativeTo(_ options: JSObject?) throws(JSThrow) {
@@ -51,6 +52,8 @@ extension JSRuntime {
       {
         throw makeError(.typeError, "relativeTo needs a year, a month, and a day")
       }
+    } else if value.string == nil {
+      throw makeError(.typeError, "relativeTo must be an object or a string")
     }
     throw makeError(.error, "A relativeTo option is not supported yet")
   }

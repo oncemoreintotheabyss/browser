@@ -70,6 +70,21 @@ extension JSRuntime {
     return name.flatMap(RoundingMode.init(rawValue:)) ?? fallback
   }
 
+  /// GetRoundingIncrementOption: an integer from 1 to 10^9, 1 when absent.
+  ///
+  /// Temporal section 13.10: <https://tc39.es/proposal-temporal/#sec-temporal-getroundingincrementoption>
+  mutating func roundingIncrement(_ options: JSObject?) throws(JSThrow) -> Int128 {
+    guard let options else { return 1 }
+    let key = heap.propertyKey("roundingIncrement")
+    let value = try get(options, key, receiver: .object(options))
+    if value.isUndefined { return 1 }
+    let number = try toNumber(value).rounded(.towardZero)
+    guard number.isFinite, number >= 1, number <= 1_000_000_000 else {
+      throw makeError(.rangeError, "roundingIncrement must be an integer from 1 to 10^9")
+    }
+    return Int128(number)
+  }
+
   /// GetTemporalUnitValuedOption: nil when absent, "auto", or a unit by
   /// its singular or plural name.
   ///

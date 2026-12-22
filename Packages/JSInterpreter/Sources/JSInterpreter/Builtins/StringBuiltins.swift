@@ -22,6 +22,8 @@ extension JSRuntime {
     installStringSearch(prototype, context)
     installStringTransforms(prototype, context)
     installStringPatternMethods(prototype, context)
+    installStringHTMLMethods(prototype, context)
+    defineMethod(prototype, "substr", 2, context, Self.stringSubstr)
     installStringIterator(&context)
   }
 

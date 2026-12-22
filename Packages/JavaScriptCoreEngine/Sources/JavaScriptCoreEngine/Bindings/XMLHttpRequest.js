@@ -169,8 +169,12 @@
     return bindings.extractBody(isBodyObject ? body : bindings.usvString(body));
   }
 
-  const isDocumentOrString = (body) => body instanceof bindings.interfaces.Document
-    || (typeof body !== "object" && typeof body !== "function");
+  // The standard rewrites the charset for a document or string body; Blink, Gecko, and WebKit
+  // also do it for URLSearchParams, whose body is always UTF-8 (#1734).
+  const hasRewrittenCharset = (body) => body instanceof bindings.interfaces.Document
+    || (typeof body !== "object" && typeof body !== "function")
+    || (bindings.interfaces.URLSearchParams !== undefined
+      && body instanceof bindings.interfaces.URLSearchParams);
 
   // An author's Content-Type with a charset other than UTF-8 gets UTF-8, through the page's
   // MIME type parser and serializer.
@@ -386,7 +390,7 @@
         const authorType = native.headerListGet(flat(current.headers), "content-type");
         if (authorType === null) {
           if (extracted.type !== null) current.headers.push(["Content-Type", extracted.type]);
-        } else if (isDocumentOrString(body)) {
+        } else if (hasRewrittenCharset(body)) {
           rewriteCharset(current.headers, authorType);
         }
       }

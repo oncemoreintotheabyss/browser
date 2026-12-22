@@ -1,1 +1,0 @@
-XMLHttpRequest.send(URLSearchParams): POST replaces the charset parameter of an author-set Content-Type

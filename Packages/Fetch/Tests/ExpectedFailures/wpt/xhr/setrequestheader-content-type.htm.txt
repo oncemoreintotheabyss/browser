@@ -1,4 +1,3 @@
-URLSearchParams request keeps setRequestHeader() Content-Type, with charset adjusted to UTF-8
 XML Document request has correct default Content-Type of "application/xml;charset=UTF-8"
 XML Document request keeps setRequestHeader() Content-Type without charset
 XML Document request keeps setRequestHeader() Content-Type, with charset adjusted to UTF-8

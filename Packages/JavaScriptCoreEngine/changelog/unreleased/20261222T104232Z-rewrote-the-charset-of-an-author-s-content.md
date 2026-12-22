@@ -1,0 +1,1 @@
+- Rewrote the charset of an author's Content-Type to UTF-8 for a URLSearchParams body in XMLHttpRequest's send(), as Blink, Gecko, and WebKit do.

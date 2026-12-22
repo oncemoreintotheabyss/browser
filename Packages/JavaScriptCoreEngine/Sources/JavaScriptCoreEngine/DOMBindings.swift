@@ -85,6 +85,7 @@ final class DOMBindings {
     "FormData",
     "FormDataEvent",
     "HTMLFormElement",
+    "Activation",
     "Forms",
     "URLSearchParams",
     "URL",

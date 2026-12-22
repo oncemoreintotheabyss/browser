@@ -53,6 +53,9 @@
   };
 
   // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-fe-disabled
+  bindings.isDisabledFormControl = (handle) =>
+    isHTML(handle, "button", "input", "select", "textarea") && isDisabled(handle);
+
   function isDisabled(handle) {
     if (native.hasAttribute(handle, "disabled")) return true;
     let child = handle;

@@ -10,4 +10,3 @@ cptn-expr-itr.js sloppy
 cptn-expr-itr.js strict
 cptn-expr-no-itr.js sloppy
 cptn-expr-no-itr.js strict
-head-await-using-fresh-binding-per-iteration.js module

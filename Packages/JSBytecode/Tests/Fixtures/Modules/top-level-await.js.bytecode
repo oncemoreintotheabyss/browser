@@ -1,0 +1,35 @@
+script "" [strict, async] length 0 parameters 0 registers 11
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 createEnvironment(r6, r2, 1)
+  3 createClosure(r7, f0, r6)
+  4 move(r5, r7)
+  5 loadInteger(r7, 1)
+  6 move(r4, r7)
+  7 move(r8, r4)
+  8 await(r9, r8, r3)
+  9 jumpIfFalse(r10, @11)
+  10 throw(r9)
+  11 move(r7, r9)
+  12 setSlot(r6, 0, 0, r7)
+  13 move(r8, r5)
+  14 loadUndefined(r9)
+  15 call(r7, r8, 0)
+  16 loadUndefined(r7)
+  17 asyncFunctionResolve(r3, r7)
+  18 asyncFunctionReject(r3, r4)
+  n0 = read
+  n1 = counter
+  n2 = captured
+  handler [2, 18) -> @18 in r4
+  f0:
+    normal "read" [strict, constructor, usesThis] length 0 parameters 0 registers 7
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r5, r2, 0, 0)
+      2 checkInitialized(r5, n0)
+      3 move(r6, r1)
+      4 add(r4, r5, r6)
+      5 return(r4)
+      6 loadUndefined(r3)
+      7 return(r3)
+      n0 = captured

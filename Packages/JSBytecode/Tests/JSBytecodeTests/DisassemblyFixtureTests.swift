@@ -4,7 +4,8 @@ import JSParser
 import Testing
 
 /// Each `.js` file under `Tests/Fixtures/` is a Script, or under
-/// `Tests/Fixtures/IndirectEval/` indirect eval code; the `.bytecode` file
+/// `Tests/Fixtures/IndirectEval/` indirect eval code, or under
+/// `Tests/Fixtures/Modules/` a Module; the `.bytecode` file
 /// beside it is its expected disassembly. Run with
 /// `JSBYTECODE_RECORD_FIXTURES=1` to write missing expectations, then read
 /// them before committing.
@@ -44,6 +45,11 @@ import Testing
 
   private static func compile(_ source: String, at relativePath: String) throws -> CodeBlock {
     if relativePath.hasPrefix("DirectEvalCode/") { return try compileDirectEval(source) }
+    if relativePath.hasPrefix("Modules/") {
+      let tree = try JSParser(source: source, sourceType: .module).parse()
+      return try JSCompiler.compileModule(
+        tree, analysis: JSScopeAnalysis(tree: tree), source: source)
+    }
     guard relativePath.hasPrefix("IndirectEval/") else {
       return try JSCompiler.compileScript(source: source)
     }

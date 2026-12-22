@@ -19,6 +19,12 @@ public enum Instruction: Hashable, Sendable {
   case loadEmpty(Register)
   /// The `new.target` of the frame.
   case loadNewTarget(Register)
+  /// The `import.meta` object of the running module, made the first time.
+  case loadImportMeta(Register)
+  /// `import(specifier, options)`: destination, specifier, options (all
+  /// already evaluated); the destination gets the promise of the module's
+  /// namespace object.
+  case importCall(Register, Register, Register)
   /// The callee's [[Environment]].
   case loadClosureEnvironment(Register)
   /// Throws a ReferenceError naming the binding if the register is empty.

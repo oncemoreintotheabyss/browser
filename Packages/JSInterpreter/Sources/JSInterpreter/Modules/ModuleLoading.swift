@@ -13,7 +13,7 @@ extension JSRuntime {
   mutating func addModule(_ code: CodeBlock, key: String, realm: Int) throws(JSThrow) -> Int {
     if let number = moduleNumbers[key] { return number }
     guard let declarations = code.module else { throw makeError(.typeError, "Not a module") }
-    let codeID = load(code, realm: UInt32(realm))
+    let codeID = load(code, realm: UInt32(realm), referrer: key)
     let environment = heap.makeEnvironment(
       parent: nil, slotCount: declarations.slotCount, initialValue: .empty)
     _ = heap.makePersistentRoot(.object(environment))
@@ -33,7 +33,8 @@ extension JSRuntime {
       guard modules[module].status == .new else { continue }
       var requested: [Int] = []
       for request in modules[module].declarations.requestedModules {
-        let (number, isNew) = try loadImportedModule(request, from: module)
+        let (number, isNew) = try loadImportedModule(
+          request, referrer: modules[module].key, realm: modules[module].realm)
         requested.append(number)
         if isNew { pending.append(number) }
       }
@@ -42,17 +43,17 @@ extension JSRuntime {
     }
   }
 
-  /// HostLoadImportedModule: the module a request names from `referrer`,
-  /// from the module map or parsed and compiled from the loader's source,
-  /// and whether it is new.
-  private mutating func loadImportedModule(_ request: ModuleRequest, from referrer: Int)
+  /// HostLoadImportedModule: the module a request names from the Script or
+  /// Module with the key `referrer`, from the module map or parsed and
+  /// compiled from the loader's source into `realm`, and whether it is new.
+  mutating func loadImportedModule(_ request: ModuleRequest, referrer: String, realm: Int)
     throws(JSThrow) -> (Int, Bool)
   {
     if !request.attributes.isEmpty {
       throw JSThrow(.string(heap.makeString("Import attributes are not supported yet")))
     }
     guard let loader = moduleLoader,
-      let key = loader.resolve(request.specifier, modules[referrer].key)
+      let key = loader.resolve(request.specifier, referrer)
     else { throw makeError(.typeError, "Cannot resolve module '\(request.specifier)'") }
     if let number = moduleNumbers[key] { return (number, false) }
     guard let source = loader.load(key) else {
@@ -68,6 +69,6 @@ extension JSRuntime {
       case .uncaught(let value): throw JSThrow(value)
       }
     }
-    return (try addModule(code, key: key, realm: modules[referrer].realm), true)
+    return (try addModule(code, key: key, realm: realm), true)
   }
 }

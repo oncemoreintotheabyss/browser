@@ -48,8 +48,10 @@ struct Test262Run {
     if metadata.negativePhase == "parse" || metadata.negativePhase == "resolution" {
       return "compiled, but should not"
     }
+    // `import()` in a Script finds the files beside it.
+    runtime.moduleLoader = Self.fixtureLoader
     do {
-      _ = try runtime.run(code)
+      _ = try runtime.run(code, key: path)
     } catch {
       return thrownFailure(error.value, in: &runtime)
     }

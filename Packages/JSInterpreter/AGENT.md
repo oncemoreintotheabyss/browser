@@ -54,12 +54,13 @@ What exists:
 
 - `JSRuntime`: a noncopyable struct owning one agent's heap (`heap`), realms, loaded code, and run loop.
   `evaluateScript(_:realm:)` parses, compiles, and runs a Script and returns its completion value, or throws `JSEvaluationError` (`.syntax`, `.unsupported` for what the compiler cannot do yet, `.uncaught` with the thrown value).
-  `compile(_:)` and `run(_:realm:)` do the two halves.
+  `compile(_:)` and `run(_:key:realm:)` do the two halves; `key` names the Script for `import()`.
   Top-level declarations persist between scripts in a realm.
   `compileModule(_:)` and `runModule(_:key:realm:)` compile a Module and load, link, and evaluate it as the module with that key in the runtime's module map, returning the promise of its evaluation, which settles as the embedder runs jobs; loading and linking errors throw.
   `moduleLoader` (`ModuleLoader`) is HostLoadImportedModule: it resolves a specifier against the importing module's key and gives the source of a key, at once.
   Modules run as Source Text Module Records: Link's depth-first search with InitializeEnvironment, ResolveExport through re-exports and `export *`, module namespace objects, and Evaluate with top-level `await` and async parents.
-  Import attributes are not supported yet.
+  `import()` loads, links, and evaluates through the same loader at once, resolving against the key of the Script or Module whose code calls it (eval code and the Function constructor take their caller's); `import.meta` is an empty object per module.
+  Import attributes are not supported yet: `import()` takes only `type`, and loading a module with attributes throws.
 - `display(_:)` shows a value the way a console does, without running user code.
   `string(of:)` and `property(_:of:)` are ToString and GetValue for embedders.
 - Host functions: `HostFunction` is `(inout JSRuntime, HostCall) throws(JSThrow) -> JSValue`.
@@ -86,7 +87,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
   Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`).
   A construct the compiler does not support fails the run; it never counts as a SyntaxError.
   A `module` run compiles the test as a Module (`JSRuntime.compileModule`) and runs it (`runModule`) keyed by its path, with a loader that finds the files it imports (its `_FIXTURE.js` neighbours, or itself) beside it; one with `phase: parse` passes if parsing throws a SyntaxError, one with `phase: resolution` if loading or linking throws the expected type, and one with `phase: runtime` if the evaluation's promise is rejected with the expected type.
-  A module that uses `import()` or `import.meta` fails to compile until the rest of J-7 (#441) lands.
+  A Script run is keyed by its path too, with the same loader, so `import()` finds its fixtures.
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
 - The ratchets run on ConformanceRunner a directory at a time (`Test262Ratchet`): each directory is a row of its own, and the directories of a folder add up to its row in `project/CONFORMANCE.md`.
   The expected failures are in `Tests/ExpectedFailures/test262/test/<directory>.txt`, one run per line (`file.js mode`).

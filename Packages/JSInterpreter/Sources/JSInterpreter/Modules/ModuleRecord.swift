@@ -31,6 +31,8 @@ struct ModuleRecord {
   var topLevelPromise: JSObject?
   var asyncParentModules: [Int] = []
   var pendingAsyncDependencies = 0
+  /// The `import.meta` object, made the first time it is asked for.
+  var importMeta: JSObject?
 
   init(
     key: String, codeID: Int, declarations: ModuleDeclarations, realm: Int, environment: JSObject

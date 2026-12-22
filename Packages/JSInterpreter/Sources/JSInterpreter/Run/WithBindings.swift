@@ -23,7 +23,7 @@ extension JSRuntime {
       set(destination, state, evalVariables(value(environment, state), hops: hops, slot: slot))
     case .declareEvalVariable(let object, let name):
       try declareEvalVariable(value(object, state), key(name, state))
-    default: preconditionFailure("Unhandled instruction \(instruction)")
+    default: try executeModuleInstruction(instruction, &state)
     }
   }
 

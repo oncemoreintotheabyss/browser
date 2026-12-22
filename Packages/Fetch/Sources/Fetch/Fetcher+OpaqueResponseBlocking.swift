@@ -23,12 +23,14 @@ extension Fetcher {
     switch response.body {
     case .bytes(let all):
       reader = nil
-      bytes = Array(all.prefix(1024))
+      bytes = Array(all.prefix(Self.orbPeekLength))
     case .stream(let stream):
       let peeking = PeekingBodyReader(stream)
       reader = peeking
       checked.body = .stream(peeking.stream)
-      guard let peeked = try? await peeking.peek(1024) else { return Self.blockedByORB }
+      guard let peeked = try? await peeking.peek(Self.orbPeekLength) else {
+        return Self.blockedByORB
+      }
       bytes = peeked
     case nil:
       reader = nil
@@ -41,6 +43,19 @@ extension Fetcher {
     if nosniff || !Status.isOK(response.status) { return Self.blockedByORB }
     guard let mimeType else { return checked }
     if ["audio", "image", "video"].contains(mimeType.type) { return Self.blockedByORB }
+    if Self.mayNeverEnd(response, peeked: bytes) {
+      return Self.startIsNotScript(bytes) ? Self.blockedByORB : checked
+    }
+    return await judgingWholeBody(checked, original: response, reader: reader, mimeType: mimeType)
+  }
+
+  /// ORB's last step: the body read whole, allowed when it parses as JavaScript and not as
+  /// JSON.
+  private func judgingWholeBody(
+    _ checked: Response, original response: Response, reader: PeekingBodyReader?,
+    mimeType: MIMEType
+  ) async -> Response {
+    var checked = checked
     let all: [UInt8]
     if case .bytes(let whole) = response.body {
       all = whole

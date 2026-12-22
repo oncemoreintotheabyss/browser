@@ -1,5 +1,1 @@
-[keepalive] simple GET request on 'pagehide' [no payload]
-[keepalive] simple GET request on 'unload' [no payload]
-[keepalive] simple POST request on 'pagehide' [no payload]
-[keepalive] simple POST request on 'unload' [no payload]
 simple keepalive test for web workers;

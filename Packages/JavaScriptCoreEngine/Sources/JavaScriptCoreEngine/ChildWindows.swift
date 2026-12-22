@@ -53,24 +53,37 @@ final class ChildWindows {
     return window(of: order[index])
   }
 
-  /// Gives each iframe connected to `host`'s document a window and detaches the windows of
-  /// those no longer connected. Returns the iframes that got a window, in tree order.
+  /// Gives each iframe connected to `host`'s document a window, and unloads and detaches the
+  /// windows of those no longer connected. Returns the iframes that got a window, in tree
+  /// order.
   func update(host: DocumentHost, parent: JSValue) -> [NodeID] {
     guard mayHaveFrames, let document = host.document else { return [] }
     let connected = host.tree.dom.elements(
       withLocalName: "iframe", namespace: .htmlNamespace, in: document)
     order = connected
     let stillConnected = Set(connected)
-    for (element, realm) in windows where !stillConnected.contains(element) {
-      realm.detach()
+    let removed = windows.filter { !stillConnected.contains($0.key) }
+    for element in removed.keys {
       windows[element] = nil
       navigations[element] = nil
+    }
+    // The unload listeners run before the window is detached, and may change the document.
+    for realm in removed.values {
+      realm.unload()
+      realm.detach()
     }
     let added = connected.filter { windows[$0] == nil }
     for element in added {
       windows[element] = makeAboutBlankWindow(host: host, document: document, parent: parent)
     }
     return added
+  }
+
+  /// Unloads every window's document, as when the document's own is unloaded.
+  func unloadAll() {
+    for element in order {
+      windows[element]?.unload()
+    }
   }
 
   /// Detaches every window, as when the document's own window is detached.

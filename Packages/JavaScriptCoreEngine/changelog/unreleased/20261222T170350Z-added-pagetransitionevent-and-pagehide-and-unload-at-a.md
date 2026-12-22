@@ -1,0 +1,1 @@
+- Added PageTransitionEvent, and pagehide and unload at a removed iframe's windows.

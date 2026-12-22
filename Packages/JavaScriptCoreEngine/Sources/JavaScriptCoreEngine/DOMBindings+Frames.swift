@@ -104,6 +104,15 @@ extension DOMBindings {
     _ = asEntry { shared.invokeMethod("fireFrameLoad", withArguments: [handle(for: element)]) }
   }
 
+  /// Unloads the window's document after its iframes' documents: `pagehide`, then `unload`,
+  /// fire at the window from outside any script, so with this window as the entry one.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#unload-a-document-and-its-descendants
+  func unload() {
+    childWindows.unloadAll()
+    _ = asEntry { shared.invokeMethod("unloadDocument", withArguments: []) }
+  }
+
   /// Detaches the window: it has no parent or top, and its iframes' windows are detached too.
   func detach() {
     shared.setValue(true, forProperty: "detached")

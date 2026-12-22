@@ -1,2 +1,0 @@
-argument-duration-max.js sloppy
-argument-duration-max.js strict

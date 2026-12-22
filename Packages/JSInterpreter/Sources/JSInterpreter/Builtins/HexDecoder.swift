@@ -20,7 +20,8 @@ enum HexDecoder {
     return result
   }
 
-  private static func digit(_ unit: UInt16) -> UInt8? {
+  /// The value of a hexadecimal digit, or nil if the code unit is not one.
+  static func digit(_ unit: UInt16) -> UInt8? {
     switch unit {
     case 0x30...0x39: UInt8(unit - 0x30)
     case 0x41...0x46: UInt8(unit - 0x41 + 10)

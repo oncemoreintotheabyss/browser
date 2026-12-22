@@ -1,0 +1,1 @@
+- encodeURI, encodeURIComponent, decodeURI and decodeURIComponent.

@@ -11,6 +11,7 @@ The built-in library is J-4 (issue 272), arriving one family per pull request.
 What exists:
 
 - `Boolean`, `Number` (every constant, `isFinite`, `isInteger`, `isNaN`, `isSafeInteger`, and the prototype's `toExponential`, `toFixed`, `toLocaleString`, `toPrecision`, `toString`, `valueOf` through JSNumerics), `parseFloat`, `parseInt`.
+- The URI handling functions `decodeURI`, `decodeURIComponent`, `encodeURI`, and `encodeURIComponent`.
 - `Symbol` with all thirteen well-known symbols and explicit resource management's `dispose` and `asyncDispose`, `Symbol.for` and `keyFor`, and the prototype's `description`, `toString`, `valueOf`, and @@toPrimitive.
 - `String` (`fromCharCode`, `fromCodePoint`, `raw`) and String objects; the prototype's `at`, `charAt`, `charCodeAt`, `codePointAt`, `concat`, `endsWith`, `includes`, `indexOf`, `isWellFormed`, `lastIndexOf`, `localeCompare`, `normalize`, `padEnd`, `padStart`, `repeat`, `replace`, `replaceAll`, `slice`, `split`, `startsWith`, `substring`, the four case conversions, `toString`, `toWellFormed`, `trim`, `trimEnd`, `trimStart` (and Annex B's `trimLeft` and `trimRight`), `valueOf`, and @@iterator with String Iterators.
   `match`, `matchAll`, `replace`, `replaceAll`, `search`, and `split` defer to a pattern's symbol methods.

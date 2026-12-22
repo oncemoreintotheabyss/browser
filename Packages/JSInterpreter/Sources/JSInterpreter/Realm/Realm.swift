@@ -129,6 +129,7 @@ extension JSRuntime {
     installErrorBuiltins(&context)
     installArrayBuiltins(&context)
     installGlobalBuiltins(&context)
+    installURIBuiltins(&context)
     installBooleanBuiltins(&context)
     installNumberBuiltins(&context)
     installStringBuiltins(&context)

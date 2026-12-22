@@ -18,6 +18,13 @@ import Testing
     return (answered, fetch)
   }
 
+  @Test func theFetcherDecidesWhatIsBlockedAsMixedContent() {
+    let fetches = PageFetches(fetcher: PathEchoFetcher())
+
+    #expect(fetches.blocksAsMixedContent("http://example.org/"))
+    #expect(!fetches.blocksAsMixedContent("https://example.org/"))
+  }
+
   @Test func aStreamedFetchsAnswerWaitsForItsTask() async {
     let fetcher = ScriptedStreamingFetcher()
     let fetches = PageFetches(fetcher: fetcher)

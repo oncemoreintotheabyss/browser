@@ -36,6 +36,11 @@ final class PageFetches: ResourceFetching {
     fetcher.fetchSynchronously(request)
   }
 
+  /// The caller's fetcher decides what the page blocks as mixed content.
+  func blocksAsMixedContent(_ url: String) -> Bool {
+    fetcher.blocksAsMixedContent(url)
+  }
+
   func fetchStreaming(
     _ request: ResourceRequest,
     completion: @escaping @MainActor (StreamedResourceResponse?) -> Void

@@ -20,6 +20,11 @@ final class PathEchoFetcher: ResourceFetching {
     let path = URL(string: request.url)?.path() ?? ""
     return ResourceResponse(status: 200, body: Array(path.utf8), urlList: [request.url])
   }
+
+  /// Blocks every `http` URL, as a page served over `https` does.
+  func blocksAsMixedContent(_ url: String) -> Bool {
+    url.hasPrefix("http:")
+  }
 }
 
 /// Foundation's resolution of URLs, enough for a page's `Request` to resolve relative ones.

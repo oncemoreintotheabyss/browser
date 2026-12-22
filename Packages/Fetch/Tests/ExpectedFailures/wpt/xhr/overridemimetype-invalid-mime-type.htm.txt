@@ -1,2 +1,0 @@
-Bogus MIME type does not override encoding
-Bogus MIME type does not override encoding, 2

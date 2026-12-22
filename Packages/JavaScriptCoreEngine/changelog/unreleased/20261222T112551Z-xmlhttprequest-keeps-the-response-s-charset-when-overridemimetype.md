@@ -1,0 +1,1 @@
+- XMLHttpRequest keeps the response's charset when overrideMimeType() gives none.

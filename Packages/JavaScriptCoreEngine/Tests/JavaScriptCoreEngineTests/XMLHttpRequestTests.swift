@@ -47,6 +47,17 @@ import Testing
       ])
   }
 
+  /// Web IDL converts send()'s argument before the method's steps (WPT
+  /// `xhr/send-data-unexpected-tostring.htm`).
+  @Test func sendConvertsItsArgumentBeforeCheckingTheRequestsState() throws {
+    let fetcher = ManualFetcher()
+    let page = makePage(fetcher: fetcher, timers: ManualTimers())
+    try page.run("xhr-send-conversion.js")
+
+    #expect(page.messages == ["InvalidStateError"])
+    #expect(fetcher.requests.map(\.body) == [Array("inner".utf8)])
+  }
+
   @Test func openSetsTheUserNameAndPasswordOnTheURL() throws {
     let fetcher = ManualFetcher()
     try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-open-credentials.js")
@@ -181,6 +192,23 @@ import Testing
 
     #expect(page.messages == ["\"A\""])
     #expect(encodings.fallbackLabels == ["windows-1252"])
+  }
+
+  /// https://xhr.spec.whatwg.org/#final-charset takes the response's charset when the
+  /// override MIME type has none (WPT `xhr/overridemimetype-edge-cases.window.js`).
+  @Test func anOverrideWithoutACharsetKeepsTheResponsesCharset() throws {
+    let fetcher = ManualFetcher()
+    fetcher.synchronousAnswer = ResourceResponse(
+      status: 200, statusText: "OK",
+      headers: [HeaderEntry(name: "Content-Type", value: "text/plain;charset=windows-1252")],
+      body: [0xC2, 0xF0], urlList: ["https://example.org/dir/data.txt"])
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
+      url: "https://example.org/dir/page.html")
+    try page.run("xhr-override-without-charset.js")
+
+    #expect(page.messages == ["\"Âð\""])
   }
 
   @Test func aRealmWithoutAFetcherHasNoXMLHttpRequest() throws {

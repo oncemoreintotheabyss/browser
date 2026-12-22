@@ -1,0 +1,1 @@
+- XMLHttpRequest's send() converts its argument before checking the request's state.

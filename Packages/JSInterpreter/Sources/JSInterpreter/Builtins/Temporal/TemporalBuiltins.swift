@@ -10,6 +10,9 @@ extension JSRuntime {
       context.realm.globalObject, heap.propertyKey("Temporal"), .object(temporal))
     defineToStringTag(temporal, "Temporal")
     installDurationBuiltins(&context, on: temporal)
+    installInstantBuiltins(&context, on: temporal)
+    installNowBuiltins(&context, on: temporal)
+    installDateToTemporalInstant(&context)
   }
 
   /// ToIntegerIfIntegral: ToNumber, then a RangeError unless the number is

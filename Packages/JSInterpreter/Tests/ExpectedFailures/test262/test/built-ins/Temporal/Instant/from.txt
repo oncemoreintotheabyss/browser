@@ -1,5 +1,3 @@
-argument-instant.js sloppy
-argument-instant.js strict
 argument-object-tostring.js sloppy
 argument-object-tostring.js strict
 argument-string-calendar-annotation-invalid-key.js sloppy
@@ -30,14 +28,10 @@ argument-string-unknown-annotation.js sloppy
 argument-string-unknown-annotation.js strict
 argument-string.js sloppy
 argument-string.js strict
-argument-wrong-type.js sloppy
-argument-wrong-type.js strict
 argument-zoneddatetime.js sloppy
 argument-zoneddatetime.js strict
 basic.js sloppy
 basic.js strict
-builtin.js sloppy
-builtin.js strict
 instant-string-multiple-offsets.js sloppy
 instant-string-multiple-offsets.js strict
 instant-string-sub-minute-offset.js sloppy
@@ -46,16 +40,8 @@ instant-string.js sloppy
 instant-string.js strict
 leap-second.js sloppy
 leap-second.js strict
-length.js sloppy
-length.js strict
-name.js sloppy
-name.js strict
 no-fractional-minutes-hours.js sloppy
 no-fractional-minutes-hours.js strict
-not-a-constructor.js sloppy
-not-a-constructor.js strict
-prop-desc.js sloppy
-prop-desc.js strict
 subclassing-ignored.js sloppy
 subclassing-ignored.js strict
 timezone-custom.js sloppy

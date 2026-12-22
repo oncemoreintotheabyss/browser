@@ -1,0 +1,1 @@
+- Added Temporal.Instant without string parsing or time zones, Temporal.Now.instant and timeZoneId, and Date.prototype.toTemporalInstant.

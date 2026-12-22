@@ -18,8 +18,6 @@ not-a-constructor.js sloppy
 not-a-constructor.js strict
 options-read-before-algorithmic-validation.js sloppy
 options-read-before-algorithmic-validation.js strict
-options-wrong-type.js sloppy
-options-wrong-type.js strict
 prop-desc.js sloppy
 prop-desc.js strict
 round-to-days.js sloppy

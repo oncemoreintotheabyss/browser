@@ -73,6 +73,7 @@ enum Intrinsic: Hashable {
   case sharedArrayBufferPrototype
   case suppressedErrorPrototype
   case temporalDurationPrototype
+  case temporalInstantPrototype
   case typedArrayConstructor
   case typedArrayConstructorFor(TypedArrayElementType)
   case typedArrayPrototype

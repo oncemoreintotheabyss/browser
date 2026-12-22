@@ -1,2 +1,0 @@
-sign-replace.js sloppy
-sign-replace.js strict

@@ -9,8 +9,10 @@ extension JSRuntime {
     let prototype = heap.makeObject(prototype: context.realm.objectPrototype)
     _ = heap.makePersistentRoot(.object(prototype))
     context.realm.intrinsics[.temporalDurationPrototype] = prototype
-    defineConstructor(
+    let constructor = defineConstructor(
       "Duration", 0, prototype: prototype, context, on: temporal, Self.durationConstructor)
+    defineMethod(constructor, "compare", 2, context, Self.durationCompare)
+    defineMethod(constructor, "from", 1, context, Self.durationFrom)
     for (index, name) in DurationRecord.fieldNames.enumerated() {
       defineGetter(prototype, key: heap.propertyKey(name), name: name, context) {
         runtime, call throws(JSThrow) in
@@ -27,6 +29,9 @@ extension JSRuntime {
     }
     defineMethod(prototype, "abs", 0, context, Self.durationAbs)
     defineMethod(prototype, "negated", 0, context, Self.durationNegated)
+    defineMethod(prototype, "toJSON", 0, context, Self.durationToJSON)
+    defineMethod(prototype, "toLocaleString", 0, context, Self.durationToLocaleString)
+    defineMethod(prototype, "toString", 0, context, Self.durationToString)
     defineMethod(prototype, "valueOf", 0, context, Self.durationValueOf)
     defineMethod(prototype, "with", 1, context, Self.durationWith)
     defineToStringTag(prototype, "Temporal.Duration")

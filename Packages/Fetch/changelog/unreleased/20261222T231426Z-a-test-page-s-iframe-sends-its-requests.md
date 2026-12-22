@@ -1,0 +1,1 @@
+- A test page's iframe sends its requests from its own document's origin, which passes cors/remote-origin.htm, fetch-in-iframe.html, and data-url-iframe.html.

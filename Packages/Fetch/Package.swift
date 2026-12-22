@@ -66,7 +66,7 @@ let package = Package(
     .target(
       name: "WPTPageFetching",
       dependencies: [
-        "Cookies", "Fetch", "HTMLParser", "ScriptEngineInterface", "WebSecurity", "WebURL",
+        "Cookies", "DOM", "Fetch", "HTMLParser", "ScriptEngineInterface", "WebSecurity", "WebURL",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

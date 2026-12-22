@@ -1,4 +1,5 @@
 import Cookies
+import DOM
 import Fetch
 import Foundation
 import ScriptEngineInterface
@@ -142,10 +143,20 @@ public final class WPTPageFetcher: ResourceFetching {
     request.blobURLEntry = resource.blobURLEntry.map {
       BlobURLEntry(bytes: $0.bytes, type: $0.type)
     }
-    request.origin = .origin(pageURL.origin)
+    request.origin = .origin(origin(resource.origin))
     request.client = client
     request.isUnsafeRequest = true
     return request
+  }
+
+  /// The origin a request goes out from: that of the document that made it, an iframe's
+  /// own, with its port moved to this run's, or the page's when it names none.
+  private func origin(_ documentOrigin: DocumentOrigin?) -> WebURL.Origin {
+    switch documentOrigin {
+    case nil: pageURL.origin
+    case .opaque: .opaque
+    case .tuple(let serialized): WebURL(serialized).map { moved($0, toRun: true).origin } ?? .opaque
+    }
   }
 
   private func referrer(_ referrer: String) -> Referrer {

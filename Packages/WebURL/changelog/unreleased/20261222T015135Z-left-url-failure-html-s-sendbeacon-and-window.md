@@ -1,0 +1,1 @@
+- Left url/failure.html's sendBeacon() and window.open() subtests, which Fetch reports, out of WebURL's share of the file.

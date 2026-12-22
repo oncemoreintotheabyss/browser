@@ -9,11 +9,11 @@
   "path" : "url/failure.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 585
+    "not ported" : 195
   },
-  "skipped" : 585,
+  "skipped" : 195,
   "spec" : "url",
   "suite" : "wpt",
   "total" : 427,
-  "upstreamTotal" : 1012
+  "upstreamTotal" : 622
 }

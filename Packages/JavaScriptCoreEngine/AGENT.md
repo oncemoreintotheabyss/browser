@@ -56,6 +56,7 @@ They read views and buffers through the intrinsics the script captured when it r
 `TextDecoder` when the host has `TextEncodings`: each one holds the page's decoder for its encoding, which keeps its own state between streaming calls.
 `atob()` and `btoa()` when the host has `Base64Encoding` (#1551): the page's forgiving-base64 decodes and encodes, and `Base64.js` throws `InvalidCharacterError` for a failure or a code point above U+00FF.
 `fetch()` when the host has `ResourceFetching` (#1466): the page's fetcher answers a filtered response through `fetchStreaming`, and `Response`'s `url` and `redirected` come from its URL list.
+Every request a realm hands the fetcher carries its document's origin (#2283), so an iframe's requests go out from its own.
 The response's body is a stream that reads the page's body a piece at a time as it pulls (#1483); aborting the request's signal cancels the fetch in flight, or errors the body with the signal's reason and cancels the rest of it.
 An opaque response's body is hidden from the page but not cancelled, so its fetch goes on until it ends or the signal aborts it (#2178); a fetch whose response has any other null body is cancelled when it answers.
 Keepalive requests in flight share the window's 64 KiB quota of body bytes, and one that would go over it rejects with `TypeError` (#2167); a request counts until its response's body ends, fails, or is cancelled, or until its response comes when that body is null or opaque.

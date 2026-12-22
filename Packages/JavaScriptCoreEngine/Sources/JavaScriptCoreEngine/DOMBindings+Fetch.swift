@@ -1,3 +1,4 @@
+import DOM
 import JavaScriptCore
 import ScriptEngineInterface
 
@@ -22,7 +23,7 @@ extension DOMBindings {
     define("fetch") { arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 3 else { return .nothing }
       let answer = arguments.values[3]
-      fetcher.fetch(Self.request(arguments)) { [weak self] response in
+      fetcher.fetch(self.request(arguments)) { [weak self] response in
         self?.callFromHost(answer, withArguments: response.map(Self.answerArguments) ?? [])
       }
       return .nothing
@@ -32,13 +33,15 @@ extension DOMBindings {
     // `answer` gets them, returned before the call returns; empty for a network error.
     define("fetchSynchronously") { arguments in
       guard let fetcher = self.host.fetcher,
-        let response = fetcher.fetchSynchronously(Self.request(arguments))
+        let response = fetcher.fetchSynchronously(self.request(arguments))
       else { return .object(NSArray()) }
       return .object(Self.answerArguments(response) as NSArray)
     }
   }
 
-  static func request(_ arguments: NativeArguments) -> ResourceRequest {
+  /// The request `fetch(fields, headers, body, answer)` describes, from the origin of the
+  /// realm's document.
+  func request(_ arguments: NativeArguments) -> ResourceRequest {
     let fields = arguments.strings(0)
     let field = { (index: Int) in index < fields.count ? fields[index] : "" }
     let flat = arguments.strings(1)
@@ -52,7 +55,8 @@ extension DOMBindings {
       referrerPolicy: field(7), integrity: field(8), usesCORSPreflight: field(9) == "true",
       usesURLCredentials: field(10) == "true",
       blobURLEntry: fields.count > 12
-        ? ResourceBlob(bytes: ByteString.bytes(of: fields[12]), type: fields[11]) : nil)
+        ? ResourceBlob(bytes: ByteString.bytes(of: fields[12]), type: fields[11]) : nil,
+      origin: host.document.map { host.tree.dom.origin(of: $0) })
   }
 
   private static func answerArguments(_ response: ResourceResponse) -> [Any] {

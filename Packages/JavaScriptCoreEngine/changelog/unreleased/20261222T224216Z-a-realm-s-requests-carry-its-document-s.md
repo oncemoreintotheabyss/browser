@@ -1,0 +1,1 @@
+- A realm's requests carry its document's origin to the page's fetcher.

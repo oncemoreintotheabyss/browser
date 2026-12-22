@@ -12,7 +12,7 @@
     // The target and features name a window to open, and none is.
     value: function open(url = "", target = "_blank", features = "") {
       const input = bindings.usvString(url);
-      if (input !== "" && native.parseURL(input, native.documentURL()).length === 0) {
+      if (input !== "" && native.parseURL(input, native.documentBaseURL()).length === 0) {
         throw bindings.makeDOMException("SyntaxError", `"${input}" is not a valid URL`);
       }
       return null;

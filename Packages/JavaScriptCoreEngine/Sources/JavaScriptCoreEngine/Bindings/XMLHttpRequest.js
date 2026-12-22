@@ -335,7 +335,7 @@
       const isAsync = arguments.length < 3 ? true : Boolean(async);
       if (!native.isHeaderName(name)) throw makeDOMException("SyntaxError", `"${name}" is not a method`);
       if (bindings.isForbiddenMethod(name)) throw makeDOMException("SecurityError", `"${name}" is forbidden`);
-      const parsed = native.parseURL(input, native.documentURL());
+      const parsed = native.parseURL(input, native.documentBaseURL());
       if (parsed.length === 0) throw makeDOMException("SyntaxError", `"${input}" is not a valid URL`);
       if (!isAsync && (current.timeout !== 0 || current.responseType !== "")) {
         throw makeDOMException("InvalidAccessError", "A synchronous request cannot have a timeout or a response type");

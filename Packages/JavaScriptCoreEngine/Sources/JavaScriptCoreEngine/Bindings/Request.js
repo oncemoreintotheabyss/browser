@@ -109,7 +109,7 @@
       if (arguments.length < 1) throw new TypeError("Request needs an input");
       const isRequest = typeof input === "object" && input !== null && requests.has(input);
       const options = dictionary(init);
-      const base = native.documentURL();
+      const base = native.documentBaseURL();
       const page = parse(base, null);
       let request;
       let fallbackMode = null;

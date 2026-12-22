@@ -55,7 +55,7 @@
         // none of them, so it is a string.
         let body = data;
         if (body !== null && bindings.isReadableStream?.(body)) body = bindings.usvString(body);
-        const parsed = native.parseURL(input, native.documentURL());
+        const parsed = native.parseURL(input, native.documentBaseURL());
         if (parsed.length === 0) throw new TypeError(`"${input}" is not a valid URL`);
         const href = parsed[0];
         if (!href.startsWith("http:") && !href.startsWith("https:")) {

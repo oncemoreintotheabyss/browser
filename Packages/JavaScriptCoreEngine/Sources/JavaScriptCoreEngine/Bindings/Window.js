@@ -23,13 +23,40 @@
     configurable: false
   });
 
-  // A top-level window with no opener: its parent and top are itself.
+  // A top-level window's parent and top are itself; an iframe's window's are those of the
+  // window holding the iframe (`bindings.parentWindow`), and a detached window has neither.
   // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-parent
-  for (const name of ["parent", "top"]) {
-    Object.defineProperty(globalThis, name, {
-      get() { return globalThis; }, enumerable: true, configurable: true
-    });
-  }
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-top
+  Object.defineProperty(globalThis, "parent", {
+    get() {
+      if (bindings.detached) return null;
+      return bindings.parentWindow ?? globalThis;
+    },
+    enumerable: true,
+    configurable: true
+  });
+  Object.defineProperty(globalThis, "top", {
+    get() {
+      if (bindings.detached) return null;
+      return bindings.parentWindow === undefined ? globalThis : bindings.parentWindow.top;
+    },
+    enumerable: true,
+    configurable: true
+  });
+
+  // [Replaceable] readonly attribute unsigned long length: the window's child windows.
+  // Indexed access to them (`window[0]`) is not modelled.
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-length
+  Object.defineProperty(globalThis, "length", {
+    get() { return native.frameCount?.() ?? 0; },
+    set(value) {
+      Object.defineProperty(globalThis, "length", {
+        value, writable: true, enumerable: true, configurable: true
+      });
+    },
+    enumerable: true,
+    configurable: true
+  });
   Object.defineProperty(globalThis, "opener", {
     value: null, writable: true, enumerable: true, configurable: true
   });

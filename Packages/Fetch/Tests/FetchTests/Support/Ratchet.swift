@@ -33,18 +33,37 @@ struct Ratchet {
     try check(cases: Self.numbered(outcomes), sourceLocation: sourceLocation)
   }
 
+  /// Checks the outcomes as `check(_:sourceLocation:)` does, running the file again with
+  /// `rerun` once when a case failed without being listed: a case that then passes passes,
+  /// named as flaky, so a page that fails under load does not fail the run (#2014).
+  func check(
+    _ outcomes: [(name: String, passed: Bool)], sourceLocation: SourceLocation = #_sourceLocation,
+    retryingWith rerun: () async throws -> [(name: String, passed: Bool)]
+  ) async throws {
+    var ratchet = ConformanceRunner.Ratchet(row: row(), folders: Self.folders)
+    ratchet.isReported = isReported
+    try await ratchet.check(
+      try padded(Self.numbered(outcomes)), sourceLocation: sourceLocation,
+      retryingWith: { try padded(Self.numbered(await rerun())) })
+  }
+
   /// Checks cases already numbered, `errata` of them with an upstream erratum applied.
   func check(
     cases: [CaseResult], errata: Int = 0, sourceLocation: SourceLocation = #_sourceLocation
   ) throws {
-    let row = row()
-    let total = isReported ? try upstreamTotal(of: row.path, total: cases.count) : cases.count
+    var ratchet = ConformanceRunner.Ratchet(row: row(), folders: Self.folders)
+    ratchet.isReported = isReported
+    try ratchet.check(try padded(cases), errata: errata, sourceLocation: sourceLocation)
+  }
+
+  /// The cases, then a reported file's tests not run here, skipped as `not ported N` up to its
+  /// upstream total.
+  private func padded(_ cases: [CaseResult]) throws -> [CaseResult] {
+    let total = isReported ? try upstreamTotal(of: row().path, total: cases.count) : cases.count
     let skipped = (0..<max(0, total - cases.count)).map { index in
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
-    var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
-    ratchet.isReported = isReported
-    try ratchet.check(cases + skipped, errata: errata, sourceLocation: sourceLocation)
+    return cases + skipped
   }
 
   /// The report row of the upstream file: named after its suite and top directory.

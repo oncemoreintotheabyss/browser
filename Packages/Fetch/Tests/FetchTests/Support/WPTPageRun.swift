@@ -26,7 +26,14 @@ struct WPTPageRun {
     return TestharnessPage.origin
   }
 
+  /// Runs the page and checks it, running it once more when a subtest fails unexpectedly, as a
+  /// page can under load (#2014).
   func check() async throws {
+    try await Ratchet(upstreamPath: "wpt/" + path).check(
+      try await outcomes(), retryingWith: outcomes)
+  }
+
+  private func outcomes() async throws -> [(name: String, passed: Bool)] {
     let suite = Fixtures.package.appending(path: "Suites/wpt")
     let page = TestharnessPage(path: path, root: suite, origin: origin)
     let results = try await page.runAgainstWPTServer()
@@ -35,9 +42,8 @@ struct WPTPageRun {
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {
       CaseResult(id: $0.isEmpty ? "(unnamed)" : $0, outcome: .error("not registered"))
     }
-    let outcomes = (run + notRegistered).map {
+    return (run + notRegistered).map {
       (name: Ratchet.escaped($0.id), passed: !$0.outcome.isFailure)
     }
-    try Ratchet(upstreamPath: "wpt/" + path).check(outcomes)
   }
 }

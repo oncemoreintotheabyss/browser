@@ -47,6 +47,7 @@ Test support, the `WPTPageFetching` library, for other packages' test targets on
 
 - `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
 - `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through, by way of a `Fetcher` (see Conformance).
+  Each request goes out from the origin its `ResourceRequest` carries, an iframe's document's own (#2283), or the page's when it carries none; the client stays the page's.
 - `WPTServerError`, what they throw.
 - `PageHeaderRules`: Fetch's header rules as `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
 

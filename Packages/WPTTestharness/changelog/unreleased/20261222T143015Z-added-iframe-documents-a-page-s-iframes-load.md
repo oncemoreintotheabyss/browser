@@ -1,0 +1,1 @@
+- Added iframe documents: a page's iframes load their src or srcdoc, fetched through the run's fetcher or read from the checkout, with their scripts run, and the window's load waits for them.

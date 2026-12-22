@@ -1,0 +1,51 @@
+import DocumentParser
+import Foundation
+import PageScripts
+import ScriptEngineInterface
+
+/// An iframe's document, once the page has its markup: parsed into the window its navigation
+/// makes, its scripts run there as the page's own are, then `DOMContentLoaded` and `load` in
+/// the window and the iframe's `load`.
+@MainActor
+struct FrameDocument {
+  let html: String
+
+  /// The document's URL.
+  let url: String
+
+  /// The URL its scripts' `src` resolve against when they are read from the checkout.
+  let baseURL: String
+
+  /// Loads the document into the window `navigation` makes, then finishes the navigation.
+  /// A navigation abandoned since only finishes. The window's own script errors are its
+  /// window's: the harness of the page does not see them. Nor does it see the window's own
+  /// `testharnessreport.js`, which is not run, so that only the page reports results.
+  func load(into navigation: FrameNavigation, page: TestharnessPage) {
+    guard let window = navigation.makeWindow() else { return navigation.finish() }
+    let scripts = ((try? PageScriptFiles(page: scriptPage(of: page)).sources(for: html)) ?? [:])
+      .filter { !$0.value.url.hasSuffix(PageScriptFiles.reportPath) }
+    var runner = PageScriptRunner(
+      realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
+      document: window.host)
+    var tree = DocumentTree()
+    let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
+    tree.dom.setURL(url, of: document)
+    if url == "about:srcdoc" { tree.dom.setAboutBaseURL(baseURL, of: document) }
+    runner.finishParsing(in: &tree)
+    window.host.tree = tree
+    window.host.document = document
+    try? window.realm.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))
+    navigation.finish()
+  }
+
+  /// The page whose files the document's scripts are read from: the one at `baseURL`, on
+  /// the same checkout as `page`.
+  private func scriptPage(of page: TestharnessPage) -> TestharnessPage {
+    guard let base = URL(string: baseURL), let scheme = base.scheme, let host = base.host()
+    else { return page }
+    let port = base.port.map { ":\($0)" } ?? ""
+    let path = String(base.path(percentEncoded: false).dropFirst())
+    return TestharnessPage(
+      path: path, root: page.root, resources: page.resources, origin: "\(scheme)://\(host)\(port)")
+  }
+}

@@ -17,6 +17,9 @@ Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharne
 
 Timers run on a virtual clock (`VirtualTimers`), and the page's `Date.now()`, `new Date()`, and `performance.now()` move with it (`PageClock`); the real time the run waits for the network does not count (`PageClockOffset`).
 
+An iframe's `src` or `srcdoc` loads into its window (`PageFrames`, issue 2220): a `src` is fetched through the run's fetcher when it has one, or read from the checkout as the server would serve it (with its substitutions; nothing for a `.py` handler or another site); the document is parsed with its scripts run by `PageScripts` in the window's realm, its own `testharnessreport.js` left out so only the page reports, `DOMContentLoaded` and `load` fire in it, and then the iframe's `load` fires, all as one task of the page's run.
+A `srcdoc` document's relative URLs resolve against the page's URL, not its parent's.
+
 Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.
 
 ## Contract

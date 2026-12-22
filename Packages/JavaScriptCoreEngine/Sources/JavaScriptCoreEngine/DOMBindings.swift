@@ -77,6 +77,8 @@ final class DOMBindings {
     "Blob",
     "FileList",
     "FileReader",
+    "InputValueSanitization",
+    "FormEntryList",
     "FormData",
     "Forms",
     "URLSearchParams",

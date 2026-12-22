@@ -1,5 +1,5 @@
-// FormData: an ordered list of entries whose values are strings or Files. Made from a form
-// element is not here yet; the constructor takes no form.
+// FormData: an ordered list of entries whose values are strings or Files, empty or made from
+// a form's entry list (FormEntryList.js).
 // https://xhr.spec.whatwg.org/#interface-formdata
 (function (native, bindings) {
   "use strict";
@@ -29,14 +29,42 @@
     return [key, bindings.makeFile(blob.bytes, fileName, blob.type, lastModified)];
   }
 
+  // The handle of `value` as Web IDL converts it to `interfaceName`: an element in the HTML
+  // namespace, with one of `localNames` when they are given.
+  function htmlElementHandle(value, localNames, interfaceName) {
+    let handle;
+    try {
+      handle = bindings.handle(value);
+    } catch {
+      throw new TypeError(`The argument is not an ${interfaceName}`);
+    }
+    const isHTML = native.nodeType(handle) === 1 && native.namespaceURI(handle) === "http://www.w3.org/1999/xhtml";
+    if (!isHTML || (localNames !== null && !localNames.includes(native.localName(handle)))) {
+      throw new TypeError(`The argument is not an ${interfaceName}`);
+    }
+    return handle;
+  }
+
   function needs(count, given, method) {
     if (given < count) throw new TypeError(`FormData.${method} needs ${count} arguments`);
   }
 
   class FormData {
-    constructor(form = undefined, submitter = undefined) {
-      if (form !== undefined) throw new TypeError("FormData from a form is not supported");
-      lists.set(this, []);
+    // https://xhr.spec.whatwg.org/#dom-formdata
+    constructor(form = undefined, submitter = null) {
+      if (form === undefined) {
+        lists.set(this, []);
+        return;
+      }
+      const formHandle = htmlElementHandle(form, ["form"], "HTMLFormElement");
+      const submitterHandle = submitter === null || submitter === undefined ? null : htmlElementHandle(submitter, null, "HTMLElement");
+      if (submitterHandle !== null) {
+        if (!bindings.isSubmitButton(submitterHandle)) throw new TypeError("The submitter is not a submit button");
+        if (bindings.formOwner(submitterHandle) !== formHandle) {
+          throw bindings.makeDOMException("NotFoundError", "The submitter is not in the form");
+        }
+      }
+      lists.set(this, bindings.constructEntryList(formHandle, submitterHandle));
     }
 
     append(name, value, filename = undefined) {

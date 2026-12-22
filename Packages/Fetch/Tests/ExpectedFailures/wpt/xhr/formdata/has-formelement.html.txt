@@ -1,3 +1,0 @@
-testFormDataHasFromEmptyForm
-testFormDataHasFromForm
-testFormDataHasFromFormNull

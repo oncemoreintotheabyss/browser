@@ -24,12 +24,14 @@
   }
 
   // Defines the `on<type>` attribute on an interface's prototype, its accessors named as Web
-  // IDL names them and throwing for an object `isInstance` does not accept.
-  bindings.defineEventHandler = function (constructor, type, isInstance) {
+  // IDL names them and throwing for an object `isInstance` does not accept. `targetOf` gives
+  // the event target an accepted object stands for: itself, but the window for whatever
+  // JavaScriptCore passes a global accessor as `this`.
+  bindings.defineEventHandler = function (constructor, type, isInstance, targetOf = (object) => object) {
     const name = `on${type}`;
     const checked = (object) => {
       if (!isInstance(object)) throw new TypeError("Illegal invocation");
-      return object;
+      return targetOf(object);
     };
     const accessors = {
       get [name]() {

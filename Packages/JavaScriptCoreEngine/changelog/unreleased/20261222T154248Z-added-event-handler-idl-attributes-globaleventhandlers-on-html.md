@@ -1,0 +1,1 @@
+- Added event handler IDL attributes: GlobalEventHandlers on HTML elements, the document, and the window, and WindowEventHandlers on the window.

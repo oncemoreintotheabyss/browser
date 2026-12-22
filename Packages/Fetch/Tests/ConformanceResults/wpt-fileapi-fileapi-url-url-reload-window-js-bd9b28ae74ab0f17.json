@@ -2,7 +2,7 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 3,
+  "expectedFailures" : 2,
   "name" : "wpt FileAPI",
   "package" : "Fetch",
   "passing" : 0,
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "FileAPI",
   "suite" : "wpt",
-  "total" : 3,
-  "upstreamTotal" : 3
+  "total" : 2,
+  "upstreamTotal" : 2
 }

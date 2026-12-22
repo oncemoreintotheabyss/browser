@@ -25,6 +25,14 @@ final class WPTStreamedBody: ResourceBodyReading {
     }
   }
 
+  /// An opaque response's body, hidden from the page: the page reads none of it, but it is
+  /// read from the connection all the same until it ends or the page cancels, as a browser
+  /// goes on fetching it, so aborting the request is what closes the connection (#2162).
+  init(hiding body: ResponseBody?) {
+    pieces = [.end]
+    if case .stream(let stream) = body { reading = Task { await self.drain(stream) } }
+  }
+
   func read(completion: @escaping @MainActor (ResourceBodyPiece) -> Void) {
     guard !isCancelled else { return }
     guard !pieces.isEmpty else {
@@ -59,6 +67,15 @@ final class WPTStreamedBody: ResourceBodyReading {
       add(.end)
     } catch {
       add(.failure)
+    }
+  }
+
+  /// Reads `stream` to its end, dropping what it reads, until the page cancels.
+  private func drain(_ stream: AsyncThrowingStream<[UInt8], any Error>) async {
+    do {
+      for try await _ in stream where isCancelled { return }
+    } catch {
+      return
     }
   }
 

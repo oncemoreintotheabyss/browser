@@ -1,0 +1,1 @@
+- Stopped counting the real time a test page waits for the network on its clock, so a fetch takes no time on Date.now() as on its timers.

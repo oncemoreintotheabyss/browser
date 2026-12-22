@@ -1,6 +1,7 @@
 /// The clock a page reads, kept with its virtual timers: `Date.now()`, and `performance.now()`,
-/// which reads it, give the wall clock plus the time the timers have skipped, so a page that
-/// waits for the clock to pass a time sees it pass when its timers say it has.
+/// which reads it, give the wall clock plus the time the timers have skipped (less the time
+/// spent waiting for the network: `PageClockOffset`), so a page that waits for the clock to
+/// pass a time sees it pass when its timers say it has.
 enum PageClock {
   /// Run before the page's scripts: wraps `Date.now()`, and the `Date` constructor called with
   /// no arguments or as a function, keeping its prototype, statics, `name`, and `length`; and

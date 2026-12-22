@@ -1,0 +1,1 @@
+- Added HTMLElement's click(), which activates a submit button and submits its form.

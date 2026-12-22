@@ -100,6 +100,9 @@
     get hidden() { return this.hasAttribute("hidden"); }
     set hidden(value) { this.toggleAttribute("hidden", Boolean(value)); }
     get dataset() { return bindings.dataset(this); }
+
+    // Activation.js
+    click() { bindings.click(node(this)); }
   }
 
   bindings.expose("Element", Element);

@@ -1,1 +1,0 @@
-The constructed FormData object should contain in-tree-order entries for an activated Image Button submitter

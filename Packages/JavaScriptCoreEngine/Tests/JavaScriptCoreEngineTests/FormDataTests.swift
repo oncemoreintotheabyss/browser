@@ -47,6 +47,22 @@ import Testing
     )
   }
 
+  @Test func clickFiresASyntheticClickThatActivatesASubmitButton() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("click.js")
+
+    #expect(
+      page.messages == [
+        "click:map:true:true:true:false submit:map formdata:kept,yes|map.x,0|map.y,0",
+        "click:go:true:true:true:false submit:go",
+        "click:plain:true:true:true:false",
+        "",
+        "click:label:true:true:true:false submit:go",
+        "click:go:true:true:true:false",
+      ]
+    )
+  }
+
   @Test func buildingAFormsEntryListFiresFormdataAtTheForm() throws {
     let page = DocumentPage("bindings.html")
     try page.run("formdata-event.js")

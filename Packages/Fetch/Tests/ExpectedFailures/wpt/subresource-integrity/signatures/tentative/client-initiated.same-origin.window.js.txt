@@ -1,0 +1,8 @@
+`fetch()`: Invalid signature, malformed integrity check: blocked.
+`fetch()`: Invalid signature, matching integrity check: blocked.
+`fetch()`: Invalid signature, mismatched integrity check: blocked.
+`fetch()`: Invalid signature, one valid integrity check: blocked.
+`fetch()`: No signature, valid integrity check: blocked.
+`fetch()`: Valid signature, matching integrity check: loads.
+`fetch()`: Valid signature, mismatched integrity check: blocked.
+`fetch()`: Valid signature, one valid integrity check: loads.

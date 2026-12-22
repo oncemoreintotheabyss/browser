@@ -54,6 +54,8 @@ enum Intrinsic: Hashable {
   case bigIntPrototype
   case dataViewPrototype
   case datePrototype
+  /// %eval%, which a call written `eval(...)` compares its callee with.
+  case eval
   case finalizationRegistryPrototype
   case functionConstructor
   case generatorFunctionPrototype

@@ -1,2 +1,1 @@
-12.10.1-10-s.js strict
 12.10.1-12-s.js sloppy

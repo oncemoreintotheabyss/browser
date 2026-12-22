@@ -1,9 +1,2 @@
 12.2.1-11.js sloppy
-12.2.1-18-s.js strict
-12.2.1-19-s.js strict
-12.2.1-2-s.js strict
-12.2.1-3-s.js strict
-12.2.1-4-s.js strict
-12.2.1-7-s.js strict
-12.2.1-8-s.js strict
 binding-resolution.js sloppy

@@ -1,4 +1,3 @@
 export.js module
 global-env-rec-eval.js sloppy
-global-env-rec-eval.js strict
 import.js module

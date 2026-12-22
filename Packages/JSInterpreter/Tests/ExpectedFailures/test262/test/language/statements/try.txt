@@ -1,5 +1,3 @@
-catch-parameter-boundnames-restriction-arguments-eval-throws.js strict
-catch-parameter-boundnames-restriction-eval-eval-throws.js strict
 completion-values.js sloppy
 completion-values.js strict
 cptn-catch-empty-break.js sloppy

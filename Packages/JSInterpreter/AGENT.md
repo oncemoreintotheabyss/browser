@@ -46,7 +46,8 @@ What exists:
   The await dictionary proposal's `allKeyed` and `allSettledKeyed` are not here.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 - `eval` as indirect eval (#867), through JSBytecode's `compileIndirectEval`: a construct the compiler does not support yet throws an `Error`, never a SyntaxError.
-  Direct eval is #440: until then a call `eval(...)` in strict code, at a Script's top level, or in sloppy code where no reference passes through it, runs as indirect eval, so its code is sloppy unless it says otherwise and sees only globals.
+- Direct eval: a `directEval` instruction whose callee is the realm's %eval% compiles its argument with JSBytecode's `compileDirectEval` against the instruction's site, and runs it as an arrow function made at the call would, with the caller's `this`, `new.target`, home object, and innermost environment.
+  Sloppy direct eval declaring a `var` or function inside a function throws an `Error` until #2106; so does any reference past such a call, at compile time.
 
 ## Contract
 

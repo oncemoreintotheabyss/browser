@@ -1,4 +1,3 @@
 named-eval-var-scope-syntax-err.js sloppy
 named-reassign-fn-name-in-body-in-eval.js sloppy
-named-strict-error-reassign-fn-name-in-body-in-eval.js strict
 nameless-eval-var-scope-syntax-err.js sloppy

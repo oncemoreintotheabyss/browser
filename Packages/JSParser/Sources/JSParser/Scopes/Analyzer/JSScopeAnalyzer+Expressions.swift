@@ -32,7 +32,7 @@ extension JSScopeAnalyzer {
     case .conditionalExpression(let test, let consequent, let alternate):
       visit(test, consequent, alternate)
     case .identifier: reference(nodeID, access: .read)
-    case .importExpression(let source, let options): visit(source, options)
+    case .importExpression(let source, let options, _): visit(source, options)
     case .logicalExpression(_, let left, let right): visit(left, right)
     case .memberExpression(let object, let property, let isComputed, _):
       visitMember(object: object, property: property, isComputed: isComputed)

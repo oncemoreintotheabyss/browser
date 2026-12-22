@@ -78,3 +78,11 @@ public enum JSMetaPropertyKind: String, Sendable, CaseIterable {
   case importMeta = "import.meta"
   case newTarget = "new.target"
 }
+
+/// The phase an `importExpression` asks for: `import(...)` evaluates the
+/// module, `import.source(...)` asks for its source object (the source phase
+/// imports proposal, ESTree's `ImportExpression.phase`).
+public enum JSImportPhase: String, Sendable, CaseIterable {
+  case evaluation
+  case source
+}

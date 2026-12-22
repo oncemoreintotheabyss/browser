@@ -25,6 +25,10 @@ public enum Instruction: Hashable, Sendable {
   /// already evaluated); the destination gets the promise of the module's
   /// namespace object.
   case importCall(Register, Register, Register)
+  /// `import.source(specifier)`: destination, specifier (already
+  /// evaluated); the destination gets the promise of the module's source
+  /// object.
+  case importSourceCall(Register, Register)
   /// The callee's [[Environment]].
   case loadClosureEnvironment(Register)
   /// Throws a ReferenceError naming the binding if the register is empty.

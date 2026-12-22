@@ -76,11 +76,12 @@ extension JSParser {
     return makeNode(.superExpression, from: start)
   }
 
-  /// `import(source)`, `import(source, options)`, or `import.meta`.
+  /// `import(source)`, `import(source, options)`, `import.source(source)`, or `import.meta`.
   private mutating func parseImportExpression() throws(JSSyntaxError) -> JSNodeID {
     let start = startOffset
     try advance()
     if try eat(.dot) {
+      if isSourcePhase { return try parseImportSourceCall(from: start) }
       guard isKeyword(.meta) else { throw unexpectedToken() }
       guard isModule else {
         throw syntaxError("'import.meta' is only allowed in a module", at: start)
@@ -96,7 +97,26 @@ extension JSParser {
       _ = try eat(.comma)
     }
     try expect(.rightParenthesis)
-    return makeNode(.importExpression(source: source, options: options), from: start)
+    return makeNode(
+      .importExpression(source: source, options: options, phase: .evaluation), from: start)
+  }
+
+  /// Whether the token after `import.` is `source`, written without escapes.
+  private var isSourcePhase: Bool {
+    guard case .identifierName(let name) = token.kind else { return false }
+    return name.name == "source" && !name.containsEscape
+  }
+
+  /// `import.source(source)`, after `import.`: one argument, no options and no
+  /// trailing comma.
+  ///
+  /// Source phase imports: <https://tc39.es/proposal-source-phase-imports/#sec-import-calls>
+  private mutating func parseImportSourceCall(from start: Int) throws(JSSyntaxError) -> JSNodeID {
+    try advance()
+    try expect(.leftParenthesis)
+    let source = try parseAssignmentAllowingIn()
+    try expect(.rightParenthesis)
+    return makeNode(.importExpression(source: source, options: nil, phase: .source), from: start)
   }
 
   // MARK: Literals

@@ -1,0 +1,1 @@
+- Parsed import.source() calls as an import expression with phase source.

@@ -82,7 +82,7 @@ program [0..<339] sourceType=module isStrict=true
         body: []
     expressionStatement [299..<321] isDirective=false
       expression: awaitExpression [299..<320]
-        argument: importExpression [305..<320]
+        argument: importExpression [305..<320] phase=evaluation
           source: stringLiteral [312..<315] value="g"
           options: objectExpression [317..<319]
             properties: []

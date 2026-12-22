@@ -10,6 +10,9 @@ extension JSRuntime {
     case .importCall(let destination, let specifier, let options):
       let promise = importCall(value(specifier, state), value(options, state), state)
       set(destination, state, .object(promise))
+    case .importSourceCall(let destination, let specifier):
+      let promise = importSourceCall(value(specifier, state), state)
+      set(destination, state, .object(promise))
     case .loadImportMeta(let destination):
       set(destination, state, try importMeta(state))
     default: try executeDisposal(instruction, &state)

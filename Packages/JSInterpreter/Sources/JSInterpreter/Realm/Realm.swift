@@ -52,6 +52,7 @@ enum Intrinsic: Hashable {
   case bigIntPrototype
   case dataViewPrototype
   case datePrototype
+  case disposableStackPrototype
   /// %eval%, which a call written `eval(...)` compares its callee with.
   case eval
   case finalizationRegistryPrototype
@@ -69,6 +70,7 @@ enum Intrinsic: Hashable {
   case setPrototype
   case sharedArrayBufferConstructor
   case sharedArrayBufferPrototype
+  case suppressedErrorPrototype
   case typedArrayConstructor
   case typedArrayConstructorFor(TypedArrayElementType)
   case typedArrayPrototype
@@ -159,6 +161,7 @@ extension JSRuntime {
     installAsyncFromSyncIteratorPrototype(&context)
     installAsyncGeneratorFunctionBuiltins(&context)
     installProxyBuiltins(&context)
+    installDisposableStackBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

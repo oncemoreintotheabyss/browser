@@ -17,6 +17,7 @@ extension JSRuntime {
       defineErrorConstructor(kind, prototype, error, context)
     }
     installAggregateError(error, &context)
+    installSuppressedError(error, &context)
   }
 
   /// The constructor keeps its kind's position in `ErrorKind.allCases` as

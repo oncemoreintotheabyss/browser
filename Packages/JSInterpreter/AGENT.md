@@ -17,8 +17,10 @@ What exists:
   `match`, `matchAll`, `replace`, `replaceAll`, `search`, and `split` defer to a pattern's symbol methods.
 - `RegExp` on JSRegExp's matcher: the constructor, `RegExp.escape`, @@species, regular expression literals, every accessor and method of RegExp.prototype (`exec`, `test`, `toString`, the flags, `source`, @@match, @@matchAll, @@replace, @@search, @@split), match indices (`d`), named groups, and RegExp String Iterators.
   Annex B's `compile` and the legacy static properties (`RegExp.$1` to `$9`, `input`, `lastMatch`, `lastParen`, `leftContext`, `rightContext`, and their aliases), as the legacy RegExp features proposal specifies them.
-- `Error`, the six NativeErrors, and `AggregateError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
+- `Error`, the six NativeErrors, `AggregateError`, and `SuppressedError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
+- `DisposableStack` with `adopt`, `defer`, `dispose` (also @@dispose), `disposed`, `move`, and `use`, on DisposeCapability Records (`DisposeCapability.swift`) that `using` declarations are to share.
+  A capability is an object no script can reach, its resources in internal slots.
 - `Reflect`, all thirteen functions.
 - Annex B's `escape` and `unescape`.
 - `Proxy` and `Proxy.revocable`, with every trap and its invariant checks, proxies anywhere on a prototype chain, and IsArray and GetFunctionRealm through proxies.

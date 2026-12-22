@@ -34,6 +34,18 @@ enum InternalSlotKind: UInt8 {
   case dataView
   /// [[DateValue]] in `values[0]`: a time value, NaN for an invalid date.
   case dateValue
+  /// A DisposableStack: [[DisposableState]] in `values[0]` (true once
+  /// disposed) and [[DisposeCapability]], a `disposeCapability` object, in
+  /// `values[1]`.
+  case disposableStack
+  /// The record the closure DisposableStack.prototype.adopt makes
+  /// captures: the value in `values[0]` and onDispose in `values[1]`.
+  case disposableStackAdopt
+  /// A DisposeCapability Record's [[DisposableResourceStack]]: each
+  /// DisposableResource Record as three values, [[ResourceValue]],
+  /// [[DisposeMethod]], and [[Hint]] (true for async-dispose), oldest
+  /// first.
+  case disposeCapability
   /// What an `import()` goes on with: its promise in `values[0]` and the
   /// module's number in `values[1]`.
   case dynamicImport

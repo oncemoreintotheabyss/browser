@@ -33,7 +33,12 @@ package struct TestServerAccess: Sendable {
   /// Whether `host` is one of the domains or a subdomain of one.
   func serves(_ host: WebURL.Host) -> Bool {
     guard case .domain(let name) = host else { return false }
-    return domains.contains { name == $0 || name.hasSuffix(".\($0)") }
+    return serves(name: name)
+  }
+
+  /// Whether the domain `name` is one of the domains or a subdomain of one.
+  func serves(name: String) -> Bool {
+    domains.contains { name == $0 || name.hasSuffix(".\($0)") }
   }
 
   /// Sends `host` as the TLS server name, since the connection goes to an address, and

@@ -117,6 +117,7 @@ struct WPTFetchClassesTests {
     "fetch/api/redirect/redirect-upload.h2.any.js",
     "fetch/api/request/forbidden-method.any.js",
     "fetch/api/request/multi-globals/construct-in-detached-frame.window.js",
+    "fetch/api/request/request-bad-port.any.js",
     "fetch/api/request/request-clone-readable-stream-body.any.js",
     "fetch/api/request/request-clone.sub.html",
     "fetch/api/request/request-constructor-init-body-override.any.js",

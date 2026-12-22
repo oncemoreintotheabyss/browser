@@ -22,19 +22,27 @@ public final class WPTPageFetcher: ResourceFetching {
   /// A fetcher for the page at `pageURL` (`TestharnessPage.url`), against `server`, trusting
   /// the certificate authority in `wptFolder` (the caller's `Suites/wpt`). `javaScriptSyntax`
   /// is what opaque-response blocking asks whether a body parses as a script; without one,
-  /// every body that is not JSON counts as a script.
+  /// every body that is not JSON counts as a script. `proxyAutoConfiguration` is the page's
+  /// proxy auto-configuration file (`WPTServer.proxyAutoConfiguration(path:wptFolder:)`),
+  /// which sends its requests through wptserve as a proxy; without one they go direct.
   public init(
     pageURL: String,
     server: WPTServer,
     wptFolder: URL,
-    javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil
+    javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil,
+    proxyAutoConfiguration: ProxyAutoConfiguration? = nil
   ) throws {
     let usual = ["http": [8000, 8001], "https": [8443, 8444], "h2": [9000]]
     let ports = usual.flatMap { scheme, ports in
       zip(ports, server.ports[scheme] ?? []).map { (usual: $0, run: $1) }
     }
     self.ports = ports
-    let network = try server.network(wptFolder: wptFolder)
+    var network = try server.network(wptFolder: wptFolder)
+    if let proxyAutoConfiguration {
+      var settings = ProxySettings.none
+      settings.autoConfiguration = proxyAutoConfiguration
+      network.proxySettings = settings
+    }
     fetcher = Fetcher(
       network: UsualPortsNetwork(network: WPTResendingNetwork(network: network), ports: ports),
       cookieStore: InMemoryCookieStore(),

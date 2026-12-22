@@ -1,3 +1,5 @@
+import Fetch
+import Foundation
 import JavaScriptCoreEngine
 import Testing
 import WPTPageFetching
@@ -9,6 +11,7 @@ extension TestharnessPage {
   @MainActor
   func runAgainstWPTServer() async throws -> TestharnessResults {
     let server = try #require(WPTServer.current)
+    let fetcher = try await pageFetcher(server)
     let slots = WPTPageSlots.shared
     await slots.take()
     do {
@@ -16,7 +19,7 @@ extension TestharnessPage {
         engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
         computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-        base64: PageBase64(), fetcher: try pageFetcher(server))
+        base64: PageBase64(), fetcher: fetcher)
       await slots.give()
       return results
     } catch {
@@ -25,11 +28,28 @@ extension TestharnessPage {
     }
   }
 
-  /// This package's fetcher for the page, with JSParser for opaque-response blocking.
+  /// This package's fetcher for the page, with JSParser for opaque-response blocking, and the
+  /// proxy auto-configuration file a script test's `// META: pac=` names.
   @MainActor
-  private func pageFetcher(_ server: WPTServer) throws -> WPTPageFetcher {
-    try WPTPageFetcher(
-      pageURL: url, server: server, wptFolder: Fixtures.suites.appending(path: "wpt"),
-      javaScriptSyntax: JSParserSyntaxCheck())
+  private func pageFetcher(_ server: WPTServer) async throws -> WPTPageFetcher {
+    let wptFolder = Fixtures.suites.appending(path: "wpt")
+    var proxyAutoConfiguration: ProxyAutoConfiguration?
+    if let path = try proxyAutoConfigurationPath() {
+      proxyAutoConfiguration = try await server.proxyAutoConfiguration(
+        path: path, wptFolder: wptFolder)
+    }
+    return try WPTPageFetcher(
+      pageURL: url, server: server, wptFolder: wptFolder,
+      javaScriptSyntax: JSParserSyntaxCheck(), proxyAutoConfiguration: proxyAutoConfiguration)
+  }
+
+  /// The value of a script test's `// META: pac=` line, among the comment lines it starts
+  /// with; nil for a page, or a script without one.
+  private func proxyAutoConfigurationPath() throws -> String? {
+    guard path.hasSuffix(".js") else { return nil }
+    let source = try String(contentsOf: root.appending(path: path), encoding: .utf8)
+    let comments = source.split(separator: "\n").prefix { $0.hasPrefix("//") }
+    let prefix = "// META: pac="
+    return comments.first { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) }
   }
 }

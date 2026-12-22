@@ -1,5 +1,5 @@
 extension WPTXMLHttpRequestTests {
-  /// The `xhr/` files that need no frames, workers, or XHTML parsing.
+  /// The `xhr/` files that need no workers, popups, sandboxed frames, or XHTML parsing.
   /// `access-control-basic-allow-preflight-cache-timeout.any.js` is not run: its preflight cache
   /// entry expires on the wall clock while the page waits on its virtual clock, so it passes or
   /// fails by load (#1703).
@@ -149,11 +149,20 @@ extension WPTXMLHttpRequestTests {
     "xhr/open-send-during-error.any.js",
     "xhr/open-send-open.htm",
     "xhr/open-sync-open-send.htm",
+    "xhr/open-url-about-blank-window.htm",
     "xhr/open-url-base-inserted-after-open.htm",
     "xhr/open-url-base-inserted.htm",
     "xhr/open-url-base.htm",
     "xhr/open-url-encoding.htm",
     "xhr/open-url-fragment.htm",
+    "xhr/open-url-javascript-window-2.htm",
+    "xhr/open-url-javascript-window.htm",
+    "xhr/open-url-multi-window-2.htm",
+    "xhr/open-url-multi-window-3.htm",
+    "xhr/open-url-multi-window-4.htm",
+    "xhr/open-url-multi-window-5.htm",
+    "xhr/open-url-multi-window-6.htm",
+    "xhr/open-url-multi-window.htm",
     "xhr/open-user-password-non-same-origin.htm",
     "xhr/over-1-meg.any.js",
     "xhr/overridemimetype-blob.html",
@@ -214,6 +223,7 @@ extension WPTXMLHttpRequestTests {
     "xhr/send-conditional-cors.htm",
     "xhr/send-conditional.htm",
     "xhr/send-content-type-charset.htm",
+    "xhr/send-content-type-string.htm",
     "xhr/send-data-arraybuffer.any.js",
     "xhr/send-data-arraybufferview.any.js",
     "xhr/send-data-blob.htm",
@@ -226,6 +236,7 @@ extension WPTXMLHttpRequestTests {
     "xhr/send-document-lone-surrogate.html",
     "xhr/send-entity-body-basic.htm",
     "xhr/send-entity-body-document-bogus.htm",
+    "xhr/send-entity-body-document.htm",
     "xhr/send-entity-body-empty.htm",
     "xhr/send-entity-body-get-head-async.htm",
     "xhr/send-entity-body-get-head.htm",
@@ -290,8 +301,10 @@ extension WPTXMLHttpRequestTests {
     "xhr/xmlhttprequest-eventtarget.htm",
     "xhr/xmlhttprequest-network-error-sync.htm",
     "xhr/xmlhttprequest-network-error.htm",
+    "xhr/xmlhttprequest-sync-block-defer-scripts.html",
     "xhr/xmlhttprequest-sync-block-scripts.html",
     "xhr/xmlhttprequest-sync-default-permissions-policy.tentative.sub.html",
+    "xhr/xmlhttprequest-sync-not-hang-scriptloader.html",
     "xhr/xmlhttprequest-timeout-aborted.html",
     "xhr/xmlhttprequest-timeout-abortedonmain.html",
     "xhr/xmlhttprequest-timeout-overrides.html",

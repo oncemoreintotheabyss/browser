@@ -26,9 +26,9 @@ These suites run:
 - WPT mixed content and upgrade-insecure-requests: their generated files, from the top-level document and from the frames, srcdoc documents, and workers they nest, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
 - WPT CSP generated files.
 - WPT X-Frame-Options (ported).
-- WPT XMLHttpRequest: the `xhr/` files that need no frames, workers, or XHTML, through the JavaScript bindings' `XMLHttpRequest` over Fetch.
+- WPT XMLHttpRequest: the `xhr/` files that need no workers, popups, or XHTML, through the JavaScript bindings' `XMLHttpRequest` over Fetch; a page's iframes load their documents from wptserve.
 - WPT CORS: the top-level `cors/` pages that use `XMLHttpRequest` and need no frames, the same way.
-- WPT File API and Streams: the `FileAPI/` `Blob` and `File` files and the `streams/` readable, writable, byte-stream, transform-stream, queuing-strategy, and piping files that need no frames or workers, the same way, through the bindings' `Blob`, `File`, `ReadableStream`, `WritableStream`, and `TransformStream`; `blob:` URLs come from the bindings' blob URL store, and Fetch reads the blob a request carries.
+- WPT File API and Streams: the `FileAPI/` `Blob` and `File` files and the `streams/` readable, writable, byte-stream, transform-stream, queuing-strategy, and piping files that need no workers or `postMessage()`, the same way, through the bindings' `Blob`, `File`, `ReadableStream`, `WritableStream`, and `TransformStream`; `blob:` URLs come from the bindings' blob URL store, and Fetch reads the blob a request carries.
 - WPT EventSource: the `eventsource/` window files, through the bindings' `EventSource`, except one whose stream never ends.
 - The http-state cookie parser corpus.
 - WPT `cookiestore/` files that run in a window, in JavaScriptCore over `Cookies`; change events, service workers, `document.cookie`, and frames are not there yet.

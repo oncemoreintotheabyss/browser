@@ -1,0 +1,2 @@
+(harness)
+XMLHttpRequest: open() - resolving URLs (javascript: <iframe>; 2)

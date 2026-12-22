@@ -5,12 +5,13 @@ import WPTPageFetching
 /// through `WPTTestharness` as `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where
 /// the bindings' `Blob`, `File`, and `FormData` apply this package's header rules and
 /// `FormEncoding`'s encodings, and `blob:` URLs are the realm's blob URL store's. The files
-/// whose every subtest needs frames or workers are not run yet (`WPTNotRunYetTests` counts
-/// them).
+/// whose every subtest needs workers, `postMessage()`, or other windows are not run yet
+/// (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTFileAPITests {
   static let files = [
+    "FileAPI/Blob-methods-from-detached-frame.html",
     "FileAPI/blob/Blob-array-buffer.any.js",
     "FileAPI/blob/Blob-bytes.any.js",
     "FileAPI/blob/Blob-constructor-endings.any.js",
@@ -47,7 +48,11 @@ struct WPTFileAPITests {
     "FileAPI/reading-data-section/filereader_readystate.any.js",
     "FileAPI/reading-data-section/filereader_result.any.js",
     "FileAPI/unicode.any.js",
+    "FileAPI/url/multi-global-origin-serialization.sub.html",
+    "FileAPI/url/unicode-origin.sub.html",
     "FileAPI/url/url-format.any.js",
+    "FileAPI/url/url-in-tags.window.js",
+    "FileAPI/url/url-reload.window.js",
     "FileAPI/url/url-with-fetch.any.js",
     "FileAPI/url/url-with-xhr.any.js",
   ]

@@ -1,0 +1,1 @@
+- Added the fetch, xhr, and FileAPI pages that load iframe documents to the ratchets: request and response multi-globals URL parsing, the multi-window xhr open() pages, send() of a Document, the sync-XHR script-loader pages, and the Blob URL pages with frames.

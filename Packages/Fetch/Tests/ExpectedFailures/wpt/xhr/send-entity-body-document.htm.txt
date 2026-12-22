@@ -1,0 +1,8 @@
+(harness)
+HTML document, invalid UTF-8
+HTML document, shift-jis
+XML document, windows-1252
+empty div
+image file
+img tag
+plain text file

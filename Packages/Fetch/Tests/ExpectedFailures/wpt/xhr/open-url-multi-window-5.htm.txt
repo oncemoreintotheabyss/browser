@@ -1,0 +1,2 @@
+(harness)
+XMLHttpRequest: open() resolving URLs (multi-Window; 5)

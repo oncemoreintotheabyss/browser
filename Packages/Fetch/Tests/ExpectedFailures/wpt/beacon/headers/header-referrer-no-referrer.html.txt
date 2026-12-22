@@ -1,0 +1,1 @@
+Test referer header /beacon/resources/

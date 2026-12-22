@@ -1,0 +1,1 @@
+beacon-url-encoding-euc-kr

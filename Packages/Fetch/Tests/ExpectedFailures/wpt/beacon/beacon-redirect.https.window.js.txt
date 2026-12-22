@@ -1,0 +1,8 @@
+cross-origin, CORS-safelisted: status = 307, type = arraybuffer
+cross-origin, CORS-safelisted: status = 307, type = blob
+cross-origin, CORS-safelisted: status = 307, type = form
+cross-origin, CORS-safelisted: status = 307, type = string
+cross-origin, CORS-safelisted: status = 308, type = arraybuffer
+cross-origin, CORS-safelisted: status = 308, type = blob
+cross-origin, CORS-safelisted: status = 308, type = form
+cross-origin, CORS-safelisted: status = 308, type = string

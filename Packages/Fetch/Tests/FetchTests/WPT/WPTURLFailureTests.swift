@@ -5,24 +5,30 @@ import WPTTestharness
 
 /// web-platform-tests' `url/failure.html`, run whole through `WPTTestharness` against wptserve,
 /// which serves the `urltestdata` files it fetches. Reported here, in the "wpt url" row: its
-/// "XHR: <input> should throw" subtests, whose `XMLHttpRequest.open()` parses each input with
-/// the page's parser and throws `SyntaxError` (#2040). WebURL ports the constructor-base and
-/// `href` subtests and counts the rest of the file, so this counts only its own.
+/// subtests that hand each input to a window's API, which parses it with the page's parser and
+/// throws: "XHR: <input> should throw" (`XMLHttpRequest.open()`, #2040), "sendBeacon(): …"
+/// (`navigator.sendBeacon()`), and "window.open(): …" (#2121). WebURL ports the
+/// constructor-base and `href` subtests and counts the `Location` ones, which need frames, so
+/// this counts only its own.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTURLFailureTests {
   static let upstreamFile = "url/failure.html"
-  static let prefix = "XHR: "
+  static let prefixes = ["XHR: ", "sendBeacon(): ", "window.open(): "]
+
+  static func isReportedHere(_ name: String) -> Bool {
+    prefixes.contains { name.hasPrefix($0) }
+  }
 
   @MainActor
-  @Test func xmlHttpRequestSubtests() async throws {
+  @Test func windowAPISubtests() async throws {
     let suite = Fixtures.package.appending(path: "Suites/wpt")
     let counted = try WPTSubtestCounter().count(
       WPTTestFile(path: Self.upstreamFile, suiteFolder: suite))
-    let upstreamNames = counted.names.filter { $0.hasPrefix(Self.prefix) }
+    let upstreamNames = counted.names.filter(Self.isReportedHere)
     let page = TestharnessPage(path: Self.upstreamFile, root: suite)
     let results = try await page.runAgainstWPTServer()
-    let run = results.caseResults.filter { $0.id.hasPrefix(Self.prefix) }
+    let run = results.caseResults.filter { Self.isReportedHere($0.id) }
     // A subtest the page did not register, because its data did not load, fails.
     let outcomes = upstreamNames.indices.map { index in
       let result = run.indices.contains(index) ? run[index] : nil

@@ -1,0 +1,1 @@
+- Reported url/failure.html's sendBeacon() and window.open() subtests beside its XHR ones.

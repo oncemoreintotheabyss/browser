@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 86,
+  "expectedFailures" : 54,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
-  "passing" : 18,
+  "passing" : 48,
   "path" : "test/built-ins/Atomics/wait",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-
+    "not supported, as decided in decisions/the-main-agent-can-block.md" : 2
   },
-  "skipped" : 0,
+  "skipped" : 2,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 104,
+  "total" : 102,
   "upstreamTotal" : 104
 }

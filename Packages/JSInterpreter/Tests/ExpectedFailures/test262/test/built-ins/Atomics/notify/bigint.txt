@@ -1,10 +1,2 @@
-bad-range.js sloppy
-bad-range.js strict
-non-shared-bufferdata-count-evaluation-throws.js sloppy
-non-shared-bufferdata-count-evaluation-throws.js strict
-non-shared-bufferdata-index-evaluation-throws.js sloppy
-non-shared-bufferdata-index-evaluation-throws.js strict
-non-shared-bufferdata-returns-0.js sloppy
-non-shared-bufferdata-returns-0.js strict
 notify-all-on-loc.js sloppy
 notify-all-on-loc.js strict

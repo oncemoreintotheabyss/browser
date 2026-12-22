@@ -33,7 +33,8 @@ What exists:
   The immutable ArrayBuffer proposal's `immutable`, `sliceToImmutable`, and `transferToImmutable`, with the TypeError every writer (typed array methods in write mode, `set`, `setFromBase64`, `setFromHex`, DataView setters, `transfer`, detaching) throws on an immutable buffer.
 - `SharedArrayBuffer`, growable, with @@species, `grow`, `slice`, and the `byteLength`, `growable`, and `maxByteLength` accessors.
   With one agent its block is an ordinary `ArrayBufferData` marked `isShared`; typed arrays and DataView take it like any buffer.
-- `Atomics` with `add`, `and`, `compareExchange`, `exchange`, `isLockFree`, `load`, `or`, `pause`, `store`, `sub`, and `xor` on integer typed arrays, over shared or unshared buffers.
+- `Atomics` with `add`, `and`, `compareExchange`, `exchange`, `isLockFree`, `load`, `notify`, `or`, `pause`, `store`, `sub`, `wait`, and `xor` on integer typed arrays, over shared or unshared buffers.
+  With one agent, `notify` finds no waiters and `wait` sleeps out its timeout (see the decisions on blocking).
   With one agent a plain read and write of the block is atomic.
   `wait`, `waitAsync`, and `notify` are not here.
 - `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the twelve constructors from `Int8Array` to `BigUint64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views.

@@ -108,8 +108,10 @@
         }
         const made = bodyStream(answeredID);
         const response = bindings.makeFetchedResponse(fields, request.method, made.stream);
+        // An opaque response's body is only hidden: its fetch goes on until it ends or the
+        // signal aborts it. Any other null body has nothing to read.
         if (bindings.bodyOf(response).stream === made.stream) body = made;
-        else native.cancelFetch(answeredID);
+        else if (response.type !== "opaque") native.cancelFetch(answeredID);
         settle(resolve, response);
       };
       readBody(request, (bytes) => {

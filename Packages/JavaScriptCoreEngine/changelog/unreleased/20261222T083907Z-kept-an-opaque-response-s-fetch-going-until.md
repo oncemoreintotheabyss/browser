@@ -1,0 +1,1 @@
+- Kept an opaque response's fetch going until its signal aborts it, instead of cancelling it when it answers.

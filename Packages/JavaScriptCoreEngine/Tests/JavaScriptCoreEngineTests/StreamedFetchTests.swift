@@ -56,4 +56,20 @@ import Testing
     #expect(fetcher.fetches[3].body.isCancelled)
     #expect(page.messages.contains("head null"))
   }
+
+  @Test func anOpaqueResponsesFetchGoesOnUntilItIsAborted() throws {
+    let fetcher = StreamingFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    try page.run("fetch-stream-opaque.js")
+    let body = fetcher.fetches[0].body
+
+    fetcher.answer(0, type: "opaque")
+    #expect(page.messages == ["opaque opaque null"])
+    #expect(!body.isCancelled)
+
+    try page.run("fetch-stream-opaque-abort.js")
+    #expect(body.isCancelled)
+  }
 }

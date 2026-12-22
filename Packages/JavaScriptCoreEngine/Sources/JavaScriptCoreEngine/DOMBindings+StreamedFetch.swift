@@ -18,7 +18,7 @@ extension DOMBindings {
       let answer = arguments.values[3]
       let fetches = self.streamedFetches
       let id = fetches.nextID()
-      let fetch = fetcher.fetchStreaming(Self.request(arguments)) { [weak self] response in
+      let fetch = fetcher.fetchStreaming(self.request(arguments)) { [weak self] response in
         fetches.answered(id, body: response?.body)
         let head = response.map { Self.headArguments($0.head) } ?? []
         self?.callFromHost(answer, withArguments: [id] + head)

@@ -1,3 +1,4 @@
+import DOM
 import Testing
 
 @MainActor
@@ -60,6 +61,18 @@ import Testing
 
     #expect(page.messages == ["about:blank true"])
     #expect(fetcher.requests.map(\.url) == ["https://example.org/dir/beacon"])
+  }
+
+  @Test func aChildWindowsRequestsGoOutFromItsDocumentsOrigin() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    let origin = DocumentOrigin.tuple("https://example.org")
+    page.host.tree.dom.setOrigin(origin, of: try #require(page.host.document))
+    try page.run("frame-beacon.js")
+
+    #expect(fetcher.requests.map(\.origin) == [origin])
   }
 
   @Test func anIframesSrcIsLoadedByThePageIntoANewWindowThatFiresItsLoad() throws {

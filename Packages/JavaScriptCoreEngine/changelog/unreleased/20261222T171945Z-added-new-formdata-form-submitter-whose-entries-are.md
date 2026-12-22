@@ -1,0 +1,1 @@
+- Added new FormData(form, submitter), whose entries are the form's entry list.

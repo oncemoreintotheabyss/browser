@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 258,
+  "expectedFailures" : 252,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 6,
   "path" : "test/built-ins/Temporal/Duration/prototype/round",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

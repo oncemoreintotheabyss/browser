@@ -42,8 +42,6 @@ options-read-before-algorithmic-validation.js sloppy
 options-read-before-algorithmic-validation.js strict
 options-undefined.js sloppy
 options-undefined.js strict
-options-wrong-type.js sloppy
-options-wrong-type.js strict
 order-of-operations.js sloppy
 order-of-operations.js strict
 prop-desc.js sloppy
@@ -64,8 +62,6 @@ relativeto-propertybag-infinity-throws-rangeerror.js sloppy
 relativeto-propertybag-infinity-throws-rangeerror.js strict
 relativeto-propertybag-invalid-offset-string.js sloppy
 relativeto-propertybag-invalid-offset-string.js strict
-relativeto-propertybag-invalid.js sloppy
-relativeto-propertybag-invalid.js strict
 relativeto-propertybag-optional-properties.js sloppy
 relativeto-propertybag-optional-properties.js strict
 relativeto-propertybag-timezone-string-datetime.js sloppy

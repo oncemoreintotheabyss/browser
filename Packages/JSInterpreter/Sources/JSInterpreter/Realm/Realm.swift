@@ -72,6 +72,7 @@ enum Intrinsic: Hashable {
   case sharedArrayBufferConstructor
   case sharedArrayBufferPrototype
   case suppressedErrorPrototype
+  case temporalDurationPrototype
   case typedArrayConstructor
   case typedArrayConstructorFor(TypedArrayElementType)
   case typedArrayPrototype
@@ -164,6 +165,7 @@ extension JSRuntime {
     installProxyBuiltins(&context)
     installDisposableStackBuiltins(&context)
     installAsyncDisposableStackBuiltins(&context)
+    installTemporalBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

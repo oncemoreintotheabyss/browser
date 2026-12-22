@@ -1,0 +1,1 @@
+- Added Temporal and Temporal.Duration's constructor, fields, sign, blank, abs, negated, valueOf, and with.

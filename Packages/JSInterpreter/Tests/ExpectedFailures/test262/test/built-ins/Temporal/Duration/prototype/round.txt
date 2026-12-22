@@ -68,8 +68,6 @@ not-a-constructor.js sloppy
 not-a-constructor.js strict
 options-read-before-algorithmic-validation.js sloppy
 options-read-before-algorithmic-validation.js strict
-options-wrong-type.js sloppy
-options-wrong-type.js strict
 order-of-operations.js sloppy
 order-of-operations.js strict
 out-of-range-nudged-epochns.js sloppy
@@ -112,8 +110,6 @@ relativeto-no-fractional-minutes-hours.js sloppy
 relativeto-no-fractional-minutes-hours.js strict
 relativeto-not-required-to-round-non-calendar-units.js sloppy
 relativeto-not-required-to-round-non-calendar-units.js strict
-relativeto-number.js sloppy
-relativeto-number.js strict
 relativeto-plaindate-large-time-component-out-of-range.js sloppy
 relativeto-plaindate-large-time-component-out-of-range.js strict
 relativeto-propertybag-calendar-wrong-type.js sloppy
@@ -138,8 +134,6 @@ relativeto-propertybag-timezone-wrong-type.js sloppy
 relativeto-propertybag-timezone-wrong-type.js strict
 relativeto-required-for-rounding-durations-with-calendar-units.js sloppy
 relativeto-required-for-rounding-durations-with-calendar-units.js strict
-relativeto-required-properties.js sloppy
-relativeto-required-properties.js strict
 relativeto-required-to-round-calendar-units.js sloppy
 relativeto-required-to-round-calendar-units.js strict
 relativeto-rounding-date.js sloppy

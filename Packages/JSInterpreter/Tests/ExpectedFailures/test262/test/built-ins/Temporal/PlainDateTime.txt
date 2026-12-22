@@ -12,12 +12,8 @@ calendar-string.js sloppy
 calendar-string.js strict
 calendar-undefined.js sloppy
 calendar-undefined.js strict
-calendar-wrong-type.js sloppy
-calendar-wrong-type.js strict
 constructor-full.js sloppy
 constructor-full.js strict
-constructor.js sloppy
-constructor.js strict
 datetime-math.js sloppy
 datetime-math.js strict
 get-prototype-from-constructor-throws.js sloppy

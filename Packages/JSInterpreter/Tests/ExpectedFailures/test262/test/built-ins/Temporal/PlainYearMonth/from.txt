@@ -1,5 +1,3 @@
-argument-number.js sloppy
-argument-number.js strict
 argument-object.js sloppy
 argument-object.js strict
 argument-plaindate.js sloppy
@@ -16,8 +14,6 @@ argument-propertybag-calendar-leap-second.js sloppy
 argument-propertybag-calendar-leap-second.js strict
 argument-propertybag-calendar-string.js sloppy
 argument-propertybag-calendar-string.js strict
-argument-propertybag-calendar-wrong-type.js sloppy
-argument-propertybag-calendar-wrong-type.js strict
 argument-propertybag-calendar-year-zero.js sloppy
 argument-propertybag-calendar-year-zero.js strict
 argument-string-calendar-annotation-invalid-key.js sloppy
@@ -66,8 +62,6 @@ calendar-temporal-object.js sloppy
 calendar-temporal-object.js strict
 calendarresolvefields-error-ordering.js sloppy
 calendarresolvefields-error-ordering.js strict
-fields-missing-properties.js sloppy
-fields-missing-properties.js strict
 infinity-throws-rangeerror.js sloppy
 infinity-throws-rangeerror.js strict
 leap-second.js sloppy
@@ -78,8 +72,6 @@ limits.js sloppy
 limits.js strict
 missing-properties.js sloppy
 missing-properties.js strict
-month-code-wrong-type.js sloppy
-month-code-wrong-type.js strict
 monthcode-invalid.js sloppy
 monthcode-invalid.js strict
 name.js sloppy

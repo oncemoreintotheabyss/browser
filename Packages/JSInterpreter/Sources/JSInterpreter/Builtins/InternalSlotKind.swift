@@ -139,6 +139,9 @@ enum InternalSlotKind: UInt8 {
   case stringIterator
   /// [[SymbolData]] in `values[0]`.
   case symbolData
+  /// A Temporal.Duration: its ten fields, years first, as Numbers
+  /// (`DurationRecord.values`).
+  case temporalDuration
   /// [[WeakMapData]]: the entries are `ephemerons`.
   case weakMap
   /// [[WeakRefTarget]]: the one key of `ephemerons`.

@@ -1,5 +1,3 @@
-argument.js sloppy
-argument.js strict
 basic.js sloppy
 basic.js strict
 builtin.js sloppy

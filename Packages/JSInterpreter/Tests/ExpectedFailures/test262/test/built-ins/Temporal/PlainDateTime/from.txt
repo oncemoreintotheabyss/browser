@@ -1,5 +1,3 @@
-argument-number.js sloppy
-argument-number.js strict
 argument-object-month.js sloppy
 argument-object-month.js strict
 argument-object.js sloppy
@@ -18,8 +16,6 @@ argument-propertybag-calendar-leap-second.js sloppy
 argument-propertybag-calendar-leap-second.js strict
 argument-propertybag-calendar-string.js sloppy
 argument-propertybag-calendar-string.js strict
-argument-propertybag-calendar-wrong-type.js sloppy
-argument-propertybag-calendar-wrong-type.js strict
 argument-propertybag-calendar-year-zero.js sloppy
 argument-propertybag-calendar-year-zero.js strict
 argument-propertybag-optional-properties.js sloppy
@@ -90,8 +86,6 @@ length.js sloppy
 length.js strict
 limits.js sloppy
 limits.js strict
-month-code-wrong-type.js sloppy
-month-code-wrong-type.js strict
 monthcode-invalid.js sloppy
 monthcode-invalid.js strict
 name.js sloppy

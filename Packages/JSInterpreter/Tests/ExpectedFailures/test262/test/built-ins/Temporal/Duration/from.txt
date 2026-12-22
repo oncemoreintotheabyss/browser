@@ -8,8 +8,6 @@ argument-duration.js sloppy
 argument-duration.js strict
 argument-existing-object.js sloppy
 argument-existing-object.js strict
-argument-non-string.js sloppy
-argument-non-string.js strict
 argument-object-invalid.js sloppy
 argument-object-invalid.js strict
 argument-propertybag-optional-properties.js sloppy
@@ -38,8 +36,6 @@ get-property-throws.js sloppy
 get-property-throws.js strict
 infinity-throws-rangeerror.js sloppy
 infinity-throws-rangeerror.js strict
-invalid-type.js sloppy
-invalid-type.js strict
 length.js sloppy
 length.js strict
 lower-limit.js sloppy

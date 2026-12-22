@@ -1,7 +1,5 @@
 argument-cast.js sloppy
 argument-cast.js strict
-argument-number.js sloppy
-argument-number.js strict
 argument-propertybag-calendar-case-insensitive.js sloppy
 argument-propertybag-calendar-case-insensitive.js strict
 argument-propertybag-calendar-invalid-iso-string.js sloppy
@@ -12,8 +10,6 @@ argument-propertybag-calendar-leap-second.js sloppy
 argument-propertybag-calendar-leap-second.js strict
 argument-propertybag-calendar-string.js sloppy
 argument-propertybag-calendar-string.js strict
-argument-propertybag-calendar-wrong-type.js sloppy
-argument-propertybag-calendar-wrong-type.js strict
 argument-propertybag-calendar-year-zero.js sloppy
 argument-propertybag-calendar-year-zero.js strict
 argument-string-calendar-annotation-invalid-key.js sloppy

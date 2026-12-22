@@ -49,6 +49,7 @@ enum Intrinsic: Hashable {
   case asyncGeneratorFunctionPrototype
   case asyncGeneratorPrototype
   case asyncIteratorPrototype
+  case asyncDisposableStackPrototype
   case bigIntPrototype
   case dataViewPrototype
   case datePrototype
@@ -162,6 +163,7 @@ extension JSRuntime {
     installAsyncGeneratorFunctionBuiltins(&context)
     installProxyBuiltins(&context)
     installDisposableStackBuiltins(&context)
+    installAsyncDisposableStackBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

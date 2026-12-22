@@ -1,0 +1,1 @@
+- Gave a srcdoc frame its about base URL before its first script runs, so its scripts resolve relative URLs as it parses.

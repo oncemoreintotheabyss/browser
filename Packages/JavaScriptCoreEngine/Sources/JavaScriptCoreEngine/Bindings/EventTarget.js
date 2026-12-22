@@ -40,8 +40,8 @@
   // listens, unless the caller reports it there itself (`thrownToHost`).
   // https://html.spec.whatwg.org/multipage/webappapis.html#report-an-exception
   bindings.reportException = function (error, thrownToHost) {
-    const event = new bindings.interfaces.ErrorEvent("error", { cancelable: true, error,
-      message: String(error && error.message !== undefined ? error.message : error) });
+    const event = bindings.trusted(new bindings.interfaces.ErrorEvent("error", { cancelable: true, error,
+      message: String(error && error.message !== undefined ? error.message : error) }));
     let handled = false;
     if (typeof globalThis.onerror === "function") {
       handled = globalThis.onerror.call(globalThis, event.message, "", 0, 0, error) === true;

@@ -1,0 +1,1 @@
+- Events the bindings fire (EventSource, FileReader, XMLHttpRequest, AbortSignal, the window's error) are trusted.

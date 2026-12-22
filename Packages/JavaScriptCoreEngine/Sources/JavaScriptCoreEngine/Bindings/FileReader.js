@@ -21,7 +21,7 @@
   }
 
   function fire(reader, type) {
-    reader.dispatchEvent(new bindings.interfaces.ProgressEvent(type));
+    reader.dispatchEvent(bindings.trusted(new bindings.interfaces.ProgressEvent(type)));
   }
 
   // https://w3c.github.io/FileAPI/#encoding-determination: the label's encoding, else the
@@ -71,9 +71,9 @@
     queueTask(object, generation, () => bindings.runTaskSteps((function* () {
       reader.readyState = readyStates.DONE;
       reader.result = packaged(bytes, kind, label, type);
-      yield* bindings.dispatchSteps(object, new bindings.interfaces.ProgressEvent("load"));
+      yield* bindings.dispatchSteps(object, bindings.trusted(new bindings.interfaces.ProgressEvent("load")));
       if (reader.readyState !== readyStates.LOADING) {
-        yield* bindings.dispatchSteps(object, new bindings.interfaces.ProgressEvent("loadend"));
+        yield* bindings.dispatchSteps(object, bindings.trusted(new bindings.interfaces.ProgressEvent("loadend")));
       }
     })()));
   }

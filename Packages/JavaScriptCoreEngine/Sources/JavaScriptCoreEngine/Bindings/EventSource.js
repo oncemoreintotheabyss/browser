@@ -21,7 +21,7 @@
   const queueTask = (steps) => setTimeout(steps, 0);
 
   function fire(source, event) {
-    source.dispatchEvent(event);
+    source.dispatchEvent(bindings.trusted(event));
   }
 
   // https://html.spec.whatwg.org/multipage/server-sent-events.html#fail-the-connection

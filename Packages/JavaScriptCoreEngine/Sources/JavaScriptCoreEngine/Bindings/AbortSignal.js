@@ -22,7 +22,7 @@
     const current = state(signal);
     for (const algorithm of current.algorithms) algorithm();
     current.algorithms = [];
-    signal.dispatchEvent(new bindings.interfaces.Event("abort"));
+    signal.dispatchEvent(bindings.trusted(new bindings.interfaces.Event("abort")));
   }
 
   // https://dom.spec.whatwg.org/#abortsignal-signal-abort

@@ -103,6 +103,21 @@ extension FunctionCompiler {
     if isDerivedConstructor { emit(.checkInitialized(destination, name(Array("this".utf16)))) }
   }
 
+  /// Whether an arrow function or direct eval code inside the function uses
+  /// `this`: in a derived constructor they share its binding (the
+  /// specification's GetThisEnvironment), which the interpreter keeps in a
+  /// cell. `this` marks every arrow function it is in, so the arrows
+  /// directly inside are enough to look at.
+  func innerCodeUsesThis() -> Bool {
+    if analysis[functionScope].flags.contains(.directEval) { return true }
+    return analysis.scopes.contains { scope in
+      guard scope.flags.contains(.arrow), scope.flags.contains(.usesThis),
+        let parent = scope.parent
+      else { return false }
+      return analysis[parent].functionScope == functionScope
+    }
+  }
+
   /// `super.name` and `super[key]` (13.3.7).
   mutating func compileSuperProperty(
     _ property: JSNodeID,

@@ -17,7 +17,7 @@ extension JSRuntime {
     var slots = functionSlots(codeID, environment: environment)
     if codes[codeID].kind == .arrow {
       slots.flags.insert(.lexicalThis)
-      slots.lexicalThis = value(.this, state)
+      slots.lexicalThis = lexicalThis(forCode: codeID, state)
       slots.lexicalNewTarget = frames[frames.count - 1].newTarget
       // `super` in an arrow function means its enclosing method's.
       if case .function(let enclosing) = heap.callableSlots(of: value(.callee, state)) {

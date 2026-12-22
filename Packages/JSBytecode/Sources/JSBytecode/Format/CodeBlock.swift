@@ -36,6 +36,10 @@ public struct CodeBlock: Hashable, Sendable {
   /// Where the interpreter puts the array of the arguments past
   /// `parameterCount` when the frame starts.
   public var restRegister: Register?
+  /// For a derived class's constructor with arrow functions or direct eval
+  /// code inside that use `this`: the register where the interpreter keeps
+  /// the cell of its `this` binding, which they share. It starts undefined.
+  public var thisCellRegister: Register?
   /// The names a Script declares at its top level.
   public var globals: GlobalDeclarations
   /// What each `directEval` instruction's code can see.
@@ -99,6 +103,11 @@ public struct CodeFlags: OptionSet, Hashable, Sendable {
   /// The arguments object is a mapped one (a sloppy mode function with
   /// simple parameters), whose indices `mapArgument` maps to parameters.
   public static let mappedArguments = Self(rawValue: 1 << 5)
+  /// An arrow function or direct eval code in a derived class's constructor
+  /// that uses `this`: its `this` is the constructor's binding, in the cell
+  /// of the constructor's `thisCellRegister`, so a `super()` before or
+  /// after it was made binds it.
+  public static let sharesThis = Self(rawValue: 1 << 6)
 }
 
 /// A range of instructions whose exceptions go to `handler`, with the

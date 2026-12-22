@@ -152,7 +152,8 @@ extension JSRuntime {
     }
     var frameNewTarget = newTarget
     if function.flags.contains(.lexicalThis) {
-      heap[register: base + 1] = function.lexicalThis
+      let cell = code.sharesThis ? function.lexicalThis.object : nil
+      heap[register: base + 1] = cell.map { thisValue(in: $0) } ?? function.lexicalThis
       frameNewTarget = function.lexicalNewTarget
     } else if !function.flags.contains(.strict), code.usesThis {
       heap[register: base + 1] = try sloppyThis(heap[register: base + 1], realm: code.realm)

@@ -1,2 +1,0 @@
-constructor-this-tdz-during-initializers.js sloppy
-constructor-this-tdz-during-initializers.js strict

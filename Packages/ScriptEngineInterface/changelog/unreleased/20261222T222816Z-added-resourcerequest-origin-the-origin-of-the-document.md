@@ -1,0 +1,1 @@
+- Added ResourceRequest.origin, the origin of the document whose window made a request.

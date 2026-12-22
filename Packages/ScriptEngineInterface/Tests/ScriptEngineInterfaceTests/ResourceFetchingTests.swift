@@ -60,6 +60,18 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(!request.usesCORSPreflight)
     #expect(!request.usesURLCredentials)
     #expect(request.blobURLEntry == nil)
+    #expect(request.origin == nil)
+  }
+
+  @Test func aRequestCarriesTheOriginOfTheDocumentThatMadeIt() {
+    let opaque = DocumentOrigin.opaque(OpaqueOriginID())
+    let fromFrame = ResourceRequest(url: "https://example.org/", origin: opaque)
+    let fromRemote = ResourceRequest(
+      url: "https://example.org/", origin: .tuple("https://www1.example.org"))
+
+    #expect(fromFrame.origin == opaque)
+    #expect(fromFrame.origin != .opaque(OpaqueOriginID()))
+    #expect(fromRemote.origin?.serialized == "https://www1.example.org")
   }
 
   @Test func theFetcherAnswersThroughTheCompletion() {

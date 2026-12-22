@@ -50,6 +50,13 @@ extension FunctionCompiler {
     return FunctionIndex(UInt32(code.functions.count - 1))
   }
 
+  /// The scopes a function's node opens for the function itself: not the
+  /// block around a function declaration that is an `if` clause (Annex
+  /// B.3.3), which belongs to the code the function is declared in.
+  func ownScopes(openedBy node: JSNodeID) -> [JSScopeID] {
+    analysis.scopes(openedBy: node).filter { analysis[$0].kind != .block }
+  }
+
   /// The function's own code: its prologue, then its body.
   mutating func compileOwnCode(_ node: JSNodeID, _ function: JSFunction)
     throws(JSCompileError)
@@ -70,7 +77,7 @@ extension FunctionCompiler {
     if code.kind == .classConstructor, !code.flags.contains(.derived) { emit(.initializeFields) }
     let isSimple = function.flags.contains(.simpleParameters)
     if isSimple { placeSimpleParameters(positional) }
-    _ = enterScopes(openedBy: node)
+    _ = enterScopes(ownScopes(openedBy: node))
     try initializeFunctionScope(isSimple: isSimple)
     if isSimple { mapArguments(positional) }
     isCompilingParameters = !isSimple
@@ -117,7 +124,7 @@ extension FunctionCompiler {
   /// is pushed, so no temporary may use that register before it is read.
   private mutating func initializeFunctionScope(isSimple: Bool) throws(JSCompileError) {
     let scopes =
-      [functionScope] + analysis.scopes(openedBy: analysis[functionScope].node).dropLast()
+      [functionScope] + ownScopes(openedBy: analysis[functionScope].node).dropLast()
     let bindings = scopes.flatMap { analysis[$0].bindings }
     let arguments = bindings.filter { analysis[$0].kind == .arguments }
     let others = bindings.filter { analysis[$0].kind != .arguments }

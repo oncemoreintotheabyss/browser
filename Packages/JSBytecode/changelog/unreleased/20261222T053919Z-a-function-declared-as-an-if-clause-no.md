@@ -1,0 +1,1 @@
+- A function declared as an `if` clause no longer opens its Annex B block again inside itself, and direct eval code inside a block reaches its caller's environments with the right number of hops.

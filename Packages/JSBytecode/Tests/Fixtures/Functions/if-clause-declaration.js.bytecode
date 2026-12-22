@@ -1,0 +1,30 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = outer
+  global function n0
+  f0:
+    normal "outer" [constructor] length 0 parameters 0 registers 7
+      0 loadClosureEnvironment(r2)
+      1 loadBoolean(r5, true)
+      2 jumpIfFalse(r5, @8)
+      3 createEnvironment(r5, r2, 1)
+      4 createClosure(r6, f0, r5)
+      5 setSlot(r5, 0, 0, r6)
+      6 getSlot(r6, r5, 0, 0)
+      7 move(r3, r6)
+      8 loadUndefined(r4)
+      9 return(r4)
+      n0 = inner
+      f0:
+        normal "inner" [constructor] length 0 parameters 0 registers 5
+          0 loadClosureEnvironment(r2)
+          1 loadInteger(r4, 1)
+          2 setSlot(r2, 0, 0, r4)
+          3 loadUndefined(r3)
+          4 return(r3)
+          n0 = inner

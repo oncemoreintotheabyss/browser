@@ -13,10 +13,15 @@ struct ScopeMark {
 extension FunctionCompiler {
   /// Enters every scope `node` opens, outermost first.
   mutating func enterScopes(openedBy node: JSNodeID) -> ScopeMark {
+    enterScopes(analysis.scopes(openedBy: node))
+  }
+
+  /// Enters `scopes`, outermost first.
+  mutating func enterScopes(_ scopes: [JSScopeID]) -> ScopeMark {
     let mark = ScopeMark(
       nextRegister: nextRegister, openEnvironmentCount: openEnvironments.count, bindings: [])
     var entered = mark
-    for scope in analysis.scopes(openedBy: node) {
+    for scope in scopes {
       entered.bindings.append(contentsOf: enter(scope))
     }
     return entered

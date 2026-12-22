@@ -10,9 +10,12 @@ enum CombinatorSlot {
   static let reject = 2
   /// [[RemainingElements]], a number.
   static let remaining = 3
+  /// For a keyed combinator, an object whose internal slots hold each
+  /// element's property key, in element order; otherwise undefined.
+  static let keys = 4
   /// The values or errors list, one value per element, from here to the
   /// end.
-  static let values = 4
+  static let values = 5
 }
 
 /// Where one element's record keeps its values. The functions made for one
@@ -117,11 +120,14 @@ extension JSRuntime {
 /// functions.
 extension JSRuntime {
   /// A new record for a combinator's result capability, with one remaining
-  /// element (the iteration itself) and no values.
-  mutating func makeCombinatorRecord(_ capability: PromiseCapability) -> JSObject {
+  /// element (the iteration itself), no values, and the keys holder of a
+  /// keyed combinator.
+  mutating func makeCombinatorRecord(_ capability: PromiseCapability, keys: JSValue = .undefined)
+    -> JSObject
+  {
     makeObject(
       prototype: currentRealm.objectPrototype, slots: .promiseCombinator,
-      values: capability.values + [.number(1)])
+      values: capability.values + [.number(1), keys])
   }
 
   /// A new element record for the next element: its index is the length
@@ -155,9 +161,13 @@ extension JSRuntime {
     guard let values = heap.internalSlots(of: record)?.values else { return .undefined }
     let list = Array(values[CombinatorSlot.values...])
     let result =
-      outcome == CombinatorSlot.reject
-      ? try makeAggregateError(list)
-      : try makeArray(list, prototype: currentRealm.arrayPrototype)
+      if outcome == CombinatorSlot.reject {
+        try makeAggregateError(list)
+      } else if let keys = values[CombinatorSlot.keys].object {
+        try makeKeyedResult(keys, list)
+      } else {
+        try makeArray(list, prototype: currentRealm.arrayPrototype)
+      }
     let scope = heap.openRootScope()
     defer { heap.closeRootScope(scope) }
     _ = heap.root(.object(result))

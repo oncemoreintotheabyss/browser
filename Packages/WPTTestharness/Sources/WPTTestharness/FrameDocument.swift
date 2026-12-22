@@ -24,14 +24,16 @@ struct FrameDocument {
     guard let window = navigation.makeWindow() else { return navigation.finish() }
     let scripts = ((try? PageScriptFiles(page: scriptPage(of: page)).sources(for: html)) ?? [:])
       .filter { !$0.value.url.hasSuffix(PageScriptFiles.reportPath) }
-    var runner = PageScriptRunner(
-      realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
-      document: window.host)
+    var runner = FrameScripts(
+      runner: PageScriptRunner(
+        realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
+        document: window.host),
+      aboutBaseURL: url == "about:srcdoc" ? baseURL : nil)
     var tree = DocumentTree()
     let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
     tree.dom.setURL(url, of: document)
-    if url == "about:srcdoc" { tree.dom.setAboutBaseURL(baseURL, of: document) }
-    runner.finishParsing(in: &tree)
+    runner.setAboutBaseURL(of: document, in: &tree)
+    runner.runner.finishParsing(in: &tree)
     window.host.tree = tree
     window.host.document = document
     try? window.realm.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))

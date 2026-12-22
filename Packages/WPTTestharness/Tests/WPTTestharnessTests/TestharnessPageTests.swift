@@ -68,7 +68,8 @@ private struct NoComputedStyle: ComputedStyleReading {
       urls: FoundationURLs())
 
     #expect(results.harnessStatus == .completed)
-    #expect(results.caseResults.map(\.outcome) == [.pass, .pass, .pass], "\(results.caseResults)")
+    #expect(
+      results.caseResults.map(\.outcome) == [.pass, .pass, .pass, .pass], "\(results.caseResults)")
   }
 
   @Test func thePagesClockMovesWithItsTimers() throws {

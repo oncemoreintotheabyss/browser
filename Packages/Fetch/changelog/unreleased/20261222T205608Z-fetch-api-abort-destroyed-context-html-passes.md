@@ -1,0 +1,1 @@
+- fetch/api/abort/destroyed-context.html passes.

@@ -30,5 +30,16 @@ async_test(t => {
     assert_equals(early.contentWindow.fromScriptFile, "support");
   }));
 }, "the window's load waits for its iframes");
+async_test(t => {
+  const frame = document.createElement("iframe");
+  frame.srcdoc = "<script>const inner = document.createElement('iframe'); " +
+    "inner.setAttribute('src', 'support/frame.html'); window.resolved = inner.src<\/script>";
+  const probe = document.createElement("iframe");
+  probe.setAttribute("src", "support/frame.html");
+  frame.addEventListener("load", t.step_func_done(() => {
+    assert_equals(frame.contentWindow.resolved, probe.src);
+  }));
+  document.body.appendChild(frame);
+}, "a srcdoc document's scripts resolve URLs against its parent's as it parses");
 </script>
 </body>

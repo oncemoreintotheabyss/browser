@@ -138,6 +138,8 @@ struct WPTFetchClassesTests {
     "fetch/api/response/json.any.js",
     "fetch/api/response/response-arraybuffer-realm.window.js",
     "fetch/api/response/response-blob-realm.any.js",
+    "fetch/api/response/response-body-read-task-handling.html",
+    "fetch/api/response/response-body-stashed-chunk.html",
     "fetch/api/response/response-cancel-stream.any.js",
     "fetch/api/response/response-clone-iframe.window.js",
     "fetch/api/response/response-clone.any.js",

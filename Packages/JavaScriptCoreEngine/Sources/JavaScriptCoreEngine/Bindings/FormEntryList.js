@@ -1,7 +1,7 @@
 // Constructing the entry list of a form, for `new FormData(form, submitter)`: the form's
 // submittable elements in tree order, read from their attributes, since this engine keeps no
-// control state of its own yet (no value or checkedness a script set apart from them). No
-// `formdata` event fires, and an image button submitter's coordinates are always 0.
+// control state of its own yet (no value or checkedness a script set apart from them). An image
+// button submitter's coordinates are always 0.
 // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set
 (function (native, bindings) {
   "use strict";
@@ -115,7 +115,25 @@
     return (native.textContent(option) ?? "").replace(/[\t\n\f\r ]+/g, " ").trim();
   }
 
+  // The forms whose entry lists are being built: their constructing entry list flags.
+  const constructing = new Set();
+
+  // The form's entry list, after a `formdata` event at the form has seen it; null when the form
+  // is building one already.
   bindings.constructEntryList = function (form, submitter) {
+    if (constructing.has(form)) return null;
+    constructing.add(form);
+    try {
+      const formData = bindings.makeFormData(controlEntries(form, submitter));
+      const event = new bindings.interfaces.FormDataEvent("formdata", { formData, bubbles: true });
+      bindings.wrap(form).dispatchEvent(bindings.trusted(event));
+      return bindings.formDataEntries(formData).map(([name, value]) => [name, value]);
+    } finally {
+      constructing.delete(form);
+    }
+  };
+
+  function controlEntries(form, submitter) {
     const entries = [];
     const append = (name, value) => entries.push([bindings.usvString(name), value]);
     const fields = native.getElementsByTagName(rootOf(form), "*").filter((handle) =>
@@ -134,7 +152,7 @@
       appendField(field, name, append);
     }
     return entries;
-  };
+  }
 
   function appendField(field, name, append) {
     if (isHTML(field, "select")) {

@@ -1,0 +1,25 @@
+import Testing
+import WPTPageFetching
+
+/// The `subresource-integrity/` files that check responses only through `fetch()`, run whole
+/// through `WPTTestharness` against wptserve as `WPTFetchClassesTests` runs `fetch/api/`, and
+/// reported as "wpt subresource-integrity" (#2116). The tentative `Unencoded-Digest` and HTTP
+/// message signature checks are not made, so the subtests that expect them to block fail.
+/// The files that also load script elements are not run.
+@Suite(
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+struct WPTSubresourceIntegrityTests {
+  static let files = [
+    "subresource-integrity/signatures/tentative/client-initiated.cross-origin.window.js",
+    "subresource-integrity/signatures/tentative/client-initiated.same-origin.window.js",
+    "subresource-integrity/signatures/tentative/scheme.window.js",
+    "subresource-integrity/signatures/tentative/server-initiated.window.js",
+    "subresource-integrity/unencoded-digest/tentative/fetch.any.js",
+  ]
+
+  @MainActor
+  @Test(arguments: files)
+  func file(path: String) async throws {
+    try await WPTPageRun(path: path).check()
+  }
+}

@@ -1,0 +1,1 @@
+- Ran the subresource-integrity files that only call fetch() against wptserve.

@@ -101,6 +101,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `FileReader`, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo()`) and need no frames, workers, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
   The bindings have byte streams with BYOB readers (#1473) and the queuing strategy classes (#1981).
   `File-lastModified.html` is not run: it waits for `Date.now()` to pass the page's virtual clock (#1907).
+- The `subresource-integrity/` files that check responses only through `fetch()` run whole the same way (`WPTSubresourceIntegrityTests`, #2116), reported as "wpt subresource-integrity"; the tentative `Unencoded-Digest` and HTTP message signature checks are not made, so the subtests that expect them to block fail.
 - The `eventsource/` `.any.js` and `.window.js` files run whole the same way (`WPTEventSourceTests`, #2061), reported as "wpt eventsource", through the bindings' `EventSource`.
   `event-data.any.js` is not run: its stream never ends, and a test page's fetch answers with the body whole (#1911).
   Nor are the three `format-field-retry` files: they time a reconnection with `Date`, which the page's virtual clock outruns, so they pass or fail by chance (#1907).

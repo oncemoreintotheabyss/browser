@@ -39,10 +39,12 @@ extension FunctionCompiler {
       let mark = nextRegister
       let value = allocate()
       try compileExpression(expression, into: value)
-      if case .call(let destination, let first, let count) = code.instructions.last,
-        destination == value
-      {
+      switch code.instructions.last {
+      case .call(let destination, let first, let count) where destination == value:
         code.instructions[code.instructions.count - 1] = .tailCall(destination, first, count)
+      case .directEval(let destination, _, _, let site) where destination == value:
+        code.directEvalSites[Int(site.index)].isInTailPosition = true
+      default: break
       }
       emit(.return(value))
       release(to: mark)

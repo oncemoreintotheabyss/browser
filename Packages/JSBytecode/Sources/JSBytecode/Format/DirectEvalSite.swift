@@ -14,6 +14,9 @@ public struct DirectEvalSite: Hashable, Sendable {
   /// The scopes of the environments on that chain, innermost first: the
   /// first is the environment in `environment`, the next its parent.
   public var scopes: [DirectEvalScope]
+  /// Whether the call is in tail position in strict code, so that, when the
+  /// callee is not %eval%, it is a `tailCall`.
+  public var isInTailPosition = false
 
   public init(isStrict: Bool, environment: Register, scopes: [DirectEvalScope]) {
     self.isStrict = isStrict

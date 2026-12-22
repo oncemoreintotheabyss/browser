@@ -46,9 +46,8 @@ extension JSRuntime {
       setHomeObject(value(function, state), home: value(home, state))
     case .callWithSpread(let destination, let first):
       try callWithSpread(destination, first, &state)
-    // Until PerformEval with `direct` true exists (#2105), an ordinary call.
-    case .directEval(let destination, let first, let count, _):
-      try call(destination, first, Int(count), &state)
+    case .directEval(let destination, let first, let count, let site):
+      try directEval(destination, first, Int(count), site, &state)
     case .tailCall(let destination, let first, let count):
       try tailCall(destination, first, Int(count), &state)
     case .construct(let destination, let first, let count):

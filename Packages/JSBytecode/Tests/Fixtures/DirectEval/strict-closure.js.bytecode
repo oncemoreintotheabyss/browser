@@ -40,4 +40,4 @@ script "" [strict, usesThis] length 0 parameters 0 registers 5
           c0 = "parameter + counter + limit"
           n0 = inner
           n1 = eval
-          e0 = strict in r3: {inner 0 functionName} {parameter 0 lexical, counter 1 lexical, limit 2 constant}
+          e0 = strict tail in r3: {inner 0 functionName} {parameter 0 lexical, counter 1 lexical, limit 2 constant}

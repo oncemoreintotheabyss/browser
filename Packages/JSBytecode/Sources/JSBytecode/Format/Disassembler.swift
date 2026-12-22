@@ -89,7 +89,7 @@ extension CodeBlock {
       }
       return "{" + (scope.isWith ? ["with"] : bindings).joined(separator: ", ") + "}"
     }
-    let mode = site.isStrict ? "strict" : "sloppy"
+    let mode = (site.isStrict ? "strict" : "sloppy") + (site.isInTailPosition ? " tail" : "")
     return ([mode + " in \(site.environment):"] + scopes).joined(separator: " ")
   }
 

@@ -66,10 +66,17 @@ import Testing
       isStrict: site.isStrict, allowsNewTarget: site.allowances.contains(.newTarget),
       allowsSuperProperty: site.allowances.contains(.superProperty),
       allowsSuperCall: site.allowances.contains(.superCall),
-      forbidsArguments: site.allowances.contains(.forbidsArguments))
+      forbidsArguments: site.allowances.contains(.forbidsArguments),
+      privateNames: privateNames(visibleAt: site))
     let tree = try JSParser(source: evalSource, sourceType: .script, evalOptions: options).parse()
     return try JSCompiler.compileDirectEval(
       tree, analysis: JSScopeAnalysis(tree: tree), source: evalSource, site: site)
+  }
+
+  /// The private names the site lists, without their `#`.
+  private static func privateNames(visibleAt site: DirectEvalSite) -> Set<String> {
+    let bindings = site.scopes.flatMap(\.bindings).filter { $0.kind == .privateName }
+    return Set(bindings.map { String(decoding: $0.name.dropFirst(), as: UTF16.self) })
   }
 
   private static func directEvalSites(in code: CodeBlock) -> [DirectEvalSite] {

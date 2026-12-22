@@ -62,15 +62,14 @@ extension FunctionCompiler {
       guard case .slot(let slot) = unit.placement(of: bindingID),
         let kind = Self.directEvalKind(of: binding.kind)
       else { continue }
-      bindings.append(
-        DirectEvalBinding(name: Array(tree.name(binding.name).utf16), slot: slot, kind: kind))
+      let bindingName = (kind == .privateName ? "#" : "") + tree.name(binding.name)
+      bindings.append(DirectEvalBinding(name: Array(bindingName.utf16), slot: slot, kind: kind))
     }
     return DirectEvalScope(
       isWith: false, bindings: bindings, evalVariablesSlot: unit.evalVariablesSlots[scope])
   }
 
-  /// How eval code may use a binding of each kind. Private names are
-  /// reached only through syntax eval code does not have yet.
+  /// How eval code may use a binding of each kind.
   static func directEvalKind(of kind: JSBindingKind) -> DirectEvalBindingKind? {
     switch kind {
     case .arguments, .catchParameter, .function, .var: .variable
@@ -78,7 +77,7 @@ extension FunctionCompiler {
     case .parameter: .parameter
     case .awaitUsing, .className, .const, .import, .using: .constant
     case .functionName: .functionName
-    case .privateName: nil
+    case .privateName: .privateName
     }
   }
 }

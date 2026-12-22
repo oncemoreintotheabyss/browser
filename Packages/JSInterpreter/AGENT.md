@@ -60,7 +60,7 @@ What exists:
   `moduleLoader` (`ModuleLoader`) is HostLoadImportedModule: it resolves a specifier against the importing module's key and gives the source of a key, at once.
   Modules run as Source Text Module Records: Link's depth-first search with InitializeEnvironment, ResolveExport through re-exports and `export *`, module namespace objects, and Evaluate with top-level `await` and async parents.
   `import()` loads, links, and evaluates through the same loader at once, resolving against the key of the Script or Module whose code calls it (eval code and the Function constructor take their caller's); `import.meta` is an empty object per module.
-  Import attributes are not supported yet: `import()` takes only `type`, and loading a module with attributes throws.
+  `type` is the only import attribute (another key is a SyntaxError when loading, a TypeError in `import()`), and `"json"` its only value: a JSON module is a synthetic module whose `default` export is the file's JSON value, keyed apart from the same file as JavaScript.
 - `display(_:)` shows a value the way a console does, without running user code.
   `string(of:)` and `property(_:of:)` are ToString and GetValue for embedders.
 - Host functions: `HostFunction` is `(inout JSRuntime, HostCall) throws(JSThrow) -> JSValue`.

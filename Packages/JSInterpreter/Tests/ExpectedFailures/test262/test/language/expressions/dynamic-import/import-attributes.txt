@@ -1,4 +1,2 @@
-2nd-param-with-enumeration-enumerable.js sloppy
-2nd-param-with-enumeration-enumerable.js strict
 2nd-param-with-type-text.js sloppy
 2nd-param-with-type-text.js strict

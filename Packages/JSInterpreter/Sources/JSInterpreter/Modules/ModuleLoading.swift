@@ -49,19 +49,42 @@ extension JSRuntime {
   mutating func loadImportedModule(_ request: ModuleRequest, referrer: String, realm: Int)
     throws(JSThrow) -> (Int, Bool)
   {
-    if !request.attributes.isEmpty {
-      throw JSThrow(.string(heap.makeString("Import attributes are not supported yet")))
-    }
+    let isJSON = try isJSONModule(request)
     guard let loader = moduleLoader,
-      let key = loader.resolve(request.specifier, referrer)
+      let location = loader.resolve(request.specifier, referrer)
     else { throw makeError(.typeError, "Cannot resolve module '\(request.specifier)'") }
+    // A JSON module is another module than the same file as JavaScript.
+    let key = isJSON ? location + Self.jsonKeySuffix : location
     if let number = moduleNumbers[key] { return (number, false) }
-    guard let source = loader.load(key) else {
+    guard let source = loader.load(location) else {
       throw makeError(.typeError, "Cannot load module '\(request.specifier)'")
     }
-    let code: CodeBlock
+    if isJSON { return (try addJSONModule(source, key: key, realm: realm), true) }
+    return (try addModule(try compileModuleSource(source), key: key, realm: realm), true)
+  }
+
+  private static let jsonKeySuffix = "\u{0}json"
+
+  /// Whether the request's attributes ask for a JSON module. `type` is the
+  /// only attribute the host supports (AllImportAttributesSupported), and
+  /// `"json"` the only type besides none.
+  private mutating func isJSONModule(_ request: ModuleRequest) throws(JSThrow) -> Bool {
+    var isJSON = false
+    for attribute in request.attributes {
+      guard attribute.key == "type" else {
+        throw makeError(.syntaxError, "The import attribute '\(attribute.key)' is not supported")
+      }
+      guard attribute.value == "json" else {
+        throw makeError(.typeError, "The module type '\(attribute.value)' is not supported")
+      }
+      isJSON = true
+    }
+    return isJSON
+  }
+
+  private mutating func compileModuleSource(_ source: String) throws(JSThrow) -> CodeBlock {
     do {
-      code = try Self.compileModule(source)
+      return try Self.compileModule(source)
     } catch {
       switch error {
       case .syntax(let message): throw makeError(.syntaxError, message)
@@ -69,6 +92,28 @@ extension JSRuntime {
       case .uncaught(let value): throw JSThrow(value)
       }
     }
-    return (try addModule(code, key: key, realm: realm), true)
+  }
+
+  /// A JSON module: a Synthetic Module Record whose one export, `default`,
+  /// is the value of the source as JSON text (ParseJSONModule), made when
+  /// it loads. It is an empty Module whose environment's one slot holds the
+  /// value.
+  ///
+  /// ECMA-262 section 16.2.1.8.2: <https://tc39.es/ecma262/#sec-parse-json-module>
+  private mutating func addJSONModule(_ source: String, key: String, realm: Int)
+    throws(JSThrow) -> Int
+  {
+    let value: JSValue
+    do {
+      value = try parseJSONText(Array(source.utf16), keepsRecords: false).value
+    } catch {
+      throw makeError(.syntaxError, "Not a JSON module: \(error)")
+    }
+    var code = try compileModuleSource("")
+    code.module?.slotCount = 1
+    code.module?.localExports = [ModuleLocalExport(exportName: "default", slot: 0)]
+    let number = try addModule(code, key: key, realm: realm)
+    heap.setEnvironmentSlot(0, of: modules[number].environment, to: value)
+    return number
   }
 }

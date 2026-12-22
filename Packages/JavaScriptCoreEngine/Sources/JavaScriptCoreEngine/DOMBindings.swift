@@ -67,6 +67,7 @@ final class DOMBindings {
     "TextDecoderStream",
     "TextEncoderStream",
     "Blob",
+    "FileList",
     "FileReader",
     "FormData",
     "Forms",

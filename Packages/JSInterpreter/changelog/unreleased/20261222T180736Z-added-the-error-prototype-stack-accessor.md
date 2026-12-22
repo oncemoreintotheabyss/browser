@@ -1,0 +1,1 @@
+- Added the Error.prototype.stack accessor.

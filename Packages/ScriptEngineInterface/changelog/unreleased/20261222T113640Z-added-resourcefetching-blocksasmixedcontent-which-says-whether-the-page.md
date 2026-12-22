@@ -1,0 +1,1 @@
+- Added ResourceFetching.blocksAsMixedContent(_:), which says whether the page blocks a URL as mixed content; its default blocks nothing.

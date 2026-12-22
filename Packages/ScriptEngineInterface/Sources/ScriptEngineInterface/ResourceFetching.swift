@@ -30,9 +30,21 @@ public protocol ResourceFetching: AnyObject {
     _ request: ResourceRequest,
     completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
   ) -> any ResourceFetchCancelling
+
+  /// Whether the page blocks a request to `url` as mixed content, before it goes out: what
+  /// `navigator.sendBeacon()` asks so it can return false, as Chromium's does.
+  ///
+  /// A page that blocks no mixed content need not implement it: the default blocks nothing.
+  ///
+  /// https://w3c.github.io/webappsec-mixed-content/#should-block-fetch
+  func blocksAsMixedContent(_ url: String) -> Bool
 }
 
 extension ResourceFetching {
+  public func blocksAsMixedContent(_ url: String) -> Bool {
+    false
+  }
+
   public func fetchStreaming(
     _ request: ResourceRequest,
     completion: @escaping @MainActor (StreamedResourceResponse?) -> Void

@@ -1,0 +1,1 @@
+- Annex B's String.prototype.substr and the HTML methods (anchor, big, bold, link, and the rest).

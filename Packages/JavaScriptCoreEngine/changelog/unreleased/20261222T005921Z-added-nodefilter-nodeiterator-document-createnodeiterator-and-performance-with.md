@@ -1,0 +1,1 @@
+- Added NodeFilter, NodeIterator, document.createNodeIterator(), and performance with now() and timeOrigin.

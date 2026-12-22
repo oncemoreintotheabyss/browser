@@ -25,6 +25,8 @@ A `FormData` body needs the host's `FormEntryEncoding`, and `blob()` and `formDa
 `URL.createObjectURL()` and `revokeObjectURL()` (#2076) keep a blob URL store in the realm, its URLs in the document's origin; `Request` and `XMLHttpRequest`'s `open()` resolve a `blob:` URL against it as they parse it, and the request carries the blob's bytes and type to the page's fetcher as its `blobURLEntry`.
 `URLPattern` when the host has `URLPatternCompiling` (#1277): each one keeps the page's compiled pattern, which gives its getters and matches for `test()` and `exec()`; the bindings convert the IDL's overloads and union and build the `URLPatternResult`.
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
+`NodeFilter`, `NodeIterator`, and `document.createNodeIterator()` (#1877); an iterator is not moved when a node it points at is removed.
+`Performance` and `window.performance` with `now()`, `timeOrigin`, and `toJSON()` (#1877), read from the wall clock to the millisecond; no timeline.
 `Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL; nothing navigates, so its setters, `assign()`, `replace()`, and `reload()` throw `NotSupportedError`.
 `window.open()` when the host has `URLParsing` (#2111): it parses its URL against the document's, throwing `SyntaxError` on failure, and then opens nothing and returns null, as for a blocked popup (see Decisions).
 `AbortController` and `AbortSignal`, with `AbortSignal.timeout()` only when the host has timers.

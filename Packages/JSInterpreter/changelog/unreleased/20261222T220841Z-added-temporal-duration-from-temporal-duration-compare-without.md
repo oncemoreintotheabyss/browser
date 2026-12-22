@@ -1,0 +1,1 @@
+- Added Temporal.Duration.from, Temporal.Duration.compare without relativeTo, and Temporal.Duration's toString, toJSON, and toLocaleString.

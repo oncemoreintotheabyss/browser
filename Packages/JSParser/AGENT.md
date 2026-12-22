@@ -10,7 +10,7 @@ It turns the source text of a Script or a Module into a syntax tree, and reports
 
 It does not evaluate anything.
 Regular expression literals are checked by JSRegExp (J7), which `Parser/JSParser+RegularExpressions.swift` calls: their flags and their pattern are early errors, but the tree keeps the literal's text, not JSRegExp's pattern tree.
-It does not implement proposals that are not in ECMA-262 (decorators, `import defer`, `import source`).
+It does not implement proposals that are not in ECMA-262 (decorators, `import defer`, the `import source` declaration), with one exception: `import.source(specifier)`, an `importExpression` whose `phase` is `source`.
 It resolves names for the compiler (`JSScopeAnalysis`): see "Scope analysis".
 
 ## Contract

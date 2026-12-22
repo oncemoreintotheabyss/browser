@@ -81,7 +81,8 @@ public enum JSNodeKind: Sendable, Hashable {
   case functionExpression(JSFunction)
   /// A reference, a binding, a label, or a property name, depending on where it is.
   case identifier(name: JSNameID)
-  case importExpression(source: JSNodeID, options: JSNodeID?)
+  /// `import(source, options)`, or `import.source(source)` with phase `source`.
+  case importExpression(source: JSNodeID, options: JSNodeID?, phase: JSImportPhase)
   case logicalExpression(operator: JSLogicalOperator, left: JSNodeID, right: JSNodeID)
   /// `property` is an expression if `isComputed`, otherwise an `identifier` or a `privateName`.
   case memberExpression(object: JSNodeID, property: JSNodeID, isComputed: Bool, isOptional: Bool)

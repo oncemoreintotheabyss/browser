@@ -1,0 +1,20 @@
+program [0..<74] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<12] isDirective=false
+      expression: importExpression [0..<11] phase=evaluation
+        source: stringLiteral [7..<10] value="a"
+    expressionStatement [13..<53] isDirective=false
+      expression: importExpression [13..<52] phase=evaluation
+        source: stringLiteral [20..<23] value="b"
+        options: objectExpression [25..<51]
+          properties:
+            property [27..<49] kind=initializer flags=[]
+              key: identifier [27..<31] name=with
+              value: objectExpression [33..<49]
+                properties:
+                  property [35..<47] kind=initializer flags=[]
+                    key: identifier [35..<39] name=type
+                    value: stringLiteral [41..<47] value="json"
+    expressionStatement [54..<73] isDirective=false
+      expression: importExpression [54..<72] phase=source
+        source: stringLiteral [68..<71] value="c"

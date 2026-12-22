@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 160,
+  "expectedFailures" : 80,
   "name" : "test262 parse",
   "package" : "JSParser",
-  "passing" : 206,
+  "passing" : 286,
   "path" : "test/language/expressions/dynamic-import/syntax/valid",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

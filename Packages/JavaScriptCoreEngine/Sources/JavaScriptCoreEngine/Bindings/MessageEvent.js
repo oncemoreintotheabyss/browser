@@ -1,5 +1,5 @@
-// MessageEvent, which EventSource fires. No ports or sources exist yet, so `source` is
-// null unless one is given and `ports` is empty unless given.
+// MessageEvent, which EventSource and postMessage() fire. No ports exist yet, so `ports` is
+// empty unless given; `source` is null unless given.
 // https://html.spec.whatwg.org/multipage/comms.html#the-messageevent-interface
 (function (native, bindings) {
   "use strict";

@@ -95,6 +95,7 @@ final class DOMBindings {
     "XMLHttpRequest",
     "CookieStore",
     "StructuredClone",
+    "WindowPostMessage",
   ]
 
   init(host: DocumentHost, context: JSContext, childWindows: ChildWindows) {

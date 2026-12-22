@@ -1,1 +1,3 @@
 (harness)
+Timeout test: time to abort is 0, timeout set at 2000
+Timeout test: time to abort is 1000, timeout set at 2000

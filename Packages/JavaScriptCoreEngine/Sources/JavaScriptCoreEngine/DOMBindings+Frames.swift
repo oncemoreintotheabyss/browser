@@ -99,7 +99,9 @@ extension DOMBindings {
   }
 
   private func fireFrameLoad(at element: NodeID) {
-    shared.invokeMethod("fireFrameLoad", withArguments: [handle(for: element)])
+    // A frame's page finishes its load from outside any script, so the listeners, and the
+    // microtasks after them, run with this window as the entry one.
+    _ = asEntry { shared.invokeMethod("fireFrameLoad", withArguments: [handle(for: element)]) }
   }
 
   /// Detaches the window: it has no parent or top, and its iframes' windows are detached too.

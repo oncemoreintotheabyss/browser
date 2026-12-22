@@ -27,6 +27,7 @@ struct WPTCORSPageTests {
     "cors/redirect-preflight-2.htm",
     "cors/redirect-preflight.htm",
     "cors/redirect-userinfo.htm",
+    "cors/remote-origin.htm",
     "cors/request-headers.htm",
     "cors/response-headers.htm",
     "cors/simple-requests-ch.tentative.htm",

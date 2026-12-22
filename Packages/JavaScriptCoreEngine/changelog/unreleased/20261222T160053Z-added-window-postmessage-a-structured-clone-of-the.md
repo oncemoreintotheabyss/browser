@@ -1,0 +1,1 @@
+- Added window.postMessage(): a structured clone of the message delivered as a message event in a task, from the window the host last called into.

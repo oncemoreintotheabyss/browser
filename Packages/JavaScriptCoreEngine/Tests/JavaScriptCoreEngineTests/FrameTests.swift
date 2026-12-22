@@ -25,6 +25,21 @@ import Testing
     #expect(page.messages == ["undefined", "true true undefined true", "true undefined"])
   }
 
+  @Test func windowsPostMessagesToEachOtherAsTasks() throws {
+    let timers = ManualTimers()
+    let page = DocumentPage(
+      "bindings.html", timers: timers, urls: PageURLs(), url: "https://example.org/dir/page.html")
+    try page.run("frame-messages.js")
+    timers.runAll()
+    try page.run("frame-messages-report.js")
+
+    #expect(
+      page.messages == [
+        "0 SyntaxError",
+        "child ping true https://example.org true, parent pong true https://example.org",
+      ])
+  }
+
   @Test func aChildWindowResolvesURLsAgainstItsCreatorsBaseURL() throws {
     let fetcher = ManualFetcher()
     let page = DocumentPage(

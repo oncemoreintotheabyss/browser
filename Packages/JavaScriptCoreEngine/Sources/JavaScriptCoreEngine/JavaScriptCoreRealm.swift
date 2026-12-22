@@ -48,6 +48,11 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// exception is also reported at the window, as HTML's "report an exception" asks, before
   /// it is thrown to the caller.
   func runClassicScript(_ script: ScriptSource) throws(ScriptError) {
+    guard let bindings else { return try evaluate(script) }
+    try bindings.asEntry { () throws(ScriptError) in try evaluate(script) }
+  }
+
+  private func evaluate(_ script: ScriptSource) throws(ScriptError) {
     bindings?.willRunScript()
     let text = JSStringCreateWithCFString(script.text as CFString)
     let url = JSStringCreateWithCFString(script.url as CFString)

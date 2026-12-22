@@ -10,7 +10,26 @@ import JavaScriptCore
 /// https://html.spec.whatwg.org/multipage/webappapis.html#clean-up-after-running-script
 extension DOMBindings {
   func callFromHost(_ function: JSValue, withArguments arguments: [Any]) {
-    shared.invokeMethod("runFromHost", withArguments: [function, arguments])
-    while shared.invokeMethod("runPendingStep", withArguments: []).toBool() {}
+    asEntry {
+      shared.invokeMethod("runFromHost", withArguments: [function, arguments])
+      while shared.invokeMethod("runPendingStep", withArguments: []).toBool() {}
+    }
+  }
+
+  /// Runs `body` with this realm's window as the entry window that every realm of the engine
+  /// shares (`agent.entryWindow`), restoring the one before after, microtasks included.
+  /// `postMessage()` takes it as its message's source: HTML's incumbent realm, approximated by
+  /// the realm the host called into, since JavaScriptCore does not say which realm called a
+  /// function.
+  ///
+  /// https://html.spec.whatwg.org/multipage/webappapis.html#incumbent
+  func asEntry<Result, Failure: Error>(
+    _ body: () throws(Failure) -> Result
+  ) throws(Failure) -> Result {
+    let agent = shared.forProperty("agent")
+    let outer = agent?.forProperty("entryWindow")
+    agent?.setValue(context.globalObject, forProperty: "entryWindow")
+    defer { agent?.setValue(outer, forProperty: "entryWindow") }
+    return try body()
   }
 }

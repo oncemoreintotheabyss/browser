@@ -1,0 +1,1 @@
+- Kept a sloppy direct eval's var and function declarations in a function in an eval variables object asked like a with object, so references past the eval compile.

@@ -1,4 +1,2 @@
-S11.13.1_A6_T1.js sloppy
-S11.13.1_A6_T2.js sloppy
 target-super-computed-reference.js sloppy
 target-super-computed-reference.js strict

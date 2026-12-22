@@ -39,7 +39,7 @@ extension FunctionCompiler {
     guard let reference = analysis.reference(at: node) else {
       throw error("An identifier that is not a reference", at: node)
     }
-    guard let binding = reference.binding else {
+    guard let binding = reference.binding, unit.placement(of: binding) != .callerVariable else {
       if let outer = outerBinding(ofIdentifier: node) {
         readOuter(outer, into: destination)
         return
@@ -74,6 +74,7 @@ extension FunctionCompiler {
     switch unit.placement(of: binding) {
     case .global: emit(.getGlobal(destination, bindingName))
     case .callee: emit(.move(destination, .callee))
+    case .callerVariable: try compileIdentifier(node, into: destination)
     case .register:
       guard let register = bindingRegisters[binding] else {
         throw error("A binding outside its scope", at: node)
@@ -114,15 +115,21 @@ extension FunctionCompiler {
       }
       throw error("An identifier that is not a reference", at: node)
     }
-    guard let binding = reference.binding else {
-      if let outer = outerBinding(ofIdentifier: node) {
-        writeOuter(outer, from: value)
-        return
-      }
-      emit(.setGlobal(name(ofIdentifier: node), value))
+    guard let binding = reference.binding, unit.placement(of: binding) != .callerVariable else {
+      writeOuterOrGlobal(node, from: value)
       return
     }
     try writeBinding(binding, from: value, mode: mode, at: node)
+  }
+
+  /// Writes a name past every `with`: the caller's binding of a direct
+  /// eval, or the global.
+  mutating func writeOuterOrGlobal(_ node: JSNodeID, from value: Register) {
+    if let outer = outerBinding(ofIdentifier: node) {
+      writeOuter(outer, from: value)
+      return
+    }
+    emit(.setGlobal(name(ofIdentifier: node), value))
   }
 
   mutating func writeBinding(
@@ -144,6 +151,9 @@ extension FunctionCompiler {
       return
     case .callee:
       if isStrict { emit(.throwConstantAssignment(bindingName)) }
+      return
+    case .callerVariable:
+      try writeCallerVariable(node, from: value)
       return
     case .register, .slot: break
     }

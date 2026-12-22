@@ -7,7 +7,6 @@ await-using-invalid-assignment-next-expression-for.js sloppy
 await-using-invalid-assignment-next-expression-for.js strict
 await-using-invalid-assignment-statement-body-for-of.js sloppy
 await-using-invalid-assignment-statement-body-for-of.js strict
-await-using-not-allowed-at-top-level-of-eval.js sloppy
 await-using-outer-inner-using-bindings.js sloppy
 await-using-outer-inner-using-bindings.js strict
 await-using.js module

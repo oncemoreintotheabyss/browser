@@ -1,6 +1,3 @@
 eval-var-scope-syntax-err.js sloppy
 scope-body-lex-distinct.js sloppy
-scope-param-elem-var-close.js sloppy
-scope-param-elem-var-open.js sloppy
-scope-param-rest-elem-var-close.js sloppy
 scope-param-rest-elem-var-open.js sloppy

@@ -1,0 +1,40 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = outer
+  global function n0
+  f0:
+    normal "outer" [constructor, usesThis, mappedArguments] length 0 parameters 0 registers 12
+      arguments in r4
+      0 loadClosureEnvironment(r2)
+      1 createEnvironment(r3, r2, 2)
+      2 setSlot(r3, 0, 0, r4)
+      3 loadUndefined(r10)
+      4 loadUndefined(r8)
+      5 getSlot(r11, r3, 0, 1)
+      6 resolveWithBinding(r10, r11, n1)
+      7 jumpIfUndefined(r10, @10)
+      8 getWithBinding(r7, r10, n1)
+      9 jump(@11)
+      10 getGlobal(r7, n1)
+      11 loadConstant(r9, c0)
+      12 directEval(r6, r7, 1, e0)
+      13 loadUndefined(r7)
+      14 getSlot(r8, r3, 0, 1)
+      15 resolveWithBinding(r7, r8, n2)
+      16 jumpIfUndefined(r7, @19)
+      17 getWithBinding(r6, r7, n2)
+      18 jump(@20)
+      19 getGlobal(r6, n2)
+      20 return(r6)
+      21 loadUndefined(r5)
+      22 return(r5)
+      c0 = "var added = 1"
+      n0 = arguments
+      n1 = eval
+      n2 = added
+      e0 = sloppy newTarget in r3: {arguments 0 variable, eval variables 1}

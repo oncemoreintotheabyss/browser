@@ -61,10 +61,12 @@ extension JSRuntime {
     modules[module].evaluationError = error
     modules[module].status = .evaluated
     modules[module].asyncEvaluationOrder = .done
+    // The module's own promise is rejected before its parents', so an
+    // import of it hears first.
+    settleTopLevelPromise(module, rejection: error)
     for parent in modules[module].asyncParentModules {
       asyncModuleExecutionRejected(parent, error)
     }
-    settleTopLevelPromise(module, rejection: error)
   }
 
   /// GatherAvailableAncestors ( module, execList ): the modules waiting for

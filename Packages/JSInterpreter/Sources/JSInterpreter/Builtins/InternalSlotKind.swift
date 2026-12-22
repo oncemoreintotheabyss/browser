@@ -34,8 +34,8 @@ enum InternalSlotKind: UInt8 {
   case dataView
   /// [[DateValue]] in `values[0]`: a time value, NaN for an invalid date.
   case dateValue
-  /// What a fulfilled `import()` needs: its promise in `values[0]` and the
-  /// module's namespace in `values[1]`.
+  /// What an `import()` goes on with: its promise in `values[0]` and the
+  /// module's number in `values[1]`.
   case dynamicImport
   /// [[ErrorData]]: no values.
   case errorData

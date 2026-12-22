@@ -15,6 +15,7 @@ enum BuiltinClosure: Hashable {
   case asyncGeneratorAwaitReturnFulfilled
   case asyncGeneratorAwaitReturnRejected
   case dynamicImportFulfilled
+  case dynamicImportLoaded
   case dynamicImportRejected
   case moduleAsyncFulfilled
   case moduleAsyncRejected
@@ -43,6 +44,7 @@ enum BuiltinClosure: Hashable {
     case .asyncGeneratorAwaitReturnFulfilled: JSRuntime.asyncGeneratorAwaitReturnFulfilled
     case .asyncGeneratorAwaitReturnRejected: JSRuntime.asyncGeneratorAwaitReturnRejected
     case .dynamicImportFulfilled: JSRuntime.dynamicImportFulfilled
+    case .dynamicImportLoaded: JSRuntime.dynamicImportLoaded
     case .dynamicImportRejected: JSRuntime.dynamicImportRejected
     case .moduleAsyncFulfilled: JSRuntime.moduleAsyncFulfilled
     case .moduleAsyncRejected: JSRuntime.moduleAsyncRejected

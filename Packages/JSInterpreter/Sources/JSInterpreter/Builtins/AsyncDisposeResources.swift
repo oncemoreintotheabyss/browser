@@ -63,12 +63,14 @@ struct AsyncDisposeRecord {
 /// resources, awaiting each async-dispose method's result.
 extension JSRuntime {
   /// DisposeResources ( disposeCapability, completion ) with a normal
-  /// completion, settling `promise` with its result: undefined, or the
-  /// error the methods threw.
+  /// completion, or a throw one if `completion` is given, settling
+  /// `promise` with its result: undefined, or the error the completion and
+  /// the methods threw.
   ///
   /// ECMA-262 section 7.5.6: <https://tc39.es/ecma262/#sec-disposeresources>
   mutating func disposeResourcesAsync(
     _ disposeCapability: JSObject,
+    completion: JSThrow? = nil,
     settling promise: PromiseCapability
   ) throws(JSThrow) {
     let scope = heap.openRootScope()
@@ -76,6 +78,7 @@ extension JSRuntime {
     let resources = heap.internalSlots(of: disposeCapability)?.values ?? []
     heap.withInternalSlots(of: disposeCapability) { $0.values = [] }
     var record = AsyncDisposeRecord(capability: promise, resources: resources)
+    if let completion { record.add(completion.value, &self) }
     let state = heap.makeObject(prototype: nil)
     heap.setInternalSlots(
       InternalSlots(kind: InternalSlotKind.asyncDisposeResources.rawValue, values: record.values),

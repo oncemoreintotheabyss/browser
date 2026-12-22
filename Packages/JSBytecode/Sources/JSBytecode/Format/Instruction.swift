@@ -374,4 +374,17 @@ public enum Instruction: Hashable, Sendable {
   /// DisposeResources with a throw completion: the capability, the thrown
   /// value. Always throws, the value or a SuppressedError over it.
   case disposeResourcesAfterThrow(Register, Register)
+  /// AddDisposableResource with the async-dispose hint, for an `await
+  /// using` declaration: the capability, the value.
+  case addAsyncDisposableResource(Register, Register)
+  /// DisposeResources with a normal completion, for a capability that may
+  /// hold async-dispose resources: the destination gets a promise to await,
+  /// or undefined if there is nothing to dispose; the capability.
+  case disposeResourcesAsync(Register, Register)
+  /// DisposeResources with a throw completion, for a capability that may
+  /// hold async-dispose resources: the destination gets a promise that
+  /// rejects with the value or a SuppressedError over it, to await; the
+  /// capability, the thrown value. Throws the value if there is nothing to
+  /// dispose.
+  case disposeResourcesAsyncAfterThrow(Register, Register, Register)
 }

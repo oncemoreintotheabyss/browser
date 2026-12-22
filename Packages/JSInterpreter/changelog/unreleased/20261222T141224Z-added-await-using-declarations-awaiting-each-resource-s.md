@@ -1,0 +1,1 @@
+- Added await using declarations, awaiting each resource's Symbol.asyncDispose (or Symbol.dispose) when their block, loop iteration, or function ends.

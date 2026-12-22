@@ -19,7 +19,7 @@ What exists:
   Annex B's `compile` and the legacy static properties (`RegExp.$1` to `$9`, `input`, `lastMatch`, `lastParen`, `leftContext`, `rightContext`, and their aliases), as the legacy RegExp features proposal specifies them.
 - `Error`, the six NativeErrors, `AggregateError`, and `SuppressedError`, with [[ErrorData]], `message`, `cause`, `Error.isError`, and `Error.prototype.toString`.
 - `Object` with every function of ECMA-262 section 20.1.2, and `Object.prototype` with `hasOwnProperty`, `isPrototypeOf`, `propertyIsEnumerable`, `toLocaleString`, `toString` with the built-in tags, `valueOf`, and Annex B's `__proto__`, `__defineGetter__`, `__defineSetter__`, `__lookupGetter__`, and `__lookupSetter__`.
-- `DisposableStack` with `adopt`, `defer`, `dispose` (also @@dispose), `disposed`, `move`, and `use`, on DisposeCapability Records (`DisposeCapability.swift`) that `using` declarations share (`Run/Disposal.swift`).
+- `DisposableStack` with `adopt`, `defer`, `dispose` (also @@dispose), `disposed`, `move`, and `use`, on DisposeCapability Records (`DisposeCapability.swift`) that `using` and `await using` declarations share (`Run/Disposal.swift`).
   A capability is an object no script can reach, its resources in internal slots.
 - `AsyncDisposableStack` with `adopt`, `defer`, `disposeAsync` (also @@asyncDispose), `disposed`, `move`, and `use`.
   Its DisposeResources awaits from promise reactions over an `AsyncDisposeRecord` (`AsyncDisposeResources.swift`), as Array.fromAsync does.

@@ -1,0 +1,1 @@
+- Compiled delete super.x and delete super[key]: the super reference, then a ReferenceError.

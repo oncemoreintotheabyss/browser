@@ -100,6 +100,8 @@ public enum Instruction: Hashable, Sendable {
   case throwConstantAssignment(NameIndex)
   /// Throws a TypeError whose message is the string constant.
   case throwTypeError(ConstantIndex)
+  /// Throws a ReferenceError whose message is the string constant.
+  case throwReferenceError(ConstantIndex)
   case nop
 
   // MARK: Environments

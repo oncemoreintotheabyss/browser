@@ -454,11 +454,18 @@
       const current = state(this);
       if (current.response === null) return "";
       const combined = native.headerListSortAndCombine(flat(current.response.headers));
-      let output = "";
+      const pairs = [];
       for (let index = 0; index + 1 < combined.length; index += 2) {
-        output += `${combined[index]}: ${combined[index + 1]}\r\n`;
+        pairs.push([combined[index], combined[index + 1]]);
       }
-      return output;
+      // Sorted by the legacy-uppercased name, so "_" comes after the letters.
+      const uppercased = (name) => name.replace(/[a-z]/g, (letter) => letter.toUpperCase());
+      pairs.sort(([first], [second]) => {
+        const left = uppercased(first);
+        const right = uppercased(second);
+        return left < right ? -1 : left > right ? 1 : 0;
+      });
+      return pairs.map(([name, value]) => `${name}: ${value}\r\n`).join("");
     }
 
     // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-overridemimetype

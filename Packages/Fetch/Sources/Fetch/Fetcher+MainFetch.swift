@@ -41,7 +41,8 @@ extension Fetcher {
     {
       return Self.finish(.networkError(reason), for: request)
     }
-    return await Self.checkIntegrity(Self.finish(fetched, for: request), for: request)
+    let checked = await Self.checkIntegrity(Self.finish(fetched, for: request), for: request)
+    return await Self.checkUnencodedDigest(checked)
   }
 
   /// Step 12: the fetch the request's mode and URL call for.

@@ -1,0 +1,1 @@
+- Responses whose Unencoded-Digest does not match their body are network errors.

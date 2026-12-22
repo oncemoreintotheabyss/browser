@@ -13,4 +13,24 @@ promise_test(async () => {
   await new Promise(resolve => setTimeout(resolve, 3000));
   assert_greater_than_equal(performance.now() - before, 3000);
 }, "performance.now() advances by a timer's wait");
+promise_test(async () => {
+  const before = new Date().getTime();
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  assert_greater_than_equal(new Date().getTime() - before, 3000);
+  assert_greater_than_equal(Date.parse(Date()) - before, 2000);
+}, "new Date() and Date() advance by a timer's wait");
+test(() => {
+  const date = new Date(0);
+  assert_equals(date.getTime(), 0);
+  assert_true(date instanceof Date);
+  assert_equals(Object.getPrototypeOf(date), Date.prototype);
+  assert_equals(Date.prototype.constructor, Date);
+  assert_equals(Date.name, "Date");
+  assert_equals(Date.length, 7);
+  assert_equals(Date.UTC(1970, 0, 1), 0);
+  assert_equals(new Date(2020, 0, 1).getFullYear(), 2020);
+  class Later extends Date {}
+  assert_true(new Later(5) instanceof Date);
+  assert_equals(new Later(5).getTime(), 5);
+}, "the Date constructor keeps its shape");
 </script>

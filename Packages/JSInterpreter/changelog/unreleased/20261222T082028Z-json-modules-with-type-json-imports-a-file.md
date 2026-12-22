@@ -1,0 +1,1 @@
+- JSON modules: `with { type: "json" }` imports a file's JSON value as its `default` export; `type` is the only import attribute.

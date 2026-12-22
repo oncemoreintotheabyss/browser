@@ -2,13 +2,6 @@ import DOM
 import DocumentParser
 import ScriptEngineInterface
 
-/// No selectors: the pages Fetch runs through `WPTTestharness` do not query the document.
-struct NoPageSelectors: SelectorParsing {
-  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
-    throw .syntax
-  }
-}
-
 /// No computed style: the pages Fetch runs through `WPTTestharness` do not read it.
 struct NoPageComputedStyle: ComputedStyleReading {
   func propertyValue(

@@ -45,6 +45,9 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
+    // Tests only: the selectors a test page's querySelector() parses and matches.
+    .package(path: "../Selectors"),
+    .package(path: "../Style"),
     // WPTPageFetching and the tests: what a page fetches through.
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
@@ -74,8 +77,9 @@ let package = Package(
       dependencies: [
         "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
         "HTMLParser", "Infra",
-        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "TextEncoding",
-        "WebSecurity", "WebURL", "WPTPageFetching", "WPTSubtests", "WPTTestharness",
+        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors",
+        "Style", "TextEncoding", "WebSecurity", "WebURL", "WPTPageFetching", "WPTSubtests",
+        "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

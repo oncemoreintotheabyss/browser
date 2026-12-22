@@ -1,0 +1,1 @@
+- Gave Fetch's test pages selectors, so pages that query their document run: xhr/formdata/constructor-submitter.html and two responsedocument-decoding.htm subtests pass.

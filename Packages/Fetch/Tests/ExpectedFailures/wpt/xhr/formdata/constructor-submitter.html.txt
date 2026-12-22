@@ -1,10 +1,1 @@
-(harness)
-FormData construction should allow a null submitter
-FormData construction should allow an undefined form and a null submitter
-FormData construction should allow an undefined form and an undefined submitter
-FormData construction should throw a 'NotFoundError' DOMException if a non-null submitter is not owned by the form
-FormData construction should throw a TypeError if a non-null submitter is not a submit button
-The constructed FormData object should contain an in-tree-order entry for a named submit button submitter
 The constructed FormData object should contain in-tree-order entries for an activated Image Button submitter
-The constructed FormData object should contain in-tree-order entries for an unactivated Image Button submitter
-The constructed FormData object should not contain an entry for an unnamed submit button submitter

@@ -73,9 +73,10 @@ extension JSRuntime {
     return attributes.sorted { $0.key.utf16.lexicographicallyPrecedes($1.key.utf16) }
   }
 
-  /// HostLoadImportedModule and ContinueDynamicImport, at once: loads,
-  /// links, and evaluates the module, then resolves the promise with its
-  /// namespace once its evaluation is fulfilled.
+  /// HostLoadImportedModule and ContinueDynamicImport: loads the module
+  /// and its graph at once, then links and evaluates it in a job, as the
+  /// reaction to LoadRequestedModules' promise would, so a module importing
+  /// one already loaded does not run it in the middle of its own body.
   ///
   /// ECMA-262 section 16.2.1.10: <https://tc39.es/ecma262/#sec-ContinueDynamicImport>
   private mutating func continueDynamicImport(
@@ -86,16 +87,42 @@ extension JSRuntime {
   ) throws(JSThrow) {
     let (module, _) = try loadImportedModule(request, referrer: referrer, realm: realm)
     try loadRequestedModules(module)
-    try link(module)
-    let evaluation = evaluate(module)
-    let namespace = moduleNamespace(module)
     let record = makeObject(
       prototype: realms[realm].objectPrototype, slots: .dynamicImport,
-      values: [.object(promise), .object(namespace)])
-    let onFulfilled = makeClosure(.dynamicImportFulfilled, length: 0, data: .object(record))
-    let onRejected = makeClosure(.dynamicImportRejected, length: 1, data: .object(promise))
-    performPromiseThen(
+      values: [.object(promise), .number(Double(module))])
+    let loaded = makePromise(prototype: realms[realm][.promisePrototype])
+    fulfillPromise(loaded, .undefined)
+    let onLoaded = makeClosure(.dynamicImportLoaded, length: 0, data: .object(record))
+    performPromiseThen(loaded, onFulfilled: .object(onLoaded), onRejected: .undefined)
+  }
+
+  /// The `import()` promise and the module number of a record.
+  private func dynamicImport(_ data: JSValue) -> (JSObject, Int)? {
+    guard let record = data.object, let values = heap.internalSlots(of: record)?.values,
+      let promise = values[0].object, let module = values[1].number
+    else { return nil }
+    return (promise, Int(module))
+  }
+
+  /// ContinueDynamicImport's reaction to the loaded graph: links and
+  /// evaluates the module, and settles the promise when its evaluation
+  /// does.
+  static func dynamicImportLoaded(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    guard let (promise, module) = runtime.dynamicImport(call.data) else { return .undefined }
+    do {
+      try runtime.link(module)
+    } catch {
+      runtime.rejectPromise(promise, error.value)
+      return .undefined
+    }
+    let evaluation = runtime.evaluate(module)
+    let onFulfilled = runtime.makeClosure(.dynamicImportFulfilled, length: 0, data: call.data)
+    let onRejected = runtime.makeClosure(.dynamicImportRejected, length: 1, data: .object(promise))
+    runtime.performPromiseThen(
       evaluation, onFulfilled: .object(onFulfilled), onRejected: .object(onRejected))
+    return .undefined
   }
 
   /// ContinueDynamicImport's onFulfilled: resolves the promise with the
@@ -103,11 +130,9 @@ extension JSRuntime {
   static func dynamicImportFulfilled(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    guard let record = call.data.object,
-      let values = runtime.heap.internalSlots(of: record)?.values,
-      let promise = values[0].object
-    else { return .undefined }
-    try runtime.resolvePromise(promise, with: values[1])
+    guard let (promise, module) = runtime.dynamicImport(call.data) else { return .undefined }
+    let namespace = runtime.moduleNamespace(module)
+    try runtime.resolvePromise(promise, with: .object(namespace))
     return .undefined
   }
 

@@ -1,0 +1,1 @@
+- A module that `import()`s one already loaded links and evaluates it in a job, after its own body, and an async module's rejection reaches its own importers before its parents'.

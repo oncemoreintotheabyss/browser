@@ -73,21 +73,23 @@ extension FunctionCompiler {
     case .importExpression(let source, _, .source):
       try compileImportSourceCall(source, into: destination)
     case .importExpression(let source, let options, .evaluation):
-      try compileImportCall(source, options, into: destination)
-    case .importExpression(_, _, .defer):
-      throw error("import.defer() is not supported yet", at: node)
+      try compileImportCall(source, options, isDeferred: false, into: destination)
+    case .importExpression(let source, let options, .defer):
+      try compileImportCall(source, options, isDeferred: true, into: destination)
     case .metaProperty(.newTarget): emit(.loadNewTarget(destination))
     default: emit(.loadImportMeta(destination))
     }
   }
 
-  /// `import(specifier, options)`: both evaluated in order, then
-  /// EvaluateImportCall's own steps in one instruction.
+  /// `import(specifier, options)` or `import.defer(specifier, options)`:
+  /// both evaluated in order, then EvaluateImportCall's own steps in one
+  /// instruction.
   ///
   /// ECMA-262 section 13.3.10.1: <https://tc39.es/ecma262/#sec-evaluate-import-call>
   private mutating func compileImportCall(
     _ source: JSNodeID,
     _ options: JSNodeID?,
+    isDeferred: Bool,
     into destination: Register
   ) throws(JSCompileError) {
     let mark = nextRegister
@@ -99,7 +101,10 @@ extension FunctionCompiler {
     } else {
       emit(.loadUndefined(optionsValue))
     }
-    emit(.importCall(destination, specifier, optionsValue))
+    emit(
+      isDeferred
+        ? .importDeferCall(destination, specifier, optionsValue)
+        : .importCall(destination, specifier, optionsValue))
     release(to: mark)
   }
 
@@ -123,10 +128,9 @@ extension FunctionCompiler {
     throws(JSCompileError)
   {
     switch tree[item].kind {
-    case .importDeclaration(_, _, _, .defer):
-      throw error("import defer is not supported yet", at: item)
-    case .importDeclaration(let specifiers, let source, let attributes, _):
-      let request = try requestIndex(source, attributes, in: &module)
+    case .importDeclaration(let specifiers, let source, let attributes, let phase):
+      let request = try requestIndex(
+        source, attributes, isDeferred: phase == .defer, in: &module)
       for specifier in tree[specifiers] {
         let (local, importName) = try importedName(specifier)
         let slot = try moduleSlot(declaredBy: local)
@@ -155,9 +159,10 @@ extension FunctionCompiler {
   private func requestIndex(
     _ source: JSNodeID,
     _ attributes: JSNodeList,
+    isDeferred: Bool = false,
     in module: inout ModuleDeclarations
   ) throws(JSCompileError) -> Int {
-    var request = ModuleRequest(specifier: moduleName(of: source))
+    var request = ModuleRequest(specifier: moduleName(of: source), isDeferred: isDeferred)
     for attribute in tree[attributes] {
       guard case .importAttribute(let key, let value) = tree[attribute].kind else { continue }
       request.attributes.append(
@@ -171,9 +176,10 @@ extension FunctionCompiler {
   }
 
   /// ModuleRequestsEqual: the same specifier and the same attributes, in
-  /// any order.
+  /// any order, in the same phase.
   private static func isSame(_ left: ModuleRequest, _ right: ModuleRequest) -> Bool {
-    left.specifier == right.specifier && left.attributes.count == right.attributes.count
+    left.specifier == right.specifier && left.isDeferred == right.isDeferred
+      && left.attributes.count == right.attributes.count
       && left.attributes.allSatisfy { right.attributes.contains($0) }
   }
 

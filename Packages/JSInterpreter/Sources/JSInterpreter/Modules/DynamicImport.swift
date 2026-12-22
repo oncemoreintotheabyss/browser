@@ -8,7 +8,12 @@ extension JSRuntime {
   {
     switch instruction {
     case .importCall(let destination, let specifier, let options):
-      let promise = importCall(value(specifier, state), value(options, state), state)
+      let promise = importCall(
+        value(specifier, state), value(options, state), isDeferred: false, state)
+      set(destination, state, .object(promise))
+    case .importDeferCall(let destination, let specifier, let options):
+      let promise = importCall(
+        value(specifier, state), value(options, state), isDeferred: true, state)
       set(destination, state, .object(promise))
     case .importSourceCall(let destination, let specifier):
       let promise = importSourceCall(value(specifier, state), state)
@@ -20,11 +25,12 @@ extension JSRuntime {
   }
 
   /// EvaluateImportCall's steps after its arguments: a promise of the
-  /// module's namespace object, rejected with whatever goes wrong.
+  /// module's namespace object (its deferred one for `import.defer()`),
+  /// rejected with whatever goes wrong.
   ///
   /// ECMA-262 section 13.3.10.1.1: <https://tc39.es/ecma262/#sec-evaluate-import-call>
   private mutating func importCall(
-    _ specifier: JSValue, _ options: JSValue, _ state: ExecutionState
+    _ specifier: JSValue, _ options: JSValue, isDeferred: Bool, _ state: ExecutionState
   )
     -> JSObject
   {
@@ -35,7 +41,8 @@ extension JSRuntime {
     do {
       let specifierString = heap.repairedSwiftString(of: try toString(specifier))
       let attributes = try importAttributes(options)
-      let request = ModuleRequest(specifier: specifierString, attributes: attributes)
+      let request = ModuleRequest(
+        specifier: specifierString, attributes: attributes, isDeferred: isDeferred)
       try continueDynamicImport(
         promise, request, referrer: codes[state.codeID].referrer, realm: state.realm)
     } catch {
@@ -92,7 +99,9 @@ extension JSRuntime {
     try loadRequestedModules(module)
     let record = makeObject(
       prototype: realms[realm].objectPrototype, slots: .dynamicImport,
-      values: [.object(promise), .number(Double(module))])
+      values: [
+        .object(promise), .number(Double(module)), .boolean(request.isDeferred), .number(0),
+      ])
     let loaded = makePromise(prototype: realms[realm][.promisePrototype])
     fulfillPromise(loaded, .undefined)
     let onLoaded = makeClosure(.dynamicImportLoaded, length: 0, data: .object(record))
@@ -120,34 +129,64 @@ extension JSRuntime {
       runtime.rejectPromise(promise, error.value)
       return .undefined
     }
-    let evaluation = runtime.evaluate(module)
-    let onFulfilled = runtime.makeClosure(.dynamicImportFulfilled, length: 0, data: call.data)
-    let onRejected = runtime.makeClosure(.dynamicImportRejected, length: 1, data: .object(promise))
-    runtime.performPromiseThen(
-      evaluation, onFulfilled: .object(onFulfilled), onRejected: .object(onRejected))
+    // `import.defer()` evaluates only the module's asynchronous
+    // dependencies, all of them before it settles.
+    var seen: Set<Int> = []
+    let evaluated =
+      runtime.isDeferredImport(call.data)
+      ? runtime.asynchronousTransitiveDependencies(of: module, &seen) : [module]
+    runtime.setPendingEvaluations(evaluated.count, of: call.data)
+    if evaluated.isEmpty { return try dynamicImportFulfilled(&runtime, call) }
+    for evaluatedModule in evaluated {
+      let evaluation = runtime.evaluate(evaluatedModule)
+      let onFulfilled = runtime.makeClosure(.dynamicImportFulfilled, length: 0, data: call.data)
+      let onRejected = runtime.makeClosure(
+        .dynamicImportRejected, length: 1, data: .object(promise))
+      runtime.performPromiseThen(
+        evaluation, onFulfilled: .object(onFulfilled), onRejected: .object(onRejected))
+    }
     return .undefined
   }
 
-  /// ContinueDynamicImport's onFulfilled: resolves the promise with the
-  /// namespace, which may be a thenable.
+  /// ContinueDynamicImport's onFulfilled, once every evaluation it waits
+  /// for has finished: resolves the promise with the namespace, which may
+  /// be a thenable (a deferred namespace never is).
   static func dynamicImportFulfilled(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
     guard let (promise, module) = runtime.dynamicImport(call.data) else { return .undefined }
-    let namespace = runtime.moduleNamespace(module)
+    let pending = runtime.pendingEvaluations(of: call.data) - 1
+    runtime.setPendingEvaluations(pending, of: call.data)
+    if pending > 0 || runtime.promiseState(promise) != .pending { return .undefined }
+    let namespace = runtime.moduleNamespace(module, isDeferred: runtime.isDeferredImport(call.data))
     try runtime.resolvePromise(promise, with: .object(namespace))
     return .undefined
   }
 
   /// ContinueDynamicImport's onRejected: rejects the promise with the
-  /// evaluation's error.
+  /// evaluation's error, unless another evaluation already did.
   static func dynamicImportRejected(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    if let promise = call.data.object {
+    if let promise = call.data.object, runtime.promiseState(promise) == .pending {
       runtime.rejectPromise(promise, runtime.argument(call, 0))
     }
     return .undefined
+  }
+
+  /// Whether a record is of `import.defer()`.
+  private func isDeferredImport(_ data: JSValue) -> Bool {
+    data.object.flatMap { heap.internalSlots(of: $0)?.values[2].boolean } ?? false
+  }
+
+  /// How many evaluations a record still waits for.
+  private func pendingEvaluations(of data: JSValue) -> Int {
+    Int(data.object.flatMap { heap.internalSlots(of: $0)?.values[3].number } ?? 0)
+  }
+
+  private mutating func setPendingEvaluations(_ count: Int, of data: JSValue) {
+    guard let record = data.object else { return }
+    heap.withInternalSlots(of: record) { $0.values[3] = .number(Double(count)) }
   }
 
   /// `import.meta`: the running module's object, with no prototype, made

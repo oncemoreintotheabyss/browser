@@ -1,0 +1,1 @@
+- Compiled import defer declarations to deferred module requests and import.defer() to importDeferCall.

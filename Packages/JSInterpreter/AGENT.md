@@ -68,6 +68,7 @@ What exists:
   `moduleLoader` (`ModuleLoader`) is HostLoadImportedModule: it resolves a specifier against the importing module's key and gives the source of a key, at once.
   Modules run as Source Text Module Records: Link's depth-first search with InitializeEnvironment, ResolveExport through re-exports and `export *`, module namespace objects, and Evaluate with top-level `await` and async parents.
   `import()` loads, links, and evaluates through the same loader at once, resolving against the key of the Script or Module whose code calls it (eval code and the Function constructor take their caller's); `import.meta` is an empty object per module.
+  Deferred imports (`import defer * as ns` and `import.defer()`, the deferred import evaluation proposal) link the module but evaluate only its asynchronous dependencies; its deferred namespace, a second namespace object, evaluates it synchronously the first time an export name is looked at, and is a TypeError while that cannot finish at once (`Modules/DeferredEvaluation.swift`).
   `import.source()` loads the module the same way, then rejects with a SyntaxError, as GetModuleSource does for every module this runtime has.
   `type` is the only import attribute (another key is a SyntaxError when loading, a TypeError in `import()`), and `"json"` its only value: a JSON module is a synthetic module whose `default` export is the file's JSON value, keyed apart from the same file as JavaScript.
 - `display(_:)` shows a value the way a console does, without running user code.

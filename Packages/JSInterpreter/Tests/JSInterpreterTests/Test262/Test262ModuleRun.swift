@@ -21,6 +21,7 @@ extension Test262Run {
     runtime.moduleLoader = Self.fixtureLoader
     let promise: JSValue
     do {
+      try Self.keepPromiseThen(in: &runtime)
       promise = try runtime.runModule(code, key: path)
     } catch {
       return resolutionFailure(error.value, in: &runtime)
@@ -66,8 +67,22 @@ extension Test262Run {
   private static let rejectedName = "$262ModuleRejected"
   private static let reasonName = "$262ModuleRejection"
 
-  /// Calls `then` on the evaluation's promise with a handler that keeps
-  /// the rejection on the global object, where the collector sees it.
+  private static let thenName = "$262PromiseThen"
+
+  /// Keeps `Promise.prototype.then` on the global object before the test
+  /// runs, so that observing the evaluation does not call a `then` the test
+  /// replaced.
+  private static func keepPromiseThen(in runtime: inout JSRuntime) throws(JSThrow) {
+    let global = JSValue.object(runtime.globalObject())
+    let promise = try runtime.property("Promise", of: global)
+    let prototype = try runtime.property("prototype", of: promise)
+    let then = try runtime.property("then", of: prototype)
+    runtime.defineProperty(thenName, then, on: runtime.globalObject())
+  }
+
+  /// Calls the original `then` on the evaluation's promise with a handler
+  /// that keeps the rejection on the global object, where the collector
+  /// sees it.
   private static func observe(_ promise: JSValue, in runtime: inout JSRuntime) throws(JSThrow) {
     let global = runtime.globalObject()
     let handlers = runtime.makePlainObject()
@@ -79,7 +94,7 @@ extension Test262Run {
       return .undefined
     }
     runtime.defineProperty(rejectedName, .boolean(false), on: global)
-    let then = try runtime.property("then", of: promise)
+    let then = try runtime.property(thenName, of: .object(global))
     _ = try runtime.callFunction(
       then, this: promise, arguments: [.undefined, .object(onRejected)])
   }

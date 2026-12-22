@@ -5,12 +5,13 @@ import JSBytecode
 enum ResolvedBinding: Equatable {
   /// A binding in a slot of the module's environment.
   case slot(module: Int, slot: UInt16)
-  /// The module's namespace object (`export * as ns from`).
-  case namespace(module: Int)
+  /// The module's namespace object (`export * as ns from`), or its deferred
+  /// one (`import defer * as ns` exported again).
+  case namespace(module: Int, isDeferred: Bool)
 
   var module: Int {
     switch self {
-    case .slot(let module, _), .namespace(let module): module
+    case .slot(let module, _), .namespace(let module, _): module
     }
   }
 }
@@ -47,7 +48,8 @@ extension JSRuntime {
     if let indirect = declarations.indirectExports.first(where: { $0.exportName == exportName }) {
       let imported = modules[module].requested[indirect.request]
       guard let importName = indirect.importName else {
-        return .resolved(.namespace(module: imported))
+        let isDeferred = declarations.requestedModules[indirect.request].isDeferred
+        return .resolved(.namespace(module: imported, isDeferred: isDeferred))
       }
       return resolveExport(imported, importName, &resolveSet)
     }

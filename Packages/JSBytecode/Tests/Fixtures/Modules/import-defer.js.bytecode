@@ -1,0 +1,23 @@
+script "" [strict, async] length 0 parameters 0 registers 9
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 loadConstant(r5, c0)
+  3 newObject(r6)
+  4 newObject(r7)
+  5 loadConstant(r8, c1)
+  6 defineField(r7, n0, r8)
+  7 defineField(r6, n1, r7)
+  8 importDeferCall(r4, r5, r6)
+  9 loadUndefined(r4)
+  10 asyncFunctionResolve(r3, r4)
+  11 asyncFunctionReject(r3, r5)
+  c0 = "b"
+  c1 = "json"
+  n0 = type
+  n1 = with
+  handler [2, 11) -> @11 in r5
+  module slots 2
+  request m0 defer "a"
+  request m1 "a"
+  import * from m0 in s0
+  import * from m1 in s1

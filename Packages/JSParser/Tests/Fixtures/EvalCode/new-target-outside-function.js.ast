@@ -1,0 +1,1 @@
+SyntaxError at 17: 'new.target' is only allowed in a function

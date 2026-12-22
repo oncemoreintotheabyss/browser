@@ -20,6 +20,7 @@ JSBytecode (J3) is the consumer.
 JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular expression literals, and Infra for the scalar value string check (ECMA-262's IsStringWellFormedUnicode).
 
 - `JSParser(source:sourceType:).parse()` returns a `JSSyntaxTree` or throws a `JSSyntaxError` for the first error.
+  With `evalOptions` (`JSEvalOptions`) the source is direct eval code: strict if its caller is, and with `new.target`, `super.x`, and `super()` allowed and `arguments` forbidden as the caller's function allows.
 - `JSSyntaxTree` is flat.
   `nodes` holds every `JSNode`; a node names its children by `JSNodeID` (an index into `nodes`) or `JSNodeList` (a slice of `listItems`).
   `root` is the `program`.
@@ -75,8 +76,7 @@ It is a side table keyed by `JSNodeID`, plain data like the tree:
   A line table built from the source is enough.
 - Which references to a lexical binding may run before its declaration (temporal dead zone checks).
   The analysis does not try to prove a check unnecessary.
-- A way to parse eval code and `new Function` bodies: a Script whose scope chain continues into the caller's, where `new.target`, `super`, and `arguments` may be allowed.
-  Neither parser nor analysis has such a mode yet.
+- Private names in direct eval code: a class's `#x` used in an eval inside it is an early error, because the parser does not know the names of the classes around the eval.
 - The name `*default*` for `export default function () {}` and `export default` expressions: the analysis makes no binding for an anonymous default export.
 
 ## Conformance

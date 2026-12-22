@@ -70,9 +70,14 @@ public struct JSParser {
   /// The lowest stack address the parser may reach: see `checkStackDepth()`.
   var stackLimitAddress: UInt = 0
 
-  /// Creates a parser for `source`.
-  public init(source: String, sourceType: JSSourceType) {
+  /// For direct eval code, what its caller allows; nil otherwise.
+  let evalOptions: JSEvalOptions?
+
+  /// Creates a parser for `source`, which is direct eval code if
+  /// `evalOptions` is given.
+  public init(source: String, sourceType: JSSourceType, evalOptions: JSEvalOptions? = nil) {
     self.sourceType = sourceType
+    self.evalOptions = evalOptions
     lexer = JSLexer(source: source, sourceType: sourceType)
     lexerBeforeToken = lexer
     var tree = JSSyntaxTree()

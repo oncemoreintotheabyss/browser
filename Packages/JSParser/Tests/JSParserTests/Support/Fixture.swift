@@ -56,7 +56,9 @@ struct Fixture: Sendable, CustomTestStringConvertible {
 
   /// The listing the parser actually produces for the source.
   func actualListing() throws -> String {
-    let parser = JSParser(source: try source(), sourceType: sourceType)
+    let source = try source()
+    let parser = JSParser(
+      source: source, sourceType: sourceType, evalOptions: Self.evalOptions(of: source, at: path))
     do throws(JSSyntaxError) {
       let tree = try parser.parse()
       switch listing {
@@ -66,6 +68,23 @@ struct Fixture: Sendable, CustomTestStringConvertible {
     } catch {
       return "SyntaxError at \(error.utf8Offset): \(error.message)\n"
     }
+  }
+
+  /// A fixture under `EvalCode/` is direct eval code whose first line names
+  /// its options: `// eval options: strict, newTarget, superProperty,
+  /// superCall, forbidsArguments`, any of them.
+  static func evalOptions(of source: String, at path: String) -> JSEvalOptions? {
+    guard path.hasPrefix("EvalCode/") else { return nil }
+    let firstLine = source.prefix { $0 != "\n" }
+    let names = Set(
+      firstLine.dropFirst("// eval options:".count).split(separator: ",").map {
+        $0.trimmingCharacters(in: .whitespaces)
+      })
+    return JSEvalOptions(
+      isStrict: names.contains("strict"), allowsNewTarget: names.contains("newTarget"),
+      allowsSuperProperty: names.contains("superProperty"),
+      allowsSuperCall: names.contains("superCall"),
+      forbidsArguments: names.contains("forbidsArguments"))
   }
 
   /// Writes the actual listing as the expected one, unless there already is an expected listing.

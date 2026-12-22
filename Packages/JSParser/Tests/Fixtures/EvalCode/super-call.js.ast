@@ -1,0 +1,6 @@
+program [0..<62] sourceType=script isStrict=false
+  body:
+    expressionStatement [53..<61] isDirective=false
+      expression: callExpression [53..<60] isOptional=false
+        callee: superExpression [53..<58]
+        arguments: []

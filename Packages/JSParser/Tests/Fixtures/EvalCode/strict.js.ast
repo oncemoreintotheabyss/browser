@@ -1,0 +1,7 @@
+program [0..<35] sourceType=script isStrict=true
+  body:
+    variableDeclaration [24..<34] kind=var
+      declarations:
+        variableDeclarator [28..<33]
+          target: identifier [28..<29] name=a
+          initializer: numberLiteral [32..<33] value=1.0

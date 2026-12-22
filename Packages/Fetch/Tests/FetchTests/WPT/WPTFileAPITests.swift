@@ -5,7 +5,7 @@ import WPTPageFetching
 /// through `WPTTestharness` as `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where
 /// the bindings' `Blob`, `File`, and `FormData` apply this package's header rules and
 /// `FormEncoding`'s encodings, and `blob:` URLs are the realm's blob URL store's. The files
-/// whose every subtest needs workers, `postMessage()`, or other windows are not run yet
+/// whose every subtest needs workers or popups are not run yet
 /// (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
@@ -48,10 +48,13 @@ struct WPTFileAPITests {
     "FileAPI/reading-data-section/filereader_readystate.any.js",
     "FileAPI/reading-data-section/filereader_result.any.js",
     "FileAPI/unicode.any.js",
+    "FileAPI/url/cross-global-revoke.sub.html",
     "FileAPI/url/multi-global-origin-serialization.sub.html",
     "FileAPI/url/unicode-origin.sub.html",
     "FileAPI/url/url-format.any.js",
+    "FileAPI/url/url-in-tags-revoke.window.js",
     "FileAPI/url/url-in-tags.window.js",
+    "FileAPI/url/url-lifetime.html",
     "FileAPI/url/url-reload.window.js",
     "FileAPI/url/url-with-fetch.any.js",
     "FileAPI/url/url-with-xhr.any.js",

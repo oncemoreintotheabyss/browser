@@ -1,0 +1,3 @@
+(harness)
+Removing an iframe revokes its URLs
+Terminating worker revokes its URLs

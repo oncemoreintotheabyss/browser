@@ -77,6 +77,7 @@ struct WPTFetchClassesTests {
     "fetch/api/cors/cors-redirect-credentials.any.js",
     "fetch/api/cors/cors-redirect-preflight.any.js",
     "fetch/api/cors/cors-redirect.any.js",
+    "fetch/api/cors/data-url-iframe.html",
     "fetch/api/credentials/authentication-basic.any.js",
     "fetch/api/credentials/authentication-redirection-stored-credentials.window.js",
     "fetch/api/credentials/authentication-redirection.any.js",

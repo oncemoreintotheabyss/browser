@@ -1,0 +1,2 @@
+It is possible to revoke same-origin blob URLs from a different worker global.
+It is possible to revoke same-origin blob URLs from different frames.

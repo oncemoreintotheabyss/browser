@@ -12,6 +12,20 @@ enum RoundingMode: String, CaseIterable {
   case halfTrunc
   case halfEven
 
+  /// NegateRoundingMode: the mode that rounds a negated value the same
+  /// way.
+  ///
+  /// Temporal section 13.9: <https://tc39.es/proposal-temporal/#sec-temporal-negateroundingmode>
+  var negated: RoundingMode {
+    switch self {
+    case .ceil: .floor
+    case .floor: .ceil
+    case .halfCeil: .halfFloor
+    case .halfFloor: .halfCeil
+    default: self
+    }
+  }
+
   /// GetUnsignedRoundingMode's answer for a value of the given sign: how
   /// its magnitude rounds.
   ///

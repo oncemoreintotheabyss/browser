@@ -30,10 +30,13 @@ extension JSRuntime {
     }
     defineMethod(prototype, "add", 1, context, Self.instantAdd)
     defineMethod(prototype, "equals", 1, context, Self.instantEquals)
+    defineMethod(prototype, "round", 1, context, Self.instantRound)
+    defineMethod(prototype, "since", 1, context, Self.instantSince)
     defineMethod(prototype, "subtract", 1, context, Self.instantSubtract)
     defineMethod(prototype, "toJSON", 0, context, Self.instantToJSON)
     defineMethod(prototype, "toLocaleString", 0, context, Self.instantToLocaleString)
     defineMethod(prototype, "toString", 0, context, Self.instantToString)
+    defineMethod(prototype, "until", 1, context, Self.instantUntil)
     defineMethod(prototype, "valueOf", 0, context) { runtime, _ throws(JSThrow) in
       throw runtime.makeError(
         .typeError, "Temporal.Instant cannot be converted to a primitive; use compare")

@@ -1,13 +1,2 @@
-escape-sequence-import.js module
-escape-sequence-meta.js module
 goal-module-nested-function.js module
 goal-module.js module
-invalid-assignment-target-array-destructuring-expr.js module
-invalid-assignment-target-array-rest-destructuring-expr.js module
-invalid-assignment-target-assignment-expr.js module
-invalid-assignment-target-for-await-of-loop.js module
-invalid-assignment-target-for-in-loop.js module
-invalid-assignment-target-for-of-loop.js module
-invalid-assignment-target-object-destructuring-expr.js module
-invalid-assignment-target-object-rest-destructuring-expr.js module
-invalid-assignment-target-update-expr.js module

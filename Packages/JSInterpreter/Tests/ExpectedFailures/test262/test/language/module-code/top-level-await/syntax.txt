@@ -12,11 +12,6 @@ block-await-expr-regexp.js module
 block-await-expr-template-literal.js module
 block-await-expr-this.js module
 catch-parameter.js module
-early-does-not-propagate-to-fn-declaration-body.js module
-early-does-not-propagate-to-fn-declaration-params.js module
-early-does-not-propagate-to-fn-expr-body.js module
-early-does-not-propagate-to-fn-expr-params.js module
-early-no-escaped-await.js module
 export-class-decl-await-expr-array-literal.js module
 export-class-decl-await-expr-func-expression.js module
 export-class-decl-await-expr-identifier.js module

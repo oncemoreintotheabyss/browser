@@ -80,6 +80,22 @@ import Testing
     #expect(page.messages.last == "child https://example.org/dir/child.html true true null true 1")
   }
 
+  @Test func aNavigationUnloadsTheDocumentItReplacesInnermostFirst() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-navigation-unload.js")
+    try frames.load(
+      0, page: "bindings.html", url: "https://example.org/dir/child.html",
+      script: "frame-child.js")
+    try page.run("frame-navigation-unloaded.js")
+
+    #expect(
+      page.messages == [
+        "0", "inner pagehide false, inner unload, blank pagehide false, blank unload",
+      ])
+  }
+
   @Test func iframesTheParserInsertedGetWindowsBeforeTheNextScriptRuns() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

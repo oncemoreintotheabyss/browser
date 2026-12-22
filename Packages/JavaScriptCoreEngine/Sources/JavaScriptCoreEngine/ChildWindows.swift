@@ -113,8 +113,12 @@ final class ChildWindows {
   }
 
   /// Replaces `element`'s window with a new one whose host has `host`'s services and no
-  /// document yet, for a navigation to put its document in, and detaches the one it had.
+  /// document yet, for a navigation to put its document in, and unloads and detaches the one
+  /// it had (#2258).
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#unload-a-document-and-its-descendants
   func replaceWindow(of element: NodeID, host: DocumentHost, parent: JSValue) -> FrameWindow {
+    windows[element]?.unload()
     windows[element]?.detach()
     let childHost = Self.childHost(of: host, tree: DocumentTree(), document: nil)
     let realm = makeRealm(host: childHost, parent: parent)

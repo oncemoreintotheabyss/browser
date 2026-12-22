@@ -1,0 +1,1 @@
+- An iframe's navigation fires pagehide and unload at the document it replaces.

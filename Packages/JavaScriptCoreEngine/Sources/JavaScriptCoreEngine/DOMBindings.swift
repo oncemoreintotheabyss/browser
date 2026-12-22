@@ -80,6 +80,7 @@ final class DOMBindings {
     "Response",
     "Request",
     "Fetch",
+    "Navigator",
     "EventSource",
     "XMLHttpRequest",
     "CookieStore",

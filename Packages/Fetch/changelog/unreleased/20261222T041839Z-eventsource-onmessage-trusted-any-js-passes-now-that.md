@@ -1,0 +1,1 @@
+- eventsource-onmessage-trusted.any.js passes, now that events the bindings fire are trusted.

@@ -11,6 +11,7 @@ With a document, the global is a `Window`, an `EventTarget` (#2035; see its deci
 
 The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMTokenList` (as `classList`, over the `class` attribute), `DOMException`, the window's `document`, `parent`, `top`, `opener`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`.
 Events (part of #421): `Event`, `CustomEvent`, `ErrorEvent`, `EventTarget` for nodes, the window, and `new EventTarget()`, with dispatch through the tree to the window, and "report an exception" as an `error` event at the window.
+An event a binding fires is trusted (`bindings.trusted`, #2127); one a script makes is not.
 Timers: `setTimeout()`, `setInterval()`, and their clearing when the host has a `TimerScheduling`, and `queueMicrotask()` on JavaScriptCore's own microtask queue, which it drains when a call into it returns.
 So a task that fires events (FileReader's `load` and `loadend`) runs as steps that yield after each listener (`bindings.runTaskSteps`, `bindings.dispatchSteps`), and the host runs each step as a call of its own after the task (`callFromHost`): the microtask checkpoint of "clean up after running script" (#2051).
 Fetch's `Headers` class when the host has `FetchHeaderRules` (#1034): the list and the guard are kept in JavaScript, the rules come from the page's Fetch.

@@ -13,6 +13,13 @@
   };
   bindings.eventState = state;
 
+  // An event the user agent fires, which a script cannot make: its isTrusted is true.
+  // https://dom.spec.whatwg.org/#dom-event-istrusted
+  bindings.trusted = (event) => {
+    state(event).isTrusted = true;
+    return event;
+  };
+
   const phases = { NONE: 0, CAPTURING_PHASE: 1, AT_TARGET: 2, BUBBLING_PHASE: 3 };
 
   class Event {
@@ -32,6 +39,7 @@
         stopImmediatePropagation: false,
         dispatching: false,
         inPassiveListener: false,
+        isTrusted: false,
         timeStamp: Date.now()
       });
     }
@@ -45,7 +53,7 @@
     get cancelable() { return state(this).cancelable; }
     get composed() { return state(this).composed; }
     get defaultPrevented() { return state(this).canceled; }
-    get isTrusted() { return false; }
+    get isTrusted() { return state(this).isTrusted; }
     get timeStamp() { return state(this).timeStamp; }
     get cancelBubble() { return state(this).stopPropagation; }
     set cancelBubble(value) { if (value) state(this).stopPropagation = true; }

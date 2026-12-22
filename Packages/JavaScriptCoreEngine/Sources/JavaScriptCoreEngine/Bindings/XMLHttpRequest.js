@@ -27,14 +27,14 @@
   const lowercase = (name) => name.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
 
   function fire(target, type) {
-    dispatch.call(target, new bindings.interfaces.Event(type));
+    dispatch.call(target, bindings.trusted(new bindings.interfaces.Event(type)));
   }
 
   // https://xhr.spec.whatwg.org/#concept-event-fire-progress
   function fireProgress(target, type, transmitted, length) {
     const event = new bindings.interfaces.ProgressEvent(type,
       { lengthComputable: length !== 0, loaded: transmitted, total: length });
-    dispatch.call(target, event);
+    dispatch.call(target, bindings.trusted(event));
   }
 
   // https://fetch.spec.whatwg.org/#concept-header-list-combine

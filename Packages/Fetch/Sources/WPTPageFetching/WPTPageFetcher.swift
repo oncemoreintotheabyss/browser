@@ -15,6 +15,8 @@ import WebURL
 public final class WPTPageFetcher: ResourceFetching {
   private let fetcher: Fetcher
   private let pageURL: WebURL
+  /// The page as its requests' client, with the policies of its `.headers` file.
+  private let client: RequestClient
 
   /// wptserve's usual ports and this run's, in pairs.
   private let ports: [(usual: Int, run: Int)]
@@ -49,6 +51,8 @@ public final class WPTPageFetcher: ResourceFetching {
       javaScriptSyntax: javaScriptSyntax)
     guard let url = WebURL(pageURL) else { throw WPTServerError("\(pageURL) is not a URL") }
     self.pageURL = Self.moved(url, toRun: true, ports: ports)
+    let headers = WPTPageHeaders(path: url.path.serialized, wptFolder: wptFolder)
+    client = headers.client(pageURL: self.pageURL)
   }
 
   public func fetch(
@@ -125,7 +129,7 @@ public final class WPTPageFetcher: ResourceFetching {
       BlobURLEntry(bytes: $0.bytes, type: $0.type)
     }
     request.origin = .origin(pageURL.origin)
-    request.client = RequestClient(creationURL: pageURL)
+    request.client = client
     request.isUnsafeRequest = true
     return request
   }

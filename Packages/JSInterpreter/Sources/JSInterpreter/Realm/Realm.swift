@@ -138,6 +138,7 @@ extension JSRuntime {
     installReflectBuiltins(&context)
     installJSONBuiltins(&context)
     installRegExpBuiltins(&context)
+    installEscapeBuiltins(&context)
     installMapBuiltins(&context)
     installSetBuiltins(&context)
     installWeakCollections(&context)

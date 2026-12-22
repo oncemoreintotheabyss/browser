@@ -4,11 +4,10 @@ import JavaScriptCore
 import ScriptEngineInterface
 
 /// The windows of a document's `iframe` elements: one realm each, beside the document's own in
-/// the engine's context group, over an about:blank document of their own in the document's
-/// origin. An iframe connected to the document gets one; one removed from it loses it, and the
-/// window it had is detached.
-///
-/// Only an iframe with no `src` is modelled: its window keeps its initial about:blank document.
+/// the engine's context group. An iframe connected to the document gets one over an
+/// about:blank document of its own in the document's origin; a navigation replaces it with
+/// one whose document the page loads; an iframe removed from the document loses its window,
+/// and the window it had is detached.
 ///
 /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element
 @MainActor
@@ -17,6 +16,10 @@ final class ChildWindows {
   private let agent: JSValue
   private let console: ConsoleSink
   private var windows: [NodeID: JavaScriptCoreRealm] = [:]
+
+  /// Each iframe's navigation in progress, by a number no other navigation of the realm has.
+  private var navigations: [NodeID: Int] = [:]
+  private var lastNavigation = 0
 
   /// Whether the realm has met an `iframe` element. Until it has, a mutation does not look
   /// for frames.
@@ -46,10 +49,11 @@ final class ChildWindows {
     for (element, realm) in windows where !stillConnected.contains(element) {
       realm.detach()
       windows[element] = nil
+      navigations[element] = nil
     }
     let added = connected.filter { windows[$0] == nil }
     for element in added {
-      windows[element] = makeWindow(host: host, document: document, parent: parent)
+      windows[element] = makeAboutBlankWindow(host: host, document: document, parent: parent)
     }
     return added
   }
@@ -58,13 +62,42 @@ final class ChildWindows {
   func detachAll() {
     for realm in windows.values { realm.detach() }
     windows = [:]
+    navigations = [:]
+  }
+
+  /// Starts a navigation of `element`'s window, abandoning any it had in progress, and
+  /// returns its number.
+  func beginNavigation(of element: NodeID) -> Int {
+    lastNavigation += 1
+    navigations[element] = lastNavigation
+    return lastNavigation
+  }
+
+  /// Whether `navigation` is still `element`'s navigation in progress.
+  func isCurrent(_ navigation: Int, of element: NodeID) -> Bool {
+    navigations[element] == navigation
+  }
+
+  /// Ends `element`'s navigation in progress.
+  func endNavigation(of element: NodeID) {
+    navigations[element] = nil
+  }
+
+  /// Replaces `element`'s window with a new one whose host has `host`'s services and no
+  /// document yet, for a navigation to put its document in, and detaches the one it had.
+  func replaceWindow(of element: NodeID, host: DocumentHost, parent: JSValue) -> FrameWindow {
+    windows[element]?.detach()
+    let childHost = Self.childHost(of: host, tree: DocumentTree(), document: nil)
+    let realm = makeRealm(host: childHost, parent: parent)
+    windows[element] = realm
+    return FrameWindow(realm: realm, host: childHost)
   }
 
   /// A window whose document is a new about:blank one that takes its creator's origin and,
   /// as its about base URL, its creator's base URL.
   ///
   /// https://html.spec.whatwg.org/multipage/document-sequences.html#creating-a-new-browsing-context
-  private func makeWindow(
+  private func makeAboutBlankWindow(
     host: DocumentHost,
     document creator: NodeID,
     parent: JSValue
@@ -74,14 +107,28 @@ final class ChildWindows {
     tree.dom.setURL("about:blank", of: document)
     tree.dom.setOrigin(host.tree.dom.origin(of: creator), of: document)
     tree.dom.setAboutBaseURL(DOMBindings.baseURL(of: creator, in: host.tree.dom), of: document)
-    let childHost = DocumentHost(
+    return makeRealm(
+      host: Self.childHost(of: host, tree: tree, document: document), parent: parent)
+  }
+
+  private func makeRealm(host: DocumentHost, parent: JSValue) -> JavaScriptCoreRealm {
+    JavaScriptCoreRealm(
+      contextGroup: contextGroup, agent: agent, console: console, document: host,
+      parent: parent)
+  }
+
+  /// A host for a child window's document, with the services of its parent's host.
+  private static func childHost(
+    of host: DocumentHost,
+    tree: DocumentTree,
+    document: NodeID?
+  ) -> DocumentHost {
+    DocumentHost(
       tree: tree, document: document, selectors: host.selectors,
       computedStyle: host.computedStyle, timers: host.timers, headerRules: host.headerRules,
       urls: host.urls, urlPatterns: host.urlPatterns, fetcher: host.fetcher, forms: host.forms,
       mimeTypes: host.mimeTypes, encodings: host.encodings, base64: host.base64,
-      cookieStore: host.cookieStore, styleDeclarations: host.styleDeclarations)
-    return JavaScriptCoreRealm(
-      contextGroup: contextGroup, agent: agent, console: console, document: childHost,
-      parent: parent)
+      cookieStore: host.cookieStore, styleDeclarations: host.styleDeclarations,
+      frames: host.frames)
   }
 }

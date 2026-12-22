@@ -35,9 +35,8 @@ What exists:
   With one agent its block is an ordinary `ArrayBufferData` marked `isShared`; typed arrays and DataView take it like any buffer.
 - `Atomics` with `add`, `and`, `compareExchange`, `exchange`, `isLockFree`, `load`, `notify`, `or`, `pause`, `store`, `sub`, `wait`, `waitAsync`, and `xor` on integer typed arrays, over shared or unshared buffers.
   With one agent, `wait` sleeps out its timeout (see the decisions on blocking), and `notify` finds only `waitAsync`'s waiters, whose promises it fulfills at once rather than in a job.
-  A `waitAsync` timeout never fires: the runtime has no timeout jobs yet (#2261).
+  A `waitAsync` timeout is a timeout job, which settles the promise with "timed-out" when the host runs it.
   With one agent a plain read and write of the block is atomic.
-  `wait`, `waitAsync`, and `notify` are not here.
 - `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the twelve constructors from `Int8Array` to `BigUint64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views.
   Elements are JSHeap's TypedArray exotic objects.
   Mixing a BigInt and a Number typed array (constructing one from the other, `set`, a species of the other kind) is a TypeError.
@@ -80,6 +79,8 @@ What exists:
 - `timeZone` is Date's local time zone, `TimeZone.current` unless the embedder sets another.
 - The job queue (HostEnqueuePromiseJob): `hasPendingJobs`, `runPendingJobs()` (run every job, and the jobs they queue, then ClearKeptObjects), and for a host with a microtask queue of its own, `takePendingJobs()`, which hands over `PromiseJob` handles to run in order with `runJob(_:)`.
   Jobs run only when the embedder says so; `evaluateScript` and `run` do not run them.
+- Timeout jobs (HostEnqueueTimeoutJob): `Atomics.waitAsync`'s timeouts, and functions the host queues with `enqueueTimeout(_:afterMilliseconds:)` for its `setTimeout`.
+  The runtime keeps no clock running: the host waits until `nextTimeoutDeadline`, calls `runDueTimeoutJobs(now:)`, then runs the promise jobs they queued.
   `promiseRejectionTracker` is HostPromiseRejectionTracker, told `.reject` and `.handle` with the promise; it must not run script.
 - `output` is where `print` writes.
   `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
@@ -90,7 +91,7 @@ Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isW
 
 test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and `test/staging`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder.
 `test/intl402` and `test/staging` are read from their front matter and every run is reported as skipped (see Decisions); the other three run.
-`Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, and `evalScript`.
+`Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, `evalScript`, `createRealm`, `detachArrayBuffer`, and of `agent` only what one agent can do (`monotonicNow`, `sleep`, an empty `getReport`), with a global `setTimeout` on the runtime's timeout jobs, which a run goes on running for up to two seconds after its script ends.
 
 - A test with `negative: phase: parse` passes if parsing throws a SyntaxError.
   One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type.

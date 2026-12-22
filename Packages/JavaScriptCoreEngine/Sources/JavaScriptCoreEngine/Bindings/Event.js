@@ -4,14 +4,17 @@
 (function (native, bindings) {
   "use strict";
 
-  // Each event's state, which dispatch reads and changes.
-  const states = new WeakMap();
+  // Each event's state, which dispatch reads and changes, shared by every realm, so one realm
+  // can dispatch another's event (#2282).
+  const states = bindings.sharedWeakMap("eventStates");
   const state = (event) => {
     const found = states.get(event);
     if (found === undefined) throw new TypeError("Illegal invocation");
     return found;
   };
   bindings.eventState = state;
+  // Whether `object` is an Event of any realm.
+  bindings.isEvent = (object) => states.has(object);
 
   // An event the user agent fires, which a script cannot make: its isTrusted is true.
   // https://dom.spec.whatwg.org/#dom-event-istrusted

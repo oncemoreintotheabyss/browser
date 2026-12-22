@@ -1,0 +1,16 @@
+const frame = document.createElement("iframe");
+document.body.appendChild(frame);
+const child = frame.contentWindow;
+const controller = new AbortController();
+const request = new child.Request("resource", { signal: controller.signal });
+const heard = [];
+request.signal.addEventListener("abort", (event) => heard.push(`child:${event.type}:${event.isTrusted}`));
+controller.signal.addEventListener("abort", () => heard.push("parent:abort"));
+const followed = child.AbortSignal.any([controller.signal]);
+const event = new child.Event("ping");
+const target = new EventTarget();
+target.addEventListener("ping", () => heard.push("ping"));
+target.dispatchEvent(event);
+controller.abort("stop");
+console.log(request.signal.aborted, request.signal.reason, followed.aborted, heard.join(" "));
+frame.remove();

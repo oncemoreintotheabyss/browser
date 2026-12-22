@@ -160,6 +160,25 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
   }
 
+  @Test func eachFramesDocumentHasTheOriginOfItsURL() async throws {
+    let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
+    let results = try await page("frame-origins.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      fetcher: fetcher)
+
+    #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
+    let origins = Dictionary(
+      fetcher.requests.map { (URL(string: $0.url)?.lastPathComponent ?? "", $0.origin) },
+      uniquingKeysWith: { first, _ in first })
+    #expect(origins["from-page"] == .tuple("http://web-platform.test:8000"))
+    #expect(origins["from-remote-frame"] == .tuple("http://www1.web-platform.test:8000"))
+    guard case .opaque = origins["from-data-frame"] ?? nil else {
+      Issue.record("a data: frame's origin is \(String(describing: origins["from-data-frame"]))")
+      return
+    }
+  }
+
   @Test func thePagesClockDoesNotCountTheTimeAFetchWaitsForTheNetwork() async throws {
     let results = try await page("slow-fetch-clock.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

@@ -28,17 +28,22 @@ struct FrameDocument {
       runner: PageScriptRunner(
         realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
         document: window.host),
-      aboutBaseURL: url == "about:srcdoc" ? baseURL : nil)
+      aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
+      origin: URLOrigin.origin(of: originURL, urls: window.host.urls))
     var tree = DocumentTree()
     let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
     tree.dom.setURL(url, of: document)
-    runner.setAboutBaseURL(of: document, in: &tree)
+    runner.prepare(document, in: &tree)
     runner.runner.finishParsing(in: &tree)
     window.host.tree = tree
     window.host.document = document
     try? window.realm.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))
     navigation.finish()
   }
+
+  /// The URL whose origin the document has: its own, or for a srcdoc document, its parent's,
+  /// which the page's URL stands for here.
+  private var originURL: String { url == "about:srcdoc" ? baseURL : url }
 
   /// The page whose files the document's scripts are read from: the one at `baseURL`, on
   /// the same checkout as `page`.

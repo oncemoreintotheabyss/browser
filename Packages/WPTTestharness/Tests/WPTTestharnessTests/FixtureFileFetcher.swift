@@ -1,0 +1,40 @@
+import Foundation
+import ScriptEngineInterface
+
+/// A fetcher that answers each request later, from a task of its own, with the fixture file at
+/// the request URL's path on any host, or a `data:` URL's text, and keeps every request it
+/// was given: enough to show where a page's frames send their requests from.
+@MainActor
+final class FixtureFileFetcher: ResourceFetching {
+  private let root: URL
+  private(set) var requests: [ResourceRequest] = []
+
+  /// A fetcher serving the files under `root`.
+  init(root: URL) {
+    self.root = root
+  }
+
+  func fetch(
+    _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
+  ) {
+    let response = fetchSynchronously(request)
+    Task { @MainActor in
+      await Task.yield()
+      completion(response)
+    }
+  }
+
+  func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    requests.append(request)
+    let body = Array(body(for: request.url).utf8)
+    return ResourceResponse(status: 200, body: body, urlList: [request.url])
+  }
+
+  private func body(for url: String) -> String {
+    if url.hasPrefix("data:"), let comma = url.firstIndex(of: ",") {
+      return url[url.index(after: comma)...].removingPercentEncoding ?? ""
+    }
+    guard let path = URL(string: url)?.path() else { return "" }
+    return (try? String(contentsOf: root.appending(path: path), encoding: .utf8)) ?? ""
+  }
+}

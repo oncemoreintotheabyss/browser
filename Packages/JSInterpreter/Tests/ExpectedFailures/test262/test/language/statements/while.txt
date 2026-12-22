@@ -1,6 +1,0 @@
-cptn-abrupt-empty.js sloppy
-cptn-abrupt-empty.js strict
-cptn-iter.js sloppy
-cptn-iter.js strict
-cptn-no-iter.js sloppy
-cptn-no-iter.js strict

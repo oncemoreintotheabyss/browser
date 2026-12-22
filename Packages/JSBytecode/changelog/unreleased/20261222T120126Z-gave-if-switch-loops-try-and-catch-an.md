@@ -1,0 +1,1 @@
+- Gave if, switch, loops, try, and catch an undefined completion value when their parts leave it empty, and kept a normally completing finally block from changing it.

@@ -68,7 +68,16 @@ extension FunctionCompiler {
     emit(.loadInteger(state.completionKind, 1))
     guard case .finally(let finished) = controls.removeLast().kind else { return }
     bind(finished.entries + [fallIn], to: here)
+    // A `finally` that completes normally keeps the completion value from
+    // before it; one that breaks or continues out has its own, undefined
+    // if empty.
+    let before = completion.map { _ in allocate() }
+    if let completion, let before {
+      emit(.move(before, completion))
+      emit(.loadUndefined(completion))
+    }
     try compileStatement(finalizer)
+    if let completion, let before { emit(.move(completion, before)) }
     emitFinallyDispatch(finished)
     release(to: mark)
   }
@@ -89,6 +98,8 @@ extension FunctionCompiler {
     let end = here
     let toEnd = emitJump { .jump($0) }
     let entry = here
+    // The catch block's completion value is its own, undefined if empty.
+    if let completion { emit(.loadUndefined(completion)) }
     let scopes = enterScopes(openedBy: handler)
     if let parameter { try bindPattern(parameter, from: exception, mode: .initialize) }
     try compileStatement(body)

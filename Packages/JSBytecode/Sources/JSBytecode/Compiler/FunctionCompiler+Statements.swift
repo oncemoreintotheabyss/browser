@@ -5,6 +5,7 @@ extension FunctionCompiler {
   mutating func compileStatement(_ node: JSNodeID) throws(JSCompileError) {
     noteLocation(of: node)
     if case .labeledStatement = tree[node].kind {} else if !isLoop(node) { pendingLabels = [] }
+    if let completion, startsWithUndefinedCompletion(node) { emit(.loadUndefined(completion)) }
     switch tree[node].kind {
     case .expressionStatement(let expression, _): try compileExpressionStatement(expression)
     case .variableDeclaration(let kind, let declarations):
@@ -46,6 +47,17 @@ extension FunctionCompiler {
       .exportDefaultDeclaration:
       try compileModuleItem(node)
     default: throw error("\(Self.kindName(tree[node].kind)) is not supported yet", at: node)
+    }
+  }
+
+  /// Whether the statement's completion value is undefined when its parts
+  /// leave it empty: `if` and `switch` (UpdateEmpty with undefined), loops
+  /// (V starts undefined), and `try`. The completion register is reset as
+  /// the statement starts, and the statements inside overwrite it.
+  func startsWithUndefinedCompletion(_ node: JSNodeID) -> Bool {
+    switch tree[node].kind {
+    case .ifStatement, .switchStatement, .tryStatement: true
+    default: isLoop(node)
     }
   }
 

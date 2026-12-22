@@ -73,7 +73,7 @@ extension JSRuntime {
   /// GetPromiseResolve ( promiseConstructor ).
   ///
   /// ECMA-262 section 27.2.4.1.1: <https://tc39.es/ecma262/#sec-getpromiseresolve>
-  private mutating func getPromiseResolve(_ constructor: JSValue) throws(JSThrow) -> JSValue {
+  mutating func getPromiseResolve(_ constructor: JSValue) throws(JSThrow) -> JSValue {
     let resolve = try getValue(constructor, heap.propertyKey("resolve"))
     guard heap.isCallable(resolve) else {
       throw makeError(.typeError, "The promise constructor's resolve is not callable")
@@ -111,7 +111,7 @@ extension JSRuntime {
 
   /// One element: Call(promiseResolve, C, « value »), then Invoke its
   /// `then` with the combinator's functions for it.
-  private mutating func combineElement(
+  mutating func combineElement(
     _ value: JSValue, _ iteration: CombinatorIteration, _ capability: PromiseCapability,
     _ record: JSObject?
   ) throws(JSThrow) {

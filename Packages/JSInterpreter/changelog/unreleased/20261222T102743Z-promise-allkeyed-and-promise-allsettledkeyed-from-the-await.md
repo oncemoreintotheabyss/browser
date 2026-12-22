@@ -1,0 +1,1 @@
+- Promise.allKeyed and Promise.allSettledKeyed, from the await dictionary proposal.

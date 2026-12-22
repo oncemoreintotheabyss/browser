@@ -80,6 +80,9 @@ enum InternalSlotKind: UInt8 {
   /// The record one element's functions share: `CombinatorElementSlot`
   /// names each value.
   case promiseCombinatorElement
+  /// The property keys of a keyed combinator's elements, in element order,
+  /// as the values.
+  case promiseCombinatorKeys
   /// The record Then Finally and Catch Finally functions share: onFinally
   /// in `values[0]` and the constructor in `values[1]`.
   case promiseFinally

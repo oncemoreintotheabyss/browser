@@ -10,7 +10,9 @@ extension JSRuntime {
       "Promise", 1, prototype: prototype, context, Self.promiseConstructor)
     context.realm.intrinsics[.promiseConstructor] = promise
     defineMethod(promise, "all", 1, context, Self.promiseAll)
+    defineMethod(promise, "allKeyed", 1, context, Self.promiseAllKeyed)
     defineMethod(promise, "allSettled", 1, context, Self.promiseAllSettled)
+    defineMethod(promise, "allSettledKeyed", 1, context, Self.promiseAllSettledKeyed)
     defineMethod(promise, "any", 1, context, Self.promiseAny)
     defineMethod(promise, "race", 1, context, Self.promiseRace)
     defineMethod(promise, "reject", 1, context, Self.promiseReject)

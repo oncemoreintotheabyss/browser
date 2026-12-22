@@ -57,6 +57,19 @@ import Testing
     #expect(page.messages.contains("head null"))
   }
 
+  @Test func aFetchThatGetsAResponseAddsAResourceTimingEntry() throws {
+    let fetcher = StreamingFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    try page.run("performance-entries.js")
+
+    fetcher.answer(0)
+
+    #expect(
+      page.messages == ["before 0", "after 1 true resource fetch true true true 1 1 0"])
+  }
+
   @Test func anOpaqueResponsesFetchGoesOnUntilItIsAborted() throws {
     let fetcher = StreamingFetcher()
     let page = DocumentPage(

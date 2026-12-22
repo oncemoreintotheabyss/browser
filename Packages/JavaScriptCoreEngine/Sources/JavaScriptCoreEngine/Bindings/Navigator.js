@@ -70,7 +70,7 @@
         const init = { method: "POST", keepalive: true, credentials: "include", mode };
         if (body !== null) init.body = body;
         const request = new bindings.interfaces.Request(href, init);
-        Reflect.apply(bindings.fetch, undefined, [request]).catch(() => {});
+        bindings.fetchAs(request, "beacon").catch(() => {});
         return true;
       },
       writable: true,

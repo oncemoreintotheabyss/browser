@@ -1,6 +1,0 @@
-Test content-type header for a body ArrayBuffer
-Test content-type header for a body ArrayBufferView
-Test content-type header for a body Blob
-Test content-type header for a body FormData
-Test content-type header for a body URLSearchParams
-Test content-type header for a body string

@@ -1,0 +1,38 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 7
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 createClosure(r5, f0, r2)
+  3 move(r4, r5)
+  4 getSlot(r5, r2, 2, 0)
+  5 checkInitialized(r5, n1)
+  6 getSlot(r6, r2, 2, 2)
+  7 checkInitialized(r6, n2)
+  8 add(r3, r5, r6)
+  9 getSlot(r5, r2, 2, 1)
+  10 checkInitialized(r5, n3)
+  11 setSlot(r2, 2, 1, r3)
+  12 loadInteger(r3, 0)
+  13 getSlot(r5, r2, 2, 2)
+  14 checkInitialized(r5, n2)
+  15 throwConstantAssignment(n2)
+  16 loadInteger(r3, 1)
+  17 throwConstantAssignment(n4)
+  18 getGlobalOrUndefined(r3, n5)
+  19 typeOf(r3, r3)
+  20 return(r3)
+  n0 = nested
+  n1 = parameter
+  n2 = limit
+  n3 = counter
+  n4 = inner
+  n5 = missing
+  indirect eval
+  f0:
+    normal "nested" [strict, constructor] length 0 parameters 0 registers 5
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r4, r2, 2, 1)
+      2 checkInitialized(r4, n0)
+      3 return(r4)
+      4 loadUndefined(r3)
+      5 return(r3)
+      n0 = counter

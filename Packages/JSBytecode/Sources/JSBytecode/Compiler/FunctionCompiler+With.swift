@@ -29,24 +29,34 @@ extension FunctionCompiler {
   /// A sloppy direct `eval` at a Script's top level declares its `var`s in
   /// the global environment, where every reference that reaches it already
   /// looks names up, so it intercepts nothing.
-  func withScopes(of node: JSNodeID) throws(JSCompileError) -> [JSScopeID]? {
-    guard let reference = analysis.reference(at: node), reference.isDynamic else { return nil }
-    let bindingScope = reference.binding.map { analysis[$0].scope }
-    var scopes: [JSScopeID] = []
-    var current: JSScopeID? = reference.scope
-    while let scope = current, scope != bindingScope {
-      if analysis[scope].flags.contains(.sloppyDirectEval), analysis[scope].kind != .script {
-        throw error("Direct eval is not supported yet", at: node)
+  ///
+  /// In direct eval code, a name no scope of the tree declares then passes
+  /// the caller's `with` scopes up to the one that has the name.
+  func withScopes(of node: JSNodeID) throws(JSCompileError) -> [WithScope]? {
+    guard let reference = analysis.reference(at: node) else { return nil }
+    var scopes: [WithScope] = []
+    if reference.isDynamic {
+      let bindingScope = reference.binding.map { analysis[$0].scope }
+      var current: JSScopeID? = reference.scope
+      while let scope = current, scope != bindingScope {
+        if analysis[scope].flags.contains(.sloppyDirectEval),
+          analysis[scope].kind != .script || !unit.rootDeclaresVariablesGlobally
+        {
+          throw error("Direct eval is not supported yet", at: node)
+        }
+        if analysis[scope].kind == .with { scopes.append(.local(scope)) }
+        current = analysis[scope].parent
       }
-      if analysis[scope].kind == .with { scopes.append(scope) }
-      current = analysis[scope].parent
+    }
+    if reference.binding == nil, case .identifier(let nameID) = tree[node].kind {
+      scopes += outerWithScopes(named: Array(tree.name(nameID).utf16))
     }
     return scopes.isEmpty ? nil : scopes
   }
 
   /// ResolveBinding through the `with` objects: a new register holding the
   /// object that has the binding, or undefined if none has.
-  mutating func resolveWithObject(_ node: JSNodeID, through scopes: [JSScopeID])
+  mutating func resolveWithObject(_ node: JSNodeID, through scopes: [WithScope])
     throws(JSCompileError) -> Register
   {
     let object = allocate()
@@ -104,7 +114,7 @@ extension FunctionCompiler {
   /// `delete name` for a name a `with` may intercept.
   mutating func compileDynamicDelete(
     _ node: JSNodeID,
-    through scopes: [JSScopeID],
+    through scopes: [WithScope],
     into destination: Register
   ) throws(JSCompileError) {
     let mark = nextRegister
@@ -113,13 +123,28 @@ extension FunctionCompiler {
     emit(.deleteProperty(destination, object, name(ofIdentifier: node)))
     let toEnd = emitJump { .jump($0) }
     bind(toStatic, to: here)
-    if analysis.reference(at: node)?.binding == nil {
+    compileStaticDelete(node, into: destination)
+    bind(toEnd, to: here)
+    release(to: mark)
+  }
+
+  /// `delete name` past any `with`: a binding cannot be deleted, a global
+  /// may be.
+  mutating func compileStaticDelete(_ node: JSNodeID, into destination: Register) {
+    if analysis.reference(at: node)?.binding == nil, outerBinding(ofIdentifier: node) == nil {
       emit(.deleteGlobal(destination, name(ofIdentifier: node)))
     } else {
       emit(.loadBoolean(destination, false))
     }
-    bind(toEnd, to: here)
-    release(to: mark)
+  }
+
+  /// The register holding a `with` scope's environment, reached from here:
+  /// the first slot of a `with` scope's is its object.
+  mutating func environmentAccess(of scope: WithScope) -> SlotAccess? {
+    switch scope {
+    case .local(let scope): environmentAccess(of: scope)
+    case .outer(let depth): outerAccess(depth: depth, slot: 0)
+    }
   }
 
   /// The register holding a scope's environment, reached from here: the

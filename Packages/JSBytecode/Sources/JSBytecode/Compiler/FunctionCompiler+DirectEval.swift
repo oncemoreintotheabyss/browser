@@ -22,8 +22,33 @@ extension FunctionCompiler {
     let environment = currentEnvironment()
     let scopes = environmentChain().map { describeForDirectEval($0) }
     code.directEvalSites.append(
-      DirectEvalSite(isStrict: isStrict, environment: environment, scopes: scopes))
+      DirectEvalSite(
+        isStrict: isStrict, environment: environment, scopes: scopes,
+        declaresVariablesGlobally: declaresVariablesGlobally, allowances: directEvalAllowances))
     return DirectEvalSiteIndex(UInt16(code.directEvalSites.count - 1))
+  }
+
+  /// Whether this code's variable environment is the global environment: a
+  /// Script's top level, sloppy indirect eval code's, or sloppy direct eval
+  /// code's whose caller's is.
+  var declaresVariablesGlobally: Bool {
+    guard functionScope == analysis.rootScope, !isStrict else { return false }
+    guard let site = unit.directEvalSite else { return true }
+    return site.declaresVariablesGlobally
+  }
+
+  /// What a direct eval may contain in a function of the kind, not an arrow
+  /// function.
+  static func directEvalAllowances(of kind: FunctionKind, isDerived: Bool)
+    -> DirectEvalAllowances
+  {
+    switch kind {
+    case .classConstructor:
+      isDerived ? [.newTarget, .superProperty, .superCall] : [.newTarget, .superProperty]
+    case .getter, .method, .setter: [.newTarget, .superProperty]
+    case .arrow, .generator, .normal: [.newTarget]
+    case .script: []
+    }
   }
 
   private func describeForDirectEval(_ scope: JSScopeID) -> DirectEvalScope {

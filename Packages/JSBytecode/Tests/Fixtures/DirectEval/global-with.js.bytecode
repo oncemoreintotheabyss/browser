@@ -27,5 +27,5 @@ script "" [usesThis] length 0 parameters 0 registers 12
   n0 = outer
   n1 = inner
   n2 = eval
-  e0 = sloppy in r6: {with} {inner 0 lexical}
+  e0 = sloppy global in r6: {with} {inner 0 lexical}
   global let n0

@@ -26,4 +26,4 @@ script "" [strict, usesThis] length 0 parameters 0 registers 5
       n0 = arguments
       n1 = value
       n2 = eval
-      e0 = strict tail in r4: {value 0 lexical, arguments 1 variable}
+      e0 = strict tail newTarget in r4: {value 0 lexical, arguments 1 variable}

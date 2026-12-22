@@ -23,7 +23,7 @@ script "" [usesThis] length 0 parameters 0 registers 7
   n2 = eval
   n3 = missing
   n4 = added
-  e0 = sloppy in r2:
+  e0 = sloppy global in r2:
   global var n0
   global function n1
   f0:

@@ -44,7 +44,7 @@ extension CompilationUnit {
   ///
   /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
   private mutating func placeGlobalEvalBindings(of scope: JSScope) {
-    guard !scope.flags.contains(.strict) else { return }
+    guard !scope.flags.contains(.strict), directEvalSite?.isStrict != true else { return }
     for bindingID in scope.bindings {
       switch analysis[bindingID].kind {
       case .var, .function: placements[Int(bindingID.index)] = .global

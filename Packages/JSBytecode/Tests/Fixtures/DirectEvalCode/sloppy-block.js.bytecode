@@ -1,0 +1,19 @@
+script "" [usesThis] length 0 parameters 0 registers 6
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 loadBoolean(r3, false)
+  3 deleteGlobal(r3, n0)
+  4 getSlot(r4, r2, 0, 0)
+  5 checkInitialized(r4, n1)
+  6 typeOf(r3, r4)
+  7 getSlot(r3, r2, 0, 0)
+  8 checkInitialized(r3, n1)
+  9 loadInteger(r4, 1)
+  10 add(r3, r3, r4)
+  11 getSlot(r5, r2, 0, 0)
+  12 checkInitialized(r5, n1)
+  13 setSlot(r2, 0, 0, r3)
+  14 return(r3)
+  n0 = counter
+  n1 = local
+  indirect eval

@@ -1,0 +1,37 @@
+script "" [usesThis] length 0 parameters 0 registers 10
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 loadUndefined(r7)
+  4 getSlot(r8, r2, 0, 0)
+  5 resolveWithBinding(r7, r8, n1)
+  6 jumpIfUndefined(r7, @9)
+  7 getWithBinding(r6, r7, n1)
+  8 jump(@10)
+  9 getGlobal(r6, n1)
+  10 loadUndefined(r8)
+  11 getSlot(r9, r2, 0, 0)
+  12 resolveWithBinding(r8, r9, n2)
+  13 jumpIfUndefined(r8, @16)
+  14 getWithBinding(r7, r8, n2)
+  15 jump(@18)
+  16 getSlot(r7, r2, 1, 0)
+  17 checkInitialized(r7, n2)
+  18 add(r5, r6, r7)
+  19 setGlobal(n0, r5)
+  20 loadUndefined(r6)
+  21 getSlot(r7, r2, 0, 0)
+  22 resolveWithBinding(r6, r7, n2)
+  23 jumpIfUndefined(r6, @26)
+  24 getWithBinding(r5, r6, n2)
+  25 jump(@28)
+  26 getSlot(r5, r2, 1, 0)
+  27 checkInitialized(r5, n2)
+  28 move(r4, r5)
+  29 return(r3)
+  n0 = declared
+  n1 = outer
+  n2 = inner
+  n3 = own
+  indirect eval
+  global var n0

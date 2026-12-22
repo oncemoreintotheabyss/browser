@@ -1,0 +1,1 @@
+- Made a page's new Date() and Date() advance with its virtual timers too.

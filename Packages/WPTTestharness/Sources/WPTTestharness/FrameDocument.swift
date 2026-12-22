@@ -24,7 +24,7 @@ struct FrameDocument {
     guard let window = navigation.makeWindow() else { return navigation.finish() }
     let scripts = ((try? PageScriptFiles(page: scriptPage(of: page)).sources(for: html)) ?? [:])
       .filter { !$0.value.url.hasSuffix(PageScriptFiles.reportPath) }
-    var runner = FrameScripts(
+    var runner = DocumentScripts(
       runner: PageScriptRunner(
         realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
         document: window.host),

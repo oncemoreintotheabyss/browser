@@ -45,6 +45,20 @@ enum RoundingMode: String, CaseIterable {
     let rounded = (roundsUp ? quotient + 1 : quotient) * increment
     return value < 0 ? -rounded : rounded
   }
+
+  /// RoundNumberToIncrementAsIfPositive on exact integers: rounding as
+  /// for a positive value, so that floor and trunc both go down.
+  ///
+  /// Temporal section 13.26: <https://tc39.es/proposal-temporal/#sec-temporal-roundnumbertoincrementasifpositive>
+  func roundAsIfPositive(_ value: Int128, toIncrement increment: Int128) -> Int128 {
+    var quotient = value / increment
+    if value % increment < 0 { quotient -= 1 }
+    let remainder = value - quotient * increment
+    if remainder == 0 { return value }
+    let roundsUp = unsigned(isNegative: false).roundsUp(
+      lower: quotient, comparison: (remainder * 2 - increment).signum())
+    return (roundsUp ? quotient + 1 : quotient) * increment
+  }
 }
 
 /// How a magnitude between two integers rounds.

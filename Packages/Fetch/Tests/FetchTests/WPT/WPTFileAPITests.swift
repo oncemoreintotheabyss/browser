@@ -6,8 +6,7 @@ import WPTPageFetching
 /// the bindings' `Blob`, `File`, and `FormData` apply this package's header rules and
 /// `FormEncoding`'s encodings, and `blob:` URLs are the realm's blob URL store's. The files
 /// whose every subtest needs frames or workers are not run yet (`WPTNotRunYetTests` counts
-/// them), nor is `File-lastModified.html`, which waits for `Date.now()` to pass a page's
-/// virtual clock (#1907).
+/// them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTFileAPITests {
@@ -26,6 +25,7 @@ struct WPTFileAPITests {
     "FileAPI/file/File-constructor-endings.any.js",
     "FileAPI/file/File-constructor-endings.html",
     "FileAPI/file/File-constructor.any.js",
+    "FileAPI/file/File-lastModified.html",
     "FileAPI/file/send-file-formdata-controls.any.js",
     "FileAPI/file/send-file-formdata-punctuation.any.js",
     "FileAPI/file/send-file-formdata-utf-8.any.js",

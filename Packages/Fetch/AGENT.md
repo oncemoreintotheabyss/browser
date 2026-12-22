@@ -100,12 +100,11 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   The failures need `location` (#1550), `URL` (#975), XML documents (#1659), `FormData` from a form (#1660), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), frames, or workers.
 - The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `FileReader`, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo()`) and need no frames, workers, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".
   The bindings have byte streams with BYOB readers (#1473) and the queuing strategy classes (#1981).
-  `File-lastModified.html` is not run: it waits for `Date.now()` to pass the page's virtual clock (#1907).
 - The `subresource-integrity/` files that check responses only through `fetch()` run whole the same way (`WPTSubresourceIntegrityTests`, #2116), reported as "wpt subresource-integrity"; the tentative `Unencoded-Digest` and HTTP message signature checks are not made, so the subtests that expect them to block fail.
 - The `beacon/` files run whole the same way (`WPTBeaconTests`, #2123), reported as "wpt beacon", through the bindings' `navigator.sendBeacon()`; the subtests that send from a frame fail, and `beacon-navigate.https.window.js`, which navigates the page, is not run.
 - The `eventsource/` `.any.js` and `.window.js` files run whole the same way (`WPTEventSourceTests`, #2061), reported as "wpt eventsource", through the bindings' `EventSource`.
   `event-data.any.js` is not run: its stream never ends, and a test page's fetch answers with the body whole (#1911).
-  Nor are the three `format-field-retry` files: they time a reconnection with `Date`, which the page's virtual clock outruns, so they pass or fail by chance (#1907).
+  Nor are the three `format-field-retry` files: they time a reconnection with `new Date()`, which reads the wall clock while the page's timers run on a virtual one (#2153).
 
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does).
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).

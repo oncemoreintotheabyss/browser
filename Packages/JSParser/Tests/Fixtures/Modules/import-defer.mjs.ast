@@ -1,0 +1,28 @@
+program [0..<108] sourceType=module isStrict=true
+  body:
+    importDeclaration [0..<29] phase=defer
+      specifiers:
+        importNamespaceSpecifier [13..<19]
+          local: identifier [18..<19] name=a
+      source: stringLiteral [25..<28] value="a"
+      attributes: []
+    importDeclaration [30..<60] phase=evaluation
+      specifiers:
+        importDefaultSpecifier [37..<42]
+          local: identifier [37..<42] name=defer
+        importNamespaceSpecifier [44..<50]
+          local: identifier [49..<50] name=c
+      source: stringLiteral [56..<59] value="c"
+      attributes: []
+    expressionStatement [61..<107] isDirective=false
+      expression: importExpression [61..<106] phase=defer
+        source: stringLiteral [74..<77] value="d"
+        options: objectExpression [79..<105]
+          properties:
+            property [81..<103] kind=initializer flags=[]
+              key: identifier [81..<85] name=with
+              value: objectExpression [87..<103]
+                properties:
+                  property [89..<101] kind=initializer flags=[]
+                    key: identifier [89..<93] name=type
+                    value: stringLiteral [95..<101] value="json"

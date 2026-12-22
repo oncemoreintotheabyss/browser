@@ -74,6 +74,8 @@ extension FunctionCompiler {
       try compileImportSourceCall(source, into: destination)
     case .importExpression(let source, let options, .evaluation):
       try compileImportCall(source, options, into: destination)
+    case .importExpression(_, _, .defer):
+      throw error("import.defer() is not supported yet", at: node)
     case .metaProperty(.newTarget): emit(.loadNewTarget(destination))
     default: emit(.loadImportMeta(destination))
     }
@@ -121,7 +123,9 @@ extension FunctionCompiler {
     throws(JSCompileError)
   {
     switch tree[item].kind {
-    case .importDeclaration(let specifiers, let source, let attributes):
+    case .importDeclaration(_, _, _, .defer):
+      throw error("import defer is not supported yet", at: item)
+    case .importDeclaration(let specifiers, let source, let attributes, _):
       let request = try requestIndex(source, attributes, in: &module)
       for specifier in tree[specifiers] {
         let (local, importName) = try importedName(specifier)

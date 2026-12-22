@@ -1,4 +1,4 @@
-program [0..<74] sourceType=script isStrict=false
+program [0..<93] sourceType=script isStrict=false
   body:
     expressionStatement [0..<12] isDirective=false
       expression: importExpression [0..<11] phase=evaluation
@@ -18,3 +18,6 @@ program [0..<74] sourceType=script isStrict=false
     expressionStatement [54..<73] isDirective=false
       expression: importExpression [54..<72] phase=source
         source: stringLiteral [68..<71] value="c"
+    expressionStatement [74..<92] isDirective=false
+      expression: importExpression [74..<91] phase=defer
+        source: stringLiteral [87..<90] value="d"

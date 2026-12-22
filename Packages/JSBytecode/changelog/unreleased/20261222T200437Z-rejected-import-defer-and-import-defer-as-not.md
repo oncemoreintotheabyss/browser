@@ -1,0 +1,1 @@
+- Rejected import defer and import.defer() as not supported yet.

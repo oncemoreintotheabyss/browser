@@ -56,7 +56,10 @@ public enum JSNodeKind: Sendable, Hashable {
   /// `local` and `exported` are `identifier` or `stringLiteral` nodes.
   case exportSpecifier(local: JSNodeID, exported: JSNodeID)
   case importAttribute(key: JSNodeID, value: JSNodeID)
-  case importDeclaration(specifiers: JSNodeList, source: JSNodeID, attributes: JSNodeList)
+  /// `phase` is `defer` for `import defer * as ns from "module"`, whose one specifier is an
+  /// `importNamespaceSpecifier`, and `evaluation` otherwise.
+  case importDeclaration(
+    specifiers: JSNodeList, source: JSNodeID, attributes: JSNodeList, phase: JSImportPhase)
   case importDefaultSpecifier(local: JSNodeID)
   case importNamespaceSpecifier(local: JSNodeID)
   /// `imported` is an `identifier` or a `stringLiteral`.
@@ -81,7 +84,8 @@ public enum JSNodeKind: Sendable, Hashable {
   case functionExpression(JSFunction)
   /// A reference, a binding, a label, or a property name, depending on where it is.
   case identifier(name: JSNameID)
-  /// `import(source, options)`, or `import.source(source)` with phase `source`.
+  /// `import(source, options)`, `import.defer(source, options)` with phase `defer`, or
+  /// `import.source(source)` with phase `source`.
   case importExpression(source: JSNodeID, options: JSNodeID?, phase: JSImportPhase)
   case logicalExpression(operator: JSLogicalOperator, left: JSNodeID, right: JSNodeID)
   /// `property` is an expression if `isComputed`, otherwise an `identifier` or a `privateName`.

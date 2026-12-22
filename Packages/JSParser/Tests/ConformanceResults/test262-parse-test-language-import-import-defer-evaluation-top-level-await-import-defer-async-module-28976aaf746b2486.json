@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 1,
+  "expectedFailures" : 0,
   "name" : "test262 parse",
   "package" : "JSParser",
-  "passing" : 0,
+  "passing" : 1,
   "path" : "test/language/import/import-defer/evaluation-top-level-await/import-defer-async-module",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

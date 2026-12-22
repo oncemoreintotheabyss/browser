@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 parse",
   "package" : "JSParser",
-  "passing" : 0,
+  "passing" : 2,
   "path" : "test/language/expressions/dynamic-import/import-defer/import-defer-transitive-async-module",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

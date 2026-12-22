@@ -79,10 +79,14 @@ public enum JSMetaPropertyKind: String, Sendable, CaseIterable {
   case newTarget = "new.target"
 }
 
-/// The phase an `importExpression` asks for: `import(...)` evaluates the
-/// module, `import.source(...)` asks for its source object (the source phase
-/// imports proposal, ESTree's `ImportExpression.phase`).
+/// The phase an `importExpression` or `importDeclaration` asks for:
+/// `import(...)` evaluates the module, `import.defer(...)` and
+/// `import defer * as ns` give a namespace that evaluates it when first used
+/// (the deferred import evaluation proposal), and `import.source(...)` asks
+/// for its source object (the source phase imports proposal); ESTree's
+/// `phase`.
 public enum JSImportPhase: String, Sendable, CaseIterable {
+  case `defer`
   case evaluation
   case source
 }

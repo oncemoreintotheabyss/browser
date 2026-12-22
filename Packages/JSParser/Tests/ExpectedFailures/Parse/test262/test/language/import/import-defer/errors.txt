@@ -1,1 +1,0 @@
-get-self-while-evaluating.js module

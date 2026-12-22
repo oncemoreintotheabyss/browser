@@ -1,0 +1,1 @@
+- Added the keepalive quota that fetch() and sendBeacon() share: a keepalive request that would take those in flight over 64 KiB is refused, and sendBeacon() throws for a stream body.

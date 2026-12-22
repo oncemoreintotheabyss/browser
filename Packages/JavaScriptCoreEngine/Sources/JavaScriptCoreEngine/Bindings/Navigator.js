@@ -9,9 +9,6 @@
   const making = Symbol("making a Navigator");
   const navigators = new WeakSet();
 
-  // The most bytes a keepalive request may carry, as HTTP-network-or-cache fetch counts them.
-  const keepaliveQuota = 65536;
-
   function checked(object) {
     if (!navigators.has(object)) throw new TypeError("Illegal invocation");
   }
@@ -51,10 +48,11 @@
         checked(this);
         if (arguments.length < 1) throw new TypeError("sendBeacon() needs a URL");
         const input = bindings.usvString(url);
-        // (Blob or BufferSource or FormData or URLSearchParams or USVString)?: a stream is
-        // none of them, so it is a string.
-        let body = data;
-        if (body !== null && bindings.isReadableStream?.(body)) body = bindings.usvString(body);
+        // BodyInit?: a stream cannot be extracted with the keepalive flag set.
+        const body = data;
+        if (body !== null && bindings.isReadableStream?.(body)) {
+          throw new TypeError("sendBeacon() cannot send a stream: its request is keepalive");
+        }
         const parsed = native.parseURL(input, native.documentBaseURL());
         if (parsed.length === 0) throw new TypeError(`"${input}" is not a valid URL`);
         const href = parsed[0];
@@ -64,7 +62,8 @@
         let mode = "no-cors";
         if (body !== null) {
           const { bytes, type } = bindings.extractBody(body);
-          if (bytes.length > keepaliveQuota) return false;
+          // The quota fetch() counts keepalive requests in flight against.
+          if (!bindings.keepaliveRoomFor(bytes.length)) return false;
           if (type !== null && !native.isNoCORSSafelistedRequestHeader("Content-Type", type)) mode = "cors";
         }
         // Chromium does not queue a beacon its page would block as mixed content, and says so.
@@ -72,7 +71,9 @@
         const init = { method: "POST", keepalive: true, credentials: "include", mode };
         if (body !== null) init.body = body;
         const request = new bindings.interfaces.Request(href, init);
-        bindings.fetchAs(request, "beacon").catch(() => {});
+        // The response's body is read to its end, as the network would, so that the beacon
+        // stops counting against the quota.
+        bindings.fetchAs(request, "beacon").then((response) => response.arrayBuffer()).catch(() => {});
         return true;
       },
       writable: true,

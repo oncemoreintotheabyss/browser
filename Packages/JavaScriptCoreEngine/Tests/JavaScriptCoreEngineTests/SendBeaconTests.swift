@@ -33,6 +33,20 @@ import Testing
     #expect(requests.map(\.body) == [[1, 2], Array("hi".utf8)])
   }
 
+  @Test func beaconsInFlightShareTheKeepaliveQuotaAndAStreamThrows() throws {
+    let fetcher = ManualFetcher()
+    let page = makePage(fetcher: fetcher)
+    try page.run("send-beacon-quota.js")
+    fetcher.answer(0, with: nil)
+    try page.run("send-beacon-quota-later.js")
+
+    #expect(page.messages == ["true true false TypeError", "true"])
+    #expect(
+      fetcher.requests.map(\.url) == [
+        "https://example.org/one", "https://example.org/two", "https://example.org/four",
+      ])
+  }
+
   @Test func sendBeaconReturnsFalseForAURLThePageBlocksAsMixedContent() throws {
     let fetcher = ManualFetcher()
     fetcher.mixedContentURLs = ["http://example.org/beacon"]

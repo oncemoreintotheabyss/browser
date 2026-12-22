@@ -40,6 +40,8 @@ public struct CodeBlock: Hashable, Sendable {
   public var globals: GlobalDeclarations
   /// What each `directEval` instruction's code can see.
   public var directEvalSites: [DirectEvalSite]
+  /// A Module's imports, exports, and environment; nil for anything else.
+  public var module: ModuleDeclarations?
 
   public init(kind: FunctionKind) {
     self.kind = kind

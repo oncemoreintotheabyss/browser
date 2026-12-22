@@ -1,0 +1,70 @@
+script "" [strict, async] length 0 parameters 0 registers 10
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 loadInteger(r4, 1)
+  3 setSlot(r2, 0, 0, r4)
+  4 newArray(r4)
+  5 loadInteger(r5, 2)
+  6 appendElement(r4, r5)
+  7 loadInteger(r5, 3)
+  8 appendElement(r4, r5)
+  9 getIterator(r5, r4)
+  10 loadUndefined(r9)
+  11 iteratorStep(r9, r5, @12)
+  12 setSlot(r2, 0, 1, r9)
+  13 loadUndefined(r9)
+  14 iteratorStep(r9, r5, @15)
+  15 setSlot(r2, 0, 2, r9)
+  16 iteratorClose(r5, false)
+  17 jump(@20)
+  18 iteratorClose(r5, true)
+  19 throw(r8)
+  20 loadEmpty(r7)
+  21 createClass(r6, f2, r2)
+  22 move(r5, r6)
+  23 move(r4, r6)
+  24 setSlot(r2, 0, 4, r4)
+  25 loadUndefined(r4)
+  26 asyncFunctionResolve(r3, r4)
+  27 asyncFunctionReject(r3, r5)
+  n0 = counter
+  n1 = first
+  n2 = second
+  n3 = Point
+  handler [10, 16) -> @18 in r8
+  handler [2, 27) -> @27 in r5
+  module slots 6
+  export "counter" from s0
+  export "first" from s1
+  export "second" from s2
+  export "increment" from s3
+  export "Point" from s4
+  export "count" from s0
+  export "first name" from s1
+  export "default" from s5
+  var s0
+  function f0 in s3
+  function f1 in s5
+  f0:
+    normal "increment" [strict, constructor] length 0 parameters 0 registers 6
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r4, r2, 0, 0)
+      2 loadInteger(r5, 1)
+      3 add(r4, r4, r5)
+      4 setSlot(r2, 0, 0, r4)
+      5 loadUndefined(r3)
+      6 return(r3)
+      n0 = counter
+  f1:
+    normal "default" [strict, constructor] length 0 parameters 0 registers 5
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r4, r2, 0, 0)
+      2 return(r4)
+      3 loadUndefined(r3)
+      4 return(r3)
+      n0 = counter
+  f2:
+    classConstructor "Point" [strict, constructor] length 0 parameters 0 registers 5
+      0 initializeFields
+      1 loadUndefined(r2)
+      2 return(r2)

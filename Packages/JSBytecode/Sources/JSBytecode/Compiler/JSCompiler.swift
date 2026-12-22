@@ -23,12 +23,15 @@ public enum JSCompiler {
     return compiler.code
   }
 
-  /// Compiles a Module that imports and exports nothing. It runs once, as an
-  /// async function would: strict, with `this` undefined, its top-level
-  /// bindings in its own environment rather than the global one, and
-  /// top-level `await`. Running it returns a promise that settles when its
-  /// body finishes, which a module without `await` has done by then.
-  /// Import and export declarations are not supported yet.
+  /// Compiles a Module. Its code is the body, run once as an async
+  /// function would: strict, with `this` undefined, and top-level `await`.
+  /// Running it returns a promise that settles when its body finishes,
+  /// which a module without `await` has done by then.
+  ///
+  /// The code runs with the module environment as its [[Environment]],
+  /// made and filled before the body runs from the code block's `module`
+  /// (InitializeEnvironment): every top-level binding, imports included,
+  /// lives in a slot of it, and its top-level functions are made there.
   ///
   /// ECMA-262 section 16.2.1.6.5: <https://tc39.es/ecma262/#sec-source-text-module-record-execute-module>
   public static func compileModule(
@@ -39,26 +42,13 @@ public enum JSCompiler {
     guard case .program(let body, .module, _) = tree[tree.root].kind else {
       throw JSCompileError(message: "Not a module", offset: 0)
     }
-    for item in tree[body] where isModuleDeclaration(tree[item].kind) {
-      throw JSCompileError(
-        message: "Imports and exports are not supported yet", offset: Int(tree[item].range.start))
-    }
     let unit = CompilationUnit(tree: tree, analysis: analysis, source: source)
     var compiler = FunctionCompiler(
-      unit: unit, kind: .script, functionScope: analysis.rootScope, outerScopes: [],
-      isStrict: true)
+      unit: unit, kind: .script, functionScope: analysis.rootScope,
+      outerScopes: [analysis.rootScope], isStrict: true)
     compiler.code.flags.insert(.async)
     try compiler.compileModuleBody(body)
     return compiler.code
-  }
-
-  private static func isModuleDeclaration(_ kind: JSNodeKind) -> Bool {
-    switch kind {
-    case .exportAllDeclaration, .exportDeclaration, .exportDefaultDeclaration,
-      .exportNamedDeclaration, .importDeclaration:
-      true
-    default: false
-    }
   }
 
   /// Compiles a Script parsed from indirect eval's argument: PerformEval
@@ -153,26 +143,28 @@ extension FunctionCompiler {
     finishClosureEnvironment()
   }
 
-  /// A Module's body: InitializeEnvironment's bindings in the module's own
-  /// environment, then the statements, inside an async function's start
-  /// and end, so that its promise is fulfilled with undefined when the body
-  /// finishes and rejected with what it throws.
+  /// A Module's body: the statements, inside an async function's start and
+  /// end, so that its promise is fulfilled with undefined when the body
+  /// finishes and rejected with what it throws. The module environment is
+  /// the code's [[Environment]], made and filled before it runs as
+  /// `code.module` says.
   mutating func compileModuleBody(_ body: JSNodeList) throws(JSCompileError) {
     closureEnvironment = allocate()
+    usesClosureEnvironment = true
     emit(.nop)
+    var module = try moduleDeclarations(of: body)
     let asyncStart = startAsyncFunction()
-    let mark = enterScopes(openedBy: tree.root)
-    for binding in analysis[analysis.rootScope].bindings where analysis[binding].kind == .var {
-      try initializeToUndefined(binding, at: tree.root)
-    }
-    try hoistFunctions(in: tree[body])
     for statement in tree[body] { try compileStatement(statement) }
     let result = allocate()
     emit(.loadUndefined(result))
     emitFunctionReturn(result)
-    leaveScopes(mark)
     finishAsyncFunction(from: asyncStart)
     finishClosureEnvironment()
+    module.hasTopLevelAwait = code.instructions.contains {
+      if case .await = $0 { return true }
+      return false
+    }
+    code.module = module
   }
 
   private mutating func declareGlobals() {

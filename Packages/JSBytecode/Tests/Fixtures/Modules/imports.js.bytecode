@@ -1,0 +1,49 @@
+script "" [strict, async] length 0 parameters 0 registers 8
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 getSlot(r5, r2, 0, 4)
+  3 loadUndefined(r6)
+  4 getSlot(r7, r2, 0, 3)
+  5 getImport(r7, n1)
+  6 call(r4, r5, 1)
+  7 throwConstantAssignment(n2)
+  8 loadUndefined(r4)
+  9 asyncFunctionResolve(r3, r4)
+  10 asyncFunctionReject(r3, r5)
+  n0 = read
+  n1 = namespace
+  n2 = value
+  handler [2, 10) -> @10 in r5
+  module slots 5
+  request m0 "./defaults.js"
+  request m1 "./values.js"
+  request m2 "./effects.js" type="json"
+  request m3 "./names.js"
+  request m4 "./all.js"
+  import "default" from m0 in s0
+  import "value" from m1 in s1
+  import "other" from m1 in s2
+  import * from m1 in s3
+  export "namespace" from s3
+  export "reexported" from "value" of m1
+  export "name" from "name" of m3
+  export "all" from * of m4
+  export * from m4
+  function f0 in s4
+  f0:
+    normal "read" [strict, constructor] length 0 parameters 0 registers 8
+      0 loadClosureEnvironment(r2)
+      1 getSlot(r6, r2, 0, 1)
+      2 getImport(r6, n0)
+      3 getSlot(r7, r2, 0, 2)
+      4 getImport(r7, n1)
+      5 add(r5, r6, r7)
+      6 getSlot(r6, r2, 0, 0)
+      7 getImport(r6, n2)
+      8 add(r4, r5, r6)
+      9 return(r4)
+      10 loadUndefined(r3)
+      11 return(r3)
+      n0 = value
+      n1 = renamed
+      n2 = implicit

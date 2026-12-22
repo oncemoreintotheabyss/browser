@@ -1,0 +1,18 @@
+script "" [strict, async] length 0 parameters 0 registers 7
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 loadEmpty(r6)
+  3 createClass(r5, f0, r2)
+  4 move(r4, r5)
+  5 setSlot(r2, 0, 0, r4)
+  6 loadUndefined(r4)
+  7 asyncFunctionResolve(r3, r4)
+  8 asyncFunctionReject(r3, r5)
+  handler [2, 8) -> @8 in r5
+  module slots 1
+  export "default" from s0
+  f0:
+    classConstructor "default" [strict, constructor] length 0 parameters 0 registers 5
+      0 initializeFields
+      1 loadUndefined(r2)
+      2 return(r2)

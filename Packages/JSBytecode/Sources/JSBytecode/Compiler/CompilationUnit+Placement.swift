@@ -7,8 +7,10 @@ extension CompilationUnit {
   /// expression's name is the callee itself unless captured.
   mutating func placeBindings() {
     for (index, scope) in analysis.scopes.enumerated() {
-      // A Module's top-level bindings are its environment's, placed as a
-      // function's are.
+      if scope.kind == .module {
+        placeModuleBindings(of: scope, at: index)
+        continue
+      }
       if scope.kind == .script && !isEval {
         for binding in scope.bindings { placements[Int(binding.index)] = .global }
         continue
@@ -46,6 +48,38 @@ extension CompilationUnit {
       // its body.
       slotCounts[index] = scope.kind == .with ? 1 : Int(slots)
     }
+  }
+
+  /// A Module's top-level bindings, its imports included, all live in the
+  /// module environment, which exists and is linked before the module's
+  /// code runs. One more slot holds `*default*` when the default export
+  /// has no name of its own.
+  private mutating func placeModuleBindings(of scope: JSScope, at index: Int) {
+    var slots: UInt16 = 0
+    for bindingID in scope.bindings {
+      placements[Int(bindingID.index)] = .slot(slots)
+      slots += 1
+    }
+    if exportsAnonymousDefault {
+      defaultExportSlot = slots
+      slots += 1
+    }
+    slotCounts[index] = Int(slots)
+  }
+
+  /// Whether the Module has `export default` of an expression, or of a
+  /// function or class declaration without a name.
+  private var exportsAnonymousDefault: Bool {
+    guard case .program(let body, _, _) = tree[tree.root].kind else { return false }
+    for item in tree[body] {
+      guard case .exportDefaultDeclaration(let declaration) = tree[item].kind else { continue }
+      switch tree[declaration].kind {
+      case .functionDeclaration(let function): return function.name == nil
+      case .classDeclaration(let parts): return parts.name == nil
+      default: return true
+      }
+    }
+    return false
   }
 
   /// Indirect eval code's top level: in sloppy mode its `var` and function

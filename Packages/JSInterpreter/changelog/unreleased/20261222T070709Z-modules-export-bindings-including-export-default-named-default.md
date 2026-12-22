@@ -1,0 +1,1 @@
+- Modules export bindings, including `export default` named "default", with their environment made and filled before the body runs.

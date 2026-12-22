@@ -544,7 +544,9 @@
     controllers.set(object, controller);
     stream.controller = controller;
     const started = start(object);
-    Promise.resolve(started).then(() => {
+    // "A promise resolved with" the result, as for a default controller.
+    // https://webidl.spec.whatwg.org/#a-promise-resolved-with
+    new Promise((resolve) => resolve(started)).then(() => {
       controller.started = true;
       callPullIfNeeded(controller);
     }, (reason) => controllerError(controller, reason));

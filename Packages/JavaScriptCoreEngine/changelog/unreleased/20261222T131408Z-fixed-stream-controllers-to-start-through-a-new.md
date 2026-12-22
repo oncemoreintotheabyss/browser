@@ -1,0 +1,1 @@
+- Fixed stream controllers to start through a new promise resolved with the start result, as Web IDL's 'a promise resolved with' does.

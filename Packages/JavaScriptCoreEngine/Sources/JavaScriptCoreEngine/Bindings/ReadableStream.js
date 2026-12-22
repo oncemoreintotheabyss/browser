@@ -391,7 +391,10 @@
       stream.controller = controller;
       controllers.set(controllerObject, controller);
       const started = startMethod === undefined ? undefined : apply(startMethod, source, [controllerObject]);
-      Promise.resolve(started).then(() => {
+      // "A promise resolved with" the result: a new promise, which adopts a promise two
+      // microtasks later, where Promise.resolve() would hand the same promise back.
+      // https://webidl.spec.whatwg.org/#a-promise-resolved-with
+      new Promise((resolve) => resolve(started)).then(() => {
         controller.started = true;
         callPullIfNeeded(controller);
       }, (reason) => controllerError(controller, reason));

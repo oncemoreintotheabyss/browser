@@ -1,1 +1,0 @@
-terminate() should abort writable immediately after readable.cancel()

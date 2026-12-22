@@ -660,9 +660,16 @@
       writer.ready.promise.then(() => {
         if (shuttingDown) return;
         read(reader, {
+          // A chunk an enqueue() hands a pending read is written a microtask later, so the
+          // enqueue() never calls the sink's write() itself, as a read through a promise
+          // would. A shutdown only waits for read chunks to be written while the destination
+          // is writable; otherwise it may have released the writer already.
           chunk: (chunk) => {
-            currentWrite = bindings.writerWrite(writer, chunk).then(undefined, () => {});
-            queueMicrotask(step);
+            queueMicrotask(() => {
+              if (shuttingDown && !destinationWritable()) return;
+              currentWrite = bindings.writerWrite(writer, chunk).then(undefined, () => {});
+              step();
+            });
           },
           close: () => {},
           error: () => {},

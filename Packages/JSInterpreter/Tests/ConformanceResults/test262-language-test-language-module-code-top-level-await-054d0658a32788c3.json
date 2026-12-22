@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 40,
+  "expectedFailures" : 37,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 2,
+  "passing" : 5,
   "path" : "test/language/module-code/top-level-await",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

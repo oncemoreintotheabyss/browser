@@ -1,0 +1,1 @@
+- test262's module tests with a parse-phase SyntaxError now run: each Module is parsed, and passes if parsing rejects it.

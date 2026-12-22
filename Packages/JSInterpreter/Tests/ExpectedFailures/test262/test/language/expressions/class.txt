@@ -1,5 +1,3 @@
-class-name-ident-await-escaped-module.js module
-class-name-ident-await-module.js module
 constructor-this-tdz-during-initializers.js sloppy
 constructor-this-tdz-during-initializers.js strict
 cpn-class-expr-accessors-computed-property-name-from-await-expression.js module

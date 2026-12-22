@@ -1,7 +1,4 @@
 allow-nlt-before-with.js module
-early-dup-attribute-key-export.js module
-early-dup-attribute-key-import-nobinding.js module
-early-dup-attribute-key-import-withbinding.js module
 import-attribute-empty.js module
 import-attribute-key-identifiername.js module
 import-attribute-key-string-double.js module

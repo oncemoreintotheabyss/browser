@@ -2,6 +2,7 @@ import Foundation
 import JSBytecode
 import JSHeap
 import JSInterpreter
+import JSParser
 import Synchronization
 
 /// One test262 test run in one mode, in a fresh runtime, with the harness
@@ -22,7 +23,7 @@ struct Test262Run {
 
   /// Why the test failed, or nil if it passed.
   func failure() -> String? {
-    if mode == .module { return "modules are not supported" }
+    if mode == .module { return moduleFailure() }
     var runtime = JSRuntime()
     runtime.stepLimit = Self.stepLimit
     let log = OutputLog()
@@ -56,6 +57,19 @@ struct Test262Run {
         ? nil : "threw \(thrown), not a \(type)"
     }
     return finish(&runtime, log: log)
+  }
+
+  /// A Module is only parsed until there are modules: a test with
+  /// `negative: phase: parse` passes if parsing throws a SyntaxError, and
+  /// every other test fails.
+  private func moduleFailure() -> String? {
+    do {
+      _ = try JSParser(source: source, sourceType: .module).parse()
+    } catch {
+      return metadata.negativePhase == "parse" ? nil : "does not parse: \(error.message)"
+    }
+    if metadata.negativePhase == "parse" { return "parsed, but should not" }
+    return "modules are not supported"
   }
 
   /// Runs the jobs the test queued, then checks how an async test ended.

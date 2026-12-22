@@ -16,7 +16,6 @@ dynamic-import-of-waiting-module.js sloppy
 dynamic-import-of-waiting-module.js strict
 dynamic-import-rejection.js module
 dynamic-import-resolution.js module
-early-errors-await-not-simple-assignment-target.js module
 fulfillment-order.js module
 if-await-expr.js module
 module-async-import-async-resolution-ticks.js module
@@ -29,8 +28,6 @@ module-import-unwrapped.js module
 module-self-import-async-resolution-ticks.js module
 module-sync-import-async-resolution-ticks.js module
 new-await-parens.js module
-new-await.js module
-no-operand.js module
 pending-async-dep-from-cycle.js module
 rejection-order.js module
 top-level-ticks-2.js module

@@ -1,5 +1,3 @@
-class-name-ident-await-escaped-module.js module
-class-name-ident-await-module.js module
 cpn-class-decl-accessors-computed-property-name-from-await-expression.js module
 cpn-class-decl-computed-property-name-from-await-expression.js module
 cpn-class-decl-fields-computed-property-name-from-await-expression.js module

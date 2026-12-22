@@ -1,0 +1,35 @@
+script "" [usesThis] length 0 parameters 0 registers 9
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 evalVariables(r4, r2, 0, 1)
+  3 declareEvalVariable(r4, n0)
+  4 createEnvironment(r5, r2, 1)
+  5 createClosure(r6, f0, r5)
+  6 setSlot(r5, 0, 0, r6)
+  7 getSlot(r6, r5, 0, 0)
+  8 loadUndefined(r7)
+  9 getSlot(r8, r5, 1, 1)
+  10 resolveWithBinding(r7, r8, n0)
+  11 jumpIfUndefined(r7, @14)
+  12 setWithBinding(r7, n0, r6)
+  13 jump(@15)
+  14 setGlobal(n0, r6)
+  15 loadUndefined(r5)
+  16 getSlot(r6, r2, 0, 1)
+  17 resolveWithBinding(r5, r6, n0)
+  18 jumpIfUndefined(r5, @21)
+  19 getWithBinding(r3, r5, n0)
+  20 jump(@22)
+  21 getGlobalOrUndefined(r3, n0)
+  22 typeOf(r3, r3)
+  23 return(r3)
+  n0 = f
+  indirect eval
+  f0:
+    normal "f" [constructor] length 0 parameters 0 registers 5
+      0 loadClosureEnvironment(r2)
+      1 loadInteger(r4, 1)
+      2 setSlot(r2, 0, 0, r4)
+      3 loadUndefined(r3)
+      4 return(r3)
+      n0 = f

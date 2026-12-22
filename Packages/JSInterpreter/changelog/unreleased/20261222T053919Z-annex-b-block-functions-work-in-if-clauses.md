@@ -1,0 +1,1 @@
+- Annex B block functions work in `if` clauses and in blocks of direct eval code.

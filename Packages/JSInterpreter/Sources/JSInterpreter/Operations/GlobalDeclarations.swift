@@ -18,7 +18,10 @@ extension JSRuntime {
     for lexical in declarations.lexicals {
       let key = key(lexical.name, state)
       let realm = realms[index]
-      if realm.varNames.contains(key) || heap.getOwnProperty(realm.lexicals, key) != nil
+      // HasLexicalDeclaration, then HasRestrictedGlobalProperty: a Script's
+      // `var` and function bindings are non-configurable, so they clash; a
+      // sloppy eval's are deletable and do not.
+      if heap.getOwnProperty(realm.lexicals, key) != nil
         || heap.getOwnProperty(global, key)?.configurable == false
       {
         throw makeError(
@@ -55,7 +58,6 @@ extension JSRuntime {
           .undefined, writable: true, enumerable: true, configurable: declarations.isEval)
         _ = try? heap.defineOwnProperty(global, key, binding)
       }
-      realms[index].varNames.insert(key)
     }
   }
 

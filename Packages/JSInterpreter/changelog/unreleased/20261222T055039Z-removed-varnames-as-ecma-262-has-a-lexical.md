@@ -1,0 +1,1 @@
+- Removed [[VarNames]], as ECMA-262 has: a lexical declaration clashes only with a non-configurable global, so one may follow a sloppy eval's `var` or function.

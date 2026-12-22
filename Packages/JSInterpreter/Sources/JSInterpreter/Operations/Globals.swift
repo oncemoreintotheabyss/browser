@@ -115,7 +115,6 @@ extension JSRuntime {
       throw objectOperationError(error)
     }
     try putValue(.object(global), key, value, isStrict: false)
-    realms[realmIndex(state)].varNames.insert(key)
   }
 
   /// `delete name` in sloppy mode code (DeleteBinding of the global
@@ -124,8 +123,6 @@ extension JSRuntime {
     let realm = realm(state)
     if heap.getOwnProperty(realm.lexicals, key) != nil { return false }
     guard heap.getOwnProperty(realm.globalObject, key) != nil else { return true }
-    let deleted = heap.delete(realm.globalObject, key)
-    if deleted { realms[realmIndex(state)].varNames.remove(key) }
-    return deleted
+    return heap.delete(realm.globalObject, key)
   }
 }

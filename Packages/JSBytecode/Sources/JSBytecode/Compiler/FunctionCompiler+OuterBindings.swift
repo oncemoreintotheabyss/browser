@@ -140,7 +140,7 @@ extension FunctionCompiler {
   mutating func outerAccess(depth: Int, slot: UInt16) -> SlotAccess {
     let beyond = outerScopes.count + depth
     if let innermost = openEnvironments.last {
-      let hops = openEnvironments.count - 1 + beyond
+      let hops = openEnvironments.count + beyond
       return SlotAccess(environment: innermost.register, hops: UInt16(hops), slot: slot)
     }
     usesClosureEnvironment = true

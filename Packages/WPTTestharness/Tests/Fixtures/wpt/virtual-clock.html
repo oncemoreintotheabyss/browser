@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<title>The clock a page reads moves with its timers</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+promise_test(async () => {
+  const before = Date.now();
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  assert_greater_than_equal(Date.now() - before, 3000);
+}, "Date.now() advances by a timer's wait");
+promise_test(async () => {
+  const before = performance.now();
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  assert_greater_than_equal(performance.now() - before, 3000);
+}, "performance.now() advances by a timer's wait");
+</script>

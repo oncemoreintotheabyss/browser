@@ -1,0 +1,1 @@
+- Made a page's Date.now() and performance.now() advance with its virtual timers.

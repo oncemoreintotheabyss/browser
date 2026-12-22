@@ -84,6 +84,7 @@ public struct TestharnessPage: Sendable {
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       styleDeclarations: styleDeclarations)
     let run = PageRun(url: url, engine: engine, host: host)
+    timers.onAdvance = { run.advanceClock(to: $0) }
     var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
       run.fireLoadEvents()
@@ -123,6 +124,7 @@ public struct TestharnessPage: Sendable {
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       cookieStore: cookies, styleDeclarations: styleDeclarations)
     let run = PageRun(url: url, engine: engine, host: host)
+    timers.onAdvance = { run.advanceClock(to: $0) }
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(html, scripts: scripts)

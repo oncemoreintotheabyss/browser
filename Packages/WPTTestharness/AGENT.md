@@ -15,6 +15,8 @@ A `.any.js` or `.window.js` file runs in a window, in the page the server would 
 wptserve's `sub` pipe applies, as the server would, to a page or script whose file name has `.sub.` in it and to a script asked for with `pipe=sub` (`ServerSubstitutions`, issue 1482): `{{host}}`, `{{domains[…]}}`, `{{hosts[…][…]}}`, and `{{ports[…][…]}}`, with the server's usual hosts and ports; other templates stay as they are.
 Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `/resources/webidl2/lib/webidl2.js` (`PageScriptFiles.rewrites`, issue 1958).
 
+Timers run on a virtual clock (`VirtualTimers`), and the page's `Date.now()` and `performance.now()` move with it (`PageClock`).
+
 Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.
 
 ## Contract

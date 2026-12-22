@@ -21,6 +21,20 @@ final class PageRun {
         reported = ReportedResults(line: message.text)
       },
       document: host)
+    runHarnessScript(PageClock.install)
+  }
+
+  /// Moves the clock the page reads to `milliseconds` past its start, as its timers have.
+  func advanceClock(to milliseconds: Int) {
+    runHarnessScript(PageClock.skip(to: milliseconds))
+  }
+
+  private func runHarnessScript(_ text: String) {
+    do throws(ScriptError) {
+      try realm?.runClassicScript(ScriptSource(text: text, url: url))
+    } catch {
+      errors.append(error)
+    }
   }
 
   /// Whether the harness has reported its results.
@@ -40,11 +54,7 @@ final class PageRun {
 
   /// Fires `DOMContentLoaded` and `load`, with the host holding the tree.
   func fireLoadEvents() {
-    do throws(ScriptError) {
-      try realm?.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))
-    } catch {
-      errors.append(error)
-    }
+    runHarnessScript(TestharnessPage.loadEvents)
   }
 
   var results: TestharnessResults {

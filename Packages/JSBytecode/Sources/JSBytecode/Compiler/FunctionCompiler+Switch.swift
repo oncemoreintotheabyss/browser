@@ -17,6 +17,29 @@ extension FunctionCompiler {
         guard case .switchCase(_, let consequent) = tree[clause].kind else { return [] }
         return Array(tree[consequent])
       })
+    let declaresUsing = clauses.contains { clause in
+      guard case .switchCase(_, let consequent) = tree[clause].kind else { return false }
+      return self.declaresUsing(Array(tree[consequent]))
+    }
+    if declaresUsing {
+      try compileDisposing { compiler throws(JSCompileError) in
+        try compiler.compileCaseBlock(clauses, value, labels: labels)
+      }
+    } else {
+      try compileCaseBlock(clauses, value, labels: labels)
+    }
+    leaveScopes(scopes)
+    release(to: outer)
+  }
+
+  /// The clauses: the tests in order, then the statements from the clause
+  /// that matched. A `using` declaration in one is disposed with the whole
+  /// block, whose `break`s end inside it.
+  private mutating func compileCaseBlock(
+    _ clauses: [JSNodeID],
+    _ value: Register,
+    labels: [JSNameID]
+  ) throws(JSCompileError) {
     var entries: [Int?] = []
     var defaultPosition: Int?
     for (position, clause) in clauses.enumerated() {
@@ -43,8 +66,6 @@ extension FunctionCompiler {
     if defaultPosition == nil { bind(fallback, to: here) }
     let entry = controls.removeLast()
     bind(entry.breakJumps, to: here)
-    leaveScopes(scopes)
-    release(to: outer)
   }
 
   mutating func compileTry(_ block: JSNodeID, _ handler: JSNodeID?, _ finalizer: JSNodeID?)

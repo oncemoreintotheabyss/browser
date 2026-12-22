@@ -154,7 +154,7 @@ extension FunctionCompiler {
     emit(.nop)
     var module = try moduleDeclarations(of: body)
     let asyncStart = startAsyncFunction()
-    for statement in tree[body] { try compileStatement(statement) }
+    try compileStatementList(Array(tree[body]))
     let result = allocate()
     emit(.loadUndefined(result))
     emitFunctionReturn(result)

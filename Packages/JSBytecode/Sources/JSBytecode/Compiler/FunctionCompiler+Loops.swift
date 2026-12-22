@@ -54,6 +54,26 @@ extension FunctionCompiler {
     let labels = pendingLabels
     let scopes = enterScopes(openedBy: node)
     pendingLabels = labels
+    if let initializer, isUsingDeclaration(initializer) {
+      // The head's resources are disposed when the whole loop ends.
+      try compileDisposing { compiler throws(JSCompileError) in
+        try compiler.compileForLoop(scopes, initializer, test, update, body)
+      }
+    } else {
+      try compileForLoop(scopes, initializer, test, update, body)
+    }
+    leaveScopes(scopes)
+  }
+
+  /// A `for` loop inside the scopes of its head, which `scopes` marks the
+  /// start of.
+  private mutating func compileForLoop(
+    _ scopes: ScopeMark,
+    _ initializer: JSNodeID?,
+    _ test: JSNodeID?,
+    _ update: JSNodeID?,
+    _ body: JSNodeID
+  ) throws(JSCompileError) {
     if let initializer {
       if case .variableDeclaration(let kind, let declarations) = tree[initializer].kind {
         try compileVariableDeclaration(kind, declarations)
@@ -80,7 +100,6 @@ extension FunctionCompiler {
     emit(.jump(top))
     if let exit { bind(exit, to: here) }
     popLoop(continueTarget: next)
-    leaveScopes(scopes)
   }
 
   mutating func compileLabeled(_ label: JSNodeID, _ body: JSNodeID) throws(JSCompileError) {
@@ -127,6 +146,12 @@ extension FunctionCompiler {
     guard let declarator = tree[declarations].first,
       case .variableDeclarator(let target, _) = tree[declarator].kind
     else { return }
+    if kind == .using {
+      guard let capability = disposeCapabilities.last else {
+        throw error("A using declaration outside a statement list", at: left)
+      }
+      emit(.addDisposableResource(capability, value))
+    }
     try bindPattern(target, from: value, mode: kind == .var ? .assign : .initialize)
   }
 }

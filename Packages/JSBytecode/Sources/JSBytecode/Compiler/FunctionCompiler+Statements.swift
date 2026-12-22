@@ -79,9 +79,14 @@ extension FunctionCompiler {
   mutating func compileVariableDeclaration(_ kind: JSVariableKind, _ declarations: JSNodeList)
     throws(JSCompileError)
   {
-    if kind == .using || kind == .awaitUsing {
+    if kind == .awaitUsing {
       throw error(
-        "using declarations are not supported yet", at: tree[declarations].first ?? tree.root)
+        "await using declarations are not supported yet",
+        at: tree[declarations].first ?? tree.root)
+    }
+    if kind == .using {
+      try compileUsingDeclaration(declarations)
+      return
     }
     for declarator in tree[declarations] {
       guard case .variableDeclarator(let target, let initializer) = tree[declarator].kind else {
@@ -179,7 +184,7 @@ extension FunctionCompiler {
   mutating func compileBlock(_ node: JSNodeID, _ body: JSNodeList) throws(JSCompileError) {
     let mark = enterScopes(openedBy: node)
     try hoistFunctions(in: tree[body])
-    for statement in tree[body] { try compileStatement(statement) }
+    try compileStatementList(Array(tree[body]))
     leaveScopes(mark)
   }
 }

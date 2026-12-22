@@ -360,4 +360,18 @@ public enum Instruction: Hashable, Sendable {
   case forInPrepare(Register, Register)
   /// Destination, the registers of `forInPrepare`; jumps when done.
   case forInNext(Register, Register, Label)
+
+  // MARK: Explicit resource management
+
+  /// NewDisposeCapability: the destination gets a new, empty one.
+  case newDisposeCapability(Register)
+  /// AddDisposableResource with the sync-dispose hint, for a `using`
+  /// declaration: the capability, the value.
+  case addDisposableResource(Register, Register)
+  /// DisposeResources with a normal completion: the capability. Throws what
+  /// disposing throws.
+  case disposeResources(Register)
+  /// DisposeResources with a throw completion: the capability, the thrown
+  /// value. Always throws, the value or a SuppressedError over it.
+  case disposeResourcesAfterThrow(Register, Register)
 }

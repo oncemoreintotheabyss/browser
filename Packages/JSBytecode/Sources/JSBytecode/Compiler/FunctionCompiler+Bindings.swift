@@ -172,7 +172,7 @@ extension FunctionCompiler {
   {
     let kind = analysis[binding].kind
     switch kind {
-    case .const, .functionName, .className, .import: break
+    case .awaitUsing, .className, .const, .functionName, .import, .using: break
     default: return false
     }
     let bindingName = name(analysis[binding].name)

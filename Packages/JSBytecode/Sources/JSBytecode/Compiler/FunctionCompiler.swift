@@ -43,6 +43,9 @@ struct FunctionCompiler {
   /// How many `try` blocks with a `catch` enclose the code being compiled:
   /// a call inside one is never in tail position.
   var catchingDepth = 0
+  /// The registers holding the DisposeCapability of each statement list
+  /// with `using` declarations being compiled, innermost last.
+  var disposeCapabilities: [Register] = []
   /// Whether the code being compiled is the function's parameter list with
   /// defaults or patterns.
   var isCompilingParameters = false

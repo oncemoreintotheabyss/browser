@@ -78,3 +78,14 @@ public enum Constant: Hashable, Sendable {
   /// without the radix prefix, numeric separators, or the `n`.
   case bigInt(digits: String, radix: Int)
 }
+
+/// An index into a code's `directEvalSites`.
+public struct DirectEvalSiteIndex: Hashable, Sendable, CustomStringConvertible {
+  public let index: UInt16
+
+  public init(_ index: UInt16) {
+    self.index = index
+  }
+
+  public var description: String { "e\(index)" }
+}

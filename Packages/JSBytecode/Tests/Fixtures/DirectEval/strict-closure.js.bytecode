@@ -1,0 +1,43 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 loadConstant(r3, c0)
+  6 return(r3)
+  c0 = "use strict"
+  n0 = outer
+  global function n0
+  f0:
+    normal "outer" [strict, constructor] length 1 parameters 1 registers 7
+      0 loadClosureEnvironment(r3)
+      1 createEnvironment(r4, r3, 3)
+      2 setSlot(r4, 0, 0, r2)
+      3 loadInteger(r6, 1)
+      4 setSlot(r4, 0, 1, r6)
+      5 loadInteger(r6, 2)
+      6 setSlot(r4, 0, 2, r6)
+      7 createClosure(r6, f0, r4)
+      8 return(r6)
+      9 loadUndefined(r5)
+      10 return(r5)
+      n0 = parameter
+      n1 = counter
+      n2 = limit
+      f0:
+        normal "inner" [strict, constructor, usesThis] length 0 parameters 0 registers 9
+          0 loadClosureEnvironment(r2)
+          1 createEnvironment(r3, r2, 1)
+          2 setSlot(r3, 0, 0, r0)
+          3 getGlobal(r6, n1)
+          4 loadUndefined(r7)
+          5 loadConstant(r8, c0)
+          6 directEval(r5, r6, 1, e0)
+          7 return(r5)
+          8 loadUndefined(r4)
+          9 return(r4)
+          c0 = "parameter + counter + limit"
+          n0 = inner
+          n1 = eval
+          e0 = strict in r3: {inner 0 functionName} {parameter 0 lexical, counter 1 lexical, limit 2 constant}

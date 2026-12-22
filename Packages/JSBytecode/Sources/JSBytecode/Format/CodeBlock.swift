@@ -38,6 +38,8 @@ public struct CodeBlock: Hashable, Sendable {
   public var restRegister: Register?
   /// The names a Script declares at its top level.
   public var globals: GlobalDeclarations
+  /// What each `directEval` instruction's code can see.
+  public var directEvalSites: [DirectEvalSite]
 
   public init(kind: FunctionKind) {
     self.kind = kind
@@ -54,6 +56,7 @@ public struct CodeBlock: Hashable, Sendable {
     handlers = []
     lineTable = LineTable()
     globals = GlobalDeclarations()
+    directEvalSites = []
   }
 }
 

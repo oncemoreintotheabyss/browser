@@ -104,8 +104,6 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - The `beacon/` files run whole the same way (`WPTBeaconTests`, #2123), reported as "wpt beacon", through the bindings' `navigator.sendBeacon()`; the subtests that send from a frame fail, and `beacon-navigate.https.window.js`, which navigates the page, is not run.
 - The `eventsource/` `.any.js` and `.window.js` files run whole the same way (`WPTEventSourceTests`, #2061), reported as "wpt eventsource", through the bindings' `EventSource`.
   `event-data.any.js` is not run: its stream never ends, and a test page's fetch answers with the body whole (#1911).
-  Nor are the three `format-field-retry` files: they time a reconnection with `new Date()`, which reads the wall clock while the page's timers run on a virtual one (#2153).
-
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does).
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).
   Requests that are "cors" in a browser (`fetch()`, XHR, module scripts) are sent "no-cors" here, as they were while CORS failed closed.

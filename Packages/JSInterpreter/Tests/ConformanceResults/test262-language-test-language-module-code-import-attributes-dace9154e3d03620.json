@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 10,
+  "expectedFailures" : 8,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 3,
+  "passing" : 5,
   "path" : "test/language/module-code/import-attributes",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

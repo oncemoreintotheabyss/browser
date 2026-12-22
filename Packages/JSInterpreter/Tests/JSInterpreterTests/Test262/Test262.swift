@@ -75,7 +75,7 @@ enum Test262 {
       }
       let metadata = Test262Metadata(source: source)
       for mode in metadata.modes {
-        let run = Test262Run(source: source, metadata: metadata, mode: mode)
+        let run = Test262Run(source: source, metadata: metadata, mode: mode, path: url.path)
         let outcome: Outcome =
           run.failure().map { .fail(expected: "passes", actual: $0) } ?? .pass
         results.append(CaseResult(id: "\(fileName) \(mode.rawValue)", outcome: outcome))

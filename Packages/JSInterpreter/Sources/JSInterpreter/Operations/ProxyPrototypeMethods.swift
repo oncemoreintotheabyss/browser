@@ -5,7 +5,8 @@ import JSHeap
 extension JSRuntime {
   /// ECMA-262 section 10.5.1: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-getprototypeof>
   mutating func proxyGetPrototypeOf(_ proxy: JSObject) throws(JSThrow) -> JSObject? {
-    try withProxyTrap(proxy, "getPrototypeOf") { runtime, proxyTrap throws(JSThrow) in
+    if namespaceHandler(proxy) != nil { return nil }
+    return try withProxyTrap(proxy, "getPrototypeOf") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.getPrototypeOf(target) }
       let prototype = try runtime.callTrap(trap, proxyTrap, [])
@@ -29,7 +30,9 @@ extension JSRuntime {
   mutating func proxySetPrototypeOf(_ proxy: JSObject, to prototype: JSObject?) throws(JSThrow)
     -> Bool
   {
-    try withProxyTrap(proxy, "setPrototypeOf") { runtime, proxyTrap throws(JSThrow) in
+    // A namespace's [[SetPrototypeOf]] is SetImmutablePrototype.
+    if namespaceHandler(proxy) != nil { return prototype == nil }
+    return try withProxyTrap(proxy, "setPrototypeOf") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else {
         return try runtime.setPrototypeOf(target, to: prototype)
@@ -47,7 +50,8 @@ extension JSRuntime {
 
   /// ECMA-262 section 10.5.3: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-isextensible>
   mutating func proxyIsExtensible(_ proxy: JSObject) throws(JSThrow) -> Bool {
-    try withProxyTrap(proxy, "isExtensible") { runtime, proxyTrap throws(JSThrow) in
+    if namespaceHandler(proxy) != nil { return false }
+    return try withProxyTrap(proxy, "isExtensible") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.isExtensible(target) }
       let result = runtime.toBoolean(try runtime.callTrap(trap, proxyTrap, []))
@@ -61,7 +65,8 @@ extension JSRuntime {
 
   /// ECMA-262 section 10.5.4: <https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-preventextensions>
   mutating func proxyPreventExtensions(_ proxy: JSObject) throws(JSThrow) -> Bool {
-    try withProxyTrap(proxy, "preventExtensions") { runtime, proxyTrap throws(JSThrow) in
+    if namespaceHandler(proxy) != nil { return true }
+    return try withProxyTrap(proxy, "preventExtensions") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.preventExtensions(target) }
       let result = runtime.toBoolean(try runtime.callTrap(trap, proxyTrap, []))

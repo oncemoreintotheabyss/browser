@@ -8,7 +8,11 @@ extension JSRuntime {
   mutating func proxyGetOwnProperty(_ proxy: JSObject, _ key: PropertyKey) throws(JSThrow)
     -> PropertyDescriptor?
   {
-    try withProxyTrap(proxy, "getOwnPropertyDescriptor") { runtime, proxyTrap throws(JSThrow) in
+    if let handler = namespaceHandler(proxy) {
+      return try namespaceGetOwnProperty(proxy, handler, key)
+    }
+    return try withProxyTrap(proxy, "getOwnPropertyDescriptor") {
+      runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else { return try runtime.getOwnProperty(target, key) }
       let result = try runtime.callTrap(trap, proxyTrap, [runtime.keyValue(key)])
@@ -91,7 +95,10 @@ extension JSRuntime {
     _ key: PropertyKey,
     _ descriptor: PropertyDescriptor
   ) throws(JSThrow) -> Bool {
-    try withProxyTrap(proxy, "defineProperty") { runtime, proxyTrap throws(JSThrow) in
+    if let handler = namespaceHandler(proxy) {
+      return try namespaceDefineOwnProperty(proxy, handler, key, descriptor)
+    }
+    return try withProxyTrap(proxy, "defineProperty") { runtime, proxyTrap throws(JSThrow) in
       let target = proxyTrap.target
       guard let trap = proxyTrap.trap else {
         return try runtime.defineOwnProperty(target, key, descriptor)

@@ -10,6 +10,9 @@ struct Test262Run {
   let source: String
   let metadata: Test262Metadata
   let mode: Test262Metadata.Mode
+  /// The test file's path: a Module's key, which the `_FIXTURE.js` files
+  /// it imports are found beside.
+  var path = ""
 
   /// A run that does not finish within this many loop iterations and calls
   /// is a failure, not a hang.

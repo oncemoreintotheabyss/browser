@@ -78,16 +78,17 @@ public struct TestharnessPage: Sendable {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
+    let frames = PageFrames(page: self, timers: timers)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, forms: forms,
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
-      styleDeclarations: styleDeclarations)
+      styleDeclarations: styleDeclarations, frames: frames)
     let run = PageRun(url: url, engine: engine, host: host)
     timers.onAdvance = { run.advanceClock(to: $0) }
     var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
-      run.fireLoadEvents()
+      run.fireLoadEvents(waitingFor: frames)
       timers.run(until: { run.isFinished }, limit: Self.timeLimit)
     }
     return run.results
@@ -118,11 +119,12 @@ public struct TestharnessPage: Sendable {
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher)
     let cookies = cookieStore.map(PageCookies.init)
+    let frames = PageFrames(page: self, timers: timers, fetches: fetches)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
-      cookieStore: cookies, styleDeclarations: styleDeclarations)
+      cookieStore: cookies, styleDeclarations: styleDeclarations, frames: frames)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
     offset.onChange = { run.advanceClock(to: $0) }
@@ -132,7 +134,7 @@ public struct TestharnessPage: Sendable {
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(html, scripts: scripts)
-    run.fireLoadEvents()
+    run.fireLoadEvents(waitingFor: frames)
     while !run.isFinished {
       if let cookies, cookies.isBusy {
         await cookies.deliverNext()
@@ -150,8 +152,16 @@ public struct TestharnessPage: Sendable {
   /// (issue 421), so the page glue fires them as a script.
   ///
   /// https://html.spec.whatwg.org/multipage/parsing.html#the-end
-  static let loadEvents = """
+  static let loadEvents = domContentLoaded + windowLoad
+
+  /// `DOMContentLoaded`, which comes as soon as parsing ends.
+  static let domContentLoaded = """
     document.dispatchEvent(new Event("DOMContentLoaded", { bubbles: true }));
+
+    """
+
+  /// The window's `load`, which waits for the document's iframes to load.
+  static let windowLoad = """
     window.dispatchEvent(new Event("load"));
     """
 }

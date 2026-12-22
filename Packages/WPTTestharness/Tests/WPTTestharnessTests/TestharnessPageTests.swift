@@ -62,6 +62,15 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.subtests.map(\.status) == [.pass, .pass, .pass])
   }
 
+  @Test func anIframesSrcOrSrcdocLoadsIntoItsWindowFromTheCheckout() throws {
+    let results = try page("frames.html").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs())
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass, .pass], "\(results.caseResults)")
+  }
+
   @Test func thePagesClockMovesWithItsTimers() throws {
     let results = try run("virtual-clock.html")
 
@@ -139,6 +148,15 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(results.harnessStatus == .completed)
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
+  }
+
+  @Test func anIframesDocumentIsFetchedByThePagesFetcher() async throws {
+    let results = try await page("fetched-frames.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs(), encodings: PageEncodings(), fetcher: PathEchoFetcher())
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
   }
 
   @Test func thePagesClockDoesNotCountTheTimeAFetchWaitsForTheNetwork() async throws {

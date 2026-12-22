@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<title>Frames</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+async_test(t => {
+  const frame = document.createElement("iframe");
+  frame.src = "support/frame.html";
+  frame.addEventListener("load", t.step_func_done(() => {
+    assert_equals(frame.contentWindow.fromScriptFile, "support");
+    assert_equals(frame.contentWindow.loadedBeforeFrame, true);
+    assert_equals(frame.contentDocument.getElementById("child").textContent, "child");
+  }));
+  document.body.appendChild(frame);
+}, "an iframe's src loads with its scripts before its load fires");
+async_test(t => {
+  const frame = document.createElement("iframe");
+  frame.srcdoc = "<script>window.fromSrcdoc = 1<\/script>";
+  frame.addEventListener("load", t.step_func_done(() => {
+    assert_equals(frame.contentWindow.fromSrcdoc, 1);
+  }));
+  document.body.appendChild(frame);
+}, "an iframe's srcdoc loads");
+async_test(t => {
+  const early = document.createElement("iframe");
+  early.src = "support/frame.html";
+  document.body.appendChild(early);
+  window.addEventListener("load", t.step_func_done(() => {
+    assert_equals(early.contentWindow.fromScriptFile, "support");
+  }));
+}, "the window's load waits for its iframes");
+</script>
+</body>

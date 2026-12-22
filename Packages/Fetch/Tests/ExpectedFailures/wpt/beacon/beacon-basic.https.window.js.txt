@@ -1,4 +1,0 @@
-Payload size restriction should be accumulated: type = arraybuffer
-Payload size restriction should be accumulated: type = blob
-Payload size restriction should be accumulated: type = string
-sendBeacon() with a stream does not work due to the keepalive flag being set

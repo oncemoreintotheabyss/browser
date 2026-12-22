@@ -1,0 +1,2 @@
+Test origin header http://www1.web-platform.test:8000/beacon/resources/ - with body
+Test origin header http://www1.web-platform.test:8000/beacon/resources/ - without body

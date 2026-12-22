@@ -84,6 +84,12 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(fetcher.requests == [request])
   }
 
+  @Test func aFetcherBlocksNoURLAsMixedContentUnlessItSaysSo() {
+    let fetcher = EchoFetcher()
+
+    #expect(!fetcher.blocksAsMixedContent("http://example.org/"))
+  }
+
   @Test func aResponseIsRedirectedWhenItsURLListHasMoreThanOneURL() {
     let direct = ResourceResponse(status: 200, urlList: ["https://example.org/"])
     let redirected = ResourceResponse(

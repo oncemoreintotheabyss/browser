@@ -198,16 +198,13 @@
     setBackpressure(stream, true);
   }
 
-  // A transformer's method as an algorithm that returns a promise, or `fallback`.
+  // A transformer's method as an algorithm that returns a promise, or `fallback`. Web IDL
+  // converts what the method returns to a Promise through a new promise's resolve function,
+  // so a promise it returns is adopted two microtasks later; a throw rejects the new promise.
+  // https://webidl.spec.whatwg.org/#js-promise
   function algorithm(transformer, method, fallback) {
     if (method === undefined) return fallback;
-    return (...rest) => {
-      try {
-        return Promise.resolve(apply(method, transformer, rest));
-      } catch (reason) {
-        return Promise.reject(reason);
-      }
-    };
+    return (...rest) => new Promise((resolve) => resolve(apply(method, transformer, rest)));
   }
 
   // https://streams.spec.whatwg.org/#set-up-transform-stream-default-controller-from-transformer

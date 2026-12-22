@@ -1,4 +1,0 @@
-testFormDataDeleteFromEmptyForm
-testFormDataDeleteFromForm
-testFormDataDeleteFromFormNonExistentKey
-testFormDataDeleteFromFormOtherKey

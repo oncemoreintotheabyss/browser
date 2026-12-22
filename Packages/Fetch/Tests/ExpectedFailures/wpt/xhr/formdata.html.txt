@@ -1,7 +1,2 @@
-(harness)
 Newly created FormData contains entries added to "formData" IDL attribute of FormDataEvent.
-formdata from form
-formdata with blob
-formdata with named blob
-formdata.append() should throw if value is string and file name is given
 |new FormData()| in formdata event handler should throw

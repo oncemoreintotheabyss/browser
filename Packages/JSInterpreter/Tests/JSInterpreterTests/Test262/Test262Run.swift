@@ -72,6 +72,7 @@ struct Test262Run {
   func finish(_ runtime: inout JSRuntime, log: OutputLog) -> String? {
     do {
       try runtime.runPendingJobs()
+      try Test262Agent.runTimeoutJobs(&runtime)
     } catch {
       return "a promise job threw \(Self.describe(error.value, in: &runtime))"
     }
@@ -119,8 +120,8 @@ enum Test262Harness {
 }
 
 /// The host-defined `$262` object (INTERPRETING.md), as far as the engine
-/// can support it: `global`, `gc`, `evalScript`, `createRealm`, and
-/// `detachArrayBuffer`.
+/// can support it: `global`, `gc`, `evalScript`, `createRealm`,
+/// `detachArrayBuffer`, and part of `agent` (`Test262Agent`).
 enum Test262Host {
   /// Defines `$262` on the realm's global object and returns it.
   @discardableResult
@@ -146,6 +147,7 @@ enum Test262Host {
       try runtime.detachArrayBuffer(runtime.argument(call, 0))
       return .null
     }
+    Test262Agent.install(on: host, in: &runtime, realm: realm)
     return host
   }
 

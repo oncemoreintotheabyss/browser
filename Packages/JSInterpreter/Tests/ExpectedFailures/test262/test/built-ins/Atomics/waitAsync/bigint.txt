@@ -38,8 +38,6 @@ symbol-for-value-throws-agent.js sloppy
 symbol-for-value-throws-agent.js strict
 true-for-timeout-agent.js sloppy
 true-for-timeout-agent.js strict
-true-for-timeout.js sloppy
-true-for-timeout.js strict
 undefined-for-timeout-agent.js sloppy
 undefined-for-timeout-agent.js strict
 undefined-index-defaults-to-zero-agent.js sloppy

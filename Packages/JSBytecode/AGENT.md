@@ -12,7 +12,8 @@ It does not run anything (that is `Packages/JSInterpreter/`), and it knows nothi
 
 Compiled: every expression and statement of ECMA-262 except those listed under "Not yet", including `var`/`let`/`const` with temporal dead zone checks, labels, `break`/`continue` through `finally` and `for-of`, `switch`, loops with per-iteration bindings, functions and arrows with closures, default and rest parameters, destructuring in declarations, parameters, and assignments, spread, template literals and tagged templates, `try`/`catch`/`finally`, getters and setters and computed keys in object literals, `typeof`, `delete`, `in`, `instanceof`, optional chaining, `with`, Annex B block functions, and classes with methods, accessors, static and instance fields, static blocks, `extends`, `super` calls and properties, and private names (fields, methods, accessors, static elements, and `#x in`), generators with `yield` and `yield*`, async functions, arrow functions, and methods with `await`, and async generator functions and methods with `await`, `yield`, and `yield*`, and `for await`.
 
-Not yet (each throws a `JSCompileError` naming it, so it is visible in test262 failures): `using`, `delete super.x`, `import()`, and `import.meta`.
+Not yet (each throws a `JSCompileError` naming it, so it is visible in test262 failures): `using` and `delete super.x`.
+`import()` compiles to `importCall` and `import.meta` to `loadImportMeta`, both left to the interpreter.
 A Module compiles with `JSCompiler.compileModule`: strict, `this` undefined, and always run as an async function's body, so top-level `await` works and its evaluation is a promise.
 Its top-level bindings, imports included, all live in the module environment, which is the code's [[Environment]]: the interpreter makes and fills it before the body runs, from `CodeBlock.module`.
 An import is read with `getImport` after `getSlot`, and assigning to one throws a TypeError.

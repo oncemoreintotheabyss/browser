@@ -1,0 +1,139 @@
+import JSBytecode
+import JSHeap
+
+/// `import()` and `import.meta`.
+extension JSRuntime {
+  mutating func executeModuleInstruction(_ instruction: Instruction, _ state: inout ExecutionState)
+    throws(JSThrow)
+  {
+    switch instruction {
+    case .importCall(let destination, let specifier, let options):
+      let promise = importCall(value(specifier, state), value(options, state), state)
+      set(destination, state, .object(promise))
+    case .loadImportMeta(let destination):
+      set(destination, state, try importMeta(state))
+    default: preconditionFailure("Unhandled instruction \(instruction)")
+    }
+  }
+
+  /// EvaluateImportCall's steps after its arguments: a promise of the
+  /// module's namespace object, rejected with whatever goes wrong.
+  ///
+  /// ECMA-262 section 13.3.10.1.1: <https://tc39.es/ecma262/#sec-evaluate-import-call>
+  private mutating func importCall(
+    _ specifier: JSValue, _ options: JSValue, _ state: ExecutionState
+  )
+    -> JSObject
+  {
+    let promise = makePromise(prototype: realm(state)[.promisePrototype])
+    // Evaluating the module runs script, where the collector may run.
+    let root = heap.makePersistentRoot(.object(promise))
+    defer { heap.releasePersistentRoot(root) }
+    do {
+      let specifierString = heap.repairedSwiftString(of: try toString(specifier))
+      let attributes = try importAttributes(options)
+      let request = ModuleRequest(specifier: specifierString, attributes: attributes)
+      try continueDynamicImport(
+        promise, request, referrer: codes[state.codeID].referrer, realm: state.realm)
+    } catch {
+      rejectPromise(promise, error.value)
+    }
+    return promise
+  }
+
+  /// The attributes of `import()`'s options: its `with` object's
+  /// enumerable string-valued properties, sorted by key, each one the host
+  /// supports.
+  private mutating func importAttributes(_ options: JSValue) throws(JSThrow)
+    -> [ModuleImportAttribute]
+  {
+    if options.isUndefined { return [] }
+    guard let optionsObject = options.object else {
+      throw makeError(.typeError, "The options of import() must be an object")
+    }
+    let with = try get(optionsObject, heap.propertyKey("with"), receiver: options)
+    if with.isUndefined { return [] }
+    guard let withObject = with.object else {
+      throw makeError(.typeError, "The 'with' option of import() must be an object")
+    }
+    var attributes: [ModuleImportAttribute] = []
+    for key in try ownPropertyKeys(withObject) where key.symbol == nil {
+      guard try getOwnProperty(withObject, key)?.enumerable == true else { continue }
+      let attribute = try get(withObject, key, receiver: with)
+      guard let string = attribute.string else {
+        throw makeError(.typeError, "An import attribute's value must be a string")
+      }
+      let name = heap.value(of: key).string.map { heap.repairedSwiftString(of: $0) } ?? ""
+      attributes.append(
+        ModuleImportAttribute(key: name, value: heap.repairedSwiftString(of: string)))
+    }
+    for attribute in attributes where attribute.key != "type" {
+      throw makeError(.typeError, "The import attribute '\(attribute.key)' is not supported")
+    }
+    return attributes.sorted { $0.key.utf16.lexicographicallyPrecedes($1.key.utf16) }
+  }
+
+  /// HostLoadImportedModule and ContinueDynamicImport, at once: loads,
+  /// links, and evaluates the module, then resolves the promise with its
+  /// namespace once its evaluation is fulfilled.
+  ///
+  /// ECMA-262 section 16.2.1.10: <https://tc39.es/ecma262/#sec-ContinueDynamicImport>
+  private mutating func continueDynamicImport(
+    _ promise: JSObject,
+    _ request: ModuleRequest,
+    referrer: String,
+    realm: Int
+  ) throws(JSThrow) {
+    let (module, _) = try loadImportedModule(request, referrer: referrer, realm: realm)
+    try loadRequestedModules(module)
+    try link(module)
+    let evaluation = evaluate(module)
+    let namespace = moduleNamespace(module)
+    let record = makeObject(
+      prototype: realms[realm].objectPrototype, slots: .dynamicImport,
+      values: [.object(promise), .object(namespace)])
+    let onFulfilled = makeClosure(.dynamicImportFulfilled, length: 0, data: .object(record))
+    let onRejected = makeClosure(.dynamicImportRejected, length: 1, data: .object(promise))
+    performPromiseThen(
+      evaluation, onFulfilled: .object(onFulfilled), onRejected: .object(onRejected))
+  }
+
+  /// ContinueDynamicImport's onFulfilled: resolves the promise with the
+  /// namespace, which may be a thenable.
+  static func dynamicImportFulfilled(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    guard let record = call.data.object,
+      let values = runtime.heap.internalSlots(of: record)?.values,
+      let promise = values[0].object
+    else { return .undefined }
+    try runtime.resolvePromise(promise, with: values[1])
+    return .undefined
+  }
+
+  /// ContinueDynamicImport's onRejected: rejects the promise with the
+  /// evaluation's error.
+  static func dynamicImportRejected(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    if let promise = call.data.object {
+      runtime.rejectPromise(promise, runtime.argument(call, 0))
+    }
+    return .undefined
+  }
+
+  /// `import.meta`: the running module's object, with no prototype, made
+  /// the first time (HostGetImportMetaProperties adds nothing).
+  ///
+  /// ECMA-262 section 13.3.12.1: <https://tc39.es/ecma262/#sec-meta-properties-runtime-semantics-evaluation>
+  private mutating func importMeta(_ state: ExecutionState) throws(JSThrow) -> JSValue {
+    guard let module = moduleNumbers[codes[state.codeID].referrer] else {
+      throw makeError(.syntaxError, "import.meta is only valid in a module")
+    }
+    if let meta = modules[module].importMeta { return .object(meta) }
+    let meta = heap.makeObject(prototype: nil)
+    _ = heap.makePersistentRoot(.object(meta))
+    modules[module].importMeta = meta
+    return .object(meta)
+  }
+}

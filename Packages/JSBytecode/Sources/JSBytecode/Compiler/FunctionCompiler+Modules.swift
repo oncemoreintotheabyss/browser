@@ -65,6 +65,40 @@ extension FunctionCompiler {
 
   static let defaultName = Array("default".utf16)
 
+  /// `new.target`, `import.meta`, or `import(...)`.
+  mutating func compileMetaOrImport(_ node: JSNodeID, into destination: Register)
+    throws(JSCompileError)
+  {
+    switch tree[node].kind {
+    case .importExpression(let source, let options):
+      try compileImportCall(source, options, into: destination)
+    case .metaProperty(.newTarget): emit(.loadNewTarget(destination))
+    default: emit(.loadImportMeta(destination))
+    }
+  }
+
+  /// `import(specifier, options)`: both evaluated in order, then
+  /// EvaluateImportCall's own steps in one instruction.
+  ///
+  /// ECMA-262 section 13.3.10.1: <https://tc39.es/ecma262/#sec-evaluate-import-call>
+  private mutating func compileImportCall(
+    _ source: JSNodeID,
+    _ options: JSNodeID?,
+    into destination: Register
+  ) throws(JSCompileError) {
+    let mark = nextRegister
+    let specifier = allocate()
+    try compileExpression(source, into: specifier)
+    let optionsValue = allocate()
+    if let options {
+      try compileExpression(options, into: optionsValue)
+    } else {
+      emit(.loadUndefined(optionsValue))
+    }
+    emit(.importCall(destination, specifier, optionsValue))
+    release(to: mark)
+  }
+
   // MARK: Imports
 
   private mutating func declareImports(of item: JSNodeID, in module: inout ModuleDeclarations)

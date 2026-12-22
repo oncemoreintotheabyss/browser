@@ -17,6 +17,9 @@ final class LoadedCode {
   /// The cache of instruction `n` is `caches[cacheBase + n]`.
   let cacheBase: Int
   let realm: UInt32
+  /// The key of the Script or Module the code is part of ([[ScriptOrModule]]),
+  /// which `import()` resolves specifiers against; empty for none.
+  var referrer = ""
   let registerCount: Int
   let parameterCount: Int
   let isStrict: Bool
@@ -56,9 +59,10 @@ final class LoadedCode {
 }
 
 extension JSRuntime {
-  /// Loads a code block and every function in it. Returns its code number.
-  mutating func load(_ block: CodeBlock, realm: UInt32) -> Int {
-    let functions = block.functions.map { load($0, realm: realm) }
+  /// Loads a code block and every function in it, as part of the Script or
+  /// Module with the key `referrer`. Returns its code number.
+  mutating func load(_ block: CodeBlock, realm: UInt32, referrer: String) -> Int {
+    let functions = block.functions.map { load($0, realm: realm, referrer: referrer) }
     var constants: [JSValue] = []
     for constant in block.constants {
       switch constant {
@@ -86,6 +90,7 @@ extension JSRuntime {
     let code = LoadedCode(
       block: block, constants: constants, names: names, functions: functions,
       cacheBase: cacheBase, realm: realm)
+    code.referrer = referrer
     code.name = .string(heap.makeString(block.name))
     _ = heap.makePersistentRoot(code.name)
     codes.append(code)

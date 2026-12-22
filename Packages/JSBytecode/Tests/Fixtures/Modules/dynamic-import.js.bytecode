@@ -1,0 +1,26 @@
+script "" [strict, async] length 0 parameters 0 registers 9
+  0 loadClosureEnvironment(r2)
+  1 asyncFunctionStart(r3)
+  2 loadImportMeta(r4)
+  3 setSlot(r2, 0, 0, r4)
+  4 loadConstant(r5, c0)
+  5 newObject(r6)
+  6 newObject(r7)
+  7 loadConstant(r8, c1)
+  8 defineField(r7, n1, r8)
+  9 defineField(r6, n2, r7)
+  10 importCall(r4, r5, r6)
+  11 setSlot(r2, 0, 1, r4)
+  12 loadUndefined(r4)
+  13 asyncFunctionResolve(r3, r4)
+  14 asyncFunctionReject(r3, r5)
+  c0 = "./other.js"
+  c1 = "json"
+  n0 = meta
+  n1 = type
+  n2 = with
+  n3 = loaded
+  handler [2, 14) -> @14 in r5
+  module slots 2
+  export "meta" from s0
+  export "loaded" from s1

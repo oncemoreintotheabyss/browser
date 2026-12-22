@@ -152,17 +152,25 @@ public struct JSRuntime: ~Copyable {
   }
 
   /// Runs a compiled Script in a realm.
-  public mutating func run(_ code: CodeBlock, realm: Int = 0) throws(JSThrow) -> JSValue {
+  /// `key` names the Script for `import()`, which resolves specifiers
+  /// against it.
+  public mutating func run(_ code: CodeBlock, key: String = "", realm: Int = 0) throws(JSThrow)
+    -> JSValue
+  {
     stepsTaken = 0
     isInterrupted = false
     defer { clearKeptObjects() }
-    return try runNested(code, realm: realm)
+    return try runNested(code, realm: realm, referrer: key)
   }
 
   /// Runs a compiled Script from code that is already running (the
-  /// Function constructor, indirect eval), keeping the step count.
-  mutating func runNested(_ code: CodeBlock, realm: Int) throws(JSThrow) -> JSValue {
-    let codeID = load(code, realm: UInt32(realm))
+  /// Function constructor, indirect eval), keeping the step count. Its
+  /// [[ScriptOrModule]] is the running code's unless `referrer` says.
+  mutating func runNested(_ code: CodeBlock, realm: Int, referrer: String? = nil) throws(JSThrow)
+    -> JSValue
+  {
+    let active = frames.last.map { codes[$0.codeID].referrer } ?? ""
+    let codeID = load(code, realm: UInt32(realm), referrer: referrer ?? active)
     let global = JSValue.object(realms[realm].globalObject)
     // A Script's `this` is the global object, already bound: it is strict
     // as far as OrdinaryCallBindThis is concerned.

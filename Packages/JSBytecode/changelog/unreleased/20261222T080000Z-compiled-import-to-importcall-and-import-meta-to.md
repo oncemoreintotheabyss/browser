@@ -1,0 +1,1 @@
+- Compiled `import()` to `importCall` and `import.meta` to `loadImportMeta`.

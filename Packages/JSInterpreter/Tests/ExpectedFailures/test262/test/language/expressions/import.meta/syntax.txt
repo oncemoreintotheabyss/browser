@@ -1,2 +1,0 @@
-goal-module-nested-function.js module
-goal-module.js module

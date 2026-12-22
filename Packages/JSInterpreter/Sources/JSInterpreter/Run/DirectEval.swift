@@ -44,7 +44,7 @@ extension JSRuntime {
     guard let string = argument.string else { return argument }
     let source = heap.repairedSwiftString(of: string)
     let code = try compileDirectEval(source, site: site)
-    let codeID = load(code, realm: UInt32(state.realm))
+    let codeID = load(code, realm: UInt32(state.realm), referrer: codes[state.codeID].referrer)
     var slots = FunctionSlots(
       code: UInt32(codeID), realm: UInt32(state.realm),
       environment: value(site.environment, state), flags: [.strict, .lexicalThis])

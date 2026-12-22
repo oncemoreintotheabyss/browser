@@ -16,4 +16,13 @@ import Testing
       ]
     )
   }
+
+  @Test func aMicrotaskCheckpointFollowsEachListenerOfALoad() throws {
+    let timers = ManualTimers()
+    let page = DocumentPage("bindings.html", timers: timers, base64: PageBase64())
+    try page.run("file-reader-microtasks.js")
+    timers.runAll()
+
+    #expect(page.messages == ["load, microtask after load, second load listener, loadend"])
+  }
 }

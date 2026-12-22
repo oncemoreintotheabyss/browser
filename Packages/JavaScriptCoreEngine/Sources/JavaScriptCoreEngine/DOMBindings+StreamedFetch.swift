@@ -18,9 +18,10 @@ extension DOMBindings {
       let answer = arguments.values[3]
       let fetches = self.streamedFetches
       let id = fetches.nextID()
-      let fetch = fetcher.fetchStreaming(Self.request(arguments)) { response in
+      let fetch = fetcher.fetchStreaming(Self.request(arguments)) { [weak self] response in
         fetches.answered(id, body: response?.body)
-        _ = answer.call(withArguments: [id] + (response.map { Self.headArguments($0.head) } ?? []))
+        let head = response.map { Self.headArguments($0.head) } ?? []
+        self?.callFromHost(answer, withArguments: [id] + head)
       }
       fetches.keep(fetch, as: id)
       return .number(id)
@@ -29,8 +30,8 @@ extension DOMBindings {
     define("readBody") { arguments in
       guard arguments.values.count > 1 else { return .nothing }
       let answer = arguments.values[1]
-      self.streamedFetches.read(Int(arguments.values[0].toInt32())) { piece in
-        _ = answer.call(withArguments: Self.pieceArguments(piece))
+      self.streamedFetches.read(Int(arguments.values[0].toInt32())) { [weak self] piece in
+        self?.callFromHost(answer, withArguments: Self.pieceArguments(piece))
       }
       return .nothing
     }

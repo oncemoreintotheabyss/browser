@@ -52,8 +52,9 @@
     }
   };
 
-  // https://dom.spec.whatwg.org/#concept-event-listener-inner-invoke
-  function invoke(target, event, phase) {
+  // https://dom.spec.whatwg.org/#concept-event-listener-inner-invoke, yielding after each
+  // listener it calls.
+  function* invoke(target, event, phase) {
     const state = bindings.eventState(event);
     state.currentTarget = target;
     const listeners = listenersOf(target).slice();
@@ -74,6 +75,7 @@
         bindings.reportException(error);
       }
       state.inPassiveListener = false;
+      yield;
       if (state.stopImmediatePropagation) return;
     }
   }
@@ -85,7 +87,10 @@
     if (index !== -1) list.splice(index, 1);
   }
 
-  function dispatch(target, event) {
+  // Dispatches the event, yielding after each listener it calls, and returns whether it was
+  // not canceled. A binding firing an event from a task runs these steps through
+  // `bindings.runTaskSteps`, so a microtask checkpoint follows each listener.
+  function* dispatchSteps(target, event) {
     const state = bindings.eventState(event);
     if (state.dispatching) throw bindings.makeDOMException("InvalidStateError", "The event is being dispatched");
     state.dispatching = true;
@@ -95,16 +100,16 @@
     state.path = path;
     for (let index = path.length - 1; index > 0 && !state.stopPropagation; index -= 1) {
       state.eventPhase = 1;
-      invoke(path[index], event, 1);
+      yield* invoke(path[index], event, 1);
     }
     if (!state.stopPropagation) {
       state.eventPhase = 2;
-      invoke(target, event, 1);
-      if (!state.stopImmediatePropagation) invoke(target, event, 3);
+      yield* invoke(target, event, 1);
+      if (!state.stopImmediatePropagation) yield* invoke(target, event, 3);
     }
     for (let index = 1; index < path.length && state.bubbles && !state.stopPropagation; index += 1) {
       state.eventPhase = 3;
-      invoke(path[index], event, 3);
+      yield* invoke(path[index], event, 3);
     }
     state.eventPhase = 0;
     state.currentTarget = null;
@@ -112,6 +117,14 @@
     state.stopPropagation = false;
     state.stopImmediatePropagation = false;
     return !state.canceled;
+  }
+  bindings.dispatchSteps = dispatchSteps;
+
+  function dispatch(target, event) {
+    const steps = dispatchSteps(target, event);
+    let step = steps.next();
+    while (!step.done) step = steps.next();
+    return step.value;
   }
 
   class EventTarget {

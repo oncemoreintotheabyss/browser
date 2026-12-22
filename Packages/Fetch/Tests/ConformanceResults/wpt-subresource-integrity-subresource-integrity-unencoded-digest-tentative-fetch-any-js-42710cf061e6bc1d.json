@@ -2,18 +2,18 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 14,
   "name" : "wpt subresource-integrity",
   "package" : "Fetch",
-  "passing" : 0,
+  "passing" : 28,
   "path" : "subresource-integrity/unencoded-digest/tentative/fetch.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 42
+
   },
-  "skipped" : 42,
+  "skipped" : 0,
   "spec" : "sri-2",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 42,
   "upstreamTotal" : 42
 }

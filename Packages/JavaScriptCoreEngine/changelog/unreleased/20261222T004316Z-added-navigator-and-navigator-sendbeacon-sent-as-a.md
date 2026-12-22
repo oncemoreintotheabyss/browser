@@ -1,0 +1,1 @@
+- Added Navigator, with NavigatorID's fixed members, onLine, and sendBeacon(), sent as a keepalive POST through fetch().

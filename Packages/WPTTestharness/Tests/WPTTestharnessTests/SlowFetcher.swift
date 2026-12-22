@@ -1,7 +1,8 @@
 import ScriptEngineInterface
 
-/// A fetcher that answers each request as `PathEchoFetcher` does, but only after half a
-/// second of real time, as a slow network would.
+/// A fetcher that answers each request as `PathEchoFetcher` does, but only after one and a
+/// half seconds of real time, as a slow network would: longer than a page's script can take
+/// under load, so a page's clock that counted the wait could not pass for one that did not.
 @MainActor
 final class SlowFetcher: ResourceFetching {
   private let echo = PathEchoFetcher()
@@ -11,7 +12,7 @@ final class SlowFetcher: ResourceFetching {
   ) {
     let response = fetchSynchronously(request)
     Task { @MainActor in
-      try? await Task.sleep(for: .milliseconds(500))
+      try? await Task.sleep(for: .milliseconds(1500))
       completion(response)
     }
   }

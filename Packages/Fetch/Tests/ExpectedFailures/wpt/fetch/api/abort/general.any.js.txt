@@ -1,2 +1,1 @@
 Call text() twice on aborted response
-Readable stream synchronously cancels with AbortError if aborted before reading

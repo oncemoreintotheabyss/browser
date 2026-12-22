@@ -1,0 +1,1 @@
+- Fixed fetch() with an already aborted signal to cancel a readable request body stream with the abort reason at once.

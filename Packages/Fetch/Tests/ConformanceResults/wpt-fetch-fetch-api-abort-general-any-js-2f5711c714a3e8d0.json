@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 1,
   "name" : "wpt fetch",
   "package" : "Fetch",
-  "passing" : 59,
+  "passing" : 60,
   "path" : "fetch/api/abort/general.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

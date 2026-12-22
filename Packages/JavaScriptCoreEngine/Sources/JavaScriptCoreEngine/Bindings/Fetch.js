@@ -84,8 +84,17 @@
     return new Promise((resolve, reject) => {
       const request = new bindings.interfaces.Request(input, init);
       const signal = request.signal;
+      // https://fetch.spec.whatwg.org/#abort-fetch: a request body that is still readable is
+      // cancelled with the reason, there and then.
       if (signal.aborted) {
         reject(signal.reason);
+        const requestStream = bindings.bodyOf(request).stream;
+        if (requestStream !== null) {
+          const record = bindings.readableStreamState(requestStream);
+          if (record.state === "readable") {
+            bindings.readableStreams.cancel(record, signal.reason).then(undefined, () => {});
+          }
+        }
         return;
       }
       let settled = false;

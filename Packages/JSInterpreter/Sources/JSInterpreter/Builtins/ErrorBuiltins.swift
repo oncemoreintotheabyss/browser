@@ -9,6 +9,7 @@ extension JSRuntime {
     let error = defineErrorConstructor(
       .error, errorPrototype, context.realm.functionPrototype, context)
     defineMethod(errorPrototype, "toString", 0, context, Self.errorToString)
+    defineErrorStackAccessor(errorPrototype, context)
     defineMethod(error, "isError", 1, context, Self.errorIsError)
     for kind in ErrorKind.allCases where kind != .error {
       let prototype = heap.makeObject(prototype: errorPrototype)

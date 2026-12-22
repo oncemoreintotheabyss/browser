@@ -28,11 +28,9 @@ extension JSRuntime {
         throw makeError(.typeError, "Iterator result is not an object")
       }
     case .throwTypeError(let message):
-      var text = ""
-      if case .string(let units) = codes[state.codeID].block.constants[Int(message.index)] {
-        text = String(decoding: units, as: UTF16.self)
-      }
-      throw makeError(.typeError, text)
+      throw makeError(.typeError, constantText(message, state))
+    case .throwReferenceError(let message):
+      throw makeError(.referenceError, constantText(message, state))
     default: try executeClass(instruction, &state)
     }
   }
@@ -87,5 +85,14 @@ extension JSRuntime {
     if method.isUndefined { return false }
     set(destination, state, try callFunction(method, this: iterator, arguments: []))
     return true
+  }
+
+  /// The text of a string constant of the running code, for an error's
+  /// message.
+  private func constantText(_ index: ConstantIndex, _ state: ExecutionState) -> String {
+    guard case .string(let units) = codes[state.codeID].block.constants[Int(index.index)] else {
+      return ""
+    }
+    return String(decoding: units, as: UTF16.self)
   }
 }

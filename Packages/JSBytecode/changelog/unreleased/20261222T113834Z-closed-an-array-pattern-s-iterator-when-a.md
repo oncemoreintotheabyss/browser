@@ -1,0 +1,1 @@
+- Closed an array pattern's iterator when a generator is resumed with return at a yield inside the pattern.

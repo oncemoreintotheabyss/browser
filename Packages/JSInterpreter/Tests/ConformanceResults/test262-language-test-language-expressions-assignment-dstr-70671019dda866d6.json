@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 24,
+  "expectedFailures" : 0,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 616,
+  "passing" : 640,
   "path" : "test/language/expressions/assignment/dstr",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

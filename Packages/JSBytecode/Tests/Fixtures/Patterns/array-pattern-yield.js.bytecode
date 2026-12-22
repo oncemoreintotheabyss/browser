@@ -1,0 +1,42 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 return(r3)
+  n0 = g
+  global function n0
+  f0:
+    generator "g" [] length 1 parameters 1 registers 18
+      0 nop
+      1 generatorStart(r6)
+      2 loadUndefined(r7)
+      3 move(r4, r7)
+      4 move(r7, r2)
+      5 getIterator(r8, r7)
+      6 loadUndefined(r12)
+      7 iteratorStep(r12, r8, @8)
+      8 jumpIfNotUndefined(r12, @21)
+      9 loadUndefined(r13)
+      10 yield(r14, r13, r6)
+      11 loadInteger(r17, 1)
+      12 strictEqual(r16, r15, r17)
+      13 jumpIfFalse(r16, @15)
+      14 throw(r14)
+      15 loadInteger(r17, 2)
+      16 strictEqual(r16, r15, r17)
+      17 jumpIfFalse(r16, @20)
+      18 iteratorClose(r8, false)
+      19 return(r14)
+      20 move(r12, r14)
+      21 move(r4, r12)
+      22 iteratorClose(r8, false)
+      23 jump(@26)
+      24 iteratorClose(r8, true)
+      25 throw(r11)
+      26 loadUndefined(r5)
+      27 return(r5)
+      n0 = a
+      n1 = iterable
+      handler [6, 22) -> @24 in r11

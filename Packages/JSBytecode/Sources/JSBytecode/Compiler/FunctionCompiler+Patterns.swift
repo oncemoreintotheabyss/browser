@@ -106,6 +106,9 @@ extension FunctionCompiler {
     let exception = allocate()
     emit(.getIterator(record, value))
     let start = here
+    // A generator resumed with `return` at a `yield` in an element closes
+    // the iterator on its way out.
+    controls.append(ControlEntry(kind: .iterator(record, isAsync: false)))
     for element in tree[elements] {
       let part = nextRegister
       let item = allocate()
@@ -126,6 +129,7 @@ extension FunctionCompiler {
       }
       release(to: part)
     }
+    controls.removeLast()
     let end = here
     emit(.iteratorClose(record, false))
     let toEnd = emitJump { .jump($0) }

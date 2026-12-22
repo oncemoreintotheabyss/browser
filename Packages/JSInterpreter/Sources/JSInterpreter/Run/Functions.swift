@@ -14,13 +14,8 @@ extension JSRuntime {
     -> JSValue
   {
     let codeID = codes[state.codeID].functions[Int(function.index)]
-    let code = codes[codeID]
-    var flags: FunctionFlags = []
-    if code.isStrict { flags.insert(.strict) }
-    if code.isConstructor { flags.insert(.constructor) }
-    var slots = FunctionSlots(
-      code: UInt32(codeID), realm: code.realm, environment: environment, flags: flags)
-    if code.kind == .arrow {
+    var slots = functionSlots(codeID, environment: environment)
+    if codes[codeID].kind == .arrow {
       slots.flags.insert(.lexicalThis)
       slots.lexicalThis = value(.this, state)
       slots.lexicalNewTarget = frames[frames.count - 1].newTarget
@@ -29,6 +24,25 @@ extension JSRuntime {
         slots.homeObject = enclosing.homeObject
       }
     }
+    return .object(makeFunctionObject(codeID, slots))
+  }
+
+  /// The slots of a function made from loaded code, closing over
+  /// `environment`.
+  func functionSlots(_ codeID: Int, environment: JSValue) -> FunctionSlots {
+    let code = codes[codeID]
+    var flags: FunctionFlags = []
+    if code.isStrict { flags.insert(.strict) }
+    if code.isConstructor { flags.insert(.constructor) }
+    return FunctionSlots(
+      code: UInt32(codeID), realm: code.realm, environment: environment, flags: flags)
+  }
+
+  /// OrdinaryFunctionCreate with the slots, then its `length`, `name`, and
+  /// `prototype`.
+  mutating func makeFunctionObject(_ codeID: Int, _ slots: FunctionSlots) -> JSObject {
+    let code = codes[codeID]
+    let flags = slots.flags
     let realm = realms[Int(code.realm)]
     let object = heap.makeFunction(slots, prototype: functionPrototype(of: code, in: realm))
     defineFunctionProperties(object, length: code.block.length, name: code.name)
@@ -50,7 +64,7 @@ extension JSRuntime {
         object, keys.prototype,
         .data(.object(prototype), writable: true, enumerable: false, configurable: false))
     }
-    return .object(object)
+    return object
   }
 
   /// The [[Prototype]] of a function made from the code: %Function.prototype%

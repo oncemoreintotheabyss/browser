@@ -62,7 +62,7 @@ let package = Package(
     ),
     .target(
       name: "WPTPageFetching",
-      dependencies: ["Cookies", "Fetch", "ScriptEngineInterface", "WebURL"],
+      dependencies: ["Cookies", "Fetch", "ScriptEngineInterface", "WebSecurity", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

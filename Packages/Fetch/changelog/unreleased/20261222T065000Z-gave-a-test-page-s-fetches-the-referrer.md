@@ -1,0 +1,1 @@
+- Gave a test page's fetches the referrer policy and CSP of its .headers file.

@@ -1,0 +1,1 @@
+- Read an opaque response's body in a test page's fetch until the page aborts it, so abort/general.any.js's no-cors connection subtest passes every run.

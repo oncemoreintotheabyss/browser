@@ -93,7 +93,10 @@ public final class WPTPageFetcher: ResourceFetching {
         completion(nil)
         return
       }
-      let body = WPTStreamedBody(response.body)
+      let body =
+        response.type == .opaque
+        ? WPTStreamedBody(hiding: response.internalResponse?.body)
+        : WPTStreamedBody(response.body)
       streamed.body = body
       completion(StreamedResourceResponse(head: head, body: body))
     }

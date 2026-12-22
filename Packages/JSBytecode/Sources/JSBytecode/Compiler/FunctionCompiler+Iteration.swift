@@ -63,8 +63,16 @@ extension FunctionCompiler {
     let start = here
     controls.append(ControlEntry(kind: .iterator(record, isAsync: false)))
     renewEnvironment(since: scopes)
-    try bindForHead(left, from: value)
-    try compileStatement(body)
+    if isUsingDeclaration(left) {
+      // Each iteration's resource is disposed when its body ends.
+      try compileDisposing { compiler throws(JSCompileError) in
+        try compiler.bindForHead(left, from: value)
+        try compiler.compileStatement(body)
+      }
+    } else {
+      try bindForHead(left, from: value)
+      try compileStatement(body)
+    }
     controls.removeLast()
     let end = here
     emit(.jump(top))

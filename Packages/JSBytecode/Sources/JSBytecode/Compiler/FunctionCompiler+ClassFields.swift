@@ -24,7 +24,7 @@ extension FunctionCompiler {
     guard case .staticBlock(let body) = tree[element].kind else { return allocate() }
     return try compileElementFunction(element) { compiler throws(JSCompileError) in
       try compiler.hoistFunctions(in: compiler.tree[body])
-      for statement in compiler.tree[body] { try compiler.compileStatement(statement) }
+      try compiler.compileStatementList(Array(compiler.tree[body]))
       let result = compiler.allocate()
       compiler.emit(.loadUndefined(result))
       compiler.emit(.return(result))

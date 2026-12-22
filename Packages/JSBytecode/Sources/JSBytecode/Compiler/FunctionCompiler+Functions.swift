@@ -248,7 +248,7 @@ extension FunctionCompiler {
         bodyStart = here
       }
     }
-    for statement in tree[statements] { try compileStatement(statement) }
+    try compileStatementList(Array(tree[statements]))
     leaveScopes(mark)
     emit(.loadUndefined(result))
     emitFunctionReturn(result)

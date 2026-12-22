@@ -1,0 +1,88 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 createClosure(r4, f1, r2)
+  6 defineGlobalFunction(n1, r4)
+  7 return(r3)
+  n0 = open
+  n1 = each
+  global function n0 n1
+  f0:
+    normal "open" [constructor] length 1 parameters 1 registers 12
+      0 nop
+      1 newDisposeCapability(r6)
+      2 move(r9, r2)
+      3 addDisposableResource(r6, r9)
+      4 move(r4, r9)
+      5 move(r11, r4)
+      6 getProperty(r10, r11, n2)
+      7 call(r9, r10, 0)
+      8 move(r8, r9)
+      9 loadInteger(r7, 2)
+      10 jump(@14)
+      11 loadInteger(r7, 0)
+      12 jump(@14)
+      13 loadInteger(r7, 1)
+      14 loadInteger(r9, 1)
+      15 strictEqual(r10, r7, r9)
+      16 jumpIfFalse(r10, @18)
+      17 disposeResourcesAfterThrow(r6, r8)
+      18 disposeResources(r6)
+      19 loadInteger(r9, 1)
+      20 strictEqual(r10, r7, r9)
+      21 jumpIfFalse(r10, @23)
+      22 throw(r8)
+      23 loadInteger(r9, 2)
+      24 strictEqual(r10, r7, r9)
+      25 jumpIfFalse(r10, @27)
+      26 return(r8)
+      27 loadUndefined(r5)
+      28 return(r5)
+      n0 = resource
+      n1 = handle
+      n2 = read
+      handler [2, 11) -> @13 in r8
+  f1:
+    normal "each" [constructor] length 1 parameters 1 registers 17
+      0 nop
+      1 getIterator(r6, r2)
+      2 iteratorStep(r10, r6, @32)
+      3 newDisposeCapability(r11)
+      4 addDisposableResource(r11, r10)
+      5 move(r5, r10)
+      6 getProperty(r14, r5, n1)
+      7 jumpIfFalse(r14, @10)
+      8 loadInteger(r12, 2)
+      9 jump(@16)
+      10 move(r16, r5)
+      11 getProperty(r15, r16, n2)
+      12 call(r14, r15, 0)
+      13 loadInteger(r12, 0)
+      14 jump(@16)
+      15 loadInteger(r12, 1)
+      16 loadInteger(r14, 1)
+      17 strictEqual(r15, r12, r14)
+      18 jumpIfFalse(r15, @20)
+      19 disposeResourcesAfterThrow(r11, r13)
+      20 disposeResources(r11)
+      21 loadInteger(r14, 1)
+      22 strictEqual(r15, r12, r14)
+      23 jumpIfFalse(r15, @25)
+      24 throw(r13)
+      25 loadInteger(r14, 2)
+      26 strictEqual(r15, r12, r14)
+      27 jumpIfFalse(r15, @29)
+      28 jump(@2)
+      29 jump(@2)
+      30 iteratorClose(r6, true)
+      31 throw(r9)
+      32 loadUndefined(r4)
+      33 return(r4)
+      n0 = resource
+      n1 = skip
+      n2 = read
+      handler [4, 13) -> @15 in r13
+      handler [3, 29) -> @30 in r9

@@ -1,0 +1,1 @@
+- Compiled using declarations: a statement list with one keeps a DisposeCapability in a register and disposes it on every way out.

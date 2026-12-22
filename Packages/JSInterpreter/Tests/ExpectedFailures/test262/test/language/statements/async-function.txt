@@ -1,2 +1,1 @@
-cptn-decl.js sloppy
 eval-var-scope-syntax-err.js sloppy

@@ -1,4 +1,3 @@
-S12.6.3_A5.js sloppy
 cptn-decl-expr-iter.js sloppy
 cptn-decl-expr-iter.js strict
 cptn-decl-expr-no-iter.js sloppy
@@ -11,5 +10,3 @@ head-init-expr-check-empty-inc-empty-completion.js sloppy
 head-init-expr-check-empty-inc-empty-completion.js strict
 head-init-var-check-empty-inc-empty-completion.js sloppy
 head-init-var-check-empty-inc-empty-completion.js strict
-scope-body-var-none.js sloppy
-scope-head-var-none.js sloppy

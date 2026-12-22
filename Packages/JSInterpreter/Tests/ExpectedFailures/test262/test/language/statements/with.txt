@@ -1,17 +1,2 @@
 12.10.1-10-s.js strict
 12.10.1-12-s.js sloppy
-S12.10_A4_T1.js sloppy
-S12.10_A4_T2.js sloppy
-S12.10_A4_T3.js sloppy
-S12.10_A4_T4.js sloppy
-S12.10_A4_T5.js sloppy
-S12.10_A4_T6.js sloppy
-S12.10_A5_T1.js sloppy
-S12.10_A5_T2.js sloppy
-S12.10_A5_T3.js sloppy
-S12.10_A5_T4.js sloppy
-S12.10_A5_T5.js sloppy
-S12.10_A5_T6.js sloppy
-cptn-abrupt-empty.js sloppy
-cptn-nrml.js sloppy
-scope-var-open.js sloppy

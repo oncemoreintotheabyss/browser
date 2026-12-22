@@ -4,4 +4,3 @@ cpn-class-decl-accessors-computed-property-name-from-await-expression.js module
 cpn-class-decl-computed-property-name-from-await-expression.js module
 cpn-class-decl-fields-computed-property-name-from-await-expression.js module
 cpn-class-decl-fields-methods-computed-property-name-from-await-expression.js module
-cptn-decl.js sloppy

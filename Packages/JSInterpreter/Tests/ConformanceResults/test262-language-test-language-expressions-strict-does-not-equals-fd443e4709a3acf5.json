@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 57,
+  "passing" : 59,
   "path" : "test/language/expressions/strict-does-not-equals",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

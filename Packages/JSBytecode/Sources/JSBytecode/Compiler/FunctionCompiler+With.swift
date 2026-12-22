@@ -25,19 +25,23 @@ extension FunctionCompiler {
 
   /// The `with` scopes an identifier reference passes on its way to its
   /// binding, innermost first; nil if no `with` can intercept it.
+  ///
+  /// A sloppy direct `eval` at a Script's top level declares its `var`s in
+  /// the global environment, where every reference that reaches it already
+  /// looks names up, so it intercepts nothing.
   func withScopes(of node: JSNodeID) throws(JSCompileError) -> [JSScopeID]? {
     guard let reference = analysis.reference(at: node), reference.isDynamic else { return nil }
     let bindingScope = reference.binding.map { analysis[$0].scope }
     var scopes: [JSScopeID] = []
     var current: JSScopeID? = reference.scope
     while let scope = current, scope != bindingScope {
-      if analysis[scope].flags.contains(.sloppyDirectEval) {
+      if analysis[scope].flags.contains(.sloppyDirectEval), analysis[scope].kind != .script {
         throw error("Direct eval is not supported yet", at: node)
       }
       if analysis[scope].kind == .with { scopes.append(scope) }
       current = analysis[scope].parent
     }
-    return scopes
+    return scopes.isEmpty ? nil : scopes
   }
 
   /// ResolveBinding through the `with` objects: a new register holding the

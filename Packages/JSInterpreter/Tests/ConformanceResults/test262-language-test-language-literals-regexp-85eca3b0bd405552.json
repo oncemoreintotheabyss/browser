@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 26,
+  "expectedFailures" : 9,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 342,
+  "passing" : 359,
   "path" : "test/language/literals/regexp",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

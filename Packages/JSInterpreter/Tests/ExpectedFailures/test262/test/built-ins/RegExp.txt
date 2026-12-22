@@ -1,2 +1,0 @@
-S15.10.4.1_A5_T3.js sloppy
-S15.10.4.1_A8_T11.js sloppy

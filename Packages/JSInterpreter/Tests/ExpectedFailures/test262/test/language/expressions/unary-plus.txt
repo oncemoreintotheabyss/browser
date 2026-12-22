@@ -1,2 +1,0 @@
-S11.4.6_A1.js sloppy
-S9.3_A1_T2.js sloppy

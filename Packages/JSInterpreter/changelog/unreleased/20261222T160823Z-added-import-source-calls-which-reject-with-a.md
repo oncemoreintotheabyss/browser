@@ -1,0 +1,1 @@
+- Added import.source() calls, which reject with a SyntaxError once the module loads.

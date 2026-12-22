@@ -1,0 +1,1 @@
+- Added window.open(), which parses its URL, throws SyntaxError on failure, and opens nothing.

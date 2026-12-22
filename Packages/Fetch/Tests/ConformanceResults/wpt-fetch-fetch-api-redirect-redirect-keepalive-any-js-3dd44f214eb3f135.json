@@ -2,7 +2,7 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 6,
+  "expectedFailures" : 7,
   "name" : "wpt fetch",
   "package" : "Fetch",
   "passing" : 0,
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "fetch",
   "suite" : "wpt",
-  "total" : 6,
-  "upstreamTotal" : 6
+  "total" : 7,
+  "upstreamTotal" : 7
 }

@@ -70,14 +70,16 @@ extension JSRuntime {
       .data(.string(heap.makeString(tag)), writable: false, enumerable: false, configurable: true))
   }
 
-  /// Defines a global constructor and links it with its prototype object
-  /// both ways.
+  /// Defines a constructor, a property of the global object or of
+  /// `holder` (a namespace such as `Temporal`), and links it with its
+  /// prototype object both ways.
   @discardableResult
   mutating func defineConstructor(
     _ name: String,
     _ length: Int,
     prototype: JSObject,
     _ context: RealmContext,
+    on holder: JSObject? = nil,
     data: JSValue = .undefined,
     _ body: @escaping HostFunction
   ) -> JSObject {
@@ -88,7 +90,8 @@ extension JSRuntime {
       constructor, keys.prototype,
       .data(.object(prototype), writable: false, enumerable: false, configurable: false))
     defineBuiltinProperty(prototype, keys.constructor, .object(constructor))
-    defineBuiltinProperty(context.realm.globalObject, heap.propertyKey(name), .object(constructor))
+    defineBuiltinProperty(
+      holder ?? context.realm.globalObject, heap.propertyKey(name), .object(constructor))
     return constructor
   }
 

@@ -4,16 +4,12 @@ argument-duration-out-of-range.js sloppy
 argument-duration-out-of-range.js strict
 argument-duration-precision-exact-numerical-values.js sloppy
 argument-duration-precision-exact-numerical-values.js strict
-argument-invalid-property.js sloppy
-argument-invalid-property.js strict
 argument-mixed-sign.js sloppy
 argument-mixed-sign.js strict
 argument-not-object.js sloppy
 argument-not-object.js strict
 argument-propertybag-optional-properties.js sloppy
 argument-propertybag-optional-properties.js strict
-argument-singular-properties.js sloppy
-argument-singular-properties.js strict
 argument-string-fractional-units-rounding-mode.js sloppy
 argument-string-fractional-units-rounding-mode.js strict
 argument-string-negative-fractional-units.js sloppy

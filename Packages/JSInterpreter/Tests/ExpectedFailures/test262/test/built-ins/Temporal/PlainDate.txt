@@ -14,10 +14,6 @@ calendar-string.js sloppy
 calendar-string.js strict
 calendar-undefined.js sloppy
 calendar-undefined.js strict
-calendar-wrong-type.js sloppy
-calendar-wrong-type.js strict
-constructor.js sloppy
-constructor.js strict
 get-prototype-from-constructor-throws.js sloppy
 get-prototype-from-constructor-throws.js strict
 infinity-throws-rangeerror.js sloppy

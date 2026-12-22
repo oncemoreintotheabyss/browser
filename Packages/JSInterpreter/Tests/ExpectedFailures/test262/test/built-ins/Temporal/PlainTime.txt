@@ -4,8 +4,6 @@ basic.js sloppy
 basic.js strict
 builtin.js sloppy
 builtin.js strict
-constructor.js sloppy
-constructor.js strict
 get-prototype-from-constructor-throws.js sloppy
 get-prototype-from-constructor-throws.js strict
 hour-undefined.js sloppy

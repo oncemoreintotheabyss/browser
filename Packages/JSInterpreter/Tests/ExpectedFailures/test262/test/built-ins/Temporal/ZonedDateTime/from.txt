@@ -10,12 +10,8 @@ argument-propertybag-calendar-leap-second.js sloppy
 argument-propertybag-calendar-leap-second.js strict
 argument-propertybag-calendar-string.js sloppy
 argument-propertybag-calendar-string.js strict
-argument-propertybag-calendar-wrong-type.js sloppy
-argument-propertybag-calendar-wrong-type.js strict
 argument-propertybag-calendar-year-zero.js sloppy
 argument-propertybag-calendar-year-zero.js strict
-argument-propertybag-empty-throws.js sloppy
-argument-propertybag-empty-throws.js strict
 argument-propertybag-function-object.js sloppy
 argument-propertybag-function-object.js strict
 argument-propertybag-ignores-incorrect-properties.js sloppy
@@ -28,10 +24,6 @@ argument-propertybag-offset-not-agreeing-with-timezone.js sloppy
 argument-propertybag-offset-not-agreeing-with-timezone.js strict
 argument-propertybag-optional-properties.js sloppy
 argument-propertybag-optional-properties.js strict
-argument-propertybag-required-correctly-spelled-properties.js sloppy
-argument-propertybag-required-correctly-spelled-properties.js strict
-argument-propertybag-required-prop-undefined-throws.js sloppy
-argument-propertybag-required-prop-undefined-throws.js strict
 argument-propertybag-timezone-object.js sloppy
 argument-propertybag-timezone-object.js strict
 argument-propertybag-timezone-string-datetime.js sloppy
@@ -120,8 +112,6 @@ leap-second.js sloppy
 leap-second.js strict
 length.js sloppy
 length.js strict
-month-code-wrong-type.js sloppy
-month-code-wrong-type.js strict
 monthcode-invalid.js sloppy
 monthcode-invalid.js strict
 name.js sloppy

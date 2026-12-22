@@ -1,7 +1,5 @@
 argument-cast.js sloppy
 argument-cast.js strict
-argument-number.js sloppy
-argument-number.js strict
 argument-propertybag-optional-properties.js sloppy
 argument-propertybag-optional-properties.js strict
 argument-string-calendar-annotation-invalid-key.js sloppy

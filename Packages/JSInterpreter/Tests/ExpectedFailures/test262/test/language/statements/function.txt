@@ -2,9 +2,7 @@
 13.0-15-s.js sloppy
 13.0-16-s.js sloppy
 13.0-7-s.js sloppy
-13.0-8-s.js strict
 13.1-19-s.js sloppy
-13.1-2-s.js strict
 13.1-21-s.js sloppy
 13.1-22-s.js sloppy
 13.1-23-s.js sloppy
@@ -14,7 +12,6 @@
 13.1-31-s.js sloppy
 13.1-33-s.js sloppy
 13.1-39-s.js sloppy
-13.1-4-s.js strict
 13.1-41-s.js sloppy
 S13.2.2_A13.js sloppy
 S13.2.2_A14.js sloppy

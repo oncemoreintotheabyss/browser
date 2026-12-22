@@ -1,24 +1,87 @@
 import JSBytecode
 import JSHeap
+import JSParser
 
-/// Calls written `eval(...)`.
+/// Calls written `eval(...)`: a direct eval when the callee is %eval%.
 extension JSRuntime {
-  /// A call that is a direct eval if its callee is %eval%. Until PerformEval
-  /// with `direct` true exists (#2105), it is an ordinary call, a tail call
-  /// in tail position.
+  /// EvaluateCall for a call written `eval(...)`: if the callee is the
+  /// realm's %eval%, PerformEval with `direct` true; otherwise an ordinary
+  /// call, a tail call in tail position.
   ///
   /// ECMA-262 section 13.3.6.1: <https://tc39.es/ecma262/#sec-function-calls-runtime-semantics-evaluation>
   mutating func directEval(
     _ destination: Register,
     _ first: Register,
     _ count: Int,
-    _ site: DirectEvalSiteIndex,
+    _ siteIndex: DirectEvalSiteIndex,
     _ state: inout ExecutionState
   ) throws(JSThrow) {
-    if codes[state.codeID].block.directEvalSites[Int(site.index)].isInTailPosition {
-      try tailCall(destination, first, count, &state)
-    } else {
-      try call(destination, first, count, &state)
+    let site = codes[state.codeID].block.directEvalSites[Int(siteIndex.index)]
+    let base = state.base + Int(first.index)
+    let eval = JSValue.object(realms[state.realm][.eval])
+    guard heap.isStrictlyEqual(heap[register: base], eval) else {
+      if site.isInTailPosition {
+        try tailCall(destination, first, count, &state)
+      } else {
+        try call(destination, first, count, &state)
+      }
+      return
+    }
+    let argument = count > 0 ? heap[register: base + 2] : .undefined
+    set(destination, state, try performDirectEval(argument, site: site, state))
+  }
+
+  /// PerformEval ( x, strictCaller, direct ) with `direct` true: the code
+  /// runs as an arrow function made at the call would, with the caller's
+  /// `this`, `new.target`, home object, and environment.
+  ///
+  /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
+  private mutating func performDirectEval(
+    _ argument: JSValue,
+    site: DirectEvalSite,
+    _ state: ExecutionState
+  ) throws(JSThrow) -> JSValue {
+    guard let string = argument.string else { return argument }
+    let source = heap.repairedSwiftString(of: string)
+    let code = try compileDirectEval(source, site: site)
+    let codeID = load(code, realm: UInt32(state.realm))
+    var slots = FunctionSlots(
+      code: UInt32(codeID), realm: UInt32(state.realm),
+      environment: value(site.environment, state), flags: [.strict, .lexicalThis])
+    slots.lexicalThis = value(.this, state)
+    slots.lexicalNewTarget = frames[frames.count - 1].newTarget
+    if case .function(let caller) = heap.callableSlots(of: value(.callee, state)) {
+      slots.homeObject = caller.homeObject
+    }
+    let function = heap.makeFunction(slots, prototype: realms[state.realm].functionPrototype)
+    return try callCode(
+      slots, callee: .object(function), this: slots.lexicalThis, arguments: [],
+      newTarget: .undefined)
+  }
+
+  /// Parses and compiles direct eval code against its site. A syntax error
+  /// is a SyntaxError; a construct the compiler does not support yet is an
+  /// Error, so that it is never taken for one.
+  private mutating func compileDirectEval(_ source: String, site: DirectEvalSite)
+    throws(JSThrow) -> CodeBlock
+  {
+    let allowances = site.allowances
+    let options = JSEvalOptions(
+      isStrict: site.isStrict, allowsNewTarget: allowances.contains(.newTarget),
+      allowsSuperProperty: allowances.contains(.superProperty),
+      allowsSuperCall: allowances.contains(.superCall),
+      forbidsArguments: allowances.contains(.forbidsArguments))
+    let tree: JSSyntaxTree
+    do {
+      tree = try JSParser(source: source, sourceType: .script, evalOptions: options).parse()
+    } catch {
+      throw makeError(.syntaxError, error.message)
+    }
+    do {
+      return try JSCompiler.compileDirectEval(
+        tree, analysis: JSScopeAnalysis(tree: tree), source: source, site: site)
+    } catch {
+      throw makeError(.error, "Not supported in eval code yet: \(error.message)")
     }
   }
 }

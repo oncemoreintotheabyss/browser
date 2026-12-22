@@ -148,4 +148,3 @@ global-if-decl-else-stmt-eval-global-block-scoping.js sloppy
 global-if-decl-no-else-eval-global-block-scoping.js sloppy
 global-if-stmt-else-decl-eval-global-block-scoping.js sloppy
 script-decl-lex-no-collision.js sloppy
-script-decl-lex-no-collision.js strict

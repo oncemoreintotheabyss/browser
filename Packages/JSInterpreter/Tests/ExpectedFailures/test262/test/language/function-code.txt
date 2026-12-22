@@ -1,3 +1,2 @@
-10.4.3-1-17-s.js strict
 eval-param-env-with-computed-key.js sloppy
 eval-param-env-with-prop-initializer.js sloppy

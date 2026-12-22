@@ -1,18 +1,4 @@
 Payload size restriction should be accumulated: type = arraybuffer
 Payload size restriction should be accumulated: type = blob
 Payload size restriction should be accumulated: type = string
-Too large payload should be rejected: type = arraybuffer
-Too large payload should be rejected: type = blob
-Too large payload should be rejected: type = form
 sendBeacon() with a stream does not work due to the keepalive flag being set
-simple case: type = arraybuffer and size = empty
-simple case: type = arraybuffer and size = large
-simple case: type = arraybuffer and size = max
-simple case: type = arraybuffer and size = small
-simple case: type = blob and size = empty
-simple case: type = blob and size = large
-simple case: type = blob and size = max
-simple case: type = blob and size = small
-simple case: type = form and size = empty
-simple case: type = form and size = large
-simple case: type = form and size = small

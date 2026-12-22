@@ -31,7 +31,7 @@
         type: "application/x-www-form-urlencoded;charset=UTF-8",
       };
     }
-    if (object instanceof ArrayBuffer) {
+    if (bindings.isArrayBuffer(object)) {
       return { bytes: new Uint8Array(object.slice(0)), type: null };
     }
     if (ArrayBuffer.isView(object)) {

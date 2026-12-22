@@ -5,7 +5,7 @@
 (function (native, bindings) {
   "use strict";
 
-  const lists = new WeakMap();
+  const lists = bindings.sharedWeakMap("urlSearchParamsLists");
 
   // For the Body mixin, which reads the list of a URLSearchParams body.
   bindings.urlSearchParamsList = (object) => lists.get(object);

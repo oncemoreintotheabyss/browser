@@ -3,9 +3,9 @@
 (function (native, bindings) {
   "use strict";
 
-  const blobs = new WeakMap();
+  const blobs = bindings.sharedWeakMap("blobs");
   const chunkSize = 65536;
-  const files = new WeakMap();
+  const files = bindings.sharedWeakMap("files");
 
   function state(blob) {
     const found = blobs.get(blob);
@@ -61,7 +61,7 @@
   // of a buffer or blob, copied now, or a string, whose line endings wait for the options.
   function blobPart(part) {
     if (blobs.has(part)) return blobs.get(part).bytes;
-    if (part instanceof ArrayBuffer) return new Uint8Array(part.slice(0));
+    if (bindings.isArrayBuffer(part)) return new Uint8Array(part.slice(0));
     if (ArrayBuffer.isView(part)) return new Uint8Array(new Uint8Array(part.buffer, part.byteOffset, part.byteLength));
     return `${part}`;
   }

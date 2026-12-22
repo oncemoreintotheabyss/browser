@@ -3,8 +3,7 @@ import WPTPageFetching
 
 /// web-platform-tests' `beacon/` files, run whole through `WPTTestharness` against wptserve as
 /// `WPTFetchClassesTests` runs `fetch/api/`, through the bindings' `navigator.sendBeacon()`, and
-/// reported as "wpt beacon" (#2123). The subtests that send from a frame a body made in the
-/// page's realm fail until another realm's objects pass the frame's brand checks (#2218).
+/// reported as "wpt beacon" (#2123), the frame subtests through the bindings' iframe windows.
 /// `beacon-navigate.https.window.js` is not run: it navigates the page.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))

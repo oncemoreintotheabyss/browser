@@ -1,0 +1,1 @@
+- Fixed Blob, File, FormData, URLSearchParams, and ArrayBuffer objects from one realm to pass another realm's brand checks.

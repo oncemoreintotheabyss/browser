@@ -1,5 +1,0 @@
-cross-origin, non-CORS-safelisted success-case (with redirect)
-cross-origin, non-CORS-safelisted: failure case (with redirect)
-cross-origin, non-CORS-safelisted: failure case (without redirect)
-cross-origin, non-CORS-safelisted[credentials=false]
-cross-origin, non-CORS-safelisted[credentials=true]

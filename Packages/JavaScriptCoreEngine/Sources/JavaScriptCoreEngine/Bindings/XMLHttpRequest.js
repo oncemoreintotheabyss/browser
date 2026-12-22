@@ -171,7 +171,7 @@
   const isBodyObject = (value) => bindings.blobState(value) !== undefined
     || bindings.formDataEntries(value) !== undefined
     || bindings.urlSearchParamsList(value) !== undefined
-    || value instanceof ArrayBuffer || ArrayBuffer.isView(value);
+    || bindings.isArrayBuffer(value) || ArrayBuffer.isView(value);
 
   // send()'s argument as Web IDL converts it to `(Document or XMLHttpRequestBodyInit)?`,
   // before the method's steps run: anything else becomes a string, through its toString.

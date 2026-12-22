@@ -14,6 +14,7 @@ import ScriptEngineInterface
 @MainActor
 final class ChildWindows {
   private let contextGroup: JSContextGroupRef
+  private let agent: JSValue
   private let console: ConsoleSink
   private var windows: [NodeID: JavaScriptCoreRealm] = [:]
 
@@ -21,8 +22,9 @@ final class ChildWindows {
   /// for frames.
   var mayHaveFrames = false
 
-  init(contextGroup: JSContextGroupRef, console: @escaping ConsoleSink) {
+  init(contextGroup: JSContextGroupRef, agent: JSValue, console: @escaping ConsoleSink) {
     self.contextGroup = contextGroup
+    self.agent = agent
     self.console = console
   }
 
@@ -79,6 +81,7 @@ final class ChildWindows {
       mimeTypes: host.mimeTypes, encodings: host.encodings, base64: host.base64,
       cookieStore: host.cookieStore, styleDeclarations: host.styleDeclarations)
     return JavaScriptCoreRealm(
-      contextGroup: contextGroup, console: console, document: childHost, parent: parent)
+      contextGroup: contextGroup, agent: agent, console: console, document: childHost,
+      parent: parent)
   }
 }

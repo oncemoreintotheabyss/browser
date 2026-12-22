@@ -5,6 +5,31 @@
 
   bindings.interfaces = {};
 
+  // The WeakMap named `name` that every realm of the engine shares, through the agent object
+  // the engine gives each realm's bindings. An interface that keeps its objects' state in it
+  // lets an object made in one realm pass another realm's brand check, as Web IDL's checks
+  // go by interface, not realm.
+  // https://webidl.spec.whatwg.org/#implements
+  bindings.sharedWeakMap = function (name) {
+    const agent = bindings.agent ?? (bindings.agent = {});
+    if (!Object.prototype.hasOwnProperty.call(agent, name)) agent[name] = new WeakMap();
+    return agent[name];
+  };
+
+  // Whether `object` is an ArrayBuffer of any realm: its byteLength getter accepts only
+  // those. SharedArrayBuffers fail too.
+  const arrayBufferByteLength =
+    Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, "byteLength").get;
+  bindings.isArrayBuffer = function (object) {
+    if (typeof object !== "object" || object === null) return false;
+    try {
+      Reflect.apply(arrayBufferByteLength, object, []);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   // Exposes an interface object on the global: writable, configurable, not enumerable. Its
   // members defined by then become enumerable.
   bindings.expose = function (name, constructor) {

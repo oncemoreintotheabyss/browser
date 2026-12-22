@@ -183,6 +183,23 @@ import Testing
     #expect(encodings.fallbackLabels == ["windows-1252"])
   }
 
+  /// https://xhr.spec.whatwg.org/#final-charset takes the response's charset when the
+  /// override MIME type has none (WPT `xhr/overridemimetype-edge-cases.window.js`).
+  @Test func anOverrideWithoutACharsetKeepsTheResponsesCharset() throws {
+    let fetcher = ManualFetcher()
+    fetcher.synchronousAnswer = ResourceResponse(
+      status: 200, statusText: "OK",
+      headers: [HeaderEntry(name: "Content-Type", value: "text/plain;charset=windows-1252")],
+      body: [0xC2, 0xF0], urlList: ["https://example.org/dir/data.txt"])
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
+      url: "https://example.org/dir/page.html")
+    try page.run("xhr-override-without-charset.js")
+
+    #expect(page.messages == ["\"Âð\""])
+  }
+
   @Test func aRealmWithoutAFetcherHasNoXMLHttpRequest() throws {
     let page = makePage(fetcher: nil)
     try page.run("no-xhr.js")

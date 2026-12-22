@@ -104,10 +104,11 @@
   // https://xhr.spec.whatwg.org/#final-mime-type
   const finalMIMEType = (current) => current.overrideMIMEType ?? responseMIMEType(current);
 
-  // The charset label of the final MIME type, or null.
+  // The charset label of the override MIME type, else of the response MIME type, or null.
   // https://xhr.spec.whatwg.org/#final-charset
   function finalCharset(current) {
-    const label = finalMIMEType(current).parameters.get("charset");
+    const overridden = current.overrideMIMEType?.parameters.get("charset");
+    const label = overridden ?? responseMIMEType(current).parameters.get("charset");
     return label === undefined ? null : label;
   }
 

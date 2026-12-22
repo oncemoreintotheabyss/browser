@@ -71,6 +71,10 @@ public enum Instruction: Hashable, Sendable {
   case increment(Register, Register)
   case decrement(Register, Register)
   case toPropertyKey(Register, Register)
+  /// The key of a property reference that is read and then written
+  /// (`a[k] += 1`), converted once: GetValue's TypeError for an undefined
+  /// or null base, then ToPropertyKey. Destination, key, base.
+  case toReferenceKey(Register, Register, Register)
   /// ToString, for template literals.
   case toString(Register, Register)
   /// ToObject, which throws a TypeError for undefined and null.
@@ -235,10 +239,15 @@ public enum Instruction: Hashable, Sendable {
   /// fields.
   case superCall(Register, Register, UInt16)
   case superCallWithSpread(Register, Register)
-  /// `super[key]`: destination, key.
-  case getSuperProperty(Register, Register)
-  /// `super[key] = value`: key, value.
-  case setSuperProperty(Register, Register)
+  /// GetSuperBase: the [[Prototype]] of the running method's
+  /// [[HomeObject]], an object or null: destination.
+  case getSuperBase(Register)
+  /// GetValue of a super reference, with `this` as the receiver:
+  /// destination, base, key.
+  case getSuperProperty(Register, Register, Register)
+  /// PutValue of a super reference, with `this` as the receiver: base, key,
+  /// value.
+  case setSuperProperty(Register, Register, Register)
 
   // MARK: Private names
 

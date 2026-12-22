@@ -1,0 +1,1 @@
+- Fixed the evaluation order of super references (this, then the key, then GetSuperBase) and converted a compound assignment's computed key to a property key once.

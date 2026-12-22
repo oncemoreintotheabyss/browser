@@ -27,10 +27,12 @@ extension JSRuntime {
     case .superCallWithSpread(let destination, let first):
       let arguments = try arrayElements(heap[register: state.base + Int(first.index) + 2])
       set(destination, state, try superCall(arguments, state))
-    case .getSuperProperty(let destination, let key):
-      set(destination, state, try getSuperProperty(value(key, state), state))
-    case .setSuperProperty(let key, let source):
-      try setSuperProperty(value(key, state), value(source, state), state)
+    case .getSuperBase(let destination):
+      set(destination, state, try superBase(state))
+    case .getSuperProperty(let destination, let base, let key):
+      set(destination, state, try getSuperProperty(value(base, state), value(key, state), state))
+    case .setSuperProperty(let base, let key, let source):
+      try setSuperProperty(value(base, state), value(key, state), value(source, state), state)
     default: try executePrivate(instruction, &state)
     }
   }

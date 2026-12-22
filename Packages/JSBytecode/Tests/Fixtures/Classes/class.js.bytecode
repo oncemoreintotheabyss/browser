@@ -52,15 +52,16 @@ script "" [usesThis] length 0 parameters 0 registers 16
       4 return(r3)
       n0 = Point
   f3:
-    getter "get length" [strict, usesThis] length 0 parameters 0 registers 9
+    getter "get length" [strict, usesThis] length 0 parameters 0 registers 10
       0 nop
       1 move(r7, r1)
-      2 loadConstant(r8, c0)
-      3 getSuperProperty(r6, r8)
-      4 call(r5, r6, 0)
-      5 move(r6, r1)
-      6 strictEqual(r4, r5, r6)
-      7 return(r4)
-      8 loadUndefined(r3)
-      9 return(r3)
+      2 loadConstant(r9, c0)
+      3 getSuperBase(r8)
+      4 getSuperProperty(r6, r8, r9)
+      5 call(r5, r6, 0)
+      6 move(r6, r1)
+      7 strictEqual(r4, r5, r6)
+      8 return(r4)
+      9 loadUndefined(r3)
+      10 return(r3)
       c0 = "valueOf"

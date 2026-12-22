@@ -69,6 +69,17 @@ extension JSRuntime {
     return try getValue(base, toPropertyKey(keyValue))
   }
 
+  /// The key of a property reference read and then written (`a[k] += 1`),
+  /// converted once: GetValue makes the base an object, which throws for
+  /// undefined and null, before it converts the key.
+  mutating func referenceKey(_ key: JSValue, base: JSValue) throws(JSThrow) -> JSValue {
+    if base.isNullish {
+      throw makeError(
+        .typeError, "Cannot read properties of \(base.isNull ? "null" : "undefined")")
+    }
+    return keyValue(try toPropertyKey(key))
+  }
+
   /// `object.name = value`, through the instruction's inline cache.
   @inline(__always)
   mutating func setProperty(

@@ -28,35 +28,51 @@ extension JSRuntime {
     return result
   }
 
-  /// The object `super` refers to: the [[Prototype]] of the running
-  /// method's [[HomeObject]] (GetSuperBase), with `this` checked.
-  private mutating func superBase(_ state: ExecutionState) throws(JSThrow) -> (JSObject, JSValue) {
+  /// GetSuperBase: the [[Prototype]] of the running method's
+  /// [[HomeObject]], an object or null.
+  ///
+  /// ECMA-262 section 9.1.1.3.5: <https://tc39.es/ecma262/#sec-getsuperbase>
+  mutating func superBase(_ state: ExecutionState) throws(JSThrow) -> JSValue {
+    guard case .function(let slots) = heap.callableSlots(of: value(.callee, state)),
+      let home = slots.homeObject.object
+    else {
+      throw makeError(.typeError, "Cannot use 'super' here")
+    }
+    return heap.getPrototypeOf(home).map { .object($0) } ?? .null
+  }
+
+  /// The receiver of a super reference: `this`, which `super()` must have
+  /// bound.
+  private mutating func superThis(_ state: ExecutionState) throws(JSThrow) -> JSValue {
     let this = value(.this, state)
     if this.isEmpty {
       throw makeError(.referenceError, "Must call super constructor before using 'super'")
     }
-    guard case .function(let slots) = heap.callableSlots(of: value(.callee, state)),
-      let home = slots.homeObject.object, let base = heap.getPrototypeOf(home)
-    else {
-      throw makeError(.typeError, "Cannot use 'super' here")
+    return this
+  }
+
+  /// GetValue of a super reference: ToObject of the base, ToPropertyKey of
+  /// the key, then [[Get]] with `this` as the receiver.
+  mutating func getSuperProperty(_ base: JSValue, _ keyValue: JSValue, _ state: ExecutionState)
+    throws(JSThrow) -> JSValue
+  {
+    guard let object = base.object else {
+      throw makeError(.typeError, "Cannot read properties of null")
     }
-    return (base, this)
+    return try get(object, try toPropertyKey(keyValue), receiver: superThis(state))
   }
 
-  mutating func getSuperProperty(_ keyValue: JSValue, _ state: ExecutionState) throws(JSThrow)
-    -> JSValue
-  {
-    let (base, this) = try superBase(state)
-    return try get(base, try toPropertyKey(keyValue), receiver: this)
-  }
-
-  /// PutValue of a super reference, which is strict mode code.
-  mutating func setSuperProperty(_ keyValue: JSValue, _ value: JSValue, _ state: ExecutionState)
-    throws(JSThrow)
-  {
-    let (base, this) = try superBase(state)
+  /// PutValue of a super reference: a TypeError in strict mode code when
+  /// [[Set]] fails.
+  mutating func setSuperProperty(
+    _ base: JSValue,
+    _ keyValue: JSValue,
+    _ value: JSValue,
+    _ state: ExecutionState
+  ) throws(JSThrow) {
+    guard let object = base.object else { throw cannotSet(base, keyValue) }
     let key = try toPropertyKey(keyValue)
-    guard try set(base, key, value, receiver: this) else {
+    if try !set(object, key, value, receiver: superThis(state)), isStrict(state) {
       throw makeError(.typeError, "Cannot assign to a super property")
     }
   }

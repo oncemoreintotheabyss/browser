@@ -86,6 +86,8 @@ extension JSRuntime {
       set(destination, state, try increment(value(source, state), by: -1))
     case .toPropertyKey(let destination, let source):
       set(destination, state, keyValue(try toPropertyKey(value(source, state))))
+    case .toReferenceKey(let destination, let key, let base):
+      set(destination, state, try referenceKey(value(key, state), base: value(base, state)))
     case .toString(let destination, let source):
       set(destination, state, .string(try toString(value(source, state))))
     case .toObject(let destination, let source):

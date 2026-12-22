@@ -4,7 +4,9 @@ extension ModuleDeclarations {
     lines.append("\(indent)  module slots \(slotCount)\(hasTopLevelAwait ? " await" : "")")
     for (index, request) in requestedModules.enumerated() {
       let attributes = request.attributes.map { " \($0.key)=\(quoted($0.value))" }.joined()
-      lines.append("\(indent)  request m\(index) \(quoted(request.specifier))\(attributes)")
+      let phase = request.isDeferred ? " defer" : ""
+      lines.append(
+        "\(indent)  request m\(index)\(phase) \(quoted(request.specifier))\(attributes)")
     }
     for entry in importEntries {
       lines.append(

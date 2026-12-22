@@ -22,12 +22,13 @@ public enum Instruction: Hashable, Sendable {
   /// The `import.meta` object of the running module, made the first time.
   case loadImportMeta(Register)
   /// `import(specifier, options)`: destination, specifier, options (all
-  /// already evaluated); the destination gets the promise of the module's
-  /// namespace object.
+  /// evaluated); the destination gets the promise of the module's namespace.
   case importCall(Register, Register, Register)
-  /// `import.source(specifier)`: destination, specifier (already
-  /// evaluated); the destination gets the promise of the module's source
-  /// object.
+  /// `import.defer(specifier, options)`: as `importCall`, for the deferred
+  /// namespace, evaluating only the module's asynchronous dependencies.
+  case importDeferCall(Register, Register, Register)
+  /// `import.source(specifier)`: destination, specifier (evaluated); the
+  /// destination gets the promise of the module's source object.
   case importSourceCall(Register, Register)
   /// The callee's [[Environment]].
   case loadClosureEnvironment(Register)

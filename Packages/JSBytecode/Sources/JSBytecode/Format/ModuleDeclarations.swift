@@ -34,15 +34,25 @@ public struct ModuleDeclarations: Hashable, Sendable {
   public init() {}
 }
 
-/// A ModuleRequest Record: a specifier and its import attributes.
+/// A ModuleRequest Record: a specifier, its import attributes, and its
+/// phase.
 public struct ModuleRequest: Hashable, Sendable {
   public var specifier: String
   /// The attributes, as key and value, in source order.
   public var attributes: [ModuleImportAttribute]
+  /// [[Phase]] is defer: `import defer * as ns`, whose module is not
+  /// evaluated with the importing one, only its asynchronous dependencies.
+  /// The same module imported both ways is two requests.
+  ///
+  /// <https://tc39.es/proposal-defer-import-eval/#sec-modulerequest-record>
+  public var isDeferred: Bool
 
-  public init(specifier: String, attributes: [ModuleImportAttribute] = []) {
+  public init(
+    specifier: String, attributes: [ModuleImportAttribute] = [], isDeferred: Bool = false
+  ) {
     self.specifier = specifier
     self.attributes = attributes
+    self.isDeferred = isDeferred
   }
 }
 

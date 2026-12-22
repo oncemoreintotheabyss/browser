@@ -1,0 +1,1 @@
+- Ran the beacon/ files and the Blob and File endings pages against wptserve.

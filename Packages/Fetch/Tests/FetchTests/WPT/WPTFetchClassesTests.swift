@@ -17,6 +17,7 @@ import WPTPageFetching
 struct WPTFetchClassesTests {
   static let files = [
     "fetch/api/abort/cache.https.any.js",
+    "fetch/api/abort/destroyed-context.html",
     "fetch/api/abort/general.any.js",
     "fetch/api/abort/request.any.js",
     "fetch/api/basic/accept-header.any.js",
@@ -173,6 +174,7 @@ struct WPTFetchClassesTests {
     "fetch/api/response/response-stream-with-broken-then.any.js",
     "fetch/content-type/formdata.any.js",
     "fetch/content-type/multipart-malformed.any.js",
+    "fetch/cross-origin-resource-policy/fetch-in-iframe.html",
     "fetch/range/blob.any.js",
     "fetch/range/data.any.js",
   ]

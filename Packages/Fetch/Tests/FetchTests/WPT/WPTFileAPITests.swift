@@ -50,6 +50,7 @@ struct WPTFileAPITests {
     "FileAPI/unicode.any.js",
     "FileAPI/url/cross-global-revoke.sub.html",
     "FileAPI/url/multi-global-origin-serialization.sub.html",
+    "FileAPI/url/sandboxed-iframe.html",
     "FileAPI/url/unicode-origin.sub.html",
     "FileAPI/url/url-format.any.js",
     "FileAPI/url/url-in-tags-revoke.window.js",

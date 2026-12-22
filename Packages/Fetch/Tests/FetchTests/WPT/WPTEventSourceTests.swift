@@ -3,8 +3,8 @@ import WPTPageFetching
 
 /// web-platform-tests' `eventsource/` files, run whole through `WPTTestharness` as
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
-/// `EventSource` reads its event stream through `fetch()` going to wptserve. The `.htm` files,
-/// which open other windows, the worker folders, and `event-data.any.js`, whose stream never
+/// `EventSource` reads its event stream through `fetch()` going to wptserve; the `.htm` files
+/// run it in an iframe's window. The worker folders, and `event-data.any.js`, whose stream never
 /// ends while a test page's fetch answers with the body whole (#1911), are not run yet
 /// (`WPTNotRunYetTests` counts them).
 @Suite(
@@ -17,9 +17,11 @@ struct WPTEventSourceTests {
     "eventsource/eventsource-constructor-non-same-origin.window.js",
     "eventsource/eventsource-constructor-stringify.window.js",
     "eventsource/eventsource-constructor-url-bogus.any.js",
+    "eventsource/eventsource-constructor-url-multi-window.htm",
     "eventsource/eventsource-cross-origin-redirect-origin.any.js",
     "eventsource/eventsource-cross-origin.window.js",
     "eventsource/eventsource-eventtarget.any.js",
+    "eventsource/eventsource-onmessage-realm.htm",
     "eventsource/eventsource-onmessage-trusted.any.js",
     "eventsource/eventsource-onmessage.any.js",
     "eventsource/eventsource-onopen.any.js",

@@ -1,3 +1,0 @@
-EventSource: cross-origin No allow-origin should fail
-EventSource: cross-origin allow-origin: http://example.org should fail
-EventSource: cross-origin allow-origin:'' should fail

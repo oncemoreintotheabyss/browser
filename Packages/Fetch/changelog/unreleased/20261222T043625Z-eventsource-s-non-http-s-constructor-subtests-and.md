@@ -1,0 +1,1 @@
+- EventSource's non-HTTP(S) constructor subtests and its failing-CORS subtests pass.

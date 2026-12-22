@@ -1,0 +1,1 @@
+- EventSource fails the connection on a network error for a URL that is not HTTP(S) or is of another origin.

@@ -91,8 +91,17 @@
       interpret(object, response);
     }, () => {
       if (source.readyState === readyStates.CLOSED) return;
-      reestablish(object);
+      if (isFutile(source.url)) fail(object);
+      else reestablish(object);
     });
+  }
+
+  // A network error the user agent knows will come again, so the connection fails instead
+  // of being reestablished: a URL that is not HTTP(S), which fetch() refuses, or one of
+  // another origin, which failed CORS or cannot be told apart from it.
+  function isFutile(url) {
+    if (!url.startsWith("http:") && !url.startsWith("https:")) return true;
+    return native.parseURL(url)[1] !== native.parseURL(native.documentURL())[1];
   }
 
   // Reads the body as it arrives, then reestablishes the connection at its end.

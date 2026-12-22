@@ -31,6 +31,25 @@ extension JSRuntime {
     set(destination, state, try performDirectEval(argument, site: site, state))
   }
 
+  /// The same for a call with spread arguments, which sit in an array in
+  /// the first argument's register.
+  mutating func directEvalWithSpread(
+    _ destination: Register,
+    _ first: Register,
+    _ siteIndex: DirectEvalSiteIndex,
+    _ state: inout ExecutionState
+  ) throws(JSThrow) {
+    let base = state.base + Int(first.index)
+    let eval = JSValue.object(realms[state.realm][.eval])
+    guard heap.isStrictlyEqual(heap[register: base], eval) else {
+      try callWithSpread(destination, first, &state)
+      return
+    }
+    let site = codes[state.codeID].block.directEvalSites[Int(siteIndex.index)]
+    let argument = try arrayElements(heap[register: base + 2]).first ?? .undefined
+    set(destination, state, try performDirectEval(argument, site: site, state))
+  }
+
   /// PerformEval ( x, strictCaller, direct ) with `direct` true: the code
   /// runs as an arrow function made at the call would, with the caller's
   /// `this`, `new.target`, home object, and environment.

@@ -1,4 +1,3 @@
-11.4.1-4.a-7.js sloppy
 super-property-method.js sloppy
 super-property-method.js strict
 super-property-null-base.js sloppy

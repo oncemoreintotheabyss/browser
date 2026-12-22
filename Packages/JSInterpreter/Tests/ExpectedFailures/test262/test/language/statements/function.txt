@@ -1,7 +1,6 @@
 13.0-13-s.js sloppy
 13.0-15-s.js sloppy
 13.0-16-s.js sloppy
-13.0-17-s.js sloppy
 13.0-7-s.js sloppy
 13.0-8-s.js strict
 13.1-19-s.js sloppy
@@ -19,11 +18,8 @@
 13.1-41-s.js sloppy
 S13.2.2_A13.js sloppy
 S13.2.2_A14.js sloppy
-S13_A14_T1.js sloppy
-cptn-decl.js sloppy
 eval-var-scope-syntax-err.js sloppy
 name-eval-stricteval.js sloppy
-name-unicode.js sloppy
 param-eval-stricteval.js sloppy
 scope-body-lex-distinct.js sloppy
 scope-param-elem-var-close.js sloppy

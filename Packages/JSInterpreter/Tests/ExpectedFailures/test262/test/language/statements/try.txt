@@ -24,4 +24,3 @@ cptn-finally-wo-catch.js sloppy
 cptn-finally-wo-catch.js strict
 cptn-try.js sloppy
 cptn-try.js strict
-scope-catch-param-var-none.js sloppy

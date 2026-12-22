@@ -1,5 +1,0 @@
-value-empty.js sloppy
-value-line-terminator.js sloppy
-value-slash.js sloppy
-value-u.js sloppy
-value.js sloppy

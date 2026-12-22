@@ -1,16 +1,1 @@
-comment-multi-form-feed.js sloppy
-comment-multi-horizontal-tab.js sloppy
-comment-multi-nbsp.js sloppy
-comment-multi-space.js sloppy
-comment-multi-vertical-tab.js sloppy
-comment-single-form-feed.js sloppy
-comment-single-horizontal-tab.js sloppy
-comment-single-nbsp.js sloppy
-comment-single-space.js sloppy
-comment-single-vertical-tab.js sloppy
 mongolian-vowel-separator-eval.js sloppy
-string-form-feed.js sloppy
-string-horizontal-tab.js sloppy
-string-nbsp.js sloppy
-string-space.js sloppy
-string-vertical-tab.js sloppy

@@ -1,2 +1,0 @@
-checking-by-using-eval.js sloppy
-separator-regexp-limit-string-via-eval.js sloppy

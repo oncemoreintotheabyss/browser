@@ -1,3 +1,1 @@
-eval.js sloppy
 module.js module
-no-line-separator.js sloppy

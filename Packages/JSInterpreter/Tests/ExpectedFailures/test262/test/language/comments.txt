@@ -1,3 +1,0 @@
-S7.4_A5.js sloppy
-S7.4_A6.js sloppy
-mongolian-vowel-separator-single-eval.js sloppy

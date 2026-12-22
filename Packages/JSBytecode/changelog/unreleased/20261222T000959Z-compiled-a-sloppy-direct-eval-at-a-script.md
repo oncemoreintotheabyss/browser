@@ -1,0 +1,1 @@
+- Compiled a sloppy direct eval at a Script's top level, whose var declarations are global, without refusing the references around it.

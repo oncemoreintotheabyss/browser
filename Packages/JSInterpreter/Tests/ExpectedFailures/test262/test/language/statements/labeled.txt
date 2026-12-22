@@ -1,4 +1,2 @@
-cptn-break.js sloppy
-cptn-nrml.js sloppy
 value-await-module-escaped.js module
 value-await-module.js module

@@ -6,6 +6,4 @@
 12.2.1-4-s.js strict
 12.2.1-7-s.js strict
 12.2.1-8-s.js strict
-S12.2_A5.js sloppy
 binding-resolution.js sloppy
-cptn-value.js sloppy

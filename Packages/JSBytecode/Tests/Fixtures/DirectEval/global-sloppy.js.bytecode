@@ -1,0 +1,38 @@
+script "" [usesThis] length 0 parameters 0 registers 7
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n1, r4)
+  5 loadInteger(r4, 1)
+  6 setGlobal(n0, r4)
+  7 getGlobal(r4, n2)
+  8 loadUndefined(r5)
+  9 loadConstant(r6, c0)
+  10 call(r3, r4, 1)
+  11 getGlobal(r4, n1)
+  12 loadUndefined(r5)
+  13 call(r3, r4, 0)
+  14 getGlobalOrUndefined(r3, n3)
+  15 typeOf(r3, r3)
+  16 deleteGlobal(r3, n4)
+  17 return(r3)
+  c0 = "var added = 2"
+  n0 = counter
+  n1 = read
+  n2 = eval
+  n3 = missing
+  n4 = added
+  global var n0
+  global function n1
+  f0:
+    normal "read" [constructor] length 0 parameters 0 registers 7
+      0 nop
+      1 getGlobal(r5, n0)
+      2 getGlobal(r6, n1)
+      3 add(r4, r5, r6)
+      4 return(r4)
+      5 loadUndefined(r3)
+      6 return(r3)
+      n0 = counter
+      n1 = added

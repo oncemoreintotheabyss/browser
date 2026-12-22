@@ -1,4 +1,3 @@
-S12.5_A2.js sloppy
 cptn-else-false-abrupt-empty.js sloppy
 cptn-else-false-abrupt-empty.js strict
 cptn-else-false-nrml.js sloppy
@@ -7,7 +6,6 @@ cptn-else-true-abrupt-empty.js sloppy
 cptn-else-true-abrupt-empty.js strict
 cptn-else-true-nrml.js sloppy
 cptn-else-true-nrml.js strict
-cptn-empty-statement.js sloppy
 cptn-no-else-false.js sloppy
 cptn-no-else-false.js strict
 cptn-no-else-true-abrupt-empty.js sloppy

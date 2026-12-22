@@ -1,3 +1,5 @@
+import DOM
+
 /// A request as `fetch()` hands it to the page's ``ResourceFetching``: what the `Request`
 /// constructor made of its input and init.
 ///
@@ -58,6 +60,13 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://url.spec.whatwg.org/#concept-url-blob-entry
   public var blobURLEntry: ResourceBlob?
 
+  /// The origin of the document whose window made the request, which the request goes out
+  /// from, or nil for the page's own. An iframe's document has one of its own: its URL's, or
+  /// a new opaque origin for a `data:` URL.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-origin
+  public var origin: DocumentOrigin?
+
   public init(
     method: String = "GET",
     url: String,
@@ -72,7 +81,8 @@ public struct ResourceRequest: Equatable, Sendable {
     integrity: String = "",
     usesCORSPreflight: Bool = false,
     usesURLCredentials: Bool = false,
-    blobURLEntry: ResourceBlob? = nil
+    blobURLEntry: ResourceBlob? = nil,
+    origin: DocumentOrigin? = nil
   ) {
     self.method = method
     self.url = url
@@ -88,5 +98,6 @@ public struct ResourceRequest: Equatable, Sendable {
     self.usesCORSPreflight = usesCORSPreflight
     self.usesURLCredentials = usesURLCredentials
     self.blobURLEntry = blobURLEntry
+    self.origin = origin
   }
 }

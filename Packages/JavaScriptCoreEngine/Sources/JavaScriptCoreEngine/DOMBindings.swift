@@ -129,8 +129,10 @@ final class DOMBindings {
     }
   }
 
-  /// Called before each page script runs: brings the window's named elements up to date.
+  /// Called before each page script runs: gives the iframes the parser inserted their
+  /// windows, and brings the window's named elements up to date.
   func willRunScript() {
+    updateParserInsertedFrames()
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }
 

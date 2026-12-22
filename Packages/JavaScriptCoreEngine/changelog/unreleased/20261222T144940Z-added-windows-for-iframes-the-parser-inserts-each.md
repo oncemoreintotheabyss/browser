@@ -1,0 +1,1 @@
+- Added windows for iframes the parser inserts: each one gets its window, and starts loading its src, before the next script runs.

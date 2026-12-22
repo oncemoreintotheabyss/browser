@@ -25,6 +25,19 @@ extension DOMBindings {
     }
   }
 
+  /// Gives the iframes the parser inserted since the last script ran their windows. The
+  /// parser does not tell the bindings when it inserts an element, so they look before each
+  /// script runs: an iframe gets its window, and starts its navigation, at the next script
+  /// rather than as it is inserted.
+  func updateParserInsertedFrames() {
+    if !childWindows.mayHaveFrames, let document = host.document {
+      let frames = host.tree.dom.elements(
+        withLocalName: "iframe", namespace: .htmlNamespace, in: document)
+      childWindows.mayHaveFrames = !frames.isEmpty
+    }
+    updateFrames()
+  }
+
   /// Navigates a connected iframe's window again when its `src` is set or its `srcdoc` set or
   /// removed.
   ///

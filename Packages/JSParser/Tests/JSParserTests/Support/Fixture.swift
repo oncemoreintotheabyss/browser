@@ -72,7 +72,8 @@ struct Fixture: Sendable, CustomTestStringConvertible {
 
   /// A fixture under `EvalCode/` is direct eval code whose first line names
   /// its options: `// eval options: strict, newTarget, superProperty,
-  /// superCall, forbidsArguments`, any of them.
+  /// superCall, forbidsArguments`, any of them, and `#name` for each private
+  /// name the classes around the eval declare.
   static func evalOptions(of source: String, at path: String) -> JSEvalOptions? {
     guard path.hasPrefix("EvalCode/") else { return nil }
     let firstLine = source.prefix { $0 != "\n" }
@@ -80,11 +81,12 @@ struct Fixture: Sendable, CustomTestStringConvertible {
       firstLine.dropFirst("// eval options:".count).split(separator: ",").map {
         $0.trimmingCharacters(in: .whitespaces)
       })
+    let privateNames = Set(names.filter { $0.hasPrefix("#") }.map { String($0.dropFirst()) })
     return JSEvalOptions(
       isStrict: names.contains("strict"), allowsNewTarget: names.contains("newTarget"),
       allowsSuperProperty: names.contains("superProperty"),
       allowsSuperCall: names.contains("superCall"),
-      forbidsArguments: names.contains("forbidsArguments"))
+      forbidsArguments: names.contains("forbidsArguments"), privateNames: privateNames)
   }
 
   /// Writes the actual listing as the expected one, unless there already is an expected listing.

@@ -14,19 +14,25 @@ public struct JSEvalOptions: Sendable, Hashable {
   public var allowsSuperCall: Bool
   /// `arguments` is an early error: the eval is inside a class field initializer.
   public var forbidsArguments: Bool
+  /// The private names the classes around the eval declare, without their
+  /// `#`: eval code may use them (PerformEval's privateIdentifiers, which
+  /// AllPrivateIdentifiersValid checks the code against).
+  public var privateNames: Set<String>
 
   public init(
     isStrict: Bool = false,
     allowsNewTarget: Bool = false,
     allowsSuperProperty: Bool = false,
     allowsSuperCall: Bool = false,
-    forbidsArguments: Bool = false
+    forbidsArguments: Bool = false,
+    privateNames: Set<String> = []
   ) {
     self.isStrict = isStrict
     self.allowsNewTarget = allowsNewTarget
     self.allowsSuperProperty = allowsSuperProperty
     self.allowsSuperCall = allowsSuperCall
     self.forbidsArguments = forbidsArguments
+    self.privateNames = privateNames
   }
 
   /// The parser's context at the start of the eval code.

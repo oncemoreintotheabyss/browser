@@ -53,10 +53,12 @@ extension JSParser {
   }
 
   /// Notes a use of `#name`. It is checked when the class body ends, since the declaration may
-  /// come later; outside any class it is an error, reported at the end of the program.
+  /// come later; outside any class it is an error, reported at the end of the program, unless it
+  /// is direct eval code inside a class that declares the name.
   mutating func recordPrivateNameReference(_ name: JSNameID, at offset: Int) {
     let reference = JSParserClassState.Reference(name: name, offset: offset)
     if classes.isEmpty {
+      if let evalOptions, evalOptions.privateNames.contains(tree.name(name)) { return }
       module.undeclaredPrivateNames.append(reference)
     } else {
       classes[classes.count - 1].references.append(reference)

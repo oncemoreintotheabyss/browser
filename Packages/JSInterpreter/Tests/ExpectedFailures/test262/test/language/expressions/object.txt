@@ -1,3 +1,2 @@
-cpn-obj-lit-computed-property-name-from-await-expression.js module
 scope-gen-meth-param-rest-elem-var-open.js sloppy
 scope-meth-param-rest-elem-var-open.js sloppy

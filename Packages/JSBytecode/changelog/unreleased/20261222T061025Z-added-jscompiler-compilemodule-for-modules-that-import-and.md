@@ -1,0 +1,1 @@
+- Added `JSCompiler.compileModule` for Modules that import and export nothing: strict, `this` undefined, their own environment, and top-level `await`.

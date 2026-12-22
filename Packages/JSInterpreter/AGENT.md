@@ -81,7 +81,8 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
   One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type.
   Every other test passes if it throws nothing (an `async` test must also print `Test262:AsyncTestComplete`).
   A construct the compiler does not support fails the run; it never counts as a SyntaxError.
-  A `module` run is only parsed, as a Module, until there are modules (J-7, #441): one with `phase: parse` passes if parsing throws a SyntaxError, and every other fails.
+  A `module` run compiles the test as a Module (`JSRuntime.compileModule`) and runs it (`runModule`); one with `phase: parse` passes if parsing throws a SyntaxError, and one with `phase: runtime` if the evaluation's promise is rejected with the expected type.
+  A module that imports or exports anything, or uses `import()` or `import.meta`, fails to compile until the rest of J-7 (#441) lands.
 - Each run is limited to 5,000,000 loop iterations and calls (`Test262Run.stepLimit`).
 - The ratchets run on ConformanceRunner a directory at a time (`Test262Ratchet`): each directory is a row of its own, and the directories of a folder add up to its row in `project/CONFORMANCE.md`.
   The expected failures are in `Tests/ExpectedFailures/test262/test/<directory>.txt`, one run per line (`file.js mode`).

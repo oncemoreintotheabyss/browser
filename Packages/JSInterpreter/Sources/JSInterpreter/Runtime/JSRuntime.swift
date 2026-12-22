@@ -106,6 +106,37 @@ public struct JSRuntime: ~Copyable {
     }
   }
 
+  /// Parses and compiles a Module that imports and exports nothing (see
+  /// `JSCompiler.compileModule`).
+  public static func compileModule(_ source: String) throws(JSEvaluationError) -> CodeBlock {
+    let tree: JSSyntaxTree
+    do {
+      tree = try JSParser(source: source, sourceType: .module).parse()
+    } catch {
+      throw .syntax(error.message)
+    }
+    do {
+      return try JSCompiler.compileModule(
+        tree, analysis: JSScopeAnalysis(tree: tree), source: source)
+    } catch {
+      throw .unsupported(error.message)
+    }
+  }
+
+  /// Runs a compiled Module in a realm, with `this` undefined, and returns
+  /// the promise of its evaluation: it settles once the module's body,
+  /// top-level `await`s included, has finished, when the embedder runs
+  /// the pending jobs.
+  public mutating func runModule(_ code: CodeBlock, realm: Int = 0) throws(JSThrow) -> JSValue {
+    stepsTaken = 0
+    isInterrupted = false
+    defer { clearKeptObjects() }
+    let codeID = load(code, realm: UInt32(realm))
+    let module = FunctionSlots(code: UInt32(codeID), realm: UInt32(realm), flags: [.strict])
+    return try callCode(
+      module, callee: .undefined, this: .undefined, arguments: [], newTarget: .undefined)
+  }
+
   /// Runs a compiled Script in a realm.
   public mutating func run(_ code: CodeBlock, realm: Int = 0) throws(JSThrow) -> JSValue {
     stepsTaken = 0

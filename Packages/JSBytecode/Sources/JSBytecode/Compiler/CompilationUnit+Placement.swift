@@ -7,7 +7,9 @@ extension CompilationUnit {
   /// expression's name is the callee itself unless captured.
   mutating func placeBindings() {
     for (index, scope) in analysis.scopes.enumerated() {
-      if scope.kind == .module || (scope.kind == .script && !isEval) {
+      // A Module's top-level bindings are its environment's, placed as a
+      // function's are.
+      if scope.kind == .script && !isEval {
         for binding in scope.bindings { placements[Int(binding.index)] = .global }
         continue
       }

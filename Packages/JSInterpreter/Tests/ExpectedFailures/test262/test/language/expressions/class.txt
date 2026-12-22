@@ -1,6 +1,2 @@
 constructor-this-tdz-during-initializers.js sloppy
 constructor-this-tdz-during-initializers.js strict
-cpn-class-expr-accessors-computed-property-name-from-await-expression.js module
-cpn-class-expr-computed-property-name-from-await-expression.js module
-cpn-class-expr-fields-computed-property-name-from-await-expression.js module
-cpn-class-expr-fields-methods-computed-property-name-from-await-expression.js module

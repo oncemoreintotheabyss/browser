@@ -43,7 +43,7 @@ let package = Package(
     ),
     .testTarget(
       name: "JSInterpreterTests",
-      dependencies: ["ConformanceRunner", "JSInterpreter", "JSParser", "WPTSubtests"],
+      dependencies: ["ConformanceRunner", "JSInterpreter", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

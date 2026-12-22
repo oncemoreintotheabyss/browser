@@ -1,0 +1,1 @@
+- Added `JSRuntime.compileModule` and `runModule`; test262's module tests that import and export nothing now run, top-level `await` included.

@@ -7,6 +7,9 @@
   const controllers = new WeakMap();
   const writers = new WeakMap();
   const making = Symbol("making a stream object");
+  // Calls a page's function without looking up its own call or apply, which a page may
+  // replace.
+  const apply = Reflect.apply;
   const closeSentinel = Symbol("close");
 
   function check(map, object) {
@@ -280,7 +283,7 @@
   function promiseCall(callback, target, ...rest) {
     if (callback === undefined) return Promise.resolve();
     try {
-      return Promise.resolve(callback.call(target, ...rest));
+      return Promise.resolve(apply(callback, target, rest));
     } catch (reason) {
       return Promise.reject(reason);
     }
@@ -367,6 +370,9 @@
   class WritableStream {
     // https://streams.spec.whatwg.org/#ws-constructor
     constructor(underlyingSink = undefined, strategy = undefined) {
+      // Web IDL converts the strategy; the steps convert the sink after it, its members in
+      // order.
+      const convertedStrategy = bindings.convertQueuingStrategy(strategy);
       if (underlyingSink !== undefined && underlyingSink !== null &&
           typeof underlyingSink !== "object" && typeof underlyingSink !== "function") {
         throw new TypeError("The underlying sink must be an object");
@@ -375,9 +381,10 @@
       const abortMethod = method(sink, "abort");
       const closeMethod = method(sink, "close");
       const startMethod = method(sink, "start");
+      const type = sink.type;
       const writeMethod = method(sink, "write");
-      if (sink.type !== undefined) throw new RangeError("A writable stream has no type");
-      const { highWaterMark, size } = bindings.queuingStrategy(strategy, 1);
+      if (type !== undefined) throw new RangeError("A writable stream has no type");
+      const { highWaterMark, size } = bindings.extractQueuingStrategy(convertedStrategy, 1);
       const stream = {
         state: "writable", storedError: undefined, writer: undefined, writeRequests: [],
         inFlightWriteRequest: undefined, closeRequest: undefined, inFlightCloseRequest: undefined,
@@ -395,7 +402,7 @@
       stream.controller = controller;
       controllers.set(controllerObject, controller);
       updateBackpressure(stream, desiredSize(controller) <= 0);
-      const started = startMethod === undefined ? undefined : startMethod.call(sink, controllerObject);
+      const started = startMethod === undefined ? undefined : apply(startMethod, sink, [controllerObject]);
       Promise.resolve(started).then(() => {
         controller.started = true;
         advanceQueueIfNeeded(controller);

@@ -555,7 +555,7 @@
   function promiseCall(method, source, argument) {
     if (method === undefined) return Promise.resolve();
     try {
-      return Promise.resolve(method.call(source, argument));
+      return Promise.resolve(apply(method, source, [argument]));
     } catch (reason) {
       return Promise.reject(reason);
     }
@@ -567,7 +567,7 @@
     if (autoAllocateChunkSize === 0) throw new TypeError("autoAllocateChunkSize cannot be 0");
     setUpController(
       stream,
-      (object) => (startMethod === undefined ? undefined : startMethod.call(source, object)),
+      (object) => (startMethod === undefined ? undefined : apply(startMethod, source, [object])),
       (object) => promiseCall(pullMethod, source, object),
       (reason) => promiseCall(cancelMethod, source, reason),
       highWaterMark, autoAllocateChunkSize);

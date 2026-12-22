@@ -10,6 +10,9 @@
   const controllers = new WeakMap();
   const readers = new WeakMap();
   const making = Symbol("making a stream object");
+  // Calls a page's function without looking up its own call or apply, which a page may
+  // replace.
+  const apply = Reflect.apply;
 
   function check(map, object) {
     const found = map.get(object);
@@ -291,16 +294,33 @@
     }
   }
 
-  // The size and high-water mark a QueuingStrategy gives.
-  function strategyOf(strategy, fallback) {
+  // A QueuingStrategy converted as Web IDL converts a dictionary, its members in order:
+  // highWaterMark as an unrestricted double, size as a callback function.
+  // https://streams.spec.whatwg.org/#dictdef-queuingstrategy
+  function convertStrategy(strategy) {
     if (strategy !== undefined && strategy !== null && !isObject(strategy)) {
       throw new TypeError("The strategy must be an object");
     }
-    const highWaterMark = strategy?.highWaterMark === undefined ? fallback : Number(strategy.highWaterMark);
-    if (Number.isNaN(highWaterMark) || highWaterMark < 0) throw new RangeError("Invalid highWaterMark");
+    const highWaterMarkValue = strategy?.highWaterMark;
+    const highWaterMark = highWaterMarkValue === undefined ? undefined : +highWaterMarkValue;
     const size = strategy?.size;
     if (size !== undefined && typeof size !== "function") throw new TypeError("size must be a function");
+    return { highWaterMark, size };
+  }
+
+  // The size and high-water mark a converted QueuingStrategy gives.
+  // https://streams.spec.whatwg.org/#validate-and-normalize-high-water-mark
+  // https://streams.spec.whatwg.org/#make-size-algorithm-from-size-function
+  function extractStrategy(converted, fallback) {
+    const highWaterMark = converted.highWaterMark ?? fallback;
+    if (Number.isNaN(highWaterMark) || highWaterMark < 0) throw new RangeError("Invalid highWaterMark");
+    const size = converted.size;
     return { highWaterMark, size: size === undefined ? () => 1 : (chunk) => size(chunk) };
+  }
+
+  // The size and high-water mark a QueuingStrategy gives.
+  function strategyOf(strategy, fallback) {
+    return extractStrategy(convertStrategy(strategy), fallback);
   }
 
   function method(source, name) {
@@ -320,7 +340,10 @@
   class ReadableStream {
     // https://streams.spec.whatwg.org/#rs-constructor
     constructor(underlyingSource = undefined, strategy = undefined) {
-      if (underlyingSource !== undefined && underlyingSource !== null && !isObject(underlyingSource)) {
+      // Web IDL converts the strategy; the steps convert the source after it, and an
+      // `object` argument is never null.
+      const convertedStrategy = convertStrategy(strategy);
+      if (underlyingSource !== undefined && !isObject(underlyingSource)) {
         throw new TypeError("The underlying source must be an object");
       }
       const source = underlyingSource ?? {};
@@ -330,15 +353,16 @@
       const startMethod = method(source, "start");
       const type = source.type === undefined ? undefined : `${source.type}`;
       if (type !== undefined && type !== "bytes") throw new TypeError(`"${type}" is not a stream type`);
-      const { highWaterMark, size } = strategyOf(strategy, type === "bytes" ? 0 : 1);
       const stream = initialize(this);
       if (type === "bytes") {
-        if (strategy?.size !== undefined) throw new RangeError("A byte stream has no size");
+        if (convertedStrategy.size !== undefined) throw new RangeError("A byte stream has no size");
+        const { highWaterMark } = extractStrategy(convertedStrategy, 0);
         bindings.setUpByteStreamFromSource(stream, source, {
           cancelMethod, pullMethod, startMethod, highWaterMark, autoAllocateChunkSize,
         });
         return;
       }
+      const { highWaterMark, size } = extractStrategy(convertedStrategy, 1);
       const controllerObject = new ReadableStreamDefaultController(making);
       const controller = {
         isByteController: false,
@@ -347,7 +371,7 @@
         pullAlgorithm: () => {
           if (pullMethod === undefined) return Promise.resolve();
           try {
-            return Promise.resolve(pullMethod.call(source, controllerObject));
+            return Promise.resolve(apply(pullMethod, source, [controllerObject]));
           } catch (reason) {
             return Promise.reject(reason);
           }
@@ -355,7 +379,7 @@
         cancelAlgorithm: (reason) => {
           if (cancelMethod === undefined) return Promise.resolve();
           try {
-            return Promise.resolve(cancelMethod.call(source, reason));
+            return Promise.resolve(apply(cancelMethod, source, [reason]));
           } catch (thrown) {
             return Promise.reject(thrown);
           }
@@ -366,7 +390,7 @@
       };
       stream.controller = controller;
       controllers.set(controllerObject, controller);
-      const started = startMethod === undefined ? undefined : startMethod.call(source, controllerObject);
+      const started = startMethod === undefined ? undefined : apply(startMethod, source, [controllerObject]);
       Promise.resolve(started).then(() => {
         controller.started = true;
         callPullIfNeeded(controller);
@@ -462,7 +486,7 @@
   }
 
   function iteratorRecord(object, method) {
-    const iterator = method.call(object);
+    const iterator = apply(method, object, []);
     if (!isObject(iterator)) throw new TypeError("The iterator must be an object");
     return { iterator, next: iterator.next };
   }
@@ -480,10 +504,10 @@
       }
     };
     const iterator = {
-      next: () => continuing(() => record.next.call(record.iterator)),
+      next: () => continuing(() => apply(record.next, record.iterator, [])),
       return: (value) => continuing(() => {
         const method = getMethod(record.iterator, "return");
-        return method === undefined ? { value, done: true } : method.call(record.iterator, value);
+        return method === undefined ? { value, done: true } : apply(method, record.iterator, [value]);
       }),
     };
     return { iterator, next: iterator.next };
@@ -506,7 +530,7 @@
     const source = {
       pull(controllerObject) {
         const controller = controllers.get(controllerObject);
-        return Promise.resolve(record.next.call(record.iterator)).then((result) => {
+        return Promise.resolve(apply(record.next, record.iterator, [])).then((result) => {
           if (!isObject(result)) throw new TypeError("The iterator result must be an object");
           if (result.done) controllerClose(controller);
           else controllerEnqueue(controller, result.value);
@@ -515,7 +539,7 @@
       cancel(reason) {
         const method = getMethod(record.iterator, "return");
         if (method === undefined) return undefined;
-        return Promise.resolve(method.call(record.iterator, reason)).then((result) => {
+        return Promise.resolve(apply(method, record.iterator, [reason])).then((result) => {
           if (!isObject(result)) throw new TypeError("The iterator's return() must give an object");
         });
       },
@@ -790,6 +814,8 @@
   // For the Body mixin: whether a stream is one, is locked or disturbed, a stream of some
   // bytes, reading one whole, and a stream that reads another.
   bindings.queuingStrategy = strategyOf;
+  bindings.convertQueuingStrategy = convertStrategy;
+  bindings.extractQueuingStrategy = extractStrategy;
   bindings.isReadableStream = (object) => streams.has(object);
   bindings.isStreamLocked = (object) => streams.get(object).reader !== undefined;
   bindings.isStreamDisturbed = (object) => streams.get(object).disturbed;

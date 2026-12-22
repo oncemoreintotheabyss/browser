@@ -8,6 +8,9 @@
   const streams = new WeakMap();
   const controllers = new WeakMap();
   const making = Symbol("making a transform stream object");
+  // Calls a page's function without looking up its own call or apply, which a page may
+  // replace.
+  const apply = Reflect.apply;
 
   function check(map, object) {
     const found = map.get(object);
@@ -200,7 +203,7 @@
     if (method === undefined) return fallback;
     return (...rest) => {
       try {
-        return Promise.resolve(method.call(transformer, ...rest));
+        return Promise.resolve(apply(method, transformer, rest));
       } catch (reason) {
         return Promise.reject(reason);
       }
@@ -293,7 +296,7 @@
         started.resolve(undefined);
         return;
       }
-      started.resolve(members.start.call(transformer, controllerObject));
+      started.resolve(apply(members.start, transformer, [controllerObject]));
     }
 
     get readable() { return check(streams, this).readable; }

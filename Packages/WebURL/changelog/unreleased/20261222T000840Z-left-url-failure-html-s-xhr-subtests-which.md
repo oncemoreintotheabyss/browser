@@ -1,0 +1,1 @@
+- Left url/failure.html's XHR subtests, which Fetch reports, out of WebURL's share of the file.

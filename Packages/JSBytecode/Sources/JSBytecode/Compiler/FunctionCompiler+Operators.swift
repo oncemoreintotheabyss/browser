@@ -160,7 +160,8 @@ extension FunctionCompiler {
     switch tree[inner].kind {
     case .memberExpression(let object, let property, let isComputed, _):
       if case .superExpression = tree[object].kind {
-        throw error("super is not supported yet", at: object)
+        try compileSuperDelete(property, isComputed: isComputed)
+        return
       }
       let mark = nextRegister
       let base = try compileOperand(object)

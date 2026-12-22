@@ -1,0 +1,1 @@
+- Ran delete super.x, which throws a ReferenceError.

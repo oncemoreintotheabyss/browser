@@ -115,6 +115,18 @@ extension FunctionCompiler {
     release(to: mark)
   }
 
+  /// `delete super.name` and `delete super[key]`: the super reference is
+  /// evaluated, and then deleting it is a ReferenceError (13.5.1.2).
+  mutating func compileSuperDelete(_ property: JSNodeID, isComputed: Bool)
+    throws(JSCompileError)
+  {
+    let mark = nextRegister
+    _ = try evaluateSuperReference(property, isComputed: isComputed)
+    let message = constant(.string(Array("Cannot delete a super property".utf16)))
+    emit(.throwReferenceError(message))
+    release(to: mark)
+  }
+
   /// The steps of SuperProperty's evaluation in their order: GetThisBinding,
   /// the key's expression, then GetSuperBase (in MakeSuperPropertyReference).
   /// The key is converted later, by GetValue or PutValue.

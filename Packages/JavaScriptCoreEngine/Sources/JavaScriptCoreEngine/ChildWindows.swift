@@ -39,12 +39,27 @@ final class ChildWindows {
   /// How many of the document's iframes have a window.
   var count: Int { windows.count }
 
+  /// The iframes with a window, in tree order: the window's document-tree child navigables.
+  private var order: [NodeID] = []
+
+  /// How many indexed properties the window has, which the bindings bring up to `count`.
+  var indexedCount = 0
+
+  /// The global object of the window of the iframe at `index` in tree order, if there is one.
+  ///
+  /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#accessing-other-browsing-contexts
+  func window(at index: Int) -> JSValue? {
+    guard order.indices.contains(index) else { return nil }
+    return window(of: order[index])
+  }
+
   /// Gives each iframe connected to `host`'s document a window and detaches the windows of
   /// those no longer connected. Returns the iframes that got a window, in tree order.
   func update(host: DocumentHost, parent: JSValue) -> [NodeID] {
     guard mayHaveFrames, let document = host.document else { return [] }
     let connected = host.tree.dom.elements(
       withLocalName: "iframe", namespace: .htmlNamespace, in: document)
+    order = connected
     let stillConnected = Set(connected)
     for (element, realm) in windows where !stillConnected.contains(element) {
       realm.detach()
@@ -62,6 +77,7 @@ final class ChildWindows {
   func detachAll() {
     for realm in windows.values { realm.detach() }
     windows = [:]
+    order = []
     navigations = [:]
   }
 

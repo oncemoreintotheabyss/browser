@@ -18,6 +18,13 @@ import Testing
     )
   }
 
+  @Test func theWindowNamesItsChildWindowsByIndexInTreeOrder() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("frame-indices.js")
+
+    #expect(page.messages == ["undefined", "true true undefined true", "true undefined"])
+  }
+
   @Test func aChildWindowResolvesURLsAgainstItsCreatorsBaseURL() throws {
     let fetcher = ManualFetcher()
     let page = DocumentPage(

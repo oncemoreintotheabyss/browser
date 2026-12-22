@@ -11,6 +11,10 @@ extension DOMBindings {
       .object(arguments.node(0).flatMap { self.childWindows.window(of: $0) })
     }
     define("frameCount") { _ in .number(self.childWindows.count) }
+    define("frameAt") { arguments in
+      let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
+      return .object(self.childWindows.window(at: index))
+    }
   }
 
   /// Gives each newly connected iframe its window and processes its attributes, as HTML's
@@ -20,6 +24,10 @@ extension DOMBindings {
   /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element:html-element-post-connection-steps
   func updateFrames() {
     let added = childWindows.update(host: host, parent: context.globalObject)
+    if childWindows.indexedCount != childWindows.count {
+      childWindows.indexedCount = childWindows.count
+      shared.invokeMethod("refreshFrameIndices", withArguments: [childWindows.count])
+    }
     for element in added {
       processFrameAttributes(of: element, isInitialInsertion: true)
     }
@@ -98,5 +106,9 @@ extension DOMBindings {
   func detach() {
     shared.setValue(true, forProperty: "detached")
     childWindows.detachAll()
+    if childWindows.indexedCount != 0 {
+      childWindows.indexedCount = 0
+      shared.invokeMethod("refreshFrameIndices", withArguments: [0])
+    }
   }
 }

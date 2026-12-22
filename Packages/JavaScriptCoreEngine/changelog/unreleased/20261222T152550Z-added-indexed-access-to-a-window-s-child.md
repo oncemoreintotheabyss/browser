@@ -1,0 +1,1 @@
+- Added indexed access to a window's child windows: window[0] and up name the windows of its iframes in tree order.

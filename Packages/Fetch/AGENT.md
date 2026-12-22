@@ -50,7 +50,7 @@ Test support, the `WPTPageFetching` library, for other packages' test targets on
 - `WPTServerError`, what they throw.
 - `PageHeaderRules`: Fetch's header rules as `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
 
-Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), `WebSecurity` (`CSPList`, `CSPRequest`, `InsecureRequestsPolicy`, `MixedContent`, `HSTSStore`), `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`), `HPACK` (HTTP/2 header compression), `Infra` (forgiving-base64, isomorphic decode and encode, ASCII whitespace), and `Zstandard` (`ZstandardDecoder`, for `zstd`).
+Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), `WebSecurity` (`CSPList`, `CSPRequest`, `InsecureRequestsPolicy`, `MixedContent`, `HSTSStore`), `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`), `HPACK` (HTTP/2 header compression), `Infra` (forgiving-base64, isomorphic decode and encode, ASCII whitespace), `TextEncoding` (decoding a body ORB checks as a script), and `Zstandard` (`ZstandardDecoder`, for `zstd`).
 Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), Compression (DEFLATE and Brotli), and Network.framework from the system.
 
 ## Conformance

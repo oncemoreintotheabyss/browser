@@ -28,6 +28,7 @@ let package = Package(
     .package(path: "../Infra"),
     .package(path: "../MIMESniffing"),
     .package(path: "../QPACK"),
+    .package(path: "../TextEncoding"),
     .package(path: "../WebSecurity"),
     .package(path: "../WebURL"),
     .package(path: "../Zstandard"),
@@ -46,15 +47,14 @@ let package = Package(
     .package(path: "../JavaScriptCoreEngine"),
     // WPTPageFetching and the tests: what a page fetches through.
     .package(path: "../ScriptEngineInterface"),
-    .package(path: "../TextEncoding"),
     .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
       name: "Fetch",
       dependencies: [
-        "Cookies", "HPACK", "Infra", "MIMESniffing", "QPACK", "WebSecurity", "WebURL",
-        "Zstandard",
+        "Cookies", "HPACK", "Infra", "MIMESniffing", "QPACK", "TextEncoding", "WebSecurity",
+        "WebURL", "Zstandard",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

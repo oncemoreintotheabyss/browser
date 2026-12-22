@@ -10,6 +10,10 @@ import ScriptEngineInterface
 extension DOMBindings {
   func installFetchFunctions() {
     define("hasFetcher") { _ in .boolean(self.host.fetcher != nil) }
+    // `blocksAsMixedContent(url)`: whether the page blocks a request to `url` before it goes out.
+    define("blocksAsMixedContent") { arguments in
+      .boolean(self.host.fetcher?.blocksAsMixedContent(arguments.string(0)) ?? false)
+    }
     // `fetch(fields, headers, body, answer)`: `fields` is the method, URL, mode, credentials,
     // cache, redirect, referrer, referrer policy, integrity, and optionally "true" for the
     // use-CORS-preflight and use-URL-credentials flags, then for a `blob:` URL that names a

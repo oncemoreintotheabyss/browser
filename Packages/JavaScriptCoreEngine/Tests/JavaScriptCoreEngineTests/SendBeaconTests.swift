@@ -33,6 +33,16 @@ import Testing
     #expect(requests.map(\.body) == [[1, 2], Array("hi".utf8)])
   }
 
+  @Test func sendBeaconReturnsFalseForAURLThePageBlocksAsMixedContent() throws {
+    let fetcher = ManualFetcher()
+    fetcher.mixedContentURLs = ["http://example.org/beacon"]
+    let page = makePage(fetcher: fetcher)
+    try page.run("send-beacon-mixed-content.js")
+
+    #expect(page.messages == ["false true"])
+    #expect(fetcher.requests.map(\.url) == ["https://example.org/beacon"])
+  }
+
   @Test func withoutFetchNavigatorHasNoSendBeaconButItsFixedMembers() throws {
     let page = DocumentPage("bindings.html")
     try page.run("no-send-beacon.js")

@@ -67,6 +67,8 @@
           if (bytes.length > keepaliveQuota) return false;
           if (type !== null && !native.isNoCORSSafelistedRequestHeader("Content-Type", type)) mode = "cors";
         }
+        // Chromium does not queue a beacon its page would block as mixed content, and says so.
+        if (native.blocksAsMixedContent(href)) return false;
         const init = { method: "POST", keepalive: true, credentials: "include", mode };
         if (body !== null) init.body = body;
         const request = new bindings.interfaces.Request(href, init);

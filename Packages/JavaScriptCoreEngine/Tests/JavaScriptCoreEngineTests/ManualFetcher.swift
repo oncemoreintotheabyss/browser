@@ -23,6 +23,13 @@ final class ManualFetcher: ResourceFetching {
     return synchronousAnswer
   }
 
+  /// The URLs the page blocks as mixed content: none until a test sets them.
+  var mixedContentURLs: Set<String> = []
+
+  func blocksAsMixedContent(_ url: String) -> Bool {
+    mixedContentURLs.contains(url)
+  }
+
   /// Answers the request at `index` with `response`, or with a network error for nil.
   func answer(_ index: Int, with response: ResourceResponse?) {
     completions[index](response)

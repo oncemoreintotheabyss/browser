@@ -1,0 +1,15 @@
+script [0..<91] []
+  - function a @9 []
+  - var arguments implicit []
+  function [0..<62] [needsArgumentsObject]
+    - arguments arguments implicit [read]
+    block [15..<42] []
+      - function arguments @26 []
+      function [17..<40] []
+        - arguments arguments implicit []
+  block [63..<90] []
+    - function arguments @74 [] annexB -> var arguments implicit []
+    function [65..<88] []
+      - arguments arguments implicit []
+references:
+  arguments @50 read -> arguments implicit

@@ -1,2 +1,0 @@
-(harness)
-Test referer header http://web-platform.test:8000/beacon/resources/

@@ -1,0 +1,1 @@
+- The WPT page fetcher tells sendBeacon() which URLs its page blocks as mixed content.

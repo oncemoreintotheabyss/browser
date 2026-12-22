@@ -58,6 +58,14 @@ public final class WPTPageFetcher: ResourceFetching {
       metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder))
   }
 
+  /// Whether `Fetcher` would block a request from the page to `url` as mixed content: a
+  /// beacon from an `https` page to an `http` URL, which `sendBeacon()` then does not send.
+  public func blocksAsMixedContent(_ url: String) -> Bool {
+    guard let parsed = WebURL(url) else { return false }
+    return client.mixedContent.shouldBlockRequest(
+      currentURL: parsed, destination: .none, isTopLevelNavigation: false)
+  }
+
   public func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {

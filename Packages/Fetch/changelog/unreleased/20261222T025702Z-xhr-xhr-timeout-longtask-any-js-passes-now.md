@@ -1,0 +1,1 @@
+- xhr/xhr-timeout-longtask.any.js passes, now that pages have performance.now().

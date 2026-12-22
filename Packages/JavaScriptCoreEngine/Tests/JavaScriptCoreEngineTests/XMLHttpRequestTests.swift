@@ -6,7 +6,8 @@ import Testing
   private func makePage(fetcher: ManualFetcher?, timers: ManualTimers? = nil) -> DocumentPage {
     DocumentPage(
       "bindings.html", timers: timers, headerRules: FakeHeaderRules(), urls: PageURLs(),
-      fetcher: fetcher, mimeTypes: PageMIMETypes(), url: "https://example.org/dir/page.html")
+      fetcher: fetcher, forms: PageForms(), mimeTypes: PageMIMETypes(),
+      url: "https://example.org/dir/page.html")
   }
 
   @Test func sendHandsTheRequestToThePageFetcher() throws {
@@ -32,7 +33,7 @@ import Testing
     #expect(fetcher.requests.map(\.usesCORSPreflight) == [true, false, false, false])
   }
 
-  @Test func anAuthorsCharsetBecomesUTF8ForAStringBody() throws {
+  @Test func anAuthorsCharsetBecomesUTF8ForAStringOrURLSearchParamsBody() throws {
     let fetcher = ManualFetcher()
     try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-content-type-charset.js")
 
@@ -42,6 +43,7 @@ import Testing
     #expect(
       types == [
         "text/plain;charset=UTF-8", "text/plain;charset=utf-8", "text/plain;charset=latin1",
+        "application/xml;charset=UTF-8",
       ])
   }
 

@@ -47,6 +47,16 @@ import Testing
     #expect(page.messages.last == "child https://example.org/dir/child.html true true null true 1")
   }
 
+  @Test func iframesTheParserInsertedGetWindowsBeforeTheNextScriptRuns() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "frames.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frames-in-markup.js")
+
+    #expect(page.messages == ["true body 2 true"])
+    #expect(frames.sources == [.url("https://example.org/dir/child.html")])
+  }
+
   @Test func aNavigationTheIframeAbandonedLoadsNothing() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

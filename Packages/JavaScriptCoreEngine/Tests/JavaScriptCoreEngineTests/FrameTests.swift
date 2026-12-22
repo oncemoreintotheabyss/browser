@@ -40,6 +40,17 @@ import Testing
       ])
   }
 
+  @Test func aRemovedIframesWindowsFirePagehideAndUnloadInnermostFirst() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("frame-unload.js")
+
+    #expect(
+      page.messages == [
+        "inner pagehide PageTransitionEvent false true, inner unload false, "
+          + "outer pagehide PageTransitionEvent false true, outer unload true"
+      ])
+  }
+
   @Test func aChildWindowResolvesURLsAgainstItsCreatorsBaseURL() throws {
     let fetcher = ManualFetcher()
     let page = DocumentPage(

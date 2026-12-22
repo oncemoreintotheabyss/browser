@@ -33,8 +33,9 @@ What exists:
   The immutable ArrayBuffer proposal's `immutable`, `sliceToImmutable`, and `transferToImmutable`, with the TypeError every writer (typed array methods in write mode, `set`, `setFromBase64`, `setFromHex`, DataView setters, `transfer`, detaching) throws on an immutable buffer.
 - `SharedArrayBuffer`, growable, with @@species, `grow`, `slice`, and the `byteLength`, `growable`, and `maxByteLength` accessors.
   With one agent its block is an ordinary `ArrayBufferData` marked `isShared`; typed arrays and DataView take it like any buffer.
-- `Atomics` with `add`, `and`, `compareExchange`, `exchange`, `isLockFree`, `load`, `notify`, `or`, `pause`, `store`, `sub`, `wait`, and `xor` on integer typed arrays, over shared or unshared buffers.
-  With one agent, `notify` finds no waiters and `wait` sleeps out its timeout (see the decisions on blocking).
+- `Atomics` with `add`, `and`, `compareExchange`, `exchange`, `isLockFree`, `load`, `notify`, `or`, `pause`, `store`, `sub`, `wait`, `waitAsync`, and `xor` on integer typed arrays, over shared or unshared buffers.
+  With one agent, `wait` sleeps out its timeout (see the decisions on blocking), and `notify` finds only `waitAsync`'s waiters, whose promises it fulfills at once rather than in a job.
+  A `waitAsync` timeout never fires: the runtime has no timeout jobs yet (#2261).
   With one agent a plain read and write of the block is atomic.
   `wait`, `waitAsync`, and `notify` are not here.
 - `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the twelve constructors from `Int8Array` to `BigUint64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views.

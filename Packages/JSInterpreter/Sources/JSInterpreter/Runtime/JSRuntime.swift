@@ -51,6 +51,9 @@ public struct JSRuntime: ~Copyable {
   var keptObjects: [PersistentRoot] = []
   /// Every FinalizationRegistry, weakly, for `runFinalizationCleanup`.
   var finalizationRegistries: [WeakReference] = []
+  /// The waiters of every location's waiter list, oldest first: only
+  /// `Atomics.waitAsync` adds any, since no other agent can wait.
+  var atomicsWaiters: [AtomicsWaiter] = []
   /// Compiled regular expressions, one per distinct source and flags; a
   /// RegExp object's internal slots hold its matcher's position here.
   var regExpMatchers = RegExpMatcherTable()

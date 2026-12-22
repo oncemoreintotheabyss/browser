@@ -16,7 +16,7 @@ extension TestharnessPage {
     await slots.take()
     do {
       let results = try await run(
-        engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
+        engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
         computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
         base64: PageBase64(), fetcher: fetcher)

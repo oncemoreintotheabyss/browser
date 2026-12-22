@@ -11,7 +11,7 @@ enum PageBlobTypes {
   static func types(of inputs: [String]) throws -> [[String]] {
     var messages: [String] = []
     let host = DocumentHost(
-      selectors: NoPageSelectors(), computedStyle: NoPageComputedStyle(),
+      selectors: PageSelectors(), computedStyle: NoPageComputedStyle(),
       encodings: PageEncodings())
     let realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { messages.append($0.text) }, document: host)

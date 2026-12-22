@@ -152,7 +152,7 @@ extension FunctionCompiler {
   mutating func writeOuter(_ outer: OuterBinding, from value: Register) {
     let access = outerAccess(depth: outer.depth, slot: outer.binding.slot)
     let bindingName = name(outer.binding.name)
-    if outer.binding.kind == .lexical || outer.binding.kind == .constant {
+    if outer.binding.kind != .variable && outer.binding.kind != .functionName {
       let mark = nextRegister
       let current = allocate()
       emit(.getSlot(current, access.environment, access.hops, access.slot))
@@ -160,7 +160,7 @@ extension FunctionCompiler {
       release(to: mark)
     }
     switch outer.binding.kind {
-    case .variable, .lexical:
+    case .variable, .lexical, .parameter:
       emit(.setSlot(access.environment, access.hops, access.slot, value))
     case .constant: emit(.throwConstantAssignment(bindingName))
     case .functionName: if isStrict { emit(.throwConstantAssignment(bindingName)) }

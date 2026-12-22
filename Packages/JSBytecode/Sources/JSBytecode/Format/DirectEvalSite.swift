@@ -17,6 +17,9 @@ public struct DirectEvalSite: Hashable, Sendable {
   /// Whether the call is in tail position in strict code, so that, when the
   /// callee is not %eval%, it is a `tailCall`.
   public var isInTailPosition = false
+  /// Whether the call is in a function's parameter list, where eval code
+  /// may not declare `arguments`.
+  public var isInParameters = false
   /// Whether the caller's variable environment is the global environment:
   /// sloppy mode eval code's `var` and function declarations are then
   /// global bindings, as indirect eval's are.
@@ -102,6 +105,10 @@ public enum DirectEvalBindingKind: String, Hashable, Sendable {
   case variable
   /// A `let` or a `class`: checked for its temporal dead zone.
   case lexical
+  /// A parameter: checked, since one of a list with defaults is in its
+  /// temporal dead zone until its element runs, but eval code may declare
+  /// a `var` of its name.
+  case parameter
   /// A `const` or a class's own name: checked, and never assigned.
   case constant
   /// A named function expression's own name: assigning it does nothing in

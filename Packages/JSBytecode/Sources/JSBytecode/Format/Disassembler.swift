@@ -92,6 +92,7 @@ extension CodeBlock {
     }
     var words = [site.isStrict ? "strict" : "sloppy"]
     if site.isInTailPosition { words.append("tail") }
+    if site.isInParameters { words.append("parameters") }
     if site.declaresVariablesGlobally { words.append("global") }
     words += allowanceNames(site.allowances)
     return ([words.joined(separator: " ") + " in \(site.environment):"] + scopes)

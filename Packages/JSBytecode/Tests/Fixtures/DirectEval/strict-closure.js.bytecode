@@ -44,4 +44,4 @@ script "" [strict, usesThis] length 0 parameters 0 registers 5
           n0 = arguments
           n1 = inner
           n2 = eval
-          e0 = strict tail newTarget in r4: {arguments 0 variable} {inner 0 functionName} {parameter 0 lexical, counter 1 lexical, limit 2 constant}
+          e0 = strict tail newTarget in r4: {arguments 0 variable} {inner 0 functionName} {parameter 0 parameter, counter 1 lexical, limit 2 constant}

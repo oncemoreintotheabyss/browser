@@ -48,7 +48,7 @@ What exists:
 - `eval` as indirect eval (#867), through JSBytecode's `compileIndirectEval`: a construct the compiler does not support yet throws an `Error`, never a SyntaxError.
 - Direct eval: a `directEval` instruction whose callee is the realm's %eval% compiles its argument with JSBytecode's `compileDirectEval` against the instruction's site, and runs it as an arrow function made at the call would, with the caller's `this`, `new.target`, home object, and innermost environment.
   Sloppy direct eval's `var`s and functions in a function go in an eval variables object (no prototype) in a slot of the function's variable environment, made by `evalVariables` and filled by `declareEvalVariable`; references are asked of it as of a `with` object.
-  EvalDeclarationInstantiation's SyntaxErrors are #2130.
+  A `JSCompileError` with `isSyntaxError` (EvalDeclarationInstantiation's conflicts) is thrown as a SyntaxError.
 
 ## Contract
 

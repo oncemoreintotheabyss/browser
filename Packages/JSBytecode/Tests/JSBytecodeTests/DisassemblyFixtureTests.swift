@@ -24,7 +24,13 @@ import Testing
     let source = try String(
       contentsOf: Self.fixtures.appending(path: relativePath), encoding: .utf8)
     let expectedURL = Self.fixtures.appending(path: relativePath + ".bytecode")
-    let actual = try Self.compile(source, at: relativePath).disassembly()
+    let actual: String
+    do {
+      actual = try Self.compile(source, at: relativePath).disassembly()
+    } catch let error as JSCompileError where error.isSyntaxError {
+      // Direct eval code its scope makes a SyntaxError.
+      actual = "SyntaxError: \(error.message)\n"
+    }
     guard let expected = try? String(contentsOf: expectedURL, encoding: .utf8) else {
       if ProcessInfo.processInfo.environment["JSBYTECODE_RECORD_FIXTURES"] == "1" {
         try actual.write(to: expectedURL, atomically: true, encoding: .utf8)

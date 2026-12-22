@@ -81,6 +81,7 @@ extension JSRuntime {
       return try JSCompiler.compileDirectEval(
         tree, analysis: JSScopeAnalysis(tree: tree), source: source, site: site)
     } catch {
+      if error.isSyntaxError { throw makeError(.syntaxError, error.message) }
       throw makeError(.error, "Not supported in eval code yet: \(error.message)")
     }
   }

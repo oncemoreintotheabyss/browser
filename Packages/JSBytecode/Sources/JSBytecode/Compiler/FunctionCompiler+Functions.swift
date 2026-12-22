@@ -73,12 +73,14 @@ extension FunctionCompiler {
     _ = enterScopes(openedBy: node)
     try initializeFunctionScope(isSimple: isSimple)
     if isSimple { mapArguments(positional) }
+    isCompilingParameters = !isSimple
     if !isSimple { try bindParameters(Array(positional)) }
     if hasRest, case .restElement(let target) = tree[parameters[parameters.count - 1]].kind {
       let rest = allocate()
       code.restRegister = rest
       try bindPattern(target, from: rest, mode: .initialize)
     }
+    isCompilingParameters = false
     let bodyStart = try compileBody(function)
     finishAsyncFunction(from: asyncStart ?? bodyStart)
     finishClosureEnvironment()

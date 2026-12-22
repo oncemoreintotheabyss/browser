@@ -65,7 +65,9 @@ import Testing
   @Test func decodesByByteOrderMarkThenCharset() {
     #expect(ScriptText.decode([0xFF, 0xFE, 0x61, 0x00], charset: nil) == "a")
     #expect(ScriptText.decode([0x61, 0x00], charset: "utf-16") == "a")
-    #expect(ScriptText.decode([0xE9], charset: nil) == "\u{E9}")
+    #expect(ScriptText.decode([0xE9], charset: nil) == "\u{FFFD}")
+    #expect(ScriptText.decode([0xE9], charset: "windows-1252") == "\u{E9}")
+    #expect(ScriptText.decode([0x82, 0xA0], charset: "shift_jis") == "\u{3042}")
   }
 
   @Test func tellsJSONFromScript() {

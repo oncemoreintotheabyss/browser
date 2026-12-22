@@ -1,0 +1,1 @@
+- ORB decodes a body it checks as a script with TextEncoding, honoring every charset label.

@@ -1,0 +1,1 @@
+- Shared AbortSignal, AbortController, and Event state across realms, so a frame's fetch can follow its parent's signal.

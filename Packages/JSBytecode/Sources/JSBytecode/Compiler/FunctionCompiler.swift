@@ -43,6 +43,9 @@ struct FunctionCompiler {
   /// How many `try` blocks with a `catch` enclose the code being compiled:
   /// a call inside one is never in tail position.
   var catchingDepth = 0
+  /// Whether the code being compiled is the function's parameter list with
+  /// defaults or patterns.
+  var isCompilingParameters = false
   /// What a direct eval in this function's code may contain.
   var directEvalAllowances: DirectEvalAllowances = []
 

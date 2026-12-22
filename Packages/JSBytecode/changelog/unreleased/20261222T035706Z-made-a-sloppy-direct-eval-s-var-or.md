@@ -1,0 +1,1 @@
+- Made a sloppy direct eval's var or function a SyntaxError where a lexical binding between it and its variable environment, or in a parameter list a parameter or arguments, has the name.

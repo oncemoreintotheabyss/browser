@@ -1,2 +1,0 @@
-eval-var-scope-syntax-err.js sloppy
-named-eval-var-scope-syntax-err.js sloppy

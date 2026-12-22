@@ -71,6 +71,7 @@ public enum JSCompiler {
     }
     let unit = CompilationUnit(tree: tree, analysis: analysis, source: source, directEvalSite: site)
     let strict = isStrict || site.isStrict
+    if !strict { try checkEvalDeclarations(unit, site: site) }
     var compiler = FunctionCompiler(
       unit: unit, kind: .script, functionScope: analysis.rootScope, outerScopes: [],
       isStrict: strict)

@@ -23,10 +23,11 @@ extension FunctionCompiler {
     let environment = currentEnvironment()
     let scopes =
       environmentChain().map { describeForDirectEval($0) } + (unit.directEvalSite?.scopes ?? [])
-    code.directEvalSites.append(
-      DirectEvalSite(
-        isStrict: isStrict, environment: environment, scopes: scopes,
-        declaresVariablesGlobally: declaresVariablesGlobally, allowances: directEvalAllowances))
+    var site = DirectEvalSite(
+      isStrict: isStrict, environment: environment, scopes: scopes,
+      declaresVariablesGlobally: declaresVariablesGlobally, allowances: directEvalAllowances)
+    site.isInParameters = isCompilingParameters
+    code.directEvalSites.append(site)
     return DirectEvalSiteIndex(UInt16(code.directEvalSites.count - 1))
   }
 
@@ -68,14 +69,13 @@ extension FunctionCompiler {
       isWith: false, bindings: bindings, evalVariablesSlot: unit.evalVariablesSlots[scope])
   }
 
-  /// How eval code may use a binding of each kind. A parameter is checked:
-  /// one of a list with defaults is in its temporal dead zone until its
-  /// element runs. Private names are reached only through syntax eval code
-  /// does not have yet.
+  /// How eval code may use a binding of each kind. Private names are
+  /// reached only through syntax eval code does not have yet.
   static func directEvalKind(of kind: JSBindingKind) -> DirectEvalBindingKind? {
     switch kind {
     case .arguments, .catchParameter, .function, .var: .variable
-    case .class, .let, .parameter: .lexical
+    case .class, .let: .lexical
+    case .parameter: .parameter
     case .awaitUsing, .className, .const, .import, .using: .constant
     case .functionName: .functionName
     case .privateName: nil

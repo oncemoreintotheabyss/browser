@@ -1,9 +1,5 @@
 derived-class-return-override-catch-finally-arrow.js sloppy
 derived-class-return-override-catch-finally-arrow.js strict
-derived-class-return-override-catch-super.js sloppy
-derived-class-return-override-catch-super.js strict
-derived-class-return-override-catch.js sloppy
-derived-class-return-override-catch.js strict
 derived-class-return-override-finally-super-arrow.js sloppy
 derived-class-return-override-finally-super-arrow.js strict
 derived-class-return-override-for-of-arrow.js sloppy

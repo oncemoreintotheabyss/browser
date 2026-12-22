@@ -1,0 +1,1 @@
+- Compiled direct eval code's private names against the classes around the eval.

@@ -113,10 +113,19 @@ extension FunctionCompiler {
   /// The caller's binding an identifier no scope of the tree declares
   /// names, if it has one.
   func outerBinding(ofIdentifier node: JSNodeID) -> OuterBinding? {
-    guard let site = unit.directEvalSite, case .identifier(let nameID) = tree[node].kind else {
-      return nil
-    }
-    let name = Array(tree.name(nameID).utf16)
+    guard case .identifier(let nameID) = tree[node].kind else { return nil }
+    return outerBinding(named: Array(tree.name(nameID).utf16))
+  }
+
+  /// The caller's private name a `privateName` node no class of the tree
+  /// declares names, if it has one.
+  func outerBinding(ofPrivateName node: JSNodeID) -> OuterBinding? {
+    guard case .privateName(let nameID) = tree[node].kind else { return nil }
+    return outerBinding(named: Array(("#" + tree.name(nameID)).utf16))
+  }
+
+  private func outerBinding(named name: [UInt16]) -> OuterBinding? {
+    guard let site = unit.directEvalSite else { return nil }
     for (depth, scope) in site.scopes.enumerated() {
       if let binding = scope.bindings.first(where: { $0.name == name }) {
         return OuterBinding(depth: depth, binding: binding)
@@ -142,7 +151,7 @@ extension FunctionCompiler {
   mutating func readOuter(_ outer: OuterBinding, into destination: Register) {
     let access = outerAccess(depth: outer.depth, slot: outer.binding.slot)
     emit(.getSlot(destination, access.environment, access.hops, access.slot))
-    if outer.binding.kind != .variable {
+    if outer.binding.kind != .variable && outer.binding.kind != .privateName {
       emit(.checkInitialized(destination, name(outer.binding.name)))
     }
   }
@@ -162,7 +171,7 @@ extension FunctionCompiler {
     switch outer.binding.kind {
     case .variable, .lexical, .parameter:
       emit(.setSlot(access.environment, access.hops, access.slot, value))
-    case .constant: emit(.throwConstantAssignment(bindingName))
+    case .constant, .privateName: emit(.throwConstantAssignment(bindingName))
     case .functionName: if isStrict { emit(.throwConstantAssignment(bindingName)) }
     }
   }

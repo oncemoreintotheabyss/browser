@@ -70,7 +70,8 @@ extension JSRuntime {
       isStrict: site.isStrict, allowsNewTarget: allowances.contains(.newTarget),
       allowsSuperProperty: allowances.contains(.superProperty),
       allowsSuperCall: allowances.contains(.superCall),
-      forbidsArguments: allowances.contains(.forbidsArguments))
+      forbidsArguments: allowances.contains(.forbidsArguments),
+      privateNames: Self.privateNames(visibleAt: site))
     let tree: JSSyntaxTree
     do {
       tree = try JSParser(source: source, sourceType: .script, evalOptions: options).parse()
@@ -84,5 +85,17 @@ extension JSRuntime {
       if error.isSyntaxError { throw makeError(.syntaxError, error.message) }
       throw makeError(.error, "Not supported in eval code yet: \(error.message)")
     }
+  }
+
+  /// The private names of the classes around a direct eval, without their
+  /// `#` (PerformEval's privateIdentifiers).
+  private static func privateNames(visibleAt site: DirectEvalSite) -> Set<String> {
+    var names: Set<String> = []
+    for scope in site.scopes {
+      for binding in scope.bindings where binding.kind == .privateName {
+        names.insert(String(decoding: binding.name.dropFirst(), as: UTF16.self))
+      }
+    }
+    return names
   }
 }

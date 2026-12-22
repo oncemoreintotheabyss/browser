@@ -55,13 +55,19 @@ extension FunctionCompiler {
   }
 
   /// Reads the Private Name a `privateName` node names: a use (`a.#x`,
-  /// `#x in a`) or a class element's key.
+  /// `#x in a`) or a class element's key. In direct eval code, a name no
+  /// class of the tree declares is one of its caller's classes'.
   mutating func compilePrivateName(_ node: JSNodeID, into destination: Register)
     throws(JSCompileError)
   {
-    guard let binding = analysis.reference(at: node)?.binding ?? analysis.binding(declaredBy: node)
-    else { throw error("A private name no class declares", at: node) }
-    try readBinding(binding, into: destination, checked: false, at: node)
+    if let binding = analysis.reference(at: node)?.binding ?? analysis.binding(declaredBy: node) {
+      try readBinding(binding, into: destination, checked: false, at: node)
+      return
+    }
+    guard let outer = outerBinding(ofPrivateName: node) else {
+      throw error("A private name no class declares", at: node)
+    }
+    readOuter(outer, into: destination)
   }
 
   /// `object.#x`, with the object already evaluated.

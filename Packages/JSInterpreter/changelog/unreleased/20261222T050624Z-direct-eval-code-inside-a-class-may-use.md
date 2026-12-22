@@ -1,0 +1,1 @@
+- Direct eval code inside a class may use the class's private names.

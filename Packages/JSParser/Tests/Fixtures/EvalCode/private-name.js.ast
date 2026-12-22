@@ -1,0 +1,10 @@
+program [0..<41] sourceType=script isStrict=false
+  body:
+    expressionStatement [20..<28] isDirective=false
+      expression: memberExpression [20..<27] isComputed=false isOptional=false
+        object: thisExpression [20..<24]
+        property: privateName [25..<27] name=x
+    expressionStatement [29..<40] isDirective=false
+      expression: binaryExpression [29..<39] operator=in
+        left: privateName [29..<31] name=x
+        right: thisExpression [35..<39]

@@ -1,0 +1,1 @@
+- Direct eval code may use the private names of the classes around it, given in `JSEvalOptions.privateNames`.

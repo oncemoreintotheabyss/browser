@@ -114,4 +114,7 @@ public enum DirectEvalBindingKind: String, Hashable, Sendable {
   /// A named function expression's own name: assigning it does nothing in
   /// sloppy mode code and throws in strict mode code.
   case functionName
+  /// A class's private name, listed with its `#`: eval code reaches it
+  /// only through `a.#x` and `#x in a`, and it is never assigned.
+  case privateName
 }

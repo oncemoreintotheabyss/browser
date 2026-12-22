@@ -21,6 +21,7 @@ JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular ex
 
 - `JSParser(source:sourceType:).parse()` returns a `JSSyntaxTree` or throws a `JSSyntaxError` for the first error.
   With `evalOptions` (`JSEvalOptions`) the source is direct eval code: strict if its caller is, and with `new.target`, `super.x`, and `super()` allowed and `arguments` forbidden as the caller's function allows.
+  Its `privateNames` are the private names of the classes around the eval, which its code may use; the analysis resolves such a use to no binding, so the compiler resolves it against the caller.
 - `JSSyntaxTree` is flat.
   `nodes` holds every `JSNode`; a node names its children by `JSNodeID` (an index into `nodes`) or `JSNodeList` (a slice of `listItems`).
   `root` is the `program`.
@@ -76,7 +77,6 @@ It is a side table keyed by `JSNodeID`, plain data like the tree:
   A line table built from the source is enough.
 - Which references to a lexical binding may run before its declaration (temporal dead zone checks).
   The analysis does not try to prove a check unnecessary.
-- Private names in direct eval code: a class's `#x` used in an eval inside it is an early error, because the parser does not know the names of the classes around the eval.
 - The name `*default*` for `export default function () {}` and `export default` expressions: the analysis makes no binding for an anonymous default export.
 
 ## Conformance

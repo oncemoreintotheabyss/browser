@@ -51,8 +51,11 @@ public final class WPTPageFetcher: ResourceFetching {
       javaScriptSyntax: javaScriptSyntax)
     guard let url = WebURL(pageURL) else { throw WPTServerError("\(pageURL) is not a URL") }
     self.pageURL = Self.moved(url, toRun: true, ports: ports)
-    let headers = WPTPageHeaders(path: url.path.serialized, wptFolder: wptFolder)
-    client = headers.client(pageURL: self.pageURL)
+    let path = url.path.serialized
+    let headers = WPTPageHeaders(path: path, wptFolder: wptFolder)
+    client = headers.client(
+      pageURL: self.pageURL,
+      metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder))
   }
 
   public func fetch(

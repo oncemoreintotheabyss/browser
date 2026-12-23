@@ -1,0 +1,1 @@
+- Added content-visibility to ComputedStyle and StyleProperty, as ContentVisibility.

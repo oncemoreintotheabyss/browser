@@ -186,6 +186,8 @@ struct WPTFetchClassesTests {
     "fetch/cross-origin-resource-policy/iframe-loads.html",
     "fetch/cross-origin-resource-policy/script-loads.html",
     "fetch/data-urls/navigate.window.js",
+    "fetch/metadata/generated/element-script.https.sub.html",
+    "fetch/metadata/generated/element-script.sub.html",
     "fetch/nosniff/script.html",
     "fetch/range/blob.any.js",
     "fetch/range/data.any.js",

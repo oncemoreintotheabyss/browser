@@ -1,0 +1,1 @@
+- Ran subresource-integrity/subresource-integrity.html: its script cases, through the script elements a page inserts.

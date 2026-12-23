@@ -1,0 +1,1 @@
+- Added FrameNavigation.sandboxesOrigin, for an iframe whose sandbox gives its document an opaque origin.

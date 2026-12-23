@@ -101,7 +101,7 @@ public struct TestharnessPage: Sendable {
   /// cookie call is waiting for one, except to fire a timer due within a few milliseconds.
   /// `referrerPolicy` is the policy the page's response's `Referrer-Policy` header gives its
   /// policy container, which its srcdoc documents inherit (#2413); the fetcher applies it to
-  /// the page's own requests.
+  /// the page's own requests. `images`, when given, decodes what its `img` elements fetch.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -116,6 +116,7 @@ public struct TestharnessPage: Sendable {
     base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
+    images: (any ImageDecoding)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
@@ -130,7 +131,7 @@ public struct TestharnessPage: Sendable {
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       cookieStore: cookies, styleDeclarations: styleDeclarations, frames: frames,
-      scripts: PageScriptElements(page: self, timers: timers, fetches: fetches))
+      scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
     offset.onChange = { run.advanceClock(to: $0) }

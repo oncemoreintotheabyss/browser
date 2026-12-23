@@ -1,0 +1,1 @@
+- Added run(images:), the page's image decoder for its img elements.

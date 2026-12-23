@@ -191,6 +191,16 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
   }
 
+  @Test func thePagesImagesDecodeThroughTheDecoderItsCallerGives() async throws {
+    let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
+    let results = try await page("images.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs(), encodings: PageEncodings(), images: TextSizeImages(),
+      fetcher: fetcher)
+
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
+  }
+
   @Test func anIframesDocumentIsFetchedByThePagesFetcher() async throws {
     let results = try await page("fetched-frames.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

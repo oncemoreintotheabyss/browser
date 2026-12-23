@@ -207,12 +207,16 @@ struct WPTFetchClassesTests {
     "fetch/metadata/generated/window-location.sub.html",
     "fetch/metadata/navigation.https.sub.html",
     "fetch/metadata/window-open.https.sub.html",
+    "fetch/nosniff/image.html",
     "fetch/nosniff/script.html",
+    "fetch/orb/tentative/compressed-image-sniffing.sub.html",
+    "fetch/orb/tentative/img-mime-types-coverage.tentative.sub.html",
     "fetch/range/blob.any.js",
     "fetch/range/data.any.js",
     "fetch/redirects/data.window.js",
     "fetch/security/dangling-markup/dangling-markup-mitigation-allowed-apis.https.html",
     "fetch/security/dangling-markup/dangling-markup-mitigation.tentative.html",
+    "fetch/stale-while-revalidate/stale-image.html",
     "fetch/stale-while-revalidate/stale-script.html",
   ]
 

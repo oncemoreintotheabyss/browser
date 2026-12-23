@@ -1,0 +1,1 @@
+- Test pages decode their images through Images, and nosniff/image.html, stale-while-revalidate/stale-image.html, and ORB's image pages run.

@@ -102,20 +102,32 @@ public final class WPTPageFetcher: ResourceFetching {
     let fetcher = fetcher
     let ports = ports
     streamed.task = Task { @MainActor in
-      let response = await fetcher.fetch(fetchRequest)
-      guard !Task.isCancelled else { return }
+      let (response, readAhead) = await Self.readingAhead(fetcher, fetchRequest)
+      guard !Task.isCancelled else {
+        readAhead.cancel()
+        return
+      }
       guard let head = Self.head(for: response, ports: ports) else {
         completion(nil)
         return
       }
-      let body =
-        response.type == .opaque
-        ? WPTStreamedBody(hiding: response.internalResponse?.body)
-        : WPTStreamedBody(response.body)
+      let body = WPTStreamedBody(readAhead)
       streamed.body = body
       completion(StreamedResourceResponse(head: head, body: body))
     }
     return streamed
+  }
+
+  /// The response, its body already being read ahead of the page off the main actor, so
+  /// that a synchronous request blocking the main thread does not keep it from being read.
+  private nonisolated static func readingAhead(_ fetcher: Fetcher, _ request: Request) async
+    -> (Response, WPTReadAhead)
+  {
+    let response = await fetcher.fetch(request)
+    guard response.type != .opaque else {
+      return (response, WPTReadAhead(hiding: response.internalResponse?.body))
+    }
+    return (response, WPTReadAhead(response.body))
   }
 
   /// How long a synchronous request may block the main thread before it is a network error.

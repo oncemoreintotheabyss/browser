@@ -21,7 +21,7 @@ Exposed to other packages:
   `supportedTypeIdentifiers`, `maximumPixelCount`.
 - `IncrementalImageDecoder`: `update(_:isFinal:)` with all the bytes so far, `status`, `metadata`, `currentImage()`.
   Not `Sendable`.
-- `DecodedImage`: `image` (a `CGImage`: RGBA, 8 bits per channel, premultiplied, sRGB, oriented), `metadata`, `orientation`, `naturalDimensions`, `byteCount`.
+- `DecodedImage`: `image` (a `CGImage`: RGBA, 8 bits per channel, premultiplied, sRGB, oriented), `metadata`, `orientation`, `naturalDimensions`, `byteCount`, and `unpremultipliedPixels` (`image`'s pixels as a canvas's `getImageData()` gives them: RGBA, 8 bits per channel, not premultiplied, rows packed).
 - `ImageMetadata`: `typeIdentifier`, `pixelDimensions` (as stored), `orientation`, `exifResolution`, `hasAlpha`, `colorProfileName`, `frameCount`, and `naturalDimensions(orientation:)`, HTML's natural size in CSS pixels at density 1.
 - `ImageDimensions`, `EXIFOrientation`, `EXIFResolution`, `CSSImageOrientation` (`fromImage`, `none`), `ImageDecodingError` (`unsupportedType`, `undecodable`, `tooLarge`).
 - `AnimationDecoder`: `init?(_:orientation:)` (`nil` for an image that is not animated), `timeline`, `frameCount`, `frame(at:)`.

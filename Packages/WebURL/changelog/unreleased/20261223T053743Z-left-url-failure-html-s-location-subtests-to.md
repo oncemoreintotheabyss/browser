@@ -1,0 +1,1 @@
+- Left url/failure.html's Location subtests to Fetch, which runs them.

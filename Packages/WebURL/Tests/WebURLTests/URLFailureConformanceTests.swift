@@ -6,9 +6,8 @@ import WebURL
 /// alone. For each case of `urltestdata.json` that fails with no base, it
 /// checks that the input cannot serve as a base, and that setting `href` to
 /// it fails and leaves the URL as it was. Fetch runs and reports the XHR,
-/// `sendBeacon()`, and `window.open()` subtests (#2040, #2121). The
-/// `Location` subtests need frames and are counted in its upstream total but
-/// not run.
+/// `sendBeacon()`, `window.open()`, and `Location` subtests (#2040, #2121,
+/// #2360).
 @Suite struct URLFailureConformanceTests {
   static let original = "http://user:pass@example.com:8080/path?query#fragment"
 
@@ -35,8 +34,9 @@ import WebURL
     let file = WPTTestFile(
       path: "url/failure.html", suiteFolder: WPTNotRunYetTests.directory.suiteFolder,
       fetchedFolders: WPTNotRunYetTests.fetchedFolders)
-    // Fetch runs these subtests against wptserve and reports them in this row (#2040, #2121).
-    let reportedByFetch = ["XHR: ", "sendBeacon(): ", "window.open(): "]
+    // Fetch runs these subtests against wptserve and reports them in this row (#2040, #2121,
+    // #2360).
+    let reportedByFetch = ["Location's href: ", "XHR: ", "sendBeacon(): ", "window.open(): "]
     let upstreamNames = try WPTSubtestCounter().count(file).names
     let upstreamTotal = upstreamNames.filter { name in
       !reportedByFetch.contains { name.hasPrefix($0) }

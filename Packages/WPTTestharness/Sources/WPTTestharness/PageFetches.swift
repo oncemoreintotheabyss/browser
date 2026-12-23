@@ -14,6 +14,8 @@ final class PageFetches: ResourceFetching {
   private var pending = 0
   private var answers: [Answer] = []
   private var waiting: CheckedContinuation<Void, Never>?
+  /// How many times the run has waited for an answer, so a deadline ends only its own wait.
+  private var waits = 0
 
   init(fetcher: any ResourceFetching) {
     self.fetcher = fetcher
@@ -64,15 +66,31 @@ final class PageFetches: ResourceFetching {
   /// Told how long the run waited for an answer, after the wait and before the answer runs.
   var onWaited: (@MainActor (Duration) -> Void)?
 
-  /// Hands the oldest answer to the realm, waiting for one first when none has come.
-  func deliverNext() async {
+  /// Hands the oldest answer to the realm, waiting for one first when none has come, until
+  /// `deadline` when one is given. False when no answer came.
+  @discardableResult
+  func deliverNext(until deadline: ContinuousClock.Instant? = nil) async -> Bool {
     if answers.isEmpty, pending > 0 {
       let start = ContinuousClock.now
+      waits += 1
+      let sleeper = deadline.map { sleep(until: $0, wait: waits) }
       await withCheckedContinuation { waiting = $0 }
+      sleeper?.cancel()
       onWaited?(ContinuousClock.now - start)
     }
-    guard !answers.isEmpty else { return }
+    guard !answers.isEmpty else { return false }
     answers.removeFirst().deliver()
+    return true
+  }
+
+  /// Ends wait number `wait` at `deadline`, unless an answer ended it first.
+  private func sleep(until deadline: ContinuousClock.Instant, wait: Int) -> Task<Void, Never> {
+    Task { @MainActor [weak self] in
+      guard (try? await Task.sleep(until: deadline, clock: .continuous)) != nil else { return }
+      guard let self, waits == wait else { return }
+      waiting?.resume()
+      waiting = nil
+    }
   }
 
   /// Counts one more answer to wait for, and returns the token its arrival gives back.

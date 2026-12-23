@@ -16,7 +16,7 @@ wptserve's `sub` pipe applies, as the server would, to a page or script whose fi
 Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `/resources/webidl2/lib/webidl2.js` (`PageScriptFiles.rewrites`, issue 1958).
 
 Timers run on a virtual clock (`VirtualTimers`), and the page's `Date.now()`, `new Date()`, and `performance.now()` move with it (`PageClock`); the real time the run waits for the network does not count (`PageClockOffset`).
-While a fetch waits for its answer the clock does not move, but timers already due fire (#2336).
+While a fetch waits for its answer the clock does not move, but timers already due fire (#2336), and so does a timer due within 10 ms once the page has waited 100 ms of real time for the network while it was next (#2257).
 
 An iframe's `src` or `srcdoc` loads into its window (`PageFrames`, issue 2220): a `src` is fetched through the run's fetcher when it has one, or read from the checkout as the server would serve it (with its substitutions; nothing for a `.py` handler or another site); the document is parsed with its scripts run by `PageScripts` in the window's realm, its own `testharnessreport.js` left out so only the page reports, `DOMContentLoaded` and `load` fire in it, and then the iframe's `load` fires, all as one task of the page's run.
 A `srcdoc` document's relative URLs resolve against the page's URL, not its parent's.

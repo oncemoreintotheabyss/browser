@@ -45,13 +45,42 @@ enum IntegrityMetadata {
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
   static func parse(_ metadata: String) -> [Item] {
-    metadata.unicodeScalars.split(whereSeparator: \.isASCIIWhitespace).compactMap {
+    expressions(metadata).compactMap { expression in
+      guard let algorithm = Algorithm(token: expression.algorithm) else { return nil }
+      return Item(algorithm: algorithm, value: expression.value)
+    }
+  }
+
+  /// The Ed25519 public keys among the metadata's signature expressions (`ed25519-` and a
+  /// base64 key), each as written and as its 32 bytes. One whose value is not such a key is
+  /// left out.
+  ///
+  /// https://wicg.github.io/signature-based-sri/#parsing
+  static func signatureKeys(_ metadata: String) -> [SignatureKey] {
+    expressions(metadata).compactMap { expression in
+      guard expression.algorithm.asciiLowercased() == "ed25519",
+        let key = Data(base64Encoded: expression.value), key.count == 32
+      else { return nil }
+      return SignatureKey(value: expression.value, bytes: Array(key))
+    }
+  }
+
+  /// One Ed25519 public key from the metadata.
+  struct SignatureKey: Equatable {
+    var value: String
+    var bytes: [UInt8]
+  }
+
+  /// Each whitespace-separated expression's algorithm and value, its options after `?`
+  /// dropped. The value is everything after the first `-`, so a base64url value keeps its
+  /// hyphens.
+  private static func expressions(_ metadata: String) -> [(algorithm: String, value: String)] {
+    metadata.unicodeScalars.split(whereSeparator: \.isASCIIWhitespace).map {
       let expressionAndOptions = HTTPByte.string($0)
       let expression = expressionAndOptions.strictlySplit(on: "?")[0]
       let parts = expression.unicodeScalars.split(
         separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
-      guard let algorithm = Algorithm(token: HTTPByte.string(parts[0])) else { return nil }
-      return Item(algorithm: algorithm, value: parts.count > 1 ? HTTPByte.string(parts[1]) : "")
+      return (HTTPByte.string(parts[0]), parts.count > 1 ? HTTPByte.string(parts[1]) : "")
     }
   }
 

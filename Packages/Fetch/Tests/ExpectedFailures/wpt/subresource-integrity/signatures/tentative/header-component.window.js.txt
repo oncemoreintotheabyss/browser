@@ -1,0 +1,11 @@
+(harness)
+`<script>`: Mismatched header value with matching integrity: blocked.
+`<script>`: Mismatched header value: blocked.
+`<script>`: Missing signed header with matching integrity: blocked.
+`<script>`: Missing signed header: blocked.
+`<script>`: Valid signature (signature=("content-type" "unencoded-digest";sf);keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integrity"), matching integrity check: loads.
+`<script>`: Valid signature (signature=("content-type" "unencoded-digest";sf);keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integrity"), mismatched integrity check: blocked.
+`<script>`: Valid signature (signature=("content-type" "unencoded-digest";sf);keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integrity"), no integrity check: loads.
+`<script>`: Valid signature (signature=("unencoded-digest";sf "content-type");keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integrity"), matching integrity check: loads.
+`<script>`: Valid signature (signature=("unencoded-digest";sf "content-type");keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integrity"), mismatched integrity check: blocked.
+`<script>`: Valid signature (signature=("unencoded-digest";sf "content-type");keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integrity"), no integrity check: loads.

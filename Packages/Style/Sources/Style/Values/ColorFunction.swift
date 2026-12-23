@@ -59,7 +59,9 @@ enum ColorFunction {
       }
       values.append(arguments.origin == nil ? value.map(clampUnit) : value)
     }
-    return ColorValue(space: .sRGB, components: values, alpha: arguments.alphaValue)
+    return ColorValue(
+      space: .sRGB, components: values, alpha: arguments.alphaValue,
+      isLegacy: arguments.origin == nil)
   }
 
   /// Section 7. Legacy syntax needs percentages for saturation and
@@ -84,7 +86,8 @@ enum ColorFunction {
     else { return nil }
     let saturation = space == .hsl ? first.map { max($0, 0) } : first
     return ColorValue(
-      space: space, components: [hue, saturation, second], alpha: arguments.alphaValue)
+      space: space, components: [hue, saturation, second], alpha: arguments.alphaValue,
+      isLegacy: arguments.origin == nil)
   }
 
   /// `<hue>` in degrees (section 4.3), nil when missing. Nil overall for a

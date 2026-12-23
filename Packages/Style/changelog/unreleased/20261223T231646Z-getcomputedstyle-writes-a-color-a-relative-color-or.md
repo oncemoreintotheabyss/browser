@@ -1,0 +1,1 @@
+- getComputedStyle() writes a color(), a relative color, or a color-mix() in srgb, hsl, or hwb as color(srgb …), as CSS Color 4 and 5 say.

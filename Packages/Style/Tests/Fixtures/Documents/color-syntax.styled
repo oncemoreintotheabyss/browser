@@ -1,0 +1,110 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#named { color: red; }\n#hex { color: #00ff0080; }\n#rgb { color: rgb(0 0 255); }\n#hsl { color: hsl(120 100% 25%); }\n#hwb { color: hwb(0 0% 0%); }\n#color-function { color: color(srgb 1 0.5 0); }\n#color-function-alpha { color: color(srgb 1 0.5 0 / 0.25); }\n#relative-rgb { color: rgb(from red r g b); }\n#relative-hsl { color: hsl(from red h s l); }\n#mix-srgb { color: color-mix(in srgb, red, blue); }\n#mix-hsl { color: color-mix(in hsl, red, blue); }\n#current { color: color(srgb 0 0 1); background-color: currentcolor; }\n#inherited { color: color(srgb 0 0 1); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p#named
+      color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "named"
+    "\n"
+    p#hex
+      color: rgba(0, 255, 0, 0.5);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "hex"
+    "\n"
+    p#rgb
+      color: rgb(0, 0, 255);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "rgb()"
+    "\n"
+    p#hsl
+      color: rgb(0, 128, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "hsl()"
+    "\n"
+    p#hwb
+      color: rgb(255, 0, 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "hwb()"
+    "\n"
+    p#color-function
+      color: color(srgb 1 0.5 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "color()"
+    "\n"
+    p#color-function-alpha
+      color: color(srgb 1 0.5 0 / 0.25);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "color() with alpha"
+    "\n"
+    p#relative-rgb
+      color: color(srgb 1 0 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "relative rgb()"
+    "\n"
+    p#relative-hsl
+      color: color(srgb 1 0 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "relative hsl()"
+    "\n"
+    p#mix-srgb
+      color: color(srgb 0.5 0 0.5);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "color-mix() in srgb"
+    "\n"
+    p#mix-hsl
+      color: color(srgb 1 0 1);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "color-mix() in hsl"
+    "\n"
+    p#current
+      background-color: currentcolor;
+      color: color(srgb 0 0 1);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "currentcolor"
+    "\n"
+    div#inherited
+      color: color(srgb 0 0 1);
+      display: block;
+      span
+        color: color(srgb 0 0 1);
+        "inherited"
+    "\n\n\n"

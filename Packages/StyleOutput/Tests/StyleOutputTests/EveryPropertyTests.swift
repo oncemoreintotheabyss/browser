@@ -111,7 +111,7 @@ import Testing
   @Test func decodesBorderAndBackgroundProperties() throws {
     let style = try style()
     let gray = AbsoluteColor(red: 0.5, green: 0.5, blue: 0.5, alpha: 1)
-    let background = AbsoluteColor(red: 1, green: 0.5, blue: 0.25, alpha: 0.75)
+    let background = AbsoluteColor(red: 1, green: 0.5, blue: 0.25, alpha: 0.75, isLegacy: false)
 
     #expect(style.backgroundColor == .absolute(background))
     #expect(style.borderBottomColor == .absolute(.init(red: 0, green: 0, blue: 1, alpha: 1)))

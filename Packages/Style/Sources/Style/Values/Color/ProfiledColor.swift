@@ -69,7 +69,7 @@ struct ProfiledColor: Hashable, Sendable {
     let values = components.map { $0 ?? 0 }
     let black = values[3]
     let channels: [Double?] = values.prefix(3).map { 1 - min(1, $0 * (1 - black) + black) }
-    return ColorValue(space: .sRGB, components: channels, alpha: alpha)
+    return ColorValue(space: .sRGB, components: channels, alpha: alpha, isLegacy: true)
   }
 
   /// Space-separated components, each a number, a percentage, or `none`,

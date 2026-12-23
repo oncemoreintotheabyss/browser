@@ -9,16 +9,22 @@ struct ColorValue: Hashable, Sendable {
   var components: [Double?]
   /// The alpha, from 0 to 1; nil is missing.
   var alpha: Double?
+  /// Whether the color was written in a legacy sRGB syntax, and so
+  /// serializes as `rgb()` (`AbsoluteColor.isLegacy`).
+  var isLegacy: Bool
 
-  init(space: ColorSpace, components: [Double?], alpha: Double?) {
+  init(space: ColorSpace, components: [Double?], alpha: Double?, isLegacy: Bool = false) {
     self.space = space
     self.components = components
     self.alpha = alpha
+    self.isLegacy = isLegacy
   }
 
   /// An sRGB color.
   init(_ color: AbsoluteColor) {
-    self.init(space: .sRGB, components: [color.red, color.green, color.blue], alpha: color.alpha)
+    self.init(
+      space: .sRGB, components: [color.red, color.green, color.blue], alpha: color.alpha,
+      isLegacy: color.isLegacy)
   }
 
   /// The components with missing ones as zero.
@@ -38,7 +44,7 @@ struct ColorValue: Hashable, Sendable {
     if let hueIndex = destination.hueIndex, result[hueIndex] == nil {
       Self.zeroColorfulness(&result, in: destination)
     }
-    return Self(space: destination, components: result, alpha: alpha)
+    return Self(space: destination, components: result, alpha: alpha, isLegacy: isLegacy)
   }
 
   /// HSL and HWB go to and from sRGB directly, which they are defined on,
@@ -73,11 +79,16 @@ struct ColorValue: Hashable, Sendable {
   }
 
   /// The color as sRGB for `StyleOutput`, gamut mapped (section 14.2) and
-  /// with a missing alpha as zero.
+  /// with a missing alpha as zero. A color of another syntax in `srgb`,
+  /// `hsl`, or `hwb` serializes as `color(srgb …)`; one in any other space
+  /// would serialize in that space, which `AbsoluteColor` cannot hold, so
+  /// it is left legacy.
   var absolute: AbsoluteColor {
     let rgb = GamutMapping.sRGB(self)
     let opacity = min(max(alpha ?? 0, 0), 1)
+    let isSRGB = space == .sRGB || space == .hsl || space == .hwb
     return AbsoluteColor(
-      red: rgb[0], green: rgb[1], blue: rgb[2], alpha: opacity.isNaN ? 0 : opacity)
+      red: rgb[0], green: rgb[1], blue: rgb[2], alpha: opacity.isNaN ? 0 : opacity,
+      isLegacy: isLegacy || !isSRGB)
   }
 }

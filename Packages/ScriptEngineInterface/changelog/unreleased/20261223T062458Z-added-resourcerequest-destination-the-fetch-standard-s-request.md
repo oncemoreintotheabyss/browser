@@ -1,0 +1,1 @@
+- Added ResourceRequest.destination, the Fetch Standard's request destination.

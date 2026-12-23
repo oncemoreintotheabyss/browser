@@ -1,2 +1,0 @@
-notify-all-on-loc.js sloppy
-notify-all-on-loc.js strict

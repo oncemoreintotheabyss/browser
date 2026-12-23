@@ -1,0 +1,1 @@
+- Parsed and computed column-span, max-lines, and hyphenate-limit-lines.

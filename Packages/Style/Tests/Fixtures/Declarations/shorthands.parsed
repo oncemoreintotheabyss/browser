@@ -241,6 +241,7 @@ all: initial
   clear: initial
   color: initial
   column-gap: initial
+  column-span: initial
   contain: initial
   display: initial
   flex-basis: initial
@@ -264,6 +265,7 @@ all: initial
   grid-template-columns: initial
   grid-template-rows: initial
   height: initial
+  hyphenate-limit-lines: initial
   justify-content: initial
   justify-items: initial
   justify-self: initial
@@ -278,6 +280,7 @@ all: initial
   margin-right: initial
   margin-top: initial
   max-height: initial
+  max-lines: initial
   max-width: initial
   min-height: initial
   min-width: initial

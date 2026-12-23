@@ -57,6 +57,7 @@ extension JSParser {
   /// StatementListItem: a statement or a declaration. At the top of a Module, also an import or an
   /// export.
   mutating func parseStatementListItem() throws(JSSyntaxError) -> JSNodeID {
+    if isPunctuator(.atSign) { return try parseClass(isDeclaration: true) }
     guard let keyword else { return try parseStatement() }
     switch keyword {
     case .class:

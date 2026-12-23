@@ -11,6 +11,7 @@ extension JSParser {
     case .punctuator(.leftParenthesis): try parseParenthesized()
     case .punctuator(.leftBracket): try parseArrayLiteral()
     case .punctuator(.leftBrace): try parseObjectLiteral()
+    case .punctuator(.atSign): try parseClass(isDeclaration: false)
     case .punctuator(.divide), .punctuator(.divideAssign): try parseRegularExpressionLiteral()
     case .endOfFile, .privateIdentifier, .punctuator, .regularExpressionLiteral:
       throw unexpectedToken()

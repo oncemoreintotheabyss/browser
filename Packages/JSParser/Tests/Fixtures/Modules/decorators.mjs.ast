@@ -1,0 +1,13 @@
+program [0..<48] sourceType=module isStrict=true
+  body:
+    exportDeclaration [0..<20]
+      declaration: classDeclaration [7..<20]
+        decorators:
+          identifier [8..<9] name=a
+        name: identifier [16..<17] name=B
+        body: []
+    exportDefaultDeclaration [21..<47]
+      declaration: classDeclaration [36..<47]
+        decorators:
+          identifier [37..<38] name=c
+        body: []

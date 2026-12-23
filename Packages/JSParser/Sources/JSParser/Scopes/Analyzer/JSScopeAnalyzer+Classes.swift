@@ -6,6 +6,7 @@ extension JSScopeAnalyzer {
     if isDeclaration, let name = parts.name {
       declare(name, as: .class, in: currentScope)
     }
+    visitDecorators(of: nodeID)
     let outer = openScope(.class, node: nodeID, flags: .strict)
     let classScope = currentScope
     if let name = parts.name, case .identifier(let nameID) = tree[name].kind {
@@ -19,10 +20,18 @@ extension JSScopeAnalyzer {
     privateScope = classScope
     declarePrivateNames(of: parts.body, in: classScope)
     for element in tree[parts.body] {
+      visitDecorators(of: element)
       visitClassElement(element)
     }
     privateScope = outerPrivateScope
     closeScope(returningTo: outer)
+  }
+
+  /// A class's decorators are evaluated where the class is, its elements' decorators in its scope.
+  private mutating func visitDecorators(of nodeID: JSNodeID) {
+    for decorator in tree[tree.decorators(of: nodeID)] {
+      visit(decorator)
+    }
   }
 
   /// Declares the private names of a class's elements. A getter and setter pair is one binding.

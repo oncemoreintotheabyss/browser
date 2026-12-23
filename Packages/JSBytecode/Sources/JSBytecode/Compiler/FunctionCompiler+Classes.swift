@@ -20,6 +20,9 @@ extension FunctionCompiler {
     name explicitName: [UInt16]?,
     into destination: Register
   ) throws(JSCompileError) {
+    if isDecorated(node, parts) {
+      throw error("Decorators are not supported yet", at: node)
+    }
     let mark = nextRegister
     let scopes = enterScopes(openedBy: node)
     try createPrivateNames(of: node)
@@ -46,6 +49,12 @@ extension FunctionCompiler {
     emit(.move(destination, first))
     leaveScopes(scopes)
     release(to: mark)
+  }
+
+  /// Whether the class or one of its elements has decorators, which are not compiled yet.
+  private func isDecorated(_ node: JSNodeID, _ parts: JSClass) -> Bool {
+    !tree.decorators(of: node).isEmpty
+      || tree[parts.body].contains { !tree.decorators(of: $0).isEmpty }
   }
 
   /// The constructor's code: the `constructor` method, or a default one.

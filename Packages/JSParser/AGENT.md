@@ -10,7 +10,8 @@ It turns the source text of a Script or a Module into a syntax tree, and reports
 
 It does not evaluate anything.
 Regular expression literals are checked by JSRegExp (J7), which `Parser/JSParser+RegularExpressions.swift` calls: their flags and their pattern are early errors, but the tree keeps the literal's text, not JSRegExp's pattern tree.
-It does not implement proposals that are not in ECMA-262 (decorators, the `import source` declaration), with two exceptions: `import.source(specifier)`, an `importExpression` whose `phase` is `source`, and deferred import evaluation, `import defer * as ns from "module"` and `import.defer(specifier, options)`, whose `importDeclaration` and `importExpression` have the phase `defer`.
+It does not implement proposals that are not in ECMA-262 (the `import source` declaration), with three exceptions: `import.source(specifier)`, an `importExpression` whose `phase` is `source`; deferred import evaluation, `import defer * as ns from "module"` and `import.defer(specifier, options)`, whose `importDeclaration` and `importExpression` have the phase `defer`; and decorators, before a class (declared, exported, or an expression) and before a class element other than a static block or the constructor.
+A class's or element's decorators are kept beside the nodes, in `JSSyntaxTree.decorators(of:)`, not in the node; the `accessor` keyword is not parsed.
 It resolves names for the compiler (`JSScopeAnalysis`): see "Scope analysis".
 
 ## Contract
@@ -33,6 +34,8 @@ JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular ex
   `names` also holds BigInt digits and regular expression text, which are not interned.
 - String and template values are `JSStringID`s into `strings`, as UTF-16 code units (they may hold lone surrogates).
 - Functions of every kind share `JSFunction` (name, parameters, body, `JSFunctionFlags`); classes share `JSClass`.
+- `JSSyntaxTree.decorators(of:)` is the list of decorator expressions (an `identifier`, a `memberExpression`, a `callExpression`, or a `parenthesizedExpression`) of a class or class element node, empty for most.
+  A class's decorators are resolved in the scope around it, an element's in the class's scope.
 - `JSSyntaxTree.dump()` is a deterministic text form, for tests and for reading.
 - `JSSyntaxError` is a message, a UTF-8 offset, and `isResourceLimit` (true when the source is nested too deeply for the stack).
 - `JSScopeAnalysis(tree:)` gives the scopes, bindings, and resolved references of a tree: see "Scope analysis".

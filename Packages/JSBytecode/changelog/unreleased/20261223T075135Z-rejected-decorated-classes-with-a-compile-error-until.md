@@ -1,0 +1,1 @@
+- Rejected decorated classes with a compile error until decorators are compiled.

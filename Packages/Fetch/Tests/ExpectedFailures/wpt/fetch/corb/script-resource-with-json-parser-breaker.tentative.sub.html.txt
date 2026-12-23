@@ -1,0 +1,6 @@
+CORB-blocks 'application/javascript' that starts with the following JSON parser breaker: )]}'
+CORB-blocks 'application/javascript' that starts with the following JSON parser breaker: {} &&
+CORB-blocks 'application/javascript' that starts with the following JSON parser breaker: {}&&
+CORB-blocks 'image/svg+xml' that starts with the following JSON parser breaker: )]}'
+CORB-blocks 'image/svg+xml' that starts with the following JSON parser breaker: {} &&
+CORB-blocks 'image/svg+xml' that starts with the following JSON parser breaker: {}&&

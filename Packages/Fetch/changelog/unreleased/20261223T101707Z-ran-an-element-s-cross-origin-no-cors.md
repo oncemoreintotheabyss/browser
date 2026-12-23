@@ -1,0 +1,1 @@
+- Ran an element's cross-origin no-cors script from the opaque response's internal body in test pages, so HTML/JavaScript polyglot scripts load through opaque-response blocking.

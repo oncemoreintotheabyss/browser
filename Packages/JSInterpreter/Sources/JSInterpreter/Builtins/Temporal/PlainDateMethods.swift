@@ -52,7 +52,7 @@ extension JSRuntime {
     guard try runtime.isPartialTemporalObject(item), let object = item.object else {
       throw runtime.makeError(.typeError, "with needs an object of date fields")
     }
-    let partial = try runtime.calendarDateFields(object, isPartial: true)
+    let partial = try runtime.calendarFields(object, isPartial: true)
     let fields = CalendarFields(date).merging(partial)
     let isConstrained = try runtime.overflowOption(
       runtime.temporalOptions(runtime.argument(call, 1)))

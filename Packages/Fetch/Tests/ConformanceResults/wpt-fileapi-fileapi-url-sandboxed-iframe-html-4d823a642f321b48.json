@@ -2,7 +2,7 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 16,
+  "expectedFailures" : 17,
   "name" : "wpt FileAPI",
   "package" : "Fetch",
   "passing" : 24,

@@ -1,0 +1,1 @@
+- Named a realm's document, with its referrer policy, as the client of its requests and its iframes' navigations.

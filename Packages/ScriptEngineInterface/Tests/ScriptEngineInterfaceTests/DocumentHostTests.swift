@@ -138,6 +138,34 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(with.styleDeclarations?.declarations(setting: "color", to: "red") == nil)
     #expect(with.styleDeclarations?.supports(condition: "(color: red)") == false)
   }
+
+  @Test func aHostWithoutADocumentIsNoRequestsClient() {
+    #expect(makeHost().resourceClient == nil)
+  }
+
+  @Test func aHostsDocumentIsItsRequestsClientWithItsReferrerPolicy() {
+    var tree = DocumentTree()
+    let document = tree.parseDocument("")
+    tree.dom.setURL("https://example.org/frame.html", of: document)
+    let host = DocumentHost(
+      tree: tree, document: document, selectors: NoSelectors(), computedStyle: NoComputedStyle())
+    host.referrerPolicy = "origin"
+
+    #expect(
+      host.resourceClient
+        == ResourceClient(url: "https://example.org/frame.html", referrerPolicy: "origin"))
+  }
+
+  @Test func aSrcdocDocumentsReferrerComesFromItsAboutBaseURL() {
+    var tree = DocumentTree()
+    let document = tree.parseDocument("")
+    tree.dom.setURL("about:srcdoc", of: document)
+    tree.dom.setAboutBaseURL("https://example.org/page.html", of: document)
+    let host = DocumentHost(
+      tree: tree, document: document, selectors: NoSelectors(), computedStyle: NoComputedStyle())
+
+    #expect(host.resourceClient?.srcdocAncestorURL == "https://example.org/page.html")
+  }
 }
 
 /// Style declarations that support no property: these tests only carry them.

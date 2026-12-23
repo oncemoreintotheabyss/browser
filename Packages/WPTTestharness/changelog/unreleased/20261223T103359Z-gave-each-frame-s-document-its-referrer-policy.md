@@ -1,0 +1,1 @@
+- Gave each frame's document its referrer policy from its response, its parent, and its meta elements, and named the document as the client of its script and frame requests.

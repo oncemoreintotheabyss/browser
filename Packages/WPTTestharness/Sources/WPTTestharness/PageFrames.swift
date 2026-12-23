@@ -33,7 +33,10 @@ final class PageFrames: FrameLoading {
     case .srcdoc(let markup):
       // A srcdoc document's relative URLs resolve against its parent's base URL, which the
       // page's own URL stands for here.
-      let document = FrameDocument(html: markup, url: "about:srcdoc", baseURL: page.url)
+      // A srcdoc document's policy container is a clone of its parent's.
+      let document = FrameDocument(
+        html: markup, url: "about:srcdoc", baseURL: page.url,
+        referrerPolicy: navigation.client?.referrerPolicy ?? "")
       runAsTask { self.load(document, into: navigation) }
     case .url(let url):
       if let fetches {
@@ -45,15 +48,21 @@ final class PageFrames: FrameLoading {
     }
   }
 
-  /// Fetches the document as an iframe's navigation does: destination "iframe". A network
-  /// error loads an empty document, as a browser's error page would.
+  /// Fetches the document as an iframe's navigation does: destination "iframe", from the
+  /// iframe's document. A network error loads an empty document, as a browser's error page
+  /// would. The document's referrer policy is its response's `Referrer-Policy`.
   private func fetch(_ url: String, through fetches: PageFetches, navigation: FrameNavigation) {
     let request = ResourceRequest(
-      url: url, mode: "navigate", credentials: "include", destination: "iframe")
+      url: url, mode: "navigate", credentials: "include", destination: "iframe",
+      client: navigation.client)
     fetches.fetch(request) { [weak self] response in
       let html = response.map { String(decoding: $0.body, as: UTF8.self) } ?? ""
       let location = response?.url ?? url
-      self?.load(FrameDocument(html: html, url: location, baseURL: location), into: navigation)
+      let policies = (response?.headers ?? []).filter { $0.name.lowercased() == "referrer-policy" }
+      let document = FrameDocument(
+        html: html, url: location, baseURL: location,
+        referrerPolicy: DocumentReferrerPolicy.fromHeader(policies.map(\.value)))
+      self?.load(document, into: navigation)
     }
   }
 

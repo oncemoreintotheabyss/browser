@@ -56,7 +56,7 @@ extension DOMBindings {
       usesURLCredentials: field(10) == "true",
       blobURLEntry: fields.count > 12
         ? ResourceBlob(bytes: ByteString.bytes(of: fields[12]), type: fields[11]) : nil,
-      origin: host.document.map { host.tree.dom.origin(of: $0) })
+      origin: host.document.map { host.tree.dom.origin(of: $0) }, client: host.resourceClient)
   }
 
   private static func answerArguments(_ response: ResourceResponse) -> [Any] {

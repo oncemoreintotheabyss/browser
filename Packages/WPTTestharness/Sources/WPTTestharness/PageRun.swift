@@ -47,7 +47,7 @@ final class PageRun {
       runner: PageScriptRunner(
         realm: realm, documentURL: url, externalScripts: scripts,
         reportError: { [weak self] in self?.errors.append($0) }, document: host),
-      aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls))
+      aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls), host: host)
     var tree = DocumentTree()
     let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
     runner.prepare(document, in: &tree)

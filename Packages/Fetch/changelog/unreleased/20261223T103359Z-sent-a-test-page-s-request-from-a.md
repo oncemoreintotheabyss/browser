@@ -1,0 +1,1 @@
+- Sent a test page's request from a frame's document with that document as its client, so its referrer follows the frame's URL and policy.

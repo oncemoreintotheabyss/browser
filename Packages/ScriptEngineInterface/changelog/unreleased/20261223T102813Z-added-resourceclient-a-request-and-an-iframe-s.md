@@ -1,0 +1,1 @@
+- Added ResourceClient: a request, and an iframe's navigation, name the document that made them, with its referrer policy.

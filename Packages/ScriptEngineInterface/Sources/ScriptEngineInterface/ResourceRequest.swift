@@ -73,6 +73,12 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://fetch.spec.whatwg.org/#concept-request-destination
   public var destination: String
 
+  /// The document whose window made the request, or nil for the page's own: an iframe's
+  /// document has a URL and a policy container of its own.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-client
+  public var client: ResourceClient?
+
   public init(
     method: String = "GET",
     url: String,
@@ -89,7 +95,8 @@ public struct ResourceRequest: Equatable, Sendable {
     usesURLCredentials: Bool = false,
     blobURLEntry: ResourceBlob? = nil,
     origin: DocumentOrigin? = nil,
-    destination: String = ""
+    destination: String = "",
+    client: ResourceClient? = nil
   ) {
     self.method = method
     self.url = url
@@ -107,5 +114,6 @@ public struct ResourceRequest: Equatable, Sendable {
     self.blobURLEntry = blobURLEntry
     self.origin = origin
     self.destination = destination
+    self.client = client
   }
 }

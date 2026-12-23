@@ -158,9 +158,10 @@ final class ChildWindows {
     tree.dom.setURL("about:blank", of: document)
     tree.dom.setOrigin(host.tree.dom.origin(of: creator), of: document)
     tree.dom.setAboutBaseURL(DOMBindings.baseURL(of: creator, in: host.tree.dom), of: document)
-    return makeRealm(
-      of: element, host: Self.childHost(of: host, tree: tree, document: document),
-      parent: parent)
+    let childHost = Self.childHost(of: host, tree: tree, document: document)
+    // Its policy container is a clone of its creator's.
+    childHost.referrerPolicy = host.referrerPolicy
+    return makeRealm(of: element, host: childHost, parent: parent)
   }
 
   /// A window for `element`, made with its `WindowProxy`, which `parent` makes for the

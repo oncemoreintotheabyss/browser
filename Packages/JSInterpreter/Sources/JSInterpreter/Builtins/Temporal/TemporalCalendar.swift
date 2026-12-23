@@ -8,7 +8,7 @@ extension JSRuntime {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporalcalendaridentifier>
   mutating func toTemporalCalendarIdentifier(_ value: JSValue) throws(JSThrow) -> String {
-    if hasSlots(value, .temporalPlainDate) { return "iso8601" }
+    if hasCalendar(value) { return "iso8601" }
     guard let string = value.string else {
       throw makeError(.typeError, "\(display(value)) is not a calendar")
     }
@@ -25,10 +25,15 @@ extension JSRuntime {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-gettemporalcalendaridentifierwithisodefault>
   mutating func calendarWithISODefault(_ item: JSObject) throws(JSThrow) -> String {
-    if hasSlots(.object(item), .temporalPlainDate) { return "iso8601" }
+    if hasCalendar(.object(item)) { return "iso8601" }
     let calendar = try get(item, heap.propertyKey("calendar"), receiver: .object(item))
     if calendar.isUndefined { return "iso8601" }
     return try toTemporalCalendarIdentifier(calendar)
+  }
+
+  /// Whether `value` is a Temporal object with a [[Calendar]] slot.
+  func hasCalendar(_ value: JSValue) -> Bool {
+    hasSlots(value, .temporalPlainDate) || hasSlots(value, .temporalPlainDateTime)
   }
 
   /// CanonicalizeCalendar: the available calendar `identifier` names in

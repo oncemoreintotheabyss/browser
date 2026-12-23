@@ -32,7 +32,7 @@ extension JSRuntime {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporaltime>
   mutating func toTemporalTime(_ item: JSValue, options: JSValue) throws(JSThrow) -> TimeRecord {
-    if let time = plainTime(of: item) {
+    if let time = plainTime(of: item) ?? plainDateTime(of: item)?.time {
       _ = try overflowOption(temporalOptions(options))
       return time
     }

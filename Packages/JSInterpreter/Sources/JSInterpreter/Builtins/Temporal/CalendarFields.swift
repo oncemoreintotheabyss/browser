@@ -8,16 +8,22 @@ struct CalendarFields {
   var month: Double?
   var monthCode: String?
   var day: Double?
+  /// The time fields, largest first, as `TimeRecord.fieldNames`.
+  var time = [Double?](repeating: nil, count: 6)
 
-  /// ISODateToFields: a date's fields.
-  init(_ date: ISODate) {
+  /// ISODateToFields: a date's fields, and the time's when there is one.
+  init(_ date: ISODate, time: TimeRecord? = nil) {
     year = Double(date.year)
     month = Double(date.month)
     monthCode = date.monthCode
     day = Double(date.day)
+    if let time { self.time = time.values.map { Double($0) } }
   }
 
   init() {}
+
+  /// The time fields, those unset 0.
+  var timeValues: [Double] { time.map { $0 ?? 0 } }
 
   /// CalendarMergeFields in the ISO 8601 calendar: the fields `partial`
   /// sets replace these, a month or month code replacing both.
@@ -31,32 +37,40 @@ struct CalendarFields {
     }
     merged.year = partial.year ?? year
     merged.day = partial.day ?? day
+    merged.time = zip(partial.time, time).map { $0 ?? $1 }
     return merged
   }
 }
 
 extension JSRuntime {
-  /// PrepareCalendarFields for a date's fields: day, month, monthCode,
-  /// and year, read in that order; with `isPartial`, a TypeError when
-  /// there is none.
+  /// PrepareCalendarFields for a date's fields (day, month, monthCode,
+  /// and year), and with `includesTime` the time's, all read in
+  /// alphabetical order; with `isPartial`, a TypeError when there is none.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-preparecalendarfields>
-  mutating func calendarDateFields(_ item: JSObject, isPartial: Bool) throws(JSThrow)
-    -> CalendarFields
+  mutating func calendarFields(_ item: JSObject, includesTime: Bool = false, isPartial: Bool)
+    throws(JSThrow) -> CalendarFields
   {
     var fields = CalendarFields()
-    let value = JSValue.object(item)
-    let day = try get(item, heap.propertyKey("day"), receiver: value)
-    if !day.isUndefined { fields.day = try toPositiveIntegerWithTruncation(day) }
-    let month = try get(item, heap.propertyKey("month"), receiver: value)
-    if !month.isUndefined { fields.month = try toPositiveIntegerWithTruncation(month) }
-    let monthCode = try get(item, heap.propertyKey("monthCode"), receiver: value)
-    if !monthCode.isUndefined { fields.monthCode = try toMonthCode(monthCode) }
-    let year = try get(item, heap.propertyKey("year"), receiver: value)
-    if !year.isUndefined { fields.year = try toIntegerWithTruncation(year) }
-    let isEmpty = [day, month, monthCode, year].allSatisfy(\.isUndefined)
+    var names = ["day", "month", "monthCode", "year"]
+    if includesTime { names += TimeRecord.fieldNames }
+    var isEmpty = true
+    for name in names.sorted() {
+      let value = try get(item, heap.propertyKey(name), receiver: .object(item))
+      guard !value.isUndefined else { continue }
+      isEmpty = false
+      switch name {
+      case "day": fields.day = try toPositiveIntegerWithTruncation(value)
+      case "month": fields.month = try toPositiveIntegerWithTruncation(value)
+      case "monthCode": fields.monthCode = try toMonthCode(value)
+      case "year": fields.year = try toIntegerWithTruncation(value)
+      default:
+        let index = TimeRecord.fieldNames.firstIndex(of: name) ?? 0
+        fields.time[index] = try toIntegerWithTruncation(value)
+      }
+    }
     if isPartial, isEmpty {
-      throw makeError(.typeError, "A date-like object must have at least one date field")
+      throw makeError(.typeError, "A Temporal-like object must have at least one field")
     }
     return fields
   }

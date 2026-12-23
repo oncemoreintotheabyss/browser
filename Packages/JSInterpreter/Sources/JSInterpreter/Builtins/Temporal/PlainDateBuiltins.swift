@@ -20,6 +20,7 @@ extension JSRuntime {
     defineMethod(prototype, "subtract", 1, context, Self.plainDateSubtract)
     defineMethod(prototype, "toJSON", 0, context, Self.plainDateToJSON)
     defineMethod(prototype, "toLocaleString", 0, context, Self.plainDateToLocaleString)
+    defineMethod(prototype, "toPlainDateTime", 0, context, Self.plainDateToPlainDateTime)
     defineMethod(prototype, "toString", 0, context, Self.plainDateToString)
     defineMethod(prototype, "until", 1, context, Self.plainDateUntil)
     defineMethod(prototype, "valueOf", 0, context) { runtime, _ throws(JSThrow) in

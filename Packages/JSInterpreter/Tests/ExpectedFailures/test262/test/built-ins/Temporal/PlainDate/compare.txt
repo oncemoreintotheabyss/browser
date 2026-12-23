@@ -1,5 +1,3 @@
-argument-plaindatetime.js sloppy
-argument-plaindatetime.js strict
 argument-propertybag-calendar-iso-string.js sloppy
 argument-propertybag-calendar-iso-string.js strict
 argument-zoneddatetime-slots.js sloppy

@@ -1,5 +1,3 @@
-argument-plaindatetime.js sloppy
-argument-plaindatetime.js strict
 argument-zoneddatetime-balance-negative-time-units.js sloppy
 argument-zoneddatetime-balance-negative-time-units.js strict
 argument-zoneddatetime-negative-epochnanoseconds.js sloppy

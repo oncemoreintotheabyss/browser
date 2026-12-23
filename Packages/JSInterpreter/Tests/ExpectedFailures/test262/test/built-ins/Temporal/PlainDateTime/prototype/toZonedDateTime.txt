@@ -30,8 +30,6 @@ options-object.js sloppy
 options-object.js strict
 options-read-before-algorithmic-validation.js sloppy
 options-read-before-algorithmic-validation.js strict
-options-wrong-type.js sloppy
-options-wrong-type.js strict
 order-of-operations.js sloppy
 order-of-operations.js strict
 plain-date-time-near-limits.js sloppy

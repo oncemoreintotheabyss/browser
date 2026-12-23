@@ -147,6 +147,9 @@ enum InternalSlotKind: UInt8 {
   /// A Temporal.PlainDate: its ISO year, month, and day, as Numbers; its
   /// calendar is always "iso8601".
   case temporalPlainDate
+  /// A Temporal.PlainDateTime: its ISO year, month, and day, then its
+  /// hour to nanosecond, as Numbers; its calendar is always "iso8601".
+  case temporalPlainDateTime
   /// A Temporal.PlainTime: its hour, minute, second, millisecond,
   /// microsecond, and nanosecond, as Numbers (`TimeRecord.values`).
   case temporalPlainTime

@@ -1,0 +1,1 @@
+- Ran seven math function serialization pages whole, through element.style and getComputedStyle().

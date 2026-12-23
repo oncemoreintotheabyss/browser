@@ -11,8 +11,8 @@ extension JSRuntime {
     .object(try runtime.makeDuration(try runtime.toTemporalDuration(runtime.argument(call, 0))))
   }
 
-  /// Temporal.Duration.compare ( one, two [ , options ] ), for durations
-  /// whose days are 24 hours: a relativeTo option is not supported yet.
+  /// Temporal.Duration.compare ( one, two [ , options ] ): years, months,
+  /// and weeks need a plain relativeTo date, and a day is 24 hours.
   ///
   /// Temporal section 7.2.3: <https://tc39.es/proposal-temporal/#sec-temporal.duration.compare>
   static func durationCompare(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -21,41 +21,26 @@ extension JSRuntime {
     let one = try runtime.toTemporalDuration(runtime.argument(call, 0))
     let two = try runtime.toTemporalDuration(runtime.argument(call, 1))
     let options = try runtime.temporalOptions(runtime.argument(call, 2))
-    try runtime.rejectRelativeTo(options)
+    let relativeTo = try runtime.relativeToOption(options)
     if one == two { return .number(0) }
+    var firstDays = Int128(one.days)
+    var secondDays = Int128(two.days)
     if one.defaultLargestUnit < .day || two.defaultLargestUnit < .day {
-      throw runtime.makeError(
-        .rangeError, "Comparing years, months, or weeks needs a relativeTo option")
+      guard let relativeTo else {
+        throw runtime.makeError(
+          .rangeError, "Comparing years, months, or weeks needs a relativeTo option")
+      }
+      firstDays = try runtime.days(of: one.calendarDuration, relativeTo: relativeTo)
+      secondDays = try runtime.days(of: two.calendarDuration, relativeTo: relativeTo)
     }
-    let first = one.timeNanoseconds + Int128(one.days) * TemporalUnit.day.nanoseconds
-    let second = two.timeNanoseconds + Int128(two.days) * TemporalUnit.day.nanoseconds
+    let first = one.timeNanoseconds + firstDays * TemporalUnit.day.nanoseconds
+    let second = two.timeNanoseconds + secondDays * TemporalUnit.day.nanoseconds
+    // Add24HourDaysToTimeDuration's limit.
+    let limit = DurationRecord.maximumTimeDuration.magnitude
+    guard first.magnitude < limit, second.magnitude < limit else {
+      throw runtime.makeError(.rangeError, "The durations are too long to compare")
+    }
     return .number(first < second ? -1 : first > second ? 1 : 0)
-  }
-
-  /// GetTemporalRelativeToOption, until the date types exist: nothing when
-  /// the option is absent, a TypeError for a property bag without a
-  /// year, a month, or a day or for a primitive other than a string, and
-  /// an Error saying so for anything else.
-  ///
-  /// Temporal section 7.5.4: <https://tc39.es/proposal-temporal/#sec-temporal-gettemporalrelativetooption>
-  mutating func rejectRelativeTo(_ options: JSObject?) throws(JSThrow) {
-    guard let options else { return }
-    let value = try get(options, heap.propertyKey("relativeTo"), receiver: .object(options))
-    if value.isUndefined { return }
-    if let bag = value.object {
-      var present: [String: Bool] = [:]
-      for name in ["day", "month", "monthCode", "year"] {
-        present[name] = !(try get(bag, heap.propertyKey(name), receiver: value)).isUndefined
-      }
-      if present["day"] != true || present["year"] != true
-        || (present["month"] != true && present["monthCode"] != true)
-      {
-        throw makeError(.typeError, "relativeTo needs a year, a month, and a day")
-      }
-    } else if value.string == nil {
-      throw makeError(.typeError, "relativeTo must be an object or a string")
-    }
-    throw makeError(.error, "A relativeTo option is not supported yet")
   }
 
   /// ToTemporalDuration: a duration's fields, an ISO 8601 duration

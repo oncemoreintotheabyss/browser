@@ -1,0 +1,1 @@
+- Temporal.Duration's compare, round, and total take a plain relativeTo, with years, months, and weeks.

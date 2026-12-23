@@ -4,5 +4,3 @@ argument-zoneddatetime-slots.js sloppy
 argument-zoneddatetime-slots.js strict
 calendar-temporal-object.js sloppy
 calendar-temporal-object.js strict
-roundingmode-half-boundary.js sloppy
-roundingmode-half-boundary.js strict

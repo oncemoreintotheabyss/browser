@@ -24,6 +24,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialBackground = Shared(BackgroundGroup())
   private static let initialBorder = Shared(BorderGroup())
   private static let initialBox = Shared(BoxGroup())
+  private static let initialCounters = Shared(CounterGroup())
   private static let initialFlex = Shared(FlexGroup())
   private static let initialDecoration = Shared(DecorationGroup())
   private static let initialFont = Shared(FontGroup())
@@ -36,6 +37,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var background: Shared<BackgroundGroup>
   var border: Shared<BorderGroup>
   var box: Shared<BoxGroup>
+  var counters: Shared<CounterGroup>
   var flex: Shared<FlexGroup>
   var decoration: Shared<DecorationGroup>
   var font: Shared<FontGroup>
@@ -50,6 +52,7 @@ public struct ComputedStyle: Sendable, Hashable {
     background = Self.initialBackground
     border = Self.initialBorder
     box = Self.initialBox
+    counters = Self.initialCounters
     flex = Self.initialFlex
     decoration = Self.initialDecoration
     font = Self.initialFont
@@ -92,6 +95,7 @@ extension ComputedStyle: Codable {
       try BackgroundGroup(from: container), orInitial: Self.initialBackground)
     border = Self.shared(try BorderGroup(from: container), orInitial: Self.initialBorder)
     box = Self.shared(try BoxGroup(from: container), orInitial: Self.initialBox)
+    counters = Self.shared(try CounterGroup(from: container), orInitial: Self.initialCounters)
     flex = Self.shared(try FlexGroup(from: container), orInitial: Self.initialFlex)
     decoration = Self.shared(
       try DecorationGroup(from: container), orInitial: Self.initialDecoration)
@@ -110,6 +114,7 @@ extension ComputedStyle: Codable {
     try background.value.encode(to: &container)
     try border.value.encode(to: &container)
     try box.value.encode(to: &container)
+    try counters.value.encode(to: &container)
     try flex.value.encode(to: &container)
     try decoration.value.encode(to: &container)
     try font.value.encode(to: &container)

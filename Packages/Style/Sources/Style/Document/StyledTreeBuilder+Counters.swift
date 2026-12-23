@@ -21,8 +21,12 @@ extension StyledTreeBuilder {
     case .box(_, _, let listItem): isListItem = listItem
     default: isListItem = false
     }
-    guard isListItem || !computed.counters.isEmpty else { return counters }
-    for change in Self.lastOfEachName(computed.counters.reset) {
+    let style = computed.style
+    guard
+      isListItem || !style.counterReset.isEmpty || !style.counterIncrement.isEmpty
+        || !style.counterSet.isEmpty
+    else { return counters }
+    for change in Self.lastOfEachName(style.counterReset) {
       let value =
         change.value ?? (change.isReversed ? reversedStart(change.name, of: element) : 0)
       counters.set.instantiate(
@@ -30,7 +34,7 @@ extension StyledTreeBuilder {
         creatorParent: counters.parent)
     }
     let boundary = styleContainment.counterBoundary
-    var increments = computed.counters.increment
+    var increments = style.counterIncrement
     if isListItem, !increments.contains(where: { $0.name == "list-item" }) {
       counters.makeChangeable("list-item", boundary: boundary)
       let isReversed = counters.set.innermost("list-item")?.isReversed == true
@@ -40,7 +44,7 @@ extension StyledTreeBuilder {
       counters.makeChangeable(change.name, boundary: boundary)
       _ = counters.set.update(change.name) { $0 = Self.clamped($0, plus: change.value ?? 1) }
     }
-    for change in Self.lastOfEachName(computed.counters.set) {
+    for change in Self.lastOfEachName(style.counterSet) {
       counters.makeChangeable(change.name, boundary: boundary)
       _ = counters.set.update(change.name) { $0 = Self.clamped(change.value ?? 0, plus: 0) }
     }

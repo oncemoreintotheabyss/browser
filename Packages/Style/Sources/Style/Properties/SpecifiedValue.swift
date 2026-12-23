@@ -16,7 +16,7 @@ public enum SpecifiedValue: Sendable, Hashable {
   case contain(Containment)
   case content(GeneratedContent)
   /// `counter-reset`, `counter-increment`, or `counter-set`: the counters
-  /// named, in order; empty for `none`.
+  /// named, in order; empty for `none`. A value left out is nil.
   case counterChanges([CounterChange])
   case display(Display)
   case fontFamily([FontFamily])
@@ -64,24 +64,6 @@ public enum SpecifiedValue: Sendable, Hashable {
     case bolder
     case lighter
     case number(Double)
-  }
-}
-
-/// One counter of `counter-reset`, `counter-increment`, or `counter-set`
-/// (CSS Lists 3, sections 4.1 and 4.2) and its integer.
-public struct CounterChange: Sendable, Hashable {
-  public var name: String
-  /// The integer written; nil when left out, which is 0 for a reset and a
-  /// set, 1 for an increment, and "computed from the list" for a reversed
-  /// reset.
-  public var value: Int?
-  /// Whether `counter-reset` names it as `reversed(name)`.
-  public var isReversed: Bool
-
-  public init(name: String, value: Int?, isReversed: Bool = false) {
-    self.name = name
-    self.value = value
-    self.isReversed = isReversed
   }
 }
 

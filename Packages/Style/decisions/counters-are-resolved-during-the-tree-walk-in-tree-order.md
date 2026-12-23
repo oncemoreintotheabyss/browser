@@ -1,6 +1,7 @@
 # Counters are resolved during the tree walk, in tree order
 
-`counter-reset`, `counter-increment`, and `counter-set` are Style's own properties, like `content` (new `PropertyID` cases and a `SpecifiedValue.counterChanges` case, additive for the same reason as the `list-style` decision below).
+`counter-reset`, `counter-increment`, and `counter-set` are `StyleOutput` properties (lists of `CounterChange`, a value left out filled in when computed), so `getComputedStyle()` reads them; the tree walk reads them from the computed style.
+They began as Style's own properties, like `content`, and moved when a page needed their computed values (#2391).
 The tree walk keeps CSS Lists 3, section 4.4's CSS counters sets (`CounterScopes`): each element and generated pseudo-element inherits counters from its preceding sibling or parent and their values from the element before it in tree order, then applies reset, increment (with the implicit `list-item` increment of section 4.6), and set, unless it is `display: none` (section 4.5); `counter()` and `counters()` read the result, and instantiate a counter at 0 when there is none.
 Only the sets an unfinished parent or the next sibling still needs are kept.
 HTML's list attributes are presentational hints (`PresentationalHints`): `li value` as `counter-set: list-item value`, `ol start` and `reversed` as `counter-reset`, as section 15.3.7 of the HTML Standard says, in the user-agent origin after every user-agent rule; an element with one is not shared through the style cache.

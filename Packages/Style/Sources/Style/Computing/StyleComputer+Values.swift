@@ -30,6 +30,8 @@ extension StyleComputer {
       .maxHeight, .maxWidth, .minHeight, .minWidth, .paddingBottom, .paddingLeft,
       .paddingRight, .paddingTop, .right, .top, .width:
       computeSize(value, for: property, in: &style)
+    case .counterIncrement, .counterReset, .counterSet:
+      computeCounters(value, for: property, in: &style)
     case .columnSpan, .hyphenateLimitLines, .maxLines:
       computeLineCount(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:

@@ -1,0 +1,1 @@
+- Added counter-increment, counter-reset, and counter-set to ComputedStyle and StyleProperty, as lists of CounterChange.

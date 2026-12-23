@@ -41,6 +41,9 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case columnGap = "column-gap"
   case columnSpan = "column-span"
   case contain
+  case counterIncrement = "counter-increment"
+  case counterReset = "counter-reset"
+  case counterSet = "counter-set"
   case direction
   case display
   case flexBasis = "flex-basis"
@@ -170,6 +173,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .columnGap,
       .columnSpan,
       .contain,
+      .counterIncrement, .counterReset, .counterSet,
       .display,
       .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
       .float,

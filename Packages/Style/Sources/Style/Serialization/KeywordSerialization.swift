@@ -9,6 +9,9 @@ enum KeywordSerialization {
     case .clear: style.clear.rawValue
     case .columnSpan: columnSpan(style.columnSpan)
     case .contain: contain(style.contain)
+    case .counterIncrement: counters(style.counterIncrement)
+    case .counterReset: counters(style.counterReset)
+    case .counterSet: counters(style.counterSet)
     case .direction: style.direction.rawValue
     case .display: style.display.keyword ?? "\(style.display)"
     case .float: style.float.rawValue
@@ -56,6 +59,16 @@ enum KeywordSerialization {
       line.lineThrough ? "line-through" : nil, line.blink ? "blink" : nil,
     ].compactMap(\.self)
     return keywords.isEmpty ? "none" : keywords.joined(separator: " ")
+  }
+
+  /// `none`, or each counter's name and integer: `chapter 1 page 0`,
+  /// `reversed(list-item)` when a reversed reset has none.
+  private static func counters(_ changes: [CounterChange]) -> String {
+    guard !changes.isEmpty else { return "none" }
+    return changes.map { change in
+      let name = change.isReversed ? "reversed(\(change.name))" : change.name
+      return change.value.map { "\(name) \($0)" } ?? name
+    }.joined(separator: " ")
   }
 
   /// `strict` and `content` for the kinds they stand for, as browsers

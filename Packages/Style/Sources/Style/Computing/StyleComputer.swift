@@ -99,19 +99,13 @@ struct StyleComputer {
     return computed
   }
 
-  /// The properties Style keeps for itself: `content` and the counter
-  /// properties. None inherits: `inherit` takes the parent's, anything
-  /// else that is not a value is the initial value.
+  /// The properties Style keeps for itself: `content`, which does not
+  /// inherit (`inherit` takes the parent's, anything else that is not a
+  /// value is the initial value), and `color-scheme`.
   private func computeOwnProperty(
     _ id: PropertyID, _ value: DeclaredValue, into computed: inout ComputedElement
   ) {
     let isInherit = value == .cssWide(.inherit)
-    let changes: [CounterChange]
-    if case .specified(.counterChanges(let specified)) = value {
-      changes = specified
-    } else {
-      changes = []
-    }
     switch id {
     case .colorScheme:
       // Inherited: `inherit` and `unset` keep the parent's, which the
@@ -127,12 +121,6 @@ struct StyleComputer {
       } else {
         computed.content = isInherit ? parent.content : .normal
       }
-    case .counterIncrement:
-      computed.counters.increment = isInherit ? parent.counters.increment : changes
-    case .counterReset:
-      computed.counters.reset = isInherit ? parent.counters.reset : changes
-    case .counterSet:
-      computed.counters.set = isInherit ? parent.counters.set : changes
     default:
       break
     }

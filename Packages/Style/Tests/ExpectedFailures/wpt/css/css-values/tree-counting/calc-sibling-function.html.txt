@@ -1,2 +1,1 @@
-basic sibling-count() test
 sibling-index() and sibling-count() on nested pseudo-element

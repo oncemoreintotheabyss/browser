@@ -1,0 +1,1 @@
+- round() with one argument takes a number whose percentages resolve against a length, such as round(100% / 100px).

@@ -20,6 +20,8 @@ width: round(up, 17px, 5px);
 width: round(down, -17px, 5px);
 width: round(to-zero, -17px, 5px);
 width: round(17px);
+width: calc(1px * round(100% / 100px));
+width: round(10%);
 width: round(line-width, 17px, 5px);
 width: mod(18px, 5px);
 width: mod(-18px, 5px);

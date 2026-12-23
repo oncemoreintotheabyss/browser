@@ -42,6 +42,10 @@ width: round(to-zero, -17px, 5px)
   width: -15px
 width: round(17px)
   invalid
+width: calc(1px * round(100% / 100px))
+  width: (1px * round(nearest, (100% * 1/100px), 1))
+width: round(10%)
+  invalid
 width: round(line-width, 17px, 5px)
   invalid
 width: mod(18px, 5px)

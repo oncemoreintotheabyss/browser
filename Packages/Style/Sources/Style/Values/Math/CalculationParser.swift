@@ -89,7 +89,7 @@ struct CalculationParser {
       let value = parseSum(arguments[0])
     else { return nil }
     guard arguments.count == 2 else {
-      guard value.type.category == .number else { return nil }
+      guard value.type.isNumberOnceResolved else { return nil }
       return Typed(node: .round(strategy, value.node, .number(1)), type: value.type)
     }
     guard let step = parseSum(arguments[1]),

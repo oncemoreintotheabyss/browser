@@ -1,0 +1,1 @@
+- An inserted script is decoded by the charset of its Content-Type headers combined.

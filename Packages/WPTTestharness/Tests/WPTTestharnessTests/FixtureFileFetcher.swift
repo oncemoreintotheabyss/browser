@@ -24,12 +24,26 @@ final class FixtureFileFetcher: ResourceFetching {
     }
   }
 
-  /// A file that is not there is a 404 with an empty body.
+  /// A file that is not there is a 404 with an empty body. A file's headers are the lines of
+  /// the `.headers` file beside it, as wptserve reads them.
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     requests.append(request)
     let text = body(for: request.url)
     let body = Array((text ?? "").utf8)
-    return ResourceResponse(status: text == nil ? 404 : 200, body: body, urlList: [request.url])
+    return ResourceResponse(
+      status: text == nil ? 404 : 200, headers: headers(for: request.url), body: body,
+      urlList: [request.url])
+  }
+
+  private func headers(for url: String) -> [HeaderEntry] {
+    guard !url.hasPrefix("data:"), let path = URL(string: url)?.path(),
+      let text = try? String(contentsOf: root.appending(path: path + ".headers"), encoding: .utf8)
+    else { return [] }
+    return text.split(separator: "\n").compactMap { line in
+      guard let colon = line.firstIndex(of: ":") else { return nil }
+      let value = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
+      return HeaderEntry(name: String(line[..<colon]), value: value)
+    }
   }
 
   private func body(for url: String) -> String? {

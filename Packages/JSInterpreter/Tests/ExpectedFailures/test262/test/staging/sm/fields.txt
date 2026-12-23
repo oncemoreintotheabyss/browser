@@ -1,0 +1,2 @@
+numeric-fields.js sloppy
+numeric-fields.js strict

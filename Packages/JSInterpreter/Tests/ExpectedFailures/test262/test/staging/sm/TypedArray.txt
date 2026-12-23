@@ -1,0 +1,2 @@
+sort_large_countingsort.js sloppy
+sort_large_countingsort.js strict

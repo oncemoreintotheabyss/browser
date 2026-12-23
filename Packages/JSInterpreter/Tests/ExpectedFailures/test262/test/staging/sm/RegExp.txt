@@ -1,0 +1,6 @@
+unicode-back-reference.js sloppy
+unicode-back-reference.js strict
+unicode-class-raw.js sloppy
+unicode-class-raw.js strict
+unicode-raw.js sloppy
+unicode-raw.js strict

@@ -74,7 +74,12 @@ enum Test262 {
         continue
       }
       let metadata = Test262Metadata(source: source)
+      let skipReason = skippedFiles["\(directory)/\(fileName)"]
       for mode in metadata.modes {
+        if let skipReason {
+          results.append(CaseResult(id: "\(fileName) \(mode.rawValue)", outcome: .skip(skipReason)))
+          continue
+        }
         let run = Test262Run(source: source, metadata: metadata, mode: mode, path: url.path)
         let outcome: Outcome =
           run.failure().map { .fail(expected: "passes", actual: $0) } ?? .pass

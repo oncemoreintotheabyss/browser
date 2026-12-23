@@ -1,0 +1,4 @@
+private-auto-accessor.js sloppy
+private-auto-accessor.js strict
+public-auto-accessor.js sloppy
+public-auto-accessor.js strict

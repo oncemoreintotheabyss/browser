@@ -1,0 +1,6 @@
+arguments-property-access-in-function.js sloppy
+function-caller-skips-eval-frames.js sloppy
+function-properties.js sloppy
+nested-delete-name-in-evalcode.js sloppy
+string-literal-getter-setter-decompilation.js sloppy
+string-literal-getter-setter-decompilation.js strict

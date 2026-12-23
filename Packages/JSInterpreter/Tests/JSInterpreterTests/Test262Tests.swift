@@ -2,10 +2,9 @@ import ConformanceRunner
 import Foundation
 import Testing
 
-/// Conformance against test262's `test/language`, `test/built-ins`, and
-/// `test/annexB`, with `test/intl402` and `test/staging` counted but not
-/// run. See
-/// "Conformance" in the package's `AGENT.md`.
+/// Conformance against test262's `test/language`, `test/built-ins`,
+/// `test/annexB`, and `test/staging`, with `test/intl402` counted but not
+/// run. See "Conformance" in the package's `AGENT.md`.
 ///
 /// Serialized, so the folders never run at once: each already scores
 /// its directories on several threads.
@@ -32,10 +31,10 @@ import Testing
     try count(folder: "intl402", reason: .needsFeature("Intl"))
   }
 
-  /// staging is counted, not run yet: its tests are for proposals and
-  /// engine-contributed tests not yet moved into the other folders.
-  @Test func stagingTestsAreCounted() throws {
-    try count(folder: "staging", reason: .other("staging: proposals and tests not yet moved"))
+  /// staging: tests for proposals and engine-contributed tests not yet
+  /// moved into the other folders.
+  @Test func stagingTestsPassOrAreExpectedToFail() throws {
+    try run(folder: "staging")
   }
 
   /// Reports every run in `folder` as skipped, read from the front matter.

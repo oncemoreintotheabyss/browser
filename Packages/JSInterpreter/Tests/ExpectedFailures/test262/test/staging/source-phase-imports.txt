@@ -1,0 +1,2 @@
+module-source-prototype-chain.js sloppy
+module-source-prototype-chain.js strict

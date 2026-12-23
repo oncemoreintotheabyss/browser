@@ -68,6 +68,10 @@ struct CalculationEvaluator {
       return MathFunctions.modulus(value, step, isModulo: false)
     case .hypot(let nodes):
       return values(nodes).map(MathFunctions.hypot)
+    case .progress(let value, let start, let end, let isClamped):
+      guard let value = evaluate(value), let start = evaluate(start), let end = evaluate(end)
+      else { return nil }
+      return MathFunctions.progress(value: value, start: start, end: end, isClamped: isClamped)
     case .unary(let function, let node):
       return evaluate(node).map { MathFunctions.unary(function, $0) }
     case .binary(let function, let first, let second):

@@ -25,6 +25,9 @@ enum CalculationSimplification {
     case .modulo(let value, let step): return .modulo(simplify(value), simplify(step))
     case .remainder(let value, let step): return .remainder(simplify(value), simplify(step))
     case .hypot(let children): return .hypot(children.map(simplify))
+    case .progress(let value, let start, let end, let isClamped):
+      return .progress(
+        value: simplify(value), start: simplify(start), end: simplify(end), isClamped: isClamped)
     case .unary(let function, let child): return .unary(function, simplify(child))
     case .binary(let function, let first, let second):
       return .binary(function, simplify(first), simplify(second))

@@ -69,6 +69,10 @@ public enum MathFunctionSerialization {
     case .round(let strategy, let value, let step):
       let prefix = strategy == .nearest ? [] : [strategy.rawValue]
       return list([value, step]).map { "round(\((prefix + $0).joined(separator: ", ")))" }
+    case .progress(let value, let start, let end, let isClamped):
+      return list([value, start, end]).map { arguments in
+        "progress(\(isClamped ? "" : "no-clamp ")\(arguments.joined(separator: ", ")))"
+      }
     case .modulo(let value, let step): return call("mod", [value, step])
     case .remainder(let value, let step): return call("rem", [value, step])
     case .unary(let function, let child) where [.abs, .exp, .sign, .sqrt].contains(function):

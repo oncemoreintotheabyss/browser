@@ -28,6 +28,10 @@ public indirect enum CalculationNode: Sendable, Hashable {
   case hypot([CalculationNode])
   case unary(UnaryFunction, CalculationNode)
   case binary(BinaryFunction, CalculationNode, CalculationNode)
+  /// `progress()` of CSS Values 5: where `value` is between `start` and
+  /// `end`, as a number, clamped to [0, 1] unless `no-clamp` was given.
+  case progress(
+    value: CalculationNode, start: CalculationNode, end: CalculationNode, isClamped: Bool)
 
   /// The canonical unit of each dimension other than `<length>` (CSS
   /// Values 4, section 7, and `fr`). The raw values are the units.
@@ -77,6 +81,7 @@ public indirect enum CalculationNode: Sendable, Hashable {
       nodes
     case .negate(let node), .invert(let node), .unary(_, let node): [node]
     case .clamp(let minimum, let value, let maximum): [minimum, value, maximum].compactMap(\.self)
+    case .progress(let value, let start, let end, _): [value, start, end]
     case .round(_, let first, let second), .modulo(let first, let second),
       .remainder(let first, let second), .binary(_, let first, let second):
       [first, second]

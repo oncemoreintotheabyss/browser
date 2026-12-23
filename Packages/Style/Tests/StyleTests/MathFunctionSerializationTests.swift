@@ -61,6 +61,28 @@ struct MathFunctionSerializationTests {
     #expect(serialization(value) == expected)
   }
 
+  @Test(arguments: [
+    ("progress(100px, 0px, 100px)", "calc(1)"),
+    ("progress(150px, 0px, 100px)", "calc(1)"),
+    ("progress(no-clamp 150px, 0px, 100px)", "calc(1.5)"),
+    ("progress(2rad, 1rad, 1rad)", "calc(0)"),
+    ("progress(1%, (10% - 10%), 100%)", "calc(0.01)"),
+    ("progress(no-clamp 2s, 1s, 1s)", "calc(infinity)"),
+    ("calc(0.5 * progress(100px, 0px, 100px))", "calc(0.5)"),
+    ("progress(10em, 0px, 10em)", "progress(10em, 0px, 10em)"),
+    ("progress(no-clamp 10em, 0px, 10rem)", "progress(no-clamp 10em, 0px, 10rem)"),
+  ])
+  func progressIsANumber(_ value: String, _ expected: String) {
+    #expect(serialization(value) == expected)
+  }
+
+  @Test func progressNeedsThreeArgumentsOfOneType() {
+    #expect(serialization("progress(1px, 0px)") == nil)
+    #expect(serialization("progress(1px, 0deg, 1px)") == nil)
+    #expect(serialization("progress(clamp 1px, 0px, 1px)") == nil)
+    #expect(serialization("progress(1px * 1px, 1px * 1px, 1px * 1px)") == nil)
+  }
+
   @Test func aValueThatIsNotAMathFunctionHasNoSerialization() {
     #expect(serialization("10px") == nil)
     #expect(serialization("calc(1px + )") == nil)

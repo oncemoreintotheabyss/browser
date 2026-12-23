@@ -58,6 +58,21 @@ enum MathFunctions {
     return (remainder < 0) != (step < 0) ? remainder + step : remainder
   }
 
+  /// `progress()`, CSS Values 5: (value - start) / (end - start), clamped
+  /// to [0, 1] unless `isClamped` is false. When start and end are equal
+  /// it is 0 if clamped, and otherwise 0, -∞, or +∞ as the value is equal
+  /// to, less than, or greater than them.
+  static func progress(value: Double, start: Double, end: Double, isClamped: Bool) -> Double {
+    if value.isNaN || start.isNaN || end.isNaN { return .nan }
+    guard start != end else {
+      if isClamped || value == start { return 0 }
+      return value < start ? -.infinity : .infinity
+    }
+    let progress = (value - start) / (end - start)
+    guard isClamped else { return progress }
+    return min(max(progress, 0), 1)
+  }
+
   /// `hypot()`, section 10.5.
   static func hypot(_ values: [Double]) -> Double {
     if values.contains(where: \.isNaN) { return .nan }

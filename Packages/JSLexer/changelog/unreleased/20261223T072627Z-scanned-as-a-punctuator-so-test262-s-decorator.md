@@ -1,0 +1,1 @@
+- Scanned @ as a punctuator, so test262's decorator tests tokenize.

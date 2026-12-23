@@ -22,8 +22,8 @@ extension JSRuntime {
 extension TemporalTimeZone {
   /// ParseTemporalTimeZoneString, then the zone it names: a time zone
   /// identifier on its own, or the time zone annotation, "Z", or UTC
-  /// offset of an ISO 8601 date-time string. Nil where the specification
-  /// throws a RangeError.
+  /// offset of an ISO 8601 date-time, time, year-month, or month-day
+  /// string. Nil where the specification throws a RangeError.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-parsetemporaltimezonestring>
   init?(string: String) {
@@ -32,8 +32,11 @@ extension TemporalTimeZone {
       return
     }
     let goals: [ISODateTimeParse.Goal] = [.zonedDateTime, .dateTime, .instant]
-    guard let parsed = goals.lazy.compactMap({ ISODateTimeParse.parse(string, as: $0) }).first
-    else { return nil }
+    let dateTime = goals.lazy.compactMap { ISODateTimeParse.parse(string, as: $0) }.first
+    let other =
+      ISODateTimeParse.annotatedTime(string) ?? ISODateTimeParse.yearMonth(string)
+      ?? ISODateTimeParse.monthDay(string)
+    guard let parsed = dateTime ?? other else { return nil }
     if let annotation = parsed.timeZone {
       self.init(identifier: annotation)
     } else if parsed.hasUTCDesignator {

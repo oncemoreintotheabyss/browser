@@ -1,0 +1,1 @@
+- Added InsertedScript: what becomes of a script element a script inserts.

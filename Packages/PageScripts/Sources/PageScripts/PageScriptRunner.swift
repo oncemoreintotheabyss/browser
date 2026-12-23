@@ -55,7 +55,7 @@ public struct PageScriptRunner: ScriptElementHandling {
     }
     document?.document = scriptDocument
     switch PreparedScript(script, in: tree.dom) {
-    case nil:
+    case nil, .emptySource:
       break
     case .inline(let text):
       guard allowsInlineScript(script, text, tree.dom) else { break }

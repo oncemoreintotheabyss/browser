@@ -6,6 +6,7 @@ struct BoxGroup: Hashable, Sendable {
   var clear = Clear.none
   var columnSpan = ColumnSpan.none
   var contain = Containment.none
+  var contentVisibility = ContentVisibility.visible
   var display = Display.inline
   var float = FloatSide.none
   var initialLetter = InitialLetter.normal
@@ -27,6 +28,7 @@ struct BoxGroup: Hashable, Sendable {
     clear = try container.value(of: .clear, default: clear)
     columnSpan = try container.value(of: .columnSpan, default: columnSpan)
     contain = try container.value(of: .contain, default: contain)
+    contentVisibility = try container.value(of: .contentVisibility, default: contentVisibility)
     display = try container.value(of: .display, default: display)
     float = try container.value(of: .float, default: float)
     initialLetter = try container.value(of: .initialLetter, default: initialLetter)
@@ -48,6 +50,8 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(clear, as: .clear, unless: initial.clear)
     try container.encode(columnSpan, as: .columnSpan, unless: initial.columnSpan)
     try container.encode(contain, as: .contain, unless: initial.contain)
+    try container.encode(
+      contentVisibility, as: .contentVisibility, unless: initial.contentVisibility)
     try container.encode(display, as: .display, unless: initial.display)
     try container.encode(float, as: .float, unless: initial.float)
     try container.encode(initialLetter, as: .initialLetter, unless: initial.initialLetter)
@@ -93,6 +97,13 @@ extension ComputedStyle {
   public var contain: Containment {
     get { box.value.contain }
     set { box.value.contain = newValue }
+  }
+
+  /// `content-visibility`. Initial value: `visible`. Nothing skips an
+  /// element's contents yet.
+  public var contentVisibility: ContentVisibility {
+    get { box.value.contentVisibility }
+    set { box.value.contentVisibility = newValue }
   }
 
   /// `display`. Initial value: `inline`.

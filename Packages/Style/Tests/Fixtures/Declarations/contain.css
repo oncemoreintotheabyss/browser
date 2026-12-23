@@ -10,3 +10,8 @@ contain: layout layout;
 contain: strict layout;
 contain: none size;
 contain: auto;
+content-visibility: visible;
+content-visibility: AUTO;
+content-visibility: hidden;
+content-visibility: hidden visible;
+content-visibility: none;

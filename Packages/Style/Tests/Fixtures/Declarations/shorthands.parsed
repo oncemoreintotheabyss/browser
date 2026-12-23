@@ -244,6 +244,7 @@ all: initial
   column-gap: initial
   column-span: initial
   contain: initial
+  content-visibility: initial
   counter-increment: initial
   counter-reset: initial
   counter-set: initial

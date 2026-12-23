@@ -54,6 +54,7 @@ enum PropertyCopier {
     .clear: copier(\.clear),
     .columnSpan: copier(\.columnSpan),
     .contain: copier(\.contain),
+    .contentVisibility: copier(\.contentVisibility),
     .counterIncrement: copier(\.counterIncrement),
     .counterReset: copier(\.counterReset),
     .counterSet: copier(\.counterSet),

@@ -204,8 +204,10 @@ extension CalculationParser {
       if let unit = LengthUnit(unit: unitName) {
         return Typed(node: .length(value, unit), type: CalculationType(.length))
       }
-      guard let (base, factor) = DimensionUnit.canonical(unitName) else { return nil }
-      return Typed(node: .dimension(value * factor), type: CalculationType(base))
+      guard let (base, factor) = DimensionUnit.canonical(unitName),
+        let canonical = DimensionUnit.canonicalUnit(of: base)
+      else { return nil }
+      return Typed(node: .dimension(value * factor, canonical), type: CalculationType(base))
     case .identifier(let name):
       return keyword(name.lowercased()).map { Typed(node: .number($0), type: .number) }
     default:

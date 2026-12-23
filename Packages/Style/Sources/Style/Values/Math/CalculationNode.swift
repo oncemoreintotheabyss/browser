@@ -12,7 +12,7 @@ public indirect enum CalculationNode: Sendable, Hashable {
   case number(Double)
   case length(Double, LengthUnit)
   /// A dimension other than a length, in its canonical unit.
-  case dimension(Double)
+  case dimension(Double, CanonicalUnit)
   case percentage(Double)
   case sum([CalculationNode])
   case product([CalculationNode])
@@ -28,6 +28,16 @@ public indirect enum CalculationNode: Sendable, Hashable {
   case hypot([CalculationNode])
   case unary(UnaryFunction, CalculationNode)
   case binary(BinaryFunction, CalculationNode, CalculationNode)
+
+  /// The canonical unit of each dimension other than `<length>` (CSS
+  /// Values 4, section 7, and `fr`). The raw values are the units.
+  public enum CanonicalUnit: String, Sendable, Hashable, CaseIterable {
+    case degrees = "deg"
+    case dotsPerPixel = "dppx"
+    case flex = "fr"
+    case hertz = "hz"
+    case seconds = "s"
+  }
 
   /// `<rounding-strategy>`: section 10.3. The raw values are the keywords.
   public enum RoundingStrategy: String, Sendable, Hashable, CaseIterable {

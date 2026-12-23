@@ -6,7 +6,7 @@ enum CalculationDescription {
     switch node {
     case .number(let value): ValueDescription.number(value)
     case .length(let value, let unit): ValueDescription.number(value) + unit.rawValue
-    case .dimension(let value): ValueDescription.number(value)
+    case .dimension(let value, _): ValueDescription.number(value)
     case .percentage(let value): ValueDescription.number(value) + "%"
     case .sum(let nodes): "(" + nodes.map(text).joined(separator: " + ") + ")"
     case .product(let nodes): "(" + nodes.map(text).joined(separator: " * ") + ")"

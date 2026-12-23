@@ -23,4 +23,16 @@ enum DimensionUnit {
     default: nil
     }
   }
+
+  /// The canonical unit of a base type other than length and percent.
+  static func canonicalUnit(of base: CalculationType.BaseType) -> CalculationNode.CanonicalUnit? {
+    switch base {
+    case .angle: .degrees
+    case .flex: .flex
+    case .frequency: .hertz
+    case .length, .percent: nil
+    case .resolution: .dotsPerPixel
+    case .time: .seconds
+    }
+  }
 }

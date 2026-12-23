@@ -29,7 +29,7 @@ struct CalculationEvaluator {
   /// The tree's value, or nil when a unit or percentage cannot be resolved.
   func evaluate(_ node: CalculationNode) -> Double? {
     switch node {
-    case .number(let value), .dimension(let value):
+    case .number(let value), .dimension(let value, _):
       return value
     case .length(let value, let unit):
       return pixelsPerUnit(unit).map { value * $0 }

@@ -1,0 +1,1 @@
+- Added MathFunctionSerialization: a math function as a specified value, simplified and serialized as CSS Values 4 says, which element.style in the page tests now gives.

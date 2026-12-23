@@ -1,0 +1,4 @@
+sec-fetch-user - location with user activation
+sec-fetch-user - location.assign with user activation
+sec-fetch-user - location.href with user activation
+sec-fetch-user - location.replace with user activation

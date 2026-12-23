@@ -1,4 +1,5 @@
-/// One navigation of an iframe's window, which the engine hands the page's ``FrameLoading``.
+/// One navigation of an iframe's window, or of an auxiliary window's, which the engine hands
+/// the page's ``FrameLoading``.
 ///
 /// The page calls ``makeWindow()`` once it has the document to put in the window, and
 /// ``finish()`` once that document has loaded, or failed to. A navigation the engine has
@@ -22,16 +23,24 @@ public final class FrameNavigation {
   /// https://html.spec.whatwg.org/multipage/browsers.html#determining-navigation-params-policy-container
   public let client: ResourceClient?
 
+  /// The destination of the navigation's request: "iframe" for an iframe's window, and
+  /// "document" for a top-level one, an auxiliary window that `window.open()` opened.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-destination
+  public let destination: String
+
   public init(
     makeWindow: @escaping @MainActor () -> FrameWindow?,
     finish: @escaping @MainActor () -> Void,
     sandboxesOrigin: Bool = false,
-    client: ResourceClient? = nil
+    client: ResourceClient? = nil,
+    destination: String = "iframe"
   ) {
     windowMaker = makeWindow
     finisher = finish
     self.sandboxesOrigin = sandboxesOrigin
     self.client = client
+    self.destination = destination
   }
 
   /// The new window the document goes in, which replaces the iframe's current one, or nil

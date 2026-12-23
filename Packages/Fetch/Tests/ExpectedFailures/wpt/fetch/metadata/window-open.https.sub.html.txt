@@ -1,0 +1,3 @@
+Cross-site window, user-activated
+Same-origin window, user-activated
+Same-site window, user-activated

@@ -72,9 +72,6 @@
     enumerable: true,
     configurable: true
   });
-  Object.defineProperty(globalThis, "opener", {
-    value: null, writable: true, enumerable: true, configurable: true
-  });
 
   // https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle
   Object.defineProperty(globalThis, "getComputedStyle", {

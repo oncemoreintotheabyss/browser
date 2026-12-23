@@ -1,0 +1,1 @@
+- A navigation's document is fetched with the destination its FrameNavigation names.

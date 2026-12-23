@@ -1,0 +1,1 @@
+- Added FrameNavigation.destination: "document" for an auxiliary window's navigation.

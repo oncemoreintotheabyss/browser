@@ -1,3 +1,4 @@
+(harness)
 Fetching a blob URL immediately before revoking it works in <script> tags.
 Fetching a blob URL immediately before revoking it works in an iframe navigation.
 Fetching a blob URL immediately before revoking it works in an iframe.

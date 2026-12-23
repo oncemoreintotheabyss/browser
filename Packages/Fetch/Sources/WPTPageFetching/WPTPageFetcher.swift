@@ -178,8 +178,12 @@ public final class WPTPageFetcher: ResourceFetching {
     for attempt in 0...1 {
       let response = await fetcher.fetch(request)
       guard var resource = head(for: response, ports: ports) else { return nil }
+      // An element's request (a script's, a frame's) is the page's own, which reads an
+      // opaque response's internal body; `fetch()` and `XMLHttpRequest`, whose destination is
+      // the empty string, never see it.
+      let body = request.destination == .none ? response.body : response.internalResponse?.body
       do {
-        resource.body = try await response.body?.allBytes() ?? []
+        resource.body = try await (body ?? response.body)?.allBytes() ?? []
         return resource
       } catch {
         WPTNetworkLog.bodyFailure(error, url: response.url?.serialized)

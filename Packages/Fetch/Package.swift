@@ -45,6 +45,8 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
+    // Tests only: decodes the images a test page's img elements fetch.
+    .package(path: "../Images"),
     // Tests only: the selectors a test page's querySelector() parses and matches.
     .package(path: "../Selectors"),
     .package(path: "../Style"),
@@ -76,7 +78,7 @@ let package = Package(
       name: "FetchTests",
       dependencies: [
         "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
-        "HTMLParser", "Infra",
+        "HTMLParser", "Images", "Infra",
         "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors",
         "Style", "TextEncoding", "WebSecurity", "WebURL", "WPTPageFetching", "WPTSubtests",
         "WPTTestharness",

@@ -32,13 +32,25 @@
   }
 
   // Follows a hyperlink: its `href` parsed against the document's base URL navigates the
-  // element's window, when that window can navigate (an iframe's, or one `open()` opened);
-  // a top-level page stays. Its `target` and `download` are not looked at.
+  // window its `target` chooses. No target, or `_self`, chooses the element's own window,
+  // which navigates when it can (an iframe's, or one `open()` opened); a top-level page stays.
+  // A name chooses the document's iframe of that name, and `_blank`, or a name no iframe has,
+  // a new window. `_parent` and `_top` choose the element's own window. Its `download` is not
+  // looked at.
   // https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks-2
+  // https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
   function followHyperlink(element) {
     if (!native.hasURLParsing()) return;
     const parsed = native.parseURL(element.getAttribute("href"), native.documentBaseURL());
-    if (parsed.length > 0) native.navigateFrame(parsed[0]);
+    if (parsed.length === 0) return;
+    const target = element.getAttribute("target") ?? "";
+    const keyword = target.toLowerCase();
+    if (["", "_self", "_parent", "_top"].includes(keyword)) {
+      native.navigateFrame(parsed[0]);
+      return;
+    }
+    if (keyword !== "_blank" && native.navigateNamedFrame(target, parsed[0])) return;
+    native.openWindow(parsed[0]);
   }
 
   // https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element:activation-behaviour

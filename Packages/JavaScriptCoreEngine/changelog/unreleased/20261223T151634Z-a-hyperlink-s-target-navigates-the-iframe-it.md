@@ -1,0 +1,1 @@
+- A hyperlink's target navigates the iframe it names, or a new window for _blank or an unknown name.

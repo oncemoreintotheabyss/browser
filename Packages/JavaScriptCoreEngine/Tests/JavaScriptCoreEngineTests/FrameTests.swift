@@ -150,6 +150,20 @@ import Testing
     #expect(page.messages == ["https://example.org/dir/page.html"])
   }
 
+  @Test func aLinksTargetChoosesTheIframeItNamesOrANewWindow() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("hyperlink-target.js")
+
+    #expect(
+      frames.sources == [
+        .url("https://example.org/dir/named.html"), .url("https://example.org/dir/other-case.html"),
+        .url("https://example.org/dir/blank.html"),
+      ])
+    #expect(frames.navigations.map(\.destination) == ["iframe", "document", "document"])
+  }
+
   @Test func aSandboxWithoutAllowSameOriginSandboxesTheNavigationsOrigin() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

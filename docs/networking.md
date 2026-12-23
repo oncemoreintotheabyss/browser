@@ -21,7 +21,7 @@ These suites run:
 
 - WPT `url/` (all files), its URLSearchParams files (run whole in JavaScriptCore), and the `urlpattern/` files that run.
 - WPT MIME types, data URLs, and nosniff parsing.
-- WPT referrer policy: the generated files run from the top-level document, and those that send a `fetch()`, an `XMLHttpRequest`, a `script` element's request, or a nested iframe's navigation from an iframe or a srcdoc document, run whole against wptserve. Nested `img`, link, and worker requests do not run yet.
+- WPT referrer policy: the generated files run from the top-level document, and those that send a `fetch()`, an `XMLHttpRequest`, a `script` element's request, a nested iframe's navigation, or a link's navigation of a nested iframe from an iframe or a srcdoc document, run whole against wptserve. Nested `img`, SVG and MathML link, and worker requests do not run yet.
 - WPT Fetch: redirect mode and the other redirect files, CORS, credentials (cookies), basic fetch (ported files), content encoding, response Content-Type, 1xx responses, and HTTP/1.1 parsing.
 - WPT mixed content and upgrade-insecure-requests: their generated files, from the top-level document and from the frames, srcdoc documents, and workers they nest, through `WebSecurity`'s model of main fetch; `Fetch` runs the same scenarios from their `spec.src.json` data.
 - WPT CSP generated files.

@@ -5,6 +5,13 @@ import StyleOutput
 enum ContainProperty {
   static let definition = PropertyDefinition.longhand(.contain, parse)
 
+  /// `content-visibility`: `visible | auto | hidden`, [CSS Containment 2,
+  /// section 4](https://drafts.csswg.org/css-contain-2/#content-visibility).
+  /// Nothing skips an element's contents yet; it is computed for
+  /// `getComputedStyle()`.
+  static let contentVisibility = PropertyDefinition.keyword(
+    .contentVisibility, ValueGrammar.keywords(of: ContentVisibility.self))
+
   /// `none | strict | content | [ [size | inline-size] || layout || style
   /// || paint ]`.
   static func parse(_ cursor: inout ValueCursor) -> SpecifiedValue? {

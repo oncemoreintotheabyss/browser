@@ -8,6 +8,7 @@ enum KeywordSerialization {
     case .boxSizing: style.boxSizing.rawValue
     case .clear: style.clear.rawValue
     case .contain: contain(style.contain)
+    case .contentVisibility: style.contentVisibility.rawValue
     case .counterIncrement: counters(style.counterIncrement)
     case .counterReset: counters(style.counterReset)
     case .counterSet: counters(style.counterSet)

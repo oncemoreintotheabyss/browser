@@ -65,6 +65,7 @@ extension StyleComputer {
     case .boxSizing: set(\.boxSizing, keyword, &style)
     case .clear: set(\.clear, keyword, &style)
     case .contain: style.update(\.contain, to: .none)
+    case .contentVisibility: set(\.contentVisibility, keyword, &style)
     case .direction: set(\.direction, keyword, &style)
     case .float: set(\.float, keyword, &style)
     case .lineBreak: set(\.lineBreak, keyword, &style)

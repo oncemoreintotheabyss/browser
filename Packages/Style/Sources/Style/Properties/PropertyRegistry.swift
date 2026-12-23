@@ -89,6 +89,7 @@ enum PropertyRegistry {
     "column-gap": FlexProperties.columnGap,
     "column-span": ColumnSpanProperty.definition,
     "contain": ContainProperty.definition,
+    "content-visibility": ContainProperty.contentVisibility,
     "content": ContentProperty.definition,
     "counter-increment": CounterProperties.counterIncrement,
     "counter-reset": CounterProperties.counterReset,

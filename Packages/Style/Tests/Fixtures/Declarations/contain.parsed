@@ -22,3 +22,13 @@ contain: none size
   invalid
 contain: auto
   invalid
+content-visibility: visible
+  content-visibility: visible
+content-visibility: AUTO
+  content-visibility: auto
+content-visibility: hidden
+  content-visibility: hidden
+content-visibility: hidden visible
+  invalid
+content-visibility: none
+  invalid

@@ -13,9 +13,11 @@ final class SynchronousAnswer: @unchecked Sendable {
     given.signal()
   }
 
-  /// Waits for the answer.
-  func wait() -> ResourceResponse? {
-    given.wait()
+  /// Waits for the answer, for at most `timeout`: nil, a network error, when none came by
+  /// then. The main thread waits here, so an answer that never comes would otherwise stall
+  /// every page run in the process (#2439).
+  func wait(timeout: DispatchTimeInterval) -> ResourceResponse? {
+    guard given.wait(timeout: .now() + timeout) == .success else { return nil }
     return answer
   }
 }

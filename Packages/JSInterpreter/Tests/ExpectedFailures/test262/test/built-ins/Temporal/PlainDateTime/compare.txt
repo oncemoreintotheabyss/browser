@@ -1,5 +1,3 @@
-argument-propertybag-calendar-iso-string.js sloppy
-argument-propertybag-calendar-iso-string.js strict
 argument-zoneddatetime-negative-epochnanoseconds.js sloppy
 argument-zoneddatetime-negative-epochnanoseconds.js strict
 calendar-temporal-object.js sloppy

@@ -46,16 +46,18 @@ struct CalendarFields {
 }
 
 extension JSRuntime {
-  /// PrepareCalendarFields for a date's fields (day, month, monthCode,
-  /// and year), and with `includesTime` the time's, all read in
-  /// alphabetical order; with `isPartial`, a TypeError when there is none.
+  /// PrepareCalendarFields for the date fields `dateNames` (by default
+  /// day, month, monthCode, and year), and with `includesTime` the
+  /// time's, all read in alphabetical order; with `isPartial`, a
+  /// TypeError when there is none.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-preparecalendarfields>
   mutating func calendarFields(
-    _ item: JSObject, includesTime: Bool = false, includesZone: Bool = false, isPartial: Bool
+    _ item: JSObject, dateNames: [String] = ["day", "month", "monthCode", "year"],
+    includesTime: Bool = false, includesZone: Bool = false, isPartial: Bool
   ) throws(JSThrow) -> CalendarFields {
     var fields = CalendarFields()
-    var names = ["day", "month", "monthCode", "year"]
+    var names = dateNames
     if includesTime { names += TimeRecord.fieldNames }
     if includesZone { names += ["offset", "timeZone"] }
     var isEmpty = true
@@ -104,7 +106,7 @@ extension JSRuntime {
   /// or the one the month code names, which must agree.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendarresolvefields>
-  private mutating func resolvedMonth(_ fields: CalendarFields) throws(JSThrow) -> Double {
+  mutating func resolvedMonth(_ fields: CalendarFields) throws(JSThrow) -> Double {
     guard let monthCode = fields.monthCode else {
       guard let month = fields.month else {
         throw makeError(.typeError, "month or monthCode is required")

@@ -61,6 +61,13 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(!request.usesURLCredentials)
     #expect(request.blobURLEntry == nil)
     #expect(request.origin == nil)
+    #expect(request.destination == "")
+  }
+
+  @Test func aRequestCarriesItsDestination() {
+    let request = ResourceRequest(url: "https://example.org/a.js", destination: "script")
+
+    #expect(request.destination == "script")
   }
 
   @Test func aRequestCarriesTheOriginOfTheDocumentThatMadeIt() {

@@ -144,6 +144,7 @@ public final class WPTPageFetcher: ResourceFetching {
       BlobURLEntry(bytes: $0.bytes, type: $0.type)
     }
     request.origin = .origin(origin(resource.origin))
+    request.destination = Destination(rawValue: resource.destination) ?? .none
     request.client = client
     request.isUnsafeRequest = true
     return request

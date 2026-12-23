@@ -67,6 +67,12 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://fetch.spec.whatwg.org/#concept-request-origin
   public var origin: DocumentOrigin?
 
+  /// The destination: `"script"`, `"image"`, `"iframe"`, or another of the Fetch Standard's
+  /// values, or the empty string, which `fetch()` and `XMLHttpRequest` send.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-destination
+  public var destination: String
+
   public init(
     method: String = "GET",
     url: String,
@@ -82,7 +88,8 @@ public struct ResourceRequest: Equatable, Sendable {
     usesCORSPreflight: Bool = false,
     usesURLCredentials: Bool = false,
     blobURLEntry: ResourceBlob? = nil,
-    origin: DocumentOrigin? = nil
+    origin: DocumentOrigin? = nil,
+    destination: String = ""
   ) {
     self.method = method
     self.url = url
@@ -99,5 +106,6 @@ public struct ResourceRequest: Equatable, Sendable {
     self.usesURLCredentials = usesURLCredentials
     self.blobURLEntry = blobURLEntry
     self.origin = origin
+    self.destination = destination
   }
 }

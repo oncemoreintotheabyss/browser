@@ -1,0 +1,1 @@
+- Parsed, computed, and serialized animation-delay, animation-duration, transition-delay, and transition-duration, and ran the time math function pages and calc-angle-values that test through them and transform.

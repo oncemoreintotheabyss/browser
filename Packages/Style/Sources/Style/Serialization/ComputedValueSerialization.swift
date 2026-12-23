@@ -36,6 +36,10 @@ public enum ComputedValueSerialization {
       .maxWidth, .minHeight, .minWidth, .width:
       SizeSerialization.value(of: property, in: style)
     case .transform: TransformSerialization.computedValue(of: style.transform)
+    case .animationDelay: times(style.animationDelay)
+    case .animationDuration: times(style.animationDuration)
+    case .transitionDelay: times(style.transitionDelay)
+    case .transitionDuration: times(style.transitionDuration)
     default:
       FlexSerialization.value(of: property, in: style)
         ?? GridSerialization.value(of: property, in: style)
@@ -77,6 +81,11 @@ public enum ComputedValueSerialization {
     var text = String(rounded)
     if text.hasSuffix(".0") { text.removeLast(2) }
     return text
+  }
+
+  /// Times in seconds, `1s, 0.5s`.
+  static func times(_ seconds: [Double]) -> String {
+    seconds.map { number($0) + "s" }.joined(separator: ", ")
   }
 
   static func pixels(_ value: Double) -> String {

@@ -24,6 +24,15 @@ extension StyleComputer {
       style.update(\.scale, to: scale)
     case (.transform, .transform(let functions)):
       style.update(\.transform, to: transform(functions, in: style))
+    case (.animationDelay, .times(let times)):
+      style.update(\.animationDelay, to: times)
+    case (.animationDuration, .times(let times)):
+      // A duration may not be negative: a math function is clamped.
+      style.update(\.animationDuration, to: times.map { max($0, 0) })
+    case (.transitionDelay, .times(let times)):
+      style.update(\.transitionDelay, to: times)
+    case (.transitionDuration, .times(let times)):
+      style.update(\.transitionDuration, to: times.map { max($0, 0) })
     case (.verticalAlign, .length(let length)):
       // CSS 2, section 10.8.1: a percentage refers to the element's own
       // line height; `StyleOutput` wants it as a length.

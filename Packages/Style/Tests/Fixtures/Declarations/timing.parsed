@@ -1,0 +1,26 @@
+transition-delay: 1s
+  transition-delay: times 1s
+transition-delay: -250ms, 2S
+  transition-delay: times -0.25s, 2s
+transition-delay: calc(1s + 500ms)
+  transition-delay: times 1.5s
+transition-duration: 0s, 1.5s
+  transition-duration: times 0s, 1.5s
+transition-duration: -1s
+  invalid
+transition-duration: calc(-1s)
+  transition-duration: times -1s
+animation-delay: -2s
+  animation-delay: times -2s
+animation-duration: 3s, 100ms
+  animation-duration: times 3s, 0.1s
+animation-duration: min(1s, 2s)
+  animation-duration: times 1s
+transition-delay: 1
+  invalid
+transition-delay: 1s 2s
+  invalid
+transition-delay: 1s,
+  invalid
+animation-duration: 10deg
+  invalid

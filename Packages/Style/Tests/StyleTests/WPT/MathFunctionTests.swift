@@ -39,7 +39,7 @@ struct MathFunctionTests {
     "minmax-number-computed.html", "minmax-number-invalid.html",
     "minmax-percentage-computed.html", "minmax-percentage-invalid.html",
     "minmax-percentage-serialize.html",
-    "minmax-time-computed.html", "minmax-time-invalid.html", "minmax-time-serialize.html",
+    "minmax-time-computed.html", "minmax-time-invalid.html",
     "progress-serialize.html",
     "round-mod-rem-computed.html", "round-mod-rem-invalid.html",
     "signs-abs-computed.html", "signs-abs-invalid.html",

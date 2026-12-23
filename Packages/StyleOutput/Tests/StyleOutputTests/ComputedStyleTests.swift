@@ -23,6 +23,8 @@ import Testing
     #expect(style.zIndex == .auto)
     #expect(style.scale == .none)
     #expect(style.transform.isEmpty)
+    #expect(style.transitionDelay == [0])
+    #expect(style.animationDuration == [0])
     #expect(style == .initial)
   }
 

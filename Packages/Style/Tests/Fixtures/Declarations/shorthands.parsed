@@ -210,6 +210,8 @@ all: initial
   align-content: initial
   align-items: initial
   align-self: initial
+  animation-delay: initial
+  animation-duration: initial
   background-clip: initial
   background-color: initial
   background-image: initial
@@ -303,6 +305,8 @@ all: initial
   text-wrap-mode: initial
   top: initial
   transform: initial
+  transition-delay: initial
+  transition-duration: initial
   vertical-align: initial
   visibility: initial
   white-space-collapse: initial

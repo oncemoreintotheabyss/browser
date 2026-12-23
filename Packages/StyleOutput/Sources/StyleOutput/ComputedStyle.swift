@@ -15,7 +15,7 @@
 ///
 /// The members live in the files of `Groups/`, one file per group of
 /// properties that are stored together. Copies of a style share each group
-/// until one of them changes it, so a style is eight pointers however many
+/// until one of them changes it, so a style is a few pointers however many
 /// properties it grows to have. The grouping is not part of the contract.
 public struct ComputedStyle: Sendable, Hashable {
   /// The style with every property at its initial value.
@@ -31,6 +31,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialSize = Shared(SizeGroup())
   private static let initialSpacing = Shared(SpacingGroup())
   private static let initialText = Shared(TextGroup())
+  private static let initialTiming = Shared(TimingGroup())
 
   var background: Shared<BackgroundGroup>
   var border: Shared<BorderGroup>
@@ -42,6 +43,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var size: Shared<SizeGroup>
   var spacing: Shared<SpacingGroup>
   var text: Shared<TextGroup>
+  var timing: Shared<TimingGroup>
 
   /// Creates a style with every property at its initial value.
   public init() {
@@ -55,6 +57,7 @@ public struct ComputedStyle: Sendable, Hashable {
     size = Self.initialSize
     spacing = Self.initialSpacing
     text = Self.initialText
+    timing = Self.initialTiming
   }
 
   /// Creates the style an element has before any declaration applies to it:
@@ -97,6 +100,7 @@ extension ComputedStyle: Codable {
     size = Self.shared(try SizeGroup(from: container), orInitial: Self.initialSize)
     spacing = Self.shared(try SpacingGroup(from: container), orInitial: Self.initialSpacing)
     text = Self.shared(try TextGroup(from: container), orInitial: Self.initialText)
+    timing = Self.shared(try TimingGroup(from: container), orInitial: Self.initialTiming)
   }
 
   /// Writes an object keyed by CSS property name, leaving out every property
@@ -113,5 +117,6 @@ extension ComputedStyle: Codable {
     try size.value.encode(to: &container)
     try spacing.value.encode(to: &container)
     try text.value.encode(to: &container)
+    try timing.value.encode(to: &container)
   }
 }

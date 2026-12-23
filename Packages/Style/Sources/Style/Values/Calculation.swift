@@ -44,6 +44,16 @@ enum Calculation {
     return CalculationEvaluator.censored(value)
   }
 
+  /// `<time>` in seconds, resolved now.
+  static func time(_ function: CSSFunction) -> Double? {
+    let parser = CalculationParser(percentagesResolveAgainst: nil)
+    guard let parsed = parser.parseFunction(function),
+      parsed.type.category == .dimension(.time),
+      let value = CalculationEvaluator.parseTime.evaluate(parsed.node)
+    else { return nil }
+    return CalculationEvaluator.censored(value)
+  }
+
   /// A number, a percentage that stands for itself, or an angle, resolved
   /// now, as the arguments of color functions take them. `keywords` are
   /// the channel keywords of relative color syntax.

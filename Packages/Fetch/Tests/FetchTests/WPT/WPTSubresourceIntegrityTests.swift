@@ -1,11 +1,10 @@
 import Testing
 import WPTPageFetching
 
-/// The `subresource-integrity/` files that check responses only through `fetch()`, run whole
-/// through `WPTTestharness` against wptserve as `WPTFetchClassesTests` runs `fetch/api/`, and
-/// reported as "wpt subresource-integrity" (#2116). The signature files that also load script
-/// elements run for their `fetch()` subtests; their `<script>` subtests fail, since script
-/// elements do not load here. The files that need WebCrypto or CSP are not run.
+/// The `subresource-integrity/` files that check responses through `fetch()` and the script
+/// elements a script inserts, run whole through `WPTTestharness` against wptserve as
+/// `WPTFetchClassesTests` runs `fetch/api/`, and reported as "wpt subresource-integrity"
+/// (#2116, #2369). The files that need WebCrypto or CSP are not run.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTSubresourceIntegrityTests {

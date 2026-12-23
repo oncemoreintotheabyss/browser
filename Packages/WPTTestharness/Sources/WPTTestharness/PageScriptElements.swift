@@ -1,0 +1,77 @@
+import DOM
+import PageScripts
+import ScriptEngineInterface
+
+/// The `script` elements a test page's scripts insert, prepared as a browser would: an
+/// inline one runs at once; an external one is fetched as a script through the run's fetcher
+/// when it has one (wptserve), or read from the checkout when it does not, then runs and fires
+/// `load` as a task of the page's run, or fires `error` when it cannot be had.
+///
+/// https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+@MainActor
+final class PageScriptElements: ScriptElementLoading {
+  private let page: TestharnessPage
+  private let timers: any TimerScheduling
+  private let fetches: PageFetches?
+
+  init(page: TestharnessPage, timers: any TimerScheduling, fetches: PageFetches? = nil) {
+    self.page = page
+    self.timers = timers
+    self.fetches = fetches
+  }
+
+  func prepareScript(_ preparation: ScriptElementPreparation, in host: DocumentHost) {
+    let dom = host.tree.dom
+    let element = preparation.element
+    switch InsertedScript(element, in: dom) {
+    case nil:
+      break
+    case .inline(let text):
+      let documentURL = dom.url(of: dom.nodeDocument(of: element))
+      preparation.run(ScriptSource(text: text, url: documentURL))
+    case .emptySource:
+      runAsTask { preparation.fireError() }
+    case .external:
+      guard let url = preparation.sourceURL else { return runAsTask { preparation.fireError() } }
+      if let fetches {
+        let request = ScriptRequest(element, url: url, in: dom).resourceRequest
+        fetches.fetch(request) { response in
+          Self.finish(preparation, with: response, host: host)
+        }
+      } else {
+        let text = page.servedFile(at: url)
+        runAsTask { Self.finish(preparation, text: text, url: url) }
+      }
+    }
+  }
+
+  /// "Fetch a classic script", from its response on: a network error, or a status that is
+  /// not ok, fires `error`; otherwise the body, decoded by the `charset` its `Content-Type`
+  /// names or else UTF-8, runs, and `load` fires.
+  ///
+  /// https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-classic-script
+  private static func finish(
+    _ preparation: ScriptElementPreparation, with response: ResourceResponse?,
+    host: DocumentHost
+  ) {
+    guard let response, response.type == "opaque" || (200...299).contains(response.status)
+    else { return preparation.fireError() }
+    let contentType = response.headers.last { $0.name.lowercased() == "content-type" }?.value
+    let mimeType = contentType.flatMap { host.mimeTypes?.extract(fromContentType: $0) }
+    let charset = mimeType?.parameters["charset"] ?? "utf-8"
+    let text =
+      host.encodings?.decode(response.body, fallbackLabel: charset)
+      ?? String(decoding: response.body, as: UTF8.self)
+    finish(preparation, text: text, url: response.url)
+  }
+
+  private static func finish(_ preparation: ScriptElementPreparation, text: String?, url: String) {
+    guard let text else { return preparation.fireError() }
+    preparation.run(ScriptSource(text: text, url: url))
+    preparation.fireLoad()
+  }
+
+  private func runAsTask(_ task: @escaping @MainActor () -> Void) {
+    _ = timers.startTimer(timeout: 0, isRepeating: false, fire: task)
+  }
+}

@@ -1,0 +1,1 @@
+- The subresource-integrity signature files' script element subtests run.

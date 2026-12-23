@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 11,
+  "expectedFailures" : 0,
   "name" : "wpt subresource-integrity",
   "package" : "Fetch",
-  "passing" : 10,
+  "passing" : 20,
   "path" : "subresource-integrity/signatures/tentative/header-component.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "sri-2",
   "suite" : "wpt",
-  "total" : 21,
-  "upstreamTotal" : 21
+  "total" : 20,
+  "upstreamTotal" : 20
 }

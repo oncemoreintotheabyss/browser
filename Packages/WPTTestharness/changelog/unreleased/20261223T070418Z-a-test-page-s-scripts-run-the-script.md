@@ -1,0 +1,1 @@
+- A test page's scripts run the script elements they insert, fetched as scripts, and fire their load and error events.

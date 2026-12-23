@@ -72,6 +72,34 @@ private struct NoComputedStyle: ComputedStyleReading {
       results.caseResults.map(\.outcome) == [.pass, .pass, .pass, .pass], "\(results.caseResults)")
   }
 
+  @Test func aScriptInsertedByAScriptRunsFromTheCheckout() throws {
+    let results = try page("inserted-scripts.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs())
+
+    #expect(results.harnessStatus == .completed)
+    #expect(
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
+      "\(results.caseResults)")
+  }
+
+  @Test func aScriptInsertedByAScriptIsFetchedAsAScript() async throws {
+    let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
+    let results = try await page("inserted-scripts.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs(), encodings: PageEncodings(), fetcher: fetcher)
+
+    #expect(results.harnessStatus == .completed)
+    #expect(
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
+      "\(results.caseResults)")
+    let request = try #require(fetcher.requests.first { $0.url.hasSuffix("/inserted.js") })
+    #expect(request.destination == "script")
+    #expect(request.mode == "no-cors")
+    #expect(request.credentials == "include")
+    #expect(request.origin == .tuple("http://web-platform.test:8000"))
+  }
+
   @Test func thePagesClockMovesWithItsTimers() throws {
     let results = try run("virtual-clock.html")
 

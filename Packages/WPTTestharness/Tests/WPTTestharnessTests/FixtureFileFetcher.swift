@@ -24,17 +24,19 @@ final class FixtureFileFetcher: ResourceFetching {
     }
   }
 
+  /// A file that is not there is a 404 with an empty body.
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     requests.append(request)
-    let body = Array(body(for: request.url).utf8)
-    return ResourceResponse(status: 200, body: body, urlList: [request.url])
+    let text = body(for: request.url)
+    let body = Array((text ?? "").utf8)
+    return ResourceResponse(status: text == nil ? 404 : 200, body: body, urlList: [request.url])
   }
 
-  private func body(for url: String) -> String {
+  private func body(for url: String) -> String? {
     if url.hasPrefix("data:"), let comma = url.firstIndex(of: ",") {
       return url[url.index(after: comma)...].removingPercentEncoding ?? ""
     }
-    guard let path = URL(string: url)?.path() else { return "" }
-    return (try? String(contentsOf: root.appending(path: path), encoding: .utf8)) ?? ""
+    guard let path = URL(string: url)?.path() else { return nil }
+    return try? String(contentsOf: root.appending(path: path), encoding: .utf8)
   }
 }

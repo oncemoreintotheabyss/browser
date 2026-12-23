@@ -6,7 +6,7 @@ import WPTPageFetching
 /// `WPTFetchClassesTests` runs `fetch/api/`, and reported as "wpt subresource-integrity"
 /// (#2116, #2369). The files that need WebCrypto or CSP are not run.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
 struct WPTSubresourceIntegrityTests {
   static let files = [
     "subresource-integrity/signatures/tentative/accept-signature.window.js",

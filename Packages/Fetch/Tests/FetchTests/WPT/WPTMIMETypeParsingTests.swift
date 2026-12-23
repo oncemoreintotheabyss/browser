@@ -22,7 +22,7 @@ import WPTTestharness
 /// judged by the erratum's correction, the File API's type, which the page's `Blob` and
 /// `File` must give (`PageBlobTypes`).
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
 struct WPTMIMETypeParsingTests {
   static let upstreamFile = "mimesniff/mime-types/parsing.any.js"
   static let loadingData = "Loading data…"

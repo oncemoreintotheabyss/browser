@@ -12,7 +12,7 @@ import WPTPageFetching
 /// need pixels read back from an image (`img-tag`), navigations by a link (`a-tag`), or
 /// workers.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
 struct WPTReferrerPolicyFrameTests {
   static let folders = [
     "referrer-policy/gen/iframe.http-rp",

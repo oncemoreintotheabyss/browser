@@ -1,0 +1,18 @@
+/// Native functions behind `window.open()` and `window.close()`.
+///
+/// https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-open
+extension DOMBindings {
+  func installAuxiliaryWindowFunctions() {
+    // `openWindow(url)`: opens an auxiliary window navigated to `url`, a parsed URL or
+    // about:blank, and returns its `WindowProxy`; null when the window has no document.
+    define("openWindow") { [unowned self] arguments in
+      .object(auxiliaryWindows.open(arguments.string(0), opener: self))
+    }
+    // `closeWindow()`: closes this window when it is an auxiliary one; false otherwise.
+    define("closeWindow") { [unowned self] _ in
+      guard let closesWindow else { return .boolean(false) }
+      closesWindow()
+      return .boolean(true)
+    }
+  }
+}

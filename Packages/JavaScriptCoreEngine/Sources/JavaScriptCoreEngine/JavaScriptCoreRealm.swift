@@ -16,7 +16,8 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// `windowProxy`, which then forwards to it. `agent` is the object every realm of the
   /// engine shares, where the bindings keep what makes an object a platform object of its
   /// interface, so that one realm's objects pass another's brand checks. `navigatesFrame`
-  /// navigates an iframe's window's iframe to a URL, when its `location` is set.
+  /// navigates an iframe's window's iframe, or an auxiliary window, to a URL, when its
+  /// `location` is set. An auxiliary window has its `opener`, and `closesWindow` closes it.
   init(
     contextGroup: JSContextGroupRef,
     agent: JSValue,
@@ -24,13 +25,16 @@ final class JavaScriptCoreRealm: ScriptRealm {
     document: DocumentHost?,
     parent: JSValue? = nil,
     windowProxy: JSValue? = nil,
-    navigatesFrame: (@MainActor (String) -> Void)? = nil
+    opener: JSValue? = nil,
+    navigatesFrame: (@MainActor (String) -> Void)? = nil,
+    closesWindow: (@MainActor () -> Void)? = nil
   ) {
     let context = WindowGlobal.makeContext(sharing: contextGroup)
     self.context = context
     let childWindows = ChildWindows(contextGroup: contextGroup, agent: agent, console: console)
     bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
     bindings?.navigatesFrame = navigatesFrame
+    bindings?.closesWindow = closesWindow
     let runsScript: @MainActor (ScriptSource) -> Void = { [weak self] script in
       // The exception is reported at the window as the script ends; no one else wants it.
       try? self?.runClassicScript(script)
@@ -41,6 +45,7 @@ final class JavaScriptCoreRealm: ScriptRealm {
     if let bindings {
       bindings.shared.setValue(agent, forProperty: "agent")
       if let windowProxy { bindings.shared.setValue(windowProxy, forProperty: "windowProxy") }
+      if let opener { bindings.shared.setValue(opener, forProperty: "openerWindow") }
       bindings.install()
       if let parent { bindings.shared.setValue(parent, forProperty: "parentWindow") }
     } else {

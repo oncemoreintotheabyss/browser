@@ -31,6 +31,15 @@ final class DOMBindings {
   /// new `src`; nil for a top-level window, which cannot navigate.
   var navigatesFrame: (@MainActor (String) -> Void)?
 
+  /// For an auxiliary window, closes it, as its opener's bindings do; nil for any other
+  /// window, which a script cannot close.
+  var closesWindow: (@MainActor () -> Void)?
+
+  /// The windows this window's `window.open()` opened.
+  lazy var auxiliaryWindows = AuxiliaryWindows(
+    contextGroup: childWindows.contextGroup, agent: childWindows.agent,
+    console: childWindows.console)
+
   /// Runs a script in this realm, reporting an uncaught exception at the window: how the
   /// page runs a `script` element's script (`ScriptElementPreparation.run(_:)`).
   var runsScript: (@MainActor (ScriptSource) -> Void)?
@@ -140,6 +149,7 @@ final class DOMBindings {
     installQueryFunctions()
     installMutationFunctions()
     installFrameFunctions()
+    installAuxiliaryWindowFunctions()
     installImageFunctions()
     installMarkupFunctions()
     installStyleFunctions()

@@ -22,6 +22,9 @@ final class PageFetches: ResourceFetching {
   /// Whether a fetch or a body read is waiting for its answer, or an answer for its task.
   var isBusy: Bool { pending > 0 || !answers.isEmpty }
 
+  /// Whether an answer has come and waits for its task.
+  var hasAnswer: Bool { !answers.isEmpty }
+
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {

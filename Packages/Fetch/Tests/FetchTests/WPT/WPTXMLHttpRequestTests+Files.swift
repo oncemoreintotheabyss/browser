@@ -12,6 +12,7 @@ extension WPTXMLHttpRequestTests {
     "xhr/abort-during-done.window.js",
     "xhr/abort-during-headers-received.window.js",
     "xhr/abort-during-loading.window.js",
+    "xhr/abort-during-navigation.window.js",
     "xhr/abort-during-open.any.js",
     "xhr/abort-during-readystatechange.any.js",
     "xhr/abort-during-unsent.any.js",

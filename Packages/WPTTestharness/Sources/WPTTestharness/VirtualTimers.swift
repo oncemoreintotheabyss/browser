@@ -44,6 +44,11 @@ final class VirtualTimers: TimerScheduling {
     while !isFinished(), fireNext(limit: limit) {}
   }
 
+  /// Fires the next timer already due, without moving the clock; false when there is none.
+  func fireDue() -> Bool {
+    fireNext(limit: now)
+  }
+
   /// Fires the next timer due by `limit` milliseconds, moving the clock to it; false when
   /// there is none.
   func fireNext(limit: Int) -> Bool {

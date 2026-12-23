@@ -1,0 +1,1 @@
+- Ran test262's staging folder under the conformance ratchet, with files that run for minutes reported as skipped.

@@ -94,7 +94,8 @@ Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isW
 ## Conformance
 
 test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and `test/staging`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder.
-`test/intl402` and `test/staging` are read from their front matter and every run is reported as skipped (see Decisions); the other three run.
+`test/intl402` is read from its front matter and every run is reported as skipped (see Decisions); the other four run.
+The files in `Test262SkippedFiles.swift` are reported as skipped too, each with the issue that would let it run: they take minutes in a debug build, in places the step limit does not reach.
 `Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, `evalScript`, `createRealm`, `detachArrayBuffer`, and `agent` (`start`, `broadcast`, `getReport`, `sleep`, `monotonicNow`), with a global `setTimeout` on the runtime's timeout jobs, which a run goes on running for up to two seconds after its script ends.
   `$262.agent.start` runs its script in a runtime of its own on a thread of its own (`Test262AgentThread`), whose `$262.agent` has `receiveBroadcast`, `report`, `leaving`, `sleep`, and `monotonicNow`; `broadcast` hands each agent a SharedArrayBuffer over the same block.
   Every wait between agents gives up after twenty seconds, so a test whose agents never answer fails rather than hanging.
@@ -113,6 +114,7 @@ test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and 
 - Each folder is a test, run one after the other.
   Each scores directories on at most four threads outside CI and on every core in CI (`JSINTERPRETER_TEST262_THREADS` overrides).
   The whole run takes under two minutes on an 8-core Apple M1 in a debug build at four threads (language about 40 seconds, built-ins about 65), so all of it is part of `script/test` and CI runs all of it.
+  `staging` adds about two and a half minutes on a laptop at four threads, most of it a few slow files at the end.
   Every run its test files' front matter asks for is a case, so the slow directories below are reported as skipped.
 - While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them.
   A partial run reports no conformance numbers.

@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 4,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 73,
   "path" : "test/staging/sm/expressions",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-    "staging: proposals and tests not yet moved" : 77
+
   },
-  "skipped" : 77,
+  "skipped" : 0,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 0,
+  "total" : 77,
   "upstreamTotal" : 77
 }

@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 21,
   "path" : "test/staging/sm/eval",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-    "staging: proposals and tests not yet moved" : 21
+
   },
-  "skipped" : 21,
+  "skipped" : 0,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 0,
+  "total" : 21,
   "upstreamTotal" : 21
 }

@@ -1,0 +1,13 @@
+regress-541455.js sloppy
+regress-541455.js strict
+regress-559438.js sloppy
+regress-559438.js strict
+regress-577648-1.js sloppy
+regress-577648-2.js sloppy
+regress-584355.js sloppy
+regress-584355.js strict
+regress-586482-1.js sloppy
+regress-586482-2.js sloppy
+regress-586482-3.js sloppy
+regress-586482-4.js sloppy
+regress-602621.js sloppy

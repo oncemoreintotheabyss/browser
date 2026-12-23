@@ -2,18 +2,19 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 13,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 165,
   "path" : "test/staging/sm/regress",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-    "staging: proposals and tests not yet moved" : 182
+    "runs for minutes: a script of 2^21 empty blocks (#2418)" : 2,
+    "runs for minutes: ephemeron marking is quadratic (#2416)" : 2
   },
-  "skipped" : 182,
+  "skipped" : 4,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 0,
+  "total" : 178,
   "upstreamTotal" : 182
 }

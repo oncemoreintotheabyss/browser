@@ -1,0 +1,1 @@
+- Temporal reads a time zone from a time, year-month, or month-day string, as in "12:00[Europe/Paris]".

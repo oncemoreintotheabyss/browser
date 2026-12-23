@@ -1,3 +1,4 @@
+import DOM
 import DocumentParser
 import Foundation
 import PageScripts
@@ -29,7 +30,8 @@ struct FrameDocument {
         realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
         document: window.host),
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
-      origin: URLOrigin.origin(of: originURL, urls: window.host.urls))
+      origin: navigation.sandboxesOrigin
+        ? .opaque(OpaqueOriginID()) : URLOrigin.origin(of: originURL, urls: window.host.urls))
     var tree = DocumentTree()
     let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
     tree.dom.setURL(url, of: document)

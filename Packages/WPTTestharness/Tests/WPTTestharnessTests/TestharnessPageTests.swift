@@ -173,10 +173,13 @@ private struct NoComputedStyle: ComputedStyleReading {
       uniquingKeysWith: { first, _ in first })
     #expect(origins["from-page"] == .tuple("http://web-platform.test:8000"))
     #expect(origins["from-remote-frame"] == .tuple("http://www1.web-platform.test:8000"))
-    guard case .opaque = origins["from-data-frame"] ?? nil else {
-      Issue.record("a data: frame's origin is \(String(describing: origins["from-data-frame"]))")
-      return
-    }
+    #expect(isOpaque(origins["from-data-frame"] ?? nil))
+    #expect(isOpaque(origins["from-sandboxed-frame"] ?? nil))
+  }
+
+  private func isOpaque(_ origin: DocumentOrigin?) -> Bool {
+    guard case .opaque = origin else { return false }
+    return true
   }
 
   @Test func thePagesClockDoesNotCountTheTimeAFetchWaitsForTheNetwork() async throws {

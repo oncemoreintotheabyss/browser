@@ -1,0 +1,1 @@
+- Ran the four xhr/access-control-sandboxed-iframe pages, whose sandboxed frames now have an opaque origin.

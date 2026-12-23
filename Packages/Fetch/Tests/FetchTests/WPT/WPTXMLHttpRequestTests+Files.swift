@@ -1,5 +1,5 @@
 extension WPTXMLHttpRequestTests {
-  /// The `xhr/` files that need no workers, popups, sandboxed frames, or XHTML parsing, and
+  /// The `xhr/` files that need no workers, popups, or XHTML parsing, and
   /// not the `-subframe.html` pages, which are other files' frames.
   /// `access-control-basic-allow-preflight-cache-timeout.any.js` is not run: its preflight cache
   /// entry expires on the wall clock while the page waits on its virtual clock, so it passes or
@@ -69,6 +69,10 @@ extension WPTXMLHttpRequestTests {
     "xhr/access-control-response-with-body-sync.htm",
     "xhr/access-control-response-with-body.htm",
     "xhr/access-control-response-with-exposed-headers.htm",
+    "xhr/access-control-sandboxed-iframe-allow-origin-null.htm",
+    "xhr/access-control-sandboxed-iframe-allow.htm",
+    "xhr/access-control-sandboxed-iframe-denied-without-wildcard.htm",
+    "xhr/access-control-sandboxed-iframe-denied.htm",
     "xhr/allow-lists-starting-with-comma.htm",
     "xhr/anonymous-mode-unsupported.htm",
     "xhr/blob-range.any.js",

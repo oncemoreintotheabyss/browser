@@ -75,4 +75,14 @@
     enumerable: true,
     configurable: false
   });
+
+  // Document's location: the window's Location for the window's own document, null for any
+  // other document (one DOMParser or createHTMLDocument made).
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-document-location
+  Object.defineProperty(bindings.interfaces.Document.prototype, "location", {
+    get() { return this === globalThis.document ? location : null; },
+    set(value) { if (this === globalThis.document) location.href = value; },
+    enumerable: true,
+    configurable: true
+  });
 })

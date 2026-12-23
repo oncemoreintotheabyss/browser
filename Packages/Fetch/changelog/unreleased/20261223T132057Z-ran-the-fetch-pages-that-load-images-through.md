@@ -1,0 +1,1 @@
+- Ran the Fetch pages that load images through an image button or new Image(): element-input-image, corb/img-mime-types-coverage, cross-origin-resource-policy/image-loads, and dangling-markup-mitigation.

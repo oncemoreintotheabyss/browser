@@ -33,4 +33,29 @@ import Testing
 
     #expect(page.messages.dropFirst() == ["load true", "picture error"])
   }
+
+  @Test func theImageFactoryMakesAnImageThatFetches() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), fetcher: fetcher, url: "https://example.org/dir/page.html")
+    try page.run("new-image.js")
+
+    #expect(fetcher.requests.map(\.url) == ["https://example.org/dir/made.png"])
+    #expect(page.messages == ["true img 10 4294967295 true", "TypeError"])
+  }
+
+  @Test func anImageButtonFetchesItsSourceAsAnImage() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), fetcher: fetcher, url: "https://example.org/dir/page.html")
+    try page.run("image-button.js")
+    let image = ResourceResponse(status: 200, urlList: ["https://example.org/dir/button.png"])
+    fetcher.answer(0, with: image)
+
+    let requests = fetcher.requests.map {
+      [$0.url, $0.destination, $0.mode].joined(separator: " ")
+    }
+    #expect(requests == ["https://example.org/dir/button.png image no-cors"])
+    #expect(page.messages == ["load true"])
+  }
 }

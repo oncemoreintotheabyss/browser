@@ -50,7 +50,7 @@
   // https://html.spec.whatwg.org/multipage/images.html#select-an-image-source
   function selectedSource(image) {
     const parent = image.parentNode;
-    if (isHTML(parent, "picture")) {
+    if (isHTML(image, "img") && isHTML(parent, "picture")) {
       for (const child of parent.childNodes) {
         if (child === image) break;
         if (!isHTML(child, "source")) continue;
@@ -58,7 +58,7 @@
         if (url !== null) return url;
       }
     }
-    const url = firstCandidate(image.getAttribute("srcset") ?? "");
+    const url = isHTML(image, "img") ? firstCandidate(image.getAttribute("srcset") ?? "") : null;
     if (url !== null) return url;
     const src = image.getAttribute("src");
     return src === null || src === "" ? null : src;
@@ -87,7 +87,7 @@
         url ?? "",
         setting === null ? "no-cors" : "cors",
         setting === "anonymous" ? "same-origin" : "include",
-        image.referrerPolicy
+        image.referrerPolicy ?? ""
       ];
       const started = url !== undefined && native.fetchImage(fields, (loaded) => {
         if (updates.get(image) === update) fire(image, loaded ? "load" : "error");
@@ -109,6 +109,13 @@
     const name = qualifiedName.toLowerCase();
     if (isHTML(element, "img")) {
       if (imageAttributes.includes(name)) updateImageData(element);
+      return;
+    }
+    // An image button loads its `src` as an image does, while its type is Image Button.
+    // https://html.spec.whatwg.org/multipage/input.html#image-button-state-(type=image)
+    if (isHTML(element, "input")) {
+      const isImageButton = (element.getAttribute("type") ?? "").toLowerCase() === "image";
+      if (isImageButton && (name === "src" || name === "type")) updateImageData(element);
       return;
     }
     const parent = element.parentNode;
@@ -149,4 +156,19 @@
     set referrerPolicy(value) { this.setAttribute("referrerpolicy", String(value)); }
   }
   bindings.expose("HTMLImageElement", HTMLImageElement);
+
+  // The legacy factory function `new Image(width, height)`: an `img` element of the window's
+  // document, with the `width` and `height` given.
+  // https://html.spec.whatwg.org/multipage/embedded-content.html#dom-image
+  function Image(width, height) {
+    if (new.target === undefined) throw new TypeError("Image must be called with new");
+    const image = globalThis.document.createElement("img");
+    if (width !== undefined) image.setAttribute("width", String(width >>> 0));
+    if (height !== undefined) image.setAttribute("height", String(height >>> 0));
+    return image;
+  }
+  Object.defineProperty(Image, "prototype", { value: HTMLImageElement.prototype });
+  Object.defineProperty(globalThis, "Image", {
+    value: Image, writable: true, enumerable: false, configurable: true
+  });
 })

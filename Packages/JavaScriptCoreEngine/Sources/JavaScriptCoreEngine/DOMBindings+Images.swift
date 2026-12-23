@@ -36,12 +36,13 @@ extension DOMBindings {
   }
 
   /// Tells the image bindings that an attribute of `element` was set, changed, or removed,
-  /// when `element` is an `img` or a `source`, the elements whose attributes can change an
-  /// image.
+  /// when `element` is an `img`, a `source`, or an `input`, the elements whose attributes can
+  /// change an image.
   func imageAttributeChanged(_ name: String, of element: NodeID) {
     let dom = host.tree.dom
     guard dom.namespaceURI(of: element) == .htmlNamespace,
-      let localName = dom.localName(of: element), localName == "img" || localName == "source"
+      let localName = dom.localName(of: element),
+      ["img", "input", "source"].contains(localName)
     else { return }
     shared.invokeMethod("imageAttributeChanged", withArguments: [handle(for: element), name])
   }

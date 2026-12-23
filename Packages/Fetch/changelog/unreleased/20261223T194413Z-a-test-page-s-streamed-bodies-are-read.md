@@ -1,0 +1,1 @@
+- A test page's streamed bodies are read ahead off the main actor, so a synchronous request no longer waits forever for a connection they hold.

@@ -22,6 +22,7 @@ import Testing
     #expect(style.lineHeight == .normal)
     #expect(style.zIndex == .auto)
     #expect(style.scale == .none)
+    #expect(style.transform.isEmpty)
     #expect(style == .initial)
   }
 

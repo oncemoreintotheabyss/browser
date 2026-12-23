@@ -12,6 +12,7 @@ struct BoxGroup: Hashable, Sendable {
   var overflowY = Overflow.visible
   var position = Position.static
   var scale = Scale.none
+  var transform: [TransformFunction] = []
   var verticalAlign = VerticalAlign.baseline
   var zIndex = ZIndex.auto
 
@@ -29,6 +30,7 @@ struct BoxGroup: Hashable, Sendable {
     overflowY = try container.value(of: .overflowY, default: overflowY)
     position = try container.value(of: .position, default: position)
     scale = try container.value(of: .scale, default: scale)
+    transform = try container.value(of: .transform, default: transform)
     verticalAlign = try container.value(of: .verticalAlign, default: verticalAlign)
     zIndex = try container.value(of: .zIndex, default: zIndex)
   }
@@ -46,6 +48,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(overflowY, as: .overflowY, unless: initial.overflowY)
     try container.encode(position, as: .position, unless: initial.position)
     try container.encode(scale, as: .scale, unless: initial.scale)
+    try container.encode(transform, as: .transform, unless: initial.transform)
     try container.encode(verticalAlign, as: .verticalAlign, unless: initial.verticalAlign)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
   }
@@ -117,6 +120,13 @@ extension ComputedStyle {
   public var scale: Scale {
     get { box.value.scale }
     set { box.value.scale = newValue }
+  }
+
+  /// `transform`, its functions in the order written, the first applying
+  /// last to a point. Initial value: `none`, an empty list.
+  public var transform: [TransformFunction] {
+    get { box.value.transform }
+    set { box.value.transform = newValue }
   }
 
   /// `vertical-align`. Initial value: `baseline`.

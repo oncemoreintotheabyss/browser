@@ -68,6 +68,14 @@ import Testing
     #expect(style.overflowY == .scroll)
     #expect(style.position == .relative)
     #expect(style.scale == .factors(scaleX: 2, scaleY: 0.5, scaleZ: 1))
+    #expect(
+      style.transform == [
+        .translate(horizontal: .length(pixels: 10), vertical: .percentage(percent: 50)),
+        .rotate(degrees: 45),
+        .scale(horizontal: 2, vertical: 1),
+        .skew(horizontal: 10, vertical: 0),
+        .matrix(TransformMatrix(m11: 1, m12: 0, m21: 0, m22: 1, m41: 5, m42: 6)),
+      ])
     #expect(style.verticalAlign == .textTop)
     #expect(style.zIndex == .integer(3))
   }

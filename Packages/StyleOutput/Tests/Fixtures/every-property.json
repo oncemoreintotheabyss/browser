@@ -101,6 +101,13 @@
       "text-underline-offset": 3,
       "text-wrap-mode": "nowrap",
       "top": -5,
+      "transform": [
+        { "translate": [10, { "percent": 50 }] },
+        { "rotate": 45 },
+        { "scale": [2, 1] },
+        { "skew": [10, 0] },
+        { "matrix": [1, 0, 0, 1, 5, 6] }
+      ],
       "vertical-align": "text-top",
       "visibility": "hidden",
       "white-space-collapse": "preserve",

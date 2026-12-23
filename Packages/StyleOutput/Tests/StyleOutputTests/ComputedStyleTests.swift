@@ -21,6 +21,7 @@ import Testing
     #expect(style.fontWeight == 400)
     #expect(style.lineHeight == .normal)
     #expect(style.zIndex == .auto)
+    #expect(style.scale == .none)
     #expect(style == .initial)
   }
 

@@ -82,6 +82,7 @@ enum PropertyCopier {
     .paddingTop: copier(\.paddingTop),
     .position: copier(\.position),
     .right: copier(\.right),
+    .scale: copier(\.scale),
     .textAlign: copier(\.textAlign),
     .textDecorationColor: copier(\.textDecorationColor),
     .textDecorationLine: copier(\.textDecorationLine),

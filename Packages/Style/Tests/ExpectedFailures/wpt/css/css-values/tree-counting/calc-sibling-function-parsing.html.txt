@@ -8,7 +8,5 @@ e.style['rotate'] = "calc(10deg * sibling-index())" should set the property valu
 e.style['rotate'] = "calc(1turn * sibling-count())" should set the property value
 e.style['rotate'] = "calc(sibling-count() * 1rad * pi)" should set the property value
 e.style['rotate'] = "calc(sibling-index() * 2rad * pi)" should set the property value
-e.style['scale'] = "calc(0.5 * sibling-count())" should set the property value
-e.style['scale'] = "calc(2 * sibling-index())" should set the property value
 e.style['z-index'] = "calc(sibling-count())" should set the property value
 e.style['z-index'] = "calc(sibling-index())" should set the property value

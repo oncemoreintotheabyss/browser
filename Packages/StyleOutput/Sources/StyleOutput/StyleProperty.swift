@@ -90,6 +90,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case position
   case right
   case rowGap = "row-gap"
+  case scale
   case tabSize = "tab-size"
   case textAlign = "text-align"
   case textDecorationColor = "text-decoration-color"
@@ -172,6 +173,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .position,
       .right,
       .rowGap,
+      .scale,
       .textDecorationColor, .textDecorationLine, .textDecorationStyle,
       .textDecorationThickness,
       .textUnderlineOffset,

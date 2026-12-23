@@ -26,6 +26,7 @@ enum KeywordSerialization {
     case .overflowX: style.overflowX.rawValue
     case .overflowY: style.overflowY.rawValue
     case .position: style.position.rawValue
+    case .scale: scale(style.scale)
     case .tabSize: tabSize(style.tabSize)
     case .textAlign: style.textAlign.rawValue
     case .textDecorationLine: decorationLine(style.textDecorationLine)
@@ -134,6 +135,15 @@ enum KeywordSerialization {
     case .textTop: "text-top"
     case .top: "top"
     }
+  }
+
+  /// The factors, z left out when it is 1 and then y when it is x, as a
+  /// `scale` written that way means.
+  private static func scale(_ value: Scale) -> String {
+    guard case .factors(let scaleX, let scaleY, let scaleZ) = value else { return "none" }
+    let numbers = [scaleX, scaleY, scaleZ].map(ComputedValueSerialization.number)
+    if scaleZ != 1 { return numbers.joined(separator: " ") }
+    return scaleX == scaleY ? numbers[0] : numbers[0] + " " + numbers[1]
   }
 
   private static func zIndex(_ value: ZIndex) -> String {

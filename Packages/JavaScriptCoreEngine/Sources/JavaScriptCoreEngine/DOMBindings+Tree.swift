@@ -96,6 +96,9 @@ extension DOMBindings {
         return "HTMLIFrameElement"
       case "img":
         return "HTMLImageElement"
+      case "link":
+        noteLinkElement()
+        return "HTMLLinkElement"
       case "script":
         noteScriptElement()
         return "HTMLScriptElement"

@@ -52,6 +52,13 @@ final class DOMBindings {
   /// for scripts to prepare.
   var mayHaveInsertedScripts = false
 
+  /// The `link` elements connected to the document when the bindings last looked.
+  var connectedLinks: Set<NodeID> = []
+
+  /// Whether a script has met a `link` element. Until one has, a mutation does not look for
+  /// links it connected.
+  var mayHaveInsertedLinks = false
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 
@@ -84,6 +91,7 @@ final class DOMBindings {
     "Element",
     "HTMLIFrameElement",
     "HTMLImageElement",
+    "HTMLLinkElement",
     "HTMLMediaElement",
     "HTMLScriptElement",
     "Document",
@@ -153,6 +161,7 @@ final class DOMBindings {
     installAuxiliaryWindowFunctions()
     installImageFunctions()
     installMediaFunctions()
+    installStyleSheetLinkFunctions()
     installMarkupFunctions()
     installStyleFunctions()
     installStyleDeclarationFunctions()
@@ -175,6 +184,7 @@ final class DOMBindings {
   /// windows, and brings the window's named elements up to date.
   func willRunScript() {
     markParserInsertedScriptsStarted()
+    markParserInsertedLinksConnected()
     updateParserInsertedFrames()
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }

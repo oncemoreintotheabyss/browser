@@ -6,9 +6,10 @@ import Style
 /// `element.style` and `CSS.supports()` for a page run through `WPTTestharness`, answered by
 /// this package's `DeclarationParser`.
 ///
-/// Style has no serializer of specified values, so a declaration's value is kept as it was
-/// written, trimmed: `getPropertyValue()` gives what a script set, which is right only where
-/// that is already the canonical serialization. A longhand set by a shorthand keeps the
+/// Style has no serializer of most specified values, so a declaration's value is kept as it
+/// was written, trimmed, unless it is one math function or a `transform`: `getPropertyValue()`
+/// gives what a script set, which is right only where that is already the canonical
+/// serialization. A longhand set by a shorthand keeps the
 /// shorthand's text, and the block serializes it back as the shorthand while all of its
 /// longhands still have it, so that the `style` attribute keeps what was set.
 final class PageStyleDeclarations: StyleDeclarationParsing {
@@ -101,7 +102,8 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
   /// shorthand it came from.
   private func parse(_ declaration: CSSDeclaration, value authored: String) -> [StyleDeclaration] {
     let longhands = DeclarationParser.parse(declaration)
-    let value = Self.mathFunctionText(of: declaration) ?? authored
+    let value =
+      Self.transformText(of: declaration) ?? Self.mathFunctionText(of: declaration) ?? authored
     let result = longhands.map {
       StyleDeclaration(
         property: $0.property.name, value: value, isImportant: declaration.isImportant)
@@ -149,6 +151,13 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     let components = declaration.value.filter { !$0.isWhitespace }
     guard components.count == 1 else { return nil }
     return MathFunctionSerialization.specifiedValue(of: components[0])
+  }
+
+  /// The specified value of a `transform` declaration, as `TransformListSerialization`
+  /// writes it; nil for any other property.
+  private static func transformText(of declaration: CSSDeclaration) -> String? {
+    guard declaration.name.lowercased() == "transform" else { return nil }
+    return TransformListSerialization.specifiedValue(of: declaration.value)
   }
 
   /// A declaration's value as written: its source after the colon, trimmed, without

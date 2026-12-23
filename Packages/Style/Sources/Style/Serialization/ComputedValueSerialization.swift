@@ -35,6 +35,7 @@ public enum ComputedValueSerialization {
       .paddingBottom, .paddingLeft, .paddingRight, .paddingTop, .height, .maxHeight,
       .maxWidth, .minHeight, .minWidth, .width:
       SizeSerialization.value(of: property, in: style)
+    case .transform: TransformSerialization.computedValue(of: style.transform)
     default:
       FlexSerialization.value(of: property, in: style)
         ?? GridSerialization.value(of: property, in: style)

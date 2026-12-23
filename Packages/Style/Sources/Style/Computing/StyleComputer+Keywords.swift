@@ -22,6 +22,8 @@ extension StyleComputer {
       style.update(\.opacity, to: min(max(number, 0), 1))
     case (.scale, .scale(let scale)):
       style.update(\.scale, to: scale)
+    case (.transform, .transform(let functions)):
+      style.update(\.transform, to: transform(functions, in: style))
     case (.verticalAlign, .length(let length)):
       // CSS 2, section 10.8.1: a percentage refers to the element's own
       // line height; `StyleOutput` wants it as a length.

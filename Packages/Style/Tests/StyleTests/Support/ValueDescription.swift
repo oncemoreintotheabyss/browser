@@ -56,6 +56,20 @@ enum ValueDescription {
         }.joined(separator: ", ")
     case .textDecorationLine(let line): textDecorationLine(line)
     case .tokens(let tokens): "tokens(\(tokens.count))"
+    case .transform(let functions):
+      functions.isEmpty
+        ? "transform none" : "transform " + functions.map(transform).joined(separator: " ")
+    }
+  }
+
+  private static func transform(_ function: SpecifiedTransformFunction) -> String {
+    switch function {
+    case .matrix(let matrix): "matrix(\(matrix.entries.map(number).joined(separator: " ")))"
+    case .rotate(let degrees): "rotate(\(number(degrees)))"
+    case .scale(let horizontal, let vertical): "scale(\(number(horizontal)) \(number(vertical)))"
+    case .skew(let horizontal, let vertical): "skew(\(number(horizontal)) \(number(vertical)))"
+    case .translate(let horizontal, let vertical):
+      "translate(\(length(horizontal)) \(length(vertical)))"
     }
   }
 

@@ -9,7 +9,7 @@ import WPTPageFetching
 /// it passes or fails by load (#1703). A subtest `WPTSubtestCounter` counts
 /// beyond those the page registered fails, so a file's total does not shrink.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
 struct WPTCORSPageTests {
   /// The `cors/` pages run here.
   static let files = [

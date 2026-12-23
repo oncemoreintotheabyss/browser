@@ -12,6 +12,7 @@ extension DOMBindings {
     define("documentURL") { [unowned self] _ in
       .string(self.host.document.map { self.host.tree.dom.url(of: $0) } ?? "about:blank")
     }
+    define("documentReferrer") { [unowned self] _ in .string(self.host.referrer) }
     define("documentBaseURL") { [unowned self] _ in
       guard let document = self.host.document else { return .string("about:blank") }
       return .string(Self.baseURL(of: document, in: self.host.tree.dom))

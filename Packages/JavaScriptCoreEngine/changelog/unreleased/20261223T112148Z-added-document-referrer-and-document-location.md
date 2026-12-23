@@ -1,0 +1,1 @@
+- Added document.referrer and document.location.

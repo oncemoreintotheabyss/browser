@@ -33,6 +33,9 @@
       return title === undefined ? "" : title.textContent.replace(/[\t\n\f\r ]+/g, " ").trim();
     }
     get defaultView() { return globalThis; }
+    // The window's document's referrer, as the page gave it; another document has none.
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-referrer
+    get referrer() { return this === globalThis.document ? native.documentReferrer() : ""; }
     get compatMode() { return native.isQuirksMode(node(this)) ? "BackCompat" : "CSS1Compat"; }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }

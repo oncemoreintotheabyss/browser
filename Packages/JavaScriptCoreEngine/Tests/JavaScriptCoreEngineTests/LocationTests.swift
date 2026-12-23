@@ -30,6 +30,17 @@ import Testing
       ])
   }
 
+  @Test func theDocumentsLocationIsItsWindowsAndItsReferrerThePages() throws {
+    let page = DocumentPage("bindings.html", urls: PageURLs(), url: "https://example.org/a.html")
+    page.host.referrer = "https://example.org/from.html"
+    try page.run("document-location.js")
+
+    #expect(
+      page.messages == [
+        "true https://example.org/a.html null", "\"https://example.org/from.html\" \"\"",
+      ])
+  }
+
   @Test func withoutAURLParserThereIsNoLocation() throws {
     let page = DocumentPage("bindings.html")
     try page.run("no-location.js")

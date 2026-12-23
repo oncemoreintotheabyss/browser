@@ -21,12 +21,17 @@ struct FrameDocument {
   /// document, its parent's, which its `<meta name="referrer">` elements replace.
   var referrerPolicy = ""
 
+  /// Its referrer: the referrer its navigation's request went out with, or the empty string
+  /// for none, and for a srcdoc document, which no request fetched.
+  var referrer = ""
+
   /// Loads the document into the window `navigation` makes, then finishes the navigation.
   /// A navigation abandoned since only finishes. The window's own script errors are its
   /// window's: the harness of the page does not see them. Nor does it see the window's own
   /// `testharnessreport.js`, which is not run, so that only the page reports results.
   func load(into navigation: FrameNavigation, page: TestharnessPage) {
     guard let window = navigation.makeWindow() else { return navigation.finish() }
+    window.host.referrer = referrer
     let scripts = ((try? PageScriptFiles(page: scriptPage(of: page)).sources(for: html)) ?? [:])
       .filter { !$0.value.url.hasSuffix(PageScriptFiles.reportPath) }
     var runner = DocumentScripts(

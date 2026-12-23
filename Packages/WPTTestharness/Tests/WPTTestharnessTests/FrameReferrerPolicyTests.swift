@@ -67,6 +67,18 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(clients["from-srcdoc-frame"]??.url == "about:srcdoc")
   }
 
+  @Test func aFramesDocumentHasTheReferrerItsNavigationWentOutWith() async throws {
+    let root = Self.package.appending(path: "Tests/Fixtures/wpt")
+    let page = TestharnessPage(
+      path: "frame-referrer.any.js", root: root,
+      resources: Self.package.appending(path: "Suites/wpt/resources"))
+    let results = try await page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs(), encodings: PageEncodings(), fetcher: FixtureFileFetcher(root: root))
+
+    #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
+  }
+
   @Test func anIframesNavigationNamesItsDocumentAsTheClient() async throws {
     let clients = try await clients()
 

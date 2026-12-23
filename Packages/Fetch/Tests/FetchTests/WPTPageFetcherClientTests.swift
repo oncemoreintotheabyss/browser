@@ -12,14 +12,18 @@ struct WPTPageFetcherClientTests {
   static let frame = "http://web-platform.test:8000/common/security-features/frame.html?secret"
   static let echo = "http://www1.web-platform.test:8000/common/security-features/subresource/xhr.py"
 
-  static func referer(client: ResourceClient?) async throws -> String? {
+  static func response(client: ResourceClient?) async throws -> ResourceResponse? {
     let server = try #require(WPTServer.current)
     let fetcher = try WPTPageFetcher(
       pageURL: page, server: server, wptFolder: Fixtures.suites.appending(path: "wpt"))
     let request = ResourceRequest(url: echo, client: client)
-    let response = await withCheckedContinuation { continuation in
+    return await withCheckedContinuation { continuation in
       fetcher.fetch(request) { continuation.resume(returning: $0) }
     }
+  }
+
+  static func referer(client: ResourceClient?) async throws -> String? {
+    let response = try await response(client: client)
     let body = try #require(response?.body)
     let echoed = try JSONSerialization.jsonObject(with: Data(body)) as? [String: Any]
     let headers = echoed?["headers"] as? [String: Any]
@@ -40,6 +44,14 @@ struct WPTPageFetcherClientTests {
 
     #expect(try await Self.referer(client: unsafe) == Self.frame)
     #expect(try await Self.referer(client: origin) == "http://web-platform.test:8000/")
+  }
+
+  @Test func theAnswerCarriesTheReferrerTheRequestWentOutWith() async throws {
+    let unsafe = ResourceClient(url: Self.frame, referrerPolicy: "unsafe-url")
+    let none = ResourceClient(url: Self.frame, referrerPolicy: "no-referrer")
+
+    #expect(try await Self.response(client: unsafe)?.requestReferrer == Self.frame)
+    #expect(try await Self.response(client: none)?.requestReferrer == nil)
   }
 
   @Test func aSrcdocDocumentsReferrerIsItsAncestorsURL() async throws {

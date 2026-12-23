@@ -1,0 +1,1 @@
+- Added Fetcher.fetch(updating:), which leaves the request as fetching left it, and gave a test page's answers the referrer their request went out with.

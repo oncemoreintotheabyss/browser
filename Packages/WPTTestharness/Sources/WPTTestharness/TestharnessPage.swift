@@ -83,7 +83,8 @@ public struct TestharnessPage: Sendable {
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, forms: forms,
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
-      styleDeclarations: styleDeclarations, frames: frames)
+      styleDeclarations: styleDeclarations, frames: frames,
+      scripts: PageScriptElements(page: self, timers: timers))
     let run = PageRun(url: url, engine: engine, host: host)
     timers.onAdvance = { run.advanceClock(to: $0) }
     var tree = run.parse(html, scripts: scripts)
@@ -124,7 +125,8 @@ public struct TestharnessPage: Sendable {
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
-      cookieStore: cookies, styleDeclarations: styleDeclarations, frames: frames)
+      cookieStore: cookies, styleDeclarations: styleDeclarations, frames: frames,
+      scripts: PageScriptElements(page: self, timers: timers, fetches: fetches))
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
     offset.onChange = { run.advanceClock(to: $0) }

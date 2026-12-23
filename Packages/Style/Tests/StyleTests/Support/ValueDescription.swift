@@ -41,6 +41,8 @@ enum ValueDescription {
     case .hyphenationCharacterLimits(let limits): characterLimits(limits)
     case .gridLine(let line): "grid-line \(line)"
     case .gridTracks(let tracks): tracks.isEmpty ? "tracks none" : "tracks \(tracks.map(track))"
+    case .initialLetter(.normal): "normal"
+    case .initialLetter(.letter(let size, let sink)): "letter \(number(size)) sink \(sink)"
     case .integer(let integer): "integer \(integer)"
     case .keyword(let keyword): keyword
     case .length(let length): self.length(length)

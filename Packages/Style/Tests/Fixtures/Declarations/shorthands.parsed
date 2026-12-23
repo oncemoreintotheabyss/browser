@@ -272,6 +272,7 @@ all: initial
   height: initial
   hyphenate-limit-chars: initial
   hyphenate-limit-lines: initial
+  initial-letter: initial
   justify-content: initial
   justify-items: initial
   justify-self: initial

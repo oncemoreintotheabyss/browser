@@ -1,0 +1,36 @@
+initial-letter: normal
+  initial-letter: normal
+initial-letter: 3
+  initial-letter: letter 3 sink 3
+initial-letter: 3.5
+  initial-letter: letter 3.5 sink 3
+initial-letter: 3 2
+  initial-letter: letter 3 sink 2
+initial-letter: 3.5 DROP
+  initial-letter: letter 3.5 sink 3
+initial-letter: drop 3
+  initial-letter: letter 3 sink 3
+initial-letter: 2.5 raise
+  initial-letter: letter 2.5 sink 1
+initial-letter: raise 2.5
+  initial-letter: letter 2.5 sink 1
+initial-letter: 1.1 calc(10.1)
+  initial-letter: letter 1.1 sink 10
+initial-letter: calc(0.5) calc(0)
+  initial-letter: letter 1 sink 1
+initial-letter: 0.5
+  invalid
+initial-letter: 1.1 10.1
+  invalid
+initial-letter: 1.1 1e1
+  invalid
+initial-letter: 3 0
+  invalid
+initial-letter: 3 2 drop
+  invalid
+initial-letter: drop
+  invalid
+initial-letter: normal 2
+  invalid
+initial-letter: 2 3 4
+  invalid

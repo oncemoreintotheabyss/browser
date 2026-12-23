@@ -3,7 +3,8 @@ import StyleOutput
 extension StyleComputer {
   /// `column-span`, `hyphenate-limit-lines`, and `max-lines`: a keyword or
   /// an integer, as specified; `hyphenate-limit-chars`, three of them;
-  /// `text-combine-upright`, a keyword or the integer of `digits`.
+  /// `text-combine-upright`, a keyword or the integer of `digits`;
+  /// `initial-letter`, as specified.
   func computeLineCount(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
   ) {
@@ -26,6 +27,8 @@ extension StyleComputer {
       style.update(\.hyphenateLimitLines, to: .noLimit)
     case (.hyphenateLimitLines, .integer(let integer)):
       style.update(\.hyphenateLimitLines, to: .integer(integer))
+    case (.initialLetter, .initialLetter(let letter)):
+      style.update(\.initialLetter, to: letter)
     case (.maxLines, .keyword):
       style.update(\.maxLines, to: .none)
     case (.maxLines, .integer(let integer)):

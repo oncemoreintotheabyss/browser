@@ -34,6 +34,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case gridLine(GridLine)
   /// A track list, `repeat()` expanded; empty for `none`.
   case gridTracks([SpecifiedTrackSize])
+  /// `initial-letter`, `drop` and `raise` already a sink.
+  case initialLetter(InitialLetter)
   case integer(Int)
   case keyword(String)
   case length(SpecifiedLength)

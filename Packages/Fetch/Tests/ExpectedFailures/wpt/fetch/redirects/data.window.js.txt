@@ -1,2 +1,0 @@
-(harness)
-<img> fetch that redirects to data: URL

@@ -74,6 +74,7 @@ final class DOMBindings {
     "CharacterData",
     "Element",
     "HTMLIFrameElement",
+    "HTMLImageElement",
     "HTMLScriptElement",
     "Document",
     "NodeIterator",
@@ -139,6 +140,7 @@ final class DOMBindings {
     installQueryFunctions()
     installMutationFunctions()
     installFrameFunctions()
+    installImageFunctions()
     installMarkupFunctions()
     installStyleFunctions()
     installStyleDeclarationFunctions()

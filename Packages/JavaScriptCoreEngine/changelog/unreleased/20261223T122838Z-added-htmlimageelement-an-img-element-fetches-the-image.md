@@ -1,0 +1,1 @@
+- Added HTMLImageElement: an img element fetches the image its src, srcset, or picture names and fires load or error.

@@ -197,6 +197,7 @@ enum PropertyRegistry {
     "scale": TransformProperties.scale,
     "tab-size": TextProperties.tabSize,
     "text-align": TextProperties.textAlign,
+    "text-combine-upright": TextCombineUprightProperty.definition,
     "text-decoration": TextDecorationProperties.textDecoration,
     "text-decoration-color": TextDecorationProperties.textDecorationColor,
     "text-decoration-line": TextDecorationProperties.textDecorationLine,

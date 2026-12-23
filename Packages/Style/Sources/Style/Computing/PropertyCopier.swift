@@ -96,6 +96,7 @@ enum PropertyCopier {
     .right: copier(\.right),
     .scale: copier(\.scale),
     .textAlign: copier(\.textAlign),
+    .textCombineUpright: copier(\.textCombineUpright),
     .textDecorationColor: copier(\.textDecorationColor),
     .textDecorationLine: copier(\.textDecorationLine),
     .textDecorationStyle: copier(\.textDecorationStyle),

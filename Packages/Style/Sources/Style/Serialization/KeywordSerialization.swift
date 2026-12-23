@@ -38,6 +38,7 @@ enum KeywordSerialization {
     case .scale: scale(style.scale)
     case .tabSize: tabSize(style.tabSize)
     case .textAlign: style.textAlign.rawValue
+    case .textCombineUpright: textCombineUpright(style.textCombineUpright)
     case .textDecorationLine: decorationLine(style.textDecorationLine)
     case .textDecorationStyle: style.textDecorationStyle.rawValue
     case .textDecorationThickness: decorationThickness(style.textDecorationThickness)
@@ -200,6 +201,14 @@ enum KeywordSerialization {
     if values[2] == values[1] { values.removeLast() }
     if values.count == 2, values[1] == nil { values.removeLast() }
     return values.map { $0.map(String.init) ?? "auto" }.joined(separator: " ")
+  }
+
+  private static func textCombineUpright(_ value: TextCombineUpright) -> String {
+    switch value {
+    case .none: "none"
+    case .all: "all"
+    case .digits(let count): "digits \(count)"
+    }
   }
 
   private static func hyphenateLimitLines(_ value: HyphenationLineLimit) -> String {

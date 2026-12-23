@@ -2,11 +2,18 @@ import StyleOutput
 
 extension StyleComputer {
   /// `column-span`, `hyphenate-limit-lines`, and `max-lines`: a keyword or
-  /// an integer, as specified; `hyphenate-limit-chars`, three of them.
+  /// an integer, as specified; `hyphenate-limit-chars`, three of them;
+  /// `text-combine-upright`, a keyword or the integer of `digits`.
   func computeLineCount(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
   ) {
     switch (property, value) {
+    case (.textCombineUpright, .keyword("all")):
+      style.update(\.textCombineUpright, to: .all)
+    case (.textCombineUpright, .keyword):
+      style.update(\.textCombineUpright, to: .none)
+    case (.textCombineUpright, .integer(let integer)):
+      style.update(\.textCombineUpright, to: .digits(integer))
     case (.columnSpan, .keyword("all")):
       style.update(\.columnSpan, to: .all)
     case (.columnSpan, .keyword):

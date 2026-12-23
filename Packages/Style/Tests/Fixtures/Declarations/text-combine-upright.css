@@ -1,0 +1,11 @@
+text-combine-upright: none;
+text-combine-upright: ALL;
+text-combine-upright: digits;
+text-combine-upright: digits 4;
+text-combine-upright: digits calc(10.1);
+text-combine-upright: digits calc(1);
+text-combine-upright: digits 1;
+text-combine-upright: digits 5;
+text-combine-upright: digits 2.5;
+text-combine-upright: 2;
+text-combine-upright: all digits;

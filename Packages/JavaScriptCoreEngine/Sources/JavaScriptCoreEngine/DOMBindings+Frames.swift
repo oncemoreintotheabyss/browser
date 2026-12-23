@@ -15,6 +15,22 @@ extension DOMBindings {
       let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
       return .object(self.childWindows.window(at: index))
     }
+    // `navigateFrame(url)`: navigates this window's iframe to `url`; false for a top-level
+    // window.
+    define("navigateFrame") { [unowned self] arguments in
+      guard let navigatesFrame else { return .boolean(false) }
+      navigatesFrame(arguments.string(0))
+      return .boolean(true)
+    }
+  }
+
+  /// Navigates `element`'s window to `url`, as setting its `location` asks, when the iframe
+  /// still has a window.
+  ///
+  /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#location-object-navigate
+  func navigateFrame(of element: NodeID, to url: String) {
+    guard childWindows.window(of: element) != nil else { return }
+    navigate(element, to: .url(url), isInitialInsertion: false)
   }
 
   /// Gives each newly connected iframe its window and processes its attributes, as HTML's
@@ -62,7 +78,11 @@ extension DOMBindings {
   ///
   /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#process-the-iframe-attributes
   private func processFrameAttributes(of element: NodeID, isInitialInsertion: Bool) {
-    let source = frameSource(of: element)
+    navigate(element, to: frameSource(of: element), isInitialInsertion: isInitialInsertion)
+  }
+
+  /// Navigates the iframe's window to `source` through the page's ``FrameLoading``.
+  private func navigate(_ element: NodeID, to source: FrameSource, isInitialInsertion: Bool) {
     guard let frames = host.frames, source != .url("about:blank") else {
       childWindows.endNavigation(of: element)
       if isInitialInsertion { fireFrameLoad(at: element) }

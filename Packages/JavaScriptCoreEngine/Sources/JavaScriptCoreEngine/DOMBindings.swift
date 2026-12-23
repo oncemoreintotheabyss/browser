@@ -27,6 +27,10 @@ final class DOMBindings {
   /// The windows of the document's iframes.
   let childWindows: ChildWindows
 
+  /// For an iframe's window, navigates its iframe to a URL, as its parent's bindings do for a
+  /// new `src`; nil for a top-level window, which cannot navigate.
+  var navigatesFrame: (@MainActor (String) -> Void)?
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 

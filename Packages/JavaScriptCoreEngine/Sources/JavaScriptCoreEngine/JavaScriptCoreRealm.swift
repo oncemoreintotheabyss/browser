@@ -15,19 +15,22 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// and a top-level window's otherwise. An iframe's window is made with its iframe's
   /// `windowProxy`, which then forwards to it. `agent` is the object every realm of the
   /// engine shares, where the bindings keep what makes an object a platform object of its
-  /// interface, so that one realm's objects pass another's brand checks.
+  /// interface, so that one realm's objects pass another's brand checks. `navigatesFrame`
+  /// navigates an iframe's window's iframe to a URL, when its `location` is set.
   init(
     contextGroup: JSContextGroupRef,
     agent: JSValue,
     console: @escaping ConsoleSink,
     document: DocumentHost?,
     parent: JSValue? = nil,
-    windowProxy: JSValue? = nil
+    windowProxy: JSValue? = nil,
+    navigatesFrame: (@MainActor (String) -> Void)? = nil
   ) {
     let context = WindowGlobal.makeContext(sharing: contextGroup)
     self.context = context
     let childWindows = ChildWindows(contextGroup: contextGroup, agent: agent, console: console)
     bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
+    bindings?.navigatesFrame = navigatesFrame
     WindowGlobal.install(in: context, window: windowProxy ?? context.globalObject)
     ConsoleObject.install(in: context, sink: console)
     if let bindings {

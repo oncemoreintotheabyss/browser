@@ -175,7 +175,8 @@ final class ChildWindows {
     proxies[element] = proxy
     return JavaScriptCoreRealm(
       contextGroup: contextGroup, agent: agent, console: console, document: host,
-      parent: parent.window, windowProxy: proxy)
+      parent: parent.window, windowProxy: proxy,
+      navigatesFrame: { [weak parent] in parent?.navigateFrame(of: element, to: $0) })
   }
 
   /// A host for a child window's document, with the services of its parent's host.

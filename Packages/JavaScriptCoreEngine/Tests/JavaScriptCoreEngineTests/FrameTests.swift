@@ -93,6 +93,24 @@ import Testing
     #expect(page.messages.last == "child https://example.org/dir/child.html true true true true 1")
   }
 
+  @Test func settingAFramesLocationNavigatesItsIframe() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-location.js")
+
+    #expect(
+      frames.sources == [
+        .url("https://example.org/dir/first.html"), .url("https://example.org/dir/second.html"),
+        .url("https://example.org/dir/third.html"), .url("https://example.org/dir/fourth.html"),
+      ])
+    #expect(page.messages == ["SyntaxError true about:blank"])
+    let loaded = try frames.load(
+      3, page: "bindings.html", url: "https://example.org/dir/fourth.html",
+      script: "frame-child.js")
+    #expect(loaded)
+  }
+
   @Test func aSandboxWithoutAllowSameOriginSandboxesTheNavigationsOrigin() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

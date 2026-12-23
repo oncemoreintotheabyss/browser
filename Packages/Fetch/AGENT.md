@@ -19,6 +19,7 @@ Exposed, all `Sendable`:
 
 - `Fetcher`: `init(network:userAgent:acceptLanguage:cookieStore:hstsStore:httpCache:corsPreflightCache:javaScriptSyntax:)` (an `Accept-Language` value, `AcceptLanguage.system` by default, `nil` for none; a `Cookies.CookieStore`, `nil` for no cookies; a `WebSecurity.HSTSStore`, `nil` for no HSTS; an `HTTPCachePartition`, `nil` for no cache; a `CORSPreflightCache`, a new one by default, `nil` for none; a `JavaScriptSyntaxChecking` for opaque-response blocking, `nil` to count every body that is not JSON as a script; a `ServerCredentialProvider`, `nil` to never prompt on a 401; `AuthenticationEntries`, a new one by default, `nil` for none), `fetch(_ request: Request) async -> Response`.
   Never throws; failures are network errors.
+  `fetch(updating:)` fetches an `inout` request and leaves it as fetching left it, its referrer determined and its URL list grown by redirects, for a navigation's new document (#2414).
 - `JavaScriptSyntaxChecking`: `parsesAsScript(_ source: String) -> Bool`, which the engine implements with its JavaScript parser; Fetch has none.
 - `ServerCredentialProvider`: `credential(for:challenges:rejected:) async -> ServerCredential?` (nil gives up, and the 401 is the response) and `accept(_:for:) async` (the first time a credential gets through to an origin, to offer to save it).
   `ServerCredential`: `user`, `password`.

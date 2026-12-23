@@ -95,6 +95,15 @@ public struct Fetcher: Sendable {
   /// CORS's sight. Never throws: every failure is a network error.
   public func fetch(_ request: Request) async -> Response {
     var request = request
+    return await fetch(updating: &request)
+  }
+
+  /// "Fetch", leaving `request` as fetching left it: its referrer determined, and its URL
+  /// list grown by the redirects it followed. A navigation reads them, for the new document's
+  /// referrer and URL.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#populating-a-session-history-entry
+  public func fetch(updating request: inout Request) async -> Response {
     Self.populateFromClient(&request)
     if !request.headerList.contains("Accept") {
       request.headerList.append(name: "Accept", value: Self.acceptValue(for: request))

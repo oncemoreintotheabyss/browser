@@ -196,8 +196,12 @@ public final class WPTPageFetcher: ResourceFetching {
     _ fetcher: Fetcher, _ request: Request, ports: [(usual: Int, run: Int)]
   ) async -> ResourceResponse? {
     for attempt in 0...1 {
-      let response = await fetcher.fetch(request)
+      var sent = request
+      let response = await fetcher.fetch(updating: &sent)
       guard var resource = head(for: response, ports: ports) else { return nil }
+      if case .url(let referrer) = sent.referrer {
+        resource.requestReferrer = moved(referrer, toRun: false, ports: ports).serialized
+      }
       // An element's request (a script's, a frame's) is the page's own, which reads an
       // opaque response's internal body; `fetch()` and `XMLHttpRequest`, whose destination is
       // the empty string, never see it.

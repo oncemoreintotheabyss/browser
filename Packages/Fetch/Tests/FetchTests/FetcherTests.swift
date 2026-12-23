@@ -85,6 +85,21 @@ import WebURL
     #expect(response.urlList == [Self.web("moved"), Self.web("chunked")])
   }
 
+  @Test func fetchingARequestInPlaceLeavesItsReferrerAndURLListAsFetchLeftThem() async {
+    var direct = Request.navigation(to: Self.web("chunked"), referrer: .url(Self.web("from?q#f")))
+    direct.referrerPolicy = .unsafeURL
+    var redirected = direct
+    redirected.urlList = [Self.web("moved")]
+
+    _ = await Fetcher(network: FixtureNetwork()).fetch(updating: &direct)
+    _ = await Fetcher(network: FixtureNetwork()).fetch(updating: &redirected)
+
+    #expect(direct.referrer == .url(Self.web("from?q")))
+    // The redirect's `Referrer-Policy: no-referrer` leaves the request without one.
+    #expect(redirected.referrer == .noReferrer)
+    #expect(redirected.urlList == [Self.web("moved"), Self.web("chunked")])
+  }
+
   @Test func blocksBadPortsAndLocalOnlyRequests() async throws {
     let blocked = await Self.fetch(.navigation(to: WebURL("http://fixture.test:6667/")!))
     #expect(blocked.networkError?.kind == .blocked)

@@ -1,0 +1,1 @@
+- Added HTMLMediaElement, HTMLVideoElement, and HTMLAudioElement: setting a video or audio element's src fetches it as its media, then fires error, since nothing plays media yet.

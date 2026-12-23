@@ -87,6 +87,8 @@ extension DOMBindings {
     case .element:
       guard dom.namespaceURI(of: node) == .htmlNamespace else { return "Element" }
       switch dom.localName(of: node) {
+      case "audio":
+        return "HTMLAudioElement"
       case "form":
         return "HTMLFormElement"
       case "iframe":
@@ -97,6 +99,8 @@ extension DOMBindings {
       case "script":
         noteScriptElement()
         return "HTMLScriptElement"
+      case "video":
+        return "HTMLVideoElement"
       default:
         return "HTMLElement"
       }

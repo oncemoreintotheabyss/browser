@@ -38,6 +38,7 @@ extension DOMBindings {
       try self.host.tree.dom.setAttribute(arguments.string(1), arguments.string(2), on: element)
       self.frameAttributeChanged(arguments.string(1), of: element, isRemoval: false)
       self.imageAttributeChanged(arguments.string(1), of: element)
+      self.mediaAttributeChanged(arguments.string(1), of: element)
       return .nothing
     }
     define("removeAttribute") { [unowned self] arguments in

@@ -84,6 +84,7 @@ final class DOMBindings {
     "Element",
     "HTMLIFrameElement",
     "HTMLImageElement",
+    "HTMLMediaElement",
     "HTMLScriptElement",
     "Document",
     "NodeIterator",
@@ -151,6 +152,7 @@ final class DOMBindings {
     installFrameFunctions()
     installAuxiliaryWindowFunctions()
     installImageFunctions()
+    installMediaFunctions()
     installMarkupFunctions()
     installStyleFunctions()
     installStyleDeclarationFunctions()

@@ -1,2 +1,0 @@
-cross-epoch.js sloppy
-cross-epoch.js strict

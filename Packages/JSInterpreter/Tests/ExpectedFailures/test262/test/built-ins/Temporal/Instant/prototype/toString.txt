@@ -1,9 +1,5 @@
-options-undefined.js sloppy
-options-undefined.js strict
 order-of-operations.js sloppy
 order-of-operations.js strict
-precision.js sloppy
-precision.js strict
 smallestunit-plurals-accepted.js sloppy
 smallestunit-plurals-accepted.js strict
 timezone-offset.js sloppy

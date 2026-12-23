@@ -51,16 +51,38 @@ extension JSRuntime {
     return .number(one < two ? -1 : one > two ? 1 : 0)
   }
 
-  /// ToTemporalInstant: an Instant's epoch nanoseconds; strings are not
-  /// parsed yet.
+  /// ToTemporalInstant: an Instant's epoch nanoseconds, or those of an
+  /// ISO 8601 instant string.
   ///
   /// Temporal section 8.5.3: <https://tc39.es/proposal-temporal/#sec-temporal-totemporalinstant>
   mutating func toTemporalInstant(_ item: JSValue) throws(JSThrow) -> Int128 {
     if let nanoseconds = instantNanoseconds(of: item) { return nanoseconds }
     let primitive = item.isObject ? try toPrimitive(item, preferring: .string) : item
-    guard primitive.string != nil else {
+    guard let string = primitive.string else {
       throw makeError(.typeError, "\(display(primitive)) is not an Instant or a string")
     }
-    throw makeError(.error, "Temporal.Instant strings are not supported yet")
+    let text = heap.repairedSwiftString(of: string)
+    guard let parsed = ISODateTimeParse.parse(text, as: .instant) else {
+      throw makeError(.rangeError, "\(text) is not an ISO 8601 instant string")
+    }
+    guard let nanoseconds = parsed.instantNanoseconds else {
+      throw makeError(.rangeError, "\(text) is outside the range of instants")
+    }
+    return nanoseconds
+  }
+}
+
+extension ISODateTimeParse {
+  /// The exact time an instant string names: its date and time less its
+  /// UTC offset, or nil outside the range of instants (the steps of
+  /// ToTemporalInstant after parsing).
+  var instantNanoseconds: Int128? {
+    // Past this year every instant is out of range, offset or not, and
+    // ISODateToEpochDays need not be asked.
+    guard abs(date.year) <= 275_761 else { return nil }
+    let day = TemporalUnit.day.nanoseconds
+    let local = Int128(date.epochDays) * day + (time?.nanosecondsSinceMidnight ?? 0)
+    let nanoseconds = local - (offset?.nanoseconds ?? 0)
+    return EpochNanoseconds.isValid(nanoseconds) ? nanoseconds : nil
   }
 }

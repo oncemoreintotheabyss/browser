@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
-  "passing" : 16,
+  "passing" : 18,
   "path" : "test/built-ins/Temporal/Instant/fromEpochNanoseconds",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

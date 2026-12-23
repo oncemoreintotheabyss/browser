@@ -118,17 +118,25 @@ public final class WPTPageFetcher: ResourceFetching {
     return streamed
   }
 
-  /// Blocks the main thread until wptserve answers: the fetch runs on a task of its own,
-  /// off the main actor, which `Fetcher` never needs.
+  /// How long a synchronous request may block the main thread before it is a network error.
+  static let synchronousTimeLimit = DispatchTimeInterval.seconds(60)
+
+  /// Blocks the main thread until wptserve answers, or `synchronousTimeLimit` passes and the
+  /// fetch is cancelled: the fetch runs on a task of its own, off the main actor, which
+  /// `Fetcher` never needs.
   public func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     guard let fetchRequest = self.request(for: request) else { return nil }
     let fetcher = fetcher
     let ports = ports
     let answer = SynchronousAnswer()
-    Task.detached {
+    let task = Task.detached {
       answer.give(await Self.wholeResponse(fetcher, fetchRequest, ports: ports))
     }
-    return answer.wait()
+    guard let response = answer.wait(timeout: Self.synchronousTimeLimit) else {
+      task.cancel()
+      return nil
+    }
+    return response
   }
 
   private func request(for resource: ResourceRequest) -> Request? {

@@ -1,0 +1,1 @@
+- A synchronous request from a test page that gets no answer within 60 seconds is a network error, rather than blocking every page run in the process.

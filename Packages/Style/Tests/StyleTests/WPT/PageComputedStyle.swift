@@ -14,9 +14,16 @@ struct PageComputedStyle: ComputedStyleReading {
   func propertyValue(
     _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
   ) -> String {
-    guard let name = StyleProperty(rawValue: property),
+    let name = StyleProperty(rawValue: property)
+    // Styling the page is slow: only for a property there is a value of.
+    let isShorthand =
+      ComputedValueSerialization.value(ofShorthand: property, in: .initial) != nil
+    guard name != nil || isShorthand,
       let style = style(of: element, pseudoElement: pseudoElement, in: tree.dom)
     else { return "" }
+    guard let name else {
+      return ComputedValueSerialization.value(ofShorthand: property, in: style) ?? ""
+    }
     let value = ComputedValueSerialization.value(of: name, in: style)
     // The resolved value of a color property is its used value (CSSOM, section 9).
     guard value == "currentcolor" else { return value }

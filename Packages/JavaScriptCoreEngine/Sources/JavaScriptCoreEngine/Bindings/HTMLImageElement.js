@@ -50,7 +50,7 @@
   // https://html.spec.whatwg.org/multipage/images.html#select-an-image-source
   function selectedSource(image) {
     const parent = image.parentNode;
-    if (isHTML(parent, "picture")) {
+    if (isHTML(image, "img") && isHTML(parent, "picture")) {
       for (const child of parent.childNodes) {
         if (child === image) break;
         if (!isHTML(child, "source")) continue;
@@ -58,7 +58,7 @@
         if (url !== null) return url;
       }
     }
-    const url = firstCandidate(image.getAttribute("srcset") ?? "");
+    const url = isHTML(image, "img") ? firstCandidate(image.getAttribute("srcset") ?? "") : null;
     if (url !== null) return url;
     const src = image.getAttribute("src");
     return src === null || src === "" ? null : src;
@@ -87,7 +87,7 @@
         url ?? "",
         setting === null ? "no-cors" : "cors",
         setting === "anonymous" ? "same-origin" : "include",
-        image.referrerPolicy
+        image.referrerPolicy ?? ""
       ];
       const started = url !== undefined && native.fetchImage(fields, (loaded) => {
         if (updates.get(image) === update) fire(image, loaded ? "load" : "error");
@@ -109,6 +109,13 @@
     const name = qualifiedName.toLowerCase();
     if (isHTML(element, "img")) {
       if (imageAttributes.includes(name)) updateImageData(element);
+      return;
+    }
+    // An image button loads its `src` as an image does, while its type is Image Button.
+    // https://html.spec.whatwg.org/multipage/input.html#image-button-state-(type=image)
+    if (isHTML(element, "input")) {
+      const isImageButton = (element.getAttribute("type") ?? "").toLowerCase() === "image";
+      if (isImageButton && (name === "src" || name === "type")) updateImageData(element);
       return;
     }
     const parent = element.parentNode;

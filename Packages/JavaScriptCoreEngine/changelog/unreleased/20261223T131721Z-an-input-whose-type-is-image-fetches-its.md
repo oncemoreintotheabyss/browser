@@ -1,0 +1,1 @@
+- An input whose type is image fetches its src as an image and fires load or error.

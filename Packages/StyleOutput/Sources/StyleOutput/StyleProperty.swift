@@ -68,6 +68,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case gridTemplateColumns = "grid-template-columns"
   case gridTemplateRows = "grid-template-rows"
   case height
+  case hyphenateLimitChars = "hyphenate-limit-chars"
   case hyphenateLimitLines = "hyphenate-limit-lines"
   case justifyContent = "justify-content"
   case justifyItems = "justify-items"
@@ -139,6 +140,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .fontStretch,
       .fontStyle,
       .fontWeight,
+      .hyphenateLimitChars,
       .hyphenateLimitLines,
       .letterSpacing,
       .lineBreak,

@@ -68,6 +68,7 @@
       "grid-template-columns": [100, { "fr": 2 }, { "minmax": ["auto", { "percent": 30 }] }],
       "grid-template-rows": [{ "fit-content": 50 }, "max-content"],
       "height": { "percent": 50 },
+      "hyphenate-limit-chars": [6, "auto", 2],
       "hyphenate-limit-lines": 2,
       "justify-content": "space-evenly",
       "justify-items": "center",
